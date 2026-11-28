@@ -18,6 +18,8 @@ final class IntegEnvironment
 {
     private const DEFAULT_REGION = 'us-west-2';
 
+    private static ?string $runId = null;
+
     private function __construct() {}
 
     /**
@@ -52,10 +54,19 @@ final class IntegEnvironment
     }
 
     /**
-     * Return a bucket name that is unique to this run.
+     * Return a bucket name that is unique to this run and to the given label.
+     *
+     * The name is `aws-sdk-php-v4-integ-<runid>-<short>`: lowercase and DNS
+     * valid. The label may contain dots for dotted bucket names.
      */
-    public static function bucketName(): string
+    public static function bucketName(string $short = ''): string
     {
-        return 'aws-sdk-php-v4-integ-' . \bin2hex(\random_bytes(6));
+        self::$runId ??= \bin2hex(\random_bytes(4));
+        $name = 'aws-sdk-php-v4-integ-' . self::$runId;
+        if ($short !== '') {
+            $name .= '-' . \strtolower($short) . '-' . \bin2hex(\random_bytes(2));
+        }
+
+        return $name;
     }
 }
