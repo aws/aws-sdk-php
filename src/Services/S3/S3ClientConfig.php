@@ -14,6 +14,7 @@ use Aws\Core\Checksum\ResponseChecksumValidation;
 use Aws\Core\Client\AbstractAwsClientConfig;
 use Aws\Core\S3\S3AddressingPlugin;
 use Aws\Core\S3\S3ErrorPlugin;
+use Aws\Core\S3\S3ResponsePlugin;
 use Aws\Core\S3\S3UseArnRegionPlugin;
 use Aws\Services\S3\Endpoint\S3EndpointBytecode;
 use Aws\Services\S3\Endpoint\S3EndpointKeyBuilder;
@@ -344,6 +345,7 @@ final class S3ClientConfig extends AbstractAwsClientConfig
     {
         return [
             new S3ErrorPlugin(),
+            new S3ResponsePlugin(),
             new S3AddressingPlugin($this->forcePathStyle, $this->accelerate),
             new S3UseArnRegionPlugin($this->useArnRegion)
         ];
