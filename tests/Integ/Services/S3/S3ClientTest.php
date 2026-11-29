@@ -287,7 +287,10 @@ final class S3ClientTest extends TestCase
     {
         $file = TempFile::create($size);
         try {
-            $this->withBucket('file', static function (S3Client $client, string $bucket) use ($file, $size): void {
+            $expectedMd5 = \md5_file($file->path);
+            $this->withBucket('file', static function (S3Client $client, string $bucket) use ($file, $size, $expectedMd5): void {
+                self::assertSame($size, \filesize($file->path), 'The local file has the wrong size before upload.');
+
                 $client->putObject(new PutObjectRequest(
                     bucket: $bucket,
                     key: 'file',
@@ -295,10 +298,16 @@ final class S3ClientTest extends TestCase
                     contentLength: $size
                 ));
 
+                $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: 'file'));
+                self::assertSame($size, $head->contentLength, 'S3 stored a different number of bytes.');
+
                 $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'file'));
 
-                self::assertSame($size, \strlen((string) $get->body));
-                self::assertSame(\md5_file($file->path), \md5((string) $get->body));
+                // Read the body once: a large response streams, and a stream cannot be read twice.
+                $downloaded = (string) $get->body;
+
+                self::assertSame($size, \strlen($downloaded), 'The download has the wrong size.');
+                self::assertSame($expectedMd5, \md5($downloaded), 'The download differs from the uploaded file.');
             });
         } finally {
             $file->remove();
