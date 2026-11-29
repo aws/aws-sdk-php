@@ -1,4 +1,750 @@
 {
   "version": "1.0",
-  "examples": {}
+  "examples": {
+    "AssociateAccountModels": [
+      {
+        "input": {
+          "ModelIds": [
+            "anthropic.claude-sonnet-5-5",
+            "anthropic.claude-opus-5-5",
+            "anthropic.claude-haiku-5-5"
+          ]
+        },
+        "output": {},
+        "description": "The following example adds three models to the account's model list.",
+        "id": "associate-account-models-1",
+        "title": "Example – Adding models to an account's model list"
+      }
+    ],
+    "AssociateAgentEnforcedPolicy": [
+      {
+        "input": {
+          "PolicyId": "wsae-a1b2c3d4",
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example applies an agent-enforced policy to a WorkSpace.",
+        "id": "associate-agent-enforced-policy-1",
+        "title": "Example – Applying an agent-enforced policy to a WorkSpace"
+      }
+    ],
+    "AssociateWorkspaceAgenticConnectors": [
+      {
+        "input": {
+          "AgenticConnectorIds": [
+            "wsacn-jira"
+          ],
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example adds an activated connector to an agentic WorkSpace.",
+        "id": "associate-workspace-agentic-connectors-1",
+        "title": "Example – Adding a connector to a WorkSpace"
+      }
+    ],
+    "AssociateWorkspaceAgenticContexts": [
+      {
+        "input": {
+          "AgenticContextIds": [
+            "wsactx-e5f6g7h8"
+          ],
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example adds a context to an agentic WorkSpace.",
+        "id": "associate-workspace-agentic-contexts-1",
+        "title": "Example – Adding a context to a WorkSpace"
+      }
+    ],
+    "AssociateWorkspaceEnforcedPolicy": [
+      {
+        "input": {
+          "PolicyId": "wsep-a1b2c3d4",
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example applies a WorkSpace-enforced policy to a WorkSpace.",
+        "id": "associate-workspace-enforced-policy-1",
+        "title": "Example – Applying a WorkSpace-enforced policy to a WorkSpace"
+      }
+    ],
+    "AssociateWorkspaceModels": [
+      {
+        "input": {
+          "ModelIds": [
+            "anthropic.claude-opus-5-5"
+          ],
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example adds a model to an agentic WorkSpace. The model must already be on your account's model list. To add it, call AssociateAccountModels.",
+        "id": "associate-workspace-models-1",
+        "title": "Example – Adding a model to a WorkSpace"
+      }
+    ],
+    "BatchGetAgentEnforcedPolicy": [
+      {
+        "input": {
+          "PolicyIds": [
+            "wsae-a1b2c3d4"
+          ]
+        },
+        "output": {
+          "Errors": [],
+          "Policies": [
+            {
+              "CreatedAt": "2026-11-01T17:00:00Z",
+              "Id": "wsae-a1b2c3d4",
+              "Name": "no-user-extensions",
+              "Owner": "SELF",
+              "PolicyBody": "{\"allowUserExtensions\":false}"
+            }
+          ]
+        },
+        "description": "The following example gets an agent-enforced policy, including its policy document.",
+        "id": "batch-get-agent-enforced-policy-1",
+        "title": "Example – Getting an agent-enforced policy"
+      }
+    ],
+    "BatchGetAgentRuntime": [
+      {
+        "input": {
+          "AgentRuntimeIds": [
+            "wsart-claudecode"
+          ]
+        },
+        "output": {
+          "AgentRuntimes": [
+            {
+              "Id": "wsart-claudecode",
+              "Name": "Claude Code"
+            }
+          ],
+          "Errors": []
+        },
+        "description": "The following example gets the name of an agent runtime.",
+        "id": "batch-get-agent-runtime-1",
+        "title": "Example – Getting details for an agent runtime"
+      }
+    ],
+    "BatchGetAgenticConnector": [
+      {
+        "input": {
+          "AgenticConnectorIds": [
+            "wsacn-github"
+          ]
+        },
+        "output": {
+          "Connectors": [
+            {
+              "ActivationStatus": "ACTIVATED",
+              "AuthType": "OAUTH",
+              "CreatedAt": "2026-11-01T17:00:00Z",
+              "Description": "Repositories, issues and pull requests on github.com.",
+              "Id": "wsacn-github",
+              "Name": "github",
+              "ServerType": "HOSTED",
+              "UpdatedAt": "2026-11-02T09:30:00Z",
+              "Url": "https://api.githubcopilot.com/mcp/"
+            }
+          ],
+          "Errors": []
+        },
+        "description": "The following example gets the configuration of a connector.",
+        "id": "batch-get-agentic-connector-1",
+        "title": "Example – Getting details for a connector"
+      }
+    ],
+    "BatchGetAgenticContextMetadata": [
+      {
+        "input": {
+          "AgenticContextIds": [
+            "wsactx-a1b2c3d4",
+            "wsactx-e5f6g7h8"
+          ]
+        },
+        "output": {
+          "AgenticContextMetadata": [
+            {
+              "ContextBodySizeBytes": 54,
+              "ContextType": "STEERING",
+              "CreatedAt": "2026-11-01T17:00:00Z",
+              "Id": "wsactx-a1b2c3d4",
+              "Name": "coding-standards",
+              "TargetFilePath": "coding-standards.md",
+              "UpdatedAt": "2026-11-01T17:00:00Z"
+            },
+            {
+              "ContextBodySizeBytes": 1024,
+              "ContextType": "WORKFLOW",
+              "CreatedAt": "2026-11-01T17:00:00Z",
+              "Id": "wsactx-e5f6g7h8",
+              "Name": "release-checklist",
+              "TargetFilePath": "release-checklist.md",
+              "UpdatedAt": "2026-11-02T09:30:00Z"
+            }
+          ],
+          "Errors": []
+        },
+        "description": "The following example gets the metadata, without the body, of two contexts.",
+        "id": "batch-get-agentic-context-metadata-1",
+        "title": "Example – Getting metadata for several contexts"
+      }
+    ],
+    "BatchGetAgenticPersonaConfiguration": [
+      {
+        "input": {
+          "AgenticPersonaConfigurationIds": [
+            "wsapc-a1b2c3d4"
+          ]
+        },
+        "output": {
+          "AgenticPersonaConfigurations": [
+            {
+              "AgentEnforcedPolicyId": "wsae-a1b2c3d4",
+              "AgentRuntimeId": "wsart-claudecode",
+              "AgenticConnectorIds": [
+                "wsacn-github"
+              ],
+              "AgenticContextIds": [
+                "wsactx-a1b2c3d4"
+              ],
+              "CreatedAt": "2026-11-01T17:00:00Z",
+              "Description": "Persona for backend developers.",
+              "Id": "wsapc-a1b2c3d4",
+              "ModelIds": [
+                "anthropic.claude-sonnet-5-5",
+                "anthropic.claude-opus-5-5"
+              ],
+              "Name": "backend-developer",
+              "WorkspaceEnforcedPolicyId": "wsep-a1b2c3d4"
+            }
+          ],
+          "Errors": []
+        },
+        "description": "The following example gets a persona configuration.",
+        "id": "batch-get-agentic-persona-configuration-1",
+        "title": "Example – Getting a persona configuration"
+      }
+    ],
+    "BatchGetModel": [
+      {
+        "input": {
+          "ModelIds": [
+            "anthropic.claude-sonnet-5-5",
+            "example.unknown-model"
+          ]
+        },
+        "output": {
+          "Errors": [
+            {
+              "ErrorCode": "NOT_FOUND",
+              "Message": "The model example.unknown-model was not found.",
+              "ModelId": "example.unknown-model"
+            }
+          ],
+          "Models": [
+            {
+              "ModelId": "anthropic.claude-sonnet-5-5",
+              "Name": "Claude Sonnet 5.5"
+            }
+          ]
+        },
+        "description": "The following example gets two models. The second model ID doesn't exist, so it's returned in Errors.",
+        "id": "batch-get-model-1",
+        "title": "Example – Getting details for several models"
+      }
+    ],
+    "BatchGetWorkspaceEnforcedPolicy": [
+      {
+        "input": {
+          "PolicyIds": [
+            "wsep-a1b2c3d4"
+          ]
+        },
+        "output": {
+          "Errors": [],
+          "Policies": [
+            {
+              "CreatedAt": "2026-11-01T17:00:00Z",
+              "Id": "wsep-a1b2c3d4",
+              "Name": "default-network",
+              "Owner": "SELF",
+              "PolicyBody": "{\"disableInternetAccess\":false,\"deniedPaths\":[]}"
+            }
+          ]
+        },
+        "description": "The following example gets a WorkSpace-enforced policy, including its policy document.",
+        "id": "batch-get-workspace-enforced-policy-1",
+        "title": "Example – Getting a WorkSpace-enforced policy"
+      }
+    ],
+    "CreateAgentEnforcedPolicy": [
+      {
+        "input": {
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "Name": "no-user-extensions",
+          "PolicyBody": "{\"allowUserExtensions\":false}"
+        },
+        "output": {
+          "PolicySummary": {
+            "CreatedAt": "2026-11-01T17:00:00Z",
+            "Id": "wsae-a1b2c3d4",
+            "Name": "no-user-extensions",
+            "Owner": "SELF"
+          }
+        },
+        "description": "The following example creates an agent-enforced policy that blocks user-installed extensions.",
+        "id": "create-agent-enforced-policy-1",
+        "title": "Example – Creating an agent-enforced policy"
+      }
+    ],
+    "CreateAgenticContext": [
+      {
+        "input": {
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "ContextBody": "# Coding standards\n\nWrite unit tests for every change.",
+          "ContextType": "STEERING",
+          "Description": "Team coding standards for agents.",
+          "Name": "coding-standards",
+          "Tags": [
+            {
+              "Key": "team",
+              "Value": "platform"
+            }
+          ],
+          "TargetFilePath": "coding-standards.md"
+        },
+        "output": {
+          "AgenticContextId": "wsactx-a1b2c3d4"
+        },
+        "description": "The following example creates a steering context that agents read from the file coding-standards.md.",
+        "id": "create-agentic-context-1",
+        "title": "Example – Creating a steering context"
+      }
+    ],
+    "CreateAgenticPersonaConfiguration": [
+      {
+        "input": {
+          "AgentEnforcedPolicyId": "wsae-a1b2c3d4",
+          "AgenticConnectorIds": [
+            "wsacn-github"
+          ],
+          "AgenticContextIds": [
+            "wsactx-a1b2c3d4"
+          ],
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "Description": "Persona for backend developers.",
+          "ModelIds": [
+            "anthropic.claude-sonnet-5-5",
+            "anthropic.claude-opus-5-5"
+          ],
+          "Name": "backend-developer",
+          "Tags": [
+            {
+              "Key": "team",
+              "Value": "platform"
+            }
+          ],
+          "WorkspaceEnforcedPolicyId": "wsep-a1b2c3d4"
+        },
+        "output": {
+          "AgenticPersonaConfigurationId": "wsapc-a1b2c3d4"
+        },
+        "description": "The following example creates a persona configuration with two models, a connector, a context, and both enforced policies.",
+        "id": "create-agentic-persona-configuration-1",
+        "title": "Example – Creating a persona configuration"
+      }
+    ],
+    "CreateWorkspaceEnforcedPolicy": [
+      {
+        "input": {
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "Name": "default-network",
+          "PolicyBody": "{\"disableInternetAccess\":false,\"deniedPaths\":[]}"
+        },
+        "output": {
+          "PolicySummary": {
+            "CreatedAt": "2026-11-01T17:00:00Z",
+            "Id": "wsep-a1b2c3d4",
+            "Name": "default-network",
+            "Owner": "SELF"
+          }
+        },
+        "description": "The following example creates a WorkSpace-enforced policy that keeps internet access on.",
+        "id": "create-workspace-enforced-policy-1",
+        "title": "Example – Creating a WorkSpace-enforced policy"
+      }
+    ],
+    "DeleteAgentEnforcedPolicy": [
+      {
+        "input": {
+          "PolicyId": "wsae-a1b2c3d4"
+        },
+        "output": {},
+        "description": "The following example deletes an agent-enforced policy.",
+        "id": "delete-agent-enforced-policy-1",
+        "title": "Example – Deleting an agent-enforced policy"
+      }
+    ],
+    "DeleteAgenticContext": [
+      {
+        "input": {
+          "AgenticContextId": "wsactx-e5f6g7h8"
+        },
+        "output": {},
+        "description": "The following example deletes a context.",
+        "id": "delete-agentic-context-1",
+        "title": "Example – Deleting a context"
+      }
+    ],
+    "DeleteAgenticPersonaConfiguration": [
+      {
+        "input": {
+          "AgenticPersonaConfigurationId": "wsapc-a1b2c3d4"
+        },
+        "output": {},
+        "description": "The following example deletes a persona configuration.",
+        "id": "delete-agentic-persona-configuration-1",
+        "title": "Example – Deleting a persona configuration"
+      }
+    ],
+    "DeleteWorkspaceEnforcedPolicy": [
+      {
+        "input": {
+          "PolicyId": "wsep-a1b2c3d4"
+        },
+        "output": {},
+        "description": "The following example deletes a WorkSpace-enforced policy.",
+        "id": "delete-workspace-enforced-policy-1",
+        "title": "Example – Deleting a WorkSpace-enforced policy"
+      }
+    ],
+    "DisassociateAccountModels": [
+      {
+        "input": {
+          "ModelIds": [
+            "anthropic.claude-opus-5-5",
+            "anthropic.claude-haiku-5-5"
+          ]
+        },
+        "output": {},
+        "description": "The following example removes two models from the account's model list.",
+        "id": "disassociate-account-models-1",
+        "title": "Example – Removing models from an account"
+      }
+    ],
+    "DisassociateWorkspaceAgenticConnectors": [
+      {
+        "input": {
+          "AgenticConnectorIds": [
+            "wsacn-jira"
+          ],
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example removes a connector from an agentic WorkSpace.",
+        "id": "disassociate-workspace-agentic-connectors-1",
+        "title": "Example – Removing a connector from a WorkSpace"
+      }
+    ],
+    "DisassociateWorkspaceAgenticContexts": [
+      {
+        "input": {
+          "AgenticContextIds": [
+            "wsactx-e5f6g7h8"
+          ],
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example removes a context from an agentic WorkSpace.",
+        "id": "disassociate-workspace-agentic-contexts-1",
+        "title": "Example – Removing a context from a WorkSpace"
+      }
+    ],
+    "DisassociateWorkspaceModels": [
+      {
+        "input": {
+          "ModelIds": [
+            "anthropic.claude-opus-5-5"
+          ],
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {},
+        "description": "The following example removes a model from an agentic WorkSpace.",
+        "id": "disassociate-workspace-models-1",
+        "title": "Example – Removing a model from a WorkSpace"
+      }
+    ],
+    "GetAgenticAccountSetup": [
+      {
+        "input": {},
+        "output": {
+          "AgenticAccountSetup": {
+            "Status": "READY"
+          }
+        },
+        "description": "The following example returns the agentic setup status of the calling account.",
+        "id": "get-agentic-account-setup-1",
+        "title": "Example – Checking the agentic setup status of an account"
+      }
+    ],
+    "GetAgenticContext": [
+      {
+        "input": {
+          "AgenticContextId": "wsactx-a1b2c3d4"
+        },
+        "output": {
+          "AgenticContext": {
+            "ContextBody": "# Coding standards\n\nWrite unit tests for every change.",
+            "ContextBodySizeBytes": 54,
+            "ContextType": "STEERING",
+            "CreatedAt": "2026-11-01T17:00:00Z",
+            "Description": "Team coding standards for agents.",
+            "Id": "wsactx-a1b2c3d4",
+            "Name": "coding-standards",
+            "TargetFilePath": "coding-standards.md",
+            "UpdatedAt": "2026-11-01T17:00:00Z"
+          }
+        },
+        "description": "The following example gets a context, including its body.",
+        "id": "get-agentic-context-1",
+        "title": "Example – Getting a context"
+      }
+    ],
+    "GetAgenticWorkspaceConfiguration": [
+      {
+        "input": {
+          "WorkspaceId": "ws-dk1example1"
+        },
+        "output": {
+          "AgenticWorkspaceConfiguration": {
+            "AgentEnforcedPolicy": {
+              "PolicyId": "wsae-a1b2c3d4",
+              "SyncStatus": "IN_SYNC"
+            },
+            "AgentRuntime": {
+              "Id": "wsart-claudecode",
+              "Name": "Claude Code"
+            },
+            "AgenticRuntimeState": {
+              "Status": "AVAILABLE"
+            },
+            "Connectors": [
+              {
+                "Id": "wsacn-github",
+                "Name": "github"
+              }
+            ],
+            "Contexts": [
+              {
+                "ContextType": "STEERING",
+                "FileName": "coding-standards.md",
+                "Id": "wsactx-a1b2c3d4",
+                "Name": "coding-standards"
+              }
+            ],
+            "Models": [
+              {
+                "Id": "anthropic.claude-sonnet-5-5",
+                "Name": "Claude Sonnet 5.5"
+              }
+            ],
+            "WorkspaceEnforcedPolicy": {
+              "PolicyId": "wsep-a1b2c3d4",
+              "SyncStatus": "IN_SYNC"
+            }
+          }
+        },
+        "description": "The following example gets the models, agent runtime, connectors, contexts, enforced policies, and agent health of a WorkSpace.",
+        "id": "get-agentic-workspace-configuration-1",
+        "title": "Example – Getting the agentic configuration of a WorkSpace"
+      }
+    ],
+    "ListAccountModels": [
+      {
+        "input": {
+          "MaxResults": 25
+        },
+        "output": {
+          "Models": [
+            {
+              "ModelId": "anthropic.claude-opus-5-5",
+              "Name": "Claude Opus 5.5",
+              "Status": "ASSOCIATED"
+            },
+            {
+              "ModelId": "anthropic.claude-sonnet-5-5",
+              "Name": "Claude Sonnet 5.5",
+              "Status": "ASSOCIATED"
+            }
+          ]
+        },
+        "description": "The following example lists the models on the calling account's model list.",
+        "id": "list-account-models-1",
+        "title": "Example – Listing the models on an account's model list"
+      }
+    ],
+    "ListAgentEnforcedPolicies": [
+      {
+        "input": {
+          "MaxResults": 10,
+          "Owner": "SELF"
+        },
+        "output": {
+          "PolicySummaries": [
+            {
+              "Id": "wsae-a1b2c3d4",
+              "Name": "no-user-extensions",
+              "Owner": "SELF"
+            }
+          ]
+        },
+        "description": "The following example lists the agent-enforced policies that you created.",
+        "id": "list-agent-enforced-policies-1",
+        "title": "Example – Listing your agent-enforced policies"
+      }
+    ],
+    "ListAgenticConnectors": [
+      {
+        "input": {
+          "ActivationStatus": "ACTIVATED",
+          "MaxResults": 25
+        },
+        "output": {
+          "AgenticConnectorSummaries": [
+            {
+              "ActivationStatus": "ACTIVATED",
+              "AuthType": "OAUTH",
+              "Description": "Repositories, issues and pull requests on github.com.",
+              "Id": "wsacn-github",
+              "Name": "github",
+              "ServerType": "HOSTED"
+            }
+          ]
+        },
+        "description": "The following example lists the connectors that are activated in the account.",
+        "id": "list-agentic-connectors-1",
+        "title": "Example – Listing activated connectors"
+      }
+    ],
+    "ListAgenticContexts": [
+      {
+        "input": {
+          "ContextType": "STEERING",
+          "MaxResults": 10
+        },
+        "output": {
+          "AgenticContextSummaries": [
+            {
+              "ContextType": "STEERING",
+              "Description": "Team coding standards for agents.",
+              "Id": "wsactx-a1b2c3d4",
+              "Name": "coding-standards"
+            }
+          ]
+        },
+        "description": "The following example lists the steering contexts in the account.",
+        "id": "list-agentic-contexts-1",
+        "title": "Example – Listing steering contexts"
+      }
+    ],
+    "ListAgenticPersonaConfigurations": [
+      {
+        "input": {
+          "MaxResults": 10
+        },
+        "output": {
+          "AgenticPersonaConfigurationSummaries": [
+            {
+              "Description": "Persona for backend developers.",
+              "Id": "wsapc-a1b2c3d4",
+              "Name": "backend-developer"
+            }
+          ]
+        },
+        "description": "The following example lists the persona configurations in the account.",
+        "id": "list-agentic-persona-configurations-1",
+        "title": "Example – Listing persona configurations"
+      }
+    ],
+    "ListSupportedModels": [
+      {
+        "input": {
+          "MaxResults": 2
+        },
+        "output": {
+          "ModelSummaries": [
+            {
+              "ModelId": "anthropic.claude-haiku-5-5",
+              "Name": "Claude Haiku 5.5"
+            },
+            {
+              "ModelId": "anthropic.claude-opus-5-5",
+              "Name": "Claude Opus 5.5"
+            }
+          ],
+          "NextToken": "eyJsYXN0IjoiYW50aHJvcGljLmNsYXVkZS1vcHVzLTUtNSJ9EXAMPLE"
+        },
+        "description": "The following example lists the first two models that you can add to your account's model list. To get the next page, call ListSupportedModels again with the returned NextToken.",
+        "id": "list-supported-models-1",
+        "title": "Example – Listing the models that Agentic WorkSpaces supports"
+      }
+    ],
+    "ListWorkspaceEnforcedPolicies": [
+      {
+        "input": {
+          "MaxResults": 10,
+          "Owner": "SELF"
+        },
+        "output": {
+          "PolicySummaries": [
+            {
+              "Id": "wsep-a1b2c3d4",
+              "Name": "default-network",
+              "Owner": "SELF"
+            }
+          ]
+        },
+        "description": "The following example lists the WorkSpace-enforced policies that you created.",
+        "id": "list-workspace-enforced-policies-1",
+        "title": "Example – Listing your WorkSpace-enforced policies"
+      }
+    ],
+    "StartAgenticAccountSetup": [
+      {
+        "input": {
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "AgenticAccountSetup": {
+            "Status": "SETTING_UP"
+          }
+        },
+        "description": "The following example starts agentic setup for the calling account. Setup runs asynchronously. To track its progress, call GetAgenticAccountSetup.",
+        "id": "start-agentic-account-setup-1",
+        "title": "Example – Setting up an account for Agentic WorkSpaces"
+      }
+    ],
+    "UpdateAgenticConnectorActivationStatus": [
+      {
+        "input": {
+          "ActivationStatus": "ACTIVATED",
+          "AgenticConnectorId": "wsacn-github"
+        },
+        "output": {
+          "AgenticConnector": {
+            "ActivationStatus": "PENDING",
+            "AuthType": "OAUTH",
+            "Id": "wsacn-github",
+            "Name": "github",
+            "ServerType": "HOSTED"
+          }
+        },
+        "description": "The following example activates a connector so that it can be associated with WorkSpaces and persona configurations.",
+        "id": "update-agentic-connector-activation-status-1",
+        "title": "Example – Activating a connector"
+      }
+    ]
+  }
 }

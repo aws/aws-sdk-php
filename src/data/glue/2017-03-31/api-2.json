@@ -1297,6 +1297,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InternalServiceException"},
         {"shape":"InvalidInputException"},
+        {"shape":"ConflictException"},
         {"shape":"ConcurrentModificationException"},
         {"shape":"ThrottlingException"}
       ]
@@ -1823,6 +1824,21 @@
         {"shape":"FederationSourceException"},
         {"shape":"FederationSourceRetryableException"}
       ]
+    },
+    "GetCatalogDiscovery":{
+      "name":"GetCatalogDiscovery",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetCatalogDiscoveryInput"},
+      "output":{"shape":"GetCatalogDiscoveryOutput"},
+      "errors":[
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
     },
     "GetCatalogImportStatus":{
       "name":"GetCatalogImportStatus",
@@ -2497,6 +2513,23 @@
         {"shape":"OperationTimeoutException"}
       ]
     },
+    "GetLineageNode":{
+      "name":"GetLineageNode",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetLineageNodeRequest"},
+      "output":{"shape":"GetLineageNodeResponse"},
+      "errors":[
+        {"shape":"AccessDeniedException"},
+        {"shape":"EntityNotFoundException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InvalidInputException"}
+      ],
+      "readonly":true
+    },
     "GetMLTaskRun":{
       "name":"GetMLTaskRun",
       "http":{
@@ -2874,6 +2907,22 @@
         {"shape":"InvalidInputException"}
       ],
       "readonly":true
+    },
+    "GetSystemTable":{
+      "name":"GetSystemTable",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetSystemTableRequest"},
+      "output":{"shape":"GetSystemTableResponse"},
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"OperationNotSupportedException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"OperationTimeoutException"},
+        {"shape":"InternalServiceException"}
+      ]
     },
     "GetTable":{
       "name":"GetTable",
@@ -3723,6 +3772,23 @@
         {"shape":"InvalidInputException"}
       ]
     },
+    "PostLineageEvent":{
+      "name":"PostLineageEvent",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"PostLineageEventRequest"},
+      "output":{"shape":"PostLineageEventResponse"},
+      "errors":[
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ConflictException"},
+        {"shape":"ResourceNumberLimitExceededException"}
+      ]
+    },
     "PublishDataQualityResultV2":{
       "name":"PublishDataQualityResultV2",
       "http":{
@@ -3773,6 +3839,23 @@
         {"shape":"ConcurrentModificationException"},
         {"shape":"ThrottlingException"}
       ]
+    },
+    "PutCatalogDiscovery":{
+      "name":"PutCatalogDiscovery",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"PutCatalogDiscoveryInput"},
+      "output":{"shape":"PutCatalogDiscoveryOutput"},
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "idempotent":true
     },
     "PutDataCatalogEncryptionSettings":{
       "name":"PutDataCatalogEncryptionSettings",
@@ -4921,6 +5004,25 @@
         {"shape":"OperationTimeoutException"}
       ]
     },
+    "UpdateSystemTable":{
+      "name":"UpdateSystemTable",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateSystemTableRequest"},
+      "output":{"shape":"UpdateSystemTableResponse"},
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ResourceNumberLimitExceededException"},
+        {"shape":"OperationNotSupportedException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"OperationTimeoutException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
     "UpdateTable":{
       "name":"UpdateTable",
       "http":{
@@ -5390,6 +5492,15 @@
         "S3TablesExportState":{"shape":"S3TablesExportState"}
       }
     },
+    "AssetsSyncConfiguration":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"SyncStatus"},
+        "RefreshIntervalMinutes":{"shape":"SyncRefreshIntervalMinutes"},
+        "ManagedCrawlerDetails":{"shape":"ManagedCrawlerDetails"}
+      }
+    },
     "AssociateGlossaryTermsRequest":{
       "type":"structure",
       "required":[
@@ -5482,6 +5593,7 @@
         "AuthenticationType":{"shape":"AuthenticationType"},
         "SecretArn":{"shape":"SecretArn"},
         "KmsKeyArn":{"shape":"KmsKeyArn"},
+        "CredentialBrokerProperties":{"shape":"CredentialBrokerProperties"},
         "OAuth2Properties":{"shape":"OAuth2Properties"}
       }
     },
@@ -5492,6 +5604,7 @@
         "OAuth2Properties":{"shape":"OAuth2PropertiesInput"},
         "SecretArn":{"shape":"SecretArn"},
         "KmsKeyArn":{"shape":"KmsKeyArn"},
+        "CredentialBrokerProperties":{"shape":"CredentialBrokerProperties"},
         "BasicAuthenticationCredentials":{"shape":"BasicAuthenticationCredentials"},
         "CustomAuthenticationCredentials":{"shape":"CredentialMap"}
       }
@@ -6357,6 +6470,33 @@
         "OutputSchemas":{"shape":"GlueSchemas"}
       }
     },
+    "CatalogDiscoveryError":{
+      "type":"structure",
+      "members":{
+        "ErrorCode":{"shape":"CatalogDiscoveryErrorCode"},
+        "ErrorMessage":{"shape":"CatalogDiscoveryErrorMessage"}
+      }
+    },
+    "CatalogDiscoveryErrorCode":{
+      "type":"string",
+      "max":128
+    },
+    "CatalogDiscoveryErrorMessage":{
+      "type":"string",
+      "max":1024
+    },
+    "CatalogDiscoveryErrors":{
+      "type":"list",
+      "member":{"shape":"CatalogDiscoveryError"},
+      "max":25
+    },
+    "CatalogDiscoveryMode":{
+      "type":"string",
+      "enum":[
+        "OPTED_IN",
+        "OPTED_OUT"
+      ]
+    },
     "CatalogEncryptionMode":{
       "type":"string",
       "enum":[
@@ -7168,6 +7308,11 @@
       "min":1,
       "pattern":"[a-zA-Z0-9_.-]+"
     },
+    "ConfigurationKey":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
     "ConfigurationMap":{
       "type":"map",
       "key":{"shape":"NameString"},
@@ -7188,6 +7333,11 @@
         "catalog",
         "table"
       ]
+    },
+    "ConfigurationValue":{
+      "type":"string",
+      "max":16384,
+      "min":1
     },
     "ConflictException":{
       "type":"structure",
@@ -7693,7 +7843,7 @@
         "State":{"shape":"CrawlerHistoryState"},
         "StartTime":{"shape":"Timestamp"},
         "EndTime":{"shape":"Timestamp"},
-        "Summary":{"shape":"NameString"},
+        "Summary":{"shape":"CrawlerHistorySummary"},
         "ErrorMessage":{"shape":"DescriptionString"},
         "LogGroup":{"shape":"LogGroup"},
         "LogStream":{"shape":"LogStream"},
@@ -7713,6 +7863,12 @@
         "FAILED",
         "STOPPED"
       ]
+    },
+    "CrawlerHistorySummary":{
+      "type":"string",
+      "max":1024,
+      "min":1,
+      "pattern":"[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
     },
     "CrawlerLineageSettings":{
       "type":"string",
@@ -7735,7 +7891,10 @@
         "MedianRuntimeSeconds":{"shape":"NonNegativeDouble"},
         "TablesCreated":{"shape":"NonNegativeInteger"},
         "TablesUpdated":{"shape":"NonNegativeInteger"},
-        "TablesDeleted":{"shape":"NonNegativeInteger"}
+        "TablesDeleted":{"shape":"NonNegativeInteger"},
+        "AssetsCreated":{"shape":"NonNegativeInteger"},
+        "AssetsUpdated":{"shape":"NonNegativeInteger"},
+        "AssetsDeleted":{"shape":"NonNegativeInteger"}
       }
     },
     "CrawlerMetricsList":{
@@ -7760,6 +7919,14 @@
         "Message":{"shape":"MessageString"}
       },
       "exception":true
+    },
+    "CrawlerProvisioningStatus":{
+      "type":"string",
+      "enum":[
+        "PROVISIONING",
+        "PROVISIONED",
+        "FAILED"
+      ]
     },
     "CrawlerRunningException":{
       "type":"structure",
@@ -7798,7 +7965,8 @@
         "CatalogTargets":{"shape":"CatalogTargetList"},
         "DeltaTargets":{"shape":"DeltaTargetList"},
         "IcebergTargets":{"shape":"IcebergTargetList"},
-        "HudiTargets":{"shape":"HudiTargetList"}
+        "HudiTargets":{"shape":"HudiTargetList"},
+        "LineageTargets":{"shape":"LineageTargetList"}
       }
     },
     "CrawlsFilter":{
@@ -8626,6 +8794,14 @@
     },
     "CreatedAt":{"type":"timestamp"},
     "CreatedTimestamp":{"type":"string"},
+    "CredentialBrokerProperties":{
+      "type":"structure",
+      "members":{
+        "CredentialProviderArn":{"shape":"CredentialProviderArn"},
+        "OAuth2GrantType":{"shape":"OAuth2GrantType"},
+        "Scopes":{"shape":"Scopes"}
+      }
+    },
     "CredentialKey":{
       "type":"string",
       "max":128,
@@ -8636,6 +8812,10 @@
       "key":{"shape":"CredentialKey"},
       "value":{"shape":"CredentialValue"},
       "sensitive":true
+    },
+    "CredentialProviderArn":{
+      "type":"string",
+      "pattern":"^arn:aws[a-z0-9-]*:credentialbroker:[a-z0-9-]{1,64}:[0-9]{12}:credentialproviderpool/[a-z0-9]{1,64}/credentialprovider/[a-z0-9]{1,64}$"
     },
     "CredentialValue":{
       "type":"string",
@@ -9083,6 +9263,19 @@
         "ON_DEMAND",
         "EVALUATION_CONFIG"
       ]
+    },
+    "DataQualityExport":{
+      "type":"structure",
+      "members":{
+        "S3TablesExport":{"shape":"ExportSetting"}
+      }
+    },
+    "DataQualityExportResult":{
+      "type":"structure",
+      "members":{
+        "S3TablesExport":{"shape":"ExportSetting"},
+        "S3TablesExportState":{"shape":"S3TablesExportState"}
+      }
     },
     "DataQualityFlagsEnabled":{
       "type":"map",
@@ -9627,7 +9820,8 @@
       "members":{
         "AssetId":{"shape":"AssetId"},
         "IterableFormName":{"shape":"IterableFormName"},
-        "ItemId":{"shape":"ItemId"}
+        "ItemId":{"shape":"ItemId"},
+        "AttachmentName":{"shape":"AttachmentName"}
       }
     },
     "DeleteBehavior":{
@@ -10840,7 +11034,8 @@
       "members":{
         "Identifier":{"shape":"FederationIdentifier"},
         "ConnectionName":{"shape":"NameString"},
-        "ConnectionType":{"shape":"NameString"}
+        "ConnectionType":{"shape":"NameString"},
+        "SyncConfiguration":{"shape":"SyncConfiguration"}
       }
     },
     "FederatedDatabase":{
@@ -11185,6 +11380,8 @@
       }
     },
     "FormContent":{"type":"string"},
+    "FormOutputContent":{"type":"string"},
+    "FormOutputTypeName":{"type":"string"},
     "FormTypeId":{
       "type":"string",
       "max":256,
@@ -11195,7 +11392,8 @@
       "type":"structure",
       "members":{
         "Id":{"shape":"FormTypeId"},
-        "Name":{"shape":"FormTypeName"}
+        "Name":{"shape":"FormTypeName"},
+        "UpdatedAt":{"shape":"UpdatedAt"}
       }
     },
     "FormTypeItemList":{
@@ -11340,6 +11538,17 @@
       "members":{
         "BlueprintRuns":{"shape":"BlueprintRuns"},
         "NextToken":{"shape":"GenericString"}
+      }
+    },
+    "GetCatalogDiscoveryInput":{
+      "type":"structure",
+      "members":{}
+    },
+    "GetCatalogDiscoveryOutput":{
+      "type":"structure",
+      "members":{
+        "Mode":{"shape":"CatalogDiscoveryMode"},
+        "Errors":{"shape":"CatalogDiscoveryErrors"}
       }
     },
     "GetCatalogImportStatusRequest":{
@@ -11654,7 +11863,9 @@
         "CreatedAt":{"shape":"CreatedAt"},
         "UpdatedAt":{"shape":"UpdatedAt"},
         "S3TablesConfiguration":{"shape":"S3TablesConfigurationResult"},
-        "Assets":{"shape":"AssetsExportResult"}
+        "Assets":{"shape":"AssetsExportResult"},
+        "Lineage":{"shape":"LineageExportResult"},
+        "DataQuality":{"shape":"DataQualityExportResult"}
       }
     },
     "GetDataQualityEvaluationConfigRequest":{
@@ -11966,7 +12177,8 @@
       "members":{
         "Id":{"shape":"FormTypeId"},
         "Name":{"shape":"FormTypeName"},
-        "Schema":{"shape":"FormTypeSchema"}
+        "Schema":{"shape":"FormTypeSchema"},
+        "UpdatedAt":{"shape":"UpdatedAt"}
       }
     },
     "GetGlossaryRequest":{
@@ -11981,7 +12193,9 @@
       "members":{
         "Id":{"shape":"GlossaryId"},
         "Name":{"shape":"GlossaryName"},
-        "Description":{"shape":"MetadataDescription"}
+        "Description":{"shape":"MetadataDescription"},
+        "CreatedAt":{"shape":"CreatedAt"},
+        "UpdatedAt":{"shape":"UpdatedAt"}
       }
     },
     "GetGlossaryTermRequest":{
@@ -11998,7 +12212,9 @@
         "GlossaryId":{"shape":"GlossaryId"},
         "Name":{"shape":"GlossaryTermName"},
         "ShortDescription":{"shape":"GlossaryTermShortDescription"},
-        "LongDescription":{"shape":"GlossaryTermLongDescription"}
+        "LongDescription":{"shape":"GlossaryTermLongDescription"},
+        "CreatedAt":{"shape":"CreatedAt"},
+        "UpdatedAt":{"shape":"UpdatedAt"}
       }
     },
     "GetGlueIdentityCenterConfigurationRequest":{
@@ -12154,6 +12370,31 @@
       "members":{
         "Jobs":{"shape":"JobList"},
         "NextToken":{"shape":"GenericString"}
+      }
+    },
+    "GetLineageNodeRequest":{
+      "type":"structure",
+      "required":["Identifier"],
+      "members":{
+        "Identifier":{"shape":"LineageNodeIdentifier"}
+      }
+    },
+    "GetLineageNodeResponse":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "TypeName"
+      ],
+      "members":{
+        "Id":{"shape":"LineageNodeId"},
+        "TypeName":{"shape":"LineageNodeTypeName"},
+        "SourceIdentifier":{"shape":"LineageNodeSourceIdentifier"},
+        "EventTimestamp":{"shape":"LineageEventTimestamp"},
+        "Name":{"shape":"LineageNodeName"},
+        "Description":{"shape":"MetadataDescription"},
+        "UpstreamNodes":{"shape":"LineageNodeReferenceList"},
+        "DownstreamNodes":{"shape":"LineageNodeReferenceList"},
+        "FormsOutput":{"shape":"LineageFormList"}
       }
     },
     "GetMLTaskRunRequest":{
@@ -12612,6 +12853,24 @@
         "SystemLogsUrl":{"shape":"Url"}
       }
     },
+    "GetSystemTableRequest":{
+      "type":"structure",
+      "required":["SystemTableType"],
+      "members":{
+        "SystemTableType":{"shape":"SystemTableType"}
+      }
+    },
+    "GetSystemTableResponse":{
+      "type":"structure",
+      "members":{
+        "SystemTableType":{"shape":"SystemTableType"},
+        "Status":{"shape":"GenericString"},
+        "TableArn":{"shape":"ArnString"},
+        "StatusDetails":{"shape":"GenericString"},
+        "EncryptionConfiguration":{"shape":"SystemTableEncryptionConfiguration"},
+        "AdditionalConfiguration":{"shape":"SystemTablesConfigurationMap"}
+      }
+    },
     "GetTableOptimizerRequest":{
       "type":"structure",
       "required":[
@@ -12996,7 +13255,9 @@
       "members":{
         "Id":{"shape":"GlossaryId"},
         "Name":{"shape":"GlossaryName"},
-        "Description":{"shape":"MetadataDescription"}
+        "Description":{"shape":"MetadataDescription"},
+        "CreatedAt":{"shape":"CreatedAt"},
+        "UpdatedAt":{"shape":"UpdatedAt"}
       }
     },
     "GlossaryItemList":{
@@ -13035,7 +13296,9 @@
       "members":{
         "Id":{"shape":"GlossaryTermId"},
         "Name":{"shape":"GlossaryTermName"},
-        "ShortDescription":{"shape":"GlossaryTermShortDescription"}
+        "ShortDescription":{"shape":"GlossaryTermShortDescription"},
+        "CreatedAt":{"shape":"CreatedAt"},
+        "UpdatedAt":{"shape":"UpdatedAt"}
       }
     },
     "GlossaryTermItemList":{
@@ -14608,6 +14871,90 @@
         "CrawlerLineageSettings":{"shape":"CrawlerLineageSettings"}
       }
     },
+    "LineageEvent":{
+      "type":"string",
+      "max":300000,
+      "sensitive":true
+    },
+    "LineageEventTimestamp":{"type":"timestamp"},
+    "LineageExport":{
+      "type":"structure",
+      "members":{
+        "S3TablesExport":{"shape":"ExportSetting"}
+      }
+    },
+    "LineageExportResult":{
+      "type":"structure",
+      "members":{
+        "S3TablesExport":{"shape":"ExportSetting"},
+        "S3TablesExportState":{"shape":"S3TablesExportState"}
+      }
+    },
+    "LineageForm":{
+      "type":"structure",
+      "members":{
+        "TypeName":{"shape":"FormOutputTypeName"},
+        "Content":{"shape":"FormOutputContent"}
+      }
+    },
+    "LineageFormList":{
+      "type":"list",
+      "member":{"shape":"LineageForm"}
+    },
+    "LineageNodeId":{
+      "type":"string",
+      "max":36,
+      "min":1
+    },
+    "LineageNodeIdentifier":{
+      "type":"string",
+      "max":2150,
+      "min":1
+    },
+    "LineageNodeName":{
+      "type":"string",
+      "max":256
+    },
+    "LineageNodeReference":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"LineageNodeId"}
+      }
+    },
+    "LineageNodeReferenceList":{
+      "type":"list",
+      "member":{"shape":"LineageNodeReference"},
+      "max":250
+    },
+    "LineageNodeSourceIdentifier":{
+      "type":"string",
+      "max":2150
+    },
+    "LineageNodeTypeName":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "LineageSyncConfiguration":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"SyncStatus"},
+        "RefreshIntervalMinutes":{"shape":"SyncRefreshIntervalMinutes"},
+        "ManagedCrawlerDetails":{"shape":"ManagedCrawlerDetails"}
+      }
+    },
+    "LineageTarget":{
+      "type":"structure",
+      "required":["ConnectionName"],
+      "members":{
+        "ConnectionName":{"shape":"ConnectionName"}
+      }
+    },
+    "LineageTargetList":{
+      "type":"list",
+      "member":{"shape":"LineageTarget"}
+    },
     "ListAssetTypesRequest":{
       "type":"structure",
       "members":{
@@ -15287,6 +15634,15 @@
       "type":"string",
       "pattern":"^(Sun|Mon|Tue|Wed|Thu|Fri|Sat):([01]?[0-9]|2[0-3])$"
     },
+    "ManagedCrawlerDetails":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "CrawlerArn":{"shape":"ResourceArnString"},
+        "Status":{"shape":"CrawlerProvisioningStatus"},
+        "Error":{"shape":"ErrorDetail"}
+      }
+    },
     "ManyInputs":{
       "type":"list",
       "member":{"shape":"NodeId"},
@@ -15763,7 +16119,8 @@
         "AUTHORIZATION_CODE",
         "CLIENT_CREDENTIALS",
         "JWT_BEARER",
-        "REFRESH_TOKEN"
+        "REFRESH_TOKEN",
+        "TOKEN_EXCHANGE"
       ]
     },
     "OAuth2Properties":{
@@ -16295,6 +16652,17 @@
       "box":true,
       "min":1
     },
+    "PostLineageEventRequest":{
+      "type":"structure",
+      "required":["Event"],
+      "members":{
+        "Event":{"shape":"LineageEvent"}
+      }
+    },
+    "PostLineageEventResponse":{
+      "type":"structure",
+      "members":{}
+    },
     "PostgreSQLCatalogSource":{
       "type":"structure",
       "required":[
@@ -16609,7 +16977,21 @@
         "IterableFormName":{"shape":"IterableFormName"},
         "ItemId":{"shape":"ItemId"},
         "AttachmentName":{"shape":"AttachmentName"},
+        "Content":{"shape":"FormContent"},
         "FormTypeId":{"shape":"FormTypeId"}
+      }
+    },
+    "PutCatalogDiscoveryInput":{
+      "type":"structure",
+      "members":{
+        "Mode":{"shape":"CatalogDiscoveryMode"}
+      }
+    },
+    "PutCatalogDiscoveryOutput":{
+      "type":"structure",
+      "members":{
+        "Mode":{"shape":"CatalogDiscoveryMode"},
+        "Errors":{"shape":"CatalogDiscoveryErrors"}
       }
     },
     "PutDataCatalogEncryptionSettingsRequest":{
@@ -16632,14 +17014,18 @@
           "idempotencyToken":true
         },
         "S3TablesConfiguration":{"shape":"S3TablesConfiguration"},
-        "Assets":{"shape":"AssetsExport"}
+        "Assets":{"shape":"AssetsExport"},
+        "Lineage":{"shape":"LineageExport"},
+        "DataQuality":{"shape":"DataQualityExport"}
       }
     },
     "PutDataCatalogExportConfigurationOutput":{
       "type":"structure",
       "members":{
         "S3TablesConfiguration":{"shape":"S3TablesConfiguration"},
-        "Assets":{"shape":"AssetsExport"}
+        "Assets":{"shape":"AssetsExport"},
+        "Lineage":{"shape":"LineageExport"},
+        "DataQuality":{"shape":"DataQualityExport"}
       }
     },
     "PutDataQualityProfileAnnotationRequest":{
@@ -17922,6 +18308,17 @@
         "DELETING"
       ]
     },
+    "ScopeValue":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "Scopes":{
+      "type":"list",
+      "member":{"shape":"ScopeValue"},
+      "max":20,
+      "min":1
+    },
     "ScriptLocationString":{
       "type":"string",
       "max":400000
@@ -19195,6 +19592,47 @@
         "DialectVersion":{"shape":"ViewDialectVersionString"}
       }
     },
+    "SyncConfiguration":{
+      "type":"structure",
+      "required":["RoleArn"],
+      "members":{
+        "RoleArn":{"shape":"IAMRoleArn"},
+        "AssetsSyncConfiguration":{"shape":"AssetsSyncConfiguration"},
+        "LineageSyncConfiguration":{"shape":"LineageSyncConfiguration"}
+      }
+    },
+    "SyncRefreshIntervalMinutes":{
+      "type":"integer",
+      "box":true,
+      "max":10080,
+      "min":1440
+    },
+    "SyncStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "SystemTableEncryptionConfiguration":{
+      "type":"structure",
+      "required":["EncryptionType"],
+      "members":{
+        "EncryptionType":{"shape":"GenericString"},
+        "KmsKeyArn":{"shape":"ArnString"}
+      }
+    },
+    "SystemTableType":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "SystemTablesConfigurationMap":{
+      "type":"map",
+      "key":{"shape":"ConfigurationKey"},
+      "value":{"shape":"ConfigurationValue"},
+      "max":100
+    },
     "Table":{
       "type":"structure",
       "required":["Name"],
@@ -19227,6 +19665,11 @@
         "Status":{"shape":"TableStatus"},
         "RLSProperties":{"shape":"RLSProperties"}
       }
+    },
+    "TableAction":{
+      "type":"string",
+      "max":1024,
+      "min":1
     },
     "TableAttributes":{
       "type":"string",
@@ -20512,6 +20955,23 @@
         "JobName":{"shape":"NameString"}
       }
     },
+    "UpdateSystemTableRequest":{
+      "type":"structure",
+      "required":[
+        "SystemTableType",
+        "Action"
+      ],
+      "members":{
+        "SystemTableType":{"shape":"SystemTableType"},
+        "Action":{"shape":"TableAction"},
+        "EncryptionConfiguration":{"shape":"SystemTableEncryptionConfiguration"},
+        "AdditionalConfiguration":{"shape":"SystemTablesConfigurationMap"}
+      }
+    },
+    "UpdateSystemTableResponse":{
+      "type":"structure",
+      "members":{}
+    },
     "UpdateTableOptimizerRequest":{
       "type":"structure",
       "required":[
@@ -20897,7 +21357,17 @@
         "R.1X",
         "R.2X",
         "R.4X",
-        "R.8X"
+        "R.8X",
+        "G.1X.GRAVITON",
+        "G.2X.GRAVITON",
+        "G.4X.GRAVITON",
+        "G.8X.GRAVITON",
+        "G.12X.GRAVITON",
+        "G.16X.GRAVITON",
+        "R.1X.GRAVITON",
+        "R.2X.GRAVITON",
+        "R.4X.GRAVITON",
+        "R.8X.GRAVITON"
       ]
     },
     "Workflow":{

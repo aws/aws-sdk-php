@@ -177,6 +177,46 @@
         "ServiceType":{"value":"ACM"}
       }
     },
+    "DeleteMemberCertificate":{
+      "name":"DeleteMemberCertificate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteMemberCertificateInput"},
+      "output":{"shape":"DeleteMemberCertificateOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
+    "DeleteMemberCertificateAuthority":{
+      "name":"DeleteMemberCertificateAuthority",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteMemberCertificateAuthorityInput"},
+      "output":{"shape":"DeleteMemberCertificateAuthorityOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
     "DescribeAcmeAccount":{
       "name":"DescribeAcmeAccount",
       "http":{
@@ -346,6 +386,44 @@
         "ServiceType":{"value":"ACM"}
       }
     },
+    "GetInventoryConfiguration":{
+      "name":"GetInventoryConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetInventoryConfigurationInput"},
+      "output":{"shape":"GetInventoryConfigurationOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
+    "GetInventoryInsights":{
+      "name":"GetInventoryInsights",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetInventoryInsightsInput"},
+      "output":{"shape":"GetInventoryInsightsOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
     "ImportCertificate":{
       "name":"ImportCertificate",
       "http":{
@@ -483,6 +561,66 @@
         "ServiceType":{"value":"ACM"}
       }
     },
+    "ListInventoryFindings":{
+      "name":"ListInventoryFindings",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListInventoryFindingsInput"},
+      "output":{"shape":"ListInventoryFindingsOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
+    "ListInventoryRelatedResources":{
+      "name":"ListInventoryRelatedResources",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListInventoryRelatedResourcesInput"},
+      "output":{"shape":"ListInventoryRelatedResourcesOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
+    "ListInventoryUsages":{
+      "name":"ListInventoryUsages",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListInventoryUsagesInput"},
+      "output":{"shape":"ListInventoryUsagesOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
     "ListTagsForCertificate":{
       "name":"ListTagsForCertificate",
       "http":{
@@ -534,6 +672,25 @@
         "ServiceType":{"value":"ACM"}
       }
     },
+    "PutInventoryConfiguration":{
+      "name":"PutInventoryConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"PutInventoryConfigurationInput"},
+      "output":{"shape":"PutInventoryConfigurationOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
     "RemoveTagsFromCertificate":{
       "name":"RemoveTagsFromCertificate",
       "http":{
@@ -569,6 +726,26 @@
       ],
       "staticContextParams":{
         "ServiceType":{"value":"ACM"}
+      }
+    },
+    "RenewMemberCertificate":{
+      "name":"RenewMemberCertificate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RenewMemberCertificateInput"},
+      "output":{"shape":"RenewMemberCertificateOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
       }
     },
     "RequestCertificate":{
@@ -608,6 +785,26 @@
       ],
       "staticContextParams":{
         "ServiceType":{"value":"ACM"}
+      }
+    },
+    "RestoreMemberCertificateAuthority":{
+      "name":"RestoreMemberCertificateAuthority",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RestoreMemberCertificateAuthorityInput"},
+      "output":{"shape":"RestoreMemberCertificateAuthorityOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
       }
     },
     "RevokeAcmeAccount":{
@@ -671,6 +868,46 @@
         "ServiceType":{"value":"ACM"}
       }
     },
+    "RevokeMemberCertificate":{
+      "name":"RevokeMemberCertificate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RevokeMemberCertificateInput"},
+      "output":{"shape":"RevokeMemberCertificateOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
+    "RevokeMemberIssuedCertificate":{
+      "name":"RevokeMemberIssuedCertificate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RevokeMemberIssuedCertificateInput"},
+      "output":{"shape":"RevokeMemberIssuedCertificateOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
     "SearchCertificates":{
       "name":"SearchCertificates",
       "http":{
@@ -686,6 +923,26 @@
       ],
       "staticContextParams":{
         "ServiceType":{"value":"ACM"}
+      }
+    },
+    "SearchInventory":{
+      "name":"SearchInventory",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"SearchInventoryInput"},
+      "output":{"shape":"SearchInventoryOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
       }
     },
     "TagResource":{
@@ -777,6 +1034,46 @@
       "staticContextParams":{
         "ServiceType":{"value":"ACM"}
       }
+    },
+    "UpdateMemberCertificateAuthority":{
+      "name":"UpdateMemberCertificateAuthority",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateMemberCertificateAuthorityInput"},
+      "output":{"shape":"UpdateMemberCertificateAuthorityOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
+    },
+    "UpdateMemberCertificateOptions":{
+      "name":"UpdateMemberCertificateOptions",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateMemberCertificateOptionsInput"},
+      "output":{"shape":"UpdateMemberCertificateOptionsOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "staticContextParams":{
+        "ServiceType":{"value":"ACM-INVENTORY"}
+      }
     }
   },
   "shapes":{
@@ -786,6 +1083,72 @@
         "Message":{"shape":"ServiceErrorMessage"}
       },
       "exception":true
+    },
+    "AccountId":{
+      "type":"string",
+      "max":12,
+      "min":12,
+      "pattern":"[0-9]{12}"
+    },
+    "AccountIdList":{
+      "type":"list",
+      "member":{"shape":"AccountId"},
+      "max":500,
+      "min":0
+    },
+    "AccountScope":{
+      "type":"structure",
+      "required":["Mode"],
+      "members":{
+        "Mode":{"shape":"AccountScopeMode"},
+        "OrganizationalUnitIds":{"shape":"OrganizationalUnitIdList"},
+        "AccountIds":{"shape":"AccountIdList"}
+      }
+    },
+    "AccountScopeMode":{
+      "type":"string",
+      "enum":[
+        "ALL_ACCOUNTS",
+        "INCLUDE",
+        "EXCLUDE"
+      ]
+    },
+    "AcmCertificateArnMatch":{
+      "type":"string",
+      "enum":[
+        "CURRENT",
+        "ANY"
+      ]
+    },
+    "AcmCertificateArnPredicate":{
+      "type":"structure",
+      "required":[
+        "Value",
+        "Match"
+      ],
+      "members":{
+        "Value":{"shape":"MemberCertificateArn"},
+        "Match":{"shape":"AcmCertificateArnMatch"}
+      }
+    },
+    "AcmCertificateExport":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "AcmCertificateKeyPairOrigin":{
+      "type":"string",
+      "enum":[
+        "AWS_MANAGED",
+        "ACME",
+        "CUSTOMER_PROVIDED"
+      ]
+    },
+    "AcmCertificateManagedBy":{
+      "type":"string",
+      "enum":["CLOUDFRONT"]
     },
     "AcmCertificateMetadata":{
       "type":"structure",
@@ -827,6 +1190,198 @@
         "RootHierarchyType":{"shape":"RootHierarchyType"}
       },
       "union":true
+    },
+    "AcmCertificateOptions":{
+      "type":"structure",
+      "members":{
+        "Export":{"shape":"AcmCertificateExport"},
+        "ValidationMethod":{"shape":"AcmValidationMethod"}
+      }
+    },
+    "AcmCertificateStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING_VALIDATION",
+        "ISSUED",
+        "INACTIVE",
+        "EXPIRED",
+        "VALIDATION_TIMED_OUT",
+        "REVOKED",
+        "FAILED"
+      ]
+    },
+    "AcmCertificateType":{
+      "type":"string",
+      "enum":[
+        "IMPORTED",
+        "AMAZON_ISSUED",
+        "PRIVATE"
+      ]
+    },
+    "AcmFailureReason":{
+      "type":"string",
+      "enum":[
+        "NO_AVAILABLE_CONTACTS",
+        "ADDITIONAL_VERIFICATION_REQUIRED",
+        "DOMAIN_NOT_ALLOWED",
+        "INVALID_PUBLIC_DOMAIN",
+        "DOMAIN_VALIDATION_DENIED",
+        "CAA_ERROR",
+        "PCA_LIMIT_EXCEEDED",
+        "PCA_INVALID_ARN",
+        "PCA_INVALID_STATE",
+        "PCA_REQUEST_FAILED",
+        "PCA_NAME_CONSTRAINTS_VALIDATION",
+        "PCA_RESOURCE_NOT_FOUND",
+        "PCA_INVALID_ARGS",
+        "PCA_INVALID_DURATION",
+        "PCA_ACCESS_DENIED",
+        "SLR_NOT_FOUND",
+        "OTHER"
+      ]
+    },
+    "AcmMetadataCertificate":{
+      "type":"structure",
+      "required":["UpdatedAt"],
+      "members":{
+        "UpdatedAt":{"shape":"Timestamp"},
+        "DomainName":{"shape":"InventoryDomainName"},
+        "Serial":{"shape":"CertificateSerialNumber"},
+        "NotAfter":{"shape":"Timestamp"},
+        "Status":{"shape":"AcmCertificateStatus"},
+        "Type":{"shape":"AcmCertificateType"},
+        "InUseByCount":{"shape":"AcmMetadataCertificateInUseByCountLong"},
+        "RenewalEligibility":{"shape":"AcmRenewalEligibility"},
+        "RenewalSummary":{"shape":"AcmRenewalSummary"},
+        "Options":{"shape":"AcmMetadataCertificateOptions"},
+        "UpdateSummary":{"shape":"AcmUpdateSummary"},
+        "CertificateKeyPairOrigin":{"shape":"AcmCertificateKeyPairOrigin"},
+        "ManagedBy":{"shape":"AcmCertificateManagedBy"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "IssuedAt":{"shape":"Timestamp"},
+        "ImportedAt":{"shape":"Timestamp"},
+        "RevokedAt":{"shape":"Timestamp"},
+        "RevocationReason":{"shape":"AcmMetadataRevocationReason"},
+        "CertificateAuthorityArn":{"shape":"InventoryCertificateAuthorityArn"},
+        "AcmeEndpointArn":{"shape":"InventoryAcmeEndpointArn"},
+        "AcmeAccountId":{"shape":"InventoryAcmeAccountId"}
+      }
+    },
+    "AcmMetadataCertificateExport":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "AcmMetadataCertificateInUseByCountLong":{
+      "type":"long",
+      "box":true,
+      "min":0
+    },
+    "AcmMetadataCertificateOptions":{
+      "type":"structure",
+      "members":{
+        "Export":{"shape":"AcmMetadataCertificateExport"},
+        "ValidationMethod":{"shape":"AcmMetadataValidationMethod"}
+      }
+    },
+    "AcmMetadataRevocationReason":{
+      "type":"string",
+      "enum":[
+        "UNSPECIFIED",
+        "KEY_COMPROMISE",
+        "CA_COMPROMISE",
+        "AFFILIATION_CHANGED",
+        "SUPERCEDED",
+        "SUPERSEDED",
+        "CESSATION_OF_OPERATION",
+        "CERTIFICATE_HOLD",
+        "REMOVE_FROM_CRL",
+        "PRIVILEGE_WITHDRAWN",
+        "A_A_COMPROMISE"
+      ]
+    },
+    "AcmMetadataValidationMethod":{
+      "type":"string",
+      "enum":[
+        "EMAIL",
+        "DNS",
+        "HTTP"
+      ]
+    },
+    "AcmRenewalEligibility":{
+      "type":"string",
+      "enum":[
+        "ELIGIBLE",
+        "INELIGIBLE"
+      ]
+    },
+    "AcmRenewalStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING_AUTO_RENEWAL",
+        "PENDING_VALIDATION",
+        "SUCCESS",
+        "FAILED"
+      ]
+    },
+    "AcmRenewalSummary":{
+      "type":"structure",
+      "required":[
+        "RenewalStatus",
+        "UpdatedAt"
+      ],
+      "members":{
+        "RenewalStatus":{"shape":"AcmRenewalStatus"},
+        "RenewalStatusReason":{"shape":"AcmFailureReason"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "AcmRevocationReason":{
+      "type":"string",
+      "enum":[
+        "UNSPECIFIED",
+        "KEY_COMPROMISE",
+        "CA_COMPROMISE",
+        "AFFILIATION_CHANGED",
+        "SUPERCEDED",
+        "SUPERSEDED",
+        "CESSATION_OF_OPERATION",
+        "CERTIFICATE_HOLD",
+        "REMOVE_FROM_CRL",
+        "PRIVILEGE_WITHDRAWN",
+        "A_A_COMPROMISE"
+      ]
+    },
+    "AcmUpdateStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING_DOMAIN_VALIDATION",
+        "SUCCESS",
+        "FAILED"
+      ]
+    },
+    "AcmUpdateSummary":{
+      "type":"structure",
+      "members":{
+        "Status":{"shape":"AcmUpdateStatus"},
+        "Type":{"shape":"AcmUpdateType"},
+        "RequestedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "AcmUpdateType":{
+      "type":"string",
+      "enum":["DOMAIN_VALIDATION_METHOD"]
+    },
+    "AcmValidationMethod":{
+      "type":"string",
+      "enum":[
+        "EMAIL",
+        "DNS",
+        "HTTP"
+      ]
     },
     "AcmeAccount":{
       "type":"structure",
@@ -1035,6 +1590,40 @@
         "Tags":{"shape":"TagList"}
       }
     },
+    "AgentAutomationDetail":{
+      "type":"structure",
+      "required":["CertificateArn"],
+      "members":{
+        "CertificateArn":{"shape":"InventoryAcmCertificateArn"}
+      }
+    },
+    "AgentDiscoveryDetail":{
+      "type":"structure",
+      "required":["Port"],
+      "members":{
+        "Port":{"shape":"AgentDiscoveryDetailPortInteger"},
+        "ServerName":{"shape":"AgentDiscoveryDetailServerNameString"}
+      }
+    },
+    "AgentDiscoveryDetailPortInteger":{
+      "type":"integer",
+      "box":true,
+      "max":65535,
+      "min":1
+    },
+    "AgentDiscoveryDetailServerNameString":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "AgentUsageDetail":{
+      "type":"structure",
+      "members":{
+        "Discovery":{"shape":"AgentDiscoveryDetail"},
+        "Automation":{"shape":"AgentAutomationDetail"}
+      },
+      "union":true
+    },
     "Arn":{
       "type":"string",
       "max":2048,
@@ -1147,6 +1736,19 @@
       "max":15,
       "min":1
     },
+    "CertificateHealthSeverity":{
+      "type":"string",
+      "enum":[
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFORMATIONAL",
+        "HEALTHY",
+        "NOT_APPLICABLE",
+        "NOT_EVALUATED"
+      ]
+    },
     "CertificateKeyPairOrigin":{
       "type":"string",
       "enum":[
@@ -1196,6 +1798,11 @@
     "CertificateSearchResultList":{
       "type":"list",
       "member":{"shape":"CertificateSearchResult"}
+    },
+    "CertificateSerialNumber":{
+      "type":"string",
+      "max":128,
+      "min":0
     },
     "CertificateStatus":{
       "type":"string",
@@ -1299,6 +1906,12 @@
       "type":"list",
       "member":{"shape":"String"},
       "sensitive":true
+    },
+    "ContentHashIdentifier":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9]{1,64}"
     },
     "CoralAvailabilityThrottledResource":{"type":"string"},
     "CoralAvailabilityThrottlingReason":{"type":"string"},
@@ -1412,6 +2025,35 @@
       "members":{
         "CertificateArn":{"shape":"Arn"}
       }
+    },
+    "DeleteMemberCertificateAuthorityInput":{
+      "type":"structure",
+      "required":["CertificateAuthorityArn"],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"MemberCertificateAuthorityArn"},
+        "PermanentDeletionTimeInDays":{"shape":"DeleteMemberCertificateAuthorityInputPermanentDeletionTimeInDaysInteger"}
+      }
+    },
+    "DeleteMemberCertificateAuthorityInputPermanentDeletionTimeInDaysInteger":{
+      "type":"integer",
+      "box":true,
+      "max":30,
+      "min":7
+    },
+    "DeleteMemberCertificateAuthorityOutput":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteMemberCertificateInput":{
+      "type":"structure",
+      "required":["CertificateArn"],
+      "members":{
+        "CertificateArn":{"shape":"MemberCertificateArn"}
+      }
+    },
+    "DeleteMemberCertificateOutput":{
+      "type":"structure",
+      "members":{}
     },
     "DescribeAcmeAccountRequest":{
       "type":"structure",
@@ -1545,6 +2187,14 @@
       "max":100,
       "min":1
     },
+    "DomainMatch":{
+      "type":"string",
+      "enum":[
+        "EQUALS",
+        "IN_DOMAIN",
+        "CONTAINS"
+      ]
+    },
     "DomainName":{
       "type":"string",
       "max":253,
@@ -1556,6 +2206,17 @@
       "max":253,
       "min":1,
       "pattern":"(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])"
+    },
+    "DomainPredicate":{
+      "type":"structure",
+      "required":[
+        "Value",
+        "Match"
+      ],
+      "members":{
+        "Value":{"shape":"InventoryDomainName"},
+        "Match":{"shape":"DomainMatch"}
+      }
     },
     "DomainScope":{
       "type":"structure",
@@ -1764,6 +2425,69 @@
         "managedBy":{"shape":"CertificateManagedBy"}
       }
     },
+    "FindingCount":{
+      "type":"long",
+      "box":true,
+      "min":0
+    },
+    "FindingCounts":{
+      "type":"structure",
+      "required":[
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        "Informational"
+      ],
+      "members":{
+        "Critical":{"shape":"FindingCount"},
+        "High":{"shape":"FindingCount"},
+        "Medium":{"shape":"FindingCount"},
+        "Low":{"shape":"FindingCount"},
+        "Informational":{"shape":"FindingCount"}
+      }
+    },
+    "FindingId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9]+"
+    },
+    "FindingReason":{
+      "type":"string",
+      "enum":[
+        "USAGE_NOT_OBSERVABLE",
+        "EXPIRED_NOT_IN_USE",
+        "NOT_IN_USE"
+      ]
+    },
+    "FindingRuleId":{
+      "type":"string",
+      "enum":[
+        "NO_VALID_CERTIFICATE",
+        "ACM_RENEWAL_OVERDUE",
+        "EXPIRING_SOON",
+        "NO_USAGE_EVIDENCE",
+        "EXPIRED_CERTIFICATE_IN_USE"
+      ]
+    },
+    "FindingScope":{
+      "type":"structure",
+      "members":{
+        "Series":{"shape":"SeriesFindingContext"}
+      },
+      "union":true
+    },
+    "FindingSeverity":{
+      "type":"string",
+      "enum":[
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFORMATIONAL"
+      ]
+    },
     "GeneralName":{
       "type":"structure",
       "members":{
@@ -1815,6 +2539,36 @@
         "CertificateChain":{"shape":"CertificateChain"}
       }
     },
+    "GetInventoryConfigurationInput":{
+      "type":"structure",
+      "members":{}
+    },
+    "GetInventoryConfigurationOutput":{
+      "type":"structure",
+      "required":["Configuration"],
+      "members":{
+        "Configuration":{"shape":"InventoryConfiguration"}
+      }
+    },
+    "GetInventoryInsightsInput":{
+      "type":"structure",
+      "required":["RequestedAggregates"],
+      "members":{
+        "RequestedAggregates":{"shape":"InventoryAggregateRequestList"}
+      }
+    },
+    "GetInventoryInsightsOutput":{
+      "type":"structure",
+      "required":[
+        "CertificateCount",
+        "Aggregates"
+      ],
+      "members":{
+        "CertificateCount":{"shape":"Long"},
+        "UpdatedAt":{"shape":"Timestamp"},
+        "Aggregates":{"shape":"InventoryAggregateResultList"}
+      }
+    },
     "HostedZoneId":{
       "type":"string",
       "max":32,
@@ -1833,6 +2587,12 @@
       "max":32,
       "min":1,
       "pattern":"\\w+"
+    },
+    "IdentityIdentifierList":{
+      "type":"list",
+      "member":{"shape":"String"},
+      "max":100,
+      "min":0
     },
     "ImportCertificateRequest":{
       "type":"structure",
@@ -1857,6 +2617,10 @@
     "InUseList":{
       "type":"list",
       "member":{"shape":"String"}
+    },
+    "Integer":{
+      "type":"integer",
+      "box":true
     },
     "InternalServerException":{
       "type":"structure",
@@ -1909,6 +2673,572 @@
       },
       "exception":true
     },
+    "InventoryAccountId":{
+      "type":"string",
+      "max":12,
+      "min":12,
+      "pattern":"[0-9]{12}"
+    },
+    "InventoryAcmCertificateArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]{12}:certificate/.+"
+    },
+    "InventoryAcmeAccountId":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "InventoryAcmeEndpointArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]{12}:acme-endpoint/.+"
+    },
+    "InventoryAggregate":{
+      "type":"string",
+      "enum":[
+        "EXPIRY_WINDOW",
+        "ISSUANCE_TYPE",
+        "REGION",
+        "IN_USE",
+        "KEY_ALGORITHM",
+        "HIGHEST_FINDING_SEVERITY"
+      ]
+    },
+    "InventoryAggregateGroup":{
+      "type":"structure",
+      "required":["Count"],
+      "members":{
+        "Value":{"shape":"InventoryAggregateGroupValueString"},
+        "Count":{"shape":"Long"},
+        "MinDays":{"shape":"Integer"},
+        "MaxDays":{"shape":"Integer"}
+      }
+    },
+    "InventoryAggregateGroupList":{
+      "type":"list",
+      "member":{"shape":"InventoryAggregateGroup"},
+      "max":100,
+      "min":0
+    },
+    "InventoryAggregateGroupValueString":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "InventoryAggregateRequest":{
+      "type":"structure",
+      "members":{
+        "ExpiryWindow":{"shape":"InventoryExpiryWindowOptions"},
+        "IssuanceType":{"shape":"InventoryIssuanceTypeOptions"},
+        "Region":{"shape":"InventoryRegionOptions"},
+        "InUse":{"shape":"InventoryInUseOptions"},
+        "KeyAlgorithm":{"shape":"InventoryKeyAlgorithmOptions"},
+        "HighestFindingSeverity":{"shape":"InventoryHighestFindingSeverityOptions"}
+      },
+      "union":true
+    },
+    "InventoryAggregateRequestList":{
+      "type":"list",
+      "member":{"shape":"InventoryAggregateRequest"},
+      "max":25,
+      "min":0
+    },
+    "InventoryAggregateResult":{
+      "type":"structure",
+      "required":[
+        "Aggregate",
+        "Status"
+      ],
+      "members":{
+        "Aggregate":{"shape":"InventoryAggregate"},
+        "Status":{"shape":"InventoryAggregateStatus"},
+        "UpdatedAt":{"shape":"Timestamp"},
+        "Groups":{"shape":"InventoryAggregateGroupList"},
+        "OtherCount":{"shape":"Long"},
+        "CertificateTypeGroups":{"shape":"InventoryCertificateTypeGroupList"}
+      }
+    },
+    "InventoryAggregateResultList":{
+      "type":"list",
+      "member":{"shape":"InventoryAggregateResult"},
+      "max":25,
+      "min":0
+    },
+    "InventoryAggregateStatus":{
+      "type":"string",
+      "enum":[
+        "COMPLETE",
+        "FAILED"
+      ]
+    },
+    "InventoryAssociationStatus":{
+      "type":"string",
+      "enum":[
+        "CURRENT",
+        "REPLACED"
+      ]
+    },
+    "InventoryBoolean":{
+      "type":"boolean",
+      "box":true
+    },
+    "InventoryCertificate":{
+      "type":"structure",
+      "required":[
+        "Identifier",
+        "MaterialType",
+        "Validity",
+        "Identity",
+        "UsageCount"
+      ],
+      "members":{
+        "Identifier":{"shape":"ContentHashIdentifier"},
+        "MaterialType":{"shape":"MaterialType"},
+        "Validity":{"shape":"ValidityWindow"},
+        "Identity":{"shape":"InventoryCertificateIdentity"},
+        "UsageCount":{"shape":"Long"},
+        "FindingCounts":{"shape":"FindingCounts"},
+        "X509Details":{"shape":"InventoryX509Details"},
+        "HighestFindingSeverity":{"shape":"CertificateHealthSeverity"},
+        "RelatedResourceCount":{"shape":"InventoryCertificateRelatedResourceCountLong"}
+      }
+    },
+    "InventoryCertificateAuthorityArn":{
+      "type":"string",
+      "max":200,
+      "min":5,
+      "pattern":"arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*"
+    },
+    "InventoryCertificateIdentity":{
+      "type":"structure",
+      "required":["Identifiers"],
+      "members":{
+        "Subject":{"shape":"String"},
+        "Identifiers":{"shape":"IdentityIdentifierList"},
+        "HasAdditionalIdentifiers":{"shape":"InventoryBoolean"}
+      }
+    },
+    "InventoryCertificateList":{
+      "type":"list",
+      "member":{"shape":"InventoryCertificate"},
+      "max":100,
+      "min":0
+    },
+    "InventoryCertificateRelatedResourceCountLong":{
+      "type":"long",
+      "box":true,
+      "min":0
+    },
+    "InventoryCertificateType":{
+      "type":"string",
+      "enum":[
+        "PUBLIC_TLS",
+        "PRIVATE_TLS",
+        "ACME",
+        "IMPORTED",
+        "OTHER"
+      ]
+    },
+    "InventoryCertificateTypeGroup":{
+      "type":"structure",
+      "required":[
+        "CertificateType",
+        "CertificateCount",
+        "Groups"
+      ],
+      "members":{
+        "CertificateType":{"shape":"InventoryCertificateType"},
+        "CertificateCount":{"shape":"Long"},
+        "Groups":{"shape":"InventoryAggregateGroupList"}
+      }
+    },
+    "InventoryCertificateTypeGroupList":{
+      "type":"list",
+      "member":{"shape":"InventoryCertificateTypeGroup"},
+      "max":100,
+      "min":0
+    },
+    "InventoryConfiguration":{
+      "type":"structure",
+      "required":[
+        "RegionalScope",
+        "AccountScope",
+        "DataRetentionDays",
+        "Status",
+        "ProvisioningStatus",
+        "HomeRegion",
+        "LifecycleManagement",
+        "ExpiryNotification"
+      ],
+      "members":{
+        "RegionalScope":{"shape":"RegionalScope"},
+        "AccountScope":{"shape":"AccountScope"},
+        "DataRetentionDays":{"shape":"Integer"},
+        "Status":{"shape":"InventoryStatus"},
+        "ProvisioningStatus":{"shape":"ProvisioningStatus"},
+        "ProvisioningStatusReason":{"shape":"ProvisioningStatusReason"},
+        "HomeRegion":{"shape":"Region"},
+        "LifecycleManagement":{"shape":"LifecycleManagementConfiguration"},
+        "ExpiryNotification":{"shape":"InventoryExpiryNotification"},
+        "LastDeliveryStatus":{"shape":"InventoryNotificationDeliveryStatus"},
+        "InventoryTierConfiguration":{"shape":"InventoryTierConfiguration"}
+      }
+    },
+    "InventoryDomainName":{
+      "type":"string",
+      "max":253,
+      "min":1
+    },
+    "InventoryExpiryNotification":{
+      "type":"structure",
+      "members":{
+        "Enabled":{"shape":"InventoryBoolean"},
+        "Channel":{"shape":"InventoryNotificationChannel"},
+        "TopicArn":{"shape":"InventoryNotificationTopicArn"},
+        "LeadTimeDays":{"shape":"InventoryExpiryNotificationLeadTimeDaysInteger"},
+        "Frequency":{"shape":"InventoryNotificationFrequency"}
+      }
+    },
+    "InventoryExpiryNotificationLeadTimeDaysInteger":{
+      "type":"integer",
+      "box":true,
+      "max":90,
+      "min":7
+    },
+    "InventoryExpiryWindowOptions":{
+      "type":"structure",
+      "members":{}
+    },
+    "InventoryFilterPredicate":{
+      "type":"structure",
+      "members":{
+        "Identifier":{"shape":"ContentHashIdentifier"},
+        "MaterialType":{"shape":"MaterialType"},
+        "AccountId":{"shape":"InventoryAccountId"},
+        "Region":{"shape":"InventoryRegion"},
+        "IssuanceType":{"shape":"IssuanceType"},
+        "KeyAlgorithm":{"shape":"InventoryKeyAlgorithm"},
+        "UsageStatus":{"shape":"InventoryUsageStatus"},
+        "Issuer":{"shape":"InventoryIssuerDn"},
+        "Domain":{"shape":"DomainPredicate"},
+        "NotAfter":{"shape":"InventoryTimeRange"},
+        "RelatedResourceType":{"shape":"RelatedResourceType"},
+        "HighestFindingSeverity":{"shape":"CertificateHealthSeverity"},
+        "AcmCertificateArn":{"shape":"AcmCertificateArnPredicate"},
+        "PcaCertificateArn":{"shape":"PrivateCaCertificateArn"},
+        "PcaCertificateAuthorityArn":{"shape":"PrivateCaCertificateAuthorityArnPredicate"},
+        "IssuerWords":{"shape":"InventoryIssuerDn"},
+        "SignatureAlgorithm":{"shape":"InventorySignatureAlgorithm"}
+      },
+      "union":true
+    },
+    "InventoryFilterStatement":{
+      "type":"structure",
+      "members":{
+        "And":{"shape":"InventoryFilterStatementList"},
+        "Or":{"shape":"InventoryFilterStatementList"},
+        "Not":{"shape":"InventoryFilterStatement"},
+        "Filter":{"shape":"InventoryFilterPredicate"}
+      },
+      "union":true
+    },
+    "InventoryFilterStatementList":{
+      "type":"list",
+      "member":{"shape":"InventoryFilterStatement"},
+      "max":15,
+      "min":1
+    },
+    "InventoryFinding":{
+      "type":"structure",
+      "required":[
+        "FindingId",
+        "CertificateIdentifier",
+        "RuleId",
+        "Severity",
+        "Scope",
+        "EvaluatedAt"
+      ],
+      "members":{
+        "FindingId":{"shape":"FindingId"},
+        "CertificateIdentifier":{"shape":"ContentHashIdentifier"},
+        "RuleId":{"shape":"FindingRuleId"},
+        "Severity":{"shape":"FindingSeverity"},
+        "Scope":{"shape":"FindingScope"},
+        "Reason":{"shape":"FindingReason"},
+        "Expected":{"shape":"InventoryFindingExpectedString"},
+        "Actual":{"shape":"InventoryFindingActualString"},
+        "Remediation":{"shape":"InventoryFindingRemediationString"},
+        "EvaluatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "InventoryFindingActualString":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "InventoryFindingExpectedString":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "InventoryFindingList":{
+      "type":"list",
+      "member":{"shape":"InventoryFinding"},
+      "max":100,
+      "min":0
+    },
+    "InventoryFindingRemediationString":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "InventoryHighestFindingSeverityGroupBy":{
+      "type":"string",
+      "enum":["CERTIFICATE_TYPE"]
+    },
+    "InventoryHighestFindingSeverityOptions":{
+      "type":"structure",
+      "members":{
+        "GroupBy":{"shape":"InventoryHighestFindingSeverityGroupBy"}
+      }
+    },
+    "InventoryInUseOptions":{
+      "type":"structure",
+      "members":{}
+    },
+    "InventoryIssuanceTypeOptions":{
+      "type":"structure",
+      "members":{}
+    },
+    "InventoryIssuerDn":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "InventoryKeyAlgorithm":{
+      "type":"string",
+      "enum":[
+        "RSA_1024",
+        "RSA_2048",
+        "RSA_3072",
+        "RSA_4096",
+        "EC_prime256v1",
+        "EC_secp384r1",
+        "EC_secp521r1",
+        "ED25519",
+        "ED448",
+        "OTHER"
+      ]
+    },
+    "InventoryKeyAlgorithmOptions":{
+      "type":"structure",
+      "members":{}
+    },
+    "InventoryNotificationChannel":{
+      "type":"string",
+      "enum":["SNS"]
+    },
+    "InventoryNotificationDeliveryStatus":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"InventoryNotificationDeliveryStatusCode"},
+        "UpdatedAt":{"shape":"Timestamp"},
+        "Message":{"shape":"InventoryNotificationDeliveryStatusMessageString"}
+      }
+    },
+    "InventoryNotificationDeliveryStatusCode":{
+      "type":"string",
+      "enum":[
+        "PENDING_VERIFICATION",
+        "VERIFIED",
+        "VERIFICATION_FAILED",
+        "DELIVERED",
+        "DELIVERY_FAILED"
+      ]
+    },
+    "InventoryNotificationDeliveryStatusMessageString":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
+    "InventoryNotificationFrequency":{
+      "type":"string",
+      "enum":[
+        "ONCE",
+        "DAILY",
+        "WEEKLY"
+      ]
+    },
+    "InventoryNotificationTopicArn":{
+      "type":"string",
+      "max":1024,
+      "min":1,
+      "pattern":"arn:aws(-[a-z]+)*:sns:[a-z]{2,}(-[a-z]+)+-[0-9]+:[0-9]{12}:([A-Za-z0-9_-]{1,256}|[A-Za-z0-9_-]{1,251}\\.fifo)"
+    },
+    "InventoryRegion":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "pattern":"[a-z]{2,4}(-[a-z]+)+-[0-9]+"
+    },
+    "InventoryRegionOptions":{
+      "type":"structure",
+      "members":{}
+    },
+    "InventoryRelatedResource":{
+      "type":"structure",
+      "required":[
+        "ResourceType",
+        "ResourceArn"
+      ],
+      "members":{
+        "ResourceType":{"shape":"RelatedResourceType"},
+        "ResourceArn":{"shape":"ResourceArn"},
+        "IssuanceType":{"shape":"IssuanceType"},
+        "AssociationStatus":{"shape":"InventoryAssociationStatus"},
+        "Metadata":{"shape":"InventoryRelatedResourceMetadata"}
+      }
+    },
+    "InventoryRelatedResourceList":{
+      "type":"list",
+      "member":{"shape":"InventoryRelatedResource"},
+      "max":100,
+      "min":0
+    },
+    "InventoryRelatedResourceMetadata":{
+      "type":"structure",
+      "members":{
+        "AcmCertificate":{"shape":"AcmMetadataCertificate"},
+        "PcaCertificateAuthority":{"shape":"PrivateCaMetadataCertificateAuthority"}
+      },
+      "union":true
+    },
+    "InventorySignatureAlgorithm":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "InventorySortOrder":{
+      "type":"string",
+      "enum":[
+        "ASCENDING",
+        "DESCENDING"
+      ]
+    },
+    "InventoryStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "InventoryTier":{
+      "type":"string",
+      "enum":[
+        "ESSENTIALS",
+        "PRO"
+      ]
+    },
+    "InventoryTierConfiguration":{
+      "type":"structure",
+      "required":[
+        "Tier",
+        "Status"
+      ],
+      "members":{
+        "Tier":{"shape":"InventoryTier"},
+        "Status":{"shape":"InventoryTierStatus"},
+        "ScheduledChange":{"shape":"InventoryTierScheduledChange"}
+      }
+    },
+    "InventoryTierScheduledChange":{
+      "type":"structure",
+      "required":["EffectiveAt"],
+      "members":{
+        "Tier":{"shape":"InventoryTier"},
+        "EffectiveAt":{"shape":"Timestamp"}
+      }
+    },
+    "InventoryTierStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "ACTIVE"
+      ]
+    },
+    "InventoryTimeRange":{
+      "type":"structure",
+      "members":{
+        "After":{"shape":"Timestamp"},
+        "Before":{"shape":"Timestamp"}
+      }
+    },
+    "InventoryUsage":{
+      "type":"structure",
+      "required":[
+        "CertificateIdentifier",
+        "Target",
+        "LastObservedAt"
+      ],
+      "members":{
+        "CertificateIdentifier":{"shape":"ContentHashIdentifier"},
+        "Target":{"shape":"UsageTarget"},
+        "LastObservedAt":{"shape":"Timestamp"},
+        "AccountId":{"shape":"AccountId"},
+        "Region":{"shape":"Region"},
+        "AgentReported":{"shape":"AgentUsageDetail"}
+      }
+    },
+    "InventoryUsageList":{
+      "type":"list",
+      "member":{"shape":"InventoryUsage"},
+      "max":100,
+      "min":0
+    },
+    "InventoryUsageStatus":{
+      "type":"string",
+      "enum":[
+        "IN_USE",
+        "NOT_IN_USE"
+      ]
+    },
+    "InventoryX509Details":{
+      "type":"structure",
+      "required":[
+        "Issuer",
+        "SerialNumber",
+        "NotBefore",
+        "NotAfter",
+        "SubjectAlternativeNames",
+        "KeyAlgorithm",
+        "IssuanceType"
+      ],
+      "members":{
+        "Issuer":{"shape":"String"},
+        "SerialNumber":{"shape":"String"},
+        "NotBefore":{"shape":"Timestamp"},
+        "NotAfter":{"shape":"Timestamp"},
+        "SubjectAlternativeNames":{"shape":"SubjectAlternativeNameList"},
+        "KeyAlgorithm":{"shape":"InventoryKeyAlgorithm"},
+        "IssuanceType":{"shape":"IssuanceType"},
+        "SignatureAlgorithm":{"shape":"String"},
+        "KeySizeBits":{"shape":"KeySizeBits"}
+      }
+    },
+    "IssuanceType":{
+      "type":"string",
+      "enum":[
+        "AMAZON_ISSUED",
+        "PRIVATE_CA_ISSUED",
+        "IMPORTED",
+        "EXTERNAL",
+        "PRIVATE_CA_DIRECT"
+      ]
+    },
     "KeyAlgorithm":{
       "type":"string",
       "enum":[
@@ -1924,6 +3254,11 @@
     "KeyAlgorithmList":{
       "type":"list",
       "member":{"shape":"KeyAlgorithm"}
+    },
+    "KeySizeBits":{
+      "type":"integer",
+      "box":true,
+      "min":1
     },
     "KeyUsage":{
       "type":"structure",
@@ -1958,6 +3293,32 @@
     "KeyUsageNames":{
       "type":"list",
       "member":{"shape":"KeyUsageName"}
+    },
+    "LifecycleManagement":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"LifecycleManagementStatus"}
+      }
+    },
+    "LifecycleManagementConfiguration":{
+      "type":"structure",
+      "required":[
+        "Status",
+        "ProvisioningStatus"
+      ],
+      "members":{
+        "Status":{"shape":"LifecycleManagementStatus"},
+        "ProvisioningStatus":{"shape":"ProvisioningStatus"},
+        "ProvisioningStatusReason":{"shape":"ProvisioningStatusReason"}
+      }
+    },
+    "LifecycleManagementStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
     },
     "LimitExceededException":{
       "type":"structure",
@@ -2088,6 +3449,111 @@
         "CertificateSummaryList":{"shape":"CertificateSummaryList"}
       }
     },
+    "ListInventoryFindingsInput":{
+      "type":"structure",
+      "required":["CertificateIdentifier"],
+      "members":{
+        "CertificateIdentifier":{"shape":"ContentHashIdentifier"},
+        "Severity":{"shape":"FindingSeverity"},
+        "MaxResults":{"shape":"ListInventoryFindingsInputMaxResultsInteger"},
+        "NextToken":{"shape":"ListInventoryFindingsInputNextTokenString"}
+      }
+    },
+    "ListInventoryFindingsInputMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "ListInventoryFindingsInputNextTokenString":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "ListInventoryFindingsOutput":{
+      "type":"structure",
+      "required":[
+        "Findings",
+        "HighestFindingSeverity",
+        "TotalCount",
+        "TotalCountRelation"
+      ],
+      "members":{
+        "Findings":{"shape":"InventoryFindingList"},
+        "HighestFindingSeverity":{"shape":"CertificateHealthSeverity"},
+        "NextToken":{"shape":"String"},
+        "TotalCount":{"shape":"Long"},
+        "TotalCountRelation":{"shape":"TotalCountRelation"}
+      }
+    },
+    "ListInventoryRelatedResourcesInput":{
+      "type":"structure",
+      "required":["CertificateIdentifier"],
+      "members":{
+        "CertificateIdentifier":{"shape":"ContentHashIdentifier"},
+        "MaxResults":{"shape":"ListInventoryRelatedResourcesInputMaxResultsInteger"},
+        "NextToken":{"shape":"ListInventoryRelatedResourcesInputNextTokenString"}
+      }
+    },
+    "ListInventoryRelatedResourcesInputMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "ListInventoryRelatedResourcesInputNextTokenString":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "ListInventoryRelatedResourcesOutput":{
+      "type":"structure",
+      "required":[
+        "RelatedResources",
+        "TotalCount",
+        "TotalCountRelation"
+      ],
+      "members":{
+        "RelatedResources":{"shape":"InventoryRelatedResourceList"},
+        "NextToken":{"shape":"String"},
+        "TotalCount":{"shape":"Long"},
+        "TotalCountRelation":{"shape":"TotalCountRelation"}
+      }
+    },
+    "ListInventoryUsagesInput":{
+      "type":"structure",
+      "required":["CertificateIdentifier"],
+      "members":{
+        "CertificateIdentifier":{"shape":"ContentHashIdentifier"},
+        "MaxResults":{"shape":"ListInventoryUsagesInputMaxResultsInteger"},
+        "NextToken":{"shape":"ListInventoryUsagesInputNextTokenString"}
+      }
+    },
+    "ListInventoryUsagesInputMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "ListInventoryUsagesInputNextTokenString":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "ListInventoryUsagesOutput":{
+      "type":"structure",
+      "required":[
+        "Usages",
+        "TotalCount",
+        "TotalCountRelation"
+      ],
+      "members":{
+        "Usages":{"shape":"InventoryUsageList"},
+        "NextToken":{"shape":"String"},
+        "TotalCount":{"shape":"Long"},
+        "TotalCountRelation":{"shape":"TotalCountRelation"}
+      }
+    },
     "ListTagsForCertificateRequest":{
       "type":"structure",
       "required":["CertificateArn"],
@@ -2114,15 +3580,35 @@
         "Tags":{"shape":"TagList"}
       }
     },
+    "Long":{
+      "type":"long",
+      "box":true
+    },
     "MacKey":{
       "type":"string",
       "sensitive":true
+    },
+    "MaterialType":{
+      "type":"string",
+      "enum":["X509_CERTIFICATE"]
     },
     "MaxItems":{
       "type":"integer",
       "box":true,
       "max":1000,
       "min":1
+    },
+    "MemberCertificateArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*"
+    },
+    "MemberCertificateAuthorityArn":{
+      "type":"string",
+      "max":200,
+      "min":5,
+      "pattern":"arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(/[\\w+=,.@-]+)*"
     },
     "NextToken":{
       "type":"string",
@@ -2133,6 +3619,18 @@
     "NullableBoolean":{
       "type":"boolean",
       "box":true
+    },
+    "OrganizationalUnitId":{
+      "type":"string",
+      "max":68,
+      "min":16,
+      "pattern":"ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}"
+    },
+    "OrganizationalUnitIdList":{
+      "type":"list",
+      "member":{"shape":"OrganizationalUnitId"},
+      "max":100,
+      "min":0
     },
     "OtherName":{
       "type":"structure",
@@ -2176,6 +3674,188 @@
       "type":"string",
       "enum":["DNS_PREVALIDATION"]
     },
+    "PrivateCaBoolean":{
+      "type":"boolean",
+      "box":true
+    },
+    "PrivateCaCertificateArn":{
+      "type":"string",
+      "max":200,
+      "min":5,
+      "pattern":"arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:certificate-authority/[\\w+=,.@-]+/certificate/[\\w+=,.@-]+"
+    },
+    "PrivateCaCertificateAuthorityArnPredicate":{
+      "type":"structure",
+      "required":[
+        "Value",
+        "Relationship"
+      ],
+      "members":{
+        "Value":{"shape":"InventoryCertificateAuthorityArn"},
+        "Relationship":{"shape":"PrivateCaCertificateAuthorityRelationship"}
+      }
+    },
+    "PrivateCaCertificateAuthorityRelationship":{
+      "type":"string",
+      "enum":[
+        "ISSUED_BY",
+        "CA_CERTIFICATE"
+      ]
+    },
+    "PrivateCaCertificateAuthorityStatus":{
+      "type":"string",
+      "enum":[
+        "CREATING",
+        "PENDING_CERTIFICATE",
+        "ACTIVE",
+        "DELETED",
+        "DISABLED",
+        "EXPIRED",
+        "FAILED"
+      ]
+    },
+    "PrivateCaCertificateAuthorityType":{
+      "type":"string",
+      "enum":[
+        "ROOT",
+        "SUBORDINATE"
+      ]
+    },
+    "PrivateCaCertificateAuthorityUsageMode":{
+      "type":"string",
+      "enum":[
+        "GENERAL_PURPOSE",
+        "SHORT_LIVED_CERTIFICATE"
+      ]
+    },
+    "PrivateCaCrlConfiguration":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"PrivateCaBoolean"},
+        "ExpirationInDays":{"shape":"PrivateCaCrlConfigurationExpirationInDaysInteger"},
+        "CustomCname":{"shape":"PrivateCaCrlConfigurationCustomCnameString"},
+        "S3ObjectAcl":{"shape":"PrivateCaS3ObjectAcl"},
+        "CrlDistributionPointExtensionConfiguration":{"shape":"PrivateCaCrlDistributionPointExtensionConfiguration"},
+        "CrlType":{"shape":"PrivateCaCrlType"},
+        "CustomPath":{"shape":"PrivateCaCrlConfigurationCustomPathString"}
+      }
+    },
+    "PrivateCaCrlConfigurationCustomCnameString":{
+      "type":"string",
+      "max":253,
+      "min":0,
+      "pattern":"[-a-zA-Z0-9;/?:@&=+$,%_.!~*()']*"
+    },
+    "PrivateCaCrlConfigurationCustomPathString":{
+      "type":"string",
+      "max":253,
+      "min":0,
+      "pattern":"(/|[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+(/[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+)*)"
+    },
+    "PrivateCaCrlConfigurationExpirationInDaysInteger":{
+      "type":"integer",
+      "box":true,
+      "max":5000,
+      "min":1
+    },
+    "PrivateCaCrlDistributionPointExtensionConfiguration":{
+      "type":"structure",
+      "required":["OmitExtension"],
+      "members":{
+        "OmitExtension":{"shape":"PrivateCaBoolean"}
+      }
+    },
+    "PrivateCaCrlType":{
+      "type":"string",
+      "enum":[
+        "COMPLETE",
+        "PARTITIONED"
+      ]
+    },
+    "PrivateCaKeyStorageSecurityStandard":{
+      "type":"string",
+      "enum":[
+        "FIPS_140_2_LEVEL_2_OR_HIGHER",
+        "FIPS_140_2_LEVEL_3_OR_HIGHER",
+        "CCPC_LEVEL_1_OR_HIGHER"
+      ]
+    },
+    "PrivateCaMetadataCertificateAuthority":{
+      "type":"structure",
+      "required":["UpdatedAt"],
+      "members":{
+        "UpdatedAt":{"shape":"Timestamp"},
+        "Status":{"shape":"PrivateCaMetadataCertificateAuthorityStatus"},
+        "Type":{"shape":"PrivateCaCertificateAuthorityType"},
+        "UsageMode":{"shape":"PrivateCaCertificateAuthorityUsageMode"},
+        "KeyStorageSecurityStandard":{"shape":"PrivateCaKeyStorageSecurityStandard"},
+        "Serial":{"shape":"PrivateCaMetadataCertificateAuthoritySerialString"},
+        "NotBefore":{"shape":"Timestamp"},
+        "NotAfter":{"shape":"Timestamp"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "LastStateChangeAt":{"shape":"Timestamp"},
+        "RestorableUntil":{"shape":"Timestamp"}
+      }
+    },
+    "PrivateCaMetadataCertificateAuthoritySerialString":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "PrivateCaMetadataCertificateAuthorityStatus":{
+      "type":"string",
+      "enum":[
+        "CREATING",
+        "PENDING_CERTIFICATE",
+        "ACTIVE",
+        "DELETED",
+        "DISABLED",
+        "EXPIRED",
+        "FAILED"
+      ]
+    },
+    "PrivateCaOcspConfiguration":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"PrivateCaBoolean"},
+        "OcspCustomCname":{"shape":"PrivateCaOcspConfigurationOcspCustomCnameString"}
+      }
+    },
+    "PrivateCaOcspConfigurationOcspCustomCnameString":{
+      "type":"string",
+      "max":253,
+      "min":0,
+      "pattern":"[-a-zA-Z0-9;/?:@&=+$,%_.!~*()']*"
+    },
+    "PrivateCaRevocationConfiguration":{
+      "type":"structure",
+      "members":{
+        "CrlConfiguration":{"shape":"PrivateCaCrlConfiguration"},
+        "OcspConfiguration":{"shape":"PrivateCaOcspConfiguration"}
+      }
+    },
+    "PrivateCaRevocationReason":{
+      "type":"string",
+      "enum":[
+        "UNSPECIFIED",
+        "KEY_COMPROMISE",
+        "CERTIFICATE_AUTHORITY_COMPROMISE",
+        "AFFILIATION_CHANGED",
+        "SUPERSEDED",
+        "CESSATION_OF_OPERATION",
+        "PRIVILEGE_WITHDRAWN",
+        "A_A_COMPROMISE"
+      ]
+    },
+    "PrivateCaS3ObjectAcl":{
+      "type":"string",
+      "enum":[
+        "PUBLIC_READ",
+        "BUCKET_OWNER_FULL_CONTROL"
+      ]
+    },
     "PrivateKey":{
       "type":"string",
       "max":524288,
@@ -2188,6 +3868,31 @@
       "max":8192,
       "min":1,
       "sensitive":true
+    },
+    "ProvisioningStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLING",
+        "ENABLED",
+        "DISABLING",
+        "DISABLED",
+        "FAILED"
+      ]
+    },
+    "ProvisioningStatusReason":{
+      "type":"structure",
+      "required":["Code"],
+      "members":{
+        "Code":{"shape":"ProvisioningStatusReasonCode"},
+        "Message":{"shape":"String"}
+      }
+    },
+    "ProvisioningStatusReasonCode":{
+      "type":"string",
+      "enum":[
+        "TRUSTED_ACCESS_DISABLED",
+        "INTERNAL_FAILURE"
+      ]
     },
     "PublicCertificateAuthority":{
       "type":"structure",
@@ -2215,9 +3920,75 @@
         "IdempotencyToken":{"shape":"IdempotencyToken"}
       }
     },
+    "PutInventoryConfigurationInput":{
+      "type":"structure",
+      "required":[
+        "RegionalScope",
+        "AccountScope",
+        "Status"
+      ],
+      "members":{
+        "RegionalScope":{"shape":"RegionalScope"},
+        "AccountScope":{"shape":"AccountScope"},
+        "DataRetentionDays":{"shape":"PutInventoryConfigurationInputDataRetentionDaysInteger"},
+        "Status":{"shape":"InventoryStatus"},
+        "LifecycleManagement":{"shape":"LifecycleManagement"},
+        "ExpiryNotification":{"shape":"InventoryExpiryNotification"},
+        "InventoryTier":{"shape":"InventoryTier"}
+      }
+    },
+    "PutInventoryConfigurationInputDataRetentionDaysInteger":{
+      "type":"integer",
+      "box":true,
+      "max":365,
+      "min":90
+    },
+    "PutInventoryConfigurationOutput":{
+      "type":"structure",
+      "required":["Configuration"],
+      "members":{
+        "Configuration":{"shape":"InventoryConfiguration"}
+      }
+    },
     "RecordType":{
       "type":"string",
       "enum":["CNAME"]
+    },
+    "Region":{
+      "type":"string",
+      "max":32,
+      "min":6,
+      "pattern":"[a-z]{2,4}(-[a-z]+)+-[0-9]+"
+    },
+    "RegionList":{
+      "type":"list",
+      "member":{"shape":"Region"},
+      "max":100,
+      "min":1
+    },
+    "RegionalScope":{
+      "type":"structure",
+      "required":["Mode"],
+      "members":{
+        "Mode":{"shape":"RegionalScopeMode"},
+        "Regions":{"shape":"RegionList"}
+      }
+    },
+    "RegionalScopeMode":{
+      "type":"string",
+      "enum":[
+        "ALL_REGIONS",
+        "INCLUDE",
+        "EXCLUDE"
+      ]
+    },
+    "RelatedResourceType":{
+      "type":"string",
+      "enum":[
+        "ACM_CERTIFICATE",
+        "PCA_CERTIFICATE",
+        "PCA_CERTIFICATE_AUTHORITY"
+      ]
     },
     "RemoveTagsFromCertificateRequest":{
       "type":"structure",
@@ -2236,6 +4007,17 @@
       "members":{
         "CertificateArn":{"shape":"Arn"}
       }
+    },
+    "RenewMemberCertificateInput":{
+      "type":"structure",
+      "required":["CertificateArn"],
+      "members":{
+        "CertificateArn":{"shape":"MemberCertificateArn"}
+      }
+    },
+    "RenewMemberCertificateOutput":{
+      "type":"structure",
+      "members":{}
     },
     "RenewalEligibility":{
       "type":"string",
@@ -2311,6 +4093,23 @@
         "ValidationDomain":{"shape":"DomainNameString"}
       }
     },
+    "ResourceArn":{
+      "type":"string",
+      "max":2048,
+      "min":11,
+      "pattern":"arn:[a-z0-9-]+:[a-z0-9-]+:[^:]*:[^:]*:.+"
+    },
+    "ResourceIdentifier":{
+      "type":"structure",
+      "required":[
+        "ResourceType",
+        "Value"
+      ],
+      "members":{
+        "ResourceType":{"shape":"UsageTargetResourceType"},
+        "Value":{"shape":"String"}
+      }
+    },
     "ResourceInUseException":{
       "type":"structure",
       "members":{
@@ -2337,6 +4136,17 @@
         "Type":{"shape":"RecordType"},
         "Value":{"shape":"String"}
       }
+    },
+    "RestoreMemberCertificateAuthorityInput":{
+      "type":"structure",
+      "required":["CertificateAuthorityArn"],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"MemberCertificateAuthorityArn"}
+      }
+    },
+    "RestoreMemberCertificateAuthorityOutput":{
+      "type":"structure",
+      "members":{}
     },
     "RevocationReason":{
       "type":"string",
@@ -2388,6 +4198,40 @@
       "members":{
         "CertificateArn":{"shape":"Arn"}
       }
+    },
+    "RevokeMemberCertificateInput":{
+      "type":"structure",
+      "required":[
+        "CertificateArn",
+        "RevocationReason"
+      ],
+      "members":{
+        "CertificateArn":{"shape":"MemberCertificateArn"},
+        "RevocationReason":{"shape":"AcmRevocationReason"}
+      }
+    },
+    "RevokeMemberCertificateOutput":{
+      "type":"structure",
+      "members":{
+        "CertificateArn":{"shape":"MemberCertificateArn"}
+      }
+    },
+    "RevokeMemberIssuedCertificateInput":{
+      "type":"structure",
+      "required":[
+        "CertificateAuthorityArn",
+        "CertificateSerial",
+        "RevocationReason"
+      ],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"MemberCertificateAuthorityArn"},
+        "CertificateSerial":{"shape":"CertificateSerialNumber"},
+        "RevocationReason":{"shape":"PrivateCaRevocationReason"}
+      }
+    },
+    "RevokeMemberIssuedCertificateOutput":{
+      "type":"structure",
+      "members":{}
     },
     "RoleArn":{
       "type":"string",
@@ -2458,6 +4302,41 @@
         "DESCENDING"
       ]
     },
+    "SearchInventoryInput":{
+      "type":"structure",
+      "members":{
+        "Filter":{"shape":"InventoryFilterStatement"},
+        "SortBy":{"shape":"SortField"},
+        "SortOrder":{"shape":"InventorySortOrder"},
+        "MaxResults":{"shape":"SearchInventoryInputMaxResultsInteger"},
+        "NextToken":{"shape":"SearchInventoryInputNextTokenString"}
+      }
+    },
+    "SearchInventoryInputMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "SearchInventoryInputNextTokenString":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "SearchInventoryOutput":{
+      "type":"structure",
+      "required":[
+        "Certificates",
+        "TotalCount",
+        "TotalCountRelation"
+      ],
+      "members":{
+        "Certificates":{"shape":"InventoryCertificateList"},
+        "NextToken":{"shape":"String"},
+        "TotalCount":{"shape":"Long"},
+        "TotalCountRelation":{"shape":"TotalCountRelation"}
+      }
+    },
     "SearchMaxResults":{
       "type":"integer",
       "box":true,
@@ -2470,6 +4349,19 @@
       "min":2,
       "pattern":"[0-9a-f]{2}(:[0-9a-f]{2}){1,19}"
     },
+    "SeriesFindingContext":{
+      "type":"structure",
+      "required":[
+        "CertificateArn",
+        "AccountId",
+        "Region"
+      ],
+      "members":{
+        "CertificateArn":{"shape":"MemberCertificateArn"},
+        "AccountId":{"shape":"AccountId"},
+        "Region":{"shape":"Region"}
+      }
+    },
     "ServiceErrorMessage":{"type":"string"},
     "ServiceQuotaExceededException":{
       "type":"structure",
@@ -2481,6 +4373,16 @@
     "SortBy":{
       "type":"string",
       "enum":["CREATED_AT"]
+    },
+    "SortField":{
+      "type":"string",
+      "enum":[
+        "NOT_AFTER",
+        "NOT_BEFORE",
+        "USAGE_COUNT",
+        "SUBJECT",
+        "HIGHEST_FINDING_SEVERITY"
+      ]
     },
     "SortOrder":{
       "type":"string",
@@ -2496,6 +4398,12 @@
         "DnsName":{"shape":"DnsNameFilter"}
       },
       "union":true
+    },
+    "SubjectAlternativeNameList":{
+      "type":"list",
+      "member":{"shape":"String"},
+      "max":1000,
+      "min":0
     },
     "SubjectFilter":{
       "type":"structure",
@@ -2597,6 +4505,13 @@
       },
       "exception":true
     },
+    "TotalCountRelation":{
+      "type":"string",
+      "enum":[
+        "EXACT",
+        "AT_LEAST"
+      ]
+    },
     "UntagResourceRequest":{
       "type":"structure",
       "required":[
@@ -2637,6 +4552,34 @@
         "Options":{"shape":"CertificateOptions"}
       }
     },
+    "UpdateMemberCertificateAuthorityInput":{
+      "type":"structure",
+      "required":["CertificateAuthorityArn"],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"MemberCertificateAuthorityArn"},
+        "Status":{"shape":"PrivateCaCertificateAuthorityStatus"},
+        "RevocationConfiguration":{"shape":"PrivateCaRevocationConfiguration"}
+      }
+    },
+    "UpdateMemberCertificateAuthorityOutput":{
+      "type":"structure",
+      "members":{}
+    },
+    "UpdateMemberCertificateOptionsInput":{
+      "type":"structure",
+      "required":[
+        "CertificateArn",
+        "Options"
+      ],
+      "members":{
+        "CertificateArn":{"shape":"MemberCertificateArn"},
+        "Options":{"shape":"AcmCertificateOptions"}
+      }
+    },
+    "UpdateMemberCertificateOptionsOutput":{
+      "type":"structure",
+      "members":{}
+    },
     "UpdateStatus":{
       "type":"string",
       "enum":[
@@ -2658,6 +4601,21 @@
     "UpdateType":{
       "type":"string",
       "enum":["DOMAIN_VALIDATION_METHOD"]
+    },
+    "UsageTarget":{
+      "type":"structure",
+      "members":{
+        "Arn":{"shape":"ResourceArn"},
+        "ResourceIdentifier":{"shape":"ResourceIdentifier"}
+      },
+      "union":true
+    },
+    "UsageTargetResourceType":{
+      "type":"string",
+      "enum":[
+        "HOST",
+        "EKS_POD"
+      ]
     },
     "ValidationChallenge":{
       "type":"structure",
@@ -2695,6 +4653,17 @@
         "HTTP"
       ]
     },
+    "ValidityWindow":{
+      "type":"structure",
+      "required":[
+        "NotBefore",
+        "NotAfter"
+      ],
+      "members":{
+        "NotBefore":{"shape":"Timestamp"},
+        "NotAfter":{"shape":"Timestamp"}
+      }
+    },
     "X509AttributeFilter":{
       "type":"structure",
       "members":{
@@ -2726,7 +4695,7 @@
   },
   "clientContextParams":{
     "ServiceType":{
-      "documentation":"The service type: ACM or ACM-ACME. Injected via @staticContextParams.",
+      "documentation":"The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.",
       "type":"string"
     }
   }

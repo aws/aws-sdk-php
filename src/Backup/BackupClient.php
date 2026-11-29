@@ -161,6 +161,24 @@ use Aws\AwsClient;
  *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createLocalBackupVault(array $args = [])
+ * @phpstan-method \Aws\Result createLocalBackupVault(array{
+ *     ApplianceArn?: string,
+ *     BackupVaultName?: string,
+ *     BackupVaultTags?: array<string, string>,
+ *     EncryptionKeyArn?: string,
+ *     CreatorRequestId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createLocalBackupVaultAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createLocalBackupVaultAsync(array{
+ *     ApplianceArn?: string,
+ *     BackupVaultName?: string,
+ *     BackupVaultTags?: array<string, string>,
+ *     EncryptionKeyArn?: string,
+ *     CreatorRequestId?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createLogicallyAirGappedBackupVault(array $args = [])
  * @phpstan-method \Aws\Result createLogicallyAirGappedBackupVault(array{
  *     BackupVaultName?: string,
@@ -605,7 +623,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listBackupSelectionsAsync(array{BackupPlanId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \Aws\Result listBackupVaults(array $args = [])
  * @phpstan-method \Aws\Result listBackupVaults(array{
- *     ByVaultType?: 'BACKUP_VAULT'|'LOGICALLY_AIR_GAPPED_BACKUP_VAULT'|'RESTORE_ACCESS_BACKUP_VAULT',
+ *     ByVaultType?: 'BACKUP_VAULT'|'LOCAL_BACKUP_VAULT'|'LOGICALLY_AIR_GAPPED_BACKUP_VAULT'|'RESTORE_ACCESS_BACKUP_VAULT',
  *     ByShared?: bool,
  *     NextToken?: string,
  *     MaxResults?: int,
@@ -613,7 +631,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listBackupVaultsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listBackupVaultsAsync(array{
- *     ByVaultType?: 'BACKUP_VAULT'|'LOGICALLY_AIR_GAPPED_BACKUP_VAULT'|'RESTORE_ACCESS_BACKUP_VAULT',
+ *     ByVaultType?: 'BACKUP_VAULT'|'LOCAL_BACKUP_VAULT'|'LOGICALLY_AIR_GAPPED_BACKUP_VAULT'|'RESTORE_ACCESS_BACKUP_VAULT',
  *     ByShared?: bool,
  *     NextToken?: string,
  *     MaxResults?: int,
@@ -933,14 +951,28 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result putBackupVaultNotifications(array{
  *     BackupVaultName?: string,
  *     SNSTopicArn?: string,
- *     BackupVaultEvents?: list<'ACCESS_POINT_AVAILABLE'|'ACCESS_POINT_CREATION_FAILED'|'ACCESS_POINT_DELETED'|'ACCESS_POINT_DELETION_FAILED'|'ACCESS_POINT_DISASSOCIATED'|'ACCESS_POINT_EXPIRED'|'BACKUP_JOB_COMPLETED'|'BACKUP_JOB_EXPIRED'|'BACKUP_JOB_FAILED'|'BACKUP_JOB_STARTED'|'BACKUP_JOB_SUCCESSFUL'|'BACKUP_PLAN_CREATED'|'BACKUP_PLAN_MODIFIED'|'CONTINUOUS_BACKUP_INTERRUPTED'|'COPY_JOB_FAILED'|'COPY_JOB_STARTED'|'COPY_JOB_SUCCESSFUL'|'EKS_BACKUP_OBJECT_FAILED'|'EKS_RESTORE_MODIFICATION_FAILED'|'EKS_RESTORE_MODIFICATION_SUCCESS'|'EKS_RESTORE_OBJECT_FAILED'|'EKS_RESTORE_OBJECT_SKIPPED'|'RECOVERY_POINT_INDEXING_FAILED'|'RECOVERY_POINT_INDEX_COMPLETED'|'RECOVERY_POINT_INDEX_DELETED'|'RECOVERY_POINT_MODIFIED'|'RESTORE_JOB_COMPLETED'|'RESTORE_JOB_FAILED'|'RESTORE_JOB_STARTED'|'RESTORE_JOB_SUCCESSFUL'|'S3_BACKUP_OBJECT_FAILED'|'S3_RESTORE_OBJECT_FAILED'>,
+ *     BackupVaultEvents?: list<'ACCESS_POINT_AVAILABLE'|'ACCESS_POINT_CREATION_FAILED'|'ACCESS_POINT_DELETED'|'ACCESS_POINT_DELETION_FAILED'|'ACCESS_POINT_DISASSOCIATED'|'ACCESS_POINT_EXPIRED'|'BACKUP_JOB_COMPLETED'|'BACKUP_JOB_EXPIRED'|'BACKUP_JOB_FAILED'|'BACKUP_JOB_STARTED'|'BACKUP_JOB_SUCCESSFUL'|'BACKUP_PLAN_CREATED'|'BACKUP_PLAN_MODIFIED'|'CONTINUOUS_BACKUP_INTERRUPTED'|'COPY_JOB_FAILED'|'COPY_JOB_STARTED'|'COPY_JOB_SUCCESSFUL'|'EKS_BACKUP_OBJECT_FAILED'|'EKS_RESTORE_MODIFICATION_FAILED'|'EKS_RESTORE_MODIFICATION_SUCCESS'|'EKS_RESTORE_OBJECT_FAILED'|'EKS_RESTORE_OBJECT_SKIPPED'|'LOG_BACKUP_CAPTURING'|'LOG_BACKUP_NOT_CAPTURING'|'LOG_BACKUP_PENDING'|'LOG_BACKUP_RANGE_BREAK'|'LOG_BACKUP_UNKNOWN'|'RECOVERY_POINT_INDEXING_FAILED'|'RECOVERY_POINT_INDEX_COMPLETED'|'RECOVERY_POINT_INDEX_DELETED'|'RECOVERY_POINT_MODIFIED'|'RESTORE_JOB_COMPLETED'|'RESTORE_JOB_FAILED'|'RESTORE_JOB_STARTED'|'RESTORE_JOB_SUCCESSFUL'|'S3_BACKUP_OBJECT_FAILED'|'S3_RESTORE_OBJECT_FAILED'>,
+ *     ReportsInS3?: array{
+ *         BucketName?: string,
+ *         KeyPrefix?: string,
+ *         ExpectedBucketOwner?: string,
+ *         ResourceTypes?: list<string>,
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise putBackupVaultNotificationsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise putBackupVaultNotificationsAsync(array{
  *     BackupVaultName?: string,
  *     SNSTopicArn?: string,
- *     BackupVaultEvents?: list<'ACCESS_POINT_AVAILABLE'|'ACCESS_POINT_CREATION_FAILED'|'ACCESS_POINT_DELETED'|'ACCESS_POINT_DELETION_FAILED'|'ACCESS_POINT_DISASSOCIATED'|'ACCESS_POINT_EXPIRED'|'BACKUP_JOB_COMPLETED'|'BACKUP_JOB_EXPIRED'|'BACKUP_JOB_FAILED'|'BACKUP_JOB_STARTED'|'BACKUP_JOB_SUCCESSFUL'|'BACKUP_PLAN_CREATED'|'BACKUP_PLAN_MODIFIED'|'CONTINUOUS_BACKUP_INTERRUPTED'|'COPY_JOB_FAILED'|'COPY_JOB_STARTED'|'COPY_JOB_SUCCESSFUL'|'EKS_BACKUP_OBJECT_FAILED'|'EKS_RESTORE_MODIFICATION_FAILED'|'EKS_RESTORE_MODIFICATION_SUCCESS'|'EKS_RESTORE_OBJECT_FAILED'|'EKS_RESTORE_OBJECT_SKIPPED'|'RECOVERY_POINT_INDEXING_FAILED'|'RECOVERY_POINT_INDEX_COMPLETED'|'RECOVERY_POINT_INDEX_DELETED'|'RECOVERY_POINT_MODIFIED'|'RESTORE_JOB_COMPLETED'|'RESTORE_JOB_FAILED'|'RESTORE_JOB_STARTED'|'RESTORE_JOB_SUCCESSFUL'|'S3_BACKUP_OBJECT_FAILED'|'S3_RESTORE_OBJECT_FAILED'>,
+ *     BackupVaultEvents?: list<'ACCESS_POINT_AVAILABLE'|'ACCESS_POINT_CREATION_FAILED'|'ACCESS_POINT_DELETED'|'ACCESS_POINT_DELETION_FAILED'|'ACCESS_POINT_DISASSOCIATED'|'ACCESS_POINT_EXPIRED'|'BACKUP_JOB_COMPLETED'|'BACKUP_JOB_EXPIRED'|'BACKUP_JOB_FAILED'|'BACKUP_JOB_STARTED'|'BACKUP_JOB_SUCCESSFUL'|'BACKUP_PLAN_CREATED'|'BACKUP_PLAN_MODIFIED'|'CONTINUOUS_BACKUP_INTERRUPTED'|'COPY_JOB_FAILED'|'COPY_JOB_STARTED'|'COPY_JOB_SUCCESSFUL'|'EKS_BACKUP_OBJECT_FAILED'|'EKS_RESTORE_MODIFICATION_FAILED'|'EKS_RESTORE_MODIFICATION_SUCCESS'|'EKS_RESTORE_OBJECT_FAILED'|'EKS_RESTORE_OBJECT_SKIPPED'|'LOG_BACKUP_CAPTURING'|'LOG_BACKUP_NOT_CAPTURING'|'LOG_BACKUP_PENDING'|'LOG_BACKUP_RANGE_BREAK'|'LOG_BACKUP_UNKNOWN'|'RECOVERY_POINT_INDEXING_FAILED'|'RECOVERY_POINT_INDEX_COMPLETED'|'RECOVERY_POINT_INDEX_DELETED'|'RECOVERY_POINT_MODIFIED'|'RESTORE_JOB_COMPLETED'|'RESTORE_JOB_FAILED'|'RESTORE_JOB_STARTED'|'RESTORE_JOB_SUCCESSFUL'|'S3_BACKUP_OBJECT_FAILED'|'S3_RESTORE_OBJECT_FAILED'>,
+ *     ReportsInS3?: array{
+ *         BucketName?: string,
+ *         KeyPrefix?: string,
+ *         ExpectedBucketOwner?: string,
+ *         ResourceTypes?: list<string>,
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result putRestoreValidationResult(array $args = [])
@@ -974,7 +1006,7 @@ use Aws\AwsClient;
  *         MoveToColdStorageAfterDays?: int,
  *         DeleteAfterDays?: int,
  *         OptInToArchiveForSupportedResources?: bool,
- *         DeleteAfterEvent?: 'DELETE_AFTER_COPY',
+ *         DeleteAfterEvent?: 'DELETE_AFTER_COPY'|'DELETE_AFTER_NEXT_BACKUP',
  *         ...,
  *     },
  *     RecoveryPointTags?: array<string, string>,
@@ -995,7 +1027,7 @@ use Aws\AwsClient;
  *         MoveToColdStorageAfterDays?: int,
  *         DeleteAfterDays?: int,
  *         OptInToArchiveForSupportedResources?: bool,
- *         DeleteAfterEvent?: 'DELETE_AFTER_COPY',
+ *         DeleteAfterEvent?: 'DELETE_AFTER_COPY'|'DELETE_AFTER_NEXT_BACKUP',
  *         ...,
  *     },
  *     RecoveryPointTags?: array<string, string>,
@@ -1014,7 +1046,7 @@ use Aws\AwsClient;
  *         MoveToColdStorageAfterDays?: int,
  *         DeleteAfterDays?: int,
  *         OptInToArchiveForSupportedResources?: bool,
- *         DeleteAfterEvent?: 'DELETE_AFTER_COPY',
+ *         DeleteAfterEvent?: 'DELETE_AFTER_COPY'|'DELETE_AFTER_NEXT_BACKUP',
  *         ...,
  *     },
  *     ...,
@@ -1030,7 +1062,7 @@ use Aws\AwsClient;
  *         MoveToColdStorageAfterDays?: int,
  *         DeleteAfterDays?: int,
  *         OptInToArchiveForSupportedResources?: bool,
- *         DeleteAfterEvent?: 'DELETE_AFTER_COPY',
+ *         DeleteAfterEvent?: 'DELETE_AFTER_COPY'|'DELETE_AFTER_NEXT_BACKUP',
  *         ...,
  *     },
  *     ...,
@@ -1165,7 +1197,7 @@ use Aws\AwsClient;
  *         MoveToColdStorageAfterDays?: int,
  *         DeleteAfterDays?: int,
  *         OptInToArchiveForSupportedResources?: bool,
- *         DeleteAfterEvent?: 'DELETE_AFTER_COPY',
+ *         DeleteAfterEvent?: 'DELETE_AFTER_COPY'|'DELETE_AFTER_NEXT_BACKUP',
  *         ...,
  *     },
  *     ...,
@@ -1178,7 +1210,7 @@ use Aws\AwsClient;
  *         MoveToColdStorageAfterDays?: int,
  *         DeleteAfterDays?: int,
  *         OptInToArchiveForSupportedResources?: bool,
- *         DeleteAfterEvent?: 'DELETE_AFTER_COPY',
+ *         DeleteAfterEvent?: 'DELETE_AFTER_COPY'|'DELETE_AFTER_NEXT_BACKUP',
  *         ...,
  *     },
  *     ...,

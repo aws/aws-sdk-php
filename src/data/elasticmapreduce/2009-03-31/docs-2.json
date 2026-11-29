@@ -31,6 +31,7 @@
     "GetSession": "<p>Returns detailed information about a session.</p>",
     "GetSessionEndpoint": "<p>Returns the Spark Connect endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a PySpark client to the session. Call this operation again when the token expires to obtain a new one.</p>",
     "GetStudioSessionMapping": "<p>Fetches mapping details for the specified Amazon EMR Studio and identity (user or group).</p>",
+    "GetSystemTablesConfiguration": "<p>Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.</p>",
     "ListBootstrapActions": "<p>Provides information about the bootstrap actions associated with a cluster.</p>",
     "ListClusters": "<p>Provides the status of all clusters visible to this Amazon Web Services account. Allows you to filter the list of clusters based on certain criteria; for example, filtering by cluster creation date and time or by status. This call returns a maximum of 50 clusters in unsorted order per call, but returns a marker to track the paging of the cluster list across multiple ListClusters calls.</p>",
     "ListInstanceFleets": "<p>Lists all available details about the instance fleets in a cluster.</p> <note> <p>The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions.</p> </note>",
@@ -51,6 +52,7 @@
     "PutAutoTerminationPolicy": "<note> <p>Auto-termination is supported in Amazon EMR releases 5.30.0 and 6.1.0 and later. For more information, see <a href=\"https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-auto-termination-policy.html\">Using an auto-termination policy</a>.</p> </note> <p>Creates or updates an auto-termination policy for an Amazon EMR cluster. An auto-termination policy defines the amount of idle time in seconds after which a cluster automatically terminates. For alternative cluster termination options, see <a href=\"https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-termination.html\">Control cluster termination</a>.</p>",
     "PutBlockPublicAccessConfiguration": "<p>Creates or updates an Amazon EMR block public access configuration for your Amazon Web Services account in the current Region. For more information see <a href=\"https://docs.aws.amazon.com/emr/latest/ManagementGuide/configure-block-public-access.html\">Configure Block Public Access for Amazon EMR</a> in the <i>Amazon EMR Management Guide</i>.</p>",
     "PutManagedScalingPolicy": "<p>Creates or updates a managed scaling policy for an Amazon EMR cluster. The managed scaling policy defines the limits for resources, such as Amazon EC2 instances that can be added or terminated from a cluster. The policy only applies to the core and task nodes. The master node cannot be scaled after initial configuration. </p>",
+    "PutSystemTablesConfiguration": "<p>Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call <code>GetSystemTablesConfiguration</code> to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports <code>PROVISIONING</code> until it is ready. Use <code>GetSystemTablesConfiguration</code> to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a <code>ConflictException</code>. Wait a few minutes and retry.</p>",
     "RemoveAutoScalingPolicy": "<p>Removes an automatic scaling policy from a specified instance group within an Amazon EMR cluster.</p>",
     "RemoveAutoTerminationPolicy": "<p>Removes an auto-termination policy from an Amazon EMR cluster.</p>",
     "RemoveManagedScalingPolicy": "<p> Removes a managed scaling policy from a specified Amazon EMR cluster. </p>",
@@ -69,6 +71,10 @@
     "UpdateStudioSessionMapping": "<p>Updates the session policy attached to the user or group for the specified Amazon EMR Studio.</p>"
   },
   "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>You do not have sufficient permissions to perform this operation.</p>",
+      "refs": {}
+    },
     "ActionOnFailure": {
       "base": null,
       "refs": {
@@ -480,6 +486,10 @@
         "StartSessionInput$EngineConfigurations": "<p>The configuration overrides for the session. Only runtime configuration overrides are supported.</p>"
       }
     },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource.</p>",
+      "refs": {}
+    },
     "CreatePersistentAppUIInput": {
       "base": null,
       "refs": {}
@@ -757,8 +767,12 @@
     "ErrorMessage": {
       "base": null,
       "refs": {
+        "AccessDeniedException$Message": "<p>The message associated with the exception.</p>",
+        "ConflictException$Message": "<p>The message associated with the exception.</p>",
         "InternalServerException$Message": "<p>The message associated with the exception.</p>",
-        "InvalidRequestException$Message": "<p>The message associated with the exception.</p>"
+        "InvalidRequestException$Message": "<p>The message associated with the exception.</p>",
+        "ThrottlingException$Message": "<p>The message associated with the exception.</p>",
+        "ValidationException$Message": "<p>The message associated with the exception.</p>"
       }
     },
     "ExecutionEngineConfig": {
@@ -856,6 +870,14 @@
     },
     "GetStudioSessionMappingOutput": {
       "base": null,
+      "refs": {}
+    },
+    "GetSystemTablesConfigurationInput": {
+      "base": "<p>Input to the <code>GetSystemTablesConfiguration</code> operation.</p>",
+      "refs": {}
+    },
+    "GetSystemTablesConfigurationOutput": {
+      "base": "<p>Output of the <code>GetSystemTablesConfiguration</code> operation.</p>",
       "refs": {}
     },
     "HadoopJarStepConfig": {
@@ -1337,6 +1359,12 @@
         "HadoopJarStepConfig$Properties": "<p>A list of Java properties that are set when the step runs. You can use these properties to pass key-value pairs to your main function.</p>"
       }
     },
+    "KmsKeyArn": {
+      "base": null,
+      "refs": {
+        "SystemTablesEncryptionConfiguration$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the customer managed KMS key that encrypts the system tables. Specify the full key ARN; key aliases and key IDs are not accepted.</p>"
+      }
+    },
     "ListBootstrapActionsInput": {
       "base": "<p>This input determines which bootstrap actions to retrieve.</p>",
       "refs": {}
@@ -1801,6 +1829,14 @@
     },
     "PutManagedScalingPolicyOutput": {
       "base": null,
+      "refs": {}
+    },
+    "PutSystemTablesConfigurationInput": {
+      "base": "<p>Input to the <code>PutSystemTablesConfiguration</code> operation.</p>",
+      "refs": {}
+    },
+    "PutSystemTablesConfigurationOutput": {
+      "base": "<p>Output of the <code>PutSystemTablesConfiguration</code> operation.</p>",
       "refs": {}
     },
     "ReconfigurationType": {
@@ -2428,6 +2464,89 @@
         "RunJobFlowInput$SupportedProducts": "<note> <p>For Amazon EMR releases 3.x and 2.x. For Amazon EMR releases 4.x and later, use Applications.</p> </note> <p>A list of strings that indicates third-party software to use. For more information, see the <a href=\"https://docs.aws.amazon.com/emr/latest/DeveloperGuide/emr-dg.pdf\">Amazon EMR Developer Guide</a>. Currently supported values are:</p> <ul> <li> <p>\"mapr-m3\" - launch the job flow using MapR M3 Edition.</p> </li> <li> <p>\"mapr-m5\" - launch the job flow using MapR M5 Edition.</p> </li> </ul>"
       }
     },
+    "SystemTable": {
+      "base": "<p>A system table and its status for a platform.</p>",
+      "refs": {
+        "SystemTableList$member": null
+      }
+    },
+    "SystemTableList": {
+      "base": null,
+      "refs": {
+        "SystemTablesConfigurationSummary$Tables": "<p>The status of each system table type for the platform, including table types that the platform doesn't enable.</p>"
+      }
+    },
+    "SystemTableStatus": {
+      "base": "<p>The status of a system table for a platform: <code>DISABLED</code> (the platform doesn't have the table enabled), <code>PROVISIONING</code> (the table is being set up), <code>ACTIVE</code> (the table is ready), or <code>FAILED</code> (the table couldn't be set up; see <code>StatusReason</code>).</p>",
+      "refs": {
+        "SystemTable$Status": "<p>The status of the system table for the platform.</p>"
+      }
+    },
+    "SystemTableStatusReason": {
+      "base": null,
+      "refs": {
+        "SystemTable$StatusReason": "<p>Why the table is <code>FAILED</code>. Present only when <code>Status</code> is <code>FAILED</code>.</p>"
+      }
+    },
+    "SystemTableType": {
+      "base": "<p>The type of a system table: <code>JOB_RUNS</code> (job run history), <code>JOB_LIFECYCLE</code> (job run state changes), <code>SESSIONS</code> (session history), or <code>SESSION_LIFECYCLE</code> (session state changes).</p>",
+      "refs": {
+        "SystemTable$TableType": "<p>The type of the system table.</p>"
+      }
+    },
+    "SystemTablesConfiguration": {
+      "base": "<p>The system tables configuration to apply to one Amazon EMR platform.</p>",
+      "refs": {
+        "SystemTablesConfigurationList$member": null
+      }
+    },
+    "SystemTablesConfigurationList": {
+      "base": null,
+      "refs": {
+        "PutSystemTablesConfigurationInput$Platforms": "<p>The system tables configuration to apply to each platform. Specify each platform at most once.</p>"
+      }
+    },
+    "SystemTablesConfigurationSummary": {
+      "base": "<p>The current system tables configuration of one Amazon EMR platform, with the status of each system table.</p>",
+      "refs": {
+        "SystemTablesConfigurationSummaryList$member": null
+      }
+    },
+    "SystemTablesConfigurationSummaryList": {
+      "base": null,
+      "refs": {
+        "GetSystemTablesConfigurationOutput$Configurations": "<p>The system tables configuration of every platform, or of the platform that you requested. A platform that has never been configured has a <code>Mode</code> of <code>NONE</code>, and each of its tables is <code>DISABLED</code>.</p>",
+        "PutSystemTablesConfigurationOutput$Configurations": "<p>The resulting system tables configuration of every platform, including platforms that the request didn't change.</p>"
+      }
+    },
+    "SystemTablesEncryptionConfiguration": {
+      "base": "<p>The encryption configuration of the system tables. If you specify a <code>KmsKeyArn</code>, the tables are encrypted with that customer managed KMS key. Otherwise, service-managed encryption is used. You can't change the encryption of tables that already exist.</p>",
+      "refs": {
+        "SystemTablesConfiguration$EncryptionConfiguration": "<p>The encryption of the system tables. Valid only when <code>Mode</code> is <code>ALL</code>. System tables are shared across platforms, so a <code>KmsKeyArn</code> that you specify for any platform applies to every platform that the request enables, and all platforms that specify a key must use the same <code>KmsKeyArn</code>.</p>",
+        "SystemTablesConfigurationSummary$EncryptionConfiguration": "<p>The encryption of the system tables. Present only when the tables are encrypted with a customer managed KMS key.</p>"
+      }
+    },
+    "SystemTablesMode": {
+      "base": "<p>Which system tables are enabled for a platform: <code>ALL</code> (every table type) or <code>NONE</code> (no table types).</p>",
+      "refs": {
+        "SystemTablesSelection$Mode": "<p> <code>ALL</code> enables every system table type and <code>NONE</code> disables every system table type.</p>"
+      }
+    },
+    "SystemTablesPlatform": {
+      "base": "<p>An Amazon EMR platform that system tables can be enabled for: <code>EMR_EC2</code> (Amazon EMR on EC2), <code>EMR_SERVERLESS</code> (Amazon EMR Serverless), or <code>EMR_EKS</code> (Amazon EMR on EKS).</p>",
+      "refs": {
+        "GetSystemTablesConfigurationInput$Platform": "<p>The platform to return. If you omit it, the response includes every platform.</p>",
+        "SystemTablesConfiguration$Platform": "<p>The platform that the configuration applies to.</p>",
+        "SystemTablesConfigurationSummary$Platform": "<p>The platform that the configuration applies to.</p>"
+      }
+    },
+    "SystemTablesSelection": {
+      "base": "<p>Specifies which system tables are enabled for a platform.</p>",
+      "refs": {
+        "SystemTablesConfiguration$SystemTables": "<p>The system tables to enable for the platform.</p>",
+        "SystemTablesConfigurationSummary$SystemTables": "<p>The system tables that are enabled for the platform. <code>Mode</code> is <code>ALL</code> when the platform's tables are enabled and <code>NONE</code> otherwise.</p>"
+      }
+    },
     "Tag": {
       "base": "<p>A key-value pair containing user-defined metadata that you can associate with an Amazon EMR resource. Tags make it easier to associate clusters in various ways, such as grouping clusters to track your Amazon EMR resource allocation costs. For more information, see <a href=\"https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-tags.html\">Tag Clusters</a>. </p>",
       "refs": {
@@ -2460,6 +2579,10 @@
     },
     "TerminateSessionOutput": {
       "base": "<p>Output of the <code>TerminateSession</code> operation.</p>",
+      "refs": {}
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was denied because of request throttling. Retry the request after a delay.</p>",
       "refs": {}
     },
     "ThroughputVal": {
@@ -2502,6 +2625,10 @@
       "refs": {
         "ManagedScalingPolicy$UtilizationPerformanceIndex": "<p>An integer value that represents an advanced scaling strategy. Setting a higher value optimizes for performance. Setting a lower value optimizes for resource conservation. Setting the value to 50 balances performance and resource conservation. Possible values are 1, 25, 50, 75, and 100.</p>"
       }
+    },
+    "ValidationException": {
+      "base": "<p>The request failed because an input parameter is not valid.</p>",
+      "refs": {}
     },
     "VolumeSpecification": {
       "base": "<p>EBS volume specifications such as volume type, IOPS, size (GiB) and throughput (MiB/s) that are requested for the EBS volume attached to an Amazon EC2 instance in the cluster.</p>",

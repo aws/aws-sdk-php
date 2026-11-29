@@ -43,6 +43,35 @@
         "title": "To create a new file system"
       }
     ],
+    "CreateMountSession": [
+      {
+        "input": {
+          "FileSystemId": "fs-01234567",
+          "PreferredAvailabilityZoneId": "use1-az1"
+        },
+        "output": {
+          "Endpoints": [
+            {
+              "AvailabilityZoneId": "use1-az1",
+              "Ipv4Address": "192.0.2.10",
+              "Ipv6Address": "2001:db8::10",
+              "IssuedAt": "1764590400.0",
+              "MountToken": "EXAMPLE-MOUNT-TOKEN",
+              "Port": 443
+            }
+          ],
+          "FileSystemId": "fs-01234567",
+          "PreferredAvailabilityZoneId": "use1-az1"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "This operation creates a mount session for an EFS file system and returns an endpoint in the preferred Availability Zone.",
+        "id": "to-create-a-mount-session-1763400000000",
+        "title": "To create a mount session"
+      }
+    ],
     "CreateMountTarget": [
       {
         "input": {

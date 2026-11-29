@@ -48,7 +48,25 @@
         {"shape":"FileSystemLimitExceeded"},
         {"shape":"InsufficientThroughputCapacity"},
         {"shape":"ThroughputLimitExceeded"},
-        {"shape":"UnsupportedAvailabilityZone"}
+        {"shape":"UnsupportedAvailabilityZone"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "CreateMountSession":{
+      "name":"CreateMountSession",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2015-02-01/file-systems/{FileSystemId}/mount-sessions",
+        "responseCode":200
+      },
+      "input":{"shape":"CreateMountSessionRequest"},
+      "output":{"shape":"CreateMountSessionResponse"},
+      "errors":[
+        {"shape":"BadRequest"},
+        {"shape":"FileSystemNotFound"},
+        {"shape":"IncorrectFileSystemLifeCycleState"},
+        {"shape":"InternalServerError"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "CreateMountTarget":{
@@ -73,7 +91,8 @@
         {"shape":"SecurityGroupLimitExceeded"},
         {"shape":"SecurityGroupNotFound"},
         {"shape":"UnsupportedAvailabilityZone"},
-        {"shape":"AvailabilityZonesMismatch"}
+        {"shape":"AvailabilityZonesMismatch"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "CreateReplicationConfiguration":{
@@ -171,7 +190,8 @@
         {"shape":"BadRequest"},
         {"shape":"InternalServerError"},
         {"shape":"DependencyTimeout"},
-        {"shape":"MountTargetNotFound"}
+        {"shape":"MountTargetNotFound"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "DeleteReplicationConfiguration":{
@@ -186,7 +206,8 @@
         {"shape":"BadRequest"},
         {"shape":"InternalServerError"},
         {"shape":"FileSystemNotFound"},
-        {"shape":"ReplicationNotFound"}
+        {"shape":"ReplicationNotFound"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "DeleteTags":{
@@ -394,7 +415,8 @@
         {"shape":"MountTargetNotFound"},
         {"shape":"IncorrectMountTargetState"},
         {"shape":"SecurityGroupLimitExceeded"},
-        {"shape":"SecurityGroupNotFound"}
+        {"shape":"SecurityGroupNotFound"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "PutAccountPreferences":{
@@ -692,6 +714,27 @@
         "Tags":{"shape":"Tags"}
       }
     },
+    "CreateMountSessionRequest":{
+      "type":"structure",
+      "required":["FileSystemId"],
+      "members":{
+        "FileSystemId":{
+          "shape":"FileSystemId",
+          "location":"uri",
+          "locationName":"FileSystemId"
+        },
+        "PreferredAvailabilityZoneId":{"shape":"AvailabilityZoneId"},
+        "NetworkOrigin":{"shape":"NetworkOrigin"}
+      }
+    },
+    "CreateMountSessionResponse":{
+      "type":"structure",
+      "members":{
+        "FileSystemId":{"shape":"FileSystemId"},
+        "PreferredAvailabilityZoneId":{"shape":"AvailabilityZoneId"},
+        "Endpoints":{"shape":"MountSessionEndpoints"}
+      }
+    },
     "CreateMountTargetRequest":{
       "type":"structure",
       "required":[
@@ -883,8 +926,16 @@
     "DescribeAccountPreferencesRequest":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxResults"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        }
       }
     },
     "DescribeAccountPreferencesResponse":{
@@ -1406,6 +1457,22 @@
         "SecurityGroups":{"shape":"SecurityGroups"}
       }
     },
+    "MountSessionEndpoint":{
+      "type":"structure",
+      "members":{
+        "AvailabilityZoneId":{"shape":"AvailabilityZoneId"},
+        "Ipv4Address":{"shape":"IpAddress"},
+        "Ipv6Address":{"shape":"Ipv6Address"},
+        "Port":{"shape":"MountSessionPort"},
+        "MountToken":{"shape":"MountToken"},
+        "IssuedAt":{"shape":"Timestamp"}
+      }
+    },
+    "MountSessionEndpoints":{
+      "type":"list",
+      "member":{"shape":"MountSessionEndpoint"}
+    },
+    "MountSessionPort":{"type":"integer"},
     "MountTargetConflict":{
       "type":"structure",
       "required":["ErrorCode"],
@@ -1439,7 +1506,8 @@
         "NetworkInterfaceId":{"shape":"NetworkInterfaceId"},
         "AvailabilityZoneId":{"shape":"AvailabilityZoneId"},
         "AvailabilityZoneName":{"shape":"AvailabilityZoneName"},
-        "VpcId":{"shape":"VpcId"}
+        "VpcId":{"shape":"VpcId"},
+        "StatusMessage":{"shape":"StatusMessage"}
       }
     },
     "MountTargetDescriptions":{
@@ -1462,6 +1530,11 @@
       "error":{"httpStatusCode":404},
       "exception":true
     },
+    "MountToken":{
+      "type":"string",
+      "max":4096,
+      "sensitive":true
+    },
     "Name":{"type":"string"},
     "NetworkInterfaceId":{"type":"string"},
     "NetworkInterfaceLimitExceeded":{
@@ -1473,6 +1546,13 @@
       },
       "error":{"httpStatusCode":409},
       "exception":true
+    },
+    "NetworkOrigin":{
+      "type":"string",
+      "enum":[
+        "AWS_NETWORK",
+        "EXTERNAL_NETWORK"
+      ]
     },
     "NoFreeAddressesInSubnet":{
       "type":"structure",
@@ -1607,7 +1687,7 @@
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$"
+      "pattern":"^[a-z]{2,4}-((iso[a-z]{0,1}-)|(gov-)|(de-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$"
     },
     "ReplicationAlreadyExists":{
       "type":"structure",
@@ -1790,7 +1870,7 @@
       "type":"string",
       "max":128,
       "min":1,
-      "pattern":"^(?![aA]{1}[wW]{1}[sS]{1}:)([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$"
+      "pattern":"^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$"
     },
     "TagKeys":{
       "type":"list",

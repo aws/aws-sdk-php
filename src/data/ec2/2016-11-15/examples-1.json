@@ -1097,6 +1097,188 @@
         "title": "To create a secondary network"
       }
     ],
+    "CreateSecondaryNetworkAcl": [
+      {
+        "input": {
+          "AddressType": "ipv4",
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkId": "sn-1234567890abcdef0",
+          "TagSpecifications": [
+            {
+              "ResourceType": "secondary-network-acl",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Network ACL"
+                },
+                {
+                  "Key": "Environment",
+                  "Value": "Production"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkAcl": {
+            "AddressType": "ipv4",
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "SecondaryNetworkAclArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl/snacl-1234567890abcdef0",
+            "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+            "SecondaryNetworkId": "sn-1234567890abcdef0",
+            "State": "create-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Network ACL"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ]
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates an IPv4 secondary network ACL in a secondary network.",
+        "id": "ec2-create-secondary-network-acl-1",
+        "title": "To create a secondary network ACL"
+      }
+    ],
+    "CreateSecondaryNetworkAclAssociation": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+          "SecondarySubnetId": "ss-1234567890abcdef0",
+          "TagSpecifications": [
+            {
+              "ResourceType": "secondary-network-acl-association",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Network ACL Association"
+                },
+                {
+                  "Key": "Environment",
+                  "Value": "Production"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkAclAssociation": {
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "SecondaryNetworkAclAssociationArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl-association/snacl-assoc-1234567890abcdef0",
+            "SecondaryNetworkAclAssociationId": "snacl-assoc-1234567890abcdef0",
+            "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+            "SecondarySubnetId": "ss-1234567890abcdef0",
+            "State": "create-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Network ACL Association"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ]
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example associates a secondary network ACL with a secondary subnet.",
+        "id": "ec2-create-secondary-network-acl-association-1",
+        "title": "To associate a secondary network ACL with a secondary subnet"
+      }
+    ],
+    "CreateSecondaryNetworkAclEntries": [
+      {
+        "input": {
+          "Entries": [
+            {
+              "Action": "allow",
+              "Direction": "ingress",
+              "Ipv4CidrBlock": "0.0.0.0/0",
+              "PortRange": {
+                "From": 443,
+                "To": 443
+              },
+              "Protocol": 6,
+              "RuleNumber": 100
+            },
+            {
+              "Action": "allow",
+              "Direction": "ingress",
+              "Ipv4CidrBlock": "10.0.0.0/24",
+              "PortRange": {
+                "From": 179,
+                "To": 179
+              },
+              "Protocol": 6,
+              "RuleNumber": 110
+            }
+          ],
+          "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+        },
+        "output": {
+          "SecondaryNetworkAclEntries": [
+            {
+              "Action": "allow",
+              "Direction": "ingress",
+              "Ipv4CidrBlock": "0.0.0.0/0",
+              "OwnerId": "111122223333",
+              "PortRange": {
+                "From": 443,
+                "To": 443
+              },
+              "Protocol": 6,
+              "RuleNumber": 100,
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+            },
+            {
+              "Action": "allow",
+              "Direction": "ingress",
+              "Ipv4CidrBlock": "10.0.0.0/24",
+              "OwnerId": "111122223333",
+              "PortRange": {
+                "From": 179,
+                "To": 179
+              },
+              "Protocol": 6,
+              "RuleNumber": 110,
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates two inbound entries: one that allows HTTPS from anywhere, and one that allows BGP (TCP port 179) from the secondary subnet.",
+        "id": "ec2-create-secondary-network-acl-entries-1",
+        "title": "To create entries in a secondary network ACL"
+      }
+    ],
     "CreateSecondarySubnet": [
       {
         "input": {
@@ -1283,6 +1465,357 @@
         "description": "This example adds the tag Stack=production to the specified image, or overwrites an existing tag for the AMI where the tag key is Stack.",
         "id": "ec2-create-tags-1",
         "title": "To add a tag to a resource"
+      }
+    ],
+    "CreateVirtualEdgeNetworkGateway": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkId": "sn-1234567890abcdef0",
+          "TagSpecifications": [
+            {
+              "ResourceType": "virtual-edge-network-gateway",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Virtual Edge Network Gateway"
+                },
+                {
+                  "Key": "Environment",
+                  "Value": "Production"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGateway": {
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "SecondaryNetworkId": "sn-1234567890abcdef0",
+            "State": "create-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Virtual Edge Network Gateway"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkGatewayArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway/vengw-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates a virtual edge network gateway in a secondary network.",
+        "id": "ec2-create-virtual-edge-network-gateway-1",
+        "title": "To create a virtual edge network gateway"
+      }
+    ],
+    "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement": [
+      {
+        "input": {
+          "IpamPoolId": "ipam-pool-1234567890abcdef0",
+          "Ipv4CidrBlock": "203.0.113.0/24",
+          "Types": [
+            "internet"
+          ],
+          "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayAllowedAdvertisement": {
+            "IpamPoolId": "ipam-pool-1234567890abcdef0",
+            "Ipv4CidrBlock": "203.0.113.0/24",
+            "OwnerId": "111122223333",
+            "State": "create-in-progress",
+            "Types": [
+              "internet"
+            ],
+            "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example allows the virtual edge network gateway to advertise a CIDR block from an IPAM pool to the internet.",
+        "id": "ec2-create-virtual-edge-network-gateway-allowed-advertisement-1",
+        "title": "To allow a CIDR block from an IPAM pool to be advertised"
+      }
+    ],
+    "CreateVirtualEdgeNetworkGatewayRouteTable": [
+      {
+        "input": {
+          "AddressType": "ipv4",
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "TagSpecifications": [
+            {
+              "ResourceType": "virtual-edge-network-gateway-route-table",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Route Table"
+                },
+                {
+                  "Key": "Environment",
+                  "Value": "Production"
+                }
+              ]
+            }
+          ],
+          "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGatewayRouteTable": {
+            "AddressType": "ipv4",
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "State": "create-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Route Table"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table/vengw-rtb-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates an IPv4 route table for a virtual edge network gateway.",
+        "id": "ec2-create-virtual-edge-network-gateway-route-table-1",
+        "title": "To create a virtual edge network gateway route table"
+      }
+    ],
+    "CreateVirtualEdgeNetworkGatewayRouteTableAssociation": [
+      {
+        "input": {
+          "BgpOptions": {
+            "RouteFilter": {
+              "MaxPrefixLength": 28
+            },
+            "RoutePropagationEnabled": true
+          },
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondarySubnetId": "ss-1234567890abcdef0",
+          "TagSpecifications": [
+            {
+              "ResourceType": "virtual-edge-network-gateway-route-table-association",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Route Table Association"
+                },
+                {
+                  "Key": "Environment",
+                  "Value": "Production"
+                }
+              ]
+            }
+          ],
+          "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGatewayRouteTableAssociation": {
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "BgpOptions": {
+              "RouteFilter": {
+                "MaxPrefixLength": 28
+              },
+              "RoutePropagationEnabled": true
+            },
+            "OwnerId": "111122223333",
+            "SecondarySubnetId": "ss-1234567890abcdef0",
+            "State": "create-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Route Table Association"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkGatewayRouteTableAssociationArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table-association/vengw-rtb-assoc-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableAssociationId": "vengw-rtb-assoc-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example associates a route table with a secondary subnet, with route propagation enabled and a maximum prefix length of /28.",
+        "id": "ec2-create-virtual-edge-network-gateway-route-table-association-1",
+        "title": "To associate a route table with a secondary subnet"
+      }
+    ],
+    "CreateVirtualEdgeNetworkGatewayRoutes": [
+      {
+        "input": {
+          "Routes": [
+            {
+              "Ipv4DestinationCidrBlock": "203.0.113.0/24",
+              "ReachabilityScopes": [
+                "internet"
+              ],
+              "TargetType": "subnet",
+              "Targets": [
+                {
+                  "SecondaryInterfaceId": "si-1234567890abcdef0",
+                  "Weight": 1
+                }
+              ]
+            },
+            {
+              "Ipv4DestinationCidrBlock": "0.0.0.0/0",
+              "TargetType": "internet"
+            }
+          ],
+          "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayRoutes": [
+            {
+              "Ipv4DestinationCidrBlock": "203.0.113.0/24",
+              "Mtu": 8500,
+              "OwnerId": "111122223333",
+              "ReachabilityScopes": [
+                "internet"
+              ],
+              "RoutePreference": 1,
+              "TargetType": "subnet",
+              "Targets": [
+                {
+                  "SecondaryInterfaceId": "si-1234567890abcdef0",
+                  "Weight": 1
+                }
+              ],
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            },
+            {
+              "Ipv4DestinationCidrBlock": "0.0.0.0/0",
+              "Mtu": 1500,
+              "OwnerId": "111122223333",
+              "RoutePreference": 1,
+              "TargetType": "internet",
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates two routes in a route table. The first sends a public prefix to a secondary interface and announces it to the internet. The second is a default route to the internet.",
+        "id": "ec2-create-virtual-edge-network-gateway-routes-1",
+        "title": "To create routes in a route table"
+      }
+    ],
+    "CreateVirtualEdgeNetworkRouteServerPeer": [
+      {
+        "input": {
+          "AmazonSideAsn": 64512,
+          "BgpOptions": {
+            "BfdConfiguration": {
+              "Duration": 100,
+              "Multiplier": 3
+            },
+            "PeerAsn": 65001,
+            "PeerLivenessDetection": "bfd"
+          },
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "Ipv4PeerAddressRange": "10.0.0.16/29",
+          "RouteServerEndpoint": "endpoint-1",
+          "SecondarySubnetId": "ss-1234567890abcdef0",
+          "TagSpecifications": [
+            {
+              "ResourceType": "virtual-edge-network-route-server-peer",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Route Server Peer"
+                },
+                {
+                  "Key": "Environment",
+                  "Value": "Production"
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkRouteServerPeer": {
+            "AmazonSideAsn": 64512,
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "BgpOptions": {
+              "BfdConfiguration": {
+                "Duration": 100,
+                "Multiplier": 3
+              },
+              "PeerAsn": 65001,
+              "PeerLivenessDetection": "bfd"
+            },
+            "Ipv4PeerAddressRange": "10.0.0.16/29",
+            "OwnerId": "111122223333",
+            "RouteServerEndpoint": "endpoint-1",
+            "SecondarySubnetId": "ss-1234567890abcdef0",
+            "State": "create-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Route Server Peer"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkRouteServerPeerArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-route-server-peer/venrsp-1234567890abcdef0",
+            "VirtualEdgeNetworkRouteServerPeerId": "venrsp-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates a route server peer for endpoint-1 (10.0.0.3) that uses BFD. For redundancy, make a second call with RouteServerEndpoint set to endpoint-2.",
+        "id": "ec2-create-virtual-edge-network-route-server-peer-1",
+        "title": "To create a route server peer"
       }
     ],
     "CreateVolume": [
@@ -1672,6 +2205,125 @@
         "title": "To delete a secondary network"
       }
     ],
+    "DeleteSecondaryNetworkAcl": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkAcl": {
+            "AddressType": "ipv4",
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "SecondaryNetworkAclArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl/snacl-1234567890abcdef0",
+            "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+            "SecondaryNetworkId": "sn-1234567890abcdef0",
+            "State": "delete-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Network ACL"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ]
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes a secondary network ACL.",
+        "id": "ec2-delete-secondary-network-acl-1",
+        "title": "To delete a secondary network ACL"
+      }
+    ],
+    "DeleteSecondaryNetworkAclAssociation": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkAclAssociationId": "snacl-assoc-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "SecondaryNetworkAclAssociation": {
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "SecondaryNetworkAclAssociationArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl-association/snacl-assoc-1234567890abcdef0",
+            "SecondaryNetworkAclAssociationId": "snacl-assoc-1234567890abcdef0",
+            "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+            "SecondarySubnetId": "ss-1234567890abcdef0",
+            "State": "delete-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Network ACL Association"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ]
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes a secondary network ACL association.",
+        "id": "ec2-delete-secondary-network-acl-association-1",
+        "title": "To delete a secondary network ACL association"
+      }
+    ],
+    "DeleteSecondaryNetworkAclEntries": [
+      {
+        "input": {
+          "Entries": [
+            {
+              "Direction": "ingress",
+              "RuleNumber": 100
+            }
+          ],
+          "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+        },
+        "output": {
+          "SecondaryNetworkAclEntries": [
+            {
+              "Action": "allow",
+              "Direction": "ingress",
+              "Ipv4CidrBlock": "0.0.0.0/0",
+              "OwnerId": "111122223333",
+              "PortRange": {
+                "From": 443,
+                "To": 443
+              },
+              "Protocol": 6,
+              "RuleNumber": 100,
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes an inbound entry from a secondary network ACL.",
+        "id": "ec2-delete-secondary-network-acl-entries-1",
+        "title": "To delete an entry from a secondary network ACL"
+      }
+    ],
     "DeleteSecondarySubnet": [
       {
         "input": {
@@ -1802,6 +2454,241 @@
         "description": "This example deletes the tag Stack=test from the specified image.",
         "id": "ec2-delete-tags-1",
         "title": "To delete a tag from a resource"
+      }
+    ],
+    "DeleteVirtualEdgeNetworkGateway": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGateway": {
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "SecondaryNetworkId": "sn-1234567890abcdef0",
+            "State": "delete-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Virtual Edge Network Gateway"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkGatewayArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway/vengw-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes a virtual edge network gateway.",
+        "id": "ec2-delete-virtual-edge-network-gateway-1",
+        "title": "To delete a virtual edge network gateway"
+      }
+    ],
+    "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement": [
+      {
+        "input": {
+          "Ipv4CidrBlock": "203.0.113.0/24",
+          "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayAllowedAdvertisement": {
+            "IpamPoolId": "ipam-pool-1234567890abcdef0",
+            "Ipv4CidrBlock": "203.0.113.0/24",
+            "OwnerId": "111122223333",
+            "State": "delete-in-progress",
+            "Types": [
+              "internet"
+            ],
+            "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes the allowed advertisement for a CIDR block from a virtual edge network gateway.",
+        "id": "ec2-delete-virtual-edge-network-gateway-allowed-advertisement-1",
+        "title": "To delete an allowed advertisement"
+      }
+    ],
+    "DeleteVirtualEdgeNetworkGatewayRouteTable": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGatewayRouteTable": {
+            "AddressType": "ipv4",
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "OwnerId": "111122223333",
+            "State": "delete-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Route Table"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table/vengw-rtb-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes a route table.",
+        "id": "ec2-delete-virtual-edge-network-gateway-route-table-1",
+        "title": "To delete a virtual edge network gateway route table"
+      }
+    ],
+    "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGatewayRouteTableAssociationId": "vengw-rtb-assoc-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkGatewayRouteTableAssociation": {
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "BgpOptions": {
+              "RouteFilter": {
+                "MaxPrefixLength": 28
+              },
+              "RoutePropagationEnabled": true
+            },
+            "OwnerId": "111122223333",
+            "SecondarySubnetId": "ss-1234567890abcdef0",
+            "State": "delete-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Route Table Association"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkGatewayRouteTableAssociationArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table-association/vengw-rtb-assoc-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableAssociationId": "vengw-rtb-assoc-1234567890abcdef0",
+            "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes a route table association.",
+        "id": "ec2-delete-virtual-edge-network-gateway-route-table-association-1",
+        "title": "To delete a route table association"
+      }
+    ],
+    "DeleteVirtualEdgeNetworkGatewayRoutes": [
+      {
+        "input": {
+          "Ipv4DestinationCidrBlocks": [
+            "0.0.0.0/0"
+          ],
+          "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayRoutes": [
+            {
+              "Ipv4DestinationCidrBlock": "0.0.0.0/0",
+              "Mtu": 1500,
+              "OwnerId": "111122223333",
+              "RoutePreference": 1,
+              "TargetType": "internet",
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes the default route from a route table.",
+        "id": "ec2-delete-virtual-edge-network-gateway-routes-1",
+        "title": "To delete a route from a route table"
+      }
+    ],
+    "DeleteVirtualEdgeNetworkRouteServerPeer": [
+      {
+        "input": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkRouteServerPeerId": "venrsp-1234567890abcdef0"
+        },
+        "output": {
+          "ClientToken": "550e8400-e29b-41d4-a716-446655440000",
+          "VirtualEdgeNetworkRouteServerPeer": {
+            "AmazonSideAsn": 64512,
+            "AvailabilityZone": "us-east-1a",
+            "AvailabilityZoneId": "use1-az1",
+            "BgpOptions": {
+              "BfdConfiguration": {
+                "Duration": 100,
+                "Multiplier": 3
+              },
+              "PeerAsn": 65001,
+              "PeerLivenessDetection": "bfd"
+            },
+            "Ipv4PeerAddressRange": "10.0.0.16/29",
+            "OwnerId": "111122223333",
+            "RouteServerEndpoint": "endpoint-1",
+            "SecondarySubnetId": "ss-1234567890abcdef0",
+            "State": "delete-in-progress",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "Prod Route Server Peer"
+              },
+              {
+                "Key": "Environment",
+                "Value": "Production"
+              }
+            ],
+            "VirtualEdgeNetworkRouteServerPeerArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-route-server-peer/venrsp-1234567890abcdef0",
+            "VirtualEdgeNetworkRouteServerPeerId": "venrsp-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example deletes a route server peer.",
+        "id": "ec2-delete-virtual-edge-network-route-server-peer-1",
+        "title": "To delete a route server peer"
       }
     ],
     "DeleteVolume": [
@@ -3234,6 +4121,169 @@
         "title": "To describe secondary interfaces using filters"
       }
     ],
+    "DescribeSecondaryNetworkAclAssociations": [
+      {
+        "input": {
+          "SecondaryNetworkAclAssociationIds": [
+            "snacl-assoc-1234567890abcdef0",
+            "snacl-assoc-1234567890abcdef1"
+          ]
+        },
+        "output": {
+          "SecondaryNetworkAclAssociations": [
+            {
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "SecondaryNetworkAclAssociationArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl-association/snacl-assoc-1234567890abcdef0",
+              "SecondaryNetworkAclAssociationId": "snacl-assoc-1234567890abcdef0",
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+              "SecondarySubnetId": "ss-1234567890abcdef0",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Network ACL Association"
+                }
+              ]
+            },
+            {
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "SecondaryNetworkAclAssociationArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl-association/snacl-assoc-1234567890abcdef1",
+              "SecondaryNetworkAclAssociationId": "snacl-assoc-1234567890abcdef1",
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+              "SecondarySubnetId": "ss-1234567890abcdef1",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Dev Network ACL Association"
+                }
+              ]
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the specified secondary network ACL associations.",
+        "id": "ec2-describe-secondary-network-acl-associations-1",
+        "title": "To describe specified secondary network ACL associations"
+      }
+    ],
+    "DescribeSecondaryNetworkAclEntries": [
+      {
+        "input": {
+          "Filters": [
+            {
+              "Name": "secondary-network-acl-id",
+              "Values": [
+                "snacl-1234567890abcdef0"
+              ]
+            }
+          ]
+        },
+        "output": {
+          "SecondaryNetworkAclEntries": [
+            {
+              "Action": "allow",
+              "Direction": "ingress",
+              "Ipv4CidrBlock": "0.0.0.0/0",
+              "OwnerId": "111122223333",
+              "PortRange": {
+                "From": 443,
+                "To": 443
+              },
+              "Protocol": 6,
+              "RuleNumber": 100,
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+            },
+            {
+              "Action": "allow",
+              "Direction": "ingress",
+              "Ipv4CidrBlock": "10.0.0.0/24",
+              "OwnerId": "111122223333",
+              "PortRange": {
+                "From": 179,
+                "To": 179
+              },
+              "Protocol": 6,
+              "RuleNumber": 110,
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the entries in the specified secondary network ACL.",
+        "id": "ec2-describe-secondary-network-acl-entries-1",
+        "title": "To describe the entries in a secondary network ACL"
+      }
+    ],
+    "DescribeSecondaryNetworkAcls": [
+      {
+        "input": {
+          "SecondaryNetworkAclIds": [
+            "snacl-1234567890abcdef0",
+            "snacl-1234567890abcdef1"
+          ]
+        },
+        "output": {
+          "SecondaryNetworkAcls": [
+            {
+              "AddressType": "ipv4",
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "SecondaryNetworkAclArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl/snacl-1234567890abcdef0",
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef0",
+              "SecondaryNetworkId": "sn-1234567890abcdef0",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Network ACL"
+                }
+              ]
+            },
+            {
+              "AddressType": "ipv4",
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "SecondaryNetworkAclArn": "arn:aws:ec2:us-east-1:111122223333:secondary-network-acl/snacl-1234567890abcdef1",
+              "SecondaryNetworkAclId": "snacl-1234567890abcdef1",
+              "SecondaryNetworkId": "sn-1234567890abcdef0",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Dev Network ACL"
+                }
+              ]
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the specified secondary network ACLs.",
+        "id": "ec2-describe-secondary-network-acls-1",
+        "title": "To describe specified secondary network ACLs"
+      }
+    ],
     "DescribeSecondaryNetworks": [
       {
         "input": {
@@ -3918,6 +4968,439 @@
         "description": "This example describes the tags for the specified instance.",
         "id": "ec2-describe-tags-1",
         "title": "To describe the tags for a single resource"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements": [
+      {
+        "input": {
+          "Filters": [
+            {
+              "Name": "virtual-edge-network-gateway-id",
+              "Values": [
+                "vengw-1234567890abcdef0"
+              ]
+            }
+          ]
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayAllowedAdvertisements": [
+            {
+              "IpamPoolId": "ipam-pool-1234567890abcdef0",
+              "Ipv4CidrBlock": "203.0.113.0/24",
+              "OwnerId": "111122223333",
+              "State": "create-complete",
+              "Types": [
+                "internet"
+              ],
+              "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+            },
+            {
+              "Ipv4CidrBlock": "198.51.100.16/28",
+              "OwnerId": "111122223333",
+              "State": "create-complete",
+              "Types": [
+                "internet"
+              ],
+              "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the allowed advertisements for the specified virtual edge network gateway.",
+        "id": "ec2-describe-virtual-edge-network-gateway-allowed-advertisements-1",
+        "title": "To describe the allowed advertisements for a virtual edge network gateway"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations": [
+      {
+        "input": {
+          "VirtualEdgeNetworkGatewayRouteTableAssociationIds": [
+            "vengw-rtb-assoc-1234567890abcdef0",
+            "vengw-rtb-assoc-1234567890abcdef1"
+          ]
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayRouteTableAssociations": [
+            {
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "BgpOptions": {
+                "RouteFilter": {
+                  "MaxPrefixLength": 28
+                },
+                "RoutePropagationEnabled": true
+              },
+              "OwnerId": "111122223333",
+              "SecondarySubnetId": "ss-1234567890abcdef0",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Route Table Association"
+                }
+              ],
+              "VirtualEdgeNetworkGatewayRouteTableAssociationArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table-association/vengw-rtb-assoc-1234567890abcdef0",
+              "VirtualEdgeNetworkGatewayRouteTableAssociationId": "vengw-rtb-assoc-1234567890abcdef0",
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            },
+            {
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "BgpOptions": {
+                "RouteFilter": {
+                  "MaxPrefixLength": 28
+                },
+                "RoutePropagationEnabled": true
+              },
+              "OwnerId": "111122223333",
+              "SecondarySubnetId": "ss-1234567890abcdef1",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Dev Route Table Association"
+                }
+              ],
+              "VirtualEdgeNetworkGatewayRouteTableAssociationArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table-association/vengw-rtb-assoc-1234567890abcdef1",
+              "VirtualEdgeNetworkGatewayRouteTableAssociationId": "vengw-rtb-assoc-1234567890abcdef1",
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the specified route table associations.",
+        "id": "ec2-describe-virtual-edge-network-gateway-route-table-associations-1",
+        "title": "To describe specified route table associations"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkGatewayRouteTableFib": [
+      {
+        "input": {
+          "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayRoutes": [
+            {
+              "Ipv4DestinationCidrBlock": "203.0.113.128/25",
+              "Mtu": 8500,
+              "TargetType": "subnet",
+              "Targets": [
+                {
+                  "Ipv4Address": "10.0.0.10",
+                  "Weight": 1
+                }
+              ]
+            },
+            {
+              "Ipv4DestinationCidrBlock": "0.0.0.0/0",
+              "Mtu": 1500,
+              "TargetType": "internet"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the FIB of the specified route table, with a route learned from a route server peer and a static default route.",
+        "id": "ec2-describe-virtual-edge-network-gateway-route-table-fib-1",
+        "title": "To describe the FIB of a route table"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkGatewayRouteTableRib": [
+      {
+        "input": {
+          "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayRoutes": [
+            {
+              "AnnouncementTarget": "aws-global-network",
+              "AsPathLength": 1,
+              "BorderScope": "region",
+              "Filtered": false,
+              "Ipv4DestinationCidrBlock": "203.0.113.128/25",
+              "LocalPref": 100,
+              "Med": 0,
+              "Mtu": 8500,
+              "Origin": "route-server-peer-endpoint-1",
+              "PrependCount": 1,
+              "RoutePreference": 100,
+              "Status": "active",
+              "TargetType": "subnet",
+              "Targets": [
+                {
+                  "Ipv4Address": "10.0.0.10",
+                  "Weight": 1
+                }
+              ]
+            },
+            {
+              "Filtered": false,
+              "Ipv4DestinationCidrBlock": "0.0.0.0/0",
+              "Mtu": 1500,
+              "Origin": "create-virtual-edge-network-gateway-route",
+              "RoutePreference": 1,
+              "TargetType": "internet"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the RIB of the specified route table. It contains a route learned from a route server peer and announced to the global network, plus a static default route.",
+        "id": "ec2-describe-virtual-edge-network-gateway-route-table-rib-1",
+        "title": "To describe the RIB of a route table"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkGatewayRouteTables": [
+      {
+        "input": {
+          "VirtualEdgeNetworkGatewayRouteTableIds": [
+            "vengw-rtb-1234567890abcdef0",
+            "vengw-rtb-1234567890abcdef1"
+          ]
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayRouteTables": [
+            {
+              "AddressType": "ipv4",
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Route Table"
+                }
+              ],
+              "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0",
+              "VirtualEdgeNetworkGatewayRouteTableArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table/vengw-rtb-1234567890abcdef0",
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            },
+            {
+              "AddressType": "ipv4",
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Dev Route Table"
+                }
+              ],
+              "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0",
+              "VirtualEdgeNetworkGatewayRouteTableArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway-route-table/vengw-rtb-1234567890abcdef1",
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef1"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the specified route tables.",
+        "id": "ec2-describe-virtual-edge-network-gateway-route-tables-1",
+        "title": "To describe specified virtual edge network gateway route tables"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkGatewayRoutes": [
+      {
+        "input": {
+          "Filters": [
+            {
+              "Name": "virtual-edge-network-gateway-route-table-id",
+              "Values": [
+                "vengw-rtb-1234567890abcdef0"
+              ]
+            }
+          ]
+        },
+        "output": {
+          "VirtualEdgeNetworkGatewayRoutes": [
+            {
+              "Ipv4DestinationCidrBlock": "203.0.113.0/24",
+              "Mtu": 8500,
+              "OwnerId": "111122223333",
+              "ReachabilityScopes": [
+                "internet"
+              ],
+              "RoutePreference": 1,
+              "TargetType": "subnet",
+              "Targets": [
+                {
+                  "SecondaryInterfaceId": "si-1234567890abcdef0",
+                  "Weight": 1
+                }
+              ],
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            },
+            {
+              "Ipv4DestinationCidrBlock": "0.0.0.0/0",
+              "Mtu": 1500,
+              "OwnerId": "111122223333",
+              "RoutePreference": 1,
+              "TargetType": "internet",
+              "VirtualEdgeNetworkGatewayRouteTableId": "vengw-rtb-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the static routes in the specified route table.",
+        "id": "ec2-describe-virtual-edge-network-gateway-routes-1",
+        "title": "To describe the static routes in a route table"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkGateways": [
+      {
+        "input": {
+          "VirtualEdgeNetworkGatewayIds": [
+            "vengw-1234567890abcdef0",
+            "vengw-1234567890abcdef1"
+          ]
+        },
+        "output": {
+          "VirtualEdgeNetworkGateways": [
+            {
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "SecondaryNetworkId": "sn-1234567890abcdef0",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Virtual Edge Network Gateway"
+                }
+              ],
+              "VirtualEdgeNetworkGatewayArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway/vengw-1234567890abcdef0",
+              "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef0"
+            },
+            {
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "OwnerId": "111122223333",
+              "SecondaryNetworkId": "sn-1234567890abcdef1",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Dev Virtual Edge Network Gateway"
+                }
+              ],
+              "VirtualEdgeNetworkGatewayArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-gateway/vengw-1234567890abcdef1",
+              "VirtualEdgeNetworkGatewayId": "vengw-1234567890abcdef1"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the specified virtual edge network gateways.",
+        "id": "ec2-describe-virtual-edge-network-gateways-1",
+        "title": "To describe specified virtual edge network gateways"
+      }
+    ],
+    "DescribeVirtualEdgeNetworkRouteServerPeers": [
+      {
+        "input": {
+          "VirtualEdgeNetworkRouteServerPeerIds": [
+            "venrsp-1234567890abcdef0",
+            "venrsp-1234567890abcdef1"
+          ]
+        },
+        "output": {
+          "VirtualEdgeNetworkRouteServerPeers": [
+            {
+              "AmazonSideAsn": 64512,
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "BgpOptions": {
+                "BfdConfiguration": {
+                  "Duration": 100,
+                  "Multiplier": 3
+                },
+                "PeerAsn": 65001,
+                "PeerLivenessDetection": "bfd"
+              },
+              "Ipv4PeerAddressRange": "10.0.0.16/29",
+              "OwnerId": "111122223333",
+              "RouteServerEndpoint": "endpoint-1",
+              "SecondarySubnetId": "ss-1234567890abcdef0",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Prod Route Server Peer"
+                }
+              ],
+              "VirtualEdgeNetworkRouteServerPeerArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-route-server-peer/venrsp-1234567890abcdef0",
+              "VirtualEdgeNetworkRouteServerPeerId": "venrsp-1234567890abcdef0"
+            },
+            {
+              "AmazonSideAsn": 64512,
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "BgpOptions": {
+                "BfdConfiguration": {
+                  "Duration": 100,
+                  "Multiplier": 3
+                },
+                "PeerAsn": 65001,
+                "PeerLivenessDetection": "bfd"
+              },
+              "Ipv4PeerAddressRange": "10.0.0.16/29",
+              "OwnerId": "111122223333",
+              "RouteServerEndpoint": "endpoint-2",
+              "SecondarySubnetId": "ss-1234567890abcdef0",
+              "State": "create-complete",
+              "Tags": [
+                {
+                  "Key": "Name",
+                  "Value": "Dev Route Server Peer"
+                }
+              ],
+              "VirtualEdgeNetworkRouteServerPeerArn": "arn:aws:ec2:us-east-1:111122223333:virtual-edge-network-route-server-peer/venrsp-1234567890abcdef1",
+              "VirtualEdgeNetworkRouteServerPeerId": "venrsp-1234567890abcdef1"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the specified route server peers.",
+        "id": "ec2-describe-virtual-edge-network-route-server-peers-1",
+        "title": "To describe specified route server peers"
       }
     ],
     "DescribeVolumeAttribute": [

@@ -5,13 +5,21 @@ use Aws\AwsClient;
 
 /**
  * This client is used to interact with the **CloudWatch Omni** service.
+ * @method \Aws\Result batchGetOmniSloReport(array $args = [])
+ * @phpstan-method \Aws\Result batchGetOmniSloReport(array{spaceId?: string, sloIds?: list<string>, burnRate?: array{windowMinutes?: int, ...}, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetOmniSloReportAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetOmniSloReportAsync(array{spaceId?: string, sloIds?: list<string>, burnRate?: array{windowMinutes?: int, ...}, ...} $args = [])
+ * @method \Aws\Result completeExperimentRun(array $args = [])
+ * @phpstan-method \Aws\Result completeExperimentRun(array{experimentId?: string, runId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise completeExperimentRunAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise completeExperimentRunAsync(array{experimentId?: string, runId?: string, ...} $args = [])
  * @method \Aws\Result createAccessGrant(array $args = [])
  * @phpstan-method \Aws\Result createAccessGrant(array{
  *     domainId?: string,
  *     spaceId?: string,
  *     name?: string,
  *     principal?: array{
- *         principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER',
+ *         principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER'|'SLO',
  *         principalId?: string,
  *         principalAttributes?: list<array>,
  *         ...,
@@ -28,7 +36,7 @@ use Aws\AwsClient;
  *     spaceId?: string,
  *     name?: string,
  *     principal?: array{
- *         principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER',
+ *         principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER'|'SLO',
  *         principalId?: string,
  *         principalAttributes?: list<array>,
  *         ...,
@@ -63,7 +71,11 @@ use Aws\AwsClient;
  *     profileId?: string,
  *     name?: string,
  *     description?: string,
- *     rule?: array{telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...}, ...},
+ *     rule?: array{
+ *         telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...},
+ *         sloRule?: array{sloId?: string, condition?: array, evaluation?: array, noData?: array, ...},
+ *         ...,
+ *     },
  *     notificationsEnabled?: bool,
  *     tags?: array<string, string>,
  *     notificationRules?: list<array{trigger?: array, target?: array, ...}>,
@@ -76,7 +88,11 @@ use Aws\AwsClient;
  *     profileId?: string,
  *     name?: string,
  *     description?: string,
- *     rule?: array{telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...}, ...},
+ *     rule?: array{
+ *         telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...},
+ *         sloRule?: array{sloId?: string, condition?: array, evaluation?: array, noData?: array, ...},
+ *         ...,
+ *     },
  *     notificationsEnabled?: bool,
  *     tags?: array<string, string>,
  *     notificationRules?: list<array{trigger?: array, target?: array, ...}>,
@@ -87,7 +103,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createDomain(array{
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     tags?: array<string, string>,
  *     clientToken?: string,
  *     ...,
@@ -96,7 +115,10 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createDomainAsync(array{
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     tags?: array<string, string>,
  *     clientToken?: string,
  *     ...,
@@ -135,7 +157,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createDomainForOrganization(array{
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     domainAccessRoleArn?: string,
  *     tags?: array<string, string>,
  *     clientToken?: string,
@@ -145,15 +170,70 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createDomainForOrganizationAsync(array{
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     domainAccessRoleArn?: string,
  *     tags?: array<string, string>,
  *     clientToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createExperiment(array $args = [])
+ * @phpstan-method \Aws\Result createExperiment(array{
+ *     clientToken?: string,
+ *     name?: string,
+ *     description?: string,
+ *     target?: array{
+ *         name?: string,
+ *         serviceName?: string,
+ *         environment?: string,
+ *         definition?: array{agentCoreRuntime?: array, httpsEndpoint?: array, custom?: array, ...},
+ *         ...,
+ *     },
+ *     experimentType?: 'DATASET',
+ *     experimentConfig?: array{
+ *         dataset?: array{
+ *             executionRoleArn?: string,
+ *             resultsLogGroup?: string,
+ *             traceLogGroups?: list<string>,
+ *             collectTraceStats?: bool,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createExperimentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createExperimentAsync(array{
+ *     clientToken?: string,
+ *     name?: string,
+ *     description?: string,
+ *     target?: array{
+ *         name?: string,
+ *         serviceName?: string,
+ *         environment?: string,
+ *         definition?: array{agentCoreRuntime?: array, httpsEndpoint?: array, custom?: array, ...},
+ *         ...,
+ *     },
+ *     experimentType?: 'DATASET',
+ *     experimentConfig?: array{
+ *         dataset?: array{
+ *             executionRoleArn?: string,
+ *             resultsLogGroup?: string,
+ *             traceLogGroups?: list<string>,
+ *             collectTraceStats?: bool,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createIntegration(array $args = [])
  * @phpstan-method \Aws\Result createIntegration(array{
- *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'SLACK',
+ *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'GITHUB'|'GITHUB_ENTERPRISE'|'PAGERDUTY'|'SLACK',
  *     name?: string,
  *     credential?: array{
  *         oauthCodeCredential?: array{authCode?: string, ...},
@@ -169,7 +249,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createIntegrationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createIntegrationAsync(array{
- *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'SLACK',
+ *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'GITHUB'|'GITHUB_ENTERPRISE'|'PAGERDUTY'|'SLACK',
  *     name?: string,
  *     credential?: array{
  *         oauthCodeCredential?: array{authCode?: string, ...},
@@ -179,6 +259,28 @@ use Aws\AwsClient;
  *     },
  *     integrationAttributes?: array<string, string>,
  *     roleArn?: string,
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createLookup(array $args = [])
+ * @phpstan-method \Aws\Result createLookup(array{
+ *     name?: string,
+ *     description?: string,
+ *     body?: string,
+ *     queryId?: string,
+ *     kmsKeyArn?: string,
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createLookupAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createLookupAsync(array{
+ *     name?: string,
+ *     description?: string,
+ *     body?: string,
+ *     queryId?: string,
+ *     kmsKeyArn?: string,
  *     tags?: array<string, string>,
  *     clientToken?: string,
  *     ...,
@@ -203,14 +305,91 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createOmniSlo(array $args = [])
+ * @phpstan-method \Aws\Result createOmniSlo(array{
+ *     spaceId?: string,
+ *     name?: string,
+ *     description?: string,
+ *     serviceAttributes?: array{
+ *         serviceName?: string,
+ *         serviceNamespace?: string,
+ *         cloudProvider?: string,
+ *         cloudAccountId?: string,
+ *         cloudRegion?: string,
+ *         deploymentEnvironmentName?: string,
+ *         ...,
+ *     },
+ *     sli?: array{
+ *         events?: array{bad?: array, good?: array, total?: array, ...},
+ *         periods?: array{periodMinutes?: int, query?: array, good?: array, bad?: array, ...},
+ *         ...,
+ *     },
+ *     objective?: array{
+ *         target?: float,
+ *         warningBudgetConsumedRatio?: float,
+ *         timeWindow?: array{rolling?: array, calendar?: array, ...},
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createOmniSloAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createOmniSloAsync(array{
+ *     spaceId?: string,
+ *     name?: string,
+ *     description?: string,
+ *     serviceAttributes?: array{
+ *         serviceName?: string,
+ *         serviceNamespace?: string,
+ *         cloudProvider?: string,
+ *         cloudAccountId?: string,
+ *         cloudRegion?: string,
+ *         deploymentEnvironmentName?: string,
+ *         ...,
+ *     },
+ *     sli?: array{
+ *         events?: array{bad?: array, good?: array, total?: array, ...},
+ *         periods?: array{periodMinutes?: int, query?: array, good?: array, bad?: array, ...},
+ *         ...,
+ *     },
+ *     objective?: array{
+ *         target?: float,
+ *         warningBudgetConsumedRatio?: float,
+ *         timeWindow?: array{rolling?: array, calendar?: array, ...},
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createOneTimeDeepLinkCode(array $args = [])
  * @phpstan-method \Aws\Result createOneTimeDeepLinkCode(array{domainId?: string, ttlSeconds?: int, redirectUrl?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createOneTimeDeepLinkCodeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createOneTimeDeepLinkCodeAsync(array{domainId?: string, ttlSeconds?: int, redirectUrl?: string, ...} $args = [])
+ * @method \Aws\Result createProvisioningRolesForOrganization(array $args = [])
+ * @phpstan-method \Aws\Result createProvisioningRolesForOrganization(array{
+ *     domainId?: string,
+ *     targetAccountId?: string,
+ *     spaceDataAccessRoleConfiguration?: array{includePolicies?: list<'AWS_INTEGRATION'|'DEVOPS_AGENT'|'MODEL_INFERENCE'>, ...},
+ *     agentCoreEvaluationRoleConfiguration?: array,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createProvisioningRolesForOrganizationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createProvisioningRolesForOrganizationAsync(array{
+ *     domainId?: string,
+ *     targetAccountId?: string,
+ *     spaceDataAccessRoleConfiguration?: array{includePolicies?: list<'AWS_INTEGRATION'|'DEVOPS_AGENT'|'MODEL_INFERENCE'>, ...},
+ *     agentCoreEvaluationRoleConfiguration?: array,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createSpace(array $args = [])
  * @phpstan-method \Aws\Result createSpace(array{
  *     name?: string,
  *     domainId?: string,
+ *     identityCenterConfiguration?: array{region?: string, ...},
  *     dataAccessRoleArn?: string,
  *     agentCoreEvaluationRoleArn?: string,
  *     encryptionConfiguration?: array{encryptionStrategy?: 'AWS_OWNED'|'CUSTOMER_MANAGED', kmsKeyArn?: string, ...},
@@ -222,6 +401,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createSpaceAsync(array{
  *     name?: string,
  *     domainId?: string,
+ *     identityCenterConfiguration?: array{region?: string, ...},
  *     dataAccessRoleArn?: string,
  *     agentCoreEvaluationRoleArn?: string,
  *     encryptionConfiguration?: array{encryptionStrategy?: 'AWS_OWNED'|'CUSTOMER_MANAGED', kmsKeyArn?: string, ...},
@@ -271,14 +451,30 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteDomainForOrganization(array{domainId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteDomainForOrganizationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteDomainForOrganizationAsync(array{domainId?: string, ...} $args = [])
+ * @method \Aws\Result deleteExperiment(array $args = [])
+ * @phpstan-method \Aws\Result deleteExperiment(array{experimentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteExperimentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteExperimentAsync(array{experimentId?: string, ...} $args = [])
+ * @method \Aws\Result deleteExperimentRun(array $args = [])
+ * @phpstan-method \Aws\Result deleteExperimentRun(array{experimentId?: string, runId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteExperimentRunAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteExperimentRunAsync(array{experimentId?: string, runId?: string, ...} $args = [])
  * @method \Aws\Result deleteIntegration(array $args = [])
  * @phpstan-method \Aws\Result deleteIntegration(array{identifier?: array{integrationId?: string, integrationArn?: string, integrationName?: string, ...}, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteIntegrationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteIntegrationAsync(array{identifier?: array{integrationId?: string, integrationArn?: string, integrationName?: string, ...}, ...} $args = [])
+ * @method \Aws\Result deleteLookup(array $args = [])
+ * @phpstan-method \Aws\Result deleteLookup(array{identifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteLookupAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteLookupAsync(array{identifier?: string, ...} $args = [])
  * @method \Aws\Result deleteOmniDashboard(array $args = [])
  * @phpstan-method \Aws\Result deleteOmniDashboard(array{spaceId?: string, dashboardId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteOmniDashboardAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteOmniDashboardAsync(array{spaceId?: string, dashboardId?: string, ...} $args = [])
+ * @method \Aws\Result deleteOmniSlo(array $args = [])
+ * @phpstan-method \Aws\Result deleteOmniSlo(array{spaceId?: string, sloId?: string, force?: bool, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteOmniSloAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteOmniSloAsync(array{spaceId?: string, sloId?: string, force?: bool, ...} $args = [])
  * @method \Aws\Result deleteSpace(array $args = [])
  * @phpstan-method \Aws\Result deleteSpace(array{spaceId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteSpaceAsync(array $args = [])
@@ -383,6 +579,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getDomainForOrganization(array{domainId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDomainForOrganizationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getDomainForOrganizationAsync(array{domainId?: string, ...} $args = [])
+ * @method \Aws\Result getExperiment(array $args = [])
+ * @phpstan-method \Aws\Result getExperiment(array{experimentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getExperimentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getExperimentAsync(array{experimentId?: string, ...} $args = [])
+ * @method \Aws\Result getExperimentRun(array $args = [])
+ * @phpstan-method \Aws\Result getExperimentRun(array{experimentId?: string, runId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getExperimentRunAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getExperimentRunAsync(array{experimentId?: string, runId?: string, ...} $args = [])
  * @method \Aws\Result getIntegration(array $args = [])
  * @phpstan-method \Aws\Result getIntegration(array{identifier?: array{integrationId?: string, integrationArn?: string, integrationName?: string, ...}, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getIntegrationAsync(array $args = [])
@@ -391,10 +595,22 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getIntelligenceConfiguration(array{...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getIntelligenceConfigurationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getIntelligenceConfigurationAsync(array{...} $args = [])
+ * @method \Aws\Result getLookup(array $args = [])
+ * @phpstan-method \Aws\Result getLookup(array{identifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getLookupAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getLookupAsync(array{identifier?: string, ...} $args = [])
+ * @method \Aws\Result getLookupData(array $args = [])
+ * @phpstan-method \Aws\Result getLookupData(array{identifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getLookupDataAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getLookupDataAsync(array{identifier?: string, ...} $args = [])
  * @method \Aws\Result getOmniDashboard(array $args = [])
  * @phpstan-method \Aws\Result getOmniDashboard(array{spaceId?: string, dashboardId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getOmniDashboardAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getOmniDashboardAsync(array{spaceId?: string, dashboardId?: string, ...} $args = [])
+ * @method \Aws\Result getOmniSlo(array $args = [])
+ * @phpstan-method \Aws\Result getOmniSlo(array{spaceId?: string, sloId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getOmniSloAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getOmniSloAsync(array{spaceId?: string, sloId?: string, ...} $args = [])
  * @method \Aws\Result getSpace(array $args = [])
  * @phpstan-method \Aws\Result getSpace(array{spaceId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getSpaceAsync(array $args = [])
@@ -402,13 +618,13 @@ use Aws\AwsClient;
  * @method \Aws\Result getSpaceCredentialsForOrganization(array $args = [])
  * @phpstan-method \Aws\Result getSpaceCredentialsForOrganization(array{
  *     context?: array{spaceId?: string, domainId?: string, targetAccountId?: string, ...},
- *     credentialType?: 'SPACE_OPERATION',
+ *     credentialType?: 'PROVISIONING'|'SPACE_OPERATION',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise getSpaceCredentialsForOrganizationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getSpaceCredentialsForOrganizationAsync(array{
  *     context?: array{spaceId?: string, domainId?: string, targetAccountId?: string, ...},
- *     credentialType?: 'SPACE_OPERATION',
+ *     credentialType?: 'PROVISIONING'|'SPACE_OPERATION',
  *     ...,
  * } $args = [])
  * @method \Aws\Result getSpaceDataAccess(array $args = [])
@@ -440,7 +656,7 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     spaceId?: string,
  *     principalId?: string,
- *     principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER',
+ *     principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER'|'SLO',
  *     permission?: 'CUSTOM'|'READ'|'READ_WRITE_DELETE'|'SPACE_ADMIN',
  *     nextToken?: string,
  *     maxResults?: int,
@@ -451,7 +667,7 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     spaceId?: string,
  *     principalId?: string,
- *     principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER',
+ *     principalType?: 'ACCESS_PROFILE'|'AGENT'|'ALERT'|'IAM_ROLE'|'IAM_ROOT'|'IAM_USER'|'IDC_GROUP'|'IDC_USER'|'SLO',
  *     permission?: 'CUSTOM'|'READ'|'READ_WRITE_DELETE'|'SPACE_ADMIN',
  *     nextToken?: string,
  *     maxResults?: int,
@@ -470,6 +686,7 @@ use Aws\AwsClient;
  *         ids?: list<string>,
  *         stateValue?: list<'CRITICAL'|'NODATA'|'OK'|'WARNING'>,
  *         notificationsEnabled?: bool,
+ *         sloIds?: list<string>,
  *         ...,
  *     },
  *     sortBy?: 'NAME'|'STATE',
@@ -487,12 +704,37 @@ use Aws\AwsClient;
  *         ids?: list<string>,
  *         stateValue?: list<'CRITICAL'|'NODATA'|'OK'|'WARNING'>,
  *         notificationsEnabled?: bool,
+ *         sloIds?: list<string>,
  *         ...,
  *     },
  *     sortBy?: 'NAME'|'STATE',
  *     sortOrder?: 'ASC'|'DESC',
  *     nextToken?: string,
  *     maxResults?: int,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listAnomalies(array $args = [])
+ * @phpstan-method \Aws\Result listAnomalies(array{
+ *     timeRange?: array{start?: int|string|\DateTimeInterface, end?: int|string|\DateTimeInterface, ...},
+ *     services?: list<string>,
+ *     signalTypes?: list<'logs'|'metrics'|'traces'>,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     severity?: 'critical'|'high'|'info'|'low'|'medium',
+ *     sourceAccountId?: list<string>,
+ *     anomalyIds?: list<string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listAnomaliesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAnomaliesAsync(array{
+ *     timeRange?: array{start?: int|string|\DateTimeInterface, end?: int|string|\DateTimeInterface, ...},
+ *     services?: list<string>,
+ *     signalTypes?: list<'logs'|'metrics'|'traces'>,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     severity?: 'critical'|'high'|'info'|'low'|'medium',
+ *     sourceAccountId?: list<string>,
+ *     anomalyIds?: list<string>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result listDomainAccessGrantsForOrganization(array $args = [])
@@ -519,9 +761,33 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listDomains(array{nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listDomainsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listDomainsAsync(array{nextToken?: string, maxResults?: int, ...} $args = [])
+ * @method \Aws\Result listExperimentRuns(array $args = [])
+ * @phpstan-method \Aws\Result listExperimentRuns(array{experimentId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listExperimentRunsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listExperimentRunsAsync(array{experimentId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listExperiments(array $args = [])
+ * @phpstan-method \Aws\Result listExperiments(array{
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     experimentType?: 'DATASET',
+ *     targetServiceName?: string,
+ *     createdAfter?: int|string|\DateTimeInterface,
+ *     createdBefore?: int|string|\DateTimeInterface,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listExperimentsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listExperimentsAsync(array{
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     experimentType?: 'DATASET',
+ *     targetServiceName?: string,
+ *     createdAfter?: int|string|\DateTimeInterface,
+ *     createdBefore?: int|string|\DateTimeInterface,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listIntegrations(array $args = [])
  * @phpstan-method \Aws\Result listIntegrations(array{
- *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'SLACK',
+ *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'GITHUB'|'GITHUB_ENTERPRISE'|'PAGERDUTY'|'SLACK',
  *     status?: 'ACTIVE'|'DELETED'|'ERROR'|'FAILED'|'PENDING'|'PENDING_OAUTH',
  *     name?: string,
  *     nextToken?: string,
@@ -530,17 +796,81 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listIntegrationsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listIntegrationsAsync(array{
- *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'SLACK',
+ *     integrationType?: 'AWS_CONFIG_AZURE_SLREC'|'AWS_CONFIG_SLREC'|'AWS_INTEGRATION'|'EXTERNAL_AGENT'|'GITHUB'|'GITHUB_ENTERPRISE'|'PAGERDUTY'|'SLACK',
  *     status?: 'ACTIVE'|'DELETED'|'ERROR'|'FAILED'|'PENDING'|'PENDING_OAUTH',
  *     name?: string,
  *     nextToken?: string,
  *     maxResults?: int,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listLookups(array $args = [])
+ * @phpstan-method \Aws\Result listLookups(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listLookupsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listLookupsAsync(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listObservations(array $args = [])
+ * @phpstan-method \Aws\Result listObservations(array{
+ *     filters?: array{
+ *         status?: list<'ACTIVE'|'INACTIVE'>,
+ *         severity?: list<'HIGH'|'LOW'|'MEDIUM'>,
+ *         services?: list<string>,
+ *         timeRange?: array{start?: int|string|\DateTimeInterface, end?: int|string|\DateTimeInterface, ...},
+ *         ...,
+ *     },
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     observationIds?: list<string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listObservationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listObservationsAsync(array{
+ *     filters?: array{
+ *         status?: list<'ACTIVE'|'INACTIVE'>,
+ *         severity?: list<'HIGH'|'LOW'|'MEDIUM'>,
+ *         services?: list<string>,
+ *         timeRange?: array{start?: int|string|\DateTimeInterface, end?: int|string|\DateTimeInterface, ...},
+ *         ...,
+ *     },
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     observationIds?: list<string>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listOmniDashboards(array $args = [])
  * @phpstan-method \Aws\Result listOmniDashboards(array{spaceId?: string, namePrefix?: string, nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listOmniDashboardsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listOmniDashboardsAsync(array{spaceId?: string, namePrefix?: string, nextToken?: string, maxResults?: int, ...} $args = [])
+ * @method \Aws\Result listOmniSlos(array $args = [])
+ * @phpstan-method \Aws\Result listOmniSlos(array{
+ *     spaceId?: string,
+ *     filterCriteria?: array{
+ *         namePrefix?: string,
+ *         names?: list<string>,
+ *         ids?: list<string>,
+ *         stateValue?: list<'CRITICAL'|'NODATA'|'OK'|'WARNING'>,
+ *         ...,
+ *     },
+ *     sortBy?: 'NAME'|'STATE',
+ *     sortOrder?: 'ASC'|'DESC',
+ *     nextToken?: string,
+ *     maxResults?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listOmniSlosAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listOmniSlosAsync(array{
+ *     spaceId?: string,
+ *     filterCriteria?: array{
+ *         namePrefix?: string,
+ *         names?: list<string>,
+ *         ids?: list<string>,
+ *         stateValue?: list<'CRITICAL'|'NODATA'|'OK'|'WARNING'>,
+ *         ...,
+ *     },
+ *     sortBy?: 'NAME'|'STATE',
+ *     sortOrder?: 'ASC'|'DESC',
+ *     nextToken?: string,
+ *     maxResults?: int,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listSpaces(array $args = [])
  * @phpstan-method \Aws\Result listSpaces(array{domainId?: string, nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listSpacesAsync(array $args = [])
@@ -575,14 +905,202 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listViews(array{type?: 'MANAGED'|'USER', maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listViewsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listViewsAsync(array{type?: 'MANAGED'|'USER', maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result putExperimentRunResults(array $args = [])
+ * @phpstan-method \Aws\Result putExperimentRunResults(array{
+ *     experimentId?: string,
+ *     runId?: string,
+ *     clientToken?: string,
+ *     run?: array{
+ *         producer?: array{kind?: 'CUSTOM'|'SDK', name?: string, version?: string, externalId?: string, ...},
+ *         rule?: array{
+ *             source?: 'FILE'|'INLINE',
+ *             name?: string,
+ *             caseCriteria?: list<array>,
+ *             gates?: list<array>,
+ *             contentHash?: string,
+ *             ...,
+ *         },
+ *         control?: array{target?: array, runId?: string, latestPassed?: array, ...},
+ *         evaluators?: list<array>,
+ *         target?: array{agentCoreRuntime?: array, httpsEndpoint?: array, custom?: array, ...},
+ *         dataset?: array{
+ *             source?: 'AGENTCORE'|'FILE'|'OTHER',
+ *             id?: string,
+ *             name?: string,
+ *             version?: string,
+ *             caseCount?: int,
+ *             contentHash?: string,
+ *             ...,
+ *         },
+ *         metadata?: array<string, string>,
+ *         description?: string,
+ *         startedAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     },
+ *     results?: list<array{
+ *         caseId?: string,
+ *         sessionId?: string,
+ *         executionStatus?: 'COMPLETED'|'NOT_RUN'|'TARGET_ERROR'|'TIMED_OUT',
+ *         statusReason?: 'EVALUATOR_ERROR'|'RUN_STOPPED'|'SCORING_ERROR'|'SCORING_THROTTLED'|'SPANS_MISSING'|'TARGET_INVOKE_ERROR'|'TARGET_RESPONSE_INVALID'|'TURN_TIME_LIMIT',
+ *         turns?: list<array>,
+ *         evaluators?: list<array>,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putExperimentRunResultsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putExperimentRunResultsAsync(array{
+ *     experimentId?: string,
+ *     runId?: string,
+ *     clientToken?: string,
+ *     run?: array{
+ *         producer?: array{kind?: 'CUSTOM'|'SDK', name?: string, version?: string, externalId?: string, ...},
+ *         rule?: array{
+ *             source?: 'FILE'|'INLINE',
+ *             name?: string,
+ *             caseCriteria?: list<array>,
+ *             gates?: list<array>,
+ *             contentHash?: string,
+ *             ...,
+ *         },
+ *         control?: array{target?: array, runId?: string, latestPassed?: array, ...},
+ *         evaluators?: list<array>,
+ *         target?: array{agentCoreRuntime?: array, httpsEndpoint?: array, custom?: array, ...},
+ *         dataset?: array{
+ *             source?: 'AGENTCORE'|'FILE'|'OTHER',
+ *             id?: string,
+ *             name?: string,
+ *             version?: string,
+ *             caseCount?: int,
+ *             contentHash?: string,
+ *             ...,
+ *         },
+ *         metadata?: array<string, string>,
+ *         description?: string,
+ *         startedAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     },
+ *     results?: list<array{
+ *         caseId?: string,
+ *         sessionId?: string,
+ *         executionStatus?: 'COMPLETED'|'NOT_RUN'|'TARGET_ERROR'|'TIMED_OUT',
+ *         statusReason?: 'EVALUATOR_ERROR'|'RUN_STOPPED'|'SCORING_ERROR'|'SCORING_THROTTLED'|'SPANS_MISSING'|'TARGET_INVOKE_ERROR'|'TARGET_RESPONSE_INVALID'|'TURN_TIME_LIMIT',
+ *         turns?: list<array>,
+ *         evaluators?: list<array>,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result putIntelligenceConfiguration(array $args = [])
- * @phpstan-method \Aws\Result putIntelligenceConfiguration(array{kmsKeyArn?: string, removeKmsKey?: bool, clientToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result putIntelligenceConfiguration(array{
+ *     intelligenceEnabled?: bool,
+ *     kmsKeyArn?: string,
+ *     removeKmsKey?: bool,
+ *     clientToken?: string,
+ *     notificationTargets?: list<array{targetId?: string, target?: array, filter?: array, ...}>,
+ *     autoInvestigations?: list<array{integrationArn?: string, minimumSeverity?: 'HIGH'|'LOW'|'MEDIUM', ...}>,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise putIntelligenceConfigurationAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise putIntelligenceConfigurationAsync(array{kmsKeyArn?: string, removeKmsKey?: bool, clientToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putIntelligenceConfigurationAsync(array{
+ *     intelligenceEnabled?: bool,
+ *     kmsKeyArn?: string,
+ *     removeKmsKey?: bool,
+ *     clientToken?: string,
+ *     notificationTargets?: list<array{targetId?: string, target?: array, filter?: array, ...}>,
+ *     autoInvestigations?: list<array{integrationArn?: string, minimumSeverity?: 'HIGH'|'LOW'|'MEDIUM', ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result searchPrincipals(array $args = [])
  * @phpstan-method \Aws\Result searchPrincipals(array{domainId?: string, searchQuery?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise searchPrincipalsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise searchPrincipalsAsync(array{domainId?: string, searchQuery?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result startExperimentRun(array $args = [])
+ * @phpstan-method \Aws\Result startExperimentRun(array{
+ *     experimentId?: string,
+ *     clientToken?: string,
+ *     rule?: array{
+ *         source?: 'FILE'|'INLINE',
+ *         name?: string,
+ *         caseCriteria?: list<array>,
+ *         gates?: list<array>,
+ *         contentHash?: string,
+ *         ...,
+ *     },
+ *     evaluators?: list<array{
+ *         evaluatorId?: string,
+ *         ratingScale?: 'CATEGORICAL'|'NUMERIC',
+ *         scoreDirection?: 'HIGHER_IS_BETTER'|'LOWER_IS_BETTER',
+ *         ...,
+ *     }>,
+ *     target?: array{
+ *         agentCoreRuntime?: array{endpointArn?: string, requestTemplate?: string, version?: string, ...},
+ *         httpsEndpoint?: array{url?: string, version?: string, ...},
+ *         custom?: array{version?: string, endpoint?: string, ...},
+ *         ...,
+ *     },
+ *     dataset?: array{
+ *         source?: 'AGENTCORE'|'FILE'|'OTHER',
+ *         id?: string,
+ *         name?: string,
+ *         version?: string,
+ *         caseCount?: int,
+ *         contentHash?: string,
+ *         ...,
+ *     },
+ *     control?: array{
+ *         target?: array{agentCoreRuntime?: array, httpsEndpoint?: array, custom?: array, ...},
+ *         runId?: string,
+ *         latestPassed?: array{endpointArn?: string, ...},
+ *         ...,
+ *     },
+ *     metadata?: array<string, string>,
+ *     description?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise startExperimentRunAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startExperimentRunAsync(array{
+ *     experimentId?: string,
+ *     clientToken?: string,
+ *     rule?: array{
+ *         source?: 'FILE'|'INLINE',
+ *         name?: string,
+ *         caseCriteria?: list<array>,
+ *         gates?: list<array>,
+ *         contentHash?: string,
+ *         ...,
+ *     },
+ *     evaluators?: list<array{
+ *         evaluatorId?: string,
+ *         ratingScale?: 'CATEGORICAL'|'NUMERIC',
+ *         scoreDirection?: 'HIGHER_IS_BETTER'|'LOWER_IS_BETTER',
+ *         ...,
+ *     }>,
+ *     target?: array{
+ *         agentCoreRuntime?: array{endpointArn?: string, requestTemplate?: string, version?: string, ...},
+ *         httpsEndpoint?: array{url?: string, version?: string, ...},
+ *         custom?: array{version?: string, endpoint?: string, ...},
+ *         ...,
+ *     },
+ *     dataset?: array{
+ *         source?: 'AGENTCORE'|'FILE'|'OTHER',
+ *         id?: string,
+ *         name?: string,
+ *         version?: string,
+ *         caseCount?: int,
+ *         contentHash?: string,
+ *         ...,
+ *     },
+ *     control?: array{
+ *         target?: array{agentCoreRuntime?: array, httpsEndpoint?: array, custom?: array, ...},
+ *         runId?: string,
+ *         latestPassed?: array{endpointArn?: string, ...},
+ *         ...,
+ *     },
+ *     metadata?: array<string, string>,
+ *     description?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result startTelemetryQuery(array $args = [])
  * @phpstan-method \Aws\Result startTelemetryQuery(array{queryString?: string, sessionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise startTelemetryQueryAsync(array $args = [])
@@ -591,6 +1109,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result startTelemetryQuerySession(array{sessionName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise startTelemetryQuerySessionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise startTelemetryQuerySessionAsync(array{sessionName?: string, ...} $args = [])
+ * @method \Aws\Result stopExperimentRun(array $args = [])
+ * @phpstan-method \Aws\Result stopExperimentRun(array{experimentId?: string, runId?: string, detail?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise stopExperimentRunAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise stopExperimentRunAsync(array{experimentId?: string, runId?: string, detail?: string, ...} $args = [])
  * @method \Aws\Result stopTelemetryQuery(array $args = [])
  * @phpstan-method \Aws\Result stopTelemetryQuery(array{queryId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise stopTelemetryQueryAsync(array $args = [])
@@ -599,6 +1121,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result stopTelemetryQuerySession(array{sessionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise stopTelemetryQuerySessionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise stopTelemetryQuerySessionAsync(array{sessionId?: string, ...} $args = [])
+ * @method \Aws\Result submitFeedback(array $args = [])
+ * @phpstan-method \Aws\Result submitFeedback(array{text?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise submitFeedbackAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise submitFeedbackAsync(array{text?: string, ...} $args = [])
  * @method \Aws\Result updateAccessProfile(array $args = [])
  * @phpstan-method \Aws\Result updateAccessProfile(array{spaceId?: string, profileId?: string, name?: string, description?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateAccessProfileAsync(array $args = [])
@@ -610,7 +1136,11 @@ use Aws\AwsClient;
  *     profileId?: string,
  *     name?: string,
  *     description?: string,
- *     rule?: array{telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...}, ...},
+ *     rule?: array{
+ *         telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...},
+ *         sloRule?: array{sloId?: string, condition?: array, evaluation?: array, noData?: array, ...},
+ *         ...,
+ *     },
  *     notificationsEnabled?: bool,
  *     notificationRules?: list<array{trigger?: array, target?: array, ...}>,
  *     ...,
@@ -622,7 +1152,11 @@ use Aws\AwsClient;
  *     profileId?: string,
  *     name?: string,
  *     description?: string,
- *     rule?: array{telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...}, ...},
+ *     rule?: array{
+ *         telemetryRule?: array{query?: array, condition?: array, evaluation?: array, noData?: array, ...},
+ *         sloRule?: array{sloId?: string, condition?: array, evaluation?: array, noData?: array, ...},
+ *         ...,
+ *     },
  *     notificationsEnabled?: bool,
  *     notificationRules?: list<array{trigger?: array, target?: array, ...}>,
  *     ...,
@@ -632,7 +1166,10 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateDomainAsync(array $args = [])
@@ -640,7 +1177,10 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateDomainForOrganization(array $args = [])
@@ -648,7 +1188,10 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateDomainForOrganizationAsync(array $args = [])
@@ -656,7 +1199,46 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     name?: string,
  *     identityProviders?: list<'IAM'|'IDC'>,
- *     identityProviderConfiguration?: array{identityCenterConfiguration?: array{identityCenterInstanceArn?: string, ...}, ...},
+ *     identityProviderConfiguration?: array{
+ *         identityCenterConfiguration?: array{identityCenterInstanceArn?: string, crossRegionConfiguration?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateExperiment(array $args = [])
+ * @phpstan-method \Aws\Result updateExperiment(array{
+ *     experimentId?: string,
+ *     name?: string,
+ *     description?: string,
+ *     experimentConfig?: array{
+ *         dataset?: array{
+ *             executionRoleArn?: string,
+ *             resultsLogGroup?: string,
+ *             traceLogGroups?: list<string>,
+ *             collectTraceStats?: bool,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     baselineRunId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateExperimentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateExperimentAsync(array{
+ *     experimentId?: string,
+ *     name?: string,
+ *     description?: string,
+ *     experimentConfig?: array{
+ *         dataset?: array{
+ *             executionRoleArn?: string,
+ *             resultsLogGroup?: string,
+ *             traceLogGroups?: list<string>,
+ *             collectTraceStats?: bool,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     baselineRunId?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateIntegration(array $args = [])
@@ -685,13 +1267,74 @@ use Aws\AwsClient;
  *     roleArn?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateLookup(array $args = [])
+ * @phpstan-method \Aws\Result updateLookup(array{identifier?: string, description?: string, body?: string, queryId?: string, kmsKeyArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateLookupAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateLookupAsync(array{identifier?: string, description?: string, body?: string, queryId?: string, kmsKeyArn?: string, ...} $args = [])
  * @method \Aws\Result updateOmniDashboard(array $args = [])
  * @phpstan-method \Aws\Result updateOmniDashboard(array{spaceId?: string, dashboardId?: string, body?: string, name?: string, description?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateOmniDashboardAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateOmniDashboardAsync(array{spaceId?: string, dashboardId?: string, body?: string, name?: string, description?: string, ...} $args = [])
+ * @method \Aws\Result updateOmniSlo(array $args = [])
+ * @phpstan-method \Aws\Result updateOmniSlo(array{
+ *     spaceId?: string,
+ *     sloId?: string,
+ *     name?: string,
+ *     description?: string,
+ *     serviceAttributes?: array{
+ *         serviceName?: string,
+ *         serviceNamespace?: string,
+ *         cloudProvider?: string,
+ *         cloudAccountId?: string,
+ *         cloudRegion?: string,
+ *         deploymentEnvironmentName?: string,
+ *         ...,
+ *     },
+ *     sli?: array{
+ *         events?: array{bad?: array, good?: array, total?: array, ...},
+ *         periods?: array{periodMinutes?: int, query?: array, good?: array, bad?: array, ...},
+ *         ...,
+ *     },
+ *     objective?: array{
+ *         target?: float,
+ *         warningBudgetConsumedRatio?: float,
+ *         timeWindow?: array{rolling?: array, calendar?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateOmniSloAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateOmniSloAsync(array{
+ *     spaceId?: string,
+ *     sloId?: string,
+ *     name?: string,
+ *     description?: string,
+ *     serviceAttributes?: array{
+ *         serviceName?: string,
+ *         serviceNamespace?: string,
+ *         cloudProvider?: string,
+ *         cloudAccountId?: string,
+ *         cloudRegion?: string,
+ *         deploymentEnvironmentName?: string,
+ *         ...,
+ *     },
+ *     sli?: array{
+ *         events?: array{bad?: array, good?: array, total?: array, ...},
+ *         periods?: array{periodMinutes?: int, query?: array, good?: array, bad?: array, ...},
+ *         ...,
+ *     },
+ *     objective?: array{
+ *         target?: float,
+ *         warningBudgetConsumedRatio?: float,
+ *         timeWindow?: array{rolling?: array, calendar?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateSpace(array $args = [])
  * @phpstan-method \Aws\Result updateSpace(array{
  *     spaceId?: string,
+ *     identityCenterConfiguration?: array{region?: string, ...},
  *     name?: string,
  *     agentCoreEvaluationRoleArn?: string,
  *     encryptionConfiguration?: array{encryptionStrategy?: 'AWS_OWNED'|'CUSTOMER_MANAGED', kmsKeyArn?: string, ...},
@@ -700,6 +1343,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise updateSpaceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateSpaceAsync(array{
  *     spaceId?: string,
+ *     identityCenterConfiguration?: array{region?: string, ...},
  *     name?: string,
  *     agentCoreEvaluationRoleArn?: string,
  *     encryptionConfiguration?: array{encryptionStrategy?: 'AWS_OWNED'|'CUSTOMER_MANAGED', kmsKeyArn?: string, ...},

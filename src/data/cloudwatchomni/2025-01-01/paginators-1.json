@@ -34,6 +34,12 @@
       "limit_key": "maxResults",
       "result_key": "items"
     },
+    "ListAnomalies": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "items"
+    },
     "ListDomainAccessGrantsForOrganization": {
       "input_token": "nextToken",
       "output_token": "nextToken",
@@ -46,13 +52,43 @@
       "limit_key": "maxResults",
       "result_key": "items"
     },
+    "ListExperimentRuns": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "items"
+    },
+    "ListExperiments": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "items"
+    },
     "ListIntegrations": {
       "input_token": "nextToken",
       "output_token": "nextToken",
       "limit_key": "maxResults",
       "result_key": "items"
     },
+    "ListLookups": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "items"
+    },
+    "ListObservations": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "items"
+    },
     "ListOmniDashboards": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "items"
+    },
+    "ListOmniSlos": {
       "input_token": "nextToken",
       "output_token": "nextToken",
       "limit_key": "maxResults",

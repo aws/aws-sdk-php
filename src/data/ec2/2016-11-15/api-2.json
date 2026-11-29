@@ -68,6 +68,15 @@
       "input":{"shape":"AcceptTransitGatewayPeeringAttachmentRequest"},
       "output":{"shape":"AcceptTransitGatewayPeeringAttachmentResult"}
     },
+    "AcceptTransitGatewaySseConnectAttachment":{
+      "name":"AcceptTransitGatewaySseConnectAttachment",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AcceptTransitGatewaySseConnectAttachmentRequest"},
+      "output":{"shape":"AcceptTransitGatewaySseConnectAttachmentResult"}
+    },
     "AcceptTransitGatewayVpcAttachment":{
       "name":"AcceptTransitGatewayVpcAttachment",
       "http":{
@@ -1233,6 +1242,33 @@
       "input":{"shape":"CreateSecondaryNetworkRequest"},
       "output":{"shape":"CreateSecondaryNetworkResult"}
     },
+    "CreateSecondaryNetworkAcl":{
+      "name":"CreateSecondaryNetworkAcl",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateSecondaryNetworkAclRequest"},
+      "output":{"shape":"CreateSecondaryNetworkAclResult"}
+    },
+    "CreateSecondaryNetworkAclAssociation":{
+      "name":"CreateSecondaryNetworkAclAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateSecondaryNetworkAclAssociationRequest"},
+      "output":{"shape":"CreateSecondaryNetworkAclAssociationResult"}
+    },
+    "CreateSecondaryNetworkAclEntries":{
+      "name":"CreateSecondaryNetworkAclEntries",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateSecondaryNetworkAclEntriesRequest"},
+      "output":{"shape":"CreateSecondaryNetworkAclEntriesResult"}
+    },
     "CreateSecondarySubnet":{
       "name":"CreateSecondarySubnet",
       "http":{
@@ -1519,6 +1555,60 @@
       },
       "input":{"shape":"CreateVerifiedAccessTrustProviderRequest"},
       "output":{"shape":"CreateVerifiedAccessTrustProviderResult"}
+    },
+    "CreateVirtualEdgeNetworkGateway":{
+      "name":"CreateVirtualEdgeNetworkGateway",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateVirtualEdgeNetworkGatewayRequest"},
+      "output":{"shape":"CreateVirtualEdgeNetworkGatewayResult"}
+    },
+    "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement":{
+      "name":"CreateVirtualEdgeNetworkGatewayAllowedAdvertisement",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest"},
+      "output":{"shape":"CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult"}
+    },
+    "CreateVirtualEdgeNetworkGatewayRouteTable":{
+      "name":"CreateVirtualEdgeNetworkGatewayRouteTable",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateVirtualEdgeNetworkGatewayRouteTableRequest"},
+      "output":{"shape":"CreateVirtualEdgeNetworkGatewayRouteTableResult"}
+    },
+    "CreateVirtualEdgeNetworkGatewayRouteTableAssociation":{
+      "name":"CreateVirtualEdgeNetworkGatewayRouteTableAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest"},
+      "output":{"shape":"CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult"}
+    },
+    "CreateVirtualEdgeNetworkGatewayRoutes":{
+      "name":"CreateVirtualEdgeNetworkGatewayRoutes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateVirtualEdgeNetworkGatewayRoutesRequest"},
+      "output":{"shape":"CreateVirtualEdgeNetworkGatewayRoutesResult"}
+    },
+    "CreateVirtualEdgeNetworkRouteServerPeer":{
+      "name":"CreateVirtualEdgeNetworkRouteServerPeer",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateVirtualEdgeNetworkRouteServerPeerRequest"},
+      "output":{"shape":"CreateVirtualEdgeNetworkRouteServerPeerResult"}
     },
     "CreateVolume":{
       "name":"CreateVolume",
@@ -2140,6 +2230,33 @@
       "input":{"shape":"DeleteSecondaryNetworkRequest"},
       "output":{"shape":"DeleteSecondaryNetworkResult"}
     },
+    "DeleteSecondaryNetworkAcl":{
+      "name":"DeleteSecondaryNetworkAcl",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteSecondaryNetworkAclRequest"},
+      "output":{"shape":"DeleteSecondaryNetworkAclResult"}
+    },
+    "DeleteSecondaryNetworkAclAssociation":{
+      "name":"DeleteSecondaryNetworkAclAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteSecondaryNetworkAclAssociationRequest"},
+      "output":{"shape":"DeleteSecondaryNetworkAclAssociationResult"}
+    },
+    "DeleteSecondaryNetworkAclEntries":{
+      "name":"DeleteSecondaryNetworkAclEntries",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteSecondaryNetworkAclEntriesRequest"},
+      "output":{"shape":"DeleteSecondaryNetworkAclEntriesResult"}
+    },
     "DeleteSecondarySubnet":{
       "name":"DeleteSecondarySubnet",
       "http":{
@@ -2414,6 +2531,60 @@
       },
       "input":{"shape":"DeleteVerifiedAccessTrustProviderRequest"},
       "output":{"shape":"DeleteVerifiedAccessTrustProviderResult"}
+    },
+    "DeleteVirtualEdgeNetworkGateway":{
+      "name":"DeleteVirtualEdgeNetworkGateway",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteVirtualEdgeNetworkGatewayRequest"},
+      "output":{"shape":"DeleteVirtualEdgeNetworkGatewayResult"}
+    },
+    "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement":{
+      "name":"DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest"},
+      "output":{"shape":"DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult"}
+    },
+    "DeleteVirtualEdgeNetworkGatewayRouteTable":{
+      "name":"DeleteVirtualEdgeNetworkGatewayRouteTable",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteVirtualEdgeNetworkGatewayRouteTableRequest"},
+      "output":{"shape":"DeleteVirtualEdgeNetworkGatewayRouteTableResult"}
+    },
+    "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation":{
+      "name":"DeleteVirtualEdgeNetworkGatewayRouteTableAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest"},
+      "output":{"shape":"DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult"}
+    },
+    "DeleteVirtualEdgeNetworkGatewayRoutes":{
+      "name":"DeleteVirtualEdgeNetworkGatewayRoutes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteVirtualEdgeNetworkGatewayRoutesRequest"},
+      "output":{"shape":"DeleteVirtualEdgeNetworkGatewayRoutesResult"}
+    },
+    "DeleteVirtualEdgeNetworkRouteServerPeer":{
+      "name":"DeleteVirtualEdgeNetworkRouteServerPeer",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteVirtualEdgeNetworkRouteServerPeerRequest"},
+      "output":{"shape":"DeleteVirtualEdgeNetworkRouteServerPeerResult"}
     },
     "DeleteVolume":{
       "name":"DeleteVolume",
@@ -3787,6 +3958,33 @@
       "input":{"shape":"DescribeSecondaryInterfacesRequest"},
       "output":{"shape":"DescribeSecondaryInterfacesResult"}
     },
+    "DescribeSecondaryNetworkAclAssociations":{
+      "name":"DescribeSecondaryNetworkAclAssociations",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeSecondaryNetworkAclAssociationsRequest"},
+      "output":{"shape":"DescribeSecondaryNetworkAclAssociationsResult"}
+    },
+    "DescribeSecondaryNetworkAclEntries":{
+      "name":"DescribeSecondaryNetworkAclEntries",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeSecondaryNetworkAclEntriesRequest"},
+      "output":{"shape":"DescribeSecondaryNetworkAclEntriesResult"}
+    },
+    "DescribeSecondaryNetworkAcls":{
+      "name":"DescribeSecondaryNetworkAcls",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeSecondaryNetworkAclsRequest"},
+      "output":{"shape":"DescribeSecondaryNetworkAclsResult"}
+    },
     "DescribeSecondaryNetworks":{
       "name":"DescribeSecondaryNetworks",
       "http":{
@@ -4164,6 +4362,78 @@
       },
       "input":{"shape":"DescribeVerifiedAccessTrustProvidersRequest"},
       "output":{"shape":"DescribeVerifiedAccessTrustProvidersResult"}
+    },
+    "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements":{
+      "name":"DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult"}
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations":{
+      "name":"DescribeVirtualEdgeNetworkGatewayRouteTableAssociations",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult"}
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableFib":{
+      "name":"DescribeVirtualEdgeNetworkGatewayRouteTableFib",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableFibResult"}
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableRib":{
+      "name":"DescribeVirtualEdgeNetworkGatewayRouteTableRib",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableRibResult"}
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTables":{
+      "name":"DescribeVirtualEdgeNetworkGatewayRouteTables",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTablesRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTablesResult"}
+    },
+    "DescribeVirtualEdgeNetworkGatewayRoutes":{
+      "name":"DescribeVirtualEdgeNetworkGatewayRoutes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkGatewayRoutesRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkGatewayRoutesResult"}
+    },
+    "DescribeVirtualEdgeNetworkGateways":{
+      "name":"DescribeVirtualEdgeNetworkGateways",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkGatewaysRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkGatewaysResult"}
+    },
+    "DescribeVirtualEdgeNetworkRouteServerPeers":{
+      "name":"DescribeVirtualEdgeNetworkRouteServerPeers",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeVirtualEdgeNetworkRouteServerPeersRequest"},
+      "output":{"shape":"DescribeVirtualEdgeNetworkRouteServerPeersResult"}
     },
     "DescribeVolumeAttribute":{
       "name":"DescribeVolumeAttribute",
@@ -6901,6 +7171,15 @@
       "input":{"shape":"RejectTransitGatewayPeeringAttachmentRequest"},
       "output":{"shape":"RejectTransitGatewayPeeringAttachmentResult"}
     },
+    "RejectTransitGatewaySseConnectAttachment":{
+      "name":"RejectTransitGatewaySseConnectAttachment",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RejectTransitGatewaySseConnectAttachmentRequest"},
+      "output":{"shape":"RejectTransitGatewaySseConnectAttachmentResult"}
+    },
     "RejectTransitGatewayVpcAttachment":{
       "name":"RejectTransitGatewayVpcAttachment",
       "http":{
@@ -7648,6 +7927,23 @@
         "TransitGatewayPeeringAttachment":{
           "shape":"TransitGatewayPeeringAttachment",
           "locationName":"transitGatewayPeeringAttachment"
+        }
+      }
+    },
+    "AcceptTransitGatewaySseConnectAttachmentRequest":{
+      "type":"structure",
+      "required":["TransitGatewayAttachmentId"],
+      "members":{
+        "TransitGatewayAttachmentId":{"shape":"TransitGatewayAttachmentId"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "AcceptTransitGatewaySseConnectAttachmentResult":{
+      "type":"structure",
+      "members":{
+        "TransitGatewayAttachment":{
+          "shape":"TransitGatewayAttachment",
+          "locationName":"transitGatewayAttachment"
         }
       }
     },
@@ -16927,12 +17223,96 @@
         }
       }
     },
-    "CreateSecondaryNetworkRequest":{
+    "CreateSecondaryNetworkAclAssociationRequest":{
       "type":"structure",
       "required":[
-        "Ipv4CidrBlock",
-        "NetworkType"
+        "SecondaryNetworkAclId",
+        "SecondarySubnetId"
       ],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "DryRun":{"shape":"Boolean"},
+        "SecondaryNetworkAclId":{"shape":"SecondaryNetworkAclId"},
+        "SecondarySubnetId":{"shape":"SecondarySubnetId"},
+        "TagSpecifications":{
+          "shape":"TagSpecificationList",
+          "locationName":"TagSpecification"
+        }
+      }
+    },
+    "CreateSecondaryNetworkAclAssociationResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclAssociation":{
+          "shape":"SecondaryNetworkAclAssociation",
+          "locationName":"secondaryNetworkAclAssociation"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "CreateSecondaryNetworkAclEntriesRequest":{
+      "type":"structure",
+      "required":[
+        "Entries",
+        "SecondaryNetworkAclId"
+      ],
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Entries":{
+          "shape":"SecondaryNetworkAclEntryRequestList",
+          "locationName":"Entry"
+        },
+        "SecondaryNetworkAclId":{"shape":"SecondaryNetworkAclId"}
+      }
+    },
+    "CreateSecondaryNetworkAclEntriesResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclEntries":{
+          "shape":"SecondaryNetworkAclEntryList",
+          "locationName":"secondaryNetworkAclEntrySet"
+        }
+      }
+    },
+    "CreateSecondaryNetworkAclRequest":{
+      "type":"structure",
+      "required":["SecondaryNetworkId"],
+      "members":{
+        "AddressType":{"shape":"SecondaryNetworkAclAddressType"},
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "DryRun":{"shape":"Boolean"},
+        "SecondaryNetworkId":{"shape":"SecondaryNetworkId"},
+        "TagSpecifications":{
+          "shape":"TagSpecificationList",
+          "locationName":"TagSpecification"
+        }
+      }
+    },
+    "CreateSecondaryNetworkAclResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAcl":{
+          "shape":"SecondaryNetworkAcl",
+          "locationName":"secondaryNetworkAcl"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "CreateSecondaryNetworkRequest":{
+      "type":"structure",
+      "required":["NetworkType"],
       "members":{
         "ClientToken":{
           "shape":"String",
@@ -16941,10 +17321,14 @@
         "DryRun":{"shape":"Boolean"},
         "Ipv4CidrBlock":{"shape":"String"},
         "NetworkType":{"shape":"SecondaryNetworkType"},
+        "VlanMode":{"shape":"SecondaryNetworkVlanMode"},
         "TagSpecifications":{
           "shape":"TagSpecificationList",
           "locationName":"TagSpecification"
-        }
+        },
+        "AvailabilityZone":{"shape":"AvailabilityZoneName"},
+        "AvailabilityZoneId":{"shape":"AvailabilityZoneId"},
+        "DefaultNativeVlan":{"shape":"BoxedInteger"}
       }
     },
     "CreateSecondaryNetworkResult":{
@@ -16962,10 +17346,7 @@
     },
     "CreateSecondarySubnetRequest":{
       "type":"structure",
-      "required":[
-        "Ipv4CidrBlock",
-        "SecondaryNetworkId"
-      ],
+      "required":["SecondaryNetworkId"],
       "members":{
         "ClientToken":{
           "shape":"String",
@@ -16979,7 +17360,8 @@
         "TagSpecifications":{
           "shape":"TagSpecificationList",
           "locationName":"TagSpecification"
-        }
+        },
+        "Ipv6CidrBlock":{"shape":"String"}
       }
     },
     "CreateSecondarySubnetResult":{
@@ -18002,6 +18384,187 @@
         "VerifiedAccessTrustProvider":{
           "shape":"VerifiedAccessTrustProvider",
           "locationName":"verifiedAccessTrustProvider"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayId"],
+      "members":{
+        "VirtualEdgeNetworkGatewayId":{"shape":"VirtualEdgeNetworkGatewayId"},
+        "DryRun":{"shape":"Boolean"},
+        "IpamPoolId":{"shape":"IpamPoolId"},
+        "Ipv4CidrBlock":{"shape":"String"},
+        "Ipv4NetmaskLength":{"shape":"BoxedInteger"},
+        "Ipv6CidrBlock":{"shape":"String"},
+        "Ipv6NetmaskLength":{"shape":"BoxedInteger"},
+        "Types":{
+          "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList",
+          "locationName":"Type"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayAllowedAdvertisement":{
+          "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisement",
+          "locationName":"virtualEdgeNetworkGatewayAllowedAdvertisement"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayRequest":{
+      "type":"structure",
+      "required":["SecondaryNetworkId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "DryRun":{"shape":"Boolean"},
+        "SecondaryNetworkId":{"shape":"SecondaryNetworkId"},
+        "TagSpecifications":{
+          "shape":"TagSpecificationList",
+          "locationName":"TagSpecification"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGateway":{
+          "shape":"VirtualEdgeNetworkGateway",
+          "locationName":"virtualEdgeNetworkGateway"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest":{
+      "type":"structure",
+      "required":[
+        "VirtualEdgeNetworkGatewayRouteTableId",
+        "SecondarySubnetId"
+      ],
+      "members":{
+        "BgpOptions":{"shape":"VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest"},
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "VirtualEdgeNetworkGatewayRouteTableId":{"shape":"VirtualEdgeNetworkGatewayRouteTableId"},
+        "DryRun":{"shape":"Boolean"},
+        "SecondarySubnetId":{"shape":"SecondarySubnetId"},
+        "TagSpecifications":{
+          "shape":"TagSpecificationList",
+          "locationName":"TagSpecification"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableAssociation":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociation",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableAssociation"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayRouteTableRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "VirtualEdgeNetworkGatewayId":{"shape":"VirtualEdgeNetworkGatewayId"},
+        "AddressType":{"shape":"VirtualEdgeNetworkGatewayRouteTableAddressType"},
+        "DryRun":{"shape":"Boolean"},
+        "TagSpecifications":{
+          "shape":"TagSpecificationList",
+          "locationName":"TagSpecification"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayRouteTableResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTable":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTable",
+          "locationName":"virtualEdgeNetworkGatewayRouteTable"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayRoutesRequest":{
+      "type":"structure",
+      "required":[
+        "VirtualEdgeNetworkGatewayRouteTableId",
+        "Routes"
+      ],
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableId":{"shape":"VirtualEdgeNetworkGatewayRouteTableId"},
+        "DryRun":{"shape":"Boolean"},
+        "Routes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteRequestList",
+          "locationName":"Route"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkGatewayRoutesResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRoutes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteList",
+          "locationName":"virtualEdgeNetworkGatewayRouteSet"
+        }
+      }
+    },
+    "CreateVirtualEdgeNetworkRouteServerPeerRequest":{
+      "type":"structure",
+      "required":[
+        "AmazonSideAsn",
+        "BgpOptions",
+        "SecondarySubnetId"
+      ],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "AmazonSideAsn":{"shape":"Long"},
+        "BgpOptions":{"shape":"VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest"},
+        "DryRun":{"shape":"Boolean"},
+        "Ipv4PeerAddressRange":{"shape":"String"},
+        "Ipv6PeerAddressRange":{"shape":"String"},
+        "SecondarySubnetId":{"shape":"SecondarySubnetId"},
+        "TagSpecifications":{
+          "shape":"TagSpecificationList",
+          "locationName":"TagSpecification"
+        },
+        "RouteServerEndpoint":{"shape":"VirtualEdgeNetworkRouteServerPeerEndpoint"}
+      }
+    },
+    "CreateVirtualEdgeNetworkRouteServerPeerResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkRouteServerPeer":{
+          "shape":"VirtualEdgeNetworkRouteServerPeer",
+          "locationName":"virtualEdgeNetworkRouteServerPeer"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
         }
       }
     },
@@ -19904,6 +20467,77 @@
         }
       }
     },
+    "DeleteSecondaryNetworkAclAssociationRequest":{
+      "type":"structure",
+      "required":["SecondaryNetworkAclAssociationId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "DryRun":{"shape":"Boolean"},
+        "SecondaryNetworkAclAssociationId":{"shape":"SecondaryNetworkAclAssociationId"}
+      }
+    },
+    "DeleteSecondaryNetworkAclAssociationResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclAssociation":{
+          "shape":"SecondaryNetworkAclAssociation",
+          "locationName":"secondaryNetworkAclAssociation"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "DeleteSecondaryNetworkAclEntriesRequest":{
+      "type":"structure",
+      "required":["SecondaryNetworkAclId"],
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Entries":{
+          "shape":"SecondaryNetworkAclEntryKeyRequestList",
+          "locationName":"Entry"
+        },
+        "SecondaryNetworkAclId":{"shape":"SecondaryNetworkAclId"}
+      }
+    },
+    "DeleteSecondaryNetworkAclEntriesResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclEntries":{
+          "shape":"SecondaryNetworkAclEntryList",
+          "locationName":"secondaryNetworkAclEntrySet"
+        }
+      }
+    },
+    "DeleteSecondaryNetworkAclRequest":{
+      "type":"structure",
+      "required":["SecondaryNetworkAclId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "DryRun":{"shape":"Boolean"},
+        "SecondaryNetworkAclId":{"shape":"SecondaryNetworkAclId"}
+      }
+    },
+    "DeleteSecondaryNetworkAclResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAcl":{
+          "shape":"SecondaryNetworkAcl",
+          "locationName":"secondaryNetworkAcl"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
     "DeleteSecondaryNetworkRequest":{
       "type":"structure",
       "required":["SecondaryNetworkId"],
@@ -20501,6 +21135,150 @@
         "VerifiedAccessTrustProvider":{
           "shape":"VerifiedAccessTrustProvider",
           "locationName":"verifiedAccessTrustProvider"
+        }
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayId"],
+      "members":{
+        "VirtualEdgeNetworkGatewayId":{"shape":"VirtualEdgeNetworkGatewayId"},
+        "DryRun":{"shape":"Boolean"},
+        "Ipv4CidrBlock":{"shape":"String"},
+        "Ipv6CidrBlock":{"shape":"String"}
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayAllowedAdvertisement":{
+          "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisement",
+          "locationName":"virtualEdgeNetworkGatewayAllowedAdvertisement"
+        }
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "VirtualEdgeNetworkGatewayId":{"shape":"VirtualEdgeNetworkGatewayId"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGateway":{
+          "shape":"VirtualEdgeNetworkGateway",
+          "locationName":"virtualEdgeNetworkGateway"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayRouteTableAssociationId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "VirtualEdgeNetworkGatewayRouteTableAssociationId":{"shape":"VirtualEdgeNetworkGatewayRouteTableAssociationId"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableAssociation":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociation",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableAssociation"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayRouteTableRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayRouteTableId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "VirtualEdgeNetworkGatewayRouteTableId":{"shape":"VirtualEdgeNetworkGatewayRouteTableId"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayRouteTableResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTable":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTable",
+          "locationName":"virtualEdgeNetworkGatewayRouteTable"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
+        }
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayRoutesRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayRouteTableId"],
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableId":{"shape":"VirtualEdgeNetworkGatewayRouteTableId"},
+        "DryRun":{"shape":"Boolean"},
+        "Ipv4DestinationCidrBlocks":{
+          "shape":"VirtualEdgeNetworkGatewayDestinationCidrBlockList",
+          "locationName":"Ipv4DestinationCidrBlock"
+        },
+        "Ipv6DestinationCidrBlocks":{
+          "shape":"VirtualEdgeNetworkGatewayDestinationCidrBlockList",
+          "locationName":"Ipv6DestinationCidrBlock"
+        }
+      }
+    },
+    "DeleteVirtualEdgeNetworkGatewayRoutesResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRoutes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteList",
+          "locationName":"virtualEdgeNetworkGatewayRouteSet"
+        }
+      }
+    },
+    "DeleteVirtualEdgeNetworkRouteServerPeerRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkRouteServerPeerId"],
+      "members":{
+        "ClientToken":{
+          "shape":"String",
+          "idempotencyToken":true
+        },
+        "VirtualEdgeNetworkRouteServerPeerId":{"shape":"VirtualEdgeNetworkRouteServerPeerId"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "DeleteVirtualEdgeNetworkRouteServerPeerResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkRouteServerPeer":{
+          "shape":"VirtualEdgeNetworkRouteServerPeer",
+          "locationName":"virtualEdgeNetworkRouteServerPeer"
+        },
+        "ClientToken":{
+          "shape":"String",
+          "locationName":"clientToken"
         }
       }
     },
@@ -25209,6 +25987,104 @@
         }
       }
     },
+    "DescribeSecondaryNetworkAclAssociationsMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeSecondaryNetworkAclAssociationsRequest":{
+      "type":"structure",
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeSecondaryNetworkAclAssociationsMaxResults"},
+        "NextToken":{"shape":"String"},
+        "SecondaryNetworkAclAssociationIds":{
+          "shape":"SecondaryNetworkAclAssociationIdList",
+          "locationName":"SecondaryNetworkAclAssociationId"
+        }
+      }
+    },
+    "DescribeSecondaryNetworkAclAssociationsResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclAssociations":{
+          "shape":"SecondaryNetworkAclAssociationList",
+          "locationName":"secondaryNetworkAclAssociationSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeSecondaryNetworkAclEntriesMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeSecondaryNetworkAclEntriesRequest":{
+      "type":"structure",
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeSecondaryNetworkAclEntriesMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeSecondaryNetworkAclEntriesResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclEntries":{
+          "shape":"SecondaryNetworkAclEntryList",
+          "locationName":"secondaryNetworkAclEntrySet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeSecondaryNetworkAclsMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeSecondaryNetworkAclsRequest":{
+      "type":"structure",
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeSecondaryNetworkAclsMaxResults"},
+        "NextToken":{"shape":"String"},
+        "SecondaryNetworkAclIds":{
+          "shape":"SecondaryNetworkAclIdList",
+          "locationName":"SecondaryNetworkAclId"
+        }
+      }
+    },
+    "DescribeSecondaryNetworkAclsResult":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAcls":{
+          "shape":"SecondaryNetworkAclList",
+          "locationName":"secondaryNetworkAclSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
     "DescribeSecondaryNetworksMaxResults":{
       "type":"integer",
       "max":1000,
@@ -26545,6 +27421,266 @@
         },
         "NextToken":{
           "shape":"NextToken",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest":{
+      "type":"structure",
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayAllowedAdvertisements":{
+          "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisementList",
+          "locationName":"virtualEdgeNetworkGatewayAllowedAdvertisementSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableAssociationIds":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociationIdList",
+          "locationName":"VirtualEdgeNetworkGatewayRouteTableAssociationId"
+        },
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableAssociations":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociationList",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableAssociationSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableFibMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayRouteTableId"],
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableId":{"shape":"VirtualEdgeNetworkGatewayRouteTableId"},
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableFibMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableFibResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRoutes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteFibEntryList",
+          "locationName":"virtualEdgeNetworkGatewayRouteSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableRibMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest":{
+      "type":"structure",
+      "required":["VirtualEdgeNetworkGatewayRouteTableId"],
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableId":{"shape":"VirtualEdgeNetworkGatewayRouteTableId"},
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTableRibMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTableRibResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRoutes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteRibEntryList",
+          "locationName":"virtualEdgeNetworkGatewayRouteSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTablesRequest":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableIds":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableIdList",
+          "locationName":"VirtualEdgeNetworkGatewayRouteTableId"
+        },
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRouteTablesResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTables":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableList",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRoutesMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkGatewayRoutesRequest":{
+      "type":"structure",
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkGatewayRoutesMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewayRoutesResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRoutes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteList",
+          "locationName":"virtualEdgeNetworkGatewayRouteSet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewaysMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkGatewaysRequest":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayIds":{
+          "shape":"VirtualEdgeNetworkGatewayIdList",
+          "locationName":"VirtualEdgeNetworkGatewayId"
+        },
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkGatewaysMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkGatewaysResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGateways":{
+          "shape":"VirtualEdgeNetworkGatewayList",
+          "locationName":"virtualEdgeNetworkGatewaySet"
+        },
+        "NextToken":{
+          "shape":"String",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "DescribeVirtualEdgeNetworkRouteServerPeersMaxResults":{
+      "type":"integer",
+      "max":1000,
+      "min":5
+    },
+    "DescribeVirtualEdgeNetworkRouteServerPeersRequest":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkRouteServerPeerIds":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerIdList",
+          "locationName":"VirtualEdgeNetworkRouteServerPeerId"
+        },
+        "DryRun":{"shape":"Boolean"},
+        "Filters":{
+          "shape":"FilterList",
+          "locationName":"Filter"
+        },
+        "MaxResults":{"shape":"DescribeVirtualEdgeNetworkRouteServerPeersMaxResults"},
+        "NextToken":{"shape":"String"}
+      }
+    },
+    "DescribeVirtualEdgeNetworkRouteServerPeersResult":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkRouteServerPeers":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerList",
+          "locationName":"virtualEdgeNetworkRouteServerPeerSet"
+        },
+        "NextToken":{
+          "shape":"String",
           "locationName":"nextToken"
         }
       }
@@ -38630,6 +39766,14 @@
         "InterfaceType":{
           "shape":"SecondaryInterfaceType",
           "locationName":"interfaceType"
+        },
+        "Ipv6Addresses":{
+          "shape":"InstanceSecondaryInterfaceIpv6AddressList",
+          "locationName":"ipv6AddressSet"
+        },
+        "VlanMode":{
+          "shape":"SecondaryInterfaceVlanMode",
+          "locationName":"vlanMode"
         }
       }
     },
@@ -38659,7 +39803,40 @@
         "NetworkCardIndex":{
           "shape":"Integer",
           "locationName":"networkCardIndex"
+        },
+        "EnaQueueCount":{
+          "shape":"Integer",
+          "locationName":"enaQueueCount"
         }
+      }
+    },
+    "InstanceSecondaryInterfaceIpv6Address":{
+      "type":"structure",
+      "members":{
+        "Ipv6Address":{
+          "shape":"String",
+          "locationName":"ipv6Address"
+        }
+      }
+    },
+    "InstanceSecondaryInterfaceIpv6AddressList":{
+      "type":"list",
+      "member":{
+        "shape":"InstanceSecondaryInterfaceIpv6Address",
+        "locationName":"item"
+      }
+    },
+    "InstanceSecondaryInterfaceIpv6AddressListRequest":{
+      "type":"list",
+      "member":{
+        "shape":"InstanceSecondaryInterfaceIpv6AddressRequest",
+        "locationName":"item"
+      }
+    },
+    "InstanceSecondaryInterfaceIpv6AddressRequest":{
+      "type":"structure",
+      "members":{
+        "Ipv6Address":{"shape":"String"}
       }
     },
     "InstanceSecondaryInterfaceList":{
@@ -38716,9 +39893,16 @@
           "locationName":"PrivateIpAddress"
         },
         "PrivateIpAddressCount":{"shape":"Integer"},
+        "Ipv6Addresses":{
+          "shape":"InstanceSecondaryInterfaceIpv6AddressListRequest",
+          "locationName":"Ipv6Address"
+        },
+        "Ipv6AddressCount":{"shape":"Integer"},
         "SecondarySubnetId":{"shape":"SecondarySubnetId"},
         "InterfaceType":{"shape":"SecondaryInterfaceType"},
-        "NetworkCardIndex":{"shape":"Integer"}
+        "NetworkCardIndex":{"shape":"Integer"},
+        "EnaQueueCount":{"shape":"Integer"},
+        "VlanMode":{"shape":"SecondaryInterfaceVlanMode"}
       }
     },
     "InstanceSet":{
@@ -41646,7 +42830,7 @@
     "IpamMaxResults":{
       "type":"integer",
       "max":1000,
-      "min":5
+      "min":1
     },
     "IpamMeteredAccount":{
       "type":"string",
@@ -42022,7 +43206,8 @@
         "custom",
         "subnet",
         "eip",
-        "anycast-ip-list"
+        "anycast-ip-list",
+        "virtual-edge-network-gateway-allowed-advertisement"
       ]
     },
     "IpamPoolAllocationSet":{
@@ -42036,7 +43221,8 @@
       "type":"string",
       "enum":[
         "ec2",
-        "global-services"
+        "global-services",
+        "virtual-edge-network"
       ]
     },
     "IpamPoolCidr":{
@@ -44319,6 +45505,22 @@
         "NetworkCardIndex":{
           "shape":"Integer",
           "locationName":"networkCardIndex"
+        },
+        "Ipv6Addresses":{
+          "shape":"LaunchTemplateSecondaryInterfaceIpv6AddressList",
+          "locationName":"ipv6AddressSet"
+        },
+        "Ipv6AddressCount":{
+          "shape":"Integer",
+          "locationName":"ipv6AddressCount"
+        },
+        "EnaQueueCount":{
+          "shape":"Integer",
+          "locationName":"enaQueueCount"
+        },
+        "VlanMode":{
+          "shape":"SecondaryInterfaceVlanMode",
+          "locationName":"vlanMode"
         }
       }
     },
@@ -44341,7 +45543,14 @@
         "PrivateIpAddressCount":{"shape":"Integer"},
         "SecondarySubnetId":{"shape":"SecondarySubnetId"},
         "InterfaceType":{"shape":"SecondaryInterfaceType"},
-        "NetworkCardIndex":{"shape":"Integer"}
+        "NetworkCardIndex":{"shape":"Integer"},
+        "Ipv6Addresses":{
+          "shape":"LaunchTemplateSecondaryInterfaceIpv6AddressListRequest",
+          "locationName":"Ipv6Address"
+        },
+        "Ipv6AddressCount":{"shape":"Integer"},
+        "EnaQueueCount":{"shape":"Integer"},
+        "VlanMode":{"shape":"SecondaryInterfaceVlanMode"}
       }
     },
     "LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestList":{
@@ -44535,6 +45744,35 @@
         "HostnameType":{"shape":"HostnameType"},
         "EnableResourceNameDnsARecord":{"shape":"Boolean"},
         "EnableResourceNameDnsAAAARecord":{"shape":"Boolean"}
+      }
+    },
+    "LaunchTemplateSecondaryInterfaceIpv6Address":{
+      "type":"structure",
+      "members":{
+        "Ipv6Address":{
+          "shape":"String",
+          "locationName":"ipv6Address"
+        }
+      }
+    },
+    "LaunchTemplateSecondaryInterfaceIpv6AddressList":{
+      "type":"list",
+      "member":{
+        "shape":"LaunchTemplateSecondaryInterfaceIpv6Address",
+        "locationName":"item"
+      }
+    },
+    "LaunchTemplateSecondaryInterfaceIpv6AddressListRequest":{
+      "type":"list",
+      "member":{
+        "shape":"LaunchTemplateSecondaryInterfaceIpv6AddressRequest",
+        "locationName":"item"
+      }
+    },
+    "LaunchTemplateSecondaryInterfaceIpv6AddressRequest":{
+      "type":"structure",
+      "members":{
+        "Ipv6Address":{"shape":"String"}
       }
     },
     "LaunchTemplateSet":{
@@ -52783,6 +54021,23 @@
         }
       }
     },
+    "RejectTransitGatewaySseConnectAttachmentRequest":{
+      "type":"structure",
+      "required":["TransitGatewayAttachmentId"],
+      "members":{
+        "TransitGatewayAttachmentId":{"shape":"TransitGatewayAttachmentId"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "RejectTransitGatewaySseConnectAttachmentResult":{
+      "type":"structure",
+      "members":{
+        "TransitGatewayAttachment":{
+          "shape":"TransitGatewayAttachment",
+          "locationName":"transitGatewayAttachment"
+        }
+      }
+    },
     "RejectTransitGatewayVpcAttachmentRequest":{
       "type":"structure",
       "required":["TransitGatewayAttachmentId"],
@@ -54517,7 +55772,13 @@
         "capacity-reservation-cancellation-quote",
         "application-status-check",
         "capacity-reservation-modification-quote",
-        "metric-category"
+        "secondary-network-acl",
+        "secondary-network-acl-association",
+        "metric-category",
+        "virtual-edge-network-gateway",
+        "virtual-edge-network-gateway-route-table",
+        "virtual-edge-network-gateway-route-table-association",
+        "virtual-edge-network-route-server-peer"
       ]
     },
     "ResourceTypeOption":{
@@ -56598,6 +57859,14 @@
         "Tags":{
           "shape":"TagList",
           "locationName":"tagSet"
+        },
+        "Ipv6Addresses":{
+          "shape":"SecondaryInterfaceIpv6AddressList",
+          "locationName":"ipv6AddressSet"
+        },
+        "VlanMode":{
+          "shape":"SecondaryInterfaceVlanMode",
+          "locationName":"vlanMode"
         }
       }
     },
@@ -56619,6 +57888,10 @@
         "DeviceIndex":{
           "shape":"Integer",
           "locationName":"deviceIndex"
+        },
+        "EnaQueueCount":{
+          "shape":"Integer",
+          "locationName":"enaQueueCount"
         },
         "InstanceId":{
           "shape":"String",
@@ -56659,6 +57932,22 @@
       "type":"list",
       "member":{
         "shape":"SecondaryInterfaceIpv4Address",
+        "locationName":"item"
+      }
+    },
+    "SecondaryInterfaceIpv6Address":{
+      "type":"structure",
+      "members":{
+        "Ipv6Address":{
+          "shape":"String",
+          "locationName":"ipv6Address"
+        }
+      }
+    },
+    "SecondaryInterfaceIpv6AddressList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryInterfaceIpv6Address",
         "locationName":"item"
       }
     },
@@ -56709,6 +57998,10 @@
       "type":"string",
       "enum":["secondary"]
     },
+    "SecondaryInterfaceVlanMode":{
+      "type":"string",
+      "enum":["access"]
+    },
     "SecondaryNetwork":{
       "type":"structure",
       "members":{
@@ -56728,6 +58021,10 @@
           "shape":"SecondaryNetworkType",
           "locationName":"type"
         },
+        "VlanMode":{
+          "shape":"SecondaryNetworkVlanMode",
+          "locationName":"vlanMode"
+        },
         "State":{
           "shape":"SecondaryNetworkState",
           "locationName":"state"
@@ -56743,8 +58040,315 @@
         "Tags":{
           "shape":"TagList",
           "locationName":"tagSet"
+        },
+        "AvailabilityZone":{
+          "shape":"AvailabilityZoneName",
+          "locationName":"availabilityZone"
+        },
+        "AvailabilityZoneId":{
+          "shape":"AvailabilityZoneId",
+          "locationName":"availabilityZoneId"
+        },
+        "DefaultNativeVlan":{
+          "shape":"BoxedInteger",
+          "locationName":"defaultNativeVlan"
         }
       }
+    },
+    "SecondaryNetworkAcl":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclId":{
+          "shape":"SecondaryNetworkAclId",
+          "locationName":"secondaryNetworkAclId"
+        },
+        "SecondaryNetworkAclArn":{
+          "shape":"String",
+          "locationName":"secondaryNetworkAclArn"
+        },
+        "SecondaryNetworkId":{
+          "shape":"SecondaryNetworkId",
+          "locationName":"secondaryNetworkId"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        },
+        "AvailabilityZoneId":{
+          "shape":"AvailabilityZoneId",
+          "locationName":"availabilityZoneId"
+        },
+        "AvailabilityZone":{
+          "shape":"AvailabilityZoneName",
+          "locationName":"availabilityZone"
+        },
+        "AddressType":{
+          "shape":"SecondaryNetworkAclAddressType",
+          "locationName":"addressType"
+        },
+        "State":{
+          "shape":"SecondaryNetworkAclState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        },
+        "Tags":{
+          "shape":"TagList",
+          "locationName":"tagSet"
+        }
+      }
+    },
+    "SecondaryNetworkAclAddressType":{
+      "type":"string",
+      "enum":[
+        "ipv4",
+        "ipv6"
+      ]
+    },
+    "SecondaryNetworkAclAssociation":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclAssociationId":{
+          "shape":"SecondaryNetworkAclAssociationId",
+          "locationName":"secondaryNetworkAclAssociationId"
+        },
+        "SecondaryNetworkAclAssociationArn":{
+          "shape":"String",
+          "locationName":"secondaryNetworkAclAssociationArn"
+        },
+        "SecondaryNetworkAclId":{
+          "shape":"SecondaryNetworkAclId",
+          "locationName":"secondaryNetworkAclId"
+        },
+        "SecondarySubnetId":{
+          "shape":"SecondarySubnetId",
+          "locationName":"secondarySubnetId"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        },
+        "AvailabilityZoneId":{
+          "shape":"AvailabilityZoneId",
+          "locationName":"availabilityZoneId"
+        },
+        "AvailabilityZone":{
+          "shape":"AvailabilityZoneName",
+          "locationName":"availabilityZone"
+        },
+        "State":{
+          "shape":"SecondaryNetworkAclAssociationState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        },
+        "Tags":{
+          "shape":"TagList",
+          "locationName":"tagSet"
+        }
+      }
+    },
+    "SecondaryNetworkAclAssociationId":{"type":"string"},
+    "SecondaryNetworkAclAssociationIdList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryNetworkAclAssociationId",
+        "locationName":"item"
+      }
+    },
+    "SecondaryNetworkAclAssociationList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryNetworkAclAssociation",
+        "locationName":"item"
+      }
+    },
+    "SecondaryNetworkAclAssociationState":{
+      "type":"string",
+      "enum":[
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "update-in-progress",
+        "update-complete",
+        "update-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed"
+      ]
+    },
+    "SecondaryNetworkAclEntry":{
+      "type":"structure",
+      "members":{
+        "SecondaryNetworkAclId":{
+          "shape":"SecondaryNetworkAclId",
+          "locationName":"secondaryNetworkAclId"
+        },
+        "RuleNumber":{
+          "shape":"BoxedInteger",
+          "locationName":"ruleNumber"
+        },
+        "Protocol":{
+          "shape":"BoxedInteger",
+          "locationName":"protocol"
+        },
+        "PortRange":{
+          "shape":"SecondaryNetworkAclEntryPortRange",
+          "locationName":"portRange"
+        },
+        "IcmpTypeCode":{
+          "shape":"SecondaryNetworkAclEntryIcmpTypeCode",
+          "locationName":"icmpTypeCode"
+        },
+        "Ipv4CidrBlock":{
+          "shape":"String",
+          "locationName":"ipv4CidrBlock"
+        },
+        "Ipv6CidrBlock":{
+          "shape":"String",
+          "locationName":"ipv6CidrBlock"
+        },
+        "Direction":{
+          "shape":"SecondaryNetworkAclEntryDirection",
+          "locationName":"direction"
+        },
+        "Action":{
+          "shape":"SecondaryNetworkAclEntryAction",
+          "locationName":"action"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        }
+      }
+    },
+    "SecondaryNetworkAclEntryAction":{
+      "type":"string",
+      "enum":[
+        "allow",
+        "deny"
+      ]
+    },
+    "SecondaryNetworkAclEntryDirection":{
+      "type":"string",
+      "enum":[
+        "ingress",
+        "egress"
+      ]
+    },
+    "SecondaryNetworkAclEntryIcmpTypeCode":{
+      "type":"structure",
+      "members":{
+        "Code":{
+          "shape":"BoxedInteger",
+          "locationName":"code"
+        },
+        "Type":{
+          "shape":"BoxedInteger",
+          "locationName":"type"
+        }
+      }
+    },
+    "SecondaryNetworkAclEntryIcmpTypeCodeRequest":{
+      "type":"structure",
+      "members":{
+        "Code":{"shape":"BoxedInteger"},
+        "Type":{"shape":"BoxedInteger"}
+      }
+    },
+    "SecondaryNetworkAclEntryKeyRequest":{
+      "type":"structure",
+      "members":{
+        "Direction":{"shape":"SecondaryNetworkAclEntryDirection"},
+        "RuleNumber":{"shape":"BoxedInteger"}
+      }
+    },
+    "SecondaryNetworkAclEntryKeyRequestList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryNetworkAclEntryKeyRequest",
+        "locationName":"item"
+      }
+    },
+    "SecondaryNetworkAclEntryList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryNetworkAclEntry",
+        "locationName":"item"
+      }
+    },
+    "SecondaryNetworkAclEntryPortRange":{
+      "type":"structure",
+      "members":{
+        "From":{
+          "shape":"BoxedInteger",
+          "locationName":"from"
+        },
+        "To":{
+          "shape":"BoxedInteger",
+          "locationName":"to"
+        }
+      }
+    },
+    "SecondaryNetworkAclEntryPortRangeRequest":{
+      "type":"structure",
+      "members":{
+        "From":{"shape":"BoxedInteger"},
+        "To":{"shape":"BoxedInteger"}
+      }
+    },
+    "SecondaryNetworkAclEntryRequest":{
+      "type":"structure",
+      "members":{
+        "Action":{"shape":"SecondaryNetworkAclEntryAction"},
+        "Direction":{"shape":"SecondaryNetworkAclEntryDirection"},
+        "IcmpTypeCode":{"shape":"SecondaryNetworkAclEntryIcmpTypeCodeRequest"},
+        "Ipv4CidrBlock":{"shape":"String"},
+        "Ipv6CidrBlock":{"shape":"String"},
+        "PortRange":{"shape":"SecondaryNetworkAclEntryPortRangeRequest"},
+        "Protocol":{"shape":"BoxedInteger"},
+        "RuleNumber":{"shape":"BoxedInteger"}
+      }
+    },
+    "SecondaryNetworkAclEntryRequestList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryNetworkAclEntryRequest",
+        "locationName":"item"
+      }
+    },
+    "SecondaryNetworkAclId":{"type":"string"},
+    "SecondaryNetworkAclIdList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryNetworkAclId",
+        "locationName":"item"
+      }
+    },
+    "SecondaryNetworkAclList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondaryNetworkAcl",
+        "locationName":"item"
+      }
+    },
+    "SecondaryNetworkAclState":{
+      "type":"string",
+      "enum":[
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "update-in-progress",
+        "update-complete",
+        "update-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed"
+      ]
     },
     "SecondaryNetworkCidrAssociationId":{"type":"string"},
     "SecondaryNetworkCidrBlockAssociationState":{
@@ -56815,7 +58419,14 @@
     "SecondaryNetworkSupportedFlag":{"type":"boolean"},
     "SecondaryNetworkType":{
       "type":"string",
-      "enum":["rdma"]
+      "enum":[
+        "rdma",
+        "virtual-edge"
+      ]
+    },
+    "SecondaryNetworkVlanMode":{
+      "type":"string",
+      "enum":["access"]
     },
     "SecondarySubnet":{
       "type":"structure",
@@ -56863,6 +58474,10 @@
         "Tags":{
           "shape":"TagList",
           "locationName":"tagSet"
+        },
+        "Ipv6CidrBlockAssociations":{
+          "shape":"SecondarySubnetIpv6CidrBlockAssociationList",
+          "locationName":"ipv6CidrBlockAssociationSet"
         }
       }
     },
@@ -56911,6 +58526,34 @@
       "type":"list",
       "member":{
         "shape":"SecondarySubnetIpv4CidrBlockAssociation",
+        "locationName":"item"
+      }
+    },
+    "SecondarySubnetIpv6CidrBlockAssociation":{
+      "type":"structure",
+      "members":{
+        "AssociationId":{
+          "shape":"SecondarySubnetCidrAssociationId",
+          "locationName":"associationId"
+        },
+        "Ipv6CidrBlock":{
+          "shape":"String",
+          "locationName":"ipv6CidrBlock"
+        },
+        "State":{
+          "shape":"SecondarySubnetCidrBlockAssociationState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        }
+      }
+    },
+    "SecondarySubnetIpv6CidrBlockAssociationList":{
+      "type":"list",
+      "member":{
+        "shape":"SecondarySubnetIpv6CidrBlockAssociation",
         "locationName":"item"
       }
     },
@@ -60640,7 +62283,8 @@
         "peering",
         "tgw-peering",
         "network-function",
-        "client-vpn"
+        "client-vpn",
+        "sse-connect"
       ]
     },
     "TransitGatewayAttachmentState":{
@@ -63930,6 +65574,802 @@
         "shape":"VgwTelemetry",
         "locationName":"item"
       }
+    },
+    "VirtualEdgeNetworkGateway":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayId":{
+          "shape":"VirtualEdgeNetworkGatewayId",
+          "locationName":"virtualEdgeNetworkGatewayId"
+        },
+        "VirtualEdgeNetworkGatewayArn":{
+          "shape":"String",
+          "locationName":"virtualEdgeNetworkGatewayArn"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        },
+        "SecondaryNetworkId":{
+          "shape":"SecondaryNetworkId",
+          "locationName":"secondaryNetworkId"
+        },
+        "AvailabilityZoneId":{
+          "shape":"String",
+          "locationName":"availabilityZoneId"
+        },
+        "AvailabilityZone":{
+          "shape":"String",
+          "locationName":"availabilityZone"
+        },
+        "State":{
+          "shape":"VirtualEdgeNetworkGatewayState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        },
+        "Tags":{
+          "shape":"TagList",
+          "locationName":"tagSet"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayAllowedAdvertisement":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayId":{
+          "shape":"VirtualEdgeNetworkGatewayId",
+          "locationName":"virtualEdgeNetworkGatewayId"
+        },
+        "IpamPoolId":{
+          "shape":"IpamPoolId",
+          "locationName":"ipamPoolId"
+        },
+        "Ipv4CidrBlock":{
+          "shape":"String",
+          "locationName":"ipv4CidrBlock"
+        },
+        "Ipv6CidrBlock":{
+          "shape":"String",
+          "locationName":"ipv6CidrBlock"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        },
+        "State":{
+          "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisementState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        },
+        "Types":{
+          "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList",
+          "locationName":"typeSet"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayAllowedAdvertisementList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisement",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayAllowedAdvertisementState":{
+      "type":"string",
+      "enum":[
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayAllowedAdvertisementType":{
+      "type":"string",
+      "enum":[
+        "internet",
+        "aws-global-network"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayAllowedAdvertisementType",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayDestinationCidrBlockList":{
+      "type":"list",
+      "member":{
+        "shape":"String",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayId":{"type":"string"},
+    "VirtualEdgeNetworkGatewayIdList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayId",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGateway",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRoute":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableId":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableId",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableId"
+        },
+        "Ipv4DestinationCidrBlock":{
+          "shape":"String",
+          "locationName":"ipv4DestinationCidrBlock"
+        },
+        "Ipv6DestinationCidrBlock":{
+          "shape":"String",
+          "locationName":"ipv6DestinationCidrBlock"
+        },
+        "TargetType":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTargetType",
+          "locationName":"targetType"
+        },
+        "Targets":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTargetList",
+          "locationName":"targetSet"
+        },
+        "ReachabilityScopes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteReachabilityScopeList",
+          "locationName":"reachabilityScopeSet"
+        },
+        "RoutePreference":{
+          "shape":"VirtualEdgeNetworkGatewayRoutePreference",
+          "locationName":"routePreference"
+        },
+        "Mtu":{
+          "shape":"BoxedInteger",
+          "locationName":"mtu"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteAnnouncementTarget":{
+      "type":"string",
+      "enum":[
+        "local",
+        "aws-global-network",
+        "internet"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteBorderScope":{
+      "type":"string",
+      "enum":[
+        "region",
+        "continental",
+        "global"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteFibEntry":{
+      "type":"structure",
+      "members":{
+        "Ipv4DestinationCidrBlock":{
+          "shape":"String",
+          "locationName":"ipv4DestinationCidrBlock"
+        },
+        "Ipv6DestinationCidrBlock":{
+          "shape":"String",
+          "locationName":"ipv6DestinationCidrBlock"
+        },
+        "TargetType":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTargetType",
+          "locationName":"targetType"
+        },
+        "Targets":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTargetList",
+          "locationName":"targetSet"
+        },
+        "Mtu":{
+          "shape":"BoxedInteger",
+          "locationName":"mtu"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteFibEntryList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteFibEntry",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteFilteredReason":{
+      "type":"string",
+      "enum":[
+        "route-propagation-disabled",
+        "prefix-not-allowed",
+        "bogon-or-martian",
+        "prefix-length-exceeded",
+        "prefix-limit-exceeded",
+        "transit-violation",
+        "dampened",
+        "another-route-preferred",
+        "private-prefix-requires-community",
+        "invalid-prepend-value",
+        "invalid-scope-community-value",
+        "internal-error"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteInternetScope":{
+      "type":"string",
+      "enum":["city"]
+    },
+    "VirtualEdgeNetworkGatewayRouteList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRoute",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteOrigin":{
+      "type":"string",
+      "enum":[
+        "create-virtual-edge-network-gateway-route",
+        "route-server-peer-endpoint-1",
+        "route-server-peer-endpoint-2"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRoutePreference":{"type":"integer"},
+    "VirtualEdgeNetworkGatewayRouteReachabilityScope":{
+      "type":"string",
+      "enum":[
+        "internet",
+        "aws-global-network"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteReachabilityScopeList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteReachabilityScope",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteRequest":{
+      "type":"structure",
+      "members":{
+        "Ipv4DestinationCidrBlock":{"shape":"String"},
+        "Ipv6DestinationCidrBlock":{"shape":"String"},
+        "TargetType":{"shape":"VirtualEdgeNetworkGatewayRouteTargetType"},
+        "Targets":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTargetRequestList",
+          "locationName":"Target"
+        },
+        "ReachabilityScopes":{
+          "shape":"VirtualEdgeNetworkGatewayRouteReachabilityScopeList",
+          "locationName":"ReachabilityScope"
+        },
+        "RoutePreference":{"shape":"BoxedInteger"}
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteRequestList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteRequest",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteRibEntry":{
+      "type":"structure",
+      "members":{
+        "Ipv4DestinationCidrBlock":{
+          "shape":"String",
+          "locationName":"ipv4DestinationCidrBlock"
+        },
+        "Ipv6DestinationCidrBlock":{
+          "shape":"String",
+          "locationName":"ipv6DestinationCidrBlock"
+        },
+        "TargetType":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTargetType",
+          "locationName":"targetType"
+        },
+        "Targets":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTargetList",
+          "locationName":"targetSet"
+        },
+        "AnnouncementTarget":{
+          "shape":"VirtualEdgeNetworkGatewayRouteAnnouncementTarget",
+          "locationName":"announcementTarget"
+        },
+        "BorderScope":{
+          "shape":"VirtualEdgeNetworkGatewayRouteBorderScope",
+          "locationName":"borderScope"
+        },
+        "InternetScope":{
+          "shape":"VirtualEdgeNetworkGatewayRouteInternetScope",
+          "locationName":"internetScope"
+        },
+        "PrependCount":{
+          "shape":"BoxedInteger",
+          "locationName":"prependCount"
+        },
+        "RoutePreference":{
+          "shape":"VirtualEdgeNetworkGatewayRoutePreference",
+          "locationName":"routePreference"
+        },
+        "Origin":{
+          "shape":"VirtualEdgeNetworkGatewayRouteOrigin",
+          "locationName":"origin"
+        },
+        "Status":{
+          "shape":"VirtualEdgeNetworkGatewayRouteStatus",
+          "locationName":"status"
+        },
+        "AsPathLength":{
+          "shape":"BoxedInteger",
+          "locationName":"asPathLength"
+        },
+        "Med":{
+          "shape":"BoxedInteger",
+          "locationName":"med"
+        },
+        "LocalPref":{
+          "shape":"BoxedInteger",
+          "locationName":"localPref"
+        },
+        "Mtu":{
+          "shape":"BoxedInteger",
+          "locationName":"mtu"
+        },
+        "Filtered":{
+          "shape":"Boolean",
+          "locationName":"filtered"
+        },
+        "FilteredReason":{
+          "shape":"VirtualEdgeNetworkGatewayRouteFilteredReason",
+          "locationName":"filteredReason"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteRibEntryList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteRibEntry",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteStatus":{
+      "type":"string",
+      "enum":[
+        "active",
+        "mismatch"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteTable":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableId":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableId",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableId"
+        },
+        "VirtualEdgeNetworkGatewayRouteTableArn":{
+          "shape":"String",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableArn"
+        },
+        "VirtualEdgeNetworkGatewayId":{
+          "shape":"VirtualEdgeNetworkGatewayId",
+          "locationName":"virtualEdgeNetworkGatewayId"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        },
+        "AddressType":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAddressType",
+          "locationName":"addressType"
+        },
+        "AvailabilityZoneId":{
+          "shape":"String",
+          "locationName":"availabilityZoneId"
+        },
+        "AvailabilityZone":{
+          "shape":"String",
+          "locationName":"availabilityZone"
+        },
+        "State":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        },
+        "Tags":{
+          "shape":"TagList",
+          "locationName":"tagSet"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAddressType":{
+      "type":"string",
+      "enum":[
+        "ipv4",
+        "ipv6"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociation":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkGatewayRouteTableAssociationId":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociationId",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableAssociationId"
+        },
+        "VirtualEdgeNetworkGatewayRouteTableAssociationArn":{
+          "shape":"String",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableAssociationArn"
+        },
+        "VirtualEdgeNetworkGatewayRouteTableId":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableId",
+          "locationName":"virtualEdgeNetworkGatewayRouteTableId"
+        },
+        "SecondarySubnetId":{
+          "shape":"SecondarySubnetId",
+          "locationName":"secondarySubnetId"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        },
+        "AvailabilityZoneId":{
+          "shape":"String",
+          "locationName":"availabilityZoneId"
+        },
+        "AvailabilityZone":{
+          "shape":"String",
+          "locationName":"availabilityZone"
+        },
+        "BgpOptions":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions",
+          "locationName":"bgpOptions"
+        },
+        "State":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociationState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        },
+        "Tags":{
+          "shape":"TagList",
+          "locationName":"tagSet"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions":{
+      "type":"structure",
+      "members":{
+        "RoutePropagationEnabled":{
+          "shape":"Boolean",
+          "locationName":"routePropagationEnabled"
+        },
+        "RouteFilter":{
+          "shape":"VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter",
+          "locationName":"routeFilter"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest":{
+      "type":"structure",
+      "members":{
+        "RoutePropagationEnabled":{"shape":"BoxedBoolean"},
+        "RouteFilter":{"shape":"VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest"}
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociationId":{"type":"string"},
+    "VirtualEdgeNetworkGatewayRouteTableAssociationIdList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteTableAssociationId",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociationList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteTableAssociation",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter":{
+      "type":"structure",
+      "members":{
+        "MaxPrefixLength":{
+          "shape":"BoxedInteger",
+          "locationName":"maxPrefixLength"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest":{
+      "type":"structure",
+      "members":{
+        "MaxPrefixLength":{"shape":"BoxedInteger"}
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableAssociationState":{
+      "type":"string",
+      "enum":[
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "update-in-progress",
+        "update-complete",
+        "update-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteTableId":{"type":"string"},
+    "VirtualEdgeNetworkGatewayRouteTableIdList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteTableId",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteTable",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTableState":{
+      "type":"string",
+      "enum":[
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "update-in-progress",
+        "update-complete",
+        "update-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteTarget":{
+      "type":"structure",
+      "members":{
+        "SecondarySubnetId":{
+          "shape":"SecondarySubnetId",
+          "locationName":"secondarySubnetId"
+        },
+        "SecondaryInterfaceId":{
+          "shape":"SecondaryInterfaceId",
+          "locationName":"secondaryInterfaceId"
+        },
+        "Ipv4Address":{
+          "shape":"String",
+          "locationName":"ipv4Address"
+        },
+        "Ipv6Address":{
+          "shape":"String",
+          "locationName":"ipv6Address"
+        },
+        "Weight":{
+          "shape":"VirtualEdgeNetworkGatewayRouteWeight",
+          "locationName":"weight"
+        }
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTargetList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteTarget",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTargetRequest":{
+      "type":"structure",
+      "members":{
+        "SecondarySubnetId":{"shape":"SecondarySubnetId"},
+        "SecondaryInterfaceId":{"shape":"SecondaryInterfaceId"},
+        "Ipv4Address":{"shape":"String"},
+        "Ipv6Address":{"shape":"String"},
+        "Weight":{"shape":"VirtualEdgeNetworkGatewayRouteWeight"}
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTargetRequestList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkGatewayRouteTargetRequest",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkGatewayRouteTargetType":{
+      "type":"string",
+      "enum":[
+        "blackhole",
+        "internet",
+        "subnet"
+      ]
+    },
+    "VirtualEdgeNetworkGatewayRouteWeight":{"type":"integer"},
+    "VirtualEdgeNetworkGatewayState":{
+      "type":"string",
+      "enum":[
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "update-in-progress",
+        "update-complete",
+        "update-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed"
+      ]
+    },
+    "VirtualEdgeNetworkRouteServerPeer":{
+      "type":"structure",
+      "members":{
+        "VirtualEdgeNetworkRouteServerPeerId":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerId",
+          "locationName":"virtualEdgeNetworkRouteServerPeerId"
+        },
+        "VirtualEdgeNetworkRouteServerPeerArn":{
+          "shape":"String",
+          "locationName":"virtualEdgeNetworkRouteServerPeerArn"
+        },
+        "SecondarySubnetId":{
+          "shape":"SecondarySubnetId",
+          "locationName":"secondarySubnetId"
+        },
+        "OwnerId":{
+          "shape":"String",
+          "locationName":"ownerId"
+        },
+        "AvailabilityZoneId":{
+          "shape":"String",
+          "locationName":"availabilityZoneId"
+        },
+        "AvailabilityZone":{
+          "shape":"String",
+          "locationName":"availabilityZone"
+        },
+        "AmazonSideAsn":{
+          "shape":"Long",
+          "locationName":"amazonSideAsn"
+        },
+        "Ipv4PeerAddressRange":{
+          "shape":"String",
+          "locationName":"ipv4PeerAddressRange"
+        },
+        "Ipv6PeerAddressRange":{
+          "shape":"String",
+          "locationName":"ipv6PeerAddressRange"
+        },
+        "BgpOptions":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerBgpOptions",
+          "locationName":"bgpOptions"
+        },
+        "State":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerState",
+          "locationName":"state"
+        },
+        "StateReason":{
+          "shape":"String",
+          "locationName":"stateReason"
+        },
+        "Tags":{
+          "shape":"TagList",
+          "locationName":"tagSet"
+        },
+        "RouteServerEndpoint":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerEndpoint",
+          "locationName":"routeServerEndpoint"
+        }
+      }
+    },
+    "VirtualEdgeNetworkRouteServerPeerBfdConfiguration":{
+      "type":"structure",
+      "members":{
+        "Duration":{
+          "shape":"BoxedInteger",
+          "locationName":"duration"
+        },
+        "Multiplier":{
+          "shape":"BoxedInteger",
+          "locationName":"multiplier"
+        }
+      }
+    },
+    "VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest":{
+      "type":"structure",
+      "members":{
+        "Duration":{"shape":"BoxedInteger"},
+        "Multiplier":{"shape":"BoxedInteger"}
+      }
+    },
+    "VirtualEdgeNetworkRouteServerPeerBgpOptions":{
+      "type":"structure",
+      "members":{
+        "PeerAsn":{
+          "shape":"Long",
+          "locationName":"peerAsn"
+        },
+        "PeerLivenessDetection":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerLivenessDetection",
+          "locationName":"peerLivenessDetection"
+        },
+        "BfdConfiguration":{
+          "shape":"VirtualEdgeNetworkRouteServerPeerBfdConfiguration",
+          "locationName":"bfdConfiguration"
+        }
+      }
+    },
+    "VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest":{
+      "type":"structure",
+      "required":["PeerAsn"],
+      "members":{
+        "PeerAsn":{"shape":"BoxedLong"},
+        "PeerLivenessDetection":{"shape":"VirtualEdgeNetworkRouteServerPeerLivenessDetection"},
+        "BfdConfiguration":{"shape":"VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest"}
+      }
+    },
+    "VirtualEdgeNetworkRouteServerPeerEndpoint":{
+      "type":"string",
+      "enum":[
+        "endpoint-1",
+        "endpoint-2"
+      ]
+    },
+    "VirtualEdgeNetworkRouteServerPeerId":{"type":"string"},
+    "VirtualEdgeNetworkRouteServerPeerIdList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkRouteServerPeerId",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkRouteServerPeerList":{
+      "type":"list",
+      "member":{
+        "shape":"VirtualEdgeNetworkRouteServerPeer",
+        "locationName":"item"
+      }
+    },
+    "VirtualEdgeNetworkRouteServerPeerLivenessDetection":{
+      "type":"string",
+      "enum":[
+        "bgp-keepalive",
+        "bfd"
+      ]
+    },
+    "VirtualEdgeNetworkRouteServerPeerState":{
+      "type":"string",
+      "enum":[
+        "create-in-progress",
+        "create-complete",
+        "create-failed",
+        "delete-in-progress",
+        "delete-complete",
+        "delete-failed"
+      ]
     },
     "VirtualizationType":{
       "type":"string",

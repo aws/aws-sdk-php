@@ -152,6 +152,24 @@
       ],
       "idempotent":true
     },
+    "CreateLocalBackupVault":{
+      "name":"CreateLocalBackupVault",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/local-backup-vaults/{backupVaultName}"
+      },
+      "input":{"shape":"CreateLocalBackupVaultInput"},
+      "output":{"shape":"CreateLocalBackupVaultOutput"},
+      "errors":[
+        {"shape":"AlreadyExistsException"},
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"MissingParameterValueException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ServiceUnavailableException"}
+      ],
+      "idempotent":true
+    },
     "CreateLogicallyAirGappedBackupVault":{
       "name":"CreateLogicallyAirGappedBackupVault",
       "http":{
@@ -321,7 +339,8 @@
         {"shape":"InvalidParameterValueException"},
         {"shape":"MissingParameterValueException"},
         {"shape":"ServiceUnavailableException"},
-        {"shape":"InvalidRequestException"}
+        {"shape":"InvalidRequestException"},
+        {"shape":"ConflictException"}
       ],
       "idempotent":true
     },
@@ -2112,7 +2131,8 @@
         "EnableContinuousBackup":{"shape":"Boolean"},
         "ScheduleExpressionTimezone":{"shape":"Timezone"},
         "IndexActions":{"shape":"IndexActions"},
-        "ScanActions":{"shape":"ScanActions"}
+        "ScanActions":{"shape":"ScanActions"},
+        "LocalBackupConfiguration":{"shape":"LocalBackupConfiguration"}
       }
     },
     "BackupRuleInput":{
@@ -2134,7 +2154,8 @@
         "EnableContinuousBackup":{"shape":"Boolean"},
         "ScheduleExpressionTimezone":{"shape":"Timezone"},
         "IndexActions":{"shape":"IndexActions"},
-        "ScanActions":{"shape":"ScanActions"}
+        "ScanActions":{"shape":"ScanActions"},
+        "LocalBackupConfiguration":{"shape":"LocalBackupConfiguration"}
       }
     },
     "BackupRuleName":{
@@ -2213,6 +2234,11 @@
         "EKS_BACKUP_OBJECT_FAILED",
         "EKS_RESTORE_MODIFICATION_SUCCESS",
         "EKS_RESTORE_MODIFICATION_FAILED",
+        "LOG_BACKUP_PENDING",
+        "LOG_BACKUP_CAPTURING",
+        "LOG_BACKUP_NOT_CAPTURING",
+        "LOG_BACKUP_UNKNOWN",
+        "LOG_BACKUP_RANGE_BREAK",
         "ACCESS_POINT_AVAILABLE",
         "ACCESS_POINT_CREATION_FAILED",
         "ACCESS_POINT_DELETED",
@@ -2244,7 +2270,8 @@
         "MinRetentionDays":{"shape":"Long"},
         "MaxRetentionDays":{"shape":"Long"},
         "LockDate":{"shape":"timestamp"},
-        "EncryptionKeyType":{"shape":"EncryptionKeyType"}
+        "EncryptionKeyType":{"shape":"EncryptionKeyType"},
+        "ApplianceArn":{"shape":"ARN"}
       }
     },
     "BackupVaultName":{
@@ -2612,6 +2639,36 @@
         "LegalHoldArn":{"shape":"ARN"},
         "CreationDate":{"shape":"timestamp"},
         "RecoveryPointSelection":{"shape":"RecoveryPointSelection"}
+      }
+    },
+    "CreateLocalBackupVaultInput":{
+      "type":"structure",
+      "required":[
+        "ApplianceArn",
+        "BackupVaultName",
+        "EncryptionKeyArn"
+      ],
+      "members":{
+        "ApplianceArn":{"shape":"string"},
+        "BackupVaultName":{
+          "shape":"BackupVaultName",
+          "location":"uri",
+          "locationName":"backupVaultName"
+        },
+        "BackupVaultTags":{"shape":"Tags"},
+        "EncryptionKeyArn":{"shape":"ARN"},
+        "CreatorRequestId":{
+          "shape":"string",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateLocalBackupVaultOutput":{
+      "type":"structure",
+      "members":{
+        "BackupVaultName":{"shape":"BackupVaultName"},
+        "BackupVaultArn":{"shape":"ARN"},
+        "CreationDate":{"shape":"timestamp"}
       }
     },
     "CreateLogicallyAirGappedBackupVaultInput":{
@@ -3055,7 +3112,8 @@
         "ChildJobsInState":{"shape":"BackupJobChildJobsInState"},
         "ResourceName":{"shape":"string"},
         "InitiationDate":{"shape":"timestamp"},
-        "MessageCategory":{"shape":"string"}
+        "MessageCategory":{"shape":"string"},
+        "JobStatusCode":{"shape":"string"}
       }
     },
     "DescribeBackupVaultInput":{
@@ -3093,7 +3151,8 @@
         "MpaApprovalTeamArn":{"shape":"ARN"},
         "MpaSessionArn":{"shape":"ARN"},
         "LatestMpaApprovalTeamUpdate":{"shape":"LatestMpaApprovalTeamUpdate"},
-        "EncryptionKeyType":{"shape":"EncryptionKeyType"}
+        "EncryptionKeyType":{"shape":"EncryptionKeyType"},
+        "ApplianceArn":{"shape":"ARN"}
       }
     },
     "DescribeCopyJobInput":{
@@ -3620,7 +3679,8 @@
         "BackupVaultName":{"shape":"BackupVaultName"},
         "BackupVaultArn":{"shape":"ARN"},
         "SNSTopicArn":{"shape":"ARN"},
-        "BackupVaultEvents":{"shape":"BackupVaultEvents"}
+        "BackupVaultEvents":{"shape":"BackupVaultEvents"},
+        "ReportsInS3":{"shape":"ReportsInS3Configuration"}
       }
     },
     "GetLegalHoldInput":{
@@ -4031,7 +4091,10 @@
     },
     "LifecycleDeleteAfterEvent":{
       "type":"string",
-      "enum":["DELETE_AFTER_COPY"]
+      "enum":[
+        "DELETE_AFTER_COPY",
+        "DELETE_AFTER_NEXT_BACKUP"
+      ]
     },
     "LimitExceededException":{
       "type":"structure",
@@ -5326,6 +5389,15 @@
         "NextToken":{"shape":"string"}
       }
     },
+    "LocalBackupConfiguration":{
+      "type":"structure",
+      "required":["DeleteAfterDays"],
+      "members":{
+        "BackupToLocalVaultOnly":{"shape":"Boolean"},
+        "DeleteAfterDays":{"shape":"Long"},
+        "DeleteAfterNextBackup":{"shape":"Boolean"}
+      }
+    },
     "Long":{"type":"long"},
     "MalwareScanner":{
       "type":"string",
@@ -5444,7 +5516,8 @@
           "locationName":"backupVaultName"
         },
         "SNSTopicArn":{"shape":"ARN"},
-        "BackupVaultEvents":{"shape":"BackupVaultEvents"}
+        "BackupVaultEvents":{"shape":"BackupVaultEvents"},
+        "ReportsInS3":{"shape":"ReportsInS3Configuration"}
       }
     },
     "PutRestoreValidationResultInput":{
@@ -5649,6 +5722,20 @@
         "Accounts":{"shape":"stringList"},
         "OrganizationUnits":{"shape":"stringList"},
         "Regions":{"shape":"stringList"}
+      }
+    },
+    "ReportsInS3Configuration":{
+      "type":"structure",
+      "required":[
+        "BucketName",
+        "ExpectedBucketOwner",
+        "ResourceTypes"
+      ],
+      "members":{
+        "BucketName":{"shape":"S3BucketName"},
+        "KeyPrefix":{"shape":"S3KeyPrefix"},
+        "ExpectedBucketOwner":{"shape":"AccountId"},
+        "ResourceTypes":{"shape":"ResourceTypes"}
       }
     },
     "RequesterComment":{
@@ -6029,6 +6116,17 @@
         "SNAPSHOTS",
         "CONTINUOUS_AND_SNAPSHOTS"
       ]
+    },
+    "S3BucketName":{
+      "type":"string",
+      "max":63,
+      "min":3,
+      "pattern":"^[a-z0-9]+([.\\-][a-z0-9]+)*$"
+    },
+    "S3KeyPrefix":{
+      "type":"string",
+      "max":200,
+      "min":0
     },
     "ScanAction":{
       "type":"structure",
@@ -6794,7 +6892,8 @@
       "enum":[
         "BACKUP_VAULT",
         "LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
-        "RESTORE_ACCESS_BACKUP_VAULT"
+        "RESTORE_ACCESS_BACKUP_VAULT",
+        "LOCAL_BACKUP_VAULT"
       ]
     },
     "WindowMinutes":{"type":"long"},

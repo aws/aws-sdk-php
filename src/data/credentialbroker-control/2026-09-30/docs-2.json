@@ -1,0 +1,1005 @@
+{
+  "version": "2.0",
+  "service": "<p><fullname>AWS IAM CredentialBroker Control</fullname> <p>AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers and authorization servers on behalf of your workloads, so the workloads never handle long-lived secrets directly.</p></p>",
+  "operations": {
+    "CreateCredentialProvider": "<p>Creates a CredentialProvider under a parent CredentialProviderPool. The provider type is determined by which member of <code>providerConfigurationInput</code> you set: <code>oauthConfiguration</code> creates an <code>OAUTH</code> provider, <code>apiKeyConfiguration</code> an <code>API_KEY</code> provider. Set exactly one. The operation always returns 202 Accepted.</p> <p>Creation is asynchronous. The provider is returned with a transitional <code>status</code> and reaches <code>READY</code> or <code>FAILED</code> on its own; poll <code>GetCredentialProvider</code> to observe the transition.</p> <p>Credentials this provider caches are encrypted under the parent pool's encryption configuration unless the provider overrides it. Within <code>oauthConfiguration</code>, set <code>providerEncryptionConfiguration</code> to a customer managed key to use that key in place of the pool's, or to <code>inheritFromPool</code> to follow the pool. A provider cannot select service-managed encryption on its own, the only way to use the service-owned key is to inherit it from a pool configured that way. An OAuth provider's response reports which applies in <code>encryptionSource</code>, as <code>INHERITED</code> or <code>PROVIDER_OVERRIDE</code>, alongside the resolved <code>encryptionConfiguration</code>.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs these actions on your behalf, each only when the request calls for it: <code>secretsmanager:GetSecretValue</code> and <code>secretsmanager:DescribeSecret</code> when the provider references a secret you own; <code>secretsmanager:CreateSecret</code> when you supply the credential value instead, so that the service stores it in a secret it creates; and <code>kms:CreateGrant</code>, <code>kms:DescribeKey</code>, <code>kms:GenerateDataKeyWithoutPlaintext</code>, <code>kms:ReEncryptFrom</code>, <code>kms:ReEncryptTo</code>, <code>kms:Encrypt</code>, and <code>kms:Decrypt</code> when a customer managed KMS key is in use.</p>",
+    "CreateCredentialProviderPool": "<p>Creates a CredentialProviderPool. The customer provides the pool name; the service generates the pool id and ARN.</p> <p>Creation is asynchronous. The operation returns the pool with a transitional <code>status</code>, and the pool reaches <code>READY</code> or <code>FAILED</code> on its own; poll <code>GetCredentialProviderPool</code> to observe the transition.</p> <p>The encryption configuration you set here governs every credential provider in the pool: a provider encrypts the credentials it caches under the pool's configuration unless it overrides that with a customer managed key of its own. A provider that inherits follows the pool, so setting or changing the pool's key later moves those providers onto the new key, while a provider that set its own key is unaffected.</p> <p> <b>Required permissions:</b> this operation needs additional permissions depending on how you configure the pool. If you associate an IAM Identity Center instance, you also need <code>sso:CreateApplication</code>, <code>sso:PutApplicationAuthenticationMethod</code>, <code>sso:PutApplicationGrant</code>, and <code>sso:PutApplicationAssignmentConfiguration</code>. If you encrypt with a customer managed KMS key, you also need <code>kms:CreateGrant</code> and <code>kms:DescribeKey</code> on that key.</p>",
+    "DeleteCredentialProvider": "<p>Accepts an asynchronous request to delete a CredentialProvider of any provider type.</p> <p>The operation is idempotent. Poll <code>GetCredentialProvider</code> until it returns a resource-not-found error to observe that deletion has finished.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs <code>secretsmanager:DeleteSecret</code> on your behalf, but only when the provider's credential is held in a secret the service created. A provider that references a secret you own leaves that secret untouched.</p>",
+    "DeleteCredentialProviderPool": "<p>Deletes a CredentialProviderPool. Deletion is asynchronous; the pool transitions to DELETING.</p> <p>The operation is idempotent. Poll <code>GetCredentialProviderPool</code> until it returns a resource-not-found error to observe that deletion has finished.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs <code>sso:DeleteApplication</code> on your behalf, but only when the pool is associated with an IAM Identity Center instance.</p>",
+    "GetCredentialProvider": "<p>Retrieves a CredentialProvider of any provider type. Credential material is never returned: the response reports the Amazon Resource Name of the secret holding each credential, not its value. Nor does the response include the provider's tags; call <code>ListTagsForResource</code> for those.</p> <p>This is also the operation to poll while an asynchronous create, update, or delete settles: <code>status</code> reports the transition. Once a delete finishes the provider no longer exists, so this operation returns <code>ResourceNotFoundException</code> rather than a deleted status.</p>",
+    "GetCredentialProviderPool": "<p>Retrieves a CredentialProviderPool by identifier. The response does not include the pool's tags; call <code>ListTagsForResource</code> for those.</p> <p>This is also the operation to poll while an asynchronous create, update, or delete settles: <code>status</code> reports the transition. Once a delete finishes the pool no longer exists, so this operation returns <code>ResourceNotFoundException</code> rather than a deleted status.</p>",
+    "ListCredentialProviderPools": "<p>Lists the CredentialProviderPools in your account, optionally filtered by name substring. Each entry is a summary that omits the pool's encryption and IAM Identity Center configuration; call <code>GetCredentialProviderPool</code> for a single pool's full detail.</p>",
+    "ListCredentialProviders": "<p>Lists the CredentialProviders in a pool, optionally filtered by name substring and provider type. Each entry is a summary that omits the provider's type-specific configuration; call <code>GetCredentialProvider</code> for a single provider's full detail.</p> <p>Results are returned in no particular order, and the order may change between calls. Do not rely on it.</p>",
+    "ListTagsForResource": "<p>Lists the tags attached to a credential provider pool or a credential provider. Returns an empty map when the resource has no tags.</p>",
+    "TagResource": "<p>Adds or replaces tags on a credential provider pool or a credential provider. A key that is already present on the resource has its value overwritten; keys that are not named are left alone. Takes effect immediately.</p> <p>The operation is idempotent.</p>",
+    "UntagResource": "<p>Removes tags from a credential provider pool or a credential provider. Keys that are not present on the resource are ignored, so removing the same keys twice succeeds. Takes effect immediately.</p> <p>The operation is idempotent.</p>",
+    "UpdateCredentialProvider": "<p>Updates a CredentialProvider asynchronously. Supply only the fields to change; omitted fields are left unchanged (partial update). The configuration member you set must match the provider's existing type — an update cannot change the provider type.</p> <p>The operation is idempotent. It returns the provider with a transitional <code>status</code>; poll <code>GetCredentialProvider</code> to observe the transition.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs these actions on your behalf, each only when the request calls for it: <code>secretsmanager:GetSecretValue</code> and <code>secretsmanager:DescribeSecret</code> when the provider references a secret you own; <code>secretsmanager:CreateSecret</code> and <code>secretsmanager:PutSecretValue</code> when you supply the credential value instead, so that the service stores it in a secret it creates or updates; <code>secretsmanager:DeleteSecret</code> when an update leaves a service-created secret no longer needed; and <code>kms:CreateGrant</code>, <code>kms:DescribeKey</code>, <code>kms:GenerateDataKeyWithoutPlaintext</code>, <code>kms:ReEncryptFrom</code>, <code>kms:ReEncryptTo</code>, <code>kms:Encrypt</code>, and <code>kms:Decrypt</code> when a customer managed KMS key is in use.</p>",
+    "UpdateCredentialProviderPool": "<p>Updates a CredentialProviderPool. Partial update, only provided fields are modified; omitted fields are left unchanged.</p> <p>The update is applied asynchronously and the operation is idempotent. The operation returns the pool with a transitional <code>status</code>; poll <code>GetCredentialProviderPool</code> to observe the transition.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs these actions on your behalf, each only when the request calls for it: <code>sso:CreateApplication</code>, <code>sso:PutApplicationAuthenticationMethod</code>, <code>sso:PutApplicationGrant</code>, and <code>sso:PutApplicationAssignmentConfiguration</code> when the request associates an IAM Identity Center instance; <code>sso:DeleteApplication</code> when it disassociates one; and <code>kms:CreateGrant</code>, <code>kms:DescribeKey</code>, <code>kms:GenerateDataKeyWithoutPlaintext</code>, <code>kms:ReEncryptFrom</code>, <code>kms:ReEncryptTo</code>, <code>kms:Encrypt</code>, and <code>kms:Decrypt</code> when it sets or changes a customer managed KMS key, which re-encrypts the pool's stored credentials under that key.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>",
+      "refs": {}
+    },
+    "AccessDeniedReason": {
+      "base": "<p>Identifies what denied the request. New values may be added over time, so treat an unrecognized value as a generic authorization failure and rely on <code>message</code> for detail.</p>",
+      "refs": {
+        "AccessDeniedException$reason": null
+      }
+    },
+    "ActorTokenContent": {
+      "base": null,
+      "refs": {
+        "TokenExchangeActorConfigurationInput$actorTokenContent": "<p>What the actor token in an on-behalf-of exchange asserts. The actor token identifies the party performing the exchange, as distinct from the user it acts for.</p>",
+        "TokenExchangeActorConfigurationOutput$actorTokenContent": "<p>What the actor token in an on-behalf-of exchange asserts. The actor token identifies the party performing the exchange, as distinct from the user it acts for.</p>"
+      }
+    },
+    "AllowedGrantTypes": {
+      "base": null,
+      "refs": {
+        "OAuthCredentialProviderConfigurationInput$allowedGrantTypes": "<p>The grant types this provider is allowed to use. Required on create; omit on update to leave unchanged.</p>",
+        "OAuthCredentialProviderConfigurationOutput$allowedGrantTypes": "<p>The grant types this credential provider is allowed to use. A token request naming a grant that is not in this list is rejected.</p>"
+      }
+    },
+    "AllowedSessionBindingUrls": {
+      "base": null,
+      "refs": {
+        "OAuthCredentialProviderConfigurationInput$allowedSessionBindingUrls": "<p>Return URLs this provider accepts at the end of a user consent flow. Required when allowedGrantTypes includes AUTHORIZATION_CODE.</p>",
+        "OAuthCredentialProviderConfigurationOutput$allowedSessionBindingUrls": "<p>The return URLs this provider accepts at the end of a user consent flow, as configured at creation. Present only when the provider allows the AUTHORIZATION_CODE grant.</p>"
+      }
+    },
+    "ApiKey": {
+      "base": "<p>An API key a credential provider presents to a third party. Write-only on the control plane: supply it when creating or updating a provider and the service stores it in AWS Secrets Manager, where reads return only the ARN of the secret holding it.</p>",
+      "refs": {
+        "ApiKeySecretInput$apiKey": "<p>The API key value. The service stores it in an AWS Secrets Manager secret that the service owns. Write-only: reads return only the ARN of the secret holding it.</p>"
+      }
+    },
+    "ApiKeyCredentialProviderConfigurationInput": {
+      "base": "<p>API key credential provider input configuration. On create, apiKeySecretInput is required (enforced by the service); on update it is optional and omitting it leaves the stored secret unchanged.</p>",
+      "refs": {
+        "CredentialProviderConfigurationInput$apiKeyConfiguration": "<p>API key configuration.</p>"
+      }
+    },
+    "ApiKeyCredentialProviderConfigurationOutput": {
+      "base": "<p>Redacted API key configuration.</p>",
+      "refs": {
+        "CredentialProviderConfigurationOutput$apiKeyConfiguration": "<p>Configuration of an API key credential provider, with the key reported as a Secrets Manager ARN rather than a value.</p>"
+      }
+    },
+    "ApiKeySecretInput": {
+      "base": "<p>How the provider's API key is supplied. Set exactly one member: give the key value and let the service store it in a secret it owns, or point at an AWS Secrets Manager secret you already own. Either way, reads return only the ARN of the secret, never the key.</p>",
+      "refs": {
+        "ApiKeyCredentialProviderConfigurationInput$apiKeySecretInput": "<p>API key material: a raw managed key or an external secret reference.</p>"
+      }
+    },
+    "ApiKeySecretOutput": {
+      "base": "<p>Where the provider's API key is stored. Reports the ARN of the AWS Secrets Manager secret holding it and whether that secret is service-owned or yours, never the key itself.</p>",
+      "refs": {
+        "ApiKeyCredentialProviderConfigurationOutput$apiKeySecretOutput": "<p>Secret pointer and source; never the API key value.</p>"
+      }
+    },
+    "AtlassianOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from Atlassian. Atlassian's OAuth endpoints are known to the service, so only client credentials are required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$atlassianConfiguration": "<p>Configuration for Atlassian.</p>"
+      }
+    },
+    "AtlassianOAuthConfigurationOutput": {
+      "base": "<p>An Atlassian provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$atlassianConfiguration": "<p>Configuration of an Atlassian provider.</p>"
+      }
+    },
+    "AuthorizationServerMetadata": {
+      "base": "<p>An authorization server's OAuth endpoints, stated explicitly rather than discovered. Use this when the authorization server publishes no discovery document, or when you want to pin the endpoints instead of resolving them.</p>",
+      "refs": {
+        "OAuthDiscovery$authorizationServerMetadata": "<p>The authorization server's endpoints, supplied explicitly instead of discovered.</p>"
+      }
+    },
+    "AuthorizationServerUrl": {
+      "base": null,
+      "refs": {
+        "AuthorizationServerMetadata$issuer": "<p>Identifier the authorization server uses for itself, as it appears in the tokens it issues.</p>",
+        "AuthorizationServerMetadata$tokenEndpoint": "<p>An HTTPS URL identifying or exposed by an authorization server, its issuer identifier, its authorization endpoint, or its token endpoint.</p>",
+        "AuthorizationServerMetadata$authorizationEndpoint": "<p>Where the end user is sent to grant consent. Required in practice for a provider using AUTHORIZATION_CODE, which has no other source for it; a provider that resolves its endpoints from discoveryUrl instead takes it from the discovery document. Optional so the grants that never redirect a browser need not supply one.</p>"
+      }
+    },
+    "CallbackUrl": {
+      "base": null,
+      "refs": {
+        "CallbackUrls$member": null
+      }
+    },
+    "CallbackUrls": {
+      "base": null,
+      "refs": {
+        "OAuthCredentialProviderConfigurationOutput$callbackUrls": "<p>Redirect URIs to register with the authorization server as allowed callbacks for this provider. These are the URLs the authorization server redirects a user to after they complete the authorization flow. Present only when the provider allows the AUTHORIZATION_CODE grant.</p>"
+      }
+    },
+    "ClientAuthenticationConfigurationInput": {
+      "base": "<p>The OAuth client credentials a provider uses to authenticate to its authorization server. Supply this when creating a provider; on update, omit it to leave the existing client unchanged. Any client secret given here is write-only and is never returned on reads.</p>",
+      "refs": {
+        "AtlassianOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "CognitoOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "CustomOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "GithubOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "GoogleOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "LinkedinOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "MicrosoftOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "OktaOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "SalesforceOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "SlackOAuthConfigurationInput$clientAuthenticationConfiguration": null,
+        "TokenExchangeRequesterConfigurationInput$requesterClientAuthenticationConfiguration": "<p>Authenticate the exchange request with these client credentials.</p>"
+      }
+    },
+    "ClientAuthenticationConfigurationOutput": {
+      "base": "<p>The client credentials this provider uses to authenticate to its authorization server. The client secret is reported as an AWS Secrets Manager ARN, never as a value.</p>",
+      "refs": {
+        "AtlassianOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "CognitoOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "CustomOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "GithubOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "GoogleOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "LinkedinOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "MicrosoftOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "OktaOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "SalesforceOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "SlackOAuthConfigurationOutput$clientAuthenticationConfiguration": null,
+        "TokenExchangeRequesterConfigurationOutput$requesterClientAuthenticationConfiguration": "<p>The client credentials used to authenticate the exchange request.</p>"
+      }
+    },
+    "ClientAuthenticationMethod": {
+      "base": null,
+      "refs": {
+        "ClientAuthenticationConfigurationInput$clientAuthenticationMethod": "<p>How the client authenticates to its authorization server. Optional: when omitted, the service defaults to CLIENT_SECRET_BASIC. CLIENT_SECRET_BASIC and CLIENT_SECRET_POST both require a clientSecret; NONE is a public client that sends no secret.</p>",
+        "ClientAuthenticationConfigurationOutput$clientAuthenticationMethod": "<p>How a credential provider authenticates itself to its authorization server on token requests. The authorization server decides which methods it accepts, so choose the one it is configured for.</p>"
+      }
+    },
+    "ClientId": {
+      "base": null,
+      "refs": {
+        "ClientAuthenticationConfigurationInput$clientId": "<p>OAuth client identifier registered with the authorization server.</p>",
+        "ClientAuthenticationConfigurationOutput$clientId": "<p>OAuth client identifier registered with the authorization server.</p>"
+      }
+    },
+    "ClientSecret": {
+      "base": null,
+      "refs": {
+        "ClientSecretInput$clientSecret": "<p>The client secret value. The service stores it in a Secrets Manager secret that it owns.</p>"
+      }
+    },
+    "ClientSecretInput": {
+      "base": "<p>How the provider's OAuth client secret is supplied. Set exactly one member: give the secret value and let the service store it, or point at a Secrets Manager secret you already own. Either way, reads return only the ARN of the secret, never the value.</p>",
+      "refs": {
+        "ClientAuthenticationConfigurationInput$clientSecret": "<p>The client secret, supplied either as a value for the service to store or as a reference to a secret you own. Required when clientAuthenticationMethod is CLIENT_SECRET_BASIC or CLIENT_SECRET_POST, and must be omitted when it is NONE.</p>"
+      }
+    },
+    "ClientSecretSource": {
+      "base": null,
+      "refs": {
+        "ClientAuthenticationConfigurationOutput$clientSecretSource": "<p>Whether the client secret is held in a secret the service owns or in one you own.</p>"
+      }
+    },
+    "ClientToken": {
+      "base": null,
+      "refs": {
+        "CreateCredentialProviderPoolRequest$clientToken": "<p>SDK auto-populates; enables safe retries.</p>",
+        "CreateCredentialProviderRequest$clientToken": "<p>SDK-populated idempotency token for safe retries.</p>"
+      }
+    },
+    "CognitoOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from an Amazon Cognito user pool. The user pool determines the endpoints, so <code>userPoolId</code> is required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$cognitoConfiguration": "<p>Configuration for an Amazon Cognito user pool.</p>"
+      }
+    },
+    "CognitoOAuthConfigurationOutput": {
+      "base": "<p>An Amazon Cognito provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$cognitoConfiguration": "<p>Configuration of an Amazon Cognito provider.</p>"
+      }
+    },
+    "CognitoRegion": {
+      "base": null,
+      "refs": {
+        "CognitoOAuthConfigurationInput$cognitoRegion": "<p>Defaults to the call region when omitted.</p>"
+      }
+    },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource. Nothing was changed. Depending on <code>reason</code>, the request may succeed if retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).</p>",
+      "refs": {}
+    },
+    "ConflictExceptionReason": {
+      "base": "<p>Identifies the kind of state conflict that caused the request to be rejected. New values may be added over time, so treat an unrecognized value as a generic conflict and rely on <code>message</code>.</p>",
+      "refs": {
+        "ConflictException$reason": null
+      }
+    },
+    "CreateCredentialProviderPoolRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateCredentialProviderPoolResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateCredentialProviderRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateCredentialProviderResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CredentialBrokerSelfSubjectTokenSource": {
+      "base": "<p>Selects this provider's own stored end-user token as the exchange subject. Takes no parameters.</p>",
+      "refs": {
+        "SubjectTokenSourceConfiguration$credentialProviderSelf": "<p>Use this provider's own stored end-user token as the subject, so that the same provider both obtains the user's token and exchanges it. Requires the provider to allow the <code>AUTHORIZATION_CODE</code> grant.</p>"
+      }
+    },
+    "CredentialProviderArn": {
+      "base": "<p>Amazon Resource Name of a credential provider. Service-generated and stable for the life of the provider. The ARN embeds the parent pool, so it identifies the provider on its own without a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a credential provider identifier.</p>",
+      "refs": {
+        "CreateCredentialProviderResponse$credentialProviderArn": "<p>Amazon Resource Name of a credential provider. Service-generated and stable for the life of the provider. The ARN embeds the parent pool, so it identifies the provider on its own without a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a credential provider identifier.</p>",
+        "CredentialProviderSummary$credentialProviderArn": "<p>Amazon Resource Name of a credential provider. Service-generated and stable for the life of the provider. The ARN embeds the parent pool, so it identifies the provider on its own without a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a credential provider identifier.</p>",
+        "DeleteCredentialProviderResponse$credentialProviderArn": "<p>Amazon Resource Name of a credential provider. Service-generated and stable for the life of the provider. The ARN embeds the parent pool, so it identifies the provider on its own without a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a credential provider identifier.</p>",
+        "GetCredentialProviderResponse$credentialProviderArn": "<p>Amazon Resource Name of a credential provider. Service-generated and stable for the life of the provider. The ARN embeds the parent pool, so it identifies the provider on its own without a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a credential provider identifier.</p>",
+        "SubjectTokenSourceConfiguration$credentialProvider": "<p>Use an end-user token stored by the credential provider named here as the subject.</p>",
+        "UpdateCredentialProviderResponse$credentialProviderArn": "<p>Amazon Resource Name of a credential provider. Service-generated and stable for the life of the provider. The ARN embeds the parent pool, so it identifies the provider on its own without a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a credential provider identifier.</p>"
+      }
+    },
+    "CredentialProviderConfigurationInput": {
+      "base": "<p>Credential provider input configuration. Exactly one member is set based on the provider type. The same shape is used for create and update: on create the service requires the type-specific fields (enforced in the business layer); on update every field is optional and an omitted field is left unchanged (partial update).</p>",
+      "refs": {
+        "CreateCredentialProviderRequest$providerConfigurationInput": "<p>Type-specific input configuration. Exactly one member must be set.</p>",
+        "UpdateCredentialProviderRequest$providerConfigurationInput": "<p>Type-specific fields to update. Omit to change only the name; within that member, omit any field to leave it unchanged. The member must match the provider's existing type.</p>"
+      }
+    },
+    "CredentialProviderConfigurationOutput": {
+      "base": "<p>Type-specific output configuration. The member that is set matches the provider type.</p>",
+      "refs": {
+        "CreateCredentialProviderResponse$providerConfiguration": "<p>Type-specific resolved configuration with redacted secrets.</p>",
+        "GetCredentialProviderResponse$providerConfiguration": "<p>Type-specific configuration. The member that is set matches providerType.</p>",
+        "UpdateCredentialProviderResponse$providerConfiguration": null
+      }
+    },
+    "CredentialProviderId": {
+      "base": "<p>Service-generated identifier of a credential provider. Opaque and stable for the life of the provider, and unique within its parent pool. Accepted anywhere an operation takes a provider identifier, in place of the provider's ARN.</p>",
+      "refs": {
+        "CreateCredentialProviderResponse$credentialProviderId": "<p>Service-generated identifier of a credential provider. Opaque and stable for the life of the provider, and unique within its parent pool. Accepted anywhere an operation takes a provider identifier, in place of the provider's ARN.</p>",
+        "CredentialProviderSummary$credentialProviderId": "<p>Service-generated identifier of a credential provider. Opaque and stable for the life of the provider, and unique within its parent pool. Accepted anywhere an operation takes a provider identifier, in place of the provider's ARN.</p>",
+        "DeleteCredentialProviderResponse$credentialProviderId": "<p>Service-generated identifier of a credential provider. Opaque and stable for the life of the provider, and unique within its parent pool. Accepted anywhere an operation takes a provider identifier, in place of the provider's ARN.</p>",
+        "GetCredentialProviderResponse$credentialProviderId": "<p>Service-generated identifier of a credential provider. Opaque and stable for the life of the provider, and unique within its parent pool. Accepted anywhere an operation takes a provider identifier, in place of the provider's ARN.</p>",
+        "UpdateCredentialProviderResponse$credentialProviderId": "<p>Service-generated identifier of a credential provider. Opaque and stable for the life of the provider, and unique within its parent pool. Accepted anywhere an operation takes a provider identifier, in place of the provider's ARN.</p>"
+      }
+    },
+    "CredentialProviderIdentifier": {
+      "base": null,
+      "refs": {
+        "DeleteCredentialProviderRequest$credentialProviderIdentifier": "<p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>",
+        "GetCredentialProviderRequest$credentialProviderIdentifier": "<p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>",
+        "UpdateCredentialProviderRequest$credentialProviderIdentifier": "<p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>"
+      }
+    },
+    "CredentialProviderPoolArn": {
+      "base": "<p>Amazon Resource Name of a credential provider pool. Service-generated and stable for the life of the pool. Use it in IAM policies and anywhere an operation accepts a pool identifier.</p>",
+      "refs": {
+        "CreateCredentialProviderPoolResponse$credentialProviderPoolArn": "<p>Amazon Resource Name of a credential provider pool. Service-generated and stable for the life of the pool. Use it in IAM policies and anywhere an operation accepts a pool identifier.</p>",
+        "CredentialProviderPoolSummary$credentialProviderPoolArn": "<p>Amazon Resource Name of a credential provider pool. Service-generated and stable for the life of the pool. Use it in IAM policies and anywhere an operation accepts a pool identifier.</p>",
+        "DeleteCredentialProviderPoolResponse$credentialProviderPoolArn": "<p>Amazon Resource Name of a credential provider pool. Service-generated and stable for the life of the pool. Use it in IAM policies and anywhere an operation accepts a pool identifier.</p>",
+        "GetCredentialProviderPoolResponse$credentialProviderPoolArn": "<p>Amazon Resource Name of a credential provider pool. Service-generated and stable for the life of the pool. Use it in IAM policies and anywhere an operation accepts a pool identifier.</p>",
+        "UpdateCredentialProviderPoolResponse$credentialProviderPoolArn": "<p>Amazon Resource Name of a credential provider pool. Service-generated and stable for the life of the pool. Use it in IAM policies and anywhere an operation accepts a pool identifier.</p>"
+      }
+    },
+    "CredentialProviderPoolId": {
+      "base": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+      "refs": {
+        "CreateCredentialProviderPoolResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool.</p>",
+        "CreateCredentialProviderResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "CredentialProviderPoolSummary$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "CredentialProviderSummary$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "DeleteCredentialProviderPoolResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "DeleteCredentialProviderResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "GetCredentialProviderPoolResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "GetCredentialProviderResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "UpdateCredentialProviderPoolResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>",
+        "UpdateCredentialProviderResponse$credentialProviderPoolId": "<p>Service-generated identifier of a credential provider pool. Opaque and stable for the life of the pool. Accepted anywhere an operation takes a pool identifier, in place of the pool's ARN.</p>"
+      }
+    },
+    "CredentialProviderPoolIdentifier": {
+      "base": null,
+      "refs": {
+        "CreateCredentialProviderRequest$credentialProviderPoolIdentifier": "<p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>",
+        "DeleteCredentialProviderPoolRequest$credentialProviderPoolIdentifier": "<p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>",
+        "DeleteCredentialProviderRequest$credentialProviderPoolIdentifier": "<p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>",
+        "GetCredentialProviderPoolRequest$credentialProviderPoolIdentifier": "<p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>",
+        "GetCredentialProviderRequest$credentialProviderPoolIdentifier": "<p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>",
+        "ListCredentialProvidersRequest$credentialProviderPoolIdentifier": "<p>Parent pool identifier. Accepts an ARN or service-generated ID.</p>",
+        "UpdateCredentialProviderPoolRequest$credentialProviderPoolIdentifier": "<p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>",
+        "UpdateCredentialProviderRequest$credentialProviderPoolIdentifier": "<p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>"
+      }
+    },
+    "CredentialProviderPoolSummaries": {
+      "base": null,
+      "refs": {
+        "ListCredentialProviderPoolsResponse$items": "<p>A page of credential provider pools, each a summary that omits the pool's encryption and IAM Identity Center configuration. Empty when the account has no pools, or none that match the requested filter.</p>"
+      }
+    },
+    "CredentialProviderPoolSummary": {
+      "base": "<p>Summary of a credential provider pool as returned by ListCredentialProviderPools. Omits the pool's encryption and IAM Identity Center configuration; call GetCredentialProviderPool for a single pool's full detail.</p>",
+      "refs": {
+        "CredentialProviderPoolSummaries$member": null
+      }
+    },
+    "CredentialProviderSummaries": {
+      "base": null,
+      "refs": {
+        "ListCredentialProvidersResponse$items": "<p>A page of credential providers, each a summary that omits the provider's type-specific configuration. Empty when the pool contains no providers, or none that match the requested filters.</p>"
+      }
+    },
+    "CredentialProviderSummary": {
+      "base": "<p>Summary of a credential provider as returned by ListCredentialProviders. Omits the provider's type-specific configuration; call GetCredentialProvider for a single provider's full detail.</p>",
+      "refs": {
+        "CredentialProviderSummaries$member": null
+      }
+    },
+    "CustomOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from an OAuth authorization server the service has no built-in knowledge of. Because nothing can be inferred about the server, <code>oauthDiscovery</code> is required so its endpoints are either discovered or stated.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$customConfiguration": "<p>Configuration for any other OAuth authorization server, whose endpoints you supply.</p>"
+      }
+    },
+    "CustomOAuthConfigurationOutput": {
+      "base": "<p>The stored configuration of a provider for any other OAuth authorization server.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$customConfiguration": "<p>Configuration of a provider for any other OAuth authorization server.</p>"
+      }
+    },
+    "CustomerManagedEncryption": {
+      "base": "<p>Encryption with a KMS key that you own and manage, rather than one owned by the service.</p>",
+      "refs": {
+        "EncryptionConfiguration$customerManaged": "<p>Encrypt with a customer managed KMS key that you own.</p>",
+        "ProviderEncryptionConfiguration$customerManaged": "<p>Encrypt this provider's cached tokens with a customer managed key of its own, instead of the key the parent pool uses. Supply it again with a different key to rotate.</p>"
+      }
+    },
+    "DeleteCredentialProviderPoolRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteCredentialProviderPoolResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteCredentialProviderRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteCredentialProviderResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DiscoveryUrl": {
+      "base": null,
+      "refs": {
+        "OAuthDiscovery$discoveryUrl": "<p>URL of the authorization server's discovery document. The service fetches it and resolves the endpoints from it.</p>"
+      }
+    },
+    "EncryptionConfiguration": {
+      "base": "<p>How cached tokens are encrypted at rest. Set exactly one member: a customer-managed configuration must name a KMS key, and a service-managed configuration takes no parameters.</p>",
+      "refs": {
+        "CreateCredentialProviderPoolRequest$encryptionConfiguration": "<p>How cached tokens are encrypted at rest for the providers in this pool. Omit to encrypt with a service-owned key. Each provider in the pool uses this configuration unless it overrides it with a customer managed key of its own.</p>",
+        "CreateCredentialProviderPoolResponse$encryptionConfiguration": "<p>How cached tokens are encrypted at rest for the providers in this pool. Omit to encrypt with a service-owned key. Each provider in the pool uses this configuration unless it overrides it with a customer managed key of its own.</p>",
+        "GetCredentialProviderPoolResponse$encryptionConfiguration": "<p>How cached tokens are encrypted at rest for the providers in this pool. Omit to encrypt with a service-owned key. Each provider in the pool uses this configuration unless it overrides it with a customer managed key of its own.</p>",
+        "OAuthCredentialProviderConfigurationOutput$encryptionConfiguration": "<p>How cached tokens are encrypted at rest. Set exactly one member: a customer-managed configuration must name a KMS key, and a service-managed configuration takes no parameters.</p>",
+        "UpdateCredentialProviderPoolRequest$encryptionConfiguration": "<p>Changes how cached tokens are encrypted at rest for the providers in this pool. Use it to move between a customer managed key and a service-owned key, or to point at a different customer managed key. Omit to leave the current configuration unchanged. Providers that override the pool with a key of their own are unaffected.</p>",
+        "UpdateCredentialProviderPoolResponse$encryptionConfiguration": "<p>How cached tokens are encrypted at rest. Set exactly one member: a customer-managed configuration must name a KMS key, and a service-managed configuration takes no parameters.</p>"
+      }
+    },
+    "EncryptionSource": {
+      "base": null,
+      "refs": {
+        "OAuthCredentialProviderConfigurationOutput$encryptionSource": "<p>Whether encryptionConfiguration comes from the pool or the provider override.</p>"
+      }
+    },
+    "GetCredentialProviderPoolRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCredentialProviderPoolResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCredentialProviderRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCredentialProviderResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GithubOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from GitHub. GitHub's OAuth endpoints are known to the service, so only client credentials are required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$githubConfiguration": "<p>Configuration for GitHub.</p>"
+      }
+    },
+    "GithubOAuthConfigurationOutput": {
+      "base": "<p>A GitHub provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$githubConfiguration": "<p>Configuration of a GitHub provider.</p>"
+      }
+    },
+    "GoogleOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from Google. Google's OAuth endpoints are known to the service, so only client credentials are required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$googleConfiguration": "<p>Configuration for Google.</p>"
+      }
+    },
+    "GoogleOAuthConfigurationOutput": {
+      "base": "<p>A Google provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$googleConfiguration": "<p>Configuration of a Google provider.</p>"
+      }
+    },
+    "GrantType": {
+      "base": "<p>An OAuth 2.0 grant type. A credential provider declares the grant types it is allowed to use when it is created, and a token request names the grant to use for that call. Requesting a grant the provider does not allow is rejected.</p>",
+      "refs": {
+        "AllowedGrantTypes$member": null
+      }
+    },
+    "IdcInstanceArn": {
+      "base": null,
+      "refs": {
+        "IdentityCenterConfiguration$idcInstanceArn": "<p>Amazon Resource Name of the IAM Identity Center instance to associate with a pool. The instance must already exist and be in the same Region as the pool.</p>",
+        "OAuthCredentialProviderConfigurationOutput$idcInstanceArn": "<p>Amazon Resource Name of the IAM Identity Center instance to associate with a pool. The instance must already exist and be in the same Region as the pool.</p>"
+      }
+    },
+    "IdentityCenterApplicationArn": {
+      "base": null,
+      "refs": {
+        "CreateCredentialProviderPoolResponse$identityCenterApplicationArn": "<p>Amazon Resource Name of the IAM Identity Center application created for a pool. Service-generated and read-only. It is created when an Identity Center instance is associated with the pool and deleted when the association is removed. Because the application belongs to the pool, every credential provider in that pool reports the same value.</p>",
+        "GetCredentialProviderPoolResponse$identityCenterApplicationArn": "<p>Amazon Resource Name of the IAM Identity Center application created for a pool. Service-generated and read-only. It is created when an Identity Center instance is associated with the pool and deleted when the association is removed. Because the application belongs to the pool, every credential provider in that pool reports the same value.</p>",
+        "OAuthCredentialProviderConfigurationOutput$identityCenterApplicationArn": "<p>Amazon Resource Name of the IAM Identity Center application created for a pool. Service-generated and read-only. It is created when an Identity Center instance is associated with the pool and deleted when the association is removed. Because the application belongs to the pool, every credential provider in that pool reports the same value.</p>",
+        "UpdateCredentialProviderPoolResponse$identityCenterApplicationArn": "<p>Amazon Resource Name of the IAM Identity Center application created for a pool. Service-generated and read-only. It is created when an Identity Center instance is associated with the pool and deleted when the association is removed. Because the application belongs to the pool, every credential provider in that pool reports the same value.</p>"
+      }
+    },
+    "IdentityCenterConfiguration": {
+      "base": "<p>Links a credential provider pool to an IAM Identity Center instance, so that providers in the pool can issue credentials for the identity in the caller's Identity Center session. A pool can be associated with at most one instance. Associating an instance creates an Identity Center application that the pool owns; every provider in the pool reports that same application.</p>",
+      "refs": {
+        "CreateCredentialProviderPoolRequest$identityCenterConfiguration": "<p>Links a credential provider pool to an IAM Identity Center instance, so that providers in the pool can issue credentials for the identity in the caller's Identity Center session. A pool can be associated with at most one instance. Associating an instance creates an Identity Center application that the pool owns; every provider in the pool reports that same application.</p>",
+        "CreateCredentialProviderPoolResponse$identityCenterConfiguration": "<p>Links a credential provider pool to an IAM Identity Center instance, so that providers in the pool can issue credentials for the identity in the caller's Identity Center session. A pool can be associated with at most one instance. Associating an instance creates an Identity Center application that the pool owns; every provider in the pool reports that same application.</p>",
+        "GetCredentialProviderPoolResponse$identityCenterConfiguration": "<p>Links a credential provider pool to an IAM Identity Center instance, so that providers in the pool can issue credentials for the identity in the caller's Identity Center session. A pool can be associated with at most one instance. Associating an instance creates an Identity Center application that the pool owns; every provider in the pool reports that same application.</p>",
+        "IdentityCenterUpdate$associate": "<p>Associate Identity Center with the pool using the provided configuration.</p>",
+        "UpdateCredentialProviderPoolResponse$identityCenterConfiguration": "<p>Links a credential provider pool to an IAM Identity Center instance, so that providers in the pool can issue credentials for the identity in the caller's Identity Center session. A pool can be associated with at most one instance. Associating an instance creates an Identity Center application that the pool owns; every provider in the pool reports that same application.</p>"
+      }
+    },
+    "IdentityCenterUpdate": {
+      "base": "<p>Union describing the Identity Center action to take during UpdateCredentialProviderPool. Omit the field entirely to preserve the existing binding (no-op).</p>",
+      "refs": {
+        "UpdateCredentialProviderPoolRequest$identityCenterUpdate": "<p>Identity Center update action. Omit to preserve existing binding.</p>"
+      }
+    },
+    "InstanceUrl": {
+      "base": null,
+      "refs": {
+        "SalesforceOAuthConfigurationInput$instanceUrl": "<p>Salesforce My Domain host (e.g. \"mycompany.my.salesforce.com\").</p>"
+      }
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "InternalServerException$retryAfterSeconds": "<p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>",
+        "ThrottlingException$retryAfterSeconds": "<p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>",
+      "refs": {}
+    },
+    "KmsKeyIdentifier": {
+      "base": null,
+      "refs": {
+        "CustomerManagedEncryption$kmsKeyIdentifier": "<p>Identifier of the customer-managed KMS key used to encrypt cached tokens. Accepts a key ARN (<code>...:key/&lt;id&gt;</code>), an alias ARN (<code>...:alias/&lt;name&gt;</code>), or a bare alias name (<code>alias/&lt;name&gt;</code>). Any alias is dereferenced to its underlying key ARN via <code>kms:DescribeKey</code> at create/update time, and only the resolved key ARN is persisted and returned, a KMS alias is a mutable pointer, so pinning the key ARN keeps the configuration stable. A bare alias name resolves in the caller's own account and Region; to reference a key in a different account (cross-account), supply a full key ARN or alias ARN so the account is explicit.</p>"
+      }
+    },
+    "LinkedinOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from LinkedIn. LinkedIn's OAuth endpoints are known to the service, so only client credentials are required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$linkedinConfiguration": "<p>Configuration for LinkedIn.</p>"
+      }
+    },
+    "LinkedinOAuthConfigurationOutput": {
+      "base": "<p>A LinkedIn provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$linkedinConfiguration": "<p>Configuration of a LinkedIn provider.</p>"
+      }
+    },
+    "ListCredentialProviderPoolsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCredentialProviderPoolsRequestMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListCredentialProviderPoolsRequest$maxResults": "<p>The maximum number of pools to return in one page. The service might return fewer than the number you request even when more results are available, so check <code>nextToken</code> on every response rather than inferring from the number of items returned.</p>"
+      }
+    },
+    "ListCredentialProviderPoolsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCredentialProvidersRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCredentialProvidersRequestMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListCredentialProvidersRequest$maxResults": "<p>The maximum number of providers to return in one page. The service might return fewer than the number you request even when more results are available, so check <code>nextToken</code> on every response rather than inferring from the number of items returned.</p>"
+      }
+    },
+    "ListCredentialProvidersResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "MicrosoftOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from Microsoft Entra ID. Supply <code>tenantId</code> to target a specific tenant's endpoints.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$microsoftConfiguration": "<p>Configuration for Microsoft Entra ID.</p>"
+      }
+    },
+    "MicrosoftOAuthConfigurationOutput": {
+      "base": "<p>A Microsoft Entra ID provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$microsoftConfiguration": "<p>Configuration of a Microsoft Entra ID provider.</p>"
+      }
+    },
+    "NameFilter": {
+      "base": null,
+      "refs": {
+        "ListCredentialProviderPoolsRequest$nameContains": "<p>Return only pools whose name contains this substring. Matching is case-sensitive. Omit to return pools of any name.</p>",
+        "ListCredentialProvidersRequest$nameContains": "<p>Return only providers whose name contains this substring. Matching is case-sensitive. Omit to return providers of any name.</p>"
+      }
+    },
+    "OAuthCredentialProviderConfigurationInput": {
+      "base": "<p>OAuth credential provider input configuration. On create, allowedGrantTypes and vendorConfigurationInput are required (enforced by the service). On update every field is optional; omit a field to leave it unchanged, and the supplied vendor member must match the provider's existing vendor type.</p>",
+      "refs": {
+        "CredentialProviderConfigurationInput$oauthConfiguration": "<p>OAuth / OIDC configuration.</p>"
+      }
+    },
+    "OAuthCredentialProviderConfigurationOutput": {
+      "base": "<p>Resolved OAuth configuration with redacted client authentication details.</p>",
+      "refs": {
+        "CredentialProviderConfigurationOutput$oauthConfiguration": "<p>Configuration of an OAuth credential provider.</p>"
+      }
+    },
+    "OAuthDiscovery": {
+      "base": "<p>How the authorization server's OAuth endpoints are determined. Set exactly one member: give a discovery URL and let the service fetch the endpoints, or state the endpoints yourself. On reads, this reports the endpoints the service resolved and is using.</p>",
+      "refs": {
+        "AtlassianOAuthConfigurationOutput$oauthDiscovery": null,
+        "CognitoOAuthConfigurationOutput$oauthDiscovery": null,
+        "CustomOAuthConfigurationInput$oauthDiscovery": null,
+        "CustomOAuthConfigurationOutput$oauthDiscovery": null,
+        "GithubOAuthConfigurationOutput$oauthDiscovery": null,
+        "GoogleOAuthConfigurationOutput$oauthDiscovery": null,
+        "LinkedinOAuthConfigurationOutput$oauthDiscovery": null,
+        "MicrosoftOAuthConfigurationOutput$oauthDiscovery": null,
+        "OktaOAuthConfigurationOutput$oauthDiscovery": null,
+        "SalesforceOAuthConfigurationOutput$oauthDiscovery": null,
+        "SlackOAuthConfigurationOutput$oauthDiscovery": null
+      }
+    },
+    "OAuthVendorConfigurationInput": {
+      "base": "<p>Identifies the authorization server a credential provider talks to, and carries the settings that server needs. Set exactly one member; the member you choose fixes the provider's vendor, which cannot be changed afterwards. Well-known vendors resolve their own OAuth endpoints, so you supply only client credentials and any tenant-specific detail. Use <code>customConfiguration</code> for any other OAuth authorization server.</p>",
+      "refs": {
+        "OAuthCredentialProviderConfigurationInput$vendorConfigurationInput": "<p>Vendor-specific OAuth configuration (GitHub, Google, custom, and others). Required on create; omit on update to leave unchanged.</p>"
+      }
+    },
+    "OAuthVendorConfigurationOutput": {
+      "base": "<p>A provider's vendor configuration as stored. The member that is set matches the provider's vendor, which is fixed at creation. Each member reports the OAuth endpoints the service resolved, and reports client secrets as Secrets Manager ARNs rather than values.</p>",
+      "refs": {
+        "OAuthCredentialProviderConfigurationOutput$vendorConfigurationOutput": "<p>Resolved discovery and redacted client authentication details.</p>"
+      }
+    },
+    "OktaDomain": {
+      "base": null,
+      "refs": {
+        "OktaOAuthConfigurationInput$oktaDomain": "<p>Okta org domain (e.g. \"mycompany.okta.com\"). Resolves per-tenant endpoints.</p>"
+      }
+    },
+    "OktaOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from Okta. The Okta organization's domain determines its endpoints, so <code>oktaDomain</code> is required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$oktaConfiguration": "<p>Configuration for Okta.</p>"
+      }
+    },
+    "OktaOAuthConfigurationOutput": {
+      "base": "<p>An Okta provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$oktaConfiguration": "<p>Configuration of an Okta provider.</p>"
+      }
+    },
+    "OnBehalfOfTokenExchangeConfigurationInput": {
+      "base": "<p>Configures on-behalf-of token exchange (RFC 8693) for a credential provider, so the provider can trade a token identifying a user for a token scoped to another audience while preserving that user's identity. Supply this to enable the <code>TOKEN_EXCHANGE</code> grant; omit it on update to leave the existing exchange configuration unchanged.</p>",
+      "refs": {
+        "CognitoOAuthConfigurationInput$onBehalfOfTokenExchangeConfiguration": null,
+        "CustomOAuthConfigurationInput$onBehalfOfTokenExchangeConfiguration": null,
+        "MicrosoftOAuthConfigurationInput$onBehalfOfTokenExchangeConfiguration": null,
+        "OktaOAuthConfigurationInput$onBehalfOfTokenExchangeConfiguration": null,
+        "SalesforceOAuthConfigurationInput$onBehalfOfTokenExchangeConfiguration": null
+      }
+    },
+    "OnBehalfOfTokenExchangeConfigurationOutput": {
+      "base": "<p>The provider's on-behalf-of token exchange configuration as stored, with client secrets reported as Secrets Manager ARNs rather than values. Present only when the provider is configured for token exchange.</p>",
+      "refs": {
+        "CognitoOAuthConfigurationOutput$onBehalfOfTokenExchangeConfiguration": null,
+        "CustomOAuthConfigurationOutput$onBehalfOfTokenExchangeConfiguration": null,
+        "MicrosoftOAuthConfigurationOutput$onBehalfOfTokenExchangeConfiguration": null,
+        "OktaOAuthConfigurationOutput$onBehalfOfTokenExchangeConfiguration": null,
+        "SalesforceOAuthConfigurationOutput$onBehalfOfTokenExchangeConfiguration": null
+      }
+    },
+    "PaginationToken": {
+      "base": null,
+      "refs": {
+        "ListCredentialProviderPoolsRequest$nextToken": "<p>Continues a previous <code>ListCredentialProviderPools</code> call. Set it to the <code>nextToken</code> the previous response returned, passed back unchanged. Valid only when you received a <code>nextToken</code>; there is no dedicated error for a token that is invalid or no longer current, so one is rejected as <code>ValidationException</code>.</p>",
+        "ListCredentialProviderPoolsResponse$nextToken": "<p>Present when more results are available than this response contains; absent on the last page. Call <code>ListCredentialProviderPools</code> again with this value to get the next page, and repeat until a response comes back without a <code>nextToken</code>.</p>",
+        "ListCredentialProvidersRequest$nextToken": "<p>Continues a previous <code>ListCredentialProviders</code> call. Set it to the <code>nextToken</code> the previous response returned, passed back unchanged. Valid only when you received a <code>nextToken</code>; there is no dedicated error for a token that is invalid or no longer current, so one is rejected as <code>ValidationException</code>.</p>",
+        "ListCredentialProvidersResponse$nextToken": "<p>Present when more results are available than this response contains; absent on the last page. Call <code>ListCredentialProviders</code> again with this value to get the next page, and repeat until a response comes back without a <code>nextToken</code>.</p>"
+      }
+    },
+    "PoolName": {
+      "base": "<p>The name of a credential provider pool. Must be unique among the pools that currently exist in your account, and can be changed after creation with UpdateCredentialProviderPool. A deleted pool's name becomes available for reuse.</p>",
+      "refs": {
+        "CreateCredentialProviderPoolRequest$name": "<p>The name for the credential provider pool. Must be unique among the pools that currently exist in your account. You can change it later with UpdateCredentialProviderPool.</p>",
+        "CreateCredentialProviderPoolResponse$name": "<p>The name of a credential provider pool. Must be unique among the pools that currently exist in your account, and can be changed after creation with UpdateCredentialProviderPool. A deleted pool's name becomes available for reuse.</p>",
+        "CredentialProviderPoolSummary$name": "<p>The name of a credential provider pool. Must be unique among the pools that currently exist in your account, and can be changed after creation with UpdateCredentialProviderPool. A deleted pool's name becomes available for reuse.</p>",
+        "GetCredentialProviderPoolResponse$name": "<p>The name of a credential provider pool. Must be unique among the pools that currently exist in your account, and can be changed after creation with UpdateCredentialProviderPool. A deleted pool's name becomes available for reuse.</p>",
+        "UpdateCredentialProviderPoolRequest$name": "<p>Rename the pool. If provided, MUST be unique within the account; omitting leaves the name unchanged.</p>",
+        "UpdateCredentialProviderPoolResponse$name": "<p>The name of a credential provider pool. Must be unique among the pools that currently exist in your account, and can be changed after creation with UpdateCredentialProviderPool. A deleted pool's name becomes available for reuse.</p>"
+      }
+    },
+    "ProviderEncryptionConfiguration": {
+      "base": "<p>How a single credential provider's cached tokens are encrypted at rest. Set exactly one member. A provider either uses its own customer-managed KMS key or inherits whatever the parent pool uses; it cannot independently choose service-managed encryption.</p>",
+      "refs": {
+        "OAuthCredentialProviderConfigurationInput$providerEncryptionConfiguration": "<p>Overrides the pool-level customer-managed KMS key. Omit to leave the current encryption configuration unchanged.</p>"
+      }
+    },
+    "ProviderName": {
+      "base": "<p>The name of a credential provider. Must be unique among the providers that currently exist in the same pool, and can be changed after creation with UpdateCredentialProvider. A deleted provider's name becomes available for reuse.</p>",
+      "refs": {
+        "CreateCredentialProviderRequest$name": "<p>The name for the credential provider. Must be unique among the providers that currently exist in the same pool. You can change it later with UpdateCredentialProvider.</p>",
+        "CreateCredentialProviderResponse$name": "<p>The name of a credential provider. Must be unique among the providers that currently exist in the same pool, and can be changed after creation with UpdateCredentialProvider. A deleted provider's name becomes available for reuse.</p>",
+        "CredentialProviderSummary$name": "<p>The name of a credential provider. Must be unique among the providers that currently exist in the same pool, and can be changed after creation with UpdateCredentialProvider. A deleted provider's name becomes available for reuse.</p>",
+        "GetCredentialProviderResponse$name": "<p>The name of a credential provider. Must be unique among the providers that currently exist in the same pool, and can be changed after creation with UpdateCredentialProvider. A deleted provider's name becomes available for reuse.</p>",
+        "UpdateCredentialProviderRequest$name": "<p>Rename the provider. If provided, MUST be unique within the pool; omitting leaves the name unchanged.</p>",
+        "UpdateCredentialProviderResponse$name": "<p>The name of a credential provider. Must be unique among the providers that currently exist in the same pool, and can be changed after creation with UpdateCredentialProvider. A deleted provider's name becomes available for reuse.</p>"
+      }
+    },
+    "ProviderStatus": {
+      "base": "<p>Lifecycle status of a credential provider. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the provider reaches <code>READY</code> or <code>FAILED</code> on its own. Poll <code>GetCredentialProvider</code> to observe the transition. New values may be added over time, so treat an unrecognized value as &quot;still settling&quot; rather than an error.</p>",
+      "refs": {
+        "CreateCredentialProviderResponse$status": "<p>Lifecycle status of a credential provider. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the provider reaches <code>READY</code> or <code>FAILED</code> on its own. Poll <code>GetCredentialProvider</code> to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>",
+        "CredentialProviderSummary$status": "<p>Lifecycle status of a credential provider. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the provider reaches <code>READY</code> or <code>FAILED</code> on its own. Poll <code>GetCredentialProvider</code> to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>",
+        "DeleteCredentialProviderResponse$status": "<p>The provider transitions to DELETING while asynchronous cleanup completes.</p>",
+        "GetCredentialProviderResponse$status": "<p>Lifecycle status of a credential provider. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the provider reaches <code>READY</code> or <code>FAILED</code> on its own. Poll <code>GetCredentialProvider</code> to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>",
+        "UpdateCredentialProviderResponse$status": "<p>Lifecycle status of a credential provider. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the provider reaches <code>READY</code> or <code>FAILED</code> on its own. Poll <code>GetCredentialProvider</code> to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>"
+      }
+    },
+    "ProviderType": {
+      "base": "<p>The kind of credential a provider obtains and the configuration it requires. Fixed when the provider is created and cannot be changed by a later update. New values may be added over time.</p>",
+      "refs": {
+        "CreateCredentialProviderResponse$providerType": "<p>The kind of credential a provider obtains and the configuration it requires. Fixed when the provider is created and cannot be changed by a later update. New values may be added over time.</p>",
+        "CredentialProviderSummary$providerType": "<p>The kind of credential a provider obtains and the configuration it requires. Fixed when the provider is created and cannot be changed by a later update. New values may be added over time.</p>",
+        "DeleteCredentialProviderResponse$providerType": "<p>The kind of credential a provider obtains and the configuration it requires. Fixed when the provider is created and cannot be changed by a later update. New values may be added over time.</p>",
+        "GetCredentialProviderResponse$providerType": "<p>The kind of credential a provider obtains and the configuration it requires. Fixed when the provider is created and cannot be changed by a later update. New values may be added over time.</p>",
+        "ProviderTypeFilter$member": null,
+        "UpdateCredentialProviderResponse$providerType": "<p>The kind of credential a provider obtains and the configuration it requires. Fixed when the provider is created and cannot be changed by a later update. New values may be added over time.</p>"
+      }
+    },
+    "ProviderTypeFilter": {
+      "base": null,
+      "refs": {
+        "ListCredentialProvidersRequest$providerTypes": "<p>Provider types to include. When omitted, all provider types are returned.</p>"
+      }
+    },
+    "ResourceArn": {
+      "base": null,
+      "refs": {
+        "ListTagsForResourceRequest$resourceArn": "<p>Amazon Resource Name of a taggable resource, either a credential provider pool or a credential provider within a pool.</p>",
+        "TagResourceRequest$resourceArn": "<p>Amazon Resource Name of a taggable resource, either a credential provider pool or a credential provider within a pool.</p>",
+        "UntagResourceRequest$resourceArn": "<p>Amazon Resource Name of a taggable resource, either a credential provider pool or a credential provider within a pool.</p>"
+      }
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is still being created, can also be reported this way.</p>",
+      "refs": {}
+    },
+    "SalesforceOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from Salesforce. The organization's My Domain host determines its endpoints, so <code>instanceUrl</code> is required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$salesforceConfiguration": "<p>Configuration for Salesforce.</p>"
+      }
+    },
+    "SalesforceOAuthConfigurationOutput": {
+      "base": "<p>A Salesforce provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$salesforceConfiguration": "<p>Configuration of a Salesforce provider.</p>"
+      }
+    },
+    "ScopeList": {
+      "base": null,
+      "refs": {
+        "TokenExchangeActorConfigurationInput$actorTokenScopes": "<p>OAuth scopes to request. The authorization server decides which of them it grants, so the issued token may carry fewer.</p>",
+        "TokenExchangeActorConfigurationOutput$actorTokenScopes": "<p>OAuth scopes to request. The authorization server decides which of them it grants, so the issued token may carry fewer.</p>"
+      }
+    },
+    "ScopeType": {
+      "base": null,
+      "refs": {
+        "ScopeList$member": null
+      }
+    },
+    "SecretArn": {
+      "base": null,
+      "refs": {
+        "ApiKeySecretOutput$apiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the AWS Secrets Manager secret holding the API key. Returned instead of the key itself, so reads never expose the value.</p>",
+        "ClientAuthenticationConfigurationOutput$clientSecretArn": "<p>The Amazon Resource Name (ARN) of the AWS Secrets Manager secret holding the client secret. Present when clientAuthenticationMethod is CLIENT_SECRET_BASIC or CLIENT_SECRET_POST; absent for a public client authenticating with NONE.</p>"
+      }
+    },
+    "SecretId": {
+      "base": null,
+      "refs": {
+        "SecretReference$secretId": "<p>Name or Amazon Resource Name of a secret in AWS Secrets Manager that you own. The secret must be in the same Region as the resource that references it, and its resource policy must allow this service to read it.</p>"
+      }
+    },
+    "SecretJsonKey": {
+      "base": null,
+      "refs": {
+        "ApiKeySecretOutput$apiKeySecretJsonKey": "<p>The key read from the secret's JSON payload to obtain the API key. Present only when the secret is one you own and holds a JSON object.</p>",
+        "ClientAuthenticationConfigurationOutput$clientSecretJsonKey": "<p>Key to read from the secret's JSON payload. The secret value must be a JSON object, and this key must be present in it; the value stored under the key is used as the credential.</p>",
+        "SecretReference$jsonKey": "<p>Key to read from the secret's JSON payload. The secret value must be a JSON object, and this key must be present in it; the value stored under the key is used as the credential.</p>"
+      }
+    },
+    "SecretReference": {
+      "base": "<p>A reference to a credential held in a Secrets Manager secret that you own and manage. Use this instead of supplying the credential directly, so the value stays in your own secret.</p>",
+      "refs": {
+        "ApiKeySecretInput$apiKeySecretReference": "<p>An AWS Secrets Manager secret you own that holds the API key. The service reads the key from your secret rather than storing a copy of its own.</p>",
+        "ClientSecretInput$clientSecretReference": "<p>A Secrets Manager secret you own that holds the client secret.</p>"
+      }
+    },
+    "SecretSource": {
+      "base": null,
+      "refs": {
+        "ApiKeySecretOutput$apiKeySecretSource": "<p>Whether the secret holding the API key is one the service created and owns (MANAGED), or one you own in AWS Secrets Manager that the service reads (EXTERNAL).</p>"
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer needed, or request a quota increase in Service Quotas using <code>serviceCode</code> and <code>quotaCode</code>, then retry.</p>",
+      "refs": {}
+    },
+    "SessionBindingUrl": {
+      "base": "<p>A return URL on your own domain that the end user's browser is sent to once they finish granting consent. Register the URLs a provider accepts when you create or update it; a request that starts a consent session must then name one of them.</p> <p>Must use https, except for a loopback host (localhost, 127.0.0.0/8, or [::1]), where http is also accepted. A port is optional and is matched exactly, so a client listening on a loopback port must register that port.</p>",
+      "refs": {
+        "AllowedSessionBindingUrls$member": null
+      }
+    },
+    "SlackOAuthConfigurationInput": {
+      "base": "<p>Settings for a provider that obtains credentials from Slack. Slack's OAuth endpoints are known to the service, so only client credentials are required.</p>",
+      "refs": {
+        "OAuthVendorConfigurationInput$slackConfiguration": "<p>Configuration for Slack.</p>"
+      }
+    },
+    "SlackOAuthConfigurationOutput": {
+      "base": "<p>A Slack provider's stored configuration.</p>",
+      "refs": {
+        "OAuthVendorConfigurationOutput$slackConfiguration": "<p>Configuration of a Slack provider.</p>"
+      }
+    },
+    "Status": {
+      "base": "<p>Lifecycle status of a resource. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the resource reaches <code>READY</code> or <code>FAILED</code> on its own. Poll with the matching <code>Get</code> operation to observe the transition. New values may be added over time, so treat an unrecognized value as &quot;still settling&quot; rather than an error.</p>",
+      "refs": {
+        "CreateCredentialProviderPoolResponse$status": "<p>Lifecycle status of a resource. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the resource reaches <code>READY</code> or <code>FAILED</code> on its own. Poll with the matching <code>Get</code> operation to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>",
+        "CredentialProviderPoolSummary$status": "<p>Lifecycle status of a resource. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the resource reaches <code>READY</code> or <code>FAILED</code> on its own. Poll with the matching <code>Get</code> operation to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>",
+        "DeleteCredentialProviderPoolResponse$status": "<p>Delete is asynchronous; the pool transitions to DELETING.</p>",
+        "GetCredentialProviderPoolResponse$status": "<p>Lifecycle status of a resource. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the resource reaches <code>READY</code> or <code>FAILED</code> on its own. Poll with the matching <code>Get</code> operation to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>",
+        "UpdateCredentialProviderPoolResponse$status": "<p>Lifecycle status of a resource. Create, update, and delete are asynchronous: the operation returns immediately with a transitional status, and the resource reaches <code>READY</code> or <code>FAILED</code> on its own. Poll with the matching <code>Get</code> operation to observe the transition. New values may be added over time, so treat an unrecognized value as \"still settling\" rather than an error.</p>"
+      }
+    },
+    "StatusReason": {
+      "base": null,
+      "refs": {
+        "CreateCredentialProviderResponse$statusReason": "<p>Explains why a resource is in a non-terminal status (e.g., FAILED, DELETING).</p>",
+        "CredentialProviderSummary$statusReason": "<p>Explains why a resource is in a non-terminal status (e.g., FAILED, DELETING).</p>",
+        "GetCredentialProviderPoolResponse$statusReason": "<p>Present when status = FAILED.</p>",
+        "GetCredentialProviderResponse$statusReason": "<p>Explains why a resource is in a non-terminal status (e.g., FAILED, DELETING).</p>",
+        "UpdateCredentialProviderResponse$statusReason": "<p>Explains why a resource is in a non-terminal status (e.g., FAILED, DELETING).</p>"
+      }
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$message": null,
+        "ConflictException$message": null,
+        "ConflictException$resourceId": "<p>The identifier of the resource the request conflicted with, when the service attributes the conflict to a single resource.</p>",
+        "ConflictException$resourceType": "<p>The type of the resource named by <code>resourceId</code>, when present.</p>",
+        "InternalServerException$message": null,
+        "ResourceNotFoundException$message": null,
+        "ResourceNotFoundException$resourceId": "<p>The identifier of the resource that could not be found, echoed from the request.</p>",
+        "ResourceNotFoundException$resourceType": "<p>The type of the resource named by <code>resourceId</code>, when present.</p>",
+        "ServiceQuotaExceededException$message": null,
+        "ServiceQuotaExceededException$resourceId": "<p>The identifier of the resource whose quota was exceeded, when the quota applies to a specific resource rather than the account.</p>",
+        "ServiceQuotaExceededException$resourceType": "<p>The type of the resource named by <code>resourceId</code>, when present.</p>",
+        "ServiceQuotaExceededException$serviceCode": "<p>The Service Quotas requirement that identifies the originating service.</p>",
+        "ServiceQuotaExceededException$quotaCode": "<p>The Service Quotas requirement that identifies the originating quota.</p>",
+        "ThrottlingException$message": null,
+        "ValidationException$message": null
+      }
+    },
+    "SubjectTokenSourceConfiguration": {
+      "base": "<p>Where an on-behalf-of token exchange gets the subject token. The token identifying the user the exchanged token will represent. Set exactly one member.</p>",
+      "refs": {
+        "OnBehalfOfTokenExchangeConfigurationInput$subjectTokenSource": "<p>Where an on-behalf-of token exchange gets the subject token. The token identifying the user the exchanged token will represent. Set exactly one member.</p>",
+        "OnBehalfOfTokenExchangeConfigurationOutput$subjectTokenSource": "<p>Where an on-behalf-of token exchange gets the subject token. The token identifying the user the exchanged token will represent. Set exactly one member.</p>"
+      }
+    },
+    "TagKey": {
+      "base": null,
+      "refs": {
+        "TagKeyList$member": null,
+        "TagMap$key": null,
+        "TagResourceRequestTagsMap$key": null
+      }
+    },
+    "TagKeyList": {
+      "base": null,
+      "refs": {
+        "UntagResourceRequest$tagKeys": "<p>A list of tag keys. Keys that are not present on the resource are ignored.</p>"
+      }
+    },
+    "TagMap": {
+      "base": null,
+      "refs": {
+        "CreateCredentialProviderPoolRequest$tags": "<p>Tags attached to a resource, as key-value pairs. Keys are unique within a resource and are case-sensitive. Use tags to categorize resources and to control access with tag-based IAM policies.</p>",
+        "CreateCredentialProviderRequest$tags": "<p>Tags attached to a resource, as key-value pairs. Keys are unique within a resource and are case-sensitive. Use tags to categorize resources and to control access with tag-based IAM policies.</p>",
+        "CreateCredentialProviderResponse$tags": "<p>Tags attached to a resource, as key-value pairs. Keys are unique within a resource and are case-sensitive. Use tags to categorize resources and to control access with tag-based IAM policies.</p>",
+        "ListTagsForResourceResponse$tags": "<p>Tags attached to a resource, as key-value pairs. Keys are unique within a resource and are case-sensitive. Use tags to categorize resources and to control access with tag-based IAM policies.</p>"
+      }
+    },
+    "TagResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "TagResourceRequestTagsMap": {
+      "base": null,
+      "refs": {
+        "TagResourceRequest$tags": "<p>Tags attached to a resource, as key-value pairs. Keys are unique within a resource and are case-sensitive. Use tags to categorize resources and to control access with tag-based IAM policies.</p>"
+      }
+    },
+    "TagResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "TagValue": {
+      "base": null,
+      "refs": {
+        "TagMap$value": null,
+        "TagResourceRequestTagsMap$value": null
+      }
+    },
+    "TenantId": {
+      "base": null,
+      "refs": {
+        "MicrosoftOAuthConfigurationInput$tenantId": "<p>Entra tenant. Resolves into tenant-specific discovery endpoints.</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>",
+      "refs": {}
+    },
+    "Timestamp": {
+      "base": null,
+      "refs": {
+        "CreateCredentialProviderPoolResponse$createdAt": "<p>When the pool was created.</p>",
+        "CreateCredentialProviderPoolResponse$updatedAt": "<p>When the pool was last modified. Equal to <code>createdAt</code> until the first successful update.</p>",
+        "CreateCredentialProviderResponse$createdAt": "<p>When the credential provider was created.</p>",
+        "CreateCredentialProviderResponse$updatedAt": "<p>When the credential provider was last modified. Equal to <code>createdAt</code> until the first successful update.</p>",
+        "CredentialProviderPoolSummary$createdAt": "<p>When the pool was created.</p>",
+        "CredentialProviderPoolSummary$updatedAt": "<p>When the pool was last modified. Equal to <code>createdAt</code> until the first successful update.</p>",
+        "CredentialProviderSummary$createdAt": "<p>When the credential provider was created.</p>",
+        "CredentialProviderSummary$updatedAt": "<p>When the credential provider was last modified. Equal to <code>createdAt</code> until the first successful update.</p>",
+        "GetCredentialProviderPoolResponse$createdAt": "<p>When the pool was created.</p>",
+        "GetCredentialProviderPoolResponse$updatedAt": "<p>When the pool was last modified. Equal to <code>createdAt</code> until the first successful update.</p>",
+        "GetCredentialProviderResponse$createdAt": "<p>When the credential provider was created.</p>",
+        "GetCredentialProviderResponse$updatedAt": "<p>When the credential provider was last modified. Equal to <code>createdAt</code> until the first successful update.</p>",
+        "UpdateCredentialProviderPoolResponse$createdAt": "<p>When the pool was created.</p>",
+        "UpdateCredentialProviderPoolResponse$updatedAt": "<p>When the pool was last modified. Equal to <code>createdAt</code> until the first successful update.</p>",
+        "UpdateCredentialProviderResponse$createdAt": "<p>When the credential provider was created.</p>",
+        "UpdateCredentialProviderResponse$updatedAt": "<p>When the credential provider was last modified. Equal to <code>createdAt</code> until the first successful update.</p>"
+      }
+    },
+    "TokenExchangeActorConfigurationInput": {
+      "base": "<p>The actor presented alongside the subject in a token exchange, the party acting on the user's behalf. Omit to send no actor token.</p>",
+      "refs": {
+        "OnBehalfOfTokenExchangeConfigurationInput$tokenExchangeActorConfiguration": "<p>The actor presented alongside the subject in a token exchange, the party acting on the user's behalf. Omit to send no actor token.</p>"
+      }
+    },
+    "TokenExchangeActorConfigurationOutput": {
+      "base": "<p>The actor configuration as stored.</p>",
+      "refs": {
+        "OnBehalfOfTokenExchangeConfigurationOutput$tokenExchangeActorConfiguration": "<p>The actor presented alongside the subject in a token exchange, the party acting on the user's behalf. Omit to send no actor token.</p>"
+      }
+    },
+    "TokenExchangeRequesterConfigurationInput": {
+      "base": "<p>How the provider authenticates to the authorization server when making the token exchange request. Set exactly one member. This is separate from the provider's main client, so an exchange can present a different client than the one used to obtain the subject token.</p>",
+      "refs": {
+        "OnBehalfOfTokenExchangeConfigurationInput$tokenExchangeRequesterConfiguration": "<p>How the provider authenticates to the authorization server when making the token exchange request. Set exactly one member. This is separate from the provider's main client, so an exchange can present a different client than the one used to obtain the subject token.</p>"
+      }
+    },
+    "TokenExchangeRequesterConfigurationOutput": {
+      "base": "<p>The exchange request's client authentication as stored, with any client secret reported as a Secrets Manager ARN rather than a value.</p>",
+      "refs": {
+        "OnBehalfOfTokenExchangeConfigurationOutput$tokenExchangeRequesterConfiguration": "<p>How the provider authenticates to the authorization server when making the token exchange request. Set exactly one member. This is separate from the provider's main client, so an exchange can present a different client than the one used to obtain the subject token.</p>"
+      }
+    },
+    "Unit": {
+      "base": null,
+      "refs": {
+        "EncryptionConfiguration$serviceManaged": "<p>Encrypt with a service-owned, AWS-managed key. Carries no parameters.</p>",
+        "IdentityCenterUpdate$disassociate": "<p>Disassociate Identity Center from the pool. The existing application is deleted.</p>",
+        "ProviderEncryptionConfiguration$inheritFromPool": "<p>Inherit the parent pool's encryption configuration.</p>",
+        "SubjectTokenSourceConfiguration$iamIdentityCenter": "<p>Use the identity in the caller's IAM Identity Center session as the subject.</p>",
+        "TokenExchangeRequesterConfigurationInput$noClient": "<p>Send no client credentials on the exchange request. Takes no parameters.</p>",
+        "TokenExchangeRequesterConfigurationOutput$noClient": "<p>No client credentials are sent on the exchange request. Takes no parameters.</p>"
+      }
+    },
+    "UntagResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UntagResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateCredentialProviderPoolRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateCredentialProviderPoolResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateCredentialProviderRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateCredentialProviderResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UserPoolId": {
+      "base": null,
+      "refs": {
+        "CognitoOAuthConfigurationInput$userPoolId": "<p>Identifier of the Amazon Cognito user pool that issues the credentials.</p>"
+      }
+    },
+    "ValidationException": {
+      "base": "<p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>",
+      "refs": {}
+    },
+    "ValidationExceptionReason": {
+      "base": "<p>Identifies which validation check a request failed. New values may be added over time, so treat an unrecognized value as a generic validation failure and rely on <code>message</code> for detail.</p>",
+      "refs": {
+        "ValidationException$reason": null
+      }
+    }
+  }
+}

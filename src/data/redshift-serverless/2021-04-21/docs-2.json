@@ -76,8 +76,8 @@
     "AccountIdList": {
       "base": null,
       "refs": {
-        "Snapshot$accountsWithProvisionedRestoreAccess": "<p>All of the Amazon Web Services accounts that have access to restore a snapshot to a provisioned cluster.</p>",
-        "Snapshot$accountsWithRestoreAccess": "<p>All of the Amazon Web Services accounts that have access to restore a snapshot to a namespace.</p>"
+        "Snapshot$accountsWithRestoreAccess": "<p>All of the Amazon Web Services accounts that have access to restore a snapshot to a namespace.</p>",
+        "Snapshot$accountsWithProvisionedRestoreAccess": "<p>All of the Amazon Web Services accounts that have access to restore a snapshot to a provisioned cluster.</p>"
       }
     },
     "AmazonResourceName": {
@@ -108,23 +108,25 @@
         "CreateNamespaceRequest$manageAdminPassword": "<p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>",
         "CreateScheduledActionRequest$enabled": "<p>Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about <code>state</code> of the scheduled action, see <a href=\"https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html\">ScheduledAction</a>.</p>",
         "CreateWorkgroupRequest$enhancedVpcRouting": "<p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.</p>",
-        "CreateWorkgroupRequest$extraComputeForAutomaticOptimization": "<p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>",
         "CreateWorkgroupRequest$publiclyAccessible": "<p>A value that specifies whether the workgroup can be accessed from a public network.</p>",
+        "CreateWorkgroupRequest$extraComputeForAutomaticOptimization": "<p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>",
+        "IdentityFederationSetting$inherited": "<p>Whether the identity federation mode is inherited from the account. If <code>false</code>, the account-level mode is overridden for this namespace.</p>",
         "RestoreFromRecoveryPointRequest$maintainIntegration": "<p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>",
-        "RestoreFromSnapshotRequest$maintainIntegration": "<p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>",
         "RestoreFromSnapshotRequest$manageAdminPassword": "<p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>",
+        "RestoreFromSnapshotRequest$maintainIntegration": "<p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>",
         "RestoreTableFromRecoveryPointRequest$activateCaseSensitiveIdentifier": "<p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>",
         "RestoreTableFromSnapshotRequest$activateCaseSensitiveIdentifier": "<p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>",
         "S3TablePublishStatus$enabledAll": "<p> <code>true</code> when the namespace is enrolled in every current and future system table rather than an explicit list of tables.</p>",
+        "SystemRolesFederationSetting$inherited": "<p>Whether the system roles federation setting is inherited from the account. If <code>false</code>, the account-level setting is overridden for this namespace.</p>",
         "UpdateLakehouseConfigurationRequest$dryRun": "<p>A boolean value that, if <code>true</code>, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes.</p>",
         "UpdateNamespaceRequest$manageAdminPassword": "<p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>",
         "UpdateScheduledActionRequest$enabled": "<p>Specifies whether to enable the scheduled action.</p>",
         "UpdateWorkgroupRequest$enhancedVpcRouting": "<p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.</p>",
-        "UpdateWorkgroupRequest$extraComputeForAutomaticOptimization": "<p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>",
         "UpdateWorkgroupRequest$publiclyAccessible": "<p>A value that specifies whether the workgroup can be accessible from a public network.</p>",
+        "UpdateWorkgroupRequest$extraComputeForAutomaticOptimization": "<p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>",
         "Workgroup$enhancedVpcRouting": "<p>The value that specifies whether to enable enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.</p>",
-        "Workgroup$extraComputeForAutomaticOptimization": "<p>A boolean value that, if <code>true</code>, indicates that the workgroup allocates additional compute resources to run automatic optimization operations.</p> <p>Default: false</p>",
-        "Workgroup$publiclyAccessible": "<p>A value that specifies whether the workgroup can be accessible from a public network.</p>"
+        "Workgroup$publiclyAccessible": "<p>A value that specifies whether the workgroup can be accessible from a public network.</p>",
+        "Workgroup$extraComputeForAutomaticOptimization": "<p>A boolean value that, if <code>true</code>, indicates that the workgroup allocates additional compute resources to run automatic optimization operations.</p> <p>Default: false</p>"
       }
     },
     "Capacity": {
@@ -143,8 +145,8 @@
     "Charge": {
       "base": null,
       "refs": {
-        "ReservationOffering$hourlyCharge": "<p>The rate you are charged for each hour the reservation is active.</p>",
-        "ReservationOffering$upfrontCharge": "<p>The up-front price you are charged for the reservation.</p>"
+        "ReservationOffering$upfrontCharge": "<p>The up-front price you are charged for the reservation.</p>",
+        "ReservationOffering$hourlyCharge": "<p>The rate you are charged for each hour the reservation is active.</p>"
       }
     },
     "ConfigParameter": {
@@ -156,9 +158,9 @@
     "ConfigParameterList": {
       "base": null,
       "refs": {
-        "CreateWorkgroupRequest$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>",
-        "UpdateWorkgroupRequest$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>",
-        "Workgroup$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>"
+        "CreateWorkgroupRequest$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>",
+        "UpdateWorkgroupRequest$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>",
+        "Workgroup$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>"
       }
     },
     "ConflictException": {
@@ -391,10 +393,10 @@
       "base": null,
       "refs": {
         "RecoveryPoint$totalSizeInMegaBytes": "<p>The total size of the data in the recovery point in megabytes.</p>",
+        "Snapshot$totalBackupSizeInMegaBytes": "<p>The total size, in megabytes, of how big the snapshot is.</p>",
         "Snapshot$actualIncrementalBackupSizeInMegaBytes": "<p>The size of the incremental backup in megabytes.</p>",
         "Snapshot$backupProgressInMegaBytes": "<p>The size in megabytes of the data that has been backed up to a snapshot.</p>",
-        "Snapshot$currentBackupRateInMegaBytesPerSecond": "<p>The rate at which data is backed up into a snapshot in megabytes per second.</p>",
-        "Snapshot$totalBackupSizeInMegaBytes": "<p>The total size, in megabytes, of how big the snapshot is.</p>"
+        "Snapshot$currentBackupRateInMegaBytesPerSecond": "<p>The rate at which data is backed up into a snapshot in megabytes per second.</p>"
       }
     },
     "DryRunException": {
@@ -578,6 +580,26 @@
         "UpdateNamespaceRequest$iamRoles": "<p>A list of IAM roles to associate with the namespace. This parameter must be updated together with <code>defaultIamRoleArn</code>.</p>"
       }
     },
+    "IdentityConfiguration": {
+      "base": "<p>The identity configuration of a namespace.</p>",
+      "refs": {
+        "CreateNamespaceRequest$identityConfiguration": "<p>The identity configuration for the namespace.</p>",
+        "Namespace$identityConfiguration": "<p>The identity configuration of the namespace.</p>",
+        "UpdateNamespaceRequest$identityConfiguration": "<p>The identity configuration for the namespace.</p>"
+      }
+    },
+    "IdentityFederationMode": {
+      "base": "<p>The identity federation mode, which determines how a TIP for IAM federated user's login is handled.</p> <p>Valid values are:</p> <ul> <li> <p> <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html\">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p> </li> </ul>",
+      "refs": {
+        "IdentityFederationSetting$mode": "<p>The identity federation mode for the namespace, which determines how a TIP for IAM federated user's login is handled.</p> <p>Valid values are:</p> <ul> <li> <p> <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html\">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p> </li> </ul>"
+      }
+    },
+    "IdentityFederationSetting": {
+      "base": "<p>The identity federation setting for a namespace, which controls how a TIP for IAM federated user's login is handled, and whether it is inherited from the account.</p>",
+      "refs": {
+        "IdentityConfiguration$identityFederation": "<p>The identity federation setting for the namespace, which controls how a TIP for IAM federated user's login is handled.</p>"
+      }
+    },
     "InsufficientCapacityException": {
       "base": "<p>There is an insufficient capacity to perform the action.</p>",
       "refs": {}
@@ -590,23 +612,23 @@
         "CreateSnapshotRequest$retentionPeriod": "<p>How long to retain the created snapshot.</p>",
         "CreateSnapshotScheduleActionParameters$retentionPeriod": "<p>The retention period of the snapshot created by the scheduled action.</p>",
         "CreateWorkgroupRequest$baseCapacity": "<p>The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).</p>",
-        "CreateWorkgroupRequest$maxCapacity": "<p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>",
         "CreateWorkgroupRequest$port": "<p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>",
+        "CreateWorkgroupRequest$maxCapacity": "<p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>",
         "DeleteNamespaceRequest$finalSnapshotRetentionPeriod": "<p>How long to retain the final snapshot.</p>",
         "Endpoint$port": "<p>The port that Amazon Redshift Serverless listens on.</p>",
         "EndpointAccess$port": "<p>The port number on which Amazon Redshift Serverless accepts incoming connections.</p>",
         "GetCredentialsRequest$durationSeconds": "<p>The number of seconds until the returned temporary password expires. The minimum is 900 seconds, and the maximum is 3600 seconds.</p>",
-        "Snapshot$snapshotRemainingDays": "<p>The amount of days until the snapshot is deleted.</p>",
         "Snapshot$snapshotRetentionPeriod": "<p>The period of time, in days, of how long the snapshot is retained.</p>",
+        "Snapshot$snapshotRemainingDays": "<p>The amount of days until the snapshot is deleted.</p>",
         "SnapshotCopyConfiguration$snapshotRetentionPeriod": "<p>The retention period of snapshots that are copied to the destination Amazon Web Services Region.</p>",
         "UpdateSnapshotCopyConfigurationRequest$snapshotRetentionPeriod": "<p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>",
         "UpdateSnapshotRequest$retentionPeriod": "<p>The new retention period of the snapshot.</p>",
         "UpdateWorkgroupRequest$baseCapacity": "<p>The new base data warehouse capacity in Redshift Processing Units (RPUs).</p>",
-        "UpdateWorkgroupRequest$maxCapacity": "<p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>",
         "UpdateWorkgroupRequest$port": "<p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>",
+        "UpdateWorkgroupRequest$maxCapacity": "<p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>",
         "Workgroup$baseCapacity": "<p>The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).</p>",
-        "Workgroup$maxCapacity": "<p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>",
-        "Workgroup$port": "<p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>"
+        "Workgroup$port": "<p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>",
+        "Workgroup$maxCapacity": "<p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>"
       }
     },
     "InternalServerException": {
@@ -636,8 +658,8 @@
         "CreateSnapshotCopyConfigurationRequest$destinationKmsKeyId": "<p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>",
         "Namespace$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>",
         "RestoreFromSnapshotRequest$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>",
-        "Snapshot$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>",
         "Snapshot$kmsKeyId": "<p>The unique identifier of the KMS key used to encrypt the snapshot.</p>",
+        "Snapshot$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>",
         "SnapshotCopyConfiguration$destinationKmsKeyId": "<p>The ID of the KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>",
         "UpdateNamespaceRequest$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>",
         "UpdateNamespaceRequest$s3TableKmsKeyId": "<p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>"
@@ -883,8 +905,8 @@
       "base": null,
       "refs": {
         "CreateUsageLimitRequest$amount": "<p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>",
-        "Snapshot$elapsedTimeInSeconds": "<p>The amount of time it took to back up data into a snapshot.</p>",
         "Snapshot$estimatedSecondsToCompletion": "<p>The estimated amount of seconds until the snapshot completes backup.</p>",
+        "Snapshot$elapsedTimeInSeconds": "<p>The amount of time it took to back up data into a snapshot.</p>",
         "TableRestoreStatus$progressInMegaBytes": "<p>The amount of data restored to the new table so far, in megabytes (MB).</p>",
         "TableRestoreStatus$totalDataInMegaBytes": "<p>The total amount of data to restore to the new table, in megabytes (MB).</p>",
         "UpdateUsageLimitRequest$amount": "<p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>",
@@ -1028,7 +1050,7 @@
     "ParameterKey": {
       "base": null,
       "refs": {
-        "ConfigParameter$parameterKey": "<p>The key of the parameter. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\">Query monitoring metrics for Amazon Redshift Serverless</a>.</p>"
+        "ConfigParameter$parameterKey": "<p>The key of the parameter. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\">Query monitoring metrics for Amazon Redshift Serverless</a>.</p>"
       }
     },
     "ParameterValue": {
@@ -1345,8 +1367,8 @@
         "CreateEndpointAccessRequest$endpointName": "<p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>",
         "CreateEndpointAccessRequest$workgroupName": "<p>The name of the workgroup to associate with the VPC endpoint.</p>",
         "CreateNamespaceRequest$dbName": "<p>The name of the first database created in the namespace.</p>",
-        "CreateNamespaceRequest$defaultIamRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>",
         "CreateNamespaceRequest$kmsKeyId": "<p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>",
+        "CreateNamespaceRequest$defaultIamRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>",
         "CreateReservationRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\"> Making retries safe with idempotent APIs </a>.</p>",
         "CreateScheduledActionRequest$scheduledActionDescription": "<p>The description of the scheduled action.</p>",
         "CreateSnapshotCopyConfigurationRequest$destinationRegion": "<p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>",
@@ -1361,18 +1383,18 @@
         "DeleteUsageLimitRequest$usageLimitId": "<p>The unique identifier of the usage limit to delete.</p>",
         "DryRunException$message": null,
         "Endpoint$address": "<p>The DNS address of the VPC endpoint.</p>",
-        "EndpointAccess$address": "<p>The DNS address of the endpoint.</p>",
-        "EndpointAccess$endpointArn": "<p>The Amazon Resource Name (ARN) of the VPC endpoint.</p>",
         "EndpointAccess$endpointName": "<p>The name of the VPC endpoint.</p>",
         "EndpointAccess$endpointStatus": "<p>The status of the VPC endpoint.</p>",
         "EndpointAccess$workgroupName": "<p>The name of the workgroup associated with the endpoint.</p>",
+        "EndpointAccess$address": "<p>The DNS address of the endpoint.</p>",
+        "EndpointAccess$endpointArn": "<p>The Amazon Resource Name (ARN) of the VPC endpoint.</p>",
         "GetEndpointAccessRequest$endpointName": "<p>The name of the VPC endpoint to return information for.</p>",
         "GetIdentityCenterAuthTokenResponse$token": "<p>The Identity Center authentication token that can be used to access data in the specified workgroups.</p> <p>This token contains the Identity Center identity information and is encrypted for secure transmission.</p>",
         "GetRecoveryPointRequest$recoveryPointId": "<p>The unique identifier of the recovery point to return information for.</p>",
         "GetResourcePolicyRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to return.</p>",
+        "GetSnapshotRequest$snapshotName": "<p>The name of the snapshot to return.</p>",
         "GetSnapshotRequest$ownerAccount": "<p>The owner Amazon Web Services account of a snapshot shared with another user.</p>",
         "GetSnapshotRequest$snapshotArn": "<p>The Amazon Resource Name (ARN) of the snapshot to return.</p>",
-        "GetSnapshotRequest$snapshotName": "<p>The name of the snapshot to return.</p>",
         "GetTableRestoreStatusRequest$tableRestoreRequestId": "<p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>",
         "GetUsageLimitRequest$usageLimitId": "<p>The unique identifier of the usage limit to return information for.</p>",
         "InsufficientCapacityException$message": null,
@@ -1380,17 +1402,17 @@
         "InvalidPaginationException$message": null,
         "Ipv6CidrBlockNotFoundException$message": null,
         "ListEndpointAccessRequest$nextToken": "<p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>",
-        "ListEndpointAccessRequest$vpcId": "<p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>",
         "ListEndpointAccessRequest$workgroupName": "<p>The name of the workgroup associated with the VPC endpoint to return.</p>",
+        "ListEndpointAccessRequest$vpcId": "<p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>",
         "ListEndpointAccessResponse$nextToken": "<p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>",
         "ListNamespacesRequest$nextToken": "<p>If your initial <code>ListNamespaces</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListNamespaces</code> operations, which returns results in the next page.</p>",
         "ListNamespacesResponse$nextToken": "<p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>",
-        "ListRecoveryPointsRequest$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace from which to list recovery points.</p>",
         "ListRecoveryPointsRequest$nextToken": "<p>If your initial <code>ListRecoveryPoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListRecoveryPoints</code> operations, which returns results in the next page.</p>",
+        "ListRecoveryPointsRequest$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace from which to list recovery points.</p>",
         "ListRecoveryPointsResponse$nextToken": "<p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>",
-        "ListSnapshotsRequest$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>",
-        "ListSnapshotsRequest$namespaceName": "<p>The namespace from which to list all snapshots.</p>",
         "ListSnapshotsRequest$nextToken": "<p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>",
+        "ListSnapshotsRequest$namespaceName": "<p>The namespace from which to list all snapshots.</p>",
+        "ListSnapshotsRequest$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>",
         "ListSnapshotsRequest$ownerAccount": "<p>The owner Amazon Web Services account of the snapshot.</p>",
         "ListSnapshotsResponse$nextToken": "<p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>",
         "ListTableRestoreStatusRequest$namespaceName": "<p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>",
@@ -1399,51 +1421,51 @@
         "ListWorkgroupsRequest$nextToken": "<p>If your initial ListWorkgroups operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following ListNamespaces operations, which returns results in the next page.</p>",
         "ListWorkgroupsResponse$nextToken": "<p> If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token.</p>",
         "ManagedWorkgroupListItem$managedWorkgroupId": "<p>The unique identifier of the managed workgroup.</p>",
-        "Namespace$adminPasswordSecretArn": "<p>The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.</p>",
-        "Namespace$catalogArn": "<p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the namespace enabled with Amazon Redshift federated permissions.</p>",
-        "Namespace$dbName": "<p>The name of the first database created in the namespace.</p>",
-        "Namespace$defaultIamRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>",
-        "Namespace$kmsKeyId": "<p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>",
-        "Namespace$lakehouseRegistrationStatus": "<p>The status of the lakehouse registration for the namespace. Indicates whether the namespace is successfully registered with Amazon Redshift federated permissions.</p>",
         "Namespace$namespaceArn": "<p>The Amazon Resource Name (ARN) associated with a namespace.</p>",
         "Namespace$namespaceId": "<p>The unique identifier of a namespace.</p>",
+        "Namespace$dbName": "<p>The name of the first database created in the namespace.</p>",
+        "Namespace$kmsKeyId": "<p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>",
+        "Namespace$defaultIamRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>",
+        "Namespace$adminPasswordSecretArn": "<p>The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.</p>",
+        "Namespace$lakehouseRegistrationStatus": "<p>The status of the lakehouse registration for the namespace. Indicates whether the namespace is successfully registered with Amazon Redshift federated permissions.</p>",
+        "Namespace$catalogArn": "<p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the namespace enabled with Amazon Redshift federated permissions.</p>",
+        "NetworkInterface$networkInterfaceId": "<p>The unique identifier of the network interface.</p>",
+        "NetworkInterface$subnetId": "<p>The unique identifier of the subnet.</p>",
+        "NetworkInterface$privateIpAddress": "<p>The IPv4 address of the network interface within the subnet.</p>",
         "NetworkInterface$availabilityZone": "<p>The availability Zone.</p>",
         "NetworkInterface$ipv6Address": "<p>The IPv6 address of the network interface within the subnet.</p>",
-        "NetworkInterface$networkInterfaceId": "<p>The unique identifier of the network interface.</p>",
-        "NetworkInterface$privateIpAddress": "<p>The IPv4 address of the network interface within the subnet.</p>",
-        "NetworkInterface$subnetId": "<p>The unique identifier of the subnet.</p>",
-        "PutResourcePolicyRequest$policy": "<p>The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.</p> <p> <code>\"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\" : [{ \\\"Sid\\\": \\\"AllowUserRestoreFromSnapshot\\\", \\\"Principal\\\":{\\\"AWS\\\": [\\\"739247239426\\\"]}, \\\"Action\\\": [\\\"redshift-serverless:RestoreFromSnapshot\\\"] , \\\"Effect\\\": \\\"Allow\\\" }]}\"</code> </p>",
         "PutResourcePolicyRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the account to create or update a resource policy for.</p>",
-        "RecoveryPoint$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace the recovery point is associated with.</p>",
+        "PutResourcePolicyRequest$policy": "<p>The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.</p> <p> <code>\"{\\\"Version\\\": \\\"2012-10-17\\\", \\\"Statement\\\" : [{ \\\"Sid\\\": \\\"AllowUserRestoreFromSnapshot\\\", \\\"Principal\\\":{\\\"AWS\\\": [\\\"739247239426\\\"]}, \\\"Action\\\": [\\\"redshift-serverless:RestoreFromSnapshot\\\"] , \\\"Effect\\\": \\\"Allow\\\" }]}\"</code> </p>",
         "RecoveryPoint$recoveryPointId": "<p>The unique identifier of the recovery point.</p>",
+        "RecoveryPoint$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace the recovery point is associated with.</p>",
         "ResourceNotFoundException$message": null,
-        "ResourcePolicy$policy": "<p>The resource policy.</p>",
         "ResourcePolicy$resourceArn": "<p>The Amazon Resource Name (ARN) of the policy.</p>",
+        "ResourcePolicy$policy": "<p>The resource policy.</p>",
         "RestoreFromRecoveryPointRequest$recoveryPointId": "<p>The unique identifier of the recovery point to restore from.</p>",
         "RestoreFromRecoveryPointResponse$recoveryPointId": "<p>The unique identifier of the recovery point used for the restore.</p>",
-        "RestoreFromSnapshotRequest$ownerAccount": "<p>The Amazon Web Services account that owns the snapshot.</p>",
-        "RestoreFromSnapshotRequest$snapshotArn": "<p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>",
         "RestoreFromSnapshotRequest$snapshotName": "<p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>",
-        "RestoreFromSnapshotResponse$ownerAccount": "<p>The owner Amazon Web Services; account of the snapshot that was restored.</p>",
+        "RestoreFromSnapshotRequest$snapshotArn": "<p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>",
+        "RestoreFromSnapshotRequest$ownerAccount": "<p>The Amazon Web Services account that owns the snapshot.</p>",
         "RestoreFromSnapshotResponse$snapshotName": "<p>The name of the snapshot used to restore the namespace.</p>",
+        "RestoreFromSnapshotResponse$ownerAccount": "<p>The owner Amazon Web Services; account of the snapshot that was restored.</p>",
         "RestoreTableFromRecoveryPointRequest$namespaceName": "<p>Namespace of the recovery point to restore from.</p>",
-        "RestoreTableFromRecoveryPointRequest$newTableName": "<p>The name of the table to create from the restore operation.</p>",
+        "RestoreTableFromRecoveryPointRequest$workgroupName": "<p>The workgroup to restore the table to.</p>",
         "RestoreTableFromRecoveryPointRequest$recoveryPointId": "<p>The ID of the recovery point to restore the table from.</p>",
         "RestoreTableFromRecoveryPointRequest$sourceDatabaseName": "<p>The name of the source database that contains the table being restored.</p>",
         "RestoreTableFromRecoveryPointRequest$sourceSchemaName": "<p>The name of the source schema that contains the table being restored.</p>",
         "RestoreTableFromRecoveryPointRequest$sourceTableName": "<p>The name of the source table being restored.</p>",
         "RestoreTableFromRecoveryPointRequest$targetDatabaseName": "<p>The name of the database to restore the table to.</p>",
         "RestoreTableFromRecoveryPointRequest$targetSchemaName": "<p>The name of the schema to restore the table to.</p>",
-        "RestoreTableFromRecoveryPointRequest$workgroupName": "<p>The workgroup to restore the table to.</p>",
+        "RestoreTableFromRecoveryPointRequest$newTableName": "<p>The name of the table to create from the restore operation.</p>",
         "RestoreTableFromSnapshotRequest$namespaceName": "<p>The namespace of the snapshot to restore from.</p>",
-        "RestoreTableFromSnapshotRequest$newTableName": "<p>The name of the table to create from the restore operation.</p>",
+        "RestoreTableFromSnapshotRequest$workgroupName": "<p>The workgroup to restore the table to.</p>",
         "RestoreTableFromSnapshotRequest$snapshotName": "<p>The name of the snapshot to restore the table from.</p>",
         "RestoreTableFromSnapshotRequest$sourceDatabaseName": "<p>The name of the source database that contains the table being restored.</p>",
         "RestoreTableFromSnapshotRequest$sourceSchemaName": "<p>The name of the source schema that contains the table being restored.</p>",
         "RestoreTableFromSnapshotRequest$sourceTableName": "<p>The name of the source table being restored.</p>",
         "RestoreTableFromSnapshotRequest$targetDatabaseName": "<p>The name of the database to restore the table to.</p>",
         "RestoreTableFromSnapshotRequest$targetSchemaName": "<p>The name of the schema to restore the table to.</p>",
-        "RestoreTableFromSnapshotRequest$workgroupName": "<p>The workgroup to restore the table to.</p>",
+        "RestoreTableFromSnapshotRequest$newTableName": "<p>The name of the table to create from the restore operation.</p>",
         "S3TableLastIngestionTimeMap$key": null,
         "S3TableLastIngestionTimeMap$value": null,
         "S3TablePublishStatus$s3TableNamespace": "<p>The identifier of the namespace in the S3 table bucket that holds the published tables.</p>",
@@ -1452,57 +1474,57 @@
         "ScheduledActionResponse$scheduledActionUuid": "<p>The uuid of the scheduled action.</p>",
         "ServerlessTrack$workgroupVersion": "<p>The workgroup version number for the workgroup release.</p>",
         "ServiceQuotaExceededException$message": null,
-        "Snapshot$adminPasswordSecretArn": "<p>The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.</p>",
-        "Snapshot$adminUsername": "<p>The username of the database within a snapshot.</p>",
-        "Snapshot$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace the snapshot was created from.</p>",
         "Snapshot$namespaceName": "<p>The name of the namepsace.</p>",
+        "Snapshot$namespaceArn": "<p>The Amazon Resource Name (ARN) of the namespace the snapshot was created from.</p>",
+        "Snapshot$snapshotName": "<p>The name of the snapshot.</p>",
+        "Snapshot$adminUsername": "<p>The username of the database within a snapshot.</p>",
         "Snapshot$ownerAccount": "<p>The owner Amazon Web Services; account of the snapshot.</p>",
         "Snapshot$snapshotArn": "<p>The Amazon Resource Name (ARN) of the snapshot.</p>",
-        "Snapshot$snapshotName": "<p>The name of the snapshot.</p>",
-        "SnapshotCopyConfiguration$destinationRegion": "<p>The destination Amazon Web Services Region to copy snapshots to.</p>",
-        "SnapshotCopyConfiguration$snapshotCopyConfigurationArn": "<p>The ARN of the snapshot copy configuration object.</p>",
+        "Snapshot$adminPasswordSecretArn": "<p>The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.</p>",
         "SnapshotCopyConfiguration$snapshotCopyConfigurationId": "<p>The ID of the snapshot copy configuration object.</p>",
+        "SnapshotCopyConfiguration$snapshotCopyConfigurationArn": "<p>The ARN of the snapshot copy configuration object.</p>",
+        "SnapshotCopyConfiguration$destinationRegion": "<p>The destination Amazon Web Services Region to copy snapshots to.</p>",
+        "TableRestoreStatus$tableRestoreRequestId": "<p>The ID of the RestoreTableFromSnapshot request.</p>",
+        "TableRestoreStatus$status": "<p>A value that describes the current state of the table restore request. Possible values are <code>SUCCEEDED</code>, <code>FAILED</code>, <code>CANCELED</code>, <code>PENDING</code>, and <code>IN_PROGRESS</code>.</p>",
         "TableRestoreStatus$message": "<p>A message that explains the returned status. For example, if the status of the operation is <code>FAILED</code>, the message explains why the operation failed.</p>",
         "TableRestoreStatus$namespaceName": "<p>The namespace of the table being restored from.</p>",
-        "TableRestoreStatus$newTableName": "<p>The name of the table to create from the restore operation.</p>",
-        "TableRestoreStatus$recoveryPointId": "<p>The ID of the recovery point being restored from.</p>",
+        "TableRestoreStatus$workgroupName": "<p>The name of the workgroup being restored from.</p>",
         "TableRestoreStatus$snapshotName": "<p>The name of the snapshot being restored from.</p>",
         "TableRestoreStatus$sourceDatabaseName": "<p>The name of the source database being restored from.</p>",
         "TableRestoreStatus$sourceSchemaName": "<p>The name of the source schema being restored from.</p>",
         "TableRestoreStatus$sourceTableName": "<p>The name of the source table being restored from.</p>",
-        "TableRestoreStatus$status": "<p>A value that describes the current state of the table restore request. Possible values are <code>SUCCEEDED</code>, <code>FAILED</code>, <code>CANCELED</code>, <code>PENDING</code>, and <code>IN_PROGRESS</code>.</p>",
-        "TableRestoreStatus$tableRestoreRequestId": "<p>The ID of the RestoreTableFromSnapshot request.</p>",
         "TableRestoreStatus$targetDatabaseName": "<p>The name of the database to restore to.</p>",
         "TableRestoreStatus$targetSchemaName": "<p>The name of the schema to restore to.</p>",
-        "TableRestoreStatus$workgroupName": "<p>The name of the workgroup being restored from.</p>",
+        "TableRestoreStatus$newTableName": "<p>The name of the table to create from the restore operation.</p>",
+        "TableRestoreStatus$recoveryPointId": "<p>The ID of the recovery point being restored from.</p>",
         "ThrottlingException$code": null,
         "ThrottlingException$message": null,
         "TooManyTagsException$message": null,
         "UpdateEndpointAccessRequest$endpointName": "<p>The name of the VPC endpoint to update.</p>",
         "UpdateLakehouseConfigurationRequest$lakehouseIdcApplicationArn": "<p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions.</p>",
-        "UpdateLakehouseConfigurationResponse$catalogArn": "<p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the lakehouse configuration.</p>",
         "UpdateLakehouseConfigurationResponse$lakehouseIdcApplicationArn": "<p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation.</p>",
         "UpdateLakehouseConfigurationResponse$lakehouseRegistrationStatus": "<p>The current status of the lakehouse registration. Indicates whether the namespace is successfully registered with Amazon Redshift federated permissions.</p>",
-        "UpdateNamespaceRequest$defaultIamRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with <code>iamRoles</code>.</p>",
+        "UpdateLakehouseConfigurationResponse$catalogArn": "<p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the lakehouse configuration.</p>",
         "UpdateNamespaceRequest$kmsKeyId": "<p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>",
+        "UpdateNamespaceRequest$defaultIamRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with <code>iamRoles</code>.</p>",
         "UpdateScheduledActionRequest$scheduledActionDescription": "<p>The descripion of the scheduled action to update to.</p>",
         "UpdateSnapshotCopyConfigurationRequest$snapshotCopyConfigurationId": "<p>The ID of the snapshot copy configuration to update.</p>",
         "UpdateSnapshotRequest$snapshotName": "<p>The name of the snapshot.</p>",
         "UpdateTarget$workgroupVersion": "<p>The workgroup version for the new track.</p>",
         "UpdateUsageLimitRequest$usageLimitId": "<p>The identifier of the usage limit to update.</p>",
-        "UsageLimit$resourceArn": "<p>The Amazon Resource Name (ARN) that identifies the Amazon Redshift Serverless resource.</p>",
-        "UsageLimit$usageLimitArn": "<p>The Amazon Resource Name (ARN) of the resource associated with the usage limit.</p>",
         "UsageLimit$usageLimitId": "<p>The identifier of the usage limit.</p>",
+        "UsageLimit$usageLimitArn": "<p>The Amazon Resource Name (ARN) of the resource associated with the usage limit.</p>",
+        "UsageLimit$resourceArn": "<p>The Amazon Resource Name (ARN) that identifies the Amazon Redshift Serverless resource.</p>",
         "ValidationException$message": null,
         "VpcEndpoint$vpcEndpointId": "<p>The connection endpoint ID for connecting to Amazon Redshift Serverless.</p>",
         "VpcEndpoint$vpcId": "<p>The VPC identifier that the endpoint is associated with.</p>",
         "VpcIds$member": null,
         "VpcSecurityGroupMembership$status": "<p>The status of the VPC security group.</p>",
-        "Workgroup$namespaceName": "<p>The namespace the workgroup is associated with.</p>",
-        "Workgroup$patchVersion": "<p>The patch version of your Amazon Redshift Serverless workgroup. For more information about patch versions, see <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html\">Cluster versions for Amazon Redshift</a>.</p>",
-        "Workgroup$workgroupArn": "<p>The Amazon Resource Name (ARN) that links to the workgroup.</p>",
         "Workgroup$workgroupId": "<p>The unique identifier of the workgroup.</p>",
-        "Workgroup$workgroupVersion": "<p>The Amazon Redshift Serverless version of your workgroup. For more information about Amazon Redshift Serverless versions, see<a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html\">Cluster versions for Amazon Redshift</a>.</p>"
+        "Workgroup$workgroupArn": "<p>The Amazon Resource Name (ARN) that links to the workgroup.</p>",
+        "Workgroup$namespaceName": "<p>The namespace the workgroup is associated with.</p>",
+        "Workgroup$workgroupVersion": "<p>The Amazon Redshift Serverless version of your workgroup. For more information about Amazon Redshift Serverless versions, see<a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html\">Cluster versions for Amazon Redshift</a>.</p>",
+        "Workgroup$patchVersion": "<p>The patch version of your Amazon Redshift Serverless workgroup. For more information about patch versions, see <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html\">Cluster versions for Amazon Redshift</a>.</p>"
       }
     },
     "SubnetId": {
@@ -1532,13 +1554,31 @@
         "ManagedWorkgroupListItem$creationDate": "<p>The creation date of the managed workgroup.</p>",
         "Namespace$creationDate": "<p>The date of when the namespace was created.</p>",
         "RecoveryPoint$recoveryPointCreateTime": "<p>The time the recovery point is created.</p>",
-        "Reservation$endDate": "<p>The end date for the serverless reservation. This date is one year after the start date that you specify.</p>",
         "Reservation$startDate": "<p>The start date for the serverless reservation. This is the date you created the reservation.</p>",
+        "Reservation$endDate": "<p>The end date for the serverless reservation. This date is one year after the start date that you specify.</p>",
         "Snapshot$snapshotCreateTime": "<p>The timestamp of when the snapshot was created.</p>",
         "Snapshot$snapshotRetentionStartTime": "<p>The timestamp of when data within the snapshot started getting retained.</p>",
         "UpdateCustomDomainAssociationResponse$customDomainCertificateExpiryTime": "<p>The expiration time for the certificate.</p>",
         "Workgroup$creationDate": "<p>The creation date of the workgroup.</p>",
         "Workgroup$customDomainCertificateExpiryTime": "<p>The expiration time for the certificate.</p>"
+      }
+    },
+    "SystemRoleName": {
+      "base": "<p>An Amazon Redshift system-defined role name.</p>",
+      "refs": {
+        "SystemRoleNameList$member": null
+      }
+    },
+    "SystemRoleNameList": {
+      "base": "<p>The Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups.</p>",
+      "refs": {
+        "SystemRolesFederationSetting$roles": "<p>The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html\">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>"
+      }
+    },
+    "SystemRolesFederationSetting": {
+      "base": "<p>The system roles federation setting for a namespace, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups, and whether it is inherited from the account.</p>",
+      "refs": {
+        "IdentityConfiguration$systemRolesFederation": "<p>The system roles federation setting for the namespace, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>"
       }
     },
     "TableRestoreStatus": {
@@ -1616,21 +1656,21 @@
     "Timestamp": {
       "base": null,
       "refs": {
-        "CreateScheduledActionRequest$endTime": "<p>The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.</p>",
         "CreateScheduledActionRequest$startTime": "<p>The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.</p>",
+        "CreateScheduledActionRequest$endTime": "<p>The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.</p>",
         "GetCredentialsResponse$expiration": "<p>The date and time the password in <code>DbPassword</code> expires.</p>",
         "GetCredentialsResponse$nextRefreshTime": "<p>The date and time of when the <code>DbUser</code> and <code>DbPassword</code> authorization refreshes.</p>",
-        "ListRecoveryPointsRequest$endTime": "<p>The time when creation of the recovery point finished.</p>",
         "ListRecoveryPointsRequest$startTime": "<p>The time when the recovery point's creation was initiated.</p>",
-        "ListSnapshotsRequest$endTime": "<p>The timestamp showing when the snapshot creation finished.</p>",
+        "ListRecoveryPointsRequest$endTime": "<p>The time when creation of the recovery point finished.</p>",
         "ListSnapshotsRequest$startTime": "<p>The time when the creation of the snapshot was initiated.</p>",
+        "ListSnapshotsRequest$endTime": "<p>The timestamp showing when the snapshot creation finished.</p>",
         "NextInvocationsList$member": null,
         "Schedule$at": "<p>The timestamp of when Amazon Redshift Serverless should run the scheduled action. Timestamp is in UTC. Format of at expression is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p>",
-        "ScheduledActionResponse$endTime": "<p>The end time of </p>",
         "ScheduledActionResponse$startTime": "<p>The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.</p>",
+        "ScheduledActionResponse$endTime": "<p>The end time of </p>",
         "TableRestoreStatus$requestTime": "<p>The time that the table restore request was made, in Universal Coordinated Time (UTC).</p>",
-        "UpdateScheduledActionRequest$endTime": "<p>The end time in UTC of the scheduled action to update.</p>",
-        "UpdateScheduledActionRequest$startTime": "<p>The start time in UTC of the scheduled action to update to.</p>"
+        "UpdateScheduledActionRequest$startTime": "<p>The start time in UTC of the scheduled action to update to.</p>",
+        "UpdateScheduledActionRequest$endTime": "<p>The end time in UTC of the scheduled action to update.</p>"
       }
     },
     "TooManyTagsException": {
@@ -1651,8 +1691,8 @@
         "ServerlessTrack$trackName": "<p>The name of the track. Valid values are <code>current</code> and <code>trailing</code>.</p>",
         "UpdateTarget$trackName": "<p>The name of the new track.</p>",
         "UpdateWorkgroupRequest$trackName": "<p>An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the <code>current</code> track.</p>",
-        "Workgroup$pendingTrackName": "<p>The name for the track that you want to assign to the workgroup. When the track changes, the workgroup is switched to the latest workgroup release available for the track. At this point, the track name is applied.</p>",
-        "Workgroup$trackName": "<p>The name of the track for the workgroup.</p>"
+        "Workgroup$trackName": "<p>The name of the track for the workgroup.</p>",
+        "Workgroup$pendingTrackName": "<p>The name for the track that you want to assign to the workgroup. When the track changes, the workgroup is switched to the latest workgroup release available for the track. At this point, the track name is applied.</p>"
       }
     },
     "UntagResourceRequest": {

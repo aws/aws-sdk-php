@@ -320,6 +320,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getStudioSessionMapping(array{StudioId?: string, IdentityId?: string, IdentityName?: string, IdentityType?: 'GROUP'|'USER', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getStudioSessionMappingAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getStudioSessionMappingAsync(array{StudioId?: string, IdentityId?: string, IdentityName?: string, IdentityType?: 'GROUP'|'USER', ...} $args = [])
+ * @method \Aws\Result getSystemTablesConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result getSystemTablesConfiguration(array{Platform?: 'EMR_EC2'|'EMR_EKS'|'EMR_SERVERLESS', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getSystemTablesConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getSystemTablesConfigurationAsync(array{Platform?: 'EMR_EC2'|'EMR_EKS'|'EMR_SERVERLESS', ...} $args = [])
  * @method \Aws\Result listBootstrapActions(array $args = [])
  * @phpstan-method \Aws\Result listBootstrapActions(array{ClusterId?: string, Marker?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listBootstrapActionsAsync(array $args = [])
@@ -564,6 +568,26 @@ use Aws\AwsClient;
  *         ScalingStrategy?: 'ADVANCED'|'DEFAULT',
  *         ...,
  *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result putSystemTablesConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result putSystemTablesConfiguration(array{
+ *     Platforms?: list<array{
+ *         Platform?: 'EMR_EC2'|'EMR_EKS'|'EMR_SERVERLESS',
+ *         SystemTables?: array,
+ *         EncryptionConfiguration?: array,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putSystemTablesConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putSystemTablesConfigurationAsync(array{
+ *     Platforms?: list<array{
+ *         Platform?: 'EMR_EC2'|'EMR_EKS'|'EMR_SERVERLESS',
+ *         SystemTables?: array,
+ *         EncryptionConfiguration?: array,
+ *         ...,
+ *     }>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result removeAutoScalingPolicy(array $args = [])

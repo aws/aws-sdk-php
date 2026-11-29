@@ -4,6 +4,7 @@
   "operations": {
     "CreateAccessPoint": "<p>Creates an S3 File System Access Point for application-specific access with POSIX user identity and root directory enforcement. Access points provide a way to manage access to shared datasets in multi-tenant scenarios.</p>",
     "CreateFileSystem": "<p>Creates an S3 File System resource scoped to a bucket or prefix within a bucket, enabling file system access to S3 data. To create a file system, you need an S3 bucket and an IAM role that grants the service permission to access the bucket.</p>",
+    "CreateMountSession": "<p>Creates a mount session for an S3 File System and returns a set of endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint.</p>",
     "CreateMountTarget": "<p>Creates a mount target resource as an endpoint for mounting the S3 File System from compute resources in a specific Availability Zone and VPC. Mount targets provide network access to the file system.</p>",
     "DeleteAccessPoint": "<p>Deletes an S3 File System Access Point. This operation is irreversible.</p>",
     "DeleteFileSystem": "<p>Deletes an S3 File System. You can optionally force deletion of a file system that has pending export data.</p>",
@@ -53,9 +54,12 @@
     "AvailabilityZoneId": {
       "base": null,
       "refs": {
+        "CreateMountSessionRequest$preferredAvailabilityZoneId": "<p>The ID of the Availability Zone (for example, <code>use1-az1</code>) in which you prefer the returned endpoints to be located. The Availability Zone must be in the same Amazon Web Services Region as the file system. This preference is best effort: if an endpoint in the preferred Availability Zone isn't available, endpoints in another Availability Zone are returned instead of failing the request. If you don't specify a value, endpoints are returned without an Availability Zone preference.</p>",
+        "CreateMountSessionResponse$preferredAvailabilityZoneId": "<p>The ID of the preferred Availability Zone that was specified in the request, if any. The Availability Zone of an individual endpoint can differ from this value.</p>",
         "CreateMountTargetResponse$availabilityZoneId": "<p>The unique and consistent identifier of the Availability Zone where the mount target is located. For example, <code>use1-az1</code> is an Availability Zone ID for the <code>us-east-1</code> Amazon Web Services Region, and it has the same location in every Amazon Web Services account.</p>",
         "GetMountTargetResponse$availabilityZoneId": "<p>The Availability Zone ID where the mount target is located.</p>",
         "ListMountTargetsDescription$availabilityZoneId": "<p>The Availability Zone ID where the mount target is located.</p>",
+        "MountSessionEndpoint$availabilityZoneId": "<p>The ID of the Availability Zone in which the endpoint is located.</p>",
         "UpdateMountTargetResponse$availabilityZoneId": "<p>The Availability Zone ID where the mount target is located.</p>"
       }
     },
@@ -124,6 +128,14 @@
       }
     },
     "CreateFileSystemResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateMountSessionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateMountSessionResponse": {
       "base": null,
       "refs": {}
     },
@@ -201,6 +213,8 @@
         "CreateAccessPointRequest$fileSystemId": "<p>The ID or Amazon Resource Name (ARN) of the S3 File System.</p>",
         "CreateAccessPointResponse$fileSystemId": "<p>The ID of the S3 File System.</p>",
         "CreateFileSystemResponse$fileSystemId": "<p>The ID of the file system, assigned by S3 Files. This ID is used to reference the file system in subsequent API calls.</p>",
+        "CreateMountSessionRequest$fileSystemId": "<p>The ID of the S3 File System for which to create the mount session.</p>",
+        "CreateMountSessionResponse$fileSystemId": "<p>The ID of the S3 File System that the mount session applies to.</p>",
         "CreateMountTargetRequest$fileSystemId": "<p>The ID or Amazon Resource Name (ARN) of the S3 File System to create the mount target for.</p>",
         "CreateMountTargetResponse$fileSystemId": "<p>The ID of the S3 File System associated with the mount target.</p>",
         "DeleteFileSystemPolicyRequest$fileSystemId": "<p>The ID or Amazon Resource Name (ARN) of the S3 File System whose resource policy to delete.</p>",
@@ -316,6 +330,7 @@
       "base": null,
       "refs": {
         "GetSynchronizationConfigurationResponse$latestVersionNumber": "<p>The version number of the synchronization configuration. Use this value with <code>PutSynchronizationConfiguration</code> to ensure optimistic concurrency control.</p>",
+        "MountSessionEndpoint$port": "<p>The port to connect to for this endpoint.</p>",
         "PutSynchronizationConfigurationRequest$latestVersionNumber": "<p>The version number of the current synchronization configuration. Omit this value when creating a synchronization configuration for the first time. For subsequent updates, provide this value for optimistic concurrency control. If the version number does not match the current configuration, the request fails with a <code>ConflictException</code>.</p>"
       }
     },
@@ -336,6 +351,7 @@
         "CreateMountTargetResponse$ipv4Address": "<p>The IPv4 address assigned to the mount target.</p>",
         "GetMountTargetResponse$ipv4Address": "<p>The IPv4 address of the mount target.</p>",
         "ListMountTargetsDescription$ipv4Address": "<p>The IPv4 address of the mount target.</p>",
+        "MountSessionEndpoint$ipv4Address": "<p>The IPv4 address to connect to for this endpoint.</p>",
         "UpdateMountTargetResponse$ipv4Address": "<p>The IPv4 address of the mount target.</p>"
       }
     },
@@ -346,6 +362,7 @@
         "CreateMountTargetResponse$ipv6Address": "<p>The IPv6 address assigned to the mount target.</p>",
         "GetMountTargetResponse$ipv6Address": "<p>The IPv6 address of the mount target.</p>",
         "ListMountTargetsDescription$ipv6Address": "<p>The IPv6 address of the mount target.</p>",
+        "MountSessionEndpoint$ipv6Address": "<p>The IPv6 address to connect to for this endpoint.</p>",
         "UpdateMountTargetResponse$ipv6Address": "<p>The IPv6 address of the mount target.</p>"
       }
     },
@@ -446,6 +463,18 @@
       "base": null,
       "refs": {}
     },
+    "MountSessionEndpoint": {
+      "base": "<p>Describes a single endpoint that a client can use to mount an S3 File System. An endpoint includes the network address, port, and mount token for the connection.</p>",
+      "refs": {
+        "MountSessionEndpoints$member": null
+      }
+    },
+    "MountSessionEndpoints": {
+      "base": "<p>A list of endpoints that you can use to mount the S3 File System.</p>",
+      "refs": {
+        "CreateMountSessionResponse$endpoints": "<p>The endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token.</p>"
+      }
+    },
     "MountTargetId": {
       "base": null,
       "refs": {
@@ -464,6 +493,12 @@
         "ListMountTargetsResponse$mountTargets": "<p>An array of mount target descriptions.</p>"
       }
     },
+    "MountToken": {
+      "base": "<p>An opaque token that the client presents when it connects to an endpoint to mount the file system. Treat the mount token as a credential and keep it secret.</p>",
+      "refs": {
+        "MountSessionEndpoint$mountToken": "<p>An opaque token that the client presents when it connects to this endpoint to mount the file system. Treat the mount token as a credential and keep it secret.</p>"
+      }
+    },
     "NetworkInterfaceId": {
       "base": null,
       "refs": {
@@ -471,6 +506,12 @@
         "GetMountTargetResponse$networkInterfaceId": "<p>The ID of the network interface associated with the mount target.</p>",
         "ListMountTargetsDescription$networkInterfaceId": "<p>The ID of the network interface associated with the mount target.</p>",
         "UpdateMountTargetResponse$networkInterfaceId": "<p>The ID of the network interface associated with the mount target.</p>"
+      }
+    },
+    "NetworkOrigin": {
+      "base": "<p>Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (<code>AWS_NETWORK</code>). External network (<code>EXTERNAL_NETWORK</code>) connections are not supported.</p>",
+      "refs": {
+        "CreateMountSessionRequest$networkOrigin": "<p>Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (<code>AWS_NETWORK</code>). External network (<code>EXTERNAL_NETWORK</code>) connections are not supported.</p>"
       }
     },
     "OwnerGid": {
@@ -694,7 +735,8 @@
       "refs": {
         "CreateFileSystemResponse$creationTime": "<p>The time when the file system was created, in seconds since 1970-01-01T00:00:00Z (Unix epoch time).</p>",
         "GetFileSystemResponse$creationTime": "<p>The time when the file system was created.</p>",
-        "ListFileSystemsDescription$creationTime": "<p>The time when the file system was created.</p>"
+        "ListFileSystemsDescription$creationTime": "<p>The time when the file system was created.</p>",
+        "MountSessionEndpoint$issuedAt": "<p>The time at which this endpoint was issued.</p>"
       }
     },
     "Uid": {

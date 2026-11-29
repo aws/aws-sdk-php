@@ -1,0 +1,2607 @@
+{
+  "version": "2.0",
+  "service": "<p>AWS App Monetization is a billing and entitlement service for applications that you build on AWS. You define pricing plans and usage metrics for an app, record usage as it occurs, and check whether a user is entitled to a feature. Your users subscribe, pay, and manage their billing through hosted pages that AWS App Monetization provides. The service also reports subscription, usage, revenue, and AWS infrastructure cost analytics for each app.</p>",
+  "operations": {
+    "ArchiveMetric": "<p>Archives a metric, removing its definition from the app's draft configuration. The removal takes effect on the next call to PublishDraft. Already-recorded usage events and usage history are retained; archiving only stops the metric from aggregating further usage. Any plan quota or usage pack keyed to the metric is removed with it. If the metric was published, its metric ID and display name are permanently retired and cannot be reused.</p>",
+    "ArchivePlan": "<p>Archives a plan, removing it from the app's draft configuration so that it can no longer be subscribed to. The removal takes effect on the next call to PublishDraft. Existing subscriptions to the plan are unaffected, and the plan's display name is freed for reuse. The plan's included quotas are removed with it.</p>",
+    "CancelSubscription": "<p>Cancels a user's subscription at the end of the current billing period.</p>",
+    "CreateApp": "<p>Creates an app. AWS App Monetization assigns a unique app identifier. This operation is idempotent: a repeated request with the same clientToken returns the app created by the original request.</p>",
+    "CreateAppPaymentRegistration": "<p>Creates a hosted URL that an app owner uses to register payment and tax details.</p>",
+    "CreateBillingPortalSession": "<p>Opens the AWS App Monetization hosted customer billing portal for a user. This operation returns the billing portal URL that your application redirects the user's browser to. No state is persisted.</p>",
+    "CreateMetric": "<p>Creates a usage metric definition for an app. A metric beyond the Metrics per app quota is refused with ServiceQuotaExceededException.</p>",
+    "CreateOneTimeCheckoutSession": "<p>Creates a checkout session for a one-time purchase of usage packs or add-ons against the user's current subscription, or against the app when the user has no subscription. A one-time purchase always requires payment, so the response returns a checkout URL and a checkout session identifier. To subscribe a user to a plan or change the user's plan, use CreateSubscriptionCheckoutSession.</p>",
+    "CreateOneTimePrice": "<p>Creates a one-time price for an app. The one-time price exists on the draft (DRAFT) offering until published.</p>",
+    "CreatePlan": "<p>Creates a pricing plan for an app. The plan's identifier is not supplied in the request; AWS App Monetization mints a server-generated planId and returns it on the created plan. The new plan exists on the draft (DRAFT) offering until it is published with PublishDraft.</p>",
+    "CreateSubscriptionCheckoutSession": "<p>Subscribes a user to a plan or changes the user's current plan. The response returns exactly one outcome: payment is required (a checkout URL is returned), payment is not required (an effective date is returned), or, when no plan identifier is provided, plan selection is required (the hosted pricing page URL is returned). To make a one-time purchase of usage packs or add-ons, use CreateOneTimeCheckoutSession.</p>",
+    "DeleteApp": "<p>Deletes an app. If the app's published offering still has plans or metrics, the request fails with a <code>ConflictException</code>. Deleting an app that no longer exists returns a <code>ResourceNotFoundException</code>.</p>",
+    "DeleteOneTimePrice": "<p>Deletes a one-time price from an app. This operation is idempotent.</p>",
+    "DeleteThirdPartyCost": "<p>Removes a third-party cost. This operation is idempotent: removing a cost that is already absent still succeeds. A missing or unauthorized parent app returns a ResourceNotFoundException.</p>",
+    "GetApp": "<p>Returns the details of an app.</p>",
+    "GetAppInfraCostSummary": "<p>Returns infrastructure cost for an app, grouped by service (the default), user, or time. To use this operation, you must also have permission for ce:GetCostAndUsage on your primary billing view.</p>",
+    "GetAppPaymentRegistration": "<p>Returns the current payment registration status and seller profile for an app.</p>",
+    "GetAppRevenueSummary": "<p>Returns billed revenue for an app for a billing period, grouped by plan.</p>",
+    "GetAppSubscriptionSummary": "<p>Returns subscription counts for an app, grouped by status (the default) or by plan. The summary contains no subscriber personally identifiable information.</p>",
+    "GetAppUsageSummary": "<p>Returns usage for an app, grouped by metric (the default), user, or time.</p>",
+    "GetEntitlementDecision": "<p>Returns an entitlement decision for a user action, indicating whether the action is allowed and why. It takes the pending event's quantity and properties so the check sizes the decision per metric the way PutEvent counts the event: it applies each metric's filter to the properties, counts 1 for a COUNT metric, and reads the summed or maxed field value for a SUM or MAX metric. The decision is DENY when usage already reached the limit, or when folding this event in would push it past (a SUM or COUNT metric adds the increment to current usage, a MAX metric takes the larger of the two). Send the same eventType, quantity and properties you will send on the event: the check applies the rules PutEvent applies to that event. A SUM or MAX metric that reads a property rejects the check with a ValidationException when the property is missing or not a plain decimal, including when properties are omitted or sent as {}; a metric filter matches only properties that are present, so a filtered metric is skipped for an event with no properties, as PutEvent skips it. It is idempotent, and it may create the user's default-plan subscription on first use.</p>",
+    "GetMetric": "<p>Returns the details of a metric.</p>",
+    "GetMetricUsage": "<p>Returns a user's raw per-metric usage over a caller-supplied window. Usage is aggregated by event time with each metric's aggregation function: summed or counted, or the largest value for a MAX metric, in the environment the scope selects (the live app or its sandbox). It returns usage only: it does not resolve the user's plan, apply quota, or attribute usage to a plan. Combine it with GetSubscriptionHistory to compute charges for each plan the user was on, or compare it against a plan's allowance to make an entitlement decision.</p> <p>Usage is read at hour resolution: startedAt is floored to its hour and endedAt is rounded up to the next hour boundary, so the window read can be wider than the requested one.</p> <p>Paginated over the app's metric set: one page of per-metric usage per call, continued with nextToken. The window is fixed across a pagination sequence.</p>",
+    "GetOneTimePrice": "<p>Returns the details of a one-time price.</p>",
+    "GetPlan": "<p>Returns the details of a plan.</p>",
+    "GetPlanRecommendation": "<p>Returns a recommended pricing model and plan set for an app, calculated from the billable actions, costs, customer types, alternatives and preferences in the request. Built to be called by an agent working with the developer: most inputs are estimates the agent gathers from the app's code and from the developer (who the users are, what an action saves them, what it costs to serve), and each optional member's documentation says what its absence means, so send only the inputs you have a basis for. Stateless: nothing is stored, no app is required, and repeating a request returns the same recommendation unless the service has been updated in between. Every response carries the rendered texts summary and details. Smallest call (MEDIUM confidence): {&quot;segment&quot;:&quot;CONSUMER&quot;,&quot;appType&quot;:&quot;DAILY_WORKFLOW&quot;,&quot;actions&quot;:[{&quot;unitCost&quot;:0.02,&quot;typicalMonthlyUsage&quot;:30,&quot;valuePerUse&quot;:0.40}]}.</p>",
+    "GetSubscription": "<p>Returns a user's current subscription and any pending change.</p>",
+    "GetSubscriptionHistory": "<p>Returns the historical subscription records for a user. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
+    "GetThirdPartyCost": "<p>Returns a single third-party cost by its identifier. An unknown cost identifier returns a ResourceNotFoundException.</p>",
+    "ListApps": "<p>Returns the apps owned by the caller. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
+    "ListMetrics": "<p>Returns the metrics for an app. Returns a paginated list; we recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
+    "ListOneTimePrices": "<p>Lists the one-time prices for an app. Returns a paginated list; use the nextToken value to retrieve additional pages.</p>",
+    "ListPlans": "<p>Returns the plans for an app. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
+    "ListSubscriptions": "<p>Returns the subscriptions for an app. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
+    "ListTagsForResource": "<p>Lists the tags on an app, pricing plan, billing metric or one-time price.</p>",
+    "ListThirdPartyCosts": "<p>Returns the third-party costs for an app. To calculate a total, sum the amount of the returned items; the costs are not prorated. Returns a paginated list; we recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
+    "PublishDraft": "<p>Publishes the app's current draft configuration to live in a single atomic operation. The published configuration includes all plans, metrics, capabilities, usage packs, add-ons, and free trials. A draft with more plans than the Published plans per app quota allows is refused with ServiceQuotaExceededException.</p>",
+    "PutAwsServiceEvent": "<p>Records an AWS service usage event for cost attribution. The event is accepted and processed asynchronously.</p>",
+    "PutCustomCharges": "<p>Adds charges that you compute to the end user's next subscription invoice. The charges go to the billing period of the user's current subscription that contains the current time. You don't specify a period.</p> <p>Each charge has a <code>chargeId</code> that you choose. If you submit a <code>chargeId</code> again in the same billing period, the existing charge is replaced instead of added again. A <code>chargeId</code> belongs to the first billing period that accepts it, so use a value that is unique for this user across all billing periods, such as a UUID or your own invoice line ID.</p> <p>The request succeeds or fails as a whole: either every charge is accepted or none is. A successful response means that every charge was accepted.</p> <p>If you submit a <code>chargeId</code> after its billing period has ended, the request fails with a <code>ConflictException</code>. The charge is already recorded. Don't submit it again under a new <code>chargeId</code>, because that bills it twice.</p> <p>A billing period holds at most 100 <code>chargeId</code> values for each user. If a request would exceed 100, it fails with a <code>ServiceQuotaExceededException</code>. Submitting a <code>chargeId</code> that is already in the period doesn't count toward the limit.</p>",
+    "PutEvent": "<p>Records a usage event for a user of an app. Usage events are the raw input that metrics aggregate.</p>",
+    "PutThirdPartyCost": "<p>Adds or updates a seller-declared third-party (non-AWS) monthly cost for an app. Omit the cost identifier to create a new cost, or supply an existing cost identifier to update it in place. The amount is a flat monthly value, and currency defaults to USD when omitted.</p>",
+    "TagResource": "<p>Adds or overwrites tags on an app, pricing plan, billing metric or one-time price.</p>",
+    "UntagResource": "<p>Removes tags from an app, pricing plan, billing metric or one-time price.</p>",
+    "UpdateApp": "<p>Updates an existing app. This operation is idempotent.</p>",
+    "UpdateAppPaymentRegistration": "<p>Updates the payment and tax details on an app's payment registration.</p>",
+    "UpdateMetric": "<p>Updates an existing metric. Only a draft metric, one that has never been published, can be modified. After a metric is published, every field is frozen and any update is rejected with a ConflictException. To change a published metric, archive it and create a new metric.</p>",
+    "UpdateOneTimePrice": "<p>Updates the definition of a one-time price. This operation is idempotent.</p>",
+    "UpdatePlan": "<p>Updates an existing plan. Only a draft plan, one that has never been published, can be modified. After a plan is published, all of its fields are frozen and any update is rejected with a ConflictException. To change the terms of a published plan, archive it and create a new plan.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>The caller does not have sufficient permission to perform this action.</p>",
+      "refs": {}
+    },
+    "ActionName": {
+      "base": "<p>An action's key within the recommendation, used in <code>plans</code>, <code>unitPrices</code> and <code>creditPacks</code>: a <code>name</code> in the request's <code>actions</code>. The developer maps it to the app's metric.</p>",
+      "refs": {
+        "BillableAction$name": "<p>Action name, used as the metric key in <code>plans</code>, <code>unitPrices</code> and <code>creditPacks</code>. Unique within the request. Required when there is more than one action. Absent with exactly one action: <code>usage</code>.</p>",
+        "PlanPrice$actionName": "<p>With <code>pay_as_you_go</code> only: the action this rate is for, one of <code>actions[].name</code>; the other actions keep their recommended rates. Absent on <code>pay_as_you_go</code>: one rate for every charged action, accepted only when <code>pricingModel</code> is PER_USE.</p>",
+        "RecommendedCreditPack$actionName": null,
+        "RecommendedQuota$actionName": null,
+        "UnitPrice$actionName": null
+      }
+    },
+    "AdditionalAppEligibility": {
+      "base": "<p>Whether a payment registration can take a further app, and if not, why. A registration with no app bound can always take its first one whatever this value; it governs the second and later apps.</p>",
+      "refs": {
+        "AppPaymentRegistration$additionalAppEligibility": "<p>Whether a further app may bind to the app's payment registration, and if not, why. Present exactly when paymentRegistrationId is.</p>"
+      }
+    },
+    "AddressCity": {
+      "base": "<p>City of an address.</p>",
+      "refs": {
+        "DeveloperAddress$city": "<p>The city of the street address.</p>"
+      }
+    },
+    "AddressLine": {
+      "base": "<p>A line of a street address.</p>",
+      "refs": {
+        "DeveloperAddress$street1": "<p>The first line of the street address.</p>",
+        "DeveloperAddress$street2": "<p>The second line of the street address.</p>"
+      }
+    },
+    "AddressState": {
+      "base": "<p>State or province of an address.</p>",
+      "refs": {
+        "DeveloperAddress$state": "<p>The state or province.</p>",
+        "TaxRegistration$state": "<p>The state or province code (for example, &quot;NY&quot; or &quot;CA&quot;). Required for US and CA.</p>"
+      }
+    },
+    "AggregationFunction": {
+      "base": "<p>Aggregation function applied when computing a metric.</p>",
+      "refs": {
+        "MetricDefinition$function": "<p>The aggregation function applied to matching events (SUM, COUNT, or MAX).</p>"
+      }
+    },
+    "AlternativeInputs": {
+      "base": "<p>What customers could use instead of the app. Comparables that agree, with <code>costs.source</code> LIVE or ACTUALS, are needed for HIGH confidence; MEDIUM needs none.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$alternatives": "<p>What customers could use instead of the app: comparable apps and what they do without any product. Absent: no comparables (<code>comparablesOptIn</code> OPTED_OUT) and no outside options.</p>"
+      }
+    },
+    "AlternativeQuality": {
+      "base": "<p>Quality of an alternative compared with this app, where this app is 1.</p>",
+      "refs": {
+        "Comparable$quality": "<p>How good it is compared with this app, where this app is 1.</p>",
+        "OutsideOption$quality": "<p>How good it is compared with this app, where this app is 1.</p>"
+      }
+    },
+    "AlternativesOutcome": {
+      "base": "<p>Which comparable apps were used and which were not.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$alternatives": "<p>Which comparable apps were used and which were not.</p>"
+      }
+    },
+    "App": {
+      "base": "<p>A monetizable application. Apps are the top-level resource that own plans, metrics, subscriptions, and usage data.</p>",
+      "refs": {
+        "AppList$member": null,
+        "CreateAppResponse$app": "<p>The created app, carrying its service-assigned appId and initial status. On an idempotent replay with the same clientToken, this is the app the original call created.</p>",
+        "GetAppResponse$app": "<p>The requested app.</p>",
+        "PublishDraftResponse$app": "<p>The app after publish. The published draft is now live.</p>",
+        "UpdateAppResponse$app": "<p>The updated app.</p>"
+      }
+    },
+    "AppDescription": {
+      "base": "<p>An app description. An empty string means that the app has no description.</p>",
+      "refs": {
+        "App$description": "<p>A longer description of what the app does.</p>",
+        "CreateAppRequest$description": "<p>A longer description of what the app does.</p>",
+        "UpdateAppRequest$description": "<p>The new description. An empty string clears it; omitting the member keeps the current one.</p>"
+      }
+    },
+    "AppId": {
+      "base": "<p>The service-assigned ID of an app.</p>",
+      "refs": {
+        "App$appId": "<p>The service-assigned identifier for the app.</p>",
+        "AppPaymentRegistration$appId": "<p>The ID of the app this registration belongs to.</p>",
+        "ArchiveMetricRequest$appId": "<p>The ID of the app.</p>",
+        "ArchiveMetricResponse$appId": "<p>The ID of the app the archived metric belonged to.</p>",
+        "ArchivePlanRequest$appId": "<p>The ID of the app.</p>",
+        "ArchivePlanResponse$appId": "<p>The ID of the app the archived plan belonged to.</p>",
+        "CancelSubscriptionRequest$appId": "<p>The ID of the app.</p>",
+        "CreateAppPaymentRegistrationRequest$appId": "<p>The ID of the app being registered for payment.</p>",
+        "CreateBillingPortalSessionRequest$appId": "<p>The ID of the app the portal is for.</p>",
+        "CreateMetricRequest$appId": "<p>The ID of the app the metric belongs to.</p>",
+        "CreateOneTimeCheckoutSessionRequest$appId": "<p>The ID of the app the purchase is for.</p>",
+        "CreateOneTimePriceRequest$appId": "<p>The ID of the app the one-time price belongs to.</p>",
+        "CreatePlanRequest$appId": "<p>The ID of the app the plan belongs to.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$appId": "<p>The ID of the app the subscription is for.</p>",
+        "DeleteAppRequest$appId": "<p>The ID of the app to delete. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.</p>",
+        "DeleteAppResponse$appId": "<p>The ID of the deleted app.</p>",
+        "DeleteOneTimePriceRequest$appId": "<p>The ID of the app the one-time price belongs to.</p>",
+        "DeleteThirdPartyCostRequest$appId": "<p>The ID of the app.</p>",
+        "GetAppInfraCostSummaryRequest$appId": "<p>The ID of the app.</p>",
+        "GetAppInfraCostSummaryResponse$appId": "<p>The ID of the app.</p>",
+        "GetAppPaymentRegistrationRequest$appId": "<p>The ID of the app.</p>",
+        "GetAppRequest$appId": "<p>The ID of the app to read. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.</p>",
+        "GetAppRevenueSummaryRequest$appId": "<p>The ID of the app.</p>",
+        "GetAppRevenueSummaryResponse$appId": "<p>The ID of the app.</p>",
+        "GetAppSubscriptionSummaryRequest$appId": "<p>The ID of the app.</p>",
+        "GetAppSubscriptionSummaryResponse$appId": "<p>The ID of the app.</p>",
+        "GetAppUsageSummaryRequest$appId": "<p>The ID of the app.</p>",
+        "GetAppUsageSummaryResponse$appId": "<p>The ID of the app.</p>",
+        "GetEntitlementDecisionRequest$appId": "<p>The ID of the app.</p>",
+        "GetMetricRequest$appId": "<p>The ID of the app.</p>",
+        "GetMetricUsageRequest$appId": "<p>The ID of the app.</p>",
+        "GetOneTimePriceRequest$appId": "<p>The ID of the app the one-time price belongs to.</p>",
+        "GetPlanRequest$appId": "<p>The ID of the app.</p>",
+        "GetSubscriptionHistoryRequest$appId": "<p>The ID of the app.</p>",
+        "GetSubscriptionRequest$appId": "<p>The ID of the app.</p>",
+        "GetThirdPartyCostRequest$appId": "<p>The ID of the app.</p>",
+        "ListMetricsRequest$appId": "<p>The ID of the app.</p>",
+        "ListOneTimePricesRequest$appId": "<p>The ID of the app whose one-time prices are listed.</p>",
+        "ListPlansRequest$appId": "<p>The ID of the app.</p>",
+        "ListSubscriptionsRequest$appId": "<p>The ID of the app.</p>",
+        "ListThirdPartyCostsRequest$appId": "<p>The ID of the app.</p>",
+        "Metric$appId": "<p>The ID of the app the metric belongs to.</p>",
+        "OneTimePrice$appId": "<p>The ID of the app the one-time price belongs to.</p>",
+        "Plan$appId": "<p>The ID of the app the plan belongs to.</p>",
+        "PublishDraftRequest$appId": "<p>The ID of the app.</p>",
+        "PutAwsServiceEventRequest$appId": "<p>The ID of the app.</p>",
+        "PutCustomChargesRequest$appId": "<p>The ID of the app.</p>",
+        "PutEventRequest$appId": "<p>The ID of the app the event belongs to.</p>",
+        "PutThirdPartyCostRequest$appId": "<p>The ID of the app the cost belongs to.</p>",
+        "Subscription$appId": "<p>The ID of the app that the subscription belongs to.</p>",
+        "SubscriptionSummary$appId": "<p>The ID of the app that the subscription belongs to.</p>",
+        "ThirdPartyCostItem$appId": "<p>The ID of the app the cost belongs to.</p>",
+        "UpdateAppPaymentRegistrationRequest$appId": "<p>The ID of the app whose payment registration is updated.</p>",
+        "UpdateAppRequest$appId": "<p>The ID of the app to update. You can identify the app by either its ID or its Amazon Resource Name (ARN). If you provide both, they must refer to the same app.</p>",
+        "UpdateMetricRequest$appId": "<p>The ID of the app.</p>",
+        "UpdateOneTimePriceRequest$appId": "<p>The ID of the app the one-time price belongs to.</p>",
+        "UpdatePlanRequest$appId": "<p>The ID of the app.</p>"
+      }
+    },
+    "AppList": {
+      "base": "<p>A page of apps.</p>",
+      "refs": {
+        "ListAppsResponse$apps": "<p>The page of apps owned by the caller's account.</p>"
+      }
+    },
+    "AppName": {
+      "base": "<p>A human-readable display name for an app.</p>",
+      "refs": {
+        "App$name": "<p>A human-readable display name for the app.</p>",
+        "CreateAppRequest$name": "<p>A human-readable display name for the app.</p>",
+        "UpdateAppRequest$name": "<p>A human-readable display name for the app.</p>"
+      }
+    },
+    "AppPaymentRegistration": {
+      "base": "<p>An app's seller payment and tax registration, including onboarding status and the seller's legal, tax, and contact details. The seller profile fields are personally identifiable information.</p>",
+      "refs": {
+        "GetAppPaymentRegistrationResponse$appPaymentRegistration": "<p>The app's current payment registration.</p>",
+        "UpdateAppPaymentRegistrationResponse$appPaymentRegistration": "<p>The app's updated payment registration.</p>"
+      }
+    },
+    "AppPaymentRegistrationStatus": {
+      "base": "<p>Onboarding status of an app's payment registration.</p>",
+      "refs": {
+        "AppPaymentRegistration$status": "<p>The onboarding status of the payment registration for this app (ACTIVE, PENDING, or FAILED).</p>"
+      }
+    },
+    "AppQuota": {
+      "base": "<p>A flat metric grant on a plan: a free allowance plus an optional overage policy for usage beyond it. The flat arm of AppQuotaConfig.</p>",
+      "refs": {
+        "AppQuotaConfig$flat": "<p>A flat grant: free allowance plus an optional overage policy.</p>"
+      }
+    },
+    "AppQuotaConfig": {
+      "base": "<p>How one metric is priced on a plan: exactly one of a flat grant or a tiered-priced grant. Both arms carry the free allowance (<code>includedQuantity</code>) with the same meaning.</p>",
+      "refs": {
+        "AppQuotaMap$value": null
+      }
+    },
+    "AppQuotaMap": {
+      "base": "<p>A map of metric ID to the pricing configuration for that metric on a plan.</p>",
+      "refs": {
+        "PlanDefinition$includedQuotas": "<p>The usage quotas included with the plan, keyed by metric ID. Each entry prices one metric with either a flat grant or a tiered-priced grant.</p>"
+      }
+    },
+    "AppStatus": {
+      "base": "<p>Lifecycle status of an app.</p>",
+      "refs": {
+        "App$status": "<p>The lifecycle status of the app.</p>",
+        "DeleteAppResponse$status": "<p>The resource status after deletion.</p>"
+      }
+    },
+    "AppTieredQuota": {
+      "base": "<p>A metric grant priced by a tiered schedule (the <code>tiered</code> arm of <code>AppQuotaConfig</code>). The free allowance (<code>includedQuantity</code>) is set separately from the price schedule and may be 0 (tier-priced from the first charged unit). Carries no overage members: a tiered grant is priced by its tiers, never by an overage policy. See TieredPrice.</p>",
+      "refs": {
+        "AppQuotaConfig$tiered": "<p>A tiered-priced grant: free allowance plus a tier-ladder price schedule.</p>"
+      }
+    },
+    "ArchiveMetricRequest": {
+      "base": "<p>Input for ArchiveMetric. This operation carries no scope selector: metric authoring always addresses the live app. Metrics in the sandbox are read-only through this API. Read them with GetMetric or ListMetrics using scope=sandbox or stage=DRAFT.</p>",
+      "refs": {}
+    },
+    "ArchiveMetricResponse": {
+      "base": "<p>Output for ArchiveMetric. Echoes the archived metric's identifiers.</p>",
+      "refs": {}
+    },
+    "ArchivePlanRequest": {
+      "base": "<p>Input for ArchivePlan. This operation carries no scope selector: plan authoring always addresses the live app. Plans in the sandbox are read-only through this API. Read them with GetPlan or ListPlans using scope=sandbox or stage=DRAFT.</p>",
+      "refs": {}
+    },
+    "ArchivePlanResponse": {
+      "base": "<p>Output for ArchivePlan. Echoes the archived plan's identifiers.</p>",
+      "refs": {}
+    },
+    "BillableAction": {
+      "base": "<p>One billable action: something a user does that costs money to serve and can be charged for.</p>",
+      "refs": {
+        "BillableActionList$member": null
+      }
+    },
+    "BillableActionList": {
+      "base": "<p>A list of billable actions, with at least 1 and at most 10 items.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$actions": "<p>The things that your app charges for, each with its cost to serve, typical usage, and value to a customer. Names must be unique. Give a value basis (<code>minutesSaved</code>, <code>moneySaved</code> or <code>valuePerUse</code>, one per action) on every action or on none: when no action has a value basis and there is no experiential estimate (see <code>valueKind</code>), the price is based on cost (and comparables, if opted in, or <code>planOptions.publishedPrice</code>) and the confidence is LOW. Give <code>unitCost</code> on every action or on none.</p>"
+      }
+    },
+    "BillableActionName": {
+      "base": "<p>A <code>name</code> in <code>actions</code>: letters, digits, underscores or hyphens, 1-64 characters.</p>",
+      "refs": {
+        "UsageSourceMap$key": null
+      }
+    },
+    "BillableUnit": {
+      "base": "<p>The unit a billable action is counted in, for example &quot;lesson&quot; or &quot;report&quot;.</p>",
+      "refs": {
+        "BillableAction$unit": "<p>Unit the action is counted in, for example <code>lesson</code> or <code>report</code>. Defaults to <code>name</code>.</p>"
+      }
+    },
+    "BillingCycle": {
+      "base": "<p>How often a plan or subscription bills.</p>",
+      "refs": {
+        "PlanDefinition$billingCycle": "<p>How often the plan bills.</p>",
+        "RecommendedPlan$billingCycle": "<p>How often the plan bills, as in CreatePlan's <code>definition.billingCycle</code>.</p>",
+        "Subscription$billingCycle": "<p>The billing cycle of the subscription, such as monthly or annual.</p>",
+        "SubscriptionSummary$billingCycle": "<p>The billing cycle of the subscription, such as monthly or annual.</p>"
+      }
+    },
+    "BillingPeriod": {
+      "base": "<p>A billing period, in &quot;YYYY-MM&quot; form (for example, &quot;2026-07&quot;).</p>",
+      "refs": {
+        "GetAppRevenueSummaryRequest$period": "<p>The billing period, in &quot;YYYY-MM&quot; form. Defaults to the current month when omitted.</p>",
+        "GetAppRevenueSummaryResponse$period": "<p>The billing period, in &quot;YYYY-MM&quot; form, that the summary covers.</p>"
+      }
+    },
+    "BreakEvenPoint": {
+      "base": "<p>Cost to serve one payer at one modeled scale.</p>",
+      "refs": {
+        "BreakEvenRange$expected": "<p>Cost to serve one payer at the expected number of payers.</p>",
+        "BreakEvenRange$low": "<p>Cost to serve one payer at one tenth the expected number of payers.</p>",
+        "BreakEvenRange$high": "<p>Cost to serve one payer at ten times the expected number of payers.</p>"
+      }
+    },
+    "BreakEvenRange": {
+      "base": "<p>Cost to serve one payer at the expected number of payers, at one tenth and at ten times.</p>",
+      "refs": {
+        "CostOutcome$breakEven": "<p>Cost to serve one payer at the expected number of payers, at one tenth and at ten times.</p>"
+      }
+    },
+    "BusinessType": {
+      "base": "<p>Whether a seller is an individual or a registered business.</p>",
+      "refs": {
+        "AppPaymentRegistration$businessType": "<p>Whether the seller registered as an individual or a registered business.</p>",
+        "CreateAppPaymentRegistrationRequest$businessType": "<p>Whether the seller is an individual or a registered business.</p>"
+      }
+    },
+    "CancelSubscriptionRequest": {
+      "base": "<p>Input for CancelSubscription.</p>",
+      "refs": {}
+    },
+    "CancelSubscriptionResponse": {
+      "base": "<p>Output for CancelSubscription.</p>",
+      "refs": {}
+    },
+    "ChargeId": {
+      "base": "<p>A caller-chosen stable charge identifier, unique within one submission and used as the idempotency / replace key. Letters, digits and <code>.</code> <code>_</code> <code>:</code> <code>-</code> only, so a UUID or your own invoice-line id fits.</p>",
+      "refs": {
+        "CustomCharge$chargeId": "<p>Caller-chosen stable id for THIS charge. It is the idempotency and replace key: re-submitting the same chargeId within its assigned period upserts the charge in place. A chargeId is bound to the first period it is accepted into; re-submitting it after that period rolls over is refused (ConflictException) rather than billing it again, so it must be unique per charge for this user across all periods — use a UUID or your own invoice-line id (the caller does not know the billing period, so it cannot be encoded in the id).</p>"
+      }
+    },
+    "CheckoutDropOff": {
+      "base": "<p>Replacement checkout drop-off rates, by pricing model: the share of buyers who start a checkout but don't finish. Each member replaces the service's benchmark for that pricing model.</p>",
+      "refs": {
+        "MarketInputs$checkoutDropOff": "<p>The developer's own checkout drop-off rates, one per pricing model, in place of the service's benchmarks. A member that is absent keeps its benchmark; <code>{}</code> keeps all four. Used only with a value estimate; without one the price does not depend on them. Absent: every benchmark.</p>"
+      }
+    },
+    "CheckoutDropOffShare": {
+      "base": "<p>A checkout drop-off rate, as a share of buyers. The service accepts values in [0, 1).</p>",
+      "refs": {
+        "CheckoutDropOff$freePlan": "<p>Share of buyers who start signing up for a Free plan but don't finish. In [0, 1); 1 is rejected. Absent: the service's benchmark for that pricing model.</p>",
+        "CheckoutDropOff$flat": "<p>Share of buyers who start a checkout for a flat plan but don't finish. In [0, 1); 1 is rejected. Absent: the service's benchmark for that pricing model.</p>",
+        "CheckoutDropOff$perUse": "<p>Share of buyers who start a checkout for per-use pricing but don't finish. In [0, 1); 1 is rejected. Absent: the service's benchmark for that pricing model.</p>",
+        "CheckoutDropOff$tiered": "<p>Share of buyers who start a checkout for a tiered plan but don't finish. In [0, 1); 1 is rejected. Absent: the service's benchmark for that pricing model.</p>"
+      }
+    },
+    "CheckoutItem": {
+      "base": "<p>A single line in a one-time purchase cart: the one-time price to buy and how many units.</p>",
+      "refs": {
+        "CheckoutItemList$member": null
+      }
+    },
+    "CheckoutItemList": {
+      "base": "<p>A list of one-time purchase cart lines, with at most 10 lines per cart.</p>",
+      "refs": {
+        "CreateOneTimeCheckoutSessionRequest$items": "<p>The purchasables to buy. Each line is a usage pack or add-on and the number of units to buy.</p>"
+      }
+    },
+    "CheckoutItemQuantityInteger": {
+      "base": null,
+      "refs": {
+        "CheckoutItem$quantity": "<p>The number of units of the one-time price to buy.</p>"
+      }
+    },
+    "CheckoutOutcome": {
+      "base": "<p>The outcome of a subscription checkout. Exactly one member is set.</p>",
+      "refs": {
+        "CreateSubscriptionCheckoutSessionResponse$outcome": "<p>The outcome of the request. Exactly one member of the union is set.</p>"
+      }
+    },
+    "CheckoutRedirect": {
+      "base": "<p>A hosted checkout the buyer must complete to pay for a plan.</p>",
+      "refs": {
+        "CheckoutOutcome$paymentRequired": "<p>The money must be collected (an upgrade with an amount due now, or a paid target that needs a card captured). Redirect the buyer to checkoutUrl.</p>"
+      }
+    },
+    "CheckoutSessionId": {
+      "base": "<p>The service-assigned ID of a checkout session.</p>",
+      "refs": {
+        "CreateOneTimeCheckoutSessionResponse$checkoutSessionId": "<p>The ID of the created checkout session.</p>"
+      }
+    },
+    "ClientToken": {
+      "base": "<p>A unique, case-sensitive identifier to ensure that an operation completes no more than one time. If the token matches a previous request, the service ignores the request but does not return an error.</p>",
+      "refs": {
+        "CreateAppPaymentRegistrationRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time.</p>",
+        "CreateAppRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>",
+        "CreateBillingPortalSessionRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "CreateMetricRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "CreateOneTimeCheckoutSessionRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "CreateOneTimePriceRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "CreatePlanRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "DeleteOneTimePriceRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "PutAwsServiceEventRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>",
+        "PutEventRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>",
+        "PutThirdPartyCostRequest$clientToken": "<p>AWS App Monetization does not use this value for this operation. To retry without creating a duplicate cost, pass the <code>costId</code> returned by the first call.</p>",
+        "UpdateOneTimePriceRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.</p>"
+      }
+    },
+    "Comparable": {
+      "base": "<p>A comparable app, read from its public pricing page. Give <code>quality</code> or <code>features</code>: one of them is required.</p>",
+      "refs": {
+        "ComparableList$member": null
+      }
+    },
+    "ComparableList": {
+      "base": "<p>A list of comparable apps, with at most 10 items.</p>",
+      "refs": {
+        "AlternativeInputs$comparables": "<p>Comparable apps, each read from its public pricing page, used only when <code>comparablesOptIn</code> is OPTED_IN. Each usable one becomes an alternative customers weigh against the app. At most 5 are used, best quality first; the rest, and any that cannot be used, are returned in <code>alternatives.comparablesDropped</code> with the reason. With OPTED_OUT they are still validated, but not used and not listed there. Absent: no comparables.</p>"
+      }
+    },
+    "ComparableMechanism": {
+      "base": "<p>How a comparable app charges.</p>",
+      "refs": {
+        "Comparable$mechanism": "<p>How the comparable charges.</p>"
+      }
+    },
+    "ComparableName": {
+      "base": "<p>Short name of a comparable app or outside option.</p>",
+      "refs": {
+        "Comparable$name": "<p>Short name of the comparable app. Absent: the host of <code>url</code>, lowercased, without a leading <code>www.</code>; when two comparables get the same name, the later ones get <code>(2)</code>, <code>(3)</code>.</p>",
+        "ComparableNameList$member": null,
+        "DroppedComparable$name": "<p>Name of the comparable app.</p>",
+        "OutsideOption$name": "<p>Short name, for example <code>write it by hand</code>.</p>"
+      }
+    },
+    "ComparableNameList": {
+      "base": "<p>A list of comparable app names, with at most 5 items.</p>",
+      "refs": {
+        "AlternativesOutcome$comparablesUsed": "<p>Names of the comparable apps whose prices were used.</p>"
+      }
+    },
+    "ComparableUrl": {
+      "base": "<p>An http or https URL.</p>",
+      "refs": {
+        "Comparable$url": "<p>The public pricing page the price was read from.</p>"
+      }
+    },
+    "ComparablesOptIn": {
+      "base": "<p>The developer's answer to whether comparable apps' public prices may be used.</p>",
+      "refs": {
+        "AlternativeInputs$comparablesOptIn": "<p>The developer's explicit answer to whether comparable apps' public prices may be used. Required when <code>comparables</code> is sent. Absent otherwise: OPTED_OUT. Never inferred as OPTED_IN.</p>"
+      }
+    },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource, such as a duplicate identifier or a version mismatch. Retrieve the current state of the resource and retry the request.</p>",
+      "refs": {}
+    },
+    "CostAmount": {
+      "base": "<p>USD amount of a cost or value estimate. Can be below a cent.</p>",
+      "refs": {
+        "BillableAction$unitCost": "<p>Cost to serve one unit, in USD. Give it on every action or on none: required when another action has <code>unitCost</code>, and when <code>costs.source</code> is ACTUALS, LIVE or ESTIMATE. Absent on every action: cost to serve is not checked (<code>costs.source</code> NONE). When any action's <code>unitCost</code> is 0, <code>costs.source</code> is required.</p>",
+        "BillableAction$moneySaved": "<p>Money one use saves the buyer, in USD: what they would otherwise spend on it (a service, a contractor, compute or paid staff time). The server values one use at a share of it; the share is set server-side, not an input (<code>valueShare</code> does not apply). Give at most one of <code>minutesSaved</code>, <code>moneySaved</code> and <code>valuePerUse</code> per action: a request that gives two on the same action is rejected. Use <code>valuePerUse</code> when you have already worked out the dollar value of one use. Rejected with <code>valueKind</code> EXPERIENTIAL. Absent: this action's value, if any, is <code>minutesSaved</code> or <code>valuePerUse</code> (see <code>valuePerUse</code> for no value).</p>",
+        "BillableAction$valuePerUse": "<p>Value of one unit to a typical customer, in USD: the final dollar value of one use (<code>valueShare</code> does not apply), for an action that saves no time or money but has a dollar value (for example a lead worth 2 USD). Give at most one of <code>minutesSaved</code>, <code>moneySaved</code> and <code>valuePerUse</code> per action: a request that gives two on the same action is rejected. One of them is required when another action has a value basis (0 is allowed). When no action has a value basis and there is no experiential estimate (see <code>valueKind</code>), the price is based on cost (and comparables, if opted in, or <code>planOptions.publishedPrice</code>) and the confidence is LOW. For an action whose value is the time it saves, give <code>minutesSaved</code> instead; say how the figures were worked out in <code>context.valueBasis</code>. Rejected with <code>valueKind</code> EXPERIENTIAL.</p>",
+        "Comparable$overageRate": "<p>For PAID_SUB with <code>includedUnits</code>: price per unit past the allowance, in USD. Absent: the plan stops at <code>includedUnits</code> (no overage).</p>",
+        "CostInputs$fixedMonthlyCost": "<p>Fixed monthly cost to run the app in USD, including non-AWS fixed costs. Defaults to 0. It raises break-even (fixed cost per payer, with <code>market.expectedUsers</code>), so it can change the verdict and the price.</p>",
+        "OutsideOption$monthlyCost": "<p>What it costs a typical customer per month, in USD, for example the hours they spend on it times what an hour of their time is worth. Give the full cost: when an action's value is above 0, it is weighed at the value share (see <code>valueShare</code>), the same as the hours it stands for.</p>"
+      }
+    },
+    "CostCover": {
+      "base": "<p>The price that covers cost to serve at one margin.</p>",
+      "refs": {
+        "CostCoverList$member": null
+      }
+    },
+    "CostCoverList": {
+      "base": "<p>A list of cost-cover prices, one per requested margin, with at most 5 items.</p>",
+      "refs": {
+        "CostOutcome$coverPrices": "<p>The price that covers cost to serve at each margin above 0 in the request's <code>costs.margins</code>. Reference only.</p>"
+      }
+    },
+    "CostCoverStatus": {
+      "base": "<p>How the recommended price relates to cost to serve.</p>",
+      "refs": {
+        "CostOutcome$coverStatus": "<p>Whether the recommended price covers cost to serve as modeled, was raised to cover it, or could not cover it at any price.</p>"
+      }
+    },
+    "CostGroup": {
+      "base": "<p>A cost total for a single value of the groupBy dimension.</p>",
+      "refs": {
+        "CostGroupList$member": null
+      }
+    },
+    "CostGroupList": {
+      "base": "<p>A list of infrastructure cost summary groups.</p>",
+      "refs": {
+        "GetAppInfraCostSummaryResponse$groups": "<p>One row per value of the groupBy dimension (cost per service, user, or UTC day).</p>"
+      }
+    },
+    "CostInputs": {
+      "base": "<p>Cost inputs beyond each action's <code>unitCost</code>. Couplings outside this group: <code>margins</code> sets the lowest credit-pack and overage price per unit; <code>fixedMonthlyCost</code> with <code>market.expectedUsers</code> sets the fixed cost per payer; HIGH confidence needs <code>source</code> LIVE or ACTUALS plus comparables in <code>alternatives</code> that agree.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$costs": "<p>Cost inputs beyond each action's <code>unitCost</code>: where the costs came from, any costs that could not be priced, fixed monthly cost and target margins. Absent: <code>costs.source</code> is inferred from <code>actions[].unitCost</code>, and the costs count as complete but unconfirmed (see <code>costs.unknown</code>).</p>"
+      }
+    },
+    "CostOutcome": {
+      "base": "<p>How the recommended price relates to cost to serve.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$costs": "<p>How the recommended price relates to cost to serve.</p>"
+      }
+    },
+    "CostSource": {
+      "base": "<p>Where the cost figures in the request came from.</p>",
+      "refs": {
+        "CostInputs$source": "<p>Where the cost figures came from. Required when any <code>actions[].unitCost</code> is 0. Absent: NONE when no action has <code>unitCost</code>, ESTIMATE when every action has it. ACTUALS, LIVE and ESTIMATE need <code>unitCost</code> on every action.</p>"
+      }
+    },
+    "CostTrackingConfiguration": {
+      "base": "<p>Cost-tracking configuration sent on CreateApp or UpdateApp.</p>",
+      "refs": {
+        "CreateAppRequest$costTracking": "<p>Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app's AWS costs. To pass a role, you must have permission for iam:PassRole on it.</p>",
+        "UpdateAppRequest$costTracking": "<p>Optional cost-tracking configuration: the IAM role AWS App Monetization uses to track this app's AWS costs. Passing a role also requires permission for iam:PassRole on it. You can send it with or without a new name or description.</p>"
+      }
+    },
+    "CostTrackingRoleArn": {
+      "base": "<p>The ARN of an IAM role in the caller's account.</p>",
+      "refs": {
+        "CostTrackingConfiguration$roleArn": "<p>The ARN of an IAM role that AWS App Monetization assumes in your account to create and manage the AWS Data Exports export for this app. The role must be in your account and partition, and its name (after any path) must start with AppMonetizationCostTracking. You need iam:PassRole on it. Its trust policy must allow appmonetization.amazonaws.com to assume it, with conditions that pin aws:SourceAccount to your account ID and aws:SourceArn to your account's apps (arn:aws:appmonetization:<Region>:<account>:apps/*). The setup runs in the background after the call returns, and cost data starts arriving within 24-48 hours. Calling UpdateApp with a role again re-runs the setup. A CreateApp retry with the same clientToken must carry the same role: a different role, or a role added or dropped, fails with IdempotencyConflictException.</p>"
+      }
+    },
+    "CostType": {
+      "base": "<p>Specifies which infrastructure cost data a summary reflects.</p>",
+      "refs": {
+        "GetAppInfraCostSummaryRequest$costType": "<p>Specifies which cost data to return.</p>",
+        "GetAppInfraCostSummaryResponse$costType": "<p>The cost data that this summary reflects (echoes the request).</p>"
+      }
+    },
+    "CostValue": {
+      "base": "<p>A decimal cost or revenue amount, represented as a string (for example, &quot;12.50&quot;).</p>",
+      "refs": {
+        "CostGroup$cost": "<p>The cost attributed to this group.</p>",
+        "GetAppInfraCostSummaryResponse$total": "<p>The total cost for the window.</p>",
+        "GetAppRevenueSummaryResponse$totalRevenue": "<p>The total revenue for the period, as the sum of subscription and usage revenue.</p>",
+        "GetAppRevenueSummaryResponse$subscriptionRevenue": "<p>The subscription revenue for the period.</p>",
+        "GetAppRevenueSummaryResponse$usageRevenue": "<p>The usage-based revenue for the period.</p>",
+        "PutThirdPartyCostRequest$amount": "<p>A flat monthly amount as a decimal string (for example, &quot;12.50&quot;).</p>",
+        "RevenueGroup$subscriptionRevenue": "<p>The subscription revenue for this group.</p>",
+        "RevenueGroup$usageRevenue": "<p>The usage-based revenue for this group.</p>",
+        "RevenueGroup$totalRevenue": "<p>The total revenue for this group.</p>",
+        "ThirdPartyCostItem$amount": "<p>The flat monthly amount as a decimal string (for example, &quot;12.50&quot;).</p>"
+      }
+    },
+    "Count": {
+      "base": "<p>A non-negative subscriber or event count.</p>",
+      "refs": {
+        "GetAppSubscriptionSummaryResponse$totalSubscribers": "<p>The total number of subscribers across the app.</p>",
+        "RevenueGroup$users": "<p>The number of users attributed to this group.</p>",
+        "SubscriptionGroup$count": "<p>The number of subscribers in this group.</p>"
+      }
+    },
+    "CountryCode": {
+      "base": "<p>ISO-3166-alpha-2 country code (two uppercase letters, for example, &quot;US&quot; or &quot;GB&quot;).</p>",
+      "refs": {
+        "DeveloperAddress$country": "<p>The ISO 3166-1 alpha-2 country code.</p>",
+        "TaxRegistration$countryCode": "<p>The ISO 3166-1 alpha-2 country code.</p>"
+      }
+    },
+    "CreateAppPaymentRegistrationRequest": {
+      "base": "<p>Input for CreateAppPaymentRegistration. Carries the seller's legal, tax, and contact details used to set up payment collection. Several fields are personally identifiable.</p>",
+      "refs": {}
+    },
+    "CreateAppPaymentRegistrationResponse": {
+      "base": "<p>Output for CreateAppPaymentRegistration.</p>",
+      "refs": {}
+    },
+    "CreateAppRequest": {
+      "base": "<p>Input for CreateApp.</p>",
+      "refs": {}
+    },
+    "CreateAppResponse": {
+      "base": "<p>Output for CreateApp.</p>",
+      "refs": {}
+    },
+    "CreateBillingPortalSessionRequest": {
+      "base": "<p>Input for CreateBillingPortalSession.</p>",
+      "refs": {}
+    },
+    "CreateBillingPortalSessionResponse": {
+      "base": "<p>Output for CreateBillingPortalSession.</p>",
+      "refs": {}
+    },
+    "CreateMetricRequest": {
+      "base": "<p>Input for CreateMetric. This operation carries no scope selector: metric authoring always addresses the live app. The sandbox always runs the live app's draft, so its metrics are read-only through this API. Read them with GetMetric or ListMetrics using scope=sandbox or stage=DRAFT.</p>",
+      "refs": {}
+    },
+    "CreateMetricResponse": {
+      "base": "<p>Output for CreateMetric.</p>",
+      "refs": {}
+    },
+    "CreateOneTimeCheckoutSessionRequest": {
+      "base": "<p>Input for CreateOneTimeCheckoutSession.</p>",
+      "refs": {}
+    },
+    "CreateOneTimeCheckoutSessionResponse": {
+      "base": "<p>Output for CreateOneTimeCheckoutSession. A one-time purchase always requires payment, so the response always carries a checkout URL.</p>",
+      "refs": {}
+    },
+    "CreateOneTimePriceRequest": {
+      "base": "<p>Input for CreateOneTimePrice.</p>",
+      "refs": {}
+    },
+    "CreateOneTimePriceResponse": {
+      "base": "<p>Output for CreateOneTimePrice.</p>",
+      "refs": {}
+    },
+    "CreatePlanRequest": {
+      "base": "<p>Input for CreatePlan. This operation carries no scope selector: plan authoring always addresses the live app. The sandbox always runs the live app's draft, so its plans are read-only through this API. Read them with GetPlan or ListPlans using scope=sandbox or stage=DRAFT.</p>",
+      "refs": {}
+    },
+    "CreatePlanResponse": {
+      "base": "<p>Output for CreatePlan.</p>",
+      "refs": {}
+    },
+    "CreateSubscriptionCheckoutSessionRequest": {
+      "base": "<p>Input for CreateSubscriptionCheckoutSession.</p>",
+      "refs": {}
+    },
+    "CreateSubscriptionCheckoutSessionResponse": {
+      "base": "<p>Output for CreateSubscriptionCheckoutSession.</p>",
+      "refs": {}
+    },
+    "Currency": {
+      "base": "<p>The currency a monetary amount is denominated in.</p>",
+      "refs": {
+        "GetAppInfraCostSummaryResponse$currency": "<p>The ISO 4217 currency code of the cost amounts.</p>",
+        "GetAppRevenueSummaryResponse$currency": "<p>The ISO 4217 currency code of the revenue amounts.</p>",
+        "PutThirdPartyCostRequest$currency": "<p>The currency of the amount. Defaults to USD when omitted (USD is the only supported currency).</p>",
+        "ThirdPartyCostItem$currency": "<p>The currency of the amount. USD is the only supported currency.</p>"
+      }
+    },
+    "CurrencyCode": {
+      "base": "<p>An ISO 4217 currency code (three uppercase letters, for example, &quot;USD&quot;).</p>",
+      "refs": {
+        "CustomCharge$currency": "<p>The ISO 4217 currency of the amount. Only USD is supported; a non-USD value is rejected.</p>",
+        "Price$currencyCode": "<p>The ISO 4217 currency code (three uppercase letters, for example, &quot;USD&quot;).</p>",
+        "PublishedPrice$currencyCode": "<p>The currency of the price. USD only: another currencyCode is rejected.</p>"
+      }
+    },
+    "CustomCharge": {
+      "base": "<p>One developer-computed charge.</p>",
+      "refs": {
+        "CustomChargeList$member": null
+      }
+    },
+    "CustomChargeDescription": {
+      "base": "<p>A human-readable custom-charge description surfaced on the invoice line.</p>",
+      "refs": {
+        "CustomCharge$description": "<p>Human-readable description, surfaced on the invoice line.</p>"
+      }
+    },
+    "CustomChargeList": {
+      "base": "<p>The charges in one submission, 1 to 49. Accepted all-or-nothing.</p>",
+      "refs": {
+        "PutCustomChargesRequest$charges": "<p>The custom charges to add to this user's next invoice. Stored at the submitted grain; the service never splits a charge. Accepted all-or-nothing.</p>"
+      }
+    },
+    "CustomerSegment": {
+      "base": "<p>Who buys the app.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$segment": "<p>Who buys the app.</p>"
+      }
+    },
+    "CustomerSegmentShare": {
+      "base": "<p>Relative share of users of a customer type; shares are scaled to sum to 100.</p>",
+      "refs": {
+        "CustomerType$share": "<p>Share of users of this type. Shares are relative: they are scaled to sum to 100.</p>"
+      }
+    },
+    "CustomerType": {
+      "base": "<p>One type of customer. Usage and value per use are relative to an ordinary user of the app, and independent of each other: a heavy user can be worth less per use.</p>",
+      "refs": {
+        "CustomerTypeList$member": null
+      }
+    },
+    "CustomerTypeDescriptionMap": {
+      "base": "<p>One line per customer type, by <code>market.customerTypes</code> name.</p>",
+      "refs": {
+        "RequestContext$customerTypeDescriptions": "<p>One line on who each customer type is, by <code>market.customerTypes</code> name. Absent for a type: only its name is shown.</p>"
+      }
+    },
+    "CustomerTypeList": {
+      "base": "<p>A list of customer types, with at least 1 and at most 3 items.</p>",
+      "refs": {
+        "MarketInputs$customerTypes": "<p>The types of customer who use the app, from one to three, each with its share of users and how its usage and value per use differ from an ordinary user. Absent: one ordinary type.</p>"
+      }
+    },
+    "CustomerTypeName": {
+      "base": "<p>Short name of a customer type, for example &quot;solo devs&quot;.</p>",
+      "refs": {
+        "CustomerType$name": "<p>Short name of the customer type, for example <code>solo devs</code>.</p>",
+        "CustomerTypeDescriptionMap$key": null
+      }
+    },
+    "DeleteAppRequest": {
+      "base": "<p>Input for DeleteApp.</p>",
+      "refs": {}
+    },
+    "DeleteAppResponse": {
+      "base": "<p>Output for DeleteApp.</p>",
+      "refs": {}
+    },
+    "DeleteOneTimePriceRequest": {
+      "base": "<p>Input for DeleteOneTimePrice.</p>",
+      "refs": {}
+    },
+    "DeleteOneTimePriceResponse": {
+      "base": "<p>Output for DeleteOneTimePrice.</p>",
+      "refs": {}
+    },
+    "DeleteThirdPartyCostRequest": {
+      "base": "<p>Input for DeleteThirdPartyCost. This operation carries no scope selector: it always addresses the live app. Third-party cost is app-level configuration and is not scoped to the sandbox.</p>",
+      "refs": {}
+    },
+    "DeleteThirdPartyCostResponse": {
+      "base": "<p>Output for DeleteThirdPartyCost.</p>",
+      "refs": {}
+    },
+    "Description": {
+      "base": "<p>Free-form description, up to 1024 characters.</p>",
+      "refs": {
+        "PlanDefinition$description": "<p>A human-readable description of the plan.</p>"
+      }
+    },
+    "DeveloperAddress": {
+      "base": "<p>A seller's postal address. All street, city, state, and postal fields are personally identifiable.</p>",
+      "refs": {
+        "AppPaymentRegistration$developerAddress": "<p>The seller's postal address.</p>",
+        "CreateAppPaymentRegistrationRequest$developerAddress": "<p>Your business address.</p>",
+        "UpdateAppPaymentRegistrationRequest$developerAddress": "<p>Your business address.</p>"
+      }
+    },
+    "DisplayName": {
+      "base": "<p>A human-readable display name.</p>",
+      "refs": {
+        "OneTimePriceDefinition$name": "<p>A human-readable display name for the one-time price.</p>",
+        "PlanDefinition$name": "<p>A human-readable display name for the plan.</p>"
+      }
+    },
+    "Double": {
+      "base": null,
+      "refs": {
+        "CostOutcome$impliedMargin": "<p>Share of revenue left after cost to serve at the recommended price and expected scale, to 2 decimal places.</p>",
+        "ModelComparison$margin": "<p>Profit as a share of revenue, to 2 decimal places. Absent when revenue is zero.</p>"
+      }
+    },
+    "DroppedComparable": {
+      "base": "<p>A comparable app that was not used.</p>",
+      "refs": {
+        "DroppedComparableList$member": null
+      }
+    },
+    "DroppedComparableList": {
+      "base": "<p>A list of comparable apps that were not used, with at most 10 items.</p>",
+      "refs": {
+        "AlternativesOutcome$comparablesDropped": "<p>Comparable apps that were not used, with the reason.</p>"
+      }
+    },
+    "Email": {
+      "base": "<p>An email address.</p>",
+      "refs": {
+        "AppPaymentRegistration$email": "<p>The seller's primary contact email, read from the seller profile.</p>",
+        "AppPaymentRegistration$supportEmail": "<p>The seller's support email address, displayed in the invoice footer.</p>",
+        "CreateAppPaymentRegistrationRequest$email": "<p>Your primary contact email for this registration, distinct from supportEmail (the address shown to customers). If you omit it, AWS App Monetization uses supportEmail.</p>",
+        "CreateAppPaymentRegistrationRequest$supportEmail": "<p>Your support email address, displayed in the invoice footer.</p>",
+        "UpdateAppPaymentRegistrationRequest$email": "<p>Your primary contact email for this registration, distinct from supportEmail (the address shown to customers).</p>",
+        "UpdateAppPaymentRegistrationRequest$supportEmail": "<p>Your support email address, displayed in the invoice footer.</p>"
+      }
+    },
+    "EndUserPricingUrl": {
+      "base": "<p>A hosted page URL (pricing or billing portal) that carries a session token or a single-use link in its fragment.</p>",
+      "refs": {
+        "CreateBillingPortalSessionResponse$billingPortalUrl": "<p>The URL of the billing portal page to redirect the end user's browser to. The URL carries a short-lived session token or a single-use link in its fragment. The link works once, until expiresAt or the end of the session if sooner.</p>",
+        "PlanSelectionRedirect$pricingUrl": "<p>A hosted pricing page URL that carries a session token or a single-use link in its fragment. The link works once, until expiresAt or the end of the session if sooner.</p>"
+      }
+    },
+    "EntitlementDecision": {
+      "base": "<p>The outcome of an entitlement check.</p>",
+      "refs": {
+        "GetEntitlementDecisionResponse$decision": "<p>The decision indicating whether the user may perform the action.</p>"
+      }
+    },
+    "EntitlementMetricStatus": {
+      "base": "<p>The quota status of a single metric for the period.</p>",
+      "refs": {
+        "EntitlementMetricsList$member": null
+      }
+    },
+    "EntitlementMetricsList": {
+      "base": "<p>Per-metric quota status entries, up to 50.</p>",
+      "refs": {
+        "GetEntitlementDecisionResponse$metrics": "<p>The per-metric quota status relevant to the decision.</p>"
+      }
+    },
+    "EntitlementReason": {
+      "base": "<p>The reason behind an entitlement decision.</p>",
+      "refs": {
+        "GetEntitlementDecisionResponse$reason": "<p>The reason behind the decision.</p>"
+      }
+    },
+    "EntitlementReasonCategory": {
+      "base": "<p>The category of reason for an entitlement decision.</p>",
+      "refs": {
+        "EntitlementReason$category": "<p>The category of the reason for the decision.</p>"
+      }
+    },
+    "EntitlementReasonCode": {
+      "base": "<p>The reason code for an entitlement decision.</p>",
+      "refs": {
+        "EntitlementReason$code": "<p>The specific reason code for the decision.</p>"
+      }
+    },
+    "ErrorMessage": {
+      "base": "<p>A human-readable error message describing what went wrong.</p>",
+      "refs": {
+        "AccessDeniedException$message": "<p>Human-readable description of the access-denied condition.</p>",
+        "ConflictException$message": "<p>Human-readable description of the conflict.</p>",
+        "IdempotencyConflictException$message": "<p>Human-readable description of the token conflict. Names clientToken as the field at fault.</p>",
+        "InternalServerException$message": "<p>Human-readable description of the server error.</p>",
+        "InvalidConfigurationException$message": "<p>Human-readable description of the invalid configuration.</p>",
+        "ResourceNotFoundException$message": "<p>Human-readable description of the missing resource.</p>",
+        "RevisionConflictException$message": "<p>Human-readable description of the revision conflict.</p>",
+        "ServiceQuotaExceededException$message": "<p>Human-readable description of the exceeded quota.</p>",
+        "ServiceUnavailableException$message": "<p>Human-readable description of the service-unavailable condition.</p>",
+        "ThrottlingException$message": "<p>Human-readable description of the throttling condition.</p>",
+        "ValidationException$message": "<p>Human-readable description of what failed validation.</p>",
+        "ValidationExceptionField$message": "<p>A human-readable description of why the field failed validation.</p>"
+      }
+    },
+    "EvaluatedPlanPrice": {
+      "base": "<p>Modeled monthly outcome of one price in the request's <code>planOptions.planPrices</code>.</p>",
+      "refs": {
+        "EvaluatedPlanPriceList$member": null
+      }
+    },
+    "EvaluatedPlanPriceList": {
+      "base": "<p>A list of evaluated plan-price outcomes, with at most 5 items.</p>",
+      "refs": {
+        "PlanOptionsOutcome$evaluatedPlanPrices": "<p>Modeled outcome of each price in the request's <code>planOptions.planPrices</code>.</p>"
+      }
+    },
+    "EventProperties": {
+      "base": "<p>A map of event property keys to their values.</p>",
+      "refs": {
+        "GetEntitlementDecisionRequest$properties": "<p>The same event properties you will send on the event. Each metric's filter is applied to them, and a summed or maxed field value is read from them. Omit them or send {} when the event has none; a metric that sums or maxes a property then rejects the check, as PutEvent rejects the event. Do not include personally identifiable or otherwise sensitive data in these values.</p>",
+        "PutAwsServiceEventRequest$properties": "<p>The key/value properties carried on a usage event. Property values can be referenced by metric filters and grouping.</p>",
+        "PutEventRequest$properties": "<p>The key/value properties carried on the event, usable in metric filters and grouping. When a metric sums or takes the max of a property, that property's value must be a plain non-negative decimal (up to 15 digits before the point and 6 after; no sign, exponent, spaces, or commas, for example &quot;1200&quot; or &quot;12.5&quot;), and events that break this are rejected.</p>"
+      }
+    },
+    "ExpectedUsers": {
+      "base": "<p>Market size: the number of potential customers.</p>",
+      "refs": {
+        "MarketInputs$expectedUsers": "<p>Market size: the number of potential customers, meaning people who have the problem the app solves and would consider paying for a tool to solve it. Paying users are this number times the modeled paying share. Do not count installs, sign-ups or people who would only try the app. It changes paying users, cost to serve and the verdict, and the price only when fixed cost per paying user decides it. Defaults to the service's pre-launch benchmark.</p>"
+      }
+    },
+    "FeatureName": {
+      "base": "<p>Name of a characteristic customers decide on, for example <code>privacy</code> or <code>speed</code>.</p>",
+      "refs": {
+        "FeatureScoreMap$key": null,
+        "FeatureWeightMap$key": null
+      }
+    },
+    "FeatureScore": {
+      "base": "<p>A score from 0 to 1 for a characteristic, measured against the best in class.</p>",
+      "refs": {
+        "FeatureScoreMap$value": null
+      }
+    },
+    "FeatureScoreMap": {
+      "base": "<p>Score from 0 to 1 per characteristic, for example <code>{&quot;privacy&quot;: 1.0, &quot;speed&quot;: 0.9}</code>.</p>",
+      "refs": {
+        "Comparable$features": "<p>Its scores on the characteristics in <code>features</code>, instead of <code>quality</code>. Required when <code>quality</code> is absent.</p>",
+        "FeatureScores$appScores": "<p>This app's score on each characteristic, from 0 to 1 against the best in class.</p>",
+        "OutsideOption$features": "<p>Its scores on the characteristics in <code>features</code>, instead of <code>quality</code>.</p>"
+      }
+    },
+    "FeatureScores": {
+      "base": "<p>This app's scores on the characteristics customers decide on, and the weight of each.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$features": "<p>How this app scores on the characteristics customers decide on, and how much each one matters. Required when a comparable or an outside option in <code>alternatives</code> is scored by <code>features</code>, and used only then: sent when no comparable and no outside option is scored by <code>features</code>, it is rejected. A comparable with <code>alternatives.comparablesOptIn</code> OPTED_OUT is validated but not used, so <code>features</code> scored only against such comparables is validated with them and changes nothing. Absent: every comparable and outside option is scored by its <code>quality</code>.</p>"
+      }
+    },
+    "FeatureWeight": {
+      "base": "<p>The relative weight of a characteristic in the customer decision.</p>",
+      "refs": {
+        "FeatureWeightMap$value": null
+      }
+    },
+    "FeatureWeightMap": {
+      "base": "<p>Relative weight per characteristic.</p>",
+      "refs": {
+        "CustomerType$featureWeights": "<p>How much each characteristic in <code>features</code> matters to this type, when it differs from the shared <code>features.weights</code>. Absent: <code>features.weights</code> (equal weights when that is absent too). Used only when a comparable or an outside option in <code>alternatives</code> is scored by <code>features</code>; sent otherwise, it is rejected.</p>",
+        "FeatureScores$weights": "<p>How much each characteristic matters, shared by every customer type that has no <code>featureWeights</code> of its own; they also rank the comparables when more than 5 are usable. Weights are relative. Absent: equal weights.</p>"
+      }
+    },
+    "FilterOperator": {
+      "base": "<p>Comparison operator for a metric filter.</p>",
+      "refs": {
+        "MetricFilter$operator": "<p>The comparison operator (EQUALS, NOT_EQUALS, IN, or NOT_IN).</p>"
+      }
+    },
+    "FilterValue": {
+      "base": "<p>Literal filter value, 1-256 characters.</p>",
+      "refs": {
+        "FilterValues$member": null
+      }
+    },
+    "FilterValueList": {
+      "base": "<p>Values a metric filter compares its field against, 1-20 entries.</p>",
+      "refs": {
+        "MetricFilter$values": "<p>The values the field is compared against.</p>"
+      }
+    },
+    "FilterValueListMemberString": {
+      "base": "<p>Literal filter value, 1-256 characters.</p>",
+      "refs": {
+        "FilterValueList$member": "<p>A value the field is compared against, 1-256 characters. Single quotes (') and backslashes () are not allowed.</p>"
+      }
+    },
+    "FilterValues": {
+      "base": "<p>A list of filter values for a single dimension.</p>",
+      "refs": {
+        "InfraCostSummaryFilterBy$value": null,
+        "RevenueSummaryFilterBy$value": null,
+        "SubscriptionSummaryFilterBy$value": null,
+        "UsageSummaryFilterBy$value": null
+      }
+    },
+    "Fraction": {
+      "base": "<p>A fraction in [0, 1].</p>",
+      "refs": {
+        "EvaluatedPlanPrice$paidShare": "<p>Modeled share of potential customers who pay, to 2 decimal places.</p>",
+        "FreeTierOutcome$conversion": "<p>Modeled share of free users who convert to the paid plan. Not returned.</p>",
+        "ModelComparison$paidShare": "<p>Modeled share of potential customers who pay, to 2 decimal places.</p>"
+      }
+    },
+    "FreeTierOutcome": {
+      "base": "<p>The Free plan's modeled outcome. Absent when <code>plans</code> has no Free plan and no free trial is suggested, for example when the request's <code>planOptions.freeTierInclusion</code> is EXCLUDE, or is absent for ENTERPRISE with no <code>planOptions.pricingModelPreference</code>, or absent with a <code>pricingModelPreference</code> other than TIERED. One case is NOT_INCLUDED instead of absent: a per-use model the service chose, with no <code>pricingModelPreference</code>, for a segment whose default considers a Free plan (<code>statusSource</code> SEGMENT_DEFAULT). <code>planOptions.freeTierInclusion</code> INCLUDE never gives a per-use model: with no preference it limits the choice to TIERED, and with a PER_USE or PER_USE_SPLIT preference it is rejected.</p>",
+      "refs": {
+        "PlanOptionsOutcome$freeTier": "<p>The Free plan's modeled outcome, or the free trial suggested instead of it.</p>"
+      }
+    },
+    "FreeTierStatus": {
+      "base": "<p>Whether a Free plan is included, and if not, what is suggested instead.</p>",
+      "refs": {
+        "FreeTierOutcome$status": "<p>Whether a Free plan is included, or what is suggested instead.</p>"
+      }
+    },
+    "FreeTierStatusSource": {
+      "base": "<p>Where <code>FreeTierOutcome.status</code> came from.</p>",
+      "refs": {
+        "FreeTierOutcome$statusSource": "<p>Whether <code>status</code> follows the request's <code>planOptions.freeTierInclusion</code> or the segment's default.</p>"
+      }
+    },
+    "GetAppInfraCostSummaryRequest": {
+      "base": "<p>Input for GetAppInfraCostSummary.</p>",
+      "refs": {}
+    },
+    "GetAppInfraCostSummaryResponse": {
+      "base": "<p>Output for GetAppInfraCostSummary.</p>",
+      "refs": {}
+    },
+    "GetAppPaymentRegistrationRequest": {
+      "base": "<p>Input for GetAppPaymentRegistration.</p>",
+      "refs": {}
+    },
+    "GetAppPaymentRegistrationResponse": {
+      "base": "<p>Output for GetAppPaymentRegistration.</p>",
+      "refs": {}
+    },
+    "GetAppRequest": {
+      "base": "<p>Input for GetApp.</p>",
+      "refs": {}
+    },
+    "GetAppResponse": {
+      "base": "<p>Output for GetApp.</p>",
+      "refs": {}
+    },
+    "GetAppRevenueSummaryRequest": {
+      "base": "<p>Input for GetAppRevenueSummary.</p>",
+      "refs": {}
+    },
+    "GetAppRevenueSummaryResponse": {
+      "base": "<p>Output for GetAppRevenueSummary.</p>",
+      "refs": {}
+    },
+    "GetAppSubscriptionSummaryRequest": {
+      "base": "<p>Input for GetAppSubscriptionSummary.</p>",
+      "refs": {}
+    },
+    "GetAppSubscriptionSummaryResponse": {
+      "base": "<p>Output for GetAppSubscriptionSummary.</p>",
+      "refs": {}
+    },
+    "GetAppUsageSummaryRequest": {
+      "base": "<p>Input for GetAppUsageSummary.</p>",
+      "refs": {}
+    },
+    "GetAppUsageSummaryResponse": {
+      "base": "<p>Output for GetAppUsageSummary.</p>",
+      "refs": {}
+    },
+    "GetEntitlementDecisionRequest": {
+      "base": "<p>Input for GetEntitlementDecision.</p>",
+      "refs": {}
+    },
+    "GetEntitlementDecisionResponse": {
+      "base": "<p>Output for GetEntitlementDecision.</p>",
+      "refs": {}
+    },
+    "GetMetricRequest": {
+      "base": "<p>Input for GetMetric.</p>",
+      "refs": {}
+    },
+    "GetMetricResponse": {
+      "base": "<p>Output for GetMetric.</p>",
+      "refs": {}
+    },
+    "GetMetricUsageMaxResults": {
+      "base": "<p>Page size for GetMetricUsage, 1-25. Defaults to 25 when omitted.</p>",
+      "refs": {
+        "GetMetricUsageRequest$maxResults": "<p>Maximum number of per-metric usage entries to return in this page (1-25, default 25).</p>"
+      }
+    },
+    "GetMetricUsageRequest": {
+      "base": "<p>Input for GetMetricUsage.</p>",
+      "refs": {}
+    },
+    "GetMetricUsageResponse": {
+      "base": "<p>Output for GetMetricUsage.</p>",
+      "refs": {}
+    },
+    "GetOneTimePriceRequest": {
+      "base": "<p>Input for GetOneTimePrice.</p>",
+      "refs": {}
+    },
+    "GetOneTimePriceResponse": {
+      "base": "<p>Output for GetOneTimePrice.</p>",
+      "refs": {}
+    },
+    "GetPlanRecommendationRequest": {
+      "base": "<p>Input for GetPlanRecommendation. Only <code>segment</code>, <code>appType</code> and <code>actions</code> are required. The optional inputs are grouped by what they describe: <code>costs</code>, <code>alternatives</code>, <code>market</code> and <code>planOptions</code>. Each optional member's doc says what its absence means. The service checks the inputs against each other itself and rejects, with a ValidationException naming the member, the combinations stated on <code>valueKind</code>, <code>hourlyRate</code>, <code>valueShare</code>, <code>features</code>, a customer type's <code>featureWeights</code> and the <code>planOptions</code> inclusion members, each an input the rest of the request leaves unused or contradicts. Members this structure does not define are ignored. Smallest call that returns MEDIUM confidence: <code>{&quot;segment&quot;:&quot;CONSUMER&quot;,&quot;appType&quot;:&quot;DAILY_WORKFLOW&quot;,&quot;actions&quot;:[{&quot;unitCost&quot;:0.02,&quot;typicalMonthlyUsage&quot;:30,&quot;valuePerUse&quot;:0.40}]}</code>.</p>",
+      "refs": {}
+    },
+    "GetPlanRecommendationResponse": {
+      "base": "<p>Output for GetPlanRecommendation. The recommendation is at the top level; <code>costs</code>, <code>alternatives</code>, <code>planOptions</code> and <code>analysis</code> hold what backs it. <code>summary</code> and <code>details</code> are always returned.</p>",
+      "refs": {}
+    },
+    "GetPlanRequest": {
+      "base": "<p>Input for GetPlan.</p>",
+      "refs": {}
+    },
+    "GetPlanResponse": {
+      "base": "<p>Output for GetPlan.</p>",
+      "refs": {}
+    },
+    "GetSubscriptionHistoryRequest": {
+      "base": "<p>Input for GetSubscriptionHistory.</p>",
+      "refs": {}
+    },
+    "GetSubscriptionHistoryResponse": {
+      "base": "<p>Output for GetSubscriptionHistory.</p>",
+      "refs": {}
+    },
+    "GetSubscriptionRequest": {
+      "base": "<p>Input for GetSubscription.</p>",
+      "refs": {}
+    },
+    "GetSubscriptionResponse": {
+      "base": "<p>Output for GetSubscription.</p>",
+      "refs": {}
+    },
+    "GetThirdPartyCostRequest": {
+      "base": "<p>Input for GetThirdPartyCost.</p>",
+      "refs": {}
+    },
+    "GetThirdPartyCostResponse": {
+      "base": "<p>Output for GetThirdPartyCost.</p>",
+      "refs": {}
+    },
+    "GroupByFieldList": {
+      "base": "<p>Event fields to group a metric's aggregated results by, up to 5.</p>",
+      "refs": {
+        "MetricDefinition$groupBy": "<p>The event fields to group aggregated results by.</p>"
+      }
+    },
+    "GroupKey": {
+      "base": "<p>The value of a group's groupBy dimension (for example, a plan ID, a metric name, or a UTC day).</p>",
+      "refs": {
+        "CostGroup$key": "<p>The value of the groupBy dimension for this row.</p>",
+        "RevenueGroup$key": "<p>The value of the groupBy dimension for this row.</p>",
+        "SubscriptionGroup$key": "<p>The value of the groupBy dimension for this row.</p>",
+        "UsageGroup$key": "<p>The value of the groupBy dimension for this row.</p>"
+      }
+    },
+    "HourlyRate": {
+      "base": "<p>What one hour of a customer's time is worth, in USD.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$hourlyRate": "<p>What one hour of a customer's time is worth, in USD: the hourly rate of the person whose time the app saves. Required when any action has <code>minutesSaved</code>. There is no default. It is used only with <code>actions[].minutesSaved</code>: sent when no action has <code>minutesSaved</code>, or with <code>valueKind</code> EXPERIENTIAL, it is rejected.</p>"
+      }
+    },
+    "IdempotencyConflictException": {
+      "base": "<p>The clientToken was reused with a request that differs from the original request. Retry the operation with a new clientToken.</p>",
+      "refs": {}
+    },
+    "IdentifierField": {
+      "base": "<p>Name of an event property key referenced by a metric filter or aggregation (filter field, functionField, groupBy). Lowercase snake_case, 1-64 characters: letters, digits, and underscores only, starting with a letter. Unlike PropertyKey, dots are not allowed, so a metric can't reference a property whose key contains a dot.</p>",
+      "refs": {
+        "GroupByFieldList$member": null,
+        "MetricDefinition$functionField": "<p>The event property key the aggregation function operates on. Required for SUM and MAX; ignored for COUNT.</p>",
+        "MetricFilter$field": "<p>The event property key the filter is evaluated against.</p>"
+      }
+    },
+    "InfraCostSummaryDimension": {
+      "base": "<p>Dimensions GetAppInfraCostSummary can group and filter by. TIME groups by UTC day.</p>",
+      "refs": {
+        "GetAppInfraCostSummaryRequest$groupBy": "<p>The breakdown dimension. Defaults to SERVICE when omitted.</p>",
+        "GetAppInfraCostSummaryResponse$groupBy": "<p>The dimension that the summary is grouped by.</p>",
+        "InfraCostSummaryFilterBy$key": null
+      }
+    },
+    "InfraCostSummaryFilterBy": {
+      "base": "<p>Filter constraints for GetAppInfraCostSummary, keyed by dimension. Only rows matching every listed dimension's values are included.</p>",
+      "refs": {
+        "GetAppInfraCostSummaryRequest$filterBy": "<p>Filter constraints keyed by dimension. A filter dimension may differ from groupBy.</p>"
+      }
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "InternalServerException$retryAfterSeconds": "<p>Advice to clients on when the call can be safely retried.</p>",
+        "ListOneTimePricesRequest$maxResults": "<p>The maximum number of one-time prices to return in a single call. To retrieve the remaining results, make another call with the nextToken value that is returned in the response.</p>",
+        "ServiceUnavailableException$retryAfterSeconds": "<p>Advice to clients on when the call can be safely retried.</p>",
+        "ThrottlingException$retryAfterSeconds": "<p>Advice to clients on when the call can be safely retried.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>An unexpected error occurred while processing the request.</p>",
+      "refs": {}
+    },
+    "InvalidConfigurationException": {
+      "base": "<p>The requested configuration is not valid.</p>",
+      "refs": {}
+    },
+    "InvoiceLogo": {
+      "base": "<p>Raw PNG or JPEG bytes of the logo printed on the seller's invoices, up to 100 KiB.</p>",
+      "refs": {
+        "CreateAppPaymentRegistrationRequest$invoiceLogo": "<p>Logo printed on the seller's invoices: raw PNG or JPEG bytes, up to 100 KiB. The image type is detected from the bytes. Write-only: the logo is not returned by GetAppPaymentRegistration.</p>",
+        "UpdateAppPaymentRegistrationRequest$invoiceLogo": "<p>Logo printed on the seller's invoices: raw PNG or JPEG bytes, up to 100 KiB. The image type is detected from the bytes. Write-only: the logo is not returned by GetAppPaymentRegistration.</p>"
+      }
+    },
+    "LegalName": {
+      "base": "<p>A seller's registered legal name.</p>",
+      "refs": {
+        "AppPaymentRegistration$legalName": "<p>The seller's registered legal name.</p>",
+        "CreateAppPaymentRegistrationRequest$legalName": "<p>Your registered legal name.</p>",
+        "UpdateAppPaymentRegistrationRequest$legalName": "<p>Your registered legal name.</p>"
+      }
+    },
+    "ListAppsRequest": {
+      "base": "<p>Input for ListApps.</p>",
+      "refs": {}
+    },
+    "ListAppsResponse": {
+      "base": "<p>Output for ListApps.</p>",
+      "refs": {}
+    },
+    "ListMetricsRequest": {
+      "base": "<p>Input for ListMetrics.</p>",
+      "refs": {}
+    },
+    "ListMetricsResponse": {
+      "base": "<p>Output for ListMetrics.</p>",
+      "refs": {}
+    },
+    "ListOneTimePricesRequest": {
+      "base": "<p>Input for ListOneTimePrices.</p>",
+      "refs": {}
+    },
+    "ListOneTimePricesResponse": {
+      "base": "<p>Output for ListOneTimePrices.</p>",
+      "refs": {}
+    },
+    "ListPlansRequest": {
+      "base": "<p>Input for ListPlans.</p>",
+      "refs": {}
+    },
+    "ListPlansResponse": {
+      "base": "<p>Output for ListPlans.</p>",
+      "refs": {}
+    },
+    "ListSubscriptionsRequest": {
+      "base": "<p>Input for ListSubscriptions.</p>",
+      "refs": {}
+    },
+    "ListSubscriptionsResponse": {
+      "base": "<p>Output for ListSubscriptions.</p>",
+      "refs": {}
+    },
+    "ListTagsForResourceRequest": {
+      "base": "<p>Input for ListTagsForResource.</p>",
+      "refs": {}
+    },
+    "ListTagsForResourceResponse": {
+      "base": "<p>Output for ListTagsForResource.</p>",
+      "refs": {}
+    },
+    "ListThirdPartyCostsRequest": {
+      "base": "<p>Input for ListThirdPartyCosts.</p>",
+      "refs": {}
+    },
+    "ListThirdPartyCostsResponse": {
+      "base": "<p>Output for ListThirdPartyCosts.</p>",
+      "refs": {}
+    },
+    "Long": {
+      "base": null,
+      "refs": {
+        "EntitlementMetricStatus$usedQuantity": "<p>The quantity of the metric already used in the current period.</p>",
+        "EntitlementMetricStatus$includedQuantity": "<p>The quantity included for the period, prorated after a mid-period plan change. Only metrics with a limit are listed.</p>",
+        "EntitlementMetricStatus$remainingQuantity": "<p>max(0, includedQuantity - usedQuantity).</p>",
+        "GetAppUsageSummaryResponse$totalEvents": "<p>The total number of usage events counted across the window.</p>",
+        "UsageGroup$usage": "<p>The number of usage events in this group.</p>"
+      }
+    },
+    "MarginFraction": {
+      "base": "<p>A target margin, as a fraction in [0, 1).</p>",
+      "refs": {
+        "CostCover$margin": "<p>The target margin this price covers.</p>",
+        "MarginList$member": null
+      }
+    },
+    "MarginList": {
+      "base": "<p>Target margins, each in [0, 1), with at most 5 items.</p>",
+      "refs": {
+        "CostInputs$margins": "<p>Margins the developer named, each in [0, 1). <code>costs.coverPrices</code> in the response shows the price that covers cost to serve at each margin above 0. The lowest margin also sets the lowest overage and credit-pack price per unit; order does not matter. With no value basis and no experiential estimate (see <code>valueKind</code>) the price is cost to serve at the lowest margin; omitted means a default margin of 0, labelled as a default, which prices at cost, the same as <code>[0]</code>. Omitted, or only 0: <code>costs.coverPrices</code> in the response is empty.</p>"
+      }
+    },
+    "MarketInputs": {
+      "base": "<p>Who the customers are, how many there are, how many pay today and how many drop out at checkout. Coupling outside this group: <code>expectedUsers</code> with <code>costs.fixedMonthlyCost</code> sets the fixed cost per payer. <code>measuredConversion</code> is used only without a value estimate, and <code>checkoutDropOff</code> only with one (see each member).</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$market": "<p>Who the customers are, how many there are and, for a deployed app, how many pay today; and any checkout drop-off rates to use instead of the benchmarks. Absent: each member's default (see <code>MarketInputs</code>).</p>"
+      }
+    },
+    "MaxResults": {
+      "base": "<p>The maximum number of results to return in a single page.</p>",
+      "refs": {
+        "GetSubscriptionHistoryRequest$maxResults": "<p>The maximum number of items to return in a single page.</p>",
+        "ListAppsRequest$maxResults": "<p>The maximum number of items to return in a single page. Valid range: 1 to 100.</p>",
+        "ListMetricsRequest$maxResults": "<p>The maximum number of items to return in a single page. Valid range is 1 to 100.</p>",
+        "ListPlansRequest$maxResults": "<p>The maximum number of items to return in a single page. Valid range is 1 to 100.</p>",
+        "ListSubscriptionsRequest$maxResults": "<p>The maximum number of items to return in a single page.</p>",
+        "ListThirdPartyCostsRequest$maxResults": "<p>The maximum number of items to return in a single page. Valid range: 1-100.</p>"
+      }
+    },
+    "MaxTierOutcome": {
+      "base": "<p>The Max plan's modeled outcome. Absent when the request's <code>planOptions.maxTierInclusion</code> was EXCLUDE, when <code>segment</code> is ENTERPRISE and <code>planOptions.maxTierInclusion</code> is not INCLUDE, when there is no value estimate (no action has a value basis and there is no experiential estimate, see <code>valueKind</code>; the price is then cost-based), and when <code>pricingModel</code> is PER_USE or PER_USE_SPLIT. <code>planOptions.maxTierInclusion</code> INCLUDE with a PER_USE or PER_USE_SPLIT <code>planOptions.pricingModelPreference</code> is rejected; with no preference, a per-use model the service chooses has no Max plan and this is absent.</p>",
+      "refs": {
+        "PlanOptionsOutcome$maxTier": "<p>The Max plan's modeled outcome. On the default menu for CONSUMER and PROSUMER; for ENTERPRISE only when the request's <code>planOptions.maxTierInclusion</code> is INCLUDE.</p>"
+      }
+    },
+    "MaxTierStatus": {
+      "base": "<p>Whether a Max plan is included, and why.</p>",
+      "refs": {
+        "MaxTierOutcome$status": "<p>Whether a Max plan is included, and why.</p>"
+      }
+    },
+    "MeasuredConversion": {
+      "base": "<p>For a deployed app: how many of its users pay today.</p>",
+      "refs": {
+        "MarketInputs$measuredConversion": "<p>For a deployed app: how many of its users pay today. It takes effect when at least 30 users pay; with fewer, it is ignored with no error and the segment's benchmark conversion is used. <code>payingUsers</code> must not exceed <code>users</code>. Used only without a value estimate (no action has <code>minutesSaved</code>, <code>moneySaved</code> or <code>valuePerUse</code>, and there is no experiential estimate, see <code>valueKind</code>): then paying users are the market size (<code>expectedUsers</code>, or its benchmark) times <code>payingUsers</code> / <code>users</code> instead of times the segment's benchmark conversion, which sets the fixed and Free-plan cost per paying user behind the cost-based price, the Free plan's quota (or a trial instead), and the what-if results in <code>planOptions.evaluatedPlanPrices</code>. With a value estimate the modeled demand sets the paying share, and the measured conversion is shown in the rendered text but not used. Absent: the segment's benchmark conversion.</p>"
+      }
+    },
+    "Metric": {
+      "base": "<p>A usage metric definition for an app. Metrics aggregate raw usage events (by event type) into a metered quantity used for quota enforcement and usage-based billing.</p>",
+      "refs": {
+        "CreateMetricResponse$metric": "<p>The newly created metric, in the app's draft. It goes live on the next app-level PublishDraft.</p>",
+        "GetMetricResponse$metric": "<p>The requested metric.</p>",
+        "MetricList$member": null,
+        "UpdateMetricResponse$metric": "<p>The updated metric.</p>"
+      }
+    },
+    "MetricDefinition": {
+      "base": "<p>The definition of how raw events are aggregated into a metric: which events to include (filters), how to combine them (function and functionField), how to group them, and over what period.</p>",
+      "refs": {
+        "CreateMetricRequest$definition": "<p>The aggregation definition: filters, aggregation function, grouping, and period.</p>",
+        "Metric$definition": "<p>The aggregation definition: filters, aggregation function, grouping, and period.</p>",
+        "UpdateMetricRequest$definition": "<p>The aggregation definition: filters, aggregation function, grouping, and period.</p>"
+      }
+    },
+    "MetricDescription": {
+      "base": "<p>A free-form description of what a metric measures, up to 512 characters.</p>",
+      "refs": {
+        "CreateMetricRequest$description": "<p>A description of what the metric measures.</p>",
+        "Metric$description": "<p>A description of what the metric measures.</p>",
+        "UpdateMetricRequest$description": "<p>A description of what the metric measures.</p>"
+      }
+    },
+    "MetricDisplayName": {
+      "base": "<p>A human-readable display name for a metric, 1-128 characters.</p>",
+      "refs": {
+        "CreateMetricRequest$name": "<p>A human-readable display name for the metric (for example, <code>Riddles Solved</code>).</p>",
+        "Metric$name": "<p>A human-readable display name for the metric.</p>",
+        "UpdateMetricRequest$name": "<p>A human-readable display name for the metric.</p>"
+      }
+    },
+    "MetricFilter": {
+      "base": "<p>A single predicate that selects which events contribute to a metric.</p>",
+      "refs": {
+        "MetricFilterList$member": null
+      }
+    },
+    "MetricFilterList": {
+      "base": "<p>Predicates applied to a metric, up to 10, combined with logical AND.</p>",
+      "refs": {
+        "MetricDefinition$filters": "<p>The predicates selecting which events contribute to the metric. Combined with logical AND.</p>"
+      }
+    },
+    "MetricId": {
+      "base": "<p>The service-assigned ID of a metric.</p>",
+      "refs": {
+        "AppQuotaMap$key": null,
+        "ArchiveMetricRequest$metricId": "<p>The ID of the metric to archive.</p>",
+        "ArchiveMetricResponse$metricId": "<p>The ID of the archived metric.</p>",
+        "CustomCharge$metricId": "<p>Optional metric this charge derives from. Omitted for a charge not tied to a metric (a flat or custom fee).</p>",
+        "EntitlementMetricStatus$metricId": "<p>The ID of the metric.</p>",
+        "GetMetricRequest$metricId": "<p>The ID of the metric to retrieve.</p>",
+        "Metric$metricId": "<p>The ID of the metric. We assign this value when you create the metric; it is unique within the app. Treat it as opaque.</p>",
+        "MetricUsage$metricId": "<p>The metric this usage is for.</p>",
+        "OneTimePriceDefinition$metricId": "<p>The metric one purchase credits.</p>",
+        "UpdateMetricRequest$metricId": "<p>The ID of the metric to update.</p>"
+      }
+    },
+    "MetricList": {
+      "base": "<p>A list of metrics.</p>",
+      "refs": {
+        "ListMetricsResponse$metrics": "<p>A list of metrics.</p>"
+      }
+    },
+    "MetricName": {
+      "base": "<p>A human-readable display name for a metric.</p>",
+      "refs": {
+        "UsageGroup$metricName": "<p>The name of the metric, when the summary is grouped by metric.</p>"
+      }
+    },
+    "MetricUsage": {
+      "base": "<p>A single metric's raw usage over the window.</p>",
+      "refs": {
+        "MetricUsageList$member": null
+      }
+    },
+    "MetricUsageList": {
+      "base": "<p>The per-metric usage in one page, at most 25 entries. Empty when the app has no metrics.</p>",
+      "refs": {
+        "GetMetricUsageResponse$usage": "<p>One entry per metric in this page, carrying its usage over the window. A metric with no events in the window is returned with usage = 0.</p>"
+      }
+    },
+    "ModelComparison": {
+      "base": "<p>Modeled monthly outcome of one pricing model.</p>",
+      "refs": {
+        "ModelComparisonList$member": null
+      }
+    },
+    "ModelComparisonList": {
+      "base": "<p>A list of modeled pricing-model outcomes, with at most 4 items.</p>",
+      "refs": {
+        "PricingAnalysis$modelComparison": "<p>Modeled outcome of each pricing model compared, under the same modeled demand.</p>"
+      }
+    },
+    "ModeledCount": {
+      "base": "<p>A modeled count, such as a number of payers.</p>",
+      "refs": {
+        "BreakEvenPoint$payers": "<p>Modeled number of payers, as a whole number.</p>",
+        "FreeTierOutcome$freeUsers": "<p>Modeled number of free users, as a whole number. INCLUDED, or NOT_INCLUDED with what a Free plan would cost.</p>"
+      }
+    },
+    "NextToken": {
+      "base": "<p>An opaque token that marks the position in a paginated result set. Pass the value returned by a previous call to retrieve the next page of results.</p>",
+      "refs": {
+        "GetMetricUsageRequest$nextToken": "<p>Opaque continuation token from a prior response. The window (startedAt/endedAt) must be unchanged across a pagination sequence.</p>",
+        "GetMetricUsageResponse$nextToken": "<p>Opaque continuation token. Present when more metrics remain; pass it back (with the same window) to read the next page. Absent on the last page.</p>",
+        "GetSubscriptionHistoryRequest$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "GetSubscriptionHistoryResponse$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListAppsRequest$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListAppsResponse$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListMetricsRequest$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListMetricsResponse$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListPlansRequest$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListPlansResponse$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListSubscriptionsRequest$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListSubscriptionsResponse$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListThirdPartyCostsRequest$nextToken": "<p>An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.</p>",
+        "ListThirdPartyCostsResponse$nextToken": "<p>The pagination token; absent when there are no more results.</p>"
+      }
+    },
+    "NonNegativeQuantity": {
+      "base": "<p>A non-negative quantity.</p>",
+      "refs": {
+        "BillableAction$minutesSaved": "<p>Minutes one unit saves a customer compared with doing the task by hand. Sets the value of one use, together with <code>hourlyRate</code> (required with it): <code>minutesSaved</code> / 60 x <code>hourlyRate</code> x the value share that <code>valueShare</code> describes. Give at most one of <code>minutesSaved</code>, <code>moneySaved</code> and <code>valuePerUse</code> per action: a request that gives two on the same action is rejected. Rejected with <code>valueKind</code> EXPERIENTIAL, as are <code>moneySaved</code> and <code>valuePerUse</code>. Absent: this action's value, if any, is <code>moneySaved</code> or <code>valuePerUse</code> (see <code>valuePerUse</code> for no value).</p>",
+        "Comparable$cap": "<p>Monthly usage cap of the free tier, for FREE_CAPPED and FREEMIUM. A free tier without a cap is not used.</p>",
+        "Comparable$includedUnits": "<p>For PAID_SUB: units of this app's billable action the plan includes per month. With <code>overageRate</code>, a customer pays the plan price plus overage at their own usage; without it, the plan stops at this allowance. Absent: the plan price covers any usage.</p>"
+      }
+    },
+    "OneTimePrice": {
+      "base": "<p>A one-time price for an app: a usage pack a buyer can purchase once to credit a metric.</p>",
+      "refs": {
+        "CreateOneTimePriceResponse$oneTimePrice": "<p>The newly created one-time price.</p>",
+        "GetOneTimePriceResponse$oneTimePrice": "<p>The requested one-time price.</p>",
+        "OneTimePriceList$member": null,
+        "UpdateOneTimePriceResponse$oneTimePrice": "<p>The updated one-time price.</p>"
+      }
+    },
+    "OneTimePriceDefinition": {
+      "base": "<p>The definition of a one-time price, including its display name, price, and the metric capacity each purchase credits.</p>",
+      "refs": {
+        "CreateOneTimePriceRequest$definition": "<p>The definition of the one-time price to create, including its display name, price, metric, and credited capacity.</p>",
+        "OneTimePrice$definition": "<p>The definition of the one-time price, including its display name, price, metric, and credited capacity.</p>",
+        "UpdateOneTimePriceRequest$definition": "<p>The new definition to apply to the one-time price, including its display name, price, metric, and credited capacity.</p>"
+      }
+    },
+    "OneTimePriceId": {
+      "base": "<p>The ID of a one-time price: letters, digits, hyphens and underscores. Treat it as opaque.</p>",
+      "refs": {
+        "CheckoutItem$oneTimePriceId": "<p>The id of the one-time price to buy.</p>",
+        "DeleteOneTimePriceRequest$oneTimePriceId": "<p>The ID of the one-time price to delete.</p>",
+        "GetOneTimePriceRequest$oneTimePriceId": "<p>The ID of the one-time price to return.</p>",
+        "OneTimePrice$oneTimePriceId": "<p>The service-assigned ID of the one-time price.</p>",
+        "UpdateOneTimePriceRequest$oneTimePriceId": "<p>The ID of the one-time price to update.</p>"
+      }
+    },
+    "OneTimePriceList": {
+      "base": "<p>One page of one-time prices; ListOneTimePrices returns at most 100 (maxResults).</p>",
+      "refs": {
+        "ListOneTimePricesResponse$oneTimePrices": "<p>The one-time prices for the app.</p>"
+      }
+    },
+    "OperationName": {
+      "base": "<p>The AWS operation (API action) that produced the usage event.</p>",
+      "refs": {
+        "PutAwsServiceEventRequest$operation": "<p>The AWS operation (API action) that produced the usage event.</p>"
+      }
+    },
+    "OutsideOption": {
+      "base": "<p>Something customers do today without any product, such as doing the task by hand. Give <code>quality</code> or <code>features</code>: one of them is required.</p>",
+      "refs": {
+        "OutsideOptionList$member": null
+      }
+    },
+    "OutsideOptionList": {
+      "base": "<p>A list of outside options, with at most 5 items.</p>",
+      "refs": {
+        "AlternativeInputs$outsideOptions": "<p>What customers do today without any product, such as doing the task by hand. Each one is an alternative customers weigh against the app, at its <code>monthlyCost</code>. These are not products, so they need no <code>comparablesOptIn</code>. Absent: none.</p>"
+      }
+    },
+    "OveragePolicy": {
+      "base": "<p>How usage beyond a plan's included allowance for a metric is handled.</p>",
+      "refs": {
+        "AppQuota$overagePolicy": "<p>How usage beyond the included allowance is handled.</p>",
+        "RecommendedQuota$overagePolicy": "<p>What happens to usage past the included units.</p>"
+      }
+    },
+    "PayingUserCount": {
+      "base": "<p>The number of users who pay.</p>",
+      "refs": {
+        "MeasuredConversion$payingUsers": "<p>Users who pay. At most <code>users</code>.</p>"
+      }
+    },
+    "PaymentFailurePolicy": {
+      "base": "<p>How a plan reacts to a failed recurring payment. Each member falls back to the service-wide default when absent.</p>",
+      "refs": {
+        "PlanDefinition$paymentFailurePolicy": "<p>How the plan handles a failed recurring payment.</p>"
+      }
+    },
+    "PaymentFailurePolicyRetryAttemptsInteger": {
+      "base": null,
+      "refs": {
+        "PaymentFailurePolicy$retryAttempts": "<p>The total number of payment attempts for a failed recurring payment, including the first attempt, before the failure is final. For example, 3 means the first attempt and up to 2 retries.</p>"
+      }
+    },
+    "PaymentFailurePolicyRetryWindowDaysInteger": {
+      "base": null,
+      "refs": {
+        "PaymentFailurePolicy$retryWindowDays": "<p>The number of days over which to retry a failed recurring payment.</p>"
+      }
+    },
+    "PaymentRegistrationId": {
+      "base": "<p>The service-assigned ID of a payment registration, the legal entity that receives payments for one seller's apps. Treat it as opaque.</p>",
+      "refs": {
+        "AppPaymentRegistration$paymentRegistrationId": "<p>The payment registration the app is bound to. Pass it to UpdateAppPaymentRegistration on another app to bind that app to the same registration. Absent if the app uses a payment registration created before registrations could be shared.</p>",
+        "UpdateAppPaymentRegistrationRequest$paymentRegistrationId": "<p>Binds the app to this payment registration, owned by the caller, or rebinds it from another one. Cannot be combined with legal-detail or contact members. Naming the registration the app already holds succeeds without a write.</p>"
+      }
+    },
+    "PaymentRegistrationStatus": {
+      "base": "<p>Onboarding status of a payment registration. PENDING until hosted onboarding completes, then ACTIVE. FAILED when the registration can't collect payments.</p>",
+      "refs": {
+        "AppPaymentRegistration$paymentRegistrationStatus": "<p>The onboarding status of this app's payment registration. It has the same value as <code>status</code>. Present exactly when <code>paymentRegistrationId</code> is.</p>"
+      }
+    },
+    "PendingChange": {
+      "base": "<p>A scheduled change that has not taken effect yet.</p>",
+      "refs": {
+        "GetSubscriptionResponse$pendingChange": "<p>The scheduled change to the subscription, if one is pending; null otherwise.</p>"
+      }
+    },
+    "PeriodType": {
+      "base": "<p>Reset/rollup period for a metric's aggregation. MONTHLY is the only period; a metric's totals follow the subscription's billing period.</p>",
+      "refs": {
+        "MetricDefinition$period": "<p>The reset or rollup period for the aggregation.</p>"
+      }
+    },
+    "Plan": {
+      "base": "<p>A pricing plan for an app. Users subscribe to published plans; a plan bundles a subscription price and billing cycle with included usage quotas.</p>",
+      "refs": {
+        "CreatePlanResponse$plan": "<p>The newly created plan, carrying its server-generated planId. It exists on the draft (DRAFT) offering until it is published.</p>",
+        "GetPlanResponse$plan": "<p>The requested plan.</p>",
+        "PlanList$member": null,
+        "UpdatePlanResponse$plan": "<p>The updated plan.</p>"
+      }
+    },
+    "PlanDefinition": {
+      "base": "<p>What a plan sells: its price, billing cycle and included usage. A plan has no spend limit: overage past the included usage is billed without a cap.</p>",
+      "refs": {
+        "CreatePlanRequest$definition": "<p>The pricing and packaging definition for the plan. The plan's identifier is not supplied here: CreatePlan mints a server-generated planId and returns it on the created plan.</p>",
+        "Plan$definition": "<p>The plan's pricing and packaging definition.</p>",
+        "UpdatePlanRequest$definition": "<p>The plan's updated pricing and packaging definition.</p>"
+      }
+    },
+    "PlanId": {
+      "base": "<p>The service-assigned ID of a plan.</p>",
+      "refs": {
+        "ArchivePlanRequest$planId": "<p>The identifier of the plan. We generate this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.</p>",
+        "ArchivePlanResponse$planId": "<p>The server-generated identifier of the archived plan.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$planId": "<p>The plan to subscribe to or change to. Absent to open the hosted pricing page for the buyer to choose; the response then carries planSelectionRequired.pricingUrl.</p>",
+        "GetEntitlementDecisionResponse$planId": "<p>The ID of the plan the decision was evaluated against, when the user has a subscription.</p>",
+        "GetPlanRequest$planId": "<p>The identifier of the plan. AWS App Monetization generates this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.</p>",
+        "PaymentFailurePolicy$downgradeToPlanId": "<p>Plan to move the subscriber to once the attempts are exhausted.</p>",
+        "PendingChange$planId": "<p>The plan the subscription moves to. Absent for a cancellation.</p>",
+        "Plan$planId": "<p>The identifier of the plan. AWS App Monetization generates this value when the plan is created. It is unique within the app and is never reused. Treat it as opaque.</p>",
+        "Subscription$planId": "<p>The ID of the plan that the user is subscribed to.</p>",
+        "SubscriptionSummary$planId": "<p>The ID of the plan on the user's latest subscription record. If a plan change is scheduled, this is the plan the subscription moves to; if a cancellation is scheduled or has taken effect, it is absent. Call GetSubscription for the plan in effect.</p>",
+        "UpdatePlanRequest$planId": "<p>The identifier of the plan. AWS App Monetization generates this value when you create the plan. It is unique within the app and is never reused. Treat it as opaque.</p>"
+      }
+    },
+    "PlanInclusion": {
+      "base": "<p>Whether to include an optional plan in the recommendation.</p>",
+      "refs": {
+        "PlanOptions$freeTierInclusion": "<p>Whether to include a Free plan. Absent: the segment's default, which considers a Free plan for CONSUMER and PROSUMER and not for ENTERPRISE; with a <code>pricingModelPreference</code>, a Free plan is considered only for TIERED. INCLUDE with no <code>pricingModelPreference</code> limits the choice to TIERED; INCLUDE with a PER_USE, PER_USE_SPLIT or FLAT preference is rejected. The response's <code>planOptions.freeTier</code> gives the outcome.</p>",
+        "PlanOptions$maxTierInclusion": "<p>Whether to include a Max plan for heavy users. On the default menu for CONSUMER and PROSUMER; for ENTERPRISE only when this is INCLUDE. Only with a value estimate: when no action has a value basis (<code>minutesSaved</code>, <code>moneySaved</code> or <code>valuePerUse</code>) and there is no experiential estimate (see <code>valueKind</code>), the price is cost-based and this is ignored, with no error: the response has no Max plan and no <code>planOptions.maxTier</code> outcome. A Max plan goes with a TIERED or FLAT model, never PER_USE or PER_USE_SPLIT: INCLUDE with a PER_USE or PER_USE_SPLIT preference is rejected, and a per-use model the service chooses has no Max plan. Absent, for CONSUMER and PROSUMER: a TIERED recommendation includes it unless it would clearly lower the modeled profit or almost no paying customer would move up to it; a FLAT one includes it only when it improves the recommendation. Absent, for ENTERPRISE: no Max plan. A TIERED Max is unlimited (<code>includedQuantity</code> 1,000,000,000 with NO_OVERAGE_THROTTLE) unless its buyers' usage would cost too much of the Max price; then it has an allowance and overage. A FLAT Max always has an allowance.</p>",
+        "PlanOptions$annualPlanInclusion": "<p>Whether to add an annual plan (<code>Annual</code>). Absent: it is added when a subscription (FLAT or TIERED) is recommended, without changing the pricing model, unless every action is used less than once a month on average (<code>typicalMonthlyUsage</code> below 1). INCLUDE adds it at any usage and, when the request sends no <code>pricingModelPreference</code>, also limits the choice to subscriptions; INCLUDE with a PER_USE or PER_USE_SPLIT preference is rejected. EXCLUDE leaves it out.</p>",
+        "PlanOptions$creditPackInclusion": "<p>Whether to add one-time credit packs alongside the plans, the response's <code>creditPacks</code>. Absent: EXCLUDE. INCLUDE is allowed with every pricing model, per-use included.</p>"
+      }
+    },
+    "PlanList": {
+      "base": "<p>One page of plans; ListPlans returns at most 100 (maxResults).</p>",
+      "refs": {
+        "ListPlansResponse$plans": "<p>The page of plans for the app; each carries the stage it was read from.</p>"
+      }
+    },
+    "PlanName": {
+      "base": "<p>A human-readable display name for a plan.</p>",
+      "refs": {
+        "PendingChange$planName": "<p>Display name of planId's plan, when known.</p>"
+      }
+    },
+    "PlanOptions": {
+      "base": "<p>The pricing model and optional plans to consider, prices to evaluate, and the developer's own price. The response's <code>planOptions.freeTier</code> and <code>planOptions.maxTier</code> report the outcome of the inclusion members. A per-use price has no Free, Max or Annual plan, so <code>freeTierInclusion</code>, <code>maxTierInclusion</code> or <code>annualPlanInclusion</code> INCLUDE together with a <code>pricingModelPreference</code> of PER_USE or PER_USE_SPLIT is rejected. A Free plan makes a flat price tiered, so <code>freeTierInclusion</code> INCLUDE with FLAT is rejected too: TIERED with <code>freeTierInclusion</code> INCLUDE asks for a Free plan.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$planOptions": "<p>The pricing model and optional plans to consider, prices to evaluate, and the developer's own price (<code>publishedPrice</code>). Absent: each member's default (see <code>PlanOptions</code>); the service chooses the pricing model and plans.</p>"
+      }
+    },
+    "PlanOptionsOutcome": {
+      "base": "<p>What became of the request's <code>planOptions</code>.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$planOptions": "<p>What became of the request's <code>planOptions</code>: the pricing-model preference, the Free and Max plans and the evaluated plan prices.</p>"
+      }
+    },
+    "PlanPrice": {
+      "base": "<p>A price to evaluate for one recommended plan, or for one action's rate on the pay-as-you-go plan.</p>",
+      "refs": {
+        "PlanPriceList$member": null
+      }
+    },
+    "PlanPriceList": {
+      "base": "<p>A list of plan prices to evaluate, with at most 5 items.</p>",
+      "refs": {
+        "PlanOptions$planPrices": "<p>Prices to evaluate instead of the recommended ones, one per plan. Each is evaluated against the same modeled demand and returned in <code>planOptions.evaluatedPlanPrices</code>, with the recommended plans and credit packs rebuilt at that price; the recommendation itself does not change. A <code>pro</code> price is evaluated with the Max plan as recommended; when that Max would sit too close to the <code>pro</code> price, Max is re-priced or left out, as the recommendation does when it moves Pro, and the rendered text says which. A <code>max</code> price in the same request does not change this, so a <code>pro</code> item is the same as for that <code>pro</code> price alone. A <code>max</code> price must be above Pro's price, and is evaluated with this request's <code>pro</code> price if it has one. Absent: none, and <code>planOptions.evaluatedPlanPrices</code> is empty.</p>"
+      }
+    },
+    "PlanRecommendationAppName": {
+      "base": "<p>Display name of the app, used in the rendered recommendation text.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$appName": "<p>Display name of the app, used in the rendered text. Absent: <code>your app</code>.</p>"
+      }
+    },
+    "PlanRecommendationAppType": {
+      "base": "<p>The kind of app, which sets the usage and value benchmarks used in the recommendation.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$appType": "<p>Kind of app. It sets the service's usage and value benchmarks for this kind of app.</p>"
+      }
+    },
+    "PlanRecommendationCostStatus": {
+      "base": "<p>Whether the costs behind the verdict are complete.</p>",
+      "refs": {
+        "CostOutcome$status": "<p>Whether the costs behind <code>verdict</code> and <code>costs.breakEven</code> are complete.</p>"
+      }
+    },
+    "PlanSelectionRedirect": {
+      "base": "<p>A redirect to the hosted pricing page for the buyer to select a plan.</p>",
+      "refs": {
+        "CheckoutOutcome$planSelectionRequired": "<p>The buyer must select a plan on the hosted pricing page at pricingUrl before checkout can proceed, because no planId was supplied.</p>"
+      }
+    },
+    "PlanStage": {
+      "base": "<p>Which offering stage a plan read resolves against, echoed back on the returned plan. Selects whether the read targets the latest authored draft or the published offering customers see.</p>",
+      "refs": {
+        "GetMetricRequest$stage": "<p>The offering stage to read the metric from: DRAFT (the latest draft) or PUBLISHED (the offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.</p>",
+        "GetPlanRequest$stage": "<p>The offering stage to read the plan from: DRAFT (the latest draft) or PUBLISHED (the offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.</p>",
+        "ListMetricsRequest$stage": "<p>The offering stage to list metrics from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox. A stage with nothing published lists as empty.</p>",
+        "ListOneTimePricesRequest$stage": "<p>The offering stage to list one-time prices from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox.</p>",
+        "ListPlansRequest$stage": "<p>Which offering stage to list plans from: DRAFT (the latest authored draft) or PUBLISHED (the published offering customers see). Absent: PUBLISHED when scope=live, DRAFT when scope=sandbox. A stage with nothing published yet lists as empty.</p>",
+        "Metric$stage": "<p>The offering stage this metric was read from: DRAFT or PUBLISHED. Present on metric reads; absent on write responses.</p>",
+        "OneTimePrice$stage": "<p>The offering stage the one-time price was read from.</p>",
+        "Plan$stage": "<p>The offering stage the plan was read from.</p>"
+      }
+    },
+    "PositiveQuantity": {
+      "base": "<p>A positive quantity.</p>",
+      "refs": {
+        "BillableAction$typicalMonthlyUsage": "<p>Typical number of units one user consumes per month.</p>"
+      }
+    },
+    "PostalCode": {
+      "base": "<p>Postal or ZIP code of an address.</p>",
+      "refs": {
+        "DeveloperAddress$postalCode": "<p>The postal or ZIP code.</p>"
+      }
+    },
+    "Price": {
+      "base": "<p>A monetary amount in a single currency.</p>",
+      "refs": {
+        "AppQuota$overagePrice": "<p>The per-unit price charged for usage beyond the included allowance under a fixed overage policy.</p>",
+        "BreakEvenPoint$costPerPayer": "<p>Monthly cost to serve one payer, including the payer's share of fixed cost and free users. Up to 4 decimal places.</p>",
+        "Comparable$price": "<p>Its price: per month for PAID_SUB, per use for PER_REQUEST, 0 for FREE_CAPPED and FREEMIUM, the one-time price for ONE_TIME. USD only: another currencyCode is rejected.</p>",
+        "CostCover$price": "<p>Up to 4 decimal places.</p>",
+        "DroppedComparable$price": "<p>The comparable app's price.</p>",
+        "EvaluatedPlanPrice$price": "<p>The price evaluated: for <code>pay_as_you_go</code> with an <code>actionName</code> in the request, that action's rate.</p>",
+        "FreeTierOutcome$monthlyCost": "<p>Monthly cost of serving the free users: for INCLUDED, the Free plan's cost; for TRIAL_SUGGESTED and NOT_INCLUDED, what a Free plan at the default quota would cost. Up to 4 decimal places.</p>",
+        "GetPlanRecommendationResponse$recommendedPrice": "<p>Recommended monthly price of the main paid plan, for FLAT and TIERED. When an annual plan is recommended, it is in <code>plans</code> with <code>billingCycle</code> ANNUAL; this is still the monthly price.</p>",
+        "MaxTierOutcome$price": "<p>The Max plan's price.</p>",
+        "ModelComparison$monthlyRevenue": "<p>Modeled monthly revenue.</p>",
+        "OneTimePriceDefinition$price": "<p>The amount and currency charged for one purchase of the one-time price.</p>",
+        "PlanDefinition$subscriptionPrice": "<p>The recurring subscription price charged each billing cycle.</p>",
+        "PlanPrice$price": "<p>Price per billing cycle, or per use for <code>pay_as_you_go</code> (at least 0.01). A whole number of cents. USD only: another currencyCode is rejected.</p>",
+        "PriceRange$low": "<p>The lowest price in the range.</p>",
+        "PriceRange$high": "<p>The highest price in the range.</p>",
+        "RecommendedCreditPack$price": "<p>The pack price.</p>",
+        "RecommendedPlan$price": "<p>Subscription price per billing cycle.</p>",
+        "RecommendedQuota$overagePrice": "<p>Price per unit past the included quantity. With APPLY_FIXED_OVERAGE only. Overage is not capped.</p>",
+        "TierBand$unitPrice": "<p>The per-unit price charged within this band.</p>",
+        "UnitPrice$price": "<p>The price per use.</p>"
+      }
+    },
+    "PriceAmount": {
+      "base": "<p>An arbitrary-precision decimal monetary amount represented as a string (for example, &quot;9.99&quot;).</p>",
+      "refs": {
+        "CustomCharge$amount": "<p>The charge, as a decimal string in major currency units (for example, &quot;12.50&quot;).</p>",
+        "Price$amount": "<p>An arbitrary-precision decimal represented as a string (for example, &quot;9.99&quot;).</p>",
+        "PublishedPrice$amount": "<p>The price amount.</p>"
+      }
+    },
+    "PriceRange": {
+      "base": "<p>Lowest and highest price in a range.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$recommendedPriceRange": "<p>Prices whose modeled profit is within a few percent of the best, when the profit curve is flat near its top. <code>recommendedPrice</code> is the middle of this range.</p>"
+      }
+    },
+    "PricingAnalysis": {
+      "base": "<p>How the recommendation compares with other pricing models.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$analysis": "<p>How the recommendation compares with other pricing models.</p>"
+      }
+    },
+    "PricingModel": {
+      "base": "<p>A pricing model for an app.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$pricingModel": "<p>The recommended pricing model. Equals the request's <code>planOptions.pricingModelPreference</code> when <code>planOptions.preferenceOutcome</code> is HONORED.</p>",
+        "ModelComparison$pricingModel": "<p>The pricing model. With a value estimate a per-use model is listed as PER_USE, also when <code>pricingModel</code> is PER_USE_SPLIT; without one the only row is <code>pricingModel</code>.</p>",
+        "PlanOptions$pricingModelPreference": "<p>Pricing model to use instead of letting the service choose. <code>planOptions.preferenceOutcome</code> in the response says whether it was used. Absent: the service chooses (<code>preferenceOutcome</code> NOT_REQUESTED). PER_USE_SPLIT needs two or more actions. PER_USE or PER_USE_SPLIT with <code>freeTierInclusion</code>, <code>maxTierInclusion</code> or <code>annualPlanInclusion</code> INCLUDE is rejected, and so is FLAT with <code>freeTierInclusion</code> INCLUDE.</p>",
+        "PricingAnalysis$frictionAlternative": "<p>The pricing model the comparison would pick if every pricing model lost the same share of buyers at checkout. Present when <code>pricingModelCaveats</code> has CHECKOUT_DROP_OFF.</p>"
+      }
+    },
+    "PricingModelCaveat": {
+      "base": "<p>A caveat on the comparison of pricing models by modeled profit, which is made only with a value estimate. The comparison picks the most profitable pricing model it may choose, or the simplest of those close to it. It may choose only FLAT or TIERED when <code>planOptions.annualPlanInclusion</code> is INCLUDE and the request sends neither <code>planOptions.pricingModelPreference</code> nor <code>planOptions.freeTierInclusion</code> INCLUDE. <code>pricingModel</code> need not be its pick, for example when the request sends one of those two.</p>",
+      "refs": {
+        "PricingModelCaveatList$member": null
+      }
+    },
+    "PricingModelCaveatList": {
+      "base": "<p>Caveats on the comparison of pricing models, each at most once, with at most 10 items.</p>",
+      "refs": {
+        "PricingAnalysis$pricingModelCaveats": "<p>Caveats on the comparison of pricing models by modeled profit. Empty when none applies or none was checked (see <code>PricingModelCaveat</code>).</p>"
+      }
+    },
+    "PricingPreferenceOutcome": {
+      "base": "<p>Whether the requested pricing-model preference was used.</p>",
+      "refs": {
+        "PlanOptionsOutcome$preferenceOutcome": "<p>Whether the request's <code>planOptions.pricingModelPreference</code> was used.</p>"
+      }
+    },
+    "ProductTaxCode": {
+      "base": "<p>Product tax code that classifies a PlanPrice so the correct tax treatment applies at invoice time. The value is a code of the form &quot;taas_&quot; + 8 digits, following a taas_AABBXXXX hierarchy: AA = top category, for example, 01 = Cloud; BB = subcategory, for example, 0101 = Cloud Computing / SaaS; XXXX = the specific item/variant.</p> <p>This field is a classification only: the service carries it onto the invoice's billing line items, where it determines the tax treatment at invoice time. The field is optional; when a plan price omits it, the service defaults it to taas_01010002 (SaaS, personal use).</p> <p>Supported tax codes (new values may be added):</p> <ul> <li>taas_01010001 — SaaS, business use: cloud software delivered over the internet and used by a commercial enterprise (B2B). Choose this when the subscriber is a business/organization.</li> <li>taas_01010002 — SaaS, personal use: cloud software delivered over the internet for personal (consumer / non-business) use. This is the default applied when no code is supplied.</li> </ul>",
+      "refs": {
+        "CustomCharge$taxCode": "<p>Optional product tax code; defaults to the service default when omitted.</p>",
+        "PlanDefinition$taxCode": "<p>The product tax code for the plan's price. See ProductTaxCode.</p>"
+      }
+    },
+    "PropertyKey": {
+      "base": "<p>Key of an event property. Lowercase, starting with a letter; letters, digits, underscore, and dot; 1-64 characters.</p>",
+      "refs": {
+        "EventProperties$key": null
+      }
+    },
+    "PropertyValue": {
+      "base": "<p>Value of an event property, up to 256 characters.</p>",
+      "refs": {
+        "EventProperties$value": null
+      }
+    },
+    "PublishDraftRequest": {
+      "base": "<p>Input for PublishDraft. This operation carries no scope selector: publishing is a lifecycle transition on the live app. The sandbox always runs the app's draft and is never published to directly, so publish always addresses the live app.</p>",
+      "refs": {}
+    },
+    "PublishDraftResponse": {
+      "base": "<p>Output for PublishDraft.</p>",
+      "refs": {}
+    },
+    "PublishedPrice": {
+      "base": "<p>The developer's current or intended monthly price.</p>",
+      "refs": {
+        "PlanOptions$publishedPrice": "<p>Your current or intended monthly price, in USD (another currencyCode is rejected). Shown for comparison, except when no action has a value basis and no comparables are used: then it is the recommended price, raised to cost to serve at the lowest margin in <code>costs.margins</code> (0, which is cost, when margins are omitted) when it is below that. Absent: no price is shown for comparison, and the price comes from the value estimate, comparables or cost.</p>"
+      }
+    },
+    "PutAwsServiceEventRequest": {
+      "base": "<p>Input for PutAwsServiceEvent.</p>",
+      "refs": {}
+    },
+    "PutAwsServiceEventResponse": {
+      "base": "<p>Output for PutAwsServiceEvent.</p>",
+      "refs": {}
+    },
+    "PutCustomChargesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "PutCustomChargesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "PutEventRequest": {
+      "base": "<p>Input for PutEvent.</p>",
+      "refs": {}
+    },
+    "PutEventResponse": {
+      "base": "<p>Output for PutEvent.</p>",
+      "refs": {}
+    },
+    "PutThirdPartyCostRequest": {
+      "base": "<p>Input for PutThirdPartyCost. This operation carries no scope selector: it always addresses the live app. Third-party cost is app-level configuration and is not scoped to the sandbox.</p>",
+      "refs": {}
+    },
+    "PutThirdPartyCostResponse": {
+      "base": "<p>Output for PutThirdPartyCost.</p>",
+      "refs": {}
+    },
+    "Quantity": {
+      "base": "<p>Non-negative decimal, up to 15 integer digits and 6 fraction digits (for example, 12.5 or 0.000001). No sign, no exponent.</p>",
+      "refs": {
+        "GetEntitlementDecisionRequest$quantity": "<p>The number of units the pending action will consume, as a non-negative decimal string (the same Quantity shape PutEvent uses). Send the real amount if known, otherwise your best upper estimate (for example a request's max tokens). Used when a metric counts events or sums or maxes the event quantity itself. The decision is DENY when usage already reached the limit, or when folding this event in would push it past (SUM and COUNT add the increment; MAX takes the larger of current usage and the increment).</p>",
+        "MetricUsage$quantity": "<p>The metric's usage over the window, as a plain decimal string (for example, &quot;1500&quot; or &quot;12.5&quot;). For a SUM or COUNT metric this is the total; for a MAX metric it is the largest value recorded. Within a fixed window the value can only grow, as late-arriving events are counted.</p>",
+        "PutAwsServiceEventRequest$quantity": "<p>A non-negative decimal quantity represented as a string (for example, &quot;1500&quot; or &quot;12.5&quot;).</p>",
+        "PutEventRequest$quantity": "<p>The amount of usage the event represents, as a non-negative decimal string (for example, &quot;1&quot; or &quot;12.5&quot;).</p>"
+      }
+    },
+    "QuotaAmount": {
+      "base": "<p>A non-negative quota amount.</p>",
+      "refs": {
+        "AppQuota$includedQuantity": "<p>The free allowance included with the plan for this metric.</p>",
+        "AppQuota$maxQuantity": "<p>Usage at which further entitlement checks for this metric are denied, in whole units per billing period, counting the included allowance. Must be at least includedQuantity (equal is a hard stop at the allowance) and is allowed only on a grant that charges past its allowance. Checked at entitlement time against usage already recorded; one allowed action's quantity is not clamped. Prepaid usage-pack units sit outside it. One cap per billing period. Absent means no cap.</p>",
+        "AppTieredQuota$includedQuantity": "<p>The free allowance included with the plan for this metric. May be 0, in which case the metric is tier-priced from the first charged unit.</p>",
+        "AppTieredQuota$maxQuantity": "<p>Usage at which further entitlement checks for this metric are denied, in whole units per billing period, counting the included allowance. Must be at least includedQuantity (equal is a hard stop at the allowance) and is allowed only on a grant that charges past its allowance. Checked at entitlement time against usage already recorded; one allowed action's quantity is not clamped. Prepaid usage-pack units sit outside it. One cap per billing period. Absent means no cap.</p>",
+        "OneTimePriceDefinition$capacity": "<p>The units of metricId one purchase credits.</p>",
+        "RecommendedCreditPack$quantity": "<p>Units in the pack.</p>",
+        "RecommendedQuota$includedQuantity": "<p>The number of units included.</p>"
+      }
+    },
+    "RecommendationConfidence": {
+      "base": "<p>Confidence in a recommendation. <code>confidenceReason</code> names the reason for the level.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$confidence": "<p>Confidence in the recommendation.</p>"
+      }
+    },
+    "RecommendationText": {
+      "base": "<p>A short, human-readable explanation in the recommendation.</p>",
+      "refs": {
+        "DroppedComparable$reason": "<p>Why the comparable app was not used.</p>",
+        "GetPlanRecommendationResponse$confidenceReason": "<p>Why the confidence is what it is.</p>",
+        "GetPlanRecommendationResponse$basis": "<p>What the price is based on: modeled demand, or, without a value estimate, cost or comparables.</p>"
+      }
+    },
+    "RecommendationVerdict": {
+      "base": "<p>The viability verdict for a recommendation.</p>",
+      "refs": {
+        "EvaluatedPlanPrice$verdict": "<p>Viability verdict at this price.</p>",
+        "GetPlanRecommendationResponse$verdict": "<p>Viability verdict.</p>"
+      }
+    },
+    "RecommendationVersion": {
+      "base": "<p>Identifies the recommendation model and benchmark data behind a recommendation, for support. Opaque: compare it or quote it, but do not parse it.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$recommendationVersion": "<p>Identifies the recommendation model and benchmark data behind this answer, for support. It changes when either changes.</p>"
+      }
+    },
+    "RecommendedCreditPack": {
+      "base": "<p>A one-time pack of units of one action.</p>",
+      "refs": {
+        "RecommendedCreditPackList$member": null
+      }
+    },
+    "RecommendedCreditPackList": {
+      "base": "<p>A list of recommended one-time credit packs, with at most 10 items.</p>",
+      "refs": {
+        "EvaluatedPlanPrice$creditPacks": "<p>The credit packs at this price, in the same form as the response's <code>creditPacks</code>. At the recommended price, equal to <code>creditPacks</code>.</p>",
+        "GetPlanRecommendationResponse$creditPacks": "<p>One-time credit packs sold alongside the plans. Empty unless the request's <code>planOptions.creditPackInclusion</code> was INCLUDE.</p>"
+      }
+    },
+    "RecommendedPlan": {
+      "base": "<p>One recommended plan.</p>",
+      "refs": {
+        "RecommendedPlanList$member": null
+      }
+    },
+    "RecommendedPlanCode": {
+      "base": "<p>A plan's key within one recommendation, for example <code>pro</code> or <code>team</code>. URL-safe: letters, digits, hyphen, underscore; 1-64 characters.</p>",
+      "refs": {
+        "EvaluatedPlanPrice$planCode": "<p>The plan code this price was evaluated for.</p>",
+        "PlanPrice$planCode": "<p>Plan code as returned in <code>plans</code>, for example <code>pro</code>. Each plan code appears once.</p>",
+        "RecommendedPlan$planCode": "<p>This plan's key within the recommendation, for example <code>pro</code>. The request's <code>planOptions.planPrices</code>, and this plan's <code>upgradePlanCodes</code> and <code>downgradePlanCodes</code>, refer to plans by it. It is not a PlanId: CreatePlan assigns the PlanId when the plan is created.</p>",
+        "RecommendedPlanCodeList$member": null
+      }
+    },
+    "RecommendedPlanCodeList": {
+      "base": "<p>A list of recommended plan codes, with at most 10 items.</p>",
+      "refs": {
+        "RecommendedPlan$upgradePlanCodes": "<p>Plan codes a subscriber can upgrade to, cheapest first.</p>",
+        "RecommendedPlan$downgradePlanCodes": "<p>Plan codes a subscriber can downgrade to, cheapest first.</p>"
+      }
+    },
+    "RecommendedPlanList": {
+      "base": "<p>A list of recommended plans, with at most 10 items.</p>",
+      "refs": {
+        "EvaluatedPlanPrice$plans": "<p>The recommended plans rebuilt at this price by the same rules, in the same form as the response's <code>plans</code>: a <code>pro</code> price sets Pro's overage rates and the annual plan, and a <code>pay_as_you_go</code> rate sets that action's rate. At the recommended price, equal to <code>plans</code>.</p>",
+        "GetPlanRecommendationResponse$plans": "<p>The recommended plans. To create them, map each <code>actionName</code> to the app's metric ID.</p>"
+      }
+    },
+    "RecommendedPlanName": {
+      "base": "<p>Plan or pack name shown to buyers, for example &quot;Pro&quot;.</p>",
+      "refs": {
+        "RecommendedCreditPack$name": "<p>Pack name shown to buyers.</p>",
+        "RecommendedPlan$name": "<p>Plan name shown to buyers, for example <code>Pro</code> or <code>Annual</code>.</p>"
+      }
+    },
+    "RecommendedQuota": {
+      "base": "<p>Included units of one action in a plan.</p>",
+      "refs": {
+        "RecommendedQuotaList$member": null
+      }
+    },
+    "RecommendedQuotaList": {
+      "base": "<p>A list of included-unit quotas, with at most 10 items.</p>",
+      "refs": {
+        "RecommendedPlan$includedQuotas": "<p>Units included per action, with what happens past them.</p>"
+      }
+    },
+    "Region": {
+      "base": "<p>The AWS Region in which the event occurred.</p>",
+      "refs": {
+        "PutAwsServiceEventRequest$awsRegion": "<p>The AWS Region in which the event occurred.</p>"
+      }
+    },
+    "RenderedText": {
+      "base": "<p>Recommendation text rendered for the developer.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$summary": "<p>The recommendation as text for the developer: the price, the plans, the reasons and the assumptions behind them.</p>",
+        "GetPlanRecommendationResponse$details": "<p>The same text as <code>summary</code> with a Details section on how the recommendation was worked out, for a developer who asks for details. Some figures appear only in <code>summary</code> and <code>details</code>.</p>"
+      }
+    },
+    "RequestContext": {
+      "base": "<p>Where the inputs came from, and notes on them. None of these members changes a price, plan, verdict or confidence label; they only label and word the inputs in <code>summary</code> and <code>details</code>.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$context": "<p>Where the inputs came from, and notes on them. Changes no price, plan, verdict or confidence label: only how <code>summary</code> and <code>details</code> label and word the inputs. Absent: the rendered text uses default labels.</p>"
+      }
+    },
+    "RequestScope": {
+      "base": "<p>The environment a request applies to.</p>",
+      "refs": {
+        "CancelSubscriptionRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "CreateAppPaymentRegistrationRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "CreateBillingPortalSessionRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "CreateOneTimeCheckoutSessionRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "DeleteAppRequest$scope": "<p>The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.</p>",
+        "GetAppInfraCostSummaryRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "GetAppPaymentRegistrationRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "GetAppRequest$scope": "<p>The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.</p>",
+        "GetAppRevenueSummaryRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "GetAppSubscriptionSummaryRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "GetAppUsageSummaryRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "GetEntitlementDecisionRequest$scope": "<p>The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.</p>",
+        "GetMetricRequest$scope": "<p>Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft.</p>",
+        "GetMetricUsageRequest$scope": "<p>Required. The environment: live or sandbox. sandbox reads the app's isolated test environment. Usage is kept separately per environment.</p>",
+        "GetOneTimePriceRequest$scope": "<p>Required. The environment: live or sandbox. live reads the published offering; sandbox reads the app's draft (what the sandbox runs).</p>",
+        "GetPlanRequest$scope": "<p>Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).</p>",
+        "GetSubscriptionHistoryRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "GetSubscriptionRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "ListMetricsRequest$scope": "<p>Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).</p>",
+        "ListOneTimePricesRequest$scope": "<p>Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).</p>",
+        "ListPlansRequest$scope": "<p>Required. The environment: live or sandbox. live reads the published offering by default; sandbox reads the app's draft (what the sandbox runs).</p>",
+        "ListSubscriptionsRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "PutAwsServiceEventRequest$scope": "<p>The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.</p>",
+        "PutCustomChargesRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "PutEventRequest$scope": "<p>The environment of the app that this operation applies to: the live app or the app's isolated sandbox test environment.</p>",
+        "UpdateAppPaymentRegistrationRequest$scope": "<p>Required. The environment: live or sandbox.</p>",
+        "UpdateAppRequest$scope": "<p>The environment to act on: live or sandbox. Optional. You can name the environment with this member, with a sandbox resource ARN, or both; if you send both they must name the same environment, or the request is rejected.</p>"
+      }
+    },
+    "ResourceArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an AWS resource associated with the usage event.</p>",
+      "refs": {
+        "App$arn": "<p>The resource ARN of this app.</p>",
+        "DeleteAppRequest$identifier": "<p>The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.</p>",
+        "DeleteAppResponse$arn": "<p>The resource ARN of the deleted app.</p>",
+        "GetAppRequest$identifier": "<p>The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.</p>",
+        "Metric$arn": "<p>The Amazon Resource Name (ARN) of the metric. Output only.</p>",
+        "OneTimePrice$arn": "<p>The Amazon Resource Name (ARN) of the one-time price.</p>",
+        "Plan$arn": "<p>The Amazon Resource Name (ARN) of the plan.</p>",
+        "UpdateAppRequest$identifier": "<p>The Amazon Resource Name (ARN) of the app. You can identify the app by either its ID or its ARN. If you provide both, they must refer to the same app. A sandbox ARN names the app's sandbox; if you also send scope, the two must name the same environment.</p>"
+      }
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>The referenced resource does not exist.</p>",
+      "refs": {}
+    },
+    "RevenueGroup": {
+      "base": "<p>A revenue breakdown for a single value of the groupBy dimension.</p>",
+      "refs": {
+        "RevenueGroupList$member": null
+      }
+    },
+    "RevenueGroupList": {
+      "base": "<p>A list of revenue summary groups.</p>",
+      "refs": {
+        "GetAppRevenueSummaryResponse$groups": "<p>One row per value of the groupBy dimension (revenue per plan).</p>"
+      }
+    },
+    "RevenueSummaryDimension": {
+      "base": "<p>Dimensions GetAppRevenueSummary can group and filter by.</p>",
+      "refs": {
+        "GetAppRevenueSummaryRequest$groupBy": "<p>The breakdown dimension. Defaults to PLAN when omitted.</p>",
+        "GetAppRevenueSummaryResponse$groupBy": "<p>The dimension that the summary is grouped by.</p>",
+        "RevenueSummaryFilterBy$key": null
+      }
+    },
+    "RevenueSummaryFilterBy": {
+      "base": "<p>Filter constraints for GetAppRevenueSummary, keyed by dimension. Only rows matching every listed dimension's values are included.</p>",
+      "refs": {
+        "GetAppRevenueSummaryRequest$filterBy": "<p>Filter constraints keyed by dimension. A filter dimension may differ from groupBy.</p>"
+      }
+    },
+    "Revision": {
+      "base": "<p>Monotonically increasing offering revision used for optimistic concurrency.</p>",
+      "refs": {
+        "RevisionConflictException$currentRevision": "<p>Current revision, so the client can retry without a separate read.</p>"
+      }
+    },
+    "RevisionConflictException": {
+      "base": "<p>The request's revision does not match the resource's current revision. Retry with the current revision.</p>",
+      "refs": {}
+    },
+    "SegmentMultiplier": {
+      "base": "<p>A multiplier applied to an ordinary user's usage or value per use for a customer type.</p>",
+      "refs": {
+        "CustomerType$usageMultiplier": "<p>Uses per month as a multiple of each action's <code>typicalMonthlyUsage</code> (2 = twice as many).</p>",
+        "CustomerType$valuePerUseMultiplier": "<p>Value of one use as a multiple of an ordinary user's (0.5 = half, 2 = twice).</p>"
+      }
+    },
+    "SellerDisplayName": {
+      "base": "<p>Customer-facing seller name (doing-business-as) printed on invoices, distinct from the legal name.</p>",
+      "refs": {
+        "AppPaymentRegistration$displayName": "<p>Customer-facing name (doing-business-as) shown to buyers on invoices, read from the seller profile.</p>",
+        "CreateAppPaymentRegistrationRequest$displayName": "<p>Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.</p>",
+        "UpdateAppPaymentRegistrationRequest$displayName": "<p>Customer-facing name (doing-business-as) shown to buyers on invoices, distinct from legalName.</p>"
+      }
+    },
+    "SensitiveAssumptionText": {
+      "base": "<p>A free-text note on an input assumption.</p>",
+      "refs": {
+        "CustomerTypeDescriptionMap$value": null,
+        "RequestContext$nonAwsCostsNote": "<p>The developer's note on non-AWS costs. Absent: the rendered text says none were found (and names any <code>costs.unknown</code> items).</p>",
+        "RequestContext$valueBasis": "<p>How the value figures (<code>minutesSaved</code>, <code>moneySaved</code> or <code>valuePerUse</code>, and <code>valueShare</code>) were worked out, for example &quot;drafting a reply by hand takes about 10 minutes&quot;. Shown on the Value row of <code>summary</code>, and with the value inputs in <code>details</code>. Absent: not shown.</p>",
+        "RequestContext$expectedUsersBasis": "<p>Where <code>market.expectedUsers</code> came from. Absent: the rendered text labels it a rough guess from the app's category.</p>"
+      }
+    },
+    "ServiceEventStatus": {
+      "base": "<p>Acceptance status of an asynchronously-recorded AWS service event.</p>",
+      "refs": {
+        "PutAwsServiceEventResponse$status": "<p>The processing status of the accepted event.</p>"
+      }
+    },
+    "ServiceName": {
+      "base": "<p>The AWS service name that emitted the usage event.</p>",
+      "refs": {
+        "PutAwsServiceEventRequest$service": "<p>The AWS service name that emitted the usage event.</p>"
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request would cause a service quota to be exceeded.</p>",
+      "refs": {}
+    },
+    "ServiceUnavailableException": {
+      "base": "<p>The service is temporarily unavailable. Retry the request after the time in retryAfterSeconds.</p>",
+      "refs": {}
+    },
+    "SessionDurationSeconds": {
+      "base": "<p>Caller-supplied hosted-session lifetime, in seconds, counted from the create call (for example, your app's own sign-in session length). Optional. Absent: the service default (at most 24 hours). Valid range: 1 to 86400 (24 hours); a larger value is rejected with a ValidationException rather than reduced.</p>",
+      "refs": {
+        "CreateBillingPortalSessionRequest$sessionDurationSeconds": "<p>The lifetime of the hosted session, in seconds, counted from this call. Omit to use the service default. It does not set how long billingPortalUrl works; see expiresAt.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$sessionDurationSeconds": "<p>The lifetime of the hosted session, in seconds, counted from this call. Omit to use the service default. It does not set how long pricingUrl works; see expiresAt.</p>"
+      }
+    },
+    "SessionToken": {
+      "base": "<p>A short-lived, opaque session token minted for a hosted checkout or billing-portal session.</p>",
+      "refs": {
+        "CreateBillingPortalSessionResponse$sessionToken": "<p>The billing portal session token carried in the fragment of billingPortalUrl. Absent when billingPortalUrl carries a single-use link instead.</p>",
+        "CreateBillingPortalSessionResponse$manageToken": "<p>A short-lived token that authorizes updates to the buyer profile from the billing portal. Returned only with sessionToken.</p>",
+        "PlanSelectionRedirect$sessionToken": "<p>The checkout session token carried in the fragment of pricingUrl. Absent when pricingUrl carries a single-use link instead.</p>"
+      }
+    },
+    "SignedUsdAmount": {
+      "base": "<p>USD amount that can be negative, with 2 decimal places.</p>",
+      "refs": {
+        "EvaluatedPlanPrice$monthlyProfit": "<p>Modeled monthly profit at this price, which can be negative.</p>",
+        "ModelComparison$monthlyProfit": "<p>Modeled monthly profit, which can be negative.</p>"
+      }
+    },
+    "SourceEventType": {
+      "base": "<p>Event type identifier used to correlate usage events with the metric that aggregates them. Lowercase, starting with a letter; letters, digits, underscores, and dots; 1-64 characters. Dots are allowed so dotted event types such as <code>api.call</code> are accepted.</p>",
+      "refs": {
+        "CreateMetricRequest$eventType": "<p>The event type this metric aggregates. Must match the eventType sent on PutEvent.</p>",
+        "GetEntitlementDecisionRequest$eventType": "<p>The type of action the user is attempting, used to determine the applicable plan capability and quota. Use the same event type you will send on the event.</p>",
+        "Metric$eventType": "<p>The event type this metric aggregates.</p>",
+        "PutEventRequest$eventType": "<p>The event type. Correlates with the event type of the metrics that aggregate it.</p>",
+        "UpdateMetricRequest$eventType": "<p>The event type this metric aggregates.</p>"
+      }
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "ConflictException$resourceId": "<p>Identifier of the resource in a conflicting state.</p>",
+        "ConflictException$resourceType": "<p>Type of the resource in a conflicting state.</p>",
+        "ListOneTimePricesRequest$nextToken": "<p>The pagination token that is returned by a previous call. Use it to retrieve the next page of results. Omit this parameter on the first call.</p>",
+        "ListOneTimePricesResponse$nextToken": "<p>The pagination token to use in a subsequent call to retrieve the next page of results. This value is absent when there are no more results to return.</p>",
+        "PutAwsServiceEventResponse$eventId": "<p>The ID assigned to the recorded event.</p>",
+        "PutEventResponse$eventId": "<p>The server-assigned identifier for the recorded event.</p>",
+        "PutEventResponse$status": "<p>The status of the recorded event.</p>",
+        "ResourceNotFoundException$resourceId": "<p>Identifier of the resource that was not found.</p>",
+        "ResourceNotFoundException$resourceType": "<p>Type of the resource that was not found (for example, &quot;App&quot; or &quot;Plan&quot;).</p>",
+        "ServiceQuotaExceededException$resourceId": "<p>Identifier of the resource affected.</p>",
+        "ServiceQuotaExceededException$resourceType": "<p>Type of the resource affected.</p>",
+        "ServiceQuotaExceededException$serviceCode": "<p>Service Quotas identifier for the originating service.</p>",
+        "ServiceQuotaExceededException$quotaCode": "<p>Service Quotas identifier for the exceeded quota.</p>",
+        "ThrottlingException$serviceCode": "<p>Service Quotas identifier for the originating service.</p>",
+        "ThrottlingException$quotaCode": "<p>Service Quotas identifier for the throttled quota.</p>",
+        "ValidationExceptionField$name": "<p>The name of the input field that failed validation.</p>"
+      }
+    },
+    "Subscription": {
+      "base": "<p>A user's subscription to a plan for an app.</p>",
+      "refs": {
+        "CancelSubscriptionResponse$subscription": "<p>The subscription as it stands after the cancellation is scheduled.</p>",
+        "GetSubscriptionResponse$subscription": "<p>The user's current subscription.</p>",
+        "SubscriptionRecordList$member": null
+      }
+    },
+    "SubscriptionChange": {
+      "base": "<p>A no-payment plan change and when it takes effect.</p>",
+      "refs": {
+        "CheckoutOutcome$paymentNotRequired": "<p>The plan change needs no payment: a scheduled downgrade (effectiveAt is the next period boundary) or a change applied immediately or a no-op (effectiveAt is now).</p>"
+      }
+    },
+    "SubscriptionGroup": {
+      "base": "<p>A subscriber count for a single value of the groupBy dimension.</p>",
+      "refs": {
+        "SubscriptionGroupList$member": null
+      }
+    },
+    "SubscriptionGroupList": {
+      "base": "<p>A list of subscription summary groups.</p>",
+      "refs": {
+        "GetAppSubscriptionSummaryResponse$groups": "<p>One row per value of the groupBy dimension (subscriber count per status or per plan).</p>"
+      }
+    },
+    "SubscriptionRecordList": {
+      "base": "<p>A page of historical subscription records, with at most 100 items per page.</p>",
+      "refs": {
+        "GetSubscriptionHistoryResponse$items": "<p>The page of historical subscription records for the user.</p>"
+      }
+    },
+    "SubscriptionSummary": {
+      "base": "<p>A summary of a user's subscription to a plan for an app, read from the user's latest subscription record. While a change is scheduled, planId, effectiveAt and billingCycle describe the scheduled change. Call GetSubscription for the subscription in effect.</p>",
+      "refs": {
+        "SubscriptionSummaryList$member": null
+      }
+    },
+    "SubscriptionSummaryDimension": {
+      "base": "<p>Dimensions GetAppSubscriptionSummary can group and filter by.</p>",
+      "refs": {
+        "GetAppSubscriptionSummaryRequest$groupBy": "<p>The breakdown dimension. Defaults to STATUS when omitted.</p>",
+        "GetAppSubscriptionSummaryResponse$groupBy": "<p>The dimension that the summary is grouped by.</p>",
+        "SubscriptionSummaryFilterBy$key": null
+      }
+    },
+    "SubscriptionSummaryFilterBy": {
+      "base": "<p>Filter constraints for GetAppSubscriptionSummary, keyed by dimension. Only rows matching every listed dimension's values are included.</p>",
+      "refs": {
+        "GetAppSubscriptionSummaryRequest$filterBy": "<p>Filter constraints keyed by dimension. A filter dimension may differ from groupBy.</p>"
+      }
+    },
+    "SubscriptionSummaryList": {
+      "base": "<p>A page of subscription summaries, with at most 100 items per page.</p>",
+      "refs": {
+        "ListSubscriptionsResponse$items": "<p>The page of subscription summaries for the app.</p>"
+      }
+    },
+    "SupportPhone": {
+      "base": "<p>Customer-facing seller support phone number printed on invoices.</p>",
+      "refs": {
+        "AppPaymentRegistration$supportPhone": "<p>Customer-facing support phone number, read from the seller profile.</p>",
+        "CreateAppPaymentRegistrationRequest$supportPhone": "<p>Customer-facing support phone number shown to buyers on invoices.</p>",
+        "UpdateAppPaymentRegistrationRequest$supportPhone": "<p>Customer-facing support phone number shown to buyers on invoices.</p>"
+      }
+    },
+    "TagKey": {
+      "base": "<p>A tag key. Keys that begin with <code>aws:</code> (in any letter case) are reserved and rejected.</p>",
+      "refs": {
+        "TagKeyList$member": null,
+        "TagMap$key": null
+      }
+    },
+    "TagKeyList": {
+      "base": "<p>A list of tag keys.</p>",
+      "refs": {
+        "UntagResourceRequest$tagKeys": "<p>Keys of the tags to remove. A key that is not on the resource is ignored.</p>"
+      }
+    },
+    "TagMap": {
+      "base": "<p>Tags as key-value pairs; at most 50 per resource.</p>",
+      "refs": {
+        "CreateAppRequest$tags": "<p>Optional tags to add to the app when it is created. To add tags when you create the app, you must also have permission for appmonetization:TagResource.</p>",
+        "CreateMetricRequest$tags": "<p>Optional tags to add to the metric when it is created. Tagging on create also requires permission for appmonetization:TagResource.</p>",
+        "CreateOneTimePriceRequest$tags": "<p>Optional tags to add to the one-time price when it is created. Tagging on create also requires permission for appmonetization:TagResource.</p>",
+        "CreatePlanRequest$tags": "<p>Optional tags to add to the plan when it is created. Tagging on create also requires permission for appmonetization:TagResource.</p>",
+        "ListTagsForResourceResponse$tags": "<p>The tags on the resource.</p>",
+        "TagResourceRequest$tags": "<p>Tags to add. A tag whose key already exists on the resource has its value overwritten.</p>"
+      }
+    },
+    "TagResourceRequest": {
+      "base": "<p>Input for TagResource.</p>",
+      "refs": {}
+    },
+    "TagResourceResponse": {
+      "base": "<p>Output for TagResource.</p>",
+      "refs": {}
+    },
+    "TagValue": {
+      "base": "<p>A tag value.</p>",
+      "refs": {
+        "TagMap$value": null
+      }
+    },
+    "TaggableResourceArn": {
+      "base": "<p>ARN of a taggable resource: an app (<code>arn:{partition}:appmonetization:{region}:{account}:apps/{appId}</code>), a pricing plan (<code>.../apps/{appId}/plans/{planId}</code>), a billing metric (<code>.../apps/{appId}/metrics/{metricId}</code>) or a one-time price (<code>.../apps/{appId}/one-time-price/{oneTimePriceId}</code>). The id segments follow the AppId, PlanId, MetricId and OneTimePriceId grammars.</p>",
+      "refs": {
+        "ListTagsForResourceRequest$resourceArn": "<p>ARN of the app, pricing plan, billing metric or one-time price whose tags to list.</p>",
+        "TagResourceRequest$resourceArn": "<p>ARN of the app, pricing plan, billing metric or one-time price to tag.</p>",
+        "UntagResourceRequest$resourceArn": "<p>ARN of the app, pricing plan, billing metric or one-time price to remove tags from.</p>"
+      }
+    },
+    "TaxCollectionType": {
+      "base": "<p>Country-specific tax collection type (for example, &quot;state_sales_tax&quot;, &quot;standard&quot;, or &quot;simplified&quot;).</p>",
+      "refs": {
+        "TaxRegistration$collectionType": "<p>The country-specific collection type (for example, &quot;state_sales_tax&quot;, &quot;standard&quot;, or &quot;simplified&quot;).</p>"
+      }
+    },
+    "TaxLocalityCode": {
+      "base": "<p>A locality code below the state: a FIPS code (US) or an IBGE code (BR). Uppercase letters and digits only.</p>",
+      "refs": {
+        "TaxRegistration$locality": "<p>Jurisdiction below the state, as a code rather than a name: a FIPS code in the US, an IBGE code in Brazil. Requires state. Optional.</p>"
+      }
+    },
+    "TaxRegistration": {
+      "base": "<p>A jurisdiction where the seller is registered to collect tax.</p>",
+      "refs": {
+        "TaxRegistrationList$member": null
+      }
+    },
+    "TaxRegistrationId": {
+      "base": "<p>A tax ID for one registration (permit number or tax registration number).</p>",
+      "refs": {
+        "TaxRegistration$registrationId": "<p>The tax ID issued for this registration (permit number or tax registration number). Optional.</p>"
+      }
+    },
+    "TaxRegistrationList": {
+      "base": "<p>A list of tax registrations.</p>",
+      "refs": {
+        "AppPaymentRegistration$taxRegistrations": "<p>The jurisdictions where the seller is registered to collect tax.</p>",
+        "CreateAppPaymentRegistrationRequest$taxRegistrations": "<p>The jurisdictions where the seller is registered to collect tax.</p>",
+        "UpdateAppPaymentRegistrationRequest$taxRegistrations": "<p>The jurisdictions where the seller is registered to collect tax.</p>"
+      }
+    },
+    "TaxRegistrationNumber": {
+      "base": "<p>A seller's tax registration number (for example, VAT, GST, or EIN).</p>",
+      "refs": {
+        "AppPaymentRegistration$taxRegistrationNumber": "<p>The seller's tax registration number (for example, VAT, GST, or EIN).</p>",
+        "CreateAppPaymentRegistrationRequest$taxRegistrationNumber": "<p>Your tax registration number (for example, VAT, GST, or EIN).</p>",
+        "UpdateAppPaymentRegistrationRequest$taxRegistrationNumber": "<p>Your tax registration number (for example, VAT, GST, or EIN).</p>"
+      }
+    },
+    "TaxRegistrationType": {
+      "base": "<p>The tax a registration is for, or the entity identifier it carries. New values may be added.</p>",
+      "refs": {
+        "TaxRegistration$registrationType": "<p>Which tax this registration is for, or which entity identifier it carries (for example SALES_USE for a US state, VAT or GST elsewhere, FEDERAL_EIN for a US employer identification number). Optional.</p>"
+      }
+    },
+    "ThirdPartyCostDescription": {
+      "base": "<p>Optional free-form description of a third-party cost, up to 512 characters.</p>",
+      "refs": {
+        "PutThirdPartyCostRequest$description": "<p>A free-form description of the cost.</p>",
+        "ThirdPartyCostItem$description": "<p>A free-form description of the cost.</p>"
+      }
+    },
+    "ThirdPartyCostFrequency": {
+      "base": "<p>How often a third-party cost recurs. MONTHLY is the only value today.</p>",
+      "refs": {
+        "PutThirdPartyCostRequest$frequency": "<p>How often the cost recurs. MONTHLY is the only value today.</p>",
+        "ThirdPartyCostItem$frequency": "<p>How often the cost recurs. MONTHLY is the only value today.</p>"
+      }
+    },
+    "ThirdPartyCostId": {
+      "base": "<p>An opaque, server-generated cost identifier: lowercase alphanumeric. Clients treat it as opaque and echo it back on update and delete.</p>",
+      "refs": {
+        "DeleteThirdPartyCostRequest$costId": "<p>The ID of the cost to remove.</p>",
+        "GetThirdPartyCostRequest$costId": "<p>The ID of the cost to return.</p>",
+        "PutThirdPartyCostRequest$costId": "<p>The ID of the cost. Omit it to create a new cost, or supply an existing cost ID to update that cost in place.</p>",
+        "ThirdPartyCostItem$costId": "<p>The ID of the cost.</p>"
+      }
+    },
+    "ThirdPartyCostItem": {
+      "base": "<p>A seller-declared, non-AWS recurring cost for an app. A flat monthly charge that stands until the developer updates or removes it (no proration, no usage scaling).</p>",
+      "refs": {
+        "GetThirdPartyCostResponse$item": "<p>The requested third-party cost.</p>",
+        "PutThirdPartyCostResponse$item": "<p>The third-party cost that was created or updated.</p>",
+        "ThirdPartyCostItemList$member": null
+      }
+    },
+    "ThirdPartyCostItemList": {
+      "base": "<p>A page of third-party cost items, with at most 100 items per page.</p>",
+      "refs": {
+        "ListThirdPartyCostsResponse$items": "<p>The app's declared third-party costs.</p>"
+      }
+    },
+    "ThirdPartyCostLabel": {
+      "base": "<p>Human-readable label for a third-party cost, 1-128 characters.</p>",
+      "refs": {
+        "PutThirdPartyCostRequest$label": "<p>A human-readable label for the cost (for example, &quot;Anthropic API&quot;).</p>",
+        "ThirdPartyCostItem$label": "<p>A human-readable label for the cost (for example, &quot;Anthropic API&quot;).</p>"
+      }
+    },
+    "ThirdPartyCostMonth": {
+      "base": "<p>A calendar month in YYYY-MM form, bounding the months a third-party cost applies in.</p>",
+      "refs": {
+        "PutThirdPartyCostRequest$effectiveFrom": "<p>First month (YYYY-MM) the cost applies in. Absent means the cost has no start month.</p>",
+        "PutThirdPartyCostRequest$effectiveTo": "<p>Last month (YYYY-MM) the cost applies in. Absent means the cost has no end month. When both are present, effectiveFrom must not be after effectiveTo.</p>",
+        "ThirdPartyCostItem$effectiveFrom": "<p>First month (YYYY-MM) the cost applies in. Absent means the cost has no start month.</p>",
+        "ThirdPartyCostItem$effectiveTo": "<p>Last month (YYYY-MM) the cost applies in. Absent means the cost has no end month.</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was denied due to request throttling.</p>",
+      "refs": {}
+    },
+    "TierBand": {
+      "base": "<p>One band of a tiered price or overage schedule: a unit range and the per-unit price that applies within it.</p>",
+      "refs": {
+        "TierBandList$member": null
+      }
+    },
+    "TierBandList": {
+      "base": "<p>An ordered list of price bands making up a tiered price or overage schedule.</p>",
+      "refs": {
+        "TieredOverage$tiers": "<p>The ordered price bands, from lowest units to highest.</p>",
+        "TieredPrice$tiers": "<p>The ordered price bands, from lowest units to highest. Uses the same TierBand shape (firstUnit/lastUnit/unitPrice) as tiered overage bands.</p>"
+      }
+    },
+    "TierSemantics": {
+      "base": "<p>How a tiered price or overage schedule prices units across its bands.</p>",
+      "refs": {
+        "TieredOverage$semantics": "<p>Whether the bands price graduated (each band's units at its own rate, summed) or volume (all charged units at the rate of the band reached).</p>",
+        "TieredPrice$semantics": "<p>Whether the bands price graduated (each band's units at its own rate, summed) or volume (all charged units at the rate of the band reached).</p>"
+      }
+    },
+    "TierUnit": {
+      "base": "<p>The size of a pricing tier's usage band, in metered units.</p>",
+      "refs": {
+        "TierBand$firstUnit": "<p>The first unit covered by this band.</p>",
+        "TierBand$lastUnit": "<p>The last unit covered by this band. Absent on the final, unbounded band.</p>"
+      }
+    },
+    "TieredOverage": {
+      "base": "<p>A tiered overage schedule: how usage beyond a plan's included allowance is priced across bands.</p>",
+      "refs": {
+        "AppQuota$tieredOverage": "<p>The tiered overage schedule applied to usage beyond the included allowance under a tiered overage policy.</p>"
+      }
+    },
+    "TieredPrice": {
+      "base": "<p>A tiered price schedule, selected by the <code>tiered</code> arm of <code>AppQuotaConfig</code>. Bands count charged units past the free allowance, as TieredOverage bands do. Unlike TieredOverage, which is an overage policy on a flat grant, this is the metric's price model, and its free allowance (includedQuantity) is set separately and may be 0 (tier-priced from the first unit). GRADUATED prices the units within each band at that band's rate and sums; VOLUME prices every charged unit at the rate of the highest band reached.</p>",
+      "refs": {
+        "AppTieredQuota$tieredPrice": "<p>The tiered price schedule applied to charged usage for this metric.</p>"
+      }
+    },
+    "Timestamp": {
+      "base": "<p>A point in time, represented in ISO 8601 date-time format in UTC (for example, &quot;2026-07-26T15:04:05Z&quot;).</p>",
+      "refs": {
+        "App$createdAt": "<p>The time the app was created.</p>",
+        "AppPaymentRegistration$createdAt": "<p>The time the payment registration was created.</p>",
+        "AppPaymentRegistration$updatedAt": "<p>The time the payment registration was last updated.</p>",
+        "CancelSubscriptionRequest$effectiveAt": "<p>The subscription's current effective time, as returned by GetSubscription, used as an optimistic-concurrency check. If GetSubscription returns a pending change, pass <code>pendingChange.effectiveAt</code>; otherwise pass <code>subscription.effectiveAt</code>. This value does not choose when the cancellation takes effect: a new cancellation takes effect at the end of the current billing period, returned as <code>cancellationEffectiveAt</code>. If the subscription's effective time has changed since you read it (for example, because another plan change was made), the value no longer matches and the request fails with ConflictException; call GetSubscription again and retry with the new value. If the subscription is already cancelled or a cancellation is already scheduled, the request returns its current state and does not compare this value.</p>",
+        "CancelSubscriptionResponse$cancellationEffectiveAt": "<p>The time when the cancellation takes effect, at the end of the current billing period. The subscription remains active until this time.</p>",
+        "CheckoutRedirect$expiresAt": "<p>The time when the checkout session expires.</p>",
+        "CreateAppPaymentRegistrationResponse$expiresAt": "<p>The time the registration URL expires.</p>",
+        "CreateBillingPortalSessionResponse$expiresAt": "<p>The time when the single-use link in <code>billingPortalUrl</code> expires, 10 minutes after it was created. After this time the URL no longer works and you must create a new session.</p>",
+        "CreateOneTimeCheckoutSessionResponse$expiresAt": "<p>The time when the checkout session expires.</p>",
+        "GetAppInfraCostSummaryRequest$startedAt": "<p>Start of the reporting window.</p>",
+        "GetAppInfraCostSummaryRequest$endedAt": "<p>End of the reporting window. Must be after startedAt, at most 720 hours after it, and not in the future.</p>",
+        "GetAppInfraCostSummaryResponse$startedAt": "<p>Start of the reporting window the summary covers.</p>",
+        "GetAppInfraCostSummaryResponse$endedAt": "<p>End of the reporting window the summary covers.</p>",
+        "GetAppInfraCostSummaryResponse$updatedAt": "<p>The time the summary was last updated.</p>",
+        "GetAppRevenueSummaryResponse$updatedAt": "<p>The time the summary was last updated.</p>",
+        "GetAppSubscriptionSummaryResponse$updatedAt": "<p>The time the summary was last updated.</p>",
+        "GetAppUsageSummaryRequest$startedAt": "<p>Start of the reporting window.</p>",
+        "GetAppUsageSummaryRequest$endedAt": "<p>End of the reporting window. Must be after startedAt, at most 720 hours after it, and not in the future.</p>",
+        "GetAppUsageSummaryResponse$startedAt": "<p>Start of the reporting window the summary covers.</p>",
+        "GetAppUsageSummaryResponse$endedAt": "<p>End of the reporting window the summary covers.</p>",
+        "GetAppUsageSummaryResponse$updatedAt": "<p>The time the summary was last updated.</p>",
+        "GetMetricUsageRequest$startedAt": "<p>Inclusive start of the reporting window (half-open [startedAt, endedAt)).</p>",
+        "GetMetricUsageRequest$endedAt": "<p>Exclusive end of the reporting window. Must be after startedAt; the window may span at most 744 hours (31 days, the longest monthly billing period). Must not be in the future beyond a small clock-skew allowance.</p>",
+        "GetSubscriptionHistoryRequest$effectiveAfter": "<p>Returns records whose effectiveDate is at or after this instant (inclusive).</p>",
+        "GetSubscriptionHistoryRequest$effectiveBefore": "<p>Returns records whose effectiveDate is before this instant (exclusive).</p>",
+        "GetSubscriptionResponse$currentPeriodEndsAt": "<p>The time when the current billing period ends and the next begins. Pending changes take effect and usage quotas reset at this time. Null for one-time subscriptions.</p>",
+        "PendingChange$effectiveAt": "<p>The time when the pending change takes effect, at the end of the current billing period.</p>",
+        "Plan$createdAt": "<p>The time the plan was created.</p>",
+        "Plan$updatedAt": "<p>The time the plan was last updated.</p>",
+        "PlanSelectionRedirect$expiresAt": "<p>The time when the single-use link in <code>pricingUrl</code> expires, 10 minutes after it was created.</p>",
+        "PutAwsServiceEventRequest$timestamp": "<p>The time the event occurred, as an ISO-8601 date-time in UTC (for example, &quot;2026-07-26T15:04:05Z&quot;).</p>",
+        "PutCustomChargesResponse$billingPeriodStartAt": "<p>The billing period the service assigned these charges to, resolved from the user's current subscription. The caller supplies no window; this reports where the charges landed.</p>",
+        "PutCustomChargesResponse$billingPeriodEndAt": "<p>End of the assigned billing period.</p>",
+        "PutEventRequest$timestamp": "<p>The time the event occurred.</p>",
+        "Subscription$effectiveAt": "<p>The time when the subscription took effect.</p>",
+        "Subscription$billingAnchorDate": "<p>The fixed reference instant the recurring billing cycle is measured from. It is set when the subscription first takes effect and stays fixed as periods roll forward, so it is normally an older date than the current period — not the start of the current period. For the end of the current cycle, use <code>currentPeriodEndsAt</code> on GetSubscriptionResponse (derived from this anchor and the billing cycle) rather than this value.</p>",
+        "SubscriptionChange$effectiveAt": "<p>The instant the change takes effect: a future period boundary for a scheduled downgrade, or now for a change applied immediately or a no-op.</p>",
+        "SubscriptionSummary$effectiveAt": "<p>The time when the subscription took effect.</p>",
+        "SubscriptionSummary$billingAnchorDate": "<p>The fixed reference instant the recurring billing cycle is measured from. It is set when the subscription first takes effect and stays fixed as periods roll forward, so it is normally an older date than the current period — not the start of the current period. The resolved current-period end (<code>currentPeriodEndsAt</code>) is available on GetSubscription for a single user; this summary carries only the anchor.</p>",
+        "ThirdPartyCostItem$createdAt": "<p>The time the cost was created.</p>",
+        "ThirdPartyCostItem$updatedAt": "<p>The time the cost was last updated.</p>"
+      }
+    },
+    "TrialDays": {
+      "base": "<p>Length of a suggested free trial, in days.</p>",
+      "refs": {
+        "FreeTierOutcome$trialDays": "<p>Length of the suggested free trial. TRIAL_SUGGESTED only.</p>"
+      }
+    },
+    "UnitName": {
+      "base": "<p>The unit of measure for a metric (for example, &quot;requests&quot; or &quot;tokens&quot;). Lowercase snake_case, 1-64 characters.</p>",
+      "refs": {
+        "CreateMetricRequest$unitName": "<p>The unit of measure for the metric (for example, &quot;requests&quot; or &quot;tokens&quot;).</p>",
+        "Metric$unitName": "<p>The unit of measure for the metric.</p>",
+        "UpdateMetricRequest$unitName": "<p>The unit of measure for the metric (for example, &quot;requests&quot;), in lowercase snake_case.</p>"
+      }
+    },
+    "UnitPrice": {
+      "base": "<p>Price per use of one action.</p>",
+      "refs": {
+        "UnitPriceList$member": null
+      }
+    },
+    "UnitPriceList": {
+      "base": "<p>A list of per-use prices, one per action.</p>",
+      "refs": {
+        "GetPlanRecommendationResponse$unitPrices": "<p>Price per use of each action, for PER_USE and PER_USE_SPLIT.</p>"
+      }
+    },
+    "UnknownCostList": {
+      "base": "<p>Costs the developer knows exist but could not price, with at most 10 items.</p>",
+      "refs": {
+        "CostInputs$unknown": "<p>Costs the developer knows exist but could not price, for example <code>email provider</code>. Omitted: the costs count as complete but unconfirmed, and the rendered text asks the developer to add any that are missing. Empty (<code>[]</code>): the developer confirmed there are no other costs. One or more items: the costs are incomplete, so <code>costs.status</code> in the response is INCOMPLETE and the confidence is LOW, and the rendered text names each item. With <code>source</code> NONE the items are only shown.</p>"
+      }
+    },
+    "UnknownCostName": {
+      "base": "<p>Name of a cost the developer could not price, for example &quot;email provider&quot;.</p>",
+      "refs": {
+        "UnknownCostList$member": null
+      }
+    },
+    "UntagResourceRequest": {
+      "base": "<p>Input for UntagResource.</p>",
+      "refs": {}
+    },
+    "UntagResourceResponse": {
+      "base": "<p>Output for UntagResource.</p>",
+      "refs": {}
+    },
+    "UpdateAppPaymentRegistrationRequest": {
+      "base": "<p>Updates mutable fields on a payment registration. All top-level fields are optional — omitting a field leaves the existing value unchanged. Supplying a sub-structure (for example, developerAddress) replaces it entirely. Status is immutable via this operation. For an app bound to a payment registration the edit applies to that registration and therefore to every app bound to it. With paymentRegistrationId the call instead binds the app to that registration, or rebinds it from another one, and carries no legal details.</p>",
+      "refs": {}
+    },
+    "UpdateAppPaymentRegistrationResponse": {
+      "base": "<p>Output for UpdateAppPaymentRegistration.</p>",
+      "refs": {}
+    },
+    "UpdateAppRequest": {
+      "base": "<p>Input for UpdateApp.</p>",
+      "refs": {}
+    },
+    "UpdateAppResponse": {
+      "base": "<p>Output for UpdateApp.</p>",
+      "refs": {}
+    },
+    "UpdateMetricRequest": {
+      "base": "<p>Input for UpdateMetric. This operation carries no scope selector: metric authoring always addresses the live app. The sandbox always runs the live app's draft, so its metrics are read-only through this API. Read them with GetMetric or ListMetrics using scope=sandbox or stage=DRAFT.</p>",
+      "refs": {}
+    },
+    "UpdateMetricResponse": {
+      "base": "<p>Output for UpdateMetric.</p>",
+      "refs": {}
+    },
+    "UpdateOneTimePriceRequest": {
+      "base": "<p>Input for UpdateOneTimePrice.</p>",
+      "refs": {}
+    },
+    "UpdateOneTimePriceResponse": {
+      "base": "<p>Output for UpdateOneTimePrice.</p>",
+      "refs": {}
+    },
+    "UpdatePlanRequest": {
+      "base": "<p>Input for UpdatePlan. This operation carries no scope selector: plan authoring always addresses the live app. The sandbox always runs the live app's draft, so its plans are read-only through this API. Read them with GetPlan or ListPlans using scope=sandbox or stage=DRAFT.</p>",
+      "refs": {}
+    },
+    "UpdatePlanResponse": {
+      "base": "<p>Output for UpdatePlan.</p>",
+      "refs": {}
+    },
+    "Url": {
+      "base": "<p>An absolute URL.</p>",
+      "refs": {
+        "CheckoutRedirect$checkoutUrl": "<p>An absolute HTTP or HTTPS URL the buyer's browser is redirected to in order to complete payment.</p>",
+        "CreateAppPaymentRegistrationRequest$returnUrl": "<p>The URL the seller's browser is redirected to after completing hosted registration.</p>",
+        "CreateAppPaymentRegistrationRequest$refreshUrl": "<p>The URL the seller's browser is redirected to if the hosted registration session expires.</p>",
+        "CreateAppPaymentRegistrationResponse$registrationUrl": "<p>The hosted URL the seller opens to finish entering payment and tax details.</p>",
+        "CreateBillingPortalSessionRequest$returnUrl": "<p>A URL in your app. A plan checkout started from the portal doesn't redirect here: after payment, the buyer returns to the portal's My subscription page. Bound into the session and reused for every checkout the buyer launches from the portal.</p>",
+        "CreateBillingPortalSessionRequest$refreshUrl": "<p>A URL in your app. A plan checkout started from the portal doesn't redirect here: if the buyer cancels, they return to the portal's plans page. Bound into the session alongside returnUrl.</p>",
+        "CreateOneTimeCheckoutSessionRequest$returnUrl": "<p>The URL the buyer's browser is sent to after they complete payment at checkout (the checkout page's success-redirect target). A one-time purchase always requires payment, so there is no cancel-redirect field on this operation.</p>",
+        "CreateOneTimeCheckoutSessionResponse$checkoutUrl": "<p>An absolute HTTP or HTTPS URL the buyer's browser is redirected to in order to complete payment.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$returnUrl": "<p>The URL the buyer's browser is sent to after they complete payment at checkout. If the buyer is sent to a hosted checkout page, this is that page's success-redirect target. If you omit <code>planId</code>, the buyer chooses a plan on a hosted pricing page. After that checkout, the buyer returns to the hosted pages, not to this URL.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$refreshUrl": "<p>The URL the buyer's browser is sent to if they cancel or abandon the hosted checkout page without completing payment (the checkout page's cancel-redirect target). Point it at a page where the buyer can retry. If you omit <code>planId</code>, the buyer chooses a plan on a hosted pricing page. After that checkout, the buyer returns to the hosted pages, not to this URL.</p>"
+      }
+    },
+    "UsageGroup": {
+      "base": "<p>A usage total for a single value of the groupBy dimension.</p>",
+      "refs": {
+        "UsageGroupList$member": null
+      }
+    },
+    "UsageGroupList": {
+      "base": "<p>A list of usage summary groups.</p>",
+      "refs": {
+        "GetAppUsageSummaryResponse$groups": "<p>One row per value of the groupBy dimension (usage per metric, user, or UTC day).</p>"
+      }
+    },
+    "UsageSource": {
+      "base": "<p>Where an action's typical usage came from.</p>",
+      "refs": {
+        "UsageSourceMap$value": null
+      }
+    },
+    "UsageSourceMap": {
+      "base": "<p>Usage source by action name. Each key is a <code>name</code> in <code>actions</code>.</p>",
+      "refs": {
+        "RequestContext$usageSources": "<p>Whether each action's <code>typicalMonthlyUsage</code> is an estimate or was measured on a deployed app (the last 30 days' average per active user), by action name. Absent for an action: ESTIMATE.</p>"
+      }
+    },
+    "UsageSpread": {
+      "base": "<p>How similar customers of one type are in how much they use the app.</p>",
+      "refs": {
+        "CustomerType$usageSpread": "<p>How similar customers of this type are in how much they use the app. Absent: the segment's default.</p>"
+      }
+    },
+    "UsageSummaryDimension": {
+      "base": "<p>Dimensions GetAppUsageSummary can group and filter by. TIME groups by UTC day.</p>",
+      "refs": {
+        "GetAppUsageSummaryRequest$groupBy": "<p>The breakdown dimension. Defaults to METRIC when omitted.</p>",
+        "GetAppUsageSummaryResponse$groupBy": "<p>The dimension that the summary is grouped by.</p>",
+        "UsageSummaryFilterBy$key": null
+      }
+    },
+    "UsageSummaryFilterBy": {
+      "base": "<p>Filter constraints for GetAppUsageSummary, keyed by dimension. Only rows matching every listed dimension's values are included.</p>",
+      "refs": {
+        "GetAppUsageSummaryRequest$filterBy": "<p>Filter constraints keyed by dimension. A filter dimension may differ from groupBy.</p>"
+      }
+    },
+    "UserCount": {
+      "base": "<p>The number of users of an app.</p>",
+      "refs": {
+        "MeasuredConversion$users": "<p>Users of the app.</p>"
+      }
+    },
+    "UserId": {
+      "base": "<p>The caller-supplied identifier of an end user. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+      "refs": {
+        "CancelSubscriptionRequest$userId": "<p>An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "CreateBillingPortalSessionRequest$userId": "<p>The ID of the end user the portal is for. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "CreateOneTimeCheckoutSessionRequest$userId": "<p>The ID of the end user making the purchase. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "CreateSubscriptionCheckoutSessionRequest$userId": "<p>The ID of the end user being subscribed. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "GetEntitlementDecisionRequest$userId": "<p>An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "GetMetricUsageRequest$userId": "<p>The end user whose usage is read. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "GetSubscriptionHistoryRequest$userId": "<p>An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "GetSubscriptionRequest$userId": "<p>An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "PutAwsServiceEventRequest$userId": "<p>An opaque identifier that you assign to an end user. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "PutCustomChargesRequest$userId": "<p>The end user these charges bill.</p>",
+        "PutEventRequest$userId": "<p>The ID of the end user the event is attributed to. Do not include personally identifiable or otherwise sensitive data in this value.</p>",
+        "Subscription$userId": "<p>The opaque end-user identifier that the subscription belongs to.</p>",
+        "SubscriptionSummary$userId": "<p>The opaque end-user identifier that the subscription belongs to.</p>"
+      }
+    },
+    "ValidationException": {
+      "base": "<p>The request failed input validation.</p>",
+      "refs": {}
+    },
+    "ValidationExceptionField": {
+      "base": "<p>An input field that failed validation, with the reason it failed.</p>",
+      "refs": {
+        "ValidationExceptionFieldList$member": null
+      }
+    },
+    "ValidationExceptionFieldList": {
+      "base": "<p>A list of input fields that failed validation.</p>",
+      "refs": {
+        "ValidationException$fieldList": "<p>The specific input fields that failed validation, when applicable.</p>"
+      }
+    },
+    "ValidationExceptionReason": {
+      "base": "<p>Machine-readable reason a request failed validation.</p>",
+      "refs": {
+        "ValidationException$reason": "<p>Machine-readable reason the request failed validation, so callers act without parsing the message.</p>"
+      }
+    },
+    "ValueKind": {
+      "base": "<p>What kind of value an app gives its users.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$valueKind": "<p>What kind of value the app gives its users. Absent: PRODUCTIVITY. An experiential app has no time or money value, so with EXPERIENTIAL each of <code>actions[].minutesSaved</code>, <code>actions[].moneySaved</code>, <code>actions[].valuePerUse</code>, <code>hourlyRate</code> and <code>valueShare</code> that is sent is rejected. With EXPERIENTIAL, no <code>planOptions.publishedPrice</code> and no comparables used, a CONSUMER app is valued at the typical monthly price of public apps of its <code>appType</code> (there is none for API_WRAPPER), shown as an estimate. That estimate is not used when it is too close to a typical user's usage cost, so the estimate alone never makes the verdict NOT_MONETIZABLE. The estimate exists only for CONSUMER: a PROSUMER or ENTERPRISE experiential app with no <code>planOptions.publishedPrice</code> and no usable comparables is priced from cost (verdict COST_ONLY, or COST_NOT_CHECKED when costs are not checked: no <code>unitCost</code>, or <code>costs.source</code> NONE; confidence LOW).</p>"
+      }
+    },
+    "ValueShare": {
+      "base": "<p>The most a typical customer would pay, as a share of the time value the app saves them. Greater than 0 and at most 3.</p>",
+      "refs": {
+        "GetPlanRecommendationRequest$valueShare": "<p>The most a typical customer would pay for the app, as a share of the time value it saves them (<code>minutesSaved</code> / 60 times <code>hourlyRate</code>). Above 1 when the minutes understate the value. The value of one use of an action with <code>minutesSaved</code> is <code>minutesSaved</code> / 60 times <code>hourlyRate</code> times the share; the share does not apply to <code>moneySaved</code> or <code>valuePerUse</code>. When an action's value is above 0, each outside option's <code>monthlyCost</code> is also weighed at this share (see <code>OutsideOption</code>). Absent: the service's benchmark share. For PROSUMER this value scales the service's benchmark share instead of replacing it. With usable comparables the recommended price uses the service's benchmark share for comparables instead, but this value still sets the price from the app's value alone, which the confidence and the texts compare with. Rejected unless an action's <code>minutesSaved</code>, <code>moneySaved</code> or <code>valuePerUse</code> is above 0 and, besides, an action has <code>minutesSaved</code> (0 counts) or an outside option's <code>monthlyCost</code> is above 0: otherwise it changes nothing (with no value above 0 there is no value estimate, and an outside option counts in full). Rejected with <code>valueKind</code> EXPERIENTIAL.</p>"
+      }
+    }
+  }
+}

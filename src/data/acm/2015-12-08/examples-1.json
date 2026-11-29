@@ -1,4 +1,1155 @@
 {
   "version": "1.0",
-  "examples": {}
+  "examples": {
+    "DeleteMemberCertificate": [
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222"
+        },
+        "output": {},
+        "description": "No AWS resource in account 444455556666 uses the certificate any longer.",
+        "id": "example-1",
+        "title": "Delete a certificate in a member account"
+      },
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222"
+        },
+        "description": "A load balancer in the member account still uses the certificate.",
+        "id": "example-2",
+        "title": "Delete a certificate that is still in use"
+      }
+    ],
+    "DeleteMemberCertificateAuthority": [
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012",
+          "PermanentDeletionTimeInDays": 7
+        },
+        "output": {},
+        "description": "The certificate authority is DISABLED and can be restored for 7 days.",
+        "id": "example-1",
+        "title": "Delete a certificate authority in a member account"
+      },
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012"
+        },
+        "description": "AWS Private CA rejects the request because the certificate authority is ACTIVE.",
+        "id": "example-2",
+        "title": "Delete a certificate authority that is still active"
+      }
+    ],
+    "GetInventoryConfiguration": [
+      {
+        "input": {},
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "AccountIds": [
+                "444455556666"
+              ],
+              "Mode": "EXCLUDE"
+            },
+            "DataRetentionDays": 180,
+            "ExpiryNotification": {
+              "Channel": "SNS",
+              "Enabled": true,
+              "Frequency": "WEEKLY",
+              "LeadTimeDays": 30,
+              "TopicArn": "arn:aws:sns:us-east-1:111122223333:cert-expiry"
+            },
+            "HomeRegion": "us-east-1",
+            "InventoryTierConfiguration": {
+              "Status": "ACTIVE",
+              "Tier": "PRO"
+            },
+            "LastDeliveryStatus": {
+              "Status": "DELIVERED",
+              "UpdatedAt": 1794819600
+            },
+            "LifecycleManagement": {
+              "ProvisioningStatus": "ENABLED",
+              "Status": "ENABLED"
+            },
+            "ProvisioningStatus": "ENABLED",
+            "RegionalScope": {
+              "Mode": "ALL_REGIONS"
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "Collection is on for every Region and for every account except one. Data is kept for 180 days. Expiry notifications go weekly to an Amazon SNS topic, starting 30 days before a certificate expires. The latest notification was delivered.",
+        "id": "example-1",
+        "title": "Get the inventory configuration"
+      },
+      {
+        "input": {},
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "Mode": "ALL_ACCOUNTS"
+            },
+            "DataRetentionDays": 90,
+            "ExpiryNotification": {
+              "Enabled": false,
+              "Frequency": "ONCE",
+              "LeadTimeDays": 7
+            },
+            "HomeRegion": "us-east-1",
+            "InventoryTierConfiguration": {
+              "ScheduledChange": {
+                "EffectiveAt": 1796083200
+              },
+              "Status": "ACTIVE",
+              "Tier": "PRO"
+            },
+            "LifecycleManagement": {
+              "ProvisioningStatus": "DISABLED",
+              "Status": "DISABLED"
+            },
+            "ProvisioningStatus": "ENABLED",
+            "RegionalScope": {
+              "Mode": "ALL_REGIONS"
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "The organization is on the Pro plan, and the plan is scheduled to end on December 1, 2026. The plan stays in effect until then. After that, the configuration has no InventoryTierConfiguration.",
+        "id": "example-2",
+        "title": "Get the configuration while the ACM plan is scheduled to end"
+      },
+      {
+        "input": {},
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "Mode": "ALL_ACCOUNTS"
+            },
+            "DataRetentionDays": 90,
+            "ExpiryNotification": {
+              "Enabled": false,
+              "Frequency": "ONCE",
+              "LeadTimeDays": 7
+            },
+            "HomeRegion": "us-east-1",
+            "InventoryTierConfiguration": {
+              "Status": "PENDING",
+              "Tier": "PRO"
+            },
+            "LifecycleManagement": {
+              "ProvisioningStatus": "DISABLED",
+              "Status": "DISABLED"
+            },
+            "ProvisioningStatus": "ENABLING",
+            "RegionalScope": {
+              "Mode": "ALL_REGIONS"
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "PutInventoryConfiguration requested the Pro plan a few seconds ago. The plan is PENDING until it takes effect, usually within seconds.",
+        "id": "example-3",
+        "title": "Get the configuration while a new ACM plan is being applied"
+      },
+      {
+        "input": {},
+        "description": "The organization has never called PutInventoryConfiguration.",
+        "id": "example-4",
+        "title": "Get the configuration before inventory is set up"
+      }
+    ],
+    "GetInventoryInsights": [
+      {
+        "input": {
+          "RequestedAggregates": [
+            {
+              "ExpiryWindow": {}
+            },
+            {
+              "IssuanceType": {}
+            },
+            {
+              "InUse": {}
+            }
+          ]
+        },
+        "output": {
+          "Aggregates": [
+            {
+              "Aggregate": "EXPIRY_WINDOW",
+              "Groups": [
+                {
+                  "Count": 12,
+                  "MaxDays": -1
+                },
+                {
+                  "Count": 0,
+                  "MaxDays": 7,
+                  "MinDays": 0
+                },
+                {
+                  "Count": 85,
+                  "MaxDays": 30,
+                  "MinDays": 8
+                },
+                {
+                  "Count": 93,
+                  "MaxDays": 60,
+                  "MinDays": 31
+                },
+                {
+                  "Count": 110,
+                  "MaxDays": 90,
+                  "MinDays": 61
+                },
+                {
+                  "Count": 180,
+                  "MinDays": 91
+                }
+              ],
+              "Status": "COMPLETE",
+              "UpdatedAt": 1792483200
+            },
+            {
+              "Aggregate": "ISSUANCE_TYPE",
+              "Groups": [
+                {
+                  "Count": 301,
+                  "Value": "AMAZON_ISSUED"
+                },
+                {
+                  "Count": 122,
+                  "Value": "IMPORTED"
+                },
+                {
+                  "Count": 57,
+                  "Value": "PRIVATE_CA_ISSUED"
+                }
+              ],
+              "Status": "COMPLETE",
+              "UpdatedAt": 1792522800
+            },
+            {
+              "Aggregate": "IN_USE",
+              "Groups": [
+                {
+                  "Count": 352,
+                  "Value": "true"
+                },
+                {
+                  "Count": 128,
+                  "Value": "false"
+                }
+              ],
+              "Status": "COMPLETE",
+              "UpdatedAt": 1792522800
+            }
+          ],
+          "CertificateCount": 480,
+          "UpdatedAt": 1792522800
+        },
+        "description": "The counts are precomputed, so UpdatedAt can be earlier than the request. EXPIRY_WINDOW is computed once a day, so it can be older than the other aggregates. EXPIRY_WINDOW returns all six groups, including the empty 0 to 7 day group. Its counts sum to CertificateCount. ISSUANCE_TYPE and IN_USE list only non-empty groups, largest first.",
+        "id": "example-1",
+        "title": "Summarize certificate expiry, issuance type, and usage across the organization"
+      },
+      {
+        "input": {
+          "RequestedAggregates": [
+            {
+              "HighestFindingSeverity": {}
+            }
+          ]
+        },
+        "output": {
+          "Aggregates": [
+            {
+              "Aggregate": "HIGHEST_FINDING_SEVERITY",
+              "Groups": [
+                {
+                  "Count": 312,
+                  "Value": "HEALTHY"
+                },
+                {
+                  "Count": 96,
+                  "Value": "NOT_APPLICABLE"
+                },
+                {
+                  "Count": 29,
+                  "Value": "LOW"
+                },
+                {
+                  "Count": 20,
+                  "Value": "NOT_EVALUATED"
+                },
+                {
+                  "Count": 14,
+                  "Value": "HIGH"
+                },
+                {
+                  "Count": 9,
+                  "Value": "CRITICAL"
+                }
+              ],
+              "Status": "COMPLETE",
+              "UpdatedAt": 1792522800
+            }
+          ],
+          "CertificateCount": 480,
+          "UpdatedAt": 1792522800
+        },
+        "description": "HIGHEST_FINDING_SEVERITY lists only non-empty groups, largest first, with ties ordered by Value. Twenty certificates have not had their findings evaluated yet. They are counted in NOT_EVALUATED, so the groups sum to CertificateCount.",
+        "id": "example-2",
+        "title": "Count certificates by their highest open finding severity"
+      },
+      {
+        "input": {
+          "RequestedAggregates": [
+            {
+              "HighestFindingSeverity": {
+                "GroupBy": "CERTIFICATE_TYPE"
+              }
+            }
+          ]
+        },
+        "output": {
+          "Aggregates": [
+            {
+              "Aggregate": "HIGHEST_FINDING_SEVERITY",
+              "CertificateTypeGroups": [
+                {
+                  "CertificateCount": 2,
+                  "CertificateType": "ACME",
+                  "Groups": [
+                    {
+                      "Count": 2,
+                      "Value": "HEALTHY"
+                    }
+                  ]
+                },
+                {
+                  "CertificateCount": 3,
+                  "CertificateType": "IMPORTED",
+                  "Groups": [
+                    {
+                      "Count": 1,
+                      "Value": "HEALTHY"
+                    },
+                    {
+                      "Count": 1,
+                      "Value": "HIGH"
+                    },
+                    {
+                      "Count": 1,
+                      "Value": "NOT_EVALUATED"
+                    }
+                  ]
+                },
+                {
+                  "CertificateCount": 3,
+                  "CertificateType": "OTHER",
+                  "Groups": [
+                    {
+                      "Count": 3,
+                      "Value": "NOT_APPLICABLE"
+                    }
+                  ]
+                },
+                {
+                  "CertificateCount": 9,
+                  "CertificateType": "PRIVATE_TLS",
+                  "Groups": [
+                    {
+                      "Count": 6,
+                      "Value": "HEALTHY"
+                    },
+                    {
+                      "Count": 2,
+                      "Value": "LOW"
+                    },
+                    {
+                      "Count": 1,
+                      "Value": "NOT_EVALUATED"
+                    }
+                  ]
+                },
+                {
+                  "CertificateCount": 17,
+                  "CertificateType": "PUBLIC_TLS",
+                  "Groups": [
+                    {
+                      "Count": 10,
+                      "Value": "HEALTHY"
+                    },
+                    {
+                      "Count": 3,
+                      "Value": "HIGH"
+                    },
+                    {
+                      "Count": 2,
+                      "Value": "CRITICAL"
+                    },
+                    {
+                      "Count": 2,
+                      "Value": "NOT_EVALUATED"
+                    }
+                  ]
+                }
+              ],
+              "Groups": [
+                {
+                  "Count": 19,
+                  "Value": "HEALTHY"
+                },
+                {
+                  "Count": 4,
+                  "Value": "HIGH"
+                },
+                {
+                  "Count": 4,
+                  "Value": "NOT_EVALUATED"
+                },
+                {
+                  "Count": 3,
+                  "Value": "NOT_APPLICABLE"
+                },
+                {
+                  "Count": 2,
+                  "Value": "CRITICAL"
+                },
+                {
+                  "Count": 2,
+                  "Value": "LOW"
+                }
+              ],
+              "Status": "COMPLETE",
+              "UpdatedAt": 1794769200
+            }
+          ],
+          "CertificateCount": 34,
+          "UpdatedAt": 1794769200
+        },
+        "description": "GroupBy CERTIFICATE_TYPE adds CertificateTypeGroups, ordered alphabetically by CertificateType value. Each type's severity groups are ranked like Groups. Groups still counts all types together. Four certificates have not had their findings evaluated yet: one IMPORTED, one PRIVATE_TLS, and two PUBLIC_TLS certificates. They are counted in NOT_EVALUATED, both in Groups and in their type's groups, so each type's groups sum to its CertificateCount.",
+        "id": "example-3",
+        "title": "Count certificates by highest open finding severity for each certificate type"
+      },
+      {
+        "input": {
+          "RequestedAggregates": [
+            {
+              "ExpiryWindow": {}
+            },
+            {
+              "Region": {}
+            }
+          ]
+        },
+        "output": {
+          "Aggregates": [
+            {
+              "Aggregate": "EXPIRY_WINDOW",
+              "Status": "FAILED"
+            },
+            {
+              "Aggregate": "REGION",
+              "Groups": [],
+              "Status": "COMPLETE"
+            }
+          ],
+          "CertificateCount": 0
+        },
+        "description": "The inventory was enabled just now, and no counts have been computed, so CertificateCount is 0 and UpdatedAt is absent. The first daily EXPIRY_WINDOW computation has not run, so EXPIRY_WINDOW is FAILED with no Groups and no UpdatedAt. REGION is COMPLETE with an empty Groups list, because no certificate has been counted yet.",
+        "id": "example-4",
+        "title": "Read insights before the first EXPIRY_WINDOW computation"
+      },
+      {
+        "input": {
+          "RequestedAggregates": [
+            {
+              "IssuanceType": {}
+            },
+            {
+              "IssuanceType": {}
+            }
+          ]
+        },
+        "description": "The second entry repeats ISSUANCE_TYPE, so the request is rejected and names the repeated entry.",
+        "id": "example-5",
+        "title": "Request the same aggregate twice"
+      }
+    ],
+    "ListInventoryFindings": [
+      {
+        "input": {
+          "CertificateIdentifier": "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883"
+        },
+        "output": {
+          "Findings": [
+            {
+              "Actual": "The certificate expires on 2026-12-13 and has not been renewed.",
+              "CertificateIdentifier": "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883",
+              "EvaluatedAt": 1794531574,
+              "Expected": "ACM renews the certificate 45 days before it expires.",
+              "FindingId": "f19cb34e5c046d43568f2d4f8bb233e0ff",
+              "Remediation": "Check the certificate's domain validation and renewal status in ACM and resolve what blocks renewal.",
+              "RuleId": "ACM_RENEWAL_OVERDUE",
+              "Scope": {
+                "Series": {
+                  "AccountId": "111122223333",
+                  "CertificateArn": "arn:aws:acm:us-west-2:111122223333:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE11111",
+                  "Region": "us-west-2"
+                }
+              },
+              "Severity": "HIGH"
+            },
+            {
+              "Actual": "The certificate is exported, so the inventory cannot observe where it is used.",
+              "CertificateIdentifier": "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883",
+              "EvaluatedAt": 1794531574,
+              "Expected": "The certificate is used by at least one resource.",
+              "FindingId": "f1164cd0676ee47e5a4a91b3f91c40c0e0",
+              "Reason": "USAGE_NOT_OBSERVABLE",
+              "Remediation": "The certificate may be used outside ACM-integrated services, for example on an EC2 instance or an on-premises server. Confirm where it is used, and delete it if it is no longer needed.",
+              "RuleId": "NO_USAGE_EVIDENCE",
+              "Scope": {
+                "Series": {
+                  "AccountId": "111122223333",
+                  "CertificateArn": "arn:aws:acm:us-west-2:111122223333:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE11111",
+                  "Region": "us-west-2"
+                }
+              },
+              "Severity": "LOW"
+            }
+          ],
+          "HighestFindingSeverity": "HIGH",
+          "TotalCount": 2,
+          "TotalCountRelation": "EXACT"
+        },
+        "description": "ACM has not renewed the exported certificate. The inventory cannot observe where an exported certificate is used.",
+        "id": "example-1",
+        "title": "List the findings of a certificate"
+      },
+      {
+        "input": {
+          "CertificateIdentifier": "5b2d8e1f4a7c0936d2e5f8b1a4c7d0e3f6a9b2c5d8e1f4a7b0c3d6e9f2a5b8c1"
+        },
+        "output": {
+          "Findings": [],
+          "HighestFindingSeverity": "HEALTHY",
+          "TotalCount": 0,
+          "TotalCountRelation": "EXACT"
+        },
+        "description": "Every rule that applies to the certificate passes.",
+        "id": "example-2",
+        "title": "List the findings of a healthy certificate"
+      },
+      {
+        "input": {
+          "CertificateIdentifier": "9c1e4b7a2d5f8036e9b2c5f8a1d4e7b0c3f6a9d2e5b8c1f4a7d0e3b6c9f2a5d8"
+        },
+        "description": "No certificate in the organization's inventory has this identifier.",
+        "id": "example-3",
+        "title": "List the findings of a certificate the inventory has not observed"
+      },
+      {
+        "input": {
+          "CertificateIdentifier": "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883",
+          "NextToken": "AAEXAMPLENextTokenFindings1111",
+          "Severity": "CRITICAL"
+        },
+        "description": "The NextToken came from a request for HIGH findings, and this request asks for CRITICAL findings.",
+        "id": "example-4",
+        "title": "Continue with a token from another severity"
+      }
+    ],
+    "ListInventoryRelatedResources": [
+      {
+        "input": {
+          "CertificateIdentifier": "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91"
+        },
+        "output": {
+          "RelatedResources": [
+            {
+              "AssociationStatus": "CURRENT",
+              "IssuanceType": "AMAZON_ISSUED",
+              "Metadata": {
+                "AcmCertificate": {
+                  "CertificateKeyPairOrigin": "AWS_MANAGED",
+                  "CreatedAt": 1763576400,
+                  "DomainName": "www.example.com",
+                  "InUseByCount": 1,
+                  "IssuedAt": 1763597100,
+                  "NotAfter": 1795132799,
+                  "Options": {
+                    "Export": "DISABLED",
+                    "ValidationMethod": "DNS"
+                  },
+                  "RenewalEligibility": "ELIGIBLE",
+                  "Serial": "0a:1b:2c:3d:4e:5f:60:71:82:93:a4:b5:c6:d7:e8:f9",
+                  "Status": "ISSUED",
+                  "Type": "AMAZON_ISSUED",
+                  "UpdatedAt": 1793628000
+                }
+              },
+              "ResourceArn": "arn:aws:acm:us-west-2:111122223333:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE11111",
+              "ResourceType": "ACM_CERTIFICATE"
+            }
+          ],
+          "TotalCount": 1,
+          "TotalCountRelation": "EXACT"
+        },
+        "description": "The certificate is the one an ACM certificate holds now. The inventory last read the ACM certificate on November 2, 2026.",
+        "id": "example-1",
+        "title": "List the resources a certificate maps to"
+      },
+      {
+        "input": {
+          "CertificateIdentifier": "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91",
+          "NextToken": "AAEXAMPLENextTokenRelated11111"
+        },
+        "description": "The NextToken came from a request for a different certificate.",
+        "id": "example-2",
+        "title": "Continue with a token from another certificate"
+      }
+    ],
+    "ListInventoryUsages": [
+      {
+        "input": {
+          "CertificateIdentifier": "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91",
+          "MaxResults": 25
+        },
+        "output": {
+          "TotalCount": 2,
+          "TotalCountRelation": "EXACT",
+          "Usages": [
+            {
+              "AccountId": "111122223333",
+              "CertificateIdentifier": "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91",
+              "LastObservedAt": 1793628000,
+              "Target": {
+                "Arn": "arn:aws:cloudfront::111122223333:distribution/E2QWRUHAPOMQZL"
+              }
+            },
+            {
+              "AccountId": "111122223333",
+              "CertificateIdentifier": "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91",
+              "LastObservedAt": 1793628300,
+              "Region": "us-west-2",
+              "Target": {
+                "Arn": "arn:aws:elasticloadbalancing:us-west-2:111122223333:loadbalancer/app/web-frontend/50dc6c495c0c9188"
+              }
+            }
+          ]
+        },
+        "description": "The certificate is attached to an Application Load Balancer and an Amazon CloudFront distribution.",
+        "id": "example-1",
+        "title": "List where a certificate is used"
+      },
+      {
+        "input": {
+          "CertificateIdentifier": "9c1e4b7a2d5f8036e9b2c5f8a1d4e7b0c3f6a9d2e5b8c1f4a7d0e3b6c9f2a5d8"
+        },
+        "description": "No certificate in the organization's inventory has this identifier.",
+        "id": "example-2",
+        "title": "List the usages of a certificate the inventory has not observed"
+      }
+    ],
+    "PutInventoryConfiguration": [
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "InventoryTier": "ESSENTIALS",
+          "RegionalScope": {
+            "Mode": "INCLUDE",
+            "Regions": [
+              "us-east-1",
+              "eu-west-1"
+            ]
+          },
+          "Status": "ENABLED"
+        },
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "Mode": "ALL_ACCOUNTS"
+            },
+            "DataRetentionDays": 90,
+            "ExpiryNotification": {
+              "Enabled": false,
+              "Frequency": "ONCE",
+              "LeadTimeDays": 7
+            },
+            "HomeRegion": "us-east-1",
+            "LifecycleManagement": {
+              "ProvisioningStatus": "DISABLED",
+              "Status": "DISABLED"
+            },
+            "ProvisioningStatus": "ENABLING",
+            "RegionalScope": {
+              "Mode": "INCLUDE",
+              "Regions": [
+                "us-east-1",
+                "eu-west-1"
+              ]
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "DataRetentionDays is omitted, so data is kept for 90 days. Setup is still running when the call returns.",
+        "id": "example-1",
+        "title": "Collect from two Regions and every account"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "InventoryTier": "PRO",
+          "LifecycleManagement": {
+            "Status": "ENABLED"
+          },
+          "RegionalScope": {
+            "Mode": "ALL_REGIONS"
+          },
+          "Status": "ENABLED"
+        },
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "Mode": "ALL_ACCOUNTS"
+            },
+            "DataRetentionDays": 90,
+            "ExpiryNotification": {
+              "Enabled": false,
+              "Frequency": "ONCE",
+              "LeadTimeDays": 7
+            },
+            "HomeRegion": "us-east-1",
+            "LifecycleManagement": {
+              "ProvisioningStatus": "ENABLING",
+              "Status": "ENABLED"
+            },
+            "ProvisioningStatus": "ENABLING",
+            "RegionalScope": {
+              "Mode": "ALL_REGIONS"
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "The organization's first call. Setup in the member accounts is still running when the call returns.",
+        "id": "example-2",
+        "title": "Turn on collection and certificate actions"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "ExpiryNotification": {
+            "Channel": "SNS",
+            "Enabled": true,
+            "Frequency": "DAILY",
+            "LeadTimeDays": 30,
+            "TopicArn": "arn:aws:sns:us-east-1:111122223333:cert-expiry"
+          },
+          "InventoryTier": "ESSENTIALS",
+          "RegionalScope": {
+            "Mode": "ALL_REGIONS"
+          },
+          "Status": "ENABLED"
+        },
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "Mode": "ALL_ACCOUNTS"
+            },
+            "DataRetentionDays": 90,
+            "ExpiryNotification": {
+              "Channel": "SNS",
+              "Enabled": true,
+              "Frequency": "DAILY",
+              "LeadTimeDays": 30,
+              "TopicArn": "arn:aws:sns:us-east-1:111122223333:cert-expiry"
+            },
+            "HomeRegion": "us-east-1",
+            "LastDeliveryStatus": {
+              "Status": "PENDING_VERIFICATION"
+            },
+            "LifecycleManagement": {
+              "ProvisioningStatus": "DISABLED",
+              "Status": "DISABLED"
+            },
+            "ProvisioningStatus": "ENABLING",
+            "RegionalScope": {
+              "Mode": "ALL_REGIONS"
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "Notifications go daily to an Amazon SNS topic in the management account and home Region. They start 30 days before a certificate expires. The topic is verified after the call returns.",
+        "id": "example-3",
+        "title": "Turn on expiry notifications"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "RegionalScope": {
+            "Mode": "ALL_REGIONS"
+          },
+          "Status": "ENABLED"
+        },
+        "description": "The configuration's home Region is us-east-1, and this call was made in eu-west-1.",
+        "id": "example-4",
+        "title": "Put the configuration from another Region"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "RegionalScope": {
+            "Mode": "ALL_REGIONS"
+          },
+          "Status": "DISABLED"
+        },
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "Mode": "ALL_ACCOUNTS"
+            },
+            "DataRetentionDays": 90,
+            "ExpiryNotification": {
+              "Enabled": false,
+              "Frequency": "ONCE",
+              "LeadTimeDays": 7
+            },
+            "HomeRegion": "us-east-1",
+            "LifecycleManagement": {
+              "ProvisioningStatus": "DISABLED",
+              "Status": "DISABLED"
+            },
+            "ProvisioningStatus": "ENABLED",
+            "RegionalScope": {
+              "Mode": "ALL_REGIONS"
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "The organization is on the Pro plan. The plan ends at the end of the billing period, and collection stays on until then. GetInventoryConfiguration reports the scheduled end.",
+        "id": "example-5",
+        "title": "Turn off collection and end the ACM plan"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "RegionalScope": {
+            "Mode": "INCLUDE",
+            "Regions": [
+              "us-east-1",
+              "eu-west-1"
+            ]
+          },
+          "Status": "ENABLED"
+        },
+        "output": {
+          "Configuration": {
+            "AccountScope": {
+              "Mode": "ALL_ACCOUNTS"
+            },
+            "DataRetentionDays": 90,
+            "ExpiryNotification": {
+              "Enabled": false,
+              "Frequency": "ONCE",
+              "LeadTimeDays": 7
+            },
+            "HomeRegion": "us-east-1",
+            "LifecycleManagement": {
+              "ProvisioningStatus": "DISABLED",
+              "Status": "DISABLED"
+            },
+            "ProvisioningStatus": "ENABLING",
+            "RegionalScope": {
+              "Mode": "INCLUDE",
+              "Regions": [
+                "us-east-1",
+                "eu-west-1"
+              ]
+            },
+            "Status": "ENABLED"
+          }
+        },
+        "description": "The delegated administrator narrows collection to two Regions. InventoryTier is omitted, so the organization's ACM plan is unchanged.",
+        "id": "example-6",
+        "title": "Change the Regions from the delegated administrator"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "RegionalScope": {
+            "Mode": "ALL_REGIONS"
+          },
+          "Status": "ENABLED"
+        },
+        "description": "The organization's first call omits InventoryTier. The message calls the ACM plan a tier.",
+        "id": "example-7",
+        "title": "Turn on collection without an ACM plan"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "InventoryTier": "PRO",
+          "RegionalScope": {
+            "Mode": "ALL_REGIONS"
+          },
+          "Status": "ENABLED"
+        },
+        "description": "The organization is on the Essentials plan, and the delegated administrator asks for Pro. Only the management account can change the plan. The message calls the ACM plan a tier.",
+        "id": "example-8",
+        "title": "Change the ACM plan from the delegated administrator"
+      },
+      {
+        "input": {
+          "AccountScope": {
+            "Mode": "ALL_ACCOUNTS"
+          },
+          "InventoryTier": "PRO",
+          "RegionalScope": {
+            "Mode": "ALL_REGIONS"
+          },
+          "Status": "ENABLED"
+        },
+        "description": "The Pro plan is scheduled to end on December 1, 2026, and the call asks for Pro again before then. The message calls the ACM plan a tier.",
+        "id": "example-9",
+        "title": "Turn collection back on before the ACM plan ends"
+      }
+    ],
+    "RenewMemberCertificate": [
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222"
+        },
+        "output": {},
+        "description": "The delegated administrator renews a certificate that account 444455556666 holds in us-west-2.",
+        "id": "example-1",
+        "title": "Renew a certificate in a member account"
+      },
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222"
+        },
+        "description": "ACM in the member account has no certificate with this ARN.",
+        "id": "example-2",
+        "title": "Renew a certificate that does not exist"
+      }
+    ],
+    "RestoreMemberCertificateAuthority": [
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012"
+        },
+        "output": {},
+        "description": "The certificate authority in account 444455556666 was deleted and is still in its permanent deletion period.",
+        "id": "example-1",
+        "title": "Restore a deleted certificate authority in a member account"
+      },
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012"
+        },
+        "description": "AWS Private CA rejects the request because the certificate authority is not deleted.",
+        "id": "example-2",
+        "title": "Restore a certificate authority that is not deleted"
+      }
+    ],
+    "RevokeMemberCertificate": [
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222",
+          "RevocationReason": "KEY_COMPROMISE"
+        },
+        "output": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222"
+        },
+        "description": "The certificate's private key was exposed.",
+        "id": "example-1",
+        "title": "Revoke a certificate in a member account"
+      },
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222",
+          "RevocationReason": "SUPERSEDED"
+        },
+        "description": "ACM in the member account has already revoked the certificate.",
+        "id": "example-2",
+        "title": "Revoke a certificate that is already revoked"
+      }
+    ],
+    "RevokeMemberIssuedCertificate": [
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012",
+          "CertificateSerial": "79:3f:0d:5b:6a:04:12:5e:2c:9c:fb:52:37:35:98:fe",
+          "RevocationReason": "KEY_COMPROMISE"
+        },
+        "output": {},
+        "description": "The certificate authority in account 444455556666 issued a certificate whose private key was exposed.",
+        "id": "example-1",
+        "title": "Revoke a certificate a member account's certificate authority issued"
+      },
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012",
+          "CertificateSerial": "79:3f:0d:5b:6a:04:12:5e:2c:9c:fb:52:37:35:98:fe",
+          "RevocationReason": "SUPERSEDED"
+        },
+        "description": "AWS Private CA in the member account has already revoked the certificate.",
+        "id": "example-2",
+        "title": "Revoke a certificate that is already revoked"
+      }
+    ],
+    "SearchInventory": [
+      {
+        "input": {
+          "Filter": {
+            "And": [
+              {
+                "Filter": {
+                  "Domain": {
+                    "Match": "IN_DOMAIN",
+                    "Value": "example.com"
+                  }
+                }
+              },
+              {
+                "Filter": {
+                  "NotAfter": {
+                    "Before": 1796083200
+                  }
+                }
+              }
+            ]
+          },
+          "MaxResults": 1,
+          "SortBy": "NOT_AFTER",
+          "SortOrder": "ASCENDING"
+        },
+        "output": {
+          "Certificates": [
+            {
+              "FindingCounts": {
+                "Critical": 0,
+                "High": 1,
+                "Informational": 0,
+                "Low": 0,
+                "Medium": 0
+              },
+              "HighestFindingSeverity": "HIGH",
+              "Identifier": "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91",
+              "Identity": {
+                "HasAdditionalIdentifiers": false,
+                "Identifiers": [
+                  "www.example.com",
+                  "example.com"
+                ],
+                "Subject": "CN=www.example.com"
+              },
+              "MaterialType": "X509_CERTIFICATE",
+              "RelatedResourceCount": 1,
+              "UsageCount": 2,
+              "Validity": {
+                "NotAfter": 1795132799,
+                "NotBefore": 1763596800
+              },
+              "X509Details": {
+                "IssuanceType": "AMAZON_ISSUED",
+                "Issuer": "CN=Amazon RSA 2048 M03,O=Amazon,C=US",
+                "KeyAlgorithm": "RSA_2048",
+                "KeySizeBits": 2048,
+                "NotAfter": 1795132799,
+                "NotBefore": 1763596800,
+                "SerialNumber": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+                "SignatureAlgorithm": "SHA256WITHRSA",
+                "SubjectAlternativeNames": [
+                  "www.example.com",
+                  "example.com"
+                ]
+              }
+            }
+          ],
+          "NextToken": "AAEXAMPLENextTokenSearch111111",
+          "TotalCount": 14,
+          "TotalCountRelation": "EXACT"
+        },
+        "description": "Certificates for example.com and its subdomains that expire before December 1, 2026. Results are soonest first, one per page.",
+        "id": "example-1",
+        "title": "Find certificates for a domain that expire soon"
+      },
+      {
+        "input": {},
+        "description": "The organization has never called PutInventoryConfiguration.",
+        "id": "example-2",
+        "title": "Search before inventory is set up"
+      }
+    ],
+    "UpdateMemberCertificateAuthority": [
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012",
+          "Status": "DISABLED"
+        },
+        "output": {},
+        "description": "The delegated administrator stops the certificate authority in account 444455556666 from issuing certificates.",
+        "id": "example-1",
+        "title": "Disable a certificate authority in a member account"
+      },
+      {
+        "input": {
+          "CertificateAuthorityArn": "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012",
+          "RevocationConfiguration": {
+            "OcspConfiguration": {
+              "Enabled": true
+            }
+          }
+        },
+        "description": "AWS Private CA in the member account has no certificate authority with this ARN.",
+        "id": "example-2",
+        "title": "Update a certificate authority that does not exist"
+      }
+    ],
+    "UpdateMemberCertificateOptions": [
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222",
+          "Options": {
+            "ValidationMethod": "DNS"
+          }
+        },
+        "output": {},
+        "description": "The certificate in account 444455556666 uses email validation, and the delegated administrator moves it to DNS validation.",
+        "id": "example-1",
+        "title": "Move a certificate in a member account to DNS validation"
+      },
+      {
+        "input": {
+          "CertificateArn": "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222",
+          "Options": {
+            "ValidationMethod": "DNS"
+          }
+        },
+        "description": "ACM in the member account has no certificate with this ARN.",
+        "id": "example-2",
+        "title": "Update the options of a certificate that does not exist"
+      }
+    ]
+  }
 }

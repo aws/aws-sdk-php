@@ -3,12 +3,28 @@
   "service": "<fullname>Amazon WorkSpaces Service</fullname> <p>Amazon WorkSpaces enables you to provision virtual, cloud-based Microsoft Windows or Amazon Linux desktops for your users, known as <i>WorkSpaces</i>. WorkSpaces eliminates the need to procure and deploy hardware or install complex software. You can quickly add or remove users as your needs change. Users can access their virtual desktops from multiple devices or web browsers.</p> <p>This API Reference provides detailed information about the actions, data types, parameters, and errors of the WorkSpaces service. For more information about the supported Amazon Web Services Regions, endpoints, and service quotas of the Amazon WorkSpaces service, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/wsp.html\">WorkSpaces endpoints and quotas</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>You can also manage your WorkSpaces resources using the WorkSpaces console, Command Line Interface (CLI), and SDKs. For more information about administering WorkSpaces, see the <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/\">Amazon WorkSpaces Administration Guide</a>. For more information about using the Amazon WorkSpaces client application or web browser to access provisioned WorkSpaces, see the <a href=\"https://docs.aws.amazon.com/workspaces/latest/userguide/\">Amazon WorkSpaces User Guide</a>. For more information about using the CLI to manage your WorkSpaces resources, see the <a href=\"https://docs.aws.amazon.com/cli/latest/reference/workspaces/index.html\">WorkSpaces section of the CLI Reference</a>.</p>",
   "operations": {
     "AcceptAccountLinkInvitation": "<p>Accepts the account link invitation.</p> <important> <p>There's currently no unlinking capability after you accept the account linking invitation.</p> </important>",
+    "AssociateAccountModels": "<p>Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
+    "AssociateAgentEnforcedPolicy": "<p>Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>",
     "AssociateConnectionAlias": "<p>Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html\"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <p>Before performing this operation, call <a href=\"https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html\"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </note>",
     "AssociateIpGroups": "<p>Associates the specified IP access control group with the specified directory.</p>",
+    "AssociateWorkspaceAgenticConnectors": "<p>Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call <code>UpdateAgenticConnectorActivationStatus</code>. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
+    "AssociateWorkspaceAgenticContexts": "<p>Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
     "AssociateWorkspaceApplication": "<p>Associates the specified application to the specified WorkSpace.</p>",
+    "AssociateWorkspaceEnforcedPolicy": "<p>Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>",
+    "AssociateWorkspaceModels": "<p>Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
     "AuthorizeIpRules": "<p>Adds one or more rules to the specified IP access control group.</p> <p>This action gives users permission to access their WorkSpaces from the CIDR address ranges specified in the rules.</p>",
+    "BatchGetAgentEnforcedPolicy": "<p>Describes the specified agent-enforced policies.</p>",
+    "BatchGetAgentRuntime": "<p>Describes the specified agent runtimes.</p>",
+    "BatchGetAgenticConnector": "<p>Describes the specified agentic connectors.</p>",
+    "BatchGetAgenticContextMetadata": "<p>Describes the specified agentic contexts, without their bodies. To get the body of a context, call <code>GetAgenticContext</code>. If you don't have permission to describe any one of the specified contexts, the operation returns <code>AccessDeniedException</code> and no results.</p>",
+    "BatchGetAgenticPersonaConfiguration": "<p>Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns <code>AccessDeniedException</code> and no results.</p>",
+    "BatchGetModel": "<p>Describes the specified models from the supported model catalog.</p>",
+    "BatchGetWorkspaceEnforcedPolicy": "<p>Describes the specified WorkSpace-enforced policies.</p>",
     "CopyWorkspaceImage": "<p>Copies the specified image from the specified Region to the current Region. For more information about copying images, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/copy-custom-image.html\"> Copy a Custom WorkSpaces Image</a>.</p> <p>In the China (Ningxia) Region, you can copy images only within the same Region.</p> <p>In Amazon Web Services GovCloud (US), to copy images to and from other Regions, contact Amazon Web Services Support.</p> <important> <p>Before copying a shared image, be sure to verify that it has been shared from the correct Amazon Web Services account. To determine if an image has been shared and to see the ID of the Amazon Web Services account that owns an image, use the <a href=\"https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaceImages.html\">DescribeWorkSpaceImages</a> and <a href=\"https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaceImagePermissions.html\">DescribeWorkspaceImagePermissions</a> API operations. </p> </important>",
     "CreateAccountLinkInvitation": "<p>Creates the account link invitation.</p>",
+    "CreateAgentEnforcedPolicy": "<p>Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
+    "CreateAgenticContext": "<p>Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
+    "CreateAgenticPersonaConfiguration": "<p>Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account.</p> <p>If the name is in use, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing persona configuration. If you exceed the persona or tag limit, it returns <code>ServiceQuotaExceededException</code>.</p>",
     "CreateConnectClientAddIn": "<p>Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory.</p> <p>This client add-in allows WorkSpaces users to seamlessly connect to Connect Customer.</p>",
     "CreateConnectionAlias": "<p>Creates the specified connection alias for use with cross-Region redirection. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html\"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p>",
     "CreateIpGroup": "<p>Creates an IP access control group.</p> <p>An IP access control group provides you with the ability to control the IP addresses from which users are allowed to access their WorkSpaces. To specify the CIDR address ranges, add rules to your IP access control group and then associate the group with your directory. You can add rules when you create the group or at any time using <a>AuthorizeIpRules</a>.</p> <p>There is a default IP access control group associated with your directory. If you don't associate an IP access control group with your directory, the default group is used. The default group includes a default rule that allows users to access their WorkSpaces from anywhere. You cannot modify the default IP access control group for your directory.</p>",
@@ -16,16 +32,21 @@
     "CreateTags": "<p>Creates the specified tags for the specified WorkSpaces resource.</p>",
     "CreateUpdatedWorkspaceImage": "<p>Creates a new updated WorkSpace image based on the specified source image. The new updated WorkSpace image has the latest drivers and other updates required by the Amazon WorkSpaces components.</p> <p>To determine which WorkSpace images need to be updated with the latest Amazon WorkSpaces requirements, use <a href=\"https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaceImages.html\"> DescribeWorkspaceImages</a>.</p> <note> <ul> <li> <p>Only Windows 10, Windows Server 2016, and Windows Server 2019 WorkSpace images can be programmatically updated at this time.</p> </li> <li> <p>Microsoft Windows updates and other application updates are not included in the update process.</p> </li> <li> <p>The source WorkSpace image is not deleted. You can delete the source image after you've verified your new updated image and created a new bundle. </p> </li> </ul> </note>",
     "CreateWorkspaceBundle": "<p>Creates the specified WorkSpace bundle. For more information about creating WorkSpace bundles, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/create-custom-bundle.html\"> Create a Custom WorkSpaces Image and Bundle</a>.</p>",
+    "CreateWorkspaceEnforcedPolicy": "<p>Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
     "CreateWorkspaceImage": "<p>Creates a new WorkSpace image from an existing WorkSpace.</p>",
     "CreateWorkspaces": "<p>Creates one or more WorkSpaces.</p> <p>This operation is asynchronous and returns before the WorkSpaces are created.</p> <note> <ul> <li> <p>The <code>MANUAL</code> running mode value is only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use this value. For more information, see <a href=\"http://aws.amazon.com/workspaces/core/\">Amazon WorkSpaces Core</a>.</p> </li> <li> <p>You don't need to specify the <code>PCOIP</code> protocol for Linux bundles because DCV (formerly WSP) is the default protocol for those bundles.</p> </li> <li> <p>User-decoupled WorkSpaces are only supported by Amazon WorkSpaces Core.</p> </li> <li> <p>Review your running mode to ensure you are using one that is optimal for your needs and budget. For more information on switching running modes, see <a href=\"http://aws.amazon.com/workspaces-family/workspaces/faqs/#:~:text=Can%20I%20switch%20between%20hourly%20and%20monthly%20billing%20on%20WorkSpaces%20Personal%3F\"> Can I switch between hourly and monthly billing?</a> </p> </li> </ul> </note>",
     "CreateWorkspacesPool": "<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html\">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Creates a pool of WorkSpaces.</p>",
     "DeleteAccountLinkInvitation": "<p>Deletes the account link invitation.</p>",
+    "DeleteAgentEnforcedPolicy": "<p>Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>",
+    "DeleteAgenticContext": "<p>Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the context.</p>",
+    "DeleteAgenticPersonaConfiguration": "<p>Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns <code>ConflictException</code>.</p>",
     "DeleteClientBranding": "<p>Deletes customized client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in.</p> <p>After you delete your customized client branding, your login portal reverts to the default client branding.</p>",
     "DeleteConnectClientAddIn": "<p>Deletes a client-add-in for Connect Customer that is configured within a directory.</p>",
     "DeleteConnectionAlias": "<p>Deletes the specified connection alias. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html\"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <important> <p> <b>If you will no longer be using a fully qualified domain name (FQDN) as the registration code for your WorkSpaces users, you must take certain precautions to prevent potential security issues.</b> For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html#cross-region-redirection-security-considerations\"> Security Considerations if You Stop Using Cross-Region Redirection</a>.</p> </important> <note> <p>To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.</p> </note>",
     "DeleteIpGroup": "<p>Deletes the specified IP access control group.</p> <p>You cannot delete an IP access control group that is associated with a directory.</p>",
     "DeleteTags": "<p>Deletes the specified tags from the specified WorkSpaces resource.</p>",
     "DeleteWorkspaceBundle": "<p>Deletes the specified WorkSpace bundle. For more information about deleting WorkSpace bundles, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/delete_bundle.html\"> Delete a Custom WorkSpaces Bundle or Image</a>.</p>",
+    "DeleteWorkspaceEnforcedPolicy": "<p>Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>",
     "DeleteWorkspaceImage": "<p>Deletes the specified image from your account. To delete an image, you must first delete any bundles that are associated with the image and unshare the image if it is shared with other accounts. </p>",
     "DeployWorkspaceApplications": "<p>Deploys associated applications to the specified WorkSpace</p>",
     "DeregisterWorkspaceDirectory": "<p>Deregisters the specified directory. This operation is asynchronous and returns before the WorkSpace directory is deregistered. If any WorkSpaces are registered to this directory, you must remove them before you can deregister the directory.</p> <note> <p>Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the <a href=\"http://aws.amazon.com/directoryservice/pricing/\">Directory Service pricing terms</a>.</p> <p>To delete empty directories, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/delete-workspaces-directory.html\"> Delete the Directory for Your WorkSpaces</a>. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.</p> </note>",
@@ -53,15 +74,29 @@
     "DescribeWorkspacesConnectionStatus": "<p>Describes the connection status of the specified WorkSpaces.</p>",
     "DescribeWorkspacesPoolSessions": "<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html\">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Retrieves a list that describes the streaming sessions for a specified pool.</p>",
     "DescribeWorkspacesPools": "<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html\">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Describes the specified WorkSpaces Pools.</p>",
+    "DisassociateAccountModels": "<p>Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>.</p>",
     "DisassociateConnectionAlias": "<p>Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html\"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <p>Before performing this operation, call <a href=\"https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html\"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </note>",
     "DisassociateIpGroups": "<p>Disassociates the specified IP access control group from the specified directory.</p>",
+    "DisassociateWorkspaceAgenticConnectors": "<p>Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>",
+    "DisassociateWorkspaceAgenticContexts": "<p>Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>",
     "DisassociateWorkspaceApplication": "<p>Disassociates the specified application from a WorkSpace.</p>",
+    "DisassociateWorkspaceModels": "<p>Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>",
     "GetAccountLink": "<p>Retrieves account link information.</p>",
+    "GetAgenticAccountSetup": "<p>Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is <code>NOT_SET_UP</code>.</p>",
+    "GetAgenticContext": "<p>Describes an agentic context, including its body.</p>",
+    "GetAgenticWorkspaceConfiguration": "<p>Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health.</p>",
     "ImportClientBranding": "<p>Imports client branding. Client branding allows you to customize your WorkSpace's client login portal. You can tailor your login portal company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in.</p> <p>After you import client branding, the default branding experience for the specified platform type is replaced with the imported experience</p> <note> <ul> <li> <p>You must specify at least one platform type when importing client branding.</p> </li> <li> <p>You can import up to 6 MB of data with each request. If your request exceeds this limit, you can import client branding for different platform types using separate requests.</p> </li> <li> <p>In each platform type, the <code>SupportEmail</code> and <code>SupportLink</code> parameters are mutually exclusive. You can specify only one parameter for each platform type, but not both.</p> </li> <li> <p>Imported data can take up to a minute to appear in the WorkSpaces client.</p> </li> </ul> </note>",
     "ImportCustomWorkspaceImage": "<p>Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces using EC2 Image Builder. The image must be an already licensed image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html\"> Bring Your Own Windows Desktop Licenses</a>. </p>",
     "ImportWorkspaceImage": "<p>Imports the specified Windows 10 or 11 Bring Your Own License (BYOL) image into Amazon WorkSpaces. The image must be an already licensed Amazon EC2 image that is in your Amazon Web Services account, and you must own the image. For more information about creating BYOL images, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html\"> Bring Your Own Windows Desktop Licenses</a>.</p>",
     "ListAccountLinks": "<p>Lists all account links.</p>",
+    "ListAccountModels": "<p>Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>",
+    "ListAgentEnforcedPolicies": "<p>Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>",
+    "ListAgenticConnectors": "<p>Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>",
+    "ListAgenticContexts": "<p>Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>",
+    "ListAgenticPersonaConfigurations": "<p>Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>",
     "ListAvailableManagementCidrRanges": "<p>Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks, that you can use for the network management interface when you enable Bring Your Own License (BYOL). </p> <p>This operation can be run only by Amazon Web Services accounts that are enabled for BYOL. If your account isn't enabled for BYOL, you'll receive an <code>AccessDeniedException</code> error.</p> <p>The management network interface is connected to a secure Amazon WorkSpaces management network. It is used for interactive streaming of the WorkSpace desktop to Amazon WorkSpaces clients, and to allow Amazon WorkSpaces to manage the WorkSpace.</p>",
+    "ListSupportedModels": "<p>Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>",
+    "ListWorkspaceEnforcedPolicies": "<p>Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>",
     "MigrateWorkspace": "<p>Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume.</p> <p>The migration process recreates the WorkSpace by using a new root volume from the target bundle image and the user volume from the last available snapshot of the original WorkSpace. During migration, the original <code>D:\\Users\\%USERNAME%</code> user profile folder is renamed to <code>D:\\Users\\%USERNAME%MMddyyTHHmmss%.NotMigrated</code>. A new <code>D:\\Users\\%USERNAME%\\</code> folder is generated by the new OS. Certain files in the old user profile are moved to the new user profile.</p> <p>For available migration scenarios, details about what happens during migration, and best practices, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/migrate-workspaces.html\">Migrate a WorkSpace</a>.</p> <note> <p>If the source WorkSpace has nested virtualization enabled and the target bundle does not support nested virtualization, the migration fails.</p> </note>",
     "ModifyAccount": "<p>Modifies the configuration of Bring Your Own License (BYOL) for the specified account.</p>",
     "ModifyCertificateBasedAuthProperties": "<p>Modifies the properties of the certificate-based authentication you want to use with your WorkSpaces.</p>",
@@ -80,6 +115,7 @@
     "RejectAccountLinkInvitation": "<p>Rejects the account link invitation.</p>",
     "RestoreWorkspace": "<p>Restores the specified WorkSpace to its last known healthy state.</p> <p>You cannot restore a WorkSpace unless its state is <code> AVAILABLE</code>, <code>ERROR</code>, <code>UNHEALTHY</code>, or <code>STOPPED</code>.</p> <p>Restoring a WorkSpace is a potentially destructive action that can result in the loss of data. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/restore-workspace.html\">Restore a WorkSpace</a>.</p> <p>This operation is asynchronous and returns before the WorkSpace is completely restored.</p>",
     "RevokeIpRules": "<p>Removes one or more rules from the specified IP access control group.</p>",
+    "StartAgenticAccountSetup": "<p>Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call <code>GetAgenticAccountSetup</code>. If setup fails, this operation doesn't return an error. Instead, <code>GetAgenticAccountSetup</code> returns the <code>SETUP_FAILED</code> status.</p>",
     "StartWorkspaces": "<p>Starts the specified WorkSpaces.</p> <p>You cannot start a WorkSpace unless it has a running mode of <code>AutoStop</code> or <code>Manual</code> and a state of <code>STOPPED</code>.</p>",
     "StartWorkspacesPool": "<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html\">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Starts the specified pool.</p> <p>You cannot start a pool unless it has a running mode of <code>AutoStop</code> and a state of <code>STOPPED</code>.</p>",
     "StopWorkspaces": "<p>Stops the specified WorkSpaces.</p> <p>You cannot stop a WorkSpace unless it has a running mode of <code>AutoStop</code> or <code>Manual</code> and a state of <code>AVAILABLE</code>, <code>IMPAIRED</code>, <code>UNHEALTHY</code>, or <code>ERROR</code>.</p>",
@@ -87,6 +123,7 @@
     "TerminateWorkspaces": "<p>Terminates the specified WorkSpaces.</p> <important> <p>Terminating a WorkSpace is a permanent action and cannot be undone. The user's data is destroyed. If you need to archive any user data, contact Amazon Web Services Support before terminating the WorkSpace.</p> </important> <p>You can terminate a WorkSpace that is in any state except <code>SUSPENDED</code>.</p> <p>This operation is asynchronous and returns before the WorkSpaces have been completely terminated. After a WorkSpace is terminated, the <code>TERMINATED</code> state is returned only briefly before the WorkSpace directory metadata is cleaned up, so this state is rarely returned. To confirm that a WorkSpace is terminated, check for the WorkSpace ID by using <a href=\"https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaces.html\"> DescribeWorkSpaces</a>. If the WorkSpace ID isn't returned, then the WorkSpace has been successfully terminated.</p> <note> <p>Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the <a href=\"http://aws.amazon.com/directoryservice/pricing/\">Directory Service pricing terms</a>.</p> <p>To delete empty directories, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/delete-workspaces-directory.html\"> Delete the Directory for Your WorkSpaces</a>. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.</p> </note>",
     "TerminateWorkspacesPool": "<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html\">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Terminates the specified pool.</p>",
     "TerminateWorkspacesPoolSession": "<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html\">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Terminates the pool session.</p>",
+    "UpdateAgenticConnectorActivationStatus": "<p>Activates or deactivates an agentic connector for your account. Your account setup must be <code>READY</code> first. The change is asynchronous. To track it, check the connector's <code>ActivationStatus</code>. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>",
     "UpdateConnectClientAddIn": "<p>Updates a Connect Customer client add-in. Use this action to update the name and endpoint URL of a Connect Customer client add-in.</p>",
     "UpdateConnectionAliasPermission": "<p>Shares or unshares a connection alias with one account by specifying whether that account has permission to associate the connection alias with a directory. If the association permission is granted, the connection alias is shared with that account. If the association permission is revoked, the connection alias is unshared with the account. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html\"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <ul> <li> <p>Before performing this operation, call <a href=\"https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html\"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </li> <li> <p>To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.</p> </li> </ul> </note>",
     "UpdateRulesOfIpGroup": "<p>Replaces the current rules of the specified IP access control group with the specified rules.</p>",
@@ -205,6 +242,31 @@
         "LinkStatusFilterList$member": null
       }
     },
+    "AccountModel": {
+      "base": "<p>Describes a model on your account's model list.</p>",
+      "refs": {
+        "AccountModelList$member": null
+      }
+    },
+    "AccountModelIdList": {
+      "base": null,
+      "refs": {
+        "AssociateAccountModelsRequest$ModelIds": "<p>The identifiers of the models to add to your account's model list.</p>",
+        "DisassociateAccountModelsRequest$ModelIds": "<p>The identifiers of the models to remove from your account's model list.</p>"
+      }
+    },
+    "AccountModelList": {
+      "base": null,
+      "refs": {
+        "ListAccountModelsResult$Models": "<p>The models.</p>"
+      }
+    },
+    "AccountModelStatus": {
+      "base": null,
+      "refs": {
+        "AccountModel$Status": "<p>The status of the model on your account's model list.</p>"
+      }
+    },
     "AccountModification": {
       "base": "<p>Describes a modification to the configuration of Bring Your Own License (BYOL) for the specified account. </p>",
       "refs": {
@@ -250,6 +312,572 @@
         "ConnectClientAddIn$URL": "<p>The endpoint URL of the client add-in.</p>",
         "CreateConnectClientAddInRequest$URL": "<p>The endpoint URL of the Connect Customer client add-in.</p>",
         "UpdateConnectClientAddInRequest$URL": "<p>The endpoint URL of the Connect Customer client add-in.</p>"
+      }
+    },
+    "AgentEnforcedPolicy": {
+      "base": "<p>Describes an agent-enforced policy.</p>",
+      "refs": {
+        "AgentEnforcedPolicyList$member": null
+      }
+    },
+    "AgentEnforcedPolicyAssociation": {
+      "base": "<p>Describes the agent-enforced policy associated with a WorkSpace, and whether the agent has applied it.</p>",
+      "refs": {
+        "AgenticWorkspaceConfiguration$AgentEnforcedPolicy": "<p>The agent-enforced policy associated with the WorkSpace. This field is absent if none is associated.</p>"
+      }
+    },
+    "AgentEnforcedPolicyError": {
+      "base": "<p>Describes an agent-enforced policy that the service couldn't return.</p>",
+      "refs": {
+        "AgentEnforcedPolicyErrorList$member": null
+      }
+    },
+    "AgentEnforcedPolicyErrorCode": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicyError$ErrorCode": "<p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>"
+      }
+    },
+    "AgentEnforcedPolicyErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgentEnforcedPolicyResult$Errors": "<p>The identifiers that the service couldn't return, with the reason for each.</p>"
+      }
+    },
+    "AgentEnforcedPolicyId": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicy$Id": "<p>The identifier of the agent-enforced policy.</p>",
+        "AgentEnforcedPolicyAssociation$PolicyId": "<p>The identifier of the policy.</p>",
+        "AgentEnforcedPolicyError$PolicyId": "<p>The identifier of the policy.</p>",
+        "AgentEnforcedPolicyListSummary$Id": "<p>The identifier of the agent-enforced policy.</p>",
+        "AgentEnforcedPolicyLookupIdList$member": null,
+        "AgentEnforcedPolicySummary$Id": "<p>The identifier of the agent-enforced policy.</p>",
+        "AgenticPersonaConfiguration$AgentEnforcedPolicyId": "<p>The identifier of the agent-enforced policy.</p>",
+        "AssociateAgentEnforcedPolicyRequest$PolicyId": "<p>The identifier of the policy.</p>",
+        "CreateAgenticPersonaConfigurationRequest$AgentEnforcedPolicyId": "<p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>",
+        "DeleteAgentEnforcedPolicyRequest$PolicyId": "<p>The identifier of the policy.</p>"
+      }
+    },
+    "AgentEnforcedPolicyList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgentEnforcedPolicyResult$Policies": "<p>The policies.</p>"
+      }
+    },
+    "AgentEnforcedPolicyListSummary": {
+      "base": "<p>Summary information about an agent-enforced policy in a list.</p>",
+      "refs": {
+        "AgentEnforcedPolicyListSummaryPage$member": null
+      }
+    },
+    "AgentEnforcedPolicyListSummaryPage": {
+      "base": null,
+      "refs": {
+        "ListAgentEnforcedPoliciesResult$PolicySummaries": "<p>The policy summaries.</p>"
+      }
+    },
+    "AgentEnforcedPolicyLookupIdList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgentEnforcedPolicyRequest$PolicyIds": "<p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>"
+      }
+    },
+    "AgentEnforcedPolicySummary": {
+      "base": "<p>Summary information about an agent-enforced policy.</p>",
+      "refs": {
+        "CreateAgentEnforcedPolicyResult$PolicySummary": "<p>Summary information about the new policy. The response doesn't include the policy document.</p>"
+      }
+    },
+    "AgentRuntime": {
+      "base": "<p>Describes an agent runtime.</p>",
+      "refs": {
+        "AgentRuntimeList$member": null
+      }
+    },
+    "AgentRuntimeError": {
+      "base": "<p>Describes an agent runtime that the service couldn't return.</p>",
+      "refs": {
+        "AgentRuntimeErrorList$member": null
+      }
+    },
+    "AgentRuntimeErrorCode": {
+      "base": null,
+      "refs": {
+        "AgentRuntimeError$ErrorCode": "<p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>"
+      }
+    },
+    "AgentRuntimeErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgentRuntimeResult$Errors": "<p>The identifiers that the service couldn't return, with the reason for each.</p>"
+      }
+    },
+    "AgentRuntimeId": {
+      "base": null,
+      "refs": {
+        "AgentRuntime$Id": "<p>The identifier of the agent runtime.</p>",
+        "AgentRuntimeError$AgentRuntimeId": "<p>The identifier of the agent runtime.</p>",
+        "AgentRuntimeLookupIdList$member": null,
+        "AgenticPersonaConfiguration$AgentRuntimeId": "<p>The identifier of the agent runtime.</p>",
+        "WorkspaceAgentRuntime$Id": "<p>The identifier of the agent runtime.</p>"
+      }
+    },
+    "AgentRuntimeList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgentRuntimeResult$AgentRuntimes": "<p>The agent runtimes.</p>"
+      }
+    },
+    "AgentRuntimeLookupIdList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgentRuntimeRequest$AgentRuntimeIds": "<p>The identifiers of the agent runtimes to describe. If you specify an identifier more than once, the response includes it only once.</p>"
+      }
+    },
+    "AgentRuntimeName": {
+      "base": null,
+      "refs": {
+        "AgentRuntime$Name": "<p>The name of the agent runtime.</p>",
+        "WorkspaceAgentRuntime$Name": "<p>The name of the agent runtime.</p>"
+      }
+    },
+    "AgenticAccountSetup": {
+      "base": "<p>Describes the agentic setup of your account in a Region.</p>",
+      "refs": {
+        "GetAgenticAccountSetupResult$AgenticAccountSetup": "<p>The agentic account setup.</p>",
+        "StartAgenticAccountSetupResult$AgenticAccountSetup": "<p>The agentic account setup.</p>"
+      }
+    },
+    "AgenticAccountSetupErrorCode": {
+      "base": null,
+      "refs": {
+        "AgenticAccountSetup$ErrorCode": "<p>The reason that the setup failed. This field is returned only when the status is <code>SETUP_FAILED</code>. The service can add values, so make sure that your code handles values that aren't in the list of valid values.</p>"
+      }
+    },
+    "AgenticAccountSetupErrorMessage": {
+      "base": null,
+      "refs": {
+        "AgenticAccountSetup$ErrorMessage": "<p>A description of why the setup failed. This field is returned whenever <code>ErrorCode</code> is returned.</p>"
+      }
+    },
+    "AgenticAccountSetupStatus": {
+      "base": null,
+      "refs": {
+        "AgenticAccountSetup$Status": "<p>The status of the account setup. The service doesn't currently return <code>FAILED</code>, <code>UPDATING</code>, or <code>UPDATE_FAILED</code>.</p>"
+      }
+    },
+    "AgenticBatchErrorMessage": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicyError$Message": "<p>A description of the error.</p>",
+        "AgentRuntimeError$Message": "<p>A description of the error.</p>",
+        "AgenticConnectorError$Message": "<p>A description of the error.</p>",
+        "AgenticContextError$Message": "<p>A description of the error.</p>",
+        "AgenticPersonaConfigurationError$Message": "<p>A description of the error.</p>",
+        "ModelError$Message": "<p>A description of the error.</p>",
+        "WorkspaceEnforcedPolicyError$Message": "<p>A description of the error.</p>"
+      }
+    },
+    "AgenticConnector": {
+      "base": "<p>Describes an agentic connector: a Model Context Protocol (MCP) server whose tools the agent on a WorkSpace can use.</p>",
+      "refs": {
+        "AgenticConnectorDetailList$member": null,
+        "UpdateAgenticConnectorActivationStatusResult$AgenticConnector": "<p>The agentic connector.</p>"
+      }
+    },
+    "AgenticConnectorActivationStatus": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$ActivationStatus": "<p>The activation status of the connector for your account:</p> <ul> <li> <p> <code>ACTIVATED</code> – You activated the connector.</p> </li> <li> <p> <code>DEACTIVATED</code> – You deactivated the connector.</p> </li> <li> <p> <code>PENDING</code> – The service is activating the connector.</p> </li> <li> <p> <code>PENDING_DELETE</code> – The service is deactivating the connector.</p> </li> <li> <p> <code>ACTIVATION_ERROR</code> – The service couldn't activate the connector.</p> </li> <li> <p> <code>DEACTIVATION_ERROR</code> – The service couldn't deactivate the connector.</p> </li> </ul>",
+        "AgenticConnectorSummary$ActivationStatus": "<p>The activation status of the connector for your account:</p> <ul> <li> <p> <code>ACTIVATED</code> – You activated the connector.</p> </li> <li> <p> <code>DEACTIVATED</code> – You deactivated the connector.</p> </li> <li> <p> <code>PENDING</code> – The service is activating the connector.</p> </li> <li> <p> <code>PENDING_DELETE</code> – The service is deactivating the connector.</p> </li> <li> <p> <code>ACTIVATION_ERROR</code> – The service couldn't activate the connector.</p> </li> <li> <p> <code>DEACTIVATION_ERROR</code> – The service couldn't deactivate the connector.</p> </li> </ul>",
+        "ListAgenticConnectorsRequest$ActivationStatus": "<p>If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.</p>"
+      }
+    },
+    "AgenticConnectorArgument": {
+      "base": null,
+      "refs": {
+        "AgenticConnectorArguments$member": null
+      }
+    },
+    "AgenticConnectorArguments": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$Args": "<p>The arguments passed to a local connector's command.</p>"
+      }
+    },
+    "AgenticConnectorAuthType": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$AuthType": "<p>How the connector authenticates:</p> <ul> <li> <p> <code>OAUTH</code> – The connector uses OAuth.</p> </li> <li> <p> <code>API_KEY</code> – The connector uses an API key.</p> </li> <li> <p> <code>NONE</code> – The connector doesn't require authentication.</p> </li> </ul>",
+        "AgenticConnectorSummary$AuthType": "<p>How the connector authenticates:</p> <ul> <li> <p> <code>OAUTH</code> – The connector uses OAuth.</p> </li> <li> <p> <code>API_KEY</code> – The connector uses an API key.</p> </li> <li> <p> <code>NONE</code> – The connector doesn't require authentication.</p> </li> </ul>"
+      }
+    },
+    "AgenticConnectorCommand": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$Command": "<p>The command that starts a local connector's server.</p>"
+      }
+    },
+    "AgenticConnectorDescription": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$Description": "<p>The description of the connector.</p>",
+        "AgenticConnectorSummary$Description": "<p>The description of the connector.</p>"
+      }
+    },
+    "AgenticConnectorDetailList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticConnectorResult$Connectors": "<p>The connectors.</p>"
+      }
+    },
+    "AgenticConnectorError": {
+      "base": "<p>Describes an agentic connector that the service couldn't return.</p>",
+      "refs": {
+        "AgenticConnectorErrorList$member": null
+      }
+    },
+    "AgenticConnectorErrorCode": {
+      "base": null,
+      "refs": {
+        "AgenticConnectorError$ErrorCode": "<p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>"
+      }
+    },
+    "AgenticConnectorErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticConnectorResult$Errors": "<p>The identifiers that the service couldn't return, with the reason for each.</p>"
+      }
+    },
+    "AgenticConnectorId": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$Id": "<p>The identifier of the connector.</p>",
+        "AgenticConnectorError$AgenticConnectorId": "<p>The identifier of the connector.</p>",
+        "AgenticConnectorIdList$member": null,
+        "AgenticConnectorLookupIdList$member": null,
+        "AgenticConnectorSummary$Id": "<p>The identifier of the connector.</p>",
+        "UpdateAgenticConnectorActivationStatusRequest$AgenticConnectorId": "<p>The identifier of the connector.</p>",
+        "WorkspaceAgenticConnector$Id": "<p>The identifier of the connector.</p>",
+        "WorkspaceAgenticConnectorIdList$member": null
+      }
+    },
+    "AgenticConnectorIdList": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfiguration$AgenticConnectorIds": "<p>The identifiers of the connectors.</p>",
+        "CreateAgenticPersonaConfigurationRequest$AgenticConnectorIds": "<p>The identifiers of the connectors to add to WorkSpaces created with this configuration. The connectors must be activated for your account.</p>"
+      }
+    },
+    "AgenticConnectorLookupIdList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticConnectorRequest$AgenticConnectorIds": "<p>The identifiers of the connectors to describe. If you specify an identifier more than once, the response includes it only once.</p>"
+      }
+    },
+    "AgenticConnectorName": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$Name": "<p>The name of the connector.</p>",
+        "AgenticConnectorSummary$Name": "<p>The name of the connector.</p>",
+        "WorkspaceAgenticConnector$Name": "<p>The name of the connector.</p>"
+      }
+    },
+    "AgenticConnectorOAuthConfig": {
+      "base": "<p>Describes the OAuth settings of an agentic connector.</p>",
+      "refs": {
+        "AgenticConnector$OAuthConfig": "<p>The OAuth settings, when <code>AuthType</code> is <code>OAUTH</code>.</p>"
+      }
+    },
+    "AgenticConnectorServerType": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$ServerType": "<p>Where the connector's server runs:</p> <ul> <li> <p> <code>HOSTED</code> – The server is accessed through a URL.</p> </li> <li> <p> <code>LOCAL</code> – The server runs on the WorkSpace.</p> </li> </ul>",
+        "AgenticConnectorSummary$ServerType": "<p>Where the connector's server runs:</p> <ul> <li> <p> <code>HOSTED</code> – The server is accessed through a URL.</p> </li> <li> <p> <code>LOCAL</code> – The server runs on the WorkSpace.</p> </li> </ul>"
+      }
+    },
+    "AgenticConnectorSummary": {
+      "base": "<p>Summary information about an agentic connector.</p>",
+      "refs": {
+        "AgenticConnectorSummaryPage$member": null
+      }
+    },
+    "AgenticConnectorSummaryPage": {
+      "base": null,
+      "refs": {
+        "ListAgenticConnectorsResult$AgenticConnectorSummaries": "<p>The agentic connector summaries.</p>"
+      }
+    },
+    "AgenticConnectorTargetActivationStatus": {
+      "base": null,
+      "refs": {
+        "UpdateAgenticConnectorActivationStatusRequest$ActivationStatus": "<p>The activation status to set:</p> <ul> <li> <p> <code>ACTIVATED</code> – You activated the connector.</p> </li> <li> <p> <code>DEACTIVATED</code> – You deactivated the connector.</p> </li> </ul>"
+      }
+    },
+    "AgenticConnectorToolName": {
+      "base": null,
+      "refs": {
+        "AgenticConnectorToolNames$member": null
+      }
+    },
+    "AgenticConnectorToolNames": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$AllowedTools": "<p>The connector tools the agent can use. If absent, all tools not in <code>BlockedTools</code> are allowed.</p>",
+        "AgenticConnector$BlockedTools": "<p>The connector tools the agent can't use.</p>"
+      }
+    },
+    "AgenticConnectorUrl": {
+      "base": null,
+      "refs": {
+        "AgenticConnector$Url": "<p>The URL of a hosted connector's server.</p>",
+        "AgenticConnectorOAuthConfig$AuthorizationUrl": "<p>The OAuth authorization URL.</p>",
+        "AgenticConnectorOAuthConfig$TokenUrl": "<p>The OAuth token URL.</p>"
+      }
+    },
+    "AgenticContext": {
+      "base": "<p>Describes an agentic context, including its body.</p>",
+      "refs": {
+        "GetAgenticContextResult$AgenticContext": "<p>The agentic context.</p>"
+      }
+    },
+    "AgenticContextBody": {
+      "base": null,
+      "refs": {
+        "AgenticContext$ContextBody": "<p>The Markdown content of the context.</p>",
+        "CreateAgenticContextRequest$ContextBody": "<p>The Markdown content of the context, up to 1 MiB of UTF-8 text. Currently, you must specify this field.</p>"
+      }
+    },
+    "AgenticContextBodySizeBytes": {
+      "base": null,
+      "refs": {
+        "AgenticContext$ContextBodySizeBytes": "<p>The size of the context body, in UTF-8 bytes.</p>",
+        "AgenticContextMetadata$ContextBodySizeBytes": "<p>The size of the context body, in UTF-8 bytes.</p>"
+      }
+    },
+    "AgenticContextDescription": {
+      "base": null,
+      "refs": {
+        "AgenticContext$Description": "<p>The description of the context.</p>",
+        "AgenticContextMetadata$Description": "<p>The description of the context.</p>",
+        "AgenticContextSummary$Description": "<p>The description of the context.</p>",
+        "CreateAgenticContextRequest$Description": "<p>The description of the context.</p>"
+      }
+    },
+    "AgenticContextError": {
+      "base": "<p>Describes an agentic context that the service couldn't return.</p>",
+      "refs": {
+        "AgenticContextErrorList$member": null
+      }
+    },
+    "AgenticContextErrorCode": {
+      "base": null,
+      "refs": {
+        "AgenticContextError$ErrorCode": "<p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>"
+      }
+    },
+    "AgenticContextErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticContextMetadataResult$Errors": "<p>The identifiers that the service couldn't return, with the reason for each.</p>"
+      }
+    },
+    "AgenticContextId": {
+      "base": null,
+      "refs": {
+        "AgenticContext$Id": "<p>The identifier of the context.</p>",
+        "AgenticContextError$AgenticContextId": "<p>The identifier of the context.</p>",
+        "AgenticContextIdList$member": null,
+        "AgenticContextLookupIdList$member": null,
+        "AgenticContextMetadata$Id": "<p>The identifier of the context.</p>",
+        "AgenticContextSummary$Id": "<p>The identifier of the context.</p>",
+        "CreateAgenticContextResult$AgenticContextId": "<p>The identifier of the context.</p>",
+        "DeleteAgenticContextRequest$AgenticContextId": "<p>The identifier of the context.</p>",
+        "GetAgenticContextRequest$AgenticContextId": "<p>The identifier of the context.</p>",
+        "WorkspaceAgenticContext$Id": "<p>The identifier of the context.</p>",
+        "WorkspaceAgenticContextIdList$member": null
+      }
+    },
+    "AgenticContextIdList": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfiguration$AgenticContextIds": "<p>The identifiers of the contexts.</p>",
+        "CreateAgenticPersonaConfigurationRequest$AgenticContextIds": "<p>The identifiers of the contexts to add to WorkSpaces created with this configuration.</p>"
+      }
+    },
+    "AgenticContextLookupIdList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticContextMetadataRequest$AgenticContextIds": "<p>The identifiers of the contexts to describe. If you specify an identifier more than once, the response includes it only once.</p>"
+      }
+    },
+    "AgenticContextMetadata": {
+      "base": "<p>Describes an agentic context, without its body.</p>",
+      "refs": {
+        "AgenticContextMetadataList$member": null
+      }
+    },
+    "AgenticContextMetadataList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticContextMetadataResult$AgenticContextMetadata": "<p>The agentic context metadata.</p>"
+      }
+    },
+    "AgenticContextName": {
+      "base": null,
+      "refs": {
+        "AgenticContext$Name": "<p>The name of the context.</p>",
+        "AgenticContextMetadata$Name": "<p>The name of the context.</p>",
+        "AgenticContextSummary$Name": "<p>The name of the context.</p>",
+        "CreateAgenticContextRequest$Name": "<p>The name of the context.</p>",
+        "WorkspaceAgenticContext$Name": "<p>The name of the context.</p>"
+      }
+    },
+    "AgenticContextSummary": {
+      "base": "<p>Summary information about an agentic context.</p>",
+      "refs": {
+        "AgenticContextSummaryPage$member": null
+      }
+    },
+    "AgenticContextSummaryPage": {
+      "base": null,
+      "refs": {
+        "ListAgenticContextsResult$AgenticContextSummaries": "<p>The agentic context summaries.</p>"
+      }
+    },
+    "AgenticContextTargetFilePath": {
+      "base": null,
+      "refs": {
+        "AgenticContext$TargetFilePath": "<p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>.</p>",
+        "AgenticContextMetadata$TargetFilePath": "<p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>.</p>",
+        "CreateAgenticContextRequest$TargetFilePath": "<p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>. This is a file name, not a path. It can contain letters, digits, periods (.), underscores (_), and hyphens (-), can be 1–255 characters long, and can't be <code>.</code> or <code>..</code>.</p>"
+      }
+    },
+    "AgenticContextType": {
+      "base": null,
+      "refs": {
+        "AgenticContext$ContextType": "<p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>",
+        "AgenticContextMetadata$ContextType": "<p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>",
+        "AgenticContextSummary$ContextType": "<p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>",
+        "CreateAgenticContextRequest$ContextType": "<p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>",
+        "ListAgenticContextsRequest$ContextType": "<p>If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than <code>MaxResults</code> items, or none, even when more results are available. Continue to call the operation until the response doesn't include a <code>NextToken</code>.</p>",
+        "WorkspaceAgenticContext$ContextType": "<p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>"
+      }
+    },
+    "AgenticModelIdList": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfiguration$ModelIds": "<p>The identifiers of the models.</p>",
+        "CreateAgenticPersonaConfigurationRequest$ModelIds": "<p>The identifiers of the models that WorkSpaces created with this configuration can use. Specify 1–25 models. The models must be on your account's model list.</p>"
+      }
+    },
+    "AgenticPersonaConfiguration": {
+      "base": "<p>Describes an agentic persona configuration, which is a template of models, connectors, contexts, and enforced policies. When you create a WorkSpace with a persona configuration, the WorkSpace receives a copy of its settings.</p>",
+      "refs": {
+        "AgenticPersonaConfigurationList$member": null
+      }
+    },
+    "AgenticPersonaConfigurationDescription": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfiguration$Description": "<p>The description of the persona configuration.</p>",
+        "AgenticPersonaConfigurationSummary$Description": "<p>The description of the persona configuration.</p>",
+        "CreateAgenticPersonaConfigurationRequest$Description": "<p>The description of the persona configuration.</p>"
+      }
+    },
+    "AgenticPersonaConfigurationError": {
+      "base": "<p>Describes an agentic persona configuration that the service couldn't return.</p>",
+      "refs": {
+        "AgenticPersonaConfigurationErrorList$member": null
+      }
+    },
+    "AgenticPersonaConfigurationErrorCode": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfigurationError$ErrorCode": "<p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>"
+      }
+    },
+    "AgenticPersonaConfigurationErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticPersonaConfigurationResult$Errors": "<p>The identifiers that the service couldn't return, with the reason for each.</p>"
+      }
+    },
+    "AgenticPersonaConfigurationId": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfiguration$Id": "<p>The identifier of the persona configuration.</p>",
+        "AgenticPersonaConfigurationError$AgenticPersonaConfigurationId": "<p>The identifier of the persona configuration.</p>",
+        "AgenticPersonaConfigurationLookupIdList$member": null,
+        "AgenticPersonaConfigurationSummary$Id": "<p>The identifier of the persona configuration.</p>",
+        "CreateAgenticPersonaConfigurationResult$AgenticPersonaConfigurationId": "<p>The identifier of the persona configuration.</p>",
+        "DeleteAgenticPersonaConfigurationRequest$AgenticPersonaConfigurationId": "<p>The identifier of the persona configuration.</p>",
+        "WorkspaceRequest$AgenticPersonaConfigurationId": "<p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p> <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p> <p>The bundle must meet all of these requirements:</p> <ul> <li> <p>It runs Windows Server 2025.</p> </li> <li> <p>It uses the DCV (formerly WSP) protocol.</p> </li> <li> <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p> </li> <li> <p>It doesn't use the Value, Standard, or Performance compute type.</p> </li> </ul> <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p> <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>"
+      }
+    },
+    "AgenticPersonaConfigurationList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticPersonaConfigurationResult$AgenticPersonaConfigurations": "<p>The agentic persona configurations.</p>"
+      }
+    },
+    "AgenticPersonaConfigurationLookupIdList": {
+      "base": null,
+      "refs": {
+        "BatchGetAgenticPersonaConfigurationRequest$AgenticPersonaConfigurationIds": "<p>The identifiers of the persona configurations to describe. If you specify an identifier more than once, the response includes it only once.</p>"
+      }
+    },
+    "AgenticPersonaConfigurationName": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfiguration$Name": "<p>The name of the persona configuration.</p>",
+        "AgenticPersonaConfigurationSummary$Name": "<p>The name of the persona configuration.</p>",
+        "CreateAgenticPersonaConfigurationRequest$Name": "<p>The name of the persona configuration.</p>"
+      }
+    },
+    "AgenticPersonaConfigurationSummary": {
+      "base": "<p>Summary information about an agentic persona configuration.</p>",
+      "refs": {
+        "AgenticPersonaConfigurationSummaryPage$member": null
+      }
+    },
+    "AgenticPersonaConfigurationSummaryPage": {
+      "base": null,
+      "refs": {
+        "ListAgenticPersonaConfigurationsResult$AgenticPersonaConfigurationSummaries": "<p>The agentic persona configuration summaries.</p>"
+      }
+    },
+    "AgenticRuntimeErrorCode": {
+      "base": null,
+      "refs": {
+        "AgenticRuntimeState$ErrorCode": "<p>The check or operation that set the agent's health status. This field isn't returned when the health status is <code>AVAILABLE</code>, and might not be returned for other statuses. The service can add values, so make sure that your code handles values that aren't in the list of valid values.</p>"
+      }
+    },
+    "AgenticRuntimeErrorMessage": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicyAssociation$ErrorMessage": "<p>A description of why the policy wasn't applied to the agent. This field is usually returned when <code>ErrorCode</code> is returned.</p>",
+        "AgenticRuntimeState$ErrorMessage": "<p>A description of the agent's health status. This field isn't returned when the health status is <code>AVAILABLE</code>. It's returned for every other status, even when <code>ErrorCode</code> isn't returned.</p>",
+        "WorkspaceEnforcedPolicyAssociation$ErrorMessage": "<p>A description of why the policy wasn't applied to the WorkSpace. This field is usually returned when <code>ErrorCode</code> is returned.</p>"
+      }
+    },
+    "AgenticRuntimeState": {
+      "base": "<p>Describes the current health of the agent on a WorkSpace, as the agent reports it.</p>",
+      "refs": {
+        "AgenticWorkspaceConfiguration$AgenticRuntimeState": "<p>The health of the agent on the WorkSpace. This field isn't returned if the service can't get the agent's health.</p>"
+      }
+    },
+    "AgenticRuntimeStatus": {
+      "base": null,
+      "refs": {
+        "AgenticRuntimeState$Status": "<p>The health of the agent. <code>UNKNOWN</code> indicates that the service couldn't determine the agent's health, for example, because the WorkSpace isn't running.</p>"
+      }
+    },
+    "AgenticWorkspaceConfiguration": {
+      "base": "<p>Describes the agentic configuration of a WorkSpace.</p>",
+      "refs": {
+        "GetAgenticWorkspaceConfigurationResult$AgenticWorkspaceConfiguration": "<p>The agentic configuration of the WorkSpace.</p>"
       }
     },
     "Alias": {
@@ -336,6 +964,22 @@
         "ApplicationSettingsResponse$Status": "<p>Specifies whether persistent application settings are enabled for users during their pool sessions.</p>"
       }
     },
+    "AssociateAccountModelsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateAccountModelsResult": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateAgentEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateAgentEnforcedPolicyResult": {
+      "base": null,
+      "refs": {}
+    },
     "AssociateConnectionAliasRequest": {
       "base": null,
       "refs": {}
@@ -352,11 +996,43 @@
       "base": null,
       "refs": {}
     },
+    "AssociateWorkspaceAgenticConnectorsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateWorkspaceAgenticConnectorsResult": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateWorkspaceAgenticContextsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateWorkspaceAgenticContextsResult": {
+      "base": null,
+      "refs": {}
+    },
     "AssociateWorkspaceApplicationRequest": {
       "base": null,
       "refs": {}
     },
     "AssociateWorkspaceApplicationResult": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateWorkspaceEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateWorkspaceEnforcedPolicyResult": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateWorkspaceModelsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateWorkspaceModelsResult": {
       "base": null,
       "refs": {}
     },
@@ -425,6 +1101,62 @@
         "UpdateWorkspaceImagePermissionRequest$SharedAccountId": "<p>The identifier of the Amazon Web Services account to share or unshare the image with.</p> <important> <p>Before sharing the image, confirm that you are sharing to the correct Amazon Web Services account ID.</p> </important>",
         "WorkspaceImage$OwnerAccountId": "<p>The identifier of the Amazon Web Services account that owns the image.</p>"
       }
+    },
+    "BatchGetAgentEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgentEnforcedPolicyResult": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgentRuntimeRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgentRuntimeResult": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgenticConnectorRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgenticConnectorResult": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgenticContextMetadataRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgenticContextMetadataResult": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgenticPersonaConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetAgenticPersonaConfigurationResult": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetModelRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetModelResult": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetWorkspaceEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetWorkspaceEnforcedPolicyResult": {
+      "base": null,
+      "refs": {}
     },
     "BooleanObject": {
       "base": null,
@@ -664,7 +1396,7 @@
       }
     },
     "ConflictException": {
-      "base": "<p>The <code>TargetAccountId</code> is already linked or invited.</p>",
+      "base": "<p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>",
       "refs": {}
     },
     "ConnectClientAddIn": {
@@ -762,6 +1494,12 @@
         "CreateConnectionAliasRequest$ConnectionString": "<p>A connection string in the form of a fully qualified domain name (FQDN), such as <code>www.example.com</code>.</p> <important> <p>After you create a connection string, it is always associated to your Amazon Web Services account. You cannot recreate the same connection string with a different account, even if you delete all instances of it from the original account. The connection string is globally reserved for your account.</p> </important>"
       }
     },
+    "ContextFileName": {
+      "base": null,
+      "refs": {
+        "WorkspaceAgenticContext$FileName": "<p>The name of the Markdown file that the context is written to on the WorkSpace.</p>"
+      }
+    },
     "CopyWorkspaceImageRequest": {
       "base": null,
       "refs": {}
@@ -775,6 +1513,30 @@
       "refs": {}
     },
     "CreateAccountLinkInvitationResult": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAgentEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAgentEnforcedPolicyResult": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAgenticContextRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAgenticContextResult": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAgenticPersonaConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAgenticPersonaConfigurationResult": {
       "base": null,
       "refs": {}
     },
@@ -831,6 +1593,14 @@
       "refs": {}
     },
     "CreateWorkspaceBundleResult": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateWorkspaceEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateWorkspaceEnforcedPolicyResult": {
       "base": null,
       "refs": {}
     },
@@ -1014,6 +1784,30 @@
       "base": null,
       "refs": {}
     },
+    "DeleteAgentEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAgentEnforcedPolicyResult": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAgenticContextRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAgenticContextResult": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAgenticPersonaConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAgenticPersonaConfigurationResult": {
+      "base": null,
+      "refs": {}
+    },
     "DeleteClientBrandingRequest": {
       "base": null,
       "refs": {}
@@ -1059,6 +1853,14 @@
       "refs": {}
     },
     "DeleteWorkspaceBundleResult": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteWorkspaceEnforcedPolicyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteWorkspaceEnforcedPolicyResult": {
       "base": null,
       "refs": {}
     },
@@ -1418,6 +2220,14 @@
         "WorkspaceDirectory$DirectoryName": "<p>The name of the directory.</p>"
       }
     },
+    "DisassociateAccountModelsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateAccountModelsResult": {
+      "base": null,
+      "refs": {}
+    },
     "DisassociateConnectionAliasRequest": {
       "base": null,
       "refs": {}
@@ -1434,11 +2244,35 @@
       "base": null,
       "refs": {}
     },
+    "DisassociateWorkspaceAgenticConnectorsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateWorkspaceAgenticConnectorsResult": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateWorkspaceAgenticContextsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateWorkspaceAgenticContextsResult": {
+      "base": null,
+      "refs": {}
+    },
     "DisassociateWorkspaceApplicationRequest": {
       "base": null,
       "refs": {}
     },
     "DisassociateWorkspaceApplicationResult": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateWorkspaceModelsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateWorkspaceModelsResult": {
       "base": null,
       "refs": {}
     },
@@ -1484,6 +2318,42 @@
       "refs": {
         "ModifyEndpointEncryptionModeRequest$EndpointEncryptionMode": "<p>The encryption mode used for endpoint connections when streaming to WorkSpaces Personal or WorkSpace Pools.</p>",
         "WorkspaceDirectory$EndpointEncryptionMode": "<p>Endpoint encryption mode that allows you to configure the specified directory between Standard TLS and FIPS 140-2 validated mode.</p>"
+      }
+    },
+    "EnforcedPolicyBody": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicy$PolicyBody": "<p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long.</p>",
+        "CreateAgentEnforcedPolicyRequest$PolicyBody": "<p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>",
+        "CreateWorkspaceEnforcedPolicyRequest$PolicyBody": "<p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>",
+        "WorkspaceEnforcedPolicy$PolicyBody": "<p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long.</p>"
+      }
+    },
+    "EnforcedPolicyErrorCode": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicyAssociation$ErrorCode": "<p>The reason that the policy wasn't applied. This field is returned only when <code>SyncStatus</code> is <code>FAILED</code> because of this policy. If <code>SyncStatus</code> is <code>FAILED</code> and this field isn't returned, the failure has another cause.</p>",
+        "WorkspaceEnforcedPolicyAssociation$ErrorCode": "<p>The reason that the policy wasn't applied. This field is returned only when <code>SyncStatus</code> is <code>FAILED</code> because of this policy. If <code>SyncStatus</code> is <code>FAILED</code> and this field isn't returned, the failure has another cause.</p>"
+      }
+    },
+    "EnforcedPolicyName": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicy$Name": "<p>The name of the agent-enforced policy.</p>",
+        "AgentEnforcedPolicyListSummary$Name": "<p>The name of the agent-enforced policy.</p>",
+        "AgentEnforcedPolicySummary$Name": "<p>The name of the agent-enforced policy.</p>",
+        "CreateAgentEnforcedPolicyRequest$Name": "<p>The name of the agent-enforced policy.</p>",
+        "CreateWorkspaceEnforcedPolicyRequest$Name": "<p>The name of the WorkSpace-enforced policy.</p>",
+        "WorkspaceEnforcedPolicy$Name": "<p>The name of the WorkSpace-enforced policy.</p>",
+        "WorkspaceEnforcedPolicyListSummary$Name": "<p>The name of the WorkSpace-enforced policy.</p>",
+        "WorkspaceEnforcedPolicySummary$Name": "<p>The name of the WorkSpace-enforced policy.</p>"
+      }
+    },
+    "EnforcedPolicySyncStatus": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicyAssociation$SyncStatus": "<p>Whether the policy is applied:</p> <ul> <li> <p> <code>PENDING_UPDATE</code> – The WorkSpace hasn't confirmed the policy yet.</p> </li> <li> <p> <code>IN_SYNC</code> – The policy is applied.</p> </li> <li> <p> <code>FAILED</code> – The policy isn't applied.</p> </li> </ul> <p>This field isn't returned if the service can't determine the status. Don't treat a missing value as <code>IN_SYNC</code>.</p>",
+        "WorkspaceEnforcedPolicyAssociation$SyncStatus": "<p>Whether the policy is applied:</p> <ul> <li> <p> <code>PENDING_UPDATE</code> – The WorkSpace hasn't confirmed the policy yet.</p> </li> <li> <p> <code>IN_SYNC</code> – The policy is applied.</p> </li> <li> <p> <code>FAILED</code> – The policy isn't applied.</p> </li> </ul> <p>This field isn't returned if the service can't determine the status. Don't treat a missing value as <code>IN_SYNC</code>.</p>"
       }
     },
     "ErrorCode": {
@@ -1534,6 +2404,7 @@
         "InvalidResourceStateException$message": null,
         "OperationInProgressException$message": null,
         "OperationNotSupportedException$message": "<p>The exception error message.</p>",
+        "PolicyApplyFailedException$message": "<p>The exception error message.</p>",
         "ResourceAlreadyExistsException$message": null,
         "ResourceAssociatedException$message": null,
         "ResourceCreationFailedException$message": null,
@@ -1541,10 +2412,38 @@
         "ResourceLimitExceededException$message": "<p>The exception error message.</p>",
         "ResourceNotFoundException$message": "<p>The resource could not be found.</p>",
         "ResourceUnavailableException$message": "<p>The exception error message.</p>",
+        "ServiceQuotaExceededException$message": "<p>The exception error message.</p>",
+        "ThrottlingException$message": "<p>The exception error message.</p>",
         "UnsupportedNetworkConfigurationException$message": null,
         "UnsupportedWorkspaceConfigurationException$message": null,
         "ValidationException$message": null,
         "WorkspacesDefaultRoleNotFoundException$message": null
+      }
+    },
+    "ExceptionQuotaCode": {
+      "base": null,
+      "refs": {
+        "ServiceQuotaExceededException$QuotaCode": "<p>The code of the quota that would be exceeded. This field is present only when known.</p>"
+      }
+    },
+    "ExceptionResourceId": {
+      "base": null,
+      "refs": {
+        "ConflictException$ResourceId": "<p>The identifier of the existing resource that the request conflicts with. This field is present only when known.</p>",
+        "ServiceQuotaExceededException$ResourceId": "<p>The identifier of the resource whose quota would be exceeded. This field is present only when known.</p>"
+      }
+    },
+    "ExceptionResourceType": {
+      "base": null,
+      "refs": {
+        "ResourceNotFoundException$ResourceType": "<p>The type of the resource that wasn't found. This field is present only when known.</p>",
+        "ServiceQuotaExceededException$ResourceType": "<p>The type of the resource whose quota would be exceeded. This field is present only when known.</p>"
+      }
+    },
+    "ExceptionServiceCode": {
+      "base": null,
+      "refs": {
+        "ServiceQuotaExceededException$ServiceCode": "<p>The code of the service that owns the quota. This field is present only when known.</p>"
       }
     },
     "FailedCreateStandbyWorkspacesRequest": {
@@ -1619,6 +2518,30 @@
       "base": null,
       "refs": {}
     },
+    "GetAgenticAccountSetupRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgenticAccountSetupResult": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgenticContextRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgenticContextResult": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgenticWorkspaceConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgenticWorkspaceConfigurationResult": {
+      "base": null,
+      "refs": {}
+    },
     "GlobalAcceleratorForDirectory": {
       "base": "<p>Describes the Global Accelerator for directory</p>",
       "refs": {
@@ -1635,6 +2558,16 @@
       "base": "<p>Specifies the configurations of the identity center.</p>",
       "refs": {
         "WorkspaceDirectory$IDCConfig": "<p>Specifies details about identity center configurations.</p>"
+      }
+    },
+    "IdempotencyToken": {
+      "base": null,
+      "refs": {
+        "CreateAgentEnforcedPolicyRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another agent-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>",
+        "CreateAgenticContextRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another context.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the context created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>",
+        "CreateAgenticPersonaConfigurationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another persona configuration.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the persona configuration created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>",
+        "CreateWorkspaceEnforcedPolicyRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another WorkSpace-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>",
+        "StartAgenticAccountSetupRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is <code>NOT_SET_UP</code> or <code>SETUP_FAILED</code>; otherwise the current setup is returned.</p>"
       }
     },
     "IdleDisconnectTimeoutInSeconds": {
@@ -1753,7 +2686,7 @@
       }
     },
     "InternalServerException": {
-      "base": "<p>Unexpected server error occured.</p>",
+      "base": "<p>An unexpected server error occurred. Retry your request.</p>",
       "refs": {}
     },
     "InternetFallbackProtocol": {
@@ -1909,7 +2842,19 @@
         "DescribeWorkspaceImagesRequest$MaxResults": "<p>The maximum number of items to return.</p>",
         "DescribeWorkspacesPoolsRequest$Limit": "<p>The maximum number of items to return.</p>",
         "DescribeWorkspacesRequest$Limit": "<p>The maximum number of items to return.</p>",
-        "ListAccountLinksRequest$MaxResults": "<p>The maximum number of accounts to return.</p>"
+        "ListAccountLinksRequest$MaxResults": "<p>The maximum number of accounts to return.</p>",
+        "ListAgenticConnectorsRequest$MaxResults": "<p>The maximum number of items to return. Valid range: 1–25. The default is 25.</p>"
+      }
+    },
+    "Limit100": {
+      "base": null,
+      "refs": {
+        "ListAccountModelsRequest$MaxResults": "<p>The maximum number of items to return. Valid range: 1–100.</p>",
+        "ListAgentEnforcedPoliciesRequest$MaxResults": "<p>The maximum number of items to return. Valid range: 1–100.</p>",
+        "ListAgenticContextsRequest$MaxResults": "<p>The maximum number of items to return. Valid range: 1–100.</p>",
+        "ListAgenticPersonaConfigurationsRequest$MaxResults": "<p>The maximum number of items to return. Valid range: 1–100.</p>",
+        "ListSupportedModelsRequest$MaxResults": "<p>The maximum number of items to return. Valid range: 1–100.</p>",
+        "ListWorkspaceEnforcedPoliciesRequest$MaxResults": "<p>The maximum number of items to return. Valid range: 1–100.</p>"
       }
     },
     "Limit50": {
@@ -1942,11 +2887,67 @@
       "base": null,
       "refs": {}
     },
+    "ListAccountModelsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAccountModelsResult": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgentEnforcedPoliciesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgentEnforcedPoliciesResult": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgenticConnectorsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgenticConnectorsResult": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgenticContextsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgenticContextsResult": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgenticPersonaConfigurationsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAgenticPersonaConfigurationsResult": {
+      "base": null,
+      "refs": {}
+    },
     "ListAvailableManagementCidrRangesRequest": {
       "base": null,
       "refs": {}
     },
     "ListAvailableManagementCidrRangesResult": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSupportedModelsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSupportedModelsResult": {
+      "base": null,
+      "refs": {}
+    },
+    "ListWorkspaceEnforcedPoliciesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListWorkspaceEnforcedPoliciesResult": {
       "base": null,
       "refs": {}
     },
@@ -2016,6 +3017,77 @@
     "MigrateWorkspaceResult": {
       "base": null,
       "refs": {}
+    },
+    "Model": {
+      "base": "<p>Describes a model from the supported model catalog.</p>",
+      "refs": {
+        "ModelList$member": null
+      }
+    },
+    "ModelError": {
+      "base": "<p>Describes a model that the service couldn't return.</p>",
+      "refs": {
+        "ModelErrorList$member": null
+      }
+    },
+    "ModelErrorCode": {
+      "base": null,
+      "refs": {
+        "ModelError$ErrorCode": "<p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>"
+      }
+    },
+    "ModelErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetModelResult$Errors": "<p>The identifiers that the service couldn't return, with the reason for each.</p>"
+      }
+    },
+    "ModelId": {
+      "base": null,
+      "refs": {
+        "AccountModel$ModelId": "<p>The identifier of the model.</p>",
+        "AccountModelIdList$member": null,
+        "AgenticModelIdList$member": null,
+        "Model$ModelId": "<p>The identifier of the model.</p>",
+        "ModelError$ModelId": "<p>The identifier of the model.</p>",
+        "ModelLookupIdList$member": null,
+        "ModelSummary$ModelId": "<p>The identifier of the model.</p>",
+        "WorkspaceModel$Id": "<p>The identifier of the model.</p>",
+        "WorkspaceModelIdList$member": null
+      }
+    },
+    "ModelList": {
+      "base": null,
+      "refs": {
+        "BatchGetModelResult$Models": "<p>The models.</p>"
+      }
+    },
+    "ModelLookupIdList": {
+      "base": null,
+      "refs": {
+        "BatchGetModelRequest$ModelIds": "<p>The identifiers of the models to describe. If you specify an identifier more than once, the response includes it only once.</p>"
+      }
+    },
+    "ModelName": {
+      "base": null,
+      "refs": {
+        "AccountModel$Name": "<p>The name of the model. This field is absent when the model is no longer in the supported model catalog.</p>",
+        "Model$Name": "<p>The name of the model.</p>",
+        "ModelSummary$Name": "<p>The name of the model.</p>",
+        "WorkspaceModel$Name": "<p>The name of the model.</p>"
+      }
+    },
+    "ModelSummary": {
+      "base": "<p>Summary information about a model in the supported model catalog.</p>",
+      "refs": {
+        "ModelSummaryList$member": null
+      }
+    },
+    "ModelSummaryList": {
+      "base": null,
+      "refs": {
+        "ListSupportedModelsResult$ModelSummaries": "<p>The model summaries.</p>"
+      }
     },
     "ModificationResourceEnum": {
       "base": null,
@@ -2143,11 +3215,11 @@
         "BundleResourceAssociation$AssociatedResourceId": "<p>The identifier of the associated resource.</p>",
         "ClientPropertiesResult$ResourceId": "<p>The resource identifier, in the form of a directory ID.</p>",
         "ConnectionAliasAssociation$ResourceId": "<p>The identifier of the directory associated with a connection alias.</p>",
-        "CreateTagsRequest$ResourceId": "<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.</p>",
-        "DeleteTagsRequest$ResourceId": "<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.</p>",
+        "CreateTagsRequest$ResourceId": "<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>",
+        "DeleteTagsRequest$ResourceId": "<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>",
         "DescribeConnectionAliasesRequest$ResourceId": "<p>The identifier of the directory associated with the connection alias.</p>",
         "DescribeCustomWorkspaceImageImportResult$ImageBuilderInstanceId": "<p>The image builder instance ID of the WorkSpace image.</p>",
-        "DescribeTagsRequest$ResourceId": "<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.</p>",
+        "DescribeTagsRequest$ResourceId": "<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>",
         "ImageResourceAssociation$AssociatedResourceId": "<p>The identifier of the associated resource.</p>",
         "ModifyClientPropertiesRequest$ResourceId": "<p>The resource identifiers, in the form of directory IDs.</p>",
         "NetworkAccessConfiguration$EniPrivateIpAddress": "<p>The private IP address of the elastic network interface that is attached to instances in your VPC.</p>",
@@ -2163,6 +3235,24 @@
         "WorkSpaceApplication$Name": "<p>The name of the WorkSpace application.</p>",
         "WorkspaceBundle$Name": "<p>The name of the bundle.</p>",
         "WorkspaceResourceAssociation$AssociatedResourceId": "<p>The identifier of the associated resource.</p>"
+      }
+    },
+    "OAuthClientId": {
+      "base": null,
+      "refs": {
+        "AgenticConnectorOAuthConfig$ClientId": "<p>The OAuth client ID.</p>"
+      }
+    },
+    "OAuthScope": {
+      "base": null,
+      "refs": {
+        "OAuthScopes$member": null
+      }
+    },
+    "OAuthScopes": {
+      "base": null,
+      "refs": {
+        "AgenticConnectorOAuthConfig$Scopes": "<p>The OAuth scopes to request.</p>"
       }
     },
     "OSVersion": {
@@ -2245,8 +3335,22 @@
         "DescribeWorkspacesResult$NextToken": "<p>The token to use to retrieve the next page of results. This value is null when there are no more results to return. </p>",
         "ListAccountLinksRequest$NextToken": "<p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>",
         "ListAccountLinksResult$NextToken": "<p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>",
+        "ListAccountModelsRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
+        "ListAccountModelsResult$NextToken": "<p>The token to use to retrieve the next page of results, or null if there are no more results.</p>",
+        "ListAgentEnforcedPoliciesRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
+        "ListAgentEnforcedPoliciesResult$NextToken": "<p>The token to use to retrieve the next page of results, or null if there are no more results.</p>",
+        "ListAgenticConnectorsRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
+        "ListAgenticConnectorsResult$NextToken": "<p>The token to use to retrieve the next page of results, or null if there are no more results.</p>",
+        "ListAgenticContextsRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
+        "ListAgenticContextsResult$NextToken": "<p>The token to use to retrieve the next page of results, or null if there are no more results.</p>",
+        "ListAgenticPersonaConfigurationsRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
+        "ListAgenticPersonaConfigurationsResult$NextToken": "<p>The token to use to retrieve the next page of results, or null if there are no more results.</p>",
         "ListAvailableManagementCidrRangesRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
-        "ListAvailableManagementCidrRangesResult$NextToken": "<p>The token to use to retrieve the next page of results. This value is null when there are no more results to return. </p>"
+        "ListAvailableManagementCidrRangesResult$NextToken": "<p>The token to use to retrieve the next page of results. This value is null when there are no more results to return. </p>",
+        "ListSupportedModelsRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
+        "ListSupportedModelsResult$NextToken": "<p>The token to use to retrieve the next page of results, or null if there are no more results.</p>",
+        "ListWorkspaceEnforcedPoliciesRequest$NextToken": "<p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>",
+        "ListWorkspaceEnforcedPoliciesResult$NextToken": "<p>The token to use to retrieve the next page of results, or null if there are no more results.</p>"
       }
     },
     "PendingCreateStandbyWorkspacesRequest": {
@@ -2272,6 +3376,10 @@
       "refs": {
         "ImportCustomWorkspaceImageRequest$Platform": "<p>The platform for the WorkSpace image source.</p>"
       }
+    },
+    "PolicyApplyFailedException": {
+      "base": "<p>The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call <code>GetAgenticWorkspaceConfiguration</code>.</p>",
+      "refs": {}
     },
     "PoolsRunningMode": {
       "base": null,
@@ -2418,6 +3526,19 @@
       "base": "<p>The resource could not be found.</p>",
       "refs": {}
     },
+    "ResourceOwnerType": {
+      "base": null,
+      "refs": {
+        "AgentEnforcedPolicy$Owner": "<p>The owner of the agent-enforced policy:</p> <ul> <li> <p> <code>SELF</code> – Your account owns the policy.</p> </li> <li> <p> <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p> </li> </ul>",
+        "AgentEnforcedPolicyListSummary$Owner": "<p>The owner of the agent-enforced policy:</p> <ul> <li> <p> <code>SELF</code> – Your account owns the policy.</p> </li> <li> <p> <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p> </li> </ul>",
+        "AgentEnforcedPolicySummary$Owner": "<p>The owner of the agent-enforced policy:</p> <ul> <li> <p> <code>SELF</code> – Your account owns the policy.</p> </li> <li> <p> <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p> </li> </ul>",
+        "ListAgentEnforcedPoliciesRequest$Owner": "<p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>",
+        "ListWorkspaceEnforcedPoliciesRequest$Owner": "<p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>",
+        "WorkspaceEnforcedPolicy$Owner": "<p>The owner of the WorkSpace-enforced policy:</p> <ul> <li> <p> <code>SELF</code> – Your account owns the policy.</p> </li> <li> <p> <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p> </li> </ul>",
+        "WorkspaceEnforcedPolicyListSummary$Owner": "<p>The owner of the WorkSpace-enforced policy:</p> <ul> <li> <p> <code>SELF</code> – Your account owns the policy.</p> </li> <li> <p> <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p> </li> </ul>",
+        "WorkspaceEnforcedPolicySummary$Owner": "<p>The owner of the WorkSpace-enforced policy:</p> <ul> <li> <p> <code>SELF</code> – Your account owns the policy.</p> </li> <li> <p> <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p> </li> </ul>"
+      }
+    },
     "ResourceUnavailableException": {
       "base": "<p>The specified resource is not available.</p>",
       "refs": {}
@@ -2492,6 +3613,8 @@
       "base": null,
       "refs": {
         "ActiveDirectoryConfig$ServiceAccountSecretArn": "<p>Indicates the secret ARN on the service account.</p>",
+        "AgenticConnector$ApiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the API key, when <code>AuthType</code> is <code>API_KEY</code>. This field is absent when <code>AuthType</code> isn't <code>API_KEY</code>.</p>",
+        "AgenticConnectorOAuthConfig$ClientSecretArn": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the OAuth client secret.</p>",
         "MicrosoftEntraConfig$ApplicationConfigSecretArn": "<p>The Amazon Resource Name (ARN) of the application config.</p>"
       }
     },
@@ -2509,6 +3632,10 @@
         "ModifySelfservicePermissionsRequest$SelfservicePermissions": "<p>The permissions to enable or disable self-service capabilities.</p>",
         "WorkspaceDirectory$SelfservicePermissions": "<p>The default self-service permissions for WorkSpaces in the directory.</p>"
       }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>",
+      "refs": {}
     },
     "SessionConnectionState": {
       "base": null,
@@ -2572,6 +3699,14 @@
       "refs": {
         "Workspace$StandbyWorkspacesProperties": "<p>The properties of the standby WorkSpace</p>"
       }
+    },
+    "StartAgenticAccountSetupRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StartAgenticAccountSetupResult": {
+      "base": null,
+      "refs": {}
     },
     "StartRequest": {
       "base": "<p>Information used to start a WorkSpace.</p>",
@@ -2709,11 +3844,15 @@
       "base": null,
       "refs": {
         "CopyWorkspaceImageRequest$Tags": "<p>The tags for the image.</p>",
+        "CreateAgentEnforcedPolicyRequest$Tags": "<p>The tags to add to the agent-enforced policy. Each tag key can appear only once.</p>",
+        "CreateAgenticContextRequest$Tags": "<p>The tags to add to the context. Each tag key can appear only once.</p>",
+        "CreateAgenticPersonaConfigurationRequest$Tags": "<p>The tags to add to the persona configuration.</p>",
         "CreateConnectionAliasRequest$Tags": "<p>The tags to associate with the connection alias.</p>",
         "CreateIpGroupRequest$Tags": "<p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>",
         "CreateTagsRequest$Tags": "<p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>",
         "CreateUpdatedWorkspaceImageRequest$Tags": "<p>The tags that you want to add to the new updated WorkSpace image.</p> <note> <p>To add tags at the same time when you're creating the updated image, you must create an IAM policy that grants your IAM user permissions to use <code>workspaces:CreateTags</code>. </p> </note>",
         "CreateWorkspaceBundleRequest$Tags": "<p>The tags associated with the bundle.</p> <note> <p>To add tags at the same time when you're creating the bundle, you must create an IAM policy that grants your IAM user permissions to use <code>workspaces:CreateTags</code>. </p> </note>",
+        "CreateWorkspaceEnforcedPolicyRequest$Tags": "<p>The tags to add to the WorkSpace-enforced policy. Each tag key can appear only once.</p>",
         "CreateWorkspaceImageRequest$Tags": "<p>The tags that you want to add to the new WorkSpace image. To add tags when you're creating the image, you must create an IAM policy that grants your IAM user permission to use <code>workspaces:CreateTags</code>.</p>",
         "CreateWorkspacesPoolRequest$Tags": "<p>The tags for the pool.</p>",
         "DescribeTagsResult$TagList": "<p>The tags.</p>",
@@ -2779,6 +3918,10 @@
       "base": null,
       "refs": {}
     },
+    "ThrottlingException": {
+      "base": "<p>The request was throttled. Retry the request with exponential backoff.</p>",
+      "refs": {}
+    },
     "TimeoutSettings": {
       "base": "<p>Describes the timeout settings for a pool of WorkSpaces.</p>",
       "refs": {
@@ -2791,6 +3934,15 @@
       "base": null,
       "refs": {
         "AccountModification$StartTime": "<p>The timestamp when the modification of the BYOL configuration was started.</p>",
+        "AgentEnforcedPolicy$CreatedAt": "<p>The time when the agent-enforced policy was created.</p>",
+        "AgentEnforcedPolicySummary$CreatedAt": "<p>The time when the agent-enforced policy was created.</p>",
+        "AgenticConnector$CreatedAt": "<p>The creation time of the connector. You might not see this field for every connector.</p>",
+        "AgenticConnector$UpdatedAt": "<p>The time when the connector's activation status last changed for your account. Your account doesn't see this field for a connector it has never activated.</p>",
+        "AgenticContext$CreatedAt": "<p>The time when the context was created.</p>",
+        "AgenticContext$UpdatedAt": "<p>The time when the context was last updated.</p>",
+        "AgenticContextMetadata$CreatedAt": "<p>The time when the context was created.</p>",
+        "AgenticContextMetadata$UpdatedAt": "<p>The time when the context was last updated.</p>",
+        "AgenticPersonaConfiguration$CreatedAt": "<p>The time when the persona configuration was created.</p>",
         "ApplicationResourceAssociation$Created": "<p>The time the association was created.</p>",
         "ApplicationResourceAssociation$LastUpdatedTime": "<p>The time the association status was last updated.</p>",
         "BundleResourceAssociation$Created": "<p>The time the association is created.</p>",
@@ -2808,6 +3960,8 @@
         "WorkspaceBundle$CreationTime": "<p>The time when the bundle was created.</p>",
         "WorkspaceConnectionStatus$ConnectionStateCheckTimestamp": "<p>The timestamp of the connection status check.</p>",
         "WorkspaceConnectionStatus$LastKnownUserConnectionTimestamp": "<p>The timestamp of the last known user connection.</p>",
+        "WorkspaceEnforcedPolicy$CreatedAt": "<p>The time when the WorkSpace-enforced policy was created.</p>",
+        "WorkspaceEnforcedPolicySummary$CreatedAt": "<p>The time when the WorkSpace-enforced policy was created.</p>",
         "WorkspaceImage$Created": "<p>The date when the image was created. If the image has been shared, the Amazon Web Services account that the image has been shared with sees the original creation date of the image.</p>",
         "WorkspaceResourceAssociation$Created": "<p>The time the association is created.</p>",
         "WorkspaceResourceAssociation$LastUpdatedTime": "<p>The time the association status was last updated.</p>",
@@ -2822,6 +3976,14 @@
     },
     "UnsupportedWorkspaceConfigurationException": {
       "base": "<p>The configuration of this WorkSpace is not supported for this operation. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/required-service-components.html\">Required Configuration and Service Components for WorkSpaces </a>.</p>",
+      "refs": {}
+    },
+    "UpdateAgenticConnectorActivationStatusRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAgenticConnectorActivationStatusResult": {
+      "base": null,
       "refs": {}
     },
     "UpdateConnectClientAddInRequest": {
@@ -2942,7 +4104,7 @@
       }
     },
     "ValidationException": {
-      "base": "<p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>",
+      "base": "<p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>",
       "refs": {}
     },
     "VolumeEncryptionKey": {
@@ -3040,6 +4202,50 @@
         "WorkspaceDirectory$WorkspaceAccessProperties": "<p>The devices and operating systems that users can use to access WorkSpaces.</p>"
       }
     },
+    "WorkspaceAgentRuntime": {
+      "base": "<p>Describes the agent runtime of a WorkSpace.</p>",
+      "refs": {
+        "AgenticWorkspaceConfiguration$AgentRuntime": "<p>The agent runtime of the WorkSpace.</p>"
+      }
+    },
+    "WorkspaceAgenticConnector": {
+      "base": "<p>Describes an agentic connector associated with a WorkSpace.</p>",
+      "refs": {
+        "WorkspaceAgenticConnectorList$member": null
+      }
+    },
+    "WorkspaceAgenticConnectorIdList": {
+      "base": null,
+      "refs": {
+        "AssociateWorkspaceAgenticConnectorsRequest$AgenticConnectorIds": "<p>The identifiers of the connectors to associate.</p>",
+        "DisassociateWorkspaceAgenticConnectorsRequest$AgenticConnectorIds": "<p>The identifiers of the connectors to disassociate.</p>"
+      }
+    },
+    "WorkspaceAgenticConnectorList": {
+      "base": null,
+      "refs": {
+        "AgenticWorkspaceConfiguration$Connectors": "<p>The connectors associated with the WorkSpace.</p>"
+      }
+    },
+    "WorkspaceAgenticContext": {
+      "base": "<p>Describes an agentic context associated with a WorkSpace.</p>",
+      "refs": {
+        "WorkspaceAgenticContextList$member": null
+      }
+    },
+    "WorkspaceAgenticContextIdList": {
+      "base": null,
+      "refs": {
+        "AssociateWorkspaceAgenticContextsRequest$AgenticContextIds": "<p>The identifiers of the contexts to associate.</p>",
+        "DisassociateWorkspaceAgenticContextsRequest$AgenticContextIds": "<p>The identifiers of the contexts to disassociate.</p>"
+      }
+    },
+    "WorkspaceAgenticContextList": {
+      "base": null,
+      "refs": {
+        "AgenticWorkspaceConfiguration$Contexts": "<p>The contexts associated with the WorkSpace.</p>"
+      }
+    },
     "WorkspaceBundle": {
       "base": "<p>Describes a WorkSpace bundle.</p>",
       "refs": {
@@ -3063,6 +4269,12 @@
       "base": null,
       "refs": {
         "WorkspaceBundle$State": "<p>The state of the WorkSpace bundle.</p>"
+      }
+    },
+    "WorkspaceCategory": {
+      "base": null,
+      "refs": {
+        "Workspace$WorkspaceCategory": "<p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>"
       }
     },
     "WorkspaceConnectionStatus": {
@@ -3123,6 +4335,81 @@
         "WorkspaceDirectory$DirectoryType": "<p>The directory type.</p>"
       }
     },
+    "WorkspaceEnforcedPolicy": {
+      "base": "<p>Describes a WorkSpace-enforced policy.</p>",
+      "refs": {
+        "WorkspaceEnforcedPolicyList$member": null
+      }
+    },
+    "WorkspaceEnforcedPolicyAssociation": {
+      "base": "<p>Describes the WorkSpace-enforced policy associated with a WorkSpace, and whether the WorkSpace has applied it.</p>",
+      "refs": {
+        "AgenticWorkspaceConfiguration$WorkspaceEnforcedPolicy": "<p>The WorkSpace-enforced policy associated with the WorkSpace. This field is absent if none is associated.</p>"
+      }
+    },
+    "WorkspaceEnforcedPolicyError": {
+      "base": "<p>Describes a WorkSpace-enforced policy that the service couldn't return.</p>",
+      "refs": {
+        "WorkspaceEnforcedPolicyErrorList$member": null
+      }
+    },
+    "WorkspaceEnforcedPolicyErrorCode": {
+      "base": null,
+      "refs": {
+        "WorkspaceEnforcedPolicyError$ErrorCode": "<p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>"
+      }
+    },
+    "WorkspaceEnforcedPolicyErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetWorkspaceEnforcedPolicyResult$Errors": "<p>The identifiers that the service couldn't return, with the reason for each.</p>"
+      }
+    },
+    "WorkspaceEnforcedPolicyId": {
+      "base": null,
+      "refs": {
+        "AgenticPersonaConfiguration$WorkspaceEnforcedPolicyId": "<p>The identifier of the WorkSpace-enforced policy.</p>",
+        "AssociateWorkspaceEnforcedPolicyRequest$PolicyId": "<p>The identifier of the policy.</p>",
+        "CreateAgenticPersonaConfigurationRequest$WorkspaceEnforcedPolicyId": "<p>The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.</p>",
+        "DeleteWorkspaceEnforcedPolicyRequest$PolicyId": "<p>The identifier of the policy.</p>",
+        "WorkspaceEnforcedPolicy$Id": "<p>The identifier of the WorkSpace-enforced policy.</p>",
+        "WorkspaceEnforcedPolicyAssociation$PolicyId": "<p>The identifier of the policy.</p>",
+        "WorkspaceEnforcedPolicyError$PolicyId": "<p>The identifier of the policy.</p>",
+        "WorkspaceEnforcedPolicyListSummary$Id": "<p>The identifier of the WorkSpace-enforced policy.</p>",
+        "WorkspaceEnforcedPolicyLookupIdList$member": null,
+        "WorkspaceEnforcedPolicySummary$Id": "<p>The identifier of the WorkSpace-enforced policy.</p>"
+      }
+    },
+    "WorkspaceEnforcedPolicyList": {
+      "base": null,
+      "refs": {
+        "BatchGetWorkspaceEnforcedPolicyResult$Policies": "<p>The policies.</p>"
+      }
+    },
+    "WorkspaceEnforcedPolicyListSummary": {
+      "base": "<p>Summary information about a WorkSpace-enforced policy in a list.</p>",
+      "refs": {
+        "WorkspaceEnforcedPolicyListSummaryPage$member": null
+      }
+    },
+    "WorkspaceEnforcedPolicyListSummaryPage": {
+      "base": null,
+      "refs": {
+        "ListWorkspaceEnforcedPoliciesResult$PolicySummaries": "<p>The policy summaries.</p>"
+      }
+    },
+    "WorkspaceEnforcedPolicyLookupIdList": {
+      "base": null,
+      "refs": {
+        "BatchGetWorkspaceEnforcedPolicyRequest$PolicyIds": "<p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>"
+      }
+    },
+    "WorkspaceEnforcedPolicySummary": {
+      "base": "<p>Summary information about a WorkSpace-enforced policy.</p>",
+      "refs": {
+        "CreateWorkspaceEnforcedPolicyResult$PolicySummary": "<p>Summary information about the new policy. The response doesn't include the policy document.</p>"
+      }
+    },
     "WorkspaceErrorCode": {
       "base": null,
       "refs": {
@@ -3134,13 +4421,22 @@
     "WorkspaceId": {
       "base": null,
       "refs": {
+        "AssociateAgentEnforcedPolicyRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "AssociateWorkspaceAgenticConnectorsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "AssociateWorkspaceAgenticContextsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
         "AssociateWorkspaceApplicationRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "AssociateWorkspaceEnforcedPolicyRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "AssociateWorkspaceModelsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
         "CreateWorkspaceImageRequest$WorkspaceId": "<p>The identifier of the source WorkSpace</p>",
         "DeployWorkspaceApplicationsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
         "DescribeWorkspaceAssociationsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
         "DescribeWorkspaceSnapshotsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "DisassociateWorkspaceAgenticConnectorsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "DisassociateWorkspaceAgenticContextsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
         "DisassociateWorkspaceApplicationRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "DisassociateWorkspaceModelsRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
         "FailedWorkspaceChangeRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
+        "GetAgenticWorkspaceConfigurationRequest$WorkspaceId": "<p>The identifier of the WorkSpace.</p>",
         "MigrateWorkspaceRequest$SourceWorkspaceId": "<p>The identifier of the WorkSpace to migrate from.</p>",
         "MigrateWorkspaceResult$SourceWorkspaceId": "<p>The original identifier of the WorkSpace that is being migrated.</p>",
         "MigrateWorkspaceResult$TargetWorkspaceId": "<p>The new identifier of the WorkSpace that is being migrated. If the migration does not succeed, the target WorkSpace ID will not be used, and the WorkSpace will still have the original WorkSpace ID.</p>",
@@ -3273,6 +4569,25 @@
       "refs": {
         "CreateWorkspacesResult$PendingRequests": "<p>Information about the WorkSpaces that were created.</p> <p>Because this operation is asynchronous, the identifier returned is not immediately available for use with other operations. For example, if you call <a>DescribeWorkspaces</a> before the WorkSpace is created, the information returned can be incomplete.</p>",
         "DescribeWorkspacesResult$Workspaces": "<p>Information about the WorkSpaces.</p> <p>Because <a>CreateWorkspaces</a> is an asynchronous operation, some of the returned information could be incomplete.</p>"
+      }
+    },
+    "WorkspaceModel": {
+      "base": "<p>Describes a model associated with a WorkSpace.</p>",
+      "refs": {
+        "WorkspaceModelList$member": null
+      }
+    },
+    "WorkspaceModelIdList": {
+      "base": null,
+      "refs": {
+        "AssociateWorkspaceModelsRequest$ModelIds": "<p>The identifiers of the models to associate.</p>",
+        "DisassociateWorkspaceModelsRequest$ModelIds": "<p>The identifiers of the models to disassociate.</p>"
+      }
+    },
+    "WorkspaceModelList": {
+      "base": null,
+      "refs": {
+        "AgenticWorkspaceConfiguration$Models": "<p>The models associated with the WorkSpace.</p>"
       }
     },
     "WorkspaceName": {

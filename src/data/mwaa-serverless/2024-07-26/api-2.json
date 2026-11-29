@@ -383,7 +383,8 @@
         "NetworkConfiguration":{"shape":"NetworkConfiguration"},
         "Environment":{"shape":"Environment"},
         "Tags":{"shape":"Tags"},
-        "TriggerMode":{"shape":"GenericString"}
+        "TriggerMode":{"shape":"GenericString"},
+        "OnBehalfOf":{"shape":"OnBehalfOfIdentity"}
       }
     },
     "CreateWorkflowResponse":{
@@ -573,7 +574,9 @@
         "NetworkConfiguration":{"shape":"NetworkConfiguration"},
         "Environment":{"shape":"Environment"},
         "TriggerMode":{"shape":"GenericString"},
-        "WorkflowDefinition":{"shape":"GenericString"}
+        "WorkflowDefinition":{"shape":"GenericString"},
+        "OnBehalfOf":{"shape":"OnBehalfOfDetails"},
+        "IdentityContextStatus":{"shape":"IdentityContextStatus"}
       }
     },
     "GetWorkflowRunRequest":{
@@ -595,7 +598,8 @@
         "RunId":{"shape":"IdString"},
         "RunType":{"shape":"RunType"},
         "OverrideParameters":{"shape":"ObjectMap"},
-        "RunDetail":{"shape":"WorkflowRunDetail"}
+        "RunDetail":{"shape":"WorkflowRunDetail"},
+        "OnBehalfOf":{"shape":"OnBehalfOfDetails"}
       }
     },
     "IdString":{
@@ -609,6 +613,21 @@
       "max":128,
       "min":1,
       "pattern":"[\\x21-\\x7E]+"
+    },
+    "IdentityContextStatus":{
+      "type":"structure",
+      "members":{
+        "Status":{"shape":"IdentityContextStatusValue"},
+        "Reason":{"shape":"String"},
+        "ExpiresAt":{"shape":"TimestampValue"}
+      }
+    },
+    "IdentityContextStatusValue":{
+      "type":"string",
+      "enum":[
+        "ACTIVE",
+        "EXPIRED"
+      ]
     },
     "Integer":{
       "type":"integer",
@@ -758,6 +777,25 @@
       "type":"map",
       "key":{"shape":"String"},
       "value":{"shape":"Document"},
+      "sensitive":true
+    },
+    "OnBehalfOfDetails":{
+      "type":"structure",
+      "members":{
+        "Subject":{"shape":"OnBehalfOfPrincipalString"}
+      }
+    },
+    "OnBehalfOfIdentity":{
+      "type":"string",
+      "enum":[
+        "EXECUTION_ROLE",
+        "ORIGIN_IDENTITY"
+      ]
+    },
+    "OnBehalfOfPrincipalString":{
+      "type":"string",
+      "max":2048,
+      "min":1,
       "sensitive":true
     },
     "OperationTimeoutException":{
@@ -1067,7 +1105,8 @@
         "EngineVersion":{"shape":"EngineVersion"},
         "NetworkConfiguration":{"shape":"NetworkConfiguration"},
         "Environment":{"shape":"Environment"},
-        "TriggerMode":{"shape":"GenericString"}
+        "TriggerMode":{"shape":"GenericString"},
+        "OnBehalfOf":{"shape":"OnBehalfOfIdentity"}
       }
     },
     "UpdateWorkflowResponse":{

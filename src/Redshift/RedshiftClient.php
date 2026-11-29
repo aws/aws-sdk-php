@@ -147,6 +147,11 @@ use Aws\AwsClient;
  *     RedshiftIdcApplicationArn?: string,
  *     CatalogName?: string,
  *     ExtraComputeForAutomaticOptimization?: bool,
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', Inherited?: bool, ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, Inherited?: bool, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createClusterAsync(array $args = [])
@@ -192,6 +197,11 @@ use Aws\AwsClient;
  *     RedshiftIdcApplicationArn?: string,
  *     CatalogName?: string,
  *     ExtraComputeForAutomaticOptimization?: bool,
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', Inherited?: bool, ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, Inherited?: bool, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result createClusterParameterGroup(array $args = [])
@@ -1232,6 +1242,24 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listRecommendations(array{ClusterIdentifier?: string, NamespaceArn?: string, MaxRecords?: int, Marker?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listRecommendationsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listRecommendationsAsync(array{ClusterIdentifier?: string, NamespaceArn?: string, MaxRecords?: int, Marker?: string, ...} $args = [])
+ * @method \Aws\Result modifyAccountAttributes(array $args = [])
+ * @phpstan-method \Aws\Result modifyAccountAttributes(array{
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise modifyAccountAttributesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise modifyAccountAttributesAsync(array{
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result modifyAquaConfiguration(array $args = [])
  * @phpstan-method \Aws\Result modifyAquaConfiguration(array{ClusterIdentifier?: string, AquaConfigurationStatus?: 'auto'|'disabled'|'enabled', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise modifyAquaConfigurationAsync(array $args = [])
@@ -1272,6 +1300,11 @@ use Aws\AwsClient;
  *     IpAddressType?: string,
  *     MultiAZ?: bool,
  *     ExtraComputeForAutomaticOptimization?: bool,
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', Inherited?: bool, ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, Inherited?: bool, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise modifyClusterAsync(array $args = [])
@@ -1306,6 +1339,11 @@ use Aws\AwsClient;
  *     IpAddressType?: string,
  *     MultiAZ?: bool,
  *     ExtraComputeForAutomaticOptimization?: bool,
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', Inherited?: bool, ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, Inherited?: bool, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result modifyClusterDbRevision(array $args = [])
@@ -1675,6 +1713,11 @@ use Aws\AwsClient;
  *     MultiAZ?: bool,
  *     CatalogName?: string,
  *     RedshiftIdcApplicationArn?: string,
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', Inherited?: bool, ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, Inherited?: bool, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise restoreFromClusterSnapshotAsync(array $args = [])
@@ -1718,6 +1761,11 @@ use Aws\AwsClient;
  *     MultiAZ?: bool,
  *     CatalogName?: string,
  *     RedshiftIdcApplicationArn?: string,
+ *     IdentityConfiguration?: array{
+ *         IdentityFederation?: array{Mode?: 'DEFAULT'|'FEDERATED'|'FEDERATED_WITH_GROUPS', Inherited?: bool, ...},
+ *         SystemRolesFederation?: array{Roles?: list<string>, Inherited?: bool, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result restoreTableFromClusterSnapshot(array $args = [])

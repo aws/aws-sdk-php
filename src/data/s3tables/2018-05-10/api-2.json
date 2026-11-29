@@ -104,6 +104,24 @@
       ],
       "idempotent":true
     },
+    "DeleteStorageLensConfiguration":{
+      "name":"DeleteStorageLensConfiguration",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/storagelens/{storageLensId}",
+        "responseCode":200
+      },
+      "input":{"shape":"DeleteStorageLensConfigurationRequest"},
+      "errors":[
+        {"shape":"InternalServerErrorException"},
+        {"shape":"ForbiddenException"},
+        {"shape":"NotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"BadRequestException"}
+      ],
+      "idempotent":true
+    },
     "DeleteTable":{
       "name":"DeleteTable",
       "http":{
@@ -269,6 +287,28 @@
         {"shape":"BadRequestException"}
       ]
     },
+    "GetChannel":{
+      "name":"GetChannel",
+      "http":{
+        "method":"GET",
+        "requestUri":"/tables/channel",
+        "responseCode":200
+      },
+      "input":{"shape":"GetChannelRequest"},
+      "output":{"shape":"GetChannelResponse"},
+      "errors":[
+        {"shape":"InternalServerErrorException"},
+        {"shape":"ForbiddenException"},
+        {"shape":"NotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"BadRequestException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "IsPutRowsEndpoint":{"value":true}
+      }
+    },
     "GetNamespace":{
       "name":"GetNamespace",
       "http":{
@@ -285,6 +325,25 @@
         {"shape":"AccessDeniedException"},
         {"shape":"TooManyRequestsException"},
         {"shape":"ConflictException"},
+        {"shape":"BadRequestException"}
+      ],
+      "readonly":true
+    },
+    "GetStorageLensConfiguration":{
+      "name":"GetStorageLensConfiguration",
+      "http":{
+        "method":"GET",
+        "requestUri":"/storagelens/{storageLensId}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetStorageLensConfigurationRequest"},
+      "output":{"shape":"GetStorageLensConfigurationResponse"},
+      "errors":[
+        {"shape":"InternalServerErrorException"},
+        {"shape":"ForbiddenException"},
+        {"shape":"NotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"TooManyRequestsException"},
         {"shape":"BadRequestException"}
       ],
       "readonly":true
@@ -693,6 +752,25 @@
       ],
       "readonly":true
     },
+    "ListStorageLensConfigurations":{
+      "name":"ListStorageLensConfigurations",
+      "http":{
+        "method":"GET",
+        "requestUri":"/storagelens",
+        "responseCode":200
+      },
+      "input":{"shape":"ListStorageLensConfigurationsRequest"},
+      "output":{"shape":"ListStorageLensConfigurationsResponse"},
+      "errors":[
+        {"shape":"InternalServerErrorException"},
+        {"shape":"ForbiddenException"},
+        {"shape":"NotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"BadRequestException"}
+      ],
+      "readonly":true
+    },
     "ListTableBuckets":{
       "name":"ListTableBuckets",
       "http":{
@@ -769,6 +847,50 @@
         {"shape":"BadRequestException"}
       ],
       "readonly":true
+    },
+    "PutRows":{
+      "name":"PutRows",
+      "http":{
+        "method":"POST",
+        "requestUri":"/tables/rows",
+        "responseCode":200
+      },
+      "input":{"shape":"PutRowsRequest"},
+      "output":{"shape":"PutRowsResponse"},
+      "errors":[
+        {"shape":"InternalServerErrorException"},
+        {"shape":"NotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ServiceUnavailableException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"BadRequestException"}
+      ],
+      "httpChecksum":{
+        "requestAlgorithmMember":"checksumAlgorithm",
+        "requestChecksumRequired":true
+      },
+      "staticContextParams":{
+        "IsPutRowsEndpoint":{"value":true}
+      }
+    },
+    "PutStorageLensConfiguration":{
+      "name":"PutStorageLensConfiguration",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/storagelens/{storageLensId}",
+        "responseCode":200
+      },
+      "input":{"shape":"PutStorageLensConfigurationRequest"},
+      "output":{"shape":"PutStorageLensConfigurationResponse"},
+      "errors":[
+        {"shape":"InternalServerErrorException"},
+        {"shape":"ForbiddenException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ConflictException"},
+        {"shape":"BadRequestException"}
+      ],
+      "idempotent":true
     },
     "PutTableBucketEncryption":{
       "name":"PutTableBucketEncryption",
@@ -1119,6 +1241,12 @@
       "min":12,
       "pattern":"[0-9].*"
     },
+    "AwsOrgARN":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:aws[-a-z0-9]*:organizations::[0-9]{12}:organization/[a-z]-[a-z0-9]+"
+    },
     "BadRequestException":{
       "type":"structure",
       "members":{
@@ -1130,9 +1258,41 @@
       },
       "exception":true
     },
+    "Blob":{"type":"blob"},
     "Boolean":{
       "type":"boolean",
       "box":true
+    },
+    "ChannelErrorCode":{
+      "type":"string",
+      "enum":[
+        "kms_key_disabled",
+        "kms_access_denied",
+        "kms_key_not_found"
+      ]
+    },
+    "ChannelId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9-]+"
+    },
+    "ChannelState":{
+      "type":"string",
+      "enum":[
+        "active",
+        "failing"
+      ]
+    },
+    "ChecksumAlgorithm":{
+      "type":"string",
+      "enum":[
+        "CRC32",
+        "CRC32C",
+        "CRC64NVME",
+        "SHA1",
+        "SHA256"
+      ]
     },
     "ChecksumCRC64NVME":{
       "type":"string",
@@ -1296,6 +1456,17 @@
           "shape":"NamespaceName",
           "location":"uri",
           "locationName":"namespace"
+        }
+      }
+    },
+    "DeleteStorageLensConfigurationRequest":{
+      "type":"structure",
+      "required":["storageLensId"],
+      "members":{
+        "storageLensId":{
+          "shape":"StorageLensConfigurationId",
+          "location":"uri",
+          "locationName":"storageLensId"
         }
       }
     },
@@ -1512,6 +1683,36 @@
       },
       "exception":true
     },
+    "GetChannelRequest":{
+      "type":"structure",
+      "required":["tableARN"],
+      "members":{
+        "tableARN":{
+          "shape":"TableARN",
+          "contextParam":{"name":"TableResourceArn"},
+          "location":"querystring",
+          "locationName":"tableArn"
+        },
+        "channelId":{
+          "shape":"ChannelId",
+          "location":"querystring",
+          "locationName":"channelId"
+        }
+      }
+    },
+    "GetChannelResponse":{
+      "type":"structure",
+      "required":[
+        "state",
+        "approximateNumberOfBufferedRows"
+      ],
+      "members":{
+        "state":{"shape":"ChannelState"},
+        "approximateNumberOfBufferedRows":{"shape":"Long"},
+        "errorCode":{"shape":"ChannelErrorCode"},
+        "errorMessage":{"shape":"String"}
+      }
+    },
     "GetNamespaceRequest":{
       "type":"structure",
       "required":[
@@ -1546,6 +1747,24 @@
         "ownerAccountId":{"shape":"AccountId"},
         "namespaceId":{"shape":"NamespaceId"},
         "tableBucketId":{"shape":"TableBucketId"}
+      }
+    },
+    "GetStorageLensConfigurationRequest":{
+      "type":"structure",
+      "required":["storageLensId"],
+      "members":{
+        "storageLensId":{
+          "shape":"StorageLensConfigurationId",
+          "location":"uri",
+          "locationName":"storageLensId"
+        }
+      }
+    },
+    "GetStorageLensConfigurationResponse":{
+      "type":"structure",
+      "required":["storageLensConfiguration"],
+      "members":{
+        "storageLensConfiguration":{"shape":"StorageLensConfiguration"}
       }
     },
     "GetTableBucketEncryptionRequest":{
@@ -2392,6 +2611,24 @@
         "continuationToken":{"shape":"NextToken"}
       }
     },
+    "ListStorageLensConfigurationsRequest":{
+      "type":"structure",
+      "members":{
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListStorageLensConfigurationsResponse":{
+      "type":"structure",
+      "required":["storageLensConfigurations"],
+      "members":{
+        "nextToken":{"shape":"NextToken"},
+        "storageLensConfigurations":{"shape":"StorageLensConfigurationSummaryList"}
+      }
+    },
     "ListTableBucketsLimit":{
       "type":"integer",
       "box":true,
@@ -2871,6 +3108,13 @@
         "partitionDateSource":{"shape":"PartitionDateSource"}
       }
     },
+    "PayloadFormat":{
+      "type":"string",
+      "enum":[
+        "JSON",
+        "AVRO"
+      ]
+    },
     "PlanningStats":{
       "type":"structure",
       "members":{
@@ -2884,6 +3128,74 @@
       "box":true,
       "max":2147483647,
       "min":1
+    },
+    "PutRowsRequest":{
+      "type":"structure",
+      "required":[
+        "tableARN",
+        "payload",
+        "payloadFormat"
+      ],
+      "members":{
+        "tableARN":{
+          "shape":"TableARN",
+          "contextParam":{"name":"TableResourceArn"},
+          "location":"querystring",
+          "locationName":"tableArn"
+        },
+        "channelId":{
+          "shape":"ChannelId",
+          "location":"querystring",
+          "locationName":"channelId"
+        },
+        "payload":{"shape":"Blob"},
+        "payloadFormat":{
+          "shape":"PayloadFormat",
+          "location":"header",
+          "locationName":"x-amz-payload-format"
+        },
+        "checksumAlgorithm":{
+          "shape":"ChecksumAlgorithm",
+          "location":"header",
+          "locationName":"x-amz-sdk-checksum-algorithm"
+        }
+      },
+      "payload":"payload"
+    },
+    "PutRowsResponse":{
+      "type":"structure",
+      "required":["acceptedRows"],
+      "members":{
+        "acceptedRows":{"shape":"PutRowsResponseAcceptedRowsLong"}
+      }
+    },
+    "PutRowsResponseAcceptedRowsLong":{
+      "type":"long",
+      "box":true,
+      "min":0
+    },
+    "PutStorageLensConfigurationRequest":{
+      "type":"structure",
+      "required":[
+        "storageLensId",
+        "storageLensConfiguration"
+      ],
+      "members":{
+        "storageLensId":{
+          "shape":"StorageLensConfigurationId",
+          "location":"uri",
+          "locationName":"storageLensId"
+        },
+        "storageLensConfiguration":{"shape":"StorageLensConfiguration"},
+        "tags":{"shape":"Tags"}
+      }
+    },
+    "PutStorageLensConfigurationResponse":{
+      "type":"structure",
+      "required":["arn"],
+      "members":{
+        "arn":{"shape":"StorageLensARN"}
+      }
     },
     "PutTableBucketEncryptionRequest":{
       "type":"structure",
@@ -3114,6 +3426,16 @@
         "status":{"shape":"String"}
       }
     },
+    "Region":{
+      "type":"string",
+      "max":30,
+      "min":5,
+      "pattern":"[a-z0-9-]+"
+    },
+    "RegionList":{
+      "type":"list",
+      "member":{"shape":"Region"}
+    },
     "RenameTableRequest":{
       "type":"structure",
       "required":[
@@ -3208,7 +3530,7 @@
       "type":"string",
       "max":2048,
       "min":1,
-      "pattern":"arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+"
+      "pattern":"arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+"
     },
     "ResourcePolicy":{
       "type":"string",
@@ -3226,6 +3548,28 @@
       "max":1024,
       "min":12,
       "pattern":"arn:aws[-a-z0-9]*:s3[a-z]*:[-a-z0-9]*:([0-9]{12})?:.+"
+    },
+    "S3BucketDestination":{
+      "type":"structure",
+      "required":[
+        "format",
+        "outputSchemaVersion",
+        "accountId",
+        "arn"
+      ],
+      "members":{
+        "format":{"shape":"StorageLensOutputFormat"},
+        "outputSchemaVersion":{"shape":"StorageLensOutputSchemaVersion"},
+        "accountId":{"shape":"AccountId"},
+        "arn":{"shape":"S3BucketARN"},
+        "prefix":{"shape":"S3BucketDestinationPrefixString"},
+        "encryption":{"shape":"EncryptionConfiguration"}
+      }
+    },
+    "S3BucketDestinationPrefixString":{
+      "type":"string",
+      "max":1024,
+      "min":1
     },
     "SSEAlgorithm":{
       "type":"string",
@@ -3274,6 +3618,16 @@
     "SchemaV2FieldType":{
       "type":"string",
       "enum":["struct"]
+    },
+    "ServiceUnavailableException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"ErrorMessage"}
+      },
+      "error":{"httpStatusCode":503},
+      "exception":true,
+      "fault":true,
+      "retryable":{"throttling":false}
     },
     "SourceConfiguration":{
       "type":"structure",
@@ -3326,6 +3680,113 @@
         "storageClass":{"shape":"StorageClass"}
       }
     },
+    "StorageLensARN":{
+      "type":"string",
+      "max":1024,
+      "min":4,
+      "pattern":"arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:storage-lens/.+"
+    },
+    "StorageLensAwsOrg":{
+      "type":"structure",
+      "members":{
+        "arn":{"shape":"AwsOrgARN"}
+      }
+    },
+    "StorageLensConfiguration":{
+      "type":"structure",
+      "required":[
+        "id",
+        "advancedMetricsCategories",
+        "isEnabled"
+      ],
+      "members":{
+        "id":{"shape":"StorageLensConfigurationId"},
+        "advancedMetricsCategories":{"shape":"StorageLensMetricsCategoryList"},
+        "include":{"shape":"StorageLensScope"},
+        "exclude":{"shape":"StorageLensScope"},
+        "dataExport":{"shape":"StorageLensDataExport"},
+        "isEnabled":{"shape":"Boolean"},
+        "awsOrg":{"shape":"StorageLensAwsOrg"},
+        "storageLensArn":{"shape":"StorageLensARN"}
+      }
+    },
+    "StorageLensConfigurationId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-zA-Z0-9-_.]+"
+    },
+    "StorageLensConfigurationItem":{
+      "type":"structure",
+      "required":["isEnabled"],
+      "members":{
+        "isEnabled":{"shape":"Boolean"}
+      }
+    },
+    "StorageLensConfigurationSummary":{
+      "type":"structure",
+      "required":[
+        "homeRegion",
+        "id",
+        "storageLensArn"
+      ],
+      "members":{
+        "homeRegion":{"shape":"Region"},
+        "id":{"shape":"StorageLensConfigurationId"},
+        "storageLensArn":{"shape":"StorageLensARN"},
+        "isEnabled":{"shape":"Boolean"}
+      }
+    },
+    "StorageLensConfigurationSummaryList":{
+      "type":"list",
+      "member":{"shape":"StorageLensConfigurationSummary"}
+    },
+    "StorageLensDataExport":{
+      "type":"structure",
+      "members":{
+        "cloudWatchMetrics":{"shape":"StorageLensConfigurationItem"},
+        "s3BucketDestination":{"shape":"S3BucketDestination"},
+        "storageLensTableDestination":{"shape":"StorageLensTableDestination"}
+      }
+    },
+    "StorageLensMetricsCategoryList":{
+      "type":"list",
+      "member":{"shape":"StorageLensMetricsCategoryType"}
+    },
+    "StorageLensMetricsCategoryType":{
+      "type":"string",
+      "enum":[
+        "ActivityMetrics",
+        "MaintenanceMetrics",
+        "StorageMetrics"
+      ]
+    },
+    "StorageLensOutputFormat":{
+      "type":"string",
+      "enum":[
+        "CSV",
+        "Parquet"
+      ]
+    },
+    "StorageLensOutputSchemaVersion":{
+      "type":"string",
+      "enum":["V_1"]
+    },
+    "StorageLensScope":{
+      "type":"structure",
+      "members":{
+        "tableBuckets":{"shape":"TableBucketARNList"},
+        "regions":{"shape":"RegionList"}
+      }
+    },
+    "StorageLensTableDestination":{
+      "type":"structure",
+      "required":["isEnabled"],
+      "members":{
+        "isEnabled":{"shape":"Boolean"},
+        "encryption":{"shape":"EncryptionConfiguration"}
+      }
+    },
     "String":{"type":"string"},
     "SyncTableMigrationRequest":{
       "type":"structure",
@@ -3365,6 +3826,10 @@
     "TableBucketARN":{
       "type":"string",
       "pattern":"(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})"
+    },
+    "TableBucketARNList":{
+      "type":"list",
+      "member":{"shape":"TableBucketARN"}
     },
     "TableBucketId":{"type":"string"},
     "TableBucketLoggingStatus":{

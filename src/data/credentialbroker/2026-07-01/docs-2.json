@@ -1,0 +1,255 @@
+{
+  "version": "2.0",
+  "service": "<p><fullname>AWS IAM CredentialBroker</fullname> <p>AWS IAM CredentialBroker manages credentials that your workloads use to call non-AWS parties. A workload presents its AWS IAM credentials, and the broker returns a credential obtained from the third party — exchanging and refreshing it against the authorization server on the workload's behalf — so the workload never holds the third party's long-lived secrets. Credential providers are configured with the AWS IAM CredentialBroker Control API. The operations here retrieve credentials from a provider that already exists.</p></p>",
+  "operations": {
+    "CompleteOAuthSessionBinding": "<p>Completes a consent session. Call this from the handler at your session-binding URL, over a session carrying the same end-user identity that started the flow. On a match the broker obtains the token and holds it for later retrieval. On a mismatch it fails with AccessDeniedException and reason SESSION_BINDING_IDENTITY_MISMATCH, and no token is kept.</p>",
+    "GetApiKey": "<p>Retrieves the API key held by an API key credential provider. The broker reads the key from the AWS Secrets Manager secret the provider was configured with and returns it, so your workload does not need its own access to that secret.</p>",
+    "GetOAuthToken": "<p>Retrieves an OAuth access token from a credential provider. The broker authenticates to the provider's authorization server with the client credentials configured on the provider, obtains a token, and returns it — so your workload never handles the provider's client secret.</p> <p>The broker caches the access token it obtains until that token expires, or for up to one hour when the token's own lifetime is longer than an hour. A call made while a cached token is still valid returns that token instead of requesting a new one; set <code>forceAuthentication</code> to bypass the cache and force a fresh request to the authorization server.</p> <p>The grant type you name must be one the provider allows. CLIENT_CREDENTIALS returns a token representing the workload itself; TOKEN_EXCHANGE returns a token that preserves the identity of the caller the workload is acting for; AUTHORIZATION_CODE returns a token representing an end user who granted consent, and requires a consent session that user has already completed, named in <code>sessionUri</code>; JWT_AUTHORIZATION_GRANT presents a signed JWT as the grant, so no client secret is sent on the token request. Of the supported vendors, only Microsoft Entra ID accepts this grant today: Entra implements on-behalf-of delegation with the RFC 7523 JWT bearer grant (<code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>), where other authorization servers use RFC 8693 token exchange.</p>",
+    "StartOAuthSession": "<p>Starts a consent session so an end user can authorize the broker to obtain tokens on their behalf. Returns a URL to send the user's browser to, and a handle identifying the session.</p> <p>Call this when GetOAuthToken returns no token for a provider that requires user consent. When a valid token is already available, this returns it directly and no consent is needed.</p> <p>The operation is not idempotent and takes no idempotency token: it is an OAuth consent-flow step rather than durable resource creation. A replayed session is rejected by <code>CompleteOAuthSessionBinding</code> with <code>SESSION_STATE_CONFLICT</code>.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>",
+      "refs": {}
+    },
+    "AccessDeniedReason": {
+      "base": "<p>Identifies what denied the request. New values may be added over time, so treat an unrecognized value as a generic authorization failure and rely on <code>message</code> for detail.</p>",
+      "refs": {
+        "AccessDeniedException$reason": null
+      }
+    },
+    "AccessToken": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenResponse$accessToken": "<p>The access token. Present it to the third-party API as a bearer credential.</p>",
+        "StartOAuthSessionResponse$accessToken": "<p>Present only when a valid token already existed (no consent needed).</p>"
+      }
+    },
+    "ApiKey": {
+      "base": "<p>An API key a credential provider presents to a third party. Write-only on the control plane: supply it when creating or updating a provider and the service stores it in AWS Secrets Manager, where reads return only the ARN of the secret holding it.</p>",
+      "refs": {
+        "GetApiKeyResponse$apiKey": "<p>The API key. Present it to the third-party API however that API expects, commonly a header or query parameter.</p>"
+      }
+    },
+    "AudienceValue": {
+      "base": null,
+      "refs": {
+        "Audiences$member": null
+      }
+    },
+    "Audiences": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenRequest$audiences": "<p>Audience values (RFC 8693) naming the intended recipients of this token. Omit unless the authorization server requires them.</p>",
+        "StartOAuthSessionRequest$audiences": "<p>Audience values (RFC 8693) naming the intended recipients of this token. Omit unless the authorization server requires them.</p>"
+      }
+    },
+    "AuthorizationUrl": {
+      "base": null,
+      "refs": {
+        "StartOAuthSessionResponse$authorizationUrl": "<p>The URL to send the end user's browser to so they can grant consent. Present only when consent is required; absent when a token was available and is returned instead.</p>"
+      }
+    },
+    "Boolean": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenRequest$forceAuthentication": "<p>Request a new token from the authorization server even when the broker already holds a valid one for this provider. Defaults to false, which returns the held token when one is available.</p>"
+      }
+    },
+    "CompleteOAuthSessionBindingRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CompleteOAuthSessionBindingResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource. Nothing was changed. Depending on <code>reason</code>, the request may succeed if retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).</p>",
+      "refs": {}
+    },
+    "ConflictExceptionReason": {
+      "base": "<p>Identifies the kind of state conflict that caused the request to be rejected. New values may be added over time, so treat an unrecognized value as a generic conflict and rely on <code>message</code>.</p>",
+      "refs": {
+        "ConflictException$reason": null
+      }
+    },
+    "CredentialProviderArn": {
+      "base": "<p>Amazon Resource Name of a credential provider. Service-generated and stable for the life of the provider. The ARN embeds the parent pool, so it identifies the provider on its own without a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a credential provider identifier.</p>",
+      "refs": {
+        "GetApiKeyRequest$credentialProviderArn": "<p>Amazon Resource Name of the credential provider to obtain the key from. The provider must be an API key provider and must be READY.</p>",
+        "GetOAuthTokenRequest$credentialProviderArn": "<p>Amazon Resource Name of the credential provider to obtain the token from. The provider must be an OAuth provider and must be READY.</p>",
+        "StartOAuthSessionRequest$credentialProviderArn": "<p>Amazon Resource Name of the credential provider the user is granting consent for.</p>"
+      }
+    },
+    "CustomParameterKey": {
+      "base": null,
+      "refs": {
+        "CustomParameters$key": null
+      }
+    },
+    "CustomParameterValue": {
+      "base": null,
+      "refs": {
+        "CustomParameters$value": null
+      }
+    },
+    "CustomParameters": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenRequest$customParameters": "<p>Extra parameters to include in the request to the authorization server, for vendor extensions. Added to the standard OAuth parameters; they never override them.</p>",
+        "StartOAuthSessionRequest$customParameters": "<p>Extra parameters to include in the request to the authorization server, for vendor extensions. Added to the standard OAuth parameters; they never override them.</p>"
+      }
+    },
+    "CustomState": {
+      "base": null,
+      "refs": {
+        "StartOAuthSessionRequest$customState": "<p>An opaque string of your own that is sent back to your session-binding URL unchanged. Use it to tie the response to the request you issued, so your handler can reject a response it did not initiate.</p>"
+      }
+    },
+    "GetApiKeyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetApiKeyResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetOAuthTokenRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetOAuthTokenResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GrantType": {
+      "base": "<p>An OAuth 2.0 grant type. A credential provider declares the grant types it is allowed to use when it is created, and a token request names the grant to use for that call. Requesting a grant the provider does not allow is rejected.</p>",
+      "refs": {
+        "GetOAuthTokenRequest$grantType": "<p>How the token is obtained. Must be one of the grant types the provider allows; a grant the provider does not allow is rejected.</p>"
+      }
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "InternalServerException$retryAfterSeconds": "<p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>",
+        "ServiceUnavailableException$retryAfterSeconds": "<p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>",
+        "ThrottlingException$retryAfterSeconds": "<p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>",
+      "refs": {}
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is still being created, can also be reported this way.</p>",
+      "refs": {}
+    },
+    "ResourceValue": {
+      "base": null,
+      "refs": {
+        "Resources$member": null
+      }
+    },
+    "Resources": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenRequest$resources": "<p>Resource indicators (RFC 8707) naming the APIs this token is for. Omit unless the authorization server requires them.</p>",
+        "StartOAuthSessionRequest$resources": "<p>Resource indicators (RFC 8707) naming the APIs this token is for. Omit unless the authorization server requires them.</p>"
+      }
+    },
+    "ScopeValue": {
+      "base": null,
+      "refs": {
+        "Scopes$member": null
+      }
+    },
+    "Scopes": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenRequest$scopes": "<p>The OAuth scopes to request from the authorization server.</p>",
+        "StartOAuthSessionRequest$scopes": "<p>The OAuth scopes to request from the authorization server.</p>"
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer needed, or request a quota increase in Service Quotas using <code>serviceCode</code> and <code>quotaCode</code>, then retry.</p>",
+      "refs": {}
+    },
+    "ServiceUnavailableException": {
+      "base": "<p>A downstream dependency the broker relies on is temporarily unavailable, notably the customer's external IdP token/discovery endpoint (upstream 5xx, <code>server_error</code>, or <code>temporarily_unavailable</code>). Retryable: the same request may succeed later.</p>",
+      "refs": {}
+    },
+    "SessionBindingUrl": {
+      "base": "<p>A return URL on your own domain that the end user's browser is sent to once they finish granting consent. Register the URLs a provider accepts when you create or update it; a request that starts a consent session must then name one of them.</p> <p>Must use https, except for a loopback host (localhost, 127.0.0.0/8, or [::1]), where http is also accepted. A port is optional and is matched exactly, so a client listening on a loopback port must register that port.</p>",
+      "refs": {
+        "StartOAuthSessionRequest$sessionBindingUrl": "<p>The URL the end user's browser is returned to once they have responded to the consent prompt. Must match one of the session-binding URLs allowed on the provider.</p>"
+      }
+    },
+    "SessionStatus": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenResponse$sessionStatus": "<p>Status of the consent session named in the request, so a repeated call can tell whether the user has finished granting consent.</p>",
+        "StartOAuthSessionResponse$sessionStatus": "<p>Status of the session (IN_PROGRESS when consent is required).</p>"
+      }
+    },
+    "SessionUri": {
+      "base": null,
+      "refs": {
+        "CompleteOAuthSessionBindingRequest$sessionUri": "<p>The session handle from StartOAuthSession.</p>",
+        "CompleteOAuthSessionBindingResponse$sessionUri": "<p>Echoes the bound session handle.</p>",
+        "GetOAuthTokenRequest$sessionUri": "<p>Return the token obtained for a consent session that a user has already completed. Supply the handle returned when the session was started.</p>",
+        "StartOAuthSessionResponse$sessionUri": "<p>Opaque handle to the pending consent session. Present only when interactive consent is required (absent when accessToken is returned).</p>"
+      }
+    },
+    "StartOAuthSessionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StartOAuthSessionResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$message": null,
+        "ConflictException$message": null,
+        "ConflictException$resourceId": "<p>The identifier of the resource the request conflicted with, when the service attributes the conflict to a single resource.</p>",
+        "ConflictException$resourceType": "<p>The type of the resource named by <code>resourceId</code>, when present.</p>",
+        "InternalServerException$message": null,
+        "ResourceNotFoundException$message": null,
+        "ResourceNotFoundException$resourceId": "<p>The identifier of the resource that could not be found, echoed from the request.</p>",
+        "ResourceNotFoundException$resourceType": "<p>The type of the resource named by <code>resourceId</code>, when present.</p>",
+        "ServiceQuotaExceededException$message": null,
+        "ServiceQuotaExceededException$resourceId": "<p>The identifier of the resource whose quota was exceeded, when the quota applies to a specific resource rather than the account.</p>",
+        "ServiceQuotaExceededException$resourceType": "<p>The type of the resource named by <code>resourceId</code>, when present.</p>",
+        "ServiceQuotaExceededException$serviceCode": "<p>The Service Quotas requirement that identifies the originating service.</p>",
+        "ServiceQuotaExceededException$quotaCode": "<p>The Service Quotas requirement that identifies the originating quota.</p>",
+        "ServiceUnavailableException$message": null,
+        "ThrottlingException$message": null,
+        "ValidationException$message": null
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>",
+      "refs": {}
+    },
+    "Timestamp": {
+      "base": null,
+      "refs": {
+        "GetOAuthTokenResponse$expiresAt": "<p>When the access token expires. Absent when the authorization server does not report an expiry, in which case the token's lifetime is whatever that server applies.</p>",
+        "StartOAuthSessionResponse$expiresAt": "<p>Expiry of accessToken when returned.</p>"
+      }
+    },
+    "ValidationException": {
+      "base": "<p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>",
+      "refs": {}
+    },
+    "ValidationExceptionReason": {
+      "base": "<p>Identifies which validation check a request failed. New values may be added over time, so treat an unrecognized value as a generic validation failure and rely on <code>message</code> for detail.</p>",
+      "refs": {
+        "ValidationException$reason": null
+      }
+    }
+  }
+}

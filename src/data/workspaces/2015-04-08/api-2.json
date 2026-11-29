@@ -34,6 +34,40 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "AssociateAccountModels":{
+      "name":"AssociateAccountModels",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateAccountModelsRequest"},
+      "output":{"shape":"AssociateAccountModelsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "AssociateAgentEnforcedPolicy":{
+      "name":"AssociateAgentEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateAgentEnforcedPolicyRequest"},
+      "output":{"shape":"AssociateAgentEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"PolicyApplyFailedException"}
+      ]
+    },
     "AssociateConnectionAlias":{
       "name":"AssociateConnectionAlias",
       "http":{
@@ -68,6 +102,40 @@
         {"shape":"OperationNotSupportedException"}
       ]
     },
+    "AssociateWorkspaceAgenticConnectors":{
+      "name":"AssociateWorkspaceAgenticConnectors",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateWorkspaceAgenticConnectorsRequest"},
+      "output":{"shape":"AssociateWorkspaceAgenticConnectorsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "AssociateWorkspaceAgenticContexts":{
+      "name":"AssociateWorkspaceAgenticContexts",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateWorkspaceAgenticContextsRequest"},
+      "output":{"shape":"AssociateWorkspaceAgenticContextsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "AssociateWorkspaceApplication":{
       "name":"AssociateWorkspaceApplication",
       "http":{
@@ -89,6 +157,40 @@
         {"shape":"IncompatibleApplicationsException"}
       ]
     },
+    "AssociateWorkspaceEnforcedPolicy":{
+      "name":"AssociateWorkspaceEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateWorkspaceEnforcedPolicyRequest"},
+      "output":{"shape":"AssociateWorkspaceEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"PolicyApplyFailedException"}
+      ]
+    },
+    "AssociateWorkspaceModels":{
+      "name":"AssociateWorkspaceModels",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateWorkspaceModelsRequest"},
+      "output":{"shape":"AssociateWorkspaceModelsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "AuthorizeIpRules":{
       "name":"AuthorizeIpRules",
       "http":{
@@ -104,6 +206,111 @@
         {"shape":"InvalidResourceStateException"},
         {"shape":"AccessDeniedException"}
       ]
+    },
+    "BatchGetAgentEnforcedPolicy":{
+      "name":"BatchGetAgentEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchGetAgentEnforcedPolicyRequest"},
+      "output":{"shape":"BatchGetAgentEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "BatchGetAgentRuntime":{
+      "name":"BatchGetAgentRuntime",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchGetAgentRuntimeRequest"},
+      "output":{"shape":"BatchGetAgentRuntimeResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "BatchGetAgenticConnector":{
+      "name":"BatchGetAgenticConnector",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchGetAgenticConnectorRequest"},
+      "output":{"shape":"BatchGetAgenticConnectorResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "BatchGetAgenticContextMetadata":{
+      "name":"BatchGetAgenticContextMetadata",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchGetAgenticContextMetadataRequest"},
+      "output":{"shape":"BatchGetAgenticContextMetadataResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "BatchGetAgenticPersonaConfiguration":{
+      "name":"BatchGetAgenticPersonaConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchGetAgenticPersonaConfigurationRequest"},
+      "output":{"shape":"BatchGetAgenticPersonaConfigurationResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "BatchGetModel":{
+      "name":"BatchGetModel",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchGetModelRequest"},
+      "output":{"shape":"BatchGetModelResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "BatchGetWorkspaceEnforcedPolicy":{
+      "name":"BatchGetWorkspaceEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchGetWorkspaceEnforcedPolicyRequest"},
+      "output":{"shape":"BatchGetWorkspaceEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
     },
     "CopyWorkspaceImage":{
       "name":"CopyWorkspaceImage",
@@ -136,6 +343,56 @@
         {"shape":"AccessDeniedException"},
         {"shape":"ConflictException"},
         {"shape":"InternalServerException"}
+      ]
+    },
+    "CreateAgentEnforcedPolicy":{
+      "name":"CreateAgentEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateAgentEnforcedPolicyRequest"},
+      "output":{"shape":"CreateAgentEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "CreateAgenticContext":{
+      "name":"CreateAgenticContext",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateAgenticContextRequest"},
+      "output":{"shape":"CreateAgenticContextResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "CreateAgenticPersonaConfiguration":{
+      "name":"CreateAgenticPersonaConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateAgenticPersonaConfigurationRequest"},
+      "output":{"shape":"CreateAgenticPersonaConfigurationResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "CreateConnectClientAddIn":{
@@ -252,6 +509,22 @@
         {"shape":"AccessDeniedException"}
       ]
     },
+    "CreateWorkspaceEnforcedPolicy":{
+      "name":"CreateWorkspaceEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateWorkspaceEnforcedPolicyRequest"},
+      "output":{"shape":"CreateWorkspaceEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "CreateWorkspaceImage":{
       "name":"CreateWorkspaceImage",
       "http":{
@@ -314,6 +587,54 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ConflictException"},
         {"shape":"InternalServerException"}
+      ]
+    },
+    "DeleteAgentEnforcedPolicy":{
+      "name":"DeleteAgentEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteAgentEnforcedPolicyRequest"},
+      "output":{"shape":"DeleteAgentEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "DeleteAgenticContext":{
+      "name":"DeleteAgenticContext",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteAgenticContextRequest"},
+      "output":{"shape":"DeleteAgenticContextResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "DeleteAgenticPersonaConfiguration":{
+      "name":"DeleteAgenticPersonaConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteAgenticPersonaConfigurationRequest"},
+      "output":{"shape":"DeleteAgenticPersonaConfigurationResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "DeleteClientBranding":{
@@ -402,6 +723,22 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ResourceAssociatedException"},
         {"shape":"AccessDeniedException"}
+      ]
+    },
+    "DeleteWorkspaceEnforcedPolicy":{
+      "name":"DeleteWorkspaceEnforcedPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteWorkspaceEnforcedPolicyRequest"},
+      "output":{"shape":"DeleteWorkspaceEnforcedPolicyResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "DeleteWorkspaceImage":{
@@ -776,6 +1113,21 @@
         {"shape":"AccessDeniedException"}
       ]
     },
+    "DisassociateAccountModels":{
+      "name":"DisassociateAccountModels",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisassociateAccountModelsRequest"},
+      "output":{"shape":"DisassociateAccountModelsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "DisassociateConnectionAlias":{
       "name":"DisassociateConnectionAlias",
       "http":{
@@ -808,6 +1160,38 @@
         {"shape":"OperationNotSupportedException"}
       ]
     },
+    "DisassociateWorkspaceAgenticConnectors":{
+      "name":"DisassociateWorkspaceAgenticConnectors",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisassociateWorkspaceAgenticConnectorsRequest"},
+      "output":{"shape":"DisassociateWorkspaceAgenticConnectorsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "DisassociateWorkspaceAgenticContexts":{
+      "name":"DisassociateWorkspaceAgenticContexts",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisassociateWorkspaceAgenticContextsRequest"},
+      "output":{"shape":"DisassociateWorkspaceAgenticContextsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "DisassociateWorkspaceApplication":{
       "name":"DisassociateWorkspaceApplication",
       "http":{
@@ -824,6 +1208,22 @@
         {"shape":"ResourceNotFoundException"}
       ]
     },
+    "DisassociateWorkspaceModels":{
+      "name":"DisassociateWorkspaceModels",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisassociateWorkspaceModelsRequest"},
+      "output":{"shape":"DisassociateWorkspaceModelsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "GetAccountLink":{
       "name":"GetAccountLink",
       "http":{
@@ -838,6 +1238,52 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"InternalServerException"}
       ]
+    },
+    "GetAgenticAccountSetup":{
+      "name":"GetAgenticAccountSetup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetAgenticAccountSetupRequest"},
+      "output":{"shape":"GetAgenticAccountSetupResult"},
+      "errors":[
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "GetAgenticContext":{
+      "name":"GetAgenticContext",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetAgenticContextRequest"},
+      "output":{"shape":"GetAgenticContextResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "GetAgenticWorkspaceConfiguration":{
+      "name":"GetAgenticWorkspaceConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetAgenticWorkspaceConfigurationRequest"},
+      "output":{"shape":"GetAgenticWorkspaceConfigurationResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
     },
     "ImportClientBranding":{
       "name":"ImportClientBranding",
@@ -902,6 +1348,81 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "ListAccountModels":{
+      "name":"ListAccountModels",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListAccountModelsRequest"},
+      "output":{"shape":"ListAccountModelsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "ListAgentEnforcedPolicies":{
+      "name":"ListAgentEnforcedPolicies",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListAgentEnforcedPoliciesRequest"},
+      "output":{"shape":"ListAgentEnforcedPoliciesResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "ListAgenticConnectors":{
+      "name":"ListAgenticConnectors",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListAgenticConnectorsRequest"},
+      "output":{"shape":"ListAgenticConnectorsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "ListAgenticContexts":{
+      "name":"ListAgenticContexts",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListAgenticContextsRequest"},
+      "output":{"shape":"ListAgenticContextsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "ListAgenticPersonaConfigurations":{
+      "name":"ListAgenticPersonaConfigurations",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListAgenticPersonaConfigurationsRequest"},
+      "output":{"shape":"ListAgenticPersonaConfigurationsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
     "ListAvailableManagementCidrRanges":{
       "name":"ListAvailableManagementCidrRanges",
       "http":{
@@ -914,6 +1435,36 @@
         {"shape":"InvalidParameterValuesException"},
         {"shape":"AccessDeniedException"}
       ]
+    },
+    "ListSupportedModels":{
+      "name":"ListSupportedModels",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListSupportedModelsRequest"},
+      "output":{"shape":"ListSupportedModelsResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "ListWorkspaceEnforcedPolicies":{
+      "name":"ListWorkspaceEnforcedPolicies",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListWorkspaceEnforcedPoliciesRequest"},
+      "output":{"shape":"ListWorkspaceEnforcedPoliciesResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
     },
     "MigrateWorkspace":{
       "name":"MigrateWorkspace",
@@ -1191,6 +1742,20 @@
         {"shape":"AccessDeniedException"}
       ]
     },
+    "StartAgenticAccountSetup":{
+      "name":"StartAgenticAccountSetup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"StartAgenticAccountSetupRequest"},
+      "output":{"shape":"StartAgenticAccountSetupResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "StartWorkspaces":{
       "name":"StartWorkspaces",
       "http":{
@@ -1282,6 +1847,23 @@
         {"shape":"OperationNotSupportedException"},
         {"shape":"OperationInProgressException"},
         {"shape":"AccessDeniedException"}
+      ]
+    },
+    "UpdateAgenticConnectorActivationStatus":{
+      "name":"UpdateAgenticConnectorActivationStatus",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateAgenticConnectorActivationStatusRequest"},
+      "output":{"shape":"UpdateAgenticConnectorActivationStatusResult"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
       ]
     },
     "UpdateConnectClientAddIn":{
@@ -1492,6 +2074,34 @@
         "REJECTED"
       ]
     },
+    "AccountModel":{
+      "type":"structure",
+      "required":[
+        "ModelId",
+        "Status"
+      ],
+      "members":{
+        "ModelId":{"shape":"ModelId"},
+        "Name":{"shape":"ModelName"},
+        "Status":{"shape":"AccountModelStatus"}
+      }
+    },
+    "AccountModelIdList":{
+      "type":"list",
+      "member":{"shape":"ModelId"},
+      "max":25,
+      "min":1
+    },
+    "AccountModelList":{
+      "type":"list",
+      "member":{"shape":"AccountModel"},
+      "max":25,
+      "min":0
+    },
+    "AccountModelStatus":{
+      "type":"string",
+      "enum":["ASSOCIATED"]
+    },
     "AccountModification":{
       "type":"structure",
       "members":{
@@ -1537,6 +2147,682 @@
       "max":1024,
       "min":1,
       "pattern":"^(http|https)\\://\\S+"
+    },
+    "AgentEnforcedPolicy":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "PolicyBody",
+        "CreatedAt",
+        "Owner"
+      ],
+      "members":{
+        "Id":{"shape":"AgentEnforcedPolicyId"},
+        "Name":{"shape":"EnforcedPolicyName"},
+        "PolicyBody":{"shape":"EnforcedPolicyBody"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "Owner":{"shape":"ResourceOwnerType"}
+      }
+    },
+    "AgentEnforcedPolicyAssociation":{
+      "type":"structure",
+      "required":["PolicyId"],
+      "members":{
+        "PolicyId":{"shape":"AgentEnforcedPolicyId"},
+        "SyncStatus":{"shape":"EnforcedPolicySyncStatus"},
+        "ErrorCode":{"shape":"EnforcedPolicyErrorCode"},
+        "ErrorMessage":{"shape":"AgenticRuntimeErrorMessage"}
+      }
+    },
+    "AgentEnforcedPolicyError":{
+      "type":"structure",
+      "required":[
+        "PolicyId",
+        "ErrorCode",
+        "Message"
+      ],
+      "members":{
+        "PolicyId":{"shape":"AgentEnforcedPolicyId"},
+        "ErrorCode":{"shape":"AgentEnforcedPolicyErrorCode"},
+        "Message":{"shape":"AgenticBatchErrorMessage"}
+      }
+    },
+    "AgentEnforcedPolicyErrorCode":{
+      "type":"string",
+      "enum":["NOT_FOUND"]
+    },
+    "AgentEnforcedPolicyErrorList":{
+      "type":"list",
+      "member":{"shape":"AgentEnforcedPolicyError"},
+      "max":10,
+      "min":0
+    },
+    "AgentEnforcedPolicyId":{
+      "type":"string",
+      "max":64,
+      "min":13,
+      "pattern":"^wsae-[0-9a-z]{8,59}$"
+    },
+    "AgentEnforcedPolicyList":{
+      "type":"list",
+      "member":{"shape":"AgentEnforcedPolicy"},
+      "max":10,
+      "min":0
+    },
+    "AgentEnforcedPolicyListSummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "Owner"
+      ],
+      "members":{
+        "Id":{"shape":"AgentEnforcedPolicyId"},
+        "Name":{"shape":"EnforcedPolicyName"},
+        "Owner":{"shape":"ResourceOwnerType"}
+      }
+    },
+    "AgentEnforcedPolicyListSummaryPage":{
+      "type":"list",
+      "member":{"shape":"AgentEnforcedPolicyListSummary"},
+      "max":100
+    },
+    "AgentEnforcedPolicyLookupIdList":{
+      "type":"list",
+      "member":{"shape":"AgentEnforcedPolicyId"},
+      "max":10,
+      "min":1
+    },
+    "AgentEnforcedPolicySummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "CreatedAt",
+        "Owner"
+      ],
+      "members":{
+        "Id":{"shape":"AgentEnforcedPolicyId"},
+        "Name":{"shape":"EnforcedPolicyName"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "Owner":{"shape":"ResourceOwnerType"}
+      }
+    },
+    "AgentRuntime":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name"
+      ],
+      "members":{
+        "Id":{"shape":"AgentRuntimeId"},
+        "Name":{"shape":"AgentRuntimeName"}
+      }
+    },
+    "AgentRuntimeError":{
+      "type":"structure",
+      "required":[
+        "AgentRuntimeId",
+        "ErrorCode",
+        "Message"
+      ],
+      "members":{
+        "AgentRuntimeId":{"shape":"AgentRuntimeId"},
+        "ErrorCode":{"shape":"AgentRuntimeErrorCode"},
+        "Message":{"shape":"AgenticBatchErrorMessage"}
+      }
+    },
+    "AgentRuntimeErrorCode":{
+      "type":"string",
+      "enum":["NOT_FOUND"]
+    },
+    "AgentRuntimeErrorList":{
+      "type":"list",
+      "member":{"shape":"AgentRuntimeError"},
+      "max":100,
+      "min":0
+    },
+    "AgentRuntimeId":{
+      "type":"string",
+      "max":64,
+      "min":8,
+      "pattern":"^wsart-[0-9a-z]{2,58}$"
+    },
+    "AgentRuntimeList":{
+      "type":"list",
+      "member":{"shape":"AgentRuntime"},
+      "max":100,
+      "min":0
+    },
+    "AgentRuntimeLookupIdList":{
+      "type":"list",
+      "member":{"shape":"AgentRuntimeId"},
+      "max":100,
+      "min":1
+    },
+    "AgentRuntimeName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "AgenticAccountSetup":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"AgenticAccountSetupStatus"},
+        "ErrorCode":{"shape":"AgenticAccountSetupErrorCode"},
+        "ErrorMessage":{"shape":"AgenticAccountSetupErrorMessage"}
+      }
+    },
+    "AgenticAccountSetupErrorCode":{
+      "type":"string",
+      "enum":[
+        "INFERENCE_PROVIDER_ACCESS_DENIED",
+        "GATEWAY_FAILED",
+        "ROLE_NOT_ASSUMABLE",
+        "INSUFFICIENT_CAPACITY",
+        "UNKNOWN",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "AgenticAccountSetupErrorMessage":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "AgenticAccountSetupStatus":{
+      "type":"string",
+      "enum":[
+        "NOT_SET_UP",
+        "SETTING_UP",
+        "READY",
+        "SETUP_FAILED",
+        "FAILED",
+        "UPDATING",
+        "UPDATE_FAILED"
+      ]
+    },
+    "AgenticBatchErrorMessage":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "AgenticConnector":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "ServerType",
+        "AuthType",
+        "ActivationStatus"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticConnectorId"},
+        "Name":{"shape":"AgenticConnectorName"},
+        "Description":{"shape":"AgenticConnectorDescription"},
+        "ServerType":{"shape":"AgenticConnectorServerType"},
+        "Url":{"shape":"AgenticConnectorUrl"},
+        "Command":{"shape":"AgenticConnectorCommand"},
+        "Args":{"shape":"AgenticConnectorArguments"},
+        "AuthType":{"shape":"AgenticConnectorAuthType"},
+        "OAuthConfig":{"shape":"AgenticConnectorOAuthConfig"},
+        "ApiKeySecretArn":{"shape":"SecretsManagerArn"},
+        "AllowedTools":{"shape":"AgenticConnectorToolNames"},
+        "BlockedTools":{"shape":"AgenticConnectorToolNames"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"},
+        "ActivationStatus":{"shape":"AgenticConnectorActivationStatus"}
+      }
+    },
+    "AgenticConnectorActivationStatus":{
+      "type":"string",
+      "enum":[
+        "ACTIVATED",
+        "DEACTIVATED",
+        "PENDING",
+        "PENDING_DELETE",
+        "ACTIVATION_ERROR",
+        "DEACTIVATION_ERROR"
+      ]
+    },
+    "AgenticConnectorArgument":{
+      "type":"string",
+      "max":1024
+    },
+    "AgenticConnectorArguments":{
+      "type":"list",
+      "member":{"shape":"AgenticConnectorArgument"},
+      "max":50
+    },
+    "AgenticConnectorAuthType":{
+      "type":"string",
+      "enum":[
+        "OAUTH",
+        "API_KEY",
+        "NONE"
+      ]
+    },
+    "AgenticConnectorCommand":{
+      "type":"string",
+      "max":1024
+    },
+    "AgenticConnectorDescription":{
+      "type":"string",
+      "max":255,
+      "min":0
+    },
+    "AgenticConnectorDetailList":{
+      "type":"list",
+      "member":{"shape":"AgenticConnector"},
+      "max":25,
+      "min":0
+    },
+    "AgenticConnectorError":{
+      "type":"structure",
+      "required":[
+        "AgenticConnectorId",
+        "ErrorCode",
+        "Message"
+      ],
+      "members":{
+        "AgenticConnectorId":{"shape":"AgenticConnectorId"},
+        "ErrorCode":{"shape":"AgenticConnectorErrorCode"},
+        "Message":{"shape":"AgenticBatchErrorMessage"}
+      }
+    },
+    "AgenticConnectorErrorCode":{
+      "type":"string",
+      "enum":["NOT_FOUND"]
+    },
+    "AgenticConnectorErrorList":{
+      "type":"list",
+      "member":{"shape":"AgenticConnectorError"},
+      "max":25,
+      "min":0
+    },
+    "AgenticConnectorId":{
+      "type":"string",
+      "max":64,
+      "min":10,
+      "pattern":"^wsacn-[0-9a-z]{4,58}$"
+    },
+    "AgenticConnectorIdList":{
+      "type":"list",
+      "member":{"shape":"AgenticConnectorId"},
+      "max":25
+    },
+    "AgenticConnectorLookupIdList":{
+      "type":"list",
+      "member":{"shape":"AgenticConnectorId"},
+      "max":25,
+      "min":1
+    },
+    "AgenticConnectorName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "AgenticConnectorOAuthConfig":{
+      "type":"structure",
+      "members":{
+        "ClientId":{"shape":"OAuthClientId"},
+        "ClientSecretArn":{"shape":"SecretsManagerArn"},
+        "Scopes":{"shape":"OAuthScopes"},
+        "AuthorizationUrl":{"shape":"AgenticConnectorUrl"},
+        "TokenUrl":{"shape":"AgenticConnectorUrl"}
+      }
+    },
+    "AgenticConnectorServerType":{
+      "type":"string",
+      "enum":[
+        "HOSTED",
+        "LOCAL"
+      ]
+    },
+    "AgenticConnectorSummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "ServerType",
+        "AuthType",
+        "ActivationStatus"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticConnectorId"},
+        "Name":{"shape":"AgenticConnectorName"},
+        "Description":{"shape":"AgenticConnectorDescription"},
+        "ServerType":{"shape":"AgenticConnectorServerType"},
+        "AuthType":{"shape":"AgenticConnectorAuthType"},
+        "ActivationStatus":{"shape":"AgenticConnectorActivationStatus"}
+      }
+    },
+    "AgenticConnectorSummaryPage":{
+      "type":"list",
+      "member":{"shape":"AgenticConnectorSummary"},
+      "max":25
+    },
+    "AgenticConnectorTargetActivationStatus":{
+      "type":"string",
+      "enum":[
+        "ACTIVATED",
+        "DEACTIVATED"
+      ]
+    },
+    "AgenticConnectorToolName":{
+      "type":"string",
+      "max":128
+    },
+    "AgenticConnectorToolNames":{
+      "type":"list",
+      "member":{"shape":"AgenticConnectorToolName"},
+      "max":100
+    },
+    "AgenticConnectorUrl":{
+      "type":"string",
+      "max":2048
+    },
+    "AgenticContext":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "ContextType",
+        "TargetFilePath",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticContextId"},
+        "Name":{"shape":"AgenticContextName"},
+        "Description":{"shape":"AgenticContextDescription"},
+        "ContextType":{"shape":"AgenticContextType"},
+        "TargetFilePath":{"shape":"AgenticContextTargetFilePath"},
+        "ContextBody":{"shape":"AgenticContextBody"},
+        "ContextBodySizeBytes":{"shape":"AgenticContextBodySizeBytes"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "AgenticContextBody":{
+      "type":"string",
+      "max":1048576,
+      "min":1,
+      "sensitive":true
+    },
+    "AgenticContextBodySizeBytes":{
+      "type":"integer",
+      "min":1
+    },
+    "AgenticContextDescription":{
+      "type":"string",
+      "max":255,
+      "min":0
+    },
+    "AgenticContextError":{
+      "type":"structure",
+      "required":[
+        "AgenticContextId",
+        "ErrorCode",
+        "Message"
+      ],
+      "members":{
+        "AgenticContextId":{"shape":"AgenticContextId"},
+        "ErrorCode":{"shape":"AgenticContextErrorCode"},
+        "Message":{"shape":"AgenticBatchErrorMessage"}
+      }
+    },
+    "AgenticContextErrorCode":{
+      "type":"string",
+      "enum":["NOT_FOUND"]
+    },
+    "AgenticContextErrorList":{
+      "type":"list",
+      "member":{"shape":"AgenticContextError"},
+      "max":100,
+      "min":0
+    },
+    "AgenticContextId":{
+      "type":"string",
+      "max":64,
+      "min":15,
+      "pattern":"^wsactx-[0-9a-z]{8,57}$"
+    },
+    "AgenticContextIdList":{
+      "type":"list",
+      "member":{"shape":"AgenticContextId"},
+      "max":50
+    },
+    "AgenticContextLookupIdList":{
+      "type":"list",
+      "member":{"shape":"AgenticContextId"},
+      "max":100,
+      "min":1
+    },
+    "AgenticContextMetadata":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "ContextType",
+        "TargetFilePath",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticContextId"},
+        "Name":{"shape":"AgenticContextName"},
+        "Description":{"shape":"AgenticContextDescription"},
+        "ContextType":{"shape":"AgenticContextType"},
+        "TargetFilePath":{"shape":"AgenticContextTargetFilePath"},
+        "ContextBodySizeBytes":{"shape":"AgenticContextBodySizeBytes"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "AgenticContextMetadataList":{
+      "type":"list",
+      "member":{"shape":"AgenticContextMetadata"},
+      "max":100,
+      "min":0
+    },
+    "AgenticContextName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "AgenticContextSummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "ContextType"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticContextId"},
+        "Name":{"shape":"AgenticContextName"},
+        "Description":{"shape":"AgenticContextDescription"},
+        "ContextType":{"shape":"AgenticContextType"}
+      }
+    },
+    "AgenticContextSummaryPage":{
+      "type":"list",
+      "member":{"shape":"AgenticContextSummary"},
+      "max":100
+    },
+    "AgenticContextTargetFilePath":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"^(?!\\.\\.?$)[A-Za-z0-9._-]+$"
+    },
+    "AgenticContextType":{
+      "type":"string",
+      "enum":[
+        "STEERING",
+        "SKILL",
+        "WORKFLOW"
+      ]
+    },
+    "AgenticModelIdList":{
+      "type":"list",
+      "member":{"shape":"ModelId"},
+      "max":25,
+      "min":1
+    },
+    "AgenticPersonaConfiguration":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "AgentRuntimeId",
+        "ModelIds",
+        "CreatedAt"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticPersonaConfigurationId"},
+        "Name":{"shape":"AgenticPersonaConfigurationName"},
+        "Description":{"shape":"AgenticPersonaConfigurationDescription"},
+        "AgentRuntimeId":{"shape":"AgentRuntimeId"},
+        "ModelIds":{"shape":"AgenticModelIdList"},
+        "AgenticConnectorIds":{"shape":"AgenticConnectorIdList"},
+        "AgenticContextIds":{"shape":"AgenticContextIdList"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "WorkspaceEnforcedPolicyId":{"shape":"WorkspaceEnforcedPolicyId"},
+        "AgentEnforcedPolicyId":{"shape":"AgentEnforcedPolicyId"}
+      }
+    },
+    "AgenticPersonaConfigurationDescription":{
+      "type":"string",
+      "max":255,
+      "min":0
+    },
+    "AgenticPersonaConfigurationError":{
+      "type":"structure",
+      "required":[
+        "AgenticPersonaConfigurationId",
+        "ErrorCode",
+        "Message"
+      ],
+      "members":{
+        "AgenticPersonaConfigurationId":{"shape":"AgenticPersonaConfigurationId"},
+        "ErrorCode":{"shape":"AgenticPersonaConfigurationErrorCode"},
+        "Message":{"shape":"AgenticBatchErrorMessage"}
+      }
+    },
+    "AgenticPersonaConfigurationErrorCode":{
+      "type":"string",
+      "enum":["NOT_FOUND"]
+    },
+    "AgenticPersonaConfigurationErrorList":{
+      "type":"list",
+      "member":{"shape":"AgenticPersonaConfigurationError"},
+      "max":100,
+      "min":0
+    },
+    "AgenticPersonaConfigurationId":{
+      "type":"string",
+      "max":64,
+      "min":14,
+      "pattern":"^wsapc-[0-9a-z]{8,58}$"
+    },
+    "AgenticPersonaConfigurationList":{
+      "type":"list",
+      "member":{"shape":"AgenticPersonaConfiguration"},
+      "max":100,
+      "min":0
+    },
+    "AgenticPersonaConfigurationLookupIdList":{
+      "type":"list",
+      "member":{"shape":"AgenticPersonaConfigurationId"},
+      "max":100,
+      "min":1
+    },
+    "AgenticPersonaConfigurationName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "AgenticPersonaConfigurationSummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticPersonaConfigurationId"},
+        "Name":{"shape":"AgenticPersonaConfigurationName"},
+        "Description":{"shape":"AgenticPersonaConfigurationDescription"}
+      }
+    },
+    "AgenticPersonaConfigurationSummaryPage":{
+      "type":"list",
+      "member":{"shape":"AgenticPersonaConfigurationSummary"},
+      "max":100
+    },
+    "AgenticRuntimeErrorCode":{
+      "type":"string",
+      "enum":[
+        "BOOT",
+        "INSTALL",
+        "RECONCILE",
+        "SELF_UPDATE",
+        "ROLLBACK",
+        "AGENT_UPDATE_REQUIRED",
+        "CREDENTIAL_REFRESH_FAILING",
+        "PERMISSION_DENIED",
+        "SESSION_CAPACITY_EXHAUSTED",
+        "BOOT_TIMED_OUT",
+        "RECONCILE_TIMED_OUT",
+        "CODING_AGENT_BINARY_MISSING",
+        "CODING_AGENT_BINARY_CORRUPT",
+        "CREDENTIALS_EXPIRED",
+        "CONFIG_APPLY_FAILED",
+        "DCV_CHANNEL_UNAVAILABLE",
+        "WORKSPACE_NOT_RUNNING",
+        "AGENT_UNREACHABLE"
+      ]
+    },
+    "AgenticRuntimeErrorMessage":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "AgenticRuntimeState":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"AgenticRuntimeStatus"},
+        "ErrorCode":{"shape":"AgenticRuntimeErrorCode"},
+        "ErrorMessage":{"shape":"AgenticRuntimeErrorMessage"}
+      }
+    },
+    "AgenticRuntimeStatus":{
+      "type":"string",
+      "enum":[
+        "AVAILABLE",
+        "PENDING",
+        "IMPAIRED",
+        "ERROR",
+        "UNKNOWN"
+      ]
+    },
+    "AgenticWorkspaceConfiguration":{
+      "type":"structure",
+      "required":[
+        "Models",
+        "AgentRuntime"
+      ],
+      "members":{
+        "Models":{"shape":"WorkspaceModelList"},
+        "AgentRuntime":{"shape":"WorkspaceAgentRuntime"},
+        "Connectors":{"shape":"WorkspaceAgenticConnectorList"},
+        "Contexts":{"shape":"WorkspaceAgenticContextList"},
+        "WorkspaceEnforcedPolicy":{"shape":"WorkspaceEnforcedPolicyAssociation"},
+        "AgentEnforcedPolicy":{"shape":"AgentEnforcedPolicyAssociation"},
+        "AgenticRuntimeState":{"shape":"AgenticRuntimeState"}
+      }
     },
     "Alias":{"type":"string"},
     "AlphanumericDashUnderscoreNonEmptyString":{
@@ -1619,6 +2905,32 @@
         "ENABLED"
       ]
     },
+    "AssociateAccountModelsRequest":{
+      "type":"structure",
+      "required":["ModelIds"],
+      "members":{
+        "ModelIds":{"shape":"AccountModelIdList"}
+      }
+    },
+    "AssociateAccountModelsResult":{
+      "type":"structure",
+      "members":{}
+    },
+    "AssociateAgentEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "PolicyId"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "PolicyId":{"shape":"AgentEnforcedPolicyId"}
+      }
+    },
+    "AssociateAgentEnforcedPolicyResult":{
+      "type":"structure",
+      "members":{}
+    },
     "AssociateConnectionAliasRequest":{
       "type":"structure",
       "required":[
@@ -1651,6 +2963,36 @@
       "type":"structure",
       "members":{}
     },
+    "AssociateWorkspaceAgenticConnectorsRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "AgenticConnectorIds"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "AgenticConnectorIds":{"shape":"WorkspaceAgenticConnectorIdList"}
+      }
+    },
+    "AssociateWorkspaceAgenticConnectorsResult":{
+      "type":"structure",
+      "members":{}
+    },
+    "AssociateWorkspaceAgenticContextsRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "AgenticContextIds"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "AgenticContextIds":{"shape":"WorkspaceAgenticContextIdList"}
+      }
+    },
+    "AssociateWorkspaceAgenticContextsResult":{
+      "type":"structure",
+      "members":{}
+    },
     "AssociateWorkspaceApplicationRequest":{
       "type":"structure",
       "required":[
@@ -1667,6 +3009,36 @@
       "members":{
         "Association":{"shape":"WorkspaceResourceAssociation"}
       }
+    },
+    "AssociateWorkspaceEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "PolicyId"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "PolicyId":{"shape":"WorkspaceEnforcedPolicyId"}
+      }
+    },
+    "AssociateWorkspaceEnforcedPolicyResult":{
+      "type":"structure",
+      "members":{}
+    },
+    "AssociateWorkspaceModelsRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "ModelIds"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "ModelIds":{"shape":"WorkspaceModelIdList"}
+      }
+    },
+    "AssociateWorkspaceModelsResult":{
+      "type":"structure",
+      "members":{}
     },
     "AssociationErrorCode":{
       "type":"string",
@@ -1736,6 +3108,132 @@
     "AwsAccount":{
       "type":"string",
       "pattern":"^\\d{12}$"
+    },
+    "BatchGetAgentEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":["PolicyIds"],
+      "members":{
+        "PolicyIds":{"shape":"AgentEnforcedPolicyLookupIdList"}
+      }
+    },
+    "BatchGetAgentEnforcedPolicyResult":{
+      "type":"structure",
+      "required":[
+        "Policies",
+        "Errors"
+      ],
+      "members":{
+        "Policies":{"shape":"AgentEnforcedPolicyList"},
+        "Errors":{"shape":"AgentEnforcedPolicyErrorList"}
+      }
+    },
+    "BatchGetAgentRuntimeRequest":{
+      "type":"structure",
+      "required":["AgentRuntimeIds"],
+      "members":{
+        "AgentRuntimeIds":{"shape":"AgentRuntimeLookupIdList"}
+      }
+    },
+    "BatchGetAgentRuntimeResult":{
+      "type":"structure",
+      "required":[
+        "AgentRuntimes",
+        "Errors"
+      ],
+      "members":{
+        "AgentRuntimes":{"shape":"AgentRuntimeList"},
+        "Errors":{"shape":"AgentRuntimeErrorList"}
+      }
+    },
+    "BatchGetAgenticConnectorRequest":{
+      "type":"structure",
+      "required":["AgenticConnectorIds"],
+      "members":{
+        "AgenticConnectorIds":{"shape":"AgenticConnectorLookupIdList"}
+      }
+    },
+    "BatchGetAgenticConnectorResult":{
+      "type":"structure",
+      "required":[
+        "Connectors",
+        "Errors"
+      ],
+      "members":{
+        "Connectors":{"shape":"AgenticConnectorDetailList"},
+        "Errors":{"shape":"AgenticConnectorErrorList"}
+      }
+    },
+    "BatchGetAgenticContextMetadataRequest":{
+      "type":"structure",
+      "required":["AgenticContextIds"],
+      "members":{
+        "AgenticContextIds":{"shape":"AgenticContextLookupIdList"}
+      }
+    },
+    "BatchGetAgenticContextMetadataResult":{
+      "type":"structure",
+      "required":[
+        "AgenticContextMetadata",
+        "Errors"
+      ],
+      "members":{
+        "AgenticContextMetadata":{"shape":"AgenticContextMetadataList"},
+        "Errors":{"shape":"AgenticContextErrorList"}
+      }
+    },
+    "BatchGetAgenticPersonaConfigurationRequest":{
+      "type":"structure",
+      "required":["AgenticPersonaConfigurationIds"],
+      "members":{
+        "AgenticPersonaConfigurationIds":{"shape":"AgenticPersonaConfigurationLookupIdList"}
+      }
+    },
+    "BatchGetAgenticPersonaConfigurationResult":{
+      "type":"structure",
+      "required":[
+        "AgenticPersonaConfigurations",
+        "Errors"
+      ],
+      "members":{
+        "AgenticPersonaConfigurations":{"shape":"AgenticPersonaConfigurationList"},
+        "Errors":{"shape":"AgenticPersonaConfigurationErrorList"}
+      }
+    },
+    "BatchGetModelRequest":{
+      "type":"structure",
+      "required":["ModelIds"],
+      "members":{
+        "ModelIds":{"shape":"ModelLookupIdList"}
+      }
+    },
+    "BatchGetModelResult":{
+      "type":"structure",
+      "required":[
+        "Models",
+        "Errors"
+      ],
+      "members":{
+        "Models":{"shape":"ModelList"},
+        "Errors":{"shape":"ModelErrorList"}
+      }
+    },
+    "BatchGetWorkspaceEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":["PolicyIds"],
+      "members":{
+        "PolicyIds":{"shape":"WorkspaceEnforcedPolicyLookupIdList"}
+      }
+    },
+    "BatchGetWorkspaceEnforcedPolicyResult":{
+      "type":"structure",
+      "required":[
+        "Policies",
+        "Errors"
+      ],
+      "members":{
+        "Policies":{"shape":"WorkspaceEnforcedPolicyList"},
+        "Errors":{"shape":"WorkspaceEnforcedPolicyErrorList"}
+      }
     },
     "BooleanObject":{"type":"boolean"},
     "BundleAssociatedResourceType":{
@@ -1946,7 +3444,8 @@
     "ConflictException":{
       "type":"structure",
       "members":{
-        "message":{"shape":"ExceptionMessage"}
+        "message":{"shape":"ExceptionMessage"},
+        "ResourceId":{"shape":"ExceptionResourceId"}
       },
       "exception":true
     },
@@ -2051,6 +3550,12 @@
       "min":1,
       "pattern":"^[.0-9a-zA-Z\\-]{1,255}$"
     },
+    "ContextFileName":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"^(?!\\.\\.?$)[A-Za-z0-9._-]+$"
+    },
     "CopyWorkspaceImageRequest":{
       "type":"structure",
       "required":[
@@ -2084,6 +3589,84 @@
       "type":"structure",
       "members":{
         "AccountLink":{"shape":"AccountLink"}
+      }
+    },
+    "CreateAgentEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "PolicyBody"
+      ],
+      "members":{
+        "ClientToken":{
+          "shape":"IdempotencyToken",
+          "idempotencyToken":true
+        },
+        "Name":{"shape":"EnforcedPolicyName"},
+        "PolicyBody":{"shape":"EnforcedPolicyBody"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "CreateAgentEnforcedPolicyResult":{
+      "type":"structure",
+      "required":["PolicySummary"],
+      "members":{
+        "PolicySummary":{"shape":"AgentEnforcedPolicySummary"}
+      }
+    },
+    "CreateAgenticContextRequest":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "ContextType",
+        "TargetFilePath"
+      ],
+      "members":{
+        "ClientToken":{
+          "shape":"IdempotencyToken",
+          "idempotencyToken":true
+        },
+        "Name":{"shape":"AgenticContextName"},
+        "Description":{"shape":"AgenticContextDescription"},
+        "ContextType":{"shape":"AgenticContextType"},
+        "TargetFilePath":{"shape":"AgenticContextTargetFilePath"},
+        "ContextBody":{"shape":"AgenticContextBody"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "CreateAgenticContextResult":{
+      "type":"structure",
+      "required":["AgenticContextId"],
+      "members":{
+        "AgenticContextId":{"shape":"AgenticContextId"}
+      }
+    },
+    "CreateAgenticPersonaConfigurationRequest":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "ModelIds"
+      ],
+      "members":{
+        "ClientToken":{
+          "shape":"IdempotencyToken",
+          "idempotencyToken":true
+        },
+        "Name":{"shape":"AgenticPersonaConfigurationName"},
+        "Description":{"shape":"AgenticPersonaConfigurationDescription"},
+        "ModelIds":{"shape":"AgenticModelIdList"},
+        "AgenticConnectorIds":{"shape":"AgenticConnectorIdList"},
+        "AgenticContextIds":{"shape":"AgenticContextIdList"},
+        "WorkspaceEnforcedPolicyId":{"shape":"WorkspaceEnforcedPolicyId"},
+        "AgentEnforcedPolicyId":{"shape":"AgentEnforcedPolicyId"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "CreateAgenticPersonaConfigurationResult":{
+      "type":"structure",
+      "required":["AgenticPersonaConfigurationId"],
+      "members":{
+        "AgenticPersonaConfigurationId":{"shape":"AgenticPersonaConfigurationId"}
       }
     },
     "CreateConnectClientAddInRequest":{
@@ -2211,6 +3794,29 @@
       "type":"structure",
       "members":{
         "WorkspaceBundle":{"shape":"WorkspaceBundle"}
+      }
+    },
+    "CreateWorkspaceEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "PolicyBody"
+      ],
+      "members":{
+        "ClientToken":{
+          "shape":"IdempotencyToken",
+          "idempotencyToken":true
+        },
+        "Name":{"shape":"EnforcedPolicyName"},
+        "PolicyBody":{"shape":"EnforcedPolicyBody"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "CreateWorkspaceEnforcedPolicyResult":{
+      "type":"structure",
+      "required":["PolicySummary"],
+      "members":{
+        "PolicySummary":{"shape":"WorkspaceEnforcedPolicySummary"}
       }
     },
     "CreateWorkspaceImageRequest":{
@@ -2437,6 +4043,39 @@
         "AccountLink":{"shape":"AccountLink"}
       }
     },
+    "DeleteAgentEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":["PolicyId"],
+      "members":{
+        "PolicyId":{"shape":"AgentEnforcedPolicyId"}
+      }
+    },
+    "DeleteAgentEnforcedPolicyResult":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteAgenticContextRequest":{
+      "type":"structure",
+      "required":["AgenticContextId"],
+      "members":{
+        "AgenticContextId":{"shape":"AgenticContextId"}
+      }
+    },
+    "DeleteAgenticContextResult":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteAgenticPersonaConfigurationRequest":{
+      "type":"structure",
+      "required":["AgenticPersonaConfigurationId"],
+      "members":{
+        "AgenticPersonaConfigurationId":{"shape":"AgenticPersonaConfigurationId"}
+      }
+    },
+    "DeleteAgenticPersonaConfigurationResult":{
+      "type":"structure",
+      "members":{}
+    },
     "DeleteClientBrandingRequest":{
       "type":"structure",
       "required":[
@@ -2511,6 +4150,17 @@
       }
     },
     "DeleteWorkspaceBundleResult":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteWorkspaceEnforcedPolicyRequest":{
+      "type":"structure",
+      "required":["PolicyId"],
+      "members":{
+        "PolicyId":{"shape":"WorkspaceEnforcedPolicyId"}
+      }
+    },
+    "DeleteWorkspaceEnforcedPolicyResult":{
       "type":"structure",
       "members":{}
     },
@@ -3028,7 +4678,7 @@
       "type":"string",
       "max":65,
       "min":10,
-      "pattern":"^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)"
+      "pattern":"^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))"
     },
     "DirectoryIdList":{
       "type":"list",
@@ -3041,6 +4691,17 @@
       "member":{"shape":"WorkspaceDirectory"}
     },
     "DirectoryName":{"type":"string"},
+    "DisassociateAccountModelsRequest":{
+      "type":"structure",
+      "required":["ModelIds"],
+      "members":{
+        "ModelIds":{"shape":"AccountModelIdList"}
+      }
+    },
+    "DisassociateAccountModelsResult":{
+      "type":"structure",
+      "members":{}
+    },
     "DisassociateConnectionAliasRequest":{
       "type":"structure",
       "required":["AliasId"],
@@ -3067,6 +4728,36 @@
       "type":"structure",
       "members":{}
     },
+    "DisassociateWorkspaceAgenticConnectorsRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "AgenticConnectorIds"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "AgenticConnectorIds":{"shape":"WorkspaceAgenticConnectorIdList"}
+      }
+    },
+    "DisassociateWorkspaceAgenticConnectorsResult":{
+      "type":"structure",
+      "members":{}
+    },
+    "DisassociateWorkspaceAgenticContextsRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "AgenticContextIds"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "AgenticContextIds":{"shape":"WorkspaceAgenticContextIdList"}
+      }
+    },
+    "DisassociateWorkspaceAgenticContextsResult":{
+      "type":"structure",
+      "members":{}
+    },
     "DisassociateWorkspaceApplicationRequest":{
       "type":"structure",
       "required":[
@@ -3083,6 +4774,21 @@
       "members":{
         "Association":{"shape":"WorkspaceResourceAssociation"}
       }
+    },
+    "DisassociateWorkspaceModelsRequest":{
+      "type":"structure",
+      "required":[
+        "WorkspaceId",
+        "ModelIds"
+      ],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "ModelIds":{"shape":"WorkspaceModelIdList"}
+      }
+    },
+    "DisassociateWorkspaceModelsResult":{
+      "type":"structure",
+      "members":{}
     },
     "DisconnectTimeoutInSeconds":{
       "type":"integer",
@@ -3118,6 +4824,30 @@
         "FIPS_VALIDATED"
       ]
     },
+    "EnforcedPolicyBody":{
+      "type":"string",
+      "max":65536,
+      "min":1,
+      "pattern":"^[^\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]+$",
+      "sensitive":true
+    },
+    "EnforcedPolicyErrorCode":{
+      "type":"string",
+      "enum":["POLICY_APPLY_FAILED"]
+    },
+    "EnforcedPolicyName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "EnforcedPolicySyncStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING_UPDATE",
+        "IN_SYNC",
+        "FAILED"
+      ]
+    },
     "ErrorCode":{
       "type":"string",
       "max":256,
@@ -3138,6 +4868,10 @@
     "ErrorType":{"type":"string"},
     "ExceptionErrorCode":{"type":"string"},
     "ExceptionMessage":{"type":"string"},
+    "ExceptionQuotaCode":{"type":"string"},
+    "ExceptionResourceId":{"type":"string"},
+    "ExceptionResourceType":{"type":"string"},
+    "ExceptionServiceCode":{"type":"string"},
     "FailedCreateStandbyWorkspacesRequest":{
       "type":"structure",
       "members":{
@@ -3203,6 +4937,45 @@
         "AccountLink":{"shape":"AccountLink"}
       }
     },
+    "GetAgenticAccountSetupRequest":{
+      "type":"structure",
+      "members":{}
+    },
+    "GetAgenticAccountSetupResult":{
+      "type":"structure",
+      "required":["AgenticAccountSetup"],
+      "members":{
+        "AgenticAccountSetup":{"shape":"AgenticAccountSetup"}
+      }
+    },
+    "GetAgenticContextRequest":{
+      "type":"structure",
+      "required":["AgenticContextId"],
+      "members":{
+        "AgenticContextId":{"shape":"AgenticContextId"}
+      }
+    },
+    "GetAgenticContextResult":{
+      "type":"structure",
+      "required":["AgenticContext"],
+      "members":{
+        "AgenticContext":{"shape":"AgenticContext"}
+      }
+    },
+    "GetAgenticWorkspaceConfigurationRequest":{
+      "type":"structure",
+      "required":["WorkspaceId"],
+      "members":{
+        "WorkspaceId":{"shape":"WorkspaceId"}
+      }
+    },
+    "GetAgenticWorkspaceConfigurationResult":{
+      "type":"structure",
+      "required":["AgenticWorkspaceConfiguration"],
+      "members":{
+        "AgenticWorkspaceConfiguration":{"shape":"AgenticWorkspaceConfiguration"}
+      }
+    },
     "GlobalAcceleratorForDirectory":{
       "type":"structure",
       "required":["Mode"],
@@ -3225,6 +4998,12 @@
         "InstanceArn":{"shape":"ARN"},
         "ApplicationArn":{"shape":"ARN"}
       }
+    },
+    "IdempotencyToken":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"^[\\x21-\\x7E]+$"
     },
     "IdleDisconnectTimeoutInSeconds":{
       "type":"integer",
@@ -3510,6 +5289,11 @@
       "max":25,
       "min":1
     },
+    "Limit100":{
+      "type":"integer",
+      "max":100,
+      "min":1
+    },
     "Limit50":{
       "type":"integer",
       "max":50,
@@ -3538,6 +5322,84 @@
         "NextToken":{"shape":"PaginationToken"}
       }
     },
+    "ListAccountModelsRequest":{
+      "type":"structure",
+      "members":{
+        "MaxResults":{"shape":"Limit100"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAccountModelsResult":{
+      "type":"structure",
+      "required":["Models"],
+      "members":{
+        "Models":{"shape":"AccountModelList"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgentEnforcedPoliciesRequest":{
+      "type":"structure",
+      "members":{
+        "Owner":{"shape":"ResourceOwnerType"},
+        "MaxResults":{"shape":"Limit100"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgentEnforcedPoliciesResult":{
+      "type":"structure",
+      "required":["PolicySummaries"],
+      "members":{
+        "PolicySummaries":{"shape":"AgentEnforcedPolicyListSummaryPage"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgenticConnectorsRequest":{
+      "type":"structure",
+      "members":{
+        "ActivationStatus":{"shape":"AgenticConnectorActivationStatus"},
+        "MaxResults":{"shape":"Limit"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgenticConnectorsResult":{
+      "type":"structure",
+      "required":["AgenticConnectorSummaries"],
+      "members":{
+        "AgenticConnectorSummaries":{"shape":"AgenticConnectorSummaryPage"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgenticContextsRequest":{
+      "type":"structure",
+      "members":{
+        "ContextType":{"shape":"AgenticContextType"},
+        "MaxResults":{"shape":"Limit100"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgenticContextsResult":{
+      "type":"structure",
+      "required":["AgenticContextSummaries"],
+      "members":{
+        "AgenticContextSummaries":{"shape":"AgenticContextSummaryPage"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgenticPersonaConfigurationsRequest":{
+      "type":"structure",
+      "members":{
+        "MaxResults":{"shape":"Limit100"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListAgenticPersonaConfigurationsResult":{
+      "type":"structure",
+      "required":["AgenticPersonaConfigurationSummaries"],
+      "members":{
+        "AgenticPersonaConfigurationSummaries":{"shape":"AgenticPersonaConfigurationSummaryPage"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
     "ListAvailableManagementCidrRangesRequest":{
       "type":"structure",
       "required":["ManagementCidrRangeConstraint"],
@@ -3551,6 +5413,37 @@
       "type":"structure",
       "members":{
         "ManagementCidrRanges":{"shape":"DedicatedTenancyCidrRangeList"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListSupportedModelsRequest":{
+      "type":"structure",
+      "members":{
+        "MaxResults":{"shape":"Limit100"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListSupportedModelsResult":{
+      "type":"structure",
+      "required":["ModelSummaries"],
+      "members":{
+        "ModelSummaries":{"shape":"ModelSummaryList"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListWorkspaceEnforcedPoliciesRequest":{
+      "type":"structure",
+      "members":{
+        "Owner":{"shape":"ResourceOwnerType"},
+        "MaxResults":{"shape":"Limit100"},
+        "NextToken":{"shape":"PaginationToken"}
+      }
+    },
+    "ListWorkspaceEnforcedPoliciesResult":{
+      "type":"structure",
+      "required":["PolicySummaries"],
+      "members":{
+        "PolicySummaries":{"shape":"WorkspaceEnforcedPolicyListSummaryPage"},
         "NextToken":{"shape":"PaginationToken"}
       }
     },
@@ -3613,6 +5506,80 @@
         "SourceWorkspaceId":{"shape":"WorkspaceId"},
         "TargetWorkspaceId":{"shape":"WorkspaceId"}
       }
+    },
+    "Model":{
+      "type":"structure",
+      "required":[
+        "ModelId",
+        "Name"
+      ],
+      "members":{
+        "ModelId":{"shape":"ModelId"},
+        "Name":{"shape":"ModelName"}
+      }
+    },
+    "ModelError":{
+      "type":"structure",
+      "required":[
+        "ModelId",
+        "ErrorCode",
+        "Message"
+      ],
+      "members":{
+        "ModelId":{"shape":"ModelId"},
+        "ErrorCode":{"shape":"ModelErrorCode"},
+        "Message":{"shape":"AgenticBatchErrorMessage"}
+      }
+    },
+    "ModelErrorCode":{
+      "type":"string",
+      "enum":["NOT_FOUND"]
+    },
+    "ModelErrorList":{
+      "type":"list",
+      "member":{"shape":"ModelError"},
+      "max":100,
+      "min":0
+    },
+    "ModelId":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"^[a-z0-9][a-z0-9._:-]*$"
+    },
+    "ModelList":{
+      "type":"list",
+      "member":{"shape":"Model"},
+      "max":100,
+      "min":0
+    },
+    "ModelLookupIdList":{
+      "type":"list",
+      "member":{"shape":"ModelId"},
+      "max":100,
+      "min":1
+    },
+    "ModelName":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "ModelSummary":{
+      "type":"structure",
+      "required":[
+        "ModelId",
+        "Name"
+      ],
+      "members":{
+        "ModelId":{"shape":"ModelId"},
+        "Name":{"shape":"ModelName"}
+      }
+    },
+    "ModelSummaryList":{
+      "type":"list",
+      "member":{"shape":"ModelSummary"},
+      "max":100,
+      "min":0
     },
     "ModificationResourceEnum":{
       "type":"string",
@@ -3808,6 +5775,19 @@
       "type":"string",
       "min":1
     },
+    "OAuthClientId":{
+      "type":"string",
+      "max":256
+    },
+    "OAuthScope":{
+      "type":"string",
+      "max":256
+    },
+    "OAuthScopes":{
+      "type":"list",
+      "member":{"shape":"OAuthScope"},
+      "max":50
+    },
     "OSVersion":{
       "type":"string",
       "enum":[
@@ -3903,6 +5883,13 @@
     "Platform":{
       "type":"string",
       "enum":["WINDOWS"]
+    },
+    "PolicyApplyFailedException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"ExceptionMessage"}
+      },
+      "exception":true
     },
     "PoolsRunningMode":{
       "type":"string",
@@ -4090,9 +6077,17 @@
       "type":"structure",
       "members":{
         "message":{"shape":"ExceptionMessage"},
-        "ResourceId":{"shape":"NonEmptyString"}
+        "ResourceId":{"shape":"NonEmptyString"},
+        "ResourceType":{"shape":"ExceptionResourceType"}
       },
       "exception":true
+    },
+    "ResourceOwnerType":{
+      "type":"string",
+      "enum":[
+        "SELF",
+        "AMAZON"
+      ]
     },
     "ResourceUnavailableException":{
       "type":"structure",
@@ -4195,6 +6190,18 @@
         "EnableEndUserAdvisor":{"shape":"ReconnectEnum"}
       }
     },
+    "ServiceQuotaExceededException":{
+      "type":"structure",
+      "required":["message"],
+      "members":{
+        "message":{"shape":"ExceptionMessage"},
+        "ResourceId":{"shape":"ExceptionResourceId"},
+        "ResourceType":{"shape":"ExceptionResourceType"},
+        "ServiceCode":{"shape":"ExceptionServiceCode"},
+        "QuotaCode":{"shape":"ExceptionQuotaCode"}
+      },
+      "exception":true
+    },
     "SessionConnectionState":{
       "type":"string",
       "enum":[
@@ -4257,6 +6264,22 @@
     "StandbyWorkspacesPropertiesList":{
       "type":"list",
       "member":{"shape":"StandbyWorkspacesProperties"}
+    },
+    "StartAgenticAccountSetupRequest":{
+      "type":"structure",
+      "members":{
+        "ClientToken":{
+          "shape":"IdempotencyToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "StartAgenticAccountSetupResult":{
+      "type":"structure",
+      "required":["AgenticAccountSetup"],
+      "members":{
+        "AgenticAccountSetup":{"shape":"AgenticAccountSetup"}
+      }
     },
     "StartRequest":{
       "type":"structure",
@@ -4476,6 +6499,13 @@
         "FailedRequests":{"shape":"FailedTerminateWorkspaceRequests"}
       }
     },
+    "ThrottlingException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"ExceptionMessage"}
+      },
+      "exception":true
+    },
     "TimeoutSettings":{
       "type":"structure",
       "members":{
@@ -4498,6 +6528,24 @@
         "message":{"shape":"ExceptionMessage"}
       },
       "exception":true
+    },
+    "UpdateAgenticConnectorActivationStatusRequest":{
+      "type":"structure",
+      "required":[
+        "AgenticConnectorId",
+        "ActivationStatus"
+      ],
+      "members":{
+        "AgenticConnectorId":{"shape":"AgenticConnectorId"},
+        "ActivationStatus":{"shape":"AgenticConnectorTargetActivationStatus"}
+      }
+    },
+    "UpdateAgenticConnectorActivationStatusResult":{
+      "type":"structure",
+      "required":["AgenticConnector"],
+      "members":{
+        "AgenticConnector":{"shape":"AgenticConnector"}
+      }
     },
     "UpdateConnectClientAddInRequest":{
       "type":"structure",
@@ -4758,7 +6806,8 @@
         "ModificationStates":{"shape":"ModificationStateList"},
         "RelatedWorkspaces":{"shape":"RelatedWorkspaces"},
         "DataReplicationSettings":{"shape":"DataReplicationSettings"},
-        "StandbyWorkspacesProperties":{"shape":"StandbyWorkspacesPropertiesList"}
+        "StandbyWorkspacesProperties":{"shape":"StandbyWorkspacesPropertiesList"},
+        "WorkspaceCategory":{"shape":"WorkspaceCategory"}
       }
     },
     "WorkspaceAccessProperties":{
@@ -4775,6 +6824,67 @@
         "DeviceTypeWorkSpacesThinClient":{"shape":"AccessPropertyValue"},
         "AccessEndpointConfig":{"shape":"AccessEndpointConfig"}
       }
+    },
+    "WorkspaceAgentRuntime":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name"
+      ],
+      "members":{
+        "Id":{"shape":"AgentRuntimeId"},
+        "Name":{"shape":"AgentRuntimeName"}
+      }
+    },
+    "WorkspaceAgenticConnector":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticConnectorId"},
+        "Name":{"shape":"AgenticConnectorName"}
+      }
+    },
+    "WorkspaceAgenticConnectorIdList":{
+      "type":"list",
+      "member":{"shape":"AgenticConnectorId"},
+      "max":25,
+      "min":1
+    },
+    "WorkspaceAgenticConnectorList":{
+      "type":"list",
+      "member":{"shape":"WorkspaceAgenticConnector"},
+      "max":25,
+      "min":0
+    },
+    "WorkspaceAgenticContext":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "ContextType",
+        "FileName"
+      ],
+      "members":{
+        "Id":{"shape":"AgenticContextId"},
+        "Name":{"shape":"AgenticContextName"},
+        "ContextType":{"shape":"AgenticContextType"},
+        "FileName":{"shape":"ContextFileName"}
+      }
+    },
+    "WorkspaceAgenticContextIdList":{
+      "type":"list",
+      "member":{"shape":"AgenticContextId"},
+      "max":50,
+      "min":1
+    },
+    "WorkspaceAgenticContextList":{
+      "type":"list",
+      "member":{"shape":"WorkspaceAgenticContext"},
+      "max":50,
+      "min":0
     },
     "WorkspaceBundle":{
       "type":"structure",
@@ -4811,6 +6921,13 @@
         "AVAILABLE",
         "PENDING",
         "ERROR"
+      ]
+    },
+    "WorkspaceCategory":{
+      "type":"string",
+      "enum":[
+        "PERSONAL",
+        "AGENTIC"
       ]
     },
     "WorkspaceConnectionStatus":{
@@ -4904,6 +7021,107 @@
         "CUSTOMER_MANAGED",
         "AWS_IAM_IDENTITY_CENTER"
       ]
+    },
+    "WorkspaceEnforcedPolicy":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "PolicyBody",
+        "CreatedAt",
+        "Owner"
+      ],
+      "members":{
+        "Id":{"shape":"WorkspaceEnforcedPolicyId"},
+        "Name":{"shape":"EnforcedPolicyName"},
+        "PolicyBody":{"shape":"EnforcedPolicyBody"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "Owner":{"shape":"ResourceOwnerType"}
+      }
+    },
+    "WorkspaceEnforcedPolicyAssociation":{
+      "type":"structure",
+      "required":["PolicyId"],
+      "members":{
+        "PolicyId":{"shape":"WorkspaceEnforcedPolicyId"},
+        "SyncStatus":{"shape":"EnforcedPolicySyncStatus"},
+        "ErrorCode":{"shape":"EnforcedPolicyErrorCode"},
+        "ErrorMessage":{"shape":"AgenticRuntimeErrorMessage"}
+      }
+    },
+    "WorkspaceEnforcedPolicyError":{
+      "type":"structure",
+      "required":[
+        "PolicyId",
+        "ErrorCode",
+        "Message"
+      ],
+      "members":{
+        "PolicyId":{"shape":"WorkspaceEnforcedPolicyId"},
+        "ErrorCode":{"shape":"WorkspaceEnforcedPolicyErrorCode"},
+        "Message":{"shape":"AgenticBatchErrorMessage"}
+      }
+    },
+    "WorkspaceEnforcedPolicyErrorCode":{
+      "type":"string",
+      "enum":["NOT_FOUND"]
+    },
+    "WorkspaceEnforcedPolicyErrorList":{
+      "type":"list",
+      "member":{"shape":"WorkspaceEnforcedPolicyError"},
+      "max":10,
+      "min":0
+    },
+    "WorkspaceEnforcedPolicyId":{
+      "type":"string",
+      "max":64,
+      "min":13,
+      "pattern":"^wsep-[0-9a-z]{8,59}$"
+    },
+    "WorkspaceEnforcedPolicyList":{
+      "type":"list",
+      "member":{"shape":"WorkspaceEnforcedPolicy"},
+      "max":10,
+      "min":0
+    },
+    "WorkspaceEnforcedPolicyListSummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "Owner"
+      ],
+      "members":{
+        "Id":{"shape":"WorkspaceEnforcedPolicyId"},
+        "Name":{"shape":"EnforcedPolicyName"},
+        "Owner":{"shape":"ResourceOwnerType"}
+      }
+    },
+    "WorkspaceEnforcedPolicyListSummaryPage":{
+      "type":"list",
+      "member":{"shape":"WorkspaceEnforcedPolicyListSummary"},
+      "max":100
+    },
+    "WorkspaceEnforcedPolicyLookupIdList":{
+      "type":"list",
+      "member":{"shape":"WorkspaceEnforcedPolicyId"},
+      "max":10,
+      "min":1
+    },
+    "WorkspaceEnforcedPolicySummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name",
+        "CreatedAt",
+        "Owner"
+      ],
+      "members":{
+        "Id":{"shape":"WorkspaceEnforcedPolicyId"},
+        "Name":{"shape":"EnforcedPolicyName"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "Owner":{"shape":"ResourceOwnerType"}
+      }
     },
     "WorkspaceErrorCode":{"type":"string"},
     "WorkspaceId":{
@@ -5045,6 +7263,29 @@
       "type":"list",
       "member":{"shape":"Workspace"}
     },
+    "WorkspaceModel":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Name"
+      ],
+      "members":{
+        "Id":{"shape":"ModelId"},
+        "Name":{"shape":"ModelName"}
+      }
+    },
+    "WorkspaceModelIdList":{
+      "type":"list",
+      "member":{"shape":"ModelId"},
+      "max":25,
+      "min":1
+    },
+    "WorkspaceModelList":{
+      "type":"list",
+      "member":{"shape":"WorkspaceModel"},
+      "max":25,
+      "min":1
+    },
     "WorkspaceName":{
       "type":"string",
       "pattern":"^[a-zA-Z0-9_()][a-zA-Z0-9_.()-]{1,63}$"
@@ -5089,7 +7330,8 @@
         "WorkspaceProperties":{"shape":"WorkspaceProperties"},
         "Tags":{"shape":"TagList"},
         "WorkspaceName":{"shape":"WorkspaceName"},
-        "Ipv6Address":{"shape":"Ipv6Address"}
+        "Ipv6Address":{"shape":"Ipv6Address"},
+        "AgenticPersonaConfigurationId":{"shape":"AgenticPersonaConfigurationId"}
       }
     },
     "WorkspaceRequestList":{
