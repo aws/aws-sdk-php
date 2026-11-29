@@ -11,12 +11,12 @@
     "require": {
         "aws/aws-sdk-php-core": "self.version",
         "php": ">=8.2",
-        "smithy/auth": "^0.1.0-RC.5",
-        "smithy/client": "^0.1.0-RC.5",
-        "smithy/core": "^0.1.0-RC.5",
-        "smithy/http": "^0.1.0-RC.5",
-        "smithy/protocol": "^0.1.0-RC.5",
-        "smithy/protocol-aws": "^0.1.0-RC.5"
+        "smithy/auth": "^0.1.0-RC.6",
+        "smithy/client": "^0.1.0-RC.6",
+        "smithy/core": "^0.1.0-RC.6",
+        "smithy/http": "^0.1.0-RC.6",
+        "smithy/protocol": "^0.1.0-RC.6",
+        "smithy/protocol-aws": "^0.1.0-RC.6"
     },
     "autoload": {
         "psr-4": {

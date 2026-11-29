@@ -62,6 +62,13 @@ final class S3ClientTest extends TestCase
         );
     }
 
+    public function testPutObjectWithAnEmptyBodySendsContentLengthZero(): void
+    {
+        $request = $this->putObject(body: '');
+
+        self::assertSame(['0'], $request->getHeader('content-length'));
+    }
+
     /**
      * Return the names of the `x-amz-checksum-*` headers on a request.
      *
@@ -86,14 +93,15 @@ final class S3ClientTest extends TestCase
      */
     private function putObject(
         array $config = [],
-        ?ChecksumAlgorithm $algorithm = null
+        ?ChecksumAlgorithm $algorithm = null,
+        string $body = self::BODY
     ): RequestInterface
     {
         $http = new MockHttpClient();
         $http->willReturn('');
 
         TemporaryAwsEnvironment::run(
-            static function () use ($http, $config, $algorithm): void {
+            static function () use ($http, $config, $algorithm, $body): void {
                 $client = new S3Client(new S3ClientConfig(...[
                     'region' => 'us-west-2',
                     'credentials' => new AwsCredentials('AKID', 'SECRET'),
@@ -103,7 +111,7 @@ final class S3ClientTest extends TestCase
                 $client->putObject(new PutObjectRequest(
                     bucket: 'bucket',
                     key: 'key',
-                    body: self::BODY,
+                    body: $body,
                     checksumAlgorithm: $algorithm
                 ));
             }
