@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.409.0 - 2026-11-29
 
 * `Aws\ACM` - AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.
 * `Aws\Glue` - This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog.
