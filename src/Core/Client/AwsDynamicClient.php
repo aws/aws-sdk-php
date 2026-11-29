@@ -19,6 +19,7 @@ use Aws\Core\Retry\StandardRetryPlugin;
 use Aws\Core\S3\{
     S3AddressingPlugin,
     S3ErrorPlugin,
+    S3ResponsePlugin,
     S3UseArnRegionPlugin
 };
 use Aws\Core\UserAgent\{
@@ -265,6 +266,7 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
             self::resolveServiceId($model, $serviceId)
         )) {
             $plugins = $plugins->add(new S3ErrorPlugin());
+            $plugins = $plugins->add(new S3ResponsePlugin());
         }
         $plugins = $plugins->add(StandardRetryPlugin::instance());
         $plugins = $plugins->add(UserAgentPlugin::instance());
