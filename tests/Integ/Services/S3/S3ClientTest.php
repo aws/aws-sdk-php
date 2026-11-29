@@ -69,15 +69,24 @@ use Smithy\Http\Message\Stream;
  * Run the S3 client against real S3.
  *
  * Uses the default credential chain and `AWS_REGION` (default us-west-2).
- * Every test is skipped when no credentials are found. Every test creates
- * the buckets it needs and removes them, with their contents, in a
- * `finally` block, so a failed test leaves nothing behind.
+ * Every test is skipped when no credentials are found.
+ *
+ * The object tests share one bucket, created in `setUpBeforeClass` and
+ * deleted in `tearDownAfterClass`. Each of them uses its own key prefix and
+ * removes everything under it in a `finally` block. The bucket tests
+ * (create, delete, CORS, lifecycle, tagging, another region, a dotted name)
+ * create their own bucket and remove it in a `finally` block, so a failed
+ * test leaves nothing behind.
  */
 final class S3ClientTest extends TestCase
 {
     private const MIB = 1024 * 1024;
 
     private static string $region;
+
+    private static ?IntegBucket $shared = null;
+
+    private static ?string $sharedError = null;
 
     public static function setUpBeforeClass(): void
     {
@@ -87,11 +96,17 @@ final class S3ClientTest extends TestCase
         }
 
         self::$region = IntegEnvironment::region();
+        try {
+            self::$shared = IntegBucket::create(self::client(), self::$region, 'shared');
+        } catch (\Throwable $e) {
+            self::$sharedError = $e::class . ': ' . $e->getMessage();
+        }
     }
 
     public static function tearDownAfterClass(): void
     {
         if (isset(self::$region)) {
+            self::$shared?->destroy();
             IntegBucket::destroyAll();
         }
     }
@@ -100,7 +115,7 @@ final class S3ClientTest extends TestCase
 
     public function testPutObjectFromStream(): void
     {
-        $this->withBucket('stream', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('stream', static function (S3Client $client, string $bucket, string $prefix): void {
             $resource = \fopen('php://temp', 'w+b');
             self::assertIsResource($resource);
             \fwrite($resource, \str_repeat('x', 100 * 1024));
@@ -108,37 +123,37 @@ final class S3ClientTest extends TestCase
 
             $client->putObject(new PutObjectRequest(
                 bucket: $bucket,
-                key: 'stream.txt',
+                key: $prefix . 'stream.txt',
                 body: new Stream($resource),
                 contentLength: 100 * 1024
             ));
 
-            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: 'stream.txt'));
+            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: $prefix . 'stream.txt'));
             self::assertSame(100 * 1024, $head->contentLength);
         });
     }
 
     public function testPutObjectFromEmptyStream(): void
     {
-        $this->withBucket('empty-stream', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('empty-stream', static function (S3Client $client, string $bucket, string $prefix): void {
             $resource = \fopen('php://temp', 'w+b');
             self::assertIsResource($resource);
 
             $client->putObject(new PutObjectRequest(
                 bucket: $bucket,
-                key: 'empty-from-stream',
+                key: $prefix . 'empty-from-stream',
                 body: new Stream($resource),
                 contentLength: 0
             ));
 
-            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: 'empty-from-stream'));
+            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: $prefix . 'empty-from-stream'));
             self::assertSame(0, $head->contentLength);
         });
     }
 
     public function testLargeStreamedBodyRoundTrips(): void
     {
-        $this->withBucket('large-stream', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('large-stream', static function (S3Client $client, string $bucket, string $prefix): void {
             $resource = \fopen('php://temp', 'w+b');
             self::assertIsResource($resource);
             $context = \hash_init('sha256');
@@ -151,12 +166,12 @@ final class S3ClientTest extends TestCase
 
             $client->putObject(new PutObjectRequest(
                 bucket: $bucket,
-                key: 'large/streamed.bin',
+                key: $prefix . 'large/streamed.bin',
                 body: new Stream($resource),
                 contentLength: 12 * self::MIB
             ));
 
-            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'large/streamed.bin'));
+            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'large/streamed.bin'));
             $data = (string) $get->body;
             self::assertSame(12 * self::MIB, \strlen($data));
             self::assertSame(\hash_final($context), \hash('sha256', $data));
@@ -167,62 +182,62 @@ final class S3ClientTest extends TestCase
 
     public function testObjectCrud(): void
     {
-        $this->withBucket('crud', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('crud', static function (S3Client $client, string $bucket, string $prefix): void {
             $client->putObject(new PutObjectRequest(
                 bucket: $bucket,
-                key: 'hello',
+                key: $prefix . 'hello',
                 body: 'world',
                 contentType: 'text/plain'
             ));
-            $client->waitUntilObjectExists(new HeadObjectRequest(bucket: $bucket, key: 'hello'), 60);
+            $client->waitUntilObjectExists(new HeadObjectRequest(bucket: $bucket, key: $prefix . 'hello'), 60);
 
-            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: 'hello'));
+            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: $prefix . 'hello'));
             self::assertNotNull($head->eTag);
             self::assertSame('text/plain', $head->contentType);
             self::assertSame('world', (string) $client->getObject(
-                new GetObjectRequest(bucket: $bucket, key: 'hello')
+                new GetObjectRequest(bucket: $bucket, key: $prefix . 'hello')
             )->body);
 
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'hello', body: 'new world'));
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'hello', body: 'new world'));
             self::assertSame('new world', (string) $client->getObject(
-                new GetObjectRequest(bucket: $bucket, key: 'hello')
+                new GetObjectRequest(bucket: $bucket, key: $prefix . 'hello')
             )->body);
 
-            $client->deleteObject(new DeleteObjectRequest(bucket: $bucket, key: 'hello'));
-            $client->waitUntilObjectNotExists(new HeadObjectRequest(bucket: $bucket, key: 'hello'), 30);
+            $client->deleteObject(new DeleteObjectRequest(bucket: $bucket, key: $prefix . 'hello'));
+            $client->waitUntilObjectNotExists(new HeadObjectRequest(bucket: $bucket, key: $prefix . 'hello'), 30);
         });
     }
 
     public function testCopyObject(): void
     {
-        $this->withBucket('copy', static function (S3Client $client, string $bucket): void {
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'hello', body: 'world'));
+        $this->withPrefix('copy', static function (S3Client $client, string $bucket, string $prefix): void {
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'hello', body: 'world'));
 
             $copy = $client->copyObject(new CopyObjectRequest(
                 bucket: $bucket,
-                copySource: "{$bucket}/hello",
-                key: 'byebye'
+                copySource: "{$bucket}/{$prefix}hello",
+                key: $prefix . 'byebye'
             ));
 
             self::assertNotNull($copy->copyObjectResult?->eTag);
             self::assertSame('world', (string) $client->getObject(
-                new GetObjectRequest(bucket: $bucket, key: 'byebye')
+                new GetObjectRequest(bucket: $bucket, key: $prefix . 'byebye')
             )->body);
         });
     }
 
     public function testContentLengthOnPutHeadAndGet(): void
     {
-        $this->withBucket('length', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('length', static function (S3Client $client, string $bucket, string $prefix): void {
             $client->putObject(new PutObjectRequest(
                 bucket: $bucket,
-                key: 'contentlength',
+                key: $prefix . 'contentlength',
                 body: 'foo',
                 contentLength: 3
             ));
 
-            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: 'contentlength'));
-            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'contentlength'));
+            $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: $prefix . 'contentlength'));
+            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'contentlength'));
 
             self::assertSame(3, $head->contentLength);
             self::assertSame(3, $get->contentLength);
@@ -232,10 +247,10 @@ final class S3ClientTest extends TestCase
 
     public function testMultiByteStringBody(): void
     {
-        $this->withBucket('multibyte', static function (S3Client $client, string $bucket): void {
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'multi', body: 'åß∂ƒ©'));
+        $this->withPrefix('multibyte', static function (S3Client $client, string $bucket, string $prefix): void {
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'multi', body: 'åß∂ƒ©'));
 
-            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'multi'));
+            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'multi'));
             $text = (string) $get->body;
 
             self::assertSame('åß∂ƒ©', $text);
@@ -246,10 +261,10 @@ final class S3ClientTest extends TestCase
 
     public function testEmptyStringBody(): void
     {
-        $this->withBucket('blank', static function (S3Client $client, string $bucket): void {
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'blank', body: ''));
+        $this->withPrefix('blank', static function (S3Client $client, string $bucket, string $prefix): void {
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'blank', body: ''));
 
-            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'blank'));
+            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'blank'));
 
             self::assertSame('', (string) $get->body);
             self::assertSame(0, $get->contentLength);
@@ -269,14 +284,14 @@ final class S3ClientTest extends TestCase
     #[DataProvider('bodySizes')]
     public function testStringBufferRoundTrips(int $size): void
     {
-        $this->withBucket('buffer', static function (S3Client $client, string $bucket) use ($size): void {
+        $this->withPrefix('buffer', static function (S3Client $client, string $bucket, string $prefix) use ($size): void {
             $client->putObject(new PutObjectRequest(
                 bucket: $bucket,
-                key: 'buffer',
+                key: $prefix . 'buffer',
                 body: \str_repeat('b', $size)
             ));
 
-            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'buffer'));
+            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'buffer'));
 
             self::assertSame($size, \strlen((string) $get->body));
         });
@@ -288,20 +303,20 @@ final class S3ClientTest extends TestCase
         $file = TempFile::create($size);
         try {
             $expectedMd5 = \md5_file($file->path);
-            $this->withBucket('file', static function (S3Client $client, string $bucket) use ($file, $size, $expectedMd5): void {
+            $this->withPrefix('file', static function (S3Client $client, string $bucket, string $prefix) use ($file, $size, $expectedMd5): void {
                 self::assertSame($size, \filesize($file->path), 'The local file has the wrong size before upload.');
 
                 $client->putObject(new PutObjectRequest(
                     bucket: $bucket,
-                    key: 'file',
+                    key: $prefix . 'file',
                     body: $file->open(),
                     contentLength: $size
                 ));
 
-                $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: 'file'));
+                $head = $client->headObject(new HeadObjectRequest(bucket: $bucket, key: $prefix . 'file'));
                 self::assertSame($size, $head->contentLength, 'S3 stored a different number of bytes.');
 
-                $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'file'));
+                $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'file'));
 
                 // Read the body once: a large response streams, and a stream cannot be read twice.
                 $downloaded = (string) $get->body;
@@ -316,12 +331,12 @@ final class S3ClientTest extends TestCase
 
     public function testDataIntegrity(): void
     {
-        $this->withBucket('integrity', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('integrity', static function (S3Client $client, string $bucket, string $prefix): void {
             $data = 'SOME SAMPLE DATA';
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'checksummed_data', body: $data));
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'checksummed_data', body: $data));
 
             $text = (string) $client->getObject(
-                new GetObjectRequest(bucket: $bucket, key: 'checksummed_data')
+                new GetObjectRequest(bucket: $bucket, key: $prefix . 'checksummed_data')
             )->body;
 
             self::assertSame($data, $text);
@@ -357,14 +372,19 @@ final class S3ClientTest extends TestCase
 
     public function testPrintableSpecialCharacterKeys(): void
     {
-        $this->withBucket('special', function (S3Client $client, string $bucket): void {
-            $keys = self::printableSpecialKeys();
+        $this->withPrefix('special', function (S3Client $client, string $bucket, string $prefix): void {
+            $keys = \array_map(
+                static fn (string $key): string => $prefix . $key,
+                self::printableSpecialKeys()
+            );
             foreach ($keys as $key) {
                 $client->putObject(new PutObjectRequest(bucket: $bucket, key: $key, body: $key));
             }
 
             $listed = [];
-            foreach ($client->listObjectsV2Paginated(new ListObjectsV2Request(bucket: $bucket)) as $page) {
+            foreach ($client->listObjectsV2Paginated(
+                new ListObjectsV2Request(bucket: $bucket, prefix: $prefix)
+            ) as $page) {
                 foreach ($page->contents ?? [] as $object) {
                     $listed[] = $object->key;
                 }
@@ -388,28 +408,27 @@ final class S3ClientTest extends TestCase
                 ))
             ));
 
-            $after = $client->listObjectsV2(new ListObjectsV2Request(bucket: $bucket));
+            $after = $client->listObjectsV2(new ListObjectsV2Request(bucket: $bucket, prefix: $prefix));
             self::assertSame([], $after->contents ?? []);
         });
     }
 
     public function testControlCharacterKeys(): void
     {
-        $prefix = 's3-object-features-';
-        $specialKey = $prefix . "special_c0_\x15\x15\x15\x15";
-        $keys = [
-            $prefix . "\r",
-            $prefix . "\n",
-            $prefix . "\u{85}",
-            $prefix . "\u{2028}",
-            $prefix . "\n \n",
-            $prefix . "a\r\n b\n c\r",
-            $prefix . "a\r\u{85} b\u{85}",
-            $prefix . "a\r\u{2028} b\u{85} c\u{2028} d\x15",
-            $specialKey,
-        ];
+        $this->withPrefix('control', static function (S3Client $client, string $bucket, string $prefix): void {
+            $specialKey = $prefix . "special_c0_\x15\x15\x15\x15";
+            $keys = [
+                $prefix . "\r",
+                $prefix . "\n",
+                $prefix . "\u{85}",
+                $prefix . "\u{2028}",
+                $prefix . "\n \n",
+                $prefix . "a\r\n b\n c\r",
+                $prefix . "a\r\u{85} b\u{85}",
+                $prefix . "a\r\u{2028} b\u{85} c\u{2028} d\x15",
+                $specialKey,
+            ];
 
-        $this->withBucket('control', static function (S3Client $client, string $bucket) use ($keys, $prefix, $specialKey): void {
             try {
                 foreach ($keys as $key) {
                     $client->putObject(new PutObjectRequest(bucket: $bucket, key: $key, body: $key));
@@ -451,7 +470,7 @@ final class S3ClientTest extends TestCase
                     try {
                         $client->deleteObject(new DeleteObjectRequest(bucket: $bucket, key: $key));
                     } catch (\Throwable) {
-                        // The bucket cleanup reports anything left behind.
+                        // The prefix cleanup reports anything left behind.
                     }
                 }
             }
@@ -462,12 +481,12 @@ final class S3ClientTest extends TestCase
 
     public function testListObjectsReturnsContents(): void
     {
-        $this->withBucket('list-v1', static function (S3Client $client, string $bucket): void {
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'foo', body: 'foo'));
+        $this->withPrefix('list-v1', static function (S3Client $client, string $bucket, string $prefix): void {
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'foo', body: 'foo'));
 
-            $result = $client->listObjects(new ListObjectsRequest(bucket: $bucket));
+            $result = $client->listObjects(new ListObjectsRequest(bucket: $bucket, prefix: $prefix));
 
-            self::assertSame(['foo'], \array_map(
+            self::assertSame([$prefix . 'foo'], \array_map(
                 static fn ($object): ?string => $object->key,
                 $result->contents ?? []
             ));
@@ -476,13 +495,13 @@ final class S3ClientTest extends TestCase
 
     public function testListObjectsPaginates(): void
     {
-        $this->withBucket('paginate', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('paginate', static function (S3Client $client, string $bucket, string $prefix): void {
             $keys = [];
             for ($i = 1; $i <= 5; $i++) {
-                $keys[] = "list/object-{$i}.txt";
+                $keys[] = $prefix . "list/object-{$i}.txt";
                 $client->putObject(new PutObjectRequest(
                     bucket: $bucket,
-                    key: "list/object-{$i}.txt",
+                    key: $prefix . "list/object-{$i}.txt",
                     body: (string) $i
                 ));
             }
@@ -493,7 +512,7 @@ final class S3ClientTest extends TestCase
             do {
                 $page = $client->listObjectsV2(new ListObjectsV2Request(
                     bucket: $bucket,
-                    prefix: 'list/',
+                    prefix: $prefix . 'list/',
                     maxKeys: 2,
                     continuationToken: $token
                 ));
@@ -511,13 +530,13 @@ final class S3ClientTest extends TestCase
 
     public function testListObjectsV2Paginator(): void
     {
-        $this->withBucket('paginator', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('paginator', static function (S3Client $client, string $bucket, string $prefix): void {
             $keys = [];
             for ($i = 1; $i <= 5; $i++) {
-                $keys[] = "paged/object-{$i}.txt";
+                $keys[] = $prefix . "paged/object-{$i}.txt";
                 $client->putObject(new PutObjectRequest(
                     bucket: $bucket,
-                    key: "paged/object-{$i}.txt",
+                    key: $prefix . "paged/object-{$i}.txt",
                     body: (string) $i
                 ));
             }
@@ -526,7 +545,7 @@ final class S3ClientTest extends TestCase
             $pages = 0;
             $paginator = $client->listObjectsV2Paginated(new ListObjectsV2Request(
                 bucket: $bucket,
-                prefix: 'paged/',
+                prefix: $prefix . 'paged/',
                 maxKeys: 2
             ));
             foreach ($paginator as $page) {
@@ -543,15 +562,15 @@ final class S3ClientTest extends TestCase
 
     public function testObjectWaiters(): void
     {
-        $this->withBucket('waiters', static function (S3Client $client, string $bucket): void {
-            $head = new HeadObjectRequest(bucket: $bucket, key: 'waitable');
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'waitable', body: 'jit'));
+        $this->withPrefix('waiters', static function (S3Client $client, string $bucket, string $prefix): void {
+            $head = new HeadObjectRequest(bucket: $bucket, key: $prefix . 'waitable');
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'waitable', body: 'jit'));
 
             $exists = $client->waitUntilObjectExists($head, 60);
             self::assertInstanceOf(HeadObjectOutput::class, $exists->output);
             self::assertSame(3, $exists->output->contentLength);
 
-            $client->deleteObject(new DeleteObjectRequest(bucket: $bucket, key: 'waitable'));
+            $client->deleteObject(new DeleteObjectRequest(bucket: $bucket, key: $prefix . 'waitable'));
             $client->waitUntilObjectNotExists($head, 30);
         });
     }
@@ -560,8 +579,8 @@ final class S3ClientTest extends TestCase
 
     public function testMultipartUploadCompletes(): void
     {
-        $this->withBucket('multipart', function (S3Client $client, string $bucket): void {
-            $key = 'multipart/complete.bin';
+        $this->withPrefix('multipart', function (S3Client $client, string $bucket, string $prefix): void {
+            $key = $prefix . 'multipart/complete.bin';
             $part1 = \str_repeat('a', 5 * self::MIB);
             $part2 = \str_repeat('b', self::MIB);
 
@@ -584,7 +603,7 @@ final class S3ClientTest extends TestCase
                 $parts[] = new CompletedPart(eTag: $uploaded->eTag, partNumber: $number);
             }
 
-            $open = $client->listMultipartUploads(new ListMultipartUploadsRequest(bucket: $bucket));
+            $open = $client->listMultipartUploads(new ListMultipartUploadsRequest(bucket: $bucket, prefix: $prefix));
             self::assertContains($uploadId, \array_map(
                 static fn ($upload): ?string => $upload->uploadId,
                 $open->uploads ?? []
@@ -613,8 +632,8 @@ final class S3ClientTest extends TestCase
 
     public function testMultipartUploadCanBeAborted(): void
     {
-        $this->withBucket('abort', static function (S3Client $client, string $bucket): void {
-            $key = 'multipart/abort.bin';
+        $this->withPrefix('abort', static function (S3Client $client, string $bucket, string $prefix): void {
+            $key = $prefix . 'multipart/abort.bin';
 
             $create = $client->createMultipartUpload(new CreateMultipartUploadRequest(
                 bucket: $bucket,
@@ -629,7 +648,7 @@ final class S3ClientTest extends TestCase
                 uploadId: $uploadId
             ));
 
-            $open = $client->listMultipartUploads(new ListMultipartUploadsRequest(bucket: $bucket));
+            $open = $client->listMultipartUploads(new ListMultipartUploadsRequest(bucket: $bucket, prefix: $prefix));
             self::assertNotContains($uploadId, \array_map(
                 static fn ($upload): ?string => $upload->uploadId,
                 $open->uploads ?? []
@@ -639,11 +658,11 @@ final class S3ClientTest extends TestCase
 
     public function testAbortUnknownUploadThrowsNoSuchUpload(): void
     {
-        $this->withBucket('no-upload', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('no-upload', static function (S3Client $client, string $bucket, string $prefix): void {
             try {
                 $client->abortMultipartUpload(new AbortMultipartUploadRequest(
                     bucket: $bucket,
-                    key: 'nonexistent-key',
+                    key: $prefix . 'nonexistent-key',
                     uploadId: 'uploadId'
                 ));
                 self::fail('Abort of an unknown upload should fail.');
@@ -683,8 +702,8 @@ final class S3ClientTest extends TestCase
     ): void
     {
         $http = new RecordingHttpClient();
-        $this->withBucket('checksum', static function (S3Client $client, string $bucket) use ($algorithm, $name, $expected, $http): void {
-            $key = "checksum/{$name}.txt";
+        $this->withPrefix('checksum', static function (S3Client $client, string $bucket, string $prefix) use ($algorithm, $name, $expected, $http): void {
+            $key = $prefix . "checksum/{$name}.txt";
             $body = \str_repeat("flexible checksum body\n", 64);
 
             $put = $client->putObject(new PutObjectRequest(
@@ -708,8 +727,8 @@ final class S3ClientTest extends TestCase
 
     public function testDefaultPutObjectStoresCrc32(): void
     {
-        $this->withBucket('default-crc', static function (S3Client $client, string $bucket): void {
-            $key = 'checksum/default.txt';
+        $this->withPrefix('default-crc', static function (S3Client $client, string $bucket, string $prefix): void {
+            $key = $prefix . 'checksum/default.txt';
             $body = 'default checksum body';
             $expected = \base64_encode(\pack('N', \crc32($body)));
 
@@ -735,12 +754,12 @@ final class S3ClientTest extends TestCase
     public function testOneMebibyteBodyKeepsItsCrc32(): void
     {
         $http = new RecordingHttpClient();
-        $this->withBucket('crc-1mib', static function (S3Client $client, string $bucket) use ($http): void {
+        $this->withPrefix('crc-1mib', static function (S3Client $client, string $bucket, string $prefix) use ($http): void {
             $body = \str_repeat('c', self::MIB);
 
             $client->putObject(new PutObjectRequest(
                 bucket: $bucket,
-                key: 'crc',
+                key: $prefix . 'crc',
                 body: $body,
                 checksumAlgorithm: ChecksumAlgorithm::crc32()
             ));
@@ -748,7 +767,7 @@ final class S3ClientTest extends TestCase
 
             $get = $client->getObject(new GetObjectRequest(
                 bucket: $bucket,
-                key: 'crc',
+                key: $prefix . 'crc',
                 checksumMode: ChecksumMode::enabled()
             ));
             self::assertSame(\base64_encode(\pack('N', \crc32($body))), $get->checksumCRC32);
@@ -760,30 +779,30 @@ final class S3ClientTest extends TestCase
     public function testVirtualHostStyleAddressing(): void
     {
         $http = new RecordingHttpClient();
-        $this->withBucket('virtual', static function (S3Client $client, string $bucket) use ($http): void {
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'addressing.txt', body: 'x'));
+        $this->withPrefix('virtual', static function (S3Client $client, string $bucket, string $prefix) use ($http): void {
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'addressing.txt', body: 'x'));
 
-            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'addressing.txt'));
+            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'addressing.txt'));
 
             self::assertSame('x', (string) $get->body);
             self::assertStringStartsWith($bucket . '.', $http->lastHost());
-            self::assertSame('/addressing.txt', $http->lastPath());
+            self::assertSame('/' . $prefix . 'addressing.txt', $http->lastPath());
         }, http: $http);
     }
 
     public function testPathStyleAddressing(): void
     {
         $http = new RecordingHttpClient();
-        $this->withBucket('path-style', static function (S3Client $client, string $bucket) use ($http): void {
-            $client->putObject(new PutObjectRequest(bucket: $bucket, key: 'hello', body: 'abc'));
+        $this->withPrefix('path-style', static function (S3Client $client, string $bucket, string $prefix) use ($http): void {
+            $client->putObject(new PutObjectRequest(bucket: $bucket, key: $prefix . 'hello', body: 'abc'));
             self::assertStringStartsNotWith($bucket . '.', $http->lastHost());
-            self::assertSame("/{$bucket}/hello", $http->lastPath());
+            self::assertSame("/{$bucket}/{$prefix}hello", $http->lastPath());
 
-            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'hello'));
+            $get = $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'hello'));
             self::assertSame('abc', (string) $get->body);
-            self::assertSame("/{$bucket}/hello", $http->lastPath());
+            self::assertSame("/{$bucket}/{$prefix}hello", $http->lastPath());
 
-            $client->deleteObject(new DeleteObjectRequest(bucket: $bucket, key: 'hello'));
+            $client->deleteObject(new DeleteObjectRequest(bucket: $bucket, key: $prefix . 'hello'));
         }, forcePathStyle: true, http: $http);
     }
 
@@ -933,9 +952,9 @@ final class S3ClientTest extends TestCase
 
     public function testMissingKeyMapsToNoSuchKeyWithErrorMetadata(): void
     {
-        $this->withBucket('no-key', static function (S3Client $client, string $bucket): void {
+        $this->withPrefix('no-key', static function (S3Client $client, string $bucket, string $prefix): void {
             try {
-                $client->getObject(new GetObjectRequest(bucket: $bucket, key: 'missing-key.txt'));
+                $client->getObject(new GetObjectRequest(bucket: $bucket, key: $prefix . 'missing-key.txt'));
                 self::fail('GetObject of a missing key should fail.');
             } catch (NoSuchKeyException $e) {
                 self::assertSame('NoSuchKey', $e->getAwsErrorCode());
@@ -966,6 +985,33 @@ final class S3ClientTest extends TestCase
         } catch (S3Exception $e) {
             self::assertSame('NoSuchBucket', $e->getAwsErrorCode());
             self::assertSame(404, $e->getHttpStatusCode());
+        }
+    }
+
+    /**
+     * Run the test body in the shared bucket, with a key prefix of its own,
+     * and always remove everything under that prefix afterwards.
+     *
+     * @param callable(S3Client, string, string): void $test Receives the
+     *     client, the bucket name and the key prefix.
+     */
+    private function withPrefix(
+        string $name,
+        callable $test,
+        bool $forcePathStyle = false,
+        ?RecordingHttpClient $http = null
+    ): void
+    {
+        $bucket = self::$shared;
+        if ($bucket === null) {
+            self::fail('The shared test bucket was not created: ' . self::$sharedError);
+        }
+
+        $prefix = $name . '-' . \bin2hex(\random_bytes(3)) . '/';
+        try {
+            $test(self::client(self::$region, $forcePathStyle, $http), $bucket->name, $prefix);
+        } finally {
+            $bucket->deletePrefix($prefix);
         }
     }
 

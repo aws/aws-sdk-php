@@ -27,6 +27,7 @@ use Aws\Services\S3\Shape\CreateBucketConfiguration;
  * {@see self::create()} registers the bucket before it calls S3, so a bucket
  * that was created but not confirmed is still cleaned up. {@see self::destroy()}
  * accepts any partial state: missing bucket, missing objects, open uploads.
+ * {@see self::deletePrefix()} cleans one test's keys out of a shared bucket.
  * Waits use the generated BucketExists and BucketNotExists waiters.
  */
 final class IntegBucket
@@ -95,9 +96,10 @@ final class IntegBucket
      * Abort open uploads, delete every object, then delete the bucket.
      *
      * Never throws, so a failed delete does not hide a test failure. A
-     * failure is written to STDERR with the bucket name.
+     * failure is written to STDERR with the bucket name. Pass `true` to wait
+     * until the bucket is gone, for a test that asserts it.
      */
-    public function destroy(): void
+    public function destroy(bool $waitUntilGone = false): void
     {
         unset(self::$live[$this->name]);
 
@@ -129,16 +131,63 @@ final class IntegBucket
             } while ($token !== null);
 
             $this->owner->deleteBucket(new DeleteBucketRequest(bucket: $this->name));
-            $this->owner->waitUntilBucketNotExists(
-                new HeadBucketRequest(bucket: $this->name),
-                self::WAIT_SECONDS
-            );
+            if ($waitUntilGone) {
+                $this->owner->waitUntilBucketNotExists(
+                    new HeadBucketRequest(bucket: $this->name),
+                    self::WAIT_SECONDS
+                );
+            }
         } catch (S3Exception $e) {
             if ($e->getAwsErrorCode() !== 'NoSuchBucket') {
                 $this->report($e);
             }
         } catch (\Throwable $e) {
             $this->report($e);
+        }
+    }
+
+    /**
+     * Abort the open uploads and delete the objects whose key starts with
+     * `$prefix`, and keep the bucket.
+     *
+     * Never throws, so one failed delete does not hide a test failure. A
+     * failure is written to STDERR with the bucket name and prefix.
+     */
+    public function deletePrefix(string $prefix): void
+    {
+        try {
+            $uploads = $this->owner->listMultipartUploads(new ListMultipartUploadsRequest(
+                bucket: $this->name,
+                prefix: $prefix
+            ));
+            foreach ($uploads->uploads ?? [] as $upload) {
+                $this->owner->abortMultipartUpload(new AbortMultipartUploadRequest(
+                    bucket: $this->name,
+                    key: (string) $upload->key,
+                    uploadId: (string) $upload->uploadId
+                ));
+            }
+
+            $token = null;
+            do {
+                $page = $this->owner->listObjectsV2(new ListObjectsV2Request(
+                    bucket: $this->name,
+                    prefix: $prefix,
+                    continuationToken: $token
+                ));
+                foreach ($page->contents ?? [] as $object) {
+                    $this->owner->deleteObject(new DeleteObjectRequest(
+                        bucket: $this->name,
+                        key: (string) $object->key
+                    ));
+                }
+                $token = $page->isTruncated === true ? $page->nextContinuationToken : null;
+            } while ($token !== null);
+        } catch (\Throwable $e) {
+            \fwrite(
+                \STDERR,
+                "Could not delete {$prefix}* in test bucket {$this->name}: " . $e::class . "\n"
+            );
         }
     }
 
