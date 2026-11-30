@@ -1,0 +1,80 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Services\Sso;
+
+use Aws\Core\Client\AwsClientInterface;
+use Aws\Services\Sso\Input\GetRoleCredentialsRequest;
+use Aws\Services\Sso\Input\ListAccountRolesRequest;
+use Aws\Services\Sso\Input\ListAccountsRequest;
+use Aws\Services\Sso\Input\LogoutRequest;
+use Aws\Services\Sso\Output\GetRoleCredentialsResponse;
+use Aws\Services\Sso\Output\ListAccountRolesResponse;
+use Aws\Services\Sso\Output\ListAccountsResponse;
+use Aws\Services\Sso\Shape\Unit;
+use Smithy\Client\Pagination\Paginator;
+use Smithy\Client\RequestOverrideConfig;
+
+/**
+ * Public contract for the Sso service client.
+ */
+interface SsoClientInterface extends AwsClientInterface
+{
+    /**
+     * Returns the STS short-term credentials for a given role name that is assigned to the user.
+     */
+    public function getRoleCredentials(
+        GetRoleCredentialsRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetRoleCredentialsResponse;
+
+    /**
+     * Lists all roles that are assigned to the user for a given AWS account.
+     */
+    public function listAccountRoles(
+        ListAccountRolesRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ListAccountRolesResponse;
+
+    /**
+     * Create a paginator for {@see self::listAccountRoles()}.
+     *
+     * @return Paginator<ListAccountRolesResponse>
+     */
+    public function listAccountRolesPaginated(ListAccountRolesRequest $input): Paginator;
+
+    /**
+     * Lists all AWS accounts assigned to the user. These AWS accounts are assigned by the administrator of the account. For
+     * more information, see Assign User Access in the IAM Identity Center User Guide. This operation returns a paginated
+     * response.
+     */
+    public function listAccounts(
+        ListAccountsRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ListAccountsResponse;
+
+    /**
+     * Create a paginator for {@see self::listAccounts()}.
+     *
+     * @return Paginator<ListAccountsResponse>
+     */
+    public function listAccountsPaginated(ListAccountsRequest $input): Paginator;
+
+    /**
+     * Removes the locally stored SSO tokens from the client-side cache and sends an API call to the IAM Identity Center
+     * service to invalidate the corresponding server-side IAM Identity Center sign in session. If a user uses IAM Identity
+     * Center to access the AWS CLI, the user’s IAM Identity Center sign in session is used to obtain an IAM session, as
+     * specified in the corresponding IAM Identity Center permission set. More specifically, IAM Identity Center assumes an
+     * IAM role in the target account on behalf of the user, and the corresponding temporary AWS credentials are returned to
+     * the client. After user logout, any existing IAM role sessions that were created by using IAM Identity Center
+     * permission sets continue based on the duration configured in the permission set. For more information, see User
+     * authentications in the IAM Identity Center User Guide.
+     */
+    public function logout(LogoutRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
+}
