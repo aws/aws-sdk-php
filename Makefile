@@ -4,6 +4,8 @@ LINT_JOBS ?= 8
 MODELS_DIR ?= ../aws-models
 FRESH ?=
 PREVIEW_SERVICES ?= s3:S3 sts:Sts lambda:Lambda ec2:Ec2 sso:Sso sso-oidc:SsoOidc
+# Hand-written files in src/Services/<name>/ that regeneration keeps.
+SERVICE_KEEP_FILES ?= composer.json
 
 .DEFAULT_GOAL := help
 
@@ -50,13 +52,22 @@ generate-services: ## Regenerate the preview services; MODELS_DIR=<dir>, FRESH=1
 		model="$(MODELS_DIR)/$${entry%%:*}/smithy/model.json"; \
 		name="$${entry##*:}"; \
 		[ -f "$$model" ] || { printf 'Model not found: %s\n' "$$model" >&2; exit 1; }; \
-		if [ -n "$(FRESH)" ]; then rm -rf "src/Services/$$name" "tests/Services/$$name/Endpoint"; fi; \
+		dir="src/Services/$$name"; \
+		keep="$$(mktemp -d)"; \
+		for file in $(SERVICE_KEEP_FILES); do \
+			[ ! -f "$$dir/$$file" ] || cp -p "$$dir/$$file" "$$keep/$$file"; \
+		done; \
+		if [ -n "$(FRESH)" ]; then rm -rf "$$dir" "tests/Services/$$name/Endpoint"; fi; \
 		printf 'Generating %s\n' "$$name"; \
 		$(PHP) codegen/bin/aws-php-codegen "$$model" \
 			"--namespace=Aws\\Services\\$$name" \
-			"--output=src/Services/$$name" \
+			"--output=$$dir" \
 			"--tests-output=tests/Services/$$name/Endpoint" \
 			--array-access=output --array-serialization=all; \
+		for file in $(SERVICE_KEEP_FILES); do \
+			[ ! -f "$$keep/$$file" ] || cp -p "$$keep/$$file" "$$dir/$$file"; \
+		done; \
+		rm -rf "$$keep"; \
 	done
 
 license-check: ## Check source license headers
