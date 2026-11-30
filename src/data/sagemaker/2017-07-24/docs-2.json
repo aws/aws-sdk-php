@@ -3,6 +3,7 @@
   "service": "<p>Provides APIs for creating and managing SageMaker resources. </p> <p>Other Resources:</p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html#first-time-user\">SageMaker Developer Guide</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/Welcome.html\">Amazon Augmented AI Runtime API Reference</a> </p> </li> </ul>",
   "operations": {
     "AddAssociation": "<p>Creates an <i>association</i> between the source and the destination. A source can be associated with multiple destinations, and a destination can be associated with multiple sources. An association is a lineage tracking entity. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking.html\">Amazon SageMaker ML Lineage Tracking</a>.</p>",
+    "AddCandidate": "<p>Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.</p> <p>The candidate configuration (<code>CandidateConfig</code>) identifies the candidate. SageMaker derives the <code>CandidateId</code> from the configuration, so the same configuration always produces the same <code>CandidateId</code> on a leaderboard. The display name and labels aren't part of the identity.</p> <p>If a candidate with the same configuration already exists on the leaderboard, <code>AddCandidate</code> updates it as follows:</p> <ul> <li> <p>Adds the evaluation metrics in the request to the candidate's existing metrics.</p> </li> <li> <p>Replaces the candidate's labels if you specify <code>Labels</code>. If you don't specify <code>Labels</code>, the existing labels are kept.</p> </li> <li> <p>Keeps the existing display name. <code>DisplayName</code> takes effect only when the candidate is created.</p> </li> </ul>",
     "AddInferenceGateway": "<p>Adds an in-cluster inference gateway to a global inference gateway. This operation is asynchronous: the in-cluster inference gateway starts in the <code>ADDING</code> status. To check its status, call <code>ListInferenceGateways</code>. If the in-cluster inference gateway is already in the global inference gateway, the operation succeeds and returns its current status.</p> <p>An in-cluster inference gateway can belong to only one global inference gateway. If it already belongs to another global inference gateway, the operation fails with <code>ResourceInUse</code>. The operation fails with <code>ConflictException</code> while another operation is in progress on the global inference gateway, or if the global inference gateway failed to create.</p>",
     "AddTags": "<p>Adds or overwrites one or more tags for the specified SageMaker resource. You can add tags to notebook instances, training jobs, hyperparameter tuning jobs, batch transform jobs, models, labeling jobs, work teams, endpoint configurations, and endpoints.</p> <p>Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see For more information, see <a href=\"https://aws.amazon.com/answers/account-management/aws-tagging-strategies/\">Amazon Web Services Tagging Strategies</a>.</p> <note> <p>Tags that you add to a hyperparameter tuning job by calling this API are also added to any training jobs that the hyperparameter tuning job launches after you call this API, but not to training jobs that the hyperparameter tuning job launched before you called this API. To make sure that the tags associated with a hyperparameter tuning job are also added to all training jobs that the hyperparameter tuning job launches, add the tags when you first create the tuning job by specifying them in the <code>Tags</code> parameter of <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateHyperParameterTuningJob.html\">CreateHyperParameterTuningJob</a> </p> </note> <note> <p>Tags that you add to a SageMaker Domain or User Profile by calling this API are also added to any Apps that the Domain or User Profile launches after you call this API, but not to Apps that the Domain or User Profile launched before you called this API. To make sure that the tags associated with a Domain or User Profile are also added to all Apps that the Domain or User Profile launches, add the tags when you first create the Domain or User Profile by specifying them in the <code>Tags</code> parameter of <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateDomain.html\">CreateDomain</a> or <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateUserProfile.html\">CreateUserProfile</a>.</p> </note>",
     "AssociateTrialComponent": "<p>Associates a trial component with a trial. A trial component can be associated with multiple trials. To disassociate a trial component from a trial, call the <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DisassociateTrialComponent.html\">DisassociateTrialComponent</a> API.</p>",
@@ -53,8 +54,9 @@
     "CreateInferenceExperiment": "<p> Creates an inference experiment using the configurations specified in the request. </p> <p> Use this API to setup and schedule an experiment to compare model variants on a Amazon SageMaker inference endpoint. For more information about inference experiments, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html\">Shadow tests</a>. </p> <p> Amazon SageMaker begins your experiment at the scheduled time and routes traffic to your endpoint's model variants based on your specified configuration. </p> <p> While the experiment is in progress or after it has concluded, you can view metrics that compare your model variants. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests-view-monitor-edit.html\">View, monitor, and edit shadow tests</a>. </p>",
     "CreateInferenceRecommendationsJob": "<p>Starts a recommendation job. You can create either an instance recommendation or load test job.</p>",
     "CreateInferenceRouter": "<p>Creates an inference router. An inference router is a Regional SageMaker AI resource that sends each inference request to one of the endpoints or inference components that you list for a routing target. These destinations can be in any Amazon Web Services account, and in any Amazon Web Services Region in the same partition as the router.</p> <p>The router's status is <code>Creating</code> until it's ready to use. SageMaker AI checks that each endpoint is a real-time or asynchronous endpoint, as the routing target requires, and rejects one of the wrong type. It checks endpoints in other accounts with your credentials, so the endpoint policy must allow <code>sagemaker:DescribeEndpoint</code>. SageMaker AI accepts an endpoint that it can't check, for example one that doesn't exist. Requests to it fail if it's the wrong type or doesn't exist. To see the status of each destination, call <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeInferenceRouter.html\">DescribeInferenceRouter</a> and see the <code>RoutingStatus</code> of each destination.</p> <p>To invoke the router, use <code>InvokeInferenceRouter</code> or <code>InvokeInferenceRouterAsync</code>. For information about inference routers, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html\">Route requests across Regions with inference routers</a>.</p>",
-    "CreateJob": "<p>Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify one of the following job categories, which determines the type of workload that the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using multi-turn reinforcement learning with reward signals.</p> </dd> <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.</p> </dd> <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.</p> </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you need, for example for model customization.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic training and testing datasets from your context data and specifications.</p> </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema for your job category. The <code>JobConfigDocument</code> must conform to the schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p> <code>DescribeJobSchemaVersion</code> </p> </li> </ul>",
+    "CreateJob": "<p>Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify one of the following job categories, which determines the type of workload that the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using multi-turn reinforcement learning with reward signals.</p> </dd> <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.</p> </dd> <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.</p> </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you need, for example for model customization.</p> </dd> <dt>GapAnalysis</dt> <dd> <p>Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.</p> </dd> <dt>GenAIEvaluation</dt> <dd> <p>Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic training and testing datasets from your context data and specifications.</p> </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema for your job category. The <code>JobConfigDocument</code> must conform to the schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p> <code>DescribeJobSchemaVersion</code> </p> </li> </ul>",
     "CreateLabelingJob": "<p>Creates a job that uses workers to label the data objects in your input dataset. You can use the labeled data to train machine learning models. </p> <p>You can select your workforce from one of three providers:</p> <ul> <li> <p>A private workforce that you create. It can include employees, contractors, and outside experts. Use a private workforce when want the data to stay within your organization or when a specific set of skills is required.</p> </li> <li> <p>One or more vendors that you select from the Amazon Web Services Marketplace. Vendors provide expertise in specific areas. </p> </li> <li> <p>The Amazon Mechanical Turk workforce. This is the largest workforce, but it should only be used for public data or data that has been stripped of any personally identifiable information.</p> </li> </ul> <p>You can also use <i>automated data labeling</i> to reduce the number of data objects that need to be labeled by a human. Automated data labeling uses <i>active learning</i> to determine if a data object can be labeled by machine or if it needs to be sent to a human worker. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html\">Using Automated Data Labeling</a>.</p> <p>The data objects to be labeled are contained in an Amazon S3 bucket. You create a <i>manifest file</i> that describes the location of each object. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sms-data.html\">Using Input and Output Data</a>.</p> <p>The output can be used as the manifest file for another labeling job or as training data for your machine learning models.</p> <p>You can use this operation to create a static labeling job or a streaming labeling job. A static labeling job stops if all data objects in the input manifest file identified in <code>ManifestS3Uri</code> have been labeled. A streaming labeling job runs perpetually until it is manually stopped, or remains idle for 10 days. You can send new data objects to an active (<code>InProgress</code>) streaming labeling job in real time. To learn how to create a static labeling job, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sms-create-labeling-job-api.html\">Create a Labeling Job (API) </a> in the Amazon SageMaker Developer Guide. To learn how to create a streaming labeling job, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sms-streaming-create-job.html\">Create a Streaming Labeling Job</a>.</p>",
+    "CreateLeaderboard": "<p>Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with <code>AddCandidate</code>.</p> <p>The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists, <code>CreateLeaderboard</code> returns a <code>ResourceAlreadyExists</code> error.</p>",
     "CreateMlflowApp": "<p>Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store.</p>",
     "CreateMlflowTrackingServer": "<p>Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-create-tracking-server.html\">Create an MLflow Tracking Server</a>.</p>",
     "CreateModel": "<p>Creates a model in SageMaker. In the request, you name the model and describe a primary container. For the primary container, you specify the Docker image that contains inference code, artifacts (from prior training), and a custom environment map that the inference code uses when you deploy the model for predictions.</p> <p>Use this API to create a model if you want to use SageMaker hosting services or run a batch transform job.</p> <p>To host your model, you create an endpoint configuration with the <code>CreateEndpointConfig</code> API, and then create an endpoint with the <code>CreateEndpoint</code> API. SageMaker then deploys all of the containers that you defined for the model in the hosting environment. </p> <p>To run a batch transform using your model, you start a job with the <code>CreateTransformJob</code> API. SageMaker uses your model and your dataset to get inferences which are then saved to a specified S3 location.</p> <p>In the request, you also provide an IAM role that SageMaker can assume to access model artifacts and docker image for deployment on ML compute hosting instances or for batch transform jobs. In addition, you also use the IAM role to manage permissions the inference code needs. For example, if the inference code access any other Amazon Web Services resources, you grant necessary permissions via this role.</p>",
@@ -62,6 +64,7 @@
     "CreateModelCard": "<p>Creates an Amazon SageMaker Model Card.</p> <p>For information about how to use model cards, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html\">Amazon SageMaker Model Card</a>.</p>",
     "CreateModelCardExportJob": "<p>Creates an Amazon SageMaker Model Card export job.</p>",
     "CreateModelExplainabilityJobDefinition": "<p>Creates the definition for a model explainability job.</p>",
+    "CreateModelMonitorConfig": "<p>Creates a model monitor configuration.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
     "CreateModelPackage": "<p>Creates a model package that you can use to create SageMaker models or list on Amazon Web Services Marketplace, or a versioned model that is part of a model group. Buyers can subscribe to model packages listed on Amazon Web Services Marketplace to create models in SageMaker.</p> <p>To create a model package by specifying a Docker container that contains your inference code and the Amazon S3 location of your model artifacts, provide values for <code>InferenceSpecification</code>. To create a model from an algorithm resource that you created or subscribed to in Amazon Web Services Marketplace, provide a value for <code>SourceAlgorithmSpecification</code>.</p> <note> <p>There are two types of model packages:</p> <ul> <li> <p>Versioned - a model that is part of a model group in the model registry.</p> </li> <li> <p>Unversioned - a model package that is not part of a model group.</p> </li> </ul> </note>",
     "CreateModelPackageGroup": "<p>Creates a model group. A model group contains a group of model versions.</p>",
     "CreateModelQualityJobDefinition": "<p>Creates a definition for a job that monitors model quality and drift. For information about model monitor, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html\">Amazon SageMaker AI Model Monitor</a>.</p>",
@@ -77,7 +80,7 @@
     "CreatePresignedMlflowTrackingServerUrl": "<p>Returns a presigned URL that you can use to connect to the MLflow UI attached to your tracking server. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-launch-ui.html\">Launch the MLflow UI using a presigned URL</a>.</p>",
     "CreatePresignedNotebookInstanceUrl": "<p>Returns a URL that you can use to connect to the Jupyter server from a notebook instance. In the SageMaker AI console, when you choose <code>Open</code> next to a notebook instance, SageMaker AI opens a new tab showing the Jupyter server home page from the notebook instance. The console uses this API to get the URL and show the page.</p> <p> The IAM role or user used to call this API defines the permissions to access the notebook instance. Once the presigned URL is created, no additional permission is required to access this URL. IAM authorization policies for this API are also enforced for every HTTP request and WebSocket frame that attempts to connect to the notebook instance.</p> <p>You can restrict access to this API and to the URL that it returns to a list of IP addresses that you specify. Use the <code>NotIpAddress</code> condition operator and the <code>aws:SourceIP</code> condition context key to specify the list of IP addresses that you want to have access to the notebook instance. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_id-based-policy-examples.html#nbi-ip-filter\">Limit Access to a Notebook Instance by IP Address</a>.</p> <note> <p>The URL that you get from a call to <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedNotebookInstanceUrl.html\">CreatePresignedNotebookInstanceUrl</a> is valid only for 5 minutes. If you try to use the URL after the 5-minute limit expires, you are directed to the Amazon Web Services console sign-in page.</p> </note>",
     "CreateProcessingJob": "<p>Creates a processing job.</p>",
-    "CreateProject": "<p>Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.</p>",
+    "CreateProject": "<p>Creates a machine learning (ML) project. You can create the following types of projects:</p> <ul> <li> <p> <code>CLASSIC</code> - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a <code>CLASSIC</code> project, specify <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p> </li> <li> <p> <code>STANDARD</code> - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a <code>STANDARD</code> project, specify <code>ProjectConfig</code>.</p> </li> </ul> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>",
     "CreateSpace": "<p>Creates a private space or a space used for real time collaboration in a domain.</p>",
     "CreateStudioLifecycleConfig": "<p>Creates a new Amazon SageMaker AI Studio Lifecycle Configuration.</p>",
     "CreateTrainingJob": "<p>Starts a model training job. After training completes, SageMaker saves the resulting model artifacts to an Amazon S3 location that you specify. </p> <p>If you choose to host your model using SageMaker hosting services, you can use the resulting model artifacts as part of the model. You can also use the artifacts in a machine learning service other than SageMaker, provided that you know how to use them for inference. </p> <p>In the request body, you provide the following: </p> <ul> <li> <p> <code>AlgorithmSpecification</code> - Identifies the training algorithm to use. </p> </li> <li> <p> <code>HyperParameters</code> - Specify these algorithm-specific parameters to enable the estimation of model parameters during training. Hyperparameters can be tuned to optimize this learning process. For a list of hyperparameters for each training algorithm provided by SageMaker, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html\">Algorithms</a>. </p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any hyperparameter fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request hyperparameter variable or plain text fields.</p> </important> </li> <li> <p> <code>InputDataConfig</code> - Describes the input required by the training job and the Amazon S3, EFS, or FSx location where it is stored.</p> </li> <li> <p> <code>OutputDataConfig</code> - Identifies the Amazon S3 bucket where you want SageMaker to save the results of model training. </p> </li> <li> <p> <code>ResourceConfig</code> - Identifies the resources, ML compute instances, and ML storage volumes to deploy for model training. In distributed training, you specify more than one instance. </p> </li> <li> <p> <code>EnableManagedSpotTraining</code> - Optimize the cost of training machine learning models by up to 80% by using Amazon EC2 Spot instances. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html\">Managed Spot Training</a>. </p> </li> <li> <p> <code>RoleArn</code> - The Amazon Resource Name (ARN) that SageMaker assumes to perform tasks on your behalf during model training. You must grant this role the necessary permissions so that SageMaker can successfully complete model training. </p> </li> <li> <p> <code>StoppingCondition</code> - To help cap training costs, use <code>MaxRuntimeInSeconds</code> to set a time limit for training. Use <code>MaxWaitTimeInSeconds</code> to specify how long a managed spot training job has to complete. </p> </li> <li> <p> <code>Environment</code> - The environment variables to set in the Docker container.</p> <important> <p>Do not include any security-sensitive information including account access IDs, secrets, or tokens in any environment fields. As part of the shared responsibility model, you are responsible for any potential exposure, unauthorized access, or compromise of your sensitive data if caused by security-sensitive information included in the request environment variable or plain text fields.</p> </important> </li> <li> <p> <code>RetryStrategy</code> - The number of times to retry the job when the job fails due to an <code>InternalServerError</code>.</p> </li> </ul> <p> For more information about SageMaker, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works.html\">How It Works</a>. </p>",
@@ -98,6 +101,7 @@
     "DeleteAppImageConfig": "<p>Deletes an AppImageConfig.</p>",
     "DeleteArtifact": "<p>Deletes an artifact. Either <code>ArtifactArn</code> or <code>Source</code> must be specified.</p>",
     "DeleteAssociation": "<p>Deletes an association.</p>",
+    "DeleteCandidate": "<p>Deletes a candidate and all of its evaluation metrics from a leaderboard.</p>",
     "DeleteCluster": "<p>Delete a SageMaker HyperPod cluster.</p>",
     "DeleteClusterExtension": "<p>Deletes an extension from a SageMaker HyperPod cluster. SageMaker HyperPod removes the extension's software from every node in the cluster. While SageMaker HyperPod removes the extension, its status is <code>Deleting</code>. After SageMaker HyperPod removes the extension from all nodes, it no longer appears in <code>ListClusterExtensions</code>, and <code>DescribeClusterExtension</code> returns a <code>ResourceNotFound</code> error.</p> <p>Deleting an extension doesn't delete data that the extension sent to other Amazon Web Services services, such as metrics in Amazon CloudWatch or Amazon Managed Service for Prometheus.</p>",
     "DeleteClusterSchedulerConfig": "<p>Deletes the cluster policy of the cluster.</p>",
@@ -128,12 +132,14 @@
     "DeleteInferenceExperiment": "<p>Deletes an inference experiment.</p> <note> <p> This operation does not delete your endpoint, variants, or any underlying resources. This operation only deletes the metadata of your experiment. </p> </note>",
     "DeleteInferenceRouter": "<p>Deletes an inference router. The endpoints and inference components that the router sends requests to aren't deleted.</p> <p>If the router is being created, updated, or deleted, you get a <code>ConflictException</code>.</p>",
     "DeleteJob": "<p>Deletes a job. This operation is idempotent. If the job is currently running, you must stop it before deleting it by calling <code>StopJob</code>.</p> <p>The following operations are related to <code>DeleteJob</code>:</p> <ul> <li> <p> <code>CreateJob</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DescribeJob</code> </p> </li> </ul>",
+    "DeleteLeaderboard": "<p>Deletes a leaderboard and its tags.</p> <p>You can't delete a leaderboard that has candidates. Delete its candidates first with <code>DeleteCandidate</code>. If the leaderboard still has candidates, <code>DeleteLeaderboard</code> returns a <code>ConflictException</code> error.</p>",
     "DeleteMlflowApp": "<p>Deletes an MLflow App.</p>",
     "DeleteMlflowTrackingServer": "<p>Deletes an MLflow Tracking Server. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-cleanup.html.html\">Clean up MLflow resources</a>.</p>",
     "DeleteModel": "<p>Deletes a model. The <code>DeleteModel</code> API deletes only the model entry that was created in SageMaker when you called the <code>CreateModel</code> API. It does not delete model artifacts, inference code, or the IAM role that you specified when creating the model. </p>",
     "DeleteModelBiasJobDefinition": "<p>Deletes an Amazon SageMaker AI model bias job definition.</p>",
     "DeleteModelCard": "<p>Deletes an Amazon SageMaker Model Card.</p>",
     "DeleteModelExplainabilityJobDefinition": "<p>Deletes an Amazon SageMaker AI model explainability job definition.</p>",
+    "DeleteModelMonitorConfig": "<p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
     "DeleteModelPackage": "<p>Deletes a model package.</p> <p>A model package is used to create SageMaker models or list on Amazon Web Services Marketplace. Buyers can subscribe to model packages listed on Amazon Web Services Marketplace to create models in SageMaker.</p>",
     "DeleteModelPackageGroup": "<p>Deletes the specified model group.</p>",
     "DeleteModelPackageGroupPolicy": "<p>Deletes a model group resource policy.</p>",
@@ -245,10 +251,14 @@
     "DisassociateTrialComponent": "<p>Disassociates a trial component from a trial. This doesn't effect other trials the component is associated with. Before you can delete a component, you must disassociate the component from all trials it is associated with. To associate a trial component with a trial, call the <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AssociateTrialComponent.html\">AssociateTrialComponent</a> API.</p> <p>To get a list of the trials a component is associated with, use the <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html\">Search</a> API. Specify <code>ExperimentTrialComponent</code> for the <code>Resource</code> parameter. The list appears in the response under <code>Results.TrialComponent.Parents</code>.</p>",
     "EnableSagemakerServicecatalogPortfolio": "<p>Enables using Service Catalog in SageMaker. Service Catalog is used to create SageMaker projects.</p>",
     "ExtendTrainingPlan": "<p>Extends an existing training plan by purchasing an extension offering. This allows you to add additional compute capacity time to your training plan without creating a new plan or reconfiguring your workloads.</p> <p>To find available extension offerings, use the <code> <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html\">SearchTrainingPlanOfferings</a> </code> API with the <code>TrainingPlanArn</code> parameter.</p> <p>To view the history of extensions for a training plan, use the <code> <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlanExtensionHistory.html\">DescribeTrainingPlanExtensionHistory</a> </code> API.</p>",
+    "GetCandidate": "<p>Returns information about a candidate on a leaderboard, including all of its evaluation metrics.</p>",
     "GetCapacityReservationUsage": "<p>Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them.</p> <p>SageMaker AI refreshes the usage counts periodically. The <code>LastRefreshTime</code> value shows when the counts were last refreshed.</p>",
     "GetDeviceFleetReport": "<p>Describes a fleet.</p>",
     "GetEndpointPolicy": "<p>Returns the resource-based policy that is attached to an endpoint. If the endpoint doesn't have a policy, you get a <code>ValidationException</code>.</p>",
+    "GetLeaderboard": "<p>Returns information about a leaderboard.</p>",
     "GetLineageGroupPolicy": "<p>The resource policy for the lineage group.</p>",
+    "GetModelMonitorConfig": "<p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+    "GetModelMonitorExecution": "<p>Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
     "GetModelPackageGroupPolicy": "<p>Gets a resource policy that manages access for a model group. For information about resource policies, see <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html\">Identity-based policies and resource-based policies</a> in the <i>Amazon Web Services Identity and Access Management User Guide.</i>.</p>",
     "GetSagemakerServicecatalogPortfolioStatus": "<p>Gets the status of Service Catalog in SageMaker. Service Catalog is used to create SageMaker projects.</p>",
     "GetScalingConfigurationRecommendation": "<p>Starts an Amazon SageMaker Inference Recommender autoscaling recommendation job. Returns recommendations for autoscaling policies that you can apply to your SageMaker endpoint.</p>",
@@ -265,6 +275,7 @@
     "ListArtifacts": "<p>Lists the artifacts in your account and their properties.</p>",
     "ListAssociations": "<p>Lists the associations in your account and their properties.</p>",
     "ListAutoMLJobs": "<p>Request a list of jobs.</p>",
+    "ListCandidates": "<p>Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation time or by a metric.</p> <p>For each evaluation criterion, <code>ListCandidates</code> returns the metrics from the candidate's most recent evaluation run. To get all of a candidate's evaluation metrics, use <code>GetCandidate</code>.</p> <p>Changes that you make with <code>AddCandidate</code> or <code>DeleteCandidate</code> can take a short time to appear in <code>ListCandidates</code> results.</p>",
     "ListCandidatesForAutoMLJob": "<p>List the candidates created for the job.</p>",
     "ListCapacityReservations": "<p>Lists the SageMaker Capacity Reservations in your account.</p> <p>An empty list is a valid response.</p>",
     "ListClusterEvents": "<p>Retrieves a list of event summaries for a specified HyperPod cluster. The operation supports filtering, sorting, and pagination of results. This functionality is only supported when the <code>NodeProvisioningMode</code> is set to <code>Continuous</code>.</p>",
@@ -307,6 +318,7 @@
     "ListJobs": "<p>Lists jobs in a specified category. You can filter results by creation time, last modified time, name, and status. Results are sorted by the field you specify in <code>SortBy</code>. Use pagination to retrieve large result sets efficiently.</p> <p>The following operations are related to <code>ListJobs</code>:</p> <ul> <li> <p> <code>CreateJob</code> </p> </li> <li> <p> <code>DescribeJob</code> </p> </li> </ul>",
     "ListLabelingJobs": "<p>Gets a list of labeling jobs.</p>",
     "ListLabelingJobsForWorkteam": "<p>Gets a list of labeling jobs assigned to a specified work team.</p>",
+    "ListLeaderboards": "<p>Lists the leaderboards in the caller's account and Region.</p>",
     "ListLineageGroups": "<p>A list of lineage groups shared with your Amazon Web Services account. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/xaccount-lineage-tracking.html\"> Cross-Account Lineage Tracking </a> in the <i>Amazon SageMaker Developer Guide</i>.</p>",
     "ListMlflowApps": "<p>Lists all MLflow Apps</p>",
     "ListMlflowTrackingServers": "<p>Lists all MLflow Tracking Servers.</p>",
@@ -316,6 +328,8 @@
     "ListModelCards": "<p>List existing model cards.</p>",
     "ListModelExplainabilityJobDefinitions": "<p>Lists model explainability job definitions that satisfy various filters.</p>",
     "ListModelMetadata": "<p>Lists the domain, framework, task, and model name of standard machine learning models found in common model zoos.</p>",
+    "ListModelMonitorConfigs": "<p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+    "ListModelMonitorExecutions": "<p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
     "ListModelPackageGroups": "<p>Gets a list of the model groups in your Amazon Web Services account.</p>",
     "ListModelPackages": "<p>Lists the model packages that have been created.</p>",
     "ListModelQualityJobDefinitions": "<p>Gets a list of model quality monitoring job definitions in your account.</p>",
@@ -423,6 +437,7 @@
     "UpdateMlflowApp": "<p>Updates an MLflow App.</p>",
     "UpdateMlflowTrackingServer": "<p>Updates properties of an existing MLflow Tracking Server.</p>",
     "UpdateModelCard": "<p>Update an Amazon SageMaker Model Card.</p> <important> <p>You cannot update both model card content and model card status in a single call.</p> </important>",
+    "UpdateModelMonitorConfig": "<p>Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a <code>ConflictException</code>.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
     "UpdateModelPackage": "<p>Updates a versioned model.</p>",
     "UpdateMonitoringAlert": "<p>Update the parameters of a model monitor alert.</p>",
     "UpdateMonitoringSchedule": "<p>Updates a previously created schedule.</p>",
@@ -1017,6 +1032,20 @@
         "ServerlessJobConfig$AcceptEula": "<p> Specifies agreement to the model end-user license agreement (EULA). The <code>AcceptEula</code> value must be explicitly defined as <code>True</code> in order to accept the EULA that this model requires. You are responsible for reviewing and complying with any applicable license terms and making sure they are acceptable for your use case before downloading or using a model. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-choose.html#jumpstart-foundation-models-choose-eula\">End-user license agreements</a> section for more details on accepting the EULA. </p>"
       }
     },
+    "AccessControlConfiguration": {
+      "base": "<p>The fine-grained access control (FGAC) configuration for an MLflow App. FGAC is an optional authorization layer that uses workspaces, roles, and permissions to control what an IAM principal can do with MLflow resources in the app. FGAC supplements IAM: a principal must still have <code>sagemaker:CallMlflowAppApi</code> permission to reach the app. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-fine-grained-access-control.html\">Manage fine-grained access control for MLflow Apps</a>.</p>",
+      "refs": {
+        "CreateMlflowAppRequest$AccessControlConfiguration": "<p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>",
+        "DescribeMlflowAppResponse$AccessControlConfiguration": "<p>Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>",
+        "UpdateMlflowAppRequest$AccessControlConfiguration": "<p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>"
+      }
+    },
+    "AccessControlStatus": {
+      "base": null,
+      "refs": {
+        "AccessControlConfiguration$Status": "<p>Specifies whether the MLflow App uses fine-grained access control (FGAC). If you don't specify this parameter, the app doesn't use FGAC. Valid values:</p> <ul> <li> <p> <code>ENABLED</code> – You must register each principal other than the Platform Admin and grant it access before it has permissions in the app.</p> </li> <li> <p> <code>DISABLED</code> – The app uses IAM-only access.</p> </li> </ul>"
+      }
+    },
     "AccountDefaultStatus": {
       "base": null,
       "refs": {
@@ -1111,6 +1140,14 @@
       "refs": {}
     },
     "AddAssociationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "AddCandidateRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AddCandidateResponse": {
       "base": null,
       "refs": {}
     },
@@ -2595,10 +2632,40 @@
         "PipelineExecutionStepMetadata$BedrockModelImport": "<p> The metadata of Amazon Bedrock model import used in pipeline execution step. </p>"
       }
     },
+    "BedrockModelSource": {
+      "base": "<p>An Amazon Bedrock model that a model monitor configuration monitors.</p>",
+      "refs": {
+        "MonitoringSource$BedrockModel": "<p>An Amazon Bedrock model to monitor.</p>"
+      }
+    },
+    "BedrockModelSourceModelIdString": {
+      "base": null,
+      "refs": {
+        "BedrockModelSource$ModelId": "<p>The ID of the Amazon Bedrock model.</p>"
+      }
+    },
     "BedrockProvisionedModelThroughputMetadata": {
       "base": "<p> The metadata of the Amazon Bedrock provisioned model throughput. </p>",
       "refs": {
         "PipelineExecutionStepMetadata$BedrockProvisionedModelThroughput": "<p> The metadata of the Amazon Bedrock provisioned model throughput used in the pipeline execution step. </p>"
+      }
+    },
+    "BedrockRequestMetadata": {
+      "base": "<p>A map of Amazon Bedrock request metadata keys and values. The map can have up to 16 entries.</p>",
+      "refs": {
+        "BedrockModelSource$RequestMetadata": "<p>Limits monitoring to the model invocations that carry these Amazon Bedrock request metadata entries. For more information, see <a href=\"https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-request-metadata.html\">request metadata</a> in the <i>Amazon Bedrock User Guide</i>.</p>"
+      }
+    },
+    "BedrockRequestMetadataKey": {
+      "base": "<p>An Amazon Bedrock request metadata key.</p>",
+      "refs": {
+        "BedrockRequestMetadata$key": null
+      }
+    },
+    "BedrockRequestMetadataValue": {
+      "base": "<p>An Amazon Bedrock request metadata value.</p>",
+      "refs": {
+        "BedrockRequestMetadata$value": null
       }
     },
     "BestObjectiveNotImproving": {
@@ -2697,6 +2764,7 @@
         "QualityCheckStepMetadata$SkipCheck": "<p>This flag indicates if the drift check against the previous baseline will be skipped or not. If it is set to <code>False</code>, the previous baseline of the configured check type must be available.</p>",
         "QualityCheckStepMetadata$RegisterNewBaseline": "<p>This flag indicates if a newly calculated baseline can be accessed through step properties <code>BaselineUsedForDriftCheckConstraints</code> and <code>BaselineUsedForDriftCheckStatistics</code>. If it is set to <code>False</code>, the previous baseline of the configured check type must also be available. These can be accessed through the <code>BaselineUsedForDriftCheckConstraints</code> and <code> BaselineUsedForDriftCheckStatistics</code> properties. </p>",
         "QueryLineageRequest$IncludeEdges": "<p> Setting this value to <code>True</code> retrieves not only the entities of interest but also the <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html\">Associations</a> and lineage entities on the path. Set to <code>False</code> to only return lineage entities that match your query.</p>",
+        "QueryLineageRequest$IncludeSource": "<p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>",
         "TrainingJob$EnableNetworkIsolation": "<p>If the <code>TrainingJob</code> was created with network isolation, the value is set to <code>true</code>. If network isolation is enabled, nodes can't communicate beyond the VPC they run in.</p>",
         "TrainingJob$EnableInterContainerTrafficEncryption": "<p>To encrypt all communications between ML compute instances in distributed training, choose <code>True</code>. Encryption provides greater security for distributed training, but training might take longer. How long it takes depends on the amount of communication between compute instances, especially if you use a deep learning algorithm in distributed training.</p>",
         "TrainingJob$EnableManagedSpotTraining": "<p>When true, enables managed spot training using Amazon EC2 Spot instances to run training jobs instead of on-demand instances. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html\">Managed Spot Training</a>.</p>",
@@ -2705,6 +2773,7 @@
         "UpdateEndpointInput$RetainDeploymentConfig": "<p>Specifies whether to reuse the last deployment configuration. The default value is false (the configuration is not reused).</p>",
         "UpdateMlflowTrackingServerRequest$AutomaticModelRegistration": "<p>Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model registration, set this value to <code>True</code>. To disable automatic model registration, set this value to <code>False</code>. If not specified, <code>AutomaticModelRegistration</code> defaults to <code>False</code> </p>",
         "UpdateMlflowTrackingServerRequest$S3BucketOwnerVerification": "<p>Whether to enable or disable Amazon S3 Bucket Owenrship Verifaction whenever the MLflow Tracking Server interacts with Amazon Amazon S3.</p>",
+        "UpdateModelMonitorConfigRequest$Enabled": "<p>Specifies whether the model monitor configuration is enabled. Use this parameter to pause or resume the configuration.</p> <ul> <li> <p> <code>true</code> - Resume the configuration. The status becomes <code>Active</code>, and the configuration runs on its schedule.</p> </li> <li> <p> <code>false</code> - Pause the configuration. The status becomes <code>Inactive</code>. The configuration keeps its schedule but doesn't run.</p> </li> </ul> <p>If you omit this parameter, the configuration stays enabled or disabled as it is. You can enable or disable a configuration only when its status is <code>Active</code> or <code>Inactive</code>. Otherwise, you get a <code>ConflictException</code>.</p>",
         "UpdatePartnerAppRequest$EnableIamSessionBasedIdentity": "<p>When set to <code>TRUE</code>, the SageMaker Partner AI App sets the Amazon Web Services IAM session name or the authenticated IAM user as the identity of the SageMaker Partner AI App user.</p>",
         "UpdatePartnerAppRequest$EnableAutoMinorVersionUpgrade": "<p>When set to <code>TRUE</code>, the SageMaker Partner AI App is automatically upgraded to the latest minor version during the next scheduled maintenance window, if one is available.</p>"
       }
@@ -4512,6 +4581,18 @@
         "UpdateClusterRequest$TieredStorageConfig": "<p>Updates the configuration for managed tier checkpointing on the HyperPod cluster. For example, you can enable or disable the feature and modify the percentage of cluster memory allocated for checkpoint storage.</p>"
       }
     },
+    "CodeCommitConfig": {
+      "base": "<p>Contains the name of an existing Amazon Web Services CodeCommit repository to use for a <code>STANDARD</code> project.</p>",
+      "refs": {
+        "RepositoryConfig$CodeCommitConfig": "<p>An existing Amazon Web Services CodeCommit repository to use for the project.</p>"
+      }
+    },
+    "CodeCommitRepositoryName": {
+      "base": null,
+      "refs": {
+        "CodeCommitConfig$RepositoryName": "<p>The name of an existing CodeCommit repository in your account.</p>"
+      }
+    },
     "CodeEditorAppImageConfig": {
       "base": "<p>The configuration for the file system and kernels in a SageMaker image running as a Code Editor app. The <code>FileSystemConfig</code> object is not supported.</p>",
       "refs": {
@@ -5361,6 +5442,14 @@
       "base": null,
       "refs": {}
     },
+    "CreateLeaderboardRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateLeaderboardResponse": {
+      "base": null,
+      "refs": {}
+    },
     "CreateMlflowAppRequest": {
       "base": null,
       "refs": {}
@@ -5410,6 +5499,14 @@
       "refs": {}
     },
     "CreateModelInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateModelMonitorConfigRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateModelMonitorConfigResponse": {
       "base": null,
       "refs": {}
     },
@@ -6135,6 +6232,14 @@
       "base": null,
       "refs": {}
     },
+    "DeleteCandidateRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteCandidateResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DeleteClusterExtensionRequest": {
       "base": null,
       "refs": {}
@@ -6303,6 +6408,14 @@
       "base": null,
       "refs": {}
     },
+    "DeleteLeaderboardRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteLeaderboardResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DeleteMlflowAppRequest": {
       "base": null,
       "refs": {}
@@ -6332,6 +6445,14 @@
       "refs": {}
     },
     "DeleteModelInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteModelMonitorConfigRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteModelMonitorConfigResponse": {
       "base": null,
       "refs": {}
     },
@@ -7258,7 +7379,8 @@
         "DataCaptureConfig$DestinationS3Uri": "<p>The Amazon S3 location used to capture the data.</p>",
         "DataCaptureConfigSummary$DestinationS3Uri": "<p>The Amazon S3 location being used to capture the data.</p>",
         "InferenceExperimentDataStorageConfig$Destination": "<p>The Amazon S3 bucket where the inference request and response data is stored. </p>",
-        "ProductionVariantCoreDumpConfig$DestinationS3Uri": "<p>The Amazon S3 bucket to send the core dump to.</p>"
+        "ProductionVariantCoreDumpConfig$DestinationS3Uri": "<p>The Amazon S3 bucket to send the core dump to.</p>",
+        "TracingConfig$LargePayloadDeliveryS3Uri": "<p>The Amazon S3 URI that SageMaker delivers large request and response payloads of traced requests to. SageMaker truncates payloads larger than 512 KiB in the trace and delivers the full payload to the specified S3 URI. If you don't specify one, only the truncated payload is available.</p>"
       }
     },
     "DetachClusterNodeVolumeRequest": {
@@ -7992,6 +8114,12 @@
         "SessionChainingConfig$EnableSessionTagChaining": "<p>Set to <code>True</code> to allow SageMaker to extract session tags from a training job creation role and reuse these tags when assuming the training job execution role.</p>"
       }
     },
+    "EnableTracing": {
+      "base": null,
+      "refs": {
+        "TracingConfig$EnableTracing": "<p>Specifies whether tracing is enabled. Set to <code>true</code> to send traces to the log group. If you don't specify <code>TracingConfig</code>, tracing is disabled.</p>"
+      }
+    },
     "EnabledOrDisabled": {
       "base": null,
       "refs": {
@@ -8446,6 +8574,39 @@
       "base": "<p>This is an error field object that contains the error code and the reason for an operation failure.</p>",
       "refs": {
         "DescribePartnerAppResponse$Error": "<p>This is an error field object that contains the error code and the reason for an operation failure.</p>"
+      }
+    },
+    "EvalCriteriaConfig": {
+      "base": "<p>One Eval Criteria and the sampling settings that every evaluator under it shares.</p>",
+      "refs": {
+        "EvalCriteriaConfigList$member": null,
+        "EvaluationConfig$EvalCriteria": "<p>One Eval Criteria and its sampling settings.</p>"
+      }
+    },
+    "EvalCriteriaConfigEvalCriteriaArnString": {
+      "base": null,
+      "refs": {
+        "EvalCriteriaConfig$EvalCriteriaArn": "<p>The Amazon Resource Name (ARN) of the Eval Criteria, a SageMaker AI hub content resource. The ARN can end with a version in the form <code>major.minor.patch</code>.</p>"
+      }
+    },
+    "EvalCriteriaConfigEvalCriteriaVersionString": {
+      "base": null,
+      "refs": {
+        "EvalCriteriaConfig$EvalCriteriaVersion": "<p>The version of the Eval Criteria, in the form <code>major.minor.patch</code>. Each part is 1 to 4 digits.</p>"
+      }
+    },
+    "EvalCriteriaConfigList": {
+      "base": "<p>A list of Eval Criteria, each with its own sampling settings, which every evaluator under that Eval Criteria shares. During the public preview, the list holds one Eval Criteria.</p>",
+      "refs": {
+        "EvaluationConfig$EvalCriteriaList": "<p>A list of Eval Criteria, each with its own sampling settings.</p>"
+      }
+    },
+    "EvaluationConfig": {
+      "base": "<p>The evaluation monitoring settings. Specify exactly one member: <code>EvalCriteria</code> for one Eval Criteria, or <code>EvalCriteriaList</code> for a list of Eval Criteria, each with its own sampling.</p>",
+      "refs": {
+        "CreateModelMonitorConfigRequest$EvaluationConfig": "<p>The evaluation monitoring settings. Specify <code>EvaluationConfig</code>.</p>",
+        "GetModelMonitorConfigResponse$EvaluationConfig": "<p>The evaluation monitoring settings. This field is present for an evaluation monitor.</p>",
+        "UpdateModelMonitorConfigRequest$EvaluationConfig": "<p>The evaluation monitoring settings. The settings that you specify replace the current evaluation settings. If you omit this parameter, the current value doesn't change.</p>"
       }
     },
     "EvaluationType": {
@@ -9453,6 +9614,14 @@
         "CanvasAppSettings$GenerativeAiSettings": "<p>The generative AI settings for the SageMaker Canvas application.</p>"
       }
     },
+    "GetCandidateRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCandidateResponse": {
+      "base": null,
+      "refs": {}
+    },
     "GetCapacityReservationUsageRequest": {
       "base": null,
       "refs": {}
@@ -9477,11 +9646,35 @@
       "base": null,
       "refs": {}
     },
+    "GetLeaderboardRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetLeaderboardResponse": {
+      "base": null,
+      "refs": {}
+    },
     "GetLineageGroupPolicyRequest": {
       "base": null,
       "refs": {}
     },
     "GetLineageGroupPolicyResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetModelMonitorConfigRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetModelMonitorConfigResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetModelMonitorExecutionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetModelMonitorExecutionResponse": {
       "base": null,
       "refs": {}
     },
@@ -12051,6 +12244,7 @@
         "RoutingTargetAsyncInferenceOutputConfig$KmsKeyId": "<p>The KMS key that encrypts the results in Amazon S3. You can specify a key ID, key ARN, alias name, or alias ARN. If any destination is in a different account or Amazon Web Services Region from the inference router, specify a key ARN or an alias ARN.</p>",
         "S3StorageConfig$KmsKeyId": "<p>The Amazon Web Services Key Management Service (KMS) key ARN of the key used to encrypt any objects written into the <code>OfflineStore</code> S3 location.</p> <p>The IAM <code>roleARN</code> that is passed as a parameter to <code>CreateFeatureGroup</code> must have below permissions to the <code>KmsKeyId</code>:</p> <ul> <li> <p> <code>\"kms:GenerateDataKey\"</code> </p> </li> </ul>",
         "SharingSettings$S3KmsKeyId": "<p>When <code>NotebookOutputOption</code> is <code>Allowed</code>, the Amazon Web Services Key Management Service (KMS) encryption key ID used to encrypt the notebook cell output in the Amazon S3 bucket.</p>",
+        "TracingConfig$KmsKeyId": "<p>The ID or ARN of the Key Management Service key that SageMaker uses to encrypt the payloads that it delivers to <code>LargePayloadDeliveryS3Uri</code>. If you specify a key, you also need to specify <code>LargePayloadDeliveryS3Uri</code>.</p> <p>The <code>KmsKeyId</code> can be any of the following formats, in the endpoint's Region:</p> <ul> <li> <p>Key ID – the unique identifier of the key</p> </li> <li> <p>Key ARN – the Amazon Resource Name (ARN) of the key</p> </li> <li> <p>Alias name – an alias for the key, starting with <code>alias/</code> </p> </li> <li> <p>Alias ARN – the ARN of the alias</p> </li> </ul>",
         "TransformOutput$KmsKeyId": "<p>The Amazon Web Services Key Management Service (Amazon Web Services KMS) key that Amazon SageMaker uses to encrypt the model artifacts at rest using Amazon S3 server-side encryption. The <code>KmsKeyId</code> can be any of the following formats: </p> <ul> <li> <p>Key ID: <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Key ARN: <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Alias name: <code>alias/ExampleAlias</code> </p> </li> <li> <p>Alias name ARN: <code>arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias</code> </p> </li> </ul> <p>If you don't provide a KMS key ID, Amazon SageMaker uses the default KMS key for Amazon S3 for your role's account. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingKMSEncryption.html\">KMS-Managed Encryption Keys</a> in the <i>Amazon Simple Storage Service Developer Guide.</i> </p> <p>The KMS key policy must grant permission to the IAM role that you specify in your <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModel.html\">CreateModel</a> request. For more information, see <a href=\"https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html\">Using Key Policies in Amazon Web Services KMS</a> in the <i>Amazon Web Services Key Management Service Developer Guide</i>.</p>",
         "TransformResources$VolumeKmsKeyId": "<p>The Amazon Web Services Key Management Service (Amazon Web Services KMS) key that Amazon SageMaker uses to encrypt model data on the storage volume attached to the ML compute instance(s) that run the batch transform job.</p> <note> <p>Certain Nitro-based instances include local storage, dependent on the instance type. Local storage volumes are encrypted using a hardware module on the instance. You can't request a <code>VolumeKmsKeyId</code> when using an instance type with local storage.</p> <p>For a list of instance types that support local instance storage, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes\">Instance Store Volumes</a>.</p> <p>For more information about local instance storage encryption, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html\">SSD Instance Store Volumes</a>.</p> </note> <p> The <code>VolumeKmsKeyId</code> can be any of the following formats:</p> <ul> <li> <p>Key ID: <code>1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Key ARN: <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code> </p> </li> <li> <p>Alias name: <code>alias/ExampleAlias</code> </p> </li> <li> <p>Alias name ARN: <code>arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias</code> </p> </li> </ul>",
         "WorkspaceSettings$S3KmsKeyId": "<p>The Amazon Web Services Key Management Service (KMS) encryption key ID that is used to encrypt artifacts generated by Canvas in the Amazon S3 bucket.</p>"
@@ -12288,6 +12482,320 @@
         "LastUpdateStatus$Status": "<p>A value that indicates whether the update was made successful.</p>"
       }
     },
+    "LeaderboardArn": {
+      "base": null,
+      "refs": {
+        "AddCandidateRequest$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the leaderboard to add the candidate to.</p>",
+        "CreateLeaderboardResponse$Arn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
+        "DeleteCandidateRequest$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>",
+        "DeleteLeaderboardRequest$Arn": "<p>The Amazon Resource Name (ARN) of the leaderboard to delete.</p>",
+        "GetCandidateRequest$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>",
+        "GetCandidateResponse$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>",
+        "GetLeaderboardRequest$Arn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
+        "GetLeaderboardResponse$Arn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
+        "LeaderboardSummary$Arn": "<p>The ARN of the leaderboard.</p>",
+        "ListCandidatesRequest$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
+        "ProjectConfig$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of an existing leaderboard to use for the project. If you don't specify a leaderboard, SageMaker creates one.</p>",
+        "ProjectConfigDetails$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the project's leaderboard.</p>"
+      }
+    },
+    "LeaderboardCandidateConfig": {
+      "base": "<p>The configuration that identifies a leaderboard candidate.</p>",
+      "refs": {
+        "AddCandidateRequest$CandidateConfig": "<p>The configuration that identifies the candidate. Candidates with the same configuration have the same <code>CandidateId</code>.</p>",
+        "GetCandidateResponse$CandidateConfig": "<p>The configuration that identifies the candidate.</p>",
+        "LeaderboardCandidateSummary$CandidateConfig": "<p>The configuration that identifies the candidate.</p>"
+      }
+    },
+    "LeaderboardCandidateDimension": {
+      "base": "<p>A key-value pair that, together with the other fields of the customer model configuration, defines a leaderboard candidate.</p>",
+      "refs": {
+        "LeaderboardCandidateDimensionList$member": null
+      }
+    },
+    "LeaderboardCandidateDimensionKey": {
+      "base": "<p>The key of a leaderboard candidate dimension, in upper snake case. The following keys are supported; requests with any other key are rejected with a ValidationException.</p> <ul> <li>RAG_KNOWLEDGE_BASE_ARN: the ARN of the Amazon Bedrock Knowledge Base used for retrieval, optionally followed by a &quot;:&lt;12 hexadecimal characters&gt;&quot; revision suffix.</li> <li>RAG_PROMPT_TEMPLATE_ARN: the versioned ARN of the Amazon Bedrock prompt used as the RAG prompt template. Optional; when absent, the default RAG prompt template is used. Requires RAG_KNOWLEDGE_BASE_ARN.</li> <li>RAG_NUMBER_OF_RESULTS: the number of passages retrieved from the Knowledge Base, as a decimal integer from 1 to 100 with no leading zeros. Required when RAG_KNOWLEDGE_BASE_ARN is set; specify the value even when it is the default.</li> <li>PROMPT_TEMPLATE_ARN: the ARN of the candidate's prompt template. Equivalent to the PromptTemplateArn field of the customer model configuration.</li> </ul> <p>Keys prefixed with RAG_ describe retrieval-augmented generation (RAG): the Knowledge Base, the RAG prompt template, and the number of passages retrieved. RAG_KNOWLEDGE_BASE_ARN and RAG_NUMBER_OF_RESULTS must be set together.</p>",
+      "refs": {
+        "LeaderboardCandidateDimension$Key": "<p>The dimension key.</p>"
+      }
+    },
+    "LeaderboardCandidateDimensionList": {
+      "base": "<p>A list of candidate dimensions. Each key can appear at most once.</p>",
+      "refs": {
+        "LeaderboardCustomerModelConfig$Dimensions": "<p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>"
+      }
+    },
+    "LeaderboardCandidateDimensionValue": {
+      "base": "<p>The value of a candidate dimension. Must not contain the '|' character or whitespace. The required format depends on the dimension key.</p>",
+      "refs": {
+        "LeaderboardCandidateDimension$Value": "<p>The dimension value. The required format depends on the key.</p>"
+      }
+    },
+    "LeaderboardCandidateDisplayName": {
+      "base": null,
+      "refs": {
+        "AddCandidateRequest$DisplayName": "<p>A display name for the candidate. SageMaker uses this value only when it creates the candidate. If the candidate already exists, SageMaker keeps its existing display name. The display name can't contain control characters or format characters.</p>",
+        "GetCandidateResponse$DisplayName": "<p>The display name of the candidate.</p>",
+        "LeaderboardCandidateSummary$DisplayName": "<p>The display name of the candidate.</p>"
+      }
+    },
+    "LeaderboardCandidateEvaluationResult": {
+      "base": "<p>The metrics for one evaluation criterion from a candidate's most recent evaluation run, as returned by <code>ListCandidates</code>.</p>",
+      "refs": {
+        "LeaderboardCandidateEvaluationResultList$member": null
+      }
+    },
+    "LeaderboardCandidateEvaluationResultList": {
+      "base": null,
+      "refs": {
+        "LeaderboardCandidateSummary$EvaluationResults": "<p>For each evaluation criterion, the metrics from the candidate's most recent evaluation run.</p>"
+      }
+    },
+    "LeaderboardCandidateFilters": {
+      "base": "<p>Filters for <code>ListCandidates</code>. If you specify more than one filter, a candidate must match all of them.</p>",
+      "refs": {
+        "ListCandidatesRequest$Filters": "<p>Filters that return only the candidates that match all of the filter values that you specify.</p>"
+      }
+    },
+    "LeaderboardCandidateId": {
+      "base": null,
+      "refs": {
+        "AddCandidateResponse$CandidateId": "<p>The ID of the candidate. If the candidate already existed, this is its existing ID.</p>",
+        "DeleteCandidateRequest$CandidateId": "<p>The ID of the candidate to delete.</p>",
+        "GetCandidateRequest$CandidateId": "<p>The ID of the candidate.</p>",
+        "GetCandidateResponse$CandidateId": "<p>The ID of the candidate.</p>",
+        "LeaderboardCandidateSummary$CandidateId": "<p>The ID of the candidate.</p>"
+      }
+    },
+    "LeaderboardCandidateProducer": {
+      "base": "<p>The source that produced an evaluation result.</p>",
+      "refs": {
+        "LeaderboardEvaluationResult$Producer": "<p>The source that produced the evaluation result.</p>"
+      }
+    },
+    "LeaderboardCandidateSummary": {
+      "base": "<p>A candidate in a <code>ListCandidates</code> response.</p>",
+      "refs": {
+        "LeaderboardCandidateSummaryList$member": null
+      }
+    },
+    "LeaderboardCandidateSummaryList": {
+      "base": null,
+      "refs": {
+        "ListCandidatesResponse$Items": "<p>The candidates on the leaderboard that match the request.</p>"
+      }
+    },
+    "LeaderboardClientToken": {
+      "base": null,
+      "refs": {
+        "AddCandidateRequest$ClientToken": "<p>A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>",
+        "CreateLeaderboardRequest$ClientToken": "<p>A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>"
+      }
+    },
+    "LeaderboardCriterionName": {
+      "base": null,
+      "refs": {
+        "LeaderboardCandidateEvaluationResult$CriterionName": "<p>The name of the evaluation criterion.</p>",
+        "LeaderboardEvaluationResult$CriterionName": "<p>The name of the evaluation criterion.</p>",
+        "LeaderboardRequiredMetric$CriterionName": "<p>The name of the evaluation criterion.</p>",
+        "LeaderboardSortMetric$CriterionName": "<p>The name of the evaluation criterion that reports the metric.</p>"
+      }
+    },
+    "LeaderboardCustomerModelConfig": {
+      "base": "<p>The configuration of a candidate that is one of your models. The values of <code>ModelRef</code>, <code>DatasetArn</code>, <code>EvalCriteriaArn</code>, <code>PromptTemplateArn</code>, and <code>Dimensions</code> together identify the candidate. If any of these values differ, the configurations are different candidates.</p> <p> <code>Dimensions</code> supports the following keys. If you specify another key, <code>AddCandidate</code> returns a <code>ValidationException</code> error.</p> <ul> <li> <p> <code>RAG_KNOWLEDGE_BASE_ARN</code> - The ARN of the Amazon Bedrock knowledge base used for retrieval, in the format <code>arn:partition:bedrock:region:account-id:knowledge-base/knowledge-base-id</code>. The partition is <code>aws</code>, <code>aws-cn</code>, or <code>aws-us-gov</code>, the account ID is 12 digits, and the knowledge base ID is 10 letters or digits. You can add a revision suffix, a colon followed by 12 lowercase hexadecimal characters.</p> </li> <li> <p> <code>RAG_NUMBER_OF_RESULTS</code> - The number of passages retrieved from the knowledge base, from 1 to 100, with no leading zeros. Required when you specify <code>RAG_KNOWLEDGE_BASE_ARN</code>. Specify the value even if it's the default.</p> </li> <li> <p> <code>RAG_PROMPT_TEMPLATE_ARN</code> - The versioned ARN of the Amazon Bedrock prompt used as the retrieval-augmented generation (RAG) prompt template, in the format <code>arn:partition:bedrock:region:account-id:prompt/prompt-id:version</code>. The prompt ID is 10 letters or digits, and the version number (1 to 5 digits) is required. This key is optional. If you don't specify it, the default RAG prompt template is used. Requires <code>RAG_KNOWLEDGE_BASE_ARN</code>.</p> </li> <li> <p> <code>RAG_KNOWLEDGE_BASE_LAST_MODIFIED_TIME</code> - When the knowledge base's settings or synced content last changed, as an RFC 3339 timestamp in UTC that ends in <code>Z</code>, such as <code>2026-11-20T18:30:00Z</code>. A fractional second can have 1 to 9 digits, without trailing zeros. Optional. Requires <code>RAG_KNOWLEDGE_BASE_ARN</code>.</p> </li> <li> <p> <code>PROMPT_TEMPLATE_ARN</code> - The ARN of the candidate's prompt template, from 20 to 2048 characters. This is the same as <code>PromptTemplateArn</code>. If you specify both, they must have the same value.</p> </li> </ul> <p>You must specify <code>RAG_KNOWLEDGE_BASE_ARN</code> and <code>RAG_NUMBER_OF_RESULTS</code> together. Each key can appear only once. Dimension values can't contain whitespace, control characters, format characters, or the <code>|</code> character.</p>",
+      "refs": {
+        "LeaderboardCandidateConfig$CustomerModelConfig": "<p>The configuration of a candidate that is one of your models.</p>"
+      }
+    },
+    "LeaderboardDatasetArn": {
+      "base": "<p>The dataset the candidate was evaluated on: a SageMaker hub content DataSet ARN, optionally versioned, with a 12-digit or &quot;aws&quot; (public hub) account, or the S3 URI of an S3-backed dataset. These are the two forms the evaluation service records.</p>",
+      "refs": {
+        "LeaderboardCandidateFilters$DatasetArn": "<p>Returns only the candidates with this dataset. You can specify:</p> <ul> <li> <p>The ARN of a SageMaker hub content document of type <code>DataSet</code>.</p> </li> <li> <p>The S3 URI of the dataset.</p> </li> </ul>",
+        "LeaderboardCustomerModelConfig$DatasetArn": "<p>The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.</p>"
+      }
+    },
+    "LeaderboardDescription": {
+      "base": null,
+      "refs": {
+        "CreateLeaderboardRequest$Description": "<p>A description of the leaderboard.</p>",
+        "GetLeaderboardResponse$Description": "<p>The description of the leaderboard.</p>"
+      }
+    },
+    "LeaderboardEvalCriteriaArn": {
+      "base": "<p>The ARN of the evaluation criteria: a SageMaker hub content JsonDoc, optionally versioned. The account is a 12-digit account ID, or &quot;aws&quot; for content in a public hub. Same grammar as the evaluation service's criteria ARN check.</p>",
+      "refs": {
+        "LeaderboardCandidateFilters$EvalCriteriaArn": "<p>Returns only the candidates with this evaluation criteria ARN, the ARN of a SageMaker hub content document of type <code>JsonDoc</code>.</p>",
+        "LeaderboardCustomerModelConfig$EvalCriteriaArn": "<p>The ARN of the evaluation criteria that the candidate was evaluated with. Specify the ARN of a SageMaker hub content document of type <code>JsonDoc</code>, optionally with its version, for example <code>arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0</code>. For content in a public hub, the account is <code>aws</code>.</p>"
+      }
+    },
+    "LeaderboardEvaluationResult": {
+      "base": "<p>The result of evaluating a candidate against one evaluation criterion.</p>",
+      "refs": {
+        "LeaderboardEvaluationResultList$member": null
+      }
+    },
+    "LeaderboardEvaluationResultList": {
+      "base": null,
+      "refs": {
+        "AddCandidateRequest$EvaluationResults": "<p>The evaluation metrics to add to the candidate, grouped by evaluation criterion.</p>",
+        "GetCandidateResponse$EvaluationResults": "<p>All of the evaluation metrics that were added to the candidate, grouped by evaluation criterion.</p>"
+      }
+    },
+    "LeaderboardLabelKey": {
+      "base": null,
+      "refs": {
+        "LeaderboardLabelMap$key": null
+      }
+    },
+    "LeaderboardLabelMap": {
+      "base": null,
+      "refs": {
+        "AddCandidateRequest$Labels": "<p>Key-value pairs that describe the candidate. Labels aren't part of the candidate's identity. If the candidate already exists, these labels replace its existing labels. To remove all labels, specify an empty map. If you don't specify labels, the existing labels are kept. Label keys and values can contain only Unicode letters, numbers, spaces, and the following characters: <code>_ . : / = + - @</code>.</p>",
+        "GetCandidateResponse$Labels": "<p>The labels of the candidate.</p>",
+        "LeaderboardCandidateSummary$Labels": "<p>The labels of the candidate.</p>"
+      }
+    },
+    "LeaderboardLabelValue": {
+      "base": null,
+      "refs": {
+        "LeaderboardLabelMap$value": null
+      }
+    },
+    "LeaderboardMaxResults": {
+      "base": null,
+      "refs": {
+        "ListCandidatesRequest$MaxResults": "<p>The maximum number of candidates to return in the response. The default is 20.</p>",
+        "ListLeaderboardsRequest$MaxResults": "<p>The maximum number of leaderboards to return in the response. The default is 20.</p>"
+      }
+    },
+    "LeaderboardMetricMap": {
+      "base": null,
+      "refs": {
+        "LeaderboardCandidateEvaluationResult$Metrics": "<p>The metric values for the criterion, as a map of metric name to value.</p>",
+        "LeaderboardEvaluationResult$Metrics": "<p>The metric values for the criterion, as a map of metric name to value.</p>"
+      }
+    },
+    "LeaderboardMetricName": {
+      "base": null,
+      "refs": {
+        "LeaderboardMetricMap$key": null,
+        "LeaderboardMetricNameList$member": null,
+        "LeaderboardSortMetric$MetricName": "<p>The name of the metric.</p>"
+      }
+    },
+    "LeaderboardMetricNameList": {
+      "base": null,
+      "refs": {
+        "LeaderboardRequiredMetric$MetricNames": "<p>The names of the metrics for the criterion.</p>"
+      }
+    },
+    "LeaderboardMetricValue": {
+      "base": null,
+      "refs": {
+        "LeaderboardMetricMap$value": null
+      }
+    },
+    "LeaderboardModelRef": {
+      "base": null,
+      "refs": {
+        "LeaderboardCustomerModelConfig$ModelRef": "<p>A reference to the model that was evaluated, such as the ARN of a SageMaker model package or a model identifier.</p>"
+      }
+    },
+    "LeaderboardName": {
+      "base": null,
+      "refs": {
+        "CreateLeaderboardRequest$Name": "<p>The name of the leaderboard. The name must be unique in your account in the current Region.</p>",
+        "GetLeaderboardResponse$Name": "<p>The name of the leaderboard.</p>",
+        "LeaderboardSummary$Name": "<p>The name of the leaderboard.</p>"
+      }
+    },
+    "LeaderboardPromptTemplateArn": {
+      "base": "<p>The ARN of the prompt template: a SageMaker hub content ARN or an Amazon Bedrock prompt ARN, such as a Prompt Management version ARN.</p>",
+      "refs": {
+        "LeaderboardCustomerModelConfig$PromptTemplateArn": "<p>The Amazon Resource Name (ARN) of the prompt template that you use with the model. Optional. Specify the ARN of a SageMaker hub content document or of an Amazon Bedrock prompt, such as a prompt version ARN.</p>"
+      }
+    },
+    "LeaderboardReferenceKey": {
+      "base": null,
+      "refs": {
+        "LeaderboardReferenceMap$key": null
+      }
+    },
+    "LeaderboardReferenceMap": {
+      "base": null,
+      "refs": {
+        "LeaderboardEvaluationResult$References": "<p>Key-value pairs that link the result to related resources. Keys can contain only Unicode letters, numbers, spaces, and the following characters: <code>_ . : / = + - @</code>. Values can't contain control characters or format characters.</p>"
+      }
+    },
+    "LeaderboardReferenceValue": {
+      "base": null,
+      "refs": {
+        "LeaderboardReferenceMap$value": null
+      }
+    },
+    "LeaderboardRequiredMetric": {
+      "base": "<p>The metrics that candidates are expected to report for one evaluation criterion.</p>",
+      "refs": {
+        "LeaderboardRequiredMetricList$member": null
+      }
+    },
+    "LeaderboardRequiredMetricList": {
+      "base": null,
+      "refs": {
+        "CreateLeaderboardRequest$RequiredMetrics": "<p>The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list with the leaderboard and returns it in <code>GetLeaderboard</code>. <code>AddCandidate</code> doesn't check evaluation metrics against this list. You can't change the list after you create the leaderboard.</p>",
+        "GetLeaderboardResponse$RequiredMetrics": "<p>The metrics that you specified for the leaderboard when you created it, grouped by evaluation criterion.</p>"
+      }
+    },
+    "LeaderboardSortBy": {
+      "base": "<p>The field to sort leaderboard candidates by.</p>",
+      "refs": {
+        "ListCandidatesRequest$SortBy": "<p>The field to sort the candidates by. If you specify <code>METRIC</code>, you must also specify <code>SortMetric</code>. If you don't specify <code>SortBy</code>, the candidates are sorted by <code>CandidateId</code>.</p>"
+      }
+    },
+    "LeaderboardSortMetric": {
+      "base": "<p>The metric to sort candidates by in <code>ListCandidates</code>.</p>",
+      "refs": {
+        "ListCandidatesRequest$SortMetric": "<p>The metric to sort the candidates by. Required when <code>SortBy</code> is <code>METRIC</code>. The response includes only the candidates whose most recent evaluation run reports this metric.</p>"
+      }
+    },
+    "LeaderboardSortOrder": {
+      "base": "<p>The order to sort leaderboard candidates in.</p>",
+      "refs": {
+        "ListCandidatesRequest$SortOrder": "<p>The sort order. The default is <code>DESCENDING</code>.</p>"
+      }
+    },
+    "LeaderboardSourceId": {
+      "base": "<p>The identifier of the run that produced the result, such as an MLflow run ID. Same pattern as an MLflow run ID.</p>",
+      "refs": {
+        "LeaderboardCandidateEvaluationResult$SourceId": "<p>The identifier of the source run that produced the result, such as an MLflow run ID.</p>",
+        "LeaderboardEvaluationResult$SourceId": "<p>The ID that the producer's system, such as MLflow, assigns to the evaluation run that produced the result. The ID must begin with a letter or number and can contain only letters, numbers, hyphens (-), and underscores (_).</p>"
+      }
+    },
+    "LeaderboardSourceUrl": {
+      "base": "<p>An https URL that links to the source of the evaluation result.</p>",
+      "refs": {
+        "LeaderboardEvaluationResult$SourceUrl": "<p>A URL where you can view the evaluation run that produced the result. The URL must begin with <code>https://</code>.</p>"
+      }
+    },
+    "LeaderboardSummary": {
+      "base": "<p>A leaderboard in a ListLeaderboards response.</p>",
+      "refs": {
+        "LeaderboardSummaryList$member": null
+      }
+    },
+    "LeaderboardSummaryList": {
+      "base": null,
+      "refs": {
+        "ListLeaderboardsResponse$Items": "<p>The leaderboards in your account in the current Region.</p>"
+      }
+    },
+    "LeaderboardType": {
+      "base": "<p>The type of a leaderboard.</p>",
+      "refs": {
+        "CreateLeaderboardRequest$Type": "<p>The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.</p>",
+        "GetLeaderboardResponse$Type": "<p>The type of the leaderboard.</p>"
+      }
+    },
     "LifecycleConfigArns": {
       "base": null,
       "refs": {
@@ -12470,6 +12978,14 @@
       "refs": {}
     },
     "ListCandidatesForAutoMLJobResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCandidatesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCandidatesResponse": {
       "base": null,
       "refs": {}
     },
@@ -12837,6 +13353,14 @@
       "base": null,
       "refs": {}
     },
+    "ListLeaderboardsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListLeaderboardsResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListLineageEntityParameterKey": {
       "base": null,
       "refs": {
@@ -12924,6 +13448,22 @@
       "refs": {}
     },
     "ListModelMetadataResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListModelMonitorConfigsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListModelMonitorConfigsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListModelMonitorExecutionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListModelMonitorExecutionsResponse": {
       "base": null,
       "refs": {}
     },
@@ -13538,6 +14078,8 @@
         "ListModelCardsRequest$MaxResults": "<p>The maximum number of model cards to list.</p>",
         "ListModelExplainabilityJobDefinitionsRequest$MaxResults": "<p>The maximum number of jobs to return in the response. The default value is 10.</p>",
         "ListModelMetadataRequest$MaxResults": "<p>The maximum number of models to return in the response.</p>",
+        "ListModelMonitorConfigsRequest$MaxResults": "<p>The maximum number of results to return in the response.</p>",
+        "ListModelMonitorExecutionsRequest$MaxResults": "<p>The maximum number of results to return in the response.</p>",
         "ListModelPackageGroupsInput$MaxResults": "<p>The maximum number of results to return in the response.</p>",
         "ListModelPackagesInput$MaxResults": "<p>The maximum number of model packages to return in the response.</p>",
         "ListModelQualityJobDefinitionsRequest$MaxResults": "<p>The maximum number of results to return in a call to <code>ListModelQualityJobDefinitions</code>.</p>",
@@ -14371,6 +14913,205 @@
         "ModelPackage$ModelMetrics": "<p>Metrics for the model.</p>"
       }
     },
+    "ModelMonitorClientToken": {
+      "base": "<p>A unique identifier that you provide to ensure the idempotency of a request. The token can contain only printable ASCII characters.</p>",
+      "refs": {
+        "CreateModelMonitorConfigRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.</p>",
+        "UpdateModelMonitorConfigRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.</p>"
+      }
+    },
+    "ModelMonitorConfigArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a model monitor configuration.</p>",
+      "refs": {
+        "CreateModelMonitorConfigResponse$ModelMonitorConfigArn": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+        "GetModelMonitorConfigResponse$ModelMonitorConfigArn": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+        "GetModelMonitorExecutionResponse$ModelMonitorConfigArn": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+        "ModelMonitorConfigSummary$ModelMonitorConfigArn": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+        "UpdateModelMonitorConfigResponse$ModelMonitorConfigArn": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>"
+      }
+    },
+    "ModelMonitorConfigName": {
+      "base": "<p>The name of a model monitor configuration. The name must start with a letter and can contain only letters, numbers, hyphens (-), and underscores (_).</p>",
+      "refs": {
+        "CreateModelMonitorConfigRequest$ModelMonitorConfigName": "<p>The name of the model monitor configuration.</p>",
+        "GetModelMonitorConfigResponse$ModelMonitorConfigName": "<p>The name of the model monitor configuration.</p>",
+        "GetModelMonitorExecutionResponse$ModelMonitorConfigName": "<p>The name of the model monitor configuration.</p>",
+        "ModelMonitorConfigSummary$ModelMonitorConfigName": "<p>The name of the model monitor configuration.</p>"
+      }
+    },
+    "ModelMonitorConfigNameOrArn": {
+      "base": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+      "refs": {
+        "DeleteModelMonitorConfigRequest$ModelMonitorConfigNameOrArn": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+        "GetModelMonitorConfigRequest$ModelMonitorConfigNameOrArn": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+        "GetModelMonitorExecutionRequest$ModelMonitorConfigNameOrArn": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+        "ListModelMonitorExecutionsRequest$ModelMonitorConfigNameOrArn": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+        "UpdateModelMonitorConfigRequest$ModelMonitorConfigNameOrArn": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>"
+      }
+    },
+    "ModelMonitorConfigStatus": {
+      "base": "<p>The status of a model monitor configuration.</p>",
+      "refs": {
+        "GetModelMonitorConfigResponse$Status": "<p>The status of the model monitor configuration.</p>",
+        "ModelMonitorConfigSummary$Status": "<p>The status of the model monitor configuration.</p>",
+        "UpdateModelMonitorConfigResponse$Status": "<p>The status of the model monitor configuration after the update is applied: <code>Active</code> if the configuration is enabled, or <code>Inactive</code> if it's disabled. Use this field to confirm that a pause or resume took effect.</p>"
+      }
+    },
+    "ModelMonitorConfigStatusReason": {
+      "base": "<p>Details about the status of a model monitor configuration.</p>",
+      "refs": {
+        "GetModelMonitorConfigResponse$StatusReason": "<p>Details about the failure, if the status of the model monitor configuration is <code>Failed</code> or <code>DeleteFailed</code>.</p>"
+      }
+    },
+    "ModelMonitorConfigSummary": {
+      "base": "<p>Summary information about a model monitor configuration.</p>",
+      "refs": {
+        "ModelMonitorConfigSummaryList$member": null
+      }
+    },
+    "ModelMonitorConfigSummaryList": {
+      "base": "<p>A list of summaries of model monitor configurations.</p>",
+      "refs": {
+        "ListModelMonitorConfigsResponse$ModelMonitorConfigSummaries": "<p>A list of summaries of the model monitor configurations.</p>"
+      }
+    },
+    "ModelMonitorConfigVersion": {
+      "base": "<p>The version of a model monitor configuration.</p>",
+      "refs": {
+        "GetModelMonitorConfigResponse$Version": "<p>The version of the model monitor configuration. The version increments each time you update the configuration, so you can trace results to the configuration that produced them.</p>",
+        "GetModelMonitorExecutionResponse$ConfigVersion": "<p>The version of the model monitor configuration that the execution used.</p>",
+        "UpdateModelMonitorConfigResponse$Version": "<p>The version of the model monitor configuration after the update is applied.</p>"
+      }
+    },
+    "ModelMonitorCriteriaVersion": {
+      "base": "<p>The version of an Eval Criteria.</p>",
+      "refs": {
+        "GetModelMonitorExecutionResponse$EvalCriteriaVersion": "<p>The version of the Eval Criteria that the execution used.</p>"
+      }
+    },
+    "ModelMonitorEvaluatorArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an evaluator.</p>",
+      "refs": {
+        "ModelMonitorScorerStat$EvaluatorArn": "<p>The Amazon Resource Name (ARN) of the evaluator.</p>"
+      }
+    },
+    "ModelMonitorExecutionCount": {
+      "base": "<p>A count of items in an execution.</p>",
+      "refs": {
+        "GetModelMonitorExecutionResponse$TracesRead": "<p>The number of traces that the execution read.</p>",
+        "GetModelMonitorExecutionResponse$TracesSampled": "<p>The number of traces that the execution sampled.</p>",
+        "GetModelMonitorExecutionResponse$ScorerInvocationsRun": "<p>The number of scorer invocations that ran.</p>",
+        "GetModelMonitorExecutionResponse$ScorerInvocationsSucceeded": "<p>The number of scorer invocations that succeeded.</p>",
+        "GetModelMonitorExecutionResponse$ScorerInvocationsFailed": "<p>The number of scorer invocations that failed.</p>",
+        "ModelMonitorExecutionSummary$TracesSampled": "<p>The number of traces that the execution sampled.</p>",
+        "ModelMonitorScorerStat$ScorerInvocationsRun": "<p>The number of scorer invocations that ran.</p>",
+        "ModelMonitorScorerStat$ScorerInvocationsSucceeded": "<p>The number of scorer invocations that succeeded.</p>",
+        "ModelMonitorScorerStat$ScorerInvocationsFailed": "<p>The number of scorer invocations that failed.</p>"
+      }
+    },
+    "ModelMonitorExecutionFailureReason": {
+      "base": "<p>The reason that an execution failed.</p>",
+      "refs": {
+        "GetModelMonitorExecutionResponse$FailureReason": "<p>The reason that the execution failed, if it failed.</p>"
+      }
+    },
+    "ModelMonitorExecutionReasonCode": {
+      "base": "<p>The reason that an execution produced no scored result.</p>",
+      "refs": {
+        "GetModelMonitorExecutionResponse$ReasonCode": "<p>The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.</p>",
+        "ModelMonitorExecutionSummary$ReasonCode": "<p>The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.</p>"
+      }
+    },
+    "ModelMonitorExecutionStatus": {
+      "base": "<p>The status of an execution of a model monitor configuration.</p>",
+      "refs": {
+        "GetModelMonitorExecutionResponse$Status": "<p>The status of the execution.</p>",
+        "ListModelMonitorExecutionsRequest$StatusEquals": "<p>A filter that returns only executions with the specified status.</p>",
+        "ModelMonitorExecutionSummary$Status": "<p>The status of the execution.</p>"
+      }
+    },
+    "ModelMonitorExecutionSummary": {
+      "base": "<p>Summary information about an execution of a model monitor configuration.</p>",
+      "refs": {
+        "ModelMonitorExecutionSummaryList$member": null
+      }
+    },
+    "ModelMonitorExecutionSummaryList": {
+      "base": "<p>A list of summaries of executions.</p>",
+      "refs": {
+        "ListModelMonitorExecutionsResponse$ModelMonitorExecutionSummaries": "<p>A list of summaries of the executions.</p>"
+      }
+    },
+    "ModelMonitorSampling": {
+      "base": "<p>The settings that determine how many traces a model monitor configuration samples.</p>",
+      "refs": {
+        "EvalCriteriaConfig$Sampling": "<p>The sampling settings that every evaluator under the Eval Criteria shares.</p>"
+      }
+    },
+    "ModelMonitorSamplingMaxRecords": {
+      "base": "<p>A maximum number of records to sample.</p>",
+      "refs": {
+        "ModelMonitorSampling$MaxRecords": "<p>The maximum number of records to sample. Valid values are from 1 to 5000.</p>"
+      }
+    },
+    "ModelMonitorSamplingPercentage": {
+      "base": "<p>A percentage of traces to sample.</p>",
+      "refs": {
+        "ModelMonitorSampling$SamplingPercentage": "<p>The percentage of traces to sample. Valid values are from 0.01 to 100.</p>"
+      }
+    },
+    "ModelMonitorScheduleConfig": {
+      "base": "<p>The schedule on which a model monitor configuration runs.</p>",
+      "refs": {
+        "CreateModelMonitorConfigRequest$ScheduleConfig": "<p>The schedule on which the model monitor configuration runs.</p>",
+        "GetModelMonitorConfigResponse$ScheduleConfig": "<p>The schedule on which the model monitor configuration runs.</p>",
+        "UpdateModelMonitorConfigRequest$ScheduleConfig": "<p>The schedule on which the model monitor configuration runs. If you omit this parameter, the current value doesn't change.</p>"
+      }
+    },
+    "ModelMonitorScheduleConfigScheduleExpressionString": {
+      "base": null,
+      "refs": {
+        "ModelMonitorScheduleConfig$ScheduleExpression": "<p>The schedule expression for the model monitor configuration.</p>"
+      }
+    },
+    "ModelMonitorScorerCount": {
+      "base": "<p>A number of scorers.</p>",
+      "refs": {
+        "GetModelMonitorExecutionResponse$ScorerCount": "<p>The number of scorers that the execution used.</p>"
+      }
+    },
+    "ModelMonitorScorerStat": {
+      "base": "<p>The invocation counts for one scorer in an execution.</p>",
+      "refs": {
+        "ModelMonitorScorerStatList$member": null
+      }
+    },
+    "ModelMonitorScorerStatList": {
+      "base": "<p>A list of invocation counts for each scorer. The list can have up to 100 items.</p>",
+      "refs": {
+        "GetModelMonitorExecutionResponse$PerScorer": "<p>The invocation counts for each scorer in the execution.</p>"
+      }
+    },
+    "ModelMonitorTarget": {
+      "base": "<p>A monitored target: one SageMaker AI endpoint or Amazon Bedrock model.</p>",
+      "refs": {
+        "ModelMonitorConfigSummary$Target": "<p>The target that the model monitor configuration is attached to.</p>"
+      }
+    },
+    "ModelMonitorTargetName": {
+      "base": "<p>The name of a monitored target: the endpoint name or the Amazon Bedrock model ID, depending on the target type.</p>",
+      "refs": {
+        "ListModelMonitorConfigsRequest$TargetName": "<p>The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on <code>TargetType</code>.</p>",
+        "ModelMonitorTarget$TargetName": "<p>The name of the target: the endpoint name or the Amazon Bedrock model ID, depending on <code>TargetType</code>.</p>"
+      }
+    },
+    "ModelMonitorTargetType": {
+      "base": "<p>The type of target that a model monitor configuration is attached to. A configuration that you create with <code>MonitoringSource.SageMakerEndpoint</code> is listed under <code>SageMakerEndpoint</code>, and a configuration that you create with <code>MonitoringSource.BedrockModel</code> is listed under <code>BedrockModel</code>.</p>",
+      "refs": {
+        "ListModelMonitorConfigsRequest$TargetType": "<p>The type of the target whose model monitor configurations you want to list.</p>",
+        "ModelMonitorTarget$TargetType": "<p>The type of the target.</p>"
+      }
+    },
     "ModelName": {
       "base": null,
       "refs": {
@@ -15199,6 +15940,13 @@
         "ListMonitoringSchedulesResponse$MonitoringScheduleSummaries": "<p>A JSON array in which each element is a summary for a monitoring schedule.</p>"
       }
     },
+    "MonitoringSource": {
+      "base": "<p>The source that a model monitor configuration monitors. Specify exactly one member.</p>",
+      "refs": {
+        "CreateModelMonitorConfigRequest$MonitoringSource": "<p>The source that the model monitor configuration monitors.</p>",
+        "GetModelMonitorConfigResponse$MonitoringSource": "<p>The source that the model monitor configuration monitors.</p>"
+      }
+    },
     "MonitoringStatisticsResource": {
       "base": "<p>The statistics resource for a monitoring job.</p>",
       "refs": {
@@ -15453,6 +16201,8 @@
         "ListAutoMLJobsResponse$NextToken": "<p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>",
         "ListCandidatesForAutoMLJobRequest$NextToken": "<p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>",
         "ListCandidatesForAutoMLJobResponse$NextToken": "<p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>",
+        "ListCandidatesRequest$NextToken": "<p>If the result of the previous <code>ListCandidates</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of candidates, use the token in the next request. Use the same <code>Filters</code>, <code>SortBy</code>, <code>SortMetric</code>, and <code>SortOrder</code> as in the previous request. Otherwise, <code>ListCandidates</code> returns a <code>ValidationException</code> error.</p>",
+        "ListCandidatesResponse$NextToken": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of candidates, use it in the next request.</p>",
         "ListCapacityReservationsRequest$NextToken": "<p>If the previous response was truncated, the response includes a <code>NextToken</code> value. To retrieve the next set of results, use that token in your next request.</p>",
         "ListCapacityReservationsResponse$NextToken": "<p>If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next request.</p>",
         "ListClusterEventsRequest$NextToken": "<p>A token to retrieve the next set of results. This token is obtained from the output of a previous <code>ListClusterEvents</code> call.</p>",
@@ -15525,6 +16275,8 @@
         "ListLabelingJobsForWorkteamResponse$NextToken": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of labeling jobs, use it in the subsequent request.</p>",
         "ListLabelingJobsRequest$NextToken": "<p>If the result of the previous <code>ListLabelingJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of labeling jobs, use the token in the next request.</p>",
         "ListLabelingJobsResponse$NextToken": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of labeling jobs, use it in the subsequent request.</p>",
+        "ListLeaderboardsRequest$NextToken": "<p>If the result of the previous <code>ListLeaderboards</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of leaderboards, use the token in the next request.</p>",
+        "ListLeaderboardsResponse$NextToken": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of leaderboards, use it in the next request.</p>",
         "ListLineageGroupsRequest$NextToken": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.</p>",
         "ListLineageGroupsResponse$NextToken": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.</p>",
         "ListMlflowAppsRequest$NextToken": "<p>If the previous response was truncated, use this token in your next request to receive the next set of results.</p>",
@@ -15543,6 +16295,10 @@
         "ListModelExplainabilityJobDefinitionsResponse$NextToken": "<p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>",
         "ListModelMetadataRequest$NextToken": "<p>If the response to a previous <code>ListModelMetadataResponse</code> request was truncated, the response includes a NextToken. To retrieve the next set of model metadata, use the token in the next request.</p>",
         "ListModelMetadataResponse$NextToken": "<p>A token for getting the next set of recommendations, if there are any.</p>",
+        "ListModelMonitorConfigsRequest$NextToken": "<p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>",
+        "ListModelMonitorConfigsResponse$NextToken": "<p>If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.</p>",
+        "ListModelMonitorExecutionsRequest$NextToken": "<p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>",
+        "ListModelMonitorExecutionsResponse$NextToken": "<p>If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.</p>",
         "ListModelPackageGroupsInput$NextToken": "<p>If the result of the previous <code>ListModelPackageGroups</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model groups, use the token in the next request.</p>",
         "ListModelPackageGroupsOutput$NextToken": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of model groups, use it in the subsequent request.</p>",
         "ListModelPackagesInput$NextToken": "<p>If the response to a previous <code>ListModelPackages</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model packages, use the token in the next request.</p>",
@@ -17423,6 +18179,19 @@
         "UpdateProjectOutput$ProjectArn": "<p>The Amazon Resource Name (ARN) of the project.</p>"
       }
     },
+    "ProjectConfig": {
+      "base": "<p>The configuration for a <code>STANDARD</code> project.</p> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>",
+      "refs": {
+        "CreateProjectInput$ProjectConfig": "<p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>"
+      }
+    },
+    "ProjectConfigDetails": {
+      "base": "<p>The configuration of a <code>STANDARD</code> project.</p>",
+      "refs": {
+        "DescribeProjectOutput$ProjectConfigDetails": "<p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>",
+        "Project$ProjectConfigDetails": "<p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>"
+      }
+    },
     "ProjectEntityName": {
       "base": null,
       "refs": {
@@ -17445,6 +18214,12 @@
         "ProjectSummary$ProjectId": "<p>The ID of the project.</p>"
       }
     },
+    "ProjectRepositoryUrl": {
+      "base": null,
+      "refs": {
+        "ProjectConfigDetails$RepositoryUrl": "<p>The HTTPS clone URL of the project's source code repository.</p>"
+      }
+    },
     "ProjectSortBy": {
       "base": null,
       "refs": {
@@ -17465,6 +18240,12 @@
         "ProjectSummary$ProjectStatus": "<p>The status of the project.</p>"
       }
     },
+    "ProjectStatusMessage": {
+      "base": null,
+      "refs": {
+        "ProjectConfigDetails$StatusMessage": "<p>Why creating the project failed. Set only when creation fails.</p>"
+      }
+    },
     "ProjectSummary": {
       "base": "<p>Information about a project.</p>",
       "refs": {
@@ -17475,6 +18256,15 @@
       "base": null,
       "refs": {
         "ListProjectsOutput$ProjectSummaryList": "<p>A list of summaries of projects.</p>"
+      }
+    },
+    "ProjectType": {
+      "base": "<p>The type of a project, <code>STANDARD</code> or <code>CLASSIC</code>.</p>",
+      "refs": {
+        "DescribeProjectOutput$ProjectType": "<p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>",
+        "ListProjectsInput$ProjectType": "<p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>",
+        "Project$ProjectType": "<p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>",
+        "ProjectSummary$ProjectType": "<p>The type of the project.</p>"
       }
     },
     "PropertyNameHint": {
@@ -18054,6 +18844,13 @@
         "ImageConfig$RepositoryAuthConfig": "<p>(Optional) Specifies an authentication configuration for the private docker registry where your model image is hosted. Specify a value for this property only if you specified <code>Vpc</code> as the value for the <code>RepositoryAccessMode</code> field, and the private Docker registry where the model image is hosted requires authentication.</p>"
       }
     },
+    "RepositoryConfig": {
+      "base": "<p>The source code repository configuration for a project. Specify exactly one repository type.</p>",
+      "refs": {
+        "ProjectConfig$RepositoryConfig": "<p>The source code repository for the project. If you don't specify a repository, SageMaker creates an Amazon Web Services CodeCommit repository named <code>sagemaker-</code> followed by the project ID.</p>",
+        "ProjectConfigDetails$RepositoryConfig": "<p>The source code repository for the project.</p>"
+      }
+    },
     "RepositoryCredentialsProviderArn": {
       "base": null,
       "refs": {
@@ -18360,6 +19157,7 @@
     "RoleArn": {
       "base": null,
       "refs": {
+        "AccessControlConfiguration$AdminPrincipalArn": "<p>The ARN of the IAM role that you designate as the Platform Admin for the MLflow App. When you use this role while FGAC is enabled, you have unrestricted access inside the app. You can set the Platform Admin only with <code>CreateMlflowApp</code> or <code>UpdateMlflowApp</code>, not from the MLflow UI or MLflow APIs.</p>",
         "AlgorithmValidationSpecification$ValidationRole": "<p>The IAM roles that SageMaker uses to run the training jobs.</p>",
         "AssumableRoleArns$member": null,
         "CfnCreateTemplateProvider$RoleARN": "<p> The IAM role that CloudFormation assumes when creating the stack. </p>",
@@ -18390,6 +19188,7 @@
         "CreateModelBiasJobDefinitionRequest$RoleArn": "<p>The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform tasks on your behalf.</p>",
         "CreateModelExplainabilityJobDefinitionRequest$RoleArn": "<p>The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform tasks on your behalf.</p>",
         "CreateModelInput$ExecutionRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that SageMaker can assume to access model artifacts and docker image for deployment on ML compute instances or for batch transform jobs. Deploying on ML compute instances is part of model hosting. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html\">SageMaker Roles</a>. </p> <note> <p>To be able to pass this role to SageMaker, the caller of this API must have the <code>iam:PassRole</code> permission.</p> </note>",
+        "CreateModelMonitorConfigRequest$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.</p>",
         "CreateModelQualityJobDefinitionRequest$RoleArn": "<p>The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform tasks on your behalf.</p>",
         "CreateNotebookInstanceInput$RoleArn": "<p> When you send any requests to Amazon Web Services resources from the notebook instance, SageMaker AI assumes this role to perform tasks on your behalf. You must grant this role necessary permissions so SageMaker AI can perform these tasks. The policy must allow the SageMaker AI service principal (sagemaker.amazonaws.com) permissions to assume this role. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html\">SageMaker AI Roles</a>. </p> <note> <p>To be able to pass this role to SageMaker AI, the caller of this API must have the <code>iam:PassRole</code> permission.</p> </note>",
         "CreateOptimizationJobRequest$RoleArn": "<p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker AI to perform tasks on your behalf. </p> <p>During model optimization, Amazon SageMaker AI needs your permission to:</p> <ul> <li> <p>Read input data from an S3 bucket</p> </li> <li> <p>Write model artifacts to an S3 bucket</p> </li> <li> <p>Write logs to Amazon CloudWatch Logs</p> </li> <li> <p>Publish metrics to Amazon CloudWatch</p> </li> </ul> <p>You grant permissions for all of these tasks to an IAM role. To pass this role to Amazon SageMaker AI, the caller of this API must have the <code>iam:PassRole</code> permission. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html\">Amazon SageMaker AI Roles.</a> </p>",
@@ -18434,6 +19233,7 @@
         "ExecutionRoleArns$member": null,
         "FeatureGroup$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM execution role used to create the feature group.</p>",
         "GenerativeAiSettings$AmazonBedrockRoleArn": "<p>The ARN of an Amazon Web Services IAM role that allows fine-tuning of large language models (LLMs) in Amazon Bedrock. The IAM role should have Amazon S3 read and write permissions, as well as a trust relationship that establishes <code>bedrock.amazonaws.com</code> as a service principal.</p>",
+        "GetModelMonitorConfigResponse$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.</p>",
         "HyperParameterTrainingJobDefinition$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role associated with the training jobs that the tuning job launches.</p>",
         "InferenceExperimentSummary$RoleArn": "<p> The ARN of the IAM role that Amazon SageMaker can assume to access model artifacts and container images, and manage Amazon SageMaker Inference endpoints for model deployment. </p>",
         "InferenceRecommendationsJob$RoleArn": "<p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker to perform tasks on your behalf.</p>",
@@ -18456,6 +19256,7 @@
         "UpdateClusterRequest$ClusterRole": "<p>The Amazon Resource Name (ARN) of the IAM role that HyperPod assumes for cluster autoscaling operations. Cannot be updated while autoscaling is enabled.</p>",
         "UpdateDeviceFleetRequest$RoleArn": "<p>The Amazon Resource Name (ARN) of the device.</p>",
         "UpdateImageRequest$RoleArn": "<p>The new ARN for the IAM role that enables Amazon SageMaker AI to perform tasks on your behalf.</p>",
+        "UpdateModelMonitorConfigRequest$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses. If you omit this parameter, the current value doesn't change.</p>",
         "UpdateNotebookInstanceInput$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that SageMaker AI can assume to access the notebook instance. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html\">SageMaker AI Roles</a>. </p> <note> <p>To be able to pass this role to SageMaker AI, the caller of this API must have the <code>iam:PassRole</code> permission.</p> </note>",
         "UpdatePipelineRequest$RoleArn": "<p>The Amazon Resource Name (ARN) that the pipeline uses to execute.</p>",
         "UserSettings$ExecutionRole": "<p>The execution role for the user.</p> <p>SageMaker applies this setting only to private spaces that the user creates in the domain. SageMaker doesn't apply this setting to shared spaces.</p>"
@@ -18739,6 +19540,24 @@
         "GetCapacityReservationUsageResponse$SMCapacityReservationId": "<p>The ID of the SageMaker Capacity Reservation. The ID is the last part of the ARN and starts with <code>smcr-</code>.</p>"
       }
     },
+    "SageMakerEndpointSource": {
+      "base": "<p>A SageMaker AI endpoint that a model monitor configuration monitors.</p>",
+      "refs": {
+        "MonitoringSource$SageMakerEndpoint": "<p>A SageMaker AI endpoint to monitor.</p>"
+      }
+    },
+    "SageMakerEndpointSourceEndpointNameString": {
+      "base": null,
+      "refs": {
+        "SageMakerEndpointSource$EndpointName": "<p>The name of the endpoint.</p>"
+      }
+    },
+    "SageMakerEndpointSourceVariantNameString": {
+      "base": null,
+      "refs": {
+        "SageMakerEndpointSource$VariantName": "<p>The name of the production variant on the endpoint.</p>"
+      }
+    },
     "SageMakerImageName": {
       "base": null,
       "refs": {
@@ -18805,7 +19624,8 @@
       "base": null,
       "refs": {
         "DataCaptureConfig$InitialSamplingPercentage": "<p>The percentage of requests SageMaker AI will capture. A lower value is recommended for Endpoints with high traffic.</p>",
-        "DataCaptureConfigSummary$CurrentSamplingPercentage": "<p>The percentage of requests being captured by your Endpoint.</p>"
+        "DataCaptureConfigSummary$CurrentSamplingPercentage": "<p>The percentage of requests being captured by your Endpoint.</p>",
+        "TracingConfig$InitialSamplingPercentage": "<p>The percentage of inference requests to trace. Valid values: <code>0</code> to <code>100</code>. With <code>0</code>, SageMaker traces no requests.</p>"
       }
     },
     "ScalingPolicies": {
@@ -19937,6 +20757,7 @@
         "ModelMetadataSummary$Task": "<p>The machine learning task of the model.</p>",
         "ModelMetadataSummary$Model": "<p>The name of the model.</p>",
         "ModelMetadataSummary$FrameworkVersion": "<p>The framework version of the model.</p>",
+        "ModelMonitorScorerStat$FailureKind": "<p>The kind of failure, if the scorer's invocations failed.</p>",
         "ModelPackage$Domain": "<p>The machine learning domain of your model package and its components. Common machine learning domains include computer vision and natural language processing.</p>",
         "ModelPackage$Task": "<p>The machine learning task your model package accomplishes. Common machine learning tasks include object detection and image classification.</p>",
         "ModelPackage$SamplePayloadUrl": "<p>The Amazon Simple Storage Service path where the sample payload are stored. This path must point to a single gzip compressed tar archive (.tar.gz suffix).</p>",
@@ -20045,7 +20866,8 @@
         "HubContentStepMetadata$HubContentArn": "<p>The Amazon Resource Name (ARN) of the hub content that was imported by this step execution.</p>",
         "InferenceComponentMetadata$Arn": "<p> The Amazon Resource Name (ARN) of the inference component. </p>",
         "MapString2048$key": null,
-        "MapString2048$value": null
+        "MapString2048$value": null,
+        "VertexSource$SourceUri": "<p>The URI of the source of the lineage entity. For a trial component, this is the ARN of the job that created it.</p>"
       }
     },
     "String256": {
@@ -20359,12 +21181,14 @@
         "CreateInferenceRouterInput$Tags": "<p>A list of key-value pairs to apply to the inference router. For information about tagging, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>",
         "CreateJobRequest$Tags": "<p>An array of key-value pairs to apply to the job as tags. For more information, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services Resources</a>.</p>",
         "CreateLabelingJobRequest$Tags": "<p>An array of key/value pairs. For more information, see <a href=\"https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-what\">Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>.</p>",
+        "CreateLeaderboardRequest$Tags": "<p>Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see <a href=\"https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html\">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p>",
         "CreateMlflowAppRequest$Tags": "<p>Tags consisting of key-value pairs used to manage metadata for the MLflow App.</p>",
         "CreateMlflowTrackingServerRequest$Tags": "<p>Tags consisting of key-value pairs used to manage metadata for the tracking server.</p>",
         "CreateModelBiasJobDefinitionRequest$Tags": "<p>(Optional) An array of key-value pairs. For more information, see <a href=\"https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL\"> Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>.</p>",
         "CreateModelCardRequest$Tags": "<p>Key-value pairs used to manage metadata for model cards.</p>",
         "CreateModelExplainabilityJobDefinitionRequest$Tags": "<p>(Optional) An array of key-value pairs. For more information, see <a href=\"https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL\"> Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>.</p>",
         "CreateModelInput$Tags": "<p>An array of key-value pairs. You can use tags to categorize your Amazon Web Services resources in different ways, for example, by purpose, owner, or environment. For more information, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services Resources</a>.</p>",
+        "CreateModelMonitorConfigRequest$Tags": "<p>A list of key-value pairs to apply to the model monitor configuration. For information about tagging, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>",
         "CreateModelPackageGroupInput$Tags": "<p>A list of key value pairs associated with the model group. For more information, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference Guide</i>.</p>",
         "CreateModelPackageInput$Tags": "<p>A list of key value pairs associated with the model. For more information, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference Guide</i>.</p> <p>If you supply <code>ModelPackageGroupName</code>, your model package belongs to the model group you specify and uses the tags associated with the model group. In this case, you cannot supply a <code>tag</code> argument. </p>",
         "CreateModelQualityJobDefinitionRequest$Tags": "<p>(Optional) An array of key-value pairs. For more information, see <a href=\"https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL\"> Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>.</p>",
@@ -20395,6 +21219,7 @@
         "Endpoint$Tags": "<p>A list of the tags associated with the endpoint. For more information, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference Guide</i>.</p>",
         "Experiment$Tags": "<p>The list of tags that are associated with the experiment. You can use <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html\">Search</a> API to search on the tags.</p>",
         "FeatureGroup$Tags": "<p>Tags used to define a <code>FeatureGroup</code>.</p>",
+        "GetLeaderboardResponse$Tags": "<p> <code>GetLeaderboard</code> doesn't return this field. To get the tags of a leaderboard, use <code>ListTags</code>.</p>",
         "HubContent$Tags": "<p>Any tags associated with the hub content.</p>",
         "HyperParameterTuningJobSearchEntity$Tags": "<p>The tags associated with a hyperparameter tuning job. For more information see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services resources</a>.</p>",
         "ImportHubContentRequest$Tags": "<p>Any tags associated with the hub content.</p>",
@@ -20915,8 +21740,17 @@
         "ExtensionSummary$CreationTime": "<p>The time when the extension was created.</p>",
         "FeatureGroupSummary$CreationTime": "<p>A timestamp indicating the time of creation time of the <code>FeatureGroup</code>.</p>",
         "FlowDefinitionSummary$CreationTime": "<p>The timestamp when SageMaker created the flow definition.</p>",
+        "GetCandidateResponse$CreationTime": "<p>When the candidate was added to the leaderboard.</p>",
+        "GetCandidateResponse$LastModifiedTime": "<p>When the candidate was last modified.</p>",
         "GetCapacityReservationUsageResponse$LastRefreshTime": "<p>The time when SageMaker AI last refreshed the usage counts in this response.</p>",
         "GetDeviceFleetReportResponse$ReportGenerated": "<p>Timestamp of when the report was generated.</p>",
+        "GetLeaderboardResponse$CreationTime": "<p>When the leaderboard was created.</p>",
+        "GetModelMonitorConfigResponse$CreatedAt": "<p>The date and time that the model monitor configuration was created.</p>",
+        "GetModelMonitorConfigResponse$UpdatedAt": "<p>The date and time that the model monitor configuration was last updated.</p>",
+        "GetModelMonitorExecutionRequest$ScheduledAt": "<p>The date and time that the execution was scheduled to run.</p>",
+        "GetModelMonitorExecutionResponse$ScheduledAt": "<p>The date and time that the execution was scheduled to run.</p>",
+        "GetModelMonitorExecutionResponse$StartedAt": "<p>The date and time that the execution started.</p>",
+        "GetModelMonitorExecutionResponse$EndedAt": "<p>The date and time that the execution ended.</p>",
         "GlobalInferenceGatewaySummary$CreationTime": "<p>The time when the global inference gateway was created.</p>",
         "HubContent$CreationTime": "<p>The date and time that hub content was created.</p>",
         "HubContent$LastModifiedTime": "<p>The last modified time of the hub content.</p>",
@@ -20960,6 +21794,11 @@
         "LabelingJobForWorkteamSummary$CreationTime": "<p>The date and time that the labeling job was created.</p>",
         "LabelingJobSummary$CreationTime": "<p>The date and time that the job was created (timestamp).</p>",
         "LabelingJobSummary$LastModifiedTime": "<p>The date and time that the job was last modified (timestamp).</p>",
+        "LeaderboardCandidateEvaluationResult$RecordedAt": "<p>When the evaluation result was produced.</p>",
+        "LeaderboardEvaluationResult$RecordedAt": "<p>When the evaluation result was produced. <code>ListCandidates</code> uses this value to find the candidate's most recent evaluation run.</p>",
+        "LeaderboardEvaluationResult$IngestedAt": "<p>When SageMaker added the result to the leaderboard. SageMaker sets this value. If you specify it in <code>AddCandidate</code>, SageMaker ignores it.</p>",
+        "LeaderboardSummary$CreationTime": "<p>When the leaderboard was created.</p>",
+        "LeaderboardSummary$LastModifiedTime": "<p>When the leaderboard was last modified.</p>",
         "LineageGroupSummary$CreationTime": "<p>The creation time of the lineage group summary.</p>",
         "LineageGroupSummary$LastModifiedTime": "<p>The last modified time of the lineage group summary.</p>",
         "ListAIBenchmarkJobsRequest$CreationTimeAfter": "<p>A filter that returns only jobs created after the specified time.</p>",
@@ -21081,6 +21920,8 @@
         "ListModelCardsRequest$CreationTimeBefore": "<p>Only list model cards that were created before the time specified.</p>",
         "ListModelExplainabilityJobDefinitionsRequest$CreationTimeBefore": "<p>A filter that returns only model explainability jobs created before a specified time.</p>",
         "ListModelExplainabilityJobDefinitionsRequest$CreationTimeAfter": "<p>A filter that returns only model explainability jobs created after a specified time.</p>",
+        "ListModelMonitorExecutionsRequest$ScheduledAfter": "<p>A filter that returns only executions that were scheduled to run after the specified time.</p>",
+        "ListModelMonitorExecutionsRequest$ScheduledBefore": "<p>A filter that returns only executions that were scheduled to run before the specified time.</p>",
         "ListModelQualityJobDefinitionsRequest$CreationTimeBefore": "<p>A filter that returns only model quality monitoring job definitions created before the specified time.</p>",
         "ListModelQualityJobDefinitionsRequest$CreationTimeAfter": "<p>A filter that returns only model quality monitoring job definitions created after the specified time.</p>",
         "ListModelsInput$CreationTimeBefore": "<p>A filter that returns only models created before the specified time (timestamp).</p>",
@@ -21149,6 +21990,10 @@
         "ModelDashboardModelCard$LastModifiedTime": "<p>A timestamp that indicates when the model card was last updated.</p>",
         "ModelDashboardMonitoringSchedule$CreationTime": "<p>A timestamp that indicates when the monitoring schedule was created.</p>",
         "ModelDashboardMonitoringSchedule$LastModifiedTime": "<p>A timestamp that indicates when the monitoring schedule was last updated.</p>",
+        "ModelMonitorConfigSummary$CreatedAt": "<p>The date and time that the model monitor configuration was created.</p>",
+        "ModelMonitorExecutionSummary$ScheduledAt": "<p>The date and time that the execution was scheduled to run.</p>",
+        "ModelMonitorExecutionSummary$StartedAt": "<p>The date and time that the execution started.</p>",
+        "ModelMonitorExecutionSummary$EndedAt": "<p>The date and time that the execution ended.</p>",
         "ModelPackage$LastModifiedTime": "<p>The last time the model package was modified.</p>",
         "ModelSummary$CreationTime": "<p>A timestamp that indicates when the model was created.</p>",
         "MonitoringAlertHistorySummary$CreationTime": "<p>A timestamp that indicates when the first alert transition occurred in an alert history. An alert transition can be from status <code>InAlert</code> to <code>OK</code>, or from <code>OK</code> to <code>InAlert</code>.</p>",
@@ -21295,6 +22140,14 @@
       "base": "<p>TrainingProgressInfo relevant fields</p>",
       "refs": {
         "TrainingProgressInfo$TotalStepCountPerEpoch": "<p> The total step count per epoch. </p>"
+      }
+    },
+    "TracingConfig": {
+      "base": "<p>The Amazon CloudWatch tracing configuration of a SageMaker endpoint. Traces include the request and response payloads, and SageMaker sends them to the Amazon CloudWatch Logs log group <code>/aws/sagemaker/Endpoints/&lt;endpoint-name&gt;/traces</code>.</p> <p>You can't enable tracing together with data capture (<code>EnableCapture</code> set to <code>True</code> in <code>DataCaptureConfig</code>), with serverless variants, or with multi-model endpoints.</p>",
+      "refs": {
+        "CreateEndpointConfigInput$TracingConfig": "<p>The configuration for tracing the inference requests that the endpoint receives.</p>",
+        "DescribeEndpointConfigOutput$TracingConfig": "<p>The tracing configuration, if the endpoint configuration sets one.</p>",
+        "DescribeEndpointOutput$TracingConfig": "<p>The tracing configuration of the endpoint, if its endpoint configuration sets one.</p>"
       }
     },
     "TrackingServerArn": {
@@ -22664,6 +23517,14 @@
       "base": null,
       "refs": {}
     },
+    "UpdateModelMonitorConfigRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateModelMonitorConfigResponse": {
+      "base": null,
+      "refs": {}
+    },
     "UpdateModelPackageInput": {
       "base": null,
       "refs": {}
@@ -23088,6 +23949,12 @@
       "base": "<p>A lineage entity connected to the starting entity(ies).</p>",
       "refs": {
         "Vertices$member": null
+      }
+    },
+    "VertexSource": {
+      "base": "<p>Information about the source of a lineage entity, such as its URI.</p>",
+      "refs": {
+        "Vertex$Source": "<p>The source of the lineage entity. <code>QueryLineage</code> returns this only when you set <code>IncludeSource</code> to <code>True</code>. <code>QueryLineage</code> doesn't return the source for a deleted entity or for an entity in another account.</p>"
       }
     },
     "Vertices": {

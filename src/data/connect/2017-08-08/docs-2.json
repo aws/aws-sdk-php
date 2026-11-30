@@ -1804,6 +1804,36 @@
         "EvaluationMetadata$AutoEvaluation": "<p>Information related to automated evaluation.</p>"
       }
     },
+    "AutoEvaluationParticipantIdentifier": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantIdentifierList$member": null
+      }
+    },
+    "AutoEvaluationParticipantIdentifierList": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantSelection$ParticipantIdentifiers": "<p>The identifiers of the participants to evaluate. Each entry can be a resource ID or an ARN of an AI agent or an Amazon Lex bot alias; version qualifiers are ignored. This field is required when <code>SelectionMode</code> is <code>SPECIFIC</code>, and is not supported when <code>SelectionMode</code> is <code>ALL</code>.</p>"
+      }
+    },
+    "AutoEvaluationParticipantSelection": {
+      "base": "<p>Specifies which automated participants in a contact to evaluate with an automated evaluation.</p>",
+      "refs": {
+        "SubmitAutoEvaluationActionDefinition$ParticipantSelection": "<p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>"
+      }
+    },
+    "AutoEvaluationParticipantSelectionMode": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantSelection$SelectionMode": "<p>Whether to evaluate all participants of the specified type in the contact (<code>ALL</code>) or only the participants listed in <code>ParticipantIdentifiers</code> (<code>SPECIFIC</code>).</p>"
+      }
+    },
+    "AutoEvaluationParticipantType": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantSelection$ParticipantType": "<p>The type of automated participant to evaluate. If the evaluation form specifies an automated participant role, this value must match it.</p>"
+      }
+    },
     "AutoEvaluationStatus": {
       "base": null,
       "refs": {
@@ -5710,7 +5740,8 @@
       "base": "<p>Information about a contact participant in the evaluation.</p>",
       "refs": {
         "EvaluationMetadata$ContactParticipant": "<p>Information about a contact participant in this evaluation.</p>",
-        "EvaluationSummary$ContactParticipant": "<p>Information about a contact participant in the evaluation.</p>"
+        "EvaluationSummary$ContactParticipant": "<p>Information about a contact participant in the evaluation.</p>",
+        "StartContactEvaluationRequest$ContactParticipant": "<p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>"
       }
     },
     "EvaluationEnablementStatus": {
@@ -5779,6 +5810,13 @@
         "EvaluationForm$AutoEvaluationConfiguration": "<p>The automatic evaluation configuration of an evaluation form.</p>",
         "EvaluationFormContent$AutoEvaluationConfiguration": "<p>The configuration of the automated evaluation.</p>",
         "UpdateEvaluationFormRequest$AutoEvaluationConfiguration": "<p>Whether automated evaluations are enabled.</p>"
+      }
+    },
+    "EvaluationFormAutomatedParticipantRole": {
+      "base": null,
+      "refs": {
+        "EvaluationFormSearchSummary$AutomatedParticipantRole": "<p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>",
+        "EvaluationFormTargetConfiguration$AutomatedParticipantRole": "<p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>"
       }
     },
     "EvaluationFormContactAttributeKey": {
@@ -10294,7 +10332,8 @@
       "refs": {
         "ChatContactMetrics$MultiParty": "<p>A boolean flag indicating whether multiparty chat or supervisor barge were enabled on this contact.</p>",
         "ContactAnalysisReference$IsRedacted": "<p>Indicates whether sensitive data has been redacted from the contact analysis.</p>",
-        "ParticipantMetrics$ConversationAbandon": "<p>A boolean flag indicating whether the chat conversation was abandoned by a Participant.</p>"
+        "ParticipantMetrics$ConversationAbandon": "<p>A boolean flag indicating whether the chat conversation was abandoned by a Participant.</p>",
+        "SyntheticCustomerConfiguration$Enabled": "<p>Specifies whether the test case runs with the AI-driven synthetic customer. If you set this to <code>true</code>, the synthetic customer interacts with your flow, and you must include a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>, before you publish the test case. If you set this to <code>false</code>, the test case runs from its observations. Your <code>Persona</code> and <code>Scenario</code> remain part of the test case, so you can turn the synthetic customer back on later, but they aren't used in the test.</p>"
       }
     },
     "NullableDouble": {
@@ -10816,6 +10855,54 @@
         "UpdateUserConfigRequest$PersistentConnectionConfigs": "<p>The list of persistent connection configuration settings for each channel.</p>",
         "User$PersistentConnectionConfigs": "<p>The list of persistent connection configuration settings for each channel.</p>",
         "UserSearchSummary$PersistentConnectionConfigs": "<p>The list of persistent connection configuration settings for each channel.</p>"
+      }
+    },
+    "PersonaCommunicationStyle": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$CommunicationStyle": "<p>How the synthetic customer communicates.</p>"
+      }
+    },
+    "PersonaCooperativeness": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Cooperativeness": "<p>How cooperative the synthetic customer is.</p>"
+      }
+    },
+    "PersonaDomainKnowledge": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$DomainKnowledge": "<p>The background knowledge that the synthetic customer brings to the conversation.</p>"
+      }
+    },
+    "PersonaEmotionalState": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$EmotionalState": "<p>How the synthetic customer feels during the conversation.</p>"
+      }
+    },
+    "PersonaLanguage": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Language": "<p>The language that the synthetic customer uses, for example <code>en-US</code>.</p>"
+      }
+    },
+    "PersonaName": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Name": "<p>The name of the persona.</p>"
+      }
+    },
+    "PersonaVoice": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Voice": "<p>The Amazon Polly voice for the synthetic customer, for example <code>Joanna</code>.</p>"
+      }
+    },
+    "PersonaVoiceEngine": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$VoiceEngine": "<p>The Amazon Polly engine that synthesizes the speech of the synthetic customer. Choose an engine that the selected <code>Voice</code> supports. If you don't specify an engine, Amazon Polly uses the standard engine.</p>"
       }
     },
     "PersonalizeDomainName": {
@@ -12130,6 +12217,12 @@
         "PrimaryValuesList$member": null
       }
     },
+    "RecordType": {
+      "base": null,
+      "refs": {
+        "ExecutionRecord$RecordType": "<p>The type of the execution record. Valid values:</p> <ul> <li> <p> <code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the record includes an error message.</p> </li> <li> <p> <code>EXECUTION_START</code> - The test case execution started.</p> </li> <li> <p> <code>OBSERVATION</code> - An observation in the test case was evaluated.</p> </li> <li> <p> <code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.</p> </li> <li> <p> <code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.</p> </li> </ul>"
+      }
+    },
     "RecordingDeletionReason": {
       "base": null,
       "refs": {
@@ -13070,6 +13163,66 @@
       "refs": {
         "CreatePromptRequest$S3Uri": "<p>The URI for the S3 bucket where the prompt is stored. You can provide S3 pre-signed URLs returned by the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_GetPromptFile.html\">GetPromptFile</a> API instead of providing S3 URIs.</p>",
         "UpdatePromptRequest$S3Uri": "<p>The URI for the S3 bucket where the prompt is stored. You can provide S3 pre-signed URLs returned by the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_GetPromptFile.html\">GetPromptFile</a> API instead of providing S3 URIs.</p>"
+      }
+    },
+    "ScenarioExpectedOutcome": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$ExpectedOutcome": "<p>The result that counts as a successful test.</p>"
+      }
+    },
+    "ScenarioGoal": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$Goal": "<p>What the synthetic customer is trying to accomplish.</p>"
+      }
+    },
+    "ScenarioInitialQuery": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$InitialQuery": "<p>The opening message of the synthetic customer.</p>"
+      }
+    },
+    "ScenarioKnownInput": {
+      "base": "<p>Contains a named value that the synthetic customer provides when asked.</p>",
+      "refs": {
+        "ScenarioKnownInputsList$member": null
+      }
+    },
+    "ScenarioKnownInputName": {
+      "base": null,
+      "refs": {
+        "ScenarioKnownInput$InputName": "<p>The name of the input, for example <code>ReservationId</code>.</p>"
+      }
+    },
+    "ScenarioKnownInputValue": {
+      "base": null,
+      "refs": {
+        "ScenarioKnownInput$InputValue": "<p>The value of the input.</p>"
+      }
+    },
+    "ScenarioKnownInputsList": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$KnownInputs": "<p>The information that the synthetic customer knows and provides when asked, such as a reservation number. You can specify up to 20 inputs.</p>"
+      }
+    },
+    "ScenarioMaxTurns": {
+      "base": null,
+      "refs": {
+        "ScenarioStopConditions$MaxTurns": "<p>The maximum number of exchanges between the synthetic customer and your flow. If you don't specify a value, the default is 50.</p>"
+      }
+    },
+    "ScenarioName": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$Name": "<p>The name of the scenario.</p>"
+      }
+    },
+    "ScenarioStopConditions": {
+      "base": "<p>Contains the limits that end a synthetic customer simulation.</p>",
+      "refs": {
+        "SyntheticCustomerScenario$StopConditions": "<p>The limits that end the simulation if the expected outcome isn't reached.</p>"
       }
     },
     "ScreenShareCapability": {
@@ -14363,6 +14516,26 @@
       "base": null,
       "refs": {}
     },
+    "SyntheticCustomerConfiguration": {
+      "base": "<p>Contains the configuration of an AI-driven synthetic customer that you use to simulate the customer side of a test case.</p>",
+      "refs": {
+        "CreateTestCaseRequest$SyntheticCustomerConfiguration": "<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>",
+        "TestCase$SyntheticCustomerConfiguration": "<p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>",
+        "UpdateTestCaseRequest$SyntheticCustomerConfiguration": "<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>"
+      }
+    },
+    "SyntheticCustomerPersona": {
+      "base": "<p>Defines who the synthetic customer is, including how they communicate, what they know, and how they behave.</p>",
+      "refs": {
+        "SyntheticCustomerConfiguration$Persona": "<p>Who the synthetic customer is.</p>"
+      }
+    },
+    "SyntheticCustomerScenario": {
+      "base": "<p>Defines the situation of the synthetic customer, what they're trying to accomplish, and the result that counts as success.</p>",
+      "refs": {
+        "SyntheticCustomerConfiguration$Scenario": "<p>The situation and goal of the synthetic customer.</p>"
+      }
+    },
     "TagAndConditionList": {
       "base": null,
       "refs": {
@@ -15266,6 +15439,18 @@
       "base": null,
       "refs": {
         "Transcript$Criteria": "<p>The list of search criteria based on Contact Lens conversational analytics transcript.</p>"
+      }
+    },
+    "TranscriptionLanguageCode": {
+      "base": null,
+      "refs": {
+        "TranscriptionLanguageCodeList$member": null
+      }
+    },
+    "TranscriptionLanguageCodeList": {
+      "base": null,
+      "refs": {
+        "VoiceCallEntryPointParameters$TranscriptionLanguageCodes": "<p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.</p>"
       }
     },
     "TransferContactRequest": {
@@ -16404,8 +16589,8 @@
     "Visibility": {
       "base": null,
       "refs": {
-        "UpdateWorkspaceVisibilityRequest$Visibility": "<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to any users).</p>",
-        "Workspace$Visibility": "<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), and <code>NONE</code> (not visible).</p>",
+        "UpdateWorkspaceVisibilityRequest$Visibility": "<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>",
+        "Workspace$Visibility": "<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>",
         "WorkspaceSearchSummary$Visibility": "<p>The visibility setting of the workspace.</p>"
       }
     },

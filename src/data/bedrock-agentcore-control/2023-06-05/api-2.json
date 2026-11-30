@@ -3529,6 +3529,13 @@
         "status":{"shape":"AgentRuntimeStatus"}
       }
     },
+    "AgentRuntimeArchitecture":{
+      "type":"string",
+      "enum":[
+        "ARM64",
+        "X86_64"
+      ]
+    },
     "AgentRuntimeArn":{
       "type":"string",
       "pattern":"arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10}"
@@ -3729,6 +3736,68 @@
         "hostingEnvironments":{"shape":"HostingEnvironmentListType"},
         "workloadIdentities":{"shape":"WorkloadIdentityNameListType"}
       }
+    },
+    "AmazonPayConfigurationInput":{
+      "type":"structure",
+      "required":[
+        "merchantId",
+        "storeId",
+        "environment",
+        "amazonPayRegion"
+      ],
+      "members":{
+        "merchantId":{"shape":"AmazonPayMerchantIdType"},
+        "storeId":{"shape":"AmazonPayStoreIdType"},
+        "authorizationToken":{"shape":"DefaultAmazonPayAuthorizationTokenType"},
+        "authorizationTokenSource":{"shape":"SecretSourceType"},
+        "authorizationTokenConfig":{"shape":"SecretReference"},
+        "environment":{"shape":"AmazonPayEnvironmentType"},
+        "amazonPayRegion":{"shape":"AmazonPayRegionType"}
+      }
+    },
+    "AmazonPayConfigurationOutput":{
+      "type":"structure",
+      "required":[
+        "merchantId",
+        "storeId",
+        "authorizationTokenArn",
+        "environment"
+      ],
+      "members":{
+        "merchantId":{"shape":"AmazonPayMerchantIdType"},
+        "storeId":{"shape":"AmazonPayStoreIdType"},
+        "authorizationTokenArn":{"shape":"Secret"},
+        "authorizationTokenJsonKey":{"shape":"SecretJsonKeyType"},
+        "authorizationTokenSource":{"shape":"SecretSourceType"},
+        "environment":{"shape":"AmazonPayEnvironmentType"},
+        "amazonPayRegion":{"shape":"AmazonPayRegionType"}
+      }
+    },
+    "AmazonPayEnvironmentType":{
+      "type":"string",
+      "enum":[
+        "LIVE",
+        "SANDBOX"
+      ]
+    },
+    "AmazonPayMerchantIdType":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[A-Z0-9]+"
+    },
+    "AmazonPayRegionType":{
+      "type":"string",
+      "enum":[
+        "NA",
+        "EU"
+      ]
+    },
+    "AmazonPayStoreIdType":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[a-zA-Z0-9._-]+"
     },
     "ApiGatewayTargetConfiguration":{
       "type":"structure",
@@ -4979,6 +5048,19 @@
       "type":"string",
       "enum":["MEMORY_RECORDS"]
     },
+    "CpuConfiguration":{
+      "type":"structure",
+      "required":["architecture"],
+      "members":{
+        "architecture":{"shape":"AgentRuntimeArchitecture"}
+      }
+    },
+    "CpuConfigurations":{
+      "type":"list",
+      "member":{"shape":"CpuConfiguration"},
+      "max":1,
+      "min":0
+    },
     "CpuOptions":{
       "type":"structure",
       "members":{
@@ -5051,6 +5133,7 @@
         "environmentVariables":{"shape":"EnvironmentVariablesMap"},
         "filesystemConfigurations":{"shape":"FilesystemConfigurations"},
         "capacityProviderConfiguration":{"shape":"CapacityProviderConfiguration"},
+        "cpuConfigurations":{"shape":"CpuConfigurations"},
         "tags":{"shape":"TagsMap"},
         "platformVersion":{"shape":"PlatformVersion"},
         "allowedPorts":{"shape":"AllowedPorts"},
@@ -6201,6 +6284,9 @@
       "members":{
         "coinbaseCDP":{"shape":"PaymentCredentialProviderConfiguration"},
         "stripePrivy":{"shape":"PaymentCredentialProviderConfiguration"},
+        "stripe":{"shape":"PaymentCredentialProviderConfiguration"},
+        "payPal":{"shape":"PaymentCredentialProviderConfiguration"},
+        "amazonPay":{"shape":"PaymentCredentialProviderConfiguration"},
         "awsBilling":{"shape":"AwsBillingConnectorConfiguration"}
       },
       "union":true
@@ -6504,6 +6590,13 @@
       },
       "exception":true
     },
+    "DefaultAmazonPayAuthorizationTokenType":{
+      "type":"string",
+      "max":8192,
+      "min":0,
+      "pattern":"[A-Za-z0-9+/=._\\-]*",
+      "sensitive":true
+    },
     "DefaultApiKeyType":{
       "type":"string",
       "max":65536,
@@ -6535,6 +6628,13 @@
       "pattern":"[a-zA-Z0-9+/=\\-_\\s]*",
       "sensitive":true
     },
+    "DefaultPayPalClientSecretType":{
+      "type":"string",
+      "max":512,
+      "min":0,
+      "pattern":"[A-Za-z0-9+/=\\-_]*",
+      "sensitive":true
+    },
     "DefaultStripePrivyAppSecretType":{
       "type":"string",
       "max":2048,
@@ -6547,6 +6647,13 @@
       "max":2048,
       "min":0,
       "pattern":"(wallet-auth:)?[a-zA-Z0-9+/=\\-_\\s]*",
+      "sensitive":true
+    },
+    "DefaultStripeRestrictedKeyType":{
+      "type":"string",
+      "max":512,
+      "min":0,
+      "pattern":"[a-zA-Z0-9_]*",
       "sensitive":true
     },
     "Definition":{
@@ -8652,7 +8759,8 @@
         "capacityProviderConfiguration":{"shape":"CapacityProviderConfiguration"},
         "platformVersion":{"shape":"PlatformVersion"},
         "allowedPorts":{"shape":"AllowedPorts"},
-        "resourceConfigurations":{"shape":"ResourceConfigurations"}
+        "resourceConfigurations":{"shape":"ResourceConfigurations"},
+        "cpuConfigurations":{"shape":"CpuConfigurations"}
       }
     },
     "GetApiKeyCredentialProviderRequest":{
@@ -13574,6 +13682,48 @@
         "staticQueryParameterConflictResolution":{"shape":"StaticQueryParameterConflictResolution"}
       }
     },
+    "PayPalClientIdType":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[A-Za-z0-9_-]+"
+    },
+    "PayPalConfigurationInput":{
+      "type":"structure",
+      "required":[
+        "clientId",
+        "environment"
+      ],
+      "members":{
+        "clientId":{"shape":"PayPalClientIdType"},
+        "clientSecret":{"shape":"DefaultPayPalClientSecretType"},
+        "clientSecretSource":{"shape":"SecretSourceType"},
+        "clientSecretConfig":{"shape":"SecretReference"},
+        "environment":{"shape":"PayPalEnvironmentType"}
+      }
+    },
+    "PayPalConfigurationOutput":{
+      "type":"structure",
+      "required":[
+        "clientId",
+        "clientSecretArn",
+        "environment"
+      ],
+      "members":{
+        "clientId":{"shape":"PayPalClientIdType"},
+        "clientSecretArn":{"shape":"Secret"},
+        "clientSecretJsonKey":{"shape":"SecretJsonKeyType"},
+        "clientSecretSource":{"shape":"SecretSourceType"},
+        "environment":{"shape":"PayPalEnvironmentType"}
+      }
+    },
+    "PayPalEnvironmentType":{
+      "type":"string",
+      "enum":[
+        "LIVE",
+        "SANDBOX"
+      ]
+    },
     "PaymentConnectorAuthorizationUrl":{
       "type":"string",
       "max":4096,
@@ -13643,6 +13793,9 @@
       "enum":[
         "CoinbaseCDP",
         "StripePrivy",
+        "Stripe",
+        "PayPal",
+        "AmazonPay",
         "AwsBilling"
       ]
     },
@@ -13654,7 +13807,7 @@
     },
     "PaymentCredentialProviderArnType":{
       "type":"string",
-      "pattern":"arn:(aws|aws-us-gov):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+"
+      "pattern":"arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b|aws-iso-e|aws-iso-f|aws-eusc):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+"
     },
     "PaymentCredentialProviderConfiguration":{
       "type":"structure",
@@ -13684,7 +13837,10 @@
       "type":"string",
       "enum":[
         "CoinbaseCDP",
-        "StripePrivy"
+        "StripePrivy",
+        "Stripe",
+        "PayPal",
+        "AmazonPay"
       ]
     },
     "PaymentCredentialProviders":{
@@ -13753,7 +13909,10 @@
       "type":"structure",
       "members":{
         "coinbaseCdpConfiguration":{"shape":"CoinbaseCdpConfigurationInput"},
-        "stripePrivyConfiguration":{"shape":"StripePrivyConfigurationInput"}
+        "stripePrivyConfiguration":{"shape":"StripePrivyConfigurationInput"},
+        "stripeConfiguration":{"shape":"StripeConfigurationInput"},
+        "payPalConfiguration":{"shape":"PayPalConfigurationInput"},
+        "amazonPayConfiguration":{"shape":"AmazonPayConfigurationInput"}
       },
       "union":true
     },
@@ -13761,7 +13920,10 @@
       "type":"structure",
       "members":{
         "coinbaseCdpConfiguration":{"shape":"CoinbaseCdpConfigurationOutput"},
-        "stripePrivyConfiguration":{"shape":"StripePrivyConfigurationOutput"}
+        "stripePrivyConfiguration":{"shape":"StripePrivyConfigurationOutput"},
+        "stripeConfiguration":{"shape":"StripeConfigurationOutput"},
+        "payPalConfiguration":{"shape":"PayPalConfigurationOutput"},
+        "amazonPayConfiguration":{"shape":"AmazonPayConfigurationOutput"}
       },
       "union":true
     },
@@ -15594,6 +15756,32 @@
         "allowedValues":{"shape":"AllowedStringValuesList"}
       }
     },
+    "StripeConfigurationInput":{
+      "type":"structure",
+      "members":{
+        "restrictedKey":{"shape":"DefaultStripeRestrictedKeyType"},
+        "restrictedKeySource":{"shape":"SecretSourceType"},
+        "restrictedKeyConfig":{"shape":"SecretReference"},
+        "publishableKey":{"shape":"StripePublishableKeyType"}
+      }
+    },
+    "StripeConfigurationOutput":{
+      "type":"structure",
+      "required":["restrictedKeyArn"],
+      "members":{
+        "restrictedKeyArn":{"shape":"Secret"},
+        "restrictedKeyJsonKey":{"shape":"SecretJsonKeyType"},
+        "restrictedKeySource":{"shape":"SecretSourceType"},
+        "connectedAccountId":{"shape":"StripeConnectedAccountIdType"},
+        "publishableKey":{"shape":"StripePublishableKeyType"}
+      }
+    },
+    "StripeConnectedAccountIdType":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"acct_[a-zA-Z0-9]+"
+    },
     "StripePrivyAppIdType":{
       "type":"string",
       "max":512,
@@ -15641,6 +15829,12 @@
         "authorizationPrivateKeySource":{"shape":"SecretSourceType"},
         "authorizationId":{"shape":"StripePrivyAuthorizationIdType"}
       }
+    },
+    "StripePublishableKeyType":{
+      "type":"string",
+      "max":512,
+      "min":1,
+      "pattern":"pk_(live|test)_[A-Za-z0-9]+"
     },
     "SubmitRegistryRecordForApprovalRequest":{
       "type":"structure",
@@ -16384,7 +16578,8 @@
         "clientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
-        }
+        },
+        "cpuConfigurations":{"shape":"CpuConfigurations"}
       }
     },
     "UpdateAgentRuntimeResponse":{

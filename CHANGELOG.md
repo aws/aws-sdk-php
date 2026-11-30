@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\Connect` - This is the combined reInvent release for Amazon Connect.
+* `Aws\SageMaker` - Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+* `Aws\BedrockAgentCoreControl` - Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86
+* `Aws\QuickSight` - This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+* `Aws\CloudFormation` - AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).
+* `Aws\QConnect` - Adding support for Context reuse
+* `Aws\ECRPublic` - ECR Public now supports premium content.
+* `Aws\CustomerProfiles` - Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions.
+* `Aws\BedrockAgentCore` - Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail.
+* `Aws\ECR` - ECR Pull Through Cache Support for ECR Public release
+
 ## 3.409.0 - 2026-11-29
 
 * `Aws\ACM` - AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.

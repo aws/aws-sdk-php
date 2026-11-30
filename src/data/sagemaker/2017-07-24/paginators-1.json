@@ -90,6 +90,12 @@
       "limit_key": "MaxResults",
       "result_key": "AutoMLJobSummaries"
     },
+    "ListCandidates": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "Items"
+    },
     "ListCandidatesForAutoMLJob": {
       "input_token": "NextToken",
       "output_token": "NextToken",
@@ -324,6 +330,12 @@
       "limit_key": "MaxResults",
       "result_key": "LabelingJobSummaryList"
     },
+    "ListLeaderboards": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "Items"
+    },
     "ListLineageGroups": {
       "input_token": "NextToken",
       "output_token": "NextToken",
@@ -377,6 +389,18 @@
       "output_token": "NextToken",
       "limit_key": "MaxResults",
       "result_key": "ModelMetadataSummaries"
+    },
+    "ListModelMonitorConfigs": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "ModelMonitorConfigSummaries"
+    },
+    "ListModelMonitorExecutions": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "ModelMonitorExecutionSummaries"
     },
     "ListModelPackageGroups": {
       "input_token": "NextToken",

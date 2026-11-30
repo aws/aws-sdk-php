@@ -8231,6 +8231,43 @@
         "AutoEvaluationStatus":{"shape":"AutoEvaluationStatus"}
       }
     },
+    "AutoEvaluationParticipantIdentifier":{
+      "type":"string",
+      "max":500,
+      "min":1
+    },
+    "AutoEvaluationParticipantIdentifierList":{
+      "type":"list",
+      "member":{"shape":"AutoEvaluationParticipantIdentifier"},
+      "max":100,
+      "min":1
+    },
+    "AutoEvaluationParticipantSelection":{
+      "type":"structure",
+      "required":[
+        "ParticipantType",
+        "SelectionMode"
+      ],
+      "members":{
+        "ParticipantType":{"shape":"AutoEvaluationParticipantType"},
+        "SelectionMode":{"shape":"AutoEvaluationParticipantSelectionMode"},
+        "ParticipantIdentifiers":{"shape":"AutoEvaluationParticipantIdentifierList"}
+      }
+    },
+    "AutoEvaluationParticipantSelectionMode":{
+      "type":"string",
+      "enum":[
+        "ALL",
+        "SPECIFIC"
+      ]
+    },
+    "AutoEvaluationParticipantType":{
+      "type":"string",
+      "enum":[
+        "AI_AGENT",
+        "LEX_BOT"
+      ]
+    },
     "AutoEvaluationStatus":{
       "type":"string",
       "enum":[
@@ -9775,7 +9812,9 @@
         "AGENT",
         "SYSTEM",
         "CUSTOM_BOT",
-        "CUSTOMER"
+        "CUSTOMER",
+        "LEX_BOT",
+        "AI_AGENT"
       ]
     },
     "ContactRecordingType":{
@@ -11029,6 +11068,7 @@
         "Content":{"shape":"TestCaseContent"},
         "EntryPoint":{"shape":"TestCaseEntryPoint"},
         "InitializationData":{"shape":"TestCaseInitializationData"},
+        "SyntheticCustomerConfiguration":{"shape":"SyntheticCustomerConfiguration"},
         "Status":{"shape":"TestCaseStatus"},
         "TestCaseId":{
           "shape":"TestCaseId",
@@ -14989,6 +15029,8 @@
         "AI_SESSION_COMPLETENESS_SCORE",
         "AI_SESSION_FAITHFULNESS_SCORE",
         "AI_AGENT_MAX_PROMPT_LATENCY",
+        "AI_AGENT_INVOCATION_SUCCESS",
+        "AI_AGENT_GOAL_SUCCESS",
         "AI_TOOL_MAX_LATENCY",
         "AI_TOOL_SELECTION_ACCURACY",
         "AI_TOOL_PARAMETER_ACCURACY",
@@ -15001,6 +15043,14 @@
       "members":{
         "Enabled":{"shape":"Boolean"}
       }
+    },
+    "EvaluationFormAutomatedParticipantRole":{
+      "type":"string",
+      "enum":[
+        "LEX_BOT",
+        "AI_AGENT",
+        "SYSTEM"
+      ]
     },
     "EvaluationFormContactAttributeKey":{
       "type":"string",
@@ -15616,6 +15666,7 @@
         "AutoEvaluationEnabled":{"shape":"Boolean"},
         "EvaluationFormLanguage":{"shape":"EvaluationFormLanguageCode"},
         "ContactInteractionType":{"shape":"ContactInteractionType"},
+        "AutomatedParticipantRole":{"shape":"EvaluationFormAutomatedParticipantRole"},
         "Tags":{"shape":"TagMap"},
         "AIVersion":{"shape":"EvaluationFormAIVersion"}
       }
@@ -15741,7 +15792,8 @@
       "type":"structure",
       "required":["ContactInteractionType"],
       "members":{
-        "ContactInteractionType":{"shape":"ContactInteractionType"}
+        "ContactInteractionType":{"shape":"ContactInteractionType"},
+        "AutomatedParticipantRole":{"shape":"EvaluationFormAutomatedParticipantRole"}
       }
     },
     "EvaluationFormTextQuestionAutomation":{
@@ -16273,7 +16325,8 @@
         "OnAlertUpdate",
         "OnSchedulePublish",
         "OnScheduleUpdate",
-        "OnScheduleTimeOffRequestActivity"
+        "OnScheduleTimeOffRequestActivity",
+        "OnAIAgentLogAvailable"
       ]
     },
     "ExecutionRecord":{
@@ -16282,7 +16335,8 @@
         "ObservationId":{"shape":"TestCaseResourceId"},
         "Status":{"shape":"ExecutionRecordStatus"},
         "Timestamp":{"shape":"Timestamp"},
-        "Record":{"shape":"ExecutionRecordString"}
+        "Record":{"shape":"ExecutionRecordString"},
+        "RecordType":{"shape":"RecordType"}
       }
     },
     "ExecutionRecordList":{
@@ -21603,7 +21657,10 @@
         "AI_TOOL_MAX_LATENCY",
         "AI_TOOL_SELECTION_ACCURACY",
         "AI_TOOL_PARAMETER_ACCURACY",
-        "AI_TOOL_UTILIZATION_ACCURACY"
+        "AI_TOOL_UTILIZATION_ACCURACY",
+        "AI_AGENT_CONVERSATION_TURNS",
+        "AI_AGENT_CONTEXT_FIDELITY_SCORE",
+        "LEX_BOT_INTENTS_SUCCESS_RATE"
       ]
     },
     "NumericQuestionPropertyValueAutomation":{
@@ -22082,6 +22139,59 @@
     "PersistentConnectionConfigs":{
       "type":"list",
       "member":{"shape":"PersistentConnectionConfig"}
+    },
+    "PersonaCommunicationStyle":{
+      "type":"string",
+      "enum":[
+        "STANDARD",
+        "VERBOSE",
+        "CONCISE",
+        "TERSE"
+      ]
+    },
+    "PersonaCooperativeness":{
+      "type":"string",
+      "enum":[
+        "NEUTRAL",
+        "COOPERATIVE",
+        "UNCOOPERATIVE"
+      ]
+    },
+    "PersonaDomainKnowledge":{
+      "type":"string",
+      "max":1024
+    },
+    "PersonaEmotionalState":{
+      "type":"string",
+      "enum":[
+        "NEUTRAL",
+        "FRUSTRATED",
+        "ANGRY",
+        "ANXIOUS",
+        "HAPPY",
+        "CONFUSED"
+      ]
+    },
+    "PersonaLanguage":{
+      "type":"string",
+      "max":256
+    },
+    "PersonaName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "PersonaVoice":{
+      "type":"string",
+      "max":256
+    },
+    "PersonaVoiceEngine":{
+      "type":"string",
+      "enum":[
+        "STANDARD",
+        "NEURAL",
+        "GENERATIVE"
+      ]
     },
     "PersonalizeDomainName":{
       "type":"string",
@@ -23585,6 +23695,16 @@
         "LastModifiedRegion":{"shape":"RegionName"}
       }
     },
+    "RecordType":{
+      "type":"string",
+      "enum":[
+        "INITIATION",
+        "EXECUTION_START",
+        "OBSERVATION",
+        "COMPLETION",
+        "MESSAGE"
+      ]
+    },
     "RecordingDeletionReason":{"type":"string"},
     "RecordingInfo":{
       "type":"structure",
@@ -24516,6 +24636,64 @@
       "max":2000,
       "min":1,
       "pattern":"s3://\\S+/.+|https://\\\\S+\\\\.s3\\\\.\\\\S+\\\\.amazonaws\\\\.com/\\\\S+"
+    },
+    "ScenarioExpectedOutcome":{
+      "type":"string",
+      "max":512,
+      "min":1
+    },
+    "ScenarioGoal":{
+      "type":"string",
+      "max":512,
+      "min":1
+    },
+    "ScenarioInitialQuery":{
+      "type":"string",
+      "max":512
+    },
+    "ScenarioKnownInput":{
+      "type":"structure",
+      "required":[
+        "InputName",
+        "InputValue"
+      ],
+      "members":{
+        "InputName":{"shape":"ScenarioKnownInputName"},
+        "InputValue":{"shape":"ScenarioKnownInputValue"}
+      }
+    },
+    "ScenarioKnownInputName":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "sensitive":true
+    },
+    "ScenarioKnownInputValue":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "sensitive":true
+    },
+    "ScenarioKnownInputsList":{
+      "type":"list",
+      "member":{"shape":"ScenarioKnownInput"},
+      "max":20
+    },
+    "ScenarioMaxTurns":{
+      "type":"integer",
+      "max":50,
+      "min":1
+    },
+    "ScenarioName":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "ScenarioStopConditions":{
+      "type":"structure",
+      "members":{
+        "MaxTurns":{"shape":"ScenarioMaxTurns"}
+      }
     },
     "ScreenShareCapability":{
       "type":"string",
@@ -25985,6 +26163,7 @@
         },
         "ContactId":{"shape":"ContactId"},
         "EvaluationFormId":{"shape":"ResourceId"},
+        "ContactParticipant":{"shape":"EvaluationContactParticipant"},
         "AutoEvaluationConfiguration":{"shape":"AutoEvaluationConfiguration"},
         "ClientToken":{
           "shape":"ClientToken",
@@ -26527,7 +26706,8 @@
       "type":"structure",
       "required":["EvaluationFormId"],
       "members":{
-        "EvaluationFormId":{"shape":"EvaluationFormId"}
+        "EvaluationFormId":{"shape":"EvaluationFormId"},
+        "ParticipantSelection":{"shape":"AutoEvaluationParticipantSelection"}
       }
     },
     "SubmitContactEvaluationRequest":{
@@ -26647,6 +26827,39 @@
     "SuspendContactRecordingResponse":{
       "type":"structure",
       "members":{}
+    },
+    "SyntheticCustomerConfiguration":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"NullableBoolean"},
+        "Persona":{"shape":"SyntheticCustomerPersona"},
+        "Scenario":{"shape":"SyntheticCustomerScenario"}
+      }
+    },
+    "SyntheticCustomerPersona":{
+      "type":"structure",
+      "members":{
+        "Name":{"shape":"PersonaName"},
+        "CommunicationStyle":{"shape":"PersonaCommunicationStyle"},
+        "Language":{"shape":"PersonaLanguage"},
+        "Voice":{"shape":"PersonaVoice"},
+        "VoiceEngine":{"shape":"PersonaVoiceEngine"},
+        "DomainKnowledge":{"shape":"PersonaDomainKnowledge"},
+        "EmotionalState":{"shape":"PersonaEmotionalState"},
+        "Cooperativeness":{"shape":"PersonaCooperativeness"}
+      }
+    },
+    "SyntheticCustomerScenario":{
+      "type":"structure",
+      "members":{
+        "Name":{"shape":"ScenarioName"},
+        "Goal":{"shape":"ScenarioGoal"},
+        "ExpectedOutcome":{"shape":"ScenarioExpectedOutcome"},
+        "InitialQuery":{"shape":"ScenarioInitialQuery"},
+        "StopConditions":{"shape":"ScenarioStopConditions"},
+        "KnownInputs":{"shape":"ScenarioKnownInputsList"}
+      }
     },
     "TagAndConditionList":{
       "type":"list",
@@ -26987,6 +27200,7 @@
         "Content":{"shape":"TestCaseContent"},
         "EntryPoint":{"shape":"TestCaseEntryPoint"},
         "InitializationData":{"shape":"TestCaseInitializationData"},
+        "SyntheticCustomerConfiguration":{"shape":"SyntheticCustomerConfiguration"},
         "Description":{"shape":"TestCaseDescription"},
         "Status":{"shape":"TestCaseStatus"},
         "LastModifiedTime":{"shape":"Timestamp"},
@@ -27273,6 +27487,17 @@
       "member":{"shape":"TranscriptCriteria"},
       "max":6,
       "min":0
+    },
+    "TranscriptionLanguageCode":{
+      "type":"string",
+      "max":20,
+      "min":1,
+      "pattern":"^[a-z]{2,3}-[A-Z]{2}$"
+    },
+    "TranscriptionLanguageCodeList":{
+      "type":"list",
+      "member":{"shape":"TranscriptionLanguageCode"},
+      "max":5
     },
     "TransferContactRequest":{
       "type":"structure",
@@ -28857,6 +29082,7 @@
         "Content":{"shape":"TestCaseContent"},
         "EntryPoint":{"shape":"TestCaseEntryPoint"},
         "InitializationData":{"shape":"TestCaseInitializationData"},
+        "SyntheticCustomerConfiguration":{"shape":"SyntheticCustomerConfiguration"},
         "Name":{"shape":"TestCaseName"},
         "Description":{"shape":"TestCaseDescription"},
         "Status":{"shape":"TestCaseStatus"},
@@ -29815,6 +30041,7 @@
       "enum":[
         "ALL",
         "ASSIGNED",
+        "PUBLIC",
         "NONE"
       ]
     },
@@ -29940,7 +30167,8 @@
       "members":{
         "SourcePhoneNumber":{"shape":"PhoneNumber"},
         "DestinationPhoneNumber":{"shape":"PhoneNumber"},
-        "FlowId":{"shape":"ContactFlowId"}
+        "FlowId":{"shape":"ContactFlowId"},
+        "TranscriptionLanguageCodes":{"shape":"TranscriptionLanguageCodeList"}
       }
     },
     "VoiceEnhancementConfig":{

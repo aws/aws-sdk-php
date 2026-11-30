@@ -1206,6 +1206,7 @@
         "upstreamRegistry":{"shape":"UpstreamRegistry"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -1219,6 +1220,7 @@
         "upstreamRegistry":{"shape":"UpstreamRegistry"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -1347,6 +1349,7 @@
         "registryId":{"shape":"RegistryId"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -2584,6 +2587,7 @@
         "registryId":{"shape":"RegistryId"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"},
         "upstreamRegistry":{"shape":"UpstreamRegistry"},
         "updatedAt":{"shape":"UpdatedTimestamp"}
@@ -3666,7 +3670,8 @@
         "registryId":{"shape":"RegistryId"},
         "ecrRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"},
         "credentialArn":{"shape":"CredentialArn"},
-        "customRoleArn":{"shape":"CustomRoleArn"}
+        "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"}
       }
     },
     "UpdatePullThroughCacheRuleResponse":{
@@ -3677,6 +3682,7 @@
         "updatedAt":{"shape":"UpdatedTimestamp"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -3747,6 +3753,7 @@
       "enum":[
         "ecr",
         "ecr-public",
+        "ecr-public-premium",
         "quay",
         "k8s",
         "docker-hub",
@@ -3773,6 +3780,7 @@
         "upstreamRegistryUrl":{"shape":"Url"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"},
         "isValid":{"shape":"IsPTCRuleValid"},
         "failure":{"shape":"PTCValidateFailure"}

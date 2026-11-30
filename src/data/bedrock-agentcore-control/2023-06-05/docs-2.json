@@ -293,7 +293,7 @@
       }
     },
     "AgentInsightStoreEncryptionMode": {
-      "base": "<p>Specifies the encryption mode used to protect new Agent Insights. Valid values:</p> <dl> <dt>AWS_OWNED_KMS_KEY</dt> <dd> <p>Uses an AWS owned key.</p> </dd> <dt>CUSTOMER_MANAGED_KMS</dt> <dd> <p>Uses a customer managed AWS Key Management Service (AWS KMS) key.</p> </dd> </dl>",
+      "base": "<p>Specifies the encryption mode used to protect new Agent Insights. Valid values:</p> <dl> <dt>AWS_OWNED_KMS_KEY</dt> <dd> <p>Uses an Amazon Web Services owned key.</p> </dd> <dt>CUSTOMER_MANAGED_KMS</dt> <dd> <p>Uses a customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p> </dd> </dl>",
       "refs": {
         "AgentInsightStoreEncryptionConfiguration$mode": "<p>Specifies the encryption mode used to protect new Agent Insights.</p>"
       }
@@ -345,6 +345,12 @@
       "base": "<p>Contains information about an agent runtime. An agent runtime is the execution environment for a Amazon Bedrock AgentCore Agent.</p>",
       "refs": {
         "AgentRuntimes$member": null
+      }
+    },
+    "AgentRuntimeArchitecture": {
+      "base": "<p>The CPU architecture the AgentCore Runtime runs on. Immutable after creation. The X86_64 architecture is supported only with Runtime platform version V2.</p>",
+      "refs": {
+        "CpuConfiguration$architecture": "<p>The CPU architecture for the AgentCore Runtime.</p>"
       }
     },
     "AgentRuntimeArn": {
@@ -601,6 +607,46 @@
         "CustomJWTAuthorizerConfiguration$allowedWorkloadConfiguration": "<p>The configuration that restricts which workloads in the request's identity chain are allowed to invoke the target, identified by their hosting environments and workload identities. At launch, this is supported only for AgentCore Runtime targets, and the allowed workloads are AgentCore Gateways.</p>"
       }
     },
+    "AmazonPayConfigurationInput": {
+      "base": "<p>Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant grants SP access in Seller Central out of band, then shares merchantId, storeId, and authorizationToken: either the MWSAuthToken (amzn.mws.) from the grant, or the delegated token from the V2 authorization-token exchange. The vend exchanges an MWSAuthToken with the AgentCore Payments live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request, and sends the delegated token in the X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html</p>",
+      "refs": {
+        "PaymentProviderConfigurationInput$amazonPayConfiguration": "<p>Configuration for an Amazon Pay payment credential provider.</p>"
+      }
+    },
+    "AmazonPayConfigurationOutput": {
+      "base": "<p>Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and no raw token value.</p>",
+      "refs": {
+        "PaymentProviderConfigurationOutput$amazonPayConfiguration": "<p>Configuration of an Amazon Pay payment credential provider.</p>"
+      }
+    },
+    "AmazonPayEnvironmentType": {
+      "base": "<p>Amazon Pay API environment. LIVE for production (pay-api.amazon.com) and SANDBOX for test (pay-api.amazon.com/sandbox). The mode is not encoded in the delegated token, so the merchant declares it.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$environment": "<p>Amazon Pay environment: LIVE or SANDBOX.</p>",
+        "AmazonPayConfigurationOutput$environment": "<p>Amazon Pay environment: LIVE or SANDBOX.</p>"
+      }
+    },
+    "AmazonPayMerchantIdType": {
+      "base": "<p>Amazon Pay Seller ID (merchant id), e.g. A2CS37CHRBZC8W. Non-sensitive, stored as a plain attribute on the provider record.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$merchantId": "<p>Amazon Pay merchant ID (Seller ID) of the merchant account.</p>",
+        "AmazonPayConfigurationOutput$merchantId": "<p>Amazon Pay merchant ID (Seller ID) of the merchant account.</p>"
+      }
+    },
+    "AmazonPayRegionType": {
+      "base": "<p>Amazon Pay region. Picks the API host and the x-amz-pay-region value.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$amazonPayRegion": "<p>The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore uses it to pick the Amazon Pay API host and the x-amz-pay-region value.</p>",
+        "AmazonPayConfigurationOutput$amazonPayRegion": "<p>The Amazon Pay region the merchant's authorization token belongs to (NA or EU).</p>"
+      }
+    },
+    "AmazonPayStoreIdType": {
+      "base": "<p>Amazon Pay client store id, e.g. amzn1.application-oa2-client.<hex>. Non-sensitive, stored as a plain attribute. The merchant shares this as the &quot;client store Id&quot;; the model keeps a single storeId field for it.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$storeId": "<p>Amazon Pay client store ID of the merchant's store.</p>",
+        "AmazonPayConfigurationOutput$storeId": "<p>Amazon Pay client store ID of the merchant's store.</p>"
+      }
+    },
     "ApiGatewayTargetConfiguration": {
       "base": "<p>The configuration for an Amazon API Gateway target.</p>",
       "refs": {
@@ -806,9 +852,9 @@
       }
     },
     "AwsBillingConnectorConfiguration": {
-      "base": "<p>The configuration for an AWS Billing payment connector. Payments made through an AWS Billing payment connector are charged to the AWS account that owns the payment manager, and appear on that account's AWS bill as AWS Marketplace charges.</p>",
+      "base": "<p>The configuration for an Amazon Web Services Billing payment connector. Payments made through an Amazon Web Services Billing payment connector are charged to the Amazon Web Services account that owns the payment manager, and appear on that account's Amazon Web Services bill as Amazon Web Services Marketplace charges.</p>",
       "refs": {
-        "CredentialsProviderConfiguration$awsBilling": "<p>The configuration for an AWS Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an AWS Billing payment connector.</p>"
+        "CredentialsProviderConfiguration$awsBilling": "<p>The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector.</p>"
       }
     },
     "BatchPutGatewayRateLimitsRequest": {
@@ -1910,6 +1956,20 @@
         "ContentConfiguration$type": "<p>Type of content to stream.</p>"
       }
     },
+    "CpuConfiguration": {
+      "base": "<p>The CPU configuration for an AgentCore Runtime.</p>",
+      "refs": {
+        "CpuConfigurations$member": null
+      }
+    },
+    "CpuConfigurations": {
+      "base": "<p>A list of CPU configurations for the AgentCore Runtime. The list can contain at most one entry. Supported only with Runtime platform version V2.</p>",
+      "refs": {
+        "CreateAgentRuntimeRequest$cpuConfigurations": "<p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>",
+        "GetAgentRuntimeResponse$cpuConfigurations": "<p>The CPU configurations for the AgentCore Runtime.</p>",
+        "UpdateAgentRuntimeRequest$cpuConfigurations": "<p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>"
+      }
+    },
     "CpuOptions": {
       "base": "<p>The CPU configuration for capacity provider instances, including nested virtualization.</p>",
       "refs": {
@@ -2262,7 +2322,7 @@
       }
     },
     "CredentialsProviderConfiguration": {
-      "base": "<p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an AWS Billing payment connector, its billing configuration.</p>",
+      "base": "<p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an Amazon Web Services Billing payment connector, its billing configuration.</p>",
       "refs": {
         "CredentialsProviderConfigurations$member": null
       }
@@ -2270,7 +2330,7 @@
     "CredentialsProviderConfigurations": {
       "base": null,
       "refs": {
-        "CreatePaymentConnectorRequest$credentialProviderConfigurations": "<p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the AWS Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>",
+        "CreatePaymentConnectorRequest$credentialProviderConfigurations": "<p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>",
         "CreatePaymentConnectorResponse$credentialProviderConfigurations": "<p>The credential provider configurations for the created payment connector.</p>",
         "GetPaymentConnectorResponse$credentialProviderConfigurations": "<p>The credential provider configurations for the payment connector.</p>",
         "UpdatePaymentConnectorRequest$credentialProviderConfigurations": "<p>The updated credential provider configurations for the payment connector.</p>",
@@ -2679,6 +2739,12 @@
       "base": "<p>Exception thrown when decryption of a secret fails.</p>",
       "refs": {}
     },
+    "DefaultAmazonPayAuthorizationTokenType": {
+      "base": "<p>Amazon Pay delegated authorization token, or empty when the token is stored in your own secret.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$authorizationToken": "<p>Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend.</p>"
+      }
+    },
     "DefaultApiKeyType": {
       "base": null,
       "refs": {
@@ -2718,6 +2784,12 @@
         "CoinbaseCdpConfigurationInput$walletSecret": "<p>The wallet secret provided by Coinbase Developer Platform.</p>"
       }
     },
+    "DefaultPayPalClientSecretType": {
+      "base": null,
+      "refs": {
+        "PayPalConfigurationInput$clientSecret": "<p>Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED). Mutually exclusive with clientSecretConfig.</p>"
+      }
+    },
     "DefaultStripePrivyAppSecretType": {
       "base": null,
       "refs": {
@@ -2728,6 +2800,12 @@
       "base": null,
       "refs": {
         "StripePrivyConfigurationInput$authorizationPrivateKey": "<p>The authorization private key for the Stripe Privy integration.</p>"
+      }
+    },
+    "DefaultStripeRestrictedKeyType": {
+      "base": null,
+      "refs": {
+        "StripeConfigurationInput$restrictedKey": "<p>The restricted key value, supplied inline. Use this when AgentCore should own the secret (MANAGED): the service stores the value in a service-linked Secrets Manager secret. Mutually exclusive with restrictedKeyConfig.</p>"
       }
     },
     "Definition": {
@@ -5535,7 +5613,7 @@
     "KmsKeyArn": {
       "base": null,
       "refs": {
-        "AgentInsightStoreEncryptionConfiguration$kmsKeyArn": "<p>Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS key that you use to encrypt new Agent Insights. This field is required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>",
+        "AgentInsightStoreEncryptionConfiguration$kmsKeyArn": "<p>Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web Services KMS key that you use to encrypt new Agent Insights. This field is required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>",
         "CreateConfigurationBundleRequest$kmsKeyArn": "<p>Optional KMS key ARN for encrypting component configurations.</p>",
         "CreateDatasetRequest$kmsKeyArn": "<p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>",
         "CreateEvaluatorRequest$kmsKeyArn": "<p> The Amazon Resource Name (ARN) of a customer managed KMS key to use for encrypting sensitive evaluator data, including instructions and rating scale. If you don't specify a KMS key, the evaluator data is encrypted with an Amazon Web Services owned key. Only symmetric encryption KMS keys are supported. For more information, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html\">Encryption at rest for AgentCore Evaluations</a>. </p>",
@@ -7250,6 +7328,32 @@
         "HttpTargetConfiguration$passthrough": "<p>The passthrough configuration for the HTTP target. A passthrough target forwards requests directly to an external HTTP endpoint.</p>"
       }
     },
+    "PayPalClientIdType": {
+      "base": null,
+      "refs": {
+        "PayPalConfigurationInput$clientId": "<p>PayPal REST app client ID.</p>",
+        "PayPalConfigurationOutput$clientId": "<p>PayPal REST app client ID.</p>"
+      }
+    },
+    "PayPalConfigurationInput": {
+      "base": "<p>PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created in the PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token from these credentials when you request a token. https://developer.paypal.com/api/rest/</p>",
+      "refs": {
+        "PaymentProviderConfigurationInput$payPalConfiguration": "<p>Configuration for a PayPal payment credential provider.</p>"
+      }
+    },
+    "PayPalConfigurationOutput": {
+      "base": "<p>PayPal configuration output with secret ARNs</p>",
+      "refs": {
+        "PaymentProviderConfigurationOutput$payPalConfiguration": "<p>Configuration of a PayPal payment credential provider.</p>"
+      }
+    },
+    "PayPalEnvironmentType": {
+      "base": "<p>PayPal API environment. LIVE for production (api-m.paypal.com), SANDBOX for test (api-m.sandbox.paypal.com).</p>",
+      "refs": {
+        "PayPalConfigurationInput$environment": "<p>PayPal environment: LIVE or SANDBOX.</p>",
+        "PayPalConfigurationOutput$environment": "<p>PayPal environment: LIVE or SANDBOX.</p>"
+      }
+    },
     "PaymentConnectorAuthorizationUrl": {
       "base": null,
       "refs": {
@@ -7344,7 +7448,10 @@
       "base": "<p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>",
       "refs": {
         "CredentialsProviderConfiguration$coinbaseCDP": "<p>The credential provider configuration for a Coinbase CDP payment connector.</p>",
-        "CredentialsProviderConfiguration$stripePrivy": "<p>The credential provider configuration for a Stripe Privy payment connector.</p>"
+        "CredentialsProviderConfiguration$stripePrivy": "<p>The credential provider configuration for a Stripe Privy payment connector.</p>",
+        "CredentialsProviderConfiguration$stripe": null,
+        "CredentialsProviderConfiguration$payPal": null,
+        "CredentialsProviderConfiguration$amazonPay": null
       }
     },
     "PaymentCredentialProviderItem": {
@@ -8394,7 +8501,7 @@
     "RoleArn": {
       "base": null,
       "refs": {
-        "AwsBillingConnectorConfiguration$iamRoleArn": "<p>The Amazon Resource Name (ARN) of the AWS Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>",
+        "AwsBillingConnectorConfiguration$iamRoleArn": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>",
         "CreateAgentRuntimeRequest$roleArn": "<p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>",
         "CreateBrowserRequest$executionRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>",
         "CreateCodeInterpreterRequest$executionRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>",
@@ -8528,13 +8635,13 @@
     "S3BucketMountConfigurationS3BucketOwnerString": {
       "base": null,
       "refs": {
-        "S3BucketMountConfiguration$s3BucketOwner": "<p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>"
+        "S3BucketMountConfiguration$s3BucketOwner": "<p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>"
       }
     },
     "S3BucketMountConfigurationS3BucketRegionString": {
       "base": null,
       "refs": {
-        "S3BucketMountConfiguration$s3BucketRegion": "<p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>"
+        "S3BucketMountConfiguration$s3BucketRegion": "<p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>"
       }
     },
     "S3BucketUri": {
@@ -8718,12 +8825,15 @@
     "Secret": {
       "base": "<p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>",
       "refs": {
+        "AmazonPayConfigurationOutput$authorizationTokenArn": "<p>ARN of the secret that holds the authorization token.</p>",
         "CoinbaseCdpConfigurationOutput$apiKeySecretArn": null,
         "CoinbaseCdpConfigurationOutput$walletSecretArn": null,
         "CreateApiKeyCredentialProviderResponse$apiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the secret containing the API key.</p>",
         "CreateOauth2CredentialProviderResponse$clientSecretArn": "<p>The Amazon Resource Name (ARN) of the client secret in Amazon Web Services Secrets Manager.</p>",
         "GetApiKeyCredentialProviderResponse$apiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the API key secret in Amazon Web Services Secrets Manager.</p>",
         "GetOauth2CredentialProviderResponse$clientSecretArn": "<p>The Amazon Resource Name (ARN) of the client secret in Amazon Web Services Secrets Manager.</p>",
+        "PayPalConfigurationOutput$clientSecretArn": "<p>ARN of the secret that holds the client secret.</p>",
+        "StripeConfigurationOutput$restrictedKeyArn": "<p>Secrets Manager ARN of the restricted key. Always present: a MANUAL provider either points at the merchant's own secret (EXTERNAL) or at the service-linked secret AgentCore wrote (MANAGED).</p>",
         "StripePrivyConfigurationOutput$appSecretArn": null,
         "StripePrivyConfigurationOutput$authorizationPrivateKeyArn": null,
         "UpdateApiKeyCredentialProviderResponse$apiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the API key secret in Amazon Web Services Secrets Manager.</p>",
@@ -8743,15 +8853,18 @@
       }
     },
     "SecretJsonKeyType": {
-      "base": null,
+      "base": "<p>JSON key inside a Secrets Manager secret value.</p>",
       "refs": {
+        "AmazonPayConfigurationOutput$authorizationTokenJsonKey": "<p>JSON key of the authorization token inside the secret value, for an EXTERNAL secret.</p>",
         "CoinbaseCdpConfigurationOutput$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "CoinbaseCdpConfigurationOutput$walletSecretJsonKey": "<p>The JSON key used to extract the wallet secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "CreateApiKeyCredentialProviderResponse$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key value from the Amazon Web Services Secrets Manager secret.</p>",
         "CreateOauth2CredentialProviderResponse$clientSecretJsonKey": "<p>The JSON key used to extract the client secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "GetApiKeyCredentialProviderResponse$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key value from the Amazon Web Services Secrets Manager secret.</p>",
         "GetOauth2CredentialProviderResponse$clientSecretJsonKey": "<p>The JSON key used to extract the client secret value from the Amazon Web Services Secrets Manager secret.</p>",
+        "PayPalConfigurationOutput$clientSecretJsonKey": "<p>The key within the Secrets Manager secret's JSON payload that holds the client secret. Present only when the secret stores the value under a named key rather than as the whole payload.</p>",
         "SecretReference$jsonKey": "<p>The JSON key used to extract the secret value from the Amazon Web Services Secrets Manager secret.</p>",
+        "StripeConfigurationOutput$restrictedKeyJsonKey": "<p>The key within the Secrets Manager secret's JSON payload that holds the restricted key. Present only when the secret stores the value under a named key rather than as the whole payload.</p>",
         "StripePrivyConfigurationOutput$appSecretJsonKey": "<p>The JSON key used to extract the app secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "StripePrivyConfigurationOutput$authorizationPrivateKeyJsonKey": "<p>The JSON key used to extract the authorization private key value from the Amazon Web Services Secrets Manager secret.</p>",
         "UpdateApiKeyCredentialProviderResponse$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key value from the Amazon Web Services Secrets Manager secret.</p>",
@@ -8761,6 +8874,7 @@
     "SecretReference": {
       "base": "<p>Contains a reference to a secret stored in Amazon Web Services Secrets Manager.</p>",
       "refs": {
+        "AmazonPayConfigurationInput$authorizationTokenConfig": "<p>Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually exclusive with authorizationToken.</p>",
         "AtlassianOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "CoinbaseCdpConfigurationInput$apiKeySecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key secret. This includes the secret ID and the JSON key used to extract the API key secret value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "CoinbaseCdpConfigurationInput$walletSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the wallet secret. This includes the secret ID and the JSON key used to extract the wallet secret value from the secret. Required when <code>walletSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
@@ -8771,8 +8885,10 @@
         "IncludedOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "LinkedinOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "MicrosoftOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
+        "PayPalConfigurationInput$clientSecretConfig": "<p>Reference to your Secrets Manager secret that holds the client secret (EXTERNAL). Mutually exclusive with clientSecret.</p>",
         "SalesforceOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "SlackOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
+        "StripeConfigurationInput$restrictedKeyConfig": "<p>Secrets Manager reference to a restricted key the merchant owns (EXTERNAL). Preferred over restrictedKey: the value never travels through this API, so it stays out of the CloudTrail request body and out of shell history. Mutually exclusive with restrictedKey.</p>",
         "StripePrivyConfigurationInput$appSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the app secret. This includes the secret ID and the JSON key used to extract the app secret value from the secret. Required when <code>appSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "StripePrivyConfigurationInput$authorizationPrivateKeyConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the authorization private key. This includes the secret ID and the JSON key used to extract the authorization private key value from the secret. Required when <code>authorizationPrivateKeySource</code> is set to <code>EXTERNAL</code>.</p>",
         "UpdateApiKeyCredentialProviderRequest$apiKeySecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>"
@@ -8781,6 +8897,8 @@
     "SecretSourceType": {
       "base": null,
       "refs": {
+        "AmazonPayConfigurationInput$authorizationTokenSource": "<p>Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.</p>",
+        "AmazonPayConfigurationOutput$authorizationTokenSource": "<p>Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.</p>",
         "AtlassianOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret for the Atlassian OAuth2 provider. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "CoinbaseCdpConfigurationInput$apiKeySecretSource": "<p>The source type of the API key secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "CoinbaseCdpConfigurationInput$walletSecretSource": "<p>The source type of the wallet secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
@@ -8797,8 +8915,12 @@
         "IncludedOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "LinkedinOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "MicrosoftOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
+        "PayPalConfigurationInput$clientSecretSource": "<p>Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).</p>",
+        "PayPalConfigurationOutput$clientSecretSource": "<p>Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).</p>",
         "SalesforceOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "SlackOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
+        "StripeConfigurationInput$restrictedKeySource": "<p>Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant. Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP and StripePrivy.</p>",
+        "StripeConfigurationOutput$restrictedKeySource": "<p>Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).</p>",
         "StripePrivyConfigurationInput$appSecretSource": "<p>The source type of the app secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "StripePrivyConfigurationInput$authorizationPrivateKeySource": "<p>The source type of the authorization private key. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "StripePrivyConfigurationOutput$appSecretSource": "<p>The source type of the app secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>",
@@ -9319,6 +9441,24 @@
         "Validation$stringValidation": null
       }
     },
+    "StripeConfigurationInput": {
+      "base": "<p>Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard. Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys</p> <p>The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted key (<code>rk_live_*</code> or <code>rk_test_*</code>) and rejects a secret key (<code>sk_*</code>) or a publishable key (<code>pk_*</code>). Rotate by pointing restrictedKeyConfig at a new secret version.</p>",
+      "refs": {
+        "PaymentProviderConfigurationInput$stripeConfiguration": "<p>Configuration for a Stripe payment credential provider.</p>"
+      }
+    },
+    "StripeConfigurationOutput": {
+      "base": "<p>Stripe configuration output with secret ARNs Stripe configuration output for a MANUAL provider.</p> <p>Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and refresh token and no restricted key, so it needs its own output shape rather than reusing this one — sharing it would leave a caller unable to tell which credential members to expect, since neither shape carries a mode discriminator.</p>",
+      "refs": {
+        "PaymentProviderConfigurationOutput$stripeConfiguration": "<p>Configuration of a Stripe payment credential provider.</p>"
+      }
+    },
+    "StripeConnectedAccountIdType": {
+      "base": null,
+      "refs": {
+        "StripeConfigurationOutput$connectedAccountId": "<p>The Stripe account the restricted key belongs to.</p> <p>Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account call the service does not make. Treat it as server-written and immutable — no request member sets it, and an update carries the stored value forward untouched. The check that a rotated key still belongs to the same Stripe account is NOT implemented, so do not rely on this field as a control.</p>"
+      }
+    },
     "StripePrivyAppIdType": {
       "base": null,
       "refs": {
@@ -9343,6 +9483,13 @@
       "base": "<p>Stripe Privy configuration output with secret ARNs.</p>",
       "refs": {
         "PaymentProviderConfigurationOutput$stripePrivyConfiguration": "<p>The Stripe Privy configuration.</p>"
+      }
+    },
+    "StripePublishableKeyType": {
+      "base": "<p>Stripe publishable key (pk_live_* or pk_test_*). Not @sensitive: a publishable key is public by Stripe's design and is sent to browsers to initialize the Payment Element.</p>",
+      "refs": {
+        "StripeConfigurationInput$publishableKey": "<p>Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_).</p>",
+        "StripeConfigurationOutput$publishableKey": "<p>Stripe publishable key stored on the provider record. Present only when the merchant supplied one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN.</p>"
       }
     },
     "SubmitRegistryRecordForApprovalRequest": {

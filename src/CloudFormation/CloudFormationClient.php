@@ -719,6 +719,7 @@ use Aws\AwsClient;
  *     TypeArn?: string,
  *     Status?: 'HOOK_COMPLETE_FAILED'|'HOOK_COMPLETE_SUCCEEDED'|'HOOK_FAILED'|'HOOK_IN_PROGRESS',
  *     NextToken?: string,
+ *     HookCategory?: 'CUSTOM'|'MANAGED',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listHookResultsAsync(array $args = [])
@@ -728,6 +729,7 @@ use Aws\AwsClient;
  *     TypeArn?: string,
  *     Status?: 'HOOK_COMPLETE_FAILED'|'HOOK_COMPLETE_SUCCEEDED'|'HOOK_FAILED'|'HOOK_IN_PROGRESS',
  *     NextToken?: string,
+ *     HookCategory?: 'CUSTOM'|'MANAGED',
  *     ...,
  * } $args = [])
  * @method \Aws\Result listImports(array $args = [])
@@ -949,7 +951,7 @@ use Aws\AwsClient;
  *     DeprecatedStatus?: 'DEPRECATED'|'LIVE',
  *     Type?: 'HOOK'|'MODULE'|'RESOURCE',
  *     Filters?: array{
- *         Category?: 'ACTIVATED'|'AWS_TYPES'|'REGISTERED'|'THIRD_PARTY',
+ *         Category?: 'ACTIVATED'|'AWS_MANAGED'|'AWS_TYPES'|'REGISTERED'|'THIRD_PARTY',
  *         PublisherId?: string,
  *         TypeNamePrefix?: string,
  *         ...,
@@ -965,7 +967,7 @@ use Aws\AwsClient;
  *     DeprecatedStatus?: 'DEPRECATED'|'LIVE',
  *     Type?: 'HOOK'|'MODULE'|'RESOURCE',
  *     Filters?: array{
- *         Category?: 'ACTIVATED'|'AWS_TYPES'|'REGISTERED'|'THIRD_PARTY',
+ *         Category?: 'ACTIVATED'|'AWS_MANAGED'|'AWS_TYPES'|'REGISTERED'|'THIRD_PARTY',
  *         PublisherId?: string,
  *         TypeNamePrefix?: string,
  *         ...,

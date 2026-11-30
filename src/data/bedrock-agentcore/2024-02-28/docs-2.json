@@ -2,13 +2,18 @@
   "version": "2.0",
   "service": "<p>Welcome to the Amazon Bedrock AgentCore Data Plane API reference. Data Plane actions process and handle data or workloads within Amazon Web Services services. </p>",
   "operations": {
+    "AuthorizePaymentIntent": "<p>Authorize a payment intent with its stored payment connector.</p> <p>Completes provider authorization and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission.</p> <p>The partnerCallbackResult varies by partner:</p> <ul> <li>Stripe: not required (confirmed client-side)</li> <li>PayPal: not required</li> <li>Amazon Pay: amazonCheckoutSessionId (required)</li> </ul> <p>Authentication: IAM or OAuth</p>",
     "BatchCreateMemoryRecords": "<p>Creates multiple memory records in a single batch operation for the specified memory with custom content.</p>",
     "BatchDeleteMemoryRecords": "<p>Deletes multiple memory records in a single batch operation from the specified memory.</p>",
     "BatchUpdateMemoryRecords": "<p>Updates multiple memory records with custom content in a single batch operation within the specified memory.</p>",
+    "CancelPaymentIntent": "<p>Cancel a payment intent.</p> <p>Cancels an intent that has not been captured: a pre-authorization intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.</p> <p>Authentication: IAM or OAuth</p>",
+    "CapturePaymentIntent": "<p>Capture previously-authorized funds for a payment intent (FUTURE capture strategy).</p> <p>Settles funds held at Authorize using the intent's partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.</p> <p>If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent lists them.</p> <p>Authentication: IAM or OAuth</p>",
     "CompleteResourceTokenAuth": "<p>Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource.</p>",
     "CreateABTest": "<p>Creates an A/B test for comparing agent configurations. A/B tests split traffic between a control variant and a treatment variant through a gateway, then evaluate performance using online evaluation configurations to determine which variant performs better.</p>",
+    "CreateBuyerApprovalUrl": "<p>Create an opaque URL for collecting buyer approval of the current PaymentIntent version.</p> <p>Authentication: IAM or OAuth</p>",
     "CreateEvent": "<p>Creates an event in an AgentCore Memory resource. Events represent interactions or activities that occur within a session and are associated with specific actors.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:CreateEvent</code> permission.</p> <p>This operation is subject to request rate limiting.</p>",
     "CreatePaymentInstrument": "<p>Create a new payment instrument for a connector.</p>",
+    "CreatePaymentIntent": "<p>Create a new payment intent.</p> <p>A payment intent represents a customer's intention to make a payment. It captures the checkout details (line items, total amount, return URL) and serves as the entry point for the traditional payment flow before a specific connector is selected.</p> <p>Authentication: IAM or OAuth</p>",
     "CreatePaymentSession": "<p>Create a new payment session.</p>",
     "DeleteABTest": "<p>Deletes an A/B test and its associated gateway rules.</p>",
     "DeleteBatchEvaluation": "<p>Deletes a batch evaluation and its associated results.</p>",
@@ -31,6 +36,7 @@
     "GetMemoryRecord": "<p>Retrieves a specific memory record from an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetMemoryRecord</code> permission.</p>",
     "GetPaymentInstrument": "<p>Get a payment instrument by ID.</p>",
     "GetPaymentInstrumentBalance": "<p>Get the balance of a payment instrument.</p>",
+    "GetPaymentIntent": "<p>Get a payment intent by ID.</p> <p>Returns the full payment intent record from the database.</p> <p>Authentication: IAM or OAuth</p>",
     "GetPaymentSession": "<p>Get a payment session.</p>",
     "GetRecommendation": "<p>Retrieves detailed information about a recommendation, including its configuration, status, and results.</p>",
     "GetResourceApiKey": "<p>Retrieves the API key associated with an API key credential provider.</p>",
@@ -40,6 +46,7 @@
     "GetWorkloadAccessTokenForJWT": "<p>Obtains a workload access token for agentic workloads acting on behalf of a user, using a JWT token.</p>",
     "GetWorkloadAccessTokenForUserId": "<p>Obtains a workload access token for agentic workloads acting on behalf of a user, using the user's ID.</p>",
     "IngestData": "<p>Submits content directly for ingestion to generate long-term memory records in a AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:IngestData</code> permission.</p>",
+    "InitiatePaymentIntent": "<p>Initiate the approved payment intent with its stored payment connector.</p> <p>Creates a partner-side payment session only after Buyer Approval is confirmed for the current PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service.</p> <p>Authentication: IAM or OAuth</p>",
     "InvokeAgentRuntime": "<p>Sends a request to an agent or tool hosted in an Amazon Bedrock AgentCore Runtime and receives responses in real-time. </p> <p>To invoke an agent, you can specify either the AgentCore Runtime ARN or the agent ID with an account ID, and provide a payload containing your request. When you use the agent ID instead of the full ARN, you don't need to URL-encode the identifier. You can optionally specify a qualifier to target a specific endpoint of the agent.</p> <p>This operation supports streaming responses, allowing you to receive partial responses as they become available. We recommend using pagination to ensure that the operation returns quickly and successfully when processing large responses.</p> <p>For example code, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-invoke-agent.html\">Invoke an AgentCore Runtime agent</a>. </p> <p>If you're integrating your agent with OAuth, you can't use the Amazon Web Services SDK to call <code>InvokeAgentRuntime</code>. Instead, make a HTTPS request to <code>InvokeAgentRuntime</code>. For an example, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-oauth.html\">Authenticate and authorize with Inbound Auth and Outbound Auth</a>.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:InvokeAgentRuntime</code> permission. If you are making a call to <code>InvokeAgentRuntime</code> on behalf of a user ID with the <code>X-Amzn-Bedrock-AgentCore-Runtime-User-Id</code> header, You require permissions to both actions (<code>bedrock-agentcore:InvokeAgentRuntime</code> and <code>bedrock-agentcore:InvokeAgentRuntimeForUser</code>). </p>",
     "InvokeAgentRuntimeCommand": "<p>Executes a command in a runtime session container and streams the output back to the caller. This operation allows you to run shell commands within the agent runtime environment and receive real-time streaming responses including standard output and standard error.</p> <p>To invoke a command, you must specify the agent runtime ARN and a runtime session ID. The command execution supports streaming responses, allowing you to receive output as it becomes available through <code>contentStart</code>, <code>contentDelta</code>, and <code>contentStop</code> events.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:InvokeAgentRuntimeCommand</code> permission.</p>",
     "InvokeBrowser": "<p>Invokes an operating system-level action on a browser session in Amazon Bedrock AgentCore. This operation provides direct OS-level control over browser sessions, enabling mouse actions, keyboard input, and screenshots that the WebSocket-based Chrome DevTools Protocol (CDP) cannot handle — such as interacting with print dialogs, context menus, and JavaScript alerts.</p> <p>You send a request with exactly one action in the <code>BrowserAction</code> union, and receive a corresponding result in the <code>BrowserActionResult</code> union.</p> <p>The following operations are related to <code>InvokeBrowser</code>:</p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html\">StartBrowserSession</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html\">GetBrowserSession</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html\">StopBrowserSession</a> </p> </li> </ul>",
@@ -348,6 +355,19 @@
         "SessionLimits$maxSpendAmount": "<p>The maximum amount that can be spent in the session.</p>"
       }
     },
+    "AmountMode": {
+      "base": "<p>How to interpret the checkout amount for a payment intent. EXACT charges the exact totalAmount (default, immediate buyer-present purchase). UPTO treats totalAmount as a ceiling: off-session charges accumulate up to it, and the service rejects any charge that would take the total above it. Used by the save-and-reuse standing-instruction flow.</p>",
+      "refs": {
+        "PaymentIntentCheckoutDetails$amountMode": "<p>How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it, and the service rejects any charge that would take the total above it. Optional; absent means EXACT, so existing callers are unaffected.</p>"
+      }
+    },
+    "AmountValue": {
+      "base": "<p>The numeric value of a monetary amount, as a plain decimal string. Bounded to what the service can persist: DynamoDB stores a Number with at most 38 significant digits and rejects anything longer, so an unbounded value fails at the write with a 400 rather than at the API boundary. At most 18 integer digits and 18 decimal places keeps every accepted value inside that limit. Scientific notation is not accepted.</p> <p>This shape is shared by request and response amounts, so it is deliberately no tighter than the storage limit — the per-operation decimal-place and maximum-value rules callers must satisfy are enforced by the service on the request path only.</p>",
+      "refs": {
+        "Amount$value": "<p>The numeric value of the amount.</p>",
+        "PaymentIntentAmount$value": "<p>The numeric value of the amount.</p>"
+      }
+    },
     "ApiKeyArn": {
       "base": null,
       "refs": {
@@ -381,6 +401,14 @@
         "GetResourceOauth2TokenResponse$authorizationUrl": "<p>The URL to initiate the authorization process, provided when the access token requires user authorization.</p>"
       }
     },
+    "AuthorizePaymentIntentRequest": {
+      "base": "<p>Request structure for authorizing a payment intent</p>",
+      "refs": {}
+    },
+    "AuthorizePaymentIntentResponse": {
+      "base": "<p>Response structure for authorizing a payment intent</p>",
+      "refs": {}
+    },
     "AutomationStream": {
       "base": "<p>The configuration for a stream that enables programmatic control of a browser session in Amazon Bedrock AgentCore. This stream provides a bidirectional communication channel for sending commands to the browser and receiving responses, allowing agents to automate web interactions such as navigation, form filling, and element clicking.</p>",
       "refs": {
@@ -407,27 +435,27 @@
       }
     },
     "AwsBillingPaymentOptions": {
-      "base": "<p>Optional settings for an AWS Billing payment.</p>",
+      "base": "<p>Optional settings for an Amazon Web Services Billing payment.</p>",
       "refs": {
-        "AwsBillingX402PaymentInput$options": "<p>Optional settings for the AWS Billing payment.</p>"
+        "AwsBillingX402PaymentInput$options": "<p>Optional settings for the Amazon Web Services Billing payment.</p>"
       }
     },
     "AwsBillingPaymentToken": {
-      "base": "<p>A payment token for an AWS Billing payment.</p>",
+      "base": "<p>A payment token for an Amazon Web Services Billing payment.</p>",
       "refs": {
         "AwsBillingX402PaymentOutput$paymentToken": "<p>The payment token, a signed JSON Web Token (JWT). Include it when you retry your request to the seller. Treat the payment token as a credential: don't log or share it.</p>"
       }
     },
     "AwsBillingX402PaymentInput": {
-      "base": "<p>The input for an AWS Billing x402 payment. The payment pays an AWS Marketplace seller's x402 (HTTP 402) payment requirement and is billed to the AWS account that owns the payment manager, through the payment manager's AWS Billing payment connector.</p>",
+      "base": "<p>The input for an Amazon Web Services Billing x402 payment. The payment pays an Amazon Web Services Marketplace seller's x402 (HTTP 402) payment requirement and is billed to the Amazon Web Services account that owns the payment manager, through the payment manager's Amazon Web Services Billing payment connector.</p>",
       "refs": {
-        "PaymentInput$awsBillingX402": "<p>Input for an AWS Billing x402 payment, which pays an AWS Marketplace seller's quote and charges it to the AWS account that owns the payment manager.</p>"
+        "PaymentInput$awsBillingX402": "<p>Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web Services Marketplace seller's quote and charges it to the Amazon Web Services account that owns the payment manager.</p>"
       }
     },
     "AwsBillingX402PaymentOutput": {
-      "base": "<p>The output of an AWS Billing x402 payment.</p>",
+      "base": "<p>The output of an Amazon Web Services Billing x402 payment.</p>",
       "refs": {
-        "PaymentOutput$awsBillingX402": "<p>Output from an AWS Billing x402 payment.</p>"
+        "PaymentOutput$awsBillingX402": "<p>Output from an Amazon Web Services Billing x402 payment.</p>"
       }
     },
     "BasicAuth": {
@@ -733,6 +761,32 @@
         "LiveViewStream$streamEndpoint": "<p>The endpoint URL for the live view stream. This URL is used to establish a connection to receive visual updates from the browser session.</p>"
       }
     },
+    "BuyerApprovalParentOrigin": {
+      "base": "<p>Exact parent origin permitted to embed the Buyer Approval widget.</p>",
+      "refs": {
+        "CreateBuyerApprovalUrlRequest$parentOrigin": "<p>The exact origin that is permitted to embed the Buyer Approval widget.</p>"
+      }
+    },
+    "BuyerApprovalStatus": {
+      "base": "<p>Buyer Approval state for the current PaymentIntent version.</p>",
+      "refs": {
+        "PaymentIntent$buyerApprovalStatus": "<p>Buyer Approval state for the current PaymentIntent version.</p>"
+      }
+    },
+    "BuyerApprovalUrl": {
+      "base": "<p>Opaque URL used to launch Buyer Approval.</p>",
+      "refs": {
+        "CreateBuyerApprovalUrlResponse$buyerApprovalUrl": "<p>The URL that opens buyer approval for the payment intent.</p>"
+      }
+    },
+    "CancelPaymentIntentRequest": {
+      "base": "<p>Request structure for cancelling a payment intent</p>",
+      "refs": {}
+    },
+    "CancelPaymentIntentResponse": {
+      "base": "<p>Response structure for cancelling a payment intent</p>",
+      "refs": {}
+    },
     "CapacityProviderArn": {
       "base": null,
       "refs": {
@@ -749,6 +803,47 @@
       "base": null,
       "refs": {
         "DeleteCapacityProviderSessionResponse$status": "<p>The current status of the capacity provider session. When the status is <code>Deleting</code>, the session is being deleted and is not available. When the status is <code>Deleted</code>, the session is no longer available.</p>"
+      }
+    },
+    "Capture": {
+      "base": "<p>A capture of previously-authorized funds against a payment intent. Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).</p>",
+      "refs": {
+        "AuthorizePaymentIntentResponse$capture": "<p>The capture created when captureStrategy=INSTANT (funds captured at authorization).</p>",
+        "CaptureList$member": null,
+        "CapturePaymentIntentResponse$capture": "<p>The capture that was created.</p>"
+      }
+    },
+    "CaptureId": {
+      "base": "<p>AgentCore identifier for a capture (child of a payment intent).</p>",
+      "refs": {
+        "Capture$captureId": "<p>The AgentCore identifier for this capture.</p>"
+      }
+    },
+    "CaptureList": {
+      "base": "<p>List of captures against a payment intent.</p>",
+      "refs": {
+        "PaymentIntent$captures": "<p>The captures created against this intent (populated on Get). Empty until first capture.</p>"
+      }
+    },
+    "CapturePaymentIntentRequest": {
+      "base": "<p>Request structure for capturing a payment intent</p>",
+      "refs": {}
+    },
+    "CapturePaymentIntentResponse": {
+      "base": "<p>Response structure for capturing a payment intent</p>",
+      "refs": {}
+    },
+    "CaptureStatus": {
+      "base": "<p>The status of a capture.</p>",
+      "refs": {
+        "Capture$status": "<p>The status of this capture.</p>"
+      }
+    },
+    "CaptureStrategy": {
+      "base": "<p>Capture timing strategy for a payment intent. INSTANT captures funds at authorization FUTURE holds funds for a later CapturePaymentIntent. SETUP saves a payment method with no charge (save-and-reuse). The service starts a Stripe-hosted Checkout Session in setup mode; later CapturePaymentIntent calls charge the saved method off-session, one or more times, until the charges total the UPTO ceiling. SETUP is supported for Stripe connectors only.</p>",
+      "refs": {
+        "CreatePaymentIntentRequest$captureStrategy": "<p>The capture timing strategy (INSTANT | FUTURE).</p>",
+        "PaymentIntent$captureStrategy": "<p>The capture timing strategy for this intent (INSTANT | FUTURE). Set at CreatePaymentIntent.</p>"
       }
     },
     "Certificate": {
@@ -775,9 +870,15 @@
     "ClientToken": {
       "base": null,
       "refs": {
+        "AuthorizePaymentIntentRequest$clientToken": "<p>Idempotency token to ensure request uniqueness.</p>",
+        "CancelPaymentIntentRequest$clientToken": "<p>Idempotency token to ensure request uniqueness.</p>",
+        "CapturePaymentIntentRequest$clientToken": "<p>Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically.</p> <p>An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture.</p>",
         "CreateABTestRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>",
+        "CreateBuyerApprovalUrlRequest$clientToken": "<p>Idempotency token used to replay the original created URL response.</p>",
         "CreatePaymentInstrumentRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CreatePaymentIntentRequest$clientToken": "<p>Idempotency token to ensure request uniqueness.</p>",
         "CreatePaymentSessionRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "InitiatePaymentIntentRequest$clientToken": "<p>Idempotency token to ensure request uniqueness.</p>",
         "ProcessPaymentRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "SaveBrowserSessionProfileRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, Amazon Bedrock AgentCore ignores the request, but does not return an error.</p>",
         "StartBatchEvaluationRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>",
@@ -1120,6 +1221,14 @@
       "base": null,
       "refs": {}
     },
+    "CreateBuyerApprovalUrlRequest": {
+      "base": "<p>Request structure for creating a Buyer Approval URL.</p>",
+      "refs": {}
+    },
+    "CreateBuyerApprovalUrlResponse": {
+      "base": "<p>Response structure containing the opaque Buyer Approval URL.</p>",
+      "refs": {}
+    },
     "CreateEventInput": {
       "base": null,
       "refs": {}
@@ -1134,6 +1243,14 @@
     },
     "CreatePaymentInstrumentResponse": {
       "base": "<p>Response structure for creating a payment instrument.</p>",
+      "refs": {}
+    },
+    "CreatePaymentIntentRequest": {
+      "base": "<p>Request structure for creating a payment intent</p>",
+      "refs": {}
+    },
+    "CreatePaymentIntentResponse": {
+      "base": "<p>Response structure for creating a payment intent</p>",
       "refs": {}
     },
     "CreatePaymentSessionRequest": {
@@ -1332,8 +1449,11 @@
         "AvailableLimits$updatedAt": "<p>The timestamp when the available limits were last updated.</p>",
         "BrowserSessionSummary$createdAt": "<p>The timestamp when the browser session was created. This value is in ISO 8601 format.</p>",
         "BrowserSessionSummary$lastUpdatedAt": "<p>The timestamp when the browser session was last updated. This value is in ISO 8601 format.</p>",
+        "Capture$createdAt": "<p>The timestamp when this capture was created.</p>",
+        "Capture$updatedAt": "<p>The timestamp when this capture was last updated.</p>",
         "CodeInterpreterSessionSummary$createdAt": "<p>The timestamp when the code interpreter session was created. This value is in ISO 8601 format.</p>",
         "CodeInterpreterSessionSummary$lastUpdatedAt": "<p>The timestamp when the code interpreter session was last updated. This value is in ISO 8601 format.</p>",
+        "CreateBuyerApprovalUrlResponse$expiresAt": "<p>Deadline for the first redemption of this URL.</p>",
         "GetBrowserSessionResponse$createdAt": "<p>The time at which the browser session was created.</p>",
         "GetBrowserSessionResponse$lastUpdatedAt": "<p>The time at which the browser session was last updated.</p>",
         "GetCodeInterpreterSessionResponse$createdAt": "<p>The time at which the code interpreter session was created.</p>",
@@ -1341,6 +1461,8 @@
         "PaymentInstrument$updatedAt": "<p>The timestamp when this payment instrument was last updated.</p>",
         "PaymentInstrumentSummary$createdAt": "<p>The timestamp when this payment instrument was created.</p>",
         "PaymentInstrumentSummary$updatedAt": "<p>The timestamp when this payment instrument was last updated.</p>",
+        "PaymentIntent$createdAt": "<p>The timestamp when this payment intent was created.</p>",
+        "PaymentIntent$updatedAt": "<p>The timestamp when this payment intent was last updated.</p>",
         "PaymentSession$createdAt": "<p>The timestamp when the session was created.</p>",
         "PaymentSession$updatedAt": "<p>The timestamp when the session was last updated.</p>",
         "PaymentSessionSummary$createdAt": "<p>The timestamp when the session was created.</p>",
@@ -1348,7 +1470,7 @@
         "ProcessPaymentResponse$createdAt": "<p>The timestamp when the payment was created.</p>",
         "ProcessPaymentResponse$updatedAt": "<p>The timestamp when the payment was last updated.</p>",
         "PublishedDateFilter$publishedAfter": "<p>The earliest publication time of the results, inclusive.</p>",
-        "PublishedDateFilter$publishedBefore": "<p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>",
+        "PublishedDateFilter$publishedBefore": "<p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>",
         "RegistryRecordSummary$createdAt": "<p> The date and time when the registry record was created.</p>",
         "RegistryRecordSummary$updatedAt": "<p> The date and time when the registry record was last updated.</p>",
         "SaveBrowserSessionProfileResponse$lastUpdatedAt": "<p>The timestamp when the browser profile was last updated. This value is in ISO 8601 format.</p>",
@@ -2269,6 +2391,14 @@
       "base": "<p>Response structure for getting a payment instrument.</p>",
       "refs": {}
     },
+    "GetPaymentIntentRequest": {
+      "base": "<p>Request structure for getting a payment intent</p>",
+      "refs": {}
+    },
+    "GetPaymentIntentResponse": {
+      "base": "<p>Response structure for getting a payment intent</p>",
+      "refs": {}
+    },
     "GetPaymentSessionRequest": {
       "base": "<p>Request structure for getting a payment session.</p>",
       "refs": {}
@@ -2977,6 +3107,14 @@
       "refs": {
         "IngestPayloadList$member": null
       }
+    },
+    "InitiatePaymentIntentRequest": {
+      "base": "<p>Request structure for initiating a payment intent with a connector</p>",
+      "refs": {}
+    },
+    "InitiatePaymentIntentResponse": {
+      "base": "<p>Response structure for initiating a payment intent</p>",
+      "refs": {}
     },
     "InlineContent": {
       "base": null,
@@ -3710,6 +3848,7 @@
       "refs": {
         "ContentBlock$size": "<p>The size of the content in bytes.</p>",
         "HarnessStreamMetrics$latencyMs": "<p>The end-to-end latency of the invocation in milliseconds.</p>",
+        "PayPalTokenResponseOutput$tokenExpiry": "<p>Unix timestamp (seconds) when the bearer token expires.</p>",
         "StripePrivyTokenResponseOutput$requestExpiry": "<p>Unix timestamp in milliseconds when the authorization signature expires.</p>"
       }
     },
@@ -3956,6 +4095,24 @@
         "MemoryRecordSummary$memoryStrategyId": "<p>The identifier of the memory strategy associated with this record.</p>",
         "MemoryRecordUpdateInput$memoryStrategyId": "<p>The updated ID of the memory strategy that defines how this memory record is grouped.</p>",
         "SearchCriteria$memoryStrategyId": "<p>The memory strategy identifier to filter memory records by.</p>"
+      }
+    },
+    "Merchant": {
+      "base": "<p>A merchant (payee) that receives the payment. Copied into the Payment Mandate <code>payee</code> from trusted server state when the buyer confirms; the agent does not supply it at authorization.</p>",
+      "refs": {
+        "PaymentIntentCheckoutDetails$merchant": "<p>The merchant (payee) that receives this payment. The service copies it into the Payment Mandate <code>payee</code> when the buyer confirms, so the payee is trusted server state — the agent does not supply it at authorization.</p>"
+      }
+    },
+    "MerchantName": {
+      "base": "<p>The merchant (payee) name. Shown to the buyer on the Trusted Surface.</p>",
+      "refs": {
+        "Merchant$name": "<p>The merchant name. The widget shows it to the buyer on the Trusted Surface.</p>"
+      }
+    },
+    "MerchantWebsite": {
+      "base": "<p>The merchant (payee) website URL. Shown so the buyer can confirm the payee.</p>",
+      "refs": {
+        "Merchant$website": "<p>The optional website URL. The widget shows it so the buyer can confirm the payee.</p>"
       }
     },
     "MessageMetadata": {
@@ -4369,10 +4526,71 @@
         "RetrieveMemoryRecordsOutput$nextToken": "<p>The token to use in a subsequent request to get the next set of results. This value is null when there are no more results to return.</p>"
       }
     },
+    "PartnerAuthorizationReference": {
+      "base": "<p>Provider authorization reference produced at Authorize and consumed by CapturePaymentIntent (Stripe pi_, PayPal authorization_id, Amazon Pay chargeId).</p>",
+      "refs": {
+        "PaymentIntent$partnerAuthorizationReference": "<p>The provider authorization reference produced at Authorize (Stripe pi_, PayPal authorization_id, Amazon Pay chargeId). Consumed by CapturePaymentIntent and CancelPaymentIntent.</p>"
+      }
+    },
+    "PartnerCallbackResult": {
+      "base": "<p>Callback result returned by the payment partner after user selection. Content varies by partner (e.g., Amazon Pay checkoutSessionId).</p>",
+      "refs": {
+        "AuthorizePaymentIntentRequest$partnerCallbackResult": "<p>Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.</p>"
+      }
+    },
+    "PartnerCaptureReference": {
+      "base": "<p>Provider capture reference (Stripe pi/charge, PayPal capture id, Amazon Pay capture id).</p>",
+      "refs": {
+        "Capture$partnerCaptureReference": "<p>The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id).</p>"
+      }
+    },
+    "PartnerIntentData": {
+      "base": "<p>Partner intent data needed for frontend rendering. Structured JSON document from the partner. Sensitive: may carry a buyer-facing secret such as a Stripe PaymentIntent client secret.</p>",
+      "refs": {
+        "InitiatePaymentIntentResponse$partnerIntentData": "<p>Partner intent data needed for frontend rendering (stringified JSON or encrypted string). For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout Session URL the buyer opens to save a payment method with no charge — the setup Checkout Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent.</p>"
+      }
+    },
+    "PartnerIntentReference": {
+      "base": "<p>The partner's reference identifier for the intent, needed for frontend rendering.</p>",
+      "refs": {
+        "InitiatePaymentIntentResponse$partnerIntentReference": "<p>The partner reference identifier needed for frontend rendering.</p>",
+        "PaymentIntent$partnerIntentReference": "<p>The PSP session reference created by InitiatePaymentIntent.</p>"
+      }
+    },
     "PathPattern": {
       "base": null,
       "refs": {
         "TargetPathList$member": null
+      }
+    },
+    "PayPalBearerTokenType": {
+      "base": null,
+      "refs": {
+        "PayPalTokenResponseOutput$bearerToken": "<p>Bearer credential for the Authorization header. A short-lived OAuth2 access token minted from the merchant's clientId/clientSecret. The caller applies it as <code>Authorization: Bearer &lt;bearerToken&gt;</code>.</p>"
+      }
+    },
+    "PayPalEnvironmentType": {
+      "base": "<p>PayPal API environment. LIVE for production (api-m.paypal.com), SANDBOX for test (api-m.sandbox.paypal.com).</p>",
+      "refs": {
+        "PayPalTokenResponseOutput$environment": "<p>The provider's PayPal environment. The bearer is valid only against this environment's API: https://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com for SANDBOX.</p>"
+      }
+    },
+    "PayPalScopeType": {
+      "base": null,
+      "refs": {
+        "PayPalTokenResponseOutput$scope": "<p>Space-delimited OAuth2 scopes granted to the token, when PayPal returns them.</p>"
+      }
+    },
+    "PayPalTokenRequestInput": {
+      "base": "<p>PayPal token request. Takes no parameters. The service mints a short-lived OAuth2 bearer from the credential provider's PayPal client ID and client secret.</p>",
+      "refs": {
+        "PaymentTokenRequestInput$payPalTokenRequest": "<p>Request for a short-lived PayPal OAuth2 access token.</p>"
+      }
+    },
+    "PayPalTokenResponseOutput": {
+      "base": "<p>PayPal token response carrying the short-lived OAuth2 bearer and the environment it is valid in.</p>",
+      "refs": {
+        "PaymentTokenResponseOutput$payPalTokenResponse": "<p>The short-lived PayPal OAuth2 access token and the environment it is valid in.</p>"
       }
     },
     "PayloadType": {
@@ -4391,11 +4609,18 @@
     "PaymentAgentName": {
       "base": "<p>The agent name associated with the payment request.</p>",
       "refs": {
+        "AuthorizePaymentIntentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
+        "CancelPaymentIntentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
+        "CapturePaymentIntentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
+        "CreateBuyerApprovalUrlRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "CreatePaymentInstrumentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
+        "CreatePaymentIntentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "CreatePaymentSessionRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "GetPaymentInstrumentBalanceRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "GetPaymentInstrumentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
+        "GetPaymentIntentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "GetPaymentSessionRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
+        "InitiatePaymentIntentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "ListPaymentInstrumentsRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "ListPaymentSessionsRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>",
         "ProcessPaymentRequest$agentName": "<p>The agent name associated with this request, used for observability.</p>"
@@ -4405,18 +4630,21 @@
       "base": null,
       "refs": {
         "CreatePaymentInstrumentRequest$paymentConnectorId": "<p>The ID of the payment connector to use for this instrument.</p>",
+        "CreatePaymentIntentRequest$paymentConnectorId": "<p>The connector used for this payment intent.</p>",
         "DeletePaymentInstrumentRequest$paymentConnectorId": "<p>The payment connector ID. Must match the instrument's paymentConnectorId.</p>",
         "GetPaymentInstrumentBalanceRequest$paymentConnectorId": "<p>The ID of the payment connector associated with this instrument.</p>",
         "GetPaymentInstrumentRequest$paymentConnectorId": "<p>The ID of the payment connector.</p>",
+        "InitiatePaymentIntentResponse$paymentConnectorId": "<p>The ID of the payment connector that was initiated.</p>",
         "ListPaymentInstrumentsRequest$paymentConnectorId": "<p>The ID of the payment connector to filter by.</p>",
         "PaymentInstrument$paymentConnectorId": "<p>The ID of the payment connector associated with this instrument.</p>",
-        "PaymentInstrumentSummary$paymentConnectorId": "<p>The ID of the payment connector associated with this instrument.</p>"
+        "PaymentInstrumentSummary$paymentConnectorId": "<p>The ID of the payment connector associated with this instrument.</p>",
+        "PaymentIntent$paymentConnectorId": "<p>The single connector selected when this payment intent was created.</p>"
       }
     },
     "PaymentDocument": {
       "base": "<p>Custom document type for payment payloads.</p>",
       "refs": {
-        "AwsBillingX402PaymentInput$payload": "<p>The seller's x402 payment requirement for AWS Billing, passed unchanged as a JSON object. The service reads the seller-signed quote token from <code>extra.quoteToken</code> and returns a <code>ValidationException</code> if it is missing or invalid. Any change to the quote token invalidates its signature.</p>",
+        "AwsBillingX402PaymentInput$payload": "<p>The seller's x402 payment requirement for Amazon Web Services Billing, passed unchanged as a JSON object. The service reads the seller-signed quote token from <code>extra.quoteToken</code> and returns a <code>ValidationException</code> if it is missing or invalid. Any change to the quote token invalidates its signature.</p>",
         "CryptoX402PaymentInput$payload": "<p>The X402 payment payload.</p>",
         "CryptoX402PaymentOutput$payload": "<p>The X402 payment response payload.</p>"
       }
@@ -4456,7 +4684,7 @@
         "GetPaymentInstrumentRequest$paymentInstrumentId": "<p>The ID of the payment instrument to retrieve.</p>",
         "PaymentInstrument$paymentInstrumentId": "<p>The unique identifier for this payment instrument.</p>",
         "PaymentInstrumentSummary$paymentInstrumentId": "<p>The unique identifier for this payment instrument.</p>",
-        "ProcessPaymentRequest$paymentInstrumentId": "<p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an AWS Billing payment connector.</p>",
+        "ProcessPaymentRequest$paymentInstrumentId": "<p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>",
         "ProcessPaymentResponse$paymentInstrumentId": "<p>The ID of the payment instrument used. For the <code>AWS_BILLING_X402</code> payment type, this is the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>.</p>"
       }
     },
@@ -4488,20 +4716,117 @@
         "PaymentInstrumentSummary$paymentInstrumentType": "<p>The type of payment instrument (e.g., EMBEDDED_CRYPTO_WALLET).</p>"
       }
     },
+    "PaymentIntent": {
+      "base": "<p>Represents a payment intent</p>",
+      "refs": {
+        "AuthorizePaymentIntentResponse$paymentIntent": "<p>The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for INSTANT). For INSTANT, if the provider accepted the capture but has not settled it (capture status CAPTURE_PENDING), the intent stays INITIATED; call AuthorizePaymentIntent again to refresh it. Its partnerAuthorizationReference carries the provider authorization reference.</p>",
+        "CancelPaymentIntentResponse$paymentIntent": "<p>The updated payment intent (status CANCELLED).</p>",
+        "CapturePaymentIntentResponse$paymentIntent": "<p>The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up).</p>",
+        "CreatePaymentIntentResponse$paymentIntent": "<p>The payment intent that you created.</p>",
+        "GetPaymentIntentResponse$paymentIntent": "<p>The requested payment intent.</p>"
+      }
+    },
+    "PaymentIntentAmount": {
+      "base": "<p>Money amount with currency for payment intents, captures, and the mandates and buyer approvals that bind to them. Separate from <code>Amount</code>, which payment sessions use, so the currencies supported for traditional commerce can grow without widening session budgets.</p>",
+      "refs": {
+        "Capture$captureAmount": "<p>The amount captured.</p>",
+        "CapturePaymentIntentRequest$captureAmount": "<p>The amount to capture. Omit to capture the remaining authorized amount.</p>",
+        "PaymentIntent$authorizedAmount": "<p>The amount held at Authorize (for FUTURE); normally equal to checkoutDetails.totalAmount.</p>",
+        "PaymentIntent$capturedAmount": "<p>The cumulative amount captured across all captures (aggregate roll-up).</p>",
+        "PaymentIntentAmountBreakdown$shipping": "<p>The shipping charge for the order.</p>",
+        "PaymentIntentAmountBreakdown$tax": "<p>The tax charged on the order.</p>",
+        "PaymentIntentAmountBreakdown$discount": "<p>The discount applied to the order, as a positive amount that is subtracted from the total.</p>",
+        "PaymentIntentCheckoutDetails$totalAmount": "<p>The total amount for this payment intent.</p>",
+        "PaymentLineItem$amount": "<p>The unit price of one item. The line total is <code>amount</code> × <code>quantity</code>.</p>"
+      }
+    },
+    "PaymentIntentAmountBreakdown": {
+      "base": "<p>The non-item parts of a payment intent's total. Each amount is optional, must be zero or more, and must be in the same currency as <code>totalAmount</code>.</p>",
+      "refs": {
+        "PaymentIntentCheckoutDetails$amountBreakdown": "<p>The shipping, tax and discount that make up <code>totalAmount</code> alongside the line items. Optional; absent means none of them apply.</p>"
+      }
+    },
+    "PaymentIntentCheckoutDetails": {
+      "base": "<p>Checkout details for a payment intent</p>",
+      "refs": {
+        "CreatePaymentIntentRequest$checkoutDetails": "<p>The checkout details for this payment intent including line items and total amount.</p>",
+        "PaymentIntent$checkoutDetails": "<p>The checkout details for this payment intent.</p>"
+      }
+    },
+    "PaymentIntentCurrency": {
+      "base": "<p>Currency codes supported for payment intents. The charge currency must be one the merchant's payment partner account accepts.</p>",
+      "refs": {
+        "PaymentIntentAmount$currency": "<p>The currency code for this amount.</p>"
+      }
+    },
+    "PaymentIntentId": {
+      "base": null,
+      "refs": {
+        "AuthorizePaymentIntentRequest$paymentIntentId": "<p>The ID of the payment intent to authorize (must be in INITIATED status).</p>",
+        "CancelPaymentIntentRequest$paymentIntentId": "<p>The ID of the payment intent to cancel.</p>",
+        "CapturePaymentIntentRequest$paymentIntentId": "<p>The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).</p>",
+        "CreateBuyerApprovalUrlRequest$paymentIntentId": "<p>The ID of the payment intent whose current version requires approval.</p>",
+        "CreateBuyerApprovalUrlResponse$paymentIntentId": "<p>The ID of the payment intent the buyer approval URL is for.</p>",
+        "GetPaymentIntentRequest$paymentIntentId": "<p>The ID of the payment intent to retrieve.</p>",
+        "InitiatePaymentIntentRequest$paymentIntentId": "<p>The ID of the payment intent to initiate.</p>",
+        "InitiatePaymentIntentResponse$paymentIntentId": "<p>The ID of the payment intent that was initiated.</p>",
+        "PaymentIntent$paymentIntentId": "<p>The unique identifier for this payment intent.</p>"
+      }
+    },
+    "PaymentIntentStatus": {
+      "base": "<p>The status of a payment intent</p>",
+      "refs": {
+        "PaymentIntent$status": "<p>The current status of this payment intent.</p>"
+      }
+    },
+    "PaymentIntentVersion": {
+      "base": "<p>Immutable business version of a PaymentIntent.</p>",
+      "refs": {
+        "CreateBuyerApprovalUrlResponse$paymentIntentVersion": "<p>The version of the payment intent that the buyer approves through this URL.</p>",
+        "PaymentIntent$version": "<p>The immutable version represented by this response.</p>"
+      }
+    },
+    "PaymentLineItem": {
+      "base": "<p>A line item in a payment intent</p>",
+      "refs": {
+        "PaymentLineItems$member": null
+      }
+    },
+    "PaymentLineItemQuantityInteger": {
+      "base": null,
+      "refs": {
+        "PaymentLineItem$quantity": "<p>The quantity of this line item. Defaults to 1 if not specified.</p>"
+      }
+    },
+    "PaymentLineItems": {
+      "base": "<p>List of line items in a payment intent</p>",
+      "refs": {
+        "PaymentIntentCheckoutDetails$lineItems": "<p>The line items included in this payment intent. When present, the service requires the sum of <code>amount</code> × <code>quantity</code> across them, plus <code>amountBreakdown.shipping</code> and <code>amountBreakdown.tax</code>, minus <code>amountBreakdown.discount</code>, to equal <code>totalAmount</code>, or, for a SETUP intent whose <code>totalAmount</code> is an UPTO ceiling, not to exceed it.</p>"
+      }
+    },
     "PaymentManagerArn": {
       "base": null,
       "refs": {
+        "AuthorizePaymentIntentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
+        "CancelPaymentIntentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
+        "CapturePaymentIntentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
+        "CreateBuyerApprovalUrlRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
         "CreatePaymentInstrumentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment instrument.</p>",
+        "CreatePaymentIntentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
         "CreatePaymentSessionRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this session.</p>",
         "DeletePaymentInstrumentRequest$paymentManagerArn": "<p>The payment manager ARN. Must match the instrument's paymentManagerArn.</p>",
         "DeletePaymentSessionRequest$paymentManagerArn": "<p>The payment manager ARN. Must match the session's paymentManagerArn.</p>",
         "GetPaymentInstrumentBalanceRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment instrument.</p>",
         "GetPaymentInstrumentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment instrument.</p>",
+        "GetPaymentIntentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
         "GetPaymentSessionRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this session.</p>",
+        "InitiatePaymentIntentRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
+        "InitiatePaymentIntentResponse$paymentManagerArn": "<p>The ARN of the payment manager.</p>",
         "ListPaymentInstrumentsRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns the payment instruments.</p>",
         "ListPaymentSessionsRequest$paymentManagerArn": "<p>The ARN of the payment manager that owns the sessions.</p>",
         "PaymentInstrument$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment instrument.</p>",
         "PaymentInstrumentSummary$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment instrument.</p>",
+        "PaymentIntent$paymentManagerArn": "<p>The ARN of the payment manager that owns this payment intent.</p>",
         "PaymentSession$paymentManagerArn": "<p>The ARN of the payment manager that owns this session.</p>",
         "PaymentSessionSummary$paymentManagerArn": "<p>The ARN of the payment manager that owns this session.</p>",
         "ProcessPaymentRequest$paymentManagerArn": "<p>The ARN of the payment manager.</p>",
@@ -4854,6 +5179,12 @@
         "GetDatasetGenerationResponse$redactionSummary": "<p>A summary of what redaction found. Present only when the generation was started with redaction.</p>"
       }
     },
+    "ReferenceId": {
+      "base": "<p>The merchant's reference identifier for a payment intent, such as an order number. Some payment providers, such as PayPal, reject an identifier already used for a completed or voided payment.</p>",
+      "refs": {
+        "PaymentIntentCheckoutDetails$referenceId": "<p>The merchant's reference identifier. The service sends it to the payment provider. Optional.</p>"
+      }
+    },
     "RegistryArn": {
       "base": null,
       "refs": {
@@ -5009,6 +5340,12 @@
     "RetryableConflictException": {
       "base": "<p>The exception that occurs when there is a retryable conflict performing an operation. This is a temporary condition that may resolve itself with retries. We recommend implementing exponential backoff retry logic in your application.</p>",
       "refs": {}
+    },
+    "ReturnUrl": {
+      "base": "<p>URL for redirecting the end user after payment selection.</p>",
+      "refs": {
+        "PaymentIntentCheckoutDetails$returnUrl": "<p>The URL to redirect to after payment selection.</p>"
+      }
     },
     "RightExpression": {
       "base": "<p>Right expression of the <code>eventMetadata</code>filter.</p>",
@@ -5418,6 +5755,12 @@
         "AgentSkillsDescriptor$skillMd": "<p> The skill description in markdown format.</p>"
       }
     },
+    "Sku": {
+      "base": "<p>SKU identifier for a line item in a payment intent.</p>",
+      "refs": {
+        "PaymentLineItem$sku": "<p>The SKU identifier for this line item.</p>"
+      }
+    },
     "Span": {
       "base": null,
       "refs": {
@@ -5608,7 +5951,6 @@
         "AffectedSession$explanation": "<p>An explanation of how the failure manifested in this session.</p>",
         "AffectedSession$fixType": "<p>The type of fix recommended for this failure.</p>",
         "AffectedSession$recommendation": "<p>The specific fix recommendation for this session.</p>",
-        "Amount$value": "<p>The numeric value of the amount.</p>",
         "BatchCreateMemoryRecordsInput$clientToken": "<p>A unique, case-sensitive identifier to ensure idempotent processing of the batch request.</p>",
         "BrowserSessionSummary$browserIdentifier": "<p>The unique identifier of the browser associated with the session. This identifier specifies which browser environment is used for the session.</p>",
         "CloudWatchFilterConfigSessionIdsList$member": null,
@@ -5805,6 +6147,12 @@
         "MemoryRecordMetadataValue$stringListValue": "<p>A list of string values.</p>"
       }
     },
+    "StripeBearerTokenType": {
+      "base": null,
+      "refs": {
+        "StripeTokenResponseOutput$bearerToken": "<p>Bearer credential for the Authorization header. A merchant-created restricted key (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as <code>Authorization: Bearer &lt;bearerToken&gt;</code>.</p>"
+      }
+    },
     "StripePrivyAppIdType": {
       "base": null,
       "refs": {
@@ -5851,6 +6199,24 @@
       "base": "<p>Stripe Privy token response containing appId, basicAuthToken, and optionally authorizationSignature.</p>",
       "refs": {
         "PaymentTokenResponseOutput$stripePrivyTokenResponse": "<p>The Stripe Privy token response.</p>"
+      }
+    },
+    "StripePublishableKeyType": {
+      "base": "<p>Stripe publishable key (pk_live_* or pk_test_*). Not @sensitive: a publishable key is public by Stripe's design and is sent to browsers to initialize the Payment Element.</p>",
+      "refs": {
+        "StripeTokenResponseOutput$publishableKey": "<p>Stripe publishable key (pk_live_* or pk_test_*). Present only when one is stored on the provider. Public by design, so the caller returns it to the browser for the Payment Element.</p>"
+      }
+    },
+    "StripeTokenRequestInput": {
+      "base": "<p>Stripe token request. Intentionally empty: the vend takes no parameters.</p> <p>The member exists because paymentTokenRequest is @required and a union needs exactly one member set, so a Stripe caller has to select this one. Nothing about the request varies the result.</p> <p>No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the declared path cannot constrain anything. A signature is valid only over the call it was computed for; a restricted key is not, and the caller can send it to any path Stripe accepts. What limits a restricted key is the scope the merchant set on it in the Stripe Dashboard.</p> <p>No requestHost: there is a single Stripe host, api.stripe.com, in live and test mode alike, and the mode comes from the key rather than from the caller.</p>",
+      "refs": {
+        "PaymentTokenRequestInput$stripeTokenRequest": "<p>Request for the Stripe restricted key that the credential provider stores.</p>"
+      }
+    },
+    "StripeTokenResponseOutput": {
+      "base": "<p>Stripe token response carrying the bearer credential for the Authorization header.</p> <p>One member, because that is all a bearer partner needs. A MANUAL restricted key does not expire and only the merchant can revoke it, so there is no expiry to report. Task 06's QUICK_CREATE tokens do expire; adding an optional expiry member then is additive and breaks no client.</p>",
+      "refs": {
+        "PaymentTokenResponseOutput$stripeTokenResponse": "<p>The Stripe restricted key that the credential provider stores.</p>"
       }
     },
     "SubscriptionRequiredException": {
@@ -6268,13 +6634,20 @@
     "UserId": {
       "base": null,
       "refs": {
+        "AuthorizePaymentIntentRequest$userId": "<p>The user ID associated with this payment intent.</p>",
+        "CancelPaymentIntentRequest$userId": "<p>The user ID associated with this payment intent.</p>",
+        "CapturePaymentIntentRequest$userId": "<p>The user ID associated with this payment intent.</p>",
+        "CreateBuyerApprovalUrlRequest$userId": "<p>The user ID associated with this payment intent.</p>",
         "CreatePaymentInstrumentRequest$userId": "<p>The user ID associated with this payment instrument.</p>",
+        "CreatePaymentIntentRequest$userId": "<p>The user ID associated with this payment intent.</p>",
         "CreatePaymentSessionRequest$userId": "<p>The user ID associated with this payment session.</p>",
         "DeletePaymentInstrumentRequest$userId": "<p>The user ID making the delete request. Must match the instrument's userId.</p>",
         "DeletePaymentSessionRequest$userId": "<p>The user ID making the delete request. Must match the session's userId.</p>",
         "GetPaymentInstrumentBalanceRequest$userId": "<p>The user ID associated with this payment instrument.</p>",
         "GetPaymentInstrumentRequest$userId": "<p>The user ID associated with this payment instrument.</p>",
+        "GetPaymentIntentRequest$userId": "<p>The user ID associated with this payment intent.</p>",
         "GetPaymentSessionRequest$userId": "<p>The user ID associated with this payment session.</p>",
+        "InitiatePaymentIntentRequest$userId": "<p>The user ID associated with this payment intent.</p>",
         "ListPaymentInstrumentsRequest$userId": "<p>The user ID associated with the payment instruments.</p>",
         "ListPaymentSessionsRequest$userId": "<p>The user ID associated with the payment sessions.</p>",
         "PaymentInstrument$userId": "<p>The user ID associated with this payment instrument.</p>",

@@ -1,4 +1,517 @@
 {
   "version": "1.0",
-  "examples": {}
+  "examples": {
+    "AssociateRepositories": [
+      {
+        "input": {
+          "associatedRepositoryName": "my-free-repository",
+          "associatedRepositoryType": "FREE",
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM"
+        },
+        "output": {
+          "associatedRepositoryName": "my-free-repository",
+          "associatedRepositoryType": "FREE",
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM"
+        },
+        "description": "This example associates the free repository my-free-repository with the premium repository my-premium-repository in your default registry.",
+        "id": "associaterepositories-example-1",
+        "title": "To associate a free repository with a premium repository"
+      }
+    ],
+    "CreatePremiumRepository": [
+      {
+        "input": {
+          "catalogData": {
+            "architectures": [
+              "x86-64",
+              "ARM 64"
+            ],
+            "categories": [
+              "BASE_IMAGES",
+              "SECURITY"
+            ],
+            "description": "Hardened base image with premium support",
+            "operatingSystems": [
+              "Linux"
+            ]
+          },
+          "marketplaceProducts": [
+            "prod-ad8EXAMPLE651"
+          ],
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "catalogData": {
+            "architectures": [
+              "x86-64",
+              "ARM 64"
+            ],
+            "categories": [
+              "BASE_IMAGES",
+              "SECURITY"
+            ],
+            "description": "Hardened base image with premium support",
+            "operatingSystems": [
+              "Linux"
+            ]
+          },
+          "premiumRepository": {
+            "createdAt": "2026-11-03T00:00:00Z",
+            "marketplaceProducts": [
+              "prod-ad8EXAMPLE651"
+            ],
+            "registryId": "123456789012",
+            "repositoryArn": "arn:aws:ecr-public::123456789012:premium-repository/my-premium-repository",
+            "repositoryName": "my-premium-repository",
+            "repositoryUri": "ecr-premium.aws.com/example-alias/my-premium-repository",
+            "state": "DRAFT"
+          }
+        },
+        "description": "This example creates a premium repository called my-premium-repository and links it to one AWS Marketplace product. The new repository starts in the DRAFT state.",
+        "id": "createpremiumrepository-example-1",
+        "title": "To create a premium repository"
+      }
+    ],
+    "DeletePremiumRepository": [
+      {
+        "input": {
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "premiumRepository": {
+            "createdAt": "2026-11-03T00:00:00Z",
+            "registryId": "123456789012",
+            "repositoryArn": "arn:aws:ecr-public::123456789012:premium-repository/my-premium-repository",
+            "repositoryName": "my-premium-repository",
+            "repositoryUri": "ecr-premium.aws.com/example-alias/my-premium-repository"
+          }
+        },
+        "description": "This example deletes the empty premium repository my-premium-repository in your default registry.",
+        "id": "deletepremiumrepository-example-1",
+        "title": "To delete an empty premium repository"
+      }
+    ],
+    "DeletePremiumRepositoryPolicy": [
+      {
+        "input": {
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "policyText": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowDescribe\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/ExampleRole\"},\"Action\":[\"ecr-public:DescribePremiumRepositories\"]}]}",
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example deletes the repository policy of the premium repository my-premium-repository. The response returns the policy that was deleted.",
+        "id": "deletepremiumrepositorypolicy-example-1",
+        "title": "To delete the policy of a premium repository"
+      }
+    ],
+    "DescribeEntitledImageTags": [
+      {
+        "input": {
+          "registryAlias": "example-alias",
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "imageTagDetails": [
+            {
+              "createdAt": "2026-11-03T00:00:00Z",
+              "imageDetail": {
+                "artifactMediaType": "application/vnd.oci.image.config.v1+json",
+                "imageDigest": "sha256:f5c12bd3e4b8b1a2a3a5d5d0e6c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6",
+                "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+                "imagePushedAt": "2026-11-03T00:00:00Z",
+                "imageSizeInBytes": 31637045,
+                "imageStatus": "ACTIVE"
+              },
+              "imageTag": "1.0"
+            }
+          ],
+          "registryAlias": "example-alias",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example describes the image tags in the premium repository my-premium-repository, which you're entitled to through an AWS Marketplace purchase.",
+        "id": "describeentitledimagetags-example-1",
+        "title": "To describe the image tags in an entitled premium repository"
+      }
+    ],
+    "DescribeEntitledImages": [
+      {
+        "input": {
+          "registryAlias": "example-alias",
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "imageDetails": [
+            {
+              "artifactMediaType": "application/vnd.oci.image.config.v1+json",
+              "imageDigest": "sha256:f5c12bd3e4b8b1a2a3a5d5d0e6c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6",
+              "imageManifestMediaType": "application/vnd.oci.image.manifest.v1+json",
+              "imagePushedAt": "2026-11-03T00:00:00Z",
+              "imageSizeInBytes": 31637045,
+              "imageStatus": "ACTIVE",
+              "imageTags": [
+                "1.0",
+                "latest"
+              ],
+              "repositoryName": "my-premium-repository"
+            }
+          ],
+          "registryAlias": "example-alias",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example describes the images in the premium repository my-premium-repository, which you're entitled to through an AWS Marketplace purchase.",
+        "id": "describeentitledimages-example-1",
+        "title": "To describe the images in an entitled premium repository"
+      }
+    ],
+    "DescribeEntitledRepositories": [
+      {
+        "input": {},
+        "output": {
+          "repositories": [
+            {
+              "entitledViaProductId": "prod-ad8EXAMPLE651",
+              "registryAlias": "example-alias",
+              "registryDisplayName": "Example Publisher",
+              "repositoryArn": "arn:aws:ecr-public:::entitled-repository/example-alias/my-premium-repository",
+              "repositoryName": "my-premium-repository",
+              "repositoryUri": "ecr-premium.aws.com/example-alias/my-premium-repository",
+              "state": "AVAILABLE"
+            }
+          ]
+        },
+        "description": "This example lists the premium repositories that you're entitled to through active AWS Marketplace purchases.",
+        "id": "describeentitledrepositories-example-1",
+        "title": "To list the premium repositories you're entitled to"
+      }
+    ],
+    "DescribeImageScanFindings": [
+      {
+        "input": {
+          "imageId": {
+            "imageDigest": "sha256:f5c12bd3e4b8b1a2a3a5d5d0e6c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6"
+          },
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM"
+        },
+        "output": {
+          "imageId": {
+            "imageDigest": "sha256:f5c12bd3e4b8b1a2a3a5d5d0e6c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6"
+          },
+          "imageScanFindings": {
+            "findingSeverityCounts": {
+              "HIGH": 1
+            },
+            "findings": [
+              {
+                "type": "PACKAGE_VULNERABILITY",
+                "awsAccountId": "123456789012",
+                "description": "An example vulnerability in the openssl package.",
+                "exploitAvailable": "NO",
+                "findingId": "EXAMPLE1234567890abcdef",
+                "firstObservedAt": "2026-11-04T00:00:00Z",
+                "fixAvailable": "YES",
+                "lastObservedAt": "2026-11-04T00:00:00Z",
+                "packageVulnerabilityDetails": {
+                  "source": "NVD",
+                  "vendorSeverity": "HIGH",
+                  "vulnerabilityId": "CVE-2026-12345",
+                  "vulnerablePackages": [
+                    {
+                      "version": "3.0.1",
+                      "name": "openssl",
+                      "arch": "x86_64",
+                      "fixedInVersion": "3.0.2",
+                      "packageManager": "OS"
+                    }
+                  ]
+                },
+                "remediation": {
+                  "recommendation": {
+                    "text": "Upgrade openssl to version 3.0.2 or later."
+                  }
+                },
+                "score": 7.5,
+                "severity": "HIGH",
+                "status": "ACTIVE",
+                "title": "CVE-2026-12345 - openssl",
+                "updatedAt": "2026-11-04T00:00:00Z"
+              }
+            ],
+            "imageScanCompletedAt": "2026-11-04T00:00:00Z",
+            "vulnerabilitySourceUpdatedAt": "2026-11-04T00:00:00Z"
+          },
+          "imageScanStatus": {
+            "description": "Continuous scan is selected for image.",
+            "status": "ACTIVE"
+          },
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example describes the vulnerability scan findings for an image in the premium repository my-premium-repository.",
+        "id": "describeimagescanfindings-example-1",
+        "title": "To describe the scan findings for an image in a premium repository"
+      }
+    ],
+    "DescribePremiumRepositories": [
+      {
+        "input": {},
+        "output": {
+          "repositories": [
+            {
+              "associatedRepositories": [
+                {
+                  "repositoryName": "my-free-repository",
+                  "repositoryType": "FREE"
+                }
+              ],
+              "createdAt": "2026-11-03T00:00:00Z",
+              "marketplaceProducts": [
+                "prod-ad8EXAMPLE651",
+                "prod-9f2EXAMPLE108"
+              ],
+              "registryId": "123456789012",
+              "repositoryArn": "arn:aws:ecr-public::123456789012:premium-repository/my-premium-repository",
+              "repositoryName": "my-premium-repository",
+              "repositoryUri": "ecr-premium.aws.com/example-alias/my-premium-repository",
+              "state": "AVAILABLE"
+            }
+          ]
+        },
+        "description": "This example describes all of the premium repositories in your default registry.",
+        "id": "describepremiumrepositories-example-1",
+        "title": "To describe the premium repositories in a registry"
+      }
+    ],
+    "DisassociateRepositories": [
+      {
+        "input": {
+          "associatedRepositoryName": "my-free-repository",
+          "associatedRepositoryType": "FREE",
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM"
+        },
+        "output": {
+          "associatedRepositoryName": "my-free-repository",
+          "associatedRepositoryType": "FREE",
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM"
+        },
+        "description": "This example removes the association between the premium repository my-premium-repository and the free repository my-free-repository.",
+        "id": "disassociaterepositories-example-1",
+        "title": "To disassociate a free repository from a premium repository"
+      }
+    ],
+    "GetDownloadUrlForPublisherReport": [
+      {
+        "input": {
+          "reportId": "k3x9q0m2v7b1n8z4c6w5ta"
+        },
+        "output": {
+          "downloadUrl": "https://example-bucket.s3.us-east-1.amazonaws.com/123456789012/reports/SUMMARY/MONTHLY/2026-10-01/k3x9q0m2v7b1n8z4c6w5ta.csv.gz?X-Amz-Expires=3600&X-Amz-Signature=EXAMPLE",
+          "reportId": "k3x9q0m2v7b1n8z4c6w5ta"
+        },
+        "description": "This example returns a URL that you can use to download a publisher report.",
+        "id": "getdownloadurlforpublisherreport-example-1",
+        "title": "To get a download URL for a publisher report"
+      }
+    ],
+    "GetPremiumRepositoryCatalogData": [
+      {
+        "input": {
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "catalogData": {
+            "architectures": [
+              "x86-64",
+              "ARM 64"
+            ],
+            "categories": [
+              "BASE_IMAGES",
+              "SECURITY"
+            ],
+            "description": "Hardened base image with premium support",
+            "operatingSystems": [
+              "Linux"
+            ]
+          },
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example gets the catalog data for the premium repository my-premium-repository.",
+        "id": "getpremiumrepositorycatalogdata-example-1",
+        "title": "To get the catalog data for a premium repository"
+      }
+    ],
+    "GetPremiumRepositoryPolicy": [
+      {
+        "input": {
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "policyText": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowDescribe\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/ExampleRole\"},\"Action\":[\"ecr-public:DescribePremiumRepositories\"]}]}",
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example gets the repository policy of the premium repository my-premium-repository.",
+        "id": "getpremiumrepositorypolicy-example-1",
+        "title": "To get the policy of a premium repository"
+      }
+    ],
+    "ListPublisherReports": [
+      {
+        "input": {
+          "granularity": "MONTHLY",
+          "reportType": "SUMMARY"
+        },
+        "output": {
+          "reports": [
+            {
+              "createdAt": "2026-11-01T00:00:00Z",
+              "granularity": "MONTHLY",
+              "period": {
+                "endDate": "2026-10-31",
+                "startDate": "2026-10-01"
+              },
+              "reportId": "k3x9q0m2v7b1n8z4c6w5ta",
+              "reportType": "SUMMARY",
+              "sizeInBytes": 20480
+            }
+          ]
+        },
+        "description": "This example lists the monthly summary publisher reports that are available for your public registry.",
+        "id": "listpublisherreports-example-1",
+        "title": "To list the monthly summary reports for a registry"
+      }
+    ],
+    "PutPremiumRepositoryCatalogData": [
+      {
+        "input": {
+          "catalogData": {
+            "architectures": [
+              "x86-64",
+              "ARM 64"
+            ],
+            "categories": [
+              "BASE_IMAGES",
+              "SECURITY"
+            ],
+            "description": "Hardened base image with premium support",
+            "operatingSystems": [
+              "Linux"
+            ]
+          },
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "catalogData": {
+            "architectures": [
+              "x86-64",
+              "ARM 64"
+            ],
+            "categories": [
+              "BASE_IMAGES",
+              "SECURITY"
+            ],
+            "description": "Hardened base image with premium support",
+            "operatingSystems": [
+              "Linux"
+            ]
+          },
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example sets the catalog data for the premium repository my-premium-repository. The new catalog data replaces the existing catalog data.",
+        "id": "putpremiumrepositorycatalogdata-example-1",
+        "title": "To set the catalog data for a premium repository"
+      }
+    ],
+    "PutPremiumRepositoryProducts": [
+      {
+        "input": {
+          "marketplaceProducts": [
+            "prod-ad8EXAMPLE651",
+            "prod-9f2EXAMPLE108"
+          ],
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "marketplaceProducts": [
+            "prod-ad8EXAMPLE651",
+            "prod-9f2EXAMPLE108"
+          ],
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example adds the AWS Marketplace product prod-9f2EXAMPLE108 to the premium repository my-premium-repository. You must provide the full list of products, so the request also includes the existing product prod-ad8EXAMPLE651.",
+        "id": "putpremiumrepositoryproducts-example-1",
+        "title": "To add a product to a premium repository"
+      }
+    ],
+    "SetImageStatus": [
+      {
+        "input": {
+          "deprecationPeriodDays": 90,
+          "imageId": {
+            "imageDigest": "sha256:f5c12bd3e4b8b1a2a3a5d5d0e6c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6"
+          },
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM",
+          "status": "DEPRECATED"
+        },
+        "output": {
+          "imageId": {
+            "imageDigest": "sha256:f5c12bd3e4b8b1a2a3a5d5d0e6c4b3a2f1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6"
+          },
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM",
+          "scheduledDeletionAt": "2027-02-01T17:42:10Z",
+          "status": "DEPRECATED"
+        },
+        "description": "This example deprecates an image in the premium repository my-premium-repository with a 90-day deprecation period. Amazon ECR deletes the image within 24 hours after the scheduled deletion time.",
+        "id": "setimagestatus-example-1",
+        "title": "To deprecate an image in a premium repository"
+      }
+    ],
+    "SetPremiumRepositoryPolicy": [
+      {
+        "input": {
+          "policyText": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowDescribe\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/ExampleRole\"},\"Action\":[\"ecr-public:DescribePremiumRepositories\"]}]}",
+          "repositoryName": "my-premium-repository"
+        },
+        "output": {
+          "policyText": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowDescribe\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/ExampleRole\"},\"Action\":[\"ecr-public:DescribePremiumRepositories\"]}]}",
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository"
+        },
+        "description": "This example sets a repository policy on the premium repository my-premium-repository.",
+        "id": "setpremiumrepositorypolicy-example-1",
+        "title": "To set the policy of a premium repository"
+      }
+    ],
+    "SetRepositoryState": [
+      {
+        "input": {
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM",
+          "state": "AVAILABLE"
+        },
+        "output": {
+          "registryId": "123456789012",
+          "repositoryName": "my-premium-repository",
+          "repositoryType": "PREMIUM",
+          "state": "AVAILABLE"
+        },
+        "description": "This example moves the premium repository my-premium-repository from the DRAFT state to the AVAILABLE state.",
+        "id": "setrepositorystate-example-1",
+        "title": "To make a premium repository available"
+      }
+    ]
+  }
 }

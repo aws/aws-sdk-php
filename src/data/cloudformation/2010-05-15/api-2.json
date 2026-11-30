@@ -1632,7 +1632,8 @@
         "REGISTERED",
         "ACTIVATED",
         "THIRD_PARTY",
-        "AWS_TYPES"
+        "AWS_TYPES",
+        "AWS_MANAGED"
       ]
     },
     "CausingEntity":{"type":"string"},
@@ -2944,6 +2945,13 @@
         "UnsupportedTarget"
       ]
     },
+    "HookCategory":{
+      "type":"string",
+      "enum":[
+        "MANAGED",
+        "CUSTOM"
+      ]
+    },
     "HookFailureMode":{
       "type":"string",
       "enum":[
@@ -3001,7 +3009,8 @@
         "TargetType":{"shape":"ListHookResultsTargetType"},
         "TargetId":{"shape":"HookResultId"},
         "TypeArn":{"shape":"HookTypeArn"},
-        "HookExecutionTarget":{"shape":"HookResultId"}
+        "HookExecutionTarget":{"shape":"HookResultId"},
+        "HookCategory":{"shape":"HookCategory"}
       }
     },
     "HookStatus":{
@@ -3253,7 +3262,8 @@
         "TargetId":{"shape":"HookResultId"},
         "TypeArn":{"shape":"HookTypeArn"},
         "Status":{"shape":"HookStatus"},
-        "NextToken":{"shape":"NextToken"}
+        "NextToken":{"shape":"NextToken"},
+        "HookCategory":{"shape":"HookCategory"}
       }
     },
     "ListHookResultsOutput":{

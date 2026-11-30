@@ -5,6 +5,26 @@ use Aws\AwsClient;
 
 /**
  * This client is used to interact with the **Amazon Bedrock AgentCore Data Plane Fronting Layer** service.
+ * @method \Aws\Result authorizePaymentIntent(array $args = [])
+ * @phpstan-method \Aws\Result authorizePaymentIntent(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     partnerCallbackResult?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise authorizePaymentIntentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise authorizePaymentIntentAsync(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     partnerCallbackResult?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result batchCreateMemoryRecords(array $args = [])
  * @phpstan-method \Aws\Result batchCreateMemoryRecords(array{
  *     memoryId?: string,
@@ -73,6 +93,44 @@ use Aws\AwsClient;
  *     recordExpirySpecification?: array{recordExpiryDurationDays?: int, action?: 'REMOVE', ...},
  *     ...,
  * } $args = [])
+ * @method \Aws\Result cancelPaymentIntent(array $args = [])
+ * @phpstan-method \Aws\Result cancelPaymentIntent(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise cancelPaymentIntentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise cancelPaymentIntentAsync(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result capturePaymentIntent(array $args = [])
+ * @phpstan-method \Aws\Result capturePaymentIntent(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     captureAmount?: array{value?: string, currency?: 'EUR'|'USD', ...},
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise capturePaymentIntentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise capturePaymentIntentAsync(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     captureAmount?: array{value?: string, currency?: 'EUR'|'USD', ...},
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result completeResourceTokenAuth(array $args = [])
  * @phpstan-method \Aws\Result completeResourceTokenAuth(array{userIdentifier?: array{userToken?: string, userId?: string, ...}, sessionUri?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise completeResourceTokenAuthAsync(array $args = [])
@@ -103,6 +161,26 @@ use Aws\AwsClient;
  *     enableOnCreate?: bool,
  *     clientToken?: string,
  *     tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createBuyerApprovalUrl(array $args = [])
+ * @phpstan-method \Aws\Result createBuyerApprovalUrl(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     parentOrigin?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createBuyerApprovalUrlAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createBuyerApprovalUrlAsync(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     parentOrigin?: string,
+ *     clientToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createEvent(array $args = [])
@@ -170,6 +248,46 @@ use Aws\AwsClient;
  *         },
  *         ...,
  *     },
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createPaymentIntent(array $args = [])
+ * @phpstan-method \Aws\Result createPaymentIntent(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentConnectorId?: string,
+ *     checkoutDetails?: array{
+ *         lineItems?: list<array>,
+ *         totalAmount?: array{value?: string, currency?: 'EUR'|'USD', ...},
+ *         amountBreakdown?: array{shipping?: array, tax?: array, discount?: array, ...},
+ *         amountMode?: 'EXACT'|'UPTO',
+ *         returnUrl?: string,
+ *         referenceId?: string,
+ *         merchant?: array{name?: string, website?: string, ...},
+ *         ...,
+ *     },
+ *     captureStrategy?: 'FUTURE'|'INSTANT'|'SETUP',
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createPaymentIntentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createPaymentIntentAsync(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentConnectorId?: string,
+ *     checkoutDetails?: array{
+ *         lineItems?: list<array>,
+ *         totalAmount?: array{value?: string, currency?: 'EUR'|'USD', ...},
+ *         amountBreakdown?: array{shipping?: array, tax?: array, discount?: array, ...},
+ *         amountMode?: 'EXACT'|'UPTO',
+ *         returnUrl?: string,
+ *         referenceId?: string,
+ *         merchant?: array{name?: string, website?: string, ...},
+ *         ...,
+ *     },
+ *     captureStrategy?: 'FUTURE'|'INSTANT'|'SETUP',
  *     clientToken?: string,
  *     ...,
  * } $args = [])
@@ -333,6 +451,10 @@ use Aws\AwsClient;
  *     token?: 'USDC',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result getPaymentIntent(array $args = [])
+ * @phpstan-method \Aws\Result getPaymentIntent(array{userId?: string, agentName?: string, paymentManagerArn?: string, paymentIntentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getPaymentIntentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getPaymentIntentAsync(array{userId?: string, agentName?: string, paymentManagerArn?: string, paymentIntentId?: string, ...} $args = [])
  * @method \Aws\Result getPaymentSession(array $args = [])
  * @phpstan-method \Aws\Result getPaymentSession(array{userId?: string, agentName?: string, paymentManagerArn?: string, paymentSessionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getPaymentSessionAsync(array $args = [])
@@ -395,6 +517,8 @@ use Aws\AwsClient;
  *             includeAuthorizationSignature?: bool,
  *             ...,
  *         },
+ *         stripeTokenRequest?: array,
+ *         payPalTokenRequest?: array,
  *         ...,
  *     },
  *     ...,
@@ -419,6 +543,8 @@ use Aws\AwsClient;
  *             includeAuthorizationSignature?: bool,
  *             ...,
  *         },
+ *         stripeTokenRequest?: array,
+ *         payPalTokenRequest?: array,
  *         ...,
  *     },
  *     ...,
@@ -456,6 +582,24 @@ use Aws\AwsClient;
  *     sessionId?: string,
  *     extractionConfig?: array{namespaceVariables?: array<string, string>, ...},
  *     metadata?: array<string, array{stringValue?: string, ...}>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result initiatePaymentIntent(array $args = [])
+ * @phpstan-method \Aws\Result initiatePaymentIntent(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise initiatePaymentIntentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise initiatePaymentIntentAsync(array{
+ *     userId?: string,
+ *     agentName?: string,
+ *     paymentManagerArn?: string,
+ *     paymentIntentId?: string,
  *     clientToken?: string,
  *     ...,
  * } $args = [])

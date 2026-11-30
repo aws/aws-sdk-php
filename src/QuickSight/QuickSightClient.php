@@ -2900,9 +2900,9 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise deleteIAMPolicyAssignmentAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteIAMPolicyAssignmentAsync(array{AwsAccountId?: string, AssignmentName?: string, Namespace?: string, ...} $args = [])
  * @method \Aws\Result deleteIdentityPropagationConfig(array $args = [])
- * @phpstan-method \Aws\Result deleteIdentityPropagationConfig(array{AwsAccountId?: string, Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'QBUSINESS'|'REDSHIFT', ...} $args = [])
+ * @phpstan-method \Aws\Result deleteIdentityPropagationConfig(array{AwsAccountId?: string, Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'KIRO'|'QBUSINESS'|'REDSHIFT', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteIdentityPropagationConfigAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise deleteIdentityPropagationConfigAsync(array{AwsAccountId?: string, Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'QBUSINESS'|'REDSHIFT', ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteIdentityPropagationConfigAsync(array{AwsAccountId?: string, Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'KIRO'|'QBUSINESS'|'REDSHIFT', ...} $args = [])
  * @method \Aws\Result deleteInboundConnector(array $args = [])
  * @phpstan-method \Aws\Result deleteInboundConnector(array{AwsAccountId?: string, InboundConnectorId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteInboundConnectorAsync(array $args = [])
@@ -6688,14 +6688,14 @@ use Aws\AwsClient;
  * @method \Aws\Result updateIdentityPropagationConfig(array $args = [])
  * @phpstan-method \Aws\Result updateIdentityPropagationConfig(array{
  *     AwsAccountId?: string,
- *     Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'QBUSINESS'|'REDSHIFT',
+ *     Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'KIRO'|'QBUSINESS'|'REDSHIFT',
  *     AuthorizedTargets?: list<string>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateIdentityPropagationConfigAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateIdentityPropagationConfigAsync(array{
  *     AwsAccountId?: string,
- *     Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'QBUSINESS'|'REDSHIFT',
+ *     Service?: 'ATHENA'|'GLUE_DATA_CATALOG'|'KIRO'|'QBUSINESS'|'REDSHIFT',
  *     AuthorizedTargets?: list<string>,
  *     ...,
  * } $args = [])
