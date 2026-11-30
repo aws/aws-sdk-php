@@ -179,6 +179,26 @@ CFG);
         $this->assertSame(1800, $requests[0]->durationSeconds);
     }
 
+    public function testResolveIdentityGeneratesAnSdkPrefixedSessionNameWhenNoneIsConfigured(): void
+    {
+        $requests = [];
+        $resolver = $this->providerForConfig(<<<CFG
+[default]
+role_arn = arn:aws:iam::123456789012:role/demo
+source_profile = base
+
+[profile base]
+aws_access_key_id = AKID
+aws_secret_access_key = SECRET
+CFG, static function () use (&$requests): object {
+            return new FakeAssumeRoleStsClient($requests, accessKeyId: 'K', secretAccessKey: 'S', sessionToken: 'T');
+        });
+
+        $resolver->resolveIdentity()->unwrap();
+
+        $this->assertMatchesRegularExpression('/^aws-sdk-php-[0-9a-f]{32}$/', $requests[0]->roleSessionName);
+    }
+
     public function testResolveIdentitySupportsNestedAssumeRoleChains(): void
     {
         $dir = $this->makeTempDir();
