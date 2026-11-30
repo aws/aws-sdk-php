@@ -26,14 +26,18 @@ use Smithy\Auth\ChainIdentityProviderInterface;
  *
  * Core holds the providers that resolve credentials locally, from the
  * environment, the shared files, a process, or an HTTP metadata endpoint. The
- * providers that call STS or SSO (AssumeRole, WebIdentity, SSO session, legacy
- * SSO) live in the `aws/aws-sdk-php-credentials` package, which assembles the
- * full standard chain and passes the extra providers plus their claimed slots
- * into this registry. That keeps core's imports within core and Smithy, and
- * keeps the dependency between core and STS/SSO one-way.
+ * standard registry also adds the STS providers (WebIdentity, then AssumeRole)
+ * when the `aws/aws-sdk-php-credentials` package is installed. It finds them by
+ * class name, so core imports nothing from that package and the dependency
+ * between core and STS stays one-way. A registry without that package omits the
+ * providers and their claimed slots, so the chain's missing-provider hints name
+ * the package to install.
  */
 final class AwsCredentialProviderRegistry
 {
+    private const STS_WEB_IDENTITY_PROVIDER = 'Aws\\Core\\Credentials\\Provider\\StsWebIdentityProvider';
+    private const STS_ASSUME_ROLE_PROVIDER = 'Aws\\Core\\Credentials\\Provider\\StsAssumeRoleProvider';
+
     /** @var array<string, true> */
     private readonly array $claimedSlotNames;
 
@@ -103,10 +107,29 @@ final class AwsCredentialProviderRegistry
         return [
             new EnvCredentialProvider(),
             new SharedConfigProvider(),
+            ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER),
+            ...self::installedProvider(self::STS_ASSUME_ROLE_PROVIDER),
             new ProfileCredentialProvider(),
             new ContainerCredentialProvider(),
             new InstanceProfileProvider()
         ];
+    }
+
+    /**
+     * Return the provider when its class is installed, otherwise nothing.
+     *
+     * @return list<ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>>
+     */
+    private static function installedProvider(string $class): array
+    {
+        if (!\class_exists($class)) {
+            return [];
+        }
+
+        /** @var ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> $provider */
+        $provider = new $class();
+
+        return [$provider];
     }
 
     /**
@@ -155,6 +178,13 @@ final class AwsCredentialProviderRegistry
             ],
             $provider instanceof InstanceProfileProvider => [
                 AwsCredentialSource::EC2_INSTANCE_METADATA
+            ],
+            $provider::class === self::STS_WEB_IDENTITY_PROVIDER => [
+                AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV,
+                AwsCredentialSource::PROFILE_WEB_IDENTITY
+            ],
+            $provider::class === self::STS_ASSUME_ROLE_PROVIDER => [
+                AwsCredentialSource::PROFILE_ASSUME_ROLE
             ],
             default => []
         };
