@@ -484,4 +484,44 @@ class AuthSelectionMiddlewareTest extends TestCase
 
         $client->execute($command);
     }
+
+    public static function credentialFailureClientProvider(): array
+    {
+        return [
+            'sigv4 operation' => [\Aws\Sqs\SqsClient::class, 'listQueues', []],
+            'noAuth operation' => [\Aws\Sts\StsClient::class, 'assumeRoleWithWebIdentity', [
+                'RoleArn' => 'arn:aws:iam::123456789012:role/role',
+                'RoleSessionName' => 'session',
+                'WebIdentityToken' => 'tokentoken',
+            ]],
+        ];
+    }
+
+    #[DataProvider('credentialFailureClientProvider')]
+    public function testFetchesCredentialsOnceWhenTheyFail(
+        string $clientClass,
+        string $operation,
+        array $args
+    ): void {
+        $calls = 0;
+        $error = new \Aws\Exception\CredentialsException('no creds');
+        $client = new $clientClass([
+            'region' => 'us-east-1',
+            'credentials' => function () use (&$calls, $error) {
+                $calls++;
+                return Promise\Create::rejectionFor($error);
+            },
+            'http_handler' => function () {
+                $this->fail('No request should be sent.');
+            },
+        ]);
+
+        try {
+            $client->{$operation}($args);
+            $this->fail('Expected a CredentialsException.');
+        } catch (\Aws\Exception\CredentialsException $e) {
+            $this->assertSame($error, $e);
+        }
+        $this->assertSame(1, $calls);
+    }
 }

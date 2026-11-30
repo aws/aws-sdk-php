@@ -4,6 +4,7 @@ namespace Aws\Auth;
 use Aws\Api\Service;
 use Aws\Auth\Exception\UnresolvedAuthSchemeException;
 use Aws\CommandInterface;
+use Aws\Exception\CredentialsException;
 use Closure;
 use GuzzleHttp\Promise\Promise;
 
@@ -19,6 +20,9 @@ use GuzzleHttp\Promise\Promise;
  */
 class AuthSelectionMiddleware
 {
+    /** @internal `@context` key for a credential error found during selection. */
+    public const CREDENTIALS_ERROR = 'auth_selection_credentials_error';
+
     /** @var callable */
     private $nextHandler;
 
@@ -97,6 +101,8 @@ class AuthSelectionMiddleware
                 $resolver = $this->authResolver;
             }
 
+            unset($command['@context'][self::CREDENTIALS_ERROR]);
+
             try {
                 $authSchemeList = $this->buildAuthSchemeList(
                     $resolvableAuth,
@@ -111,10 +117,15 @@ class AuthSelectionMiddleware
                 if (!empty($selectedAuthScheme)) {
                     $command['@context']['signature_version'] = $selectedAuthScheme;
                 }
-            } catch (UnresolvedAuthSchemeException $ignored) {
+            } catch (UnresolvedAuthSchemeException $e) {
                 // There was an error resolving auth
                 // The signature version will fall back to the modeled `signatureVersion`
-                // or auth schemes resolved during endpoint resolution
+                // or auth schemes resolved during endpoint resolution.
+                // A failed credential lookup is kept so the signer can report
+                // it without asking the credential provider again.
+                if ($e->getPrevious() instanceof CredentialsException) {
+                    $command['@context'][self::CREDENTIALS_ERROR] = $e->getPrevious();
+                }
             }
         }
 

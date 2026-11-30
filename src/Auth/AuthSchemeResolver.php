@@ -36,6 +36,12 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     private $tokenProvider;
     private $credentialProvider;
 
+    /** @var bool|null Credential check result for the current selection. */
+    private $hasCredentials;
+
+    /** @var CredentialsException|null Why the credential check failed. */
+    private $credentialsError;
+
 
     public function __construct(
         callable $credentialProvider,
@@ -67,6 +73,8 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     ): string
     {
         $failureReasons = [];
+        $this->hasCredentials = null;
+        $this->credentialsError = null;
 
         foreach($authSchemes as $authScheme) {
             $normalizedAuthScheme = $this->authSchemeMap[$authScheme] ?? $authScheme;
@@ -84,7 +92,9 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
 
         throw new UnresolvedAuthSchemeException(
             'Could not resolve an authentication scheme: '
-            . implode('; ', $failureReasons)
+            . implode('; ', $failureReasons),
+            0,
+            $this->credentialsError
         );
     }
 
@@ -140,19 +150,25 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
      */
     private function hasAwsCredentialIdentity(): bool
     {
+        // Several schemes need credentials; fetch them once per selection.
+        if ($this->hasCredentials !== null) {
+            return $this->hasCredentials;
+        }
+
         $fn = $this->credentialProvider;
         $result = $fn();
 
         if ($result instanceof PromiseInterface) {
             try {
                 $resolved = $result->wait();
-                return $resolved instanceof AwsCredentialIdentity;
+                return $this->hasCredentials = $resolved instanceof AwsCredentialIdentity;
             } catch (CredentialsException $e) {
-                return false;
+                $this->credentialsError = $e;
+                return $this->hasCredentials = false;
             }
         }
 
-        return $result instanceof AwsCredentialIdentity;
+        return $this->hasCredentials = $result instanceof AwsCredentialIdentity;
     }
 
     /**
