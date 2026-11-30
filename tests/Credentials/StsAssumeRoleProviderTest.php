@@ -1,0 +1,403 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Tests\Credentials;
+
+use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
+use Aws\Services\Sts\Input\AssumeRoleRequest;
+use Aws\Tests\Credentials\Utils\FakeAssumeRoleStsClient;
+use Aws\Tests\Credentials\Utils\FakeSourceAwareAssumeRoleStsClient;
+use Aws\Tests\Utils\Http\MockHttpClient;
+use PHPUnit\Framework\TestCase;
+use Smithy\Auth\ChainSetup;
+use Smithy\Auth\IdentityResolverInterface;
+use Smithy\Http\Message\Response;
+
+final class StsAssumeRoleProviderTest extends TestCase
+{
+    private const VARS = [
+        'AWS_ACCESS_KEY_ID',
+        'AWS_SECRET_ACCESS_KEY',
+        'AWS_SESSION_TOKEN',
+        'AWS_REGION',
+        'AWS_DEFAULT_REGION',
+        'AWS_STS_REGIONAL_ENDPOINTS',
+        'AWS_PROFILE',
+        'AWS_CONTAINER_CREDENTIALS_FULL_URI',
+        'AWS_CONTAINER_CREDENTIALS_RELATIVE_URI',
+        'AWS_CONTAINER_AUTHORIZATION_TOKEN',
+        'AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE',
+    ];
+
+    /** @var array<string, string|false> */
+    private array $originalEnv = [];
+
+    protected function setUp(): void
+    {
+        StsAssumeRoleProvider::resetGeneratedSessionNameForTests();
+
+        foreach (self::VARS as $name) {
+            $this->originalEnv[$name] = getenv($name);
+            putenv($name);
+            unset($_ENV[$name]);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (self::VARS as $name) {
+            $prior = $this->originalEnv[$name] ?? false;
+            if ($prior === false) {
+                putenv($name);
+                unset($_ENV[$name]);
+            } else {
+                putenv("{$name}={$prior}");
+                $_ENV[$name] = $prior;
+            }
+        }
+    }
+
+    public function testSetupRegistersTerminalResolverWhenAssumeRoleProfileIsConfigured(): void
+    {
+        $dir = $this->makeTempDir();
+        file_put_contents($dir . '/config', <<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+source_profile = base
+
+[profile base]
+aws_access_key_id = AKID
+aws_secret_access_key = SECRET
+CFG);
+
+        $provider = new StsAssumeRoleProvider();
+        $setup = new ChainSetup([
+            'aws.configFilePath' => $dir . '/config',
+            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+        ]);
+        $setup->setCurrentProvider($provider);
+
+        // Shared-config provider would normally populate this first.
+        $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
+        $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
+
+        $provider->setup($setup);
+
+        $this->assertCount(1, $setup->registrations());
+        $this->assertTrue($setup->registrations()[0]['terminal']);
+        $this->assertSame(
+            ['o', 'i'],
+            $setup->registrations()[0]['metadata']->featureIds
+        );
+    }
+
+    public function testSetupUsesCredentialSourceFeatureIdsWhenConfigured(): void
+    {
+        $dir = $this->makeTempDir();
+        file_put_contents($dir . '/config', <<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+credential_source = Environment
+CFG);
+
+        $provider = new StsAssumeRoleProvider();
+        $setup = new ChainSetup([
+            'aws.configFilePath' => $dir . '/config',
+            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+        ]);
+        $setup->setCurrentProvider($provider);
+        $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
+        $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
+
+        $provider->setup($setup);
+
+        $this->assertCount(1, $setup->registrations());
+        $this->assertSame(
+            ['p', 'i'],
+            $setup->registrations()[0]['metadata']->featureIds
+        );
+    }
+
+    public function testResolveIdentityUsesSourceProfileStaticCredentials(): void
+    {
+        $dir = $this->makeTempDir();
+        file_put_contents($dir . '/config', <<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+source_profile = base
+role_session_name = demo-session
+external_id = ext-123
+duration_seconds = 1800
+region = eu-west-1
+sts_regional_endpoints = legacy
+
+[profile base]
+aws_access_key_id = AKID
+aws_secret_access_key = SECRET
+aws_session_token = TOKEN
+CFG);
+
+        $factoryCalls = [];
+        $requests = [];
+        $provider = new StsAssumeRoleProvider(
+            clientFactory: static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), $region, $useGlobalEndpoint];
+                return new FakeAssumeRoleStsClient(
+                    $requests,
+                    accessKeyId: 'ROLEKEY',
+                    secretAccessKey: 'ROLESECRET',
+                    sessionToken: 'ROLETOKEN'
+                );
+            },
+        );
+
+        $setup = new ChainSetup([
+            'aws.configFilePath' => $dir . '/config',
+            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+        ]);
+        $setup->setCurrentProvider($provider);
+        $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
+        $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
+
+        $provider->setup($setup);
+        $resolver = $setup->registrations()[0]['resolver'];
+        $identity = $resolver->resolveIdentity()->unwrap();
+
+        $this->assertSame('ROLEKEY', $identity->getAccessKeyId());
+        $this->assertSame([['AKID', 'eu-west-1', true]], $factoryCalls);
+        $this->assertCount(1, $requests);
+        $this->assertSame('arn:aws:iam::123456789012:role/demo', $requests[0]->roleArn);
+        $this->assertSame('demo-session', $requests[0]->roleSessionName);
+        $this->assertSame('ext-123', $requests[0]->externalId);
+        $this->assertSame(1800, $requests[0]->durationSeconds);
+    }
+
+    public function testResolveIdentitySupportsNestedAssumeRoleChains(): void
+    {
+        $dir = $this->makeTempDir();
+        file_put_contents($dir . '/config', <<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/RoleA
+source_profile = B
+
+[profile B]
+role_arn = arn:aws:iam::123456789012:role/RoleB
+source_profile = C
+
+[profile C]
+aws_access_key_id = BASEKEY
+aws_secret_access_key = BASESECRET
+CFG);
+
+        $factoryCalls = [];
+        $requests = [];
+        $provider = new StsAssumeRoleProvider(
+            clientFactory: static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), $region, $useGlobalEndpoint];
+                return new FakeAssumeRoleStsClient(
+                    $requests,
+                    accessKeyIdFor: static fn(AssumeRoleRequest $request): string => str_contains(
+                        (string) $request->roleArn,
+                        'RoleB'
+                    ) ? 'ROLEBKEY' : 'ROLEAKEY'
+                );
+            },
+        );
+
+        $setup = new ChainSetup([
+            'aws.configFilePath' => $dir . '/config',
+            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+        ]);
+        $setup->setCurrentProvider($provider);
+        $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
+        $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
+
+        $provider->setup($setup);
+        $identity = $setup->registrations()[0]['resolver']
+            ->resolveIdentity()
+            ->unwrap();
+
+        $this->assertSame('ROLEAKEY', $identity->getAccessKeyId());
+        $this->assertSame([
+            ['BASEKEY', 'us-east-1', true],
+            ['ROLEBKEY', 'us-east-1', true],
+        ], $factoryCalls);
+        $this->assertCount(2, $requests);
+        $this->assertSame('arn:aws:iam::123456789012:role/RoleB', $requests[0]->roleArn);
+        $this->assertSame('arn:aws:iam::123456789012:role/RoleA', $requests[1]->roleArn);
+    }
+
+    public function testResolveIdentityRejectsBothSourceProfileAndCredentialSource(): void
+    {
+        $provider = $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+source_profile = base
+credential_source = Environment
+
+[profile base]
+aws_access_key_id = AKID
+aws_secret_access_key = SECRET
+CFG);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('both source_profile and credential_source');
+
+        $provider->resolveIdentity()->unwrap();
+    }
+
+    public function testResolveIdentitySupportsEnvironmentCredentialSource(): void
+    {
+        putenv('AWS_ACCESS_KEY_ID=ENVKEY');
+        $_ENV['AWS_ACCESS_KEY_ID'] = 'ENVKEY';
+        putenv('AWS_SECRET_ACCESS_KEY=ENVSECRET');
+        $_ENV['AWS_SECRET_ACCESS_KEY'] = 'ENVSECRET';
+        putenv('AWS_SESSION_TOKEN=ENVTOKEN');
+        $_ENV['AWS_SESSION_TOKEN'] = 'ENVTOKEN';
+
+        $requests = [];
+        $provider = $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+credential_source = Environment
+CFG, static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$requests): object {
+            return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
+        });
+
+        $identity = $provider->resolveIdentity()->unwrap();
+
+        $this->assertSame('ASSUMED', $identity->getAccessKeyId());
+        $this->assertCount(1, $requests);
+        $this->assertSame('ENVKEY', $requests[0]['sourceKey']);
+        $this->assertSame('ENVTOKEN', $requests[0]['sessionToken']);
+        $this->assertSame('arn:aws:iam::123456789012:role/demo', $requests[0]['request']->roleArn);
+    }
+
+    public function testResolveIdentityRejectsPartialEnvironmentCredentialSource(): void
+    {
+        putenv('AWS_ACCESS_KEY_ID=ENVKEY');
+        $_ENV['AWS_ACCESS_KEY_ID'] = 'ENVKEY';
+
+        $provider = $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+credential_source = Environment
+CFG);
+
+        $this->expectException(
+            \RuntimeException::class
+        );
+        $this->expectExceptionMessage(
+            'credential_source=Environment produced partial credentials'
+        );
+
+        $provider->resolveIdentity()->unwrap();
+    }
+
+    public function testResolveIdentitySupportsEcsContainerCredentialSource(): void
+    {
+        putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=http://127.0.0.1/credentials');
+
+        $httpClient = new MockHttpClient();
+        $httpClient->queueResponse(new Response(
+            200,
+            ['Content-Type' => 'application/json'],
+            '{"AccessKeyId":"CONTAINERKEY","SecretAccessKey":"CONTAINERSECRET","Token":"CONTAINERTOKEN"}',
+        ));
+
+        $requests = [];
+        $provider = $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+credential_source = EcsContainer
+CFG, static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$requests): object {
+            return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
+        }, new ContainerCredentialProvider($httpClient));
+
+        $identity = $provider->resolveIdentity()->unwrap();
+
+        $this->assertSame('ASSUMED', $identity->getAccessKeyId());
+        $this->assertCount(1, $requests);
+        $this->assertSame('CONTAINERKEY', $requests[0]['sourceKey']);
+        $this->assertSame('arn:aws:iam::123456789012:role/demo', $requests[0]['request']->roleArn);
+    }
+
+    public function testResolveIdentityAllowsDirectSelfReferenceWithStaticCredentials(): void
+    {
+        $requests = [];
+        $provider = $this->providerForConfig(<<<CFG
+[profile default]
+aws_access_key_id = SELFKEY
+aws_secret_access_key = SELFSECRET
+role_arn = arn:aws:iam::123456789012:role/demo
+source_profile = default
+CFG, static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$requests): object {
+            return new FakeAssumeRoleStsClient($requests);
+        });
+
+        $identity = $provider->resolveIdentity()->unwrap();
+
+        $this->assertSame('ASSUMED', $identity->getAccessKeyId());
+        $this->assertCount(1, $requests);
+    }
+
+    public function testResolveIdentityRejectsCircularChainsEvenWhenVisitedProfileHasStaticCredentials(): void
+    {
+        $provider = $this->providerForConfig(<<<CFG
+[profile default]
+aws_access_key_id = ROOTKEY
+aws_secret_access_key = ROOTSECRET
+role_arn = arn:aws:iam::123456789012:role/RoleA
+source_profile = B
+
+[profile B]
+role_arn = arn:aws:iam::123456789012:role/RoleB
+source_profile = default
+CFG);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('circular assume-role chain');
+
+        $provider->resolveIdentity()->unwrap();
+    }
+
+    private function providerForConfig(
+        string $config,
+        ?callable $factory = null,
+        ?ContainerCredentialProvider $containerCredentialProvider = null,
+    ): IdentityResolverInterface
+    {
+        $dir = $this->makeTempDir();
+        file_put_contents($dir . '/config', $config);
+
+        $provider = new StsAssumeRoleProvider(
+            $factory,
+            containerCredentialProvider: $containerCredentialProvider,
+        );
+        $setup = new ChainSetup([
+            'aws.configFilePath' => $dir . '/config',
+            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+        ]);
+        $setup->setCurrentProvider($provider);
+        $profileFile = \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config');
+        $setup->setProperty('aws.profileFile', $profileFile);
+        $setup->setProperty('aws.profile', $profileFile->getProfile('default'));
+        $provider->setup($setup);
+
+        return $setup->registrations()[0]['resolver'];
+    }
+
+    private function makeTempDir(): string
+    {
+        $dir = sys_get_temp_dir() . '/aws-assume-role-test-' . bin2hex(random_bytes(6));
+        mkdir($dir, 0777, true);
+        return $dir;
+    }
+}
