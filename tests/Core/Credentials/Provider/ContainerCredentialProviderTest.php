@@ -13,6 +13,7 @@ use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\NonRecoverableIdentityException;
@@ -324,8 +325,12 @@ final class ContainerCredentialProviderTest extends TestCase
         $resolver->resolveIdentity();
     }
 
+    /**
+     * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
+     */
     private function setupResolver(ContainerCredentialProvider $provider): IdentityResolverInterface
     {
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
         $provider->setup($setup);

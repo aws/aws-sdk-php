@@ -136,7 +136,7 @@ final class StandardRetryInterceptorTest extends TestCase
     }
 
     /**
-     * @return array<string, array{int}>
+     * @return array<int, array{int}>
      */
     public static function transientStatusProvider(): array
     {

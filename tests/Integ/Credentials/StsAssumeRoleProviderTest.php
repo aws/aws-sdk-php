@@ -16,6 +16,7 @@ use Aws\Services\Sts\StsClient;
 use Aws\Services\Sts\StsClientConfig;
 use Aws\Tests\Integ\Utils\IntegEnvironment;
 use PHPUnit\Framework\TestCase;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 
 /**
@@ -46,6 +47,7 @@ final class StsAssumeRoleProviderTest extends TestCase
             . IntegEnvironment::region() . "\n");
 
         $provider = new StsAssumeRoleProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',

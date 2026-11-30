@@ -21,8 +21,12 @@ use Aws\Services\Sts\Shape\Credentials;
  */
 final class FakeAssumeRoleStsClient
 {
-    /** @var list<AssumeRoleRequest> */
-    private array $requests;
+    /**
+     * Bound to the caller's array, so the test reads each recorded request.
+     *
+     * @var list<AssumeRoleRequest>
+     */
+    public array $requests;
 
     /**
      * @param list<AssumeRoleRequest> $requests

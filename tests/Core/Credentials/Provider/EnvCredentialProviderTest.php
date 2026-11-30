@@ -12,6 +12,7 @@ namespace Aws\Tests\Core\Credentials\Provider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 
 /**
@@ -125,6 +126,7 @@ final class EnvCredentialProviderTest extends TestCase
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
 
         $provider = new EnvCredentialProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
         $provider->setup($setup);

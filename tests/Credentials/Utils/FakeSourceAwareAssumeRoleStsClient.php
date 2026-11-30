@@ -20,8 +20,12 @@ use Smithy\Auth\Aws\AwsCredentials;
  */
 final class FakeSourceAwareAssumeRoleStsClient
 {
-    /** @var list<array{sourceKey: string, sessionToken: ?string, request: AssumeRoleRequest}> */
-    private array $requests;
+    /**
+     * Bound to the caller's array, so the test reads each recorded request.
+     *
+     * @var list<array{sourceKey: string, sessionToken: ?string, request: AssumeRoleRequest}>
+     */
+    public array $requests;
 
     /**
      * @param list<array{sourceKey: string, sessionToken: ?string, request: AssumeRoleRequest}> $requests

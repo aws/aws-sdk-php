@@ -21,7 +21,7 @@ use Aws\Tests\Core\Integ\Retry\Utils\{
 };
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\SigV4AuthScheme;
 use Smithy\Auth\NoAuthScheme;
 use Smithy\Client\Auth\StaticAuthSchemeResolver;
@@ -93,7 +93,7 @@ final class AbstractAwsClientConfigTest extends TestCase
 
         $config = new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             endpointResolver: $custom
         );
 
@@ -168,7 +168,8 @@ final class AbstractAwsClientConfigTest extends TestCase
                 );
                 $client = new NoopAwsClient($config);
                 $property = new \ReflectionProperty($config->credentials, 'chain');
-                $this->assertNull($property->getValue($config->credentials));
+                $before = $property->getValue($config->credentials);
+                $this->assertNull($before);
 
                 $client->waitUntilPingReady();
                 $chain = $property->getValue($config->credentials);
@@ -239,7 +240,7 @@ final class AbstractAwsClientConfigTest extends TestCase
     {
         return new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             endpoint: $endpoint
         );
     }

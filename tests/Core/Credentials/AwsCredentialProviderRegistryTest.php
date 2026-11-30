@@ -20,6 +20,7 @@ use Aws\Core\Credentials\Provider\SharedConfigProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Core\Credentials\Provider\StsWebIdentityProvider;
 use PHPUnit\Framework\TestCase;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\OrderingConstraint;
@@ -166,7 +167,7 @@ CFG);
     public function testWithProviderReturnsExtendedRegistry(): void
     {
         $registry = AwsCredentialProviderRegistry::standard();
-        $extra = new class implements ChainIdentityProviderInterface {
+        $extra = new /** @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> */ class implements ChainIdentityProviderInterface {
             public function name(): string { return 'custom'; }
             public function ordering(): OrderingConstraint { return OrderingConstraint::after('ENVIRONMENT'); }
             public function featureIds(): array { return []; }
@@ -193,6 +194,7 @@ CFG);
         file_put_contents($dir . '/credentials', $credentials);
         file_put_contents($dir . '/config', $config);
 
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',

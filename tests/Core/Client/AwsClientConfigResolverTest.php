@@ -18,7 +18,7 @@ use Aws\Core\Retry\RetryMetadataException;
 use Aws\Core\Retry\StandardRetryPlugin;
 use Aws\Tests\Core\Client\Utils\ResolverTestAwsClientConfig;
 use PHPUnit\Framework\TestCase;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Client\Plugin\RequestCompressionPlugin as CompressionPlugin;
@@ -67,8 +67,9 @@ final class AwsClientConfigResolverTest extends TestCase
                         AwsClientConfigResolver::ENV_RESPONSE_CHECKSUM_VALIDATION
                     )
                 );
-                $this->assertSame('preview', $context->profile?->name);
-                $this->assertSame('5', $context->profile?->get('max_attempts'));
+                $this->assertNotNull($context->profile);
+                $this->assertSame('preview', $context->profile->name);
+                $this->assertSame('5', $context->profile->get('max_attempts'));
             });
         } finally {
             $this->deleteSharedConfigFiles($paths);
@@ -695,6 +696,11 @@ final class AwsClientConfigResolverTest extends TestCase
         }
     }
 
+    /**
+     * @param IdentityResolverInterface<AwsCredentialsIdentityInterface>|AwsCredentialsIdentityInterface|null $credentials
+     * @param array<string, mixed> $context
+     * @param list<string>|null $authSchemePreference
+     */
     private function createConfig(
         ?string $region = 'us-east-1',
         IdentityResolverInterface|AwsCredentialsIdentityInterface|null
@@ -712,7 +718,7 @@ final class AwsClientConfigResolverTest extends TestCase
     {
         return new ResolverTestAwsClientConfig(
             region: $region,
-            credentials: $credentials ?? AnonymousIdentityResolver::instance(),
+            credentials: $credentials ?? new AwsCredentials('AKID', 'SECRET'),
             retryMode: $retryMode,
             maxAttempts: $maxAttempts,
             requestChecksumCalculation: $requestChecksumCalculation,

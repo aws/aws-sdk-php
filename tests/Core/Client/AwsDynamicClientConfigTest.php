@@ -20,7 +20,6 @@ use Aws\Tests\Core\Integ\Retry\Utils\{
 };
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
-use Smithy\Auth\AnonymousIdentityResolver;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\SigV4AuthScheme;
 use Smithy\Auth\Aws\StaticCredentialProvider;
@@ -128,7 +127,7 @@ final class AwsDynamicClientConfigTest extends TestCase
             resolvedSigningName: 'example',
             enableSigV4: true,
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance()
+            credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
         $this->assertInstanceOf(HttpClientTransport::class, $config->transport);
@@ -343,9 +342,10 @@ final class AwsDynamicClientConfigTest extends TestCase
             $provider,
             $config->tokenProvider->getInner()
         );
-        $identity = $this->bearerScheme($config)
-            ->getIdentityResolver($config->getIdentityResolvers())
-            ->resolveIdentity()->unwrap();
+        $resolver = $this->bearerScheme($config)
+            ->getIdentityResolver($config->getIdentityResolvers());
+        $this->assertNotNull($resolver);
+        $identity = $resolver->resolveIdentity()->unwrap();
 
         $this->assertInstanceOf(BearerToken::class, $identity);
         $this->assertSame('token', $identity->getToken());
@@ -358,9 +358,10 @@ final class AwsDynamicClientConfigTest extends TestCase
         ]);
 
         $copy = $config->withRegion('us-west-2');
-        $identity = $this->bearerScheme($copy)
-            ->getIdentityResolver($copy->getIdentityResolvers())
-            ->resolveIdentity()->unwrap();
+        $resolver = $this->bearerScheme($copy)
+            ->getIdentityResolver($copy->getIdentityResolvers());
+        $this->assertNotNull($resolver);
+        $identity = $resolver->resolveIdentity()->unwrap();
 
         $this->assertSame($config->tokenProvider, $copy->tokenProvider);
         $this->assertInstanceOf(BearerToken::class, $identity);
@@ -606,7 +607,7 @@ final class AwsDynamicClientConfigTest extends TestCase
             resolvedSigningName: $signingName,
             enableSigV4: $enableSigV4,
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             signingRegion: $signingRegion,
             supportedAuthSchemes: $supportedAuthSchemes,
             retryScope: $retryScope,
@@ -629,7 +630,7 @@ final class AwsDynamicClientConfigTest extends TestCase
             'resolvedSigningName' => 'example',
             'enableSigV4' => true,
             'region' => 'us-east-1',
-            'credentials' => AnonymousIdentityResolver::instance(),
+            'credentials' => new AwsCredentials('AKID', 'SECRET'),
             'httpClient' => new MockHttpClient(),
             ...$arguments,
         ]);

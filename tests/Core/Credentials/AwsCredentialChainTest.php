@@ -91,9 +91,11 @@ final class AwsCredentialChainTest extends TestCase
 
         $chain = new AwsCredentialChain();
         $chain->resolveIdentity()->unwrap();
+        $metadata = $chain->getLastResolvedMetadata();
 
-        $this->assertSame('Environment', $chain->getLastResolvedMetadata()?->providerName);
-        $this->assertSame(['g'], $chain->getLastResolvedMetadata()?->featureIds);
+        $this->assertNotNull($metadata);
+        $this->assertSame('Environment', $metadata->providerName);
+        $this->assertSame(['g'], $metadata->featureIds);
     }
 
     public function testDefaultChainSelectsTheAssumeRoleProviderForARoleProfile(): void
@@ -247,13 +249,13 @@ PHP);
     public function testExplicitRegistryCanInstallCustomProviders(): void
     {
         $registry = (new AwsCredentialProviderRegistry())->withProvider(
-            new class implements ChainIdentityProviderInterface {
+            new /** @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> */ class implements ChainIdentityProviderInterface {
                 public function name(): string { return 'custom'; }
                 public function ordering(): OrderingConstraint { return OrderingConstraint::standard('ENVIRONMENT'); }
                 public function featureIds(): array { return ['x']; }
                 public function setup(ChainSetup $setup): void
                 {
-                    $setup->addTerminalResolver(new class implements IdentityResolverInterface {
+                    $setup->addTerminalResolver(new /** @implements IdentityResolverInterface<AwsCredentialsIdentityInterface> */ class implements IdentityResolverInterface {
                         public function resolveIdentity(
                             array $properties = []
                         ): IdentityResult
@@ -387,9 +389,11 @@ PHP);
         ]));
 
         $first = $chain->resolveIdentity()->unwrap();
+        $second = $chain->resolveIdentity()->unwrap();
+        $third = $chain->resolveIdentity()->unwrap();
 
-        $this->assertSame($first, $chain->resolveIdentity()->unwrap());
-        $this->assertSame($first, $chain->resolveIdentity()->unwrap());
+        $this->assertSame($first, $second);
+        $this->assertSame($first, $third);
         $this->assertSame(2, $httpClient->sendCallCount);
     }
 

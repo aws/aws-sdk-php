@@ -20,6 +20,10 @@ final class RetryUploadServerFixture
     /** @var array<int, resource> */
     private array $pipes;
 
+    /**
+     * @param resource $process
+     * @param array<int, resource> $pipes
+     */
     private function __construct(
         private readonly string $dir,
         private readonly string $portFile,
@@ -132,7 +136,7 @@ final class RetryUploadServerFixture
             throw new \RuntimeException((string) $capture['error']);
         }
 
-        return $capture;
+        return ['attempts' => self::attempts($capture)];
     }
 
     public function stop(): void
@@ -246,6 +250,44 @@ final class RetryUploadServerFixture
         );
 
         return \is_array($capture) ? $capture : null;
+    }
+
+    /**
+     * Check each recorded attempt in a decoded capture and return them.
+     *
+     * @param array<string, mixed> $capture
+     *
+     * @return list<array{
+     *     method: string,
+     *     path: string,
+     *     body_bytes: int,
+     *     sha256: string
+     * }>
+     */
+    private static function attempts(array $capture): array
+    {
+        $attempts = [];
+        foreach ((array) ($capture['attempts'] ?? []) as $attempt) {
+            if (!\is_array($attempt)
+                || !\is_string($attempt['method'] ?? null)
+                || !\is_string($attempt['path'] ?? null)
+                || !\is_int($attempt['body_bytes'] ?? null)
+                || !\is_string($attempt['sha256'] ?? null)
+            ) {
+                throw new \RuntimeException(
+                    'Invalid retry upload capture attempt.'
+                );
+            }
+
+            $attempts[] = [
+                'method' => $attempt['method'],
+                'path' => $attempt['path'],
+                'body_bytes' => $attempt['body_bytes'],
+                'sha256' => $attempt['sha256']
+            ];
+        }
+
+        return $attempts;
     }
 
     private static function serverScript(): string

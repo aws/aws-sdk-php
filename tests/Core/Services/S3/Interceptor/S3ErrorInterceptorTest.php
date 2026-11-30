@@ -204,6 +204,12 @@ final class S3ErrorInterceptorTest extends TestCase
                 $error
             );
         } catch (ApiException $completed) {
+            $this->assertInstanceOf(AwsErrorInterface::class, $completed);
+            $this->assertInstanceOf(
+                AwsExtendedRequestIdInterface::class,
+                $completed
+            );
+
             return $completed;
         }
 

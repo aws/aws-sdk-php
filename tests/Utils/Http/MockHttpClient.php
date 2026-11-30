@@ -55,6 +55,9 @@ class MockHttpClient implements HttpClientInterface
 
     public int $sendCallCount = 0;
 
+    /**
+     * @param array<string, string|list<string>> $headers
+     */
     public function queueResponse(
         ResponseInterface|string $response = '',
         int $status = 200,
@@ -87,6 +90,9 @@ class MockHttpClient implements HttpClientInterface
         return $this;
     }
 
+    /**
+     * @param array<string, string|list<string>> $headers
+     */
     public function fallbackResponse(
         ResponseInterface|string $response = '',
         int $status = 200,
@@ -123,6 +129,9 @@ class MockHttpClient implements HttpClientInterface
         return $this;
     }
 
+    /**
+     * @param array<string, string|list<string>> $headers
+     */
     public function willReturn(
         string $body = '',
         int $status = 200,
@@ -219,6 +228,9 @@ class MockHttpClient implements HttpClientInterface
     /** @inheritDoc */
     public function close(): void {}
 
+    /**
+     * @param array<string, string|list<string>> $headers
+     */
     private function normalizeResponse(
         ResponseInterface|string $response,
         int $status,

@@ -19,8 +19,12 @@ use Aws\Services\Sts\Output\AssumeRoleWithWebIdentityResponse;
  */
 final class FakeWebIdentityStsClient
 {
-    /** @var list<AssumeRoleWithWebIdentityRequest> */
-    private array $requests;
+    /**
+     * Bound to the caller's array, so the test reads each recorded request.
+     *
+     * @var list<AssumeRoleWithWebIdentityRequest>
+     */
+    public array $requests;
 
     private int $calls = 0;
 

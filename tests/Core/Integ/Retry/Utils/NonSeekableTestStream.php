@@ -32,7 +32,7 @@ final class NonSeekableTestStream implements StreamInterface
         return null;
     }
 
-    public function getSize(): ?int
+    public function getSize(): int
     {
         return \strlen($this->content);
     }

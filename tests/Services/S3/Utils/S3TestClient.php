@@ -11,7 +11,7 @@ namespace Aws\Tests\Services\S3\Utils;
 
 use Aws\Core\Client\AwsDynamicClientConfig;
 use Aws\Tests\Utils\Http\MockHttpClient;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Client\AbstractClientConfig;
 use Smithy\Client\Auth\AuthSchemeResolverInterface;
 use Smithy\Client\Dynamic\DynamicClient;
@@ -98,7 +98,7 @@ final class S3TestClient extends DynamicClient
             resolvedSigningName: 's3',
             enableSigV4: false,
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             interceptors: $interceptors,
             supportedAuthSchemes: $supportedAuthSchemes,
             authSchemeResolver: $authSchemeResolver,

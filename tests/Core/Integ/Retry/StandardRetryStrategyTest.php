@@ -18,7 +18,7 @@ use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
 use Smithy\Async\Async;
 use Smithy\Async\EventLoopInterface;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Client\Retry\StandardRetryStrategy;
 use Smithy\Core\Endpoint\Endpoint;
@@ -144,7 +144,7 @@ final class StandardRetryStrategyTest extends TestCase
                 ),
                 resolvedHttpClientInstance: $http,
                 region: 'us-east-1',
-                credentials: AnonymousIdentityResolver::instance(),
+                credentials: new AwsCredentials('AKID', 'SECRET'),
                 retryStrategy: $strategy
             )
         );

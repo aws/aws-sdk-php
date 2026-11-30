@@ -21,7 +21,7 @@ final class DefaultCredentialChainTest extends TestCase
     public function testConstructionDoesNotBuildTheChain(): void
     {
         $builds = 0;
-        new DefaultCredentialChain(
+        $lazy = new DefaultCredentialChain(
             function () use (&$builds): RecordingChain {
                 $builds++;
 
@@ -29,6 +29,7 @@ final class DefaultCredentialChainTest extends TestCase
             }
         );
 
+        $this->assertInstanceOf(DefaultCredentialChain::class, $lazy);
         $this->assertSame(0, $builds);
     }
 
