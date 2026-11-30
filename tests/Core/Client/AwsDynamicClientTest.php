@@ -27,7 +27,9 @@ use Smithy\Client\Endpoint\{
     StaticEndpointResolver
 };
 use Smithy\Client\Retry\StandardRetryStrategy;
+use Smithy\Core\Exception\ErrorFault;
 use Smithy\Core\Model\SmithyModel;
+use Smithy\Core\Retry\RetrySafety;
 use Smithy\Protocol\Aws\{
     AwsJson1_0Protocol,
     AwsJson1_1Protocol,
@@ -531,6 +533,50 @@ final class AwsDynamicClientTest extends TestCase
         self::assertSame($code, $error->getAwsErrorCode());
         self::assertSame('req-1', $error->getAwsRequestId());
         self::assertSame('host-1', $error->getExtendedRequestId());
+    }
+
+    /**
+     * @return list<array{string, int, bool}>
+     */
+    public static function s3Http200Errors(): array
+    {
+        return [
+            'SlowDown retries' => ['SlowDown', 3, true],
+            'InternalError retries' => ['InternalError', 3, true],
+            'AccessDenied does not retry' => ['AccessDenied', 1, false]
+        ];
+    }
+
+    #[DataProvider('s3Http200Errors')]
+    public function testS3ClientSurfacesAwsErrorFromHttp200ErrorBody(
+        string $code,
+        int $attempts,
+        bool $retryable
+    ): void
+    {
+        $http = self::s3ErrorResponses(
+            "<Error><Code>{$code}</Code><Message>m</Message>"
+                . '<RequestId>req-9</RequestId><HostId>host-9</HostId></Error>',
+            200
+        );
+
+        try {
+            $this->s3Client($http, self::noDelayRetries())->headObject();
+            self::fail("Expected a {$code} error.");
+        } catch (AwsProtocolException $error) {
+        }
+
+        self::assertSame($attempts, $http->sendCallCount);
+        self::assertSame($code, $error->getAwsErrorCode());
+        self::assertSame('m', $error->getMessage());
+        self::assertSame('req-9', $error->getAwsRequestId());
+        self::assertSame(200, $error->getHttpStatusCode());
+        self::assertSame('host-1', $error->getExtendedRequestId());
+        self::assertSame(ErrorFault::Client, $error->fault);
+        self::assertSame(
+            $retryable ? RetrySafety::Yes : RetrySafety::No,
+            $error->getRetrySafety()
+        );
     }
 
     public function testS3ClientSucceedsAfterRetryableError(): void
