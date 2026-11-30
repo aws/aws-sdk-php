@@ -909,7 +909,7 @@ namespace Aws;
  */
 class Sdk
 {
-    const VERSION = '3.409.0';
+    const VERSION = '3.409.1';
 
     /** @var array Arguments for creating clients */
     private $args;

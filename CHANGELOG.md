@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.409.1 - 2026-11-30
 
 * `Aws\Connect` - This is the combined reInvent release for Amazon Connect.
 * `Aws\SageMaker` - Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
