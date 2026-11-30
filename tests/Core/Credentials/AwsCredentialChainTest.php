@@ -96,6 +96,24 @@ final class AwsCredentialChainTest extends TestCase
         $this->assertSame(['g'], $chain->getLastResolvedMetadata()?->featureIds);
     }
 
+    public function testDefaultChainSelectsTheAssumeRoleProviderForARoleProfile(): void
+    {
+        $dir = $this->makeTempDir();
+        file_put_contents($dir . '/config', "[default]\nrole_arn = arn:aws:iam::123456789012:role/demo\nsource_profile = missing\n");
+
+        $chain = new AwsCredentialChain(properties: [
+            AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
+            AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
+        ]);
+
+        // The profile has no usable source, so the assume-role provider fails
+        // before any STS call; its message shows the default chain selected it.
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Source profile missing does not exist');
+
+        $chain->resolveIdentity()->unwrap();
+    }
+
     public function testDefaultChainResolvesStaticKeysFromSharedCredentialsFile(): void
     {
         $dir = $this->makeTempDir();
