@@ -528,7 +528,7 @@ final class StsWebIdentityProvider implements
             return self::$generatedSessionName;
         }
 
-        self::$generatedSessionName = 'smithy-php-' . bin2hex(random_bytes(16));
+        self::$generatedSessionName = 'aws-sdk-php-' . bin2hex(random_bytes(16));
 
         return self::$generatedSessionName;
     }

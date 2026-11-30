@@ -125,6 +125,37 @@ final class StsWebIdentityProviderTest extends TestCase
         $this->assertSame('TOKEN', $requests[0]->webIdentityToken);
     }
 
+    public function testResolveIdentityGeneratesAnSdkPrefixedSessionNameWhenNoneIsConfigured(): void
+    {
+        $tokenFile = $this->makeTokenFile("TOKEN\n");
+        putenv('AWS_WEB_IDENTITY_TOKEN_FILE=' . $tokenFile);
+        $_ENV['AWS_WEB_IDENTITY_TOKEN_FILE'] = $tokenFile;
+        putenv('AWS_ROLE_ARN=arn:aws:iam::123456789012:role/demo');
+        $_ENV['AWS_ROLE_ARN'] = 'arn:aws:iam::123456789012:role/demo';
+
+        $requests = [];
+        $provider = new StsWebIdentityProvider(
+            clientFactory: static function () use (&$requests): object {
+                return new FakeWebIdentityStsClient(
+                    $requests,
+                    static fn (): AssumeRoleWithWebIdentityResponse
+                        => new AssumeRoleWithWebIdentityResponse(
+                            credentials: new Credentials(
+                                accessKeyId: 'K',
+                                secretAccessKey: 'S',
+                                sessionToken: 'T',
+                                expiration: (float) (time() + 3600),
+                            ),
+                        )
+                );
+            },
+        );
+
+        $provider->resolveIdentity(['region' => 'us-west-2'])->unwrap();
+
+        $this->assertMatchesRegularExpression('/^aws-sdk-php-[0-9a-f]{32}$/', $requests[0]->roleSessionName);
+    }
+
     public function testResolveIdentityRereadsTokenOnRefreshAndCachesFreshCredentials(): void
     {
         $tokenFile = $this->makeTokenFile('TOKEN-ONE');
