@@ -21,7 +21,7 @@ use Smithy\Protocol\Aws\AwsExtendedRequestIdInterface;
  *
  * Applies only to models whose service has the `S3` SDK ID. The exception
  * implements `AwsExtendedRequestIdInterface`, and the accessors are
- * populated by `Aws\Core\S3\S3ErrorInterceptor`.
+ * populated by `Aws\Core\Services\S3\Interceptor\S3ErrorInterceptor`.
  */
 final class S3ServiceExceptionCustomization
 {

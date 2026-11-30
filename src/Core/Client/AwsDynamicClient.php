@@ -16,7 +16,7 @@ use Aws\Core\Checksum\{
 };
 use Aws\Core\Endpoint\AwsFunctions;
 use Aws\Core\Retry\StandardRetryPlugin;
-use Aws\Core\S3\{
+use Aws\Core\Services\S3\Plugin\{
     S3AddressingPlugin,
     S3ErrorPlugin,
     S3ResponsePlugin,

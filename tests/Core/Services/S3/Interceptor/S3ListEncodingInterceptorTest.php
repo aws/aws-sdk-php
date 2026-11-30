@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-namespace Aws\Tests\Services\S3;
+namespace Aws\Tests\Core\Services\S3\Interceptor;
 
-use Aws\Core\S3\S3ListEncodingInterceptor;
+use Aws\Core\Services\S3\Interceptor\S3ListEncodingInterceptor;
 use Aws\Services\S3\Input\ListMultipartUploadsRequest;
 use Aws\Services\S3\Input\ListObjectsRequest;
 use Aws\Services\S3\Input\ListObjectsV2Request;

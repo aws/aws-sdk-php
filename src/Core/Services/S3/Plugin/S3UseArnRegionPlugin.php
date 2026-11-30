@@ -7,10 +7,11 @@
 
 declare(strict_types=1);
 
-namespace Aws\Core\S3;
+namespace Aws\Core\Services\S3\Plugin;
 
 use Aws\Core\Client\AbstractAwsClientConfig;
 use Aws\Core\Client\AwsClientConfigResolver;
+use Aws\Core\Services\S3\S3UseArnRegionResolver;
 use Smithy\Client\AbstractClientConfig;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
 use Smithy\Client\Plugin\AbstractPlugin;

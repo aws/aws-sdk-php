@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Aws\Core\S3;
+namespace Aws\Core\Services\S3;
 
 use Aws\Core\Client\AwsClientConfigContext;
 

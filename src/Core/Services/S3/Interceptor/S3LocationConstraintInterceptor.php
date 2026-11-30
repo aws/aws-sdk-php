@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Aws\Core\S3;
+namespace Aws\Core\Services\S3\Interceptor;
 
 use Smithy\Client\Interceptor\AbstractInterceptor;
 use Smithy\Client\Interceptor\ResponseContext;
