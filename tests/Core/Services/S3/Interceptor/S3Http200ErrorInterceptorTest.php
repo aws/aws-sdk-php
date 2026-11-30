@@ -134,7 +134,7 @@ final class S3Http200ErrorInterceptorTest extends TestCase
         $this->assertNull($error->getExtendedRequestId());
     }
 
-    public function testModeledOperationRaisesGenericErrorWithoutServiceClass(): void
+    public function testOperationWithoutServiceClassRaisesAwsProtocolException(): void
     {
         $operation = $this->client->operation('ListObjectsV2');
 
@@ -144,8 +144,8 @@ final class S3Http200ErrorInterceptorTest extends TestCase
                 new Response(200, [], self::SLOW_DOWN_BODY)
             ));
             $this->fail('Expected a 200-with-error to raise an error.');
-        } catch (ApiException $error) {
-            $this->assertSame(ApiException::class, $error::class);
+        } catch (AwsProtocolException $error) {
+            $this->assertSame('SlowDown', $error->getAwsErrorCode());
             $this->assertSame(
                 'Please reduce your request rate.',
                 $error->getMessage()

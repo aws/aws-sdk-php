@@ -21,6 +21,7 @@ use Smithy\Http\Message\HttpTransportResponse;
 use Smithy\Http\Message\StringResponseStream;
 use Smithy\Protocol\Aws\AwsErrorInterface;
 use Smithy\Protocol\Aws\AwsExtendedRequestIdInterface;
+use Smithy\Protocol\Aws\AwsProtocolException;
 
 /**
  * Raise an error for an S3 HTTP 200 response that carries an `Error` body.
@@ -249,9 +250,10 @@ final class S3Http200ErrorInterceptor extends AbstractInterceptor
         }
 
         $errorClass = $operation->getServiceExceptionClass();
-        if ($errorClass === ApiException::class
-            || !\is_a($errorClass, AwsErrorInterface::class, true)
-        ) {
+        if ($errorClass === ApiException::class) {
+            $errorClass = AwsProtocolException::class;
+        }
+        if (!\is_a($errorClass, AwsErrorInterface::class, true)) {
             return new ApiException($defaultMessage, ErrorFault::Client);
         }
 
