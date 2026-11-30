@@ -39,4 +39,5 @@ jobs:
             --root-dir "${{ github.workspace }}"
             --no-progress
             --exclude '^mailto:'
+            --remap 'https://github\.com/([^/]+/[^/]+)/blob/(.+) https://raw.githubusercontent.com/$1/$2'
             './**/*.md'
