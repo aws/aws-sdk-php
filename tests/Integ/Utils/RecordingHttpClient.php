@@ -18,7 +18,7 @@ use Smithy\Http\Client\HttpRequestOptions;
 
 /**
  * Wrap the curl client and remember the last request's host, path and
- * checksum header names. Header values, query strings and bodies are not
+ * header names. Header values, query strings and bodies are not
  * kept, so no credential can end up in a test failure message.
  */
 final class RecordingHttpClient implements HttpClientInterface
@@ -30,6 +30,9 @@ final class RecordingHttpClient implements HttpClientInterface
 
     /** @var list<string> */
     private array $lastChecksumHeaders = [];
+
+    /** @var list<string> */
+    private array $lastHeaderNames = [];
 
     public function __construct(?HttpClientInterface $inner = null)
     {
@@ -62,6 +65,16 @@ final class RecordingHttpClient implements HttpClientInterface
         return $this->lastChecksumHeaders;
     }
 
+    /**
+     * Return the lowercase names of every header on the last request.
+     *
+     * @return list<string>
+     */
+    public function lastHeaderNames(): array
+    {
+        return $this->lastHeaderNames;
+    }
+
     public function getDefaultRequestOptions(): HttpRequestOptions
     {
         return $this->inner->getDefaultRequestOptions();
@@ -75,9 +88,12 @@ final class RecordingHttpClient implements HttpClientInterface
         $this->lastHost = $request->getUri()->getHost();
         $this->lastPath = $request->getUri()->getPath();
         $this->lastChecksumHeaders = [];
+        $this->lastHeaderNames = [];
         foreach (\array_keys($request->getHeaders()) as $name) {
-            if (\str_starts_with(\strtolower((string) $name), 'x-amz-checksum-')) {
-                $this->lastChecksumHeaders[] = \strtolower((string) $name);
+            $name = \strtolower((string) $name);
+            $this->lastHeaderNames[] = $name;
+            if (\str_starts_with($name, 'x-amz-checksum-')) {
+                $this->lastChecksumHeaders[] = $name;
             }
         }
 
