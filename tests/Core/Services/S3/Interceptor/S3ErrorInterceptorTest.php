@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-namespace Aws\Tests\Services\S3;
+namespace Aws\Tests\Core\Services\S3\Interceptor;
 
-use Aws\Core\S3\S3ErrorInterceptor;
+use Aws\Core\Services\S3\Interceptor\S3ErrorInterceptor;
 use Aws\Tests\Services\S3\Utils\S3TestClient;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;

@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-namespace Aws\Tests\Services\S3;
+namespace Aws\Tests\Core\Services\S3\Plugin;
 
-use Aws\Core\S3\S3UseArnRegionPlugin;
+use Aws\Core\Services\S3\Plugin\S3UseArnRegionPlugin;
 use Aws\Tests\Services\S3\Utils\S3TestClient;
 use Aws\Tests\Utils\TemporaryAwsEnvironment;
 use PHPUnit\Framework\TestCase;

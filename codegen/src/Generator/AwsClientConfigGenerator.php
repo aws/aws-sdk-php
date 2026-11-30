@@ -772,10 +772,10 @@ final class AwsClientConfigGenerator
             'AWS::S3::UseArnRegion',
             'null'
         );
-        $writer->addImport('Aws\\Core\\S3\\S3AddressingPlugin');
-        $writer->addImport('Aws\\Core\\S3\\S3ErrorPlugin');
-        $writer->addImport('Aws\\Core\\S3\\S3ResponsePlugin');
-        $writer->addImport('Aws\\Core\\S3\\S3UseArnRegionPlugin');
+        $writer->addImport('Aws\\Core\\Services\\S3\\Plugin\\S3AddressingPlugin');
+        $writer->addImport('Aws\\Core\\Services\\S3\\Plugin\\S3ErrorPlugin');
+        $writer->addImport('Aws\\Core\\Services\\S3\\Plugin\\S3ResponsePlugin');
+        $writer->addImport('Aws\\Core\\Services\\S3\\Plugin\\S3UseArnRegionPlugin');
         $writer->writeDocBlock(['@inheritDoc']);
         $writer->writeLine('public function getDefaultPlugins(): array');
         $writer->openBlock('{');

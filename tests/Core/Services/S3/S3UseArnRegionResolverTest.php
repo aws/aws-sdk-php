@@ -7,11 +7,11 @@
 
 declare(strict_types=1);
 
-namespace Aws\Tests\Services\S3;
+namespace Aws\Tests\Core\Services\S3;
 
 use Aws\Core\Client\AwsClientConfigContext;
 use Aws\Core\Client\AwsClientConfigResolver;
-use Aws\Core\S3\S3UseArnRegionResolver;
+use Aws\Core\Services\S3\S3UseArnRegionResolver;
 use Aws\Tests\Utils\TemporaryAwsEnvironment;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

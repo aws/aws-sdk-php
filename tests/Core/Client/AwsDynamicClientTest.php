@@ -13,7 +13,7 @@ use Aws\Core\Client\{
     AwsDynamicClient,
     AwsDynamicClientConfig
 };
-use Aws\Core\S3\S3ErrorInterceptor;
+use Aws\Core\Services\S3\Interceptor\S3ErrorInterceptor;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\Attributes\{
     CoversClass,

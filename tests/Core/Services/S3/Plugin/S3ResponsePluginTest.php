@@ -7,11 +7,11 @@
 
 declare(strict_types=1);
 
-namespace Aws\Tests\Services\S3;
+namespace Aws\Tests\Core\Services\S3\Plugin;
 
-use Aws\Core\S3\S3ListEncodingInterceptor;
-use Aws\Core\S3\S3LocationConstraintInterceptor;
-use Aws\Core\S3\S3ResponsePlugin;
+use Aws\Core\Services\S3\Interceptor\S3ListEncodingInterceptor;
+use Aws\Core\Services\S3\Interceptor\S3LocationConstraintInterceptor;
+use Aws\Core\Services\S3\Plugin\S3ResponsePlugin;
 use Aws\Tests\Services\S3\Utils\S3TestClient;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;

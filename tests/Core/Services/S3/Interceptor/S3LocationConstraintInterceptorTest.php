@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-namespace Aws\Tests\Services\S3;
+namespace Aws\Tests\Core\Services\S3\Interceptor;
 
-use Aws\Core\S3\S3LocationConstraintInterceptor;
+use Aws\Core\Services\S3\Interceptor\S3LocationConstraintInterceptor;
 use Aws\Services\S3\Exception\S3Exception;
 use Aws\Services\S3\Input\GetBucketLocationRequest;
 use Aws\Services\S3\Input\GetObjectRequest;

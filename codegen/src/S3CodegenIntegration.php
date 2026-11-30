@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Codegen;
 
-use Aws\Core\S3\S3AddressingPlugin;
+use Aws\Core\Services\S3\Plugin\S3AddressingPlugin;
 use Smithy\Codegen\CodegenSettings;
 use Smithy\Codegen\Integration\AbstractCodegenIntegration;
 use Smithy\Codegen\Model\SmithyModel;

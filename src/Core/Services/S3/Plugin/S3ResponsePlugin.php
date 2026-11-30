@@ -7,8 +7,12 @@
 
 declare(strict_types=1);
 
-namespace Aws\Core\S3;
+namespace Aws\Core\Services\S3\Plugin;
 
+use Aws\Core\Services\S3\Interceptor\{
+    S3ListEncodingInterceptor,
+    S3LocationConstraintInterceptor
+};
 use Smithy\Client\AbstractClientConfig;
 use Smithy\Client\Plugin\AbstractPlugin;
 
