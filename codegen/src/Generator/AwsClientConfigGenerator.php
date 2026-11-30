@@ -774,12 +774,14 @@ final class AwsClientConfigGenerator
         );
         $writer->addImport('Aws\\Core\\S3\\S3AddressingPlugin');
         $writer->addImport('Aws\\Core\\S3\\S3ErrorPlugin');
+        $writer->addImport('Aws\\Core\\S3\\S3ResponsePlugin');
         $writer->addImport('Aws\\Core\\S3\\S3UseArnRegionPlugin');
         $writer->writeDocBlock(['@inheritDoc']);
         $writer->writeLine('public function getDefaultPlugins(): array');
         $writer->openBlock('{');
         $writer->openBlock('return [');
         $writer->writeLine('new S3ErrorPlugin(),');
+        $writer->writeLine('new S3ResponsePlugin(),');
         $writer->writeLine(
             "new S3AddressingPlugin({$forcePathStyle}, {$accelerate}),"
         );
