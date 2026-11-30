@@ -141,6 +141,56 @@ final class AwsClientConfigGeneratorTest extends TestCase
         );
     }
 
+    public function testRequiredEndpointParameterWithoutDefaultIsOptional(): void
+    {
+        $model = $this->modelWithEndpointParameters()->toArray();
+        $model['shapes']['example.aws#ExampleService']['traits'][
+            'smithy.rules#endpointBdd'
+        ]['parameters']['Plane'] = [
+            'type' => 'string',
+            'required' => true,
+            'documentation' => 'Set on each operation.'
+        ];
+        $model['shapes']['example.aws#ExampleService']['traits'][
+            'smithy.rules#endpointBdd'
+        ]['parameters']['Strict'] = [
+            'type' => 'boolean',
+            'required' => true,
+            'default' => true
+        ];
+        $settings = new CodegenSettings(
+            namespace: 'Aws\\Generated\\Example',
+            outputDir: '/tmp/aws-codegen-test'
+        );
+
+        $file = (new AwsClientConfigGenerator(
+            SmithyModel::fromArray($model),
+            $settings
+        ))->generate('example.aws#ExampleService');
+
+        self::assertStringContainsString(
+            'public readonly ?string $plane = null,',
+            $file->content
+        );
+        self::assertStringNotContainsString(
+            'public readonly string $plane,',
+            $file->content
+        );
+        self::assertStringContainsString(
+            'public readonly bool $strict = true,',
+            $file->content
+        );
+        self::assertStringContainsString(
+            "'Plane' => \$this->plane",
+            $file->content
+        );
+        self::assertLessThan(
+            \strpos($file->content, 'public readonly ?string $plane'),
+            \strpos($file->content, 'public readonly ?string $bucket'),
+            'Endpoint parameters keep the order of the ruleset.'
+        );
+    }
+
     public function testGeneratesS3PathPreservationSettings(): void
     {
         $model = $this->modelWithEndpointParameters()->toArray();
