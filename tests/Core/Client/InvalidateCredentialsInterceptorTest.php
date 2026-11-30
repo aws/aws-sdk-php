@@ -20,6 +20,7 @@ use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Client\ClientConfig;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
@@ -162,6 +163,9 @@ final class InvalidateCredentialsInterceptorTest extends TestCase
         ];
     }
 
+    /**
+     * @param IdentityResolverInterface<AwsCredentialsIdentityInterface> $resolver
+     */
     private function context(
         ?AwsCredentials $identity,
         IdentityResolverInterface $resolver

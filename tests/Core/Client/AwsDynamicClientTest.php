@@ -69,7 +69,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         $config = $client->getConfig();
         $request = $http->getLastRequest();
@@ -159,7 +159,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertMatchesRegularExpression(
             '~^aws-sdk-php/\S+ ua/2\.1 api/test_service#\S+ ~',
@@ -180,7 +180,7 @@ final class AwsDynamicClientTest extends TestCase
 
         $client->waitUntil('Echoed', [], 5.0);
         $waiterHeader = $http->getLastRequest()?->getHeaderLine('User-Agent');
-        $client->echo();
+        $client->call('Echo');
         $directHeader = $http->getLastRequest()?->getHeaderLine('User-Agent');
 
         self::assertMatchesRegularExpression(
@@ -204,7 +204,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertSame(
             'TestService.Echo',
@@ -226,7 +226,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertStringStartsWith(
             'AWS4-HMAC-SHA256 ',
@@ -275,7 +275,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertSame(
             $expectedHash,
@@ -325,7 +325,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertSame(
             'example.amazonaws.com',
@@ -344,7 +344,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertInstanceOf(
             StaticEndpointResolver::class,
@@ -395,7 +395,7 @@ final class AwsDynamicClientTest extends TestCase
             credentials: new AwsCredentials('AKID', 'SECRET')
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertSame(
             'https://custom.example.test',
@@ -425,7 +425,7 @@ final class AwsDynamicClientTest extends TestCase
             authSchemePreference: ['httpBearerAuth']
         );
 
-        $client->echo();
+        $client->call('Echo');
 
         self::assertSame(
             'Bearer preview-token',
@@ -442,12 +442,13 @@ final class AwsDynamicClientTest extends TestCase
         );
         $client = $this->s3Client($http);
 
+        $error = null;
         try {
-            $client->headObject();
-            self::fail('Expected a NotFound error.');
-        } catch (AwsProtocolException $error) {
+            $client->call('HeadObject');
+        } catch (\Throwable $error) {
         }
 
+        self::assertInstanceOf(AwsProtocolException::class, $error);
         self::assertTrue(
             $client->getConfig()->interceptorChain->contains(
                 S3ErrorInterceptor::class
@@ -471,7 +472,7 @@ final class AwsDynamicClientTest extends TestCase
         );
 
         try {
-            $this->s3Client($http)->headObject();
+            $this->s3Client($http)->call('HeadObject');
             self::fail('Expected an AccessDenied error.');
         } catch (AwsProtocolException $error) {
         }
@@ -490,7 +491,7 @@ final class AwsDynamicClientTest extends TestCase
         );
 
         try {
-            $this->s3Client($http, self::noDelayRetries())->headObject();
+            $this->s3Client($http, self::noDelayRetries())->call('HeadObject');
             self::fail('Expected an AccessDenied error.');
         } catch (AwsProtocolException $error) {
         }
@@ -502,7 +503,7 @@ final class AwsDynamicClientTest extends TestCase
     }
 
     /**
-     * @return list<array{string, int}>
+     * @return array<string, array{string, int}>
      */
     public static function s3RetryableErrors(): array
     {
@@ -524,7 +525,7 @@ final class AwsDynamicClientTest extends TestCase
         );
 
         try {
-            $this->s3Client($http, self::noDelayRetries())->headObject();
+            $this->s3Client($http, self::noDelayRetries())->call('HeadObject');
             self::fail("Expected a {$code} error.");
         } catch (AwsProtocolException $error) {
         }
@@ -536,7 +537,7 @@ final class AwsDynamicClientTest extends TestCase
     }
 
     /**
-     * @return list<array{string, int, bool}>
+     * @return array<string, array{string, int, bool}>
      */
     public static function s3Http200Errors(): array
     {
@@ -561,7 +562,7 @@ final class AwsDynamicClientTest extends TestCase
         );
 
         try {
-            $this->s3Client($http, self::noDelayRetries())->headObject();
+            $this->s3Client($http, self::noDelayRetries())->call('HeadObject');
             self::fail("Expected a {$code} error.");
         } catch (AwsProtocolException $error) {
         }
@@ -589,7 +590,7 @@ final class AwsDynamicClientTest extends TestCase
             )
             ->fallbackResponse('', 200, self::S3_ERROR_HEADERS);
 
-        $this->s3Client($http, self::noDelayRetries())->headObject();
+        $this->s3Client($http, self::noDelayRetries())->call('HeadObject');
 
         self::assertSame(2, $http->sendCallCount);
     }
@@ -599,7 +600,7 @@ final class AwsDynamicClientTest extends TestCase
         $http = (new MockHttpClient())->willReturn('');
         $client = $this->s3AddressingClient($http);
 
-        $client->getObject(['Bucket' => 'bucket-name', 'Key' => 'a/b']);
+        $client->call('GetObject', ['Bucket' => 'bucket-name', 'Key' => 'a/b']);
 
         self::assertSame(
             'https://s3.us-west-2.amazonaws.com/a/b?x-id=GetObject',
@@ -607,6 +608,9 @@ final class AwsDynamicClientTest extends TestCase
         );
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     public static function s3KeysWithEmptyOrDotSegments(): array
     {
         return [
@@ -627,7 +631,7 @@ final class AwsDynamicClientTest extends TestCase
         $http = (new MockHttpClient())->willReturn('');
         $client = $this->s3AddressingClient($http);
 
-        $client->getObject(['Bucket' => 'bucket-name', 'Key' => $key]);
+        $client->call('GetObject', ['Bucket' => 'bucket-name', 'Key' => $key]);
 
         self::assertSame(
             'https://s3.us-west-2.amazonaws.com'

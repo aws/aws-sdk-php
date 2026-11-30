@@ -12,7 +12,7 @@ namespace Aws\Tests\Core\Checksum\Utils;
 use Aws\Core\Checksum\ResponseChecksumValidation;
 use Aws\Core\Client\AwsDynamicClientConfig;
 use Aws\Tests\Utils\Http\MockHttpClient;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Client\AbstractClientConfig;
 use Smithy\Client\Auth\AuthSchemeResolverInterface;
 use Smithy\Client\Dynamic\DynamicClient;
@@ -106,7 +106,7 @@ final class ChecksumTestClient extends DynamicClient
             resolvedSigningName: 'checksum',
             enableSigV4: false,
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             interceptors: $interceptors,
             supportedAuthSchemes: $supportedAuthSchemes,
             authSchemeResolver: $authSchemeResolver,

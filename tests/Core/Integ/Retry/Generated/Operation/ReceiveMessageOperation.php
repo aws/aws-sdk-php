@@ -45,7 +45,7 @@ final class ReceiveMessageOperation implements OperationInterface
         return self::ID;
     }
 
-    public function getServiceId(): ?string
+    public function getServiceId(): string
     {
         return 'aws.tests.retry#RetryFixture';
     }
@@ -73,11 +73,6 @@ final class ReceiveMessageOperation implements OperationInterface
     public function getOutputClass(): string
     {
         return self::OUTPUT_CLASS;
-    }
-
-    public function getErrors(): array
-    {
-        return self::ERRORS;
     }
 
     public static function schema(): Schema

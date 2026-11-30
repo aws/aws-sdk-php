@@ -24,25 +24,20 @@ use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsProfile;
 use Aws\Core\Retry\StandardRetryInterceptor;
 use Aws\Core\Retry\StandardRetryPlugin;
-use Aws\Tests\Core\Client\Utils\BareAwsClient;
 use Aws\Tests\Core\Client\Utils\CountingPlugin;
 use Aws\Tests\Core\Client\Utils\ExplicitClientRetryStrategy;
 use Aws\Tests\Core\Client\Utils\NoopAwsClient;
 use Aws\Tests\Core\Client\Utils\TestAbstractAwsClientConfigForClient;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Client\ClientInterface;
-use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Retry\NoRetryStrategy;
 use Smithy\Client\Retry\RetryRequestFlagResolverInterface;
 use Smithy\Client\Retry\StandardRetryStrategy;
 use Smithy\Client\Waiter\WaiterConfig;
-use Smithy\Core\Endpoint\Endpoint;
 use Smithy\Core\Model\SmithyModel;
-use Smithy\Http\Client\HttpClientTransport;
-use Smithy\Protocol\Aws\RestJsonProtocol;
 
 /**
  * Behavioural tests for {@see AbstractAwsClient}.
@@ -57,7 +52,7 @@ final class AbstractAwsClientTest extends TestCase
     {
         return new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
         );
     }
 
@@ -111,7 +106,7 @@ final class AbstractAwsClientTest extends TestCase
         $strategy = new ExplicitClientRetryStrategy();
         $config = new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             retryStrategy: $strategy
         );
         $client = new NoopAwsClient($config);
@@ -123,7 +118,7 @@ final class AbstractAwsClientTest extends TestCase
     {
         $config = new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             retryStrategy: NoRetryStrategy::instance()
         );
         $client = new NoopAwsClient($config);
@@ -142,7 +137,7 @@ final class AbstractAwsClientTest extends TestCase
         );
         $config = new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             context: [
                 AwsCredentialChainContext::PROFILE_NAME_OVERRIDE => 'preview',
                 AwsCredentialChainContext::CREDENTIALS_FILE_PATH =>
@@ -184,7 +179,7 @@ final class AbstractAwsClientTest extends TestCase
         );
         $config = new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             supportsFlexibleChecksums: true,
             context: [
                 AwsClientConfigResolver::CONTEXT_KEY => $context
@@ -289,19 +284,17 @@ final class AbstractAwsClientTest extends TestCase
         $this->assertSame(1, $plugin->calls);
     }
 
-    public function testConstructorRejectsPlainClientConfig(): void
+    public function testConstructorRequiresAwsClientConfig(): void
     {
-        $this->expectException(\TypeError::class);
+        // The constructor is typed `AbstractAwsClientConfig`, so PHP rejects
+        // a plain ClientConfig before the client is built.
+        $type = (new \ReflectionMethod(AbstractAwsClient::class, '__construct'))
+            ->getParameters()[0]
+            ->getType();
 
-        // BareAwsClient inherits AbstractAwsClient's constructor, which is
-        // typed `AbstractAwsClientConfig` and rejects a plain ClientConfig.
-        new BareAwsClient(
-            new \Smithy\Client\ClientConfig(
-                transport: new HttpClientTransport(new MockHttpClient()),
-                protocol: new RestJsonProtocol(),
-                endpointResolver: new StaticEndpointResolver(new Endpoint('https://a.test')),
-            )
-        );
+        $this->assertInstanceOf(\ReflectionNamedType::class, $type);
+        $this->assertSame(AbstractAwsClientConfig::class, $type->getName());
+        $this->assertFalse($type->allowsNull());
     }
 
     private function configWithHttpClient(
@@ -310,7 +303,7 @@ final class AbstractAwsClientTest extends TestCase
     {
         return new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             httpClient: $http
         );
     }

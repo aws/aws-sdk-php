@@ -11,6 +11,7 @@ namespace Aws\Tests\Core\Integ\Retry\Utils;
 
 use Aws\Core\Exception\AwsException;
 use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
@@ -59,21 +60,6 @@ final class TestOperation implements OperationInterface
         return ['smithy.api#noAuth'];
     }
 
-    public function getInputClass(): string
-    {
-        return TestInput::class;
-    }
-
-    public function getOutputClass(): string
-    {
-        return TestOutput::class;
-    }
-
-    public function getErrors(): array
-    {
-        return [];
-    }
-
     public function getSchema(): Schema
     {
         return self::schema();
@@ -112,28 +98,14 @@ final class TestOperation implements OperationInterface
         return [];
     }
 
-    public function createInput(array $members): \Smithy\Core\Serde\SerializableStructInterface
+    public function createInput(array $members): SerializableStructInterface
     {
-        $inputClass = $this->getInputClass();
-
-        return $inputClass === ""
-            ? \Smithy\Core\Shape\Document\StructDocument::fromMembers(
-                $this->getInputSchema(),
-                $members
-            )
-            : new $inputClass(...$members);
+        return new TestInput();
     }
 
-    public function createOutput(array $members): \Smithy\Core\Serde\SerializableStructInterface
+    public function createOutput(array $members): SerializableStructInterface
     {
-        $outputClass = $this->getOutputClass();
-
-        return $outputClass === ""
-            ? \Smithy\Core\Shape\Document\StructDocument::fromMembers(
-                $this->getOutputSchema(),
-                $members
-            )
-            : new $outputClass(...$members);
+        return new TestOutput();
     }
 
     public function getRequestTarget(): ?string

@@ -19,7 +19,7 @@ final class RetryFixtureOutput implements SerializableStructInterface
     use \Smithy\Core\Shape\FromMembersTrait;
 
     private static ?Schema $schema = null;
-    private static ?Schema $schemaResult = null;
+    private static Schema $schemaResult;
 
     public function __construct(public readonly ?string $result = null)
     {
@@ -50,7 +50,7 @@ final class RetryFixtureOutput implements SerializableStructInterface
             ],
             targetClass: self::class
         );
-        self::$schemaResult = $schema->getMemberByIndex(0);
+        self::$schemaResult = $schema->getMembersByIndex()[0];
 
         return self::$schema = $schema;
     }

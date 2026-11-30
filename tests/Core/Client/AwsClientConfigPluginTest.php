@@ -27,7 +27,7 @@ use Aws\Tests\Core\Client\Utils\TestAbstractAwsClientConfigForClient;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use Aws\Tests\Utils\TemporaryAwsEnvironment;
 use PHPUnit\Framework\TestCase;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Client\ClientConfig;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Core\Endpoint\Endpoint;
@@ -123,6 +123,10 @@ final class AwsClientConfigPluginTest extends TestCase
             )
         );
 
+        $this->assertInstanceOf(
+            TestAbstractAwsClientConfigForClient::class,
+            $configured
+        );
         $this->assertSame(
             RequestChecksumCalculation::WHEN_REQUIRED,
             $configured->requestChecksumCalculation
@@ -143,6 +147,10 @@ final class AwsClientConfigPluginTest extends TestCase
             ])
         );
 
+        $this->assertInstanceOf(
+            TestAbstractAwsClientConfigForClient::class,
+            $configured
+        );
         $this->assertNull($configured->requestChecksumCalculation);
         $this->assertNull($configured->responseChecksumValidation);
     }
@@ -157,7 +165,7 @@ final class AwsClientConfigPluginTest extends TestCase
     {
         return new TestAbstractAwsClientConfigForClient(
             region: 'us-east-1',
-            credentials: AnonymousIdentityResolver::instance(),
+            credentials: new AwsCredentials('AKID', 'SECRET'),
             supportsFlexibleChecksums: $supportsFlexibleChecksums,
             context: $context
         );

@@ -16,6 +16,7 @@ use Aws\Tests\Credentials\Utils\FakeAssumeRoleStsClient;
 use Aws\Tests\Credentials\Utils\FakeSourceAwareAssumeRoleStsClient;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Http\Message\Response;
@@ -78,6 +79,7 @@ aws_secret_access_key = SECRET
 CFG);
 
         $provider = new StsAssumeRoleProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -108,6 +110,7 @@ credential_source = Environment
 CFG);
 
         $provider = new StsAssumeRoleProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -158,6 +161,7 @@ CFG);
             },
         );
 
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -196,7 +200,7 @@ CFG, static function () use (&$requests): object {
 
         $resolver->resolveIdentity()->unwrap();
 
-        $this->assertMatchesRegularExpression('/^aws-sdk-php-[0-9a-f]{32}$/', $requests[0]->roleSessionName);
+        $this->assertMatchesRegularExpression('/^aws-sdk-php-[0-9a-f]{32}$/', (string) $requests[0]->roleSessionName);
     }
 
     public function testResolveIdentitySupportsNestedAssumeRoleChains(): void
@@ -231,6 +235,7 @@ CFG);
             },
         );
 
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -388,6 +393,9 @@ CFG);
         $provider->resolveIdentity()->unwrap();
     }
 
+    /**
+     * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
+     */
     private function providerForConfig(
         string $config,
         ?callable $factory = null,
@@ -401,6 +409,7 @@ CFG);
             $factory,
             containerCredentialProvider: $containerCredentialProvider,
         );
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',

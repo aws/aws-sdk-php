@@ -15,6 +15,7 @@ use Aws\Core\Credentials\Provider\ProfileCredentialProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use Smithy\Auth\Aws\AwsCredentials;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\CachingIdentityResolver;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityResolverInterface;
@@ -24,6 +25,7 @@ final class ProfileCredentialProviderTest extends TestCase
     public function testSetupRegistersResolverForSupportedProfile(): void
     {
         $provider = new ProfileCredentialProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.profile' => new AwsProfile('default', [
                 'aws_access_key_id' => 'AKID',
@@ -44,6 +46,7 @@ final class ProfileCredentialProviderTest extends TestCase
     public function testProfileWithoutStaticKeysOrProcessRegistersNothing(): void
     {
         $provider = new ProfileCredentialProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.profile' => new AwsProfile('p', [
                 'region' => 'us-east-1',
@@ -282,6 +285,9 @@ PHP);
         ));
     }
 
+    /**
+     * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
+     */
     private function providerForProfile(
         AwsProfile $profile,
         int $refreshWindowSeconds = 300
@@ -314,6 +320,7 @@ PHP);
     private function registeredFeatureIds(array $values, array $credentialsFileValues = []): array
     {
         $provider = new ProfileCredentialProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.profile' => new AwsProfile('p', $values, [], $credentialsFileValues)
         ]);

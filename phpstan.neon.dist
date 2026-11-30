@@ -3,5 +3,6 @@ parameters:
     paths:
         - src
         - codegen/src
+        - tests
     parallel:
         buffer: 536870912

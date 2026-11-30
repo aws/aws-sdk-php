@@ -22,7 +22,7 @@ use Aws\Tests\Utils\Http\RetryUploadServerFixture;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Client\Retry\RetryStrategyInterface;
 use Smithy\Client\Retry\StandardRetryStrategy;
@@ -220,7 +220,7 @@ final class RetryRequestBodyReplayTest extends TestCase
             $this->assertTrue($body->fullyConsumed());
 
             $body->close();
-            $this->assertFalse(\is_resource($openedResources[1]));
+            $this->assertIsClosedResource($openedResources[1]);
         } finally {
             $body?->close();
             $httpClient?->getConnectionManager()->clear();
@@ -377,7 +377,7 @@ final class RetryRequestBodyReplayTest extends TestCase
                 ),
                 httpClientInstance: $httpClient,
                 region: 'us-east-1',
-                credentials: AnonymousIdentityResolver::instance(),
+                credentials: new AwsCredentials('AKID', 'SECRET'),
                 retryStrategy: $retryStrategy
             )
         );

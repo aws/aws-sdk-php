@@ -14,6 +14,7 @@ use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsProfile;
 use Aws\Core\Credentials\Provider\SharedConfigProvider;
 use PHPUnit\Framework\TestCase;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 
 final class SharedConfigProviderTest extends TestCase
@@ -63,6 +64,7 @@ aws_secret_access_key = SECRET
 CFG);
 
         $provider = new SharedConfigProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials'
@@ -81,7 +83,7 @@ CFG);
         );
         $this->assertSame(
             'AKID',
-            $setup->getProperty(AwsCredentialChainContext::PROFILE)?->get(
+            $setup->getProperty(AwsCredentialChainContext::PROFILE)->get(
                 'aws_access_key_id'
             )
         );
@@ -101,6 +103,7 @@ aws_secret_access_key = SECRET
 CFG);
 
         $provider = new SharedConfigProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
@@ -128,6 +131,7 @@ web_identity_token_file = /tmp/token
 CFG);
 
         $provider = new SharedConfigProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials'
@@ -147,6 +151,7 @@ CFG);
         $profile = new AwsProfile('manual', ['aws_access_key_id' => 'MANUAL']);
 
         $provider = new SharedConfigProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::PROFILE => $profile
         ]);

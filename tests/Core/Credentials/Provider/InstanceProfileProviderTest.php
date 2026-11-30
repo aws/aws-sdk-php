@@ -14,7 +14,9 @@ use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsProfile;
 use Aws\Core\Credentials\Provider\InstanceProfileClientInterface;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
+use Aws\Tests\Core\Credentials\Utils\RecordingInstanceProfileClient;
 use PHPUnit\Framework\TestCase;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityResolverInterface;
 
@@ -54,6 +56,7 @@ final class InstanceProfileProviderTest extends TestCase
     public function testSetupDoesNotRegisterWhenDisabledByProperty(): void
     {
         $provider = new InstanceProfileProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::DISABLE_EC2_METADATA => true,
         ]);
@@ -68,6 +71,7 @@ final class InstanceProfileProviderTest extends TestCase
     {
         $provider = new InstanceProfileProvider();
         $profile = new AwsProfile('default', ['disable_ec2_metadata' => 'true']);
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::PROFILE => $profile,
             AwsCredentialChainContext::PROFILE_FILE => new AwsConfigFile(['default' => $profile]),
@@ -81,35 +85,22 @@ final class InstanceProfileProviderTest extends TestCase
 
     public function testResolveIdentityDiscoversExtendedProfileAndParsesCredentials(): void
     {
-        $calls = [];
+        $client = new RecordingInstanceProfileClient(
+            static fn (string $path): string => match ($path) {
+                '/latest/meta-data/iam/security-credentials-extended' => 'my-profile',
+                '/latest/meta-data/iam/security-credentials-extended/my-profile' => json_encode([
+                    'Code' => 'Success',
+                    'AccessKeyId' => 'AKID',
+                    'SecretAccessKey' => 'SECRET',
+                    'Token' => 'TOKEN',
+                    'Expiration' => gmdate('c', time() + 3600),
+                    'AccountId' => '123456789012',
+                ], JSON_THROW_ON_ERROR),
+                default => throw new \RuntimeException('not found', 404),
+            }
+        );
         $provider = new InstanceProfileProvider(
-            clientFactory: static function (array $options, ?AwsProfile $profile) use (&$calls): InstanceProfileClientInterface {
-                return new class ($calls) implements InstanceProfileClientInterface {
-                    private array $calls;
-
-                    public function __construct(array &$calls)
-                    {
-                        $this->calls =& $calls;
-                    }
-
-                    public function get(string $path): string
-                    {
-                        $this->calls[] = $path;
-                        return match ($path) {
-                            '/latest/meta-data/iam/security-credentials-extended' => 'my-profile',
-                            '/latest/meta-data/iam/security-credentials-extended/my-profile' => json_encode([
-                                'Code' => 'Success',
-                                'AccessKeyId' => 'AKID',
-                                'SecretAccessKey' => 'SECRET',
-                                'Token' => 'TOKEN',
-                                'Expiration' => gmdate('c', time() + 3600),
-                                'AccountId' => '123456789012',
-                            ]),
-                            default => throw new \RuntimeException('not found', 404),
-                        };
-                    }
-                };
-            },
+            clientFactory: static fn (array $options, ?AwsProfile $profile): InstanceProfileClientInterface => $client,
         );
 
         $identity = $provider->resolveIdentity()->unwrap();
@@ -119,39 +110,26 @@ final class InstanceProfileProviderTest extends TestCase
         $this->assertSame([
             '/latest/meta-data/iam/security-credentials-extended',
             '/latest/meta-data/iam/security-credentials-extended/my-profile',
-        ], $calls);
+        ], $client->calls);
     }
 
     public function testResolveIdentityFallsBackToLegacyOnUnknownExtended404(): void
     {
-        $calls = [];
+        $client = new RecordingInstanceProfileClient(
+            static fn (string $path): string => match ($path) {
+                '/latest/meta-data/iam/security-credentials-extended' => throw new \RuntimeException('missing', 404),
+                '/latest/meta-data/iam/security-credentials' => 'legacy-profile',
+                '/latest/meta-data/iam/security-credentials/legacy-profile' => json_encode([
+                    'Code' => 'Success',
+                    'AccessKeyId' => 'LEGACY',
+                    'SecretAccessKey' => 'SECRET',
+                    'Token' => 'TOKEN',
+                ], JSON_THROW_ON_ERROR),
+                default => throw new \RuntimeException('missing', 404),
+            }
+        );
         $provider = new InstanceProfileProvider(
-            clientFactory: static function (array $options, ?AwsProfile $profile) use (&$calls): InstanceProfileClientInterface {
-                return new class ($calls) implements InstanceProfileClientInterface {
-                    private array $calls;
-
-                    public function __construct(array &$calls)
-                    {
-                        $this->calls =& $calls;
-                    }
-
-                    public function get(string $path): string
-                    {
-                        $this->calls[] = $path;
-                        return match ($path) {
-                            '/latest/meta-data/iam/security-credentials-extended' => throw new \RuntimeException('missing', 404),
-                            '/latest/meta-data/iam/security-credentials' => 'legacy-profile',
-                            '/latest/meta-data/iam/security-credentials/legacy-profile' => json_encode([
-                                'Code' => 'Success',
-                                'AccessKeyId' => 'LEGACY',
-                                'SecretAccessKey' => 'SECRET',
-                                'Token' => 'TOKEN',
-                            ]),
-                            default => throw new \RuntimeException('missing', 404),
-                        };
-                    }
-                };
-            },
+            clientFactory: static fn (array $options, ?AwsProfile $profile): InstanceProfileClientInterface => $client,
         );
 
         $identity = $provider->resolveIdentity()->unwrap();
@@ -161,18 +139,7 @@ final class InstanceProfileProviderTest extends TestCase
             '/latest/meta-data/iam/security-credentials-extended',
             '/latest/meta-data/iam/security-credentials',
             '/latest/meta-data/iam/security-credentials/legacy-profile',
-        ], $calls);
-    }
-
-    public function testResolveIdentityRejectsClientFactoryResultWithoutGet(): void
-    {
-        $provider = new InstanceProfileProvider(
-            clientFactory: static fn (array $options, ?AwsProfile $profile): object => new \stdClass(),
-        );
-
-        $this->expectException(\TypeError::class);
-
-        $provider->resolveIdentity();
+        ], $client->calls);
     }
 
     public function testResolveIdentityUsesExplicitProfileNameFromProperty(): void
@@ -192,7 +159,7 @@ final class InstanceProfileProviderTest extends TestCase
                         'AccessKeyId' => 'FIXED',
                         'SecretAccessKey' => 'SECRET',
                         'Token' => 'TOKEN',
-                    ]);
+                    ], JSON_THROW_ON_ERROR);
                 }
             };
         });
@@ -206,42 +173,27 @@ final class InstanceProfileProviderTest extends TestCase
 
     public function testResolveIdentityClearsResolvedProfileOnCredential404AndRetries(): void
     {
-        $calls = [];
+        $discoveries = 0;
+        $client = new RecordingInstanceProfileClient(
+            static function (string $path) use (&$discoveries): string {
+                if ($path === '/latest/meta-data/iam/security-credentials-extended') {
+                    $discoveries++;
+                    return $discoveries === 1 ? 'old-profile' : 'new-profile';
+                }
+
+                if ($path === '/latest/meta-data/iam/security-credentials-extended/new-profile') {
+                    return json_encode([
+                        'Code' => 'Success',
+                        'AccessKeyId' => 'NEWKEY',
+                        'SecretAccessKey' => 'SECRET',
+                    ], JSON_THROW_ON_ERROR);
+                }
+
+                throw new \RuntimeException('missing', 404);
+            }
+        );
         $provider = new InstanceProfileProvider(
-            clientFactory: static function (array $options, ?AwsProfile $profile) use (&$calls): InstanceProfileClientInterface {
-                return new class ($calls) implements InstanceProfileClientInterface {
-                    private array $calls;
-                    private int $discoveries = 0;
-
-                    public function __construct(array &$calls)
-                    {
-                        $this->calls =& $calls;
-                    }
-
-                    public function get(string $path): string
-                    {
-                        $this->calls[] = $path;
-                        if ($path === '/latest/meta-data/iam/security-credentials-extended') {
-                            $this->discoveries++;
-                            return $this->discoveries === 1 ? 'old-profile' : 'new-profile';
-                        }
-
-                        if ($path === '/latest/meta-data/iam/security-credentials-extended/old-profile') {
-                            throw new \RuntimeException('missing', 404);
-                        }
-
-                        if ($path === '/latest/meta-data/iam/security-credentials-extended/new-profile') {
-                            return json_encode([
-                                'Code' => 'Success',
-                                'AccessKeyId' => 'NEWKEY',
-                                'SecretAccessKey' => 'SECRET',
-                            ]);
-                        }
-
-                        throw new \RuntimeException('missing', 404);
-                    }
-                };
-            },
+            clientFactory: static fn (array $options, ?AwsProfile $profile): InstanceProfileClientInterface => $client,
         );
 
         $identity = $provider->resolveIdentity()->unwrap();
@@ -252,7 +204,7 @@ final class InstanceProfileProviderTest extends TestCase
             '/latest/meta-data/iam/security-credentials-extended/old-profile',
             '/latest/meta-data/iam/security-credentials-extended',
             '/latest/meta-data/iam/security-credentials-extended/new-profile',
-        ], $calls);
+        ], $client->calls);
     }
 
     public function testResolveIdentityReportsUnreachableMetadataServiceAsNotFound(): void
@@ -278,8 +230,11 @@ final class InstanceProfileProviderTest extends TestCase
     public function testSetupRegistersANonTerminalResolver(): void
     {
         $provider = new InstanceProfileProvider(
-            clientFactory: static fn (array $options, ?AwsProfile $profile): object => new \stdClass(),
+            clientFactory: static fn (array $options, ?AwsProfile $profile): InstanceProfileClientInterface => new RecordingInstanceProfileClient(
+                static fn (string $path): string => throw new \LogicException('IMDS client should not be called during setup')
+            ),
         );
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([]);
         $setup->setCurrentProvider($provider);
 
@@ -304,9 +259,16 @@ final class InstanceProfileProviderTest extends TestCase
         ])->unwrap();
     }
 
+    /**
+     * @param array<string, mixed> $properties
+     * @param callable(array<string, mixed>, ?AwsProfile): InstanceProfileClientInterface $clientFactory
+     *
+     * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
+     */
     private function providerWithSetupProperties(array $properties, callable $clientFactory): IdentityResolverInterface
     {
         $provider = new InstanceProfileProvider($clientFactory);
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup($properties);
         $setup->setCurrentProvider($provider);
         $provider->setup($setup);

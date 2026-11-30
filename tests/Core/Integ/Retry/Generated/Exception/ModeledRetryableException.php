@@ -23,7 +23,7 @@ final class ModeledRetryableException extends RetryFixtureException
     public const SHAPE_ID = 'aws.tests.retry#ModeledRetryableException';
 
     private static ?Schema $schema = null;
-    private static ?Schema $schemaMessage = null;
+    private static Schema $schemaMessage;
 
     public function __construct(
         public readonly ?string $modeledMessage = null,
@@ -62,7 +62,7 @@ final class ModeledRetryableException extends RetryFixtureException
             ],
             targetClass: self::class
         );
-        self::$schemaMessage = $schema->getMemberByIndex(0);
+        self::$schemaMessage = $schema->getMembersByIndex()[0];
 
         return self::$schema = $schema;
     }

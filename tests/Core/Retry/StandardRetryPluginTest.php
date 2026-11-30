@@ -11,6 +11,7 @@ namespace Aws\Tests\Core\Retry;
 
 use Aws\Core\Client\AwsClientConfigContext;
 use Aws\Core\Client\AwsClientConfigResolver;
+use Aws\Core\Client\AwsDynamicClientConfig;
 use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Retry\RetryMetadataException;
 use Aws\Core\Retry\StandardRetryInterceptor;
@@ -161,8 +162,10 @@ final class StandardRetryPluginTest extends TestCase
     public function testResolvesStandardStrategyFromStoredContext(): void
     {
         $resolver = new AwsClientConfigResolver();
+        $base = RetryTestClient::forModel()->getConfig();
+        $this->assertInstanceOf(AwsDynamicClientConfig::class, $base);
         $config = $resolver->withContext(
-            RetryTestClient::forModel()->getConfig(),
+            $base,
             new AwsClientConfigContext(
                 env: ['AWS_MAX_ATTEMPTS' => '5'],
                 profileName: 'default',
@@ -211,21 +214,22 @@ final class StandardRetryPluginTest extends TestCase
             (new MockHttpClient())->queueException($error)
         );
 
+        $thrown = null;
         try {
             $client->call('Ping');
-            $this->fail('Expected exception was not thrown');
-        } catch (HttpException $thrown) {
-            $this->assertSame($error, $thrown);
-            $this->assertInstanceOf(
-                RetryMetadataException::class,
-                $strategy->seenError
-            );
-            $this->assertTrue($strategy->seenError->retryable);
-            $this->assertSame(
-                $error,
-                RetryMetadataException::unwrap($strategy->seenError)
-            );
+        } catch (\Throwable $thrown) {
         }
+
+        $this->assertSame($error, $thrown);
+        $this->assertInstanceOf(
+            RetryMetadataException::class,
+            $strategy->seenError
+        );
+        $this->assertTrue($strategy->seenError->retryable);
+        $this->assertSame(
+            $error,
+            RetryMetadataException::unwrap($strategy->seenError)
+        );
     }
 
     public function testRetryAfterResponseIsRetried(): void
@@ -269,12 +273,13 @@ final class StandardRetryPluginTest extends TestCase
             $httpClient
         );
 
+        $thrown = null;
         try {
             $client->call('Throttle');
-            $this->fail('Expected exception was not thrown');
-        } catch (ApiException $thrown) {
+        } catch (\Throwable $thrown) {
         }
 
+        $this->assertInstanceOf(ApiException::class, $thrown);
         $this->assertSame(2, $httpClient->sendCallCount);
         $this->assertSame(RetrySafety::Yes, $thrown->getRetrySafety());
         $this->assertTrue($thrown->isThrottle());

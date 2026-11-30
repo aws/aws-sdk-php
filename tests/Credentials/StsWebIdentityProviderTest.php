@@ -20,6 +20,7 @@ use Aws\Tests\Credentials\Utils\FakeWebIdentityStsClient;
 use Aws\Tests\Credentials\Utils\TestExpiredTokenException;
 use Aws\Tests\Credentials\Utils\TestIdpCommunicationErrorException;
 use PHPUnit\Framework\TestCase;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 
 final class StsWebIdentityProviderTest extends TestCase
@@ -71,6 +72,7 @@ final class StsWebIdentityProviderTest extends TestCase
         $_ENV['AWS_ROLE_ARN'] = 'arn:aws:iam::123456789012:role/demo';
 
         $provider = new StsWebIdentityProvider();
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
         $provider->setup($setup);
@@ -153,7 +155,7 @@ final class StsWebIdentityProviderTest extends TestCase
 
         $provider->resolveIdentity(['region' => 'us-west-2'])->unwrap();
 
-        $this->assertMatchesRegularExpression('/^aws-sdk-php-[0-9a-f]{32}$/', $requests[0]->roleSessionName);
+        $this->assertMatchesRegularExpression('/^aws-sdk-php-[0-9a-f]{32}$/', (string) $requests[0]->roleSessionName);
     }
 
     public function testResolveIdentityRereadsTokenOnRefreshAndCachesFreshCredentials(): void
@@ -191,12 +193,14 @@ final class StsWebIdentityProviderTest extends TestCase
                 return new FakeWebIdentityStsClient(
                     $requests,
                     static function () use (&$responses): AssumeRoleWithWebIdentityResponse {
-                        return array_shift($responses);
+                        return array_shift($responses)
+                            ?? throw new \LogicException('No STS response queued.');
                     }
                 );
             },
         );
 
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
         $provider->setup($setup);
@@ -372,6 +376,7 @@ CFG);
             },
         );
 
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',

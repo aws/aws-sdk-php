@@ -34,14 +34,6 @@ final class StubHttpClient implements HttpClientInterface
         return new Response();
     }
 
-    public function sendMulti(
-        array $requests,
-        ?HttpRequestOptions $options = null
-    ): array
-    {
-        return [];
-    }
-
     public function getConnectionManager(): ConnectionManagerInterface
     {
         throw new \LogicException('Not used in this test.');

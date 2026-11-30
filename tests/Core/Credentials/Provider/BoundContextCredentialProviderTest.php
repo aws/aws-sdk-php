@@ -86,6 +86,7 @@ final class BoundContextCredentialProviderTest extends TestCase
         $provider->resolveIdentity(['region' => 'us-west-2'])->unwrap();
 
         // Region overridden by caller, useFips inherited from bound context.
+        $this->assertNotNull($capture->seen);
         $this->assertSame('us-west-2', $capture->seen['region']);
         $this->assertFalse($capture->seen['useFips']);
     }

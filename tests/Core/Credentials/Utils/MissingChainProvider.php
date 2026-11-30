@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Core\Credentials\Utils;
 
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityInterface;
@@ -18,6 +19,8 @@ use Smithy\Auth\OrderingConstraint;
 
 /**
  * Chain provider whose resolver never finds credentials.
+ *
+ * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  */
 final class MissingChainProvider implements ChainIdentityProviderInterface
 {
@@ -49,7 +52,7 @@ final class MissingChainProvider implements ChainIdentityProviderInterface
             $setup->markDetected($this->detectedSlot);
         }
         $reason = $this->reason;
-        $setup->addResolver(new class($reason) implements IdentityResolverInterface {
+        $setup->addResolver(new /** @implements IdentityResolverInterface<AwsCredentialsIdentityInterface> */ class($reason) implements IdentityResolverInterface {
             public function __construct(private readonly string $reason) {}
 
             public function resolveIdentity(array $properties = []): IdentityResult

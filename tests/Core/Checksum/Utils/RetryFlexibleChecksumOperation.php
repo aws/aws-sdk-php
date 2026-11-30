@@ -11,6 +11,7 @@ namespace Aws\Tests\Core\Checksum\Utils;
 
 use Smithy\Core\Exception\ApiException;
 use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
@@ -55,21 +56,6 @@ final class RetryFlexibleChecksumOperation implements OperationInterface
     public function getEffectiveAuthSchemes(): array
     {
         return ['smithy.api#noAuth'];
-    }
-
-    public function getInputClass(): string
-    {
-        return RetryFlexibleChecksumInput::class;
-    }
-
-    public function getOutputClass(): string
-    {
-        return RetryFlexibleChecksumInput::class;
-    }
-
-    public function getErrors(): array
-    {
-        return [];
     }
 
     public function getSchema(): Schema
@@ -121,28 +107,14 @@ final class RetryFlexibleChecksumOperation implements OperationInterface
         return [];
     }
 
-    public function createInput(array $members): \Smithy\Core\Serde\SerializableStructInterface
+    public function createInput(array $members): SerializableStructInterface
     {
-        $inputClass = $this->getInputClass();
-
-        return $inputClass === ""
-            ? \Smithy\Core\Shape\Document\StructDocument::fromMembers(
-                $this->getInputSchema(),
-                $members
-            )
-            : new $inputClass(...$members);
+        return new RetryFlexibleChecksumInput();
     }
 
-    public function createOutput(array $members): \Smithy\Core\Serde\SerializableStructInterface
+    public function createOutput(array $members): SerializableStructInterface
     {
-        $outputClass = $this->getOutputClass();
-
-        return $outputClass === ""
-            ? \Smithy\Core\Shape\Document\StructDocument::fromMembers(
-                $this->getOutputSchema(),
-                $members
-            )
-            : new $outputClass(...$members);
+        return new RetryFlexibleChecksumInput();
     }
 
     public function getRequestTarget(): ?string

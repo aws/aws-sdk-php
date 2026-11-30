@@ -63,8 +63,12 @@ final class BytecodeSourceGeneratorTest extends TestCase
         $stripped = preg_replace('/^<\?php\s*/', '', $source, 1) ?? $source;
         eval($stripped);
 
-        $reconstructed = \Aws\Tests\Core\Endpoint\Compiler\Fixtures\RoundTripLambdaBytecode::get();
+        // The class exists only after the eval, so call it through a callable.
+        $factory = ['Aws\\Tests\\Core\\Endpoint\\Compiler\\Fixtures\\RoundTripLambdaBytecode', 'get'];
+        $this->assertIsCallable($factory);
+        $reconstructed = $factory();
 
+        $this->assertInstanceOf(Bytecode::class, $reconstructed);
         $this->assertBytecodesEqual($original, $reconstructed);
     }
 

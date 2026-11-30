@@ -33,12 +33,12 @@ final class MutableChecksumBody implements RequestStreamInterface
         return null;
     }
 
-    public function getSize(): ?int
+    public function getSize(): int
     {
         return \strlen($this->content);
     }
 
-    public function length(): ?int
+    public function length(): int
     {
         return $this->getSize();
     }
