@@ -1,0 +1,135 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Services\Sts\Output;
+
+use Aws\Services\Sts\Schemas;
+use Aws\Services\Sts\Shape\Credentials;
+use JsonSerializable;
+use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
+use Smithy\Core\Serde\ShapeSerializerInterface;
+use Smithy\Core\Shape\ArraySerializableTrait;
+use Smithy\Core\Shape\FromMembersTrait;
+use Smithy\Core\Shape\ReadonlyArrayAccessTrait;
+use Smithy\Core\Shape\SensitiveStringableTrait;
+
+/**
+ * Contains the response to a successful GetSessionToken request, including temporary Amazon Web Services credentials
+ * that can be used to make Amazon Web Services requests.
+ *
+ * @implements \ArrayAccess<string, mixed>
+ */
+final class GetSessionTokenResponse implements SerializableStructInterface, \ArrayAccess, JsonSerializable
+{
+    use ReadonlyArrayAccessTrait;
+    use ArraySerializableTrait;
+    use SensitiveStringableTrait;
+    use FromMembersTrait;
+
+    public const SHAPE_ID = 'com.amazonaws.sts#GetSessionTokenResponse';
+
+    private static Schema $SCHEMA;
+    private static Schema $SCHEMA_CREDENTIALS;
+    private static Schema $SCHEMA_SESSION_TOKEN_UTILIZATION;
+    private static Schema $SCHEMA_SESSION_TOKEN_SIZE;
+
+    /**
+     * @param ?Credentials $credentials The temporary security credentials, which include an access key ID, a secret access
+     *        key, and a security (or session) token. The size of the security token that STS API operations return is not
+     * fixed.
+     *        We strongly recommend that you make no assumptions about the maximum size.
+     */
+    public function __construct(
+        public readonly ?Credentials $credentials = null,
+        public readonly ?int $sessionTokenUtilization = null,
+        public readonly ?int $sessionTokenSize = null
+    ) {}
+
+    /**
+     * Get the shape schema.
+     */
+    public static function schema(): Schema
+    {
+        if (isset(self::$SCHEMA)) {
+            return self::$SCHEMA;
+        }
+        $s = Schemas::getSessionTokenResponse();
+        $m = $s->getMembersByIndex();
+        self::$SCHEMA_CREDENTIALS = $m[0];
+        self::$SCHEMA_SESSION_TOKEN_UTILIZATION = $m[1];
+        self::$SCHEMA_SESSION_TOKEN_SIZE = $m[2];
+        return self::$SCHEMA = $s;
+    }
+
+    /**
+     * Get the shape schema for this instance.
+     */
+    public function getSchema(): Schema
+    {
+        return self::schema();
+    }
+
+    /**
+     * Serialize the shape to the desired wire format.
+     *
+     * @return void
+     */
+    public function serialize(ShapeSerializerInterface $serializer, int $idx): void
+    {
+        $serializer->serializeStruct(self::schema(), $this, $idx);
+    }
+
+    /**
+     * Serialize the shape members to the desired wire format.
+     *
+     * @return void
+     */
+    public function serializeMembers(ShapeSerializerInterface $serializer): void
+    {
+        if (isset($this->credentials)) {
+            $serializer->serializeStruct(self::$SCHEMA_CREDENTIALS, $this->credentials, 0);
+        }
+        if (isset($this->sessionTokenUtilization)) {
+            $serializer->serializeInteger(self::$SCHEMA_SESSION_TOKEN_UTILIZATION, $this->sessionTokenUtilization, 1);
+        }
+        if (isset($this->sessionTokenSize)) {
+            $serializer->serializeInteger(self::$SCHEMA_SESSION_TOKEN_SIZE, $this->sessionTokenSize, 2);
+        }
+    }
+
+    /**
+     * Get a modeled member value.
+     */
+    public function getMemberValue(Schema $member): mixed
+    {
+        return match ($member->memberIndex) {
+            0 => $this->credentials,
+            1 => $this->sessionTokenUtilization,
+            2 => $this->sessionTokenSize,
+            default => null,
+        };
+    }
+
+    /**
+     * Return a copy with one member replaced.
+     */
+    public function withMemberValue(Schema $member, mixed $value): static
+    {
+        $members = [
+            $this->credentials,
+            $this->sessionTokenUtilization,
+            $this->sessionTokenSize
+        ];
+        $members[$member->memberIndex] = $value;
+
+        return new self(...$members);
+    }
+
+}
