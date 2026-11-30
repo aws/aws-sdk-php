@@ -13,6 +13,7 @@ use Aws\Core\Checksum\RequestChecksumCalculation;
 use Aws\Core\Checksum\ResponseChecksumValidation;
 use Aws\Core\Client\AwsDynamicClientConfig;
 use Aws\Core\Credentials\AwsCredentialChain;
+use Aws\Core\Credentials\LazyDefaultCredentialChain;
 use Aws\Tests\Core\Integ\Retry\Utils\{
     TestInput,
     TestOperation
@@ -324,7 +325,7 @@ final class AwsDynamicClientConfigTest extends TestCase
         $config = $this->configWith(['credentials' => null]);
 
         $this->assertInstanceOf(
-            AwsCredentialChain::class,
+            LazyDefaultCredentialChain::class,
             $config->credentials
         );
     }
