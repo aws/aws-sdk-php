@@ -10,7 +10,11 @@ declare(strict_types=1);
 namespace Aws\Tests\Core\Client;
 
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Core\Credentials\AwsCredentialChain;
+use Aws\Core\Credentials\DefaultCredentialChain;
+use Aws\Tests\Core\Client\Utils\NoopAwsClient;
 use Aws\Tests\Core\Client\Utils\TestAbstractAwsClientConfigForClient;
+use Aws\Tests\Utils\Http\MockHttpClient;
 use Aws\Tests\Core\Integ\Retry\Utils\{
     TestInput,
     TestOperation
@@ -18,6 +22,9 @@ use Aws\Tests\Core\Integ\Retry\Utils\{
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\AnonymousIdentityResolver;
+use Smithy\Auth\Aws\SigV4AuthScheme;
+use Smithy\Auth\NoAuthScheme;
+use Smithy\Client\Auth\StaticAuthSchemeResolver;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Core\Endpoint\Endpoint;
@@ -119,6 +126,111 @@ final class AbstractAwsClientConfigTest extends TestCase
                 $copy
             )->url
         );
+    }
+
+    public function testNoAuthClientNeverBuildsTheDefaultCredentialChain(): void
+    {
+        $http = (new MockHttpClient())->fallbackResponse('{}', 200);
+        $config = new TestAbstractAwsClientConfigForClient(
+            region: 'us-east-1',
+            credentials: null,
+            supportedAuthSchemes: [NoAuthScheme::instance()],
+            authSchemeResolver: StaticAuthSchemeResolver::noAuth(),
+            httpClient: $http
+        );
+
+        (new NoopAwsClient($config))->waitUntilPingReady();
+
+        $this->assertNotNull($http->getLastRequest());
+        $this->assertNotInstanceOf(AwsCredentialChain::class, $config->credentials);
+        $this->assertInstanceOf(DefaultCredentialChain::class, $config->credentials);
+        $this->assertNull(
+            (new \ReflectionProperty($config->credentials, 'chain'))
+                ->getValue($config->credentials)
+        );
+    }
+
+    public function testSignedCallBuildsTheDefaultCredentialChainOnceAndReusesIt(): void
+    {
+        $this->withEnv(
+            [
+                'AWS_ACCESS_KEY_ID' => 'AKIALAZYTEST',
+                'AWS_SECRET_ACCESS_KEY' => 'secret',
+            ],
+            function (): void {
+                $http = (new MockHttpClient())->fallbackResponse('{}', 200);
+                $config = new TestAbstractAwsClientConfigForClient(
+                    region: 'us-east-1',
+                    credentials: null,
+                    supportedAuthSchemes: [new SigV4AuthScheme('test', 'us-east-1')],
+                    authSchemeResolver: new StaticAuthSchemeResolver([SigV4AuthScheme::SCHEME_ID]),
+                    httpClient: $http
+                );
+                $client = new NoopAwsClient($config);
+                $property = new \ReflectionProperty($config->credentials, 'chain');
+                $this->assertNull($property->getValue($config->credentials));
+
+                $client->waitUntilPingReady();
+                $chain = $property->getValue($config->credentials);
+                $client->waitUntilPingReady();
+
+                $this->assertInstanceOf(AwsCredentialChain::class, $chain);
+                $this->assertSame($chain, $property->getValue($config->credentials));
+                $this->assertStringContainsString(
+                    'Credential=AKIALAZYTEST/',
+                    $http->getLastRequest()?->getHeaderLine('Authorization') ?? ''
+                );
+            }
+        );
+    }
+
+    public function testSignedCallWithoutCredentialsReportsNoCredentialsFound(): void
+    {
+        $this->withEnv(
+            [
+                'AWS_ACCESS_KEY_ID' => null,
+                'AWS_SECRET_ACCESS_KEY' => null,
+                'AWS_SESSION_TOKEN' => null,
+                'AWS_SHARED_CREDENTIALS_FILE' => '/nonexistent/credentials',
+                'AWS_CONFIG_FILE' => '/nonexistent/config',
+                'AWS_EC2_METADATA_DISABLED' => 'true',
+            ],
+            function (): void {
+                $config = new TestAbstractAwsClientConfigForClient(
+                    region: 'us-east-1',
+                    credentials: null,
+                    httpClient: new MockHttpClient()
+                );
+
+                $result = $config->credentials->resolveIdentity();
+
+                $this->assertNull($result->identity);
+                $this->assertStringContainsString(
+                    'No AWS credentials were found',
+                    (string) $result->error
+                );
+            }
+        );
+    }
+
+    /**
+     * @param array<string, string|null> $vars
+     */
+    private function withEnv(array $vars, callable $callback): void
+    {
+        $original = [];
+        foreach ($vars as $name => $value) {
+            $original[$name] = \getenv($name);
+            $value === null ? \putenv($name) : \putenv("$name=$value");
+        }
+
+        try {
+            $callback();
+        } finally {
+            foreach ($original as $name => $value) {
+                $value === false ? \putenv($name) : \putenv("$name=$value");
+            }
+        }
     }
 
     private function createConfig(
