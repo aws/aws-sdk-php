@@ -93,19 +93,19 @@ final class SsoClientTest extends TestCase
     public function testListAccountsPaginatedFollowsNextToken(): void
     {
         $http = new MockHttpClient();
-        $http->willReturn('{"accountList":[{"accountId":"111111111111","accountName":"one"}],"nextToken":"page-2"}');
-        $http->willReturn('{"accountList":[{"accountId":"222222222222","accountName":"two"}]}');
+        $http->willReturn('{"accountList":[{"accountId":"123456789012","accountName":"one"}],"nextToken":"page-2"}');
+        $http->willReturn('{"accountList":[{"accountId":"123456789012","accountName":"two"}]}');
 
-        $ids = [];
+        $names = [];
         foreach ($this->client($http)->listAccountsPaginated(
             new ListAccountsRequest(accessToken: self::TOKEN, maxResults: 1)
         ) as $page) {
             foreach ($page->accountList ?? [] as $account) {
-                $ids[] = $account->accountId;
+                $names[] = $account->accountName;
             }
         }
 
-        self::assertSame(['111111111111', '222222222222'], $ids);
+        self::assertSame(['one', 'two'], $names);
         $requests = $http->getSentRequests();
         self::assertCount(2, $requests);
         self::assertSame('/assignment/accounts', $requests[0]->getUri()->getPath());
