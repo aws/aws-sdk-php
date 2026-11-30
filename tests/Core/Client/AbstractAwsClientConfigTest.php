@@ -11,7 +11,7 @@ namespace Aws\Tests\Core\Client;
 
 use Aws\Core\Client\AbstractAwsClientConfig;
 use Aws\Core\Credentials\AwsCredentialChain;
-use Aws\Core\Credentials\LazyDefaultCredentialChain;
+use Aws\Core\Credentials\DefaultCredentialChain;
 use Aws\Tests\Core\Client\Utils\NoopAwsClient;
 use Aws\Tests\Core\Client\Utils\TestAbstractAwsClientConfigForClient;
 use Aws\Tests\Utils\Http\MockHttpClient;
@@ -143,7 +143,7 @@ final class AbstractAwsClientConfigTest extends TestCase
 
         $this->assertNotNull($http->getLastRequest());
         $this->assertNotInstanceOf(AwsCredentialChain::class, $config->credentials);
-        $this->assertInstanceOf(LazyDefaultCredentialChain::class, $config->credentials);
+        $this->assertInstanceOf(DefaultCredentialChain::class, $config->credentials);
         $this->assertNull(
             (new \ReflectionProperty($config->credentials, 'chain'))
                 ->getValue($config->credentials)

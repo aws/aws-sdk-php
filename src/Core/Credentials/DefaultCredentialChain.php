@@ -26,7 +26,7 @@ use Smithy\Auth\ResolvedIdentityMetadata;
  *
  * @implements IdentityChainInterface<AwsCredentialsIdentityInterface>
  */
-final class LazyDefaultCredentialChain implements IdentityChainInterface
+final class DefaultCredentialChain implements IdentityChainInterface
 {
     /** @var IdentityChainInterface<AwsCredentialsIdentityInterface>|null */
     private ?IdentityChainInterface $chain = null;

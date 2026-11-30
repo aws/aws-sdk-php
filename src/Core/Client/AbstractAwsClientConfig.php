@@ -13,7 +13,7 @@ use Aws\Core\Checksum\RequestChecksumCalculation;
 use Aws\Core\Checksum\ResponseChecksumValidation;
 use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
-use Aws\Core\Credentials\LazyDefaultCredentialChain;
+use Aws\Core\Credentials\DefaultCredentialChain;
 use Aws\Core\Endpoint\Bytecode\AwsOpcodeHandler;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\Aws\SigV4AuthScheme;
@@ -237,7 +237,7 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
         // The default chain is built on the first signed call, so clients
         // that never sign do not build it.
         $resolvedCredentials = $credentials
-            ?? new LazyDefaultCredentialChain(
+            ?? new DefaultCredentialChain(
                 static fn(): IdentityChainInterface
                     => $configResolver->resolveCredentials($awsContext)
             );
