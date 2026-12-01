@@ -22,22 +22,26 @@ use Aws\Core\Client\InvalidateCredentialsInterceptor;
 use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsProfile;
+use Aws\Core\QueryCompatible\AwsQueryCompatibleInterceptor;
 use Aws\Core\Retry\StandardRetryInterceptor;
 use Aws\Core\Retry\StandardRetryPlugin;
 use Aws\Tests\Core\Client\Utils\CountingPlugin;
 use Aws\Tests\Core\Client\Utils\ExplicitClientRetryStrategy;
 use Aws\Tests\Core\Client\Utils\NoopAwsClient;
 use Aws\Tests\Core\Client\Utils\TestAbstractAwsClientConfigForClient;
+use Aws\Tests\Core\QueryCompatible\Utils\QueryCompatibleTestModel;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Client\ClientInterface;
+use Smithy\Client\Dynamic\DynamicOperation;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Retry\NoRetryStrategy;
 use Smithy\Client\Retry\RetryRequestFlagResolverInterface;
 use Smithy\Client\Retry\StandardRetryStrategy;
 use Smithy\Client\Waiter\WaiterConfig;
 use Smithy\Core\Model\SmithyModel;
+use Smithy\Protocol\Aws\AwsJson1_0Protocol;
 
 /**
  * Behavioural tests for {@see AbstractAwsClient}.
@@ -282,6 +286,43 @@ final class AbstractAwsClientTest extends TestCase
             $http->getLastRequest()?->getHeaderLine('User-Agent') ?? ''
         );
         $this->assertSame(1, $plugin->calls);
+    }
+
+    public function testQueryCompatibleServiceSendsTheQueryModeHeader(): void
+    {
+        $http = (new MockHttpClient())->willReturn('{}');
+        $client = new NoopAwsClient(
+            new TestAbstractAwsClientConfigForClient(
+                region: 'us-east-1',
+                credentials: new AwsCredentials('AKID', 'SECRET'),
+                httpClient: $http,
+                protocol: new AwsJson1_0Protocol()
+            ),
+            service: NoopAwsClient::service(QueryCompatibleTestModel::load())
+        );
+
+        $this->assertTrue($client->getConfig()->interceptorChain->contains(
+            AwsQueryCompatibleInterceptor::class
+        ));
+        $operation = $client->getConfig()->service?->getOperation('GetQueueUrl');
+        $this->assertInstanceOf(DynamicOperation::class, $operation);
+        $client->executeOperation(
+            $operation,
+            $operation->createInputFromValue([])
+        );
+        $this->assertSame(
+            'true',
+            $http->getLastRequest()?->getHeaderLine('x-amzn-query-mode')
+        );
+    }
+
+    public function testServiceWithoutTheTraitOmitsTheQueryCompatibleInterceptor(): void
+    {
+        $client = new NoopAwsClient($this->baseConfig());
+
+        $this->assertFalse($client->getConfig()->interceptorChain->contains(
+            AwsQueryCompatibleInterceptor::class
+        ));
     }
 
     public function testConstructorRequiresAwsClientConfig(): void

@@ -1,0 +1,76 @@
+{
+    "smithy": "2.0",
+    "shapes": {
+        "example#QueueService": {
+            "type": "service",
+            "version": "2012-11-05",
+            "operations": [
+                {
+                    "target": "example#GetQueueUrl"
+                }
+            ],
+            "traits": {
+                "aws.api#service": {
+                    "sdkId": "Queue Service",
+                    "endpointPrefix": "queue"
+                },
+                "aws.auth#sigv4": {
+                    "name": "queue"
+                },
+                "aws.protocols#awsJson1_0": {},
+                "aws.protocols#awsQueryCompatible": {}
+            }
+        },
+        "example#GetQueueUrl": {
+            "type": "operation",
+            "input": {
+                "target": "example#GetQueueUrlInput"
+            },
+            "output": {
+                "target": "example#GetQueueUrlOutput"
+            },
+            "errors": [
+                {
+                    "target": "example#QueueDoesNotExist"
+                }
+            ]
+        },
+        "example#GetQueueUrlInput": {
+            "type": "structure",
+            "members": {
+                "QueueName": {
+                    "target": "smithy.api#String"
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "example#GetQueueUrlOutput": {
+            "type": "structure",
+            "members": {
+                "QueueUrl": {
+                    "target": "smithy.api#String"
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "example#QueueDoesNotExist": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String"
+                }
+            },
+            "traits": {
+                "smithy.api#error": "client",
+                "aws.protocols#awsQueryError": {
+                    "code": "AWS.SimpleQueueService.NonExistentQueue",
+                    "httpResponseCode": 400
+                }
+            }
+        }
+    }
+}

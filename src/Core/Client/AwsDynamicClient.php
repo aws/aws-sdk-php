@@ -15,6 +15,7 @@ use Aws\Core\Checksum\{
     ResponseChecksumValidation
 };
 use Aws\Core\Endpoint\AwsFunctions;
+use Aws\Core\QueryCompatible\AwsQueryCompatiblePlugin;
 use Aws\Core\Retry\StandardRetryPlugin;
 use Aws\Core\Services\S3\Plugin\{
     S3AddressingPlugin,
@@ -268,6 +269,7 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
             $plugins = $plugins->add(new S3ErrorPlugin());
             $plugins = $plugins->add(new S3ResponsePlugin());
         }
+        $plugins = $plugins->add(AwsQueryCompatiblePlugin::instance());
         $plugins = $plugins->add(StandardRetryPlugin::instance());
         $plugins = $plugins->add(UserAgentPlugin::instance());
 

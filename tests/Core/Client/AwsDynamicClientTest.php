@@ -14,6 +14,7 @@ use Aws\Core\Client\{
     AwsDynamicClientConfig
 };
 use Aws\Core\Services\S3\Interceptor\S3ErrorInterceptor;
+use Aws\Tests\Core\QueryCompatible\Utils\QueryCompatibleTestModel;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\Attributes\{
     CoversClass,
@@ -31,6 +32,7 @@ use Smithy\Core\Exception\ErrorFault;
 use Smithy\Core\Model\SmithyModel;
 use Smithy\Core\Retry\RetrySafety;
 use Smithy\Protocol\Aws\{
+    AwsErrorInterface,
     AwsJson1_0Protocol,
     AwsJson1_1Protocol,
     AwsProtocolException,
@@ -668,6 +670,85 @@ final class AwsDynamicClientTest extends TestCase
                 S3ErrorInterceptor::class
             )
         );
+    }
+
+    public function testQueryCompatibleServiceSendsTheQueryModeHeader(): void
+    {
+        $http = (new MockHttpClient())->willReturn('{}');
+
+        QueryCompatibleTestModel::client($http)->call('GetQueueUrl');
+
+        self::assertSame(
+            'true',
+            $http->getLastRequest()?->getHeaderLine('x-amzn-query-mode')
+        );
+    }
+
+    public function testServiceWithoutTheTraitOmitsTheQueryModeHeader(): void
+    {
+        $http = (new MockHttpClient())->willReturn('{}');
+
+        QueryCompatibleTestModel::client($http, queryCompatible: false)
+            ->call('GetQueueUrl');
+
+        self::assertFalse(
+            $http->getLastRequest()?->hasHeader('x-amzn-query-mode') ?? true
+        );
+    }
+
+    public function testQueryCompatibleServiceReportsTheQueryErrorCode(): void
+    {
+        $http = (new MockHttpClient())->queueResponse(
+            '{"__type":"example#QueueDoesNotExist","message":"Missing"}',
+            400,
+            [
+                'x-amzn-query-error' =>
+                    'AWS.SimpleQueueService.NonExistentQueue;Sender'
+            ]
+        );
+
+        try {
+            QueryCompatibleTestModel::client($http)->call('GetQueueUrl');
+        } catch (AwsErrorInterface $error) {
+            self::assertSame(
+                'AWS.SimpleQueueService.NonExistentQueue',
+                $error->getAwsErrorCode()
+            );
+
+            return;
+        }
+
+        self::fail('Expected a query-compatible error.');
+    }
+
+    public function testQueryErrorFaultReachesTheRetryDecision(): void
+    {
+        $http = new MockHttpClient();
+        for ($attempt = 0; $attempt < 2; ++$attempt) {
+            $http->queueResponse(
+                '{"__type":"example#InternalFailure","message":"Failed"}',
+                400,
+                ['x-amzn-query-error' => 'AWS.Queue.Failure;Receiver']
+            );
+        }
+        $retries = new StandardRetryStrategy(
+            maxAttempts: 2,
+            baseDelay: 0.0,
+            throttlingBaseDelay: 0.0,
+            maxBackoff: 0.0
+        );
+
+        try {
+            QueryCompatibleTestModel::client($http, retryStrategy: $retries)
+                ->call('GetQueueUrl');
+        } catch (AwsProtocolException $error) {
+            self::assertSame(ErrorFault::Server, $error->fault);
+            self::assertSame(2, $http->sendCallCount);
+
+            return;
+        }
+
+        self::fail('Expected a query-compatible error.');
     }
 
     /**
