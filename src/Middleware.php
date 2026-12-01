@@ -3,11 +3,9 @@ namespace Aws;
 
 use Aws\Api\Service;
 use Aws\Api\Validator;
-use Aws\Auth\AuthSelectionMiddleware;
 use Aws\Credentials\CredentialsInterface;
 use Aws\EndpointV2\EndpointProviderV2;
 use Aws\Exception\AwsException;
-use Aws\Exception\CredentialsException;
 use Aws\Signature\DpopSignature;
 use Aws\Signature\S3ExpressSignature;
 use Aws\Token\TokenAuthorization;
@@ -179,15 +177,7 @@ final class Middleware
                     return $handler($command, $signer->signRequest($request, $key));
                 }
 
-                // Credential signing path. If auth selection already failed
-                // to load credentials, report that error instead of asking
-                // the provider again. Clearing it lets a retry fetch afresh.
-                $credentialsError = $command['@context'][AuthSelectionMiddleware::CREDENTIALS_ERROR] ?? null;
-                if ($credentialsError instanceof CredentialsException) {
-                    unset($command['@context'][AuthSelectionMiddleware::CREDENTIALS_ERROR]);
-                    return Promise\Create::rejectionFor($credentialsError);
-                }
-
+                // Credential signing path
                 $credentialPromise = ($signer instanceof S3ExpressSignature)
                     ? $config['s3_express_identity_provider'](
                         $command,

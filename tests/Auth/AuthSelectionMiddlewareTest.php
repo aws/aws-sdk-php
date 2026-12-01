@@ -498,7 +498,7 @@ class AuthSelectionMiddlewareTest extends TestCase
     }
 
     #[DataProvider('credentialFailureClientProvider')]
-    public function testFetchesCredentialsOnceWhenTheyFail(
+    public function testFetchesCredentialsOnceDuringSelectionWhenTheyFail(
         string $clientClass,
         string $operation,
         array $args
@@ -522,6 +522,36 @@ class AuthSelectionMiddlewareTest extends TestCase
         } catch (\Aws\Exception\CredentialsException $e) {
             $this->assertSame($error, $e);
         }
-        $this->assertSame(1, $calls);
+        // Once during auth selection, once more when signing.
+        $this->assertSame(2, $calls);
+    }
+
+    public function testSignerRetriesCredentialsThatFailedDuringSelection(): void
+    {
+        // Metadata providers such as IMDS can fail the first fetch and
+        // succeed on the next one, so signing must ask again.
+        $calls = 0;
+        $client = new \Aws\Sqs\SqsClient([
+            'region' => 'us-east-1',
+            'credentials' => function () use (&$calls) {
+                return ++$calls === 1
+                    ? Promise\Create::rejectionFor(
+                        new \Aws\Exception\CredentialsException('not yet')
+                    )
+                    : Promise\Create::promiseFor(new Credentials('foo', 'bar'));
+            },
+            'http_handler' => function ($request) {
+                $this->assertStringContainsString(
+                    'Credential=foo/',
+                    $request->getHeaderLine('Authorization')
+                );
+                return Promise\Create::promiseFor(
+                    new \GuzzleHttp\Psr7\Response(200, [], '{}')
+                );
+            },
+        ]);
+
+        $client->listQueues();
+        $this->assertSame(2, $calls);
     }
 }
