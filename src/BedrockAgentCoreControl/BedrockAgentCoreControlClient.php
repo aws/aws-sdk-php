@@ -89,6 +89,7 @@ use Aws\AwsClient;
  *     platformVersion?: string,
  *     allowedPorts?: list<array{port?: int, portRange?: array, ...}>,
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createAgentRuntimeAsync(array $args = [])
@@ -147,6 +148,7 @@ use Aws\AwsClient;
  *     platformVersion?: string,
  *     allowedPorts?: list<array{port?: int, portRange?: array, ...}>,
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createAgentRuntimeEndpoint(array $args = [])
@@ -454,6 +456,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     tags?: array<string, string>,
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createGatewayAsync(array $args = [])
@@ -505,6 +508,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     tags?: array<string, string>,
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createGatewayRateLimit(array $args = [])
@@ -580,7 +584,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -627,7 +631,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -1408,6 +1412,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     encryptionKeyArn?: string,
  *     tags?: array<string, string>,
+ *     policyInformationProviderConfiguration?: array<string, array{credentialProvider?: array, url?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createPolicyEngineAsync(array $args = [])
@@ -1417,6 +1422,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     encryptionKeyArn?: string,
  *     tags?: array<string, string>,
+ *     policyInformationProviderConfiguration?: array<string, array{credentialProvider?: array, url?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createRegistry(array $args = [])
@@ -2147,6 +2153,7 @@ use Aws\AwsClient;
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
  *     clientToken?: string,
  *     cpuConfigurations?: list<array{architecture?: 'ARM64'|'X86_64', ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateAgentRuntimeAsync(array $args = [])
@@ -2205,6 +2212,7 @@ use Aws\AwsClient;
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
  *     clientToken?: string,
  *     cpuConfigurations?: list<array{architecture?: 'ARM64'|'X86_64', ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateAgentRuntimeEndpoint(array $args = [])
@@ -2387,6 +2395,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     wafConfiguration?: array{failureMode?: 'FAIL_CLOSE'|'FAIL_OPEN', ...},
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateGatewayAsync(array $args = [])
@@ -2439,6 +2448,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     wafConfiguration?: array{failureMode?: 'FAIL_CLOSE'|'FAIL_OPEN', ...},
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateGatewayRateLimit(array $args = [])
@@ -2510,7 +2520,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -2557,7 +2567,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -3262,9 +3272,19 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result updatePolicyEngine(array $args = [])
- * @phpstan-method \Aws\Result updatePolicyEngine(array{policyEngineId?: string, description?: array{optionalValue?: string, ...}, ...} $args = [])
+ * @phpstan-method \Aws\Result updatePolicyEngine(array{
+ *     policyEngineId?: string,
+ *     description?: array{optionalValue?: string, ...},
+ *     policyInformationProviderConfiguration?: array<string, array{providerConfiguration?: array, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updatePolicyEngineAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise updatePolicyEngineAsync(array{policyEngineId?: string, description?: array{optionalValue?: string, ...}, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updatePolicyEngineAsync(array{
+ *     policyEngineId?: string,
+ *     description?: array{optionalValue?: string, ...},
+ *     policyInformationProviderConfiguration?: array<string, array{providerConfiguration?: array, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateRegistry(array $args = [])
  * @phpstan-method \Aws\Result updateRegistry(array{
  *     registryId?: string,

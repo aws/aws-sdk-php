@@ -305,6 +305,14 @@
         },
         "serviceIdentifier": "artifact"
     },
+    "assurance": {
+        "namespace": "Assurance",
+        "versions": {
+            "latest": "2022-07-26",
+            "2022-07-26": "2022-07-26"
+        },
+        "serviceIdentifier": "assurance"
+    },
     "athena": {
         "namespace": "Athena",
         "versions": {
@@ -945,6 +953,14 @@
             "2026-07-16": "2026-07-16"
         },
         "serviceIdentifier": "connectscheduling"
+    },
+    "context": {
+        "namespace": "Context",
+        "versions": {
+            "latest": "2022-07-26",
+            "2022-07-26": "2022-07-26"
+        },
+        "serviceIdentifier": "context"
     },
     "continuum": {
         "namespace": "Continuum",

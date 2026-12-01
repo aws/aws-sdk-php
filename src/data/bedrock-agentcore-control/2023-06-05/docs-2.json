@@ -442,6 +442,13 @@
         "GetAgentRuntimeResponse$agentRuntimeName": "<p>The name of the AgentCore Runtime.</p>"
       }
     },
+    "AgentRuntimeQuarantineStatus": {
+      "base": "<p>The quarantine status of an AgentCore Runtime or endpoint.</p>",
+      "refs": {
+        "GetAgentRuntimeEndpointResponse$quarantineStatus": "<p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>",
+        "GetAgentRuntimeResponse$quarantineStatus": "<p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>"
+      }
+    },
     "AgentRuntimeStatus": {
       "base": null,
       "refs": {
@@ -719,7 +726,8 @@
     "ApiKeyCredentialProviderArn": {
       "base": null,
       "refs": {
-        "ApiKeyCredentialProvider$providerArn": "<p>The Amazon Resource Name (ARN) of the API key credential provider. This ARN identifies the provider in Amazon Web Services.</p>"
+        "ApiKeyCredentialProvider$providerArn": "<p>The Amazon Resource Name (ARN) of the API key credential provider. This ARN identifies the provider in Amazon Web Services.</p>",
+        "PolicyInformationProviderApiKeyCredentialProvider$arn": "<p>The Amazon Resource Name (ARN) of the API key credential provider in AgentCore Identity that stores your provider API key.</p>"
       }
     },
     "ApiKeyCredentialProviderArnType": {
@@ -2200,6 +2208,18 @@
       "base": null,
       "refs": {}
     },
+    "CreatePolicyInformationProviderConfiguration": {
+      "base": "<p>Specifies a third-party guardrail provider to register when you create a policy engine. It includes the API key credential provider that stores your provider API key and, optionally, the URL of your provider endpoint.</p>",
+      "refs": {
+        "CreatePolicyInformationProviderConfigurations$value": null
+      }
+    },
+    "CreatePolicyInformationProviderConfigurations": {
+      "base": null,
+      "refs": {
+        "CreatePolicyEngineRequest$policyInformationProviderConfiguration": "<p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers\">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>"
+      }
+    },
     "CreatePolicyRequest": {
       "base": null,
       "refs": {}
@@ -3210,7 +3230,8 @@
         "HarnessBedrockModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>",
         "HarnessGeminiModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the Gemini model provider unchanged.</p>",
         "HarnessLiteLlmModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>",
-        "HarnessOpenAiModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>"
+        "HarnessOpenAiModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>",
+        "PolicyInformationProviderSettings$value": null
       }
     },
     "DomainName": {
@@ -5583,6 +5604,18 @@
         "Oauth2AuthorizationServerMetadata$issuer": "<p>The issuer URL for the OAuth2 authorization server.</p>"
       }
     },
+    "JWTSvidAudience": {
+      "base": null,
+      "refs": {
+        "JWTSvidAudienceList$member": null
+      }
+    },
+    "JWTSvidAudienceList": {
+      "base": null,
+      "refs": {
+        "SvidCredentialProvider$audiences": "<p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. Currently, you can specify only one audience.</p>"
+      }
+    },
     "KeyType": {
       "base": null,
       "refs": {
@@ -7770,6 +7803,142 @@
         "ListPolicyGenerationsResponse$policyGenerations": "<p>An array of policy generation objects that match the specified criteria.</p>"
       }
     },
+    "PolicyInformationProviderApiKeyCredentialProvider": {
+      "base": "<p>Identifies the API key credential provider in AgentCore Identity that stores the API key for a third-party guardrail provider.</p>",
+      "refs": {
+        "PolicyInformationProviderCredentialProvider$apiKey": "<p>An API key credential provider in AgentCore Identity that stores your provider API key. Use it for every third-party provider.</p>"
+      }
+    },
+    "PolicyInformationProviderCapabilities": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderConfiguration$providerCapabilities": "<p>The checks that the provider offers, keyed by check name, such as <code>CheckPoint::PromptAttack</code>. Policies call these checks in a guardrails condition block.</p>"
+      }
+    },
+    "PolicyInformationProviderCapability": {
+      "base": "<p>Describes a check that a guardrail provider offers: the arguments that it takes, the type of its result, and the methods that you can call on the result.</p>",
+      "refs": {
+        "PolicyInformationProviderCapabilities$value": null
+      }
+    },
+    "PolicyInformationProviderCapabilityName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderCapabilities$key": null
+      }
+    },
+    "PolicyInformationProviderConfiguration": {
+      "base": "<p>Describes a guardrail provider registered on a policy engine. It includes the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>",
+      "refs": {
+        "PolicyInformationProviderConfigurations$value": null
+      }
+    },
+    "PolicyInformationProviderConfigurations": {
+      "base": null,
+      "refs": {
+        "CreatePolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers registered on the new policy engine, keyed by provider ID. They include the third-party providers from the request and the built-in <code>BedrockGuardrails</code> provider.</p>",
+        "DeletePolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>",
+        "GetPolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers registered on the policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider. For each provider, the entry shows the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>",
+        "PolicyEngine$policyInformationProviderConfiguration": "<p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>",
+        "UpdatePolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers registered on the policy engine after the update, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>"
+      }
+    },
+    "PolicyInformationProviderCredentialProvider": {
+      "base": "<p>Specifies the credential provider that a policy engine uses to call a guardrail provider.</p>",
+      "refs": {
+        "CreatePolicyInformationProviderConfiguration$credentialProvider": "<p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>",
+        "PolicyInformationProviderConfiguration$credentialProvider": "<p>The credential provider that the policy engine uses to call the provider. It is one of the following:</p> <ul> <li> <p>For a third-party provider, the API key credential provider that stores your provider API key.</p> </li> <li> <p>For the built-in <code>BedrockGuardrails</code> provider, IAM. The policy engine calls Amazon Bedrock Guardrails with Amazon Web Services credentials instead of a credential provider.</p> </li> </ul>",
+        "UpdatePolicyInformationProviderConfiguration$credentialProvider": "<p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>"
+      }
+    },
+    "PolicyInformationProviderFields": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderParameterType$fields": "<p>The fields and their types, keyed by field name, when <code>parameterType</code> is <code>record</code>.</p>"
+      }
+    },
+    "PolicyInformationProviderIamCredentials": {
+      "base": "<p>Represents the IAM credential type, which only the built-in <code>BedrockGuardrails</code> provider uses. The structure has no fields because the policy engine calls the provider with Amazon Web Services credentials instead of a credential provider.</p>",
+      "refs": {
+        "PolicyInformationProviderCredentialProvider$iam": "<p>The policy engine calls the provider with Amazon Web Services credentials instead of a credential provider. Only the built-in <code>BedrockGuardrails</code> provider reports this value, and you can't specify it in a request.</p>"
+      }
+    },
+    "PolicyInformationProviderMethod": {
+      "base": "<p>Describes a method that you can call on the result of a guardrail check. Methods include <code>allowed</code>, which reports whether a profile check allows the content, and the aggregations <code>maxConfidenceScore</code>, <code>minConfidenceScore</code>, <code>count</code>, and <code>categories</code>. For more information, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations\">Aggregations</a>.</p>",
+      "refs": {
+        "PolicyInformationProviderMethods$value": null
+      }
+    },
+    "PolicyInformationProviderMethodName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderMethods$key": null
+      }
+    },
+    "PolicyInformationProviderMethods": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderCapability$availableMethods": "<p>The methods that you can call on the result of the check, keyed by method name. For example, <code>CheckPoint::Custom</code> offers <code>allowed</code>, and checks with categories offer aggregations such as <code>maxConfidenceScore</code> and <code>count</code>.</p>"
+      }
+    },
+    "PolicyInformationProviderParameterType": {
+      "base": "<p>Describes the type of an argument or result of a guardrail check or method.</p>",
+      "refs": {
+        "PolicyInformationProviderCapability$outputType": "<p>The type of the result that the check returns.</p>",
+        "PolicyInformationProviderFields$value": null,
+        "PolicyInformationProviderMethod$inputType": "<p>The type of the value that the method is called on.</p>",
+        "PolicyInformationProviderMethod$outputType": "<p>The type of the value that the method returns.</p>",
+        "PolicyInformationProviderParameterType$items": "<p>The type of the elements, when <code>parameterType</code> is <code>set</code>.</p>",
+        "PolicyInformationProviderParameterTypes$member": null
+      }
+    },
+    "PolicyInformationProviderParameterTypeName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderParameterType$parameterType": "<p>The kind of value. Valid values:</p> <dl> <dt>string</dt> <dd> <p>A string.</p> </dd> <dt>integer</dt> <dd> <p>An integer.</p> </dd> <dt>long</dt> <dd> <p>A long integer.</p> </dd> <dt>bool</dt> <dd> <p>A Boolean value.</p> </dd> <dt>decimal</dt> <dd> <p>A decimal number.</p> </dd> <dt>set</dt> <dd> <p>A set of values of the type in <code>items</code>.</p> </dd> <dt>record</dt> <dd> <p>A record with the fields in <code>fields</code>.</p> </dd> </dl>"
+      }
+    },
+    "PolicyInformationProviderParameterTypes": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderCapability$argumentTypes": "<p>The types of the arguments that the check takes, in order. For example, <code>CheckPoint::Custom</code> takes a profile name as a string, followed by the content to assess as a set.</p>",
+        "PolicyInformationProviderMethod$argumentTypes": "<p>The types of the arguments that the method takes, in order. The list is empty when the method takes no arguments.</p>"
+      }
+    },
+    "PolicyInformationProviderRequiredFields": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderParameterType$required": "<p>The names of the fields that are always present, when <code>parameterType</code> is <code>record</code>.</p>"
+      }
+    },
+    "PolicyInformationProviderSettingName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderSettings$key": null
+      }
+    },
+    "PolicyInformationProviderSettings": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderConfiguration$settings": "<p>The provider settings, keyed by setting name, including <code>windowSize</code>. You can't change these settings.</p>"
+      }
+    },
+    "PolicyInformationProviderTemplateId": {
+      "base": null,
+      "refs": {
+        "CreatePolicyInformationProviderConfigurations$key": null,
+        "PolicyInformationProviderConfigurations$key": null,
+        "UpdatePolicyInformationProviderConfigurations$key": null
+      }
+    },
+    "PolicyInformationProviderUrl": {
+      "base": null,
+      "refs": {
+        "CreatePolicyInformationProviderConfiguration$url": "<p>The URL of your provider endpoint. If you omit it, <code>CheckPoint</code>, <code>PromptSecurity</code>, and <code>Zscaler</code> use their default URL. Netskope and Rubrik have no default URL, so you must specify it. The URL must use HTTPS and must not include a port. Its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>https://api.lakera.ai</code>, which is also the default.</p> </dd> <dt>Netskope</dt> <dd> <p>The API URL of your Netskope tenant, <code>https://<i>tenant</i>.goskope.com/api/v2</code>. Required.</p> </dd> <dt>PromptSecurity</dt> <dd> <p>The regional host name of your Prompt Security tenant, <code>https://<i>region</i>.prompt.security</code>. The default is <code>https://useast.prompt.security</code>.</p> </dd> <dt>Rubrik</dt> <dd> <p>The moderation webhook URL of your Rubrik Agent Cloud tenant, on a host name such as <code>webhooks.air-prod.predibase.com</code>. Required.</p> </dd> <dt>Zscaler</dt> <dd> <p> <code>https://api.zseclipse.net</code>, which is the default, or a regional host name such as <code>https://api.us1.zseclipse.net</code>.</p> </dd> </dl>",
+        "PolicyInformationProviderConfiguration$url": "<p>The URL through which the policy engine calls the provider. If you didn't specify a URL, the policy engine uses the provider's default URL.</p>",
+        "UpdatedPolicyInformationProviderUrl$optionalValue": "<p>The URL of your provider endpoint. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), omit this field to return to the default URL. The URL must use HTTPS and must not include a port, and its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>api.lakera.ai</code> </p> </dd> <dt>Netskope</dt> <dd> <p>A subdomain of <code>goskope.com</code> </p> </dd> <dt>PromptSecurity</dt> <dd> <p>A subdomain of <code>prompt.security</code> </p> </dd> <dt>Rubrik</dt> <dd> <p>A Rubrik Agent Cloud webhook host name, such as <code>webhooks.air-prod.predibase.com</code> </p> </dd> <dt>Zscaler</dt> <dd> <p> <code>api.zseclipse.net</code> or a regional host name such as <code>api.us1.zseclipse.net</code> </p> </dd> </dl>"
+      }
+    },
     "PolicyName": {
       "base": null,
       "refs": {
@@ -9383,6 +9552,8 @@
         "OnlineEvaluationConfigSummary$failureReason": "<p> The reason for failure if the online evaluation configuration execution failed. </p>",
         "PolicyGeneration$findings": "<p>Findings and insights from this policy generation process.</p>",
         "PolicyGenerationSummary$findings": "<p>Findings and insights from this policy generation process.</p>",
+        "PolicyInformationProviderFields$key": null,
+        "PolicyInformationProviderRequiredFields$member": null,
         "PolicyStatusReasons$member": null,
         "RegistrySummary$statusReason": "<p>The reason for the current status, typically set when the status is a failure state.</p>",
         "RequiredProperties$member": null,
@@ -9547,6 +9718,18 @@
       "refs": {
         "CustomConsolidationConfigurationInput$summaryConsolidationOverride": "<p>The summary consolidation override configuration input.</p>",
         "SummaryOverrideConfigurationInput$consolidation": "<p>The consolidation configuration for a summary override.</p>"
+      }
+    },
+    "SvidCredentialProvider": {
+      "base": "<p>A JSON Web Token SVID (JWT-SVID) credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint using a JWT-SVID that represents the gateway's workload identity, scoped to the audience that you specify.</p>",
+      "refs": {
+        "CredentialProvider$svidCredentialProvider": "<p>The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.</p>"
+      }
+    },
+    "SvidSigningAlgorithm": {
+      "base": null,
+      "refs": {
+        "SvidCredentialProvider$signingAlgorithm": "<p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values:</p> <ul> <li> <p> <code>RS256</code> - RSA with SHA-256</p> </li> <li> <p> <code>ES384</code> - ECDSA using the P-384 curve with SHA-384</p> </li> </ul>"
       }
     },
     "SynchronizationConfiguration": {
@@ -10347,6 +10530,18 @@
       "base": null,
       "refs": {}
     },
+    "UpdatePolicyInformationProviderConfiguration": {
+      "base": "<p>Specifies the configuration fields to change for a third-party guardrail provider. Fields that you omit keep their current values. To register a provider that isn't on the policy engine yet, specify <code>credentialProvider</code> in this object.</p>",
+      "refs": {
+        "UpdatedPolicyInformationProviderConfiguration$providerConfiguration": "<p>The configuration fields to set for the provider. Omit this field to remove the provider from the policy engine.</p>"
+      }
+    },
+    "UpdatePolicyInformationProviderConfigurations": {
+      "base": null,
+      "refs": {
+        "UpdatePolicyEngineRequest$policyInformationProviderConfiguration": "<p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p> <ul> <li> <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p> </li> <li> <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p> </li> </ul> <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>"
+      }
+    },
     "UpdatePolicyRequest": {
       "base": null,
       "refs": {}
@@ -10474,6 +10669,18 @@
       "base": "<p>Individual MCP descriptor fields that can be updated independently.</p>",
       "refs": {
         "UpdatedMcpDescriptor$optionalValue": "<p>The updated MCP descriptor fields.</p>"
+      }
+    },
+    "UpdatedPolicyInformationProviderConfiguration": {
+      "base": "<p>An update to one third-party guardrail provider on a policy engine. To register the provider or change its configuration, set the <code>providerConfiguration</code> field of this object. To remove the provider from the policy engine, send an empty object.</p>",
+      "refs": {
+        "UpdatePolicyInformationProviderConfigurations$value": null
+      }
+    },
+    "UpdatedPolicyInformationProviderUrl": {
+      "base": "<p>A new URL for a third-party guardrail provider. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>",
+      "refs": {
+        "UpdatePolicyInformationProviderConfiguration$url": "<p>The provider URL to set. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>"
       }
     },
     "UpdatedServerDefinition": {
@@ -10770,6 +10977,22 @@
         "UpdateWorkloadIdentityResponse$name": "<p>The name of the workload identity.</p>",
         "WorkloadIdentityNameListType$member": null,
         "WorkloadIdentityType$name": "<p>The name of the workload identity.</p>"
+      }
+    },
+    "WorkloadIdentityTemplateArn": {
+      "base": null,
+      "refs": {
+        "CreateAgentRuntimeRequest$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>",
+        "CreateAgentRuntimeResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>",
+        "CreateGatewayRequest$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "CreateGatewayResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "GatewaySummary$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "GetAgentRuntimeResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>",
+        "GetGatewayResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "UpdateAgentRuntimeRequest$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>",
+        "UpdateAgentRuntimeResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses.</p>",
+        "UpdateGatewayRequest$workloadIdentityTemplateArn": "<p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "UpdateGatewayResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
       }
     },
     "WorkloadIdentityType": {

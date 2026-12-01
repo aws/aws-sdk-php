@@ -3,13 +3,11 @@
   "metadata":{
     "apiVersion":"2017-05-18",
     "endpointPrefix":"athena",
-    "jsonVersion":"1.1",
-    "protocol":"json",
-    "protocols":["json"],
+    "protocol":"rest-json",
+    "protocols":["rest-json"],
     "serviceFullName":"Amazon Athena",
     "serviceId":"Athena",
     "signatureVersion":"v4",
-    "targetPrefix":"AmazonAthena",
     "uid":"athena-2017-05-18",
     "auth":["aws.auth#sigv4"]
   },
@@ -18,7 +16,7 @@
       "name":"BatchGetNamedQuery",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/batch-get-named-queries"
       },
       "input":{"shape":"BatchGetNamedQueryInput"},
       "output":{"shape":"BatchGetNamedQueryOutput"},
@@ -31,7 +29,7 @@
       "name":"BatchGetPreparedStatement",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/workgroups/{WorkGroup}/batch-get-prepared-statements"
       },
       "input":{"shape":"BatchGetPreparedStatementInput"},
       "output":{"shape":"BatchGetPreparedStatementOutput"},
@@ -44,7 +42,7 @@
       "name":"BatchGetQueryExecution",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/batch-get-query-executions"
       },
       "input":{"shape":"BatchGetQueryExecutionInput"},
       "output":{"shape":"BatchGetQueryExecutionOutput"},
@@ -57,7 +55,7 @@
       "name":"CancelCapacityReservation",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/capacity-reservations/{Name}/cancel"
       },
       "input":{"shape":"CancelCapacityReservationInput"},
       "output":{"shape":"CancelCapacityReservationOutput"},
@@ -71,7 +69,7 @@
       "name":"CreateCapacityReservation",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/capacity-reservations"
       },
       "input":{"shape":"CreateCapacityReservationInput"},
       "output":{"shape":"CreateCapacityReservationOutput"},
@@ -85,7 +83,7 @@
       "name":"CreateDataCatalog",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/data-catalogs"
       },
       "input":{"shape":"CreateDataCatalogInput"},
       "output":{"shape":"CreateDataCatalogOutput"},
@@ -98,7 +96,7 @@
       "name":"CreateNamedQuery",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/named-queries"
       },
       "input":{"shape":"CreateNamedQueryInput"},
       "output":{"shape":"CreateNamedQueryOutput"},
@@ -112,7 +110,7 @@
       "name":"CreateNotebook",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/workgroups/{WorkGroup}/notebooks"
       },
       "input":{"shape":"CreateNotebookInput"},
       "output":{"shape":"CreateNotebookOutput"},
@@ -126,7 +124,7 @@
       "name":"CreatePreparedStatement",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/workgroups/{WorkGroup}/prepared-statements"
       },
       "input":{"shape":"CreatePreparedStatementInput"},
       "output":{"shape":"CreatePreparedStatementOutput"},
@@ -139,7 +137,7 @@
       "name":"CreatePresignedNotebookUrl",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/sessions/{SessionId}/presigned-notebook-url"
       },
       "input":{"shape":"CreatePresignedNotebookUrlRequest"},
       "output":{"shape":"CreatePresignedNotebookUrlResponse"},
@@ -153,7 +151,7 @@
       "name":"CreateSystemTableConfiguration",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/system-tables/configurations"
       },
       "input":{"shape":"CreateSystemTableConfigurationInput"},
       "output":{"shape":"CreateSystemTableConfigurationOutput"},
@@ -167,7 +165,7 @@
       "name":"CreateWorkGroup",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/workgroups"
       },
       "input":{"shape":"CreateWorkGroupInput"},
       "output":{"shape":"CreateWorkGroupOutput"},
@@ -179,8 +177,8 @@
     "DeleteCapacityReservation":{
       "name":"DeleteCapacityReservation",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/capacity-reservations/{Name}"
       },
       "input":{"shape":"DeleteCapacityReservationInput"},
       "output":{"shape":"DeleteCapacityReservationOutput"},
@@ -193,21 +191,22 @@
     "DeleteDataCatalog":{
       "name":"DeleteDataCatalog",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/data-catalogs/{Name}"
       },
       "input":{"shape":"DeleteDataCatalogInput"},
       "output":{"shape":"DeleteDataCatalogOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "idempotent":true
     },
     "DeleteNamedQuery":{
       "name":"DeleteNamedQuery",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/named-queries/{NamedQueryId}"
       },
       "input":{"shape":"DeleteNamedQueryInput"},
       "output":{"shape":"DeleteNamedQueryOutput"},
@@ -220,8 +219,8 @@
     "DeleteNotebook":{
       "name":"DeleteNotebook",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/notebooks/{NotebookId}"
       },
       "input":{"shape":"DeleteNotebookInput"},
       "output":{"shape":"DeleteNotebookOutput"},
@@ -229,13 +228,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"TooManyRequestsException"}
-      ]
+      ],
+      "idempotent":true
     },
     "DeletePreparedStatement":{
       "name":"DeletePreparedStatement",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/workgroups/{WorkGroup}/prepared-statements/{StatementName}"
       },
       "input":{"shape":"DeletePreparedStatementInput"},
       "output":{"shape":"DeletePreparedStatementOutput"},
@@ -243,13 +243,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "idempotent":true
     },
     "DeleteSystemTableConfiguration":{
       "name":"DeleteSystemTableConfiguration",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/system-tables/configurations/{TableName}"
       },
       "input":{"shape":"DeleteSystemTableConfigurationInput"},
       "output":{"shape":"DeleteSystemTableConfigurationOutput"},
@@ -263,8 +264,8 @@
     "DeleteWorkGroup":{
       "name":"DeleteWorkGroup",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/workgroups/{WorkGroup}"
       },
       "input":{"shape":"DeleteWorkGroupInput"},
       "output":{"shape":"DeleteWorkGroupOutput"},
@@ -277,8 +278,8 @@
     "ExportNotebook":{
       "name":"ExportNotebook",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/notebooks/{NotebookId}/export"
       },
       "input":{"shape":"ExportNotebookInput"},
       "output":{"shape":"ExportNotebookOutput"},
@@ -286,13 +287,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"TooManyRequestsException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetCalculationExecution":{
       "name":"GetCalculationExecution",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/calculations/{CalculationExecutionId}"
       },
       "input":{"shape":"GetCalculationExecutionRequest"},
       "output":{"shape":"GetCalculationExecutionResponse"},
@@ -300,13 +302,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetCalculationExecutionCode":{
       "name":"GetCalculationExecutionCode",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/calculations/{CalculationExecutionId}/code"
       },
       "input":{"shape":"GetCalculationExecutionCodeRequest"},
       "output":{"shape":"GetCalculationExecutionCodeResponse"},
@@ -314,13 +317,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetCalculationExecutionStatus":{
       "name":"GetCalculationExecutionStatus",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/calculations/{CalculationExecutionId}/status"
       },
       "input":{"shape":"GetCalculationExecutionStatusRequest"},
       "output":{"shape":"GetCalculationExecutionStatusResponse"},
@@ -328,52 +332,56 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetCapacityAssignmentConfiguration":{
       "name":"GetCapacityAssignmentConfiguration",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/capacity-reservations/{CapacityReservationName}/assignment-configuration"
       },
       "input":{"shape":"GetCapacityAssignmentConfigurationInput"},
       "output":{"shape":"GetCapacityAssignmentConfigurationOutput"},
       "errors":[
         {"shape":"InvalidRequestException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetCapacityReservation":{
       "name":"GetCapacityReservation",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/capacity-reservations/{Name}"
       },
       "input":{"shape":"GetCapacityReservationInput"},
       "output":{"shape":"GetCapacityReservationOutput"},
       "errors":[
         {"shape":"InvalidRequestException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetDataCatalog":{
       "name":"GetDataCatalog",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/data-catalogs/{Name}"
       },
       "input":{"shape":"GetDataCatalogInput"},
       "output":{"shape":"GetDataCatalogOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetDatabase":{
       "name":"GetDatabase",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/data-catalogs/{CatalogName}/databases/{DatabaseName}"
       },
       "input":{"shape":"GetDatabaseInput"},
       "output":{"shape":"GetDatabaseOutput"},
@@ -381,26 +389,28 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"MetadataException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetNamedQuery":{
       "name":"GetNamedQuery",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/named-queries/{NamedQueryId}"
       },
       "input":{"shape":"GetNamedQueryInput"},
       "output":{"shape":"GetNamedQueryOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetNotebookMetadata":{
       "name":"GetNotebookMetadata",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/notebooks/{NotebookId}/metadata"
       },
       "input":{"shape":"GetNotebookMetadataInput"},
       "output":{"shape":"GetNotebookMetadataOutput"},
@@ -408,13 +418,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"TooManyRequestsException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetPreparedStatement":{
       "name":"GetPreparedStatement",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/workgroups/{WorkGroup}/prepared-statements/{StatementName}"
       },
       "input":{"shape":"GetPreparedStatementInput"},
       "output":{"shape":"GetPreparedStatementOutput"},
@@ -422,26 +433,45 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetQueryExecution":{
       "name":"GetQueryExecution",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/query-executions/{QueryExecutionId}"
       },
       "input":{"shape":"GetQueryExecutionInput"},
       "output":{"shape":"GetQueryExecutionOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
+    },
+    "GetQueryResultStream":{
+      "name":"GetQueryResultStream",
+      "http":{
+        "method":"GET",
+        "requestUri":"/query-executions/{QueryExecutionId}/result-stream",
+        "responseCode":200
+      },
+      "input":{"shape":"GetQueryResultStreamInput"},
+      "output":{"shape":"GetQueryResultStreamOutput"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"InvalidRequestException"},
+        {"shape":"RangeNotSatisfiableException"},
+        {"shape":"TooManyRequestsException"}
+      ],
+      "readonly":true
     },
     "GetQueryResults":{
       "name":"GetQueryResults",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/query-executions/{QueryExecutionId}/results"
       },
       "input":{"shape":"GetQueryResultsInput"},
       "output":{"shape":"GetQueryResultsOutput"},
@@ -449,26 +479,28 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"TooManyRequestsException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetQueryRuntimeStatistics":{
       "name":"GetQueryRuntimeStatistics",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/query-executions/{QueryExecutionId}/runtime-statistics"
       },
       "input":{"shape":"GetQueryRuntimeStatisticsInput"},
       "output":{"shape":"GetQueryRuntimeStatisticsOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetResourceDashboard":{
       "name":"GetResourceDashboard",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/resource-dashboard/{ResourceARN}"
       },
       "input":{"shape":"GetResourceDashboardRequest"},
       "output":{"shape":"GetResourceDashboardResponse"},
@@ -481,8 +513,8 @@
     "GetSession":{
       "name":"GetSession",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/sessions/{SessionId}"
       },
       "input":{"shape":"GetSessionRequest"},
       "output":{"shape":"GetSessionResponse"},
@@ -490,13 +522,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetSessionEndpoint":{
       "name":"GetSessionEndpoint",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/sessions/{SessionId}/endpoint"
       },
       "input":{"shape":"GetSessionEndpointRequest"},
       "output":{"shape":"GetSessionEndpointResponse"},
@@ -504,13 +537,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetSessionStatus":{
       "name":"GetSessionStatus",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/sessions/{SessionId}/status"
       },
       "input":{"shape":"GetSessionStatusRequest"},
       "output":{"shape":"GetSessionStatusResponse"},
@@ -518,13 +552,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetSystemTableConfiguration":{
       "name":"GetSystemTableConfiguration",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/system-tables/configurations/{TableName}"
       },
       "input":{"shape":"GetSystemTableConfigurationInput"},
       "output":{"shape":"GetSystemTableConfigurationOutput"},
@@ -539,8 +574,8 @@
     "GetTableMetadata":{
       "name":"GetTableMetadata",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}"
       },
       "input":{"shape":"GetTableMetadataInput"},
       "output":{"shape":"GetTableMetadataOutput"},
@@ -548,26 +583,28 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"MetadataException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetWorkGroup":{
       "name":"GetWorkGroup",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/workgroups/{WorkGroup}"
       },
       "input":{"shape":"GetWorkGroupInput"},
       "output":{"shape":"GetWorkGroupOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "ImportNotebook":{
       "name":"ImportNotebook",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/workgroups/{WorkGroup}/notebooks/import"
       },
       "input":{"shape":"ImportNotebookInput"},
       "output":{"shape":"ImportNotebookOutput"},
@@ -580,8 +617,8 @@
     "ListApplicationDPUSizes":{
       "name":"ListApplicationDPUSizes",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/application-dpu-sizes"
       },
       "input":{"shape":"ListApplicationDPUSizesInput"},
       "output":{"shape":"ListApplicationDPUSizesOutput"},
@@ -589,13 +626,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"TooManyRequestsException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListCalculationExecutions":{
       "name":"ListCalculationExecutions",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/sessions/{SessionId}/calculations"
       },
       "input":{"shape":"ListCalculationExecutionsRequest"},
       "output":{"shape":"ListCalculationExecutionsResponse"},
@@ -603,39 +641,42 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListCapacityReservations":{
       "name":"ListCapacityReservations",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/capacity-reservations"
       },
       "input":{"shape":"ListCapacityReservationsInput"},
       "output":{"shape":"ListCapacityReservationsOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListDataCatalogs":{
       "name":"ListDataCatalogs",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/data-catalogs"
       },
       "input":{"shape":"ListDataCatalogsInput"},
       "output":{"shape":"ListDataCatalogsOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListDatabases":{
       "name":"ListDatabases",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/data-catalogs/{CatalogName}/databases"
       },
       "input":{"shape":"ListDatabasesInput"},
       "output":{"shape":"ListDatabasesOutput"},
@@ -643,26 +684,28 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"MetadataException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListEngineVersions":{
       "name":"ListEngineVersions",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/engine-versions"
       },
       "input":{"shape":"ListEngineVersionsInput"},
       "output":{"shape":"ListEngineVersionsOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListExecutors":{
       "name":"ListExecutors",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/sessions/{SessionId}/executors"
       },
       "input":{"shape":"ListExecutorsRequest"},
       "output":{"shape":"ListExecutorsResponse"},
@@ -670,26 +713,28 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListNamedQueries":{
       "name":"ListNamedQueries",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/named-queries"
       },
       "input":{"shape":"ListNamedQueriesInput"},
       "output":{"shape":"ListNamedQueriesOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListNotebookMetadata":{
       "name":"ListNotebookMetadata",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/workgroups/{WorkGroup}/notebooks/list"
       },
       "input":{"shape":"ListNotebookMetadataInput"},
       "output":{"shape":"ListNotebookMetadataOutput"},
@@ -702,8 +747,8 @@
     "ListNotebookSessions":{
       "name":"ListNotebookSessions",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/notebooks/{NotebookId}/sessions"
       },
       "input":{"shape":"ListNotebookSessionsRequest"},
       "output":{"shape":"ListNotebookSessionsResponse"},
@@ -711,39 +756,42 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListPreparedStatements":{
       "name":"ListPreparedStatements",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/workgroups/{WorkGroup}/prepared-statements"
       },
       "input":{"shape":"ListPreparedStatementsInput"},
       "output":{"shape":"ListPreparedStatementsOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListQueryExecutions":{
       "name":"ListQueryExecutions",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/query-executions"
       },
       "input":{"shape":"ListQueryExecutionsInput"},
       "output":{"shape":"ListQueryExecutionsOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListSessions":{
       "name":"ListSessions",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/workgroups/{WorkGroup}/sessions"
       },
       "input":{"shape":"ListSessionsRequest"},
       "output":{"shape":"ListSessionsResponse"},
@@ -751,13 +799,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListSystemTableStatuses":{
       "name":"ListSystemTableStatuses",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/system-tables/statuses"
       },
       "input":{"shape":"ListSystemTableStatusesInput"},
       "output":{"shape":"ListSystemTableStatusesOutput"},
@@ -771,8 +820,8 @@
     "ListTableMetadata":{
       "name":"ListTableMetadata",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables"
       },
       "input":{"shape":"ListTableMetadataInput"},
       "output":{"shape":"ListTableMetadataOutput"},
@@ -780,13 +829,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"MetadataException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListTagsForResource":{
       "name":"ListTagsForResource",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/tags/{ResourceARN}"
       },
       "input":{"shape":"ListTagsForResourceInput"},
       "output":{"shape":"ListTagsForResourceOutput"},
@@ -794,26 +844,28 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListWorkGroups":{
       "name":"ListWorkGroups",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"GET",
+        "requestUri":"/workgroups"
       },
       "input":{"shape":"ListWorkGroupsInput"},
       "output":{"shape":"ListWorkGroupsOutput"},
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"}
-      ]
+      ],
+      "readonly":true
     },
     "PutCapacityAssignmentConfiguration":{
       "name":"PutCapacityAssignmentConfiguration",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PUT",
+        "requestUri":"/capacity-reservations/{CapacityReservationName}/assignment-configuration"
       },
       "input":{"shape":"PutCapacityAssignmentConfigurationInput"},
       "output":{"shape":"PutCapacityAssignmentConfigurationOutput"},
@@ -827,7 +879,7 @@
       "name":"StartCalculationExecution",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/sessions/{SessionId}/calculations"
       },
       "input":{"shape":"StartCalculationExecutionRequest"},
       "output":{"shape":"StartCalculationExecutionResponse"},
@@ -841,7 +893,7 @@
       "name":"StartQueryExecution",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/query-executions"
       },
       "input":{"shape":"StartQueryExecutionInput"},
       "output":{"shape":"StartQueryExecutionOutput"},
@@ -856,7 +908,7 @@
       "name":"StartSession",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/workgroups/{WorkGroup}/sessions"
       },
       "input":{"shape":"StartSessionRequest"},
       "output":{"shape":"StartSessionResponse"},
@@ -872,7 +924,7 @@
       "name":"StopCalculationExecution",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/calculations/{CalculationExecutionId}/stop"
       },
       "input":{"shape":"StopCalculationExecutionRequest"},
       "output":{"shape":"StopCalculationExecutionResponse"},
@@ -886,7 +938,7 @@
       "name":"StopQueryExecution",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/query-executions/{QueryExecutionId}/stop"
       },
       "input":{"shape":"StopQueryExecutionInput"},
       "output":{"shape":"StopQueryExecutionOutput"},
@@ -900,7 +952,7 @@
       "name":"TagResource",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/tags/{ResourceARN}"
       },
       "input":{"shape":"TagResourceInput"},
       "output":{"shape":"TagResourceOutput"},
@@ -914,7 +966,7 @@
       "name":"TerminateSession",
       "http":{
         "method":"POST",
-        "requestUri":"/"
+        "requestUri":"/sessions/{SessionId}/terminate"
       },
       "input":{"shape":"TerminateSessionRequest"},
       "output":{"shape":"TerminateSessionResponse"},
@@ -927,8 +979,8 @@
     "UntagResource":{
       "name":"UntagResource",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"DELETE",
+        "requestUri":"/tags/{ResourceARN}"
       },
       "input":{"shape":"UntagResourceInput"},
       "output":{"shape":"UntagResourceOutput"},
@@ -936,13 +988,14 @@
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"}
-      ]
+      ],
+      "idempotent":true
     },
     "UpdateCapacityReservation":{
       "name":"UpdateCapacityReservation",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/capacity-reservations/{Name}"
       },
       "input":{"shape":"UpdateCapacityReservationInput"},
       "output":{"shape":"UpdateCapacityReservationOutput"},
@@ -954,8 +1007,8 @@
     "UpdateDataCatalog":{
       "name":"UpdateDataCatalog",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/data-catalogs/{Name}"
       },
       "input":{"shape":"UpdateDataCatalogInput"},
       "output":{"shape":"UpdateDataCatalogOutput"},
@@ -967,8 +1020,8 @@
     "UpdateNamedQuery":{
       "name":"UpdateNamedQuery",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/named-queries/{NamedQueryId}"
       },
       "input":{"shape":"UpdateNamedQueryInput"},
       "output":{"shape":"UpdateNamedQueryOutput"},
@@ -981,8 +1034,8 @@
     "UpdateNotebook":{
       "name":"UpdateNotebook",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/notebooks/{NotebookId}"
       },
       "input":{"shape":"UpdateNotebookInput"},
       "output":{"shape":"UpdateNotebookOutput"},
@@ -995,8 +1048,8 @@
     "UpdateNotebookMetadata":{
       "name":"UpdateNotebookMetadata",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/notebooks/{NotebookId}/metadata"
       },
       "input":{"shape":"UpdateNotebookMetadataInput"},
       "output":{"shape":"UpdateNotebookMetadataOutput"},
@@ -1009,8 +1062,8 @@
     "UpdatePreparedStatement":{
       "name":"UpdatePreparedStatement",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/workgroups/{WorkGroup}/prepared-statements/{StatementName}"
       },
       "input":{"shape":"UpdatePreparedStatementInput"},
       "output":{"shape":"UpdatePreparedStatementOutput"},
@@ -1023,8 +1076,8 @@
     "UpdateSystemTableConfiguration":{
       "name":"UpdateSystemTableConfiguration",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/system-tables/configurations/{TableName}"
       },
       "input":{"shape":"UpdateSystemTableConfigurationInput"},
       "output":{"shape":"UpdateSystemTableConfigurationOutput"},
@@ -1039,8 +1092,8 @@
     "UpdateWorkGroup":{
       "name":"UpdateWorkGroup",
       "http":{
-        "method":"POST",
-        "requestUri":"/"
+        "method":"PATCH",
+        "requestUri":"/workgroups/{WorkGroup}"
       },
       "input":{"shape":"UpdateWorkGroupInput"},
       "output":{"shape":"UpdateWorkGroupOutput"},
@@ -1051,6 +1104,11 @@
     }
   },
   "shapes":{
+    "AcceptRangesString":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
     "AclConfiguration":{
       "type":"structure",
       "required":["S3AclOption"],
@@ -1129,7 +1187,11 @@
       ],
       "members":{
         "PreparedStatementNames":{"shape":"PreparedStatementNameList"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "BatchGetPreparedStatementOutput":{
@@ -1232,7 +1294,11 @@
       "type":"structure",
       "required":["Name"],
       "members":{
-        "Name":{"shape":"CapacityReservationName"}
+        "Name":{
+          "shape":"CapacityReservationName",
+          "location":"uri",
+          "locationName":"Name"
+        }
       }
     },
     "CancelCapacityReservationOutput":{
@@ -1404,6 +1470,53 @@
       "min":0,
       "pattern":"[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
     },
+    "CompatibilityConfidence":{
+      "type":"string",
+      "enum":[
+        "NO_TRANSLATION_NEEDED",
+        "TRANSLATED_TO_TARGET_DIALECT",
+        "TRANSLATION_NEEDS_HUMAN_REVIEW"
+      ]
+    },
+    "CompatibilityContext":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"CompatibilityId"},
+        "SourceQueryExecutionId":{"shape":"QueryExecutionId"},
+        "SourceWorkGroup":{"shape":"WorkGroupName"}
+      }
+    },
+    "CompatibilityId":{
+      "type":"string",
+      "max":38,
+      "min":38,
+      "pattern":"\\S+"
+    },
+    "CompatibilityResult":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"CompatibilityId"},
+        "TargetQuery":{"shape":"QueryString"},
+        "Status":{"shape":"CompatibilityStatus"},
+        "Confidence":{"shape":"CompatibilityConfidence"},
+        "SourceQueryExecutionId":{"shape":"QueryExecutionId"},
+        "TargetQueryExecutionId":{"shape":"QueryExecutionId"},
+        "TargetQueryExecutionAttempts":{"shape":"TargetQueryAttemptsList"},
+        "ResultSummary":{"shape":"CompatibilitySummaryString"}
+      }
+    },
+    "CompatibilityStatus":{
+      "type":"string",
+      "enum":[
+        "SUCCEEDED",
+        "FAILED"
+      ]
+    },
+    "CompatibilitySummaryString":{
+      "type":"string",
+      "max":8192,
+      "min":0
+    },
     "ConnectionType":{
       "type":"string",
       "enum":[
@@ -1428,6 +1541,16 @@
         "DATALAKEGEN2",
         "DB2AS400"
       ]
+    },
+    "ContentRangeString":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "ContentTypeString":{
+      "type":"string",
+      "max":256,
+      "min":1
     },
     "CoordinatorDpuSize":{
       "type":"integer",
@@ -1503,7 +1626,11 @@
         "Name"
       ],
       "members":{
-        "WorkGroup":{"shape":"WorkGroupName"},
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
         "Name":{"shape":"NotebookName"},
         "ClientRequestToken":{"shape":"ClientRequestToken"}
       }
@@ -1523,7 +1650,11 @@
       ],
       "members":{
         "StatementName":{"shape":"StatementName"},
-        "WorkGroup":{"shape":"WorkGroupName"},
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
         "QueryStatement":{"shape":"QueryString"},
         "Description":{"shape":"DescriptionString"}
       }
@@ -1536,7 +1667,11 @@
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"}
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        }
       }
     },
     "CreatePresignedNotebookUrlResponse":{
@@ -1693,7 +1828,11 @@
       "type":"structure",
       "required":["Name"],
       "members":{
-        "Name":{"shape":"CapacityReservationName"}
+        "Name":{
+          "shape":"CapacityReservationName",
+          "location":"uri",
+          "locationName":"Name"
+        }
       }
     },
     "DeleteCapacityReservationOutput":{
@@ -1704,8 +1843,16 @@
       "type":"structure",
       "required":["Name"],
       "members":{
-        "Name":{"shape":"CatalogNameString"},
-        "DeleteCatalogOnly":{"shape":"Boolean"}
+        "Name":{
+          "shape":"CatalogNameString",
+          "location":"uri",
+          "locationName":"Name"
+        },
+        "DeleteCatalogOnly":{
+          "shape":"Boolean",
+          "location":"querystring",
+          "locationName":"DeleteCatalogOnly"
+        }
       }
     },
     "DeleteDataCatalogOutput":{
@@ -1720,7 +1867,9 @@
       "members":{
         "NamedQueryId":{
           "shape":"NamedQueryId",
-          "idempotencyToken":true
+          "idempotencyToken":true,
+          "location":"uri",
+          "locationName":"NamedQueryId"
         }
       }
     },
@@ -1732,7 +1881,11 @@
       "type":"structure",
       "required":["NotebookId"],
       "members":{
-        "NotebookId":{"shape":"NotebookId"}
+        "NotebookId":{
+          "shape":"NotebookId",
+          "location":"uri",
+          "locationName":"NotebookId"
+        }
       }
     },
     "DeleteNotebookOutput":{
@@ -1746,8 +1899,16 @@
         "WorkGroup"
       ],
       "members":{
-        "StatementName":{"shape":"StatementName"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "StatementName":{
+          "shape":"StatementName",
+          "location":"uri",
+          "locationName":"StatementName"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "DeletePreparedStatementOutput":{
@@ -1758,7 +1919,11 @@
       "type":"structure",
       "required":["TableName"],
       "members":{
-        "TableName":{"shape":"SystemTableName"}
+        "TableName":{
+          "shape":"SystemTableName",
+          "location":"uri",
+          "locationName":"TableName"
+        }
       }
     },
     "DeleteSystemTableConfigurationOutput":{
@@ -1769,8 +1934,16 @@
       "type":"structure",
       "required":["WorkGroup"],
       "members":{
-        "WorkGroup":{"shape":"WorkGroupName"},
-        "RecursiveDeleteOption":{"shape":"BoxedBoolean"}
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
+        "RecursiveDeleteOption":{
+          "shape":"BoxedBoolean",
+          "location":"querystring",
+          "locationName":"RecursiveDeleteOption"
+        }
       }
     },
     "DeleteWorkGroupOutput":{
@@ -1898,7 +2071,11 @@
       "type":"structure",
       "required":["NotebookId"],
       "members":{
-        "NotebookId":{"shape":"NotebookId"}
+        "NotebookId":{
+          "shape":"NotebookId",
+          "location":"uri",
+          "locationName":"NotebookId"
+        }
       }
     },
     "ExportNotebookOutput":{
@@ -1923,7 +2100,11 @@
       "type":"structure",
       "required":["CalculationExecutionId"],
       "members":{
-        "CalculationExecutionId":{"shape":"CalculationExecutionId"}
+        "CalculationExecutionId":{
+          "shape":"CalculationExecutionId",
+          "location":"uri",
+          "locationName":"CalculationExecutionId"
+        }
       }
     },
     "GetCalculationExecutionCodeResponse":{
@@ -1936,7 +2117,11 @@
       "type":"structure",
       "required":["CalculationExecutionId"],
       "members":{
-        "CalculationExecutionId":{"shape":"CalculationExecutionId"}
+        "CalculationExecutionId":{
+          "shape":"CalculationExecutionId",
+          "location":"uri",
+          "locationName":"CalculationExecutionId"
+        }
       }
     },
     "GetCalculationExecutionResponse":{
@@ -1955,7 +2140,11 @@
       "type":"structure",
       "required":["CalculationExecutionId"],
       "members":{
-        "CalculationExecutionId":{"shape":"CalculationExecutionId"}
+        "CalculationExecutionId":{
+          "shape":"CalculationExecutionId",
+          "location":"uri",
+          "locationName":"CalculationExecutionId"
+        }
       }
     },
     "GetCalculationExecutionStatusResponse":{
@@ -1969,7 +2158,11 @@
       "type":"structure",
       "required":["CapacityReservationName"],
       "members":{
-        "CapacityReservationName":{"shape":"CapacityReservationName"}
+        "CapacityReservationName":{
+          "shape":"CapacityReservationName",
+          "location":"uri",
+          "locationName":"CapacityReservationName"
+        }
       }
     },
     "GetCapacityAssignmentConfigurationOutput":{
@@ -1983,7 +2176,11 @@
       "type":"structure",
       "required":["Name"],
       "members":{
-        "Name":{"shape":"CapacityReservationName"}
+        "Name":{
+          "shape":"CapacityReservationName",
+          "location":"uri",
+          "locationName":"Name"
+        }
       }
     },
     "GetCapacityReservationOutput":{
@@ -1997,8 +2194,16 @@
       "type":"structure",
       "required":["Name"],
       "members":{
-        "Name":{"shape":"CatalogNameString"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "Name":{
+          "shape":"CatalogNameString",
+          "location":"uri",
+          "locationName":"Name"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "GetDataCatalogOutput":{
@@ -2014,9 +2219,21 @@
         "DatabaseName"
       ],
       "members":{
-        "CatalogName":{"shape":"CatalogNameString"},
-        "DatabaseName":{"shape":"NameString"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "CatalogName":{
+          "shape":"CatalogNameString",
+          "location":"uri",
+          "locationName":"CatalogName"
+        },
+        "DatabaseName":{
+          "shape":"NameString",
+          "location":"uri",
+          "locationName":"DatabaseName"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "GetDatabaseOutput":{
@@ -2029,7 +2246,11 @@
       "type":"structure",
       "required":["NamedQueryId"],
       "members":{
-        "NamedQueryId":{"shape":"NamedQueryId"}
+        "NamedQueryId":{
+          "shape":"NamedQueryId",
+          "location":"uri",
+          "locationName":"NamedQueryId"
+        }
       }
     },
     "GetNamedQueryOutput":{
@@ -2042,7 +2263,11 @@
       "type":"structure",
       "required":["NotebookId"],
       "members":{
-        "NotebookId":{"shape":"NotebookId"}
+        "NotebookId":{
+          "shape":"NotebookId",
+          "location":"uri",
+          "locationName":"NotebookId"
+        }
       }
     },
     "GetNotebookMetadataOutput":{
@@ -2058,8 +2283,16 @@
         "WorkGroup"
       ],
       "members":{
-        "StatementName":{"shape":"StatementName"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "StatementName":{
+          "shape":"StatementName",
+          "location":"uri",
+          "locationName":"StatementName"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "GetPreparedStatementOutput":{
@@ -2072,7 +2305,11 @@
       "type":"structure",
       "required":["QueryExecutionId"],
       "members":{
-        "QueryExecutionId":{"shape":"QueryExecutionId"}
+        "QueryExecutionId":{
+          "shape":"QueryExecutionId",
+          "location":"uri",
+          "locationName":"QueryExecutionId"
+        }
       }
     },
     "GetQueryExecutionOutput":{
@@ -2081,14 +2318,69 @@
         "QueryExecution":{"shape":"QueryExecution"}
       }
     },
+    "GetQueryResultStreamInput":{
+      "type":"structure",
+      "required":["QueryExecutionId"],
+      "members":{
+        "QueryExecutionId":{
+          "shape":"QueryExecutionId",
+          "location":"uri",
+          "locationName":"QueryExecutionId"
+        },
+        "Range":{
+          "shape":"RangeHeaderString",
+          "location":"header",
+          "locationName":"Range"
+        }
+      }
+    },
+    "GetQueryResultStreamOutput":{
+      "type":"structure",
+      "required":["Body"],
+      "members":{
+        "Body":{"shape":"ResultsBlob"},
+        "ContentType":{
+          "shape":"ContentTypeString",
+          "location":"header",
+          "locationName":"Content-Type"
+        },
+        "ContentRange":{
+          "shape":"ContentRangeString",
+          "location":"header",
+          "locationName":"Content-Range"
+        },
+        "AcceptRanges":{
+          "shape":"AcceptRangesString",
+          "location":"header",
+          "locationName":"Accept-Ranges"
+        }
+      },
+      "payload":"Body"
+    },
     "GetQueryResultsInput":{
       "type":"structure",
       "required":["QueryExecutionId"],
       "members":{
-        "QueryExecutionId":{"shape":"QueryExecutionId"},
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxQueryResults"},
-        "QueryResultType":{"shape":"QueryResultType"}
+        "QueryExecutionId":{
+          "shape":"QueryExecutionId",
+          "location":"uri",
+          "locationName":"QueryExecutionId"
+        },
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxQueryResults",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "QueryResultType":{
+          "shape":"QueryResultType",
+          "location":"querystring",
+          "locationName":"QueryResultType"
+        }
       }
     },
     "GetQueryResultsOutput":{
@@ -2103,7 +2395,11 @@
       "type":"structure",
       "required":["QueryExecutionId"],
       "members":{
-        "QueryExecutionId":{"shape":"QueryExecutionId"}
+        "QueryExecutionId":{
+          "shape":"QueryExecutionId",
+          "location":"uri",
+          "locationName":"QueryExecutionId"
+        }
       }
     },
     "GetQueryRuntimeStatisticsOutput":{
@@ -2116,7 +2412,11 @@
       "type":"structure",
       "required":["ResourceARN"],
       "members":{
-        "ResourceARN":{"shape":"AmazonResourceName"}
+        "ResourceARN":{
+          "shape":"AmazonResourceName",
+          "location":"uri",
+          "locationName":"ResourceARN"
+        }
       }
     },
     "GetResourceDashboardResponse":{
@@ -2130,7 +2430,11 @@
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"}
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        }
       }
     },
     "GetSessionEndpointResponse":{
@@ -2150,7 +2454,11 @@
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"}
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        }
       }
     },
     "GetSessionResponse":{
@@ -2172,7 +2480,11 @@
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"}
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        }
       }
     },
     "GetSessionStatusResponse":{
@@ -2186,7 +2498,11 @@
       "type":"structure",
       "required":["TableName"],
       "members":{
-        "TableName":{"shape":"SystemTableName"}
+        "TableName":{
+          "shape":"SystemTableName",
+          "location":"uri",
+          "locationName":"TableName"
+        }
       }
     },
     "GetSystemTableConfigurationOutput":{
@@ -2206,10 +2522,26 @@
         "TableName"
       ],
       "members":{
-        "CatalogName":{"shape":"CatalogNameString"},
-        "DatabaseName":{"shape":"NameString"},
-        "TableName":{"shape":"NameString"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "CatalogName":{
+          "shape":"CatalogNameString",
+          "location":"uri",
+          "locationName":"CatalogName"
+        },
+        "DatabaseName":{
+          "shape":"NameString",
+          "location":"uri",
+          "locationName":"DatabaseName"
+        },
+        "TableName":{
+          "shape":"NameString",
+          "location":"uri",
+          "locationName":"TableName"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "GetTableMetadataOutput":{
@@ -2222,7 +2554,11 @@
       "type":"structure",
       "required":["WorkGroup"],
       "members":{
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "GetWorkGroupOutput":{
@@ -2263,7 +2599,11 @@
         "Type"
       ],
       "members":{
-        "WorkGroup":{"shape":"WorkGroupName"},
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
         "Name":{"shape":"NotebookName"},
         "Payload":{"shape":"Payload"},
         "Type":{"shape":"NotebookType"},
@@ -2315,8 +2655,16 @@
     "ListApplicationDPUSizesInput":{
       "type":"structure",
       "members":{
-        "MaxResults":{"shape":"MaxApplicationDPUSizesCount"},
-        "NextToken":{"shape":"Token"}
+        "MaxResults":{
+          "shape":"MaxApplicationDPUSizesCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        }
       }
     },
     "ListApplicationDPUSizesOutput":{
@@ -2330,10 +2678,26 @@
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"},
-        "StateFilter":{"shape":"CalculationExecutionState"},
-        "MaxResults":{"shape":"MaxCalculationsCount"},
-        "NextToken":{"shape":"SessionManagerToken"}
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        },
+        "StateFilter":{
+          "shape":"CalculationExecutionState",
+          "location":"querystring",
+          "locationName":"StateFilter"
+        },
+        "MaxResults":{
+          "shape":"MaxCalculationsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "NextToken":{
+          "shape":"SessionManagerToken",
+          "location":"querystring",
+          "locationName":"NextToken"
+        }
       }
     },
     "ListCalculationExecutionsResponse":{
@@ -2346,8 +2710,16 @@
     "ListCapacityReservationsInput":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxCapacityReservationsCount"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxCapacityReservationsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        }
       }
     },
     "ListCapacityReservationsOutput":{
@@ -2361,9 +2733,21 @@
     "ListDataCatalogsInput":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxDataCatalogsCount"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxDataCatalogsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "ListDataCatalogsOutput":{
@@ -2377,11 +2761,31 @@
       "type":"structure",
       "required":["CatalogName"],
       "members":{
-        "CatalogName":{"shape":"CatalogNameString"},
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxDatabasesCount"},
-        "WorkGroup":{"shape":"WorkGroupName"},
-        "AttributesToGet":{"shape":"DatabaseAttributesList"}
+        "CatalogName":{
+          "shape":"CatalogNameString",
+          "location":"uri",
+          "locationName":"CatalogName"
+        },
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxDatabasesCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        },
+        "AttributesToGet":{
+          "shape":"DatabaseAttributesList",
+          "location":"querystring",
+          "locationName":"AttributesToGet"
+        }
       }
     },
     "ListDatabasesOutput":{
@@ -2394,8 +2798,16 @@
     "ListEngineVersionsInput":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxEngineVersionsCount"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxEngineVersionsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        }
       }
     },
     "ListEngineVersionsOutput":{
@@ -2409,10 +2821,26 @@
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"},
-        "ExecutorStateFilter":{"shape":"ExecutorState"},
-        "MaxResults":{"shape":"MaxListExecutorsCount"},
-        "NextToken":{"shape":"SessionManagerToken"}
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        },
+        "ExecutorStateFilter":{
+          "shape":"ExecutorState",
+          "location":"querystring",
+          "locationName":"ExecutorStateFilter"
+        },
+        "MaxResults":{
+          "shape":"MaxListExecutorsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "NextToken":{
+          "shape":"SessionManagerToken",
+          "location":"querystring",
+          "locationName":"NextToken"
+        }
       }
     },
     "ListExecutorsResponse":{
@@ -2427,9 +2855,21 @@
     "ListNamedQueriesInput":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxNamedQueriesCount"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxNamedQueriesCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "ListNamedQueriesOutput":{
@@ -2446,7 +2886,11 @@
         "Filters":{"shape":"FilterDefinition"},
         "NextToken":{"shape":"Token"},
         "MaxResults":{"shape":"MaxNotebooksCount"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "ListNotebookMetadataOutput":{
@@ -2460,9 +2904,21 @@
       "type":"structure",
       "required":["NotebookId"],
       "members":{
-        "NotebookId":{"shape":"NotebookId"},
-        "MaxResults":{"shape":"MaxSessionsCount"},
-        "NextToken":{"shape":"Token"}
+        "NotebookId":{
+          "shape":"NotebookId",
+          "location":"uri",
+          "locationName":"NotebookId"
+        },
+        "MaxResults":{
+          "shape":"MaxSessionsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        }
       }
     },
     "ListNotebookSessionsResponse":{
@@ -2477,9 +2933,21 @@
       "type":"structure",
       "required":["WorkGroup"],
       "members":{
-        "WorkGroup":{"shape":"WorkGroupName"},
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxPreparedStatementsCount"}
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxPreparedStatementsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        }
       }
     },
     "ListPreparedStatementsOutput":{
@@ -2492,9 +2960,21 @@
     "ListQueryExecutionsInput":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxQueryExecutionsCount"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxQueryExecutionsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        }
       }
     },
     "ListQueryExecutionsOutput":{
@@ -2508,10 +2988,26 @@
       "type":"structure",
       "required":["WorkGroup"],
       "members":{
-        "WorkGroup":{"shape":"WorkGroupName"},
-        "StateFilter":{"shape":"SessionState"},
-        "MaxResults":{"shape":"MaxSessionsCount"},
-        "NextToken":{"shape":"SessionManagerToken"}
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
+        "StateFilter":{
+          "shape":"SessionState",
+          "location":"querystring",
+          "locationName":"StateFilter"
+        },
+        "MaxResults":{
+          "shape":"MaxSessionsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "NextToken":{
+          "shape":"SessionManagerToken",
+          "location":"querystring",
+          "locationName":"NextToken"
+        }
       }
     },
     "ListSessionsResponse":{
@@ -2524,8 +3020,16 @@
     "ListSystemTableStatusesInput":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxSystemTableStatusesCount"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxSystemTableStatusesCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        }
       }
     },
     "ListSystemTableStatusesOutput":{
@@ -2543,13 +3047,41 @@
         "DatabaseName"
       ],
       "members":{
-        "CatalogName":{"shape":"CatalogNameString"},
-        "DatabaseName":{"shape":"NameString"},
-        "Expression":{"shape":"ExpressionString"},
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxTableMetadataCount"},
-        "WorkGroup":{"shape":"WorkGroupName"},
-        "AttributesToGet":{"shape":"TableAttributesList"}
+        "CatalogName":{
+          "shape":"CatalogNameString",
+          "location":"uri",
+          "locationName":"CatalogName"
+        },
+        "DatabaseName":{
+          "shape":"NameString",
+          "location":"uri",
+          "locationName":"DatabaseName"
+        },
+        "Expression":{
+          "shape":"ExpressionString",
+          "location":"querystring",
+          "locationName":"Expression"
+        },
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxTableMetadataCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"querystring",
+          "locationName":"WorkGroup"
+        },
+        "AttributesToGet":{
+          "shape":"TableAttributesList",
+          "location":"querystring",
+          "locationName":"AttributesToGet"
+        }
       }
     },
     "ListTableMetadataOutput":{
@@ -2563,9 +3095,21 @@
       "type":"structure",
       "required":["ResourceARN"],
       "members":{
-        "ResourceARN":{"shape":"AmazonResourceName"},
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxTagsCount"}
+        "ResourceARN":{
+          "shape":"AmazonResourceName",
+          "location":"uri",
+          "locationName":"ResourceARN"
+        },
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxTagsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        }
       }
     },
     "ListTagsForResourceOutput":{
@@ -2578,8 +3122,16 @@
     "ListWorkGroupsInput":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"Token"},
-        "MaxResults":{"shape":"MaxWorkGroupsCount"}
+        "NextToken":{
+          "shape":"Token",
+          "location":"querystring",
+          "locationName":"NextToken"
+        },
+        "MaxResults":{
+          "shape":"MaxWorkGroupsCount",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        }
       }
     },
     "ListWorkGroupsOutput":{
@@ -2783,7 +3335,18 @@
         "Database":{"shape":"DatabaseString"},
         "QueryString":{"shape":"QueryString"},
         "NamedQueryId":{"shape":"NamedQueryId"},
-        "WorkGroup":{"shape":"WorkGroupName"}
+        "WorkGroup":{"shape":"WorkGroupName"},
+        "CompatibilityResult":{"shape":"NamedQueryCompatibilityResult"}
+      }
+    },
+    "NamedQueryCompatibilityResult":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"CompatibilityId"},
+        "TargetQuery":{"shape":"QueryString"},
+        "Status":{"shape":"CompatibilityStatus"},
+        "Confidence":{"shape":"CompatibilityConfidence"},
+        "ResultSummary":{"shape":"CompatibilitySummaryString"}
       }
     },
     "NamedQueryDescriptionString":{
@@ -2903,7 +3466,11 @@
         "CapacityAssignments"
       ],
       "members":{
-        "CapacityReservationName":{"shape":"CapacityReservationName"},
+        "CapacityReservationName":{
+          "shape":"CapacityReservationName",
+          "location":"uri",
+          "locationName":"CapacityReservationName"
+        },
         "CapacityAssignments":{"shape":"CapacityAssignmentsList"}
       }
     },
@@ -2927,7 +3494,10 @@
         "EngineVersion":{"shape":"EngineVersion"},
         "ExecutionParameters":{"shape":"ExecutionParameters"},
         "SubstatementType":{"shape":"String"},
-        "QueryResultsS3AccessGrantsConfiguration":{"shape":"QueryResultsS3AccessGrantsConfiguration"}
+        "QueryResultsS3AccessGrantsConfiguration":{"shape":"QueryResultsS3AccessGrantsConfiguration"},
+        "EngineConfiguration":{"shape":"EngineConfiguration"},
+        "CompatibilityResult":{"shape":"CompatibilityResult"},
+        "CompatibilityContext":{"shape":"CompatibilityContext"}
       }
     },
     "QueryExecutionContext":{
@@ -2975,7 +3545,8 @@
         "QueryPlanningTimeInMillis":{"shape":"Long"},
         "ServiceProcessingTimeInMillis":{"shape":"Long"},
         "ResultReuseInformation":{"shape":"ResultReuseInformation"},
-        "DpuCount":{"shape":"DpuCount"}
+        "DpuCount":{"shape":"DpuCount"},
+        "DpuConsumedInMillis":{"shape":"Long"}
       }
     },
     "QueryExecutionStatus":{
@@ -3071,6 +3642,20 @@
       "max":262144,
       "min":1
     },
+    "RangeHeaderString":{
+      "type":"string",
+      "max":256,
+      "min":0,
+      "pattern":"^bytes=[0-9]+-[0-9]*$"
+    },
+    "RangeNotSatisfiableException":{
+      "type":"structure",
+      "members":{
+        "Message":{"shape":"ErrorMessage"}
+      },
+      "error":{"httpStatusCode":416},
+      "exception":true
+    },
     "ResourceNotFoundException":{
       "type":"structure",
       "members":{
@@ -3135,6 +3720,10 @@
       "members":{
         "ColumnInfo":{"shape":"ColumnInfoList"}
       }
+    },
+    "ResultsBlob":{
+      "type":"blob",
+      "streaming":true
     },
     "RoleArn":{
       "type":"string",
@@ -3257,7 +3846,11 @@
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"},
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        },
         "Description":{"shape":"DescriptionString"},
         "CalculationConfiguration":{
           "shape":"CalculationConfiguration",
@@ -3289,7 +3882,8 @@
         "WorkGroup":{"shape":"WorkGroupName"},
         "ExecutionParameters":{"shape":"ExecutionParameters"},
         "ResultReuseConfiguration":{"shape":"ResultReuseConfiguration"},
-        "EngineConfiguration":{"shape":"EngineConfiguration"}
+        "EngineConfiguration":{"shape":"EngineConfiguration"},
+        "EngineVersion":{"shape":"NameString"}
       }
     },
     "StartQueryExecutionOutput":{
@@ -3306,7 +3900,11 @@
       ],
       "members":{
         "Description":{"shape":"DescriptionString"},
-        "WorkGroup":{"shape":"WorkGroupName"},
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
         "EngineConfiguration":{"shape":"EngineConfiguration"},
         "ExecutionRole":{"shape":"RoleArn"},
         "MonitoringConfiguration":{"shape":"MonitoringConfiguration"},
@@ -3342,7 +3940,11 @@
       "type":"structure",
       "required":["CalculationExecutionId"],
       "members":{
-        "CalculationExecutionId":{"shape":"CalculationExecutionId"}
+        "CalculationExecutionId":{
+          "shape":"CalculationExecutionId",
+          "location":"uri",
+          "locationName":"CalculationExecutionId"
+        }
       }
     },
     "StopCalculationExecutionResponse":{
@@ -3357,7 +3959,9 @@
       "members":{
         "QueryExecutionId":{
           "shape":"QueryExecutionId",
-          "idempotencyToken":true
+          "idempotencyToken":true,
+          "location":"uri",
+          "locationName":"QueryExecutionId"
         }
       }
     },
@@ -3460,7 +4064,11 @@
         "Tags"
       ],
       "members":{
-        "ResourceARN":{"shape":"AmazonResourceName"},
+        "ResourceARN":{
+          "shape":"AmazonResourceName",
+          "location":"uri",
+          "locationName":"ResourceARN"
+        },
         "Tags":{"shape":"TagList"}
       }
     },
@@ -3478,11 +4086,20 @@
       "box":true,
       "min":4
     },
+    "TargetQueryAttemptsList":{
+      "type":"list",
+      "member":{"shape":"QueryExecutionId"},
+      "max":10
+    },
     "TerminateSessionRequest":{
       "type":"structure",
       "required":["SessionId"],
       "members":{
-        "SessionId":{"shape":"SessionId"}
+        "SessionId":{
+          "shape":"SessionId",
+          "location":"uri",
+          "locationName":"SessionId"
+        }
       }
     },
     "TerminateSessionResponse":{
@@ -3558,8 +4175,16 @@
         "TagKeys"
       ],
       "members":{
-        "ResourceARN":{"shape":"AmazonResourceName"},
-        "TagKeys":{"shape":"TagKeyList"}
+        "ResourceARN":{
+          "shape":"AmazonResourceName",
+          "location":"uri",
+          "locationName":"ResourceARN"
+        },
+        "TagKeys":{
+          "shape":"TagKeyList",
+          "location":"querystring",
+          "locationName":"TagKeys"
+        }
       }
     },
     "UntagResourceOutput":{
@@ -3574,7 +4199,11 @@
       ],
       "members":{
         "TargetDpus":{"shape":"TargetDpusInteger"},
-        "Name":{"shape":"CapacityReservationName"}
+        "Name":{
+          "shape":"CapacityReservationName",
+          "location":"uri",
+          "locationName":"Name"
+        }
       }
     },
     "UpdateCapacityReservationOutput":{
@@ -3588,7 +4217,11 @@
         "Type"
       ],
       "members":{
-        "Name":{"shape":"CatalogNameString"},
+        "Name":{
+          "shape":"CatalogNameString",
+          "location":"uri",
+          "locationName":"Name"
+        },
         "Type":{"shape":"DataCatalogType"},
         "Description":{"shape":"DescriptionString"},
         "Parameters":{"shape":"ParametersMap"}
@@ -3606,7 +4239,11 @@
         "QueryString"
       ],
       "members":{
-        "NamedQueryId":{"shape":"NamedQueryId"},
+        "NamedQueryId":{
+          "shape":"NamedQueryId",
+          "location":"uri",
+          "locationName":"NamedQueryId"
+        },
         "Name":{"shape":"NameString"},
         "Description":{"shape":"NamedQueryDescriptionString"},
         "QueryString":{"shape":"QueryString"}
@@ -3624,7 +4261,11 @@
         "Type"
       ],
       "members":{
-        "NotebookId":{"shape":"NotebookId"},
+        "NotebookId":{
+          "shape":"NotebookId",
+          "location":"uri",
+          "locationName":"NotebookId"
+        },
         "Payload":{"shape":"Payload"},
         "Type":{"shape":"NotebookType"},
         "SessionId":{"shape":"SessionId"},
@@ -3638,7 +4279,11 @@
         "Name"
       ],
       "members":{
-        "NotebookId":{"shape":"NotebookId"},
+        "NotebookId":{
+          "shape":"NotebookId",
+          "location":"uri",
+          "locationName":"NotebookId"
+        },
         "ClientRequestToken":{"shape":"ClientRequestToken"},
         "Name":{"shape":"NotebookName"}
       }
@@ -3659,8 +4304,16 @@
         "QueryStatement"
       ],
       "members":{
-        "StatementName":{"shape":"StatementName"},
-        "WorkGroup":{"shape":"WorkGroupName"},
+        "StatementName":{
+          "shape":"StatementName",
+          "location":"uri",
+          "locationName":"StatementName"
+        },
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
         "QueryStatement":{"shape":"QueryString"},
         "Description":{"shape":"DescriptionString"}
       }
@@ -3673,7 +4326,11 @@
       "type":"structure",
       "required":["TableName"],
       "members":{
-        "TableName":{"shape":"SystemTableName"},
+        "TableName":{
+          "shape":"SystemTableName",
+          "location":"uri",
+          "locationName":"TableName"
+        },
         "KmsKeyArn":{"shape":"KmsKeyArn"}
       }
     },
@@ -3690,7 +4347,11 @@
       "type":"structure",
       "required":["WorkGroup"],
       "members":{
-        "WorkGroup":{"shape":"WorkGroupName"},
+        "WorkGroup":{
+          "shape":"WorkGroupName",
+          "location":"uri",
+          "locationName":"WorkGroup"
+        },
         "Description":{"shape":"WorkGroupDescriptionString"},
         "ConfigurationUpdates":{"shape":"WorkGroupConfigurationUpdates"},
         "State":{"shape":"WorkGroupState"}

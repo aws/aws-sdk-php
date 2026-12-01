@@ -23,11 +23,11 @@
       "input":{"shape":"AssociateCollectorInput"},
       "output":{"shape":"AssociateCollectorOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -42,11 +42,11 @@
       "input":{"shape":"CreateCodeFindingInput"},
       "output":{"shape":"CreateCodeFindingOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -61,11 +61,11 @@
       "input":{"shape":"CreateCodeScanInput"},
       "output":{"shape":"CreateCodeScanOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"},
         {"shape":"ServiceQuotaExceededException"}
       ]
@@ -80,10 +80,10 @@
       "input":{"shape":"CreateCollectorInput"},
       "output":{"shape":"CreateCollectorOutput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
-        {"shape":"ThrottlingException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"},
         {"shape":"ServiceQuotaExceededException"}
       ]
@@ -98,11 +98,11 @@
       "input":{"shape":"CreateEnvironmentInput"},
       "output":{"shape":"CreateEnvironmentOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"},
         {"shape":"ServiceQuotaExceededException"}
       ]
@@ -117,12 +117,64 @@
       "input":{"shape":"CreateIntegrationInput"},
       "output":{"shape":"CreateIntegrationOutput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
-        {"shape":"ThrottlingException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"},
         {"shape":"ServiceQuotaExceededException"}
+      ]
+    },
+    "CreatePackageDecision":{
+      "name":"CreatePackageDecision",
+      "http":{
+        "method":"POST",
+        "requestUri":"/supplychain/package-decisions",
+        "responseCode":200
+      },
+      "input":{"shape":"CreatePackageDecisionRequest"},
+      "output":{"shape":"CreatePackageDecisionResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "endpoint":{"hostPrefix":"data-"}
+    },
+    "CreateSupplyChainPolicy":{
+      "name":"CreateSupplyChainPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/supplychain/policies",
+        "responseCode":200
+      },
+      "input":{"shape":"CreateSupplyChainPolicyRequest"},
+      "output":{"shape":"CreateSupplyChainPolicyResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ]
+    },
+    "CreateSupplyChainPolicyException":{
+      "name":"CreateSupplyChainPolicyException",
+      "http":{
+        "method":"POST",
+        "requestUri":"/supplychain/policy-exceptions",
+        "responseCode":200
+      },
+      "input":{"shape":"CreateSupplyChainPolicyExceptionRequest"},
+      "output":{"shape":"CreateSupplyChainPolicyExceptionResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
       ]
     },
     "DeleteCollector":{
@@ -134,11 +186,11 @@
       },
       "input":{"shape":"DeleteCollectorInput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -152,11 +204,11 @@
       },
       "input":{"shape":"DeleteEnvironmentInput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -170,11 +222,45 @@
       },
       "input":{"shape":"DeleteIntegrationInput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ],
+      "idempotent":true
+    },
+    "DeleteSupplyChainPolicy":{
+      "name":"DeleteSupplyChainPolicy",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/supplychain/policies/{id}",
+        "responseCode":204
+      },
+      "input":{"shape":"DeleteSupplyChainPolicyRequest"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ],
+      "idempotent":true
+    },
+    "DeleteSupplyChainPolicyException":{
+      "name":"DeleteSupplyChainPolicyException",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/supplychain/policy-exceptions/{id}",
+        "responseCode":204
+      },
+      "input":{"shape":"DeleteSupplyChainPolicyExceptionRequest"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -188,10 +274,10 @@
       },
       "input":{"shape":"DisassociateCollectorInput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
-        {"shape":"ThrottlingException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -206,11 +292,11 @@
       "input":{"shape":"GetCodeFindingInput"},
       "output":{"shape":"GetCodeFindingOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -224,11 +310,11 @@
       "input":{"shape":"GetCodeIssueInput"},
       "output":{"shape":"GetCodeIssueOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -242,11 +328,11 @@
       "input":{"shape":"GetCodeIssueArtifactInput"},
       "output":{"shape":"GetCodeIssueArtifactOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -260,11 +346,11 @@
       "input":{"shape":"GetCodeScanInput"},
       "output":{"shape":"GetCodeScanOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -278,11 +364,11 @@
       "input":{"shape":"GetCollectorInput"},
       "output":{"shape":"GetCollectorOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -296,10 +382,10 @@
       "input":{"shape":"GetCollectorDataAccessAuthorizationInput"},
       "output":{"shape":"GetCollectorDataAccessAuthorizationOutput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -313,11 +399,11 @@
       "input":{"shape":"GetEnvironmentInput"},
       "output":{"shape":"GetEnvironmentOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -331,12 +417,31 @@
       "input":{"shape":"GetIntegrationInput"},
       "output":{"shape":"GetIntegrationOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
+      "readonly":true
+    },
+    "GetPackageDecision":{
+      "name":"GetPackageDecision",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/package-decisions/{decisionId}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetPackageDecisionRequest"},
+      "output":{"shape":"GetPackageDecisionResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "endpoint":{"hostPrefix":"data-"},
       "readonly":true
     },
     "GetResourcePolicy":{
@@ -349,12 +454,85 @@
       "input":{"shape":"GetResourcePolicyInput"},
       "output":{"shape":"GetResourcePolicyOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
+      "readonly":true
+    },
+    "GetSupplyChainManagedPolicy":{
+      "name":"GetSupplyChainManagedPolicy",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/managed-policies/{id}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetSupplyChainManagedPolicyRequest"},
+      "output":{"shape":"GetSupplyChainManagedPolicyResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "GetSupplyChainPolicy":{
+      "name":"GetSupplyChainPolicy",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/policies/{id}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetSupplyChainPolicyRequest"},
+      "output":{"shape":"GetSupplyChainPolicyResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "GetSupplyChainPolicyException":{
+      "name":"GetSupplyChainPolicyException",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/policy-exceptions/{id}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetSupplyChainPolicyExceptionRequest"},
+      "output":{"shape":"GetSupplyChainPolicyExceptionResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "GetVulnerability":{
+      "name":"GetVulnerability",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/vulnerabilities/{vulnerabilityId}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetVulnerabilityRequest"},
+      "output":{"shape":"GetVulnerabilityResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "endpoint":{"hostPrefix":"data-"},
       "readonly":true
     },
     "ListAssociatedCollectors":{
@@ -367,11 +545,11 @@
       "input":{"shape":"ListAssociatedCollectorsInput"},
       "output":{"shape":"ListAssociatedCollectorsOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -385,11 +563,11 @@
       "input":{"shape":"ListAssociatedEnvironmentsInput"},
       "output":{"shape":"ListAssociatedEnvironmentsOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -403,11 +581,11 @@
       "input":{"shape":"ListCodeFindingsInput"},
       "output":{"shape":"ListCodeFindingsOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -421,11 +599,11 @@
       "input":{"shape":"ListCodeIssueArtifactsInput"},
       "output":{"shape":"ListCodeIssueArtifactsOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -439,11 +617,11 @@
       "input":{"shape":"ListCodeIssuesInput"},
       "output":{"shape":"ListCodeIssuesOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -457,11 +635,11 @@
       "input":{"shape":"ListCodeScansInput"},
       "output":{"shape":"ListCodeScansOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -475,11 +653,30 @@
       "input":{"shape":"ListCollectorsInput"},
       "output":{"shape":"ListCollectorsOutput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
+      "readonly":true
+    },
+    "ListDecisionEvidence":{
+      "name":"ListDecisionEvidence",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/package-decisions/{decisionId}/evidence",
+        "responseCode":200
+      },
+      "input":{"shape":"ListDecisionEvidenceRequest"},
+      "output":{"shape":"ListDecisionEvidenceResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "endpoint":{"hostPrefix":"data-"},
       "readonly":true
     },
     "ListEnvironments":{
@@ -492,10 +689,10 @@
       "input":{"shape":"ListEnvironmentsInput"},
       "output":{"shape":"ListEnvironmentsOutput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -509,10 +706,80 @@
       "input":{"shape":"ListIntegrationsInput"},
       "output":{"shape":"ListIntegrationsOutput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
-        {"shape":"AccessDeniedException"}
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "ListPackageDecisions":{
+      "name":"ListPackageDecisions",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/package-decisions",
+        "responseCode":200
+      },
+      "input":{"shape":"ListPackageDecisionsRequest"},
+      "output":{"shape":"ListPackageDecisionsResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "endpoint":{"hostPrefix":"data-"},
+      "readonly":true
+    },
+    "ListSupplyChainPolicies":{
+      "name":"ListSupplyChainPolicies",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/policies",
+        "responseCode":200
+      },
+      "input":{"shape":"ListSupplyChainPoliciesRequest"},
+      "output":{"shape":"ListSupplyChainPoliciesResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "ListSupplyChainPolicyExceptions":{
+      "name":"ListSupplyChainPolicyExceptions",
+      "http":{
+        "method":"GET",
+        "requestUri":"/supplychain/policy-exceptions",
+        "responseCode":200
+      },
+      "input":{"shape":"ListSupplyChainPolicyExceptionsRequest"},
+      "output":{"shape":"ListSupplyChainPolicyExceptionsResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "ListTagsForResource":{
+      "name":"ListTagsForResource",
+      "http":{
+        "method":"GET",
+        "requestUri":"/tags/{resourceArn}",
+        "responseCode":200
+      },
+      "input":{"shape":"ListTagsForResourceInput"},
+      "output":{"shape":"ListTagsForResourceOutput"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -526,11 +793,11 @@
       "input":{"shape":"PutResourcePolicyInput"},
       "output":{"shape":"PutResourcePolicyOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -545,12 +812,48 @@
       "input":{"shape":"StartIntegrationAuthorizationInput"},
       "output":{"shape":"StartIntegrationAuthorizationOutput"},
       "errors":[
-        {"shape":"ValidationException"},
         {"shape":"InternalServerException"},
-        {"shape":"ThrottlingException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ]
+    },
+    "TagResource":{
+      "name":"TagResource",
+      "http":{
+        "method":"POST",
+        "requestUri":"/tags/{resourceArn}",
+        "responseCode":204
+      },
+      "input":{"shape":"TagResourceInput"},
+      "output":{"shape":"TagResourceOutput"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "idempotent":true
+    },
+    "UntagResource":{
+      "name":"UntagResource",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/tags/{resourceArn}",
+        "responseCode":204
+      },
+      "input":{"shape":"UntagResourceInput"},
+      "output":{"shape":"UntagResourceOutput"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "idempotent":true
     },
     "UpdateCollector":{
       "name":"UpdateCollector",
@@ -562,11 +865,11 @@
       "input":{"shape":"UpdateCollectorInput"},
       "output":{"shape":"UpdateCollectorOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -581,11 +884,11 @@
       "input":{"shape":"UpdateEnvironmentInput"},
       "output":{"shape":"UpdateEnvironmentOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -600,14 +903,50 @@
       "input":{"shape":"UpdateIntegrationInput"},
       "output":{"shape":"UpdateIntegrationOutput"},
       "errors":[
-        {"shape":"ValidationException"},
-        {"shape":"InternalServerException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
+    },
+    "UpdateSupplyChainPolicy":{
+      "name":"UpdateSupplyChainPolicy",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/supplychain/policies/{id}",
+        "responseCode":200
+      },
+      "input":{"shape":"UpdateSupplyChainPolicyRequest"},
+      "output":{"shape":"UpdateSupplyChainPolicyResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ]
+    },
+    "UpdateSupplyChainPolicyException":{
+      "name":"UpdateSupplyChainPolicyException",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/supplychain/policy-exceptions/{id}",
+        "responseCode":200
+      },
+      "input":{"shape":"UpdateSupplyChainPolicyExceptionRequest"},
+      "output":{"shape":"UpdateSupplyChainPolicyExceptionResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ]
     }
   },
   "shapes":{
@@ -622,6 +961,17 @@
         "senderFault":true
       },
       "exception":true
+    },
+    "AdvisoryUrl":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "AdvisoryUrlList":{
+      "type":"list",
+      "member":{"shape":"AdvisoryUrl"},
+      "max":100,
+      "min":0
     },
     "AffectedPackage":{
       "type":"structure",
@@ -702,7 +1052,7 @@
           "shape":"AssociationClientToken",
           "idempotencyToken":true
         },
-        "collectorArn":{"shape":"CollectorArn"},
+        "collectorArn":{"shape":"AssociationCollectorArn"},
         "collectorDataAccessRoleArn":{"shape":"EnvironmentSourceRoleArn"}
       }
     },
@@ -765,6 +1115,12 @@
       "min":1,
       "pattern":"[!-~]{1,128}"
     },
+    "AssociationCollectorArn":{
+      "type":"string",
+      "max":1011,
+      "min":1,
+      "pattern":"arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:collectors/[a-z0-9]+"
+    },
     "AttackFlowId":{
       "type":"string",
       "max":256,
@@ -797,6 +1153,18 @@
       "max":128,
       "min":1,
       "pattern":"[a-zA-Z0-9_-]+"
+    },
+    "CcvGitLabTargetPath":{
+      "type":"string",
+      "max":1024,
+      "min":1,
+      "pattern":"[A-Za-z0-9][A-Za-z0-9._\\-]*(/[A-Za-z0-9][A-Za-z0-9._\\-]*)*"
+    },
+    "ClientToken":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[!-~]+"
     },
     "CodeConfigurationDetails":{
       "type":"structure",
@@ -921,6 +1289,45 @@
     "CollectorType":{
       "type":"string",
       "enum":["AWS_COLLECTOR"]
+    },
+    "Condition":{
+      "type":"structure",
+      "required":[
+        "signal",
+        "operator"
+      ],
+      "members":{
+        "signal":{"shape":"Signal"},
+        "operator":{"shape":"Operator"},
+        "value":{"shape":"ConditionValue"}
+      }
+    },
+    "ConditionList":{
+      "type":"list",
+      "member":{"shape":"Condition"},
+      "max":20,
+      "min":1
+    },
+    "ConditionScalar":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "ConditionStringSet":{
+      "type":"list",
+      "member":{"shape":"ConditionScalar"},
+      "max":20,
+      "min":1
+    },
+    "ConditionValue":{
+      "type":"structure",
+      "members":{
+        "packageIdentity":{"shape":"PackageIdentity"},
+        "severity":{"shape":"InspectorSeverity"},
+        "stringValue":{"shape":"ConditionScalar"},
+        "stringSet":{"shape":"ConditionStringSet"}
+      },
+      "union":true
     },
     "ConfigRecorderArn":{
       "type":"string",
@@ -1077,7 +1484,9 @@
           "idempotencyToken":true
         },
         "name":{"shape":"IntegrationName"},
-        "providerConfiguration":{"shape":"ProviderConfiguration"}
+        "providerConfiguration":{"shape":"ProviderConfiguration"},
+        "kmsKeyId":{"shape":"KmsKeyId"},
+        "tags":{"shape":"TagMap"}
       }
     },
     "CreateIntegrationOutput":{
@@ -1090,7 +1499,101 @@
       "members":{
         "integrationId":{"shape":"IntegrationId"},
         "integrationArn":{"shape":"IntegrationArn"},
-        "createdAt":{"shape":"SyntheticTimestamp_date_time"}
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "kmsKeyId":{"shape":"KmsKeyId"},
+        "tags":{"shape":"TagMap"}
+      }
+    },
+    "CreatePackageDecisionRequest":{
+      "type":"structure",
+      "required":["purl"],
+      "members":{
+        "purl":{"shape":"PackageUrl"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreatePackageDecisionResponse":{
+      "type":"structure",
+      "required":[
+        "decisionId",
+        "canonicalPurl",
+        "evaluatedAction",
+        "enforcementAction",
+        "enforcementMode",
+        "reason"
+      ],
+      "members":{
+        "decisionId":{"shape":"DecisionId"},
+        "canonicalPurl":{"shape":"PackageUrl"},
+        "evaluatedAction":{"shape":"PackageAction"},
+        "enforcementAction":{"shape":"PackageAction"},
+        "enforcementMode":{"shape":"EnforcementMode"},
+        "reason":{"shape":"DecisionReason"}
+      }
+    },
+    "CreateSupplyChainPolicyExceptionRequest":{
+      "type":"structure",
+      "required":["exception"],
+      "members":{
+        "exception":{"shape":"SupplyChainPolicyException"},
+        "tags":{"shape":"TagMap"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateSupplyChainPolicyExceptionResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "exception",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyExceptionId"},
+        "arn":{"shape":"PolicyExceptionArn"},
+        "exception":{"shape":"SupplyChainPolicyException"},
+        "status":{"shape":"ExceptionStatus"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "tags":{"shape":"TagMap"}
+      }
+    },
+    "CreateSupplyChainPolicyRequest":{
+      "type":"structure",
+      "required":["policy"],
+      "members":{
+        "policy":{"shape":"SupplyChainPolicy"},
+        "tags":{"shape":"TagMap"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateSupplyChainPolicyResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "policy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyId"},
+        "arn":{"shape":"PolicyArn"},
+        "policy":{"shape":"SupplyChainPolicy"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "tags":{"shape":"TagMap"}
       }
     },
     "CveId":{
@@ -1108,6 +1611,46 @@
       "member":{"shape":"CweId"},
       "max":64,
       "min":0
+    },
+    "CweList":{
+      "type":"list",
+      "member":{"shape":"CweNumber"},
+      "max":100,
+      "min":0
+    },
+    "CweNumber":{
+      "type":"integer",
+      "box":true,
+      "min":1
+    },
+    "DecisionEvidence":{
+      "type":"structure",
+      "members":{
+        "mandatoryBaseline":{"shape":"MandatoryBaselineEvidence"},
+        "policyRuleMatch":{"shape":"PolicyRuleMatchEvidence"},
+        "policyException":{"shape":"PolicyExceptionEvidence"}
+      },
+      "union":true
+    },
+    "DecisionEvidencePage":{
+      "type":"list",
+      "member":{"shape":"DecisionEvidence"},
+      "max":100,
+      "min":0
+    },
+    "DecisionId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9]+"
+    },
+    "DecisionReason":{
+      "type":"string",
+      "enum":[
+        "NO_DENY_MATCH",
+        "MALICIOUS_PACKAGE",
+        "POLICY_RULE_MATCHED"
+      ]
     },
     "DeleteCollectorInput":{
       "type":"structure",
@@ -1141,6 +1684,49 @@
           "locationName":"integrationId"
         }
       }
+    },
+    "DeleteSupplyChainPolicyExceptionRequest":{
+      "type":"structure",
+      "required":["id"],
+      "members":{
+        "id":{
+          "shape":"PolicyExceptionId",
+          "location":"uri",
+          "locationName":"id"
+        }
+      }
+    },
+    "DeleteSupplyChainPolicyRequest":{
+      "type":"structure",
+      "required":["id"],
+      "members":{
+        "id":{
+          "shape":"PolicyId",
+          "location":"uri",
+          "locationName":"id"
+        }
+      }
+    },
+    "DeliveredChangeRequest":{
+      "type":"structure",
+      "required":[
+        "state",
+        "checkedAt"
+      ],
+      "members":{
+        "state":{"shape":"DeliveredChangeRequestState"},
+        "mergedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "closedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "checkedAt":{"shape":"SyntheticTimestamp_date_time"}
+      }
+    },
+    "DeliveredChangeRequestState":{
+      "type":"string",
+      "enum":[
+        "OPEN",
+        "MERGED",
+        "CLOSED"
+      ]
     },
     "DeliveryGitCommitSha":{
       "type":"string",
@@ -1246,7 +1832,23 @@
         "UNKNOWN_SOURCE_PROVIDER",
         "UNSUPPORTED_ENVIRONMENT_SCHEMA",
         "github_destination_not_enabled",
-        "patch_creation_policy_disabled"
+        "patch_creation_policy_disabled",
+        "GITHUB_ACCESS_LOST",
+        "GITHUB_INSTALLATION_NOT_FOUND",
+        "GITLAB_ACCESS_DENIED",
+        "GITLAB_BASE_NOT_FOUND",
+        "GITLAB_BRANCH_CONFLICT",
+        "GITLAB_BRANCH_PROTECTED",
+        "GITLAB_NOT_FOUND",
+        "GITLAB_PROJECT_CHANGED",
+        "GITLAB_PROJECT_NOT_FOUND",
+        "GITLAB_RATE_LIMITED",
+        "GITLAB_REQUEST_FAILED",
+        "GITLAB_REQUEST_REJECTED",
+        "GITLAB_RESPONSE_INVALID",
+        "INVALID_GITLAB_PROVENANCE",
+        "gitlab_destination_not_enabled",
+        "GITHUB_BRANCH_CREATION_REFUSED"
       ]
     },
     "DeliveryStatus":{
@@ -1264,11 +1866,19 @@
       "max":1024,
       "min":1
     },
+    "DenyWhen":{
+      "type":"structure",
+      "required":["allOf"],
+      "members":{
+        "allOf":{"shape":"ConditionList"}
+      }
+    },
     "DestinationTarget":{
       "type":"structure",
       "members":{
         "s3":{"shape":"S3Target"},
-        "github":{"shape":"GitHubTarget"}
+        "github":{"shape":"GitHubTarget"},
+        "gitlab":{"shape":"GitLabTarget"}
       },
       "union":true
     },
@@ -1284,7 +1894,7 @@
           "location":"uri",
           "locationName":"environmentId"
         },
-        "collectorArn":{"shape":"CollectorArn"}
+        "collectorArn":{"shape":"AssociationCollectorArn"}
       }
     },
     "Document":{
@@ -1308,6 +1918,20 @@
       "type":"double",
       "box":true
     },
+    "Ecosystem":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z][a-z0-9-]*"
+    },
+    "EnforcementMode":{
+      "type":"string",
+      "enum":[
+        "NONE",
+        "AUDIT",
+        "ENFORCE"
+      ]
+    },
     "EnvironmentArn":{
       "type":"string",
       "max":1011,
@@ -1319,7 +1943,9 @@
       "members":{
         "network":{"shape":"EnvironmentNetworkConfiguration"},
         "scanFrequency":{"shape":"ScanFrequency"},
-        "patchCreationPolicy":{"shape":"PatchCreationPolicy"}
+        "patchCreationPolicy":{"shape":"PatchCreationPolicy"},
+        "focusMode":{"shape":"FocusMode"},
+        "issueBudget":{"shape":"IssueBudget"}
       }
     },
     "EnvironmentConfigurationDetails":{
@@ -1433,6 +2059,19 @@
       "type":"string",
       "max":1024,
       "min":1
+    },
+    "ExceptionName":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[a-zA-Z0-9][a-zA-Z0-9_.-]*"
+    },
+    "ExceptionStatus":{
+      "type":"string",
+      "enum":[
+        "ACTIVE",
+        "EXPIRED"
+      ]
     },
     "ExploitEffect":{
       "type":"string",
@@ -1642,7 +2281,8 @@
         "SUBMITTED",
         "VALIDATING",
         "CONFIRMED",
-        "DISCARDED"
+        "DISCARDED",
+        "NOT_PURSUED"
       ]
     },
     "FindingStatusMessage":{
@@ -1693,7 +2333,8 @@
         "title":{"shape":"FindingTitle"},
         "severity":{"shape":"FindingSeverityId"},
         "category":{"shape":"FindingCategory"},
-        "filePath":{"shape":"FindingFilePath"}
+        "filePath":{"shape":"FindingFilePath"},
+        "notPursuedReason":{"shape":"NotPursuedReason"}
       }
     },
     "FindingTitle":{
@@ -1784,6 +2425,13 @@
       "max":50,
       "min":1
     },
+    "FocusMode":{
+      "type":"string",
+      "enum":[
+        "COMPREHENSIVE",
+        "FOCUSED"
+      ]
+    },
     "GetCodeFindingInput":{
       "type":"structure",
       "required":[
@@ -1869,7 +2517,8 @@
         "discardReasoning":{"shape":"FindingStatusMessage"},
         "duplicateOfIssueId":{"shape":"IssueId"},
         "createdIssueId":{"shape":"IssueId"},
-        "completedAt":{"shape":"SyntheticTimestamp_date_time"}
+        "completedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "notPursuedReason":{"shape":"NotPursuedReason"}
       }
     },
     "GetCodeIssueArtifactInput":{
@@ -2122,7 +2771,43 @@
         "integrationType":{"shape":"IntegrationType"},
         "providerDetails":{"shape":"ProviderDetails"},
         "createdAt":{"shape":"SyntheticTimestamp_date_time"},
-        "updatedAt":{"shape":"SyntheticTimestamp_date_time"}
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "kmsKeyId":{"shape":"KmsKeyId"},
+        "tags":{"shape":"TagMap"}
+      }
+    },
+    "GetPackageDecisionRequest":{
+      "type":"structure",
+      "required":["decisionId"],
+      "members":{
+        "decisionId":{
+          "shape":"DecisionId",
+          "location":"uri",
+          "locationName":"decisionId"
+        }
+      }
+    },
+    "GetPackageDecisionResponse":{
+      "type":"structure",
+      "required":[
+        "decisionId",
+        "evaluatedAt",
+        "completedAt",
+        "canonicalPurl",
+        "evaluatedAction",
+        "enforcementAction",
+        "enforcementMode",
+        "reason"
+      ],
+      "members":{
+        "decisionId":{"shape":"DecisionId"},
+        "evaluatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "completedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "canonicalPurl":{"shape":"PackageUrl"},
+        "evaluatedAction":{"shape":"PackageAction"},
+        "enforcementAction":{"shape":"PackageAction"},
+        "enforcementMode":{"shape":"EnforcementMode"},
+        "reason":{"shape":"DecisionReason"}
       }
     },
     "GetResourcePolicyInput":{
@@ -2147,6 +2832,116 @@
         "arn":{"shape":"ResourcePolicyTargetArn"},
         "policy":{"shape":"ResourcePolicyDocument"},
         "revisionId":{"shape":"ResourcePolicyRevisionId"}
+      }
+    },
+    "GetSupplyChainManagedPolicyRequest":{
+      "type":"structure",
+      "required":["id"],
+      "members":{
+        "id":{
+          "shape":"ManagedPolicyId",
+          "location":"uri",
+          "locationName":"id"
+        }
+      }
+    },
+    "GetSupplyChainManagedPolicyResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "managedBy",
+        "policy"
+      ],
+      "members":{
+        "id":{"shape":"ManagedPolicyId"},
+        "arn":{"shape":"ManagedPolicyArn"},
+        "managedBy":{"shape":"ServicePrincipal"},
+        "policy":{"shape":"SupplyChainPolicy"}
+      }
+    },
+    "GetSupplyChainPolicyExceptionRequest":{
+      "type":"structure",
+      "required":["id"],
+      "members":{
+        "id":{
+          "shape":"PolicyExceptionId",
+          "location":"uri",
+          "locationName":"id"
+        }
+      }
+    },
+    "GetSupplyChainPolicyExceptionResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "exception",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyExceptionId"},
+        "arn":{"shape":"PolicyExceptionArn"},
+        "exception":{"shape":"SupplyChainPolicyException"},
+        "status":{"shape":"ExceptionStatus"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "tags":{"shape":"TagMap"}
+      }
+    },
+    "GetSupplyChainPolicyRequest":{
+      "type":"structure",
+      "required":["id"],
+      "members":{
+        "id":{
+          "shape":"PolicyId",
+          "location":"uri",
+          "locationName":"id"
+        }
+      }
+    },
+    "GetSupplyChainPolicyResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "policy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyId"},
+        "arn":{"shape":"PolicyArn"},
+        "policy":{"shape":"SupplyChainPolicy"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "tags":{"shape":"TagMap"}
+      }
+    },
+    "GetVulnerabilityRequest":{
+      "type":"structure",
+      "required":["vulnerabilityId"],
+      "members":{
+        "vulnerabilityId":{
+          "shape":"VulnerabilityId",
+          "location":"uri",
+          "locationName":"vulnerabilityId"
+        }
+      }
+    },
+    "GetVulnerabilityResponse":{
+      "type":"structure",
+      "required":["id"],
+      "members":{
+        "id":{"shape":"VulnerabilityId"},
+        "malicious":{"shape":"Boolean"},
+        "severity":{"shape":"VulnerabilitySeverity"},
+        "analysisState":{"shape":"VulnerabilityAnalysisState"},
+        "description":{"shape":"VulnerabilityDescription"},
+        "cwes":{"shape":"CweList"},
+        "advisoryUrls":{"shape":"AdvisoryUrlList"}
       }
     },
     "GitHubAuthorizationConfiguration":{
@@ -2237,6 +3032,22 @@
       "min":9,
       "pattern":"https://\\S+"
     },
+    "GitLabMergeRequestUri":{
+      "type":"string",
+      "max":8192,
+      "min":1,
+      "pattern":"https://[^\\s]+"
+    },
+    "GitLabTarget":{
+      "type":"structure",
+      "required":["projectPath"],
+      "members":{
+        "projectPath":{"shape":"CcvGitLabTargetPath"},
+        "mergeRequestNumber":{"shape":"DeliveryPullRequestNumber"},
+        "mergeRequestUri":{"shape":"GitLabMergeRequestUri"},
+        "headSha":{"shape":"DeliveryGitCommitSha"}
+      }
+    },
     "GitLabTargetPath":{
       "type":"string",
       "max":1024,
@@ -2257,6 +3068,16 @@
         "NONE"
       ]
     },
+    "InspectorSeverity":{
+      "type":"string",
+      "enum":[
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL",
+        "UNTRIAGED"
+      ]
+    },
     "Integer":{
       "type":"integer",
       "box":true
@@ -2265,7 +3086,7 @@
       "type":"string",
       "max":1011,
       "min":1,
-      "pattern":"arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+"
+      "pattern":"arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+"
     },
     "IntegrationAuthorizationProviderType":{
       "type":"string",
@@ -2281,7 +3102,7 @@
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"[a-z0-9]+"
+      "pattern":"[a-z0-9-]+"
     },
     "IntegrationName":{
       "type":"string",
@@ -2329,7 +3150,8 @@
         "integrationType":{"shape":"IntegrationType"},
         "providerDetails":{"shape":"ProviderDetails"},
         "createdAt":{"shape":"SyntheticTimestamp_date_time"},
-        "updatedAt":{"shape":"SyntheticTimestamp_date_time"}
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "kmsKeyId":{"shape":"KmsKeyId"}
       }
     },
     "IntegrationType":{
@@ -2427,6 +3249,13 @@
         "PATCH"
       ]
     },
+    "IssueBudget":{
+      "type":"structure",
+      "required":["maxIssuesPerScan"],
+      "members":{
+        "maxIssuesPerScan":{"shape":"MaxIssuesPerScan"}
+      }
+    },
     "IssueConfidence":{
       "type":"integer",
       "box":true,
@@ -2470,7 +3299,8 @@
         "patchCount":{"shape":"IssuePatchDeliveryCount"},
         "succeededCount":{"shape":"IssuePatchDeliveryCount"},
         "failedCount":{"shape":"IssuePatchDeliveryCount"},
-        "failureReasons":{"shape":"IssuePatchDeliveryFailureReasons"}
+        "failureReasons":{"shape":"IssuePatchDeliveryFailureReasons"},
+        "skippedReasons":{"shape":"IssuePatchDeliverySkippedReasons"}
       }
     },
     "IssuePatchDeliveryCount":{
@@ -2479,6 +3309,10 @@
       "min":0
     },
     "IssuePatchDeliveryFailureReasons":{
+      "type":"list",
+      "member":{"shape":"DeliveryReason"}
+    },
+    "IssuePatchDeliverySkippedReasons":{
       "type":"list",
       "member":{"shape":"DeliveryReason"}
     },
@@ -2567,6 +3401,16 @@
     "IssueSynopsis":{
       "type":"string",
       "max":4096,
+      "min":1
+    },
+    "Justification":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "KmsKeyId":{
+      "type":"string",
+      "max":2048,
       "min":1
     },
     "KubernetesClusterExternalId":{
@@ -2796,6 +3640,41 @@
         "items":{"shape":"CollectorSummaries"}
       }
     },
+    "ListDecisionEvidenceRequest":{
+      "type":"structure",
+      "required":["decisionId"],
+      "members":{
+        "decisionId":{
+          "shape":"DecisionId",
+          "location":"uri",
+          "locationName":"decisionId"
+        },
+        "maxResults":{
+          "shape":"ListDecisionEvidenceRequestMaxResultsInteger",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListDecisionEvidenceRequestMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "ListDecisionEvidenceResponse":{
+      "type":"structure",
+      "required":["evidence"],
+      "members":{
+        "evidence":{"shape":"DecisionEvidencePage"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
     "ListEnvironmentsInput":{
       "type":"structure",
       "members":{
@@ -2842,9 +3721,171 @@
         "nextToken":{"shape":"NextToken"}
       }
     },
+    "ListPackageDecisionsRequest":{
+      "type":"structure",
+      "members":{
+        "completedAfter":{
+          "shape":"Timestamp",
+          "location":"querystring",
+          "locationName":"completedAfter"
+        },
+        "completedBefore":{
+          "shape":"Timestamp",
+          "location":"querystring",
+          "locationName":"completedBefore"
+        },
+        "maxResults":{
+          "shape":"ListPackageDecisionsRequestMaxResultsInteger",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListPackageDecisionsRequestMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "ListPackageDecisionsResponse":{
+      "type":"structure",
+      "required":["decisions"],
+      "members":{
+        "decisions":{"shape":"PackageDecisionSummaryList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListSupplyChainPoliciesRequest":{
+      "type":"structure",
+      "members":{
+        "policyType":{
+          "shape":"SupplyChainPolicyType",
+          "location":"querystring",
+          "locationName":"policyType"
+        },
+        "maxResults":{
+          "shape":"ListSupplyChainPoliciesRequestMaxResultsInteger",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListSupplyChainPoliciesRequestMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "ListSupplyChainPoliciesResponse":{
+      "type":"structure",
+      "required":["policies"],
+      "members":{
+        "policies":{"shape":"PolicyList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListSupplyChainPolicyExceptionsRequest":{
+      "type":"structure",
+      "members":{
+        "maxResults":{
+          "shape":"ListSupplyChainPolicyExceptionsRequestMaxResultsInteger",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListSupplyChainPolicyExceptionsRequestMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":1
+    },
+    "ListSupplyChainPolicyExceptionsResponse":{
+      "type":"structure",
+      "required":["exceptions"],
+      "members":{
+        "exceptions":{"shape":"PolicyExceptionSummaryList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListTagsForResourceInput":{
+      "type":"structure",
+      "required":["resourceArn"],
+      "members":{
+        "resourceArn":{
+          "shape":"TaggableResourceArn",
+          "location":"uri",
+          "locationName":"resourceArn"
+        }
+      }
+    },
+    "ListTagsForResourceOutput":{
+      "type":"structure",
+      "members":{
+        "tags":{"shape":"TagMap"}
+      }
+    },
     "Long":{
       "type":"long",
       "box":true
+    },
+    "ManagedPolicyArn":{
+      "type":"string",
+      "max":1011,
+      "min":1,
+      "pattern":"arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-managed-policy/[a-z0-9]{1,64}"
+    },
+    "ManagedPolicyId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9]+"
+    },
+    "ManagedPolicySummary":{
+      "type":"structure",
+      "required":[
+        "id",
+        "policyType",
+        "arn",
+        "managedBy",
+        "name"
+      ],
+      "members":{
+        "id":{"shape":"ManagedPolicyId"},
+        "policyType":{"shape":"SupplyChainPolicyType"},
+        "arn":{"shape":"ManagedPolicyArn"},
+        "managedBy":{"shape":"ServicePrincipal"},
+        "name":{"shape":"PolicyName"}
+      }
+    },
+    "MandatoryBaselineEvidence":{
+      "type":"structure",
+      "required":["baselineArn"],
+      "members":{
+        "baselineArn":{"shape":"ManagedPolicyArn"},
+        "vulnerabilityIds":{"shape":"VulnerabilityIdList"}
+      }
+    },
+    "MaxIssuesPerScan":{
+      "type":"integer",
+      "box":true,
+      "max":1000,
+      "min":0
     },
     "MaxResults":{
       "type":"integer",
@@ -2856,6 +3897,13 @@
       "type":"string",
       "max":2048,
       "min":1
+    },
+    "NotPursuedReason":{
+      "type":"string",
+      "enum":[
+        "FOCUS_MODE",
+        "ISSUE_BUDGET"
+      ]
     },
     "OAuthCodeChallenge":{
       "type":"string",
@@ -2873,6 +3921,66 @@
       "min":1,
       "sensitive":true
     },
+    "Operator":{
+      "type":"string",
+      "enum":[
+        "MATCHES",
+        "AT_LEAST",
+        "EQUALS",
+        "NOT_EQUALS",
+        "IN",
+        "PRESENT"
+      ]
+    },
+    "PackageAction":{
+      "type":"string",
+      "enum":[
+        "ALLOW",
+        "DENY"
+      ]
+    },
+    "PackageDecisionSummary":{
+      "type":"structure",
+      "required":[
+        "decisionId",
+        "evaluatedAt",
+        "completedAt",
+        "canonicalPurl",
+        "evaluatedAction",
+        "enforcementAction",
+        "enforcementMode",
+        "reason"
+      ],
+      "members":{
+        "decisionId":{"shape":"DecisionId"},
+        "evaluatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "completedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "canonicalPurl":{"shape":"PackageUrl"},
+        "evaluatedAction":{"shape":"PackageAction"},
+        "enforcementAction":{"shape":"PackageAction"},
+        "enforcementMode":{"shape":"EnforcementMode"},
+        "reason":{"shape":"DecisionReason"}
+      }
+    },
+    "PackageDecisionSummaryList":{
+      "type":"list",
+      "member":{"shape":"PackageDecisionSummary"},
+      "max":100,
+      "min":0
+    },
+    "PackageIdentity":{
+      "type":"structure",
+      "required":[
+        "ecosystem",
+        "name"
+      ],
+      "members":{
+        "ecosystem":{"shape":"Ecosystem"},
+        "name":{"shape":"PackageName"},
+        "version":{"shape":"PackageVersion"},
+        "versionRange":{"shape":"PackageVersionRange"}
+      }
+    },
     "PackageManager":{
       "type":"string",
       "max":128,
@@ -2883,7 +3991,18 @@
       "max":512,
       "min":1
     },
+    "PackageUrl":{
+      "type":"string",
+      "max":4096,
+      "min":7,
+      "pattern":"pkg:[a-z][a-z0-9-\\.]+/.*"
+    },
     "PackageVersion":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "PackageVersionRange":{
       "type":"string",
       "max":256,
       "min":1
@@ -2920,7 +4039,8 @@
       "members":{
         "status":{"shape":"DeliveryStatus"},
         "target":{"shape":"DestinationTarget"},
-        "updatedAt":{"shape":"SyntheticTimestamp_date_time"}
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"},
+        "changeRequest":{"shape":"DeliveredChangeRequest"}
       }
     },
     "PatchFormat":{
@@ -2951,6 +4071,144 @@
       "member":{"shape":"PerFindingResult"},
       "max":50,
       "min":1
+    },
+    "PolicyArn":{
+      "type":"string",
+      "max":1011,
+      "min":1,
+      "pattern":"arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy/[a-z0-9]{1,64}"
+    },
+    "PolicyDescription":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
+    "PolicyEnforcementMode":{
+      "type":"string",
+      "enum":[
+        "AUDIT",
+        "ENFORCE"
+      ]
+    },
+    "PolicyExceptionArn":{
+      "type":"string",
+      "max":1011,
+      "min":1,
+      "pattern":"arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:supply-chain-policy-exception/[a-z0-9]{1,64}"
+    },
+    "PolicyExceptionEvidence":{
+      "type":"structure",
+      "required":[
+        "exceptionArn",
+        "policyArn",
+        "ruleIds"
+      ],
+      "members":{
+        "exceptionArn":{"shape":"PolicyExceptionArn"},
+        "policyArn":{"shape":"PolicyReferenceArn"},
+        "ruleIds":{"shape":"RuleIdList"}
+      }
+    },
+    "PolicyExceptionId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9]+"
+    },
+    "PolicyExceptionSummary":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "name",
+        "policyArn",
+        "ruleIds",
+        "status",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyExceptionId"},
+        "arn":{"shape":"PolicyExceptionArn"},
+        "name":{"shape":"ExceptionName"},
+        "policyArn":{"shape":"PolicyReferenceArn"},
+        "ruleIds":{"shape":"RuleIdList"},
+        "status":{"shape":"ExceptionStatus"},
+        "expiresAt":{"shape":"SyntheticTimestamp_date_time"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"}
+      }
+    },
+    "PolicyExceptionSummaryList":{
+      "type":"list",
+      "member":{"shape":"PolicyExceptionSummary"},
+      "max":100,
+      "min":0
+    },
+    "PolicyId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9]+"
+    },
+    "PolicyList":{
+      "type":"list",
+      "member":{"shape":"PolicyListEntry"},
+      "max":100,
+      "min":0
+    },
+    "PolicyListEntry":{
+      "type":"structure",
+      "members":{
+        "policy":{"shape":"PolicySummary"},
+        "managedPolicy":{"shape":"ManagedPolicySummary"}
+      },
+      "union":true
+    },
+    "PolicyName":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[a-zA-Z0-9][a-zA-Z0-9_.-]*"
+    },
+    "PolicyReferenceArn":{
+      "type":"string",
+      "max":1011,
+      "min":1,
+      "pattern":"arn:aws[a-z-]*:continuum:[a-z0-9-]+:[0-9]{12}:(supply-chain-policy|supply-chain-managed-policy)/[a-z0-9]{1,64}"
+    },
+    "PolicyRuleMatchEvidence":{
+      "type":"structure",
+      "required":[
+        "policyArn",
+        "ruleId",
+        "enforcementMode"
+      ],
+      "members":{
+        "policyArn":{"shape":"PolicyArn"},
+        "ruleId":{"shape":"RuleId"},
+        "enforcementMode":{"shape":"EnforcementMode"}
+      }
+    },
+    "PolicySummary":{
+      "type":"structure",
+      "required":[
+        "id",
+        "policyType",
+        "arn",
+        "name",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyId"},
+        "policyType":{"shape":"SupplyChainPolicyType"},
+        "arn":{"shape":"PolicyArn"},
+        "name":{"shape":"PolicyName"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"}
+      }
     },
     "PrevalidationSignal":{
       "type":"structure",
@@ -3046,7 +4304,8 @@
       "type":"string",
       "max":2083,
       "min":9,
-      "pattern":"https://.*"
+      "pattern":"https://(.*)",
+      "sensitive":true
     },
     "RemediationProposalBody":{
       "type":"structure",
@@ -3069,9 +4328,9 @@
     },
     "RepositoryName":{
       "type":"string",
-      "max":255,
+      "max":1024,
       "min":1,
-      "pattern":"[a-zA-Z0-9_\\-\\.]+/[a-zA-Z0-9_\\-\\.]+"
+      "pattern":"[a-zA-Z0-9_\\-\\.]+(/[a-zA-Z0-9_\\-\\.]+)+"
     },
     "ResourceNotFoundException":{
       "type":"structure",
@@ -3107,6 +4366,36 @@
       "max":1011,
       "min":1,
       "pattern":"arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:[a-z-]+/[a-z0-9]+(/[a-z-]+/[a-z0-9]+)*"
+    },
+    "Rule":{
+      "type":"structure",
+      "required":[
+        "ruleId",
+        "enforcementMode",
+        "denyWhen"
+      ],
+      "members":{
+        "ruleId":{"shape":"RuleId"},
+        "enforcementMode":{"shape":"PolicyEnforcementMode"},
+        "denyWhen":{"shape":"DenyWhen"}
+      }
+    },
+    "RuleId":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "RuleIdList":{
+      "type":"list",
+      "member":{"shape":"RuleId"},
+      "max":100,
+      "min":1
+    },
+    "RuleList":{
+      "type":"list",
+      "member":{"shape":"Rule"},
+      "max":5,
+      "min":1
     },
     "S3Configuration":{
       "type":"structure",
@@ -3196,6 +4485,12 @@
         "FAILED"
       ]
     },
+    "ServicePrincipal":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[a-z0-9-]+(\\.[a-z0-9-]+)*\\.amazonaws\\.com"
+    },
     "ServiceQuotaExceededException":{
       "type":"structure",
       "required":["message"],
@@ -3209,6 +4504,15 @@
         "senderFault":true
       },
       "exception":true
+    },
+    "Signal":{
+      "type":"string",
+      "enum":[
+        "PACKAGE_IDENTITY",
+        "INSPECTOR_SEVERITY",
+        "KEV",
+        "MALICIOUS"
+      ]
     },
     "SignalAccessLevel":{
       "type":"string",
@@ -3403,9 +4707,95 @@
       }
     },
     "String":{"type":"string"},
+    "SupplyChainPolicy":{
+      "type":"structure",
+      "required":[
+        "name",
+        "rules"
+      ],
+      "members":{
+        "name":{"shape":"PolicyName"},
+        "description":{"shape":"PolicyDescription"},
+        "rules":{"shape":"RuleList"}
+      }
+    },
+    "SupplyChainPolicyException":{
+      "type":"structure",
+      "required":[
+        "name",
+        "policyArn",
+        "ruleIds",
+        "package",
+        "justification",
+        "expiresAt"
+      ],
+      "members":{
+        "name":{"shape":"ExceptionName"},
+        "policyArn":{"shape":"PolicyReferenceArn"},
+        "ruleIds":{"shape":"RuleIdList"},
+        "package":{"shape":"PackageIdentity"},
+        "justification":{"shape":"Justification"},
+        "expiresAt":{"shape":"SyntheticTimestamp_date_time"}
+      }
+    },
+    "SupplyChainPolicyType":{
+      "type":"string",
+      "enum":[
+        "CUSTOMER_MANAGED",
+        "SERVICE_MANAGED"
+      ]
+    },
     "SyntheticTimestamp_date_time":{
       "type":"timestamp",
       "timestampFormat":"iso8601"
+    },
+    "TagKey":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "TagKeyList":{
+      "type":"list",
+      "member":{"shape":"TagKey"},
+      "max":50,
+      "min":1
+    },
+    "TagMap":{
+      "type":"map",
+      "key":{"shape":"TagKey"},
+      "value":{"shape":"TagValue"},
+      "max":53,
+      "min":0
+    },
+    "TagResourceInput":{
+      "type":"structure",
+      "required":[
+        "resourceArn",
+        "tags"
+      ],
+      "members":{
+        "resourceArn":{
+          "shape":"TaggableResourceArn",
+          "location":"uri",
+          "locationName":"resourceArn"
+        },
+        "tags":{"shape":"TagMap"}
+      }
+    },
+    "TagResourceOutput":{
+      "type":"structure",
+      "members":{}
+    },
+    "TagValue":{
+      "type":"string",
+      "max":256,
+      "min":0
+    },
+    "TaggableResourceArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:aws(-[a-z]+)*:continuum:[a-z0-9-]+:[0-9]{12}:[a-z][a-z-]*/.+"
     },
     "ThrottlingException":{
       "type":"structure",
@@ -3419,6 +4809,30 @@
       },
       "exception":true,
       "retryable":{"throttling":true}
+    },
+    "Timestamp":{"type":"timestamp"},
+    "UntagResourceInput":{
+      "type":"structure",
+      "required":[
+        "resourceArn",
+        "tagKeys"
+      ],
+      "members":{
+        "resourceArn":{
+          "shape":"TaggableResourceArn",
+          "location":"uri",
+          "locationName":"resourceArn"
+        },
+        "tagKeys":{
+          "shape":"TagKeyList",
+          "location":"querystring",
+          "locationName":"tagKeys"
+        }
+      }
+    },
+    "UntagResourceOutput":{
+      "type":"structure",
+      "members":{}
     },
     "UpdateCodeConfiguration":{
       "type":"structure",
@@ -3559,6 +4973,72 @@
         "externalId":{"shape":"IntegrationS3ExternalId"}
       }
     },
+    "UpdateSupplyChainPolicyExceptionRequest":{
+      "type":"structure",
+      "required":[
+        "id",
+        "exception"
+      ],
+      "members":{
+        "id":{
+          "shape":"PolicyExceptionId",
+          "location":"uri",
+          "locationName":"id"
+        },
+        "exception":{"shape":"SupplyChainPolicyException"}
+      }
+    },
+    "UpdateSupplyChainPolicyExceptionResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "exception",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyExceptionId"},
+        "arn":{"shape":"PolicyExceptionArn"},
+        "exception":{"shape":"SupplyChainPolicyException"},
+        "status":{"shape":"ExceptionStatus"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"}
+      }
+    },
+    "UpdateSupplyChainPolicyRequest":{
+      "type":"structure",
+      "required":[
+        "id",
+        "policy"
+      ],
+      "members":{
+        "id":{
+          "shape":"PolicyId",
+          "location":"uri",
+          "locationName":"id"
+        },
+        "policy":{"shape":"SupplyChainPolicy"}
+      }
+    },
+    "UpdateSupplyChainPolicyResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "arn",
+        "policy",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"PolicyId"},
+        "arn":{"shape":"PolicyArn"},
+        "policy":{"shape":"SupplyChainPolicy"},
+        "createdAt":{"shape":"SyntheticTimestamp_date_time"},
+        "updatedAt":{"shape":"SyntheticTimestamp_date_time"}
+      }
+    },
     "ValidationConfidence":{
       "type":"double",
       "box":true
@@ -3571,6 +5051,12 @@
         "BUILD_PROVEN",
         "RUNTIME_PROVEN"
       ]
+    },
+    "ValidationDiagramNodeId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[A-Za-z][A-Za-z0-9_]*"
     },
     "ValidationEvidenceBody":{
       "type":"structure",
@@ -3616,7 +5102,9 @@
       "members":{
         "code":{"shape":"ValidationProofCode"},
         "output":{"shape":"ValidationProofOutput"},
-        "observedEffect":{"shape":"ExploitEffect"}
+        "observedEffect":{"shape":"ExploitEffect"},
+        "setting":{"shape":"ValidationProofSetting"},
+        "resultMaterials":{"shape":"ValidationProofResultMaterials"}
       }
     },
     "ValidationExploitArtifact":{
@@ -3637,12 +5125,25 @@
         "effect":{"shape":"ExploitEffect"}
       }
     },
+    "ValidationLineNumber":{
+      "type":"integer",
+      "box":true,
+      "min":1
+    },
     "ValidationProofCode":{
       "type":"structure",
       "required":["proofCode"],
       "members":{
-        "proofCode":{"shape":"ValidationProofMaterials"}
+        "proofCode":{"shape":"ValidationProofMaterials"},
+        "command":{"shape":"ValidationProofCommand"},
+        "workingDirectory":{"shape":"ValidationProofWorkingDirectory"}
       }
+    },
+    "ValidationProofCommand":{
+      "type":"string",
+      "max":131072,
+      "min":1,
+      "pattern":"[\\s\\S]*\\S[\\s\\S]*"
     },
     "ValidationProofConsoleOutput":{
       "type":"string",
@@ -3653,7 +5154,8 @@
       "type":"structure",
       "required":["content"],
       "members":{
-        "content":{"shape":"ValidationProofMaterialText"}
+        "content":{"shape":"ValidationProofMaterialText"},
+        "path":{"shape":"ValidationProofPath"}
       }
     },
     "ValidationProofMaterialText":{
@@ -3674,9 +5176,88 @@
         "consoleOutput":{"shape":"ValidationProofConsoleOutput"}
       }
     },
+    "ValidationProofPath":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "ValidationProofResultChange":{
+      "type":"string",
+      "enum":[
+        "CREATED",
+        "MODIFIED",
+        "DELETED",
+        "UNCHANGED"
+      ]
+    },
+    "ValidationProofResultMaterial":{
+      "type":"structure",
+      "required":[
+        "path",
+        "change"
+      ],
+      "members":{
+        "path":{"shape":"ValidationProofResultPath"},
+        "change":{"shape":"ValidationProofResultChange"},
+        "before":{"shape":"ValidationProofResultText"},
+        "after":{"shape":"ValidationProofResultText"}
+      }
+    },
+    "ValidationProofResultMaterials":{
+      "type":"list",
+      "member":{"shape":"ValidationProofResultMaterial"},
+      "max":32,
+      "min":0
+    },
+    "ValidationProofResultPath":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "ValidationProofResultText":{
+      "type":"string",
+      "max":131072,
+      "min":0
+    },
+    "ValidationProofSetting":{
+      "type":"structure",
+      "required":[
+        "testBoundary",
+        "conditions",
+        "substitutions"
+      ],
+      "members":{
+        "testBoundary":{"shape":"ValidationProofSettingText"},
+        "conditions":{"shape":"ValidationProofSettingItems"},
+        "substitutions":{"shape":"ValidationProofSettingItems"}
+      }
+    },
+    "ValidationProofSettingItem":{
+      "type":"string",
+      "max":1024,
+      "min":1,
+      "pattern":"[\\s\\S]*\\S[\\s\\S]*"
+    },
+    "ValidationProofSettingItems":{
+      "type":"list",
+      "member":{"shape":"ValidationProofSettingItem"},
+      "max":32,
+      "min":0
+    },
+    "ValidationProofSettingText":{
+      "type":"string",
+      "max":4096,
+      "min":1,
+      "pattern":"[\\s\\S]*\\S[\\s\\S]*"
+    },
     "ValidationProofSummary":{
       "type":"string",
       "max":16384,
+      "min":1
+    },
+    "ValidationProofWorkingDirectory":{
+      "type":"string",
+      "max":1024,
       "min":1
     },
     "ValidationSourceAnalysis":{
@@ -3684,8 +5265,47 @@
       "required":["summary"],
       "members":{
         "summary":{"shape":"ValidationProofSummary"},
-        "inferredEffect":{"shape":"ExploitEffect"}
+        "inferredEffect":{"shape":"ExploitEffect"},
+        "diagram":{"shape":"ValidationSourceDiagram"},
+        "references":{"shape":"ValidationSourceReferences"}
       }
+    },
+    "ValidationSourceDiagram":{
+      "type":"string",
+      "max":16384,
+      "min":1
+    },
+    "ValidationSourceExcerpt":{
+      "type":"string",
+      "max":16384,
+      "min":1
+    },
+    "ValidationSourcePath":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "ValidationSourceReference":{
+      "type":"structure",
+      "required":[
+        "nodeId",
+        "path",
+        "startLine",
+        "excerpt"
+      ],
+      "members":{
+        "nodeId":{"shape":"ValidationDiagramNodeId"},
+        "path":{"shape":"ValidationSourcePath"},
+        "startLine":{"shape":"ValidationLineNumber"},
+        "endLine":{"shape":"ValidationLineNumber"},
+        "excerpt":{"shape":"ValidationSourceExcerpt"}
+      }
+    },
+    "ValidationSourceReferences":{
+      "type":"list",
+      "member":{"shape":"ValidationSourceReference"},
+      "max":64,
+      "min":1
     },
     "ValidationTerminalStatus":{
       "type":"string",
@@ -3694,6 +5314,45 @@
         "FAILED",
         "NO_SOURCE_AVAILABLE",
         "PARTIAL"
+      ]
+    },
+    "VulnerabilityAnalysisState":{
+      "type":"string",
+      "enum":[
+        "RESOLVED",
+        "RESOLVED_WITH_PEDIGREE",
+        "EXPLOITABLE",
+        "IN_TRIAGE",
+        "FALSE_POSITIVE",
+        "NOT_AFFECTED"
+      ]
+    },
+    "VulnerabilityDescription":{
+      "type":"string",
+      "max":10000,
+      "min":1
+    },
+    "VulnerabilityId":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "VulnerabilityIdList":{
+      "type":"list",
+      "member":{"shape":"VulnerabilityId"},
+      "max":1024,
+      "min":1
+    },
+    "VulnerabilitySeverity":{
+      "type":"string",
+      "enum":[
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO",
+        "NONE",
+        "UNKNOWN"
       ]
     }
   }

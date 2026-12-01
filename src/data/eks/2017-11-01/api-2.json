@@ -2448,7 +2448,8 @@
         "tags":{"shape":"TagMap"},
         "disableSessionTags":{"shape":"BoxedBoolean"},
         "targetRoleArn":{"shape":"String"},
-        "policy":{"shape":"String"}
+        "policy":{"shape":"String"},
+        "workloadIdentityConfig":{"shape":"WorkloadIdentityConfigRequest"}
       }
     },
     "CreatePodIdentityAssociationResponse":{
@@ -4570,7 +4571,8 @@
         "disableSessionTags":{"shape":"BoxedBoolean"},
         "targetRoleArn":{"shape":"String"},
         "externalId":{"shape":"String"},
-        "policy":{"shape":"String"}
+        "policy":{"shape":"String"},
+        "workloadIdentityConfig":{"shape":"WorkloadIdentityConfigResponse"}
       }
     },
     "PodIdentityAssociationSummaries":{
@@ -5416,7 +5418,8 @@
         },
         "disableSessionTags":{"shape":"BoxedBoolean"},
         "targetRoleArn":{"shape":"String"},
-        "policy":{"shape":"String"}
+        "policy":{"shape":"String"},
+        "workloadIdentityConfig":{"shape":"WorkloadIdentityConfigRequest"}
       }
     },
     "UpdatePodIdentityAssociationResponse":{
@@ -5536,6 +5539,22 @@
         "RUNNING",
         "HIBERNATED"
       ]
+    },
+    "WorkloadIdentityConfigRequest":{
+      "type":"structure",
+      "members":{
+        "enabled":{"shape":"BoxedBoolean"},
+        "templateArn":{"shape":"String"},
+        "providerArn":{"shape":"String"}
+      }
+    },
+    "WorkloadIdentityConfigResponse":{
+      "type":"structure",
+      "members":{
+        "enabled":{"shape":"BoxedBoolean"},
+        "templateArn":{"shape":"String"},
+        "providerArn":{"shape":"String"}
+      }
     },
     "ZeroCapacity":{
       "type":"integer",

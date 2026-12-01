@@ -102,6 +102,23 @@
       ],
       "idempotent":true
     },
+    "CreateRoleAssociation":{
+      "name":"CreateRoleAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateRoleAssociationRequest"},
+      "output":{"shape":"CreateRoleAssociationResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "CreateScheduledAction":{
       "name":"CreateScheduledAction",
       "http":{
@@ -253,6 +270,23 @@
         {"shape":"ValidationException"}
       ]
     },
+    "DeleteRoleAssociation":{
+      "name":"DeleteRoleAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteRoleAssociationRequest"},
+      "output":{"shape":"DeleteRoleAssociationResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "idempotent":true
+    },
     "DeleteScheduledAction":{
       "name":"DeleteScheduledAction",
       "http":{
@@ -377,6 +411,23 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ConflictException"},
         {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "GetExpressConfiguration":{
+      "name":"GetExpressConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetExpressConfigurationRequest"},
+      "output":{"shape":"GetExpressConfigurationResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"}
       ],
       "readonly":true
     },
@@ -674,6 +725,23 @@
       ],
       "readonly":true
     },
+    "ListRoleAssociations":{
+      "name":"ListRoleAssociations",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListRoleAssociationsRequest"},
+      "output":{"shape":"ListRoleAssociationsResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
     "ListScheduledActions":{
       "name":"ListScheduledActions",
       "http":{
@@ -942,6 +1010,23 @@
         {"shape":"ValidationException"},
         {"shape":"AccessDeniedException"}
       ]
+    },
+    "UpdateExpressConfiguration":{
+      "name":"UpdateExpressConfiguration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateExpressConfigurationRequest"},
+      "output":{"shape":"UpdateExpressConfigurationResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "idempotent":true
     },
     "UpdateLakehouseConfiguration":{
       "name":"UpdateLakehouseConfiguration",
@@ -1229,6 +1314,27 @@
         "reservation":{"shape":"Reservation"}
       }
     },
+    "CreateRoleAssociationRequest":{
+      "type":"structure",
+      "required":[
+        "targetArn",
+        "roleType",
+        "principal"
+      ],
+      "members":{
+        "targetArn":{"shape":"AmazonResourceName"},
+        "roleType":{"shape":"RoleTypeName"},
+        "principal":{"shape":"PrincipalInput"}
+      }
+    },
+    "CreateRoleAssociationResponse":{
+      "type":"structure",
+      "members":{
+        "targetArn":{"shape":"AmazonResourceName"},
+        "roleType":{"shape":"RoleTypeName"},
+        "principal":{"shape":"PrincipalOutput"}
+      }
+    },
     "CreateScheduledActionRequest":{
       "type":"structure",
       "required":[
@@ -1436,6 +1542,27 @@
       "type":"structure",
       "members":{}
     },
+    "DeleteRoleAssociationRequest":{
+      "type":"structure",
+      "required":[
+        "targetArn",
+        "roleType",
+        "principal"
+      ],
+      "members":{
+        "targetArn":{"shape":"AmazonResourceName"},
+        "roleType":{"shape":"RoleTypeName"},
+        "principal":{"shape":"PrincipalInput"}
+      }
+    },
+    "DeleteRoleAssociationResponse":{
+      "type":"structure",
+      "members":{
+        "targetArn":{"shape":"AmazonResourceName"},
+        "roleType":{"shape":"RoleTypeName"},
+        "principal":{"shape":"PrincipalOutput"}
+      }
+    },
     "DeleteScheduledActionRequest":{
       "type":"structure",
       "required":["scheduledActionName"],
@@ -1543,6 +1670,41 @@
       "type":"list",
       "member":{"shape":"EndpointAccess"}
     },
+    "ExpressConfiguration":{
+      "type":"structure",
+      "members":{
+        "workgroupArn":{"shape":"String"},
+        "workgroupName":{"shape":"ExpressConfigurationName"},
+        "configParameters":{"shape":"ConfigParameterList"},
+        "maxCapacity":{"shape":"Integer"},
+        "endpoint":{"shape":"Endpoint"},
+        "dbName":{"shape":"String"},
+        "loggingConfiguration":{"shape":"LoggingConfigurationStatus"}
+      }
+    },
+    "ExpressConfigurationName":{
+      "type":"string",
+      "max":63,
+      "min":3,
+      "pattern":"[a-z0-9-]+"
+    },
+    "ExpressS3TableGranularity":{
+      "type":"string",
+      "enum":[
+        "workgroup",
+        "account"
+      ]
+    },
+    "ExpressS3TablePublishStatus":{
+      "type":"structure",
+      "members":{
+        "s3Tables":{"shape":"S3TableNameList"},
+        "s3TableNamespace":{"shape":"String"},
+        "s3TableGranularity":{"shape":"ExpressS3TableGranularity"},
+        "enabledAll":{"shape":"Boolean"},
+        "lastIngestionTimes":{"shape":"S3TableLastIngestionTimeMap"}
+      }
+    },
     "GetCredentialsRequest":{
       "type":"structure",
       "members":{
@@ -1592,6 +1754,17 @@
       "type":"structure",
       "members":{
         "endpoint":{"shape":"EndpointAccess"}
+      }
+    },
+    "GetExpressConfigurationRequest":{
+      "type":"structure",
+      "members":{}
+    },
+    "GetExpressConfigurationResponse":{
+      "type":"structure",
+      "required":["expressConfiguration"],
+      "members":{
+        "expressConfiguration":{"shape":"ExpressConfiguration"}
       }
     },
     "GetIdentityCenterAuthTokenRequest":{
@@ -1767,10 +1940,31 @@
         "workgroup":{"shape":"Workgroup"}
       }
     },
+    "IamPrincipalInput":{
+      "type":"structure",
+      "required":["arn"],
+      "members":{
+        "arn":{"shape":"IamRoleArn"}
+      }
+    },
+    "IamPrincipalOutput":{
+      "type":"structure",
+      "required":["arn"],
+      "members":{
+        "arn":{"shape":"IamRoleArn"},
+        "resolvedUniqueId":{"shape":"IamUniqueId"}
+      }
+    },
     "IamRoleArn":{"type":"string"},
     "IamRoleArnList":{
       "type":"list",
       "member":{"shape":"IamRoleArn"}
+    },
+    "IamUniqueId":{
+      "type":"string",
+      "max":128,
+      "min":16,
+      "pattern":"(AROA|AIDA)[A-Z0-9]+"
     },
     "IdentityConfiguration":{
       "type":"structure",
@@ -2006,6 +2200,22 @@
         "nextToken":{"shape":"PaginationToken"}
       }
     },
+    "ListRoleAssociationsRequest":{
+      "type":"structure",
+      "required":["targetArn"],
+      "members":{
+        "targetArn":{"shape":"AmazonResourceName"},
+        "roleType":{"shape":"RoleTypeName"}
+      }
+    },
+    "ListRoleAssociationsResponse":{
+      "type":"structure",
+      "required":["roleAssociations"],
+      "members":{
+        "targetArn":{"shape":"AmazonResourceName"},
+        "roleAssociations":{"shape":"RoleAssociationList"}
+      }
+    },
     "ListScheduledActionsRequest":{
       "type":"structure",
       "members":{
@@ -2194,6 +2404,24 @@
       "max":16,
       "min":0
     },
+    "LoggingConfiguration":{
+      "type":"structure",
+      "members":{
+        "logExports":{"shape":"LogExportList"},
+        "logDestinationType":{"shape":"LogDestinationType"},
+        "s3TableAction":{"shape":"S3TableAction"},
+        "s3TableNames":{"shape":"S3TableNameList"},
+        "s3TableKmsKeyId":{"shape":"KmsKeyId"},
+        "s3TableGranularity":{"shape":"ExpressS3TableGranularity"}
+      }
+    },
+    "LoggingConfigurationStatus":{
+      "type":"structure",
+      "members":{
+        "logExports":{"shape":"LogExportList"},
+        "s3TablePublishStatus":{"shape":"ExpressS3TablePublishStatus"}
+      }
+    },
     "Long":{
       "type":"long",
       "box":true
@@ -2330,6 +2558,24 @@
         "ENABLED",
         "DISABLED"
       ]
+    },
+    "PrincipalInput":{
+      "type":"structure",
+      "members":{
+        "iam":{"shape":"IamPrincipalInput"}
+      },
+      "union":true
+    },
+    "PrincipalOutput":{
+      "type":"structure",
+      "members":{
+        "iam":{"shape":"IamPrincipalOutput"}
+      },
+      "union":true
+    },
+    "PrincipalOutputList":{
+      "type":"list",
+      "member":{"shape":"PrincipalOutput"}
     },
     "PutResourcePolicyRequest":{
       "type":"structure",
@@ -2528,6 +2774,26 @@
       "members":{
         "tableRestoreStatus":{"shape":"TableRestoreStatus"}
       }
+    },
+    "RoleAssociationEntry":{
+      "type":"structure",
+      "required":[
+        "roleType",
+        "principals"
+      ],
+      "members":{
+        "roleType":{"shape":"RoleTypeName"},
+        "principals":{"shape":"PrincipalOutputList"}
+      }
+    },
+    "RoleAssociationList":{
+      "type":"list",
+      "member":{"shape":"RoleAssociationEntry"}
+    },
+    "RoleTypeName":{
+      "type":"string",
+      "max":128,
+      "min":1
     },
     "S3TableAction":{
       "type":"string",
@@ -2897,6 +3163,21 @@
       "type":"structure",
       "members":{
         "endpoint":{"shape":"EndpointAccess"}
+      }
+    },
+    "UpdateExpressConfigurationRequest":{
+      "type":"structure",
+      "members":{
+        "configParameters":{"shape":"ConfigParameterList"},
+        "maxCapacity":{"shape":"Integer"},
+        "loggingConfiguration":{"shape":"LoggingConfiguration"}
+      }
+    },
+    "UpdateExpressConfigurationResponse":{
+      "type":"structure",
+      "required":["expressConfiguration"],
+      "members":{
+        "expressConfiguration":{"shape":"ExpressConfiguration"}
       }
     },
     "UpdateLakehouseConfigurationRequest":{

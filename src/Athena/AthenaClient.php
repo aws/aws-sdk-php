@@ -267,6 +267,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getQueryExecution(array{QueryExecutionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getQueryExecutionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getQueryExecutionAsync(array{QueryExecutionId?: string, ...} $args = [])
+ * @method \Aws\Result getQueryResultStream(array $args = [])
+ * @phpstan-method \Aws\Result getQueryResultStream(array{QueryExecutionId?: string, Range?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getQueryResultStreamAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getQueryResultStreamAsync(array{QueryExecutionId?: string, Range?: string, ...} $args = [])
  * @method \Aws\Result getQueryResults(array $args = [])
  * @phpstan-method \Aws\Result getQueryResults(array{
  *     QueryExecutionId?: string,
@@ -525,6 +529,7 @@ use Aws\AwsClient;
  *         Classifications?: list<array>,
  *         ...,
  *     },
+ *     EngineVersion?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise startQueryExecutionAsync(array $args = [])
@@ -551,6 +556,7 @@ use Aws\AwsClient;
  *         Classifications?: list<array>,
  *         ...,
  *     },
+ *     EngineVersion?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result startSession(array $args = [])

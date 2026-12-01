@@ -2,30 +2,32 @@
   "version": "2.0",
   "service": "<p>Amazon Web Services Agent Registry is a managed catalog for publishing and discovering resources such as MCP servers, agents, and agent skills. Agent Registry Control is its control-plane API: use it to create and manage registries and the records they contain, configure discovery and authorization, govern record approval and curation workflows, and manage automatic detection of resources. Data-plane search and MCP invocation operations are provided by the companion Agent Registry API.</p>",
   "operations": {
-    "AssociatePublisher": "<p>Associate a registry record with a publisher and assign the record a public identifier under the publisher's domain. The registry record must be APPROVED and the publisher must be ACTIVE. A registry record can have only one publisher association. The new association starts in PENDING_APPROVAL until a curator approves or rejects it. A ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the registry record already has an association, or another registry record already holds the public identifier. To retry safely, repeat the request with the same clientToken; a retry returns the original association. If the publisher has reached its association quota, the request fails with ServiceQuotaExceededException (HTTP 402). Remove an unused association or request a quota increase.</p>",
-    "CreatePublisher": "<p>Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED, and the response includes a domainChallenge. To verify the domain, create a DNS TXT record with the challenge's recordName and recordValue. When the registry finds the record, the publisher becomes ACTIVE and you can associate registry records with it. Your account can have one publisher per domain. Creating a second publisher for the same domain fails with ConflictException unless the request repeats the original clientToken, which returns the existing publisher. The request also fails with ConflictException when another account has already verified the domain. If your account has reached its Publisher quota, the request fails with ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request a quota increase.</p>",
+    "AssociatePublisher": "<p>Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be <code>APPROVED</code>, and the publisher must be <code>ACTIVE</code>. A registry record supports only one publisher association. The new association starts in <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling <code>UpdatePublisherAssociationApprovalStatus</code>.</p> <p>The request fails with <code>ConflictException</code> in these cases:</p> <ul> <li> <p>The publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its status.</p> </li> <li> <p>The registry record already has an association. To change it, call <code>DisassociatePublisher</code> first.</p> </li> <li> <p>Another registry record already uses the same public identifier. Specify a different <code>subdomain</code> or different <code>categories</code>.</p> </li> </ul> <p>To retry safely, repeat the request with the same <code>clientToken</code>. A retry returns the original association instead of failing.</p> <p>If the publisher has reached its association quota, the request fails with <code>ServiceQuotaExceededException</code>. You can remove an unused association or request a quota increase.</p> <p>If your account doesn't own the registry record, the request fails with <code>AccessDeniedException</code>. Call the operation from the account that owns the registry record.</p> <p>If a service that the request depends on is temporarily unavailable, the request fails with <code>DependencyException</code>. Retry the request.</p>",
+    "CreatePublisher": "<p>Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in <code>ACTION_REQUIRED</code> and becomes <code>ACTIVE</code> after you complete the <code>domainChallenge</code> in the response.</p> <p>Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with <code>ConflictException</code>, unless the request repeats the original <code>clientToken</code>, which returns the existing publisher. The request also fails with <code>ConflictException</code> if another account has already verified the domain. If your account has reached its publisher quota, the request fails with <code>ServiceQuotaExceededException</code>. You can delete an unused publisher or request a quota increase.</p>",
     "CreateRegistry": "<p>Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY.</p>",
     "CreateRegistryRecord": "<p>Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in <code>artifact</code>, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the <code>CREATING</code> status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the <code>CREATE_PENDING_AUTH</code> status instead.</p>",
-    "DeletePublisher": "<p>Delete a publisher. A successful call returns an empty response. You can't delete a publisher that has registry record associations; disassociate every registry record from it first. The request fails with ConflictException while the publisher has associations or another delete is in progress. Association removals can take a few seconds to be reflected, so a delete that follows a disassociation can briefly fail with ConflictException; retry after a short wait. If the publisher ARN names your account and the publisher doesn't exist, the request fails with ResourceNotFoundException.</p>",
+    "DeletePublisher": "<p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>",
     "DeleteRegistry": "<p>Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records.</p>",
     "DeleteRegistryRecord": "<p>Deletes a registry record</p>",
-    "DisassociatePublisher": "<p>Remove a registry record's publisher association and release its public identifier. A successful call returns an empty response. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with AccessDeniedException.</p>",
-    "GetPublisher": "<p>Get a publisher, including its verification status and the DNS challenge for its domain. If the publisher ARN names your account and the publisher doesn't exist, the request fails with ResourceNotFoundException.</p>",
+    "DisassociatePublisher": "<p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>",
+    "GetPublisher": "<p>Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>",
     "GetRegistry": "<p>Gets a registry by identifier (ARN or ID)</p>",
     "GetRegistryRecord": "<p>Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in <code>artifact</code> and the source that the registry last synchronized the skill from in <code>synchronizedSource</code>.</p>",
-    "ListPublisherAssociations": "<p>List the registry record associations your account created. Pass publisherArn to list only the associations for that publisher; omit it to list associations across all publishers. Results are eventually consistent, so an association you just created or removed can take a few seconds to appear in or disappear from the list.</p>",
-    "ListPublishers": "<p>List the publishers your account owns, followed by the ACTIVE publishers shared with your account.</p>",
+    "ListPublisherAssociations": "<p>Lists the registry record associations that your account created. Specify <code>publisherArn</code> to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list.</p>",
+    "ListPublishers": "<p>Lists the publishers that your account owns, followed by the <code>ACTIVE</code> publishers that are shared with your account.</p>",
     "ListRegistries": "<p>Lists the registries in the caller's account and Region, with optional filtering by status and discovery authorizer type</p>",
     "ListRegistryRecords": "<p>Lists the registry records within a registry, with optional filtering by name, status, and record type</p>",
     "ListTagsForResource": "<p>Lists the tags associated with the specified Amazon Web Services Agent Registry resource. Returns the current tag key-value pairs on the resource.</p>",
+    "QuarantineRegisteredWorkload": "<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>",
     "SubmitRegistryRecordForApproval": "<p>Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.</p>",
     "TagResource": "<p>Adds or overwrites one or more tags for the specified Amazon Web Services Agent Registry resource. Tags are key-value pairs that you can use to categorize and manage Amazon Web Services resources. If a tag with the same key already exists on the resource, the service replaces its value with the value you specify.</p>",
+    "UnquarantineRegisteredWorkload": "<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>",
     "UntagResource": "<p>Removes one or more tags from the specified Amazon Web Services Agent Registry resource. The operation removes only the tags whose keys you supply; other tags on the resource remain unchanged.</p>",
-    "UpdatePublisherAssociationApprovalStatus": "<p>Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association. A successful call returns an empty response. Repeating the decision the association already holds changes nothing; the same approvalStatus with a different approvalStatusReason updates the reason. If the caller has no publisher association for the registry record, the request fails with AccessDeniedException. A ConflictException (HTTP 409) means the association is not in a state that accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the request was being applied; read it again before deciding whether to resubmit.</p>",
+    "UpdatePublisherAssociationApprovalStatus": "<p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>",
     "UpdateRegistry": "<p>Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed.</p>",
     "UpdateRegistryRecord": "<p>Updates a registry record. The update is asynchronous: the operation returns the record with the <code>UPDATING</code> status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the <code>UPDATE_PENDING_AUTH</code> status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.</p>",
     "UpdateRegistryRecordStatus": "<p>Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable</p>",
-    "ValidatePublisher": "<p>Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher returns to ACTION_REQUIRED with a new domainChallenge, which the response includes. Update the DNS TXT record with the new recordValue; the previous value no longer verifies the domain. The request fails with ConflictException when the publisher is ACTIVE, verification is already in progress (ACTION_REQUIRED), or the publisher is being deleted.</p>"
+    "ValidatePublisher": "<p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>"
   },
   "shapes": {
     "A2aAgentCardDescriptor": {
@@ -169,20 +171,39 @@
       "refs": {}
     },
     "AssociatePublisherResponse": {
-      "base": "<p>The new association between the registry record and the publisher, including the record's public identifier. A retry with the original clientToken returns the original association.</p>",
+      "base": "<p>The association between the registry record and the publisher, including the record's public identifier. A retry with the original <code>clientToken</code> returns the original association.</p>",
       "refs": {}
     },
     "AssociationApprovalStatus": {
-      "base": "<p>The curator's decision on a Record's Publisher association.</p>",
+      "base": "<p>A curator's decision on a publisher association: <code>APPROVED</code> or <code>REJECTED</code>.</p>",
       "refs": {
-        "UpdatePublisherAssociationApprovalStatusRequest$approvalStatus": null
+        "UpdatePublisherAssociationApprovalStatusRequest$approvalStatus": "<p>The decision on the association: <code>APPROVED</code> or <code>REJECTED</code>.</p>"
+      }
+    },
+    "AssociationPublicIdentifier": {
+      "base": "<p>The public identifier of a registry record. Identifiers that the registry assigns have the form <code>urn:air:authority:[category/...]name[:kind]</code>, where <code>authority</code> is the publisher's domain, prefixed by the subdomain if one was specified. The value can be any URN of the form <code>urn:air:host:name[?+r-component][?=q-component][#f-component]</code>, where <code>host</code> is a hostname such as the publisher's domain or a subdomain of it, and <code>name</code> is any name that RFC 8141 allows. <code>urn</code> and <code>air</code> aren't case sensitive.</p>",
+      "refs": {
+        "RegistryRecordPublisherAssociation$publicIdentifier": "<p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>"
+      }
+    },
+    "AssociationPublisherArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a publisher.</p>",
+      "refs": {
+        "RegistryRecordPublisherAssociation$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>"
       }
     },
     "AssociationStatus": {
-      "base": "<p>The Record&lt;-&gt;Publisher association's status.</p>",
+      "base": "<p>The status of an association between a registry record and a publisher:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>",
       "refs": {
-        "AssociatePublisherResponse$status": null,
-        "PublisherAssociation$status": null
+        "AssociatePublisherResponse$status": "<p>The status of the association. A newly created association is <code>PENDING_APPROVAL</code>. A retry with the original <code>clientToken</code> returns the association's current status, which is one of the following:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>",
+        "PublisherAssociation$status": "<p>The status of the association is one of the following:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>",
+        "RegistryRecordPublisherAssociation$status": "<p>The status of the association.</p>"
+      }
+    },
+    "AssociationStatusReason": {
+      "base": "<p>The reason for an association's current status.</p>",
+      "refs": {
+        "RegistryRecordPublisherAssociation$statusReason": "<p>The reason for the association's current status, such as why it is suspended. Present only when a reason is available.</p>"
       }
     },
     "AuthorizationAttemptId": {
@@ -244,7 +265,7 @@
     "AutoDetectionScope": {
       "base": null,
       "refs": {
-        "AutoDetectionConfiguration$scope": "<p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>"
+        "AutoDetectionConfiguration$scope": "<p>The registry detects resources from this source. Valid values are:</p> <ul> <li> <p> <code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p> </li> <li> <p> <code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p> </li> </ul>"
       }
     },
     "AutoDetectionStatus": {
@@ -272,15 +293,15 @@
       }
     },
     "Category": {
-      "base": "<p>A single category token applied to a public identifier: lower-case letters, digits, <code>.</code>, <code>_</code> and <code>-</code>.</p>",
+      "base": "<p>A category in a registry record's public identifier.</p>",
       "refs": {
         "CategoryList$member": null
       }
     },
     "CategoryList": {
-      "base": "<p>Ordered categories/hierarchy applied to a public identifier. Bounded to keep identifiers small.</p>",
+      "base": "<p>The categories in a registry record's public identifier, in order.</p>",
       "refs": {
-        "AssociatePublisherRequest$categories": "<p>Optional categorization/hierarchy applied to the public identifier.</p>"
+        "AssociatePublisherRequest$categories": "<p>An optional ordered list of categories to include in the public identifier, after the domain. You can specify up to 8 categories. Each category can be up to 64 characters long and can contain lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>"
       }
     },
     "ChallengeRecordName": {
@@ -310,8 +331,8 @@
     "ClientToken": {
       "base": "<p>Client specified token used for idempotency checks</p>",
       "refs": {
-        "AssociatePublisherRequest$clientToken": "<p>Optional client-provided idempotency token. Retries carrying the same token return the originally-created association instead of creating a duplicate.</p>",
-        "CreatePublisherRequest$clientToken": "<p>Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.</p>",
+        "AssociatePublisherRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.</p>",
+        "CreatePublisherRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>",
         "CreateRegistryRecordRequest$clientToken": "<p>Client token for idempotency</p>",
         "CreateRegistryRequest$clientToken": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>"
       }
@@ -325,7 +346,7 @@
       "refs": {}
     },
     "CreatePublisherResponse": {
-      "base": "<p>The new publisher, in ACTION_REQUIRED, with the domainChallenge to publish as a DNS TXT record. A retry with the original clientToken returns the existing publisher.</p>",
+      "base": "<p>The new publisher, in <code>ACTION_REQUIRED</code>, with the <code>domainChallenge</code> to publish as a DNS TXT record. A retry with the original <code>clientToken</code> returns the existing publisher.</p>",
       "refs": {}
     },
     "CreateRegistryRecordRequest": {
@@ -358,6 +379,12 @@
         "RegistryRecordOAuthCredentialProvider$providerArn": "<p>The Amazon Resource Name (ARN) of the OAuth 2.0 credential provider resource in Amazon Bedrock AgentCore Identity.</p>"
       }
     },
+    "CurrentRecordVisibilityConfiguration": {
+      "base": "<p>The record visibility configuration in force for a registry.</p>",
+      "refs": {
+        "RecordVisibilityConfigurationState$current": "<p>The configuration in force. Absent when the registry has no configuration.</p>"
+      }
+    },
     "CustomClaimValidationType": {
       "base": "<p>A validation rule applied to a single claim of an inbound JWT.</p>",
       "refs": {
@@ -383,7 +410,7 @@
       }
     },
     "CustomMetadataDocument": {
-      "base": "<p>Free-form JSON document representing custom metadata on a registry record. Values may be strings or booleans (native JSON types). Key/value constraints enforced in service code.</p>",
+      "base": "<p>Free-form JSON document representing custom metadata on a registry record. Values can be strings or Booleans.</p>",
       "refs": {
         "CreateRegistryRecordRequest$customMetadata": "<p>The custom metadata for the record. Values are strings or JSON booleans.</p>",
         "GetRegistryRecordResponse$customMetadata": "<p>The custom metadata attached to this registry record. Values are strings (maximum 128 characters) or booleans.</p>",
@@ -436,12 +463,18 @@
     "DateTimestamp": {
       "base": "<p>Timestamp in ISO 8601 date-time format</p>",
       "refs": {
+        "DevOpsAgentAgentSpaceSourceDetails$createdAt": "<p>The timestamp when you created the agent space in Amazon Web Services DevOps Agent. This differs from the creation time of the registry record.</p>",
+        "DevOpsAgentAgentSpaceSourceDetails$updatedAt": "<p>The timestamp when you last updated the agent space in Amazon Web Services DevOps Agent. This differs from the last update time of the registry record.</p>",
         "GetRegistryRecordResponse$createdAt": "<p>The timestamp when the registry record was created.</p>",
         "GetRegistryRecordResponse$updatedAt": "<p>The timestamp when the registry record was last updated.</p>",
+        "GetRegistryRecordResponse$quarantinedAt": "<p>The timestamp when the workload was quarantined.</p>",
         "GetRegistryResponse$createdAt": "<p>The timestamp when the registry was created</p>",
         "GetRegistryResponse$updatedAt": "<p>The timestamp when the registry was last updated</p>",
         "GitHubSynchronizedSource$synchronizedAt": "<p>The timestamp when the registry read the source.</p>",
         "OAuth2AuthorizationData$expiresAt": "<p>The timestamp when the authorization link expires, 10 minutes after the authorization started. A request that joins an authorization in progress gets less time, and the link might stop working shortly before this time.</p>",
+        "QuarantineRegisteredWorkloadResponse$quarantineRequestedAt": "<p>The timestamp when you requested the quarantine.</p>",
+        "QuickAgentSourceDetails$createdAt": "<p>The timestamp when you created the agent in Amazon Quick. This differs from the creation time of the registry record.</p>",
+        "QuickAgentSourceDetails$updatedAt": "<p>The timestamp when you last updated the agent in Amazon Quick. This differs from the last update time of the registry record.</p>",
         "RegistryRecordSummary$createdAt": "<p>The timestamp when the registry record was created.</p>",
         "RegistryRecordSummary$updatedAt": "<p>The timestamp when the registry record was last updated.</p>",
         "RegistrySummary$createdAt": "<p>The timestamp when the registry was created</p>",
@@ -450,6 +483,7 @@
         "SubmitRegistryRecordForApprovalResponse$updatedAt": "<p>The timestamp when the record was last updated</p>",
         "UpdateRegistryRecordResponse$createdAt": "<p>The timestamp when the registry record was created.</p>",
         "UpdateRegistryRecordResponse$updatedAt": "<p>The timestamp when the registry record was last updated.</p>",
+        "UpdateRegistryRecordResponse$quarantinedAt": "<p>The timestamp when the workload was quarantined.</p>",
         "UpdateRegistryRecordStatusResponse$updatedAt": "<p>The timestamp when the record was last updated</p>",
         "UpdateRegistryResponse$createdAt": "<p>The timestamp when the registry was created</p>",
         "UpdateRegistryResponse$updatedAt": "<p>The timestamp when the registry was last updated</p>"
@@ -476,7 +510,7 @@
       "refs": {}
     },
     "DependencyException": {
-      "base": "<p>This exception is thrown on a database (or other dependency) error. Modeled as a server error so SDKs retry it (5xx) and it feeds server-error alarming. Marked @retryable because it represents a transient downstream failure that is safe to retry (matches the forwarder's own retry-on-DependencyException behavior).</p>",
+      "base": "<p>A service that the request depends on returned an error or was unavailable. Retry the request.</p>",
       "refs": {}
     },
     "Description": {
@@ -539,6 +573,12 @@
         "UpdateRegistryRecordResponse$descriptors": "<p>The typed descriptors that define the content of the registry record.</p>"
       }
     },
+    "DevOpsAgentAgentSpaceSourceDetails": {
+      "base": "<p>The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space.</p>",
+      "refs": {
+        "SourceDetails$devopsAgentAgentSpace": "<p>The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space. Populated when the source type is <code>AWS::DevOpsAgent::AgentSpace</code>.</p>"
+      }
+    },
     "DisassociatePublisherRequest": {
       "base": null,
       "refs": {}
@@ -559,17 +599,29 @@
       }
     },
     "DomainChallenge": {
-      "base": "<p>Server-generated DNS-01 challenge the caller must publish to prove ownership.</p>",
+      "base": "<p>The Domain Name System (DNS) TXT record that you create to prove that you control a publisher's domain.</p>",
       "refs": {
-        "CreatePublisherResponse$domainChallenge": null,
-        "Publisher$domainChallenge": null,
-        "ValidatePublisherResponse$domainChallenge": null
+        "CreatePublisherResponse$domainChallenge": "<p>The Domain Name System (DNS) TXT record to create to prove that you control the publisher's domain. While the publisher is <code>ACTION_REQUIRED</code>, create a TXT record with this <code>recordName</code> and <code>recordValue</code>. After the registry finds the record, the publisher becomes <code>ACTIVE</code>. You can then associate registry records with it by calling <code>AssociatePublisher</code>.</p>",
+        "Publisher$domainChallenge": "<p>The DNS TXT record to create to verify that you control the publisher's domain.</p>",
+        "ValidatePublisherResponse$domainChallenge": "<p>The new DNS TXT record to create to verify that you control the publisher's domain.</p>"
       }
     },
     "DomainName": {
-      "base": "<p>FQDN per RFC-1035/1123, case-insensitive, at least two labels.</p>",
+      "base": "<p>A fully qualified domain name, such as <code>example.com</code>. Domain names aren't case sensitive.</p>",
       "refs": {
-        "Identifier$domain": null
+        "Identifier$domain": "<p>The fully qualified domain name of the publisher, such as <code>example.com</code>. The name must have at least two labels and can be up to 253 characters long. Domain names aren't case sensitive.</p>"
+      }
+    },
+    "EksClusterArn": {
+      "base": null,
+      "refs": {
+        "EksDeploymentSourceDetails$clusterArn": "<p>The Amazon Resource Name (ARN) of the Amazon Elastic Kubernetes Service (Amazon EKS) cluster that runs the Deployment.</p>"
+      }
+    },
+    "EksDeploymentSourceDetails": {
+      "base": "<p>The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment.</p>",
+      "refs": {
+        "SourceDetails$eksDeployment": "<p>The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the source type is <code>AWS::EKS::Deployment</code>.</p>"
       }
     },
     "EncryptionConfiguration": {
@@ -656,22 +708,22 @@
       }
     },
     "Identifier": {
-      "base": "<p>The identifier value. Discriminated union — exactly one member is set. GA supports <code>domain</code> only; other identifier types are added as new members (backward-compatible) in a later task.</p>",
+      "base": "<p>Identifies a publisher by one of the supported identifier types. A domain name is the only supported type.</p>",
       "refs": {
-        "CreatePublisherRequest$value": null,
-        "CreatePublisherResponse$value": null,
-        "Publisher$value": null,
-        "PublisherSummary$value": null,
-        "ValidatePublisherResponse$value": null
+        "CreatePublisherRequest$value": "<p>The domain that the publisher represents.</p>",
+        "CreatePublisherResponse$value": "<p>The domain that the publisher represents.</p>",
+        "Publisher$value": "<p>The domain that the publisher represents.</p>",
+        "PublisherSummary$value": "<p>The domain that the publisher represents.</p>",
+        "ValidatePublisherResponse$value": "<p>The domain that the publisher represents.</p>"
       }
     },
     "IdentifierType": {
-      "base": null,
+      "base": "<p>The type of a publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>",
       "refs": {
-        "CreatePublisherResponse$identifierType": "<p>The identifier type. <code>DOMAIN</code> is the only supported value.</p>",
-        "Publisher$identifierType": "<p>The identifier type. <code>DOMAIN</code> is the only supported value.</p>",
-        "PublisherSummary$identifierType": "<p>The identifier type. <code>DOMAIN</code> is the only supported value.</p>",
-        "ValidatePublisherResponse$identifierType": "<p>The identifier type. <code>DOMAIN</code> is the only supported value.</p>"
+        "CreatePublisherResponse$identifierType": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>",
+        "Publisher$identifierType": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>",
+        "PublisherSummary$identifierType": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>",
+        "ValidatePublisherResponse$identifierType": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>"
       }
     },
     "InboundTokenClaimNameType": {
@@ -694,6 +746,25 @@
       "base": "<p>A KMS key ARN</p>",
       "refs": {
         "EncryptionConfiguration$kmsKeyArn": "<p>The Amazon Resource Name (ARN) of the customer-managed Amazon Web Services KMS key used to encrypt the registry's content. The key must be a symmetric encryption key in the same Amazon Web Services account and Region as the registry.</p>"
+      }
+    },
+    "KubernetesLabelValue": {
+      "base": null,
+      "refs": {
+        "EksDeploymentSourceDetails$workloadType": "<p>The value of the <code>agent-registry.amazonaws.com/workload-type</code> label on the Deployment. The registry record type is derived from this value.</p>"
+      }
+    },
+    "KubernetesNamespace": {
+      "base": null,
+      "refs": {
+        "EksDeploymentSourceDetails$namespace": "<p>The Kubernetes namespace of the Deployment.</p>"
+      }
+    },
+    "KubernetesObjectName": {
+      "base": null,
+      "refs": {
+        "EksDeploymentSourceDetails$deploymentName": "<p>The name of the Kubernetes Deployment.</p>",
+        "EksDeploymentSourceDetails$serviceAccountName": "<p>The Kubernetes service account that the Deployment's pods run as. Absent when the pod template does not set one, in which case the pods run as the namespace's default service account.</p>"
       }
     },
     "ListPublisherAssociationsRequest": {
@@ -758,8 +829,8 @@
     "MaxResults": {
       "base": "<p>Maximum number of items to be listed</p>",
       "refs": {
-        "ListPublisherAssociationsRequest$maxResults": null,
-        "ListPublishersRequest$maxResults": null,
+        "ListPublisherAssociationsRequest$maxResults": "<p>The maximum number of results to return in a single call.</p>",
+        "ListPublishersRequest$maxResults": "<p>The maximum number of results to return in a single call.</p>",
         "ListRegistriesRequest$maxResults": "<p>Maximum number of results to return</p>",
         "ListRegistryRecordsRequest$maxResults": "<p>Maximum number of records to return</p>"
       }
@@ -785,10 +856,10 @@
     "NextToken": {
       "base": "<p>Opaque continuation token of previous paginated response</p>",
       "refs": {
-        "ListPublisherAssociationsRequest$nextToken": null,
-        "ListPublisherAssociationsResponse$nextToken": null,
-        "ListPublishersRequest$nextToken": null,
-        "ListPublishersResponse$nextToken": null,
+        "ListPublisherAssociationsRequest$nextToken": "<p>The token for the next page of results. Use the value returned in the previous response.</p>",
+        "ListPublisherAssociationsResponse$nextToken": "<p>The token to use to get the next page of results. Absent when there are no more results.</p>",
+        "ListPublishersRequest$nextToken": "<p>The token for the next page of results. Use the value returned in the previous response.</p>",
+        "ListPublishersResponse$nextToken": "<p>The token to use to get the next page of results. Absent when there are no more results.</p>",
         "ListRegistriesRequest$nextToken": "<p>Token for pagination</p>",
         "ListRegistriesResponse$nextToken": "<p>Token for next page of results</p>",
         "ListRegistryRecordsRequest$nextToken": "<p>Token for pagination</p>",
@@ -828,6 +899,12 @@
       "base": "<p>The AgentCore Identity user ID that an OAuth 2.0 authorization, and the tokens that it yields, are bound to.</p>",
       "refs": {
         "OAuth2AuthorizationData$userId": "<p>The AgentCore Identity user ID that the authorization is for. Store it with your signed-in user and pass it as <code>userIdentifier.userId</code> when your application calls <code>CompleteResourceTokenAuth</code>.</p>"
+      }
+    },
+    "PendingRecordVisibilityConfiguration": {
+      "base": "<p>A record visibility configuration change that hasn't taken effect yet.</p>",
+      "refs": {
+        "RecordVisibilityConfigurationState$pending": "<p>The change that hasn't taken effect yet. While the registry is <code>UPDATE_FAILED</code> with this change pending, an <code>UpdateRegistry</code> request without <code>recordVisibilityConfiguration</code> fails with a <code>ConflictException</code>.</p>"
       }
     },
     "PresignedDownloadUrl": {
@@ -896,10 +973,10 @@
       }
     },
     "PublicIdentifier": {
-      "base": "<p>Server-generated public identifier. This is a URN, NOT an ARN: the public identifier is a public-facing, provider-neutral name (a Record may be hosted outside AWS), so it deliberately does not use the arn: scheme.</p> <p>Layout: <code>urn:air:[&lt;subdomain&gt;.]&lt;domain&gt;:&lt;namespace&gt;:&lt;identity&gt;[;&lt;kind&gt;]</code></p> <ul> <li>authority <code>[&lt;subdomain&gt;.]&lt;domain&gt;</code> — the publisher FQDN, with the optional subdomain folded in as a leading label (e.g. <code>agents.acme.com</code>; without a subdomain, just <code>acme.com</code>).</li> <li><code>&lt;namespace&gt;</code> — the association's category values concatenated with <code>:</code> (zero-or-more segments; absent when no categories were supplied).</li> <li><code>&lt;identity&gt;</code> — the Record name: letters, digits, <code>.</code>, <code>_</code>, <code>/</code> and <code>-</code>, as Vestry allows.</li> <li><code>&lt;kind&gt;</code> — the artifact kind from the Record's <code>recordType</code> (ai-catalog issue 59): <code>MCP</code> is <code>mcp</code>, <code>AGENT</code> and <code>CUSTOM</code> are <code>agent</code>, <code>SKILL</code> is <code>skill</code>, <code>WEB_BOT</code> is <code>webbot</code>. Absent for <code>GATEWAY</code> and when the association carried no <code>recordType</code>. The kind is part of the identifier, so <code>urn:air:acme.com:x;mcp</code> and <code>urn:air:acme.com:x</code> are two identifiers. Belfry mints <code>;</code>; the pattern also admits <code>#</code>, <code>+</code>, <code>$</code> and <code>@</code>, so identifiers minted with <code>#</code> before the delimiter settled on <code>;</code> stay valid until they're re-minted. Examples: <code>urn:air:acme.com:finance-agent</code> (no subdomain/categories), <code>urn:air:agents.acme.com:financial:money:finance-agent</code>, <code>urn:air:acme.com:weather;mcp</code>.</li> </ul>",
+      "base": "<p>The public identifier of a registry record. Identifiers that the registry assigns have the form <code>urn:air:authority:[category/...]name[:kind]</code>, where <code>authority</code> is the publisher's domain, prefixed by the subdomain if one was specified. The value can be any URN of the form <code>urn:air:host:name[?+r-component][?=q-component][#f-component]</code>, where <code>host</code> is a hostname such as the publisher's domain or a subdomain of it, and <code>name</code> is any name that RFC 8141 allows. <code>urn</code> and <code>air</code> aren't case sensitive.</p>",
       "refs": {
-        "AssociatePublisherResponse$publicIdentifier": null,
-        "PublisherAssociation$publicIdentifier": null
+        "AssociatePublisherResponse$publicIdentifier": "<p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>",
+        "PublisherAssociation$publicIdentifier": "<p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>"
       }
     },
     "Publisher": {
@@ -907,7 +984,7 @@
       "refs": {}
     },
     "PublisherAssociation": {
-      "base": "<p>An association between a registry record and a publisher, including the record's public identifier.</p>",
+      "base": "<p>An association between a registry record and a publisher, including the public identifier assigned to the registry record.</p>",
       "refs": {
         "PublisherAssociationList$member": null
       }
@@ -919,23 +996,23 @@
       }
     },
     "PublisherIdentifierArn": {
-      "base": "<p>ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots.</p> <p>Named <code>PublisherIdentifierArn</code> (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to <code>identifierArn</code> in its own coral-export projection.</p>",
+      "base": "<p>The Amazon Resource Name (ARN) of a publisher.</p>",
       "refs": {
-        "AssociatePublisherRequest$publisherArn": "<p>The Publisher to associate the Record with.</p>",
-        "AssociatePublisherResponse$publisher": null,
-        "CreatePublisherResponse$publisherArn": null,
-        "DeletePublisherRequest$publisherArn": null,
-        "GetPublisherRequest$publisherArn": null,
-        "ListPublisherAssociationsRequest$publisherArn": null,
-        "Publisher$publisherArn": null,
-        "PublisherAssociation$publisher": null,
-        "PublisherSummary$publisherArn": null,
-        "ValidatePublisherRequest$publisherArn": null,
-        "ValidatePublisherResponse$publisherArn": null
+        "AssociatePublisherRequest$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher to associate the registry record with. The publisher must be <code>ACTIVE</code>.</p>",
+        "AssociatePublisherResponse$publisher": "<p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>",
+        "CreatePublisherResponse$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher.</p>",
+        "DeletePublisherRequest$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher to delete.</p>",
+        "GetPublisherRequest$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher to get.</p>",
+        "ListPublisherAssociationsRequest$publisherArn": "<p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>",
+        "Publisher$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher.</p>",
+        "PublisherAssociation$publisher": "<p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>",
+        "PublisherSummary$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher.</p>",
+        "ValidatePublisherRequest$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher to verify again.</p>",
+        "ValidatePublisherResponse$publisherArn": "<p>The Amazon Resource Name (ARN) of the publisher.</p>"
       }
     },
     "PublisherSummary": {
-      "base": "<p>Lightweight projection for list results.</p>",
+      "base": "<p>Summary information about a publisher.</p>",
       "refs": {
         "PublisherSummaryList$member": null
       }
@@ -943,7 +1020,7 @@
     "PublisherSummaryAssociationCountInteger": {
       "base": null,
       "refs": {
-        "PublisherSummary$associationCount": "<p>The number of registry records associated with the publisher, in any association status. Omitted when the count isn't available.</p>"
+        "PublisherSummary$associationCount": "<p>The number of registry records associated with the publisher, in any association status. Absent when the count isn't available.</p>"
       }
     },
     "PublisherSummaryList": {
@@ -955,7 +1032,47 @@
     "PublisherSummaryPendingAssociationApprovalCountInteger": {
       "base": null,
       "refs": {
-        "PublisherSummary$pendingAssociationApprovalCount": "<p>The number of the publisher's associations that are in PENDING_APPROVAL. Omitted when the count isn't available.</p>"
+        "PublisherSummary$pendingAssociationApprovalCount": "<p>The number of the publisher's associations that are <code>PENDING_APPROVAL</code>. Absent when the count isn't available.</p>"
+      }
+    },
+    "QuarantineActionReason": {
+      "base": "<p>A reason for quarantining a workload, from 1 to 255 characters.</p>",
+      "refs": {
+        "GetRegistryRecordResponse$quarantineReason": "<p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>",
+        "QuarantineRegisteredWorkloadRequest$reason": "<p>The reason for quarantining the workload.</p>",
+        "QuarantineRegisteredWorkloadResponse$reason": "<p>The reason you provided for the quarantine.</p>",
+        "UpdateRegistryRecordResponse$quarantineReason": "<p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>"
+      }
+    },
+    "QuarantineActorAccountId": {
+      "base": "<p>The 12-digit Amazon Web Services account ID that quarantined the workload.</p>",
+      "refs": {
+        "GetRegistryRecordResponse$quarantinedBy": "<p>The Amazon Web Services account ID that quarantined the workload.</p>",
+        "UpdateRegistryRecordResponse$quarantinedBy": "<p>The Amazon Web Services account ID that quarantined the workload.</p>"
+      }
+    },
+    "QuarantineRegisteredWorkloadRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "QuarantineRegisteredWorkloadResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "QuarantineStatus": {
+      "base": "<p>The quarantine status of the workload that a registry record describes. Valid values are:</p> <ul> <li> <p> <code>QUARANTINING</code>: The quarantine is in progress. Call <code>GetRegistryRecord</code> until the status is <code>QUARANTINED</code>.</p> </li> <li> <p> <code>QUARANTINED</code>: The service denies invocations of the workload and has stopped its active sessions.</p> </li> <li> <p> <code>UNQUARANTINING</code>: The service is lifting the quarantine. When it finishes, the record no longer has a quarantine status.</p> </li> </ul> <p>A record without a quarantine status is not quarantined.</p>",
+      "refs": {
+        "GetRegistryRecordResponse$quarantineStatus": "<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>",
+        "QuarantineRegisteredWorkloadResponse$quarantineStatus": "<p>The quarantine status of the record. Because the operation is asynchronous, this is <code>QUARANTINING</code>.</p>",
+        "RegistryRecordSummary$quarantineStatus": "<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>",
+        "UnquarantineRegisteredWorkloadResponse$quarantineStatus": "<p>The quarantine status of the record. Because the operation is asynchronous, this is <code>UNQUARANTINING</code>.</p>",
+        "UpdateRegistryRecordResponse$quarantineStatus": "<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>"
+      }
+    },
+    "QuickAgentSourceDetails": {
+      "base": "<p>The source details for a registry record that was auto-detected from an Amazon Quick agent.</p>",
+      "refs": {
+        "SourceDetails$quickAgent": "<p>The source details for a registry record that was auto-detected from an Amazon Quick agent. Populated when the source type is <code>AWS::QuickSight::Agent</code>.</p>"
       }
     },
     "RecordIdentifier": {
@@ -963,7 +1080,9 @@
       "refs": {
         "DeleteRegistryRecordRequest$recordId": "<p>The identifier of the registry record to delete (ARN or ID)</p>",
         "GetRegistryRecordRequest$recordId": "<p>The identifier of the registry record to retrieve (ARN or ID)</p>",
+        "QuarantineRegisteredWorkloadRequest$recordId": "<p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>",
         "SubmitRegistryRecordForApprovalRequest$recordId": "<p>The identifier of the registry record to submit for approval (ARN or ID)</p>",
+        "UnquarantineRegisteredWorkloadRequest$recordId": "<p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>",
         "UpdateRegistryRecordRequest$recordId": "<p>The identifier of the registry record to update (ARN or ID)</p>",
         "UpdateRegistryRecordStatusRequest$recordId": "<p>The identifier of the registry record to update the status of (ARN or ID)</p>"
       }
@@ -991,15 +1110,65 @@
         "CustomMetadataSchemaConfiguration$recordTypeSchemaOverrides": "<p>The fields for individual record types. Records of a record type can carry the common attributes defined in <code>defaultSchema</code> plus that record type's fields.</p>"
       }
     },
+    "RecordVisibilityConfigurationChange": {
+      "base": "<p>The type of a pending record visibility configuration change. It can be one of the following values:</p> <ul> <li> <p> <code>PUT</code> – Adds a configuration or replaces the whole existing configuration.</p> </li> <li> <p> <code>DELETE</code> – Removes the configuration.</p> </li> </ul>",
+      "refs": {
+        "PendingRecordVisibilityConfiguration$change": "<p>The type of change.</p>"
+      }
+    },
+    "RecordVisibilityConfigurationDelete": {
+      "base": "<p>Removes a registry's record visibility configuration.</p>",
+      "refs": {
+        "RecordVisibilityConfigurationUpdate$delete": "<p>Removes the record visibility configuration.</p>"
+      }
+    },
+    "RecordVisibilityConfigurationDocument": {
+      "base": "<p>A registry's record visibility configuration, as a stringified JSON object. For the configuration language, see Entitlement-based discovery in Amazon Web Services Agent Registry in the Amazon Bedrock AgentCore Developer Guide.</p>",
+      "refs": {
+        "CreateRegistryRequest$recordVisibilityConfiguration": "<p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>",
+        "CurrentRecordVisibilityConfiguration$document": "<p>The configuration document, as a stringified JSON object.</p>",
+        "PendingRecordVisibilityConfiguration$document": "<p>The configuration document to apply, as a stringified JSON object. Present only for a <code>PUT</code> change.</p>",
+        "RecordVisibilityConfigurationPut$document": "<p>The configuration document, as a stringified JSON object.</p>"
+      }
+    },
+    "RecordVisibilityConfigurationPut": {
+      "base": "<p>Adds a record visibility configuration or replaces the whole existing configuration.</p>",
+      "refs": {
+        "RecordVisibilityConfigurationUpdate$put": "<p>Adds a record visibility configuration or replaces the whole existing configuration.</p>"
+      }
+    },
+    "RecordVisibilityConfigurationRevision": {
+      "base": "<p>The revision of a record visibility configuration. Pass it back unchanged. As a <code>put</code> precondition, <code>NO_CONFIG</code> means that the registry has no configuration.</p>",
+      "refs": {
+        "CurrentRecordVisibilityConfiguration$revision": "<p>The revision of the configuration. Pass it as <code>revision</code> in a <code>put</code> or <code>delete</code> to apply the change only if the configuration hasn't changed since you read it.</p>",
+        "RecordVisibilityConfigurationDelete$revision": "<p>The <code>recordVisibilityConfigurationState.current.revision</code> value from your last read of the registry. If it doesn't match the configuration in force, the request fails with a <code>ConflictException</code>. <code>NO_CONFIG</code> on a delete fails with a <code>ValidationException</code>. Omit the revision to remove the configuration unconditionally.</p>",
+        "RecordVisibilityConfigurationPut$revision": "<p>The <code>recordVisibilityConfigurationState.current.revision</code> value from your last read of the registry, or <code>NO_CONFIG</code> to put the configuration only if the registry has none. If the precondition isn't met, the request fails with a <code>ConflictException</code>. Omit the revision to put the configuration unconditionally.</p>"
+      }
+    },
+    "RecordVisibilityConfigurationState": {
+      "base": "<p>A registry's record visibility configuration: the configuration in force and any change that hasn't taken effect yet.</p>",
+      "refs": {
+        "GetRegistryResponse$recordVisibilityConfigurationState": "<p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>",
+        "UpdateRegistryResponse$recordVisibilityConfigurationState": "<p>The registry's record visibility configuration and any pending change, as this update leaves them. Absent when the registry has no configuration and no pending change.</p>"
+      }
+    },
+    "RecordVisibilityConfigurationUpdate": {
+      "base": "<p>A change to a registry's record visibility configuration. Specify exactly one of the following members:</p> <ul> <li> <p> <code>put</code> – Adds a configuration or replaces the whole existing configuration.</p> </li> <li> <p> <code>delete</code> – Removes the configuration.</p> </li> </ul>",
+      "refs": {
+        "UpdateRegistryRequest$recordVisibilityConfiguration": "<p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>"
+      }
+    },
     "RegistryArn": {
       "base": "<p>Registry Amazon Resource Name</p>",
       "refs": {
         "CreateRegistryResponse$registryArn": "<p>The ARN of the created registry</p>",
         "GetRegistryRecordResponse$registryArn": "<p>The Amazon Resource Name (ARN) of the parent registry that owns the record.</p>",
         "GetRegistryResponse$registryArn": "<p>The ARN of the registry</p>",
+        "QuarantineRegisteredWorkloadResponse$registryArn": "<p>The ARN of the registry.</p>",
         "RegistryRecordSummary$registryArn": "<p>The Amazon Resource Name (ARN) of the parent registry that owns the record.</p>",
         "RegistrySummary$registryArn": "<p>Registry Amazon Resource Name</p>",
         "SubmitRegistryRecordForApprovalResponse$registryArn": "<p>The ARN of the registry</p>",
+        "UnquarantineRegisteredWorkloadResponse$registryArn": "<p>The ARN of the registry.</p>",
         "UpdateRegistryRecordResponse$registryArn": "<p>The Amazon Resource Name (ARN) of the parent registry that owns the record.</p>",
         "UpdateRegistryRecordStatusResponse$registryArn": "<p>The ARN of the registry</p>",
         "UpdateRegistryResponse$registryArn": "<p>The ARN of the registry</p>"
@@ -1046,7 +1215,9 @@
         "GetRegistryRecordRequest$registryId": "<p>The identifier of the registry containing the record (ARN or ID)</p>",
         "GetRegistryRequest$registryId": "<p>The identifier of the registry to retrieve (ARN or ID)</p>",
         "ListRegistryRecordsRequest$registryId": "<p>The identifier of the registry to list records from (ARN or ID)</p>",
+        "QuarantineRegisteredWorkloadRequest$registryId": "<p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>",
         "SubmitRegistryRecordForApprovalRequest$registryId": "<p>The identifier of the registry containing the record (ARN or ID)</p>",
+        "UnquarantineRegisteredWorkloadRequest$registryId": "<p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>",
         "UpdateRegistryRecordRequest$registryId": "<p>The identifier of the registry containing the record (ARN or ID)</p>",
         "UpdateRegistryRecordStatusRequest$registryId": "<p>The identifier of the registry containing the record (ARN or ID)</p>",
         "UpdateRegistryRequest$registryId": "<p>The identifier of the registry to update (ARN or ID)</p>"
@@ -1065,15 +1236,17 @@
     "RegistryRecordArn": {
       "base": "<p>Registry Record Amazon Resource Name</p>",
       "refs": {
-        "AssociatePublisherRequest$recordArn": "<p>The Record being associated.</p>",
-        "AssociatePublisherResponse$recordArn": null,
+        "AssociatePublisherRequest$recordArn": "<p>The Amazon Resource Name (ARN) of the registry record to associate with the publisher. The registry record must be <code>APPROVED</code>.</p>",
+        "AssociatePublisherResponse$recordArn": "<p>The Amazon Resource Name (ARN) of the associated registry record.</p>",
         "CreateRegistryRecordResponse$recordArn": "<p>The ARN of the created registry record</p>",
-        "DisassociatePublisherRequest$recordArn": null,
+        "DisassociatePublisherRequest$recordArn": "<p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>",
         "GetRegistryRecordResponse$recordArn": "<p>The Amazon Resource Name (ARN) of the registry record.</p>",
-        "PublisherAssociation$recordArn": null,
+        "PublisherAssociation$recordArn": "<p>The Amazon Resource Name (ARN) of the associated registry record.</p>",
+        "QuarantineRegisteredWorkloadResponse$recordArn": "<p>The ARN of the registry record.</p>",
         "RegistryRecordSummary$recordArn": "<p>The Amazon Resource Name (ARN) of the registry record.</p>",
         "SubmitRegistryRecordForApprovalResponse$recordArn": "<p>The ARN of the registry record</p>",
-        "UpdatePublisherAssociationApprovalStatusRequest$recordArn": null,
+        "UnquarantineRegisteredWorkloadResponse$recordArn": "<p>The ARN of the registry record.</p>",
+        "UpdatePublisherAssociationApprovalStatusRequest$recordArn": "<p>The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.</p>",
         "UpdateRegistryRecordResponse$recordArn": "<p>The Amazon Resource Name (ARN) of the registry record.</p>",
         "UpdateRegistryRecordStatusResponse$recordArn": "<p>The ARN of the registry record</p>"
       }
@@ -1153,8 +1326,10 @@
       "base": "<p>Registry Record unique identifier - 12-character alphanumeric string</p>",
       "refs": {
         "GetRegistryRecordResponse$recordId": "<p>The unique identifier of the registry record.</p>",
+        "QuarantineRegisteredWorkloadResponse$recordId": "<p>The ID of the registry record.</p>",
         "RegistryRecordSummary$recordId": "<p>The unique identifier of the registry record.</p>",
         "SubmitRegistryRecordForApprovalResponse$recordId": "<p>The ID of the registry record</p>",
+        "UnquarantineRegisteredWorkloadResponse$recordId": "<p>The ID of the registry record.</p>",
         "UpdateRegistryRecordResponse$recordId": "<p>The unique identifier of the registry record.</p>",
         "UpdateRegistryRecordStatusResponse$recordId": "<p>The ID of the registry record</p>"
       }
@@ -1179,6 +1354,13 @@
       "base": "<p>The OAuth 2.0 grant type that a credential provider uses to obtain access tokens. <code>CLIENT_CREDENTIALS</code> obtains tokens for the client application itself and is the grant for sources such as MCP server and A2A agent card sources. <code>AUTHORIZATION_CODE</code> obtains tokens with a user's approval and is required for GitHub skill sources. A GitHub user approves access once. Later requests from the same IAM principal for the same registry, host, credential provider, scopes, and custom parameters reuse that approval.</p>",
       "refs": {
         "RegistryRecordOAuthCredentialProvider$grantType": "<p>The OAuth 2.0 grant type used to obtain access tokens. A GitHub skill source requires <code>AUTHORIZATION_CODE</code>. Other sources, such as MCP server and A2A agent card sources, use <code>CLIENT_CREDENTIALS</code>. A GitHub source takes exactly one OAuth credential provider, in the registry's Amazon Web Services account and Region. Only an IAM role or IAM user in the account that owns the registry can set, synchronize, or reauthorize it, and the caller needs <code>bedrock-agentcore:GetWorkloadAccessTokenForUserId</code> and <code>bedrock-agentcore:GetResourceOauth2Token</code> on the registry's workload identity, <code>registry-</code> followed by the registry ID.</p>"
+      }
+    },
+    "RegistryRecordPublisherAssociation": {
+      "base": "<p>The association between a registry record and a publisher.</p>",
+      "refs": {
+        "GetRegistryRecordResponse$publisherAssociation": "<p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>",
+        "RegistryRecordSummary$publisherAssociation": "<p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>"
       }
     },
     "RegistryRecordStatus": {
@@ -1243,7 +1425,7 @@
       }
     },
     "ResourceArn": {
-      "base": "<p>ARN of a taggable Agent Registry resource.</p>",
+      "base": "<p>The Amazon Resource Name (ARN) of a taggable Agent Registry resource.</p>",
       "refs": {
         "ListTagsForResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to list tags for. Supported resources include registries and registry records.</p>",
         "TagResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to tag. Supported resources include registries and registry records.</p>",
@@ -1261,7 +1443,7 @@
       "refs": {}
     },
     "ResourceTagsMap": {
-      "base": "<p>A map of tag keys to tag values returned by read operations (may be empty).</p>",
+      "base": "<p>A map of tag keys to tag values returned by read operations. The map can be empty.</p>",
       "refs": {
         "ListTagsForResourceResponse$tags": "<p>The tags currently associated with the resource, as a map of tag keys to tag values.</p>"
       }
@@ -1372,12 +1554,12 @@
     "StatusReason": {
       "base": null,
       "refs": {
-        "AssociatePublisherResponse$statusReason": "<p>The reason for the association's current status, such as why it is suspended. Present only when a reason is available.</p>",
-        "CreatePublisherResponse$statusReason": "<p>The reason for the publisher's current status, such as why verification failed. Present only when a reason is available.</p>",
+        "AssociatePublisherResponse$statusReason": "<p>The reason for the association's current status. Present only when a reason is available.</p>",
+        "CreatePublisherResponse$statusReason": "<p>The reason for the publisher's current status. Present only when a reason is available.</p>",
         "Publisher$statusReason": "<p>The reason for the publisher's current status, such as why verification failed. Present only when a reason is available.</p>",
         "PublisherAssociation$statusReason": "<p>The reason for the association's current status, such as why it is suspended. Present only when a reason is available.</p>",
-        "UpdatePublisherAssociationApprovalStatusRequest$approvalStatusReason": "<p>The curator's reason for the decision; may be empty.</p>",
-        "ValidatePublisherResponse$statusReason": "<p>The reason for the publisher's current status, such as why verification failed. Present only when a reason is available.</p>"
+        "UpdatePublisherAssociationApprovalStatusRequest$approvalStatusReason": "<p>The reason for the decision. Can be an empty string, and can be up to 255 characters long.</p>",
+        "ValidatePublisherResponse$statusReason": "<p>The reason for the publisher's current status. Present only when a reason is available.</p>"
       }
     },
     "String": {
@@ -1400,9 +1582,9 @@
       }
     },
     "Subdomain": {
-      "base": "<p>A single DNS label (RFC-1035): letters, digits, hyphens; no leading/trailing hyphen.</p>",
+      "base": "<p>A single DNS label, such as <code>agents</code>, that is added in front of the publisher's domain.</p>",
       "refs": {
-        "AssociatePublisherRequest$subdomain": "<p>Optional single DNS label placed in front of the publisher domain (e.g. &quot;agents&quot; -&gt; agents.acme.com). Absent means the Record sits directly on the publisher domain.</p>"
+        "AssociatePublisherRequest$subdomain": "<p>An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier. For example, <code>agents</code> with the domain <code>example.com</code> produces the authority <code>agents.example.com</code>. If you omit it, the public identifier uses the publisher's domain. The label can contain letters, digits, and hyphens, can't start or end with a hyphen, and can be up to 63 characters long.</p>"
       }
     },
     "SubmitRegistryRecordForApprovalRequest": {
@@ -1433,7 +1615,7 @@
       }
     },
     "TagKey": {
-      "base": "<p>Key of a tag.</p>",
+      "base": "<p>The key of a tag.</p>",
       "refs": {
         "ResourceTagsMap$key": null,
         "TagKeyList$member": null,
@@ -1465,7 +1647,7 @@
       "refs": {}
     },
     "TagValue": {
-      "base": "<p>Value of a tag.</p>",
+      "base": "<p>The value of a tag.</p>",
       "refs": {
         "ResourceTagsMap$value": null,
         "TagMap$value": null,
@@ -1496,6 +1678,14 @@
         "ValidatePublisherResponse$createdAt": "<p>The date and time that the publisher was created.</p>",
         "ValidatePublisherResponse$updatedAt": "<p>The date and time that the publisher was last updated.</p>"
       }
+    },
+    "UnquarantineRegisteredWorkloadRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UnquarantineRegisteredWorkloadResponse": {
+      "base": null,
+      "refs": {}
     },
     "UntagResourceRequest": {
       "base": null,
@@ -1817,7 +2007,7 @@
       "refs": {}
     },
     "ValidatePublisherResponse": {
-      "base": "<p>The publisher after verification restarts, in ACTION_REQUIRED with a new domainChallenge.</p>",
+      "base": "<p>The publisher after verification restarts, in <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>.</p>",
       "refs": {}
     },
     "ValidationException": {
@@ -1843,12 +2033,12 @@
       }
     },
     "VerificationStatus": {
-      "base": null,
+      "base": "<p>The domain verification status of a publisher:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>",
       "refs": {
-        "CreatePublisherResponse$status": "<p>The domain verification status of the publisher:</p> <ul> <li><code>ACTION_REQUIRED</code>: The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</li> <li><code>ACTIVE</code>: The domain is verified. You can associate registry records with the publisher.</li> <li><code>SUSPENDED</code>: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing.</li> <li><code>FAILED</code>: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</li> <li><code>DELETING</code>: A delete is in progress.</li> </ul>",
-        "Publisher$status": "<p>The domain verification status of the publisher:</p> <ul> <li><code>ACTION_REQUIRED</code>: The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</li> <li><code>ACTIVE</code>: The domain is verified. You can associate registry records with the publisher.</li> <li><code>SUSPENDED</code>: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing.</li> <li><code>FAILED</code>: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</li> <li><code>DELETING</code>: A delete is in progress.</li> </ul>",
-        "PublisherSummary$status": "<p>The domain verification status of the publisher: <code>ACTION_REQUIRED</code>, <code>ACTIVE</code>, <code>SUSPENDED</code>, <code>FAILED</code>, or <code>DELETING</code>. Only an <code>ACTIVE</code> publisher accepts new registry record associations.</p>",
-        "ValidatePublisherResponse$status": "<p>The domain verification status of the publisher:</p> <ul> <li><code>ACTION_REQUIRED</code>: The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</li> <li><code>ACTIVE</code>: The domain is verified. You can associate registry records with the publisher.</li> <li><code>SUSPENDED</code>: The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing.</li> <li><code>FAILED</code>: Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</li> <li><code>DELETING</code>: A delete is in progress.</li> </ul>"
+        "CreatePublisherResponse$status": "<p>The domain verification status of the publisher. A newly created publisher is <code>ACTION_REQUIRED</code>. A retry with the original <code>clientToken</code> returns the publisher's current status.</p>",
+        "Publisher$status": "<p>The domain verification status of the publisher:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>",
+        "PublisherSummary$status": "<p>The domain verification status of the publisher. Only an <code>ACTIVE</code> publisher accepts new registry record associations. The status is one of the following:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the Domain Name System (DNS) TXT record described by the publisher's <code>domainChallenge</code>, which <code>GetPublisher</code> returns.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>",
+        "ValidatePublisherResponse$status": "<p>The domain verification status of the publisher. After verification restarts, the status is <code>ACTION_REQUIRED</code>.</p>"
       }
     },
     "VpcIdentifier": {
@@ -1868,6 +2058,14 @@
       "base": null,
       "refs": {
         "WorkloadIdentityDetails$workloadIdentityArn": "<p>The Amazon Resource Name (ARN) of the workload identity associated with the source resource.</p>"
+      }
+    },
+    "WorkloadIdentityTemplateArn": {
+      "base": null,
+      "refs": {
+        "AgentCoreGatewaySourceDetails$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>",
+        "AgentCoreRuntimeSourceDetails$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Runtime resource. Present when the runtime has a workload identity template configured. Otherwise, this field is absent.</p>",
+        "EksDeploymentSourceDetails$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template of the Amazon EKS Pod Identity association for the Deployment's service account. Absent when the service account has no association, the association has no template, or its workload identity is disabled.</p>"
       }
     },
     "errorMessage": {

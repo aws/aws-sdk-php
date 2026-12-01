@@ -17,6 +17,8 @@
     "DescribeBudgetActionsForBudget": "<p> Describes all of the budget actions for a budget. </p>",
     "DescribeBudgetNotificationsForAccount": "<p> Lists the budget names and notifications that are associated with an account. </p>",
     "DescribeBudgetPerformanceHistory": "<p>Describes the history for <code>DAILY</code>, <code>MONTHLY</code>, and <code>QUARTERLY</code> budgets. Budget history isn't available for <code>ANNUAL</code> budgets.</p>",
+    "DescribeBudgetSpend": "<p>Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.</p> <p>By default, the response has one row for each budget limit. If the budget has <code>BudgetLimitDimensions</code>, set <code>GroupBy</code> to the budget's <code>SpendAttributions</code> key to get one row for each principal instead. Use <code>FilterExpression</code> to return only some principals. Rows are sorted by spend, from highest to lowest.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+    "DescribeBudgetSpendForPrincipal": "<p>Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
     "DescribeBudgets": "<p>Lists the budgets that are associated with an account.</p> <important> <p>The Request Syntax section shows the <code>BudgetLimit</code> syntax. For <code>PlannedBudgetLimits</code>, see the <a href=\"https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudgets.html#API_DescribeBudgets_Examples\">Examples</a> section.</p> </important>",
     "DescribeNotificationsForBudget": "<p>Lists the notifications that are associated with a budget.</p>",
     "DescribeSubscribersForNotification": "<p>Lists the subscribers that are associated with a notification.</p>",
@@ -55,6 +57,8 @@
         "DescribeBudgetNotificationsForAccountRequest$AccountId": null,
         "DescribeBudgetPerformanceHistoryRequest$AccountId": null,
         "DescribeBudgetRequest$AccountId": "<p>The <code>accountId</code> that is associated with the budget that you want a description of.</p>",
+        "DescribeBudgetSpendForPrincipalRequest$AccountId": "<p>The <code>accountId</code> that is associated with the budgets.</p>",
+        "DescribeBudgetSpendRequest$AccountId": "<p>The <code>accountId</code> that is associated with the budget.</p>",
         "DescribeBudgetsRequest$AccountId": "<p>The <code>accountId</code> that is associated with the budgets that you want to describe.</p>",
         "DescribeNotificationsForBudgetRequest$AccountId": "<p>The <code>accountId</code> that is associated with the budget whose notifications you want descriptions of.</p>",
         "DescribeSubscribersForNotificationRequest$AccountId": "<p>The <code>accountId</code> that is associated with the budget whose subscribers you want descriptions of.</p>",
@@ -190,6 +194,18 @@
       "base": "<p> The billing view status must be HEALTHY to perform this action. Try again when the status is HEALTHY. </p>",
       "refs": {}
     },
+    "BlockServiceActionDefinition": {
+      "base": "<p>The block service action definition details. A <code>BLOCK_SERVICE</code> action blocks new requests to the specified service when the action runs. You can use this action only with a <code>COST</code> budget whose metric is <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code>.</p>",
+      "refs": {
+        "Definition$BlockServiceActionDefinition": "<p>The block service action definition details. </p>"
+      }
+    },
+    "BlockedService": {
+      "base": null,
+      "refs": {
+        "BlockServiceActionDefinition$Service": "<p>The service to block.</p>"
+      }
+    },
     "Budget": {
       "base": "<p>Represents the output of the <code>CreateBudget</code> operation. The content consists of the detailed metadata and data file information, and the current status of the <code>budget</code> object.</p> <p>This is the Amazon Resource Name (ARN) pattern for a budget: </p> <p> <code>arn:aws:budgets::AccountId:budget/budgetName</code> </p>",
       "refs": {
@@ -197,6 +213,34 @@
         "CreateBudgetRequest$Budget": "<p>The budget object that you want to create.</p>",
         "DescribeBudgetResponse$Budget": "<p>The description of the budget.</p>",
         "UpdateBudgetRequest$NewBudget": "<p>The budget that you want to update your budget to.</p>"
+      }
+    },
+    "BudgetLimitDimension": {
+      "base": "<p>A dimension that a budget limit applies to separately for each value.</p>",
+      "refs": {
+        "BudgetLimitDimensions$member": null
+      }
+    },
+    "BudgetLimitDimensionKey": {
+      "base": "<p>The key of a budget limit dimension. A key is 1 to 1,024 characters long.</p>",
+      "refs": {
+        "BudgetLimitDimension$Key": "<p>The key of the dimension. The key must be the same value as the budget's <code>SpendAttributions</code>. Valid values are the following:</p> <ul> <li> <p> <code>IDENTITY_CENTER_USER</code> – Applies separately to each IAM Identity Center user.</p> </li> <li> <p> <code>IAM_PRINCIPAL</code> – Applies separately to each IAM user or role.</p> </li> </ul>",
+        "GroupDefinition$Key": "<p>The key to group by. The key must be the same value as the budget's <code>SpendAttributions</code>. Valid values are <code>IDENTITY_CENTER_USER</code> and <code>IAM_PRINCIPAL</code>.</p>"
+      }
+    },
+    "BudgetLimitDimensionType": {
+      "base": "<p>The type of a budget limit dimension.</p>",
+      "refs": {
+        "BudgetLimitDimension$Type": "<p>The type of the dimension. The only valid value is <code>DIMENSION</code>.</p>",
+        "GroupDefinition$Type": "<p>The type of the group. The only valid value is <code>DIMENSION</code>.</p>"
+      }
+    },
+    "BudgetLimitDimensions": {
+      "base": "<p>A list of dimensions that a budget limit applies to. The list can contain at most one dimension.</p>",
+      "refs": {
+        "Budget$BudgetLimitDimensions": "<p>The dimension that the budget limit applies to. When you set a dimension, the <code>BudgetLimit</code> applies to each value of that dimension separately instead of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their own limit of <code>BudgetLimit</code>.</p> <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's <code>SpendAttributions</code>.</p>",
+        "DescribeBudgetSpendResponse$BudgetLimitDimensions": "<p>The dimension that the budget limit applies to. With this value and <code>BudgetLimit</code>, you can tell whether a row is a principal's own limit or a share of a limit for all principals.</p>",
+        "PerBudgetSpendItem$BudgetLimitDimensions": "<p>The dimension that the budget limit applies to.</p>"
       }
     },
     "BudgetName": {
@@ -221,10 +265,12 @@
         "DescribeBudgetActionsForBudgetRequest$BudgetName": null,
         "DescribeBudgetPerformanceHistoryRequest$BudgetName": null,
         "DescribeBudgetRequest$BudgetName": "<p>The name of the budget that you want a description of.</p>",
+        "DescribeBudgetSpendRequest$BudgetName": "<p>The name of the budget whose spend you want to describe.</p>",
         "DescribeNotificationsForBudgetRequest$BudgetName": "<p>The name of the budget whose notifications you want descriptions of.</p>",
         "DescribeSubscribersForNotificationRequest$BudgetName": "<p>The name of the budget whose subscribers you want descriptions of.</p>",
         "ExecuteBudgetActionRequest$BudgetName": null,
         "ExecuteBudgetActionResponse$BudgetName": null,
+        "PerBudgetSpendItem$BudgetName": "<p>The name of the budget.</p>",
         "UpdateBudgetActionRequest$BudgetName": null,
         "UpdateBudgetActionResponse$BudgetName": null,
         "UpdateNotificationRequest$BudgetName": "<p>The name of the budget whose notification you want to update.</p>",
@@ -444,6 +490,22 @@
       "base": "<p> Response of DescribeBudget </p>",
       "refs": {}
     },
+    "DescribeBudgetSpendForPrincipalRequest": {
+      "base": "<p> Request of DescribeBudgetSpendForPrincipal </p>",
+      "refs": {}
+    },
+    "DescribeBudgetSpendForPrincipalResponse": {
+      "base": "<p> Response of DescribeBudgetSpendForPrincipal </p>",
+      "refs": {}
+    },
+    "DescribeBudgetSpendRequest": {
+      "base": "<p> Request of DescribeBudgetSpend </p>",
+      "refs": {}
+    },
+    "DescribeBudgetSpendResponse": {
+      "base": "<p> Response of DescribeBudgetSpend </p>",
+      "refs": {}
+    },
     "DescribeBudgetsRequest": {
       "base": "<p> Request of DescribeBudgets </p>",
       "refs": {}
@@ -520,6 +582,7 @@
       "refs": {
         "Budget$FilterExpression": "<p>The filtering dimensions for the budget and their corresponding values.</p>",
         "BudgetPerformanceHistory$FilterExpression": "<p>The filtering dimensions for the budget and their corresponding values.</p>",
+        "DescribeBudgetSpendRequest$FilterExpression": "<p>The principals to return spend for. Specify one <code>Dimensions</code> clause whose key is the budget's <code>SpendAttributions</code> value, with the <code>EQUALS</code> match option and 1 to 20 principal IDs. If you don't specify <code>FilterExpression</code>, Amazon Web Services Budgets returns spend for every principal that has spend in the budget.</p>",
         "Expression$Not": "<p>Return results that don't match a Dimension object.</p>",
         "Expressions$member": null
       }
@@ -567,7 +630,12 @@
         "ActionHistory$Timestamp": null,
         "AutoAdjustData$LastAutoAdjustTime": "<p>The last time that your budget was auto-adjusted.</p>",
         "Budget$LastUpdatedTime": "<p>The last time that you updated this budget.</p>",
+        "DescribeBudgetSpendResponse$LastUpdatedTime": "<p>The time when Amazon Web Services Budgets last updated the spend for the current period.</p>",
         "HealthStatus$LastUpdatedTime": null,
+        "PerBudgetSpendItem$LastUsageTime": "<p>The time of the principal's most recent usage that counts toward the budget.</p>",
+        "PerBudgetSpendItem$LastUpdatedTime": "<p>The time when Amazon Web Services Budgets last updated the spend for the current period.</p>",
+        "SpendGroup$LastUsageTime": "<p>The time of the most recent usage that counts toward the row. Amazon Web Services Budgets doesn't return this field when the budget has no <code>BudgetLimitDimensions</code> or when the budget has no usage in the current period yet.</p>",
+        "SpendSummary$LastUpdatedTime": "<p>The time when Amazon Web Services Budgets last updated the spend for the current period.</p>",
         "TimePeriod$Start": "<p>The start date for a budget. If you created your budget and didn't specify a start date, Amazon Web Services defaults to the start of your chosen time period (DAILY, MONTHLY, QUARTERLY, ANNUALLY, or CUSTOM). For example, if you created your budget on January 24, 2018, chose <code>DAILY</code>, and didn't set a start date, Amazon Web Services set your start date to <code>01/24/18 00:00 UTC</code>. If you chose <code>MONTHLY</code>, Amazon Web Services set your start date to <code>01/01/18 00:00 UTC</code>. The defaults are the same for the Billing and Cost Management console and the API.</p> <p>You can change your start date with the <code>UpdateBudget</code> operation.</p>",
         "TimePeriod$End": "<p>The end date for a budget. If you didn't specify an end date, Amazon Web Services set your end date to <code>06/15/87 00:00 UTC</code>. The defaults are the same for the Billing and Cost Management console and the API.</p> <p>After the end date, Amazon Web Services deletes the budget and all the associated notifications and subscribers. You can change your end date with the <code>UpdateBudget</code> operation.</p>"
       }
@@ -576,6 +644,19 @@
       "base": null,
       "refs": {
         "Groups$member": null
+      }
+    },
+    "GroupDefinition": {
+      "base": "<p>How to group the spend of a budget. A group definition has the same shape as the group definition of the Cost Explorer <code>GetCostAndUsage</code> operation.</p>",
+      "refs": {
+        "GroupDefinitions$member": null
+      }
+    },
+    "GroupDefinitions": {
+      "base": "<p>A list of group definitions. The list can contain at most two entries.</p>",
+      "refs": {
+        "DescribeBudgetSpendRequest$GroupBy": "<p>How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one <code>DIMENSION</code> entry whose key is the budget's <code>SpendAttributions</code> value. If you don't specify <code>GroupBy</code>, the response uses the budget's <code>BudgetLimitDimensions</code>.</p>",
+        "DescribeBudgetSpendResponse$GroupDefinitions": "<p>The grouping that the response uses. The <code>Keys</code> of each row in <code>SpendByGroup</code> follow this order.</p>"
       }
     },
     "Groups": {
@@ -593,7 +674,7 @@
     "HealthStatusReason": {
       "base": null,
       "refs": {
-        "HealthStatus$StatusReason": "<p>The reason for the current status.</p> <ul> <li> <p> <code>BILLING_VIEW_NO_ACCESS</code>: The billing view resource does not grant <code>billing:GetBillingViewData</code> permission to this account.</p> </li> <li> <p> <code>BILLING_VIEW_UNHEALTHY</code>: The billing view associated with the budget is unhealthy.</p> </li> <li> <p> <code>FILTER_INVALID</code>: The filter contains reference to an account you do not have access to.</p> </li> <li> <p> <code>MULTI_YEAR_HISTORICAL_DATA_DISABLED</code>: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences.</p> </li> </ul>"
+        "HealthStatus$StatusReason": "<p>The reason for the current status.</p> <ul> <li> <p> <code>BILLING_VIEW_NO_ACCESS</code>: The billing view resource does not grant <code>billing:GetBillingViewData</code> permission to this account.</p> </li> <li> <p> <code>BILLING_VIEW_UNHEALTHY</code>: The billing view associated with the budget is unhealthy.</p> </li> <li> <p> <code>FILTER_INVALID</code>: The filter contains reference to an account you do not have access to.</p> </li> <li> <p> <code>MULTI_YEAR_HISTORICAL_DATA_DISABLED</code>: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences.</p> </li> <li> <p> <code>IDENTITY_CENTER_PREFERENCE_CHANGED</code>: The IAM Identity Center instance that the budget uses no longer matches the instance in your account's Cost Management preferences.</p> </li> </ul>"
       }
     },
     "HealthStatusValue": {
@@ -612,6 +693,36 @@
       "base": "<p>The Identity and Access Management (IAM) action definition details. </p>",
       "refs": {
         "Definition$IamActionDefinition": "<p>The Identity and Access Management (IAM) action definition details. </p>"
+      }
+    },
+    "IdentityCenterAttributeName": {
+      "base": "<p>The name of an IAM Identity Center user attribute.</p>",
+      "refs": {
+        "IdentityCenterAttributeValues$Key": "<p>The name of the Identity Center user attribute to filter on. Valid values are <code>organization</code>, <code>division</code>, <code>department</code>, and <code>costCenter</code>.</p>"
+      }
+    },
+    "IdentityCenterAttributeValue": {
+      "base": "<p>The value of an IAM Identity Center user attribute.</p>",
+      "refs": {
+        "IdentityCenterAttributeValueList$member": null
+      }
+    },
+    "IdentityCenterAttributeValueList": {
+      "base": "<p>A list of 1 to 200 IAM Identity Center user attribute values.</p>",
+      "refs": {
+        "IdentityCenterAttributeValues$Values": "<p>The specific values of the Identity Center user attribute. You can specify 1 to 200 values. Each value is 1 to 1,024 characters long and can't contain control characters.</p>"
+      }
+    },
+    "IdentityCenterAttributeValues": {
+      "base": "<p>The IAM Identity Center user attribute values used for filtering the costs by key and value pairs.</p>",
+      "refs": {
+        "Expression$IdentityCenterAttributes": "<p>The filter that limits results based on the attributes of IAM Identity Center users.</p>"
+      }
+    },
+    "InAlarmCount": {
+      "base": "<p>The number of budget limits that are at or above a notification threshold.</p>",
+      "refs": {
+        "Notification$InAlarmCount": "<p>The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has <code>BudgetLimitDimensions</code> set and uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. Amazon Web Services Budgets ignores this field in a request.</p>"
       }
     },
     "InstanceId": {
@@ -638,6 +749,13 @@
       "base": "<p>An error on the client occurred. Typically, the cause is an invalid input value.</p>",
       "refs": {}
     },
+    "LimitStatus": {
+      "base": "<p>Specifies whether spend has reached its budget limit. Valid values are <code>WITHIN_LIMIT</code> and <code>LIMIT_REACHED</code>.</p>",
+      "refs": {
+        "PerBudgetSpendItem$LimitStatus": "<p>Specifies whether the principal's spend has reached the budget limit.</p>",
+        "SpendGroup$LimitStatus": "<p>Specifies whether the spend has reached the budget limit that the row counts toward. That limit is the principal's own limit, or the limit of the whole budget.</p>"
+      }
+    },
     "ListTagsForResourceRequest": {
       "base": null,
       "refs": {}
@@ -657,6 +775,7 @@
       "refs": {
         "CostCategoryValues$MatchOptions": "<p>The match options that you can use to filter your results. </p>",
         "ExpressionDimensionValues$MatchOptions": "<p>The match options that you can use to filter your results. You can specify only one of these values in the array.</p>",
+        "IdentityCenterAttributeValues$MatchOptions": "<p>The match options that you can use to filter your results.</p>",
         "ProductAttributeValues$MatchOptions": "<p>The match options for the <code>ProductAttributes</code> filter. Valid values:</p> <ul> <li> <p> <code>ABSENT</code> – Matches costs that have no value for the attribute.</p> </li> <li> <p> <code>CASE_SENSITIVE</code> – Requires an exact case match.</p> </li> <li> <p> <code>EQUALS</code> – Matches costs where the attribute equals the specified value.</p> </li> </ul> <p>Specify either <code>EQUALS</code> or <code>ABSENT</code>. You can add <code>CASE_SENSITIVE</code> to <code>EQUALS</code>, but you can't use it by itself or with <code>ABSENT</code>.</p>",
         "TagValues$MatchOptions": "<p>The match options that you can use to filter your results.</p>"
       }
@@ -681,13 +800,16 @@
     "MaxResultsDescribeBudgets": {
       "base": null,
       "refs": {
+        "DescribeBudgetSpendForPrincipalRequest$MaxResults": "<p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>",
+        "DescribeBudgetSpendRequest$MaxResults": "<p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>",
         "DescribeBudgetsRequest$MaxResults": "<p>An integer that represents how many budgets a paginated response contains. The default is 100.</p>"
       }
     },
     "Metric": {
       "base": null,
       "refs": {
-        "Metrics$member": null
+        "Metrics$member": null,
+        "MetricsFilter$member": null
       }
     },
     "Metrics": {
@@ -695,6 +817,14 @@
       "refs": {
         "Budget$Metrics": "<p>The definition for how the budget data is aggregated.</p>",
         "BudgetPerformanceHistory$Metrics": "<p>The definition for how the budget data is aggregated.</p>"
+      }
+    },
+    "MetricsFilter": {
+      "base": "<p>A list of metrics to filter results by.</p>",
+      "refs": {
+        "DescribeBudgetActionsForAccountRequest$Metrics": "<p> The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics. </p>",
+        "DescribeBudgetNotificationsForAccountRequest$Metrics": "<p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>",
+        "DescribeBudgetsRequest$Metrics": "<p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>"
       }
     },
     "NotFoundException": {
@@ -779,6 +909,18 @@
       "base": "<p> A string that represents a numeric value.</p>",
       "refs": {
         "Spend$Amount": "<p>The cost or usage amount that's associated with a budget forecast, actual spend, or budget threshold.</p>"
+      }
+    },
+    "PerBudgetSpendItem": {
+      "base": "<p>A principal's spend in one budget for that budget's current period.</p>",
+      "refs": {
+        "PerBudgetSpendItemList$member": null
+      }
+    },
+    "PerBudgetSpendItemList": {
+      "base": "<p>A list of a principal's spend, one item for each budget.</p>",
+      "refs": {
+        "DescribeBudgetSpendForPrincipalResponse$SpendByBudget": "<p>The principal's spend in each budget. Each item has the budget's own current period.</p>"
       }
     },
     "PlannedBudgetLimits": {
@@ -893,7 +1035,89 @@
         "BudgetedAndActualAmounts$ActualAmount": "<p>Your actual costs or usage for a budget period.</p>",
         "CalculatedSpend$ActualSpend": "<p>The amount of cost, usage, RI units, or Savings Plans units that you used.</p>",
         "CalculatedSpend$ForecastedSpend": "<p>The amount of cost, usage, RI units, or Savings Plans units that you're forecasted to use.</p>",
-        "PlannedBudgetLimits$value": null
+        "DescribeBudgetSpendResponse$BudgetLimit": "<p>The budget limit of the budget.</p>",
+        "PerBudgetSpendItem$BudgetLimit": "<p>The budget limit that applies to the principal.</p>",
+        "PerBudgetSpendItem$Spend": "<p>The principal's spend in the budget for the current period.</p>",
+        "PlannedBudgetLimits$value": null,
+        "SpendGroup$Spend": "<p>The spend of the row in the current period.</p>",
+        "SpendSummary$TotalSpend": "<p>The total spend of the budget in the current period.</p>"
+      }
+    },
+    "SpendAttribution": {
+      "base": "<p>The kind of principal whose spend counts toward a budget. Valid values are <code>IDENTITY_CENTER_USER</code> and <code>IAM_PRINCIPAL</code>.</p>",
+      "refs": {
+        "SpendAttributions$member": null
+      }
+    },
+    "SpendAttributions": {
+      "base": "<p>A list that contains exactly one kind of principal.</p>",
+      "refs": {
+        "Budget$SpendAttributions": "<p>The kind of principal whose spend counts toward the budget. You can specify exactly one value.</p>"
+      }
+    },
+    "SpendGroup": {
+      "base": "<p>One row of a budget's spend for the current period. The row is the spend of one limit, or of one principal's share when you group by the budget's <code>SpendAttributions</code> key.</p>",
+      "refs": {
+        "SpendGroupList$member": null
+      }
+    },
+    "SpendGroupKey": {
+      "base": "<p>A value that identifies a spend row, such as an Identity Center user ID or an IAM ARN.</p>",
+      "refs": {
+        "SpendGroupKeys$member": null
+      }
+    },
+    "SpendGroupKeys": {
+      "base": "<p>A list of up to two values that identify a spend row.</p>",
+      "refs": {
+        "PerBudgetSpendItem$Keys": "<p>The values of the budget's <code>BudgetLimitDimensions</code>, in the same order. For a budget with a limit for each principal, this is the ID of the principal. For a budget with one limit for all principals, the list is empty.</p>",
+        "SpendGroup$Keys": "<p>The values that identify the row, one for each entry in <code>GroupDefinitions</code>, in the same order. When you group by the budget's <code>SpendAttributions</code> key, the value is the ID of the principal. The list is empty for the total spend of a budget without <code>BudgetLimitDimensions</code>.</p>"
+      }
+    },
+    "SpendGroupList": {
+      "base": "<p>A list of spend rows.</p>",
+      "refs": {
+        "DescribeBudgetSpendResponse$SpendByGroup": "<p>The rows of spend for the current period.</p>"
+      }
+    },
+    "SpendPaginationToken": {
+      "base": "<p>A pagination token that Amazon Web Services Budgets returns from a spend operation. Pass it unchanged in the next request. A token is 1 to 4,096 characters long.</p>",
+      "refs": {
+        "DescribeBudgetSpendForPrincipalRequest$NextToken": "<p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>",
+        "DescribeBudgetSpendForPrincipalResponse$NextToken": "<p>The pagination token in the service response that indicates the next set of results that you can retrieve.</p>",
+        "DescribeBudgetSpendRequest$NextToken": "<p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>",
+        "DescribeBudgetSpendResponse$NextToken": "<p>The pagination token in the service response that indicates the next set of results that you can retrieve.</p>"
+      }
+    },
+    "SpendPrincipal": {
+      "base": "<p>A principal whose spend you want to query.</p>",
+      "refs": {
+        "DescribeBudgetSpendForPrincipalRequest$Principal": "<p>The principal whose spend you want to describe.</p>"
+      }
+    },
+    "SpendPrincipalCount": {
+      "base": "<p>A count of principals or limits.</p>",
+      "refs": {
+        "SpendSummary$PrincipalsWithSpend": "<p>The number of principals that have spend in the current period. Amazon Web Services Budgets doesn't return this field for a budget without <code>BudgetLimitDimensions</code>.</p>",
+        "SpendSummary$LimitsReached": "<p>The number of budget limits that have been reached in the current period. Amazon Web Services Budgets doesn't return this field for a budget that has no <code>BudgetLimitDimensions</code>.</p>"
+      }
+    },
+    "SpendPrincipalInputId": {
+      "base": "<p>The ID of a principal to query, such as an Identity Center user ID or an IAM ARN. An ID is 1 to 2,048 characters long.</p>",
+      "refs": {
+        "SpendPrincipal$Id": "<p>The ID of the principal. The value depends on the principal type:</p> <ul> <li> <p>For an Identity Center user, specify the user ID.</p> </li> <li> <p>For an IAM principal, specify the ARN of the IAM root user, IAM user or role, or the STS assumed-role or federated-user ARN.</p> </li> </ul>"
+      }
+    },
+    "SpendPrincipalType": {
+      "base": "<p>The kind of principal that you can query spend for.</p>",
+      "refs": {
+        "SpendPrincipal$Type": "<p>The kind of principal. Valid values are <code>IDENTITY_CENTER_USER</code> and <code>IAM_PRINCIPAL</code>.</p>"
+      }
+    },
+    "SpendSummary": {
+      "base": "<p>A read-only summary of a budget's spend for the current budget period.</p>",
+      "refs": {
+        "Budget$SpendSummary": "<p>A read-only summary of the budget's spend for the current period. <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for budgets that use the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. You can't set it in <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>"
       }
     },
     "SsmActionDefinition": {
@@ -984,7 +1208,9 @@
         "Budget$TimePeriod": "<p>The period of time that's covered by a budget. You set the start date and end date. The start date must come before the end date. The end date must come before <code>06/15/87 00:00 UTC</code>. </p> <p>If you create your budget and don't specify a start date, Amazon Web Services defaults to the start of your chosen time period (DAILY, MONTHLY, QUARTERLY, ANNUALLY, or CUSTOM). For example, if you created your budget on January 24, 2018, chose <code>DAILY</code>, and didn't set a start date, Amazon Web Services set your start date to <code>01/24/18 00:00 UTC</code>. If you chose <code>MONTHLY</code>, Amazon Web Services set your start date to <code>01/01/18 00:00 UTC</code>. If you didn't specify an end date, Amazon Web Services set your end date to <code>06/15/87 00:00 UTC</code>. The defaults are the same for the Billing and Cost Management console and the API. </p> <p>You can change either date with the <code>UpdateBudget</code> operation.</p> <p>After the end date, Amazon Web Services deletes the budget and all the associated notifications and subscribers.</p>",
         "BudgetedAndActualAmounts$TimePeriod": "<p>The time period that's covered by this budget comparison.</p>",
         "DescribeBudgetActionHistoriesRequest$TimePeriod": null,
-        "DescribeBudgetPerformanceHistoryRequest$TimePeriod": "<p>Retrieves how often the budget went into an <code>ALARM</code> state for the specified time period.</p>"
+        "DescribeBudgetPerformanceHistoryRequest$TimePeriod": "<p>Retrieves how often the budget went into an <code>ALARM</code> state for the specified time period.</p>",
+        "DescribeBudgetSpendResponse$TimePeriod": "<p>The current period of the budget.</p>",
+        "PerBudgetSpendItem$TimePeriod": "<p>The current period of the budget.</p>"
       }
     },
     "TimeUnit": {

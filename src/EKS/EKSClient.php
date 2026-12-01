@@ -420,6 +420,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createPodIdentityAssociationAsync(array $args = [])
@@ -433,6 +434,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result deleteAccessEntry(array $args = [])
@@ -1020,6 +1022,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updatePodIdentityAssociationAsync(array $args = [])
@@ -1031,6 +1034,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  */

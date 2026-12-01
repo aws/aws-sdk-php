@@ -41,7 +41,8 @@ use Aws\AwsClient;
  *     tags?: array<string, string>,
  *     approvalConfiguration?: array{autoApprovalRules?: list<'APPROVE_ALL'>, ...},
  *     customMetadataSchemaConfiguration?: array{defaultSchema?: string, recordTypeSchemaOverrides?: list<array>, ...},
- *     autoDetectionConfiguration?: array{scope?: 'ORGANIZATION', enabled?: bool, ...},
+ *     autoDetectionConfiguration?: array{scope?: 'ACCOUNT'|'ORGANIZATION', enabled?: bool, ...},
+ *     recordVisibilityConfiguration?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createRegistryAsync(array $args = [])
@@ -58,7 +59,8 @@ use Aws\AwsClient;
  *     tags?: array<string, string>,
  *     approvalConfiguration?: array{autoApprovalRules?: list<'APPROVE_ALL'>, ...},
  *     customMetadataSchemaConfiguration?: array{defaultSchema?: string, recordTypeSchemaOverrides?: list<array>, ...},
- *     autoDetectionConfiguration?: array{scope?: 'ORGANIZATION', enabled?: bool, ...},
+ *     autoDetectionConfiguration?: array{scope?: 'ACCOUNT'|'ORGANIZATION', enabled?: bool, ...},
+ *     recordVisibilityConfiguration?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createRegistryRecord(array $args = [])
@@ -84,7 +86,7 @@ use Aws\AwsClient;
  *     provenance?: list<array{
  *         relation?: 'DETECTED_FROM',
  *         sourceId?: string,
- *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime',
+ *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime'|'AWS::DevOpsAgent::AgentSpace'|'AWS::EKS::Deployment'|'AWS::QuickSight::Agent',
  *         sourceDetails?: array,
  *         ...,
  *     }>,
@@ -115,7 +117,7 @@ use Aws\AwsClient;
  *     provenance?: list<array{
  *         relation?: 'DETECTED_FROM',
  *         sourceId?: string,
- *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime',
+ *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime'|'AWS::DevOpsAgent::AgentSpace'|'AWS::EKS::Deployment'|'AWS::QuickSight::Agent',
  *         sourceDetails?: array,
  *         ...,
  *     }>,
@@ -193,6 +195,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listTagsForResource(array{resourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array{resourceArn?: string, ...} $args = [])
+ * @method \Aws\Result quarantineRegisteredWorkload(array $args = [])
+ * @phpstan-method \Aws\Result quarantineRegisteredWorkload(array{registryId?: string, recordId?: string, reason?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise quarantineRegisteredWorkloadAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise quarantineRegisteredWorkloadAsync(array{registryId?: string, recordId?: string, reason?: string, ...} $args = [])
  * @method \Aws\Result submitRegistryRecordForApproval(array $args = [])
  * @phpstan-method \Aws\Result submitRegistryRecordForApproval(array{registryId?: string, recordId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise submitRegistryRecordForApprovalAsync(array $args = [])
@@ -201,6 +207,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result tagResource(array{resourceArn?: string, tags?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise tagResourceAsync(array{resourceArn?: string, tags?: array<string, string>, ...} $args = [])
+ * @method \Aws\Result unquarantineRegisteredWorkload(array $args = [])
+ * @phpstan-method \Aws\Result unquarantineRegisteredWorkload(array{registryId?: string, recordId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise unquarantineRegisteredWorkloadAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise unquarantineRegisteredWorkloadAsync(array{registryId?: string, recordId?: string, ...} $args = [])
  * @method \Aws\Result untagResource(array $args = [])
  * @phpstan-method \Aws\Result untagResource(array{resourceArn?: string, tagKeys?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise untagResourceAsync(array $args = [])
@@ -217,7 +227,8 @@ use Aws\AwsClient;
  *     discoveryConfiguration?: array{authorizerConfiguration?: array{optionalValue?: array, ...}, ...},
  *     approvalConfiguration?: array{optionalValue?: array{autoApprovalRules?: list<'APPROVE_ALL'>, ...}, ...},
  *     customMetadataSchemaConfiguration?: array{optionalValue?: array{defaultSchema?: string, recordTypeSchemaOverrides?: list<array>, ...}, ...},
- *     autoDetectionConfiguration?: array{optionalValue?: array{scope?: 'ORGANIZATION', enabled?: bool, ...}, ...},
+ *     autoDetectionConfiguration?: array{optionalValue?: array{scope?: 'ACCOUNT'|'ORGANIZATION', enabled?: bool, ...}, ...},
+ *     recordVisibilityConfiguration?: array{put?: array{document?: string, revision?: string, ...}, delete?: array{revision?: string, ...}, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateRegistryAsync(array $args = [])
@@ -228,7 +239,8 @@ use Aws\AwsClient;
  *     discoveryConfiguration?: array{authorizerConfiguration?: array{optionalValue?: array, ...}, ...},
  *     approvalConfiguration?: array{optionalValue?: array{autoApprovalRules?: list<'APPROVE_ALL'>, ...}, ...},
  *     customMetadataSchemaConfiguration?: array{optionalValue?: array{defaultSchema?: string, recordTypeSchemaOverrides?: list<array>, ...}, ...},
- *     autoDetectionConfiguration?: array{optionalValue?: array{scope?: 'ORGANIZATION', enabled?: bool, ...}, ...},
+ *     autoDetectionConfiguration?: array{optionalValue?: array{scope?: 'ACCOUNT'|'ORGANIZATION', enabled?: bool, ...}, ...},
+ *     recordVisibilityConfiguration?: array{put?: array{document?: string, revision?: string, ...}, delete?: array{revision?: string, ...}, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateRegistryRecord(array $args = [])
@@ -263,7 +275,7 @@ use Aws\AwsClient;
  *     provenance?: list<array{
  *         relation?: 'DETECTED_FROM',
  *         sourceId?: string,
- *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime',
+ *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime'|'AWS::DevOpsAgent::AgentSpace'|'AWS::EKS::Deployment'|'AWS::QuickSight::Agent',
  *         sourceDetails?: array,
  *         ...,
  *     }>,
@@ -301,7 +313,7 @@ use Aws\AwsClient;
  *     provenance?: list<array{
  *         relation?: 'DETECTED_FROM',
  *         sourceId?: string,
- *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime',
+ *         sourceType?: 'AWS::BedrockAgentCore::Gateway'|'AWS::BedrockAgentCore::Runtime'|'AWS::DevOpsAgent::AgentSpace'|'AWS::EKS::Deployment'|'AWS::QuickSight::Agent',
  *         sourceDetails?: array,
  *         ...,
  *     }>,

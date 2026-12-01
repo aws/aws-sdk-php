@@ -7,6 +7,7 @@
     "CreateEndpointAccess": "<p>Creates an Amazon Redshift Serverless managed VPC endpoint.</p>",
     "CreateNamespace": "<p>Creates a namespace in Amazon Redshift Serverless.</p>",
     "CreateReservation": "<p>Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>",
+    "CreateRoleAssociation": "<p>Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type.</p>",
     "CreateScheduledAction": "<p>Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the <code>CreateSnapshot</code> API operation.</p>",
     "CreateSnapshot": "<p>Creates a snapshot of all databases in a namespace. For more information about snapshots, see <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html\"> Working with snapshots and recovery points</a>.</p>",
     "CreateSnapshotCopyConfiguration": "<p>Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web Services Region.</p>",
@@ -16,6 +17,7 @@
     "DeleteEndpointAccess": "<p>Deletes an Amazon Redshift Serverless managed VPC endpoint.</p>",
     "DeleteNamespace": "<p>Deletes a namespace from Amazon Redshift Serverless. Before you delete the namespace, you can create a final snapshot that has all of the data within the namespace.</p>",
     "DeleteResourcePolicy": "<p>Deletes the specified resource policy.</p>",
+    "DeleteRoleAssociation": "<p>Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds.</p>",
     "DeleteScheduledAction": "<p>Deletes a scheduled action.</p>",
     "DeleteSnapshot": "<p>Deletes a snapshot from Amazon Redshift Serverless.</p>",
     "DeleteSnapshotCopyConfiguration": "<p>Deletes a snapshot copy configuration</p>",
@@ -24,6 +26,7 @@
     "GetCredentials": "<p>Returns a database user name and temporary password with temporary authorization to log in to Amazon Redshift Serverless.</p> <p>By default, the temporary credentials expire in 900 seconds. You can optionally specify a duration between 900 seconds (15 minutes) and 3600 seconds (60 minutes).</p> <p>The Identity and Access Management (IAM) user or role that runs GetCredentials must have an IAM policy attached that allows access to all necessary actions and resources.</p> <p>If the <code>DbName</code> parameter is specified, the IAM policy must allow access to the resource dbname for the specified database name.</p>",
     "GetCustomDomainAssociation": "<p>Gets information about a specific custom domain association.</p>",
     "GetEndpointAccess": "<p>Returns information, such as the name, about a VPC endpoint.</p>",
+    "GetExpressConfiguration": "<p>Returns the configuration of Amazon Redshift Serverless with express configuration. The first call in an Amazon Web Services account and Amazon Web Services Region activates Amazon Redshift Serverless with express configuration in that Region. To use this operation, you must have the <code>redshift-serverless:GetExpressConfiguration</code> permission, and the <code>iam:CreateServiceLinkedRole</code> permission if the account doesn't already have the Amazon Redshift service-linked role.</p>",
     "GetIdentityCenterAuthToken": "<p>Returns an Identity Center authentication token for accessing Amazon Redshift Serverless workgroups.</p> <p>The token provides secure access to data within the specified workgroups using Identity Center identity propagation. The token expires after a specified duration and must be refreshed for continued access.</p> <p>The Identity and Access Management (IAM) user or role that runs GetIdentityCenterAuthToken must have appropriate permissions to access the specified workgroups and Identity Center integration must be configured for the workgroups.</p>",
     "GetNamespace": "<p>Returns information about a namespace in Amazon Redshift Serverless.</p>",
     "GetRecoveryPoint": "<p>Returns information about a recovery point.</p>",
@@ -43,6 +46,7 @@
     "ListRecoveryPoints": "<p>Returns an array of recovery points.</p>",
     "ListReservationOfferings": "<p>Returns the current reservation offerings in your account.</p>",
     "ListReservations": "<p>Returns a list of Reservation objects.</p>",
+    "ListRoleAssociations": "<p>Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each.</p>",
     "ListScheduledActions": "<p>Returns a list of scheduled actions. You can use the flags to filter the list of returned scheduled actions.</p>",
     "ListSnapshotCopyConfigurations": "<p>Returns a list of snapshot copy configurations.</p>",
     "ListSnapshots": "<p>Returns a list of snapshots.</p>",
@@ -60,6 +64,7 @@
     "UntagResource": "<p>Removes a tag or set of tags from a resource.</p>",
     "UpdateCustomDomainAssociation": "<p>Updates an Amazon Redshift Serverless certificate associated with a custom domain.</p>",
     "UpdateEndpointAccess": "<p>Updates an Amazon Redshift Serverless managed endpoint.</p>",
+    "UpdateExpressConfiguration": "<p>Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of <code>configParameters</code>, <code>maxCapacity</code>, or <code>loggingConfiguration</code>.</p>",
     "UpdateLakehouseConfiguration": "<p>Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation.</p>",
     "UpdateNamespace": "<p>Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both <code>adminUsername</code> and <code>adminUserPassword</code> to update either field, but you can't update both <code>kmsKeyId</code> and <code>logExports</code> in a single request.</p> <p>Similarly, an S3 Tables log-publishing update (a request where <code>logDestinationType</code> is <code>s3table</code>) cannot be combined with any other namespace configuration change and must be submitted as its own request.</p>",
     "UpdateScheduledAction": "<p>Updates a scheduled action.</p>",
@@ -83,6 +88,12 @@
     "AmazonResourceName": {
       "base": null,
       "refs": {
+        "CreateRoleAssociationRequest$targetArn": "<p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>",
+        "CreateRoleAssociationResponse$targetArn": "<p>The Amazon Resource Name (ARN) of the default endpoint.</p>",
+        "DeleteRoleAssociationRequest$targetArn": "<p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>",
+        "DeleteRoleAssociationResponse$targetArn": "<p>The Amazon Resource Name (ARN) of the default endpoint.</p>",
+        "ListRoleAssociationsRequest$targetArn": "<p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>",
+        "ListRoleAssociationsResponse$targetArn": "<p>The Amazon Resource Name (ARN) of the default endpoint.</p>",
         "ListTagsForResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>",
         "ResourceNotFoundException$resourceName": "<p>The name of the resource that could not be found.</p>",
         "TagResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to tag.</p>",
@@ -110,6 +121,7 @@
         "CreateWorkgroupRequest$enhancedVpcRouting": "<p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.</p>",
         "CreateWorkgroupRequest$publiclyAccessible": "<p>A value that specifies whether the workgroup can be accessed from a public network.</p>",
         "CreateWorkgroupRequest$extraComputeForAutomaticOptimization": "<p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>",
+        "ExpressS3TablePublishStatus$enabledAll": "<p> <code>true</code> when every current and future system table is published, rather than an explicit list of tables.</p>",
         "IdentityFederationSetting$inherited": "<p>Whether the identity federation mode is inherited from the account. If <code>false</code>, the account-level mode is overridden for this namespace.</p>",
         "RestoreFromRecoveryPointRequest$maintainIntegration": "<p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>",
         "RestoreFromSnapshotRequest$manageAdminPassword": "<p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>",
@@ -159,6 +171,8 @@
       "base": null,
       "refs": {
         "CreateWorkgroupRequest$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>",
+        "ExpressConfiguration$configParameters": "<p>An array of parameters that are set for Amazon Redshift Serverless with express configuration. The response includes default values for parameters that you haven't set. Query monitoring rule parameters such as <code>max_join_row_count</code> are not returned when they are not set or are set to <code>-1</code>. The exception is <code>max_query_execution_time</code>, which defaults to <code>14400</code>.</p>",
+        "UpdateExpressConfigurationRequest$configParameters": "<p>An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:</p> <ul> <li> <p> <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, and <code>use_fips_ssl</code>.</p> </li> <li> <p>Query monitoring rules. To remove a rule, set its value to <code>-1</code>. Setting <code>max_query_execution_time</code> to <code>-1</code> also removes its default limit. The rules and their valid ranges are as follows:</p> <ul> <li> <p> <code>max_io_skew</code> – 0–99</p> </li> <li> <p> <code>max_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_nested_loop_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_query_blocks_read</code> – 0–1,048,575 (1 MB blocks)</p> </li> <li> <p> <code>max_query_execution_time</code> – 0–86,399 seconds (default <code>14400</code>)</p> </li> <li> <p> <code>max_query_queue_time</code> – 0–86,399 seconds</p> </li> <li> <p> <code>max_query_temp_blocks_to_disk</code> – 0–319,815,679 (1 MB blocks)</p> </li> <li> <p> <code>max_return_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_scan_row_count</code> – 0–999,999,999,999,999</p> </li> </ul> </li> </ul> <p>The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: <code>wlm_json_configuration</code>, <code>require_ssl</code>, <code>max_query_cpu_time</code>, <code>max_query_cpu_usage_percent</code>, and <code>max_cpu_skew</code>. TLS is always required.</p>",
         "UpdateWorkgroupRequest$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>",
         "Workgroup$configParameters": "<p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless\"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>"
       }
@@ -210,6 +224,14 @@
       }
     },
     "CreateReservationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateRoleAssociationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateRoleAssociationResponse": {
       "base": null,
       "refs": {}
     },
@@ -349,6 +371,14 @@
       "base": null,
       "refs": {}
     },
+    "DeleteRoleAssociationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteRoleAssociationResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DeleteScheduledActionRequest": {
       "base": null,
       "refs": {}
@@ -412,6 +442,7 @@
     "Endpoint": {
       "base": "<p>The VPC endpoint object.</p>",
       "refs": {
+        "ExpressConfiguration$endpoint": "<p>The service-managed regional endpoint that you run queries against, in the form <code>express-default.express.region.redshift-serverless.amazonaws.com</code>. The port is always <code>5439</code>.</p>",
         "Workgroup$endpoint": "<p>The endpoint that is created from the workgroup.</p>"
       }
     },
@@ -429,6 +460,32 @@
       "base": null,
       "refs": {
         "ListEndpointAccessResponse$endpoints": "<p>The returned VPC endpoints.</p>"
+      }
+    },
+    "ExpressConfiguration": {
+      "base": "<p>The configuration of Amazon Redshift Serverless with express configuration.</p>",
+      "refs": {
+        "GetExpressConfigurationResponse$expressConfiguration": "<p>The configuration of Amazon Redshift Serverless with express configuration.</p>",
+        "UpdateExpressConfigurationResponse$expressConfiguration": "<p>The updated configuration of Amazon Redshift Serverless with express configuration.</p>"
+      }
+    },
+    "ExpressConfigurationName": {
+      "base": null,
+      "refs": {
+        "ExpressConfiguration$workgroupName": "<p>The name of the default endpoint. The value is always <code>express-default</code>.</p>"
+      }
+    },
+    "ExpressS3TableGranularity": {
+      "base": "<p>Granularity for S3 Table scoping in Express.</p>",
+      "refs": {
+        "ExpressS3TablePublishStatus$s3TableGranularity": "<p>The scope currently in effect: <code>workgroup</code> (Amazon Redshift Serverless with express configuration) or <code>account</code> (the Amazon Web Services account).</p>",
+        "LoggingConfiguration$s3TableGranularity": "<p>The scope of the Amazon S3 Tables destination. Valid only when <code>logDestinationType</code> is <code>s3table</code>. Valid values are case-sensitive:</p> <ul> <li> <p> <code>workgroup</code> - Scopes the published tables to Amazon Redshift Serverless with express configuration. This is the default.</p> </li> <li> <p> <code>account</code> - Scopes the published tables to the Amazon Web Services account.</p> </li> </ul>"
+      }
+    },
+    "ExpressS3TablePublishStatus": {
+      "base": "<p>Describes the state of publishing system tables to Amazon S3 Tables for Amazon Redshift Serverless with express configuration.</p>",
+      "refs": {
+        "LoggingConfigurationStatus$s3TablePublishStatus": "<p>The current status of publishing system tables to Amazon S3 Tables. This field is present only when publishing to S3 Tables is configured. An <code>UpdateExpressConfiguration</code> response includes it only when the request enables publishing to S3 Tables. To read the status after any other update, call <code>GetExpressConfiguration</code>.</p>"
       }
     },
     "GetCredentialsRequest": {
@@ -452,6 +509,14 @@
       "refs": {}
     },
     "GetEndpointAccessResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetExpressConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetExpressConfigurationResponse": {
       "base": null,
       "refs": {}
     },
@@ -563,10 +628,24 @@
       "base": null,
       "refs": {}
     },
+    "IamPrincipalInput": {
+      "base": "<p>An IAM role or IAM user, identified by its ARN.</p>",
+      "refs": {
+        "PrincipalInput$iam": "<p>An IAM role or IAM user.</p>"
+      }
+    },
+    "IamPrincipalOutput": {
+      "base": "<p>An IAM role or IAM user in a role association.</p>",
+      "refs": {
+        "PrincipalOutput$iam": "<p>An IAM role or IAM user.</p>"
+      }
+    },
     "IamRoleArn": {
       "base": null,
       "refs": {
         "CreateScheduledActionRequest$roleArn": "<p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html\">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>",
+        "IamPrincipalInput$arn": "<p>The ARN of the IAM role or IAM user. The principal must be in the same account as the caller.</p>",
+        "IamPrincipalOutput$arn": "<p>The ARN of the IAM role or IAM user.</p>",
         "IamRoleArnList$member": null,
         "ScheduledActionResponse$roleArn": "<p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html\">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>",
         "UpdateScheduledActionRequest$roleArn": "<p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html\">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>"
@@ -578,6 +657,12 @@
         "CreateNamespaceRequest$iamRoles": "<p>A list of IAM roles to associate with the namespace.</p>",
         "Namespace$iamRoles": "<p>A list of IAM roles to associate with the namespace.</p>",
         "UpdateNamespaceRequest$iamRoles": "<p>A list of IAM roles to associate with the namespace. This parameter must be updated together with <code>defaultIamRoleArn</code>.</p>"
+      }
+    },
+    "IamUniqueId": {
+      "base": null,
+      "refs": {
+        "IamPrincipalOutput$resolvedUniqueId": "<p>The unique ID that IAM assigned to the principal. Amazon Redshift looks up this ID from the principal ARN when it creates the association. Role IDs begin with <code>AROA</code>, and user IDs begin with <code>AIDA</code>. The association is tied to this ID. A deleted and recreated IAM principal with the same ARN doesn't inherit the previous principal's association. The response omits this field when an idempotent <code>DeleteRoleAssociation</code> request finds no existing association.</p>"
       }
     },
     "IdentityConfiguration": {
@@ -617,10 +702,12 @@
         "DeleteNamespaceRequest$finalSnapshotRetentionPeriod": "<p>How long to retain the final snapshot.</p>",
         "Endpoint$port": "<p>The port that Amazon Redshift Serverless listens on.</p>",
         "EndpointAccess$port": "<p>The port number on which Amazon Redshift Serverless accepts incoming connections.</p>",
+        "ExpressConfiguration$maxCapacity": "<p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). The response omits this field when no maximum capacity is set. In that case, capacity scales up to 512 RPUs.</p>",
         "GetCredentialsRequest$durationSeconds": "<p>The number of seconds until the returned temporary password expires. The minimum is 900 seconds, and the maximum is 3600 seconds.</p>",
         "Snapshot$snapshotRetentionPeriod": "<p>The period of time, in days, of how long the snapshot is retained.</p>",
         "Snapshot$snapshotRemainingDays": "<p>The amount of days until the snapshot is deleted.</p>",
         "SnapshotCopyConfiguration$snapshotRetentionPeriod": "<p>The retention period of snapshots that are copied to the destination Amazon Web Services Region.</p>",
+        "UpdateExpressConfigurationRequest$maxCapacity": "<p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify <code>-1</code>. Without a maximum capacity, capacity scales up to 512 RPUs.</p>",
         "UpdateSnapshotCopyConfigurationRequest$snapshotRetentionPeriod": "<p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>",
         "UpdateSnapshotRequest$retentionPeriod": "<p>The new retention period of the snapshot.</p>",
         "UpdateWorkgroupRequest$baseCapacity": "<p>The new base data warehouse capacity in Redshift Processing Units (RPUs).</p>",
@@ -656,6 +743,7 @@
       "refs": {
         "CreateNamespaceRequest$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>",
         "CreateSnapshotCopyConfigurationRequest$destinationKmsKeyId": "<p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>",
+        "LoggingConfiguration$s3TableKmsKeyId": "<p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys). Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>",
         "Namespace$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>",
         "RestoreFromSnapshotRequest$adminPasswordSecretKmsKeyId": "<p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>",
         "Snapshot$kmsKeyId": "<p>The unique identifier of the KMS key used to encrypt the snapshot.</p>",
@@ -775,6 +863,14 @@
       "base": null,
       "refs": {}
     },
+    "ListRoleAssociationsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListRoleAssociationsResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListScheduledActionsRequest": {
       "base": null,
       "refs": {}
@@ -884,6 +980,7 @@
     "LogDestinationType": {
       "base": "<p>Destination type for log publishing.</p>",
       "refs": {
+        "LoggingConfiguration$logDestinationType": "<p>The destination for the log data. Valid values:</p> <ul> <li> <p> <code>cloudwatch</code> - Exports audit logs to Amazon CloudWatch. This is the default.</p> </li> <li> <p> <code>s3table</code> - Publishes system tables to Amazon S3 Tables.</p> </li> </ul>",
         "UpdateNamespaceRequest$logDestinationType": "<p>The destination for the log data. Valid values are <code>s3table</code> and <code>cloudwatch</code>.</p> <p>Set this to <code>s3table</code> to manage Amazon S3 Tables system-table publishing for the namespace.</p>"
       }
     },
@@ -897,8 +994,22 @@
       "base": null,
       "refs": {
         "CreateNamespaceRequest$logExports": "<p>The types of logs the namespace can export. Available export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>",
+        "LoggingConfiguration$logExports": "<p>The types of logs to export to Amazon CloudWatch. Available export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>. Specify an empty list to stop exporting logs. Required when <code>logDestinationType</code> is <code>cloudwatch</code> or omitted. Can't be specified when <code>logDestinationType</code> is <code>s3table</code>.</p>",
+        "LoggingConfigurationStatus$logExports": "<p>The types of logs exported to Amazon CloudWatch for Amazon Redshift Serverless with express configuration. An empty list means no logs are exported.</p>",
         "Namespace$logExports": "<p>The types of logs the namespace can export. Available export types are User log, Connection log, and User activity log.</p>",
         "UpdateNamespaceRequest$logExports": "<p>The types of logs the namespace can export. The export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>"
+      }
+    },
+    "LoggingConfiguration": {
+      "base": "<p>Specifies a change to the logging configuration of Amazon Redshift Serverless with express configuration. <code>logDestinationType</code> selects the destination. When it is <code>s3table</code>, the S3 Tables members apply. Omit <code>logExports</code> in this case. When it is <code>cloudwatch</code> or omitted, <code>logExports</code> is required. Omit the S3 Tables members in this case.</p>",
+      "refs": {
+        "UpdateExpressConfigurationRequest$loggingConfiguration": "<p>The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.</p>"
+      }
+    },
+    "LoggingConfigurationStatus": {
+      "base": "<p>The current logging configuration of Amazon Redshift Serverless with express configuration.</p>",
+      "refs": {
+        "ExpressConfiguration$loggingConfiguration": "<p>The logging configuration of Amazon Redshift Serverless with express configuration: the audit logs exported to Amazon CloudWatch and the status of publishing system tables to Amazon S3 Tables.</p>"
       }
     },
     "Long": {
@@ -1079,6 +1190,27 @@
         "PerformanceTarget$status": "<p>Whether the price performance target is enabled for the workgroup.</p>"
       }
     },
+    "PrincipalInput": {
+      "base": "<p>An identity principal to associate with or remove from a role type. Only IAM principals are supported.</p>",
+      "refs": {
+        "CreateRoleAssociationRequest$principal": "<p>The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.</p>",
+        "DeleteRoleAssociationRequest$principal": "<p>The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.</p>"
+      }
+    },
+    "PrincipalOutput": {
+      "base": "<p>An identity principal returned in a role association.</p>",
+      "refs": {
+        "CreateRoleAssociationResponse$principal": "<p>The associated principal, including its resolved unique ID.</p>",
+        "DeleteRoleAssociationResponse$principal": "<p>The principal from the request. If the request removed an existing association, the response includes its resolved unique ID. If no association existed, the response omits the resolved unique ID.</p>",
+        "PrincipalOutputList$member": null
+      }
+    },
+    "PrincipalOutputList": {
+      "base": null,
+      "refs": {
+        "RoleAssociationEntry$principals": "<p>The principals associated with the role type.</p>"
+      }
+    },
     "PutResourcePolicyRequest": {
       "base": null,
       "refs": {}
@@ -1189,9 +1321,33 @@
       "base": null,
       "refs": {}
     },
+    "RoleAssociationEntry": {
+      "base": "<p>A system-defined role and the principals associated with it.</p>",
+      "refs": {
+        "RoleAssociationList$member": null
+      }
+    },
+    "RoleAssociationList": {
+      "base": null,
+      "refs": {
+        "ListRoleAssociationsResponse$roleAssociations": "<p>The existing role associations, grouped by role type. The list is empty when no associations match the request.</p>"
+      }
+    },
+    "RoleTypeName": {
+      "base": null,
+      "refs": {
+        "CreateRoleAssociationRequest$roleType": "<p>The case-sensitive system-defined role to associate the principal with. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. On the express configuration, <code>sys:operator</code>, <code>sys:dba</code>, and <code>sys:superuser</code> give the same permissions.</p>",
+        "CreateRoleAssociationResponse$roleType": "<p>The system-defined role the principal is associated with.</p>",
+        "DeleteRoleAssociationRequest$roleType": "<p>The case-sensitive system-defined role to remove the principal from. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>.</p>",
+        "DeleteRoleAssociationResponse$roleType": "<p>The system-defined role specified in the request.</p>",
+        "ListRoleAssociationsRequest$roleType": "<p>The case-sensitive system-defined role to list principals for. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. When omitted, returns all existing role associations for the target, grouped by role type.</p>",
+        "RoleAssociationEntry$roleType": "<p>The system-defined role.</p>"
+      }
+    },
     "S3TableAction": {
       "base": "<p>Action to perform for S3 Table log publishing.</p>",
       "refs": {
+        "LoggingConfiguration$s3TableAction": "<p>Whether to enable or disable publishing system tables to Amazon S3 Tables. Valid values are <code>Enable</code> and <code>Disable</code>, and they are case-sensitive. When omitted, defaults to <code>Enable</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>",
         "UpdateNamespaceRequest$s3TableAction": "<p>Whether to enable or disable Amazon S3 Tables publishing. Valid values are <code>Enable</code> and <code>Disable</code>, matched case-insensitively.</p> <p>When omitted, defaults to <code>Enable</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>"
       }
     },
@@ -1205,6 +1361,7 @@
     "S3TableLastIngestionTimeMap": {
       "base": "<p>Map of system table name to the last ingestion time (ISO-8601) for that table.</p>",
       "refs": {
+        "ExpressS3TablePublishStatus$lastIngestionTimes": "<p>A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that hasn't been ingested yet is absent from the map. Use it to judge data freshness.</p>",
         "S3TablePublishStatus$lastIngestionTimes": "<p>A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that has not yet been ingested is absent from the map. Use it to judge data freshness.</p>"
       }
     },
@@ -1217,6 +1374,8 @@
     "S3TableNameList": {
       "base": "<p>List of system table names (or &quot;all&quot;) to publish to S3 Tables. Sized to hold the full SYS_* universe (28+ today, grows as new views are onboarded) plus headroom.</p>",
       "refs": {
+        "ExpressS3TablePublishStatus$s3Tables": "<p>The system tables currently being published.</p>",
+        "LoggingConfiguration$s3TableNames": "<p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>, in lowercase. Omitting this field, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>",
         "S3TablePublishStatus$s3Tables": "<p>The system tables currently being published.</p>",
         "UpdateNamespaceRequest$s3TableNames": "<p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>.</p> <p>Omitting this parameter, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names.</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>"
       }
@@ -1388,6 +1547,9 @@
         "EndpointAccess$workgroupName": "<p>The name of the workgroup associated with the endpoint.</p>",
         "EndpointAccess$address": "<p>The DNS address of the endpoint.</p>",
         "EndpointAccess$endpointArn": "<p>The Amazon Resource Name (ARN) of the VPC endpoint.</p>",
+        "ExpressConfiguration$workgroupArn": "<p>The Amazon Resource Name (ARN) of the default endpoint, in the form <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>.</p>",
+        "ExpressConfiguration$dbName": "<p>The name of the database. The value is always <code>dev</code>.</p>",
+        "ExpressS3TablePublishStatus$s3TableNamespace": "<p>The identifier of the namespace in the S3 table bucket that holds the published tables.</p>",
         "GetEndpointAccessRequest$endpointName": "<p>The name of the VPC endpoint to return information for.</p>",
         "GetIdentityCenterAuthTokenResponse$token": "<p>The Identity Center authentication token that can be used to access data in the specified workgroups.</p> <p>This token contains the Identity Center identity information and is encrypted for secure transmission.</p>",
         "GetRecoveryPointRequest$recoveryPointId": "<p>The unique identifier of the recovery point to return information for.</p>",
@@ -1716,6 +1878,14 @@
       "refs": {}
     },
     "UpdateEndpointAccessResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateExpressConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateExpressConfigurationResponse": {
       "base": null,
       "refs": {}
     },

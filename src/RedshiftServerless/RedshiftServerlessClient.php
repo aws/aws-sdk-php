@@ -89,6 +89,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createReservation(array{capacity?: int, offeringId?: string, clientToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createReservationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createReservationAsync(array{capacity?: int, offeringId?: string, clientToken?: string, ...} $args = [])
+ * @method \Aws\Result createRoleAssociation(array $args = [])
+ * @phpstan-method \Aws\Result createRoleAssociation(array{targetArn?: string, roleType?: string, principal?: array{iam?: array{arn?: string, ...}, ...}, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise createRoleAssociationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createRoleAssociationAsync(array{targetArn?: string, roleType?: string, principal?: array{iam?: array{arn?: string, ...}, ...}, ...} $args = [])
  * @method \Aws\Result createScheduledAction(array $args = [])
  * @phpstan-method \Aws\Result createScheduledAction(array{
  *     scheduledActionName?: string,
@@ -225,6 +229,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteResourcePolicy(array{resourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteResourcePolicyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteResourcePolicyAsync(array{resourceArn?: string, ...} $args = [])
+ * @method \Aws\Result deleteRoleAssociation(array $args = [])
+ * @phpstan-method \Aws\Result deleteRoleAssociation(array{targetArn?: string, roleType?: string, principal?: array{iam?: array{arn?: string, ...}, ...}, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteRoleAssociationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteRoleAssociationAsync(array{targetArn?: string, roleType?: string, principal?: array{iam?: array{arn?: string, ...}, ...}, ...} $args = [])
  * @method \Aws\Result deleteScheduledAction(array $args = [])
  * @phpstan-method \Aws\Result deleteScheduledAction(array{scheduledActionName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteScheduledActionAsync(array $args = [])
@@ -257,6 +265,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getEndpointAccess(array{endpointName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getEndpointAccessAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getEndpointAccessAsync(array{endpointName?: string, ...} $args = [])
+ * @method \Aws\Result getExpressConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result getExpressConfiguration(array{...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getExpressConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getExpressConfigurationAsync(array{...} $args = [])
  * @method \Aws\Result getIdentityCenterAuthToken(array $args = [])
  * @phpstan-method \Aws\Result getIdentityCenterAuthToken(array{workgroupNames?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getIdentityCenterAuthTokenAsync(array $args = [])
@@ -375,6 +387,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listReservations(array{nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listReservationsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listReservationsAsync(array{nextToken?: string, maxResults?: int, ...} $args = [])
+ * @method \Aws\Result listRoleAssociations(array $args = [])
+ * @phpstan-method \Aws\Result listRoleAssociations(array{targetArn?: string, roleType?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listRoleAssociationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listRoleAssociationsAsync(array{targetArn?: string, roleType?: string, ...} $args = [])
  * @method \Aws\Result listScheduledActions(array $args = [])
  * @phpstan-method \Aws\Result listScheduledActions(array{nextToken?: string, maxResults?: int, namespaceName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listScheduledActionsAsync(array $args = [])
@@ -553,6 +569,36 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateEndpointAccess(array{endpointName?: string, vpcSecurityGroupIds?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateEndpointAccessAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateEndpointAccessAsync(array{endpointName?: string, vpcSecurityGroupIds?: list<string>, ...} $args = [])
+ * @method \Aws\Result updateExpressConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result updateExpressConfiguration(array{
+ *     configParameters?: list<array{parameterKey?: string, parameterValue?: string, ...}>,
+ *     maxCapacity?: int,
+ *     loggingConfiguration?: array{
+ *         logExports?: list<'connectionlog'|'useractivitylog'|'userlog'>,
+ *         logDestinationType?: 'cloudwatch'|'s3table',
+ *         s3TableAction?: 'Disable'|'Enable',
+ *         s3TableNames?: list<string>,
+ *         s3TableKmsKeyId?: string,
+ *         s3TableGranularity?: 'account'|'workgroup',
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateExpressConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateExpressConfigurationAsync(array{
+ *     configParameters?: list<array{parameterKey?: string, parameterValue?: string, ...}>,
+ *     maxCapacity?: int,
+ *     loggingConfiguration?: array{
+ *         logExports?: list<'connectionlog'|'useractivitylog'|'userlog'>,
+ *         logDestinationType?: 'cloudwatch'|'s3table',
+ *         s3TableAction?: 'Disable'|'Enable',
+ *         s3TableNames?: list<string>,
+ *         s3TableKmsKeyId?: string,
+ *         s3TableGranularity?: 'account'|'workgroup',
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateLakehouseConfiguration(array $args = [])
  * @phpstan-method \Aws\Result updateLakehouseConfiguration(array{
  *     namespaceName?: string,

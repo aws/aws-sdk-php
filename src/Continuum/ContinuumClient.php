@@ -65,6 +65,8 @@ use Aws\AwsClient;
  *         s3?: array{bucket?: string, roleArn?: string, externalId?: string, ...},
  *         ...,
  *     },
+ *     kmsKeyId?: string,
+ *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createIntegrationAsync(array $args = [])
@@ -77,6 +79,56 @@ use Aws\AwsClient;
  *         s3?: array{bucket?: string, roleArn?: string, externalId?: string, ...},
  *         ...,
  *     },
+ *     kmsKeyId?: string,
+ *     tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createPackageDecision(array $args = [])
+ * @phpstan-method \Aws\Result createPackageDecision(array{purl?: string, clientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise createPackageDecisionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createPackageDecisionAsync(array{purl?: string, clientToken?: string, ...} $args = [])
+ * @method \Aws\Result createSupplyChainPolicy(array $args = [])
+ * @phpstan-method \Aws\Result createSupplyChainPolicy(array{
+ *     policy?: array{name?: string, description?: string, rules?: list<array>, ...},
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createSupplyChainPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createSupplyChainPolicyAsync(array{
+ *     policy?: array{name?: string, description?: string, rules?: list<array>, ...},
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createSupplyChainPolicyException(array $args = [])
+ * @phpstan-method \Aws\Result createSupplyChainPolicyException(array{
+ *     exception?: array{
+ *         name?: string,
+ *         policyArn?: string,
+ *         ruleIds?: list<string>,
+ *         package?: array{ecosystem?: string, name?: string, version?: string, versionRange?: string, ...},
+ *         justification?: string,
+ *         expiresAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createSupplyChainPolicyExceptionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createSupplyChainPolicyExceptionAsync(array{
+ *     exception?: array{
+ *         name?: string,
+ *         policyArn?: string,
+ *         ruleIds?: list<string>,
+ *         package?: array{ecosystem?: string, name?: string, version?: string, versionRange?: string, ...},
+ *         justification?: string,
+ *         expiresAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
+ *     clientToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result deleteCollector(array $args = [])
@@ -91,6 +143,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteIntegration(array{integrationId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteIntegrationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteIntegrationAsync(array{integrationId?: string, ...} $args = [])
+ * @method \Aws\Result deleteSupplyChainPolicy(array $args = [])
+ * @phpstan-method \Aws\Result deleteSupplyChainPolicy(array{id?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteSupplyChainPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteSupplyChainPolicyAsync(array{id?: string, ...} $args = [])
+ * @method \Aws\Result deleteSupplyChainPolicyException(array $args = [])
+ * @phpstan-method \Aws\Result deleteSupplyChainPolicyException(array{id?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteSupplyChainPolicyExceptionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteSupplyChainPolicyExceptionAsync(array{id?: string, ...} $args = [])
  * @method \Aws\Result disassociateCollector(array $args = [])
  * @phpstan-method \Aws\Result disassociateCollector(array{environmentId?: string, collectorArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise disassociateCollectorAsync(array $args = [])
@@ -127,10 +187,30 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getIntegration(array{integrationId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getIntegrationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getIntegrationAsync(array{integrationId?: string, ...} $args = [])
+ * @method \Aws\Result getPackageDecision(array $args = [])
+ * @phpstan-method \Aws\Result getPackageDecision(array{decisionId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getPackageDecisionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getPackageDecisionAsync(array{decisionId?: string, ...} $args = [])
  * @method \Aws\Result getResourcePolicy(array $args = [])
  * @phpstan-method \Aws\Result getResourcePolicy(array{arn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getResourcePolicyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getResourcePolicyAsync(array{arn?: string, ...} $args = [])
+ * @method \Aws\Result getSupplyChainManagedPolicy(array $args = [])
+ * @phpstan-method \Aws\Result getSupplyChainManagedPolicy(array{id?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getSupplyChainManagedPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getSupplyChainManagedPolicyAsync(array{id?: string, ...} $args = [])
+ * @method \Aws\Result getSupplyChainPolicy(array $args = [])
+ * @phpstan-method \Aws\Result getSupplyChainPolicy(array{id?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getSupplyChainPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getSupplyChainPolicyAsync(array{id?: string, ...} $args = [])
+ * @method \Aws\Result getSupplyChainPolicyException(array $args = [])
+ * @phpstan-method \Aws\Result getSupplyChainPolicyException(array{id?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getSupplyChainPolicyExceptionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getSupplyChainPolicyExceptionAsync(array{id?: string, ...} $args = [])
+ * @method \Aws\Result getVulnerability(array $args = [])
+ * @phpstan-method \Aws\Result getVulnerability(array{vulnerabilityId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getVulnerabilityAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getVulnerabilityAsync(array{vulnerabilityId?: string, ...} $args = [])
  * @method \Aws\Result listAssociatedCollectors(array $args = [])
  * @phpstan-method \Aws\Result listAssociatedCollectors(array{environmentId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAssociatedCollectorsAsync(array $args = [])
@@ -173,6 +253,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listCollectors(array{...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listCollectorsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listCollectorsAsync(array{...} $args = [])
+ * @method \Aws\Result listDecisionEvidence(array $args = [])
+ * @phpstan-method \Aws\Result listDecisionEvidence(array{decisionId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listDecisionEvidenceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listDecisionEvidenceAsync(array{decisionId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \Aws\Result listEnvironments(array $args = [])
  * @phpstan-method \Aws\Result listEnvironments(array{maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listEnvironmentsAsync(array $args = [])
@@ -181,6 +265,34 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listIntegrations(array{maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listIntegrationsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listIntegrationsAsync(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listPackageDecisions(array $args = [])
+ * @phpstan-method \Aws\Result listPackageDecisions(array{
+ *     completedAfter?: int|string|\DateTimeInterface,
+ *     completedBefore?: int|string|\DateTimeInterface,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPackageDecisionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPackageDecisionsAsync(array{
+ *     completedAfter?: int|string|\DateTimeInterface,
+ *     completedBefore?: int|string|\DateTimeInterface,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listSupplyChainPolicies(array $args = [])
+ * @phpstan-method \Aws\Result listSupplyChainPolicies(array{policyType?: 'CUSTOMER_MANAGED'|'SERVICE_MANAGED', maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listSupplyChainPoliciesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listSupplyChainPoliciesAsync(array{policyType?: 'CUSTOMER_MANAGED'|'SERVICE_MANAGED', maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listSupplyChainPolicyExceptions(array $args = [])
+ * @phpstan-method \Aws\Result listSupplyChainPolicyExceptions(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listSupplyChainPolicyExceptionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listSupplyChainPolicyExceptionsAsync(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listTagsForResource(array $args = [])
+ * @phpstan-method \Aws\Result listTagsForResource(array{resourceArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array{resourceArn?: string, ...} $args = [])
  * @method \Aws\Result putResourcePolicy(array $args = [])
  * @phpstan-method \Aws\Result putResourcePolicy(array{arn?: string, policy?: string, expectedRevisionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putResourcePolicyAsync(array $args = [])
@@ -189,6 +301,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result startIntegrationAuthorization(array{providerType?: 'GITHUB', name?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise startIntegrationAuthorizationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise startIntegrationAuthorizationAsync(array{providerType?: 'GITHUB', name?: string, ...} $args = [])
+ * @method \Aws\Result tagResource(array $args = [])
+ * @phpstan-method \Aws\Result tagResource(array{resourceArn?: string, tags?: array<string, string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise tagResourceAsync(array{resourceArn?: string, tags?: array<string, string>, ...} $args = [])
+ * @method \Aws\Result untagResource(array $args = [])
+ * @phpstan-method \Aws\Result untagResource(array{resourceArn?: string, tagKeys?: list<string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise untagResourceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise untagResourceAsync(array{resourceArn?: string, tagKeys?: list<string>, ...} $args = [])
  * @method \Aws\Result updateCollector(array $args = [])
  * @phpstan-method \Aws\Result updateCollector(array{
  *     collectorId?: string,
@@ -227,6 +347,38 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise updateIntegrationAsync(array{
  *     integrationId?: string,
  *     providerConfiguration?: array{s3?: array{roleArn?: string, externalId?: string, ...}, ...},
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateSupplyChainPolicy(array $args = [])
+ * @phpstan-method \Aws\Result updateSupplyChainPolicy(array{id?: string, policy?: array{name?: string, description?: string, rules?: list<array>, ...}, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateSupplyChainPolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateSupplyChainPolicyAsync(array{id?: string, policy?: array{name?: string, description?: string, rules?: list<array>, ...}, ...} $args = [])
+ * @method \Aws\Result updateSupplyChainPolicyException(array $args = [])
+ * @phpstan-method \Aws\Result updateSupplyChainPolicyException(array{
+ *     id?: string,
+ *     exception?: array{
+ *         name?: string,
+ *         policyArn?: string,
+ *         ruleIds?: list<string>,
+ *         package?: array{ecosystem?: string, name?: string, version?: string, versionRange?: string, ...},
+ *         justification?: string,
+ *         expiresAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateSupplyChainPolicyExceptionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateSupplyChainPolicyExceptionAsync(array{
+ *     id?: string,
+ *     exception?: array{
+ *         name?: string,
+ *         policyArn?: string,
+ *         ruleIds?: list<string>,
+ *         package?: array{ecosystem?: string, name?: string, version?: string, versionRange?: string, ...},
+ *         justification?: string,
+ *         expiresAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  */

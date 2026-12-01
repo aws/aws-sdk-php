@@ -1,0 +1,2010 @@
+{
+  "version": "1.0",
+  "examples": {
+    "AcceptInvitation": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "status": "ACTIVE"
+        },
+        "description": "Accepts the invitation to connect the payments team's member account to the governance environment with the AWS Assurance service-linked role.",
+        "id": "example-1",
+        "title": "Accept an invitation"
+      }
+    ],
+    "AssignPermissionSet": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888",
+          "principalId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE12345",
+          "principalType": "USER",
+          "scopes": [
+            {
+              "type": "PROJECT",
+              "id": "payments-prod"
+            }
+          ]
+        },
+        "output": {
+          "assignmentIds": [
+            "a1b2c3d4-5678-90ab-cdef-EXAMPLE99999"
+          ]
+        },
+        "description": "Assigns the payments auditor permission set to an auditor's IAM Identity Center user, scoped to the payments-prod project.",
+        "id": "example-1",
+        "title": "Assign a permission set"
+      }
+    ],
+    "BatchGetComment": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "keys": [
+            {
+              "commentId": "1773484200000",
+              "controlId": "8.2.1",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4"
+            }
+          ],
+          "project": "payments-prod"
+        },
+        "output": {
+          "errors": [],
+          "comments": [
+            {
+              "addedBy": "arn:aws:iam::111122223333:role/AssuranceAuditor",
+              "commentId": "1773484200000",
+              "content": "Evidence attached; the Q1 cardholder data environment scan is complete.",
+              "controlId": "8.2.1",
+              "createdAt": "2026-03-14T10:30:00Z",
+              "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "project": "payments-prod",
+              "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666",
+              "updatedAt": "2026-03-14T11:15:00Z"
+            }
+          ]
+        },
+        "description": "Retrieves several comments on a control in one request during the PCI DSS review.",
+        "id": "example-1",
+        "title": "Batch get comments on a control"
+      }
+    ],
+    "BatchGetControl": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "keys": [
+            {
+              "controlId": "8.2.1",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4"
+            },
+            {
+              "controlId": "99.1.1",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4"
+            }
+          ]
+        },
+        "output": {
+          "errors": [
+            {
+              "key": {
+                "controlId": "99.1.1",
+                "framework": "AWS:PCI-DSS",
+                "frameworkVersion": "4"
+              },
+              "code": "NOT_FOUND",
+              "message": "No control was found for the requested key in this framework version."
+            }
+          ],
+          "controls": [
+            {
+              "type": "MANAGED",
+              "controlId": "8.2.1",
+              "controlIntents": [
+                "identityAuthenticationConfiguration"
+              ],
+              "description": "All users are assigned a unique ID before access to system components or cardholder data is allowed. Applicability Notes This requirement is not intended to apply to user accounts within point-of-sale terminals that have access to only one card number at a time to facilitate a single transaction (such as IDs used by cashiers on point-of-sale terminals).\n\nPurpose:\nThe ability to trace actions performed on a computer system to an individual establishes accountability and traceability and is fundamental to establishing effective access controls. By ensuring each user is uniquely identified, instead of using one ID for several employees, an organization can maintain individual responsibility for actions and an effective record in the audit log per employee. In addition, this will assist with issue resolution and containment when misuse or malicious intent occurs.",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "groupId": "8.",
+              "requirements": [
+                {
+                  "description": "Each user with access to system components or cardholder data is assigned a unique ID that is not shared with any other user. (This does not apply to user accounts within point-of-sale terminals that have access to only one card number at a time to facilitate a single transaction.)",
+                  "id": "8.2.1-R1"
+                },
+                {
+                  "description": "A unique user ID is assigned to each user before that user is permitted access to system components or cardholder data.",
+                  "id": "8.2.1-R2"
+                }
+              ],
+              "status": "ACTIVE",
+              "title": "User identification and related accounts for users and administrators are strictly managed throughout an accounts lifecycle.",
+              "workflowType": "automated-scan"
+            }
+          ]
+        },
+        "description": "Retrieves several PCI DSS controls in one request while scoping the payments-prod assessment, with any control that could not be returned reported per item.",
+        "id": "example-1",
+        "title": "Batch get controls"
+      }
+    ],
+    "BatchGetTask": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "keys": [
+            {
+              "controlId": "8.2.1",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666"
+            },
+            {
+              "controlId": "8.2.1",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+            }
+          ],
+          "project": "payments-prod"
+        },
+        "output": {
+          "errors": [],
+          "tasks": [
+            {
+              "controlId": "8.2.1",
+              "createdAt": "2026-03-14T09:30:00Z",
+              "createdBy": "Assurance",
+              "description": "Replace the shared payments-prod database account with per-user IDs so every user is assigned a unique ID before access is granted.",
+              "dueAt": "2026-03-21T09:30:00Z",
+              "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "priority": "HIGH",
+              "project": "payments-prod",
+              "status": "COMPLETED",
+              "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666",
+              "title": "Assign unique user IDs for payments-prod database access",
+              "updatedAt": "2026-03-15T14:45:00Z"
+            },
+            {
+              "controlId": "8.2.1",
+              "createdAt": "2026-03-14T09:35:00Z",
+              "createdBy": "Assurance",
+              "description": "Document the payments-prod unique user ID standard so the PCI-DSS control has supporting evidence.",
+              "dueAt": "2026-03-28T09:30:00Z",
+              "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "priority": "MEDIUM",
+              "project": "payments-prod",
+              "status": "OPEN",
+              "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888",
+              "title": "Document the payments-prod unique user ID standard for PCI-DSS 8.2.1",
+              "updatedAt": "2026-03-14T09:35:00Z"
+            }
+          ]
+        },
+        "description": "Retrieves several payments-prod PCI-DSS remediation tasks in one request instead of calling GetTask for each.",
+        "id": "example-1",
+        "title": "Get multiple tasks"
+      }
+    ],
+    "Chat": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "expectedSequenceNumber": 2,
+          "message": "Summarize the open controls in my PCI-DSS assessment.",
+          "sessionId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+        },
+        "output": {
+          "eventStream": {
+            "chunk": {
+              "message": "Your payments-prod assessment has 3 open controls awaiting evidence."
+            }
+          },
+          "sequenceNumber": 3,
+          "sessionId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+        },
+        "description": "Sends a follow-up question to the AWS Assurance agent to review the open controls in a PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Continue a chat session"
+      }
+    ],
+    "CreateComment": [
+      {
+        "input": {
+          "content": "Attach the Q1 cardholder data environment scan as evidence for this control.",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod",
+          "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666"
+        },
+        "output": {
+          "commentId": "1773484200000"
+        },
+        "description": "Adds a reviewer note to a control in the payments-prod project's PCI DSS assessment.",
+        "id": "example-1",
+        "title": "Add a comment to a control"
+      }
+    ],
+    "CreateControl": [
+      {
+        "input": {
+          "controlId": "PAY-1.1",
+          "controlIntents": [
+            "storageEncryptionConfiguration"
+          ],
+          "description": "Requires that stored cardholder data is encrypted with a customer-managed key.",
+          "displayOrder": 1,
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0",
+          "parentControlId": "PAY-1",
+          "requirements": [
+            {
+              "description": "Confirm that storage holding cardholder data has encryption enabled.",
+              "id": "PAY-1.1-R1"
+            }
+          ],
+          "title": "Encrypt cardholder data at rest",
+          "workflowType": "automated-scan"
+        },
+        "output": {},
+        "description": "Creates a leaf control in the payments team's custom framework while it is still a draft, with a requirement the payments-prod assessment will score.",
+        "id": "example-1",
+        "title": "Create a control"
+      }
+    ],
+    "CreateControlGroup": [
+      {
+        "input": {
+          "controlId": "PAY-1",
+          "description": "Custom controls the payments team tracks for cardholder data handling.",
+          "displayOrder": 1,
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0",
+          "title": "Payments data protection"
+        },
+        "output": {},
+        "description": "Creates a control group in the payments team's custom framework while it is still a draft, to organize the controls it will track for payments-prod alongside PCI DSS.",
+        "id": "example-1",
+        "title": "Create a control group"
+      }
+    ],
+    "CreateEnvironment": [
+      {
+        "input": {
+          "description": "Governance environment for the payments team's PCI-DSS assessment.",
+          "domainPrefix": "payments-prod",
+          "environmentName": "payments-governance",
+          "environmentScope": "SINGLE_ACCOUNT"
+        },
+        "output": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "description": "Creates a single-account governance environment for the payments team to run its PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Create a governance environment"
+      }
+    ],
+    "CreateEnvironmentConnection": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "providerConfig": {
+            "s3": {
+              "expectedBucketOwner": "111122223333",
+              "sourceUri": "s3://payments-prod-evidence/pci-dss/"
+            }
+          }
+        },
+        "output": {
+          "status": "ACTIVE"
+        },
+        "description": "Creates an Amazon S3 connection so the payments team can collect PCI-DSS evidence from a bucket into the governance environment.",
+        "id": "example-1",
+        "title": "Create an S3 evidence connection"
+      }
+    ],
+    "CreateFramework": [
+      {
+        "input": {
+          "description": "Custom control framework for the payments team PCI-DSS v4 assessment.",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0",
+          "title": "Payments PCI-DSS v4 Framework"
+        },
+        "output": {
+          "framework": {
+            "type": "CUSTOM",
+            "createdAt": "2026-03-14T09:30:00Z",
+            "description": "Custom control framework for the payments team PCI-DSS v4 assessment.",
+            "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "frameworkName": "payments-pci-dss",
+            "frameworkVersion": "1.0",
+            "status": "PENDING",
+            "title": "Payments PCI-DSS v4 Framework"
+          }
+        },
+        "description": "Creates a custom PCI-DSS framework in a governance environment for the payments team assessment.",
+        "id": "example-1",
+        "title": "Create a custom framework"
+      }
+    ],
+    "CreateInvitation": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "inviteeAccountId": "444455556666"
+        },
+        "output": {
+          "expiresAt": "2026-03-21T09:30:00Z",
+          "status": "PENDING"
+        },
+        "description": "Invites the payments team's member account to connect to the governance environment running the PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Invite an account to an environment"
+      }
+    ],
+    "CreatePermissionSet": [
+      {
+        "input": {
+          "name": "Payments Auditor",
+          "description": "Access for the payments compliance team to review the PCI-DSS assessment and manage its projects.",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "permissions": [
+            "view_assessments",
+            "manage_projects"
+          ]
+        },
+        "output": {
+          "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+        },
+        "description": "Creates a permission set for the payments compliance team running a PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Create a permission set"
+      }
+    ],
+    "CreateProject": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod",
+          "resourceFilters": [
+            "tag:app=payments-prod",
+            "region:us-east-1 resourcetype:rds:db"
+          ]
+        },
+        "output": {
+          "project": "payments-prod",
+          "resourceFilters": [
+            "tag:app=payments-prod",
+            "region:us-east-1 resourcetype:rds:db"
+          ]
+        },
+        "description": "Creates the payments-prod project scoped to the account's payment-processing resources so a PCI-DSS assessment can track them.",
+        "id": "example-1",
+        "title": "Create a project"
+      }
+    ],
+    "DeleteComment": [
+      {
+        "input": {
+          "commentId": "1773484200000",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {},
+        "description": "Removes a comment from a control once its review note is no longer needed.",
+        "id": "example-1",
+        "title": "Delete a comment from a control"
+      }
+    ],
+    "DeleteControl": [
+      {
+        "input": {
+          "controlId": "PAY-1.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0"
+        },
+        "output": {},
+        "description": "Deletes a custom control from the payments team's draft framework, before it is published, once it no longer applies to the payments-prod assessment.",
+        "id": "example-1",
+        "title": "Delete a control"
+      }
+    ],
+    "DeleteControlGroup": [
+      {
+        "input": {
+          "controlId": "PAY-1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0"
+        },
+        "output": {},
+        "description": "Deletes an empty control group from the payments team's draft custom framework, before it is published, once its controls are no longer planned for payments-prod.",
+        "id": "example-1",
+        "title": "Delete a control group"
+      }
+    ],
+    "DeleteEnvironment": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {},
+        "description": "Deletes the payments team's governance environment once its PCI-DSS assessment is complete.",
+        "id": "example-1",
+        "title": "Delete a governance environment"
+      }
+    ],
+    "DeleteEnvironmentConnection": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "providerConfig": {
+            "s3": {
+              "sourceUri": "s3://payments-prod-evidence/pci-dss/"
+            }
+          }
+        },
+        "output": {},
+        "description": "Removes the Amazon S3 evidence connection from the payments team's governance environment.",
+        "id": "example-1",
+        "title": "Delete an S3 evidence connection"
+      }
+    ],
+    "DeleteEvidence": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "project": "payments-prod"
+        },
+        "output": {},
+        "description": "Removes the user access review evidence from the payments-prod project.",
+        "id": "example-1",
+        "title": "Delete an evidence item"
+      }
+    ],
+    "DeleteFramework": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0"
+        },
+        "output": {},
+        "description": "Deletes a published custom PCI-DSS framework that is no longer enabled for any project, together with its control groups and controls.",
+        "id": "example-1",
+        "title": "Delete a custom framework"
+      }
+    ],
+    "DeleteInvitation": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "inviteeAccountId": "444455556666"
+        },
+        "output": {},
+        "description": "Unlinks the payments team's member account from the governance environment after the PCI-DSS assessment concludes.",
+        "id": "example-1",
+        "title": "Delete an invitation or unlink an account"
+      }
+    ],
+    "DeletePermissionSet": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+        },
+        "output": {},
+        "description": "Deletes the payments auditor permission set after the PCI-DSS assessment is complete.",
+        "id": "example-1",
+        "title": "Delete a permission set"
+      }
+    ],
+    "DeleteProject": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod"
+        },
+        "output": {
+          "message": "Project deleted: payments-prod"
+        },
+        "description": "Deletes the payments-prod project and all of its associated resources after the PCI-DSS assessment is complete.",
+        "id": "example-1",
+        "title": "Delete a project"
+      }
+    ],
+    "DeregisterOrganizationDelegatedAdmin": [
+      {
+        "input": {
+          "accountId": "444455556666"
+        },
+        "output": {
+          "accountId": "444455556666",
+          "organizationId": "o-example12345"
+        },
+        "description": "Removes the delegated administrator for AWS Assurance after the payments team's PCI-DSS assessment is complete, returning administration to the management account.",
+        "id": "example-1",
+        "title": "Deregister the delegated administrator"
+      }
+    ],
+    "DisableFramework": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "project": "payments-prod"
+        },
+        "description": "Disables the PCI-DSS framework for the payments-prod project once the assessment is complete, so its controls are no longer evaluated.",
+        "id": "example-1",
+        "title": "Disable a framework for a project"
+      }
+    ],
+    "EnableFramework": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "type": "MANAGED",
+          "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "description": "Enables the PCI-DSS framework for the payments-prod project so its controls are assessed in the governance environment.",
+        "id": "example-1",
+        "title": "Enable a framework for a project"
+      }
+    ],
+    "GetAnnotation": [
+      {
+        "input": {
+          "assessmentId": "1773480600000",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "evidenceVersion": 1,
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "assessmentId": "1773480600000",
+          "controlId": "8.2.1",
+          "createdAt": "2026-03-14T09:30:00Z",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "evidenceVersion": 1,
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "notes": "Confirmed every payments-prod database user has a unique ID; this evidence satisfies the control.",
+          "project": "payments-prod"
+        },
+        "description": "Retrieves the reviewer note attached to a specific evidence version while auditing a PCI-DSS control.",
+        "id": "example-1",
+        "title": "Get an annotation"
+      }
+    ],
+    "GetAssessment": [
+      {
+        "input": {
+          "assessmentId": "1773480600000",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "assessmentId": "1773480600000",
+          "controlId": "8.2.1",
+          "createdAt": "2026-03-14T09:30:00Z",
+          "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "outcomePercentage": 75.0,
+          "project": "payments-prod",
+          "result": "1 of 2 requirements met, 1 partially met; one open remediation task remains.",
+          "status": "NEEDS_ATTENTION",
+          "updatedAt": "2026-03-14T10:15:00Z"
+        },
+        "description": "Retrieves the current status and score of a PCI-DSS assessment in the payments-prod project.",
+        "id": "example-1",
+        "title": "Get an assessment"
+      }
+    ],
+    "GetAssessmentReportContent": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "exportId": "a3f29c1d4b5e4a7c8d9e1a2b3c4d5e6f",
+          "project": "payments-prod"
+        },
+        "output": {
+          "content": "JVBERi0xLjQK",
+          "contentType": "application/pdf"
+        },
+        "id": "example-1",
+        "title": "Get the content of a finished assessment report"
+      }
+    ],
+    "GetAssessmentReportExport": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "exportId": "a3f29c1d4b5e4a7c8d9e1a2b3c4d5e6f",
+          "project": "payments-prod"
+        },
+        "output": {
+          "controlIds": [
+            "8.2.1"
+          ],
+          "createdAt": "2026-03-14T09:30:00Z",
+          "exportId": "a3f29c1d4b5e4a7c8d9e1a2b3c4d5e6f",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "status": "COMPLETED",
+          "updatedAt": "2026-03-14T09:35:00Z"
+        },
+        "id": "example-1",
+        "title": "Get an assessment report export"
+      }
+    ],
+    "GetChatMessages": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "sessionId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+        },
+        "output": {
+          "messages": [
+            {
+              "author": "user",
+              "content": "Summarize the open controls in my PCI-DSS assessment.",
+              "createdAt": "2026-03-14T09:30:00Z",
+              "sequenceNumber": 3
+            },
+            {
+              "author": "agent",
+              "content": "Your payments-prod assessment has 3 open controls awaiting evidence.",
+              "createdAt": "2026-03-14T09:30:05Z",
+              "sequenceNumber": 3
+            }
+          ]
+        },
+        "description": "Retrieves the messages in a chat session in chronological order to review a PCI-DSS assessment conversation.",
+        "id": "example-1",
+        "title": "Get chat session messages"
+      }
+    ],
+    "GetComment": [
+      {
+        "input": {
+          "commentId": "1773484200000",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "comment": {
+            "addedBy": "arn:aws:iam::111122223333:role/AssuranceAuditor",
+            "commentId": "1773484200000",
+            "content": "Evidence attached; the Q1 cardholder data environment scan is complete.",
+            "controlId": "8.2.1",
+            "createdAt": "2026-03-14T10:30:00Z",
+            "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "framework": "AWS:PCI-DSS",
+            "frameworkVersion": "4",
+            "project": "payments-prod",
+            "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666",
+            "updatedAt": "2026-03-14T11:15:00Z"
+          }
+        },
+        "description": "Retrieves a single comment on a control in the payments-prod PCI DSS assessment.",
+        "id": "example-1",
+        "title": "Get a comment on a control"
+      }
+    ],
+    "GetControl": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4"
+        },
+        "output": {
+          "control": {
+            "type": "MANAGED",
+            "controlId": "8.2.1",
+            "controlIntents": [
+              "identityAuthenticationConfiguration"
+            ],
+            "description": "All users are assigned a unique ID before access to system components or cardholder data is allowed. Applicability Notes This requirement is not intended to apply to user accounts within point-of-sale terminals that have access to only one card number at a time to facilitate a single transaction (such as IDs used by cashiers on point-of-sale terminals).\n\nPurpose:\nThe ability to trace actions performed on a computer system to an individual establishes accountability and traceability and is fundamental to establishing effective access controls. By ensuring each user is uniquely identified, instead of using one ID for several employees, an organization can maintain individual responsibility for actions and an effective record in the audit log per employee. In addition, this will assist with issue resolution and containment when misuse or malicious intent occurs.",
+            "framework": "AWS:PCI-DSS",
+            "frameworkVersion": "4",
+            "groupId": "8.",
+            "requirements": [
+              {
+                "description": "Each user with access to system components or cardholder data is assigned a unique ID that is not shared with any other user. (This does not apply to user accounts within point-of-sale terminals that have access to only one card number at a time to facilitate a single transaction.)",
+                "id": "8.2.1-R1"
+              },
+              {
+                "description": "A unique user ID is assigned to each user before that user is permitted access to system components or cardholder data.",
+                "id": "8.2.1-R2"
+              }
+            ],
+            "status": "ACTIVE",
+            "title": "User identification and related accounts for users and administrators are strictly managed throughout an accounts lifecycle.",
+            "workflowType": "automated-scan"
+          }
+        },
+        "description": "Retrieves one control from the PCI DSS framework so the payments team can review its requirements before assessing payments-prod.",
+        "id": "example-1",
+        "title": "Get a PCI DSS control"
+      }
+    ],
+    "GetControlGroup": [
+      {
+        "input": {
+          "controlId": "8.",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4"
+        },
+        "output": {
+          "controlGroup": {
+            "type": "MANAGED",
+            "controlId": "8.",
+            "description": "Implement Strong Access Control Measures",
+            "framework": "AWS:PCI-DSS",
+            "frameworkVersion": "4",
+            "title": "Identify Users and Authenticate Access to System Components"
+          }
+        },
+        "description": "Retrieves the authentication control group in the PCI DSS framework so the payments team can see its title and description before listing its controls.",
+        "id": "example-1",
+        "title": "Get a control group"
+      }
+    ],
+    "GetEnvironment": [
+      {
+        "input": {
+          "lookup": {
+            "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+          }
+        },
+        "output": {
+          "environment": {
+            "createdAt": "2026-03-14T09:30:00Z",
+            "description": "Governance environment for the payments team's PCI-DSS assessment (Q1 scope).",
+            "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "environmentId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "environmentName": "payments-governance",
+            "environmentScope": "SINGLE_ACCOUNT",
+            "status": "CREATED",
+            "updatedAt": "2026-03-14T10:15:00Z"
+          }
+        },
+        "description": "Retrieves the payments team's governance environment by ARN to review its PCI-DSS assessment configuration.",
+        "id": "example-1",
+        "title": "Get a governance environment"
+      }
+    ],
+    "GetEvidence": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "project": "payments-prod"
+        },
+        "output": {
+          "version": 1,
+          "createdAt": "2026-03-14T09:30:00Z",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "status": "VALID",
+          "title": "PCI-DSS user access review.pdf"
+        },
+        "description": "Retrieves metadata for the user access review evidence in the payments-prod project.",
+        "id": "example-1",
+        "title": "Get evidence metadata"
+      }
+    ],
+    "GetEvidenceContent": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "project": "payments-prod"
+        },
+        "output": {
+          "version": 1,
+          "checksum": "e5c62df5dab5c87b6a015ef3d43597074d1eec433b15f51aec63b8582d0e4ab4",
+          "content": "JVBERi0xLjQK",
+          "contentType": "application/pdf",
+          "title": "PCI-DSS user access review.pdf"
+        },
+        "description": "Gets the file content of the user access review evidence for offline review.",
+        "id": "example-1",
+        "title": "Get evidence content"
+      }
+    ],
+    "GetFramework": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0"
+        },
+        "output": {
+          "framework": {
+            "type": "CUSTOM",
+            "createdAt": "2026-03-14T09:30:00Z",
+            "description": "Custom control framework for the payments team PCI-DSS v4 assessment.",
+            "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "frameworkName": "payments-pci-dss",
+            "frameworkVersion": "1.0",
+            "status": "ACTIVE",
+            "title": "Payments PCI-DSS v4 Framework",
+            "updatedAt": "2026-03-14T10:15:00Z"
+          }
+        },
+        "description": "Retrieves a custom PCI-DSS framework by name and version so an auditor can review its details.",
+        "id": "example-1",
+        "title": "Get a framework"
+      }
+    ],
+    "GetInvitation": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "inviteeAccountId": "444455556666"
+        },
+        "output": {
+          "createdAt": "2026-03-14T09:30:00Z",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "inviteeAccountId": "444455556666",
+          "roleArn": "arn:aws:iam::444455556666:role/aws-service-role/assurance.amazonaws.com/AWSServiceRoleForAssurance",
+          "status": "ACTIVE",
+          "updatedAt": "2026-03-14T10:15:00Z"
+        },
+        "description": "Retrieves the invitation extended to the payments team's member account for the governance environment running the PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Retrieve an invitation"
+      }
+    ],
+    "GetPermissionSet": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+        },
+        "output": {
+          "permissionSet": {
+            "name": "Payments Auditor",
+            "createdAt": "2026-03-14T09:30:00Z",
+            "description": "Access for the payments compliance team to review the PCI-DSS assessment and manage its projects.",
+            "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888",
+            "permissions": [
+              "view_assessments",
+              "manage_projects"
+            ],
+            "updatedAt": "2026-03-14T10:15:00Z"
+          }
+        },
+        "description": "Retrieves the payments auditor permission set to confirm the permissions it grants before assigning it.",
+        "id": "example-1",
+        "title": "Get a permission set"
+      }
+    ],
+    "GetProject": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod"
+        },
+        "output": {
+          "project": "payments-prod",
+          "resourceFilters": [
+            "tag:app=payments-prod",
+            "region:us-east-1 resourcetype:rds:db"
+          ]
+        },
+        "description": "Retrieves the payments-prod project with its resource filters.",
+        "id": "example-1",
+        "title": "Get a project"
+      }
+    ],
+    "GetTask": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod",
+          "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666"
+        },
+        "output": {
+          "task": {
+            "controlId": "8.2.1",
+            "createdAt": "2026-03-14T09:30:00Z",
+            "createdBy": "Assurance",
+            "description": "Replace the shared payments-prod database account with per-user IDs so every user is assigned a unique ID before access is granted.",
+            "dueAt": "2026-03-21T09:30:00Z",
+            "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "framework": "AWS:PCI-DSS",
+            "frameworkVersion": "4",
+            "priority": "HIGH",
+            "project": "payments-prod",
+            "status": "OPEN",
+            "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666",
+            "title": "Assign unique user IDs for payments-prod database access",
+            "updatedAt": "2026-03-14T09:30:00Z"
+          }
+        },
+        "description": "Retrieves the unique-user-ID task and its current status for the payments-prod PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Get a task"
+      }
+    ],
+    "ListAssessmentAnnotations": [
+      {
+        "input": {
+          "assessmentId": "1773480600000",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "annotations": [
+            {
+              "assessmentId": "1773480600000",
+              "controlId": "8.2.1",
+              "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+              "evidenceVersion": 1,
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "project": "payments-prod"
+            }
+          ]
+        },
+        "description": "Lists every reviewer note recorded for a control in the payments-prod PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "List annotations for an assessment"
+      }
+    ],
+    "ListAssessmentJournalRecords": [
+      {
+        "input": {
+          "assessmentId": "1773480600000",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "records": [
+            {
+              "content": "{\"type\":\"conclusion\",\"node\":\"evaluating\",\"text\":\"Evaluated the payments-prod cardholder data environment against the control's requirements.\"}",
+              "createdAt": "2026-03-14T09:30:00Z",
+              "invocationId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE99999",
+              "phase": "evaluating",
+              "recordId": "00mmq4k4w0k4m2xq",
+              "recordType": "narrative"
+            }
+          ]
+        },
+        "description": "Lists the audit journal records produced during a PCI-DSS assessment run so an auditor can review each phase of the evaluation for the payments-prod project.",
+        "id": "example-1",
+        "title": "List assessment journal records"
+      }
+    ],
+    "ListAssessmentOutcomes": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "endTime": "2026-03-15T00:00:00Z",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "period": "ONE_DAY",
+          "project": "payments-prod",
+          "resourceIdentifier": "arn:aws:s3:::payments-prod-transaction-logs",
+          "startTime": "2026-03-12T00:00:00Z",
+          "statistic": "LAST"
+        },
+        "output": {
+          "assessmentOutcomes": [
+            {
+              "outcomes": [
+                {
+                  "outcomePercentage": 100.0
+                }
+              ],
+              "timestamp": "2026-03-14T00:00:00Z"
+            },
+            {
+              "outcomes": [
+                {
+                  "outcomePercentage": 50.0
+                }
+              ],
+              "timestamp": "2026-03-13T00:00:00Z"
+            }
+          ]
+        },
+        "description": "Lists how a PCI DSS control has scored a payments bucket day by day, so the team can see whether a remediation took effect.",
+        "id": "example-1",
+        "title": "Daily score history for one control on one S3 bucket"
+      },
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "assessmentOutcomes": [
+            {
+              "outcomes": [
+                {
+                  "outcomePercentage": 100.0
+                }
+              ],
+              "timestamp": "2026-03-14T18:22:05Z"
+            }
+          ]
+        },
+        "description": "Reads the score the most recent assessment produced, for a dashboard tile that shows where the project stands now.",
+        "id": "example-2",
+        "title": "The current score for a project, with no window named"
+      }
+    ],
+    "ListAssessments": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod"
+        },
+        "output": {
+          "assessments": [
+            {
+              "assessmentId": "1773480600000",
+              "controlId": "8.2.1",
+              "createdAt": "2026-03-14T09:30:00Z",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "outcomePercentage": 75.0,
+              "project": "payments-prod",
+              "status": "NEEDS_ATTENTION",
+              "updatedAt": "2026-03-14T10:15:00Z"
+            }
+          ]
+        },
+        "description": "Lists the PCI-DSS assessments recorded for the payments-prod project.",
+        "id": "example-1",
+        "title": "List assessments for a project"
+      }
+    ],
+    "ListChatSessions": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "sessions": [
+            {
+              "lastMessageAt": "2026-03-14T09:30:05Z",
+              "sequenceNumber": 3,
+              "sessionId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+            }
+          ]
+        },
+        "description": "Lists the caller's chat sessions with the AWS Assurance agent in a governance environment.",
+        "id": "example-1",
+        "title": "List chat sessions"
+      }
+    ],
+    "ListComments": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "filters": [
+            {
+              "name": "task-id",
+              "values": [
+                "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666"
+              ]
+            }
+          ],
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "comments": [
+            {
+              "commentId": "1773484200000",
+              "controlId": "8.2.1",
+              "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "project": "payments-prod",
+              "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666"
+            }
+          ]
+        },
+        "description": "Lists the comments on a control, narrowed to a specific task in the PCI DSS assessment.",
+        "id": "example-1",
+        "title": "List comments on a control"
+      }
+    ],
+    "ListConnectionItems": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "providerConfig": {
+            "s3": {
+              "sourceUri": "s3://payments-prod-evidence/pci-dss/"
+            }
+          }
+        },
+        "output": {
+          "items": [
+            {
+              "name": "2026",
+              "id": "eyJsZXZlbCI6ImZvbGRlciJ9",
+              "kind": "FOLDER"
+            },
+            {
+              "name": "scan-report.xml",
+              "id": "eyJsZXZlbCI6ImZpbGUifQ",
+              "kind": "FILE",
+              "sizeBytes": 810,
+              "url": "s3://payments-prod-evidence/pci-dss/scan-report.xml"
+            }
+          ]
+        },
+        "description": "Lists the prefixes and objects at the top of an S3 connection, named by its source URI.",
+        "id": "example-1",
+        "title": "Browse an S3 connection"
+      }
+    ],
+    "ListControlGroups": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4"
+        },
+        "output": {
+          "controlGroups": [
+            {
+              "type": "MANAGED",
+              "controlId": "8.",
+              "description": "Implement Strong Access Control Measures",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "title": "Identify Users and Authenticate Access to System Components"
+            }
+          ]
+        },
+        "description": "Lists the top-level control groups in the PCI DSS framework so the payments team can navigate the framework while scoping its payments-prod assessment.",
+        "id": "example-1",
+        "title": "List control groups in a framework"
+      }
+    ],
+    "ListControlResources": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "resources": [
+            {
+              "accountId": "111122223333",
+              "region": "global",
+              "resourceIdentifier": "arn:aws:iam::111122223333:user/payments-operator",
+              "resourceType": "iam:user"
+            }
+          ]
+        },
+        "description": "Lists the resources discovered for the payments-prod project that a PCI DSS control is evaluated against during an automated scan.",
+        "id": "example-1",
+        "title": "List resources in scope for a control"
+      }
+    ],
+    "ListControls": [
+      {
+        "input": {
+          "controlGroupId": "8.",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4"
+        },
+        "output": {
+          "controls": [
+            {
+              "type": "MANAGED",
+              "controlId": "8.2.1",
+              "description": "All users are assigned a unique ID before access to system components or cardholder data is allowed. Applicability Notes This requirement is not intended to apply to user accounts within point-of-sale terminals that have access to only one card number at a time to facilitate a single transaction (such as IDs used by cashiers on point-of-sale terminals).\n\nPurpose:\nThe ability to trace actions performed on a computer system to an individual establishes accountability and traceability and is fundamental to establishing effective access controls. By ensuring each user is uniquely identified, instead of using one ID for several employees, an organization can maintain individual responsibility for actions and an effective record in the audit log per employee. In addition, this will assist with issue resolution and containment when misuse or malicious intent occurs.",
+              "status": "ACTIVE",
+              "title": "User identification and related accounts for users and administrators are strictly managed throughout an accounts lifecycle.",
+              "workflowType": "automated-scan"
+            }
+          ]
+        },
+        "description": "Lists the leaf controls in the authentication group of the PCI DSS framework so the payments team can select which controls apply to payments-prod.",
+        "id": "example-1",
+        "title": "List controls in a group"
+      }
+    ],
+    "ListDiscoveredResources": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod"
+        },
+        "output": {
+          "resourceIdentifiers": [
+            {
+              "accountId": "111122223333",
+              "region": "us-east-1",
+              "resourceIdentifier": "arn:aws:s3:::payments-prod-transaction-logs",
+              "resourceType": "s3:bucket"
+            },
+            {
+              "accountId": "111122223333",
+              "region": "us-east-1",
+              "resourceIdentifier": "arn:aws:dynamodb:us-east-1:111122223333:table/payments-prod-ledger",
+              "resourceType": "dynamodb:table"
+            }
+          ]
+        },
+        "description": "Lists the resources found in the payments-prod project so the team can confirm PCI-DSS assessment scope.",
+        "id": "example-1",
+        "title": "List discovered resources"
+      }
+    ],
+    "ListEnabledFrameworks": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod"
+        },
+        "output": {
+          "enabledFrameworks": [
+            {
+              "type": "MANAGED",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "project": "payments-prod"
+            }
+          ]
+        },
+        "description": "Lists the frameworks enabled for the payments-prod project to confirm PCI-DSS is active before starting an assessment.",
+        "id": "example-1",
+        "title": "List enabled frameworks for a project"
+      }
+    ],
+    "ListEnvironmentConnections": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "items": [
+            {
+              "connectionType": "s3",
+              "createdAt": "2026-03-14T09:30:00Z",
+              "s3": {
+                "sourceUri": "s3://payments-prod-evidence/pci-dss/"
+              },
+              "status": "ACTIVE"
+            }
+          ]
+        },
+        "description": "Lists all connections configured for the payments team's governance environment.",
+        "id": "example-1",
+        "title": "List all connections"
+      },
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "filters": [
+            {
+              "name": "connection-type",
+              "values": [
+                "s3"
+              ]
+            }
+          ]
+        },
+        "output": {
+          "items": [
+            {
+              "connectionType": "s3",
+              "createdAt": "2026-03-14T09:30:00Z",
+              "s3": {
+                "sourceUri": "s3://payments-prod-evidence/pci-dss/"
+              },
+              "status": "ACTIVE"
+            }
+          ]
+        },
+        "description": "Lists only Amazon S3 connections by filtering on connection-type.",
+        "id": "example-2",
+        "title": "List S3 connections only"
+      }
+    ],
+    "ListEnvironments": [
+      {
+        "input": {
+          "maxResults": 10
+        },
+        "output": {
+          "environments": [
+            {
+              "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "environmentId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "environmentName": "payments-governance",
+              "status": "CREATED"
+            }
+          ]
+        },
+        "description": "Lists the governance environments in the account so the payments team can find the one hosting its PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "List governance environments"
+      }
+    ],
+    "ListEvidence": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "filters": [
+            {
+              "name": "status",
+              "values": [
+                "VALID"
+              ]
+            }
+          ],
+          "project": "payments-prod"
+        },
+        "output": {
+          "evidence": [
+            {
+              "version": 1,
+              "createdAt": "2026-03-14T09:30:00Z",
+              "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+              "linkedControls": [
+                {
+                  "controlId": "8.2.1",
+                  "framework": "AWS:PCI-DSS",
+                  "frameworkVersion": "4",
+                  "linkSource": "AUTO"
+                }
+              ],
+              "project": "payments-prod",
+              "status": "VALID",
+              "title": "PCI-DSS user access review.pdf",
+              "updatedAt": "2026-03-14T10:15:00Z"
+            }
+          ]
+        },
+        "description": "Lists the valid evidence items collected for the payments-prod PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "List evidence for a project"
+      }
+    ],
+    "ListEvidenceAnnotations": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "evidenceVersion": 1,
+          "project": "payments-prod"
+        },
+        "output": {
+          "annotations": [
+            {
+              "assessmentId": "1773480600000",
+              "controlId": "8.2.1",
+              "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+              "evidenceVersion": 1,
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "project": "payments-prod"
+            }
+          ]
+        },
+        "description": "Lists the reviewer notes attached to one version of an evidence item during a PCI-DSS review.",
+        "id": "example-1",
+        "title": "List annotations for an evidence version"
+      }
+    ],
+    "ListFrameworks": [
+      {
+        "input": {
+          "type": "MANAGED",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "frameworks": [
+            {
+              "type": "MANAGED",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "status": "ACTIVE"
+            }
+          ]
+        },
+        "description": "Lists the AWS-managed frameworks available in a governance environment before starting an assessment. Omit the type filter to page through custom frameworks as well.",
+        "id": "example-1",
+        "title": "List the managed frameworks in an environment"
+      }
+    ],
+    "ListInboundInvitations": [
+      {
+        "input": {
+          "status": "PENDING"
+        },
+        "output": {
+          "invitationSummaries": [
+            {
+              "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "expiresAt": "2026-03-21T09:30:00Z",
+              "status": "PENDING"
+            }
+          ]
+        },
+        "description": "Lists pending invitations addressed to the payments team's member account across all governance environments.",
+        "id": "example-1",
+        "title": "List invitations addressed to your account"
+      }
+    ],
+    "ListOutboundInvitations": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "status": "ACTIVE"
+        },
+        "output": {
+          "invitationSummaries": [
+            {
+              "inviteeAccountId": "444455556666",
+              "status": "ACTIVE"
+            }
+          ]
+        },
+        "description": "Lists the invitations the payments team extended from its governance environment to customer accounts.",
+        "id": "example-1",
+        "title": "List invitations from an owned environment"
+      }
+    ],
+    "ListPermissionSetAssignments": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "assignments": [
+            {
+              "assignmentId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE99999",
+              "createdAt": "2026-03-14T09:30:00Z",
+              "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888",
+              "principalId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE12345",
+              "principalType": "USER",
+              "scopeId": "payments-prod",
+              "scopeType": "PROJECT"
+            }
+          ]
+        },
+        "description": "Lists the permission set assignments in the environment to audit who has access to the payments-prod project during the PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "List permission set assignments"
+      }
+    ],
+    "ListPermissionSets": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "permissionSets": [
+            {
+              "name": "Payments Auditor",
+              "permissionCount": 2,
+              "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888"
+            }
+          ]
+        },
+        "description": "Lists the permission sets defined in the environment to review who can be granted access during the PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "List permission sets"
+      }
+    ],
+    "ListProjects": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "maxResults": 25
+        },
+        "output": {
+          "projects": [
+            {
+              "project": "payments-prod"
+            }
+          ]
+        },
+        "description": "Lists the projects in the governance environment so the payments team can find its payments-prod project.",
+        "id": "example-1",
+        "title": "List projects"
+      }
+    ],
+    "ListTagsForResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {
+          "tags": [
+            {
+              "key": "compliance-program",
+              "value": "pci-dss"
+            },
+            {
+              "key": "team",
+              "value": "payments"
+            }
+          ]
+        },
+        "description": "Lists the tags currently applied to the governance environment.",
+        "id": "example-1",
+        "title": "List tags for a governance environment"
+      }
+    ],
+    "ListTaskHistory": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod",
+          "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666"
+        },
+        "output": {
+          "history": [
+            {
+              "comment": "Updated fields: status",
+              "modifiedBy": "Customer",
+              "updatedAt": "2026-03-15T14:45:00Z"
+            },
+            {
+              "comment": "Created task: Assign unique user IDs for payments-prod database access",
+              "modifiedBy": "Assessment 1773480600000",
+              "updatedAt": "2026-03-14T09:30:00Z"
+            }
+          ]
+        },
+        "description": "Lists the history of the unique-user-ID task to show how it progressed across the payments-prod PCI-DSS assessments.",
+        "id": "example-1",
+        "title": "List a task's history"
+      }
+    ],
+    "ListTasks": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "filters": [
+            {
+              "name": "status",
+              "values": [
+                "OPEN"
+              ]
+            }
+          ],
+          "maxResults": 20,
+          "project": "payments-prod"
+        },
+        "output": {
+          "tasks": [
+            {
+              "controlId": "8.2.1",
+              "createdBy": "Assurance",
+              "dueAt": "2026-03-21T09:30:00Z",
+              "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4",
+              "priority": "HIGH",
+              "project": "payments-prod",
+              "status": "OPEN",
+              "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666",
+              "title": "Assign unique user IDs for payments-prod database access"
+            }
+          ]
+        },
+        "description": "Lists the open tasks in the payments-prod project so the team can see the remaining PCI-DSS remediation work.",
+        "id": "example-1",
+        "title": "List open tasks in a project"
+      }
+    ],
+    "PublishFramework": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0"
+        },
+        "output": {
+          "framework": {
+            "type": "CUSTOM",
+            "createdAt": "2026-03-14T09:30:00Z",
+            "description": "Custom control framework for the payments team PCI-DSS v4 assessment.",
+            "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "frameworkName": "payments-pci-dss",
+            "frameworkVersion": "1.0",
+            "status": "ACTIVE",
+            "title": "Payments PCI-DSS v4 Framework",
+            "updatedAt": "2026-03-14T10:15:00Z"
+          }
+        },
+        "description": "Publishes a custom PCI-DSS framework so it can be enabled on the governance environment.",
+        "id": "example-1",
+        "title": "Publish a custom framework"
+      }
+    ],
+    "PutEvidence": [
+      {
+        "input": {
+          "content": "JVBERi0xLjQK",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod",
+          "title": "PCI-DSS user access review.pdf"
+        },
+        "output": {
+          "version": 1,
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf"
+        },
+        "description": "Adds a user access review as evidence for the payments-prod PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Add evidence for an assessment"
+      }
+    ],
+    "RegisterOrganizationDelegatedAdmin": [
+      {
+        "input": {
+          "accountId": "444455556666"
+        },
+        "output": {
+          "accountId": "444455556666",
+          "organizationId": "o-example12345"
+        },
+        "description": "Registers a member account as the AWS Assurance delegated administrator so it can help run the payments team's PCI-DSS assessment across the organization.",
+        "id": "example-1",
+        "title": "Register a delegated administrator"
+      }
+    ],
+    "RejectInvitation": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {},
+        "description": "Declines a pending invitation to connect the account to the governance environment running the PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Reject an invitation"
+      }
+    ],
+    "RevokePermissionSet": [
+      {
+        "input": {
+          "assignmentId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE99999",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {},
+        "description": "Revokes the auditor's permission set assignment on the payments-prod project once the PCI-DSS assessment work is done.",
+        "id": "example-1",
+        "title": "Revoke a permission set assignment"
+      }
+    ],
+    "StartAssessment": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "assessmentId": "1773480600000"
+        },
+        "description": "Begins a PCI-DSS 4.0 assessment for a control in the payments-prod project.",
+        "id": "example-1",
+        "title": "Start a PCI-DSS assessment"
+      }
+    ],
+    "StartAssessmentReportExport": [
+      {
+        "input": {
+          "controlIds": [
+            "8.2.1"
+          ],
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {
+          "exportId": "a3f29c1d4b5e4a7c8d9e1a2b3c4d5e6f"
+        },
+        "id": "example-1",
+        "title": "Start an assessment report export"
+      }
+    ],
+    "TagResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "tags": [
+            {
+              "key": "compliance-program",
+              "value": "pci-dss"
+            },
+            {
+              "key": "team",
+              "value": "payments"
+            }
+          ]
+        },
+        "output": {},
+        "description": "Applies compliance-program and team tags to the governance environment so the payments team can track it alongside their other resources.",
+        "id": "example-1",
+        "title": "Tag a governance environment"
+      }
+    ],
+    "UntagResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "tagKeys": [
+            "team"
+          ]
+        },
+        "output": {},
+        "description": "Removes the team tag from the governance environment when ownership of the environment changes.",
+        "id": "example-1",
+        "title": "Remove a tag from a governance environment"
+      }
+    ],
+    "UpdateComment": [
+      {
+        "input": {
+          "commentId": "1773484200000",
+          "content": "Evidence attached; the Q1 cardholder data environment scan is complete.",
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod"
+        },
+        "output": {},
+        "description": "Revises an existing reviewer note on a control after the requested evidence is attached.",
+        "id": "example-1",
+        "title": "Update a comment on a control"
+      }
+    ],
+    "UpdateControl": [
+      {
+        "input": {
+          "controlId": "PAY-1.1",
+          "description": "Requires cardholder data at rest to be encrypted with a customer-managed KMS key.",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0"
+        },
+        "output": {},
+        "description": "Revises the description of a custom control in the payments team's draft framework, before it is published, to clarify what the payments-prod assessment will check for.",
+        "id": "example-1",
+        "title": "Update a control"
+      }
+    ],
+    "UpdateControlGroup": [
+      {
+        "input": {
+          "controlId": "PAY-1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0",
+          "title": "Payments data protection (payments-prod)"
+        },
+        "output": {},
+        "description": "Renames a control group in the payments team's draft custom framework, before it is published, so its title reflects the payments-prod scope.",
+        "id": "example-1",
+        "title": "Update a control group"
+      }
+    ],
+    "UpdateEnvironment": [
+      {
+        "input": {
+          "description": "Governance environment for the payments team's PCI-DSS assessment (Q1 scope).",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+        },
+        "output": {},
+        "description": "Updates the description of the payments team's governance environment.",
+        "id": "example-1",
+        "title": "Update a governance environment"
+      }
+    ],
+    "UpdateEvidence": [
+      {
+        "input": {
+          "addControlReferenceLinks": [
+            {
+              "controlId": "8.2.1",
+              "framework": "AWS:PCI-DSS",
+              "frameworkVersion": "4"
+            }
+          ],
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "evidenceId": "assurance://PCI-DSS-user-access-review.pdf",
+          "project": "payments-prod"
+        },
+        "output": {},
+        "description": "Links the user access review evidence to a PCI-DSS control in the payments-prod project.",
+        "id": "example-1",
+        "title": "Link evidence to a control"
+      }
+    ],
+    "UpdateFramework": [
+      {
+        "input": {
+          "description": "Updated custom control framework for the payments team PCI-DSS v4 assessment.",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "payments-pci-dss",
+          "frameworkVersion": "1.0",
+          "title": "Payments PCI-DSS v4 Framework (2026)"
+        },
+        "output": {
+          "framework": {
+            "type": "CUSTOM",
+            "createdAt": "2026-03-14T09:30:00Z",
+            "description": "Updated custom control framework for the payments team PCI-DSS v4 assessment.",
+            "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "frameworkName": "payments-pci-dss",
+            "frameworkVersion": "1.0",
+            "status": "ACTIVE",
+            "title": "Payments PCI-DSS v4 Framework (2026)",
+            "updatedAt": "2026-03-14T11:00:00Z"
+          }
+        },
+        "description": "Updates the title and description of a custom PCI-DSS framework.",
+        "id": "example-1",
+        "title": "Update a custom framework"
+      }
+    ],
+    "UpdatePermissionSet": [
+      {
+        "input": {
+          "description": "Access for the payments compliance team to run the PCI-DSS assessment and manage its projects.",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "permissionSetId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE88888",
+          "permissions": [
+            "run_assessments",
+            "manage_projects"
+          ]
+        },
+        "output": {},
+        "description": "Upgrades the payments auditor permission set from reviewing assessments to running them.",
+        "id": "example-1",
+        "title": "Update a permission set"
+      }
+    ],
+    "UpdateProject": [
+      {
+        "input": {
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "project": "payments-prod",
+          "resourceFilters": [
+            "tag:app=payments-prod",
+            "region:us-east-1 resourcetype:rds:db",
+            "region:us-east-1 resourcetype:s3:bucket"
+          ]
+        },
+        "output": {
+          "project": "payments-prod",
+          "resourceFilters": [
+            "tag:app=payments-prod",
+            "region:us-east-1 resourcetype:rds:db",
+            "region:us-east-1 resourcetype:s3:bucket"
+          ]
+        },
+        "description": "Broadens the payments-prod project's scope to also include the account's S3 buckets during the PCI-DSS assessment.",
+        "id": "example-1",
+        "title": "Update a project"
+      }
+    ],
+    "UpdateTask": [
+      {
+        "input": {
+          "controlId": "8.2.1",
+          "environmentArn": "arn:aws:assurance:us-east-1:111122223333:environment/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "framework": "AWS:PCI-DSS",
+          "frameworkVersion": "4",
+          "project": "payments-prod",
+          "status": "COMPLETED",
+          "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666"
+        },
+        "output": {
+          "task": {
+            "controlId": "8.2.1",
+            "createdAt": "2026-03-14T09:30:00Z",
+            "createdBy": "Assurance",
+            "description": "Replace the shared payments-prod database account with per-user IDs so every user is assigned a unique ID before access is granted.",
+            "dueAt": "2026-03-21T09:30:00Z",
+            "environment": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "framework": "AWS:PCI-DSS",
+            "frameworkVersion": "4",
+            "priority": "HIGH",
+            "project": "payments-prod",
+            "status": "COMPLETED",
+            "taskId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE66666",
+            "title": "Assign unique user IDs for payments-prod database access",
+            "updatedAt": "2026-03-15T14:45:00Z"
+          }
+        },
+        "description": "Marks the task complete after the payments team replaces the shared database account with per-user IDs.",
+        "id": "example-1",
+        "title": "Mark a task complete"
+      }
+    ]
+  }
+}

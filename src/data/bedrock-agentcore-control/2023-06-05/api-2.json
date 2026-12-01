@@ -563,6 +563,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"ConflictException"},
         {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ]
@@ -3219,6 +3220,7 @@
       "input":{"shape":"UpdatePolicyEngineRequest"},
       "output":{"shape":"UpdatePolicyEngineResponse"},
       "errors":[
+        {"shape":"ServiceQuotaExceededException"},
         {"shape":"AccessDeniedException"},
         {"shape":"ValidationException"},
         {"shape":"ConflictException"},
@@ -3603,6 +3605,14 @@
     "AgentRuntimeName":{
       "type":"string",
       "pattern":"[a-zA-Z][a-zA-Z0-9_]{0,47}"
+    },
+    "AgentRuntimeQuarantineStatus":{
+      "type":"string",
+      "enum":[
+        "QUARANTINING",
+        "QUARANTINED",
+        "UNQUARANTINING"
+      ]
     },
     "AgentRuntimeStatus":{
       "type":"string",
@@ -5137,7 +5147,8 @@
         "tags":{"shape":"TagsMap"},
         "platformVersion":{"shape":"PlatformVersion"},
         "allowedPorts":{"shape":"AllowedPorts"},
-        "resourceConfigurations":{"shape":"ResourceConfigurations"}
+        "resourceConfigurations":{"shape":"ResourceConfigurations"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "CreateAgentRuntimeResponse":{
@@ -5152,6 +5163,7 @@
       "members":{
         "agentRuntimeArn":{"shape":"AgentRuntimeArn"},
         "workloadIdentityDetails":{"shape":"WorkloadIdentityDetails"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"},
         "agentRuntimeId":{"shape":"AgentRuntimeId"},
         "agentRuntimeVersion":{"shape":"AgentRuntimeVersion"},
         "createdAt":{"shape":"DateTimestamp"},
@@ -5577,7 +5589,8 @@
         "policyEngineConfiguration":{"shape":"GatewayPolicyEngineConfiguration"},
         "exceptionLevel":{"shape":"ExceptionLevel"},
         "tags":{"shape":"TagsMap"},
-        "domainOverride":{"shape":"DomainOverride"}
+        "domainOverride":{"shape":"DomainOverride"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "CreateGatewayResponse":{
@@ -5614,7 +5627,8 @@
         "exceptionLevel":{"shape":"ExceptionLevel"},
         "webAclArn":{"shape":"WebAclArn"},
         "wafConfiguration":{"shape":"WafConfiguration"},
-        "domainOverride":{"shape":"DomainOverride"}
+        "domainOverride":{"shape":"DomainOverride"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "CreateGatewayRuleRequest":{
@@ -6036,7 +6050,8 @@
           "idempotencyToken":true
         },
         "encryptionKeyArn":{"shape":"KmsKeyArn"},
-        "tags":{"shape":"TagsMap"}
+        "tags":{"shape":"TagsMap"},
+        "policyInformationProviderConfiguration":{"shape":"CreatePolicyInformationProviderConfigurations"}
       }
     },
     "CreatePolicyEngineResponse":{
@@ -6059,8 +6074,24 @@
         "status":{"shape":"PolicyEngineStatus"},
         "encryptionKeyArn":{"shape":"KmsKeyArn"},
         "description":{"shape":"Description"},
-        "statusReasons":{"shape":"PolicyStatusReasons"}
+        "statusReasons":{"shape":"PolicyStatusReasons"},
+        "policyInformationProviderConfiguration":{"shape":"PolicyInformationProviderConfigurations"}
       }
+    },
+    "CreatePolicyInformationProviderConfiguration":{
+      "type":"structure",
+      "required":["credentialProvider"],
+      "members":{
+        "credentialProvider":{"shape":"PolicyInformationProviderCredentialProvider"},
+        "url":{"shape":"PolicyInformationProviderUrl"}
+      }
+    },
+    "CreatePolicyInformationProviderConfigurations":{
+      "type":"map",
+      "key":{"shape":"PolicyInformationProviderTemplateId"},
+      "value":{"shape":"CreatePolicyInformationProviderConfiguration"},
+      "max":7,
+      "min":1
     },
     "CreatePolicyRequest":{
       "type":"structure",
@@ -6198,7 +6229,8 @@
       "members":{
         "oauthCredentialProvider":{"shape":"OAuthCredentialProvider"},
         "apiKeyCredentialProvider":{"shape":"ApiKeyCredentialProvider"},
-        "iamCredentialProvider":{"shape":"IamCredentialProvider"}
+        "iamCredentialProvider":{"shape":"IamCredentialProvider"},
+        "svidCredentialProvider":{"shape":"SvidCredentialProvider"}
       },
       "union":true
     },
@@ -6239,7 +6271,8 @@
         "OAUTH",
         "API_KEY",
         "CALLER_IAM_CREDENTIALS",
-        "JWT_PASSTHROUGH"
+        "JWT_PASSTHROUGH",
+        "JWT_SVID"
       ]
     },
     "CredentialProviderVendorType":{
@@ -7345,7 +7378,8 @@
         "status":{"shape":"PolicyEngineStatus"},
         "encryptionKeyArn":{"shape":"KmsKeyArn"},
         "description":{"shape":"Description"},
-        "statusReasons":{"shape":"PolicyStatusReasons"}
+        "statusReasons":{"shape":"PolicyStatusReasons"},
+        "policyInformationProviderConfiguration":{"shape":"PolicyInformationProviderConfigurations"}
       }
     },
     "DeletePolicyRequest":{
@@ -8584,7 +8618,8 @@
         "createdAt":{"shape":"DateTimestamp"},
         "updatedAt":{"shape":"DateTimestamp"},
         "authorizerType":{"shape":"AuthorizerType"},
-        "protocolType":{"shape":"GatewayProtocolType"}
+        "protocolType":{"shape":"GatewayProtocolType"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "GatewayTarget":{
@@ -8702,7 +8737,8 @@
         "lastUpdatedAt":{"shape":"DateTimestamp"},
         "failureReason":{"shape":"String"},
         "name":{"shape":"EndpointName"},
-        "id":{"shape":"AgentRuntimeEndpointId"}
+        "id":{"shape":"AgentRuntimeEndpointId"},
+        "quarantineStatus":{"shape":"AgentRuntimeQuarantineStatus"}
       }
     },
     "GetAgentRuntimeRequest":{
@@ -8749,6 +8785,7 @@
         "failureReason":{"shape":"String"},
         "description":{"shape":"Description"},
         "workloadIdentityDetails":{"shape":"WorkloadIdentityDetails"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"},
         "agentRuntimeArtifact":{"shape":"AgentRuntimeArtifact"},
         "protocolConfiguration":{"shape":"ProtocolConfiguration"},
         "environmentVariables":{"shape":"EnvironmentVariablesMap"},
@@ -8760,7 +8797,8 @@
         "platformVersion":{"shape":"PlatformVersion"},
         "allowedPorts":{"shape":"AllowedPorts"},
         "resourceConfigurations":{"shape":"ResourceConfigurations"},
-        "cpuConfigurations":{"shape":"CpuConfigurations"}
+        "cpuConfigurations":{"shape":"CpuConfigurations"},
+        "quarantineStatus":{"shape":"AgentRuntimeQuarantineStatus"}
       }
     },
     "GetApiKeyCredentialProviderRequest":{
@@ -9233,7 +9271,8 @@
         "exceptionLevel":{"shape":"ExceptionLevel"},
         "webAclArn":{"shape":"WebAclArn"},
         "wafConfiguration":{"shape":"WafConfiguration"},
-        "domainOverride":{"shape":"DomainOverride"}
+        "domainOverride":{"shape":"DomainOverride"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "GetGatewayRuleRequest":{
@@ -9618,7 +9657,8 @@
         "status":{"shape":"PolicyEngineStatus"},
         "encryptionKeyArn":{"shape":"KmsKeyArn"},
         "description":{"shape":"Description"},
-        "statusReasons":{"shape":"PolicyStatusReasons"}
+        "statusReasons":{"shape":"PolicyStatusReasons"},
+        "policyInformationProviderConfiguration":{"shape":"PolicyInformationProviderConfigurations"}
       }
     },
     "GetPolicyEngineSummaryRequest":{
@@ -11215,6 +11255,17 @@
       "pattern":"[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]"
     },
     "IssuerUrlType":{"type":"string"},
+    "JWTSvidAudience":{
+      "type":"string",
+      "max":1000,
+      "min":1
+    },
+    "JWTSvidAudienceList":{
+      "type":"list",
+      "member":{"shape":"JWTSvidAudience"},
+      "max":1,
+      "min":1
+    },
     "KeyType":{
       "type":"string",
       "enum":[
@@ -13995,8 +14046,8 @@
     },
     "PolicyArn":{
       "type":"string",
-      "max":203,
-      "min":96,
+      "max":202,
+      "min":95,
       "pattern":"arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}"
     },
     "PolicyDefinition":{
@@ -14028,13 +14079,14 @@
         "status":{"shape":"PolicyEngineStatus"},
         "encryptionKeyArn":{"shape":"KmsKeyArn"},
         "description":{"shape":"Description"},
-        "statusReasons":{"shape":"PolicyStatusReasons"}
+        "statusReasons":{"shape":"PolicyStatusReasons"},
+        "policyInformationProviderConfiguration":{"shape":"PolicyInformationProviderConfigurations"}
       }
     },
     "PolicyEngineArn":{
       "type":"string",
-      "max":136,
-      "min":76,
+      "max":135,
+      "min":75,
       "pattern":"arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}"
     },
     "PolicyEngineName":{
@@ -14115,8 +14167,8 @@
     },
     "PolicyGenerationArn":{
       "type":"string",
-      "max":210,
-      "min":103,
+      "max":213,
+      "min":106,
       "pattern":"arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}"
     },
     "PolicyGenerationAsset":{
@@ -14198,6 +14250,167 @@
       "member":{"shape":"PolicyGeneration"},
       "max":100,
       "min":0
+    },
+    "PolicyInformationProviderApiKeyCredentialProvider":{
+      "type":"structure",
+      "required":["arn"],
+      "members":{
+        "arn":{"shape":"ApiKeyCredentialProviderArn"}
+      }
+    },
+    "PolicyInformationProviderCapabilities":{
+      "type":"map",
+      "key":{"shape":"PolicyInformationProviderCapabilityName"},
+      "value":{"shape":"PolicyInformationProviderCapability"},
+      "max":20,
+      "min":0
+    },
+    "PolicyInformationProviderCapability":{
+      "type":"structure",
+      "required":[
+        "argumentTypes",
+        "outputType"
+      ],
+      "members":{
+        "argumentTypes":{"shape":"PolicyInformationProviderParameterTypes"},
+        "outputType":{"shape":"PolicyInformationProviderParameterType"},
+        "availableMethods":{"shape":"PolicyInformationProviderMethods"}
+      }
+    },
+    "PolicyInformationProviderCapabilityName":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "pattern":"[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)+"
+    },
+    "PolicyInformationProviderConfiguration":{
+      "type":"structure",
+      "required":[
+        "credentialProvider",
+        "url",
+        "settings",
+        "providerCapabilities"
+      ],
+      "members":{
+        "credentialProvider":{"shape":"PolicyInformationProviderCredentialProvider"},
+        "url":{"shape":"PolicyInformationProviderUrl"},
+        "settings":{"shape":"PolicyInformationProviderSettings"},
+        "providerCapabilities":{"shape":"PolicyInformationProviderCapabilities"}
+      }
+    },
+    "PolicyInformationProviderConfigurations":{
+      "type":"map",
+      "key":{"shape":"PolicyInformationProviderTemplateId"},
+      "value":{"shape":"PolicyInformationProviderConfiguration"},
+      "max":7,
+      "min":0
+    },
+    "PolicyInformationProviderCredentialProvider":{
+      "type":"structure",
+      "members":{
+        "apiKey":{"shape":"PolicyInformationProviderApiKeyCredentialProvider"},
+        "iam":{"shape":"PolicyInformationProviderIamCredentials"}
+      },
+      "union":true
+    },
+    "PolicyInformationProviderFields":{
+      "type":"map",
+      "key":{"shape":"String"},
+      "value":{"shape":"PolicyInformationProviderParameterType"},
+      "max":35,
+      "min":0
+    },
+    "PolicyInformationProviderIamCredentials":{
+      "type":"structure",
+      "members":{}
+    },
+    "PolicyInformationProviderMethod":{
+      "type":"structure",
+      "required":[
+        "inputType",
+        "argumentTypes",
+        "outputType"
+      ],
+      "members":{
+        "inputType":{"shape":"PolicyInformationProviderParameterType"},
+        "argumentTypes":{"shape":"PolicyInformationProviderParameterTypes"},
+        "outputType":{"shape":"PolicyInformationProviderParameterType"}
+      }
+    },
+    "PolicyInformationProviderMethodName":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[A-Za-z_][A-Za-z0-9_]*"
+    },
+    "PolicyInformationProviderMethods":{
+      "type":"map",
+      "key":{"shape":"PolicyInformationProviderMethodName"},
+      "value":{"shape":"PolicyInformationProviderMethod"},
+      "max":20,
+      "min":0
+    },
+    "PolicyInformationProviderParameterType":{
+      "type":"structure",
+      "required":["parameterType"],
+      "members":{
+        "parameterType":{
+          "shape":"PolicyInformationProviderParameterTypeName",
+          "locationName":"paramType"
+        },
+        "items":{"shape":"PolicyInformationProviderParameterType"},
+        "fields":{"shape":"PolicyInformationProviderFields"},
+        "required":{"shape":"PolicyInformationProviderRequiredFields"}
+      }
+    },
+    "PolicyInformationProviderParameterTypeName":{
+      "type":"string",
+      "enum":[
+        "string",
+        "integer",
+        "long",
+        "bool",
+        "decimal",
+        "set",
+        "record"
+      ]
+    },
+    "PolicyInformationProviderParameterTypes":{
+      "type":"list",
+      "member":{"shape":"PolicyInformationProviderParameterType"},
+      "max":20,
+      "min":0
+    },
+    "PolicyInformationProviderRequiredFields":{
+      "type":"list",
+      "member":{"shape":"String"},
+      "max":35,
+      "min":0
+    },
+    "PolicyInformationProviderSettingName":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z][A-Za-z0-9]*"
+    },
+    "PolicyInformationProviderSettings":{
+      "type":"map",
+      "key":{"shape":"PolicyInformationProviderSettingName"},
+      "value":{"shape":"Document"},
+      "max":10,
+      "min":0
+    },
+    "PolicyInformationProviderTemplateId":{
+      "type":"string",
+      "max":48,
+      "min":1,
+      "pattern":"[A-Za-z][A-Za-z0-9_]*"
+    },
+    "PolicyInformationProviderUrl":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"https://(?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(?::[0-9]+)?(?:[/?#]\\S*)?"
     },
     "PolicyName":{
       "type":"string",
@@ -15945,6 +16158,20 @@
         "modelId":{"shape":"String"}
       }
     },
+    "SvidCredentialProvider":{
+      "type":"structure",
+      "members":{
+        "audiences":{"shape":"JWTSvidAudienceList"},
+        "signingAlgorithm":{"shape":"SvidSigningAlgorithm"}
+      }
+    },
+    "SvidSigningAlgorithm":{
+      "type":"string",
+      "enum":[
+        "RS256",
+        "ES384"
+      ]
+    },
     "SynchronizationConfiguration":{
       "type":"structure",
       "members":{
@@ -16579,7 +16806,8 @@
           "shape":"ClientToken",
           "idempotencyToken":true
         },
-        "cpuConfigurations":{"shape":"CpuConfigurations"}
+        "cpuConfigurations":{"shape":"CpuConfigurations"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "UpdateAgentRuntimeResponse":{
@@ -16596,6 +16824,7 @@
         "agentRuntimeArn":{"shape":"AgentRuntimeArn"},
         "agentRuntimeId":{"shape":"AgentRuntimeId"},
         "workloadIdentityDetails":{"shape":"WorkloadIdentityDetails"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"},
         "agentRuntimeVersion":{"shape":"AgentRuntimeVersion"},
         "createdAt":{"shape":"DateTimestamp"},
         "lastUpdatedAt":{"shape":"DateTimestamp"},
@@ -16932,7 +17161,8 @@
         "policyEngineConfiguration":{"shape":"GatewayPolicyEngineConfiguration"},
         "exceptionLevel":{"shape":"ExceptionLevel"},
         "wafConfiguration":{"shape":"WafConfiguration"},
-        "domainOverride":{"shape":"DomainOverride"}
+        "domainOverride":{"shape":"DomainOverride"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "UpdateGatewayResponse":{
@@ -16969,7 +17199,8 @@
         "exceptionLevel":{"shape":"ExceptionLevel"},
         "webAclArn":{"shape":"WebAclArn"},
         "wafConfiguration":{"shape":"WafConfiguration"},
-        "domainOverride":{"shape":"DomainOverride"}
+        "domainOverride":{"shape":"DomainOverride"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "UpdateGatewayRuleRequest":{
@@ -17398,7 +17629,8 @@
           "location":"uri",
           "locationName":"policyEngineId"
         },
-        "description":{"shape":"UpdatedDescription"}
+        "description":{"shape":"UpdatedDescription"},
+        "policyInformationProviderConfiguration":{"shape":"UpdatePolicyInformationProviderConfigurations"}
       }
     },
     "UpdatePolicyEngineResponse":{
@@ -17421,8 +17653,23 @@
         "status":{"shape":"PolicyEngineStatus"},
         "encryptionKeyArn":{"shape":"KmsKeyArn"},
         "description":{"shape":"Description"},
-        "statusReasons":{"shape":"PolicyStatusReasons"}
+        "statusReasons":{"shape":"PolicyStatusReasons"},
+        "policyInformationProviderConfiguration":{"shape":"PolicyInformationProviderConfigurations"}
       }
+    },
+    "UpdatePolicyInformationProviderConfiguration":{
+      "type":"structure",
+      "members":{
+        "credentialProvider":{"shape":"PolicyInformationProviderCredentialProvider"},
+        "url":{"shape":"UpdatedPolicyInformationProviderUrl"}
+      }
+    },
+    "UpdatePolicyInformationProviderConfigurations":{
+      "type":"map",
+      "key":{"shape":"PolicyInformationProviderTemplateId"},
+      "value":{"shape":"UpdatedPolicyInformationProviderConfiguration"},
+      "max":7,
+      "min":1
     },
     "UpdatePolicyRequest":{
       "type":"structure",
@@ -17722,6 +17969,18 @@
       "members":{
         "server":{"shape":"UpdatedServerDefinition"},
         "tools":{"shape":"UpdatedToolsDefinition"}
+      }
+    },
+    "UpdatedPolicyInformationProviderConfiguration":{
+      "type":"structure",
+      "members":{
+        "providerConfiguration":{"shape":"UpdatePolicyInformationProviderConfiguration"}
+      }
+    },
+    "UpdatedPolicyInformationProviderUrl":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"PolicyInformationProviderUrl"}
       }
     },
     "UpdatedServerDefinition":{
@@ -18056,6 +18315,12 @@
       "max":255,
       "min":3,
       "pattern":"[A-Za-z0-9_.-]+"
+    },
+    "WorkloadIdentityTemplateArn":{
+      "type":"string",
+      "max":1011,
+      "min":1,
+      "pattern":"arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+"
     },
     "WorkloadIdentityType":{
       "type":"structure",

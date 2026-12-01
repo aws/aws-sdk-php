@@ -449,6 +449,65 @@
         {"shape":"ServiceFailureException"}
       ]
     },
+    "CreateWorkloadIdentityProvider":{
+      "name":"CreateWorkloadIdentityProvider",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateWorkloadIdentityProviderRequest"},
+      "output":{
+        "shape":"CreateWorkloadIdentityProviderResponse",
+        "resultWrapper":"CreateWorkloadIdentityProviderResult"
+      },
+      "errors":[
+        {"shape":"LimitExceededException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"EntityAlreadyExistsException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "CreateWorkloadIdentityProviderOutboundSigner":{
+      "name":"CreateWorkloadIdentityProviderOutboundSigner",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateWorkloadIdentityProviderOutboundSignerRequest"},
+      "output":{
+        "shape":"CreateWorkloadIdentityProviderOutboundSignerResponse",
+        "resultWrapper":"CreateWorkloadIdentityProviderOutboundSignerResult"
+      },
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"EntityAlreadyExistsException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "CreateWorkloadIdentityTemplate":{
+      "name":"CreateWorkloadIdentityTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateWorkloadIdentityTemplateRequest"},
+      "output":{
+        "shape":"CreateWorkloadIdentityTemplateResponse",
+        "resultWrapper":"CreateWorkloadIdentityTemplateResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"MalformedPolicyDocumentException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"EntityAlreadyExistsException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"},
+        {"shape":"NoSuchEntityException"}
+      ]
+    },
     "DeactivateMFADevice":{
       "name":"DeactivateMFADevice",
       "http":{
@@ -782,6 +841,97 @@
         {"shape":"ConcurrentModificationException"}
       ]
     },
+    "DeleteWorkloadIdentityProvider":{
+      "name":"DeleteWorkloadIdentityProvider",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteWorkloadIdentityProviderRequest"},
+      "output":{
+        "shape":"DeleteWorkloadIdentityProviderResponse",
+        "resultWrapper":"DeleteWorkloadIdentityProviderResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"DeleteConflictException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "DeleteWorkloadIdentityProviderOutboundSigner":{
+      "name":"DeleteWorkloadIdentityProviderOutboundSigner",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteWorkloadIdentityProviderOutboundSignerRequest"},
+      "output":{
+        "shape":"DeleteWorkloadIdentityProviderOutboundSignerResponse",
+        "resultWrapper":"DeleteWorkloadIdentityProviderOutboundSignerResult"
+      },
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "DeleteWorkloadIdentityProviderResourcePolicy":{
+      "name":"DeleteWorkloadIdentityProviderResourcePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteWorkloadIdentityProviderResourcePolicyRequest"},
+      "output":{
+        "shape":"DeleteWorkloadIdentityProviderResourcePolicyResponse",
+        "resultWrapper":"DeleteWorkloadIdentityProviderResourcePolicyResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "DeleteWorkloadIdentityTemplate":{
+      "name":"DeleteWorkloadIdentityTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteWorkloadIdentityTemplateRequest"},
+      "output":{
+        "shape":"DeleteWorkloadIdentityTemplateResponse",
+        "resultWrapper":"DeleteWorkloadIdentityTemplateResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "DeleteWorkloadIdentityTemplateAttestationPolicy":{
+      "name":"DeleteWorkloadIdentityTemplateAttestationPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteWorkloadIdentityTemplateAttestationPolicyRequest"},
+      "output":{
+        "shape":"DeleteWorkloadIdentityTemplateAttestationPolicyResponse",
+        "resultWrapper":"DeleteWorkloadIdentityTemplateAttestationPolicyResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
     "DetachGroupPolicy":{
       "name":"DetachGroupPolicy",
       "http":{
@@ -822,6 +972,26 @@
         {"shape":"NoSuchEntityException"},
         {"shape":"LimitExceededException"},
         {"shape":"InvalidInputException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "DisableOrganizationLevelResources":{
+      "name":"DisableOrganizationLevelResources",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisableOrganizationLevelResourcesRequest"},
+      "output":{
+        "shape":"DisableOrganizationLevelResourcesResponse",
+        "resultWrapper":"DisableOrganizationLevelResourcesResult"
+      },
+      "errors":[
+        {"shape":"ServiceAccessNotEnabledException"},
+        {"shape":"OrganizationNotFoundException"},
+        {"shape":"OrganizationNotInAllFeaturesModeException"},
+        {"shape":"CallerIsNotManagementAccountException"},
+        {"shape":"OrganizationLevelResourcesExistException"},
         {"shape":"ServiceFailureException"}
       ]
     },
@@ -871,6 +1041,24 @@
         {"shape":"FeatureDisabledException"}
       ]
     },
+    "DisableWorkloadIdentityProviderOutboundSigner":{
+      "name":"DisableWorkloadIdentityProviderOutboundSigner",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisableWorkloadIdentityProviderOutboundSignerRequest"},
+      "output":{
+        "shape":"DisableWorkloadIdentityProviderOutboundSignerResponse",
+        "resultWrapper":"DisableWorkloadIdentityProviderOutboundSignerResult"
+      },
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
     "EnableMFADevice":{
       "name":"EnableMFADevice",
       "http":{
@@ -886,6 +1074,25 @@
         {"shape":"NoSuchEntityException"},
         {"shape":"ServiceFailureException"},
         {"shape":"ConcurrentModificationException"}
+      ]
+    },
+    "EnableOrganizationLevelResources":{
+      "name":"EnableOrganizationLevelResources",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"EnableOrganizationLevelResourcesRequest"},
+      "output":{
+        "shape":"EnableOrganizationLevelResourcesResponse",
+        "resultWrapper":"EnableOrganizationLevelResourcesResult"
+      },
+      "errors":[
+        {"shape":"ServiceAccessNotEnabledException"},
+        {"shape":"OrganizationNotFoundException"},
+        {"shape":"OrganizationNotInAllFeaturesModeException"},
+        {"shape":"CallerIsNotManagementAccountException"},
+        {"shape":"ServiceFailureException"}
       ]
     },
     "EnableOrganizationsRootCredentialsManagement":{
@@ -938,6 +1145,24 @@
       },
       "errors":[
         {"shape":"FeatureEnabledException"}
+      ]
+    },
+    "EnableWorkloadIdentityProviderOutboundSigner":{
+      "name":"EnableWorkloadIdentityProviderOutboundSigner",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"EnableWorkloadIdentityProviderOutboundSignerRequest"},
+      "output":{
+        "shape":"EnableWorkloadIdentityProviderOutboundSignerResponse",
+        "resultWrapper":"EnableWorkloadIdentityProviderOutboundSignerResult"
+      },
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
       ]
     },
     "GenerateCredentialReport":{
@@ -1474,6 +1699,91 @@
         "resultWrapper":"GetUserPolicyResult"
       },
       "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "GetWorkloadIdentityProvider":{
+      "name":"GetWorkloadIdentityProvider",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetWorkloadIdentityProviderRequest"},
+      "output":{
+        "shape":"GetWorkloadIdentityProviderResponse",
+        "resultWrapper":"GetWorkloadIdentityProviderResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "GetWorkloadIdentityProviderDeletionStatus":{
+      "name":"GetWorkloadIdentityProviderDeletionStatus",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetWorkloadIdentityProviderDeletionStatusRequest"},
+      "output":{
+        "shape":"GetWorkloadIdentityProviderDeletionStatusResponse",
+        "resultWrapper":"GetWorkloadIdentityProviderDeletionStatusResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "GetWorkloadIdentityProviderResourcePolicy":{
+      "name":"GetWorkloadIdentityProviderResourcePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetWorkloadIdentityProviderResourcePolicyRequest"},
+      "output":{
+        "shape":"GetWorkloadIdentityProviderResourcePolicyResponse",
+        "resultWrapper":"GetWorkloadIdentityProviderResourcePolicyResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "GetWorkloadIdentityTemplate":{
+      "name":"GetWorkloadIdentityTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetWorkloadIdentityTemplateRequest"},
+      "output":{
+        "shape":"GetWorkloadIdentityTemplateResponse",
+        "resultWrapper":"GetWorkloadIdentityTemplateResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "GetWorkloadIdentityTemplateAttestationPolicy":{
+      "name":"GetWorkloadIdentityTemplateAttestationPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetWorkloadIdentityTemplateAttestationPolicyRequest"},
+      "output":{
+        "shape":"GetWorkloadIdentityTemplateAttestationPolicyResponse",
+        "resultWrapper":"GetWorkloadIdentityTemplateAttestationPolicyResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
         {"shape":"NoSuchEntityException"},
         {"shape":"ServiceFailureException"}
       ]
@@ -2052,6 +2362,90 @@
         "resultWrapper":"ListVirtualMFADevicesResult"
       }
     },
+    "ListWorkloadIdentityProviderOutboundSigners":{
+      "name":"ListWorkloadIdentityProviderOutboundSigners",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListWorkloadIdentityProviderOutboundSignersRequest"},
+      "output":{
+        "shape":"ListWorkloadIdentityProviderOutboundSignersResponse",
+        "resultWrapper":"ListWorkloadIdentityProviderOutboundSignersResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "ListWorkloadIdentityProviderTags":{
+      "name":"ListWorkloadIdentityProviderTags",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListWorkloadIdentityProviderTagsRequest"},
+      "output":{
+        "shape":"ListWorkloadIdentityProviderTagsResponse",
+        "resultWrapper":"ListWorkloadIdentityProviderTagsResult"
+      },
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "ListWorkloadIdentityProviders":{
+      "name":"ListWorkloadIdentityProviders",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListWorkloadIdentityProvidersRequest"},
+      "output":{
+        "shape":"ListWorkloadIdentityProvidersResponse",
+        "resultWrapper":"ListWorkloadIdentityProvidersResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "ListWorkloadIdentityTemplateTags":{
+      "name":"ListWorkloadIdentityTemplateTags",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListWorkloadIdentityTemplateTagsRequest"},
+      "output":{
+        "shape":"ListWorkloadIdentityTemplateTagsResponse",
+        "resultWrapper":"ListWorkloadIdentityTemplateTagsResult"
+      },
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "ListWorkloadIdentityTemplates":{
+      "name":"ListWorkloadIdentityTemplates",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListWorkloadIdentityTemplatesRequest"},
+      "output":{
+        "shape":"ListWorkloadIdentityTemplatesResponse",
+        "resultWrapper":"ListWorkloadIdentityTemplatesResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
     "PutAccountProperties":{
       "name":"PutAccountProperties",
       "http":{
@@ -2138,6 +2532,46 @@
         {"shape":"LimitExceededException"},
         {"shape":"MalformedPolicyDocumentException"},
         {"shape":"NoSuchEntityException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "PutWorkloadIdentityProviderResourcePolicy":{
+      "name":"PutWorkloadIdentityProviderResourcePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"PutWorkloadIdentityProviderResourcePolicyRequest"},
+      "output":{
+        "shape":"PutWorkloadIdentityProviderResourcePolicyResponse",
+        "resultWrapper":"PutWorkloadIdentityProviderResourcePolicyResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"MalformedPolicyDocumentException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "PutWorkloadIdentityTemplateAttestationPolicy":{
+      "name":"PutWorkloadIdentityTemplateAttestationPolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"PutWorkloadIdentityTemplateAttestationPolicyRequest"},
+      "output":{
+        "shape":"PutWorkloadIdentityTemplateAttestationPolicyResponse",
+        "resultWrapper":"PutWorkloadIdentityTemplateAttestationPolicyResult"
+      },
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"MalformedPolicyDocumentException"},
+        {"shape":"NoSuchEntityException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"ConcurrentModificationException"},
         {"shape":"ServiceFailureException"}
       ]
     },
@@ -2418,6 +2852,36 @@
         {"shape":"ServiceFailureException"}
       ]
     },
+    "TagWorkloadIdentityProvider":{
+      "name":"TagWorkloadIdentityProvider",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"TagWorkloadIdentityProviderRequest"},
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "TagWorkloadIdentityTemplate":{
+      "name":"TagWorkloadIdentityTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"TagWorkloadIdentityTemplateRequest"},
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
     "UntagInstanceProfile":{
       "name":"UntagInstanceProfile",
       "http":{
@@ -2524,6 +2988,34 @@
       "input":{"shape":"UntagUserRequest"},
       "errors":[
         {"shape":"NoSuchEntityException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "UntagWorkloadIdentityProvider":{
+      "name":"UntagWorkloadIdentityProvider",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UntagWorkloadIdentityProviderRequest"},
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "UntagWorkloadIdentityTemplate":{
+      "name":"UntagWorkloadIdentityTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UntagWorkloadIdentityTemplateRequest"},
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
         {"shape":"ConcurrentModificationException"},
         {"shape":"ServiceFailureException"}
       ]
@@ -2760,6 +3252,25 @@
         {"shape":"LimitExceededException"},
         {"shape":"EntityAlreadyExistsException"},
         {"shape":"EntityTemporarilyUnmodifiableException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ServiceFailureException"}
+      ]
+    },
+    "UpdateWorkloadIdentityProviderOutboundSigner":{
+      "name":"UpdateWorkloadIdentityProviderOutboundSigner",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateWorkloadIdentityProviderOutboundSignerRequest"},
+      "output":{
+        "shape":"UpdateWorkloadIdentityProviderOutboundSignerResponse",
+        "resultWrapper":"UpdateWorkloadIdentityProviderOutboundSignerResult"
+      },
+      "errors":[
+        {"shape":"NoSuchEntityException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"LimitExceededException"},
         {"shape":"ConcurrentModificationException"},
         {"shape":"ServiceFailureException"}
       ]
@@ -3409,6 +3920,99 @@
         "VirtualMFADevice":{"shape":"VirtualMFADevice"}
       }
     },
+    "CreateWorkloadIdentityProviderOutboundSignerRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "OutboundSigner"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "OutboundSigner":{"shape":"WorkloadIdentityOutboundSignerConfiguration"},
+        "SigningDelayInHours":{"shape":"workloadIdentitySigningDelayInHoursType"}
+      }
+    },
+    "CreateWorkloadIdentityProviderOutboundSignerResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "CreateWorkloadIdentityProviderRequest":{
+      "type":"structure",
+      "required":[
+        "ProviderName",
+        "Scheme"
+      ],
+      "members":{
+        "ProviderName":{"shape":"workloadIdentityProviderNameType"},
+        "Description":{"shape":"workloadIdentityProviderDescriptionType"},
+        "Scheme":{"shape":"workloadIdentityProviderSchemeType"},
+        "WorkloadIdentityDomain":{"shape":"WorkloadIdentityDomainType"},
+        "ResourceScope":{"shape":"workloadIdentityProviderScopeType"},
+        "Tags":{"shape":"tagListType"}
+      }
+    },
+    "CreateWorkloadIdentityProviderResponse":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "ResourceScope",
+        "ProviderName",
+        "ProviderId",
+        "Scheme",
+        "CreateDate"
+      ],
+      "members":{
+        "Arn":{"shape":"arnType"},
+        "ResourceScope":{"shape":"workloadIdentityProviderScopeType"},
+        "ProviderName":{"shape":"workloadIdentityProviderNameType"},
+        "ProviderId":{"shape":"idType"},
+        "Description":{"shape":"workloadIdentityProviderDescriptionType"},
+        "Scheme":{"shape":"workloadIdentityProviderSchemeType"},
+        "WorkloadIdentityDomain":{"shape":"WorkloadIdentityDomainType"},
+        "OutboundSigners":{"shape":"WorkloadIdentityOutboundSigners"},
+        "Tags":{"shape":"tagListType"},
+        "CreateDate":{"shape":"dateType"}
+      }
+    },
+    "CreateWorkloadIdentityTemplateRequest":{
+      "type":"structure",
+      "members":{
+        "Name":{"shape":"WorkloadIdentityTemplateNameType"},
+        "Description":{"shape":"WorkloadIdentityDescriptionType"},
+        "ResourceScope":{"shape":"WorkloadIdentityResourceScopeType"},
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "PathPrefix":{"shape":"WorkloadIdentityPathPrefixType"},
+        "PathPattern":{"shape":"WorkloadIdentityTemplatePathPatternType"},
+        "AttestationPolicy":{"shape":"policyDocumentType"},
+        "Tags":{"shape":"tagListType"},
+        "TemplateDefinition":{"shape":"WorkloadIdentityTemplateDefinitionType"}
+      }
+    },
+    "CreateWorkloadIdentityTemplateResponse":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "TemplateId",
+        "ResourceScope",
+        "Arn",
+        "WorkloadIdentityProviderArn",
+        "PathPattern",
+        "CreateDate"
+      ],
+      "members":{
+        "Name":{"shape":"WorkloadIdentityTemplateNameType"},
+        "TemplateId":{"shape":"idType"},
+        "Description":{"shape":"WorkloadIdentityDescriptionType"},
+        "ResourceScope":{"shape":"WorkloadIdentityResourceScopeType"},
+        "Arn":{"shape":"arnType"},
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "PathPrefix":{"shape":"WorkloadIdentityPathPrefixType"},
+        "PathPattern":{"shape":"WorkloadIdentityTemplatePathPatternType"},
+        "AttestationPolicy":{"shape":"policyDocumentType"},
+        "Tags":{"shape":"tagListType"},
+        "CreateDate":{"shape":"dateType"}
+      }
+    },
     "CredentialReportExpiredException":{
       "type":"structure",
       "members":{
@@ -3680,6 +4284,83 @@
         "SerialNumber":{"shape":"serialNumberType"}
       }
     },
+    "DeleteWorkloadIdentityProviderOutboundSignerRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "OutboundSigner"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "OutboundSigner":{"shape":"WorkloadIdentityOutboundSignerConfiguration"}
+      }
+    },
+    "DeleteWorkloadIdentityProviderOutboundSignerResponse":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "OutboundSigner",
+        "Status"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "OutboundSigner":{"shape":"WorkloadIdentityOutboundSignerConfiguration"},
+        "Status":{"shape":"workloadIdentityOutboundSignerDeletionStatusType"}
+      }
+    },
+    "DeleteWorkloadIdentityProviderRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviderArn"],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"}
+      }
+    },
+    "DeleteWorkloadIdentityProviderResourcePolicyRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviderArn"],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"}
+      }
+    },
+    "DeleteWorkloadIdentityProviderResourcePolicyResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteWorkloadIdentityProviderResponse":{
+      "type":"structure",
+      "members":{
+        "DeletionTaskId":{"shape":"DeletionTaskIdType"}
+      }
+    },
+    "DeleteWorkloadIdentityTemplateAttestationPolicyRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityTemplateArn"],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"}
+      }
+    },
+    "DeleteWorkloadIdentityTemplateAttestationPolicyResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteWorkloadIdentityTemplateRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityTemplateArn"],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"}
+      }
+    },
+    "DeleteWorkloadIdentityTemplateResponse":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityTemplateArn",
+        "Status"
+      ],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"},
+        "Status":{"shape":"WorkloadIdentityTemplateDeletionStatusType"}
+      }
+    },
     "DeletionTaskFailureReasonType":{
       "type":"structure",
       "members":{
@@ -3734,6 +4415,17 @@
         "PolicyArn":{"shape":"arnType"}
       }
     },
+    "DisableOrganizationLevelResourcesRequest":{
+      "type":"structure",
+      "members":{}
+    },
+    "DisableOrganizationLevelResourcesResponse":{
+      "type":"structure",
+      "members":{
+        "OrganizationId":{"shape":"OrganizationIdType"},
+        "EnabledFeatures":{"shape":"FeaturesListType"}
+      }
+    },
     "DisableOrganizationsRootCredentialsManagementRequest":{
       "type":"structure",
       "members":{}
@@ -3755,6 +4447,21 @@
         "OrganizationId":{"shape":"OrganizationIdType"},
         "EnabledFeatures":{"shape":"FeaturesListType"}
       }
+    },
+    "DisableWorkloadIdentityProviderOutboundSignerRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "SignerType"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "SignerType":{"shape":"workloadIdentityOutboundSignerTypeType"}
+      }
+    },
+    "DisableWorkloadIdentityProviderOutboundSignerResponse":{
+      "type":"structure",
+      "members":{}
     },
     "DuplicateCertificateException":{
       "type":"structure",
@@ -3795,6 +4502,17 @@
         "AuthenticationCode2":{"shape":"authenticationCodeType"}
       }
     },
+    "EnableOrganizationLevelResourcesRequest":{
+      "type":"structure",
+      "members":{}
+    },
+    "EnableOrganizationLevelResourcesResponse":{
+      "type":"structure",
+      "members":{
+        "OrganizationId":{"shape":"OrganizationIdType"},
+        "EnabledFeatures":{"shape":"FeaturesListType"}
+      }
+    },
     "EnableOrganizationsRootCredentialsManagementRequest":{
       "type":"structure",
       "members":{}
@@ -3822,6 +4540,22 @@
       "members":{
         "IssuerIdentifier":{"shape":"stringType"}
       }
+    },
+    "EnableWorkloadIdentityProviderOutboundSignerRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "SignerType"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "SignerType":{"shape":"workloadIdentityOutboundSignerTypeType"},
+        "SigningDelayInHours":{"shape":"workloadIdentitySigningDelayInHoursType"}
+      }
+    },
+    "EnableWorkloadIdentityProviderOutboundSignerResponse":{
+      "type":"structure",
+      "members":{}
     },
     "EntityAlreadyExistsException":{
       "type":"structure",
@@ -3954,7 +4688,8 @@
       "type":"string",
       "enum":[
         "RootCredentialsManagement",
-        "RootSessions"
+        "RootSessions",
+        "OrganizationIamResources"
       ]
     },
     "FeaturesListType":{
@@ -4507,6 +5242,121 @@
       "required":["User"],
       "members":{
         "User":{"shape":"User"}
+      }
+    },
+    "GetWorkloadIdentityProviderDeletionStatusRequest":{
+      "type":"structure",
+      "required":["DeletionTaskId"],
+      "members":{
+        "DeletionTaskId":{"shape":"DeletionTaskIdType"}
+      }
+    },
+    "GetWorkloadIdentityProviderDeletionStatusResponse":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "Status"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "Status":{"shape":"DeletionTaskStatusType"}
+      }
+    },
+    "GetWorkloadIdentityProviderRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviderArn"],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"}
+      }
+    },
+    "GetWorkloadIdentityProviderResourcePolicyRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviderArn"],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"}
+      }
+    },
+    "GetWorkloadIdentityProviderResourcePolicyResponse":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "PolicyDocument"
+      ],
+      "members":{
+        "Arn":{"shape":"arnType"},
+        "PolicyDocument":{"shape":"policyDocumentType"}
+      }
+    },
+    "GetWorkloadIdentityProviderResponse":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "ResourceScope",
+        "ProviderName",
+        "ProviderId",
+        "Scheme",
+        "CreateDate"
+      ],
+      "members":{
+        "Arn":{"shape":"arnType"},
+        "ResourceScope":{"shape":"workloadIdentityProviderScopeType"},
+        "ProviderName":{"shape":"workloadIdentityProviderNameType"},
+        "ProviderId":{"shape":"idType"},
+        "Description":{"shape":"workloadIdentityProviderDescriptionType"},
+        "Scheme":{"shape":"workloadIdentityProviderSchemeType"},
+        "WorkloadIdentityDomain":{"shape":"WorkloadIdentityDomainType"},
+        "OutboundSigners":{"shape":"WorkloadIdentityOutboundSigners"},
+        "Tags":{"shape":"tagListType"},
+        "CreateDate":{"shape":"dateType"}
+      }
+    },
+    "GetWorkloadIdentityTemplateAttestationPolicyRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityTemplateArn"],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"}
+      }
+    },
+    "GetWorkloadIdentityTemplateAttestationPolicyResponse":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityTemplateArn",
+        "AttestationPolicy"
+      ],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"},
+        "AttestationPolicy":{"shape":"policyDocumentType"}
+      }
+    },
+    "GetWorkloadIdentityTemplateRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityTemplateArn"],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"}
+      }
+    },
+    "GetWorkloadIdentityTemplateResponse":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "TemplateId",
+        "ResourceScope",
+        "Arn",
+        "WorkloadIdentityProviderArn",
+        "PathPattern",
+        "CreateDate"
+      ],
+      "members":{
+        "Name":{"shape":"WorkloadIdentityTemplateNameType"},
+        "TemplateId":{"shape":"idType"},
+        "Description":{"shape":"WorkloadIdentityDescriptionType"},
+        "ResourceScope":{"shape":"WorkloadIdentityResourceScopeType"},
+        "Arn":{"shape":"arnType"},
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "PathPrefix":{"shape":"WorkloadIdentityPathPrefixType"},
+        "PathPattern":{"shape":"WorkloadIdentityTemplatePathPatternType"},
+        "Tags":{"shape":"tagListType"},
+        "CreateDate":{"shape":"dateType"}
       }
     },
     "Group":{
@@ -5295,6 +6145,103 @@
         "Marker":{"shape":"responseMarkerType"}
       }
     },
+    "ListWorkloadIdentityProviderOutboundSignersRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviderArn"],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "Marker":{"shape":"markerType"},
+        "MaxItems":{"shape":"maxItemsType"}
+      }
+    },
+    "ListWorkloadIdentityProviderOutboundSignersResponse":{
+      "type":"structure",
+      "required":[
+        "OutboundSigners",
+        "IsTruncated"
+      ],
+      "members":{
+        "OutboundSigners":{"shape":"workloadIdentityOutboundSignerSummaryListType"},
+        "IsTruncated":{"shape":"booleanType"},
+        "Marker":{"shape":"responseMarkerType"}
+      }
+    },
+    "ListWorkloadIdentityProviderTagsRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviderArn"],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "Marker":{"shape":"markerType"},
+        "MaxItems":{"shape":"maxItemsType"}
+      }
+    },
+    "ListWorkloadIdentityProviderTagsResponse":{
+      "type":"structure",
+      "required":["Tags"],
+      "members":{
+        "Tags":{"shape":"tagListType"},
+        "IsTruncated":{"shape":"booleanType"},
+        "Marker":{"shape":"responseMarkerType"}
+      }
+    },
+    "ListWorkloadIdentityProvidersRequest":{
+      "type":"structure",
+      "members":{
+        "ResourceScope":{"shape":"workloadIdentityProviderScopeType"},
+        "Marker":{"shape":"markerType"},
+        "MaxItems":{"shape":"maxItemsType"}
+      }
+    },
+    "ListWorkloadIdentityProvidersResponse":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviders"],
+      "members":{
+        "WorkloadIdentityProviders":{"shape":"workloadIdentityProviderListType"},
+        "IsTruncated":{"shape":"booleanType"},
+        "Marker":{"shape":"responseMarkerType"}
+      }
+    },
+    "ListWorkloadIdentityTemplateTagsRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityTemplateArn"],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"},
+        "Marker":{"shape":"markerType"},
+        "MaxItems":{"shape":"maxItemsType"}
+      }
+    },
+    "ListWorkloadIdentityTemplateTagsResponse":{
+      "type":"structure",
+      "required":["Tags"],
+      "members":{
+        "Tags":{"shape":"tagListType"},
+        "IsTruncated":{"shape":"booleanType"},
+        "Marker":{"shape":"responseMarkerType"}
+      }
+    },
+    "ListWorkloadIdentityTemplatesRequest":{
+      "type":"structure",
+      "required":["WorkloadIdentityProviderArn"],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "ResourceScope":{"shape":"WorkloadIdentityResourceScopeType"},
+        "Marker":{"shape":"markerType"},
+        "MaxItems":{"shape":"maxItemsType"},
+        "Filter":{"shape":"workloadIdentityTemplateFilterType"}
+      }
+    },
+    "ListWorkloadIdentityTemplatesResponse":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityTemplates",
+        "IsTruncated"
+      ],
+      "members":{
+        "WorkloadIdentityTemplates":{"shape":"workloadIdentityTemplateSummaryListType"},
+        "IsTruncated":{"shape":"booleanType"},
+        "Marker":{"shape":"responseMarkerType"}
+      }
+    },
     "LoginProfile":{
       "type":"structure",
       "required":[
@@ -5428,6 +6375,11 @@
       "type":"string",
       "max":34,
       "pattern":"^o-[a-z0-9]{10,32}$"
+    },
+    "OrganizationLevelResourcesExistException":{
+      "type":"structure",
+      "members":{},
+      "exception":true
     },
     "OrganizationNotFoundException":{
       "type":"structure",
@@ -5752,6 +6704,36 @@
         "PolicyName":{"shape":"policyNameType"},
         "PolicyDocument":{"shape":"policyDocumentType"}
       }
+    },
+    "PutWorkloadIdentityProviderResourcePolicyRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "PolicyDocument"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "PolicyDocument":{"shape":"policyDocumentType"}
+      }
+    },
+    "PutWorkloadIdentityProviderResourcePolicyResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "PutWorkloadIdentityTemplateAttestationPolicyRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityTemplateArn",
+        "AttestationPolicy"
+      ],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"},
+        "AttestationPolicy":{"shape":"policyDocumentType"}
+      }
+    },
+    "PutWorkloadIdentityTemplateAttestationPolicyResponse":{
+      "type":"structure",
+      "members":{}
     },
     "ReasonType":{
       "type":"string",
@@ -6448,6 +7430,28 @@
         "Tags":{"shape":"tagListType"}
       }
     },
+    "TagWorkloadIdentityProviderRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "Tags"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "Tags":{"shape":"tagListType"}
+      }
+    },
+    "TagWorkloadIdentityTemplateRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityTemplateArn",
+        "Tags"
+      ],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"},
+        "Tags":{"shape":"tagListType"}
+      }
+    },
     "TrackedActionLastAccessed":{
       "type":"structure",
       "members":{
@@ -6570,6 +7574,28 @@
       ],
       "members":{
         "UserName":{"shape":"existingUserNameType"},
+        "TagKeys":{"shape":"tagKeyListType"}
+      }
+    },
+    "UntagWorkloadIdentityProviderRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "TagKeys"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "TagKeys":{"shape":"tagKeyListType"}
+      }
+    },
+    "UntagWorkloadIdentityTemplateRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityTemplateArn",
+        "TagKeys"
+      ],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"arnType"},
         "TagKeys":{"shape":"tagKeyListType"}
       }
     },
@@ -6768,6 +7794,22 @@
         "NewUserName":{"shape":"userNameType"}
       }
     },
+    "UpdateWorkloadIdentityProviderOutboundSignerRequest":{
+      "type":"structure",
+      "required":[
+        "WorkloadIdentityProviderArn",
+        "OutboundSigner"
+      ],
+      "members":{
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "OutboundSigner":{"shape":"WorkloadIdentityOutboundSignerConfiguration"},
+        "SigningDelayInHours":{"shape":"workloadIdentitySigningDelayInHoursType"}
+      }
+    },
+    "UpdateWorkloadIdentityProviderOutboundSignerResponse":{
+      "type":"structure",
+      "members":{}
+    },
     "UploadSSHPublicKeyRequest":{
       "type":"structure",
       "required":[
@@ -6868,6 +7910,180 @@
         "User":{"shape":"User"},
         "EnableDate":{"shape":"dateType"},
         "Tags":{"shape":"tagListType"}
+      }
+    },
+    "WorkloadIdentityDescriptionType":{
+      "type":"string",
+      "max":1000,
+      "min":0,
+      "pattern":"^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$"
+    },
+    "WorkloadIdentityDomainType":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$"
+    },
+    "WorkloadIdentityJwtOutboundSignerDetail":{
+      "type":"structure",
+      "members":{
+        "SigningAlgorithm":{"shape":"workloadIdentitySignerAlgorithmType"},
+        "Configuration":{"shape":"WorkloadIdentityJwtSignerConfiguration"},
+        "StartSigningTime":{"shape":"dateType"}
+      }
+    },
+    "WorkloadIdentityJwtSignerConfiguration":{
+      "type":"structure",
+      "required":["KeyAlgorithm"],
+      "members":{
+        "KeyAlgorithm":{"shape":"workloadIdentitySignerAlgorithmType"}
+      }
+    },
+    "WorkloadIdentityOutboundSignerConfiguration":{
+      "type":"structure",
+      "members":{
+        "X509":{"shape":"WorkloadIdentityPrivateCa"}
+      },
+      "union":true
+    },
+    "WorkloadIdentityOutboundSignerDetailConfiguration":{
+      "type":"structure",
+      "members":{
+        "X509":{"shape":"WorkloadIdentityPrivateCa"},
+        "Jwt":{"shape":"WorkloadIdentityJwtSignerConfiguration"}
+      },
+      "union":true
+    },
+    "WorkloadIdentityOutboundSignerSummary":{
+      "type":"structure",
+      "required":[
+        "SignerType",
+        "StartSigningTime"
+      ],
+      "members":{
+        "SignerType":{"shape":"workloadIdentityOutboundSignerTypeType"},
+        "Configuration":{"shape":"WorkloadIdentityOutboundSignerDetailConfiguration"},
+        "Status":{"shape":"workloadIdentityOutboundSignerStatusType"},
+        "SigningAlgorithm":{"shape":"workloadIdentitySignerAlgorithmType"},
+        "StartSigningTime":{"shape":"dateType"},
+        "EndSigningTime":{"shape":"dateType"},
+        "DiscoveryExpirationTime":{"shape":"dateType"}
+      }
+    },
+    "WorkloadIdentityOutboundSigners":{
+      "type":"structure",
+      "members":{
+        "X509":{"shape":"workloadIdentityX509OutboundSignerListType"},
+        "Jwt":{"shape":"workloadIdentityJwtOutboundSignerListType"},
+        "OidcIssuerUri":{"shape":"workloadIdentitySignerUriType"},
+        "BundleEndpointUrl":{"shape":"workloadIdentitySignerUriType"}
+      }
+    },
+    "WorkloadIdentityPathPrefixType":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"^(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$"
+    },
+    "WorkloadIdentityPrivateCa":{
+      "type":"structure",
+      "required":[
+        "CertificateAuthorityId",
+        "AccountId"
+      ],
+      "members":{
+        "CertificateAuthorityId":{"shape":"workloadIdentityCertificateAuthorityIdType"},
+        "AccountId":{"shape":"accountIdType"}
+      }
+    },
+    "WorkloadIdentityProviderListEntry":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "ProviderName",
+        "ProviderId",
+        "ResourceScope",
+        "Scheme",
+        "CreateDate"
+      ],
+      "members":{
+        "Arn":{"shape":"arnType"},
+        "ProviderName":{"shape":"workloadIdentityProviderNameType"},
+        "ProviderId":{"shape":"idType"},
+        "ResourceScope":{"shape":"workloadIdentityProviderScopeType"},
+        "Scheme":{"shape":"workloadIdentityProviderSchemeType"},
+        "Description":{"shape":"workloadIdentityProviderDescriptionType"},
+        "WorkloadIdentityDomain":{"shape":"WorkloadIdentityDomainType"},
+        "CreateDate":{"shape":"dateType"}
+      }
+    },
+    "WorkloadIdentityReplacementValueEntry":{
+      "type":"structure",
+      "required":["Values"],
+      "members":{
+        "Values":{"shape":"workloadIdentityReplacementValueListType"}
+      }
+    },
+    "WorkloadIdentityResourceScopeType":{
+      "type":"string",
+      "enum":[
+        "ACCOUNT",
+        "ORGANIZATION"
+      ]
+    },
+    "WorkloadIdentityTemplateDefinitionType":{
+      "type":"structure",
+      "required":["TemplateDefinitionArn"],
+      "members":{
+        "TemplateDefinitionArn":{"shape":"arnType"},
+        "ReplacementValues":{"shape":"mapStringWorkloadIdentityReplacementValueEntry"}
+      }
+    },
+    "WorkloadIdentityTemplateDeletionStatusType":{
+      "type":"string",
+      "enum":["SUCCEEDED"]
+    },
+    "WorkloadIdentityTemplateNameType":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"^[A-Za-z0-9_-]+$"
+    },
+    "WorkloadIdentityTemplatePathPatternType":{
+      "type":"string",
+      "max":16384,
+      "min":3,
+      "pattern":"^(?=.*\\{)(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$"
+    },
+    "WorkloadIdentityTemplateSummary":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "Arn",
+        "WorkloadIdentityProviderArn",
+        "ResourceScope",
+        "PathPattern",
+        "CreateDate"
+      ],
+      "members":{
+        "Name":{"shape":"WorkloadIdentityTemplateNameType"},
+        "Arn":{"shape":"arnType"},
+        "WorkloadIdentityProviderArn":{"shape":"arnType"},
+        "ResourceScope":{"shape":"WorkloadIdentityResourceScopeType"},
+        "Description":{"shape":"WorkloadIdentityDescriptionType"},
+        "PathPrefix":{"shape":"WorkloadIdentityPathPrefixType"},
+        "PathPattern":{"shape":"WorkloadIdentityTemplatePathPatternType"},
+        "CreateDate":{"shape":"dateType"}
+      }
+    },
+    "WorkloadIdentityX509OutboundSignerDetail":{
+      "type":"structure",
+      "members":{
+        "Configuration":{"shape":"WorkloadIdentityPrivateCa"},
+        "Status":{"shape":"workloadIdentityOutboundSignerStatusType"},
+        "StartSigningTime":{"shape":"dateType"},
+        "EndSigningTime":{"shape":"dateType"},
+        "DiscoveryExpirationTime":{"shape":"dateType"}
       }
     },
     "accessKeyIdType":{
@@ -7167,6 +8383,12 @@
       "type":"map",
       "key":{"shape":"stringType"},
       "value":{"shape":"ReplacementValueEntry"},
+      "max":30
+    },
+    "mapStringWorkloadIdentityReplacementValueEntry":{
+      "type":"map",
+      "key":{"shape":"stringType"},
+      "value":{"shape":"WorkloadIdentityReplacementValueEntry"},
       "max":30
     },
     "markerType":{
@@ -7748,6 +8970,109 @@
       "type":"string",
       "min":1,
       "pattern":"[\\w+=,.@-]+"
+    },
+    "workloadIdentityCertificateAuthorityIdType":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9_-]+$"
+    },
+    "workloadIdentityJwtOutboundSignerListType":{
+      "type":"list",
+      "member":{"shape":"WorkloadIdentityJwtOutboundSignerDetail"},
+      "max":10
+    },
+    "workloadIdentityOutboundSignerDeletionStatusType":{
+      "type":"string",
+      "enum":["SUCCEEDED"]
+    },
+    "workloadIdentityOutboundSignerStatusType":{
+      "type":"string",
+      "enum":[
+        "IN_TRANSITION",
+        "ACTIVE",
+        "VALIDATING",
+        "INACTIVE"
+      ]
+    },
+    "workloadIdentityOutboundSignerSummaryListType":{
+      "type":"list",
+      "member":{"shape":"WorkloadIdentityOutboundSignerSummary"},
+      "max":1000
+    },
+    "workloadIdentityOutboundSignerTypeType":{
+      "type":"string",
+      "enum":[
+        "X509",
+        "JWT"
+      ]
+    },
+    "workloadIdentityProviderDescriptionType":{
+      "type":"string",
+      "max":255,
+      "pattern":"^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$"
+    },
+    "workloadIdentityProviderListType":{
+      "type":"list",
+      "member":{"shape":"WorkloadIdentityProviderListEntry"},
+      "max":1000
+    },
+    "workloadIdentityProviderNameType":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"^[A-Za-z0-9_.-]+$"
+    },
+    "workloadIdentityProviderSchemeType":{
+      "type":"string",
+      "enum":[
+        "NONE",
+        "SPIFFE"
+      ]
+    },
+    "workloadIdentityProviderScopeType":{
+      "type":"string",
+      "enum":[
+        "ACCOUNT",
+        "ORGANIZATION"
+      ]
+    },
+    "workloadIdentityReplacementValueListType":{
+      "type":"list",
+      "member":{"shape":"stringType"},
+      "max":20,
+      "min":1
+    },
+    "workloadIdentitySignerAlgorithmType":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"^[A-Z0-9_]+$"
+    },
+    "workloadIdentitySignerUriType":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "workloadIdentitySigningDelayInHoursType":{
+      "type":"integer",
+      "box":true,
+      "max":48,
+      "min":1
+    },
+    "workloadIdentityTemplateFilterType":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "workloadIdentityTemplateSummaryListType":{
+      "type":"list",
+      "member":{"shape":"WorkloadIdentityTemplateSummary"}
+    },
+    "workloadIdentityX509OutboundSignerListType":{
+      "type":"list",
+      "member":{"shape":"WorkloadIdentityX509OutboundSignerDetail"},
+      "max":10
     }
   }
 }

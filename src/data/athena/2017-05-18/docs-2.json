@@ -33,6 +33,7 @@
     "GetNotebookMetadata": "<p>Retrieves notebook metadata for the specified notebook ID.</p>",
     "GetPreparedStatement": "<p>Retrieves the prepared statement with the specified name from the specified workgroup.</p>",
     "GetQueryExecution": "<p>Returns information about a single execution of a query if you have access to the workgroup in which the query ran. Each time a query executes, information about the query execution is saved with a unique ID.</p>",
+    "GetQueryResultStream": "<p>Returns query results as a raw binary stream for a single query execution specified by <code>QueryExecutionId</code>. Streams the raw result data in Apache Arrow Inter-Process Communication (IPC) Stream format without transformation. Use <a>StartQueryExecution</a> to run a query.</p>",
     "GetQueryResults": "<p>Streams the results of a single query execution specified by <code>QueryExecutionId</code> from the Athena query results location in Amazon S3. For more information, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/querying.html\">Working with query results, recent queries, and output files</a> in the <i>Amazon Athena User Guide</i>. This request does not execute the query but returns results. Use <a>StartQueryExecution</a> to run a query.</p> <p>To stream query results successfully, the IAM principal with permission to call <code>GetQueryResults</code> also must have permissions to the Amazon S3 <code>GetObject</code> action for the Athena query results location.</p> <important> <p>IAM principals with permission to the Amazon S3 <code>GetObject</code> action for the query results location are able to retrieve query results from Amazon S3 even if permission to the <code>GetQueryResults</code> action is denied. To restrict user or role access, ensure that Amazon S3 permissions to the Athena query location are denied.</p> </important>",
     "GetQueryRuntimeStatistics": "<p>Returns query execution runtime statistics related to a single execution of a query if you have access to the workgroup in which the query ran. Statistics from the <code>Timeline</code> section of the response object are available as soon as <a>QueryExecutionStatus$State</a> is in a SUCCEEDED or FAILED state. The remaining non-timeline statistics in the response (like stage-level input and output row count and data size) are updated asynchronously and may not be available immediately after a query completes or, in some cases, may not be returned. The non-timeline statistics are also not included when a query has row-level filters defined in Lake Formation.</p>",
     "GetResourceDashboard": "<p>Gets the Live UI/Persistence UI for a session.</p>",
@@ -79,6 +80,12 @@
     "UpdateWorkGroup": "<p>Updates the workgroup with the specified name. The workgroup's name cannot be changed. Only <code>ConfigurationUpdates</code> can be specified.</p>"
   },
   "shapes": {
+    "AcceptRangesString": {
+      "base": null,
+      "refs": {
+        "GetQueryResultStreamOutput$AcceptRanges": "<p>Indicates the server accepts byte-range requests. Value: <code>bytes</code>.</p>"
+      }
+    },
     "AclConfiguration": {
       "base": "<p>Indicates that an Amazon S3 canned ACL should be set to control ownership of stored query results, including data files inserted by Athena as the result of statements like CTAS or INSERT INTO. When Athena stores query results in Amazon S3, the canned ACL is set with the <code>x-amz-acl</code> request header. For more information about S3 Object Ownership, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html#object-ownership-overview\">Object Ownership settings</a> in the <i>Amazon S3 User Guide</i>.</p>",
       "refs": {
@@ -443,11 +450,64 @@
         "Column$Comment": "<p>Optional information about the column.</p>"
       }
     },
+    "CompatibilityConfidence": {
+      "base": null,
+      "refs": {
+        "CompatibilityResult$Confidence": "<p>The confidence that the translated query is equivalent to the original query. Valid values are <code>NO_TRANSLATION_NEEDED</code>, <code>TRANSLATED_TO_TARGET_DIALECT</code>, and <code>TRANSLATION_NEEDS_HUMAN_REVIEW</code>.</p>",
+        "NamedQueryCompatibilityResult$Confidence": "<p>The confidence that the translated query is equivalent to the original query. Valid values are <code>NO_TRANSLATION_NEEDED</code>, <code>TRANSLATED_TO_TARGET_DIALECT</code>, and <code>TRANSLATION_NEEDS_HUMAN_REVIEW</code>.</p>"
+      }
+    },
+    "CompatibilityContext": {
+      "base": "<p>Identifies the original query that a DuckDB query was translated from as part of a compatibility validation.</p>",
+      "refs": {
+        "QueryExecution$CompatibilityContext": "<p>For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.</p>"
+      }
+    },
+    "CompatibilityId": {
+      "base": null,
+      "refs": {
+        "CompatibilityContext$Id": "<p>The unique ID of the translation.</p>",
+        "CompatibilityResult$Id": "<p>The unique ID of the translation.</p>",
+        "NamedQueryCompatibilityResult$Id": "<p>The unique ID of the translation.</p>"
+      }
+    },
+    "CompatibilityResult": {
+      "base": "<p>The result of translating a query to DuckDB, and of validating the translated query, if performed.</p>",
+      "refs": {
+        "QueryExecution$CompatibilityResult": "<p>The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the <code>SUCCEEDED</code> state.</p>"
+      }
+    },
+    "CompatibilityStatus": {
+      "base": null,
+      "refs": {
+        "CompatibilityResult$Status": "<p>The status of the translation, and of the validation if one was run. Valid values are <code>SUCCEEDED</code> and <code>FAILED</code>.</p>",
+        "NamedQueryCompatibilityResult$Status": "<p>The status of the translation. Valid values are <code>SUCCEEDED</code> and <code>FAILED</code>.</p>"
+      }
+    },
+    "CompatibilitySummaryString": {
+      "base": null,
+      "refs": {
+        "CompatibilityResult$ResultSummary": "<p>A JSON-formatted summary of the validation, including execution and data validation checks, the checks that passed and failed, and the execution times of the original and translated queries.</p>",
+        "NamedQueryCompatibilityResult$ResultSummary": "<p>A JSON-formatted summary of the translation, including any validation checks that were run and their results.</p>"
+      }
+    },
     "ConnectionType": {
       "base": null,
       "refs": {
         "DataCatalog$ConnectionType": "<p>The type of connection for a <code>FEDERATED</code> data catalog (for example, <code>REDSHIFT</code>, <code>MYSQL</code>, or <code>SQLSERVER</code>). For information about individual connectors, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/connectors-available.html\">Available data source connectors</a>.</p>",
         "DataCatalogSummary$ConnectionType": "<p>The type of connection for a <code>FEDERATED</code> data catalog (for example, <code>REDSHIFT</code>, <code>MYSQL</code>, or <code>SQLSERVER</code>). For information about individual connectors, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/connectors-available.html\">Available data source connectors</a>.</p>"
+      }
+    },
+    "ContentRangeString": {
+      "base": null,
+      "refs": {
+        "GetQueryResultStreamOutput$ContentRange": "<p>The content range for partial responses (HTTP 206).</p>"
+      }
+    },
+    "ContentTypeString": {
+      "base": null,
+      "refs": {
+        "GetQueryResultStreamOutput$ContentType": "<p>The MIME type of the result data.</p>"
       }
     },
     "CoordinatorDpuSize": {
@@ -731,6 +791,7 @@
       "base": "<p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p> <p>To specify DPU values for PC queries the WG containing EngineConfiguration should have the following values: The name of the Classifications should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p>",
       "refs": {
         "GetSessionResponse$EngineConfiguration": "<p>Contains engine configuration information like DPU usage.</p>",
+        "QueryExecution$EngineConfiguration": "<p>The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.</p>",
         "StartQueryExecutionInput$EngineConfiguration": "<p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p> <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p> <p> <b>Note:</b> When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.</p>",
         "StartSessionRequest$EngineConfiguration": "<p>Contains engine data processing unit (DPU) configuration settings and parameter mappings.</p>",
         "WorkGroupConfiguration$EngineConfiguration": null,
@@ -777,6 +838,7 @@
         "InternalServerException$Message": null,
         "InvalidRequestException$Message": null,
         "MetadataException$Message": null,
+        "RangeNotSatisfiableException$Message": "<p>A message describing why the requested range cannot be satisfied.</p>",
         "ResourceNotFoundException$Message": null,
         "SessionAlreadyExistsException$Message": null,
         "TooManyRequestsException$Message": null,
@@ -943,6 +1005,14 @@
       "base": null,
       "refs": {}
     },
+    "GetQueryResultStreamInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetQueryResultStreamOutput": {
+      "base": null,
+      "refs": {}
+    },
     "GetQueryResultsInput": {
       "base": null,
       "refs": {}
@@ -1086,11 +1156,11 @@
     "KmsKeyArn": {
       "base": null,
       "refs": {
-        "CreateSystemTableConfigurationInput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>",
-        "CreateSystemTableConfigurationOutput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key used for encrypting the system table data.</p>",
-        "GetSystemTableConfigurationOutput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key used for encrypting the system table data.</p>",
-        "UpdateSystemTableConfigurationInput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>",
-        "UpdateSystemTableConfigurationOutput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key used for encrypting the system table data.</p>"
+        "CreateSystemTableConfigurationInput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>",
+        "CreateSystemTableConfigurationOutput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for encrypting the system table data.</p>",
+        "GetSystemTableConfigurationOutput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for encrypting the system table data.</p>",
+        "UpdateSystemTableConfigurationInput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>",
+        "UpdateSystemTableConfigurationOutput$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for encrypting the system table data.</p>"
       }
     },
     "ListApplicationDPUSizesInput": {
@@ -1281,6 +1351,7 @@
         "QueryExecutionStatistics$ServicePreProcessingTimeInMillis": "<p>The number of milliseconds that Athena took to preprocess the query before submitting the query to the query engine.</p>",
         "QueryExecutionStatistics$QueryPlanningTimeInMillis": "<p>The number of milliseconds that Athena took to plan the query processing flow. This includes the time spent retrieving table partitions from the data source. Note that because the query engine performs the query planning, query planning time is a subset of engine processing time.</p>",
         "QueryExecutionStatistics$ServiceProcessingTimeInMillis": "<p>The number of milliseconds that Athena took to finalize and publish the query results after the query engine finished running the query.</p>",
+        "QueryExecutionStatistics$DpuConsumedInMillis": "<p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).</p>",
         "QueryRuntimeStatisticsRows$InputRows": "<p>The number of rows read to execute the query.</p>",
         "QueryRuntimeStatisticsRows$InputBytes": "<p>The number of bytes read to execute the query.</p>",
         "QueryRuntimeStatisticsRows$OutputBytes": "<p>The number of bytes returned by the query.</p>",
@@ -1467,6 +1538,7 @@
         "ListTableMetadataInput$DatabaseName": "<p>The name of the database for which table metadata should be returned.</p>",
         "NamedQuery$Name": "<p>The query name.</p>",
         "SessionSummary$NotebookVersion": "<p>The notebook version.</p>",
+        "StartQueryExecutionInput$EngineVersion": "<p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>",
         "StartSessionRequest$NotebookVersion": "<p>The notebook version. This value is supplied automatically for notebook sessions in the Athena console and is not required for programmatic session access. The only valid notebook version is <code>Athena notebook version 1</code>. If you specify a value for <code>NotebookVersion</code>, you must also specify a value for <code>NotebookId</code>. See <a>EngineConfiguration$AdditionalConfigs</a>.</p>",
         "TableMetadata$Name": "<p>The name of the table.</p>",
         "UpdateNamedQueryInput$Name": "<p>The name of the query.</p>",
@@ -1479,6 +1551,12 @@
       "refs": {
         "GetNamedQueryOutput$NamedQuery": "<p>Information about the query.</p>",
         "NamedQueryList$member": null
+      }
+    },
+    "NamedQueryCompatibilityResult": {
+      "base": "<p>The result of translating a named query to DuckDB.</p>",
+      "refs": {
+        "NamedQuery$CompatibilityResult": "<p>The result of translating the named query to DuckDB, if a translation has been performed.</p>"
       }
     },
     "NamedQueryDescriptionString": {
@@ -1653,13 +1731,18 @@
     "QueryExecutionId": {
       "base": null,
       "refs": {
+        "CompatibilityContext$SourceQueryExecutionId": "<p>The ID of the original query execution that was translated.</p>",
+        "CompatibilityResult$SourceQueryExecutionId": "<p>The ID of a previous query execution whose translation result was reused for this query, if any.</p>",
+        "CompatibilityResult$TargetQueryExecutionId": "<p>The ID of the query execution that ran the translated query on DuckDB for validation.</p>",
         "GetQueryExecutionInput$QueryExecutionId": "<p>The unique ID of the query execution.</p>",
+        "GetQueryResultStreamInput$QueryExecutionId": "<p>The unique ID of the query execution.</p>",
         "GetQueryResultsInput$QueryExecutionId": "<p>The unique ID of the query execution.</p>",
         "GetQueryRuntimeStatisticsInput$QueryExecutionId": "<p>The unique ID of the query execution.</p>",
         "QueryExecution$QueryExecutionId": "<p>The unique identifier for each query execution.</p>",
         "QueryExecutionIdList$member": null,
         "StartQueryExecutionOutput$QueryExecutionId": "<p>The unique ID of the query that ran as a result of this request.</p>",
         "StopQueryExecutionInput$QueryExecutionId": "<p>The unique ID of the query execution to stop.</p>",
+        "TargetQueryAttemptsList$member": null,
         "UnprocessedQueryExecutionId$QueryExecutionId": "<p>The unique identifier of the query execution.</p>"
       }
     },
@@ -1755,15 +1838,27 @@
     "QueryString": {
       "base": null,
       "refs": {
+        "CompatibilityResult$TargetQuery": "<p>The translated query string for DuckDB.</p>",
         "CreateNamedQueryInput$QueryString": "<p>The contents of the query with all query statements.</p>",
         "CreatePreparedStatementInput$QueryStatement": "<p>The query string for the prepared statement.</p>",
         "NamedQuery$QueryString": "<p>The SQL statements that make up the query.</p>",
+        "NamedQueryCompatibilityResult$TargetQuery": "<p>The translated query string for DuckDB.</p>",
         "PreparedStatement$QueryStatement": "<p>The query string for the prepared statement.</p>",
         "QueryExecution$Query": "<p>The SQL query statements which the query execution ran.</p>",
         "StartQueryExecutionInput$QueryString": "<p>The SQL query statements to be executed.</p>",
         "UpdateNamedQueryInput$QueryString": "<p>The contents of the query with all query statements.</p>",
         "UpdatePreparedStatementInput$QueryStatement": "<p>The query string for the prepared statement.</p>"
       }
+    },
+    "RangeHeaderString": {
+      "base": null,
+      "refs": {
+        "GetQueryResultStreamInput$Range": "<p>An optional byte range header. Format: <code>bytes=N-M</code>. When specified, returns HTTP 206 with the requested byte slice.</p>"
+      }
+    },
+    "RangeNotSatisfiableException": {
+      "base": "<p>The byte range specified in the <code>Range</code> header cannot be satisfied for the query result. Returned with HTTP status code 416.</p>",
+      "refs": {}
     },
     "ResourceNotFoundException": {
       "base": "<p>A resource, such as a workgroup, was not found.</p>",
@@ -1820,6 +1915,12 @@
       "base": "<p>The metadata that describes the column structure and data types of a table of query results. To return a <code>ResultSetMetadata</code> object, use <a>GetQueryResults</a>.</p>",
       "refs": {
         "ResultSet$ResultSetMetadata": "<p>The metadata that describes the column structure and data types of a table of query results.</p>"
+      }
+    },
+    "ResultsBlob": {
+      "base": null,
+      "refs": {
+        "GetQueryResultStreamOutput$Body": "<p>The raw binary stream of query result data.</p>"
       }
     },
     "RoleArn": {
@@ -2166,6 +2267,12 @@
         "UpdateCapacityReservationInput$TargetDpus": "<p>The new number of requested data processing units.</p>"
       }
     },
+    "TargetQueryAttemptsList": {
+      "base": null,
+      "refs": {
+        "CompatibilityResult$TargetQueryExecutionAttempts": "<p>The IDs of all query executions that were attempted to validate the translated query on DuckDB. Present only when the translated query was validated.</p>"
+      }
+    },
     "TerminateSessionRequest": {
       "base": null,
       "refs": {}
@@ -2383,6 +2490,7 @@
       "base": null,
       "refs": {
         "BatchGetPreparedStatementInput$WorkGroup": "<p>The name of the workgroup to which the prepared statements belong.</p>",
+        "CompatibilityContext$SourceWorkGroup": "<p>The name of the workgroup that ran the original query.</p>",
         "CreateNamedQueryInput$WorkGroup": "<p>The name of the workgroup in which the named query is being created.</p>",
         "CreateNotebookInput$WorkGroup": "<p>The name of the Spark enabled workgroup in which the notebook will be created.</p>",
         "CreatePreparedStatementInput$WorkGroup": "<p>The name of the workgroup to which the prepared statement belongs.</p>",
