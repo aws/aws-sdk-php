@@ -26,16 +26,18 @@ use Smithy\Auth\ChainIdentityProviderInterface;
  *
  * Core holds the providers that resolve credentials locally, from the
  * environment, the shared files, a process, or an HTTP metadata endpoint. The
- * standard registry also adds the STS providers (WebIdentity, then AssumeRole)
- * when the `aws/aws-sdk-php-credentials` package is installed. It finds them by
- * class name, so core imports nothing from that package and the dependency
- * between core and STS stays one-way. A registry without that package omits the
+ * standard registry also adds the STS and SSO providers (WebIdentity, SSO
+ * session, then AssumeRole) when the `aws/aws-sdk-php-credentials`
+ * package is installed. It finds them by class name, so core imports nothing
+ * from that package and the dependency between core and STS/SSO stays one-way.
+ * A registry without that package omits the
  * providers and their claimed slots, so the chain's missing-provider hints name
  * the package to install.
  */
 final class AwsCredentialProviderRegistry
 {
     private const STS_WEB_IDENTITY_PROVIDER = 'Aws\\Core\\Credentials\\Provider\\StsWebIdentityProvider';
+    private const SSO_SESSION_PROVIDER = 'Aws\\Core\\Credentials\\Provider\\SsoSessionProvider';
     private const STS_ASSUME_ROLE_PROVIDER = 'Aws\\Core\\Credentials\\Provider\\StsAssumeRoleProvider';
 
     /** @var array<string, true> */
@@ -108,6 +110,7 @@ final class AwsCredentialProviderRegistry
             new EnvCredentialProvider(),
             new SharedConfigProvider(),
             ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER),
+            ...self::installedProvider(self::SSO_SESSION_PROVIDER),
             ...self::installedProvider(self::STS_ASSUME_ROLE_PROVIDER),
             new ProfileCredentialProvider(),
             new ContainerCredentialProvider(),
@@ -182,6 +185,9 @@ final class AwsCredentialProviderRegistry
             $provider::class === self::STS_WEB_IDENTITY_PROVIDER => [
                 AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV,
                 AwsCredentialSource::PROFILE_WEB_IDENTITY
+            ],
+            $provider::class === self::SSO_SESSION_PROVIDER => [
+                AwsCredentialSource::PROFILE_SSO_SESSION
             ],
             $provider::class === self::STS_ASSUME_ROLE_PROVIDER => [
                 AwsCredentialSource::PROFILE_ASSUME_ROLE
