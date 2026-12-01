@@ -17,6 +17,7 @@ use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
 use Aws\Core\Credentials\Provider\ProfileCredentialProvider;
 use Aws\Core\Credentials\Provider\SharedConfigProvider;
+use Aws\Core\Credentials\Provider\LegacySsoProvider;
 use Aws\Core\Credentials\Provider\SsoSessionProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Core\Credentials\Provider\StsWebIdentityProvider;
@@ -69,15 +70,16 @@ final class AwsCredentialProviderRegistryTest extends TestCase
 
         // The STS providers come from the aws/aws-sdk-php-credentials package,
         // which the monorepo autoloads, so the standard registry carries them.
-        $this->assertCount(8, $registry->providers());
+        $this->assertCount(9, $registry->providers());
         $this->assertInstanceOf(EnvCredentialProvider::class, $registry->providers()[0]);
         $this->assertInstanceOf(SharedConfigProvider::class, $registry->providers()[1]);
         $this->assertInstanceOf(StsWebIdentityProvider::class, $registry->providers()[2]);
         $this->assertInstanceOf(SsoSessionProvider::class, $registry->providers()[3]);
-        $this->assertInstanceOf(StsAssumeRoleProvider::class, $registry->providers()[4]);
-        $this->assertInstanceOf(ProfileCredentialProvider::class, $registry->providers()[5]);
-        $this->assertInstanceOf(ContainerCredentialProvider::class, $registry->providers()[6]);
-        $this->assertInstanceOf(InstanceProfileProvider::class, $registry->providers()[7]);
+        $this->assertInstanceOf(LegacySsoProvider::class, $registry->providers()[4]);
+        $this->assertInstanceOf(StsAssumeRoleProvider::class, $registry->providers()[5]);
+        $this->assertInstanceOf(ProfileCredentialProvider::class, $registry->providers()[6]);
+        $this->assertInstanceOf(ContainerCredentialProvider::class, $registry->providers()[7]);
+        $this->assertInstanceOf(InstanceProfileProvider::class, $registry->providers()[8]);
     }
 
     public function testStandardRegistryClaimsTheStsSlots(): void
@@ -87,6 +89,7 @@ final class AwsCredentialProviderRegistryTest extends TestCase
         $this->assertArrayHasKey(AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV->value, $claimed);
         $this->assertArrayHasKey(AwsCredentialSource::PROFILE_WEB_IDENTITY->value, $claimed);
         $this->assertArrayHasKey(AwsCredentialSource::PROFILE_SSO_SESSION->value, $claimed);
+        $this->assertArrayHasKey(AwsCredentialSource::PROFILE_LEGACY_SSO->value, $claimed);
         $this->assertArrayHasKey(AwsCredentialSource::PROFILE_ASSUME_ROLE->value, $claimed);
         $this->assertArrayHasKey(AwsCredentialSource::ENVIRONMENT->value, $claimed);
         $this->assertArrayHasKey(AwsCredentialSource::EC2_INSTANCE_METADATA->value, $claimed);
@@ -106,7 +109,23 @@ final class AwsCredentialProviderRegistryTest extends TestCase
         $this->assertArrayNotHasKey(AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV->value, $registry->claimedSlotNames());
         $this->assertArrayNotHasKey(AwsCredentialSource::PROFILE_WEB_IDENTITY->value, $registry->claimedSlotNames());
         $this->assertArrayNotHasKey(AwsCredentialSource::PROFILE_SSO_SESSION->value, $registry->claimedSlotNames());
+        $this->assertArrayNotHasKey(AwsCredentialSource::PROFILE_LEGACY_SSO->value, $registry->claimedSlotNames());
         $this->assertArrayNotHasKey(AwsCredentialSource::PROFILE_ASSUME_ROLE->value, $registry->claimedSlotNames());
+    }
+
+    public function testLegacySsoComesBeforeStaticKeys(): void
+    {
+        $order = $this->registeredOrder('', <<<CFG
+[default]
+sso_account_id = 123456789012
+sso_role_name = SampleRole
+sso_region = us-east-1
+sso_start_url = https://example.awsapps.com/start
+aws_access_key_id = K
+aws_secret_access_key = S
+CFG);
+
+        $this->assertSame(['ProfileLegacySso', 'Profile', 'Ec2InstanceMetadata'], $order);
     }
 
     public function testSsoSessionComesBeforeStaticKeysAndCredentialProcess(): void
@@ -198,9 +217,9 @@ CFG);
 
         $updated = $registry->withProvider($extra);
 
-        $this->assertCount(8, $registry->providers());
-        $this->assertCount(9, $updated->providers());
-        $this->assertSame($extra, $updated->providers()[8]);
+        $this->assertCount(9, $registry->providers());
+        $this->assertCount(10, $updated->providers());
+        $this->assertSame($extra, $updated->providers()[9]);
     }
 
     /**
