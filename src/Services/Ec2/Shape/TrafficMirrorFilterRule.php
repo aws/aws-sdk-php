@@ -1,0 +1,212 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Services\Ec2\Shape;
+
+use Aws\Services\Ec2\Schemas;
+use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
+use Smithy\Core\Serde\ShapeSerializerInterface;
+use Smithy\Core\Shape\ArraySerializableTrait;
+use Smithy\Core\Shape\FromMembersTrait;
+
+/**
+ * Describes the Traffic Mirror rule.
+ */
+final class TrafficMirrorFilterRule implements SerializableStructInterface
+{
+    use ArraySerializableTrait;
+    use FromMembersTrait;
+
+    public const SHAPE_ID = 'com.amazonaws.ec2#TrafficMirrorFilterRule';
+
+    private static Schema $SCHEMA;
+    private static Schema $SCHEMA_TRAFFIC_MIRROR_FILTER_RULE_ID;
+    private static Schema $SCHEMA_TRAFFIC_MIRROR_FILTER_ID;
+    private static Schema $SCHEMA_TRAFFIC_DIRECTION;
+    private static Schema $SCHEMA_RULE_NUMBER;
+    private static Schema $SCHEMA_RULE_ACTION;
+    private static Schema $SCHEMA_PROTOCOL;
+    private static Schema $SCHEMA_DESTINATION_PORT_RANGE;
+    private static Schema $SCHEMA_SOURCE_PORT_RANGE;
+    private static Schema $SCHEMA_DESTINATION_CIDR_BLOCK;
+    private static Schema $SCHEMA_SOURCE_CIDR_BLOCK;
+    private static Schema $SCHEMA_DESCRIPTION;
+    private static Schema $SCHEMA_TAGS;
+
+    public readonly ?TrafficDirection $trafficDirection;
+    public readonly ?TrafficMirrorRuleAction $ruleAction;
+
+    /**
+     * @param ?string $trafficMirrorFilterRuleId The ID of the Traffic Mirror rule.
+     * @param ?string $trafficMirrorFilterId The ID of the Traffic Mirror filter that the rule is associated with.
+     * @param ?TrafficDirection $trafficDirection The traffic direction assigned to the Traffic Mirror rule.
+     * @param ?int $ruleNumber The rule number of the Traffic Mirror rule.
+     * @param ?TrafficMirrorRuleAction $ruleAction The action assigned to the Traffic Mirror rule.
+     * @param ?int $protocol The protocol assigned to the Traffic Mirror rule.
+     * @param ?TrafficMirrorPortRange $destinationPortRange The destination port range assigned to the Traffic Mirror rule.
+     * @param ?TrafficMirrorPortRange $sourcePortRange The source port range assigned to the Traffic Mirror rule.
+     * @param ?string $destinationCidrBlock The destination CIDR block assigned to the Traffic Mirror rule.
+     * @param ?string $sourceCidrBlock The source CIDR block assigned to the Traffic Mirror rule.
+     * @param ?string $description The description of the Traffic Mirror rule.
+     * @param list<\Aws\Services\Ec2\Shape\Tag>|null $tags
+     */
+    public function __construct(
+        public readonly ?string $trafficMirrorFilterRuleId = null,
+        public readonly ?string $trafficMirrorFilterId = null,
+        TrafficDirection|string|null $trafficDirection = null,
+        public readonly ?int $ruleNumber = null,
+        TrafficMirrorRuleAction|string|null $ruleAction = null,
+        public readonly ?int $protocol = null,
+        public readonly ?TrafficMirrorPortRange $destinationPortRange = null,
+        public readonly ?TrafficMirrorPortRange $sourcePortRange = null,
+        public readonly ?string $destinationCidrBlock = null,
+        public readonly ?string $sourceCidrBlock = null,
+        public readonly ?string $description = null,
+        public readonly ?array $tags = null
+    ) {
+        $this->trafficDirection = $trafficDirection === null || $trafficDirection instanceof TrafficDirection ? $trafficDirection : TrafficDirection::fromValue($trafficDirection);
+        $this->ruleAction = $ruleAction === null || $ruleAction instanceof TrafficMirrorRuleAction ? $ruleAction : TrafficMirrorRuleAction::fromValue($ruleAction);
+    }
+
+    /**
+     * Get the shape schema.
+     */
+    public static function schema(): Schema
+    {
+        if (isset(self::$SCHEMA)) {
+            return self::$SCHEMA;
+        }
+        $s = Schemas::trafficMirrorFilterRule();
+        $m = $s->getMembersByIndex();
+        self::$SCHEMA_TRAFFIC_MIRROR_FILTER_RULE_ID = $m[0];
+        self::$SCHEMA_TRAFFIC_MIRROR_FILTER_ID = $m[1];
+        self::$SCHEMA_TRAFFIC_DIRECTION = $m[2];
+        self::$SCHEMA_RULE_NUMBER = $m[3];
+        self::$SCHEMA_RULE_ACTION = $m[4];
+        self::$SCHEMA_PROTOCOL = $m[5];
+        self::$SCHEMA_DESTINATION_PORT_RANGE = $m[6];
+        self::$SCHEMA_SOURCE_PORT_RANGE = $m[7];
+        self::$SCHEMA_DESTINATION_CIDR_BLOCK = $m[8];
+        self::$SCHEMA_SOURCE_CIDR_BLOCK = $m[9];
+        self::$SCHEMA_DESCRIPTION = $m[10];
+        self::$SCHEMA_TAGS = $m[11];
+        return self::$SCHEMA = $s;
+    }
+
+    /**
+     * Get the shape schema for this instance.
+     */
+    public function getSchema(): Schema
+    {
+        return self::schema();
+    }
+
+    /**
+     * Serialize the shape to the desired wire format.
+     *
+     * @return void
+     */
+    public function serialize(ShapeSerializerInterface $serializer, int $idx): void
+    {
+        $serializer->serializeStruct(self::schema(), $this, $idx);
+    }
+
+    /**
+     * Serialize the shape members to the desired wire format.
+     *
+     * @return void
+     */
+    public function serializeMembers(ShapeSerializerInterface $serializer): void
+    {
+        if (isset($this->trafficMirrorFilterRuleId)) {
+            $serializer->serializeString(self::$SCHEMA_TRAFFIC_MIRROR_FILTER_RULE_ID, $this->trafficMirrorFilterRuleId, 0);
+        }
+        if (isset($this->trafficMirrorFilterId)) {
+            $serializer->serializeString(self::$SCHEMA_TRAFFIC_MIRROR_FILTER_ID, $this->trafficMirrorFilterId, 1);
+        }
+        if (isset($this->trafficDirection)) {
+            $serializer->serializeString(self::$SCHEMA_TRAFFIC_DIRECTION, $this->trafficDirection->value, 2);
+        }
+        if (isset($this->ruleNumber)) {
+            $serializer->serializeInteger(self::$SCHEMA_RULE_NUMBER, $this->ruleNumber, 3);
+        }
+        if (isset($this->ruleAction)) {
+            $serializer->serializeString(self::$SCHEMA_RULE_ACTION, $this->ruleAction->value, 4);
+        }
+        if (isset($this->protocol)) {
+            $serializer->serializeInteger(self::$SCHEMA_PROTOCOL, $this->protocol, 5);
+        }
+        if (isset($this->destinationPortRange)) {
+            $serializer->serializeStruct(self::$SCHEMA_DESTINATION_PORT_RANGE, $this->destinationPortRange, 6);
+        }
+        if (isset($this->sourcePortRange)) {
+            $serializer->serializeStruct(self::$SCHEMA_SOURCE_PORT_RANGE, $this->sourcePortRange, 7);
+        }
+        if (isset($this->destinationCidrBlock)) {
+            $serializer->serializeString(self::$SCHEMA_DESTINATION_CIDR_BLOCK, $this->destinationCidrBlock, 8);
+        }
+        if (isset($this->sourceCidrBlock)) {
+            $serializer->serializeString(self::$SCHEMA_SOURCE_CIDR_BLOCK, $this->sourceCidrBlock, 9);
+        }
+        if (isset($this->description)) {
+            $serializer->serializeString(self::$SCHEMA_DESCRIPTION, $this->description, 10);
+        }
+        if (isset($this->tags)) {
+            $serializer->serializeList(self::$SCHEMA_TAGS, $this->tags, 11);
+        }
+    }
+
+    /**
+     * Get a modeled member value.
+     */
+    public function getMemberValue(Schema $member): mixed
+    {
+        return match ($member->memberIndex) {
+            0 => $this->trafficMirrorFilterRuleId,
+            1 => $this->trafficMirrorFilterId,
+            2 => $this->trafficDirection,
+            3 => $this->ruleNumber,
+            4 => $this->ruleAction,
+            5 => $this->protocol,
+            6 => $this->destinationPortRange,
+            7 => $this->sourcePortRange,
+            8 => $this->destinationCidrBlock,
+            9 => $this->sourceCidrBlock,
+            10 => $this->description,
+            11 => $this->tags,
+            default => null,
+        };
+    }
+
+    /**
+     * Return a copy with one member replaced.
+     */
+    public function withMemberValue(Schema $member, mixed $value): static
+    {
+        $members = [
+            $this->trafficMirrorFilterRuleId,
+            $this->trafficMirrorFilterId,
+            $this->trafficDirection,
+            $this->ruleNumber,
+            $this->ruleAction,
+            $this->protocol,
+            $this->destinationPortRange,
+            $this->sourcePortRange,
+            $this->destinationCidrBlock,
+            $this->sourceCidrBlock,
+            $this->description,
+            $this->tags
+        ];
+        $members[$member->memberIndex] = $value;
+
+        return new self(...$members);
+    }
+
+}
