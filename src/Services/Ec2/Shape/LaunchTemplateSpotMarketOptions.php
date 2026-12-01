@@ -1,0 +1,160 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Services\Ec2\Shape;
+
+use Aws\Services\Ec2\Schemas;
+use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
+use Smithy\Core\Serde\ShapeSerializerInterface;
+use Smithy\Core\Shape\ArraySerializableTrait;
+use Smithy\Core\Shape\FromMembersTrait;
+
+/**
+ * The options for Spot Instances.
+ */
+final class LaunchTemplateSpotMarketOptions implements SerializableStructInterface
+{
+    use ArraySerializableTrait;
+    use FromMembersTrait;
+
+    public const SHAPE_ID = 'com.amazonaws.ec2#LaunchTemplateSpotMarketOptions';
+
+    private static Schema $SCHEMA;
+    private static Schema $SCHEMA_MAX_PRICE;
+    private static Schema $SCHEMA_SPOT_INSTANCE_TYPE;
+    private static Schema $SCHEMA_BLOCK_DURATION_MINUTES;
+    private static Schema $SCHEMA_VALID_UNTIL;
+    private static Schema $SCHEMA_INSTANCE_INTERRUPTION_BEHAVIOR;
+
+    public readonly ?SpotInstanceType $spotInstanceType;
+    public readonly ?InstanceInterruptionBehavior $instanceInterruptionBehavior;
+
+    /**
+     * @param ?string $maxPrice The maximum hourly price you're willing to pay for a Spot Instance. We do not recommend
+     *        using this parameter because it can lead to increased interruptions. If you do not specify this parameter, you
+     * will
+     *        pay the current Spot price. If you do specify this parameter, it must be more than USD $0.001. Specifying a
+     * value
+     *        below USD $0.001 will result in an InvalidParameterValue error message when the launch template is used to
+     * launch an
+     *        instance.
+     * @param ?SpotInstanceType $spotInstanceType The Spot Instance request type.
+     * @param ?int $blockDurationMinutes The required duration for the Spot Instances (also known as Spot blocks), in
+     *        minutes. This value must be a multiple of 60 (60, 120, 180, 240, 300, or 360).
+     * @param ?float $validUntil The end date of the request. For a one-time request, the request remains active until all
+     *        instances launch, the request is canceled, or this date is reached. If the request is persistent, it remains
+     * active
+     *        until it is canceled or this date and time is reached.
+     * @param ?InstanceInterruptionBehavior $instanceInterruptionBehavior The behavior when a Spot Instance is interrupted.
+     */
+    public function __construct(
+        public readonly ?string $maxPrice = null,
+        SpotInstanceType|string|null $spotInstanceType = null,
+        public readonly ?int $blockDurationMinutes = null,
+        public readonly ?float $validUntil = null,
+        InstanceInterruptionBehavior|string|null $instanceInterruptionBehavior = null
+    ) {
+        $this->spotInstanceType = $spotInstanceType === null || $spotInstanceType instanceof SpotInstanceType ? $spotInstanceType : SpotInstanceType::fromValue($spotInstanceType);
+        $this->instanceInterruptionBehavior = $instanceInterruptionBehavior === null || $instanceInterruptionBehavior instanceof InstanceInterruptionBehavior ? $instanceInterruptionBehavior : InstanceInterruptionBehavior::fromValue($instanceInterruptionBehavior);
+    }
+
+    /**
+     * Get the shape schema.
+     */
+    public static function schema(): Schema
+    {
+        if (isset(self::$SCHEMA)) {
+            return self::$SCHEMA;
+        }
+        $s = Schemas::launchTemplateSpotMarketOptions();
+        $m = $s->getMembersByIndex();
+        self::$SCHEMA_MAX_PRICE = $m[0];
+        self::$SCHEMA_SPOT_INSTANCE_TYPE = $m[1];
+        self::$SCHEMA_BLOCK_DURATION_MINUTES = $m[2];
+        self::$SCHEMA_VALID_UNTIL = $m[3];
+        self::$SCHEMA_INSTANCE_INTERRUPTION_BEHAVIOR = $m[4];
+        return self::$SCHEMA = $s;
+    }
+
+    /**
+     * Get the shape schema for this instance.
+     */
+    public function getSchema(): Schema
+    {
+        return self::schema();
+    }
+
+    /**
+     * Serialize the shape to the desired wire format.
+     *
+     * @return void
+     */
+    public function serialize(ShapeSerializerInterface $serializer, int $idx): void
+    {
+        $serializer->serializeStruct(self::schema(), $this, $idx);
+    }
+
+    /**
+     * Serialize the shape members to the desired wire format.
+     *
+     * @return void
+     */
+    public function serializeMembers(ShapeSerializerInterface $serializer): void
+    {
+        if (isset($this->maxPrice)) {
+            $serializer->serializeString(self::$SCHEMA_MAX_PRICE, $this->maxPrice, 0);
+        }
+        if (isset($this->spotInstanceType)) {
+            $serializer->serializeString(self::$SCHEMA_SPOT_INSTANCE_TYPE, $this->spotInstanceType->value, 1);
+        }
+        if (isset($this->blockDurationMinutes)) {
+            $serializer->serializeInteger(self::$SCHEMA_BLOCK_DURATION_MINUTES, $this->blockDurationMinutes, 2);
+        }
+        if (isset($this->validUntil)) {
+            $serializer->serializeTimestamp(self::$SCHEMA_VALID_UNTIL, $this->validUntil, 3);
+        }
+        if (isset($this->instanceInterruptionBehavior)) {
+            $serializer->serializeString(self::$SCHEMA_INSTANCE_INTERRUPTION_BEHAVIOR, $this->instanceInterruptionBehavior->value, 4);
+        }
+    }
+
+    /**
+     * Get a modeled member value.
+     */
+    public function getMemberValue(Schema $member): mixed
+    {
+        return match ($member->memberIndex) {
+            0 => $this->maxPrice,
+            1 => $this->spotInstanceType,
+            2 => $this->blockDurationMinutes,
+            3 => $this->validUntil,
+            4 => $this->instanceInterruptionBehavior,
+            default => null,
+        };
+    }
+
+    /**
+     * Return a copy with one member replaced.
+     */
+    public function withMemberValue(Schema $member, mixed $value): static
+    {
+        $members = [
+            $this->maxPrice,
+            $this->spotInstanceType,
+            $this->blockDurationMinutes,
+            $this->validUntil,
+            $this->instanceInterruptionBehavior
+        ];
+        $members[$member->memberIndex] = $value;
+
+        return new self(...$members);
+    }
+
+}
