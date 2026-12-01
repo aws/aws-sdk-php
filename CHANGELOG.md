@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.411.0 - 2026-12-01
 
 * `Aws\EKS` - Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT.
 * `Aws\BedrockAgentCoreControl` - Amazon Bedrock AgentCore adds IAM for agents support in Gateway and Runtime, third-party guardrail providers in Policy, and a quarantineStatus field in Runtime.
