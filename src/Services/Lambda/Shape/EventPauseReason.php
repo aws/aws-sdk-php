@@ -1,0 +1,122 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Services\Lambda\Shape;
+
+use Aws\Services\Lambda\Schemas;
+use JsonSerializable;
+use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
+use Smithy\Core\Serde\ShapeSerializerInterface;
+use Smithy\Core\Shape\ArraySerializableTrait;
+use Smithy\Core\Shape\FromMembersTrait;
+use Smithy\Core\Shape\SensitiveStringableTrait;
+
+/**
+ * The reason for pausing a durable execution, as recorded in the execution history.
+ */
+final class EventPauseReason implements SerializableStructInterface, JsonSerializable
+{
+    use ArraySerializableTrait;
+    use SensitiveStringableTrait;
+    use FromMembersTrait;
+
+    public const SHAPE_ID = 'com.amazonaws.lambda#EventPauseReason';
+
+    private static Schema $SCHEMA;
+    private static Schema $SCHEMA_PAYLOAD;
+    private static Schema $SCHEMA_TRUNCATED;
+
+    /**
+     * @param ?string $payload The reason that you provided when you paused the execution. This field is only present if you
+     *        set IncludeExecutionData to true in the request.
+     * @param ?bool $truncated Specifies whether Lambda omitted the reason from the response because IncludeExecutionData is
+     *        false.
+     */
+    public function __construct(
+        /** @sensitive */
+        public readonly ?string $payload = null,
+        public readonly ?bool $truncated = null
+    ) {}
+
+    /**
+     * Get the shape schema.
+     */
+    public static function schema(): Schema
+    {
+        if (isset(self::$SCHEMA)) {
+            return self::$SCHEMA;
+        }
+        $s = Schemas::eventPauseReason();
+        $m = $s->getMembersByIndex();
+        self::$SCHEMA_PAYLOAD = $m[0];
+        self::$SCHEMA_TRUNCATED = $m[1];
+        return self::$SCHEMA = $s;
+    }
+
+    /**
+     * Get the shape schema for this instance.
+     */
+    public function getSchema(): Schema
+    {
+        return self::schema();
+    }
+
+    /**
+     * Serialize the shape to the desired wire format.
+     *
+     * @return void
+     */
+    public function serialize(ShapeSerializerInterface $serializer, int $idx): void
+    {
+        $serializer->serializeStruct(self::schema(), $this, $idx);
+    }
+
+    /**
+     * Serialize the shape members to the desired wire format.
+     *
+     * @return void
+     */
+    public function serializeMembers(ShapeSerializerInterface $serializer): void
+    {
+        if (isset($this->payload)) {
+            $serializer->serializeString(self::$SCHEMA_PAYLOAD, $this->payload, 0);
+        }
+        if (isset($this->truncated)) {
+            $serializer->serializeBoolean(self::$SCHEMA_TRUNCATED, $this->truncated, 1);
+        }
+    }
+
+    /**
+     * Get a modeled member value.
+     */
+    public function getMemberValue(Schema $member): mixed
+    {
+        return match ($member->memberIndex) {
+            0 => $this->payload,
+            1 => $this->truncated,
+            default => null,
+        };
+    }
+
+    /**
+     * Return a copy with one member replaced.
+     */
+    public function withMemberValue(Schema $member, mixed $value): static
+    {
+        $members = [
+            $this->payload,
+            $this->truncated
+        ];
+        $members[$member->memberIndex] = $value;
+
+        return new self(...$members);
+    }
+
+}
