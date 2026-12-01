@@ -5345,6 +5345,15 @@
       "input":{"shape":"ExportVerifiedAccessInstanceClientConfigurationRequest"},
       "output":{"shape":"ExportVerifiedAccessInstanceClientConfigurationResult"}
     },
+    "FailoverVolumes":{
+      "name":"FailoverVolumes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"FailoverVolumesRequest"},
+      "output":{"shape":"FailoverVolumesResult"}
+    },
     "GetActiveVpnTunnelStatus":{
       "name":"GetActiveVpnTunnelStatus",
       "http":{
@@ -13522,6 +13531,11 @@
         "deleted"
       ]
     },
+    "CatchupProgress":{
+      "type":"integer",
+      "max":100,
+      "min":0
+    },
     "CertificateArn":{"type":"string"},
     "CertificateAuthentication":{
       "type":"structure",
@@ -18622,6 +18636,8 @@
         },
         "VolumeInitializationRate":{"shape":"Integer"},
         "Operator":{"shape":"OperatorRequest"},
+        "MultiAvailabilityZoneConfiguration":{"shape":"MultiAvailabilityZoneVolumeConfigurationRequest"},
+        "TrimOnAttach":{"shape":"TrimOnAttach"},
         "DryRun":{
           "shape":"Boolean",
           "locationName":"dryRun"
@@ -29949,6 +29965,10 @@
           "shape":"String",
           "locationName":"availabilityZone"
         },
+        "MultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"multiAvailabilityZoneConfiguration"
+        },
         "Encrypted":{
           "shape":"Boolean",
           "locationName":"encrypted"
@@ -29992,6 +30012,10 @@
         "VolumeType":{
           "shape":"VolumeType",
           "locationName":"volumeType"
+        },
+        "MultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"multiAvailabilityZoneConfiguration"
         }
       }
     },
@@ -30114,6 +30138,14 @@
         "EbsCardIndex":{
           "shape":"Integer",
           "locationName":"ebsCardIndex"
+        },
+        "MultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"multiAvailabilityZoneConfiguration"
+        },
+        "TrimState":{
+          "shape":"TrimState",
+          "locationName":"trimState"
         }
       }
     },
@@ -32006,6 +32038,53 @@
         "locationName":"item"
       }
     },
+    "FailoverAvailabilityZone":{
+      "type":"structure",
+      "members":{
+        "AvailabilityZone":{
+          "shape":"SupplementaryAvailabilityZoneName",
+          "locationName":"availabilityZone"
+        },
+        "AvailabilityZoneId":{
+          "shape":"SupplementaryAvailabilityZoneId",
+          "locationName":"availabilityZoneId"
+        }
+      }
+    },
+    "FailoverAvailabilityZoneList":{
+      "type":"list",
+      "member":{
+        "shape":"FailoverAvailabilityZone",
+        "locationName":"item"
+      }
+    },
+    "FailoverReadiness":{
+      "type":"string",
+      "enum":[
+        "ready",
+        "not-ready",
+        "insufficient-data"
+      ]
+    },
+    "FailoverVolumesRequest":{
+      "type":"structure",
+      "members":{
+        "VolumeId":{"shape":"VolumeId"},
+        "InstanceId":{"shape":"InstanceIdWithVolumeResolver"},
+        "SourceActiveAvailabilityZone":{"shape":"SupplementaryAvailabilityZoneName"},
+        "SourceActiveAvailabilityZoneId":{"shape":"SupplementaryAvailabilityZoneId"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "FailoverVolumesResult":{
+      "type":"structure",
+      "members":{
+        "VolumeFailovers":{
+          "shape":"VolumeFailoverInfoList",
+          "locationName":"volumeFailoverSet"
+        }
+      }
+    },
     "FastLaunchImageIdList":{
       "type":"list",
       "member":{
@@ -32457,7 +32536,8 @@
         "KmsKeyId":{"shape":"KmsKeyId"},
         "SnapshotId":{"shape":"SnapshotId"},
         "VolumeSize":{"shape":"Integer"},
-        "VolumeType":{"shape":"VolumeType"}
+        "VolumeType":{"shape":"VolumeType"},
+        "MultiAvailabilityZoneConfiguration":{"shape":"MultiAvailabilityZoneVolumeConfigurationRequest"}
       }
     },
     "FleetEventType":{
@@ -45070,6 +45150,10 @@
         "EbsCardIndex":{
           "shape":"Integer",
           "locationName":"ebsCardIndex"
+        },
+        "MultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"multiAvailabilityZoneConfiguration"
         }
       }
     },
@@ -45085,7 +45169,8 @@
         "VolumeType":{"shape":"VolumeType"},
         "Throughput":{"shape":"Integer"},
         "VolumeInitializationRate":{"shape":"Integer"},
-        "EbsCardIndex":{"shape":"Integer"}
+        "EbsCardIndex":{"shape":"Integer"},
+        "MultiAvailabilityZoneConfiguration":{"shape":"MultiAvailabilityZoneVolumeConfigurationRequest"}
       }
     },
     "LaunchTemplateElasticInferenceAccelerator":{
@@ -49459,7 +49544,9 @@
         "VolumeType":{"shape":"VolumeType"},
         "Iops":{"shape":"Integer"},
         "Throughput":{"shape":"Integer"},
-        "MultiAttachEnabled":{"shape":"Boolean"}
+        "MultiAttachEnabled":{"shape":"Boolean"},
+        "MultiAvailabilityZoneConfiguration":{"shape":"MultiAvailabilityZoneVolumeConfigurationModifyRequest"},
+        "TrimOnAttach":{"shape":"TrimOnAttach"}
       }
     },
     "ModifyVolumeResult":{
@@ -50091,6 +50178,66 @@
         "shape":"MovingAddressStatus",
         "locationName":"item"
       }
+    },
+    "MultiAvailabilityZoneStatusDetails":{
+      "type":"structure",
+      "members":{
+        "ReplicationDataState":{
+          "shape":"ReplicationDataState",
+          "locationName":"replicationDataState"
+        },
+        "FailoverReadiness":{
+          "shape":"FailoverReadiness",
+          "locationName":"failoverReadiness"
+        },
+        "CatchupProgress":{
+          "shape":"CatchupProgress",
+          "locationName":"catchupProgress"
+        },
+        "CatchupTotalBytes":{
+          "shape":"Long",
+          "locationName":"catchupTotalBytes"
+        }
+      }
+    },
+    "MultiAvailabilityZoneVolumeConfiguration":{
+      "type":"structure",
+      "members":{
+        "ConfigurationType":{
+          "shape":"MultiAzConfigurationType",
+          "locationName":"configurationType"
+        },
+        "StandbyAvailabilityZones":{
+          "shape":"StandbyVolumeAvailabilityZoneList",
+          "locationName":"standbyAvailabilityZoneSet",
+          "queryName":"StandbyAvailabilityZone"
+        }
+      }
+    },
+    "MultiAvailabilityZoneVolumeConfigurationModifyRequest":{
+      "type":"structure",
+      "members":{
+        "ConfigurationType":{"shape":"MultiAzConfigurationType"},
+        "ForceDetachStandby":{"shape":"Boolean"},
+        "StandbyAvailabilityZones":{
+          "shape":"StandbyVolumeAvailabilityZonesRequestList",
+          "locationName":"StandbyAvailabilityZone"
+        }
+      }
+    },
+    "MultiAvailabilityZoneVolumeConfigurationRequest":{
+      "type":"structure",
+      "members":{
+        "ConfigurationType":{"shape":"MultiAzConfigurationType"},
+        "StandbyAvailabilityZones":{
+          "shape":"StandbyVolumeAvailabilityZonesRequestList",
+          "locationName":"StandbyAvailabilityZone"
+        }
+      }
+    },
+    "MultiAzConfigurationType":{
+      "type":"string",
+      "enum":["multi-az-1"]
     },
     "MulticastSupportValue":{
       "type":"string",
@@ -54545,6 +54692,15 @@
       "enum":[
         "launch",
         "launch-before-terminate"
+      ]
+    },
+    "ReplicationDataState":{
+      "type":"string",
+      "enum":[
+        "in-sync",
+        "out-of-sync",
+        "catching-up",
+        "insufficient-data"
       ]
     },
     "ReportInstanceReasonCodes":{
@@ -60433,6 +60589,40 @@
         "locationName":"item"
       }
     },
+    "StandbyVolumeAvailabilityZone":{
+      "type":"structure",
+      "members":{
+        "AvailabilityZone":{
+          "shape":"SupplementaryAvailabilityZoneName",
+          "locationName":"availabilityZone"
+        },
+        "AvailabilityZoneId":{
+          "shape":"SupplementaryAvailabilityZoneId",
+          "locationName":"availabilityZoneId"
+        }
+      }
+    },
+    "StandbyVolumeAvailabilityZoneList":{
+      "type":"list",
+      "member":{
+        "shape":"StandbyVolumeAvailabilityZone",
+        "locationName":"item"
+      }
+    },
+    "StandbyVolumeAvailabilityZoneRequest":{
+      "type":"structure",
+      "members":{
+        "AvailabilityZone":{"shape":"SupplementaryAvailabilityZoneName"},
+        "AvailabilityZoneId":{"shape":"SupplementaryAvailabilityZoneId"}
+      }
+    },
+    "StandbyVolumeAvailabilityZonesRequestList":{
+      "type":"list",
+      "member":{
+        "shape":"StandbyVolumeAvailabilityZoneRequest",
+        "locationName":"StandbyAvailabilityZone"
+      }
+    },
     "StartDeclarativePoliciesReportRequest":{
       "type":"structure",
       "required":[
@@ -61142,6 +61332,8 @@
         "initializing"
       ]
     },
+    "SupplementaryAvailabilityZoneId":{"type":"string"},
+    "SupplementaryAvailabilityZoneName":{"type":"string"},
     "SupportabilityInstanceTypeList":{
       "type":"list",
       "member":{
@@ -63918,6 +64110,20 @@
         "udp"
       ]
     },
+    "TrimOnAttach":{
+      "type":"string",
+      "enum":[
+        "enabled",
+        "disabled"
+      ]
+    },
+    "TrimState":{
+      "type":"string",
+      "enum":[
+        "enabled",
+        "disabled"
+      ]
+    },
     "TrunkInterfaceAssociation":{
       "type":"structure",
       "members":{
@@ -66453,6 +66659,14 @@
           "shape":"String",
           "locationName":"ownerId"
         },
+        "MultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"multiAvailabilityZoneConfiguration"
+        },
+        "TrimOnAttach":{
+          "shape":"TrimOnAttach",
+          "locationName":"trimOnAttach"
+        },
         "VolumeId":{
           "shape":"String",
           "locationName":"volumeId"
@@ -66510,6 +66724,18 @@
           "shape":"Integer",
           "locationName":"ebsCardIndex"
         },
+        "AvailabilityZone":{
+          "shape":"String",
+          "locationName":"availabilityZone"
+        },
+        "AvailabilityZoneId":{
+          "shape":"String",
+          "locationName":"availabilityZoneId"
+        },
+        "TrimState":{
+          "shape":"TrimState",
+          "locationName":"trimState"
+        },
         "VolumeId":{
           "shape":"String",
           "locationName":"volumeId"
@@ -66565,6 +66791,48 @@
           "locationName":"size"
         }
       }
+    },
+    "VolumeFailoverInfo":{
+      "type":"structure",
+      "members":{
+        "VolumeId":{
+          "shape":"VolumeId",
+          "locationName":"volumeId"
+        },
+        "SourceActiveAvailabilityZone":{
+          "shape":"SupplementaryAvailabilityZoneName",
+          "locationName":"sourceActiveAvailabilityZone"
+        },
+        "SourceActiveAvailabilityZoneId":{
+          "shape":"SupplementaryAvailabilityZoneId",
+          "locationName":"sourceActiveAvailabilityZoneId"
+        },
+        "SourceStandbyAvailabilityZones":{
+          "shape":"FailoverAvailabilityZoneList",
+          "locationName":"sourceStandbyAvailabilityZoneSet"
+        },
+        "TargetActiveAvailabilityZone":{
+          "shape":"SupplementaryAvailabilityZoneName",
+          "locationName":"targetActiveAvailabilityZone"
+        },
+        "TargetActiveAvailabilityZoneId":{
+          "shape":"SupplementaryAvailabilityZoneId",
+          "locationName":"targetActiveAvailabilityZoneId"
+        },
+        "TargetStandbyAvailabilityZones":{
+          "shape":"FailoverAvailabilityZoneList",
+          "locationName":"targetStandbyAvailabilityZoneSet"
+        }
+      }
+    },
+    "VolumeFailoverInfoList":{
+      "type":"list",
+      "member":{
+        "shape":"VolumeFailoverInfo",
+        "locationName":"item"
+      },
+      "max":64,
+      "min":0
     },
     "VolumeId":{"type":"string"},
     "VolumeIdStringList":{
@@ -66652,6 +66920,22 @@
         "Operator":{
           "shape":"OperatorResponse",
           "locationName":"operator"
+        },
+        "OriginalMultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"originalMultiAvailabilityZoneConfiguration"
+        },
+        "TargetMultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"targetMultiAvailabilityZoneConfiguration"
+        },
+        "TargetTrimOnAttach":{
+          "shape":"TrimOnAttach",
+          "locationName":"targetTrimOnAttach"
+        },
+        "OriginalTrimOnAttach":{
+          "shape":"TrimOnAttach",
+          "locationName":"originalTrimOnAttach"
         }
       }
     },
@@ -66733,6 +67017,10 @@
         "RecycleBinExitTime":{
           "shape":"MillisecondDateTime",
           "locationName":"recycleBinExitTime"
+        },
+        "MultiAvailabilityZoneConfiguration":{
+          "shape":"MultiAvailabilityZoneVolumeConfiguration",
+          "locationName":"multiAvailabilityZoneConfiguration"
         }
       }
     },
@@ -66922,6 +67210,10 @@
         "Operator":{
           "shape":"OperatorResponse",
           "locationName":"operator"
+        },
+        "MultiAvailabilityZoneStatusDetails":{
+          "shape":"MultiAvailabilityZoneStatusDetails",
+          "locationName":"multiAvailabilityZoneStatusDetails"
         }
       }
     },
@@ -66949,7 +67241,9 @@
         "gp2",
         "sc1",
         "st1",
-        "gp3"
+        "gp3",
+        "gp3a",
+        "io2a"
       ]
     },
     "Vpc":{

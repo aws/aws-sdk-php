@@ -9,7 +9,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result addLFTagsToResource(array{
  *     CatalogId?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -43,7 +43,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise addLFTagsToResourceAsync(array{
  *     CatalogId?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -73,6 +73,76 @@ use Aws\AwsClient;
  *     LFTags?: list<array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...}>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result analyzeAccess(array $args = [])
+ * @phpstan-method \Aws\Result analyzeAccess(array{
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Groups?: list<string>,
+ *     ContextAttributes?: list<array{Key?: string, Value?: string, ProviderType?: 'IAM'|'IDP', ...}>,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise analyzeAccessAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise analyzeAccessAsync(array{
+ *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
+ *     Groups?: list<string>,
+ *     ContextAttributes?: list<array{Key?: string, Value?: string, ProviderType?: 'IAM'|'IDP', ...}>,
+ *     Resource?: array{
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
+ *         Catalog?: array{Id?: string, ...},
+ *         Database?: array{CatalogId?: string, Name?: string, ...},
+ *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
+ *         TableWithColumns?: array{
+ *             CatalogId?: string,
+ *             DatabaseName?: string,
+ *             Name?: string,
+ *             ColumnNames?: list<string>,
+ *             ColumnWildcard?: array,
+ *             ...,
+ *         },
+ *         DataLocation?: array{CatalogId?: string, ResourceArn?: string, ...},
+ *         DataCellsFilter?: array{TableCatalogId?: string, DatabaseName?: string, TableName?: string, Name?: string, ...},
+ *         LFTag?: array{CatalogId?: string, TagKey?: string, TagValues?: list<string>, ...},
+ *         LFTagPolicy?: array{
+ *             CatalogId?: string,
+ *             ResourceType?: 'DATABASE'|'TABLE',
+ *             Expression?: list<array>,
+ *             ExpressionName?: string,
+ *             ...,
+ *         },
+ *         LFTagExpression?: array{CatalogId?: string, Name?: string, ...},
+ *         RLSPolicy?: array{CatalogId?: string, Name?: string, ...},
+ *         UserDefinedFunction?: array{CatalogId?: string, DatabaseName?: string, Name?: string, UserDefinedFunctionWildcard?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result assumeDecoratedRoleWithSAML(array $args = [])
  * @phpstan-method \Aws\Result assumeDecoratedRoleWithSAML(array{SAMLAssertion?: string, RoleArn?: string, PrincipalArn?: string, DurationSeconds?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise assumeDecoratedRoleWithSAMLAsync(array $args = [])
@@ -81,7 +151,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result attachRLSPolicy(array{
  *     Name?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -117,7 +187,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise attachRLSPolicyAsync(array{
  *     Name?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -285,7 +355,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createLakeFormationOptIn(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -319,7 +389,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createLakeFormationOptInAsync(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -383,7 +453,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteLakeFormationOptIn(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -417,7 +487,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteLakeFormationOptInAsync(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -489,7 +559,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result detachRLSPolicy(array{
  *     Name?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -525,7 +595,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise detachRLSPolicyAsync(array{
  *     Name?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -605,7 +675,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getResourceLFTags(array{
  *     CatalogId?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -639,7 +709,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise getResourceLFTagsAsync(array{
  *     CatalogId?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -782,7 +852,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -819,7 +889,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -877,7 +947,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listLakeFormationOptIns(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -912,7 +982,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listLakeFormationOptInsAsync(array{
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -949,7 +1019,7 @@ use Aws\AwsClient;
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     ResourceType?: 'ANY_RESOURCE'|'CATALOG'|'DATABASE'|'DATA_LOCATION'|'LF_NAMED_TAG_EXPRESSION'|'LF_TAG'|'LF_TAG_POLICY'|'LF_TAG_POLICY_DATABASE'|'LF_TAG_POLICY_TABLE'|'TABLE'|'USER_DEFINED_FUNCTION',
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -987,7 +1057,7 @@ use Aws\AwsClient;
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     ResourceType?: 'ANY_RESOURCE'|'CATALOG'|'DATABASE'|'DATA_LOCATION'|'LF_NAMED_TAG_EXPRESSION'|'LF_TAG'|'LF_TAG_POLICY'|'LF_TAG_POLICY_DATABASE'|'LF_TAG_POLICY_TABLE'|'TABLE'|'USER_DEFINED_FUNCTION',
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1026,7 +1096,7 @@ use Aws\AwsClient;
  * @method \Aws\Result listRLSPolicyAttachments(array $args = [])
  * @phpstan-method \Aws\Result listRLSPolicyAttachments(array{
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1062,7 +1132,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise listRLSPolicyAttachmentsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listRLSPolicyAttachmentsAsync(array{
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1169,6 +1239,7 @@ use Aws\AwsClient;
  *         AllowFullTableExternalDataAccess?: bool,
  *         ExternalDataFilteringAllowList?: list<array>,
  *         AuthorizedSessionTagValueList?: list<string>,
+ *         IdpSettings?: array{Scope?: list<array>, UseIAMRoleGrants?: bool, ...},
  *         ...,
  *     },
  *     ...,
@@ -1187,6 +1258,7 @@ use Aws\AwsClient;
  *         AllowFullTableExternalDataAccess?: bool,
  *         ExternalDataFilteringAllowList?: list<array>,
  *         AuthorizedSessionTagValueList?: list<string>,
+ *         IdpSettings?: array{Scope?: list<array>, UseIAMRoleGrants?: bool, ...},
  *         ...,
  *     },
  *     ...,
@@ -1217,7 +1289,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result removeLFTagsFromResource(array{
  *     CatalogId?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1251,7 +1323,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise removeLFTagsFromResourceAsync(array{
  *     CatalogId?: string,
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1286,7 +1358,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},
@@ -1323,7 +1395,7 @@ use Aws\AwsClient;
  *     CatalogId?: string,
  *     Principal?: array{DataLakePrincipalIdentifier?: string, ...},
  *     Resource?: array{
- *         AnyResource?: array{CatalogId?: string, ResourceType?: 'TABLE', ...},
+ *         AnyResource?: array{CatalogId?: string, ResourceType?: 'ALL'|'TABLE', ...},
  *         Catalog?: array{Id?: string, ...},
  *         Database?: array{CatalogId?: string, Name?: string, ...},
  *         Table?: array{CatalogId?: string, DatabaseName?: string, Name?: string, TableWildcard?: array, ...},

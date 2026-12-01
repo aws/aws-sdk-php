@@ -1,0 +1,3513 @@
+{
+  "version": "2.0",
+  "service": "<p>Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related resources.</p>",
+  "operations": {
+    "AcceptForkPullRequestDeployment": "<p>Accepts a deployment for a specific commit from a forked-repository pull request. Each commit must be accepted before it can be deployed to a preview environment.</p>",
+    "CancelGradualRollout": "<p>Cancels an in-progress gradual rollout for an alias of an environment and returns traffic to the previous deployment.</p>",
+    "CreateApp": "<p>Creates a new Amplify Gen 3 app.</p>",
+    "CreateDeployment": "<p>Creates a deployment for an environment of a Gen 3 app.</p>",
+    "CreateDomainAssociation": "<p>Creates a domain association that connects a custom domain to a Gen 3 app.</p>",
+    "CreateEnvironment": "<p>Creates an environment for a Gen 3 app.</p>",
+    "CreateIntegrationConfiguration": "<p>Creates an integration configuration that makes an external resource available to app environments. Amplify Gen 3 handles IAM permissions and credential management automatically, so there are no role assumptions in your application code.</p>",
+    "CreateIntegrationConnection": "<p>Creates a connection between an integration configuration and an environment.</p>",
+    "CreateNetworkConnector": "<p>Creates a network connector that provides a Gen 3 app with access to a virtual private cloud (VPC).</p>",
+    "CreateSourceUpload": "<p>Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.</p>",
+    "DeleteAlias": "<p>Deletes an alias for an environment of a Gen 3 app.</p>",
+    "DeleteApp": "<p>Deletes a Gen 3 app.</p>",
+    "DeleteBackendFromApp": "<p>Removes the backend from an app. The app remains as a frontend-only app. The request returns after the backend is detached from the app, and the backend and its branches are deleted asynchronously. This permanently deletes the backend's data. If the app has no backend, the request succeeds.</p>",
+    "DeleteBranch": "<p>Deletes a branch of an environment and its data. The deletion happens asynchronously. You can't delete the production branch. You can delete other branches even while deployments use them.</p>",
+    "DeleteDeployment": "<p>Deletes a deployment for an environment of a Gen 3 app.</p>",
+    "DeleteDomainAssociation": "<p>Deletes a domain association for a Gen 3 app.</p>",
+    "DeleteEnvironment": "<p>Deletes an environment for a Gen 3 app.</p>",
+    "DeleteEnvironmentVariables": "<p>Deletes environment variables for an environment of a Gen 3 app.</p>",
+    "DeleteGitConnection": "<p>Deletes a Git connection, so that the service can no longer access repositories through it. This operation doesn't remove the app installation or authorization from your Git provider account. To remove them, use your Git provider's settings. If the connection doesn't exist, the operation succeeds and does nothing.</p>",
+    "DeleteIdentityProviderConfig": "<p>Deletes the identity provider configuration for a Gen 3 app.</p>",
+    "DeleteIntegrationConfiguration": "<p>Deletes an integration configuration.</p>",
+    "DeleteIntegrationConnection": "<p>Deletes an integration connection.</p>",
+    "DeleteNetworkConnector": "<p>Deletes a network connector.</p>",
+    "DeleteSourceUpload": "<p>Deletes a source upload.</p>",
+    "DisableAccessControl": "<p>Disables access control for an environment of a Gen 3 app.</p>",
+    "EnableAccessControl": "<p>Enables access control for an environment of a Gen 3 app so that only authorized users can access it.</p>",
+    "GetAccessControl": "<p>Retrieves the access control configuration for an environment of a Gen 3 app.</p>",
+    "GetAlias": "<p>Retrieves an alias for an environment of a Gen 3 app.</p>",
+    "GetApiKey": "<p>Returns an API key for a branch, including the key value. The key value is a credential. Store it securely and don't log it.</p>",
+    "GetApp": "<p>Retrieves a Gen 3 app.</p>",
+    "GetBranch": "<p>Returns information about a branch of an environment.</p>",
+    "GetDeployment": "<p>Retrieves a deployment for an environment of a Gen 3 app.</p>",
+    "GetDomainAssociation": "<p>Retrieves a domain association for a Gen 3 app.</p>",
+    "GetDomainConnectUrl": "<p>Retrieves a signed URL you can use to configure DNS for a custom domain through a supported registrar.</p>",
+    "GetEnvironment": "<p>Retrieves an environment for a Gen 3 app.</p>",
+    "GetEnvironmentsForNetworkConnector": "<p>Returns a list of the environments that have a network connector.</p>",
+    "GetFile": "<p>Gets the contents of a file from a repository branch. Files can be up to 1 MiB. The AWS Management Console uses this operation when you create an app from a repository. To view files in detail, use your Git provider.</p>",
+    "GetFolder": "<p>Lists the files and subfolders directly inside a folder of a repository branch. The AWS Management Console uses this operation when you create an app from a repository. To browse a repository in detail, use your Git provider.</p>",
+    "GetIdentityProviderConfig": "<p>Retrieves the identity provider configuration for a Gen 3 app.</p>",
+    "GetIntegrationConfiguration": "<p>Retrieves an integration configuration.</p>",
+    "GetIntegrationConnection": "<p>Retrieves an integration connection.</p>",
+    "GetNetworkConnector": "<p>Retrieves a network connector.</p>",
+    "GetRestoreWindow": "<p>Returns the point-in-time restore window for the production branch. The window is the range of times that you can specify in a RestoreBranch request. The latest restorable time advances continuously. If no restore window is available yet, for example because the production branch has no completed deployment, the response omits both times.</p>",
+    "GetSourceUpload": "<p>Retrieves a source upload.</p>",
+    "ListAccessControls": "<p>Returns a list of the access control configurations for a Gen 3 app.</p>",
+    "ListAliases": "<p>Returns a list of the aliases for an environment of a Gen 3 app.</p>",
+    "ListApiKeys": "<p>Returns a list of the API keys for a branch. The response includes only the metadata for each key, not the key value. To get the value of a key, use GetApiKey.</p>",
+    "ListApps": "<p>Returns a list of the existing Gen 3 apps.</p>",
+    "ListBranches": "<p>Returns a list of the branches for an environment.</p>",
+    "ListDeploymentsForApp": "<p>Returns a list of the deployments for a Gen 3 app.</p>",
+    "ListDeploymentsForEnvironment": "<p>Returns a list of the deployments for an environment of a Gen 3 app.</p>",
+    "ListDomainAssociationsForAccount": "<p>Returns a list of the domain associations for all Gen 3 apps in the account.</p>",
+    "ListDomainAssociationsForApp": "<p>Returns a list of the domain associations for a Gen 3 app.</p>",
+    "ListEnvironmentVariables": "<p>Returns a list of the environment variables for an environment of a Gen 3 app.</p>",
+    "ListEnvironments": "<p>Returns a list of the environments for a Gen 3 app.</p>",
+    "ListGitBranches": "<p>Lists the branches of a repository. The AWS Management Console uses this operation to show the branches that you can choose from when you create an app.</p>",
+    "ListGitConnections": "<p>Lists the GitHub and GitLab accounts that are connected to your AWS account in this Region.</p>",
+    "ListIntegrationConfigurations": "<p>Returns a list of the integration configurations in the account.</p>",
+    "ListIntegrationConnections": "<p>Returns a list of the integration connections.</p>",
+    "ListIntegrationTypes": "<p>Returns a list of the available integrations.</p>",
+    "ListNetworkConnectors": "<p>Returns a list of the network connectors.</p>",
+    "ListPlanViolations": "<p>List the violations preventing an account to change flat rate plans. An empty list means the account already fits the target plan. If you allow the ListPlanViolations permission for your account, any requestor can see all project names that violate a downgrade from all Regions.</p>",
+    "ListRepositories": "<p>Lists the repositories that a Git connection can access. For GitHub, these are the repositories that you granted to the app installation. For GitLab, these are the projects that you're a member of, with the most recently active first. The AWS Management Console uses this operation to show the repositories that you can choose from when you create an app.</p>",
+    "ListSourceUploads": "<p>Returns a list of the source uploads in the account.</p>",
+    "ListTagsForResource": "<p>Returns the tags for an Amplify resource.</p>",
+    "PutEnvironmentVariables": "<p>Updates environment variables for an environment of a Gen 3 app.</p>",
+    "PutIdentityProviderConfig": "<p>Updates the identity provider configuration for a Gen 3 app.</p>",
+    "ResetCache": "<p>Removes cached content for a deployment of an environment by cache tag.</p>",
+    "RestoreBranch": "<p>Restores the data of the production branch to a point in time in a new branch of the Production environment. The production branch isn't changed, and no deployment uses the new branch. The name of the new branch is production- followed by the restore time in seconds since the epoch. The restore runs asynchronously. To connect to the new branch, call GetBranch with the returned branch ARN until it returns a DatabaseConnection. When you no longer need the branch, delete it with DeleteBranch. A request to restore to the same time as an earlier request returns the branch that the earlier request created.</p>",
+    "ResumeBackend": "<p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>",
+    "RevokeApiKey": "<p>Revokes an API key for a branch. A revoked key has a status of INACTIVE and is rejected. You can't reactivate a revoked key, and Amplify doesn't create a replacement key. Revoking a key that is already revoked succeeds and leaves the key INACTIVE.</p>",
+    "RotateIdentityProviderSecret": "<p>Rotates the client secret for the identity provider configuration of a Gen 3 app.</p>",
+    "StartAuthorizationFlow": "<p>Starts connecting a GitHub or GitLab account to your AWS account. The returned URL opens the Git provider page where you sign in and grant access. The AWS Management Console uses this operation when you connect a Git provider account.</p>",
+    "StartCacheRevalidation": "<p>Revalidates cached content for a deployment of an environment by cache tag.</p>",
+    "TagResource": "<p>Adds tags to an Amplify resource.</p>",
+    "UntagResource": "<p>Removes tags from an Amplify resource.</p>",
+    "UpdateAccessControl": "<p>Updates the access control configuration for an environment of a Gen 3 app.</p>",
+    "UpdateAliasRouting": "<p>Updates the traffic routing for an alias of an environment.</p>",
+    "UpdateApp": "<p>Updates a Gen 3 app.</p>",
+    "UpdateDomainAssociation": "<p>Updates a domain association for a Gen 3 app.</p>",
+    "UpdateEnvironment": "<p>Updates an environment for a Gen 3 app.</p>",
+    "UpdateIntegrationConfiguration": "<p>Updates an integration configuration.</p>",
+    "UpdateNetworkConnector": "<p>Updates a network connector.</p>"
+  },
+  "shapes": {
+    "AcceptForkPullRequestDeploymentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AcceptForkPullRequestDeploymentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "AccessControlGrantType": {
+      "base": null,
+      "refs": {
+        "OidcConfig$GrantType": "<p>The OAuth grant type used to obtain tokens.</p>",
+        "OidcConfigOutput$GrantType": "<p>The OAuth grant type used to obtain tokens.</p>"
+      }
+    },
+    "AccessControlRule": {
+      "base": "<p>A rule that determines which authenticated users can access deployments that require sign-in.</p>",
+      "refs": {
+        "AccessControlSummary$Rule": "<p>The rule that determines which users are granted access.</p>",
+        "EnableAccessControlRequest$Rule": "<p>The rule that determines which users are granted access.</p>",
+        "GetAccessControlResponse$Rule": "<p>The rule that determines which users are granted access.</p>",
+        "UpdateAccessControlRequest$Rule": "<p>The rule that determines which users are granted access.</p>"
+      }
+    },
+    "AccessControlScope": {
+      "base": null,
+      "refs": {
+        "AccessControlSummary$Scope": "<p>The scope that the access control configuration applies to.</p>",
+        "EnableAccessControlRequest$Scope": "<p>The scope that the access control configuration applies to.</p>",
+        "GetAccessControlResponse$Scope": "<p>The scope that the access control configuration applies to.</p>",
+        "UpdateAccessControlRequest$Scope": "<p>The scope that the access control configuration applies to.</p>"
+      }
+    },
+    "AccessControlStatus": {
+      "base": null,
+      "refs": {
+        "AccessControlSummary$Status": "<p>The status of the access control configuration.</p>",
+        "EnableAccessControlResponse$Status": "<p>The status of the access control configuration.</p>",
+        "GetAccessControlResponse$Status": "<p>The status of the access control configuration.</p>",
+        "UpdateAccessControlResponse$Status": "<p>The status of the access control configuration.</p>"
+      }
+    },
+    "AccessControlSummary": {
+      "base": "<p>Summary information for an environment's access control configuration.</p>",
+      "refs": {
+        "AccessControlSummaryList$member": null
+      }
+    },
+    "AccessControlSummaryList": {
+      "base": null,
+      "refs": {
+        "ListAccessControlsResponse$AccessControls": "<p>The access control configurations.</p>"
+      }
+    },
+    "AccessControlTokenType": {
+      "base": null,
+      "refs": {
+        "OidcConfig$TokenType": "<p>The type of token used to authorize requests.</p>",
+        "OidcConfigOutput$TokenType": "<p>The type of token used to authorize requests.</p>"
+      }
+    },
+    "AccessDeniedException": {
+      "base": "<p>You do not have sufficient permissions to perform this action.</p>",
+      "refs": {}
+    },
+    "AccessLogConfig": {
+      "base": "<p>The access log delivery settings for an environment.</p>",
+      "refs": {
+        "EnvironmentWebConfig$AccessLogConfig": "<p>The access log delivery settings.</p>",
+        "EnvironmentWebConfigSummary$AccessLogConfig": "<p>The access log delivery settings.</p>"
+      }
+    },
+    "AccessLogConfigRequest": {
+      "base": "<p>The access log delivery settings to apply to an environment.</p>",
+      "refs": {
+        "EnvironmentUpdateWebConfigRequest$AccessLogConfig": "<p>The access log delivery settings.</p>"
+      }
+    },
+    "AccessRuleCondition": {
+      "base": "<p>A condition that a user's claims must satisfy to be granted access.</p>",
+      "refs": {
+        "AccessRuleConditionList$member": null
+      }
+    },
+    "AccessRuleConditionKeyString": {
+      "base": null,
+      "refs": {
+        "AccessRuleCondition$Key": "<p>The name of the user claim to evaluate.</p>"
+      }
+    },
+    "AccessRuleConditionList": {
+      "base": null,
+      "refs": {
+        "AccessControlRule$UserClaims": "<p>Admits users whose token claims match the specified conditions.</p>"
+      }
+    },
+    "AccessRuleConditionValueString": {
+      "base": null,
+      "refs": {
+        "AccessRuleCondition$Value": "<p>The value to compare the claim against.</p>"
+      }
+    },
+    "AccessRuleOperator": {
+      "base": null,
+      "refs": {
+        "AccessRuleCondition$Operator": "<p>The operator used to compare the claim value.</p>"
+      }
+    },
+    "AliasArn": {
+      "base": null,
+      "refs": {
+        "AliasRouting$AliasArn": "<p>The Amazon Resource Name (ARN) of the alias.</p>",
+        "AliasSummary$AliasArn": "<p>The Amazon Resource Name (ARN) of the alias.</p>",
+        "GetAliasResponse$AliasArn": "<p>The Amazon Resource Name (ARN) of the alias.</p>"
+      }
+    },
+    "AliasName": {
+      "base": null,
+      "refs": {
+        "AliasSummary$AliasName": "<p>The name of the alias.</p>",
+        "CancelGradualRolloutRequest$AliasName": "<p>The name of the alias.</p>",
+        "DeleteAliasRequest$AliasName": "<p>The name of the alias.</p>",
+        "GetAliasRequest$AliasName": "<p>The name of the alias.</p>",
+        "GetAliasResponse$AliasName": "<p>The name of the alias.</p>",
+        "UpdateAliasRoutingRequest$AliasName": "<p>The name of the alias.</p>"
+      }
+    },
+    "AliasRouting": {
+      "base": "<p>The routing settings for an alias.</p>",
+      "refs": {
+        "Routing$alias": "<p>Routes traffic for the domain to an alias.</p>"
+      }
+    },
+    "AliasSummary": {
+      "base": "<p>Summary information for an alias.</p>",
+      "refs": {
+        "AliasSummaryList$member": null
+      }
+    },
+    "AliasSummaryList": {
+      "base": null,
+      "refs": {
+        "GetDeploymentResponse$Aliases": "<p>The aliases.</p>",
+        "ListAliasesResponse$Aliases": "<p>The aliases.</p>"
+      }
+    },
+    "AliasType": {
+      "base": null,
+      "refs": {
+        "AliasSummary$Type": "<p>The type of the alias.</p>",
+        "GetAliasResponse$Type": "<p>The type of the alias.</p>"
+      }
+    },
+    "AliasUrl": {
+      "base": null,
+      "refs": {
+        "AliasSummary$Url": "<p>The URL of the alias.</p>",
+        "GetAliasResponse$Url": "<p>The URL of the alias.</p>"
+      }
+    },
+    "ApiKey": {
+      "base": null,
+      "refs": {
+        "GetApiKeyResponse$ApiKey": "<p>The value of the API key. The key value is a credential. Store it securely and don't log it.</p>"
+      }
+    },
+    "ApiKeyId": {
+      "base": null,
+      "refs": {
+        "ApiKeySummary$ApiKeyId": "<p>The ID of the API key.</p>",
+        "DeploymentBranchBackend$PublishableKeyId": "<p>The ID of the publishable key that the deployment was built with. Use this ID with GetApiKey or RevokeApiKey.</p>",
+        "GetApiKeyRequest$ApiKeyId": "<p>The ID of the API key to return.</p>",
+        "GetApiKeyResponse$ApiKeyId": "<p>The ID of the API key. Use the ID to identify the key when you list or revoke keys.</p>",
+        "RevokeApiKeyRequest$ApiKeyId": "<p>The ID of the API key to revoke.</p>",
+        "RevokeApiKeyResponse$ApiKeyId": "<p>The ID of the API key that was revoked.</p>"
+      }
+    },
+    "ApiKeyStatus": {
+      "base": null,
+      "refs": {
+        "ApiKeySummary$Status": "<p>The status of the API key.</p>",
+        "GetApiKeyResponse$Status": "<p>The status of the API key.</p>",
+        "ListApiKeysRequest$Status": "<p>The status to filter by. If you specify a status, the response includes only the keys that have that status. If you omit this, the response includes keys in every status.</p>",
+        "RevokeApiKeyResponse$Status": "<p>The status of the API key after the request. The status is always INACTIVE.</p>"
+      }
+    },
+    "ApiKeySummary": {
+      "base": "<p>Summary information about an API key. The summary doesn't include the key value.</p>",
+      "refs": {
+        "ApiKeySummaryList$member": null
+      }
+    },
+    "ApiKeySummaryList": {
+      "base": null,
+      "refs": {
+        "ListApiKeysResponse$ApiKeys": "<p>The API keys for the branch. Each item includes the key's metadata, not its value.</p>"
+      }
+    },
+    "AppArn": {
+      "base": null,
+      "refs": {
+        "AppSummary$AppArn": "<p>The Amazon Resource Name (ARN) of the app.</p>",
+        "ConnectorReferenceSummary$AppArn": "<p>The Amazon Resource Name (ARN) of the app.</p>",
+        "CreateAppResponse$AppArn": "<p>The Amazon Resource Name (ARN) of the app.</p>",
+        "GetAppResponse$AppArn": "<p>The Amazon Resource Name (ARN) of the app.</p>"
+      }
+    },
+    "AppBackend": {
+      "base": "<p>The backend settings for an app, with defaults applied.</p>",
+      "refs": {
+        "GetAppResponse$Backend": "<p>The backend settings for the app. Present only when the app has a backend.</p>"
+      }
+    },
+    "AppBackendRequest": {
+      "base": "<p>The backend settings for an app. To add a backend with the default settings, specify an empty structure.</p>",
+      "refs": {
+        "CreateAppRequest$Backend": "<p>The backend settings for the app. Omit this for a frontend-only app.</p>",
+        "UpdateAppRequest$Backend": "<p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>"
+      }
+    },
+    "AppBackendRequestMigrationsDirectoryString": {
+      "base": null,
+      "refs": {
+        "AppBackendRequest$MigrationsDirectory": "<p>The directory that contains the migration files, relative to the root of the source. The default is migrations. Specify an empty string to reset to the default.</p>"
+      }
+    },
+    "AppBuildConfig": {
+      "base": "<p>The build settings for a Gen 3 app.</p>",
+      "refs": {
+        "AppWebConfig$BuildConfig": "<p>The build settings.</p>"
+      }
+    },
+    "AppBuildConfigBuildCommandString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfig$BuildCommand": "<p>The command that builds the application.</p>"
+      }
+    },
+    "AppBuildConfigInstallCommandString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfig$InstallCommand": "<p>The command that installs dependencies during the build.</p>"
+      }
+    },
+    "AppBuildConfigOutputDirectoryString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfig$OutputDirectory": "<p>The directory that contains the build output to deploy.</p>"
+      }
+    },
+    "AppBuildConfigRequest": {
+      "base": "<p>The build settings to apply to a Gen 3 app.</p>",
+      "refs": {
+        "AppWebConfigRequest$BuildConfig": "<p>The build settings.</p>"
+      }
+    },
+    "AppBuildConfigRequestBuildCommandString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfigRequest$BuildCommand": "<p>The command that builds the application.</p>"
+      }
+    },
+    "AppBuildConfigRequestInstallCommandString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfigRequest$InstallCommand": "<p>The command that installs dependencies during the build.</p>"
+      }
+    },
+    "AppBuildConfigRequestOutputDirectoryString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfigRequest$OutputDirectory": "<p>The directory that contains the build output to deploy.</p>"
+      }
+    },
+    "AppBuildConfigRequestRootDirectoryString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfigRequest$RootDirectory": "<p>The directory in the repository that contains the application source.</p>"
+      }
+    },
+    "AppBuildConfigRootDirectoryString": {
+      "base": null,
+      "refs": {
+        "AppBuildConfig$RootDirectory": "<p>The directory in the repository that contains the application source.</p>"
+      }
+    },
+    "AppEnvironmentType": {
+      "base": null,
+      "refs": {
+        "DefaultEnvironmentConfiguration$EnvironmentType": "<p>The type of the environment that these settings apply to.</p>"
+      }
+    },
+    "AppGitHubSource": {
+      "base": "<p>The GitHub source repository settings for a Gen 3 app.</p>",
+      "refs": {
+        "AppSourceConfig$GitHubSource": "<p>The GitHub source repository settings.</p>"
+      }
+    },
+    "AppGitHubSourceRepositoryUrlString": {
+      "base": null,
+      "refs": {
+        "AppGitHubSource$RepositoryUrl": "<p>The URL of the source repository.</p>"
+      }
+    },
+    "AppGitHubSourceRequest": {
+      "base": "<p>The GitHub source repository settings to apply to a Gen 3 app.</p>",
+      "refs": {
+        "AppSourceConfigRequest$GitHubSource": "<p>The GitHub source repository settings.</p>"
+      }
+    },
+    "AppGitHubSourceRequestProductionBranchString": {
+      "base": null,
+      "refs": {
+        "AppGitHubSourceRequest$ProductionBranch": "<p>The name of the production branch. CreateApp uses this only to set the branch patterns of the Production and Preview environments that it creates. The app doesn't store it. To change the branches that an environment tracks, use UpdateEnvironment.</p>"
+      }
+    },
+    "AppGitHubSourceRequestRepositoryUrlString": {
+      "base": null,
+      "refs": {
+        "AppGitHubSourceRequest$RepositoryUrl": "<p>The URL of the source repository.</p>"
+      }
+    },
+    "AppGitLabSource": {
+      "base": "<p>The GitLab source repository settings for a Gen 3 app.</p>",
+      "refs": {
+        "AppSourceConfig$GitLabSource": "<p>The GitLab source repository settings.</p>"
+      }
+    },
+    "AppGitLabSourceOwnerString": {
+      "base": null,
+      "refs": {
+        "AppGitLabSource$Owner": "<p>The owner of the repository in the Git provider.</p>"
+      }
+    },
+    "AppGitLabSourceRepositoryUrlString": {
+      "base": null,
+      "refs": {
+        "AppGitLabSource$RepositoryUrl": "<p>The URL of the source repository.</p>"
+      }
+    },
+    "AppGitLabSourceRequest": {
+      "base": "<p>The GitLab source repository settings to apply to a Gen 3 app.</p>",
+      "refs": {
+        "AppSourceConfigRequest$GitLabSource": "<p>The GitLab source repository settings.</p>"
+      }
+    },
+    "AppGitLabSourceRequestOwnerString": {
+      "base": null,
+      "refs": {
+        "AppGitLabSourceRequest$Owner": "<p>The owner of the repository in the Git provider.</p>"
+      }
+    },
+    "AppGitLabSourceRequestProductionBranchString": {
+      "base": null,
+      "refs": {
+        "AppGitLabSourceRequest$ProductionBranch": "<p>The name of the production branch. CreateApp uses this only to set the branch patterns of the Production and Preview environments that it creates. The app doesn't store it. To change the branches that an environment tracks, use UpdateEnvironment.</p>"
+      }
+    },
+    "AppGitLabSourceRequestRepositoryUrlString": {
+      "base": null,
+      "refs": {
+        "AppGitLabSourceRequest$RepositoryUrl": "<p>The URL of the source repository.</p>"
+      }
+    },
+    "AppLimit": {
+      "base": "<p>An app whose usage of a per-app limit exceeds the target plan's limit.</p>",
+      "refs": {
+        "AppLimitList$member": null
+      }
+    },
+    "AppLimitList": {
+      "base": null,
+      "refs": {
+        "PlanViolation$AppLimits": "<p>The per-app breakdown for a per-app limit that apps exceed under the target plan.</p>"
+      }
+    },
+    "AppName": {
+      "base": null,
+      "refs": {
+        "AcceptForkPullRequestDeploymentRequest$AppName": "<p>The name of the app.</p>",
+        "AppSummary$AppName": "<p>The name of the app.</p>",
+        "CancelGradualRolloutRequest$AppName": "<p>The name of the app.</p>",
+        "ConnectorReferenceSummary$AppName": "<p>The name of the app.</p>",
+        "CreateAppRequest$AppName": "<p>The name of the app.</p>",
+        "CreateDeploymentRequest$AppName": "<p>The name of the app.</p>",
+        "CreateDomainAssociationRequest$AppName": "<p>The name of the app.</p>",
+        "CreateEnvironmentRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteAliasRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteAppRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteBackendFromAppRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteBranchRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteDeploymentRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteDomainAssociationRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteEnvironmentRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteEnvironmentVariablesRequest$AppName": "<p>The name of the app.</p>",
+        "DeleteIdentityProviderConfigRequest$AppName": "<p>The name of the app.</p>",
+        "DeploymentSummary$AppName": "<p>The name of the app.</p>",
+        "DisableAccessControlRequest$AppName": "<p>The name of the app.</p>",
+        "DomainAssociationAccountSummary$AppName": "<p>The name of the app.</p>",
+        "EnableAccessControlRequest$AppName": "<p>The name of the app.</p>",
+        "EnvironmentSummary$AppName": "<p>The name of the app.</p>",
+        "GetAccessControlRequest$AppName": "<p>The name of the app.</p>",
+        "GetAccessControlResponse$AppName": "<p>The name of the app.</p>",
+        "GetAliasRequest$AppName": "<p>The name of the app.</p>",
+        "GetAppRequest$AppName": "<p>The name of the app.</p>",
+        "GetAppResponse$AppName": "<p>The name of the app.</p>",
+        "GetBranchRequest$AppName": "<p>The name of the app.</p>",
+        "GetBranchResponse$AppName": "<p>The name of the app.</p>",
+        "GetDeploymentRequest$AppName": "<p>The name of the app.</p>",
+        "GetDeploymentResponse$AppName": "<p>The name of the app.</p>",
+        "GetDomainAssociationRequest$AppName": "<p>The name of the app.</p>",
+        "GetDomainAssociationResponse$AppName": "<p>The name of the app.</p>",
+        "GetDomainConnectUrlRequest$AppName": "<p>The name of the app.</p>",
+        "GetEnvironmentRequest$AppName": "<p>The name of the app.</p>",
+        "GetEnvironmentResponse$AppName": "<p>The name of the app.</p>",
+        "GetIdentityProviderConfigRequest$AppName": "<p>The name of the app.</p>",
+        "GetIdentityProviderConfigResponse$AppName": "<p>The name of the app.</p>",
+        "ListAccessControlsRequest$AppName": "<p>The name of the app.</p>",
+        "ListAliasesRequest$AppName": "<p>The name of the app.</p>",
+        "ListBranchesRequest$AppName": "<p>The name of the app.</p>",
+        "ListDeploymentsForAppRequest$AppName": "<p>The name of the app.</p>",
+        "ListDeploymentsForEnvironmentRequest$AppName": "<p>The name of the app.</p>",
+        "ListDomainAssociationsForAppRequest$AppName": "<p>The name of the app.</p>",
+        "ListEnvironmentVariablesRequest$AppName": "<p>The name of the app.</p>",
+        "ListEnvironmentsRequest$AppName": "<p>The name of the app.</p>",
+        "PutEnvironmentVariablesRequest$AppName": "<p>The name of the app.</p>",
+        "PutIdentityProviderConfigRequest$AppName": "<p>The name of the app.</p>",
+        "ResetCacheInput$AppName": "<p>The name of the app.</p>",
+        "ResumeBackendRequest$AppName": "<p>The name of the app.</p>",
+        "RotateIdentityProviderSecretRequest$AppName": "<p>The name of the app.</p>",
+        "StartCacheRevalidationInput$AppName": "<p>The name of the app.</p>",
+        "UpdateAccessControlRequest$AppName": "<p>The name of the app.</p>",
+        "UpdateAliasRoutingRequest$AppName": "<p>The name of the app.</p>",
+        "UpdateAppRequest$AppName": "<p>The name of the app.</p>",
+        "UpdateDomainAssociationRequest$AppName": "<p>The name of the app.</p>",
+        "UpdateEnvironmentRequest$AppName": "<p>The name of the app.</p>"
+      }
+    },
+    "AppSourceConfig": {
+      "base": "<p>The source repository configuration for a Gen 3 app.</p>",
+      "refs": {
+        "AppSummary$SourceConfig": "<p>The source configuration for the app.</p>",
+        "GetAppResponse$SourceConfig": "<p>The source configuration for the app.</p>"
+      }
+    },
+    "AppSourceConfigRequest": {
+      "base": "<p>The source repository configuration to apply to a Gen 3 app.</p>",
+      "refs": {
+        "CreateAppRequest$SourceConfig": "<p>The source repository configuration for the app.</p>"
+      }
+    },
+    "AppSummary": {
+      "base": "<p>Summary information for a Gen 3 app.</p>",
+      "refs": {
+        "AppSummaryList$member": null
+      }
+    },
+    "AppSummaryList": {
+      "base": null,
+      "refs": {
+        "ListAppsResponse$Apps": "<p>The Gen 3 apps.</p>"
+      }
+    },
+    "AppUpdateBuildConfigRequest": {
+      "base": "<p>The build settings to update for a Gen 3 app.</p>",
+      "refs": {
+        "AppUpdateWebConfigRequest$BuildConfig": "<p>The build settings.</p>"
+      }
+    },
+    "AppUpdateBuildConfigRequestBuildCommandString": {
+      "base": null,
+      "refs": {
+        "AppUpdateBuildConfigRequest$BuildCommand": "<p>The command that builds the application.</p>"
+      }
+    },
+    "AppUpdateBuildConfigRequestInstallCommandString": {
+      "base": null,
+      "refs": {
+        "AppUpdateBuildConfigRequest$InstallCommand": "<p>The command that installs dependencies during the build.</p>"
+      }
+    },
+    "AppUpdateBuildConfigRequestOutputDirectoryString": {
+      "base": null,
+      "refs": {
+        "AppUpdateBuildConfigRequest$OutputDirectory": "<p>The directory that contains the build output to deploy.</p>"
+      }
+    },
+    "AppUpdateBuildConfigRequestRootDirectoryString": {
+      "base": null,
+      "refs": {
+        "AppUpdateBuildConfigRequest$RootDirectory": "<p>The directory in the repository that contains the application source.</p>"
+      }
+    },
+    "AppUpdateGitHubSourceRequest": {
+      "base": "<p>The GitHub source repository settings to update for a Gen 3 app.</p>",
+      "refs": {
+        "AppUpdateSourceConfigRequest$GitHubSource": "<p>The GitHub source repository settings.</p>"
+      }
+    },
+    "AppUpdateGitHubSourceRequestRepositoryUrlString": {
+      "base": null,
+      "refs": {
+        "AppUpdateGitHubSourceRequest$RepositoryUrl": "<p>The URL of the source repository.</p>"
+      }
+    },
+    "AppUpdateGitLabSourceRequest": {
+      "base": "<p>The GitLab source repository settings to update for a Gen 3 app.</p>",
+      "refs": {
+        "AppUpdateSourceConfigRequest$GitLabSource": "<p>The GitLab source repository settings.</p>"
+      }
+    },
+    "AppUpdateGitLabSourceRequestOwnerString": {
+      "base": null,
+      "refs": {
+        "AppUpdateGitLabSourceRequest$Owner": "<p>The owner of the repository in the Git provider.</p>"
+      }
+    },
+    "AppUpdateGitLabSourceRequestRepositoryUrlString": {
+      "base": null,
+      "refs": {
+        "AppUpdateGitLabSourceRequest$RepositoryUrl": "<p>The URL of the source repository.</p>"
+      }
+    },
+    "AppUpdateSourceConfigRequest": {
+      "base": "<p>The source repository configuration to update for a Gen 3 app.</p>",
+      "refs": {
+        "UpdateAppRequest$SourceConfig": "<p>The source configuration for the app.</p>"
+      }
+    },
+    "AppUpdateWebConfigRequest": {
+      "base": "<p>The web hosting settings to update for a Gen 3 app.</p>",
+      "refs": {
+        "UpdateAppRequest$Web": "<p>The web hosting settings for the app.</p>"
+      }
+    },
+    "AppWebConfig": {
+      "base": "<p>The web hosting settings for a Gen 3 app.</p>",
+      "refs": {
+        "GetAppResponse$Web": "<p>The web hosting settings for the app.</p>"
+      }
+    },
+    "AppWebConfigRequest": {
+      "base": "<p>The web hosting settings to apply to a Gen 3 app.</p>",
+      "refs": {
+        "CreateAppRequest$Web": "<p>The web hosting settings for the app.</p>"
+      }
+    },
+    "AuthConfigDocument": {
+      "base": null,
+      "refs": {
+        "BranchBackend$Auth": "<p>The authentication settings of the branch's live deployment, as a JSON document. These can differ from the environment's Backend.Auth settings, which take effect at the next deployment. Absent when the live deployment's configuration has no authentication settings, or when no deployment with backend settings has gone live.</p>",
+        "DeploymentBackend$Auth": "<p>The authentication settings that the deployment sent to its branch, as a JSON document, whether or not the deployment succeeded.</p>",
+        "EnvironmentBackend$Auth": "<p>The authentication settings for the environment's backend, as a JSON document, from the most recent successful CreateEnvironment or UpdateEnvironment request. The settings take effect at the next deployment.</p>",
+        "EnvironmentBackendConfigRequest$Auth": "<p>The authentication settings for the environment's backend, as a JSON document. A secret value must be a reference to a BACKEND-scoped environment variable, in the form ${env:NAME}. If you omit this, the default settings are used.</p>",
+        "EnvironmentUpdateBackendRequest$Auth": "<p>The authentication settings for the environment's backend, as a JSON document. If you omit this, the stored settings are unchanged. Specify an empty JSON object ({}) to reset the settings to the defaults.</p>"
+      }
+    },
+    "BackendDatabaseUsage": {
+      "base": "<p>The usage across all of a backend's branch databases, including branches that were deleted.</p>",
+      "refs": {
+        "AppBackend$DatabaseUsage": "<p>The usage of the backend's databases. Absent when the usage can't be read.</p>"
+      }
+    },
+    "BackendStatus": {
+      "base": null,
+      "refs": {
+        "AppBackend$Status": "<p>The status of the app's backend. The backend is created asynchronously, so wait until the status is READY before you deploy. Absent when the status can't be read. An absent status doesn't indicate a failure.</p>",
+        "ResumeBackendResponse$Status": "<p>The status of the backend after the request. The status is RESUMING, or PAUSING if a pause is still in progress. In that case, the resume starts after the pause finishes.</p>"
+      }
+    },
+    "BedrockConfiguration": {
+      "base": "<p>The configuration for an Amazon Bedrock integration resource.</p>",
+      "refs": {
+        "ResourceConfiguration$Bedrock": "<p>The Amazon Bedrock integration resource configuration.</p>"
+      }
+    },
+    "BedrockConfigurationModelIdString": {
+      "base": null,
+      "refs": {
+        "BedrockConfiguration$ModelId": "<p>The ID of the Amazon Bedrock model.</p>"
+      }
+    },
+    "BedrockConfigurationRegionNameString": {
+      "base": null,
+      "refs": {
+        "BedrockConfiguration$RegionName": "<p>The AWS Region of the resource.</p>"
+      }
+    },
+    "Blob": {
+      "base": null,
+      "refs": {
+        "GetFileResponse$Content": "<p>The contents of the file.</p>"
+      }
+    },
+    "BranchArn": {
+      "base": null,
+      "refs": {
+        "BranchSummary$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch.</p>",
+        "CreateDeploymentRequest$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch to deploy to. This applies only to an app with a backend. The branch must belong to the same app and environment. In the Production environment, it must be the production branch. If you omit this, Amplify chooses the branch and creates it if it doesn't exist.</p>",
+        "DeploymentBranch$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch.</p>",
+        "DeploymentSummary$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch that the deployment ran against.</p>",
+        "GetApiKeyRequest$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>",
+        "GetBranchResponse$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch.</p>",
+        "GetRestoreWindowRequest$BranchArn": "<p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>",
+        "ListApiKeysRequest$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch to list the API keys for.</p>",
+        "RestoreBranchRequest$BranchArn": "<p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>",
+        "RestoreBranchResponse$BranchArn": "<p>The Amazon Resource Name (ARN) of the new branch that contains the restored data.</p>",
+        "RestoreSourceBranch$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch that the data was restored from.</p>",
+        "RevokeApiKeyRequest$BranchArn": "<p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>"
+      }
+    },
+    "BranchBackend": {
+      "base": "<p>The backend of a branch. Every member except Url is read from the backend each time you call GetBranch. If the backend can't be read, GetBranch fails with a ThrottlingException when the request is throttled, or with a server error otherwise.</p>",
+      "refs": {
+        "GetBranchResponse$Backend": "<p>The backend of the branch. If Amplify can't read the state of the backend, the request fails.</p>"
+      }
+    },
+    "BranchDatabaseConfiguration": {
+      "base": "<p>The database settings that are in effect on a branch. A member is absent when its value isn't available.</p>",
+      "refs": {
+        "BranchBackend$DatabaseConfig": "<p>The database settings that are in effect on the branch's database cluster. These are the settings that the most recent deployment applied, or the cluster's defaults if no deployment has set any. A deployment that changes them completes only after they are applied. They can differ from the environment's Backend.Database settings, which take effect at the next deployment. Absent before the branch has its own database cluster.</p>"
+      }
+    },
+    "BranchDatabaseConnection": {
+      "base": "<p>The connection details for a branch's database. To get the password, generate an authentication token with your own credentials. None of these values is a credential.</p>",
+      "refs": {
+        "BranchBackend$DatabaseConnection": "<p>The connection details for the branch's database. Absent when connections aren't available for the branch, or before the branch has a database.</p>"
+      }
+    },
+    "BranchDatabaseUsage": {
+      "base": "<p>The usage of a branch's database, sampled once per sampling window of a few minutes. Sampling stops while the backend is paused. A member is absent when its value isn't reported.</p>",
+      "refs": {
+        "BranchBackend$DatabaseUsage": "<p>The latest usage sample of the branch's database. Absent before the first sample, or for a branch that was created by RestoreBranch.</p>"
+      }
+    },
+    "BranchList": {
+      "base": null,
+      "refs": {
+        "ListBranchesResponse$Branches": "<p>The branches for the environment.</p>"
+      }
+    },
+    "BranchMatchPatterns": {
+      "base": null,
+      "refs": {
+        "EnvironmentGitSource$BranchMatchPatterns": "<p>The branch name patterns that trigger a deployment.</p>",
+        "EnvironmentGitSourceRequest$BranchMatchPatterns": "<p>The branch name patterns that trigger a deployment.</p>"
+      }
+    },
+    "BranchMatchPatternsMemberString": {
+      "base": null,
+      "refs": {
+        "BranchMatchPatterns$member": null
+      }
+    },
+    "BranchName": {
+      "base": null,
+      "refs": {
+        "BranchSummary$BranchName": "<p>The name of the branch.</p>",
+        "DeleteBranchRequest$BranchName": "<p>The name of the branch to delete.</p>",
+        "DeploymentBranch$BranchName": "<p>The name of the branch.</p>",
+        "DeploymentSummary$BranchName": "<p>The name of the branch that the deployment ran against.</p>",
+        "GetBranchRequest$BranchName": "<p>The name of the branch.</p>",
+        "GetBranchResponse$BranchName": "<p>The name of the branch.</p>",
+        "RestoreSourceBranch$BranchName": "<p>The name of the branch that the data was restored from.</p>"
+      }
+    },
+    "BranchStatus": {
+      "base": null,
+      "refs": {
+        "BranchBackend$Status": "<p>The lifecycle status of the branch. Absent only when the status isn't one that this API recognizes.</p>"
+      }
+    },
+    "BranchSummary": {
+      "base": "<p>Summary information about a branch.</p>",
+      "refs": {
+        "BranchList$member": null
+      }
+    },
+    "BranchUrl": {
+      "base": null,
+      "refs": {
+        "BranchBackend$Url": "<p>The URL of the branch's backend.</p>",
+        "DeploymentBranchBackend$Url": "<p>The URL of the branch's backend when the deployment ran.</p>"
+      }
+    },
+    "BuildStep": {
+      "base": "<p>The build step of a deployment.</p>",
+      "refs": {
+        "DeploymentSteps$Build": "<p>The build step.</p>"
+      }
+    },
+    "CacheTag": {
+      "base": null,
+      "refs": {
+        "CacheTagList$member": null
+      }
+    },
+    "CacheTagList": {
+      "base": null,
+      "refs": {
+        "ResetCacheInput$CacheTags": "<p>The cache tags that identify the content to remove.</p>",
+        "StartCacheRevalidationInput$CacheTags": "<p>The cache tags that identify the content to revalidate.</p>"
+      }
+    },
+    "CancelGradualRolloutRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CancelGradualRolloutResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CertificateStatus": {
+      "base": null,
+      "refs": {
+        "GetDomainAssociationResponse$CertificateStatus": "<p>The status of the domain's TLS certificate.</p>"
+      }
+    },
+    "ClientToken": {
+      "base": null,
+      "refs": {
+        "EnableAccessControlRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "PutIdentityProviderConfigRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "UpdateAccessControlRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"
+      }
+    },
+    "CloudWatchLogsDeliveryConfig": {
+      "base": "<p>The Amazon CloudWatch Logs delivery settings for access logs.</p>",
+      "refs": {
+        "AccessLogConfig$CloudWatchLogsConfig": "<p>The Amazon CloudWatch Logs delivery settings.</p>"
+      }
+    },
+    "CloudWatchLogsDeliveryConfigLogGroupArnString": {
+      "base": null,
+      "refs": {
+        "CloudWatchLogsDeliveryConfig$LogGroupArn": "<p>The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group.</p>"
+      }
+    },
+    "CloudWatchLogsDeliveryConfigRequest": {
+      "base": "<p>The Amazon CloudWatch Logs delivery settings to apply for access logs.</p>",
+      "refs": {
+        "AccessLogConfigRequest$CloudWatchLogsConfig": "<p>The Amazon CloudWatch Logs delivery settings.</p>"
+      }
+    },
+    "CloudWatchLogsDeliveryStatus": {
+      "base": null,
+      "refs": {
+        "CloudWatchLogsDeliveryConfig$Status": "<p>The status of the resource.</p>",
+        "CloudWatchLogsDeliveryConfigRequest$Status": "<p>The status of the resource.</p>"
+      }
+    },
+    "CommitSha": {
+      "base": null,
+      "refs": {
+        "AcceptForkPullRequestDeploymentRequest$CommitSha": "<p>The full commit SHA in the forked-repository pull request to accept.</p>"
+      }
+    },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource.</p>",
+      "refs": {}
+    },
+    "ConnectionId": {
+      "base": null,
+      "refs": {
+        "CreateIntegrationConnectionResponse$ConnectionId": "<p>The ID of the integration connection.</p>",
+        "DeleteIntegrationConnectionRequest$ConnectionId": "<p>The ID of the integration connection.</p>",
+        "GetIntegrationConnectionRequest$ConnectionId": "<p>The ID of the integration connection.</p>",
+        "GetIntegrationConnectionResponse$ConnectionId": "<p>The ID of the integration connection.</p>",
+        "IntegrationConnectionSummary$ConnectionId": "<p>The ID of the integration connection.</p>"
+      }
+    },
+    "ConnectionType": {
+      "base": null,
+      "refs": {
+        "ConnectionTypeList$member": null
+      }
+    },
+    "ConnectionTypeList": {
+      "base": null,
+      "refs": {
+        "ConnectorReferenceSummary$ConnectionTypes": "<p>The connection types used by the environment.</p>"
+      }
+    },
+    "ConnectorReferenceSummary": {
+      "base": "<p>Summary information for an environment that uses a network connector.</p>",
+      "refs": {
+        "ConnectorReferenceSummaryList$member": null
+      }
+    },
+    "ConnectorReferenceSummaryList": {
+      "base": null,
+      "refs": {
+        "GetEnvironmentsForNetworkConnectorResponse$ConnectorReferences": "<p>The environments that use the network connector.</p>"
+      }
+    },
+    "CookieMaxAgeSeconds": {
+      "base": null,
+      "refs": {
+        "SkewProtectionConfig$CookieMaxAgeSeconds": "<p>The maximum age, in seconds, of the version skew protection cookie.</p>"
+      }
+    },
+    "CreateAppRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAppResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDeploymentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDeploymentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDomainAssociationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDomainAssociationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateEnvironmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateEnvironmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateIntegrationConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateIntegrationConfigurationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateIntegrationConnectionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateIntegrationConnectionResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateNetworkConnectorRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateNetworkConnectorResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSourceUploadRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSourceUploadResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CustomConfiguration": {
+      "base": "<p>The configuration for a custom integration resource that you bring to the integration.</p>",
+      "refs": {
+        "ResourceConfiguration$Custom": "<p>The custom integration resource configuration.</p>"
+      }
+    },
+    "CustomConfigurationResourceArnString": {
+      "base": null,
+      "refs": {
+        "CustomConfiguration$ResourceArn": "<p>The Amazon Resource Name (ARN) of the resource.</p>"
+      }
+    },
+    "CustomDomainName": {
+      "base": null,
+      "refs": {
+        "CreateDomainAssociationRequest$DomainName": "<p>The fully qualified domain name.</p>",
+        "DeleteDomainAssociationRequest$DomainName": "<p>The fully qualified domain name.</p>",
+        "DomainAssociationAccountSummary$DomainName": "<p>The fully qualified domain name.</p>",
+        "DomainAssociationSummary$DomainName": "<p>The fully qualified domain name.</p>",
+        "GetDomainAssociationRequest$DomainName": "<p>The fully qualified domain name.</p>",
+        "GetDomainAssociationResponse$DomainName": "<p>The fully qualified domain name.</p>",
+        "GetDomainConnectUrlRequest$DomainName": "<p>The domain name.</p>",
+        "UpdateDomainAssociationRequest$DomainName": "<p>The fully qualified domain name.</p>"
+      }
+    },
+    "DatabaseCloudWatchLogsDeliveryConfig": {
+      "base": "<p>The Amazon CloudWatch Logs delivery settings for database logs. Amplify delivers the logs to a log group that it creates in your account, named /aws/amplifygen3/app-name/environment-name/database-logs.</p>",
+      "refs": {
+        "DatabaseLogConfig$CloudWatchLogsConfig": "<p>The Amazon CloudWatch Logs delivery settings.</p>"
+      }
+    },
+    "DatabaseCloudWatchLogsDeliveryConfigLogGroupArnString": {
+      "base": null,
+      "refs": {
+        "DatabaseCloudWatchLogsDeliveryConfig$LogGroupArn": "<p>The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group that receives the database logs. Present while delivery is ENABLED.</p>"
+      }
+    },
+    "DatabaseCloudWatchLogsDeliveryConfigRequest": {
+      "base": "<p>The Amazon CloudWatch Logs delivery settings to apply to database logs. Amplify delivers the logs to a log group that it creates in your account, named /aws/amplifygen3/app-name/environment-name/database-logs.</p>",
+      "refs": {
+        "DatabaseLogConfigRequest$CloudWatchLogsConfig": "<p>The Amazon CloudWatch Logs delivery settings.</p>"
+      }
+    },
+    "DatabaseCloudWatchLogsDeliveryStatus": {
+      "base": null,
+      "refs": {
+        "DatabaseCloudWatchLogsDeliveryConfig$Status": "<p>Specifies whether database logs are delivered to CloudWatch Logs.</p>",
+        "DatabaseCloudWatchLogsDeliveryConfigRequest$Status": "<p>Specifies whether to deliver database logs to CloudWatch Logs.</p>"
+      }
+    },
+    "DatabaseConfig": {
+      "base": "<p>The database settings for an environment. An absent member uses the plan's default.</p>",
+      "refs": {
+        "DeploymentBackend$Database": "<p>The database settings that the deployment sent to its branch, whether or not the deployment succeeded.</p>",
+        "EnvironmentBackend$Database": "<p>The database settings for the environment, from the most recent successful CreateEnvironment or UpdateEnvironment request. The settings take effect at the next deployment.</p>"
+      }
+    },
+    "DatabaseConfigRequest": {
+      "base": "<p>The database settings to apply to an environment. A member that you omit uses the plan's default. A value above your plan's limit causes the next deployment to fail.</p>",
+      "refs": {
+        "EnvironmentBackendConfigRequest$Database": "<p>The database settings for the environment. If you omit this, the plan's defaults are used. A value above the limit of the account's plan causes the next deployment to fail, not this request, because the plan can change between the two.</p>",
+        "EnvironmentUpdateBackendRequest$Database": "<p>The database settings for the environment. If you omit this, the stored settings are unchanged. If you specify this, it replaces the stored settings, so a member that you omit uses the plan's default. A value above the limit of the account's plan causes the next deployment to fail, not this request, because the plan can change between the two.</p>"
+      }
+    },
+    "DatabaseConfigRequestBackupRetentionDaysInteger": {
+      "base": null,
+      "refs": {
+        "DatabaseConfigRequest$BackupRetentionDays": "<p>The number of days to keep automated backups. This is also how far back the environment's database can be restored.</p>"
+      }
+    },
+    "DatabaseConfigRequestMaxBackendCapacityUnitsInteger": {
+      "base": null,
+      "refs": {
+        "DatabaseConfigRequest$MaxBackendCapacityUnits": "<p>The maximum number of backend capacity units that the environment's database can scale to.</p>"
+      }
+    },
+    "DatabaseLogConfig": {
+      "base": "<p>The delivery settings for an environment's database logs. Database logs contain the error, warning, and migration messages from the databases of every branch of the environment. Each destination has its own status and sampling rate.</p>",
+      "refs": {
+        "EnvironmentBackend$DatabaseLogConfig": "<p>The delivery settings for the environment's database logs.</p>",
+        "EnvironmentBackendSummary$DatabaseLogConfig": "<p>The delivery settings for the environment's database logs.</p>"
+      }
+    },
+    "DatabaseLogConfigRequest": {
+      "base": "<p>The delivery settings to apply to an environment's database logs. If you omit a destination, its stored settings are unchanged. For an environment of an app with a backend, delivery to CloudWatch Logs is enabled at 100% by default, and delivery to Amazon S3 isn't set.</p>",
+      "refs": {
+        "EnvironmentUpdateBackendRequest$DatabaseLogConfig": "<p>The delivery settings for the environment's database logs. If you omit this, the stored settings are unchanged. You can specify this only when the app has a backend, unless the request only turns off delivery destinations.</p>"
+      }
+    },
+    "DatabaseS3DeliveryConfig": {
+      "base": "<p>The Amazon S3 delivery settings for database logs. Amplify delivers the logs to an S3 bucket in your account.</p>",
+      "refs": {
+        "DatabaseLogConfig$S3Config": "<p>The Amazon S3 delivery settings.</p>"
+      }
+    },
+    "DatabaseS3DeliveryConfigBucketArnString": {
+      "base": null,
+      "refs": {
+        "DatabaseS3DeliveryConfig$BucketArn": "<p>The Amazon Resource Name (ARN) of the S3 bucket that receives the database logs. The bucket is kept while delivery is DISABLED.</p>"
+      }
+    },
+    "DatabaseS3DeliveryConfigRequest": {
+      "base": "<p>The Amazon S3 delivery settings to apply to database logs. Amplify delivers the logs to an S3 bucket in your account.</p>",
+      "refs": {
+        "DatabaseLogConfigRequest$S3Config": "<p>The Amazon S3 delivery settings.</p>"
+      }
+    },
+    "DatabaseS3DeliveryConfigRequestBucketArnString": {
+      "base": null,
+      "refs": {
+        "DatabaseS3DeliveryConfigRequest$BucketArn": "<p>The Amazon Resource Name (ARN) of the S3 bucket to deliver the database logs to. Required when Status is ENABLED, unless a bucket is already stored. If you omit this, the stored bucket is used. If you specify a different bucket, delivery moves to that bucket.</p>"
+      }
+    },
+    "DatabaseS3DeliveryStatus": {
+      "base": null,
+      "refs": {
+        "DatabaseS3DeliveryConfig$Status": "<p>Specifies whether database logs are delivered to Amazon S3.</p>",
+        "DatabaseS3DeliveryConfigRequest$Status": "<p>Specifies whether to deliver database logs to Amazon S3.</p>"
+      }
+    },
+    "DefaultEnvironmentConfiguration": {
+      "base": "<p>The settings for one of the environments that Amplify creates with an app.</p>",
+      "refs": {
+        "DefaultEnvironmentsConfiguration$member": null
+      }
+    },
+    "DefaultEnvironmentsConfiguration": {
+      "base": null,
+      "refs": {
+        "CreateAppRequest$DefaultEnvironmentsConfiguration": "<p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>"
+      }
+    },
+    "DeleteAliasRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAliasResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAppRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAppResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteBackendFromAppRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteBackendFromAppResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteBranchRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteBranchResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteDeploymentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteDeploymentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteDomainAssociationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteDomainAssociationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteEnvironmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteEnvironmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteEnvironmentVariablesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteEnvironmentVariablesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteGitConnectionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIdentityProviderConfigRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIdentityProviderConfigResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIntegrationConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIntegrationConfigurationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIntegrationConnectionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIntegrationConnectionResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteNetworkConnectorRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteNetworkConnectorResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteSourceUploadRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeployStep": {
+      "base": "<p>The deploy step of a deployment.</p>",
+      "refs": {
+        "DeploymentSteps$Deploy": "<p>The deploy step.</p>"
+      }
+    },
+    "DeploymentArn": {
+      "base": null,
+      "refs": {
+        "CreateDeploymentResponse$DeploymentArn": "<p>The Amazon Resource Name (ARN) of the deployment.</p>",
+        "DeploymentSummary$DeploymentArn": "<p>The Amazon Resource Name (ARN) of the deployment.</p>",
+        "GetDeploymentResponse$DeploymentArn": "<p>The Amazon Resource Name (ARN) of the deployment.</p>"
+      }
+    },
+    "DeploymentBackend": {
+      "base": "<p>The backend settings that a deployment captured when it was created.</p>",
+      "refs": {
+        "GetDeploymentResponse$Backend": "<p>The backend settings that the deployment captured when it was created. Present only when the app has a backend.</p>"
+      }
+    },
+    "DeploymentBranch": {
+      "base": "<p>The branch that a deployment ran against.</p>",
+      "refs": {
+        "GetDeploymentResponse$Branch": "<p>The branch that the deployment ran against. Present after the deployment's branch exists.</p>"
+      }
+    },
+    "DeploymentBranchBackend": {
+      "base": "<p>The backend settings of a branch when a deployment ran.</p>",
+      "refs": {
+        "DeploymentBranch$Backend": "<p>The backend settings of the branch when the deployment ran.</p>"
+      }
+    },
+    "DeploymentGitSource": {
+      "base": "<p>The Git source information for a deployment.</p>",
+      "refs": {
+        "DeploymentSourceConfig$GitSource": "<p>The Git source information.</p>"
+      }
+    },
+    "DeploymentGitSourceRequest": {
+      "base": "<p>The Git source information to use for a deployment.</p>",
+      "refs": {
+        "DeploymentSourceConfigRequest$GitSource": "<p>The Git source information.</p>"
+      }
+    },
+    "DeploymentGitSourceRequestGitRefString": {
+      "base": null,
+      "refs": {
+        "DeploymentGitSourceRequest$GitRef": "<p>The Git reference to deploy, such as a branch or tag.</p>"
+      }
+    },
+    "DeploymentId": {
+      "base": null,
+      "refs": {
+        "CreateDeploymentResponse$DeploymentId": "<p>The ID of the deployment.</p>",
+        "DeleteDeploymentRequest$DeploymentId": "<p>The ID of the deployment.</p>",
+        "DeploymentSummary$DeploymentId": "<p>The ID of the deployment.</p>",
+        "GetDeploymentRequest$DeploymentId": "<p>The ID of the deployment.</p>",
+        "GetDeploymentResponse$DeploymentId": "<p>The ID of the deployment.</p>",
+        "ResetCacheInput$DeploymentId": "<p>The ID of the deployment.</p>",
+        "RoutingConfigEntry$DeploymentId": "<p>The ID of the deployment that receives the traffic.</p>",
+        "StartCacheRevalidationInput$DeploymentId": "<p>The ID of the deployment.</p>"
+      }
+    },
+    "DeploymentManualUploadSource": {
+      "base": "<p>The manually uploaded source information for a deployment.</p>",
+      "refs": {
+        "DeploymentSourceConfig$ManualUploadSource": "<p>The manually uploaded source information.</p>"
+      }
+    },
+    "DeploymentManualUploadSourceRequest": {
+      "base": "<p>The manually uploaded source information to use for a deployment.</p>",
+      "refs": {
+        "DeploymentSourceConfigRequest$ManualUploadSource": "<p>The manually uploaded source information.</p>"
+      }
+    },
+    "DeploymentSourceConfig": {
+      "base": "<p>The source configuration for a deployment.</p>",
+      "refs": {
+        "DeploymentSummary$SourceConfig": "<p>The source configuration for the deployment.</p>",
+        "GetDeploymentResponse$SourceConfig": "<p>The source configuration for the deployment.</p>"
+      }
+    },
+    "DeploymentSourceConfigRequest": {
+      "base": "<p>The source configuration to use for a deployment.</p>",
+      "refs": {
+        "CreateDeploymentRequest$SourceConfig": "<p>The source to deploy.</p>"
+      }
+    },
+    "DeploymentStatus": {
+      "base": null,
+      "refs": {
+        "CreateDeploymentResponse$Status": "<p>The status of the deployment.</p>",
+        "DeploymentSummary$Status": "<p>The status of the deployment.</p>",
+        "GetDeploymentResponse$Status": "<p>The status of the deployment.</p>"
+      }
+    },
+    "DeploymentStatusReasonCode": {
+      "base": null,
+      "refs": {
+        "DeploymentSummary$StatusReasonCode": "<p>A code that identifies the reason for the status.</p>",
+        "GetDeploymentResponse$StatusReasonCode": "<p>A code that identifies the reason for the status.</p>"
+      }
+    },
+    "DeploymentStepStatus": {
+      "base": null,
+      "refs": {
+        "BuildStep$Status": "<p>The status of the step.</p>",
+        "DeployStep$Status": "<p>The status of the step.</p>",
+        "MigrationStep$Status": "<p>The status of the step.</p>"
+      }
+    },
+    "DeploymentSteps": {
+      "base": "<p>The steps of a deployment. A step that doesn't apply to the deployment is absent. For example, a frontend-only app has no migration step. A step that hasn't run has a status of NOT_STARTED.</p>",
+      "refs": {
+        "GetDeploymentResponse$Steps": "<p>The steps of the deployment. Each step that applies to the deployment is present from the time that the deployment is created.</p>"
+      }
+    },
+    "DeploymentSummary": {
+      "base": "<p>Summary information for a deployment.</p>",
+      "refs": {
+        "DeploymentSummaryList$member": null
+      }
+    },
+    "DeploymentSummaryList": {
+      "base": null,
+      "refs": {
+        "ListDeploymentsForAppResponse$Deployments": "<p>The deployments.</p>",
+        "ListDeploymentsForEnvironmentResponse$Deployments": "<p>The deployments.</p>"
+      }
+    },
+    "DeploymentTriggerEvent": {
+      "base": null,
+      "refs": {
+        "DeploymentTriggerEvents$member": null
+      }
+    },
+    "DeploymentTriggerEvents": {
+      "base": null,
+      "refs": {
+        "EnvironmentGitSource$DeploymentTriggerEvents": "<p>The Git events that trigger a deployment.</p>",
+        "EnvironmentGitSourceRequest$DeploymentTriggerEvents": "<p>The Git events that trigger a deployment.</p>"
+      }
+    },
+    "Description": {
+      "base": null,
+      "refs": {
+        "CreateDeploymentRequest$Description": "<p>The description of the deployment.</p>",
+        "DeploymentSummary$Description": "<p>The description of the deployment.</p>",
+        "GetDeploymentResponse$Description": "<p>The description of the deployment.</p>"
+      }
+    },
+    "Digest": {
+      "base": null,
+      "refs": {
+        "ZipUpload$Digest": "<p>The digest of the uploaded .zip file.</p>",
+        "ZipUploadRequest$Digest": "<p>The digest of the uploaded .zip file.</p>"
+      }
+    },
+    "DisableAccessControlRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DisableAccessControlResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DnsManagementType": {
+      "base": null,
+      "refs": {
+        "CreateDomainAssociationRequest$DnsManagementType": "<p>How DNS records for the domain are managed.</p>",
+        "GetDomainAssociationResponse$DnsManagementType": "<p>How DNS records for the domain are managed.</p>"
+      }
+    },
+    "DnsRecord": {
+      "base": "<p>A DNS record that must be configured for a domain association.</p>",
+      "refs": {
+        "DnsRecordList$member": null
+      }
+    },
+    "DnsRecordList": {
+      "base": null,
+      "refs": {
+        "CreateDomainAssociationResponse$DnsRecords": "<p>The DNS records that must be configured for the domain.</p>",
+        "GetDomainAssociationResponse$DnsRecords": "<p>The DNS records that must be configured for the domain.</p>"
+      }
+    },
+    "DnsRecordPurpose": {
+      "base": null,
+      "refs": {
+        "DnsRecord$Purpose": "<p>The purpose of the DNS record.</p>"
+      }
+    },
+    "DnsRecordType": {
+      "base": null,
+      "refs": {
+        "DnsRecord$Type": "<p>The type of the DNS record.</p>"
+      }
+    },
+    "DomainAssociationAccountSummary": {
+      "base": "<p>Summary information for a domain association, including the app it belongs to.</p>",
+      "refs": {
+        "DomainAssociationAccountSummaryList$member": null
+      }
+    },
+    "DomainAssociationAccountSummaryList": {
+      "base": null,
+      "refs": {
+        "ListDomainAssociationsForAccountResponse$DomainAssociations": "<p>The domain associations.</p>"
+      }
+    },
+    "DomainAssociationArn": {
+      "base": null,
+      "refs": {
+        "CreateDomainAssociationResponse$DomainAssociationArn": "<p>The Amazon Resource Name (ARN) of the domain association.</p>",
+        "DomainAssociationSummary$DomainAssociationArn": "<p>The Amazon Resource Name (ARN) of the domain association.</p>",
+        "GetDomainAssociationResponse$DomainAssociationArn": "<p>The Amazon Resource Name (ARN) of the domain association.</p>"
+      }
+    },
+    "DomainAssociationStatus": {
+      "base": null,
+      "refs": {
+        "CreateDomainAssociationResponse$DomainStatus": "<p>The status of the domain association.</p>",
+        "DeleteDomainAssociationResponse$DomainStatus": "<p>The status of the domain association.</p>",
+        "DomainAssociationAccountSummary$DomainStatus": "<p>The status of the domain association.</p>",
+        "DomainAssociationSummary$DomainStatus": "<p>The status of the domain association.</p>",
+        "GetDomainAssociationResponse$DomainStatus": "<p>The status of the domain association.</p>",
+        "UpdateDomainAssociationResponse$DomainStatus": "<p>The status of the domain association.</p>"
+      }
+    },
+    "DomainAssociationSummary": {
+      "base": "<p>Summary information for a domain association.</p>",
+      "refs": {
+        "DomainAssociationSummaryList$member": null
+      }
+    },
+    "DomainAssociationSummaryList": {
+      "base": null,
+      "refs": {
+        "ListDomainAssociationsForAppResponse$DomainAssociations": "<p>The domain associations.</p>"
+      }
+    },
+    "DomainConnectCallbackUrl": {
+      "base": null,
+      "refs": {
+        "GetDomainConnectUrlRequest$CallbackUrl": "<p>The URL to return to after the registrar setup completes.</p>"
+      }
+    },
+    "DomainConnectProviderDisplayName": {
+      "base": null,
+      "refs": {
+        "GetDomainConnectUrlResponse$ProviderDisplayName": "<p>The display name of the domain's registrar.</p>"
+      }
+    },
+    "DomainConnectProviderId": {
+      "base": null,
+      "refs": {
+        "GetDomainConnectUrlResponse$ProviderId": "<p>The identifier of the domain's registrar.</p>"
+      }
+    },
+    "DomainConnectRedirectUrl": {
+      "base": null,
+      "refs": {
+        "GetDomainConnectUrlResponse$SignedRedirectUrl": "<p>The signed URL that starts the registrar setup. Present only when one-click setup is available.</p>"
+      }
+    },
+    "DomainConnectStatus": {
+      "base": null,
+      "refs": {
+        "GetDomainConnectUrlResponse$Status": "<p>Whether one-click setup is available for the domain's registrar.</p>"
+      }
+    },
+    "DomainName": {
+      "base": null,
+      "refs": {
+        "DeploymentSummary$DomainName": "<p>The fully qualified domain name.</p>",
+        "GetDeploymentResponse$DomainName": "<p>The fully qualified domain name.</p>"
+      }
+    },
+    "DomainStatusReasonCode": {
+      "base": null,
+      "refs": {
+        "GetDomainAssociationResponse$StatusReasonCode": "<p>A code that identifies the reason for the status.</p>"
+      }
+    },
+    "Double": {
+      "base": null,
+      "refs": {
+        "BackendDatabaseUsage$MonthlyBackendCapacityUnitHours": "<p>The backend capacity unit hours (BCU-hours) that the backend's databases used in the current calendar month (UTC), across all branches. The value is 0 when the databases used none this month, resets to 0 at 00:00 UTC on the first day of each month, and lags actual use by about one hour. Only the Basic plan has a per-backend allowance that this value is compared with.</p>",
+        "BranchDatabaseUsage$MonthlyBackendCapacityUnitHours": "<p>The backend capacity unit hours (BCU-hours) that the branch's database used in the current calendar month (UTC). This value is the branch's share of the backend's MonthlyBackendCapacityUnitHours and is counted the same way. The value is 0 when the database used none this month, resets to 0 at 00:00 UTC on the first day of each month, and lags actual use by about one hour. It is absent when the value can't be read.</p>"
+      }
+    },
+    "DsqlConfiguration": {
+      "base": "<p>The configuration for an Amazon Aurora DSQL integration resource.</p>",
+      "refs": {
+        "ResourceConfiguration$Dsql": "<p>The Amazon Aurora DSQL integration resource configuration.</p>"
+      }
+    },
+    "DsqlConfigurationClusterArnString": {
+      "base": null,
+      "refs": {
+        "DsqlConfiguration$ClusterArn": "<p>The Amazon Resource Name (ARN) of the Amazon Aurora DSQL cluster.</p>"
+      }
+    },
+    "DsqlConfigurationDatabaseUserString": {
+      "base": null,
+      "refs": {
+        "DsqlConfiguration$DatabaseUser": "<p>The database user to connect as.</p>"
+      }
+    },
+    "EnableAccessControlRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "EnableAccessControlResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "EnvironmentAliasConfig": {
+      "base": "<p>The alias routing settings for an environment.</p>",
+      "refs": {
+        "EnvironmentUpdateWebConfigRequest$EnvironmentAliasConfig": "<p>The alias routing settings for the environment.</p>",
+        "EnvironmentWebConfig$EnvironmentAliasConfig": "<p>The alias routing settings for the environment.</p>",
+        "EnvironmentWebConfigRequest$EnvironmentAliasConfig": "<p>The alias routing settings for the environment.</p>"
+      }
+    },
+    "EnvironmentAliasRoutingMode": {
+      "base": null,
+      "refs": {
+        "EnvironmentAliasConfig$RoutingMode": "<p>How the environment alias routes traffic to deployments.</p>"
+      }
+    },
+    "EnvironmentArn": {
+      "base": null,
+      "refs": {
+        "ConnectorReferenceSummary$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment.</p>",
+        "CreateEnvironmentResponse$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment.</p>",
+        "CreateIntegrationConnectionRequest$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>",
+        "EnvironmentSummary$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment.</p>",
+        "GetEnvironmentResponse$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment.</p>",
+        "GetIntegrationConnectionResponse$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment.</p>",
+        "IntegrationConnectionSummary$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment.</p>",
+        "ListIntegrationConnectionsRequest$EnvironmentArn": "<p>The Amazon Resource Name (ARN) of the environment.</p>"
+      }
+    },
+    "EnvironmentBackend": {
+      "base": "<p>The backend settings for an environment.</p>",
+      "refs": {
+        "GetEnvironmentResponse$Backend": "<p>The backend settings for the environment. Database is present only when the app has a backend. Auth is present whenever it is stored.</p>"
+      }
+    },
+    "EnvironmentBackendConfigRequest": {
+      "base": "<p>The backend settings to apply to an environment when you create it. You can specify these only when the app has a backend.</p>",
+      "refs": {
+        "CreateEnvironmentRequest$Backend": "<p>The backend settings for the environment. You can specify this only when the app has a backend. If you omit this, the default authentication settings and the plan's default database settings are used.</p>",
+        "DefaultEnvironmentConfiguration$Backend": "<p>The backend settings for the environment. You can specify this only when the app has a backend.</p>"
+      }
+    },
+    "EnvironmentBackendSummary": {
+      "base": "<p>Summary information about the backend settings for an environment.</p>",
+      "refs": {
+        "EnvironmentSummary$Backend": "<p>The backend log settings for the environment. Present only when the app has a backend.</p>"
+      }
+    },
+    "EnvironmentGitSource": {
+      "base": "<p>The Git source settings for an environment.</p>",
+      "refs": {
+        "EnvironmentSourceConfig$GitSource": "<p>The Git source information.</p>"
+      }
+    },
+    "EnvironmentGitSourceRequest": {
+      "base": "<p>The Git source settings to apply to an environment.</p>",
+      "refs": {
+        "EnvironmentSourceConfigRequest$GitSource": "<p>The Git source information.</p>",
+        "EnvironmentUpdateSourceConfigRequest$GitSource": "<p>The Git source information.</p>"
+      }
+    },
+    "EnvironmentName": {
+      "base": null,
+      "refs": {
+        "AcceptForkPullRequestDeploymentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "AccessControlSummary$EnvironmentName": "<p>The name of the environment.</p>",
+        "CancelGradualRolloutRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "ConnectorReferenceSummary$EnvironmentName": "<p>The name of the environment.</p>",
+        "CreateDeploymentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "CreateEnvironmentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "DeleteAliasRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "DeleteBranchRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "DeleteDeploymentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "DeleteEnvironmentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "DeleteEnvironmentVariablesRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "DeploymentSummary$EnvironmentName": "<p>The name of the environment.</p>",
+        "DisableAccessControlRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "EnableAccessControlRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "EnvironmentSummary$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetAccessControlRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetAccessControlResponse$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetAliasRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetBranchRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetBranchResponse$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetDeploymentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetDeploymentResponse$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetEnvironmentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "GetEnvironmentResponse$EnvironmentName": "<p>The name of the environment.</p>",
+        "ListAliasesRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "ListBranchesRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "ListDeploymentsForEnvironmentRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "ListEnvironmentVariablesRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "PutEnvironmentVariablesRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "ResetCacheInput$EnvironmentName": "<p>The name of the environment.</p>",
+        "StartCacheRevalidationInput$EnvironmentName": "<p>The name of the environment.</p>",
+        "UpdateAccessControlRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "UpdateAliasRoutingRequest$EnvironmentName": "<p>The name of the environment.</p>",
+        "UpdateEnvironmentRequest$EnvironmentName": "<p>The name of the environment.</p>"
+      }
+    },
+    "EnvironmentNetworkConfig": {
+      "base": "<p>The VPC network configuration for an environment.</p>",
+      "refs": {
+        "GetEnvironmentResponse$NetworkConfig": "<p>The VPC network configuration for the environment.</p>"
+      }
+    },
+    "EnvironmentNetworkConfigRequest": {
+      "base": "<p>The VPC network configuration to set for an environment.</p>",
+      "refs": {
+        "CreateEnvironmentRequest$NetworkConfig": "<p>The VPC network configuration for the environment.</p>",
+        "DefaultEnvironmentConfiguration$EnvironmentNetworkConfig": "<p>The VPC network configuration for the environment's build and server-side rendering compute.</p>"
+      }
+    },
+    "EnvironmentPermissionsConfigRequest": {
+      "base": "<p>The IAM role settings for an environment.</p>",
+      "refs": {
+        "DefaultEnvironmentConfiguration$EnvironmentPermissionsConfig": "<p>The IAM role settings for the environment.</p>"
+      }
+    },
+    "EnvironmentRoleArn": {
+      "base": null,
+      "refs": {
+        "CreateEnvironmentRequest$EnvironmentRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>",
+        "EnvironmentPermissionsConfigRequest$ExecutionRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>",
+        "GetEnvironmentResponse$EnvironmentRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>",
+        "UpdateEnvironmentRequest$EnvironmentRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>"
+      }
+    },
+    "EnvironmentRolePermissionMode": {
+      "base": null,
+      "refs": {
+        "CreateEnvironmentRequest$EnvironmentRolePermissionMode": "<p>The permission mode for the environment's IAM role.</p>",
+        "EnvironmentPermissionsConfigRequest$PermissionMode": "<p>The permission mode for the environment's IAM role. The default is SCOPED.</p>",
+        "GetEnvironmentResponse$EnvironmentRolePermissionMode": "<p>The permission mode for the environment's IAM role.</p>",
+        "UpdateEnvironmentRequest$EnvironmentRolePermissionMode": "<p>The permission mode for the environment's IAM role.</p>"
+      }
+    },
+    "EnvironmentSourceConfig": {
+      "base": "<p>The source configuration for an environment.</p>",
+      "refs": {
+        "EnvironmentSummary$SourceConfig": "<p>The source configuration for the environment.</p>",
+        "GetEnvironmentResponse$SourceConfig": "<p>The source configuration for the environment.</p>"
+      }
+    },
+    "EnvironmentSourceConfigRequest": {
+      "base": "<p>The source configuration to apply to an environment.</p>",
+      "refs": {
+        "CreateEnvironmentRequest$SourceConfig": "<p>The source configuration for the environment.</p>"
+      }
+    },
+    "EnvironmentSummary": {
+      "base": "<p>Summary information for an environment.</p>",
+      "refs": {
+        "EnvironmentSummaryList$member": null
+      }
+    },
+    "EnvironmentSummaryList": {
+      "base": null,
+      "refs": {
+        "ListEnvironmentsResponse$Environments": "<p>The environments.</p>"
+      }
+    },
+    "EnvironmentType": {
+      "base": null,
+      "refs": {
+        "EnvironmentSummary$Type": "<p>The type of the environment.</p>",
+        "GetEnvironmentResponse$Type": "<p>The type of the environment.</p>"
+      }
+    },
+    "EnvironmentUpdateBackendRequest": {
+      "base": "<p>The backend settings to update for an environment. If you omit a member, that setting is unchanged.</p>",
+      "refs": {
+        "UpdateEnvironmentRequest$Backend": "<p>The backend settings for the environment. You can specify Auth and Database only when the app has a backend. An app without a backend can specify this only to turn off backend log delivery. If you omit a member, that setting is unchanged.</p>"
+      }
+    },
+    "EnvironmentUpdateNetworkConfigRequest": {
+      "base": "<p>The VPC network configuration to update for an environment.</p>",
+      "refs": {
+        "UpdateEnvironmentRequest$NetworkConfig": "<p>The VPC network configuration for the environment.</p>"
+      }
+    },
+    "EnvironmentUpdateSourceConfigRequest": {
+      "base": "<p>The source configuration to update for an environment.</p>",
+      "refs": {
+        "UpdateEnvironmentRequest$SourceConfig": "<p>The source configuration for the environment.</p>"
+      }
+    },
+    "EnvironmentUpdateWebConfigRequest": {
+      "base": "<p>The web hosting settings to update for an environment.</p>",
+      "refs": {
+        "UpdateEnvironmentRequest$Web": "<p>The web hosting settings for the environment.</p>"
+      }
+    },
+    "EnvironmentVariableComment": {
+      "base": null,
+      "refs": {
+        "EnvironmentVariableInput$Comment": "<p>An optional comment describing the environment variable.</p>",
+        "EnvironmentVariableOutput$Comment": "<p>An optional comment describing the environment variable.</p>"
+      }
+    },
+    "EnvironmentVariableInput": {
+      "base": "<p>An environment variable to set.</p>",
+      "refs": {
+        "EnvironmentVariableInputList$member": null
+      }
+    },
+    "EnvironmentVariableInputList": {
+      "base": null,
+      "refs": {
+        "PutEnvironmentVariablesRequest$EnvironmentVariables": "<p>The environment variables.</p>"
+      }
+    },
+    "EnvironmentVariableKey": {
+      "base": null,
+      "refs": {
+        "EnvironmentVariableInput$Key": "<p>The key of the environment variable.</p>",
+        "EnvironmentVariableKeyList$member": null,
+        "EnvironmentVariableOutput$Key": "<p>The key of the environment variable.</p>",
+        "IntegrationEnvironmentVariable$Key": "<p>The key of the environment variable.</p>",
+        "IntegrationEnvironmentVariable$KeyOverride": "<p>An alternate key to expose the environment variable under in your environment.</p>",
+        "IntegrationEnvironmentVariableDescriptor$Key": "<p>The key of the environment variable.</p>",
+        "IntegrationEnvironmentVariableInput$Key": "<p>The key of the environment variable.</p>",
+        "IntegrationEnvironmentVariableInput$KeyOverride": "<p>An alternate key to expose the environment variable under in your environment.</p>",
+        "IntegrationEnvironmentVariableKeyList$member": null
+      }
+    },
+    "EnvironmentVariableKeyList": {
+      "base": null,
+      "refs": {
+        "DeleteEnvironmentVariablesRequest$Keys": "<p>The keys of the environment variables to delete.</p>"
+      }
+    },
+    "EnvironmentVariableOutput": {
+      "base": "<p>An environment variable for an environment.</p>",
+      "refs": {
+        "EnvironmentVariableOutputList$member": null
+      }
+    },
+    "EnvironmentVariableOutputList": {
+      "base": null,
+      "refs": {
+        "GetDeploymentResponse$EnvironmentVariables": "<p>The environment variables.</p>",
+        "ListEnvironmentVariablesResponse$EnvironmentVariables": "<p>The environment variables.</p>"
+      }
+    },
+    "EnvironmentVariableScope": {
+      "base": null,
+      "refs": {
+        "EnvironmentVariableInput$Scope": "<p>The scope where the environment variable is available. Valid values are BUILD, RUNTIME, BACKEND, and ALL. The default is ALL.</p>",
+        "EnvironmentVariableOutput$Scope": "<p>The scope where the environment variable is available.</p>"
+      }
+    },
+    "EnvironmentVariableSourceIntegrationArn": {
+      "base": null,
+      "refs": {
+        "EnvironmentVariableOutput$SourceIntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration that provides this environment variable, if any.</p>"
+      }
+    },
+    "EnvironmentVariableType": {
+      "base": null,
+      "refs": {
+        "EnvironmentVariableInput$Type": "<p>The type of the environment.</p>",
+        "EnvironmentVariableOutput$Type": "<p>The type of the environment variable.</p>",
+        "IntegrationEnvironmentVariable$Type": "<p>The type of the environment variable.</p>",
+        "IntegrationEnvironmentVariableInput$Type": "<p>The type of the environment variable.</p>"
+      }
+    },
+    "EnvironmentVariableValue": {
+      "base": null,
+      "refs": {
+        "EnvironmentVariableInput$Value": "<p>The value of the environment variable.</p>",
+        "EnvironmentVariableOutput$Value": "<p>The value of the environment variable. Omitted for secrets.</p>",
+        "IntegrationEnvironmentVariable$Value": "<p>The value of the environment variable. Omitted for secrets.</p>",
+        "IntegrationEnvironmentVariableInput$Value": "<p>The value of the environment variable.</p>"
+      }
+    },
+    "EnvironmentWebConfig": {
+      "base": "<p>The web hosting settings for an environment.</p>",
+      "refs": {
+        "GetEnvironmentResponse$Web": "<p>The web hosting settings for the environment.</p>"
+      }
+    },
+    "EnvironmentWebConfigRequest": {
+      "base": "<p>The web hosting settings to apply to an environment.</p>",
+      "refs": {
+        "CreateEnvironmentRequest$Web": "<p>The web hosting settings for the environment.</p>"
+      }
+    },
+    "EnvironmentWebConfigSummary": {
+      "base": "<p>Summary of the web hosting settings for an environment.</p>",
+      "refs": {
+        "EnvironmentSummary$Web": "<p>The web hosting settings for the environment.</p>"
+      }
+    },
+    "ExpirationPeriodSeconds": {
+      "base": null,
+      "refs": {
+        "StartCacheRevalidationInput$ExpirationPeriodSeconds": "<p>The period, in seconds, after which the revalidated content expires.</p>"
+      }
+    },
+    "FileReference": {
+      "base": "<p>A file in a repository.</p>",
+      "refs": {
+        "FileReferenceList$member": null
+      }
+    },
+    "FileReferenceList": {
+      "base": null,
+      "refs": {
+        "GetFolderResponse$Files": "<p>The files directly inside the folder.</p>"
+      }
+    },
+    "FolderReference": {
+      "base": "<p>A folder in a repository.</p>",
+      "refs": {
+        "FolderReferenceList$member": null
+      }
+    },
+    "FolderReferenceList": {
+      "base": null,
+      "refs": {
+        "GetFolderResponse$SubFolders": "<p>The folders directly inside the folder.</p>"
+      }
+    },
+    "ForkPullRequestAcceptanceOutcome": {
+      "base": null,
+      "refs": {
+        "AcceptForkPullRequestDeploymentResponse$Outcome": "<p>The outcome of the request. Indicates whether the commit was newly accepted or had already been accepted.</p>"
+      }
+    },
+    "GetAccessControlRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAccessControlResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAliasRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAliasResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetApiKeyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetApiKeyResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAppRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAppResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBranchRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBranchResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDeploymentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDeploymentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDomainAssociationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDomainAssociationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDomainConnectUrlRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDomainConnectUrlResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetEnvironmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetEnvironmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetEnvironmentsForNetworkConnectorRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetEnvironmentsForNetworkConnectorResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetFileRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetFileResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetFolderRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetFolderResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIdentityProviderConfigRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIdentityProviderConfigResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIntegrationConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIntegrationConfigurationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIntegrationConnectionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIntegrationConnectionResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetNetworkConnectorRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetNetworkConnectorResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetRestoreWindowRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetRestoreWindowResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSourceUploadRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSourceUploadResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GitBranchList": {
+      "base": null,
+      "refs": {
+        "ListGitBranchesResponse$Branches": "<p>The branches of the repository.</p>"
+      }
+    },
+    "GitBranchName": {
+      "base": null,
+      "refs": {
+        "BranchSummary$GitBranchName": "<p>The name of the Git branch that the branch was created for. Present only for a branch that was created for a Git branch.</p>",
+        "GetBranchResponse$GitBranchName": "<p>The name of the Git branch that the branch was created for. Present only for a branch that was created for a Git branch.</p>",
+        "GetFileRequest$Branch": "<p>The name of the branch to read from.</p>",
+        "GetFolderRequest$Branch": "<p>The name of the branch to read from.</p>"
+      }
+    },
+    "GitBranchSummary": {
+      "base": "<p>A branch of a repository.</p>",
+      "refs": {
+        "GitBranchList$member": null
+      }
+    },
+    "GitConnectionDisconnectedException": {
+      "base": "<p>The Git connection doesn't exist, or the Git provider no longer accepts its access. For example, the app was uninstalled or access was revoked. Reconnect the Git provider account, and then try again.</p>",
+      "refs": {}
+    },
+    "GitConnectionList": {
+      "base": null,
+      "refs": {
+        "ListGitConnectionsResponse$GitConnections": "<p>The connected Git provider accounts.</p>"
+      }
+    },
+    "GitConnectionSummary": {
+      "base": "<p>A Git provider account that is connected to your AWS account.</p>",
+      "refs": {
+        "GitConnectionList$member": null
+      }
+    },
+    "GitFilePath": {
+      "base": null,
+      "refs": {
+        "GetFileRequest$FilePath": "<p>The path of the file, relative to the root of the repository, for example package.json.</p>",
+        "GetFolderRequest$FolderPath": "<p>The path of the folder, relative to the root of the repository, for example src/app. To list the root of the repository, use /.</p>"
+      }
+    },
+    "GitOwnerName": {
+      "base": null,
+      "refs": {
+        "DeleteGitConnectionRequest$Owner": "<p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>",
+        "GetFileRequest$Owner": "<p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>",
+        "GetFolderRequest$Owner": "<p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>",
+        "ListGitBranchesRequest$Owner": "<p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>",
+        "ListRepositoriesRequest$Owner": "<p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>"
+      }
+    },
+    "GitProvider": {
+      "base": "<p>The Git provider. Supported providers are GitHub and GitLab.</p>",
+      "refs": {
+        "DeleteGitConnectionRequest$Provider": "<p>The Git provider.</p>",
+        "GetFileRequest$Provider": "<p>The Git provider.</p>",
+        "GetFolderRequest$Provider": "<p>The Git provider.</p>",
+        "GitConnectionSummary$Provider": "<p>The Git provider.</p>",
+        "ListGitBranchesRequest$Provider": "<p>The Git provider.</p>",
+        "ListRepositoriesRequest$Provider": "<p>The Git provider.</p>",
+        "RepositorySummary$Provider": "<p>The Git provider.</p>",
+        "StartAuthorizationFlowRequest$Provider": "<p>The Git provider.</p>"
+      }
+    },
+    "GitRepositoryName": {
+      "base": null,
+      "refs": {
+        "GetFileRequest$RepositoryName": "<p>The name of the repository, which is the last segment of RepositoryPath.</p>",
+        "GetFolderRequest$RepositoryName": "<p>The name of the repository, which is the last segment of RepositoryPath.</p>",
+        "ListGitBranchesRequest$RepositoryName": "<p>The name of the repository, which is the last segment of RepositoryPath.</p>"
+      }
+    },
+    "GitRepositoryPath": {
+      "base": null,
+      "refs": {
+        "GetFileRequest$RepositoryPath": "<p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>",
+        "GetFolderRequest$RepositoryPath": "<p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>",
+        "ListGitBranchesRequest$RepositoryPath": "<p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>"
+      }
+    },
+    "GradualRolloutConfig": {
+      "base": "<p>The settings for a gradual rollout.</p>",
+      "refs": {
+        "CreateEnvironmentRequest$GradualRolloutConfig": "<p>The gradual rollout settings for the environment.</p>",
+        "GetAliasResponse$GradualRolloutConfig": "<p>The gradual rollout settings.</p>",
+        "GetEnvironmentResponse$GradualRolloutConfig": "<p>The gradual rollout settings.</p>",
+        "UpdateAliasRoutingRequest$GradualRolloutConfig": "<p>The gradual rollout settings to apply to the alias.</p>",
+        "UpdateEnvironmentRequest$GradualRolloutConfig": "<p>The gradual rollout settings.</p>"
+      }
+    },
+    "GradualRolloutState": {
+      "base": "<p>The current state of a gradual rollout.</p>",
+      "refs": {
+        "GetAliasResponse$GradualRolloutState": "<p>The current state of the gradual rollout.</p>",
+        "UpdateAliasRoutingResponse$GradualRolloutState": "<p>The current state of the gradual rollout.</p>"
+      }
+    },
+    "GradualRolloutStateCurrentStageIndexInteger": {
+      "base": null,
+      "refs": {
+        "GradualRolloutState$CurrentStageIndex": "<p>The index of the current gradual rollout stage.</p>"
+      }
+    },
+    "GradualRolloutStatus": {
+      "base": null,
+      "refs": {
+        "GradualRolloutState$Status": "<p>The status of the resource.</p>"
+      }
+    },
+    "IamIdentityCenterConfig": {
+      "base": "<p>The IAM Identity Center settings for an identity provider.</p>",
+      "refs": {
+        "IdentityProviderConfig$IamIdentityCenter": "<p>The IAM Identity Center settings.</p>",
+        "IdentityProviderConfigRequest$IamIdentityCenter": "<p>The IAM Identity Center settings.</p>"
+      }
+    },
+    "IdentityProviderConfig": {
+      "base": "<p>The identity provider configuration for a Gen 3 app.</p>",
+      "refs": {
+        "GetIdentityProviderConfigResponse$IdentityProviderConfig": "<p>The identity provider configuration.</p>"
+      }
+    },
+    "IdentityProviderConfigRequest": {
+      "base": "<p>The identity provider configuration to apply to a Gen 3 app.</p>",
+      "refs": {
+        "PutIdentityProviderConfigRequest$IdentityProviderConfig": "<p>The identity provider configuration.</p>"
+      }
+    },
+    "IdentityProviderName": {
+      "base": null,
+      "refs": {
+        "GetIdentityProviderConfigResponse$IdentityProviderName": "<p>The name of the identity provider.</p>",
+        "PutIdentityProviderConfigRequest$IdentityProviderName": "<p>The name of the identity provider.</p>"
+      }
+    },
+    "IdentityProviderStatus": {
+      "base": null,
+      "refs": {
+        "GetIdentityProviderConfigResponse$Status": "<p>The status of the identity provider configuration.</p>",
+        "PutIdentityProviderConfigResponse$Status": "<p>The status of the identity provider configuration.</p>"
+      }
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "AppLimit$Current": "<p>The app's current usage.</p>",
+        "AppLimit$TargetLimit": "<p>The target plan's limit for each app.</p>",
+        "BranchDatabaseConfiguration$MaxBackendCapacityUnits": "<p>The maximum number of backend capacity units that the branch's database can scale to.</p>",
+        "BranchDatabaseConfiguration$BackupRetentionDays": "<p>The number of days that automated backups are kept.</p>",
+        "BranchDatabaseConnection$Port": "<p>The port to connect to.</p>",
+        "BranchDatabaseUsage$Connections": "<p>The number of sessions, including idle sessions, that were connected to the database at the time of SampledAt.</p>",
+        "DatabaseConfig$MaxBackendCapacityUnits": "<p>The maximum number of backend capacity units that the environment's database can scale to.</p>",
+        "DatabaseConfig$BackupRetentionDays": "<p>The number of days that automated backups are kept. This is also how far back the environment's database can be restored.</p>",
+        "InternalServerException$retryAfterSeconds": "<p>The number of seconds to wait before you retry the request.</p>",
+        "RegionLimit$Current": "<p>The account's current usage in the Region.</p>",
+        "RegionLimit$TargetLimit": "<p>The target plan's limit for the Region.</p>",
+        "ThrottlingException$retryAfterSeconds": "<p>The number of seconds to wait before you retry the request.</p>"
+      }
+    },
+    "IntegrationArn": {
+      "base": null,
+      "refs": {
+        "CreateIntegrationConfigurationResponse$IntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration configuration.</p>",
+        "CreateIntegrationConnectionRequest$IntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>",
+        "GetIntegrationConfigurationResponse$IntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration.</p>",
+        "GetIntegrationConnectionResponse$IntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration.</p>",
+        "IntegrationConfigurationSummary$IntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration.</p>",
+        "IntegrationConnectionSummary$IntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration.</p>",
+        "ListIntegrationConnectionsRequest$IntegrationArn": "<p>The Amazon Resource Name (ARN) of the integration.</p>"
+      }
+    },
+    "IntegrationConfigurationSummary": {
+      "base": "<p>Summary information for an integration configuration.</p>",
+      "refs": {
+        "IntegrationConfigurationSummaryList$member": null
+      }
+    },
+    "IntegrationConfigurationSummaryList": {
+      "base": null,
+      "refs": {
+        "ListIntegrationConfigurationsResponse$IntegrationConfigurations": "<p>The integration configurations.</p>"
+      }
+    },
+    "IntegrationConnectionSummary": {
+      "base": "<p>Summary information for an integration connection.</p>",
+      "refs": {
+        "IntegrationConnectionSummaryList$member": null
+      }
+    },
+    "IntegrationConnectionSummaryList": {
+      "base": null,
+      "refs": {
+        "ListIntegrationConnectionsResponse$IntegrationConnections": "<p>The integration connections.</p>"
+      }
+    },
+    "IntegrationEnvironmentVariable": {
+      "base": "<p>An environment variable provided by an integration.</p>",
+      "refs": {
+        "IntegrationEnvironmentVariableList$member": null
+      }
+    },
+    "IntegrationEnvironmentVariableDescriptor": {
+      "base": "<p>An environment variable declared by an integration type.</p>",
+      "refs": {
+        "IntegrationEnvironmentVariableDescriptorList$member": null
+      }
+    },
+    "IntegrationEnvironmentVariableDescriptorList": {
+      "base": null,
+      "refs": {
+        "IntegrationType$EnvironmentVariables": "<p>The environment variables.</p>"
+      }
+    },
+    "IntegrationEnvironmentVariableInput": {
+      "base": "<p>An environment variable to set for an integration.</p>",
+      "refs": {
+        "IntegrationEnvironmentVariableInputList$member": null
+      }
+    },
+    "IntegrationEnvironmentVariableInputList": {
+      "base": null,
+      "refs": {
+        "CreateIntegrationConfigurationRequest$EnvironmentVariables": "<p>The environment variables.</p>",
+        "UpdateIntegrationConfigurationRequest$EnvironmentVariables": "<p>The environment variables.</p>"
+      }
+    },
+    "IntegrationEnvironmentVariableKeyList": {
+      "base": null,
+      "refs": {
+        "UpdateIntegrationConfigurationRequest$RemoveEnvironmentVariableKeys": "<p>The keys of the environment variables to remove.</p>"
+      }
+    },
+    "IntegrationEnvironmentVariableList": {
+      "base": null,
+      "refs": {
+        "GetIntegrationConfigurationResponse$EnvironmentVariables": "<p>The environment variables.</p>",
+        "IntegrationConfigurationSummary$EnvironmentVariables": "<p>The environment variables.</p>"
+      }
+    },
+    "IntegrationName": {
+      "base": null,
+      "refs": {
+        "CreateIntegrationConfigurationRequest$IntegrationName": "<p>The name of the integration.</p>",
+        "CreateIntegrationConnectionResponse$IntegrationName": "<p>The name of the integration.</p>",
+        "DeleteIntegrationConfigurationRequest$IntegrationName": "<p>The name of the integration.</p>",
+        "GetIntegrationConfigurationRequest$IntegrationName": "<p>The name of the integration.</p>",
+        "GetIntegrationConfigurationResponse$IntegrationName": "<p>The name of the integration.</p>",
+        "GetIntegrationConnectionResponse$IntegrationName": "<p>The name of the integration.</p>",
+        "IntegrationConfigurationSummary$IntegrationName": "<p>The name of the integration.</p>",
+        "IntegrationConnectionSummary$IntegrationName": "<p>The name of the integration.</p>",
+        "UpdateIntegrationConfigurationRequest$IntegrationName": "<p>The name of the integration.</p>"
+      }
+    },
+    "IntegrationType": {
+      "base": "<p>An available integration type.</p>",
+      "refs": {
+        "IntegrationTypeList$member": null
+      }
+    },
+    "IntegrationTypeId": {
+      "base": null,
+      "refs": {
+        "CreateIntegrationConfigurationRequest$IntegrationTypeId": "<p>The ID of the integration type.</p>",
+        "GetIntegrationConfigurationResponse$IntegrationTypeId": "<p>The ID of the integration type.</p>",
+        "IntegrationConfigurationSummary$IntegrationTypeId": "<p>The ID of the integration type.</p>",
+        "IntegrationType$Id": "<p>The ID of the integration.</p>",
+        "UpdateIntegrationConfigurationRequest$IntegrationTypeId": "<p>The ID of the integration type.</p>"
+      }
+    },
+    "IntegrationTypeList": {
+      "base": null,
+      "refs": {
+        "ListIntegrationTypesResponse$IntegrationTypes": "<p>The available integration types.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>An internal error occurred. Retry the request.</p>",
+      "refs": {}
+    },
+    "ListAccessControlsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAccessControlsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAliasesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAliasesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListApiKeysRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListApiKeysResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAppsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAppsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBranchesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBranchesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDeploymentsForAppRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDeploymentsForAppResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDeploymentsForEnvironmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDeploymentsForEnvironmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDomainAssociationsForAccountRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDomainAssociationsForAccountResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDomainAssociationsForAppRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDomainAssociationsForAppResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListEnvironmentVariablesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListEnvironmentVariablesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListEnvironmentsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListEnvironmentsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListGitBranchesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListGitBranchesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListGitConnectionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListGitConnectionsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntegrationConfigurationsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntegrationConfigurationsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntegrationConnectionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntegrationConnectionsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntegrationTypesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntegrationTypesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListNetworkConnectorsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListNetworkConnectorsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListPlanViolationsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListPlanViolationsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListRepositoriesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListRepositoriesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSourceUploadsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSourceUploadsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "Long": {
+      "base": null,
+      "refs": {
+        "BranchDatabaseUsage$StorageBytes": "<p>The size of the database, in bytes. The database's storage limit applies to this size.</p>",
+        "GetFileResponse$Size": "<p>The size of the file, in bytes.</p>"
+      }
+    },
+    "MaxResults": {
+      "base": null,
+      "refs": {
+        "GetEnvironmentsForNetworkConnectorRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListAccessControlsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListAliasesRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListApiKeysRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListAppsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListBranchesRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListDeploymentsForAppRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListDeploymentsForEnvironmentRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListDomainAssociationsForAccountRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListDomainAssociationsForAppRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListEnvironmentVariablesRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListEnvironmentsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListGitBranchesRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListGitConnectionsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListIntegrationConfigurationsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListIntegrationConnectionsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListIntegrationTypesRequest$MaxResults": "<p>The maximum number of integration types to return in one page.</p>",
+        "ListNetworkConnectorsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListPlanViolationsRequest$MaxResults": "<p>The maximum number of violations to return in one page.</p>",
+        "ListRepositoriesRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ListSourceUploadsRequest$MaxResults": "<p>The maximum number of results to return in a single response.</p>"
+      }
+    },
+    "MigrationName": {
+      "base": null,
+      "refs": {
+        "MigrationNameList$member": null
+      }
+    },
+    "MigrationNameList": {
+      "base": null,
+      "refs": {
+        "MigrationStep$AppliedMigrationNames": "<p>The names of the migrations that the step applied.</p>",
+        "MigrationStep$SkippedMigrationNames": "<p>The names of the migrations that the step skipped.</p>"
+      }
+    },
+    "MigrationStep": {
+      "base": "<p>The database migration step of a deployment. A step with no migrations to apply succeeds with an empty list of applied migrations.</p>",
+      "refs": {
+        "DeploymentSteps$Migration": "<p>The database migration step.</p>"
+      }
+    },
+    "MigrationsDirectory": {
+      "base": null,
+      "refs": {
+        "AppBackend$MigrationsDirectory": "<p>The directory that contains the migration files, relative to the root of the source.</p>",
+        "DeploymentBackend$MigrationsDirectory": "<p>The directory that contains the migration files, relative to the root of the source.</p>"
+      }
+    },
+    "NetworkConnectorArn": {
+      "base": null,
+      "refs": {
+        "EnvironmentNetworkConfig$BuildNetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector used for VPC access during builds.</p>",
+        "EnvironmentNetworkConfig$ComputeNetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime.</p>",
+        "EnvironmentNetworkConfigRequest$BuildNetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector used for VPC access during builds.</p>",
+        "EnvironmentNetworkConfigRequest$ComputeNetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime.</p>",
+        "GetNetworkConnectorResponse$NetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector.</p>",
+        "NetworkConnectorSummary$NetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector.</p>"
+      }
+    },
+    "NetworkConnectorName": {
+      "base": null,
+      "refs": {
+        "CreateNetworkConnectorRequest$NetworkConnectorName": "<p>The name of the network connector.</p>",
+        "DeleteNetworkConnectorRequest$NetworkConnectorName": "<p>The name of the network connector.</p>",
+        "GetEnvironmentsForNetworkConnectorRequest$NetworkConnectorName": "<p>The name of the network connector.</p>",
+        "GetNetworkConnectorRequest$NetworkConnectorName": "<p>The name of the network connector.</p>",
+        "GetNetworkConnectorResponse$NetworkConnectorName": "<p>The name of the network connector.</p>",
+        "NetworkConnectorSummary$NetworkConnectorName": "<p>The name of the network connector.</p>",
+        "UpdateNetworkConnectorRequest$NetworkConnectorName": "<p>The name of the network connector.</p>"
+      }
+    },
+    "NetworkConnectorRoleArn": {
+      "base": null,
+      "refs": {
+        "CreateNetworkConnectorRequest$NetworkConnectorRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>",
+        "GetNetworkConnectorResponse$NetworkConnectorRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>",
+        "UpdateNetworkConnectorRequest$NetworkConnectorRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>"
+      }
+    },
+    "NetworkConnectorStatus": {
+      "base": null,
+      "refs": {
+        "CreateNetworkConnectorResponse$Status": "<p>The status of the network connector.</p>",
+        "DeleteNetworkConnectorResponse$Status": "<p>The status of the network connector.</p>",
+        "GetNetworkConnectorResponse$Status": "<p>The status of the network connector.</p>",
+        "ListNetworkConnectorsRequest$StatusFilter": "<p>Filters the results to network connectors with the specified status.</p>",
+        "NetworkConnectorSummary$Status": "<p>The status of the network connector.</p>",
+        "UpdateNetworkConnectorResponse$Status": "<p>The status of the network connector.</p>"
+      }
+    },
+    "NetworkConnectorSummary": {
+      "base": "<p>Summary information for a network connector.</p>",
+      "refs": {
+        "NetworkConnectorSummaryList$member": null
+      }
+    },
+    "NetworkConnectorSummaryList": {
+      "base": null,
+      "refs": {
+        "ListNetworkConnectorsResponse$NetworkConnectors": "<p>The network connectors.</p>"
+      }
+    },
+    "NextToken": {
+      "base": null,
+      "refs": {
+        "GetEnvironmentsForNetworkConnectorRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "GetEnvironmentsForNetworkConnectorResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListAccessControlsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListAccessControlsResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListAliasesRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListAliasesResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListApiKeysRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListApiKeysResponse$NextToken": "<p>The pagination token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>",
+        "ListAppsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListAppsResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListBranchesRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListBranchesResponse$NextToken": "<p>The pagination token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>",
+        "ListDeploymentsForAppRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListDeploymentsForAppResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListDeploymentsForEnvironmentRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListDeploymentsForEnvironmentResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListDomainAssociationsForAccountRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListDomainAssociationsForAccountResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListDomainAssociationsForAppRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListDomainAssociationsForAppResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListEnvironmentVariablesRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListEnvironmentVariablesResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListEnvironmentsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListEnvironmentsResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListGitBranchesRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListGitBranchesResponse$NextToken": "<p>The token to use in the next request to get the next page of results. This value is absent when there are no more results.</p>",
+        "ListGitConnectionsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListGitConnectionsResponse$NextToken": "<p>The token to use in the next request to get the next page of results. This value is absent when there are no more results.</p>",
+        "ListIntegrationConfigurationsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListIntegrationConfigurationsResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListIntegrationConnectionsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListIntegrationConnectionsResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListIntegrationTypesRequest$NextToken": "<p>A pagination token returned from a previous request.</p>",
+        "ListIntegrationTypesResponse$NextToken": "<p>A pagination token to retrieve the next page of results. Absent on the last page.</p>",
+        "ListNetworkConnectorsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListNetworkConnectorsResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListPlanViolationsRequest$NextToken": "<p>A pagination token returned from a previous request.</p>",
+        "ListPlanViolationsResponse$NextToken": "<p>A pagination token to retrieve the next page of results. Absent on the last page.</p>",
+        "ListRepositoriesRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListRepositoriesResponse$NextToken": "<p>The token to use in the next request to get the next page of results. This value is absent when there are no more results.</p>",
+        "ListSourceUploadsRequest$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>",
+        "ListSourceUploadsResponse$NextToken": "<p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>"
+      }
+    },
+    "NoSource": {
+      "base": "<p>Indicates that no source repository is configured.</p>",
+      "refs": {
+        "AppUpdateSourceConfigRequest$NoSource": "<p>Removes the configured source repository.</p>",
+        "EnvironmentUpdateSourceConfigRequest$NoSource": "<p>Removes the configured source repository.</p>"
+      }
+    },
+    "OidcClientSecret": {
+      "base": null,
+      "refs": {
+        "OidcConfig$ClientSecret": "<p>The client secret for the identity provider.</p>",
+        "RotateIdentityProviderSecretRequest$ClientSecret": "<p>The new client secret for the identity provider.</p>"
+      }
+    },
+    "OidcConfig": {
+      "base": "<p>The OpenID Connect (OIDC) settings for an identity provider.</p>",
+      "refs": {
+        "IdentityProviderConfigRequest$Oidc": "<p>The OpenID Connect (OIDC) settings.</p>"
+      }
+    },
+    "OidcConfigAuthorizationEndpointString": {
+      "base": null,
+      "refs": {
+        "OidcConfig$AuthorizationEndpoint": "<p>The authorization endpoint of the OpenID Connect (OIDC) provider.</p>"
+      }
+    },
+    "OidcConfigClientIdString": {
+      "base": null,
+      "refs": {
+        "OidcConfig$ClientId": "<p>The client ID for the identity provider.</p>"
+      }
+    },
+    "OidcConfigIssuerUrlString": {
+      "base": null,
+      "refs": {
+        "OidcConfig$IssuerUrl": "<p>The issuer URL for the OpenID Connect (OIDC) provider.</p>"
+      }
+    },
+    "OidcConfigOutput": {
+      "base": "<p>The OpenID Connect (OIDC) settings for an identity provider.</p>",
+      "refs": {
+        "IdentityProviderConfig$Oidc": "<p>The OpenID Connect (OIDC) settings.</p>"
+      }
+    },
+    "OidcConfigTokenEndpointString": {
+      "base": null,
+      "refs": {
+        "OidcConfig$TokenEndpoint": "<p>The token endpoint of the OpenID Connect (OIDC) provider.</p>"
+      }
+    },
+    "OptionalNetworkConnectorArn": {
+      "base": null,
+      "refs": {
+        "EnvironmentUpdateNetworkConfigRequest$BuildNetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector used for VPC access during builds. Set an empty value to remove it.</p>",
+        "EnvironmentUpdateNetworkConfigRequest$ComputeNetworkConnectorArn": "<p>The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime. Set an empty value to remove it.</p>"
+      }
+    },
+    "OwnershipVerificationStatus": {
+      "base": null,
+      "refs": {
+        "GetDomainAssociationResponse$OwnershipVerificationStatus": "<p>The status of domain ownership verification.</p>"
+      }
+    },
+    "PlanTier": {
+      "base": null,
+      "refs": {
+        "ListPlanViolationsRequest$TargetPlan": "<p>The plan to check the account's resources against.</p>"
+      }
+    },
+    "PlanViolation": {
+      "base": "<p>One reason an account's resources do not fit a target plan.</p>",
+      "refs": {
+        "PlanViolationList$member": null
+      }
+    },
+    "PlanViolationList": {
+      "base": null,
+      "refs": {
+        "ListPlanViolationsResponse$Violations": "<p>The reasons the account's resources do not fit the target plan. Empty when the account fits the target plan</p>"
+      }
+    },
+    "PlanViolationMessageString": {
+      "base": null,
+      "refs": {
+        "PlanViolation$Message": "<p>A human-readable description of the violation.</p>"
+      }
+    },
+    "PresetConfig": {
+      "base": "<p>A predefined gradual rollout schedule.</p>",
+      "refs": {
+        "GradualRolloutConfig$PresetConfig": "<p>The predefined gradual rollout schedule.</p>"
+      }
+    },
+    "PresignedUrl": {
+      "base": null,
+      "refs": {
+        "ZipUpload$UploadUrl": "<p>The presigned URL to upload the .zip file to.</p>"
+      }
+    },
+    "ProviderType": {
+      "base": null,
+      "refs": {
+        "AccessControlSummary$ProviderType": "<p>The type of identity provider.</p>",
+        "GetAccessControlResponse$ProviderType": "<p>The type of identity provider.</p>"
+      }
+    },
+    "PublishableKeyAction": {
+      "base": null,
+      "refs": {
+        "CreateDeploymentRequest$PublishableKeyAction": "<p>Specifies what the deployment does with the branch's publishable key, for an app with a backend. CREATE_NEW creates a new key that this deployment and later deployments use. The previous key stays active until you revoke it with RevokeApiKey. REUSE, the default, uses the branch's current key.</p>"
+      }
+    },
+    "PullRequestNumber": {
+      "base": null,
+      "refs": {
+        "AcceptForkPullRequestDeploymentRequest$PullRequestNumber": "<p>The number of the forked-repository pull request.</p>"
+      }
+    },
+    "PutEnvironmentVariablesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "PutEnvironmentVariablesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "PutIdentityProviderConfigRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "PutIdentityProviderConfigResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "RedirectRouting": {
+      "base": "<p>The redirect settings for a domain.</p>",
+      "refs": {
+        "Routing$redirect": "<p>Redirects traffic for the domain to another URL.</p>"
+      }
+    },
+    "RedirectStatusCode": {
+      "base": null,
+      "refs": {
+        "RedirectRouting$StatusCode": "<p>The HTTP status code to return for the redirect.</p>"
+      }
+    },
+    "RedirectTargetUrl": {
+      "base": null,
+      "refs": {
+        "RedirectRouting$TargetUrl": "<p>The URL to redirect requests to.</p>"
+      }
+    },
+    "RefreshTokenStrategy": {
+      "base": null,
+      "refs": {
+        "OidcConfig$RefreshTokenStrategy": "<p>The strategy used to obtain refresh tokens.</p>",
+        "OidcConfigOutput$RefreshTokenStrategy": "<p>The strategy used to obtain refresh tokens.</p>"
+      }
+    },
+    "RegionLimit": {
+      "base": "<p>A Region where the account's usage of a limit exceeds the target plan's limit.</p>",
+      "refs": {
+        "RegionLimitList$member": null
+      }
+    },
+    "RegionLimitList": {
+      "base": null,
+      "refs": {
+        "PlanViolation$RegionLimits": "<p>The per-Region breakdown for a limit that the account exceeds under the target plan.</p>"
+      }
+    },
+    "RepositoryList": {
+      "base": null,
+      "refs": {
+        "ListRepositoriesResponse$Repositories": "<p>The repositories that the connection can access.</p>"
+      }
+    },
+    "RepositorySummary": {
+      "base": "<p>A repository that a Git connection can access.</p>",
+      "refs": {
+        "RepositoryList$member": null
+      }
+    },
+    "RequestParamsMap": {
+      "base": null,
+      "refs": {
+        "OidcConfig$AuthorizeRequestParams": "<p>Additional parameters to include in the authorization request.</p>",
+        "OidcConfig$TokenRequestParams": "<p>Additional parameters to include in the token request.</p>",
+        "OidcConfigOutput$AuthorizeRequestParams": "<p>Additional parameters to include in the authorization request.</p>",
+        "OidcConfigOutput$TokenRequestParams": "<p>Additional parameters to include in the token request.</p>"
+      }
+    },
+    "ResetCacheInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ResetCacheOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ResourceArn": {
+      "base": null,
+      "refs": {
+        "ListTagsForResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to list the tags for.</p>",
+        "TagResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to tag.</p>",
+        "UntagResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>"
+      }
+    },
+    "ResourceConfiguration": {
+      "base": "<p>The resource configuration for an integration.</p>",
+      "refs": {
+        "CreateIntegrationConfigurationRequest$ResourceConfiguration": "<p>The resource configuration for the integration.</p>",
+        "GetIntegrationConfigurationResponse$ResourceConfiguration": "<p>The resource configuration for the integration.</p>",
+        "IntegrationConfigurationSummary$ResourceConfiguration": "<p>The resource configuration for the integration.</p>",
+        "UpdateIntegrationConfigurationRequest$ResourceConfiguration": "<p>The resource configuration for the integration.</p>"
+      }
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>The requested resource was not found.</p>",
+      "refs": {}
+    },
+    "RestoreBranchRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "RestoreBranchResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "RestoreSourceBranch": {
+      "base": "<p>The branch that a restored branch was restored from, and the point in time it was restored to.</p>",
+      "refs": {
+        "BranchSummary$SourceBranch": "<p>The branch that this branch was restored from. Present only for a branch that was created by RestoreBranch.</p>",
+        "GetBranchResponse$SourceBranch": "<p>The branch that this branch was restored from, and the point in time it was restored to. Present only for a branch that was created by RestoreBranch.</p>"
+      }
+    },
+    "ResumeBackendRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ResumeBackendResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "RevokeApiKeyRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "RevokeApiKeyResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "RoleNotAssumableException": {
+      "base": "<p>The specified IAM role cannot be assumed. Verify the role and its trust policy, and try again.</p>",
+      "refs": {}
+    },
+    "RolloutPreset": {
+      "base": null,
+      "refs": {
+        "PresetConfig$Preset": "<p>The predefined gradual rollout schedule to use.</p>"
+      }
+    },
+    "RolloutStage": {
+      "base": "<p>A stage in a gradual rollout schedule.</p>",
+      "refs": {
+        "RolloutStageList$member": null
+      }
+    },
+    "RolloutStageList": {
+      "base": null,
+      "refs": {
+        "GradualRolloutState$Schedule": "<p>The stages of the gradual rollout.</p>"
+      }
+    },
+    "RolloutStageWeightInteger": {
+      "base": null,
+      "refs": {
+        "RolloutStage$Weight": "<p>The percentage of traffic shifted to the new deployment at this stage.</p>"
+      }
+    },
+    "RotateIdentityProviderSecretRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "RotateIdentityProviderSecretResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "Routing": {
+      "base": "<p>The routing configuration for a domain.</p>",
+      "refs": {
+        "CreateDomainAssociationRequest$Routing": "<p>The routing configuration for the domain.</p>",
+        "DomainAssociationAccountSummary$Routing": "<p>The routing configuration for the domain.</p>",
+        "DomainAssociationSummary$Routing": "<p>The routing configuration for the domain.</p>",
+        "GetDomainAssociationResponse$Routing": "<p>The routing configuration for the domain.</p>",
+        "UpdateDomainAssociationRequest$Routing": "<p>The routing configuration for the domain.</p>"
+      }
+    },
+    "RoutingConfig": {
+      "base": null,
+      "refs": {
+        "AliasSummary$RoutingConfig": "<p>The traffic routing configuration.</p>",
+        "GetAliasResponse$RoutingConfig": "<p>The traffic routing configuration.</p>",
+        "GradualRolloutState$SourceRoutingConfig": "<p>The traffic routing at the start of the gradual rollout.</p>",
+        "GradualRolloutState$TargetRoutingConfig": "<p>The traffic routing at the end of the gradual rollout.</p>",
+        "UpdateAliasRoutingRequest$RoutingConfig": "<p>The traffic routing configuration to apply to the alias.</p>"
+      }
+    },
+    "RoutingConfigEntry": {
+      "base": "<p>An entry that maps a portion of traffic to a deployment.</p>",
+      "refs": {
+        "RoutingConfig$member": null
+      }
+    },
+    "RoutingConfigEntryWeightInteger": {
+      "base": null,
+      "refs": {
+        "RoutingConfigEntry$Weight": "<p>The percentage of traffic to route to the deployment.</p>"
+      }
+    },
+    "S3Configuration": {
+      "base": "<p>The configuration for an Amazon S3 integration resource.</p>",
+      "refs": {
+        "ResourceConfiguration$S3": "<p>The Amazon S3 integration resource configuration.</p>"
+      }
+    },
+    "S3ConfigurationBucketArnString": {
+      "base": null,
+      "refs": {
+        "S3Configuration$BucketArn": "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket.</p>"
+      }
+    },
+    "S3DeliveryConfig": {
+      "base": "<p>The Amazon S3 delivery settings for access logs.</p>",
+      "refs": {
+        "AccessLogConfig$S3Config": "<p>The Amazon S3 delivery settings.</p>"
+      }
+    },
+    "S3DeliveryConfigBucketArnString": {
+      "base": null,
+      "refs": {
+        "S3DeliveryConfig$BucketArn": "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket.</p>"
+      }
+    },
+    "S3DeliveryConfigRequest": {
+      "base": "<p>The Amazon S3 delivery settings to apply for access logs.</p>",
+      "refs": {
+        "AccessLogConfigRequest$S3Config": "<p>The Amazon S3 delivery settings.</p>"
+      }
+    },
+    "S3DeliveryConfigRequestBucketArnString": {
+      "base": null,
+      "refs": {
+        "S3DeliveryConfigRequest$BucketArn": "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket. If you specify a different bucket while S3 delivery is enabled, delivery moves to that bucket. Logs written during the move may be lost.</p>"
+      }
+    },
+    "S3DeliveryStatus": {
+      "base": null,
+      "refs": {
+        "S3DeliveryConfig$Status": "<p>The status of the resource.</p>",
+        "S3DeliveryConfigRequest$Status": "<p>The status of the resource.</p>"
+      }
+    },
+    "SamplingPercentage": {
+      "base": null,
+      "refs": {
+        "CloudWatchLogsDeliveryConfig$SamplingRate": "<p>The percentage of requests to log.</p>",
+        "CloudWatchLogsDeliveryConfigRequest$SamplingRate": "<p>The percentage of requests to log.</p>",
+        "DatabaseCloudWatchLogsDeliveryConfig$SamplingRate": "<p>The percentage of database log lines that are delivered to CloudWatch Logs, from 0 to 100. Absent when no rate is stored, in which case 100% of the lines are delivered.</p>",
+        "DatabaseCloudWatchLogsDeliveryConfigRequest$SamplingRate": "<p>The percentage of database log lines to deliver to CloudWatch Logs. When Status is ENABLED, specify a value from 1 to 100. When Status is DISABLED, omit this or specify 0. If you omit this, the stored rate is used, or 100 if no rate is stored.</p>",
+        "DatabaseS3DeliveryConfig$SamplingRate": "<p>The percentage of database log lines that are delivered to Amazon S3, from 0 to 100. Absent when no rate is stored, in which case 100% of the lines are delivered.</p>",
+        "DatabaseS3DeliveryConfigRequest$SamplingRate": "<p>The percentage of database log lines to deliver to Amazon S3. When Status is ENABLED, specify a value from 1 to 100. When Status is DISABLED, omit this or specify 0. If you omit this, the stored rate is used, or 100 if no rate is stored.</p>",
+        "S3DeliveryConfig$SamplingRate": "<p>The percentage of requests to log.</p>",
+        "S3DeliveryConfigRequest$SamplingRate": "<p>The percentage of requests to log.</p>",
+        "WafCloudWatchLogsDeliveryConfig$SamplingRate": "<p>The percentage of requests to log.</p>",
+        "WafCloudWatchLogsDeliveryConfigRequest$SamplingRate": "<p>The percentage of requests to log.</p>",
+        "WafS3DeliveryConfig$SamplingRate": "<p>The percentage of requests to log.</p>",
+        "WafS3DeliveryConfigRequest$SamplingRate": "<p>The percentage of requests to log.</p>"
+      }
+    },
+    "SecurityGroupId": {
+      "base": null,
+      "refs": {
+        "SecurityGroupIdList$member": null
+      }
+    },
+    "SecurityGroupIdList": {
+      "base": null,
+      "refs": {
+        "CreateNetworkConnectorRequest$SecurityGroupIds": "<p>The IDs of the security groups for the network connector.</p>",
+        "GetNetworkConnectorResponse$SecurityGroupIds": "<p>The IDs of the security groups.</p>",
+        "UpdateNetworkConnectorRequest$SecurityGroupIds": "<p>The IDs of the security groups.</p>"
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request would exceed a service quota for your account.</p>",
+      "refs": {}
+    },
+    "SessionPolicy": {
+      "base": null,
+      "refs": {
+        "GetDeploymentResponse$SessionPolicy": "<p>The IAM session policy, as a JSON document, that the app's runtime was scoped to for this deployment.</p>"
+      }
+    },
+    "SizeInBytes": {
+      "base": null,
+      "refs": {
+        "GetSourceUploadResponse$SizeInBytes": "<p>The size of the source upload, in bytes.</p>",
+        "SourceUploadSummary$SizeInBytes": "<p>The size of the source upload, in bytes.</p>"
+      }
+    },
+    "SkewProtectionConfig": {
+      "base": "<p>The version skew protection settings for an environment.</p>",
+      "refs": {
+        "EnvironmentUpdateWebConfigRequest$SkewProtectionConfig": "<p>The version skew protection settings.</p>",
+        "EnvironmentWebConfig$SkewProtectionConfig": "<p>The version skew protection settings.</p>",
+        "EnvironmentWebConfigRequest$SkewProtectionConfig": "<p>The version skew protection settings.</p>"
+      }
+    },
+    "SkewProtectionStatus": {
+      "base": null,
+      "refs": {
+        "SkewProtectionConfig$Status": "<p>The status of the resource.</p>"
+      }
+    },
+    "SourceType": {
+      "base": null,
+      "refs": {
+        "DeploymentManualUploadSource$SourceType": "<p>The type of source, such as source code or a prebuilt artifact. If you use PREBUILT_ARTIFACT, Amplify Gen 3 uploads your source as-is; however, when you deploy your app, Amplify Gen 3 still optimizes artifacts for performance.</p>",
+        "DeploymentManualUploadSourceRequest$SourceType": "<p>The type of source, such as source code or a prebuilt artifact.</p>"
+      }
+    },
+    "SourceUploadId": {
+      "base": null,
+      "refs": {
+        "CreateSourceUploadResponse$SourceUploadId": "<p>The ID of the source upload.</p>",
+        "DeleteSourceUploadRequest$SourceUploadId": "<p>The ID of the source upload.</p>",
+        "DeploymentManualUploadSource$SourceUploadId": "<p>The ID of the source upload.</p>",
+        "DeploymentManualUploadSourceRequest$SourceUploadId": "<p>The ID of the source upload.</p>",
+        "GetSourceUploadRequest$SourceUploadId": "<p>The ID of the source upload.</p>",
+        "GetSourceUploadResponse$SourceUploadId": "<p>The ID of the source upload.</p>",
+        "SourceUploadSummary$SourceUploadId": "<p>The ID of the source upload.</p>"
+      }
+    },
+    "SourceUploadSummary": {
+      "base": "<p>Summary information for a source upload.</p>",
+      "refs": {
+        "SourceUploadSummaryList$member": null
+      }
+    },
+    "SourceUploadSummaryList": {
+      "base": null,
+      "refs": {
+        "ListSourceUploadsResponse$SourceUploads": "<p>The source uploads.</p>"
+      }
+    },
+    "StartAuthorizationFlowRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StartAuthorizationFlowResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "StartCacheRevalidationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "StartCacheRevalidationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "StatusReason": {
+      "base": null,
+      "refs": {
+        "DeploymentSummary$StatusReason": "<p>The reason for the status.</p>",
+        "GetDeploymentResponse$StatusReason": "<p>The reason for the status.</p>"
+      }
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$message": "<p>A message that describes the error.</p>",
+        "AppLimit$Region": "<p>The AWS Region of the app.</p>",
+        "BranchDatabaseConnection$Host": "<p>The host name to connect to. Connect to this name, not to an IP address, because the TLS server name routes the session.</p>",
+        "BranchDatabaseConnection$Username": "<p>The user name to connect as.</p>",
+        "BranchDatabaseConnection$DatabaseName": "<p>The name of the database to connect to.</p>",
+        "ConflictException$message": "<p>A message that describes the error.</p>",
+        "DeploymentGitSource$GitRef": "<p>The Git reference to deploy, such as a branch or tag.</p>",
+        "DeploymentGitSource$RepositoryUrl": "<p>The URL of the source repository.</p>",
+        "DeploymentGitSource$CommitId": "<p>The commit ID of the source.</p>",
+        "DeploymentGitSource$CommitMessage": "<p>The commit message of the source.</p>",
+        "DeploymentGitSource$Author": "<p>The author of the commit.</p>",
+        "DnsRecord$Name": "<p>The name of the DNS record.</p>",
+        "DnsRecord$Value": "<p>The value of the DNS record.</p>",
+        "EnableAccessControlResponse$StatusReason": "<p>The reason for the status.</p>",
+        "FileReference$AbsolutePath": "<p>The path from the root of the repository, for example src/app/index.ts.</p>",
+        "FileReference$RelativePath": "<p>The name relative to the folder that was listed, for example index.ts.</p>",
+        "FolderReference$AbsolutePath": "<p>The path from the root of the repository, for example src/app.</p>",
+        "FolderReference$RelativePath": "<p>The name relative to the folder that was listed, for example app.</p>",
+        "GetAccessControlResponse$StatusReason": "<p>The reason for the status.</p>",
+        "GetDomainAssociationResponse$StatusMessage": "<p>A message describing the status.</p>",
+        "GetFileResponse$FilePath": "<p>The path of the file that was returned.</p>",
+        "GetFileResponse$Sha": "<p>The Git object ID (blob SHA) of the file's contents. It changes whenever the file's contents change.</p>",
+        "GetFolderResponse$FolderPath": "<p>The path of the folder that was listed.</p>",
+        "GetIdentityProviderConfigResponse$StatusReason": "<p>The reason for the status.</p>",
+        "GetNetworkConnectorResponse$StatusReason": "<p>The reason for the status.</p>",
+        "GitBranchSummary$Name": "<p>The name of the branch.</p>",
+        "GitConnectionDisconnectedException$message": "<p>A message that describes the error.</p>",
+        "GitConnectionSummary$Owner": "<p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, this is the user or organization name.</p> </li> <li> <p>For GitLab, this is the user name.</p> </li> </ul>",
+        "IamIdentityCenterConfig$InstanceArn": "<p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>",
+        "IamIdentityCenterConfig$GroupId": "<p>The ID of the IAM Identity Center group that is granted access.</p>",
+        "IntegrationType$Name": "<p>The name of the resource.</p>",
+        "InternalServerException$message": "<p>A message that describes the error.</p>",
+        "NetworkConnectorSummary$StatusReason": "<p>The reason for the status.</p>",
+        "OidcConfigOutput$IssuerUrl": "<p>The issuer URL for the OpenID Connect (OIDC) provider.</p>",
+        "OidcConfigOutput$ClientId": "<p>The client ID for the identity provider.</p>",
+        "OidcConfigOutput$AuthorizationEndpoint": "<p>The authorization endpoint of the OpenID Connect (OIDC) provider.</p>",
+        "OidcConfigOutput$TokenEndpoint": "<p>The token endpoint of the OpenID Connect (OIDC) provider.</p>",
+        "PutIdentityProviderConfigResponse$StatusReason": "<p>The reason for the status.</p>",
+        "RegionLimit$Region": "<p>The AWS Region.</p>",
+        "RepositorySummary$Owner": "<p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, this is the user or organization name.</p> </li> <li> <p>For GitLab, this is the user name.</p> </li> </ul>",
+        "RepositorySummary$Name": "<p>The name of the repository.</p>",
+        "RepositorySummary$DefaultBranch": "<p>The repository's default branch, such as main.</p>",
+        "RepositorySummary$RepositoryPath": "<p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app.</p>",
+        "RepositorySummary$CloneUrl": "<p>The HTTPS URL for cloning the repository with Git.</p>",
+        "RequestParamsMap$key": null,
+        "RequestParamsMap$value": null,
+        "ResourceNotFoundException$message": "<p>A message that describes the error.</p>",
+        "RoleNotAssumableException$message": "<p>A message that describes the error.</p>",
+        "ServiceQuotaExceededException$message": "<p>A message that describes the error.</p>",
+        "ServiceQuotaExceededException$quotaCode": "<p>The code of the service quota that was exceeded.</p>",
+        "ServiceQuotaExceededException$serviceCode": "<p>The code of the service that the quota belongs to.</p>",
+        "StartAuthorizationFlowRequest$RedirectUrl": "<p>The AWS Management Console page to return to after authorization completes.</p>",
+        "StartAuthorizationFlowResponse$GitProviderAuthorizationUrl": "<p>The Git provider page where you sign in and grant access.</p>",
+        "ThrottlingException$message": "<p>A message that describes the error.</p>",
+        "ThrottlingException$quotaCode": "<p>The code of the service quota that caused the throttling.</p>",
+        "ThrottlingException$serviceCode": "<p>The code of the service that the quota belongs to.</p>",
+        "TokenValidationList$member": null,
+        "UpdateAccessControlResponse$StatusReason": "<p>The reason for the status.</p>",
+        "ValidationException$message": "<p>A message that describes the error.</p>"
+      }
+    },
+    "SubnetId": {
+      "base": null,
+      "refs": {
+        "SubnetIdList$member": null
+      }
+    },
+    "SubnetIdList": {
+      "base": null,
+      "refs": {
+        "CreateNetworkConnectorRequest$SubnetIds": "<p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>",
+        "GetNetworkConnectorResponse$SubnetIds": "<p>The IDs of the subnets.</p>",
+        "UpdateNetworkConnectorRequest$SubnetIds": "<p>The IDs of the subnets.</p>"
+      }
+    },
+    "TagKey": {
+      "base": null,
+      "refs": {
+        "TagKeyList$member": null
+      }
+    },
+    "TagKeyList": {
+      "base": null,
+      "refs": {
+        "UntagResourceRequest$TagKeys": "<p>The keys of the tags to remove from the resource.</p>"
+      }
+    },
+    "TagMap": {
+      "base": null,
+      "refs": {
+        "CreateAppRequest$Tags": "<p>The tags to apply to the resource.</p>",
+        "CreateDeploymentRequest$Tags": "<p>The tags to apply to the resource.</p>",
+        "CreateDomainAssociationRequest$Tags": "<p>The tags to apply to the resource.</p>",
+        "CreateEnvironmentRequest$Tags": "<p>The tags to apply to the resource.</p>",
+        "CreateIntegrationConfigurationRequest$Tags": "<p>The tags to apply to the resource.</p>",
+        "CreateNetworkConnectorRequest$Tags": "<p>The tags to apply to the resource.</p>",
+        "ListTagsForResourceResponse$Tags": "<p>The tags for the resource.</p>",
+        "TagResourceRequest$Tags": "<p>The tags to add to the resource.</p>"
+      }
+    },
+    "TagMapKeyString": {
+      "base": null,
+      "refs": {
+        "TagMap$key": null
+      }
+    },
+    "TagMapValueString": {
+      "base": null,
+      "refs": {
+        "TagMap$value": null
+      }
+    },
+    "TagResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "TagResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was denied because the request rate exceeds the allowed limit.</p>",
+      "refs": {}
+    },
+    "Timestamp": {
+      "base": null,
+      "refs": {
+        "AccessControlSummary$EnabledAt": "<p>The time at which access control was enabled for the environment.</p>",
+        "AliasSummary$CreatedAt": "<p>The time at which the alias was created. The value is in ISO-8601 format.</p>",
+        "AliasSummary$UpdatedAt": "<p>The time at which the alias was last updated. The value is in ISO-8601 format.</p>",
+        "ApiKeySummary$CreatedAt": "<p>The time at which the API key was created. The value is in ISO-8601 format.</p>",
+        "ApiKeySummary$UpdatedAt": "<p>The time at which the API key was last updated. The value is in ISO-8601 format. For a key that was never updated, this is the same as the creation time.</p>",
+        "AppSummary$CreatedAt": "<p>The time at which the app was created. The value is in ISO-8601 format.</p>",
+        "AppSummary$UpdatedAt": "<p>The time at which the app was last updated. The value is in ISO-8601 format.</p>",
+        "BackendDatabaseUsage$LastUsedAt": "<p>The time at which any of the backend's databases was last used, either by a new connection or by load on an existing connection. An open idle connection doesn't count as use. The value lags by a few minutes and is in ISO-8601 format. Absent when it isn't reported.</p>",
+        "BranchDatabaseUsage$LastUsedAt": "<p>The end of the most recent sampling window in which the database was used, either by a new connection or by load on an existing connection. The value is in ISO-8601 format.</p>",
+        "BranchDatabaseUsage$SampledAt": "<p>The end of the most recent sampling window in which one of these values changed. For a branch with steady usage, this time can be old even though the values are current. The value is in ISO-8601 format.</p>",
+        "BranchSummary$CreatedAt": "<p>The time at which the branch was created. The value is in ISO-8601 format.</p>",
+        "BuildStep$StartedAt": "<p>The time at which the step started.</p>",
+        "BuildStep$EndedAt": "<p>The time at which the step ended.</p>",
+        "CreateSourceUploadResponse$UploadExpiresAt": "<p>The time at which the upload expires. The value is in ISO-8601 format.</p>",
+        "DeployStep$StartedAt": "<p>The time at which the step started.</p>",
+        "DeployStep$EndedAt": "<p>The time at which the step ended.</p>",
+        "DeploymentSummary$CreatedAt": "<p>The time at which the deployment was created. The value is in ISO-8601 format.</p>",
+        "DeploymentSummary$StartedAt": "<p>The time at which processing started. The value is in ISO-8601 format.</p>",
+        "DeploymentSummary$EndedAt": "<p>The time at which processing ended. The value is in ISO-8601 format.</p>",
+        "DeploymentSummary$ExpiredAt": "<p>The time at which the deployment expired. The value is in ISO-8601 format.</p>",
+        "EnvironmentSummary$CreatedAt": "<p>The time at which the environment was created. The value is in ISO-8601 format.</p>",
+        "EnvironmentSummary$UpdatedAt": "<p>The time at which the environment was last updated. The value is in ISO-8601 format.</p>",
+        "GetAccessControlResponse$EnabledAt": "<p>The time at which access control was enabled for the environment.</p>",
+        "GetAccessControlResponse$UpdatedAt": "<p>The time at which the access control configuration was last updated. The value is in ISO-8601 format.</p>",
+        "GetAliasResponse$CreatedAt": "<p>The time at which the alias was created. The value is in ISO-8601 format.</p>",
+        "GetAliasResponse$UpdatedAt": "<p>The time at which the alias was last updated. The value is in ISO-8601 format.</p>",
+        "GetApiKeyResponse$CreatedAt": "<p>The time at which the API key was created. The value is in ISO-8601 format.</p>",
+        "GetApiKeyResponse$UpdatedAt": "<p>The time at which the API key was last updated. The value is in ISO-8601 format. For a key that was never updated, this is the same as the creation time.</p>",
+        "GetAppResponse$CreatedAt": "<p>The time at which the app was created. The value is in ISO-8601 format.</p>",
+        "GetAppResponse$UpdatedAt": "<p>The time at which the app was last updated. The value is in ISO-8601 format.</p>",
+        "GetBranchResponse$CreatedAt": "<p>The time at which the branch was created. The value is in ISO-8601 format.</p>",
+        "GetDeploymentResponse$CreatedAt": "<p>The time at which the deployment was created. The value is in ISO-8601 format.</p>",
+        "GetDeploymentResponse$StartedAt": "<p>The time at which processing started. The value is in ISO-8601 format.</p>",
+        "GetDeploymentResponse$EndedAt": "<p>The time at which processing ended. The value is in ISO-8601 format.</p>",
+        "GetDeploymentResponse$ExpiredAt": "<p>The time at which the deployment expired. The value is in ISO-8601 format.</p>",
+        "GetDomainAssociationResponse$CreatedAt": "<p>The time at which the domain association was created. The value is in ISO-8601 format.</p>",
+        "GetDomainAssociationResponse$UpdatedAt": "<p>The time at which the domain association was last updated. The value is in ISO-8601 format.</p>",
+        "GetEnvironmentResponse$CreatedAt": "<p>The time at which the environment was created. The value is in ISO-8601 format.</p>",
+        "GetEnvironmentResponse$UpdatedAt": "<p>The time at which the environment was last updated. The value is in ISO-8601 format.</p>",
+        "GetIdentityProviderConfigResponse$CreatedAt": "<p>The time at which the identity provider configuration was created. The value is in ISO-8601 format.</p>",
+        "GetIdentityProviderConfigResponse$UpdatedAt": "<p>The time at which the identity provider configuration was last updated. The value is in ISO-8601 format.</p>",
+        "GetIntegrationConfigurationResponse$CreatedAt": "<p>The time at which the integration configuration was created. The value is in ISO-8601 format.</p>",
+        "GetIntegrationConfigurationResponse$UpdatedAt": "<p>The time at which the integration configuration was last updated. The value is in ISO-8601 format.</p>",
+        "GetIntegrationConnectionResponse$CreatedAt": "<p>The time at which the integration connection was created. The value is in ISO-8601 format.</p>",
+        "GetIntegrationConnectionResponse$UpdatedAt": "<p>The time at which the integration connection was last updated. The value is in ISO-8601 format.</p>",
+        "GetNetworkConnectorResponse$CreatedAt": "<p>The time at which the network connector was created. The value is in ISO-8601 format.</p>",
+        "GetNetworkConnectorResponse$UpdatedAt": "<p>The time at which the network connector was last updated. The value is in ISO-8601 format.</p>",
+        "GetRestoreWindowResponse$EarliestRestorableTime": "<p>The earliest time that you can restore the production branch to. Absent when no restore window is available yet.</p>",
+        "GetRestoreWindowResponse$LatestRestorableTime": "<p>The latest time that you can restore the production branch to. Absent when no restore window is available yet.</p>",
+        "GetSourceUploadResponse$CreatedAt": "<p>The time at which the source upload was created. The value is in ISO-8601 format.</p>",
+        "GetSourceUploadResponse$UploadExpiresAt": "<p>The time at which the upload expires. The value is in ISO-8601 format.</p>",
+        "GradualRolloutState$StartedAt": "<p>The time at which processing started. The value is in ISO-8601 format.</p>",
+        "GradualRolloutState$EndedAt": "<p>The time at which processing ended. The value is in ISO-8601 format.</p>",
+        "IntegrationConfigurationSummary$CreatedAt": "<p>The time at which the integration configuration was created. The value is in ISO-8601 format.</p>",
+        "IntegrationConfigurationSummary$UpdatedAt": "<p>The time at which the integration configuration was last updated. The value is in ISO-8601 format.</p>",
+        "IntegrationConnectionSummary$CreatedAt": "<p>The time at which the integration connection was created. The value is in ISO-8601 format.</p>",
+        "IntegrationConnectionSummary$UpdatedAt": "<p>The time at which the integration connection was last updated. The value is in ISO-8601 format.</p>",
+        "MigrationStep$StartedAt": "<p>The time at which the step started.</p>",
+        "MigrationStep$EndedAt": "<p>The time at which the step ended.</p>",
+        "RepositorySummary$UpdatedAt": "<p>The time when the repository last changed in the Git provider.</p>",
+        "RestoreBranchRequest$RestoreToTime": "<p>The point in time to restore the production branch to. The time must be within the window that GetRestoreWindow returns and can't be in the future. Fractions of a second are ignored.</p>",
+        "RestoreSourceBranch$RestoreToTime": "<p>The point in time that the data was restored to.</p>",
+        "RolloutStage$EffectiveAt": "<p>The time at which this rollout stage takes effect. The value is in ISO-8601 format.</p>",
+        "SourceUploadSummary$CreatedAt": "<p>The time at which the source upload was created. The value is in ISO-8601 format.</p>",
+        "SourceUploadSummary$UploadExpiresAt": "<p>The time at which the upload expires. The value is in ISO-8601 format.</p>",
+        "ZipUpload$UrlExpiresAt": "<p>The time at which the URL expires. The value is in ISO-8601 format.</p>"
+      }
+    },
+    "TokenValidationList": {
+      "base": null,
+      "refs": {
+        "OidcConfig$TokenValidations": "<p>The validations applied to tokens.</p>",
+        "OidcConfigOutput$TokenValidations": "<p>The validations applied to tokens.</p>"
+      }
+    },
+    "Unit": {
+      "base": null,
+      "refs": {
+        "AccessControlRule$AnyAuthenticatedUser": "<p>Admits any user who signs in successfully.</p>"
+      }
+    },
+    "UntagResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UntagResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAccessControlRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAccessControlResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAliasRoutingRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAliasRoutingResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAppRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAppResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateDomainAssociationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateDomainAssociationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateEnvironmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateEnvironmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateIntegrationConfigurationRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateIntegrationConfigurationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateNetworkConnectorRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateNetworkConnectorResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ValidationException": {
+      "base": "<p>The request contains invalid parameters or is otherwise malformed.</p>",
+      "refs": {}
+    },
+    "ViolationCode": {
+      "base": null,
+      "refs": {
+        "PlanViolation$Code": "<p>The code that identifies the type of violation.</p>"
+      }
+    },
+    "ViolationResource": {
+      "base": "<p>A resource the target plan does not support.</p>",
+      "refs": {
+        "ViolationResourceList$member": null
+      }
+    },
+    "ViolationResourceArn": {
+      "base": null,
+      "refs": {
+        "AppLimit$Arn": "<p>The Amazon Resource Name (ARN) of the app.</p>",
+        "ViolationResource$Arn": "<p>The Amazon Resource Name (ARN) of the resource.</p>"
+      }
+    },
+    "ViolationResourceList": {
+      "base": null,
+      "refs": {
+        "PlanViolation$Resources": "<p>The resources the target plan does not support.</p>"
+      }
+    },
+    "WafCloudWatchLogsDeliveryConfig": {
+      "base": "<p>The Amazon CloudWatch Logs delivery settings for AWS WAF logs.</p>",
+      "refs": {
+        "WafLogConfig$CloudWatchLogsConfig": "<p>The Amazon CloudWatch Logs delivery settings.</p>"
+      }
+    },
+    "WafCloudWatchLogsDeliveryConfigLogGroupArnString": {
+      "base": null,
+      "refs": {
+        "WafCloudWatchLogsDeliveryConfig$LogGroupArn": "<p>The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group.</p>"
+      }
+    },
+    "WafCloudWatchLogsDeliveryConfigRequest": {
+      "base": "<p>The Amazon CloudWatch Logs delivery settings to apply for AWS WAF logs.</p>",
+      "refs": {
+        "WafLogConfigRequest$CloudWatchLogsConfig": "<p>The Amazon CloudWatch Logs delivery settings.</p>"
+      }
+    },
+    "WafCloudWatchLogsDeliveryStatus": {
+      "base": null,
+      "refs": {
+        "WafCloudWatchLogsDeliveryConfig$Status": "<p>The status of the resource.</p>",
+        "WafCloudWatchLogsDeliveryConfigRequest$Status": "<p>The status of the resource.</p>"
+      }
+    },
+    "WafConfig": {
+      "base": "<p>The AWS WAF web ACL association settings for a Gen 3 app.</p>",
+      "refs": {
+        "WafConfigList$member": null
+      }
+    },
+    "WafConfigList": {
+      "base": null,
+      "refs": {
+        "GetAppResponse$WafConfigs": "<p>A list of the app's AWS WAF configurations. Omitted when the app has no web ACL association.</p>"
+      }
+    },
+    "WafConfigStatusReasonString": {
+      "base": null,
+      "refs": {
+        "WafConfig$StatusReason": "<p>A human-readable explanation of the status. Present when WafStatus is ASSOCIATION_FAILED or DISASSOCIATION_FAILED.</p>"
+      }
+    },
+    "WafLogConfig": {
+      "base": "<p>The AWS WAF log delivery settings for an environment.</p>",
+      "refs": {
+        "WafLogConfigList$member": null
+      }
+    },
+    "WafLogConfigList": {
+      "base": null,
+      "refs": {
+        "EnvironmentSummary$WafLogConfigs": "<p>A list of the environment's AWS WAF log configurations. Omitted when the environment has no WAF log configuration.</p>",
+        "GetEnvironmentResponse$WafLogConfigs": "<p>A list of the environment's AWS WAF log configurations. Omitted when the environment has no WAF log configuration.</p>"
+      }
+    },
+    "WafLogConfigRequest": {
+      "base": "<p>The AWS WAF log delivery settings to apply to an environment.</p>",
+      "refs": {
+        "WafLogConfigRequestList$member": null
+      }
+    },
+    "WafLogConfigRequestList": {
+      "base": null,
+      "refs": {
+        "UpdateEnvironmentRequest$WafLogConfigs": "<p>A list of the environment's AWS WAF log configurations.</p>"
+      }
+    },
+    "WafLogScope": {
+      "base": null,
+      "refs": {
+        "WafCloudWatchLogsDeliveryConfig$Scope": "<p>The scope that the setting applies to.</p>",
+        "WafCloudWatchLogsDeliveryConfigRequest$Scope": "<p>The scope that the setting applies to.</p>",
+        "WafS3DeliveryConfig$Scope": "<p>The scope that the setting applies to.</p>",
+        "WafS3DeliveryConfigRequest$Scope": "<p>The scope that the setting applies to.</p>"
+      }
+    },
+    "WafS3DeliveryConfig": {
+      "base": "<p>The Amazon S3 delivery settings for AWS WAF logs.</p>",
+      "refs": {
+        "WafLogConfig$S3Config": "<p>The Amazon S3 delivery settings.</p>"
+      }
+    },
+    "WafS3DeliveryConfigBucketArnString": {
+      "base": null,
+      "refs": {
+        "WafS3DeliveryConfig$BucketArn": "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket.</p>"
+      }
+    },
+    "WafS3DeliveryConfigRequest": {
+      "base": "<p>The Amazon S3 delivery settings to apply for AWS WAF logs.</p>",
+      "refs": {
+        "WafLogConfigRequest$S3Config": "<p>The Amazon S3 delivery settings.</p>"
+      }
+    },
+    "WafS3DeliveryConfigRequestBucketArnString": {
+      "base": null,
+      "refs": {
+        "WafS3DeliveryConfigRequest$BucketArn": "<p>The Amazon Resource Name (ARN) of the Amazon S3 bucket. If you specify a different bucket while S3 delivery is enabled, delivery moves to that bucket. Logs written during the move may be lost.</p>"
+      }
+    },
+    "WafS3DeliveryStatus": {
+      "base": null,
+      "refs": {
+        "WafS3DeliveryConfig$Status": "<p>The status of the resource.</p>",
+        "WafS3DeliveryConfigRequest$Status": "<p>The status of the resource.</p>"
+      }
+    },
+    "WafStatus": {
+      "base": null,
+      "refs": {
+        "WafConfig$WafStatus": "<p>The status of the AWS WAF web ACL association.</p>"
+      }
+    },
+    "WafStatusReasonCode": {
+      "base": null,
+      "refs": {
+        "WafConfig$StatusReasonCode": "<p>A code that identifies the reason for the status. Present when WafStatus is ASSOCIATION_FAILED or DISASSOCIATION_FAILED.</p>"
+      }
+    },
+    "WebAclArn": {
+      "base": null,
+      "refs": {
+        "WafConfig$WebAclArn": "<p>The Amazon Resource Name (ARN) of the AWS WAF web ACL.</p>"
+      }
+    },
+    "ZipUpload": {
+      "base": "<p>The .zip file upload information for a source upload.</p>",
+      "refs": {
+        "CreateSourceUploadResponse$ZipUpload": "<p>The upload details, including the presigned URL for uploading the .zip file.</p>",
+        "GetSourceUploadResponse$ZipUpload": "<p>The .zip file upload information.</p>"
+      }
+    },
+    "ZipUploadRequest": {
+      "base": "<p>The .zip file upload information to use for a source upload.</p>",
+      "refs": {
+        "CreateSourceUploadRequest$ZipUpload": "<p>The .zip file to upload as the source.</p>"
+      }
+    }
+  }
+}

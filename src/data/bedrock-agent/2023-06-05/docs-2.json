@@ -2388,6 +2388,18 @@
         "UpdateKnowledgeBaseRequest$knowledgeBaseId": "<p>The unique identifier of the knowledge base to update.</p>"
       }
     },
+    "IdentityProviderArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an AWS Identity and Access Management (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) identity provider.</p>",
+      "refs": {
+        "TrustedIdentitySource$identityProviderArn": "<p>The Amazon Resource Name (ARN) of an AWS Identity and Access Management (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) identity provider. The knowledge base trusts sessions that are federated through this identity provider.</p>"
+      }
+    },
+    "IdentityStoreArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity store.</p>",
+      "refs": {
+        "TrustedIdentitySource$identityStoreArn": "<p>The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity store. The knowledge base trusts sessions whose user comes from this identity store.</p>"
+      }
+    },
     "ImageExtractionConfiguration": {
       "base": "<p>Configuration for image extraction.</p>",
       "refs": {
@@ -4907,6 +4919,20 @@
         "CustomTransformationConfiguration$transformations": "<p>A Lambda function that processes documents.</p>"
       }
     },
+    "TrustedIdentitySource": {
+      "base": "<p>An identity source that you want a knowledge base to trust for identity-enhanced sessions. Specify exactly one of <code>identityStoreArn</code> or <code>identityProviderArn</code>.</p>",
+      "refs": {
+        "TrustedIdentitySources$member": null
+      }
+    },
+    "TrustedIdentitySources": {
+      "base": "<p>A list of up to 5 identity sources that you want a knowledge base to trust. Each identity source can appear only once.</p>",
+      "refs": {
+        "CreateKnowledgeBaseRequest$trustedIdentitySources": "<p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>",
+        "KnowledgeBase$trustedIdentitySources": "<p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>",
+        "UpdateKnowledgeBaseRequest$trustedIdentitySources": "<p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>"
+      }
+    },
     "Type": {
       "base": null,
       "refs": {
@@ -5097,6 +5123,14 @@
       "base": null,
       "refs": {
         "WebCrawlerConfiguration$userAgentHeader": "<p>A string used for identifying the crawler or bot when it accesses a web server. The user agent header value consists of the <code>bedrockbot</code>, UUID, and a user agent suffix for your crawler (if one is provided). By default, it is set to <code>bedrockbot_UUID</code>. You can optionally append a custom suffix to <code>bedrockbot_UUID</code> to allowlist a specific user agent permitted to access your source URLs. </p>"
+      }
+    },
+    "UserContextModeForRetrieval": {
+      "base": "<p>Specifies the end-user identity that a knowledge base uses to filter retrieval results by document access controls. Valid values:</p> <ul> <li> <p> <code>API_INPUT_ONLY</code> – The knowledge base uses only the user context in the request. This is the default.</p> </li> <li> <p> <code>IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT</code> – The knowledge base uses the user identity from a trusted identity-enhanced session. If you also include a user context in the request, it must match the session identity. Otherwise, the request fails with a validation error. If you don't make the request with an identity-enhanced session, the knowledge base uses the user context in the request.</p> </li> <li> <p> <code>IDENTITY_ENHANCED_SESSION</code> – The knowledge base uses only the user identity from a trusted identity-enhanced session and ignores any user context in the request.</p> </li> </ul>",
+      "refs": {
+        "CreateKnowledgeBaseRequest$userContextModeForRetrieval": "<p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>",
+        "KnowledgeBase$userContextModeForRetrieval": "<p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>",
+        "UpdateKnowledgeBaseRequest$userContextModeForRetrieval": "<p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>"
       }
     },
     "ValidateFlowDefinitionRequest": {

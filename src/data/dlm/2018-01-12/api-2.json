@@ -83,7 +83,8 @@
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
-        {"shape":"ResourceNotFoundException"}
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"LimitExceededException"}
       ]
     },
     "TagResource":{
@@ -97,7 +98,8 @@
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
-        {"shape":"ResourceNotFoundException"}
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"LimitExceededException"}
       ]
     },
     "UntagResource":{
@@ -111,7 +113,8 @@
       "errors":[
         {"shape":"InternalServerException"},
         {"shape":"InvalidRequestException"},
-        {"shape":"ResourceNotFoundException"}
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"LimitExceededException"}
       ]
     },
     "UpdateLifecyclePolicy":{
@@ -202,7 +205,25 @@
       "type":"string",
       "max":2048,
       "min":0,
-      "pattern":"arn:aws(-[a-z]{1,3}){0,2}:kms:([a-z]+-){2,3}\\d:\\d+:key/.*"
+      "pattern":"arn:aws(-[a-z]{1,4}){0,2}:kms:([a-z]+-){2,3}\\d:\\d+:key/.*"
+    },
+    "CopyInterval":{
+      "type":"structure",
+      "required":[
+        "Interval",
+        "IntervalUnit"
+      ],
+      "members":{
+        "Interval":{"shape":"Interval"},
+        "IntervalUnit":{"shape":"CopyIntervalUnitValues"}
+      }
+    },
+    "CopyIntervalUnitValues":{
+      "type":"string",
+      "enum":[
+        "HOURS",
+        "DAYS"
+      ]
     },
     "CopyTags":{"type":"boolean"},
     "CopyTagsNullable":{"type":"boolean"},
@@ -229,11 +250,13 @@
         "PolicyDetails":{"shape":"PolicyDetails"},
         "Tags":{"shape":"TagMap"},
         "DefaultPolicy":{"shape":"DefaultPolicyTypeValues"},
+        "PolicyClass":{"shape":"PolicyClassValues"},
         "CreateInterval":{"shape":"CreateInterval"},
         "RetainInterval":{"shape":"RetainInterval"},
         "CopyTags":{"shape":"CopyTagsNullable"},
         "ExtendDeletion":{"shape":"ExtendDeletion"},
         "CrossRegionCopyTargets":{"shape":"CrossRegionCopyTargetList"},
+        "CrossRegionCopyConfiguration":{"shape":"CrossRegionCopyConfiguration"},
         "Exclusions":{"shape":"Exclusions"}
       }
     },
@@ -278,12 +301,25 @@
       "max":3,
       "min":0
     },
+    "CrossRegionCopyConfiguration":{
+      "type":"structure",
+      "members":{
+        "CopyInterval":{"shape":"CopyInterval"},
+        "Destinations":{"shape":"CrossRegionCopyDestinationList"}
+      }
+    },
     "CrossRegionCopyDeprecateRule":{
       "type":"structure",
       "members":{
         "Interval":{"shape":"Interval"},
         "IntervalUnit":{"shape":"RetentionIntervalUnitValues"}
       }
+    },
+    "CrossRegionCopyDestinationList":{
+      "type":"list",
+      "member":{"shape":"CrossRegionCopyTarget"},
+      "max":3,
+      "min":1
     },
     "CrossRegionCopyRetainRule":{
       "type":"structure",
@@ -451,7 +487,7 @@
       "type":"string",
       "max":2048,
       "min":0,
-      "pattern":"arn:aws(-[a-z]{1,3}){0,2}:iam::\\d+:role/.*"
+      "pattern":"arn:aws(-[a-z]{1,4}){0,2}:iam::\\d+:role/.*"
     },
     "ExtendDeletion":{"type":"boolean"},
     "FastRestoreRule":{
@@ -496,6 +532,11 @@
           "shape":"DefaultPoliciesTypeValues",
           "location":"querystring",
           "locationName":"defaultPolicyType"
+        },
+        "PolicyClass":{
+          "shape":"PolicyClassValues",
+          "location":"querystring",
+          "locationName":"policyClass"
         }
       }
     },
@@ -571,7 +612,8 @@
         "PolicyDetails":{"shape":"PolicyDetails"},
         "Tags":{"shape":"TagMap"},
         "PolicyArn":{"shape":"PolicyArn"},
-        "DefaultPolicy":{"shape":"DefaultPolicy"}
+        "DefaultPolicy":{"shape":"DefaultPolicy"},
+        "PolicyClass":{"shape":"PolicyClassValues"}
       }
     },
     "LifecyclePolicySummary":{
@@ -582,7 +624,8 @@
         "State":{"shape":"GettablePolicyStateValues"},
         "Tags":{"shape":"TagMap"},
         "PolicyType":{"shape":"PolicyTypeValues"},
-        "DefaultPolicy":{"shape":"DefaultPolicy"}
+        "DefaultPolicy":{"shape":"DefaultPolicy"},
+        "PolicyClass":{"shape":"PolicyClassValues"}
       }
     },
     "LifecyclePolicySummaryList":{
@@ -642,7 +685,11 @@
       "type":"string",
       "max":2048,
       "min":0,
-      "pattern":"^arn:aws(-[a-z]{1,3}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$"
+      "pattern":"^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\\d+:policy/[0-9A-Za-z_-]{1,128}$"
+    },
+    "PolicyClassValues":{
+      "type":"string",
+      "enum":["MULTI_AVAILABILITY_ZONE_POLICY"]
     },
     "PolicyDescription":{
       "type":"string",
@@ -667,6 +714,7 @@
         "RetainInterval":{"shape":"RetainInterval"},
         "CopyTags":{"shape":"CopyTagsNullable"},
         "CrossRegionCopyTargets":{"shape":"CrossRegionCopyTargetList"},
+        "CrossRegionCopyConfiguration":{"shape":"CrossRegionCopyConfiguration"},
         "ExtendDeletion":{"shape":"ExtendDeletion"},
         "Exclusions":{"shape":"Exclusions"}
       }
@@ -805,7 +853,7 @@
     },
     "ScriptExecutionTimeout":{
       "type":"integer",
-      "max":120,
+      "max":300,
       "min":10
     },
     "ScriptMaximumRetryCount":{
@@ -1038,6 +1086,7 @@
         "CopyTags":{"shape":"CopyTagsNullable"},
         "ExtendDeletion":{"shape":"ExtendDeletion"},
         "CrossRegionCopyTargets":{"shape":"CrossRegionCopyTargetList"},
+        "CrossRegionCopyConfiguration":{"shape":"CrossRegionCopyConfiguration"},
         "Exclusions":{"shape":"Exclusions"}
       }
     },

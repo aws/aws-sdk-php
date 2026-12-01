@@ -2818,6 +2818,8 @@
         "roleArn":{"shape":"KnowledgeBaseRoleArn"},
         "knowledgeBaseConfiguration":{"shape":"KnowledgeBaseConfiguration"},
         "storageConfiguration":{"shape":"StorageConfiguration"},
+        "userContextModeForRetrieval":{"shape":"UserContextModeForRetrieval"},
+        "trustedIdentitySources":{"shape":"TrustedIdentitySources"},
         "tags":{"shape":"TagsMap"}
       }
     },
@@ -5161,6 +5163,18 @@
       "type":"string",
       "pattern":"[0-9a-zA-Z]{10}"
     },
+    "IdentityProviderArn":{
+      "type":"string",
+      "max":512,
+      "min":20,
+      "pattern":"arn:aws(-cn|-us-gov|-eusc|-iso(-[b-f])?)?:iam::[0-9]{12}:(saml|oidc)-provider/.+"
+    },
+    "IdentityStoreArn":{
+      "type":"string",
+      "max":256,
+      "min":62,
+      "pattern":"arn:aws(-[a-z]{1,5}){0,3}:identitystore::[0-9]{12}:identitystore/(d-[0-9a-f]{10}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+    },
     "ImageExtractionConfiguration":{
       "type":"structure",
       "required":["imageExtractionStatus"],
@@ -5502,7 +5516,9 @@
         "createdAt":{"shape":"DateTimestamp"},
         "updatedAt":{"shape":"DateTimestamp"},
         "failureReasons":{"shape":"FailureReasons"},
-        "metadataConfigurations":{"shape":"MetadataConfigurations"}
+        "metadataConfigurations":{"shape":"MetadataConfigurations"},
+        "userContextModeForRetrieval":{"shape":"UserContextModeForRetrieval"},
+        "trustedIdentitySources":{"shape":"TrustedIdentitySources"}
       }
     },
     "KnowledgeBaseArn":{
@@ -8387,6 +8403,20 @@
       "max":1,
       "min":1
     },
+    "TrustedIdentitySource":{
+      "type":"structure",
+      "members":{
+        "identityStoreArn":{"shape":"IdentityStoreArn"},
+        "identityProviderArn":{"shape":"IdentityProviderArn"}
+      },
+      "union":true
+    },
+    "TrustedIdentitySources":{
+      "type":"list",
+      "member":{"shape":"TrustedIdentitySource"},
+      "max":5,
+      "min":0
+    },
     "Type":{
       "type":"string",
       "enum":[
@@ -8834,7 +8864,9 @@
         "roleArn":{"shape":"KnowledgeBaseRoleArn"},
         "knowledgeBaseConfiguration":{"shape":"KnowledgeBaseConfiguration"},
         "storageConfiguration":{"shape":"StorageConfiguration"},
-        "metadataConfigurations":{"shape":"MetadataConfigurations"}
+        "metadataConfigurations":{"shape":"MetadataConfigurations"},
+        "userContextModeForRetrieval":{"shape":"UserContextModeForRetrieval"},
+        "trustedIdentitySources":{"shape":"TrustedIdentitySources"}
       }
     },
     "UpdateKnowledgeBaseResponse":{
@@ -8944,6 +8976,14 @@
       "max":86,
       "min":61,
       "sensitive":true
+    },
+    "UserContextModeForRetrieval":{
+      "type":"string",
+      "enum":[
+        "API_INPUT_ONLY",
+        "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT",
+        "IDENTITY_ENHANCED_SESSION"
+      ]
     },
     "ValidateFlowDefinitionRequest":{
       "type":"structure",

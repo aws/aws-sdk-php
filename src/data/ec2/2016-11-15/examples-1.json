@@ -1874,6 +1874,83 @@
         "description": "This example creates a new Provisioned IOPS (SSD) volume with 1000 provisioned IOPS from a snapshot in the Availability Zone ``us-east-1a``.",
         "id": "to-create-a-new-provisioned-iops-ssd-volume-from-a-snapshot-1472498975176",
         "title": "To create a new Provisioned IOPS (SSD) volume from a snapshot"
+      },
+      {
+        "input": {
+          "AvailabilityZone": "us-east-1a",
+          "Size": 100,
+          "TrimOnAttach": "enabled",
+          "VolumeType": "gp3a"
+        },
+        "output": {
+          "AvailabilityZone": "us-east-1a",
+          "AvailabilityZoneId": "use1-az1",
+          "CreateTime": "2026-11-23T18:52:32.724Z",
+          "Iops": 3000,
+          "MultiAttachEnabled": false,
+          "Size": 100,
+          "SnapshotId": "",
+          "State": "creating",
+          "Throughput": 125,
+          "TrimOnAttach": "enabled",
+          "VolumeId": "vol-1234567890abcdef0",
+          "VolumeType": "gp3a"
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates a 100 GiB General Purpose SSD (gp3a) volume in the Availability Zone ``us-east-1a`` that reports TRIM support to the operating system when it is attached to an instance.",
+        "id": "ec2-create-volume-trim-1",
+        "title": "To create a volume that reports TRIM support"
+      },
+      {
+        "input": {
+          "AvailabilityZone": "us-east-1a",
+          "MultiAvailabilityZoneConfiguration": {
+            "ConfigurationType": "multi-az-1",
+            "StandbyAvailabilityZones": [
+              {
+                "AvailabilityZone": "us-east-1b"
+              }
+            ]
+          },
+          "Size": 100,
+          "VolumeType": "gp3"
+        },
+        "output": {
+          "AvailabilityZone": "us-east-1a",
+          "AvailabilityZoneId": "use1-az1",
+          "CreateTime": "2026-11-11T18:52:32.724Z",
+          "Iops": 3000,
+          "MultiAttachEnabled": false,
+          "MultiAvailabilityZoneConfiguration": {
+            "ConfigurationType": "multi-az-1",
+            "StandbyAvailabilityZones": [
+              {
+                "AvailabilityZone": "us-east-1b",
+                "AvailabilityZoneId": "use1-az2"
+              }
+            ]
+          },
+          "Size": 100,
+          "SnapshotId": "",
+          "State": "creating",
+          "Throughput": 125,
+          "VolumeId": "vol-1234567890abcdef0",
+          "VolumeType": "gp3"
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example creates a 100 GiB General Purpose SSD (gp3) Multi-AZ volume with its active replica in the Availability Zone ``us-east-1a`` and its standby replica in the Availability Zone ``us-east-1b``.",
+        "id": "ec2-create-volume-multi-az-1",
+        "title": "To create a Multi-AZ volume"
       }
     ],
     "CreateVpc": [
@@ -5489,6 +5566,96 @@
         "description": "This example describes the status for all volumes that are impaired. In this example output, there are no impaired volumes.",
         "id": "to-describe-the-status-of-impaired-volumes-1472507239821",
         "title": "To describe the status of impaired volumes"
+      },
+      {
+        "input": {
+          "VolumeIds": [
+            "vol-1234567890abcdef0"
+          ]
+        },
+        "output": {
+          "VolumeStatuses": [
+            {
+              "Actions": [ ],
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "Events": [ ],
+              "MultiAvailabilityZoneStatusDetails": {
+                "FailoverReadiness": "ready",
+                "ReplicationDataState": "in-sync"
+              },
+              "VolumeId": "vol-1234567890abcdef0",
+              "VolumeStatus": {
+                "Details": [
+                  {
+                    "Name": "io-enabled",
+                    "Status": "passed"
+                  },
+                  {
+                    "Name": "io-performance",
+                    "Status": "not-applicable"
+                  }
+                ],
+                "Status": "ok"
+              }
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.",
+        "id": "ec2-describe-volume-status-multi-az-1",
+        "title": "To describe the status of a Multi-AZ volume"
+      },
+      {
+        "input": {
+          "VolumeIds": [
+            "vol-1234567890abcdef0"
+          ]
+        },
+        "output": {
+          "VolumeStatuses": [
+            {
+              "Actions": [ ],
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "Events": [ ],
+              "MultiAvailabilityZoneStatusDetails": {
+                "CatchupProgress": 40,
+                "CatchupTotalBytes": 10737418240,
+                "FailoverReadiness": "not-ready",
+                "ReplicationDataState": "catching-up"
+              },
+              "VolumeId": "vol-1234567890abcdef0",
+              "VolumeStatus": {
+                "Details": [
+                  {
+                    "Name": "io-enabled",
+                    "Status": "passed"
+                  },
+                  {
+                    "Name": "io-performance",
+                    "Status": "not-applicable"
+                  }
+                ],
+                "Status": "ok"
+              }
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over until the catch-up completes.",
+        "id": "ec2-describe-volume-status-multi-az-2",
+        "title": "To describe the status of a Multi-AZ volume that is catching up"
       }
     ],
     "DescribeVolumes": [
@@ -5578,6 +5745,192 @@
         "description": "This example describes all volumes that are both attached to the instance with the ID i-1234567890abcdef0 and set to delete when the instance terminates.",
         "id": "to-describe-volumes-that-are-attached-to-a-specific-instance-1472506613578",
         "title": "To describe volumes that are attached to a specific instance"
+      },
+      {
+        "input": {
+          "VolumeIds": [
+            "vol-1234567890abcdef0"
+          ]
+        },
+        "output": {
+          "Volumes": [
+            {
+              "Attachments": [
+                {
+                  "AttachTime": "2026-11-23T19:02:11.000Z",
+                  "DeleteOnTermination": false,
+                  "Device": "/dev/sdf",
+                  "InstanceId": "i-1234567890abcdef0",
+                  "State": "attached",
+                  "TrimState": "enabled",
+                  "VolumeId": "vol-1234567890abcdef0"
+                }
+              ],
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "CreateTime": "2026-11-23T18:52:32.724Z",
+              "Encrypted": false,
+              "Iops": 3000,
+              "MultiAttachEnabled": false,
+              "Size": 100,
+              "SnapshotId": "",
+              "State": "in-use",
+              "Throughput": 125,
+              "TrimOnAttach": "enabled",
+              "VolumeId": "vol-1234567890abcdef0",
+              "VolumeType": "gp3a"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and the TrimState of its attachment to the instance ``i-1234567890abcdef0``.",
+        "id": "ec2-describe-volumes-trim-1",
+        "title": "To describe the TRIM setting and state of a volume"
+      },
+      {
+        "input": {
+          "VolumeIds": [
+            "vol-1234567890abcdef0"
+          ]
+        },
+        "output": {
+          "Volumes": [
+            {
+              "Attachments": [ ],
+              "AvailabilityZone": "us-east-1a",
+              "AvailabilityZoneId": "use1-az1",
+              "CreateTime": "2026-11-11T18:52:32.724Z",
+              "Encrypted": false,
+              "Iops": 3000,
+              "MultiAttachEnabled": false,
+              "MultiAvailabilityZoneConfiguration": {
+                "ConfigurationType": "multi-az-1",
+                "StandbyAvailabilityZones": [
+                  {
+                    "AvailabilityZone": "us-east-1b",
+                    "AvailabilityZoneId": "use1-az2"
+                  }
+                ]
+              },
+              "Size": 100,
+              "SnapshotId": "",
+              "State": "available",
+              "Throughput": 125,
+              "VolumeId": "vol-1234567890abcdef0",
+              "VolumeType": "gp3"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ configuration, which lists its standby Availability Zone.",
+        "id": "ec2-describe-volumes-multi-az-1",
+        "title": "To describe a Multi-AZ volume"
+      }
+    ],
+    "DescribeVolumesModifications": [
+      {
+        "input": {
+          "VolumeIds": [
+            "vol-1234567890abcdef0"
+          ]
+        },
+        "output": {
+          "VolumesModifications": [
+            {
+              "EndTime": "2026-11-23T20:16:37.000Z",
+              "ModificationState": "completed",
+              "OriginalIops": 3000,
+              "OriginalMultiAttachEnabled": false,
+              "OriginalSize": 100,
+              "OriginalThroughput": 125,
+              "OriginalTrimOnAttach": "enabled",
+              "OriginalVolumeType": "gp3a",
+              "Progress": 100,
+              "StartTime": "2026-11-23T20:15:10.000Z",
+              "TargetIops": 3000,
+              "TargetMultiAttachEnabled": false,
+              "TargetSize": 100,
+              "TargetThroughput": 125,
+              "TargetTrimOnAttach": "disabled",
+              "TargetVolumeType": "gp3a",
+              "VolumeId": "vol-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` from ``enabled`` to ``disabled``.",
+        "id": "ec2-describe-volumes-modifications-trim-1",
+        "title": "To describe a modification of the TRIM setting of a volume"
+      },
+      {
+        "input": {
+          "VolumeIds": [
+            "vol-1234567890abcdef0"
+          ]
+        },
+        "output": {
+          "VolumesModifications": [
+            {
+              "EndTime": "2026-11-11T20:42:37.000Z",
+              "ModificationState": "completed",
+              "OriginalIops": 3000,
+              "OriginalMultiAttachEnabled": false,
+              "OriginalMultiAvailabilityZoneConfiguration": {
+                "ConfigurationType": "multi-az-1",
+                "StandbyAvailabilityZones": [
+                  {
+                    "AvailabilityZone": "us-east-1b",
+                    "AvailabilityZoneId": "use1-az2"
+                  }
+                ]
+              },
+              "OriginalSize": 100,
+              "OriginalThroughput": 125,
+              "OriginalVolumeType": "gp3",
+              "Progress": 100,
+              "StartTime": "2026-11-11T20:15:10.000Z",
+              "TargetIops": 3000,
+              "TargetMultiAttachEnabled": false,
+              "TargetMultiAvailabilityZoneConfiguration": {
+                "ConfigurationType": "multi-az-1",
+                "StandbyAvailabilityZones": [
+                  {
+                    "AvailabilityZone": "us-east-1c",
+                    "AvailabilityZoneId": "use1-az4"
+                  }
+                ]
+              },
+              "TargetSize": 100,
+              "TargetThroughput": 125,
+              "TargetVolumeType": "gp3",
+              "VolumeId": "vol-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.",
+        "id": "ec2-describe-volumes-modifications-multi-az-1",
+        "title": "To describe a modification of a Multi-AZ volume"
       }
     ],
     "DescribeVpcAttribute": [
@@ -6316,6 +6669,158 @@
         "description": "This example modifies the specified subnet so that all instances launched into this subnet are assigned a public IP address.",
         "id": "ec2-modify-subnet-attribute-1",
         "title": "To change a subnet's public IP addressing behavior"
+      }
+    ],
+    "ModifyVolume": [
+      {
+        "input": {
+          "TrimOnAttach": "disabled",
+          "VolumeId": "vol-1234567890abcdef0"
+        },
+        "output": {
+          "VolumeModification": {
+            "ModificationState": "modifying",
+            "OriginalIops": 3000,
+            "OriginalMultiAttachEnabled": false,
+            "OriginalSize": 100,
+            "OriginalThroughput": 125,
+            "OriginalTrimOnAttach": "enabled",
+            "OriginalVolumeType": "gp3a",
+            "Progress": 0,
+            "StartTime": "2026-11-23T20:15:10.000Z",
+            "TargetIops": 3000,
+            "TargetMultiAttachEnabled": false,
+            "TargetSize": 100,
+            "TargetThroughput": 125,
+            "TargetTrimOnAttach": "disabled",
+            "TargetVolumeType": "gp3a",
+            "VolumeId": "vol-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example changes the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` to ``disabled``. The new setting applies the next time the volume is attached to an instance.",
+        "id": "ec2-modify-volume-trim-1",
+        "title": "To change the TRIM setting of a volume"
+      },
+      {
+        "input": {
+          "MultiAvailabilityZoneConfiguration": {
+            "StandbyAvailabilityZones": [
+              {
+                "AvailabilityZone": "us-east-1c"
+              }
+            ]
+          },
+          "VolumeId": "vol-1234567890abcdef0"
+        },
+        "output": {
+          "VolumeModification": {
+            "ModificationState": "modifying",
+            "OriginalIops": 3000,
+            "OriginalMultiAttachEnabled": false,
+            "OriginalMultiAvailabilityZoneConfiguration": {
+              "ConfigurationType": "multi-az-1",
+              "StandbyAvailabilityZones": [
+                {
+                  "AvailabilityZone": "us-east-1b",
+                  "AvailabilityZoneId": "use1-az2"
+                }
+              ]
+            },
+            "OriginalSize": 100,
+            "OriginalThroughput": 125,
+            "OriginalVolumeType": "gp3",
+            "Progress": 0,
+            "StartTime": "2026-11-11T20:15:10.000Z",
+            "TargetIops": 3000,
+            "TargetMultiAttachEnabled": false,
+            "TargetMultiAvailabilityZoneConfiguration": {
+              "ConfigurationType": "multi-az-1",
+              "StandbyAvailabilityZones": [
+                {
+                  "AvailabilityZone": "us-east-1c",
+                  "AvailabilityZoneId": "use1-az4"
+                }
+              ]
+            },
+            "TargetSize": 100,
+            "TargetThroughput": 125,
+            "TargetVolumeType": "gp3",
+            "VolumeId": "vol-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.",
+        "id": "ec2-modify-volume-multi-az-1",
+        "title": "To move the standby replica of a Multi-AZ volume to a different Availability Zone"
+      },
+      {
+        "input": {
+          "MultiAvailabilityZoneConfiguration": {
+            "ForceDetachStandby": true,
+            "StandbyAvailabilityZones": [
+              {
+                "AvailabilityZoneId": "use1-az4"
+              }
+            ]
+          },
+          "VolumeId": "vol-1234567890abcdef0"
+        },
+        "output": {
+          "VolumeModification": {
+            "ModificationState": "modifying",
+            "OriginalIops": 3000,
+            "OriginalMultiAttachEnabled": false,
+            "OriginalMultiAvailabilityZoneConfiguration": {
+              "ConfigurationType": "multi-az-1",
+              "StandbyAvailabilityZones": [
+                {
+                  "AvailabilityZone": "us-east-1b",
+                  "AvailabilityZoneId": "use1-az2"
+                }
+              ]
+            },
+            "OriginalSize": 100,
+            "OriginalThroughput": 125,
+            "OriginalVolumeType": "gp3",
+            "Progress": 0,
+            "StartTime": "2026-11-11T20:15:10.000Z",
+            "TargetIops": 3000,
+            "TargetMultiAttachEnabled": false,
+            "TargetMultiAvailabilityZoneConfiguration": {
+              "ConfigurationType": "multi-az-1",
+              "StandbyAvailabilityZones": [
+                {
+                  "AvailabilityZone": "us-east-1c",
+                  "AvailabilityZoneId": "use1-az4"
+                }
+              ]
+            },
+            "TargetSize": 100,
+            "TargetThroughput": 125,
+            "TargetVolumeType": "gp3",
+            "VolumeId": "vol-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` to the Availability Zone with the ID ``use1-az4``. Because the volume is attached to an instance in its current standby Availability Zone, the example force-detaches the volume from that instance as part of the move.",
+        "id": "ec2-modify-volume-multi-az-2",
+        "title": "To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone"
       }
     ],
     "ModifyVolumeAttribute": [

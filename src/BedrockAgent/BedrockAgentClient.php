@@ -334,6 +334,8 @@ use Aws\AwsClient;
  *         s3VectorsConfiguration?: array{vectorBucketArn?: string, indexArn?: string, indexName?: string, ...},
  *         ...,
  *     },
+ *     userContextModeForRetrieval?: 'API_INPUT_ONLY'|'IDENTITY_ENHANCED_SESSION'|'IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT',
+ *     trustedIdentitySources?: list<array{identityStoreArn?: string, identityProviderArn?: string, ...}>,
  *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
@@ -392,6 +394,8 @@ use Aws\AwsClient;
  *         s3VectorsConfiguration?: array{vectorBucketArn?: string, indexArn?: string, indexName?: string, ...},
  *         ...,
  *     },
+ *     userContextModeForRetrieval?: 'API_INPUT_ONLY'|'IDENTITY_ENHANCED_SESSION'|'IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT',
+ *     trustedIdentitySources?: list<array{identityStoreArn?: string, identityProviderArn?: string, ...}>,
  *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
@@ -1127,6 +1131,8 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     metadataConfigurations?: list<array{name?: string, type?: 'STRING'|'STRING_LIST', searchability?: 'DISABLED'|'ENABLED', ...}>,
+ *     userContextModeForRetrieval?: 'API_INPUT_ONLY'|'IDENTITY_ENHANCED_SESSION'|'IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT',
+ *     trustedIdentitySources?: list<array{identityStoreArn?: string, identityProviderArn?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateKnowledgeBaseAsync(array $args = [])
@@ -1185,6 +1191,8 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     metadataConfigurations?: list<array{name?: string, type?: 'STRING'|'STRING_LIST', searchability?: 'DISABLED'|'ENABLED', ...}>,
+ *     userContextModeForRetrieval?: 'API_INPUT_ONLY'|'IDENTITY_ENHANCED_SESSION'|'IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT',
+ *     trustedIdentitySources?: list<array{identityStoreArn?: string, identityProviderArn?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updatePrompt(array $args = [])
