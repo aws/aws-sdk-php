@@ -94,5 +94,6 @@ final class AwsCredentialSourceTest extends TestCase
         $this->assertSame('aws/aws-sdk-php-core', AwsCredentialSource::ECS_CONTAINER->moduleSuggestion());
         $this->assertSame('aws/aws-sdk-php-core', AwsCredentialSource::EC2_INSTANCE_METADATA->moduleSuggestion());
         $this->assertSame('', AwsCredentialSource::PROFILE_LOGIN->moduleSuggestion());
+        $this->assertSame('', AwsCredentialSource::PROFILE_LEGACY_SSO->moduleSuggestion());
     }
 }

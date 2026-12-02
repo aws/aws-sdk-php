@@ -93,8 +93,8 @@ enum AwsCredentialSource: string
             self::WEB_IDENTITY_TOKEN_ENV,
             self::PROFILE_ASSUME_ROLE,
             self::PROFILE_WEB_IDENTITY => 'aws/aws-sdk-php-credentials',
-            self::PROFILE_SSO_SESSION,
-            self::PROFILE_LEGACY_SSO => 'aws/aws-sdk-php-credentials',
+            self::PROFILE_SSO_SESSION => 'aws/aws-sdk-php-credentials',
+            self::PROFILE_LEGACY_SSO,
             self::PROFILE_LOGIN => '',
         };
     }
