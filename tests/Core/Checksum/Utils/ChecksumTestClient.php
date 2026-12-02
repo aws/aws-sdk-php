@@ -28,8 +28,8 @@ use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SchemaTraitRegistry;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Dynamic client for the checksum test model, built on the AWS client config.
@@ -50,7 +50,9 @@ final class ChecksumTestClient extends DynamicClient
     {
         return self::create(
             model: self::MODEL,
-            protocol: new RestJsonProtocol(),
+            protocols: [
+                RestJsonClientProtocol::ID => RestJsonClientProtocol::class
+            ],
             httpClient: new MockHttpClient(),
             endpoint: 'https://example.test',
             context: $responseChecksumValidation === null
@@ -80,7 +82,7 @@ final class ChecksumTestClient extends DynamicClient
         SmithyModel $model,
         string $serviceId,
         ?string $protocolId,
-        ?ProtocolInterface $protocol,
+        ClientProtocolInterface|string|null $protocol,
         ProtocolResolverInterface $protocolResolver,
         ?HttpClientInterface $httpClient,
         ?TransportInterface $transport,
@@ -99,7 +101,9 @@ final class ChecksumTestClient extends DynamicClient
         unset($context[self::RESPONSE_VALIDATION]);
 
         return new AwsDynamicClientConfig(
-            resolvedProtocol: $protocol,
+            resolvedProtocol: \is_string($protocol)
+                ? throw new \LogicException('Pass a protocol instance.')
+                : $protocol,
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             resolvedEndpointResolver: $endpointResolver,

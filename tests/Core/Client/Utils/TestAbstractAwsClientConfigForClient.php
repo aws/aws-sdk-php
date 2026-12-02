@@ -14,17 +14,17 @@ use Smithy\Client\Endpoint\EndpointResolverInterface;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Core\Endpoint\Endpoint;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * AWS client config with fixed defaults for AbstractAwsClient tests.
  */
 final class TestAbstractAwsClientConfigForClient extends AbstractAwsClientConfig
 {
-    protected function createProtocol(): ProtocolInterface
+    protected function createProtocol(): ClientProtocolInterface
     {
-        return new RestJsonProtocol();
+        return new RestJsonClientProtocol(TestRestJsonService::instance());
     }
 
     protected function getHttpClient(): HttpClientInterface

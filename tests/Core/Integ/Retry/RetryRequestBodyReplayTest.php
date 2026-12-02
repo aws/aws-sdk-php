@@ -39,7 +39,7 @@ use Smithy\Http\Message\{
     Response,
     Uri
 };
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * End-to-end tests for request body replay across AWS retries.
@@ -363,7 +363,7 @@ final class RetryRequestBodyReplayTest extends TestCase
     }
 
     private function createClient(
-        ProtocolInterface $protocol,
+        ClientProtocolInterface $protocol,
         HttpClientInterface $httpClient,
         RetryStrategyInterface $retryStrategy,
         string $endpoint = 'https://example.test',

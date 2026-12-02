@@ -31,9 +31,9 @@ use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestXmlProtocol;
+use Smithy\Protocol\Aws\RestXmlClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 use Smithy\Protocol\HttpPathLabelPolicy;
-use Smithy\Protocol\ProtocolInterface;
 use Smithy\Protocol\ProtocolSettings;
 
 /**
@@ -128,7 +128,7 @@ final class S3ClientConfig extends AbstractAwsClientConfig
         ?HttpClientInterface $httpClient = null,
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
@@ -298,14 +298,14 @@ final class S3ClientConfig extends AbstractAwsClientConfig
         );
     }
 
-    protected function createProtocol(): ProtocolInterface
+    protected function createProtocol(): ClientProtocolInterface
     {
         $settings = new ProtocolSettings(
             HttpPathLabelPolicy::PreserveGreedySegments
         );
 
-        return new RestXmlProtocol(
-            'http://s3.amazonaws.com/doc/2006-03-01/',
+        return new RestXmlClientProtocol(
+            S3Service::instance(),
             $settings
         );
     }

@@ -31,13 +31,13 @@ use Smithy\Core\Exception\ErrorFault;
 use Smithy\Core\Model\SmithyModel;
 use Smithy\Core\Retry\RetrySafety;
 use Smithy\Protocol\Aws\{
-    AwsJson1_0Protocol,
-    AwsJson1_1Protocol,
+    AwsJson1_0ClientProtocol,
+    AwsJson1_1ClientProtocol,
     AwsProtocolException,
-    AwsQueryProtocol,
-    Ec2QueryProtocol,
-    RestJsonProtocol,
-    RestXmlProtocol
+    AwsQueryClientProtocol,
+    Ec2QueryClientProtocol,
+    RestJsonClientProtocol,
+    RestXmlClientProtocol
 };
 
 #[CoversClass(AwsDynamicClient::class)]
@@ -93,7 +93,7 @@ final class AwsDynamicClientTest extends TestCase
             || $protocolId === 'aws.protocols#awsJson1_1'
         ) {
             self::assertSame(
-                'ModeledTarget.Echo',
+                'TestService.Echo',
                 $request->getHeaderLine('X-Amz-Target')
             );
             self::assertNull(
@@ -123,28 +123,28 @@ final class AwsDynamicClientTest extends TestCase
     public static function awsProtocols(): iterable
     {
         yield 'awsJson1_0' => [
-            AwsJson1_0Protocol::ID,
-            AwsJson1_0Protocol::class
+            AwsJson1_0ClientProtocol::ID,
+            AwsJson1_0ClientProtocol::class
         ];
         yield 'awsJson1_1' => [
-            AwsJson1_1Protocol::ID,
-            AwsJson1_1Protocol::class
+            AwsJson1_1ClientProtocol::ID,
+            AwsJson1_1ClientProtocol::class
         ];
         yield 'restJson1' => [
-            RestJsonProtocol::ID,
-            RestJsonProtocol::class
+            RestJsonClientProtocol::ID,
+            RestJsonClientProtocol::class
         ];
         yield 'restXml' => [
-            RestXmlProtocol::ID,
-            RestXmlProtocol::class
+            RestXmlClientProtocol::ID,
+            RestXmlClientProtocol::class
         ];
         yield 'awsQuery' => [
-            AwsQueryProtocol::ID,
-            AwsQueryProtocol::class
+            AwsQueryClientProtocol::ID,
+            AwsQueryClientProtocol::class
         ];
         yield 'ec2Query' => [
-            Ec2QueryProtocol::ID,
-            Ec2QueryProtocol::class
+            Ec2QueryClientProtocol::ID,
+            Ec2QueryClientProtocol::class
         ];
     }
 
@@ -152,7 +152,7 @@ final class AwsDynamicClientTest extends TestCase
     {
         $http = (new MockHttpClient())->willReturn('');
         $client = AwsDynamicClient::create(
-            model: $this->model(RestJsonProtocol::ID),
+            model: $this->model(RestJsonClientProtocol::ID),
             endpoint: 'https://example.amazonaws.com',
             httpClient: $http,
             region: 'us-west-2',
@@ -171,7 +171,7 @@ final class AwsDynamicClientTest extends TestCase
     {
         $http = (new MockHttpClient())->fallbackResponse('', 200);
         $client = AwsDynamicClient::create(
-            model: $this->model(RestJsonProtocol::ID, waiter: true),
+            model: $this->model(RestJsonClientProtocol::ID, waiter: true),
             endpoint: 'https://example.amazonaws.com',
             httpClient: $http,
             region: 'us-west-2',
@@ -188,28 +188,6 @@ final class AwsDynamicClientTest extends TestCase
             $waiterHeader ?? ''
         );
         self::assertStringNotContainsString(',B', $directHeader ?? '');
-    }
-
-    public function testAwsJsonTargetFallsBackToServiceName(): void
-    {
-        $http = (new MockHttpClient())->willReturn('');
-        $client = AwsDynamicClient::create(
-            model: $this->model(
-                'aws.protocols#awsJson1_1',
-                targetPrefix: null
-            ),
-            endpoint: 'https://example.amazonaws.com',
-            httpClient: $http,
-            region: 'us-west-2',
-            credentials: new AwsCredentials('AKID', 'SECRET')
-        );
-
-        $client->call('Echo');
-
-        self::assertSame(
-            'TestService.Echo',
-            $http->getLastRequest()?->getHeaderLine('X-Amz-Target')
-        );
     }
 
     public function testInfersSigV4WhenAuthDefinitionShapesAreMissing(): void
@@ -337,7 +315,7 @@ final class AwsDynamicClientTest extends TestCase
     {
         $http = (new MockHttpClient())->willReturn('');
         $client = AwsDynamicClient::create(
-            model: $this->model(RestJsonProtocol::ID),
+            model: $this->model(RestJsonClientProtocol::ID),
             endpoint: 'https://custom.example.test',
             httpClient: $http,
             region: 'us-west-2',
@@ -640,6 +618,22 @@ final class AwsDynamicClientTest extends TestCase
         );
     }
 
+    public function testS3ClientKeepsSlashesInObjectKeys(): void
+    {
+        $http = (new MockHttpClient())->willReturn('');
+        $client = $this->s3AddressingClient($http);
+
+        $client->call(
+            'GetObject',
+            ['Bucket' => 'bucket-name', 'Key' => 'photos//2026/./a/']
+        );
+
+        self::assertSame(
+            '/photos//2026/./a/',
+            $http->getLastRequest()?->getUri()->getPath()
+        );
+    }
+
     public function testS3ClientRejectsPathStyleWithAccelerateAtCreation(): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -656,7 +650,7 @@ final class AwsDynamicClientTest extends TestCase
     public function testNonS3ClientOmitsS3ErrorInterceptor(): void
     {
         $client = AwsDynamicClient::create(
-            model: $this->model(RestXmlProtocol::ID),
+            model: $this->model(RestXmlClientProtocol::ID),
             endpoint: 'https://example.amazonaws.com',
             httpClient: new MockHttpClient(),
             region: 'us-west-2',
@@ -856,13 +850,11 @@ final class AwsDynamicClientTest extends TestCase
 
     /**
      * @param array<string, mixed>|null $endpointBdd
-     * @param string|null $targetPrefix AWS JSON target prefix.
      */
     private function model(
         string $protocolId,
         ?array $endpointBdd = null,
         bool $usesBearerAuth = false,
-        ?string $targetPrefix = 'ModeledTarget',
         bool $includeAuthMetadata = true,
         bool $unsignedPayload = false,
         bool $waiter = false
@@ -893,13 +885,6 @@ final class AwsDynamicClientTest extends TestCase
                 'code' => 200
             ];
         }
-        $protocolTrait = [];
-        if (($protocolId === 'aws.protocols#awsJson1_0'
-                || $protocolId === 'aws.protocols#awsJson1_1')
-            && $targetPrefix !== null
-        ) {
-            $protocolTrait['targetPrefix'] = $targetPrefix;
-        }
         $serviceTraits = [
             'aws.api#service' => [
                 'sdkId' => 'Test Service',
@@ -908,7 +893,7 @@ final class AwsDynamicClientTest extends TestCase
             'aws.auth#sigv4' => [
                 'name' => 'testservice'
             ],
-            $protocolId => $protocolTrait,
+            $protocolId => [],
             'smithy.api#xmlNamespace' => [
                 'uri' => 'https://example.com/'
             ]

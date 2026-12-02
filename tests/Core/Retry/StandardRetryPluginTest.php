@@ -37,7 +37,7 @@ use Smithy\Core\Retry\RetrySafety;
 use Smithy\Http\Client\Exception\HttpException;
 use Smithy\Http\Client\HttpClientTransport;
 use Smithy\Http\Message\{Request, Response, Uri};
-use Smithy\Protocol\Aws\RestJsonProtocol;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
 
 final class StandardRetryPluginTest extends TestCase
 {
@@ -123,7 +123,7 @@ final class StandardRetryPluginTest extends TestCase
     public function testResolvesZeroForNonAwsConfig(): void
     {
         $config = new ClientConfig(
-            protocol: new RestJsonProtocol(),
+            protocol: RestJsonClientProtocol::class,
             transport: new HttpClientTransport(new MockHttpClient()),
             endpointResolver: new StaticEndpointResolver(
                 new Endpoint('https://example.test')

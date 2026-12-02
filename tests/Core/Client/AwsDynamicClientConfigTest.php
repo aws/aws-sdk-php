@@ -18,6 +18,7 @@ use Aws\Tests\Core\Integ\Retry\Utils\{
     TestInput,
     TestOperation
 };
+use Aws\Tests\Core\Client\Utils\TestRestJsonService;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
@@ -35,14 +36,14 @@ use Smithy\Client\Protocol\ProtocolResolver;
 use Smithy\Core\Endpoint\Endpoint;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientTransport;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 final class AwsDynamicClientConfigTest extends TestCase
 {
     public function testExposesResolvedMachinery(): void
     {
-        $protocol = new RestJsonProtocol();
+        $protocol = new RestJsonClientProtocol(TestRestJsonService::instance());
         $endpointResolver = $this->endpointResolver();
         $config = $this->createConfig(
             protocol: $protocol,
@@ -120,7 +121,7 @@ final class AwsDynamicClientConfigTest extends TestCase
     public function testDefaultHttpClientIsCurlClient(): void
     {
         $config = new AwsDynamicClientConfig(
-            resolvedProtocol: new RestJsonProtocol(),
+            resolvedProtocol: new RestJsonClientProtocol(TestRestJsonService::instance()),
             protocolResolver: new ProtocolResolver(),
             protocolId: null,
             resolvedEndpointResolver: $this->endpointResolver(),
@@ -139,7 +140,7 @@ final class AwsDynamicClientConfigTest extends TestCase
 
     public function testCopyKeepsMachineryAndSigV4Scheme(): void
     {
-        $protocol = new RestJsonProtocol();
+        $protocol = new RestJsonClientProtocol(TestRestJsonService::instance());
         $endpointResolver = $this->endpointResolver();
         $config = $this->createConfig(
             protocol: $protocol,
@@ -588,7 +589,7 @@ final class AwsDynamicClientConfigTest extends TestCase
      * @param list<\Smithy\Auth\AuthSchemeInterface> $supportedAuthSchemes
      */
     private function createConfig(
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?EndpointResolverInterface $endpointResolver = null,
         string $signingName = 'example',
         bool $enableSigV4 = true,
@@ -599,7 +600,7 @@ final class AwsDynamicClientConfigTest extends TestCase
     ): AwsDynamicClientConfig
     {
         return new AwsDynamicClientConfig(
-            resolvedProtocol: $protocol ?? new RestJsonProtocol(),
+            resolvedProtocol: $protocol ?? new RestJsonClientProtocol(TestRestJsonService::instance()),
             protocolResolver: new ProtocolResolver(),
             protocolId: null,
             resolvedEndpointResolver: $endpointResolver
@@ -623,7 +624,7 @@ final class AwsDynamicClientConfigTest extends TestCase
     private function configWith(array $arguments): AwsDynamicClientConfig
     {
         return new AwsDynamicClientConfig(...[
-            'resolvedProtocol' => new RestJsonProtocol(),
+            'resolvedProtocol' => new RestJsonClientProtocol(TestRestJsonService::instance()),
             'protocolResolver' => new ProtocolResolver(),
             'protocolId' => null,
             'resolvedEndpointResolver' => $this->endpointResolver(),

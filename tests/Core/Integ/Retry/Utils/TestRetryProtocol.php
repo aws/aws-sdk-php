@@ -27,12 +27,12 @@ use Smithy\Http\Message\{
     Request,
     Uri
 };
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Protocol that sends a fixed body and can fail on server errors.
  */
-final class TestRetryProtocol implements ProtocolInterface
+final class TestRetryProtocol implements ClientProtocolInterface
 {
     public function getId(): string
     {

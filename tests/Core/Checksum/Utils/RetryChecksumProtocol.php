@@ -24,12 +24,12 @@ use Smithy\Http\Message\{
     Request,
     Uri
 };
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Protocol that sends a fixed body and fails on server errors.
  */
-final class RetryChecksumProtocol implements ProtocolInterface
+final class RetryChecksumProtocol implements ClientProtocolInterface
 {
     public function getId(): string
     {

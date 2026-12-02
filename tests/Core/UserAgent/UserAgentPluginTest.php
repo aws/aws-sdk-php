@@ -18,7 +18,7 @@ use Smithy\Client\Dynamic\DynamicClient;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
 use Smithy\Client\Plugin\{PluginCollection, PluginPhase};
 use Smithy\Client\Retry\StandardRetryStrategy;
-use Smithy\Protocol\Aws\RestJsonProtocol;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
 
 final class UserAgentPluginTest extends TestCase
 {
@@ -335,7 +335,7 @@ final class UserAgentPluginTest extends TestCase
     {
         $config = DynamicClient::create(
             model: UserAgentTestClient::MODEL,
-            protocol: new RestJsonProtocol(),
+            protocol: RestJsonClientProtocol::class,
             httpClient: new MockHttpClient(),
             endpoint: 'https://example.test'
         )->getConfig();

@@ -7,18 +7,18 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.2",
-        "smithy/auth": "^0.1.0-RC.6",
-        "smithy/client": "^0.1.0-RC.6",
-        "smithy/core": "^0.1.0-RC.6",
-        "smithy/http": "^0.1.0-RC.6",
-        "smithy/protocol": "^0.1.0-RC.6",
-        "smithy/protocol-aws": "^0.1.0-RC.6"
+        "smithy/auth": "^0.1.0-RC.7",
+        "smithy/client": "^0.1.0-RC.7",
+        "smithy/core": "^0.1.0-RC.7",
+        "smithy/http": "^0.1.0-RC.7",
+        "smithy/protocol": "^0.1.0-RC.7",
+        "smithy/protocol-aws": "^0.1.0-RC.7"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.3",
         "phpunit/phpunit": "^11.0",
-        "smithy/async": "^0.1.0-RC.6",
-        "smithy/codegen": "^0.1.0-RC.6"
+        "smithy/async": "^0.1.0-RC.7",
+        "smithy/codegen": "^0.1.0-RC.7"
     },
     "autoload": {
         "psr-4": {
