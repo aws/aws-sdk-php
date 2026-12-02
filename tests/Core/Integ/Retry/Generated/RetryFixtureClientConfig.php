@@ -23,12 +23,12 @@ use Smithy\Client\Retry\RetryStrategyInterface;
 use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 
 final class RetryFixtureClientConfig extends AbstractAwsClientConfig
 {
     public function __construct(
-        private readonly ProtocolInterface $protocolInstance,
+        private readonly ClientProtocolInterface $protocolInstance,
         private readonly EndpointResolverInterface $endpointResolverInstance,
         private readonly HttpClientInterface $resolvedHttpClientInstance,
         string $region,
@@ -41,7 +41,7 @@ final class RetryFixtureClientConfig extends AbstractAwsClientConfig
         array $context = [],
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
@@ -73,7 +73,7 @@ final class RetryFixtureClientConfig extends AbstractAwsClientConfig
         );
     }
 
-    protected function createProtocol(): ProtocolInterface
+    protected function createProtocol(): ClientProtocolInterface
     {
         return $this->protocolInstance;
     }

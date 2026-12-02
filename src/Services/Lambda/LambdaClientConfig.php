@@ -27,8 +27,8 @@ use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Configuration for {@see LambdaClient}.
@@ -60,7 +60,7 @@ final class LambdaClientConfig extends AbstractAwsClientConfig
         ?HttpClientInterface $httpClient = null,
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
@@ -191,9 +191,9 @@ final class LambdaClientConfig extends AbstractAwsClientConfig
         );
     }
 
-    protected function createProtocol(): ProtocolInterface
+    protected function createProtocol(): ClientProtocolInterface
     {
-        return new RestJsonProtocol();
+        return new RestJsonClientProtocol(LambdaService::instance());
     }
 
     protected function getHttpClient(): HttpClientInterface

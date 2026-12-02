@@ -32,16 +32,16 @@ use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\AwsJson1_0Protocol;
-use Smithy\Protocol\Aws\AwsJson1_1Protocol;
-use Smithy\Protocol\Aws\AwsQueryProtocol;
-use Smithy\Protocol\Aws\Ec2QueryProtocol;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\Aws\RestXmlProtocol;
+use Smithy\Protocol\Aws\AwsJson1_0ClientProtocol;
+use Smithy\Protocol\Aws\AwsJson1_1ClientProtocol;
+use Smithy\Protocol\Aws\AwsQueryClientProtocol;
+use Smithy\Protocol\Aws\Ec2QueryClientProtocol;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\Aws\RestXmlClientProtocol;
 use Smithy\Protocol\HttpPathLabelPolicy;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 use Smithy\Protocol\ProtocolSettings;
-use Smithy\Protocol\RpcV2\RpcV2CborProtocol;
+use Smithy\Protocol\Aws\AwsRpcV2CborClientProtocol;
 
 /**
  * Generate an AWS service-specific client configuration type.
@@ -103,6 +103,7 @@ final class AwsClientConfigGenerator
             $serviceShapeId,
             $service,
             $traits,
+            $shortName . 'Service',
             $requiresPathPreservation
         );
         $signingName = $this->resolveSigningName($serviceShapeId, $traits);
@@ -212,7 +213,7 @@ final class AwsClientConfigGenerator
             ServiceInterface::class,
             HttpClientInterface::class,
             CurlClient::class,
-            ProtocolInterface::class,
+            ClientProtocolInterface::class,
             RequestChecksumCalculation::class,
             ResponseChecksumValidation::class
         ];
@@ -360,7 +361,7 @@ final class AwsClientConfigGenerator
             '?HttpClientInterface $httpClient = null,',
             '?PluginState $pluginState = null,',
             '?TransportInterface $transport = null,',
-            '?ProtocolInterface $protocol = null,',
+            '?ClientProtocolInterface $protocol = null,',
             '?ProtocolResolverInterface $protocolResolver = null,',
             '?string $protocolId = null,',
             '?ServiceInterface $service = null,',
@@ -501,7 +502,7 @@ final class AwsClientConfigGenerator
     ): void
     {
         $writer->writeLine(
-            'protected function createProtocol(): ProtocolInterface'
+            'protected function createProtocol(): ClientProtocolInterface'
         );
         $writer->openBlock('{');
         if ($requiresPathPreservation) {
@@ -638,6 +639,7 @@ final class AwsClientConfigGenerator
         string $serviceShapeId,
         array $service,
         array $traits,
+        string $serviceClass,
         bool $requiresPathPreservation
     ): array
     {
@@ -665,71 +667,44 @@ final class AwsClientConfigGenerator
             );
         }
 
-        return match ($selectedProtocol) {
+        [$class, $name] = match ($selectedProtocol) {
             self::AWS_JSON_1_0 => [
-                'class' => AwsJson1_0Protocol::class,
-                'expression' => 'new AwsJson1_0Protocol()'
+                AwsJson1_0ClientProtocol::class,
+                'AwsJson1_0ClientProtocol'
             ],
             self::AWS_JSON_1_1 => [
-                'class' => AwsJson1_1Protocol::class,
-                'expression' => 'new AwsJson1_1Protocol()'
+                AwsJson1_1ClientProtocol::class,
+                'AwsJson1_1ClientProtocol'
             ],
             self::AWS_QUERY => [
-                'class' => AwsQueryProtocol::class,
-                'expression' => "new AwsQueryProtocol('"
-                    . $this->escape((string) $version)
-                    . "')"
+                AwsQueryClientProtocol::class,
+                'AwsQueryClientProtocol'
             ],
             self::EC2_QUERY => [
-                'class' => Ec2QueryProtocol::class,
-                'expression' => "new Ec2QueryProtocol('"
-                    . $this->escape((string) $version)
-                    . "')"
+                Ec2QueryClientProtocol::class,
+                'Ec2QueryClientProtocol'
             ],
             self::REST_JSON => [
-                'class' => RestJsonProtocol::class,
-                'expression' => 'new RestJsonProtocol()'
+                RestJsonClientProtocol::class,
+                'RestJsonClientProtocol'
             ],
             self::REST_XML => [
-                'class' => RestXmlProtocol::class,
-                'expression' => $this->restXmlExpression(
-                    $traits,
-                    $requiresPathPreservation
-                )
+                RestXmlClientProtocol::class,
+                'RestXmlClientProtocol'
             ],
             self::RPC_V2_CBOR => [
-                'class' => RpcV2CborProtocol::class,
-                'expression' => 'new RpcV2CborProtocol()'
+                AwsRpcV2CborClientProtocol::class,
+                'AwsRpcV2CborClientProtocol'
             ]
         };
-    }
+        $service = "{$serviceClass}::instance()";
 
-    /**
-     * @param array<string, mixed> $traits
-     */
-    private function restXmlExpression(
-        array $traits,
-        bool $requiresPathPreservation
-    ): string
-    {
-        $namespace = $traits['smithy.api#xmlNamespace'] ?? null;
-        $uri = \is_array($namespace) ? ($namespace['uri'] ?? null) : null;
-        $arguments = [];
-        if (\is_string($uri) && $uri !== '') {
-            $arguments[] = "'" . $this->escape($uri) . "'";
-        }
-        if ($requiresPathPreservation) {
-            $arguments[] = '$settings';
-        }
-
-        if ($requiresPathPreservation) {
-            return "new RestXmlProtocol(\n"
-                . '    '
-                . \implode(",\n    ", $arguments)
-                . "\n)";
-        }
-
-        return 'new RestXmlProtocol(' . \implode(', ', $arguments) . ')';
+        return [
+            'class' => $class,
+            'expression' => $requiresPathPreservation
+                ? "new {$name}(\n    {$service},\n    \$settings\n)"
+                : "new {$name}({$service})"
+        ];
     }
 
     /**

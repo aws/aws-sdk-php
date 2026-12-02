@@ -27,8 +27,8 @@ use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\Ec2QueryProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\Ec2QueryClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Configuration for {@see Ec2Client}.
@@ -60,7 +60,7 @@ final class Ec2ClientConfig extends AbstractAwsClientConfig
         ?HttpClientInterface $httpClient = null,
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
@@ -191,9 +191,9 @@ final class Ec2ClientConfig extends AbstractAwsClientConfig
         );
     }
 
-    protected function createProtocol(): ProtocolInterface
+    protected function createProtocol(): ClientProtocolInterface
     {
-        return new Ec2QueryProtocol('2016-11-15');
+        return new Ec2QueryClientProtocol(Ec2Service::instance());
     }
 
     protected function getHttpClient(): HttpClientInterface

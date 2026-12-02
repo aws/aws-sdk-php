@@ -182,8 +182,8 @@ final class AwsClientConfigGeneratorTest extends TestCase
             $file->content
         );
         self::assertStringContainsString(
-            "return new RestXmlProtocol(\n"
-                . "            'http://s3.amazonaws.com/doc/2006-03-01/',\n"
+            "return new RestXmlClientProtocol(\n"
+                . "            S3Service::instance(),\n"
                 . "            \$settings\n"
                 . '        );',
             $file->content

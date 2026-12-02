@@ -85,7 +85,7 @@ final class AwsCodeGeneratorTest extends TestCase
             $config
         );
         self::assertStringContainsString(
-            "new AwsQueryProtocol('2024-01-01')",
+            'new AwsQueryClientProtocol(ExampleService::instance())',
             $config
         );
         self::assertStringContainsString(

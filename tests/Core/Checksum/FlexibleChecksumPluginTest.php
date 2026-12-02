@@ -20,7 +20,7 @@ use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Core\Endpoint\Endpoint;
 use Smithy\Http\Client\HttpClientTransport;
-use Smithy\Protocol\Aws\RestJsonProtocol;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
 
 final class FlexibleChecksumPluginTest extends TestCase
 {
@@ -61,7 +61,7 @@ final class FlexibleChecksumPluginTest extends TestCase
     public function testLeavesNonAwsConfigUnchanged(): void
     {
         $config = new ClientConfig(
-            protocol: new RestJsonProtocol(),
+            protocol: RestJsonClientProtocol::class,
             transport: new HttpClientTransport(new MockHttpClient()),
             endpointResolver: new StaticEndpointResolver(
                 new Endpoint('https://example.test')

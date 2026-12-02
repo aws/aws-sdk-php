@@ -24,7 +24,10 @@ use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestXmlClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
+use Smithy\Protocol\HttpPathLabelPolicy;
+use Smithy\Protocol\ProtocolSettings;
 
 /**
  * AWS configuration resolved from a runtime Smithy service model.
@@ -50,7 +53,7 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
      *     `$resolvedEndpointResolver` and `$endpoint` are set.
      */
     public function __construct(
-        private readonly ?ProtocolInterface $resolvedProtocol,
+        private readonly ?ClientProtocolInterface $resolvedProtocol,
         ProtocolResolverInterface $protocolResolver,
         ?string $protocolId,
         private readonly ?EndpointResolverInterface $resolvedEndpointResolver,
@@ -235,7 +238,36 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
         );
     }
 
-    protected function createProtocol(): ProtocolInterface
+    /**
+     * Resolve the modeled protocol, keeping S3 object keys as given.
+     *
+     * @internal Called while constructing a client.
+     */
+    public function resolveProtocol(): static
+    {
+        $config = parent::resolveProtocol();
+        $service = $config->service;
+        if ($this->hasExplicitProtocol()
+            || $service === null
+            || !$config->protocol instanceof RestXmlClientProtocol
+            || !self::isS3($service)
+        ) {
+            return $config;
+        }
+
+        // S3 keys may hold empty and dot segments, so greedy labels keep them.
+        return $config->copyWith([
+            'protocol' => new RestXmlClientProtocol(
+                $service,
+                new ProtocolSettings(
+                    HttpPathLabelPolicy::PreserveGreedySegments
+                )
+            ),
+            'protocolIsExplicit' => false
+        ]);
+    }
+
+    protected function createProtocol(): ClientProtocolInterface
     {
         return $this->resolvedProtocol ?? throw new \LogicException(
             'Dynamic client protocol has not been resolved.'
@@ -255,6 +287,16 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
     protected function getSigningName(): string
     {
         return $this->resolvedSigningName;
+    }
+
+    /**
+     * Return true when the service's `aws.api#service` SDK ID is `S3`.
+     */
+    private static function isS3(ServiceInterface $service): bool
+    {
+        $trait = $service->getSchema()->getTraitById('aws.api#service');
+
+        return \is_array($trait) && ($trait['sdkId'] ?? null) === 'S3';
     }
 
     /**
