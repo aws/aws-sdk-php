@@ -502,7 +502,8 @@ class AuthSelectionMiddlewareTest extends TestCase
         string $clientClass,
         string $operation,
         array $args
-    ): void {
+    ): void
+    {
         $calls = 0;
         $error = new \Aws\Exception\CredentialsException('no creds');
         $client = new $clientClass([
