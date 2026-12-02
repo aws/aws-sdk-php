@@ -25,8 +25,8 @@ use Smithy\Client\Retry\RetryStrategyInterface;
 use Smithy\Core\Model\SmithyModel;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Dynamic client for the user agent test model, built on a SigV4 AWS
@@ -57,7 +57,9 @@ final class UserAgentTestClient extends DynamicClient
     {
         return self::create(
             model: self::MODEL,
-            protocol: new RestJsonProtocol(),
+            protocols: [
+                RestJsonClientProtocol::ID => RestJsonClientProtocol::class
+            ],
             httpClient: $httpClient,
             endpoint: 'https://example.test',
             retryStrategy: $retryStrategy,
@@ -93,7 +95,7 @@ final class UserAgentTestClient extends DynamicClient
         SmithyModel $model,
         string $serviceId,
         ?string $protocolId,
-        ?ProtocolInterface $protocol,
+        ClientProtocolInterface|string|null $protocol,
         ProtocolResolverInterface $protocolResolver,
         ?HttpClientInterface $httpClient,
         ?TransportInterface $transport,

@@ -40,7 +40,7 @@ use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\HttpClientInterface;
 use Smithy\Http\Client\HttpClientTransport;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * AWS-specific extension of {@see AbstractClientConfig}.
@@ -178,7 +178,7 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
      * @param PluginState|null $pluginState Internal plugin application state.
      * @param TransportInterface|null $transport Transport implementation for
      *     serialized protocol messages. Mutually exclusive with `$httpClient`.
-     * @param ProtocolInterface|null $protocol Explicit protocol override.
+     * @param ClientProtocolInterface|null $protocol Explicit protocol override.
      * @param ProtocolResolverInterface|null $protocolResolver Selects a
      *     modeled protocol when no explicit implementation is configured.
      * @param string|null $protocolId Explicit modeled protocol shape ID.
@@ -216,7 +216,7 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
         ?HttpClientInterface $httpClient = null,
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
@@ -363,10 +363,10 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
     }
 
     /**
-     * Wire-format protocol. Hardcoded per service — S3 → `RestXmlProtocol`,
+     * Wire-format protocol. Hardcoded per service — S3 → `RestXmlClientProtocol`,
      * DynamoDB → `AwsJsonProtocol`, and so on.
      */
-    abstract protected function createProtocol(): ProtocolInterface;
+    abstract protected function createProtocol(): ClientProtocolInterface;
 
     /**
      * Factory for the SDK's default HTTP transport.

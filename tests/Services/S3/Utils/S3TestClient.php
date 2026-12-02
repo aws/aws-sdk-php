@@ -24,8 +24,8 @@ use Smithy\Client\Retry\RetryStrategyInterface;
 use Smithy\Core\Model\SmithyModel;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestXmlProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestXmlClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Dynamic client for the S3 test model, built on the AWS client config.
@@ -47,7 +47,9 @@ final class S3TestClient extends DynamicClient
     {
         return self::create(
             model: self::MODEL,
-            protocol: new RestXmlProtocol(),
+            protocols: [
+                RestXmlClientProtocol::ID => RestXmlClientProtocol::class
+            ],
             httpClient: $httpClient,
             endpoint: 'https://s3.us-east-1.amazonaws.com',
             context: $context,
@@ -75,7 +77,7 @@ final class S3TestClient extends DynamicClient
         SmithyModel $model,
         string $serviceId,
         ?string $protocolId,
-        ?ProtocolInterface $protocol,
+        ClientProtocolInterface|string|null $protocol,
         ProtocolResolverInterface $protocolResolver,
         ?HttpClientInterface $httpClient,
         ?TransportInterface $transport,
@@ -91,7 +93,9 @@ final class S3TestClient extends DynamicClient
     ): AbstractClientConfig
     {
         return new AwsDynamicClientConfig(
-            resolvedProtocol: $protocol,
+            resolvedProtocol: \is_string($protocol)
+                ? throw new \LogicException('Pass a protocol instance.')
+                : $protocol,
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             resolvedEndpointResolver: $endpointResolver,

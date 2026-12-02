@@ -32,7 +32,7 @@ use Smithy\Client\ClientConfig;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Core\Endpoint\Endpoint;
 use Smithy\Http\Client\HttpClientTransport;
-use Smithy\Protocol\Aws\RestJsonProtocol;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
 
 final class AwsClientConfigPluginTest extends TestCase
 {
@@ -48,7 +48,7 @@ final class AwsClientConfigPluginTest extends TestCase
     {
         $config = new ClientConfig(
             transport: new HttpClientTransport(new MockHttpClient()),
-            protocol: new RestJsonProtocol(),
+            protocol: RestJsonClientProtocol::class,
             endpointResolver: new StaticEndpointResolver(
                 new Endpoint('https://a.test')
             )

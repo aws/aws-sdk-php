@@ -30,7 +30,7 @@ use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Http\Client\HttpClientTransport;
 use Smithy\Protocol\Aws\AwsDocumentException;
-use Smithy\Protocol\Aws\RestJsonProtocol;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
 
 final class InvalidateCredentialsInterceptorTest extends TestCase
 {
@@ -178,7 +178,7 @@ final class InvalidateCredentialsInterceptorTest extends TestCase
                 transport: new HttpClientTransport(new MockHttpClient()),
                 endpointResolver:
                     $this->createStub(EndpointResolverInterface::class),
-                protocol: new RestJsonProtocol()
+                protocol: RestJsonClientProtocol::class
             ),
             null,
             null,

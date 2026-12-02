@@ -45,7 +45,10 @@ use Smithy\Client\Endpoint\{
 };
 use Smithy\Client\Interceptor\InterceptorChain;
 use Smithy\Client\Plugin\PluginCollection;
-use Smithy\Client\Protocol\ProtocolResolverInterface;
+use Smithy\Client\Protocol\{
+    ProtocolResolver,
+    ProtocolResolverInterface
+};
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Retry\RetryStrategyInterface;
 use Smithy\Client\Waiter\{
@@ -62,32 +65,31 @@ use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
 use Smithy\Protocol\Aws\{
-    AwsJson1_0Protocol,
-    AwsJson1_1Protocol,
-    AwsQueryProtocol,
-    Ec2QueryProtocol,
-    RestJsonProtocol,
-    RestXmlProtocol
+    AwsJson1_0ClientProtocol,
+    AwsJson1_1ClientProtocol,
+    AwsQueryClientProtocol,
+    Ec2QueryClientProtocol,
+    RestJsonClientProtocol,
+    RestXmlClientProtocol
 };
-use Smithy\Protocol\HttpPathLabelPolicy;
-use Smithy\Protocol\ProtocolInterface;
-use Smithy\Protocol\ProtocolSettings;
+use Smithy\Protocol\Aws\AwsRpcV2CborClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Execute a runtime-loaded AWS Smithy service without generated types.
  */
 class AwsDynamicClient extends DynamicClient implements AwsClientInterface
 {
-    private const AWS_JSON_1_0 = AwsJson1_0Protocol::ID;
-    private const AWS_JSON_1_1 = AwsJson1_1Protocol::ID;
-    private const AWS_QUERY = AwsQueryProtocol::ID;
+    private const AWS_JSON_1_0 = AwsJson1_0ClientProtocol::ID;
+    private const AWS_JSON_1_1 = AwsJson1_1ClientProtocol::ID;
+    private const AWS_QUERY = AwsQueryClientProtocol::ID;
     private const AWS_QUERY_ERROR = 'aws.protocols#awsQueryError';
-    private const EC2_QUERY = Ec2QueryProtocol::ID;
+    private const EC2_QUERY = Ec2QueryClientProtocol::ID;
     private const EC2_QUERY_NAME = 'aws.protocols#ec2QueryName';
     private const HTTP_CHECKSUM = 'aws.protocols#httpChecksum';
     private const UNSIGNED_PAYLOAD = 'aws.auth#unsignedPayload';
-    private const REST_JSON = RestJsonProtocol::ID;
-    private const REST_XML = RestXmlProtocol::ID;
+    private const REST_JSON = RestJsonClientProtocol::ID;
+    private const REST_XML = RestXmlClientProtocol::ID;
     private const RPC_V2_CBOR = 'smithy.protocols#rpcv2Cbor';
 
     private const CONFIG_OPTIONS = 'aws.dynamicClientOptions';
@@ -109,8 +111,10 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
     /**
      * Create an AWS dynamic client from a runtime model or JSON AST path.
      *
-     * @param array<string, ProtocolInterface> $protocols Available protocol
-     *     implementations keyed by protocol shape ID.
+     * @param ClientProtocolInterface|class-string<ClientProtocolInterface>|null $protocol
+     *     Explicit protocol, or a protocol class built from the service.
+     * @param array<string, class-string<ClientProtocolInterface>> $protocols
+     *     Available protocol classes keyed by protocol shape ID.
      * @param list<string> $protocolPreference Preferred protocol shape IDs.
      * @param InterceptorChain $interceptors Client interceptors.
      * @param list<AuthSchemeInterface> $supportedAuthSchemes Available auth
@@ -135,7 +139,7 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
         SmithyModel|string $model,
         ?string $serviceId = null,
         ?string $protocolId = null,
-        ?ProtocolInterface $protocol = null,
+        ClientProtocolInterface|string|null $protocol = null,
         array $protocols = [],
         ?HttpClientInterface $httpClient = null,
         ?TransportInterface $transport = null,
@@ -184,15 +188,6 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
                 $httpClient = new CurlClient(preservePath: true);
             }
         }
-        $protocols = [
-            ...self::protocolsForService(
-                $model,
-                $serviceId,
-                $protocolId,
-                $isS3
-            ),
-            ...$protocols
-        ];
         $context[self::CONFIG_OPTIONS] = [
             'region' => $region,
             'credentials' => $credentials,
@@ -286,6 +281,8 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
     /**
      * Build AWS configuration from the resolved dynamic dependencies.
      *
+     * @param ClientProtocolInterface|class-string<ClientProtocolInterface>|null $protocol
+     *     Explicit protocol, or a protocol class built from the service.
      * @param InterceptorChain $interceptors Client interceptors.
      * @param list<AuthSchemeInterface> $supportedAuthSchemes Available auth
      *     schemes.
@@ -302,7 +299,7 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
         SmithyModel $model,
         string $serviceId,
         ?string $protocolId,
-        ?ProtocolInterface $protocol,
+        ClientProtocolInterface|string|null $protocol,
         ProtocolResolverInterface $protocolResolver,
         ?HttpClientInterface $httpClient,
         ?TransportInterface $transport,
@@ -323,6 +320,14 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
             throw new \InvalidArgumentException(
                 'AWS dynamic client options must be an associative array.'
             );
+        }
+        if (\is_string($protocol)) {
+            [$protocolResolver, $protocolId] = self::registerProtocolClass(
+                $protocol,
+                $protocolId,
+                $protocolResolver
+            );
+            $protocol = null;
         }
 
         return new AwsDynamicClientConfig(
@@ -440,6 +445,15 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
 
         return $runtime = parent::getDefaultRuntime()->merge(
             new DynamicClientRuntime(
+                protocols: [
+                    self::RPC_V2_CBOR => AwsRpcV2CborClientProtocol::class,
+                    self::AWS_JSON_1_0 => AwsJson1_0ClientProtocol::class,
+                    self::AWS_JSON_1_1 => AwsJson1_1ClientProtocol::class,
+                    self::REST_JSON => RestJsonClientProtocol::class,
+                    self::REST_XML => RestXmlClientProtocol::class,
+                    self::AWS_QUERY => AwsQueryClientProtocol::class,
+                    self::EC2_QUERY => Ec2QueryClientProtocol::class
+                ],
                 endpointFunctions: AwsFunctions::all(),
                 endpointAuthSchemeIds: self::ENDPOINT_AUTH_SCHEME_IDS,
                 protocolPreference: [
@@ -530,83 +544,42 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
     }
 
     /**
-     * Build protocol instances that depend on service model data.
+     * Register an explicit protocol class and select it by its ID.
      *
-     * @return array<string, ProtocolInterface>
+     * @param class-string<ClientProtocolInterface> $class
+     *
+     * @return array{0: ProtocolResolverInterface, 1: string}
      */
-    private static function protocolsForService(
-        SmithyModel $model,
-        string $serviceId,
+    private static function registerProtocolClass(
+        string $class,
         ?string $protocolId,
-        bool $isS3 = false
+        ProtocolResolverInterface $protocolResolver
     ): array
     {
-        $service = $model->expectShape($serviceId);
-        $traits = $model->getTraits($serviceId);
-        $xmlNamespace = $traits['smithy.api#xmlNamespace'] ?? null;
-        $xmlNamespace = \is_array($xmlNamespace)
-            && \is_string($xmlNamespace['uri'] ?? null)
-                ? $xmlNamespace['uri']
-                : null;
-
-        $protocols = [
-            self::AWS_JSON_1_0 => new AwsJson1_0Protocol(
-                self::resolveAwsJsonTargetPrefix(
-                    $model,
-                    $serviceId,
-                    self::AWS_JSON_1_0
-                )
-            ),
-            self::AWS_JSON_1_1 => new AwsJson1_1Protocol(
-                self::resolveAwsJsonTargetPrefix(
-                    $model,
-                    $serviceId,
-                    self::AWS_JSON_1_1
-                )
-            ),
-            self::REST_JSON => new RestJsonProtocol(),
-            self::REST_XML => $isS3
-                ? new RestXmlProtocol(
-                    $xmlNamespace,
-                    new ProtocolSettings(
-                        HttpPathLabelPolicy::PreserveGreedySegments
-                    )
-                )
-                : new RestXmlProtocol($xmlNamespace)
-        ];
-
-        if (\array_key_exists(self::AWS_QUERY, $traits)
-            || $protocolId === self::AWS_QUERY
-        ) {
-            $protocols[self::AWS_QUERY] = new AwsQueryProtocol(
-                self::serviceVersion($service, $serviceId)
-            );
-        }
-        if (\array_key_exists(self::EC2_QUERY, $traits)
-            || $protocolId === self::EC2_QUERY
-        ) {
-            $protocols[self::EC2_QUERY] = new Ec2QueryProtocol(
-                self::serviceVersion($service, $serviceId)
-            );
-        }
-
-        return $protocols;
-    }
-
-    private static function resolveAwsJsonTargetPrefix(
-        SmithyModel $model,
-        string $serviceId,
-        string $protocolId
-    ): string
-    {
-        $protocol = $model->getTraits($serviceId)[$protocolId] ?? null;
-        $targetPrefix = \is_array($protocol)
-            ? $protocol['targetPrefix'] ?? null
+        $id = \is_subclass_of($class, ClientProtocolInterface::class)
+            && \defined("{$class}::ID")
+            ? \constant("{$class}::ID")
             : null;
+        if (!\is_string($id)
+            || !$protocolResolver instanceof ProtocolResolver
+        ) {
+            throw new \InvalidArgumentException(
+                'A protocol class must implement ClientProtocolInterface, '
+                . 'declare an ID constant and be used with a '
+                . 'ProtocolResolver.'
+            );
+        }
+        if ($protocolId !== null && $protocolId !== $id) {
+            throw new \InvalidArgumentException(
+                "Protocol implementation {$id} does not match configured "
+                . "protocol {$protocolId}."
+            );
+        }
 
-        return \is_string($targetPrefix) && $targetPrefix !== ''
-            ? $targetPrefix
-            : SmithyModel::getShapeName($serviceId);
+        return [
+            $protocolResolver->merge(new ProtocolResolver([$id => $class])),
+            $id
+        ];
     }
 
     /**
@@ -701,23 +674,5 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
         }
 
         return false;
-    }
-
-    /**
-     * @param array<string, mixed> $service
-     */
-    private static function serviceVersion(
-        array $service,
-        string $serviceId
-    ): string
-    {
-        $version = $service['version'] ?? null;
-        if (!\is_string($version) || $version === '') {
-            throw new \InvalidArgumentException(
-                "AWS query service {$serviceId} has no modeled version."
-            );
-        }
-
-        return $version;
     }
 }

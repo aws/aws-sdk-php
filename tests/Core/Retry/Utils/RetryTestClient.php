@@ -24,8 +24,8 @@ use Smithy\Client\Retry\RetryStrategyInterface;
 use Smithy\Core\Model\SmithyModel;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Dynamic client for the retry test model, built on the AWS client config.
@@ -48,7 +48,9 @@ final class RetryTestClient extends DynamicClient
     {
         return self::create(
             model: self::MODEL,
-            protocol: new RestJsonProtocol(),
+            protocols: [
+                RestJsonClientProtocol::ID => RestJsonClientProtocol::class
+            ],
             httpClient: $httpClient,
             endpoint: 'https://example.test',
             retryStrategy: $retryStrategy,
@@ -77,7 +79,7 @@ final class RetryTestClient extends DynamicClient
         SmithyModel $model,
         string $serviceId,
         ?string $protocolId,
-        ?ProtocolInterface $protocol,
+        ClientProtocolInterface|string|null $protocol,
         ProtocolResolverInterface $protocolResolver,
         ?HttpClientInterface $httpClient,
         ?TransportInterface $transport,
@@ -96,7 +98,9 @@ final class RetryTestClient extends DynamicClient
         unset($context[self::SIGNING_NAME]);
 
         return new AwsDynamicClientConfig(
-            resolvedProtocol: $protocol,
+            resolvedProtocol: \is_string($protocol)
+                ? throw new \LogicException('Pass a protocol instance.')
+                : $protocol,
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             resolvedEndpointResolver: $endpointResolver,

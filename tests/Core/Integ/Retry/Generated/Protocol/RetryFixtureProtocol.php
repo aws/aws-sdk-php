@@ -29,9 +29,9 @@ use Smithy\Http\Message\{
     Request,
     Uri
 };
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\ClientProtocolInterface;
 
-final class RetryFixtureProtocol implements ProtocolInterface
+final class RetryFixtureProtocol implements ClientProtocolInterface
 {
     public function getId(): string
     {

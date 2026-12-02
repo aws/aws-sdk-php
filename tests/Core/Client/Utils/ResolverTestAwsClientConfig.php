@@ -25,8 +25,8 @@ use Smithy\Core\Endpoint\Endpoint;
 use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\RestJsonProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\RestJsonClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * AWS client config with a configurable signing name for resolver tests.
@@ -60,7 +60,7 @@ final class ResolverTestAwsClientConfig extends AbstractAwsClientConfig
         ?array $authSchemePreference = null,
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
@@ -96,9 +96,9 @@ final class ResolverTestAwsClientConfig extends AbstractAwsClientConfig
         );
     }
 
-    protected function createProtocol(): ProtocolInterface
+    protected function createProtocol(): ClientProtocolInterface
     {
-        return new RestJsonProtocol();
+        return new RestJsonClientProtocol(TestRestJsonService::instance());
     }
 
     protected function getHttpClient(): HttpClientInterface
