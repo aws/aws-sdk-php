@@ -65,7 +65,6 @@ final class StsAssumeRoleProvider implements
     private ?ProfileCredentialProvider $profileCredentialProvider = null;
     private ?ContainerCredentialProvider $containerCredentialProvider = null;
     private ?SsoSessionProvider $ssoSessionProvider = null;
-    private ?LegacySsoProvider $legacySsoProvider = null;
 
     /**
      * Create an STS assume-role provider.
@@ -78,12 +77,10 @@ final class StsAssumeRoleProvider implements
         private readonly ?int $refreshWindowSeconds = null,
         ?ContainerCredentialProvider $containerCredentialProvider = null,
         ?SsoSessionProvider $ssoSessionProvider = null,
-        ?LegacySsoProvider $legacySsoProvider = null,
     ) {
         $this->clientFactory = $clientFactory;
         $this->containerCredentialProvider = $containerCredentialProvider;
         $this->ssoSessionProvider = $ssoSessionProvider;
-        $this->legacySsoProvider = $legacySsoProvider;
     }
 
     /**
@@ -336,7 +333,11 @@ final class StsAssumeRoleProvider implements
         }
 
         if ($sourceProfile->hasLegacySsoCredentialSource()) {
-            return $this->resolveLegacySsoSource($sourceProfile);
+            throw new NonRecoverableIdentityException(
+                'Source profile ' . $sourceProfile->name
+                . ' uses SSO settings without an sso_session, which is not supported;'
+                . ' add an sso_session to the profile'
+            );
         }
 
         $command = $sourceProfile->get('credential_process');
@@ -403,19 +404,6 @@ final class StsAssumeRoleProvider implements
             $provider,
             $this->resolveCurrentProfile(),
             'credential_source=Ec2InstanceMetadata did not produce credentials',
-        );
-    }
-
-    private function resolveLegacySsoSource(
-        AwsProfile $sourceProfile
-    ): AwsCredentialsIdentityInterface
-    {
-        $provider = $this->legacySsoProvider ?? new LegacySsoProvider();
-
-        return $this->resolveSetupIdentity(
-            $provider,
-            $sourceProfile,
-            'Source profile ' . $sourceProfile->name . ' did not produce legacy SSO credentials',
         );
     }
 

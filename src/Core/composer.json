@@ -14,7 +14,7 @@
         "smithy/protocol-aws": "^0.1.0-RC.6"
     },
     "suggest": {
-        "aws/aws-sdk-php-credentials": "Adds the service-backed credential providers (STS AssumeRole/WebIdentity, SSO session, legacy SSO) and the full standard credential chain. Core resolves the remaining sources on its own."
+        "aws/aws-sdk-php-credentials": "Adds the service-backed credential providers (STS AssumeRole/WebIdentity, SSO session) and the full standard credential chain. Core resolves the remaining sources on its own."
     },
     "autoload": {
         "psr-4": {

@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Aws\Tests\Credentials;
 
 use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
-use Aws\Core\Credentials\Provider\LegacySsoProvider;
 use Aws\Core\Credentials\Provider\SsoSessionProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Services\Sts\Input\AssumeRoleRequest;
@@ -23,6 +22,7 @@ use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityResolverInterface;
+use Smithy\Auth\NonRecoverableIdentityException;
 use Smithy\Http\Message\Response;
 
 final class StsAssumeRoleProviderTest extends TestCase
@@ -397,65 +397,24 @@ CFG);
         $provider->resolveIdentity()->unwrap();
     }
 
-    public function testResolveIdentitySupportsLegacySsoSourceProfile(): void
+    public function testResolveIdentityRejectsSsoSourceProfileWithoutSession(): void
     {
-        $dir = $this->makeTempDir();
-        $cacheDir = $dir . '/sso-cache';
-        mkdir($cacheDir, 0777, true);
-        $config = <<<CFG
+        $resolver = $this->providerForConfig(<<<CFG
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/RoleA
-source_profile = legacy
+source_profile = inline
 
-[profile legacy]
+[profile inline]
 sso_account_id = 123456789012
 sso_role_name = SampleRole
 sso_region = us-east-1
 sso_start_url = https://example.awsapps.com/start
-CFG;
-        file_put_contents($cacheDir . '/' . sha1('https://example.awsapps.com/start') . '.json', json_encode([
-            'accessToken' => 'LEGACY-TOKEN',
-            'expiresAt' => gmdate('c', time() + 3600),
-        ], JSON_THROW_ON_ERROR));
+CFG);
 
-        $ssoRequests = [];
-        $legacySsoProvider = new LegacySsoProvider(
-            static function (string $region) use (&$ssoRequests): object {
-                return new FakeSsoPortalClient(
-                    'LEGACYKEY',
-                    'LEGACYSECRET',
-                    'LEGACYSESSION',
-                    requests: $ssoRequests
-                );
-            },
-            cacheDirectory: $cacheDir,
-        );
+        $this->expectException(NonRecoverableIdentityException::class);
+        $this->expectExceptionMessage('Source profile inline uses SSO settings without an sso_session');
 
-        $factoryCalls = [];
-        $requests = [];
-        $resolver = $this->providerForConfig(
-            $config,
-            static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
-                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), $region, $useGlobalEndpoint];
-                return new FakeAssumeRoleStsClient(
-                    $requests,
-                    secretAccessKey: 'ASSUMEDSECRET',
-                    sessionToken: 'ASSUMEDTOKEN'
-                );
-            },
-            legacySsoProvider: $legacySsoProvider,
-        );
-
-        $identity = $resolver->resolveIdentity()->unwrap();
-
-        $this->assertSame('ASSUMED', $identity->getAccessKeyId());
-        $this->assertSame([['LEGACYKEY', 'us-east-1', true]], $factoryCalls);
-        $this->assertCount(1, $requests);
-        $this->assertCount(1, $ssoRequests);
-        $this->assertSame('SampleRole', $ssoRequests[0]->roleName);
-        $this->assertSame('123456789012', $ssoRequests[0]->accountId);
-        $this->assertSame('LEGACY-TOKEN', $ssoRequests[0]->accessToken);
-        $this->assertSame('arn:aws:iam::123456789012:role/RoleA', $requests[0]->roleArn);
+        $resolver->resolveIdentity()->unwrap();
     }
 
     public function testResolveIdentitySupportsSsoSessionSourceProfile(): void
@@ -535,7 +494,6 @@ CFG;
         ?callable $factory = null,
         ?ContainerCredentialProvider $containerCredentialProvider = null,
         ?SsoSessionProvider $ssoSessionProvider = null,
-        ?LegacySsoProvider $legacySsoProvider = null,
     ): IdentityResolverInterface
     {
         $dir = $this->makeTempDir();
@@ -545,7 +503,6 @@ CFG;
             $factory,
             containerCredentialProvider: $containerCredentialProvider,
             ssoSessionProvider: $ssoSessionProvider,
-            legacySsoProvider: $legacySsoProvider,
         );
         /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
