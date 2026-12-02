@@ -1,6 +1,56 @@
 {
   "version": "1.0",
   "examples": {
+    "AssociateNetworkScopePrincipal": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666"
+        },
+        "output": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666",
+          "PrincipalRegions": [
+            "us-east-1",
+            "us-west-2"
+          ],
+          "State": "ASSOCIATING"
+        },
+        "documentation": "The following example associates the specified AWS account with a network scope. The principal is returned in the ASSOCIATING state and covers every Region of the network scope:",
+        "id": "associate-network-scope-principal-example-1",
+        "title": "Example – Associating an account with a network scope"
+      }
+    ],
+    "CreateNetworkScope": [
+      {
+        "input": {
+          "AccessMode": "ACCOUNTS",
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "Name": "production-network",
+          "NetworkScopeRegions": [
+            "us-east-1",
+            "us-west-2"
+          ]
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2"
+            ],
+            "State": "PENDING"
+          }
+        },
+        "documentation": "The following example creates a network scope that covers two Regions and admits any AWS account as a principal. The network scope starts in the PENDING state:",
+        "id": "create-network-scope-example-1",
+        "title": "Example – Creating a network scope"
+      }
+    ],
     "CreateSseConnect": [
       {
         "input": {
@@ -102,6 +152,30 @@
         "title": "To attach a transit gateway to an SSE connect"
       }
     ],
+    "DeleteNetworkScope": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0"
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2"
+            ],
+            "State": "DELETING"
+          }
+        },
+        "documentation": "The following example deletes the specified network scope. The network scope is returned in the DELETING state:",
+        "id": "delete-network-scope-example-1",
+        "title": "Example – Deleting a network scope"
+      }
+    ],
     "DeleteSseConnect": [
       {
         "input": {
@@ -148,6 +222,46 @@
         "description": "The following example deletes an SSE connect transit gateway attachment.",
         "id": "to-delete-an-sse-connect-transit-gateway-attachment-1763578800012",
         "title": "To delete an SSE connect transit gateway attachment"
+      }
+    ],
+    "DisassociateNetworkScopePrincipal": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666"
+        },
+        "output": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666",
+          "State": "DISASSOCIATING"
+        },
+        "documentation": "The following example disassociates the specified AWS account from a network scope. The principal is returned in the DISASSOCIATING state:",
+        "id": "disassociate-network-scope-principal-example-1",
+        "title": "Example – Disassociating an account from a network scope"
+      }
+    ],
+    "GetNetworkScope": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0"
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2"
+            ],
+            "State": "AVAILABLE"
+          }
+        },
+        "documentation": "The following example returns the specified network scope, which is in the AVAILABLE state:",
+        "id": "get-network-scope-example-1",
+        "title": "Example – Getting a network scope"
       }
     ],
     "GetSseConnect": [
@@ -282,6 +396,106 @@
         "title": "To get an SSE connect transit gateway attachment"
       }
     ],
+    "ListCoreNetworkDryRunRoutes": [
+      {
+        "input": {
+          "CoreNetworkId": "core-network-0123456789abcdef0",
+          "DryRunChangeStates": [
+            "ADDED"
+          ],
+          "EdgeLocation": "aa-example-1",
+          "MaxResults": 10,
+          "PolicyVersionId": 2,
+          "SegmentName": "prod"
+        },
+        "output": {
+          "NetworkRoutes": [
+            {
+              "DestinationCidrBlock": "10.24.34.0/24",
+              "Destinations": [
+                {
+                  "CoreNetworkAttachmentId": "attachment-0123456789abcdef0",
+                  "EdgeLocation": "aa-example-1",
+                  "ResourceId": "vpc-0123456789abcdef0",
+                  "ResourceType": "vpc",
+                  "SegmentName": "prod"
+                }
+              ],
+              "DryRunChangeState": "ADDED",
+              "IsOverlappingRoute": false,
+              "State": "ACTIVE",
+              "Type": "PROPAGATED"
+            }
+          ]
+        },
+        "documentation": "The following example lists the routes that policy version 2 adds to the prod segment in the aa-example-1 edge location, compared to the current routes of the core network:",
+        "id": "list-core-network-dry-run-routes-example-1",
+        "title": "Example – Listing the routes that a dry run adds to a segment"
+      }
+    ],
+    "ListNetworkScopePrincipals": [
+      {
+        "input": {
+          "MaxResults": 10,
+          "NetworkScopeId": "network-scope-0123456789abcdef0"
+        },
+        "output": {
+          "NetworkScopePrincipals": [
+            {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "444455556666",
+              "PrincipalRegions": [
+                "us-east-1",
+                "us-west-2"
+              ],
+              "State": "ASSOCIATED"
+            },
+            {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "777788889999",
+              "PrincipalRegions": [
+                "us-east-1",
+                "us-west-2"
+              ],
+              "State": "ASSOCIATING"
+            }
+          ]
+        },
+        "documentation": "The following example lists the principals that are associated with the specified network scope:",
+        "id": "list-network-scope-principals-example-1",
+        "title": "Example – Listing the principals of a network scope"
+      }
+    ],
+    "ListNetworkScopes": [
+      {
+        "input": {
+          "MaxResults": 10
+        },
+        "output": {
+          "NetworkScopes": [
+            {
+              "AccessMode": "ACCOUNTS",
+              "CreatedAt": "2026-12-02T17:00:00Z",
+              "Name": "production-network",
+              "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "State": "AVAILABLE"
+            },
+            {
+              "AccessMode": "ORGANIZATIONS",
+              "CreatedAt": "2026-11-30T09:15:00Z",
+              "Name": "organization-network",
+              "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0abcdef1234567890",
+              "NetworkScopeId": "network-scope-0abcdef1234567890",
+              "State": "AVAILABLE"
+            }
+          ]
+        },
+        "documentation": "The following example lists the network scopes that the account owns in the current Region:",
+        "id": "list-network-scopes-example-1",
+        "title": "Example – Listing network scopes"
+      }
+    ],
     "ListSSERegions": [
       {
         "input": {
@@ -352,6 +566,53 @@
         "description": "The following example lists the SSE connects in your account.",
         "id": "to-list-sse-connects-1763578800005",
         "title": "To list SSE connects"
+      }
+    ],
+    "StartCoreNetworkPolicyDryRun": [
+      {
+        "input": {
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "CoreNetworkId": "core-network-0123456789abcdef0",
+          "PolicyVersionId": 2
+        },
+        "output": {
+          "CoreNetworkId": "core-network-0123456789abcdef0",
+          "DryRunState": "PENDING",
+          "PolicyVersionId": 2
+        },
+        "documentation": "The following example starts a dry run of policy version 2 for the specified core network. The response shows that the dry run is in the PENDING state:",
+        "id": "start-core-network-policy-dry-run-example-1",
+        "title": "Example – Starting a dry run of a core network policy version"
+      }
+    ],
+    "UpdateNetworkScope": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "NetworkScopeRegions": [
+            "us-east-1",
+            "us-west-2",
+            "eu-west-1"
+          ]
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2",
+              "eu-west-1"
+            ],
+            "State": "UPDATING"
+          }
+        },
+        "documentation": "The following example replaces the Regions of the specified network scope with three Regions. The network scope is in the UPDATING state until the change is complete:",
+        "id": "update-network-scope-example-1",
+        "title": "Example – Adding a Region to a network scope"
       }
     ],
     "UpdateSseConnect": [

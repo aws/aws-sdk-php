@@ -1,6 +1,12 @@
 {
     "version": "1.1",
     "parameters": {
+        "Region": {
+            "builtIn": "AWS::Region",
+            "required": false,
+            "documentation": "The AWS region used to dispatch the request.",
+            "type": "string"
+        },
         "UseDualStack": {
             "builtIn": "AWS::UseDualStack",
             "required": true,
@@ -21,10 +27,19 @@
             "documentation": "Override the endpoint used to send this request",
             "type": "string"
         },
-        "Region": {
-            "builtIn": "AWS::Region",
+        "NetworkAgentRegional": {
             "required": false,
-            "documentation": "The AWS region used to dispatch the request.",
+            "documentation": "Internal parameter marking an operation that a regional Network Agent (NetworkScope) front end serves. Unset for every other NetworkManager operation, which remains served from the partition endpoint.",
+            "type": "boolean"
+        },
+        "OperationType": {
+            "required": false,
+            "documentation": "Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is unset. For tagging API's, this value is TAGGING",
+            "type": "string"
+        },
+        "ResourceARN": {
+            "required": false,
+            "documentation": "The ARN of the resource a tag operation addresses. Bound from the request member; unset on every other operation.",
             "type": "string"
         }
     },
@@ -58,9 +73,68 @@
             "fn": "booleanEquals",
             "argv": [
                 {
-                    "ref": "UseFIPS"
+                    "fn": "coalesce",
+                    "argv": [
+                        {
+                            "ref": "NetworkAgentRegional"
+                        },
+                        false
+                    ]
                 },
                 true
+            ]
+        },
+        {
+            "fn": "isSet",
+            "argv": [
+                {
+                    "ref": "OperationType"
+                }
+            ]
+        },
+        {
+            "fn": "isSet",
+            "argv": [
+                {
+                    "ref": "ResourceARN"
+                }
+            ]
+        },
+        {
+            "fn": "stringEquals",
+            "argv": [
+                {
+                    "ref": "OperationType"
+                },
+                "TAGGING"
+            ]
+        },
+        {
+            "fn": "aws.parseArn",
+            "argv": [
+                {
+                    "ref": "ResourceARN"
+                }
+            ],
+            "assign": "arn"
+        },
+        {
+            "fn": "getAttr",
+            "argv": [
+                {
+                    "ref": "arn"
+                },
+                "resourceId[0]"
+            ],
+            "assign": "resourceType"
+        },
+        {
+            "fn": "stringEquals",
+            "argv": [
+                {
+                    "ref": "resourceType"
+                },
+                "network-scope"
             ]
         },
         {
@@ -70,12 +144,45 @@
                     "fn": "getAttr",
                     "argv": [
                         {
-                            "ref": "PartitionResult"
+                            "ref": "arn"
                         },
-                        "name"
+                        "service"
                     ]
                 },
-                "aws"
+                "networkmanager"
+            ]
+        },
+        {
+            "fn": "isValidHostLabel",
+            "argv": [
+                {
+                    "ref": "Region"
+                },
+                false
+            ]
+        },
+        {
+            "fn": "booleanEquals",
+            "argv": [
+                {
+                    "ref": "UseFIPS"
+                },
+                true
+            ]
+        },
+        {
+            "fn": "booleanEquals",
+            "argv": [
+                {
+                    "fn": "getAttr",
+                    "argv": [
+                        {
+                            "ref": "PartitionResult"
+                        },
+                        "supportsFIPS"
+                    ]
+                },
+                true
             ]
         },
         {
@@ -83,6 +190,21 @@
             "argv": [
                 {
                     "ref": "UseDualStack"
+                },
+                true
+            ]
+        },
+        {
+            "fn": "booleanEquals",
+            "argv": [
+                {
+                    "fn": "getAttr",
+                    "argv": [
+                        {
+                            "ref": "PartitionResult"
+                        },
+                        "supportsDualStack"
+                    ]
                 },
                 true
             ]
@@ -103,7 +225,7 @@
             ]
         },
         {
-            "fn": "booleanEquals",
+            "fn": "stringEquals",
             "argv": [
                 {
                     "fn": "getAttr",
@@ -111,25 +233,10 @@
                         {
                             "ref": "PartitionResult"
                         },
-                        "supportsDualStack"
+                        "name"
                     ]
                 },
-                true
-            ]
-        },
-        {
-            "fn": "booleanEquals",
-            "argv": [
-                {
-                    "fn": "getAttr",
-                    "argv": [
-                        {
-                            "ref": "PartitionResult"
-                        },
-                        "supportsFIPS"
-                    ]
-                },
-                true
+                "aws"
             ]
         }
     ],
@@ -158,12 +265,40 @@
         {
             "conditions": [],
             "endpoint": {
-                "url": "https://networkmanager.us-west-2.amazonaws.com",
+                "url": "https://networkmanager-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
                 "properties": {
                     "authSchemes": [
                         {
                             "name": "sigv4",
-                            "signingRegion": "us-west-2"
+                            "signingName": "networkmanager",
+                            "signingRegion": "{Region}"
+                        }
+                    ]
+                },
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "error": "DualStack is enabled but this partition does not support DualStack",
+            "type": "error"
+        },
+        {
+            "conditions": [],
+            "error": "FIPS is enabled but this partition does not support FIPS",
+            "type": "error"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://networkmanager-fips.{Region}.{PartitionResult#dnsSuffix}",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "name": "sigv4",
+                            "signingName": "networkmanager",
+                            "signingRegion": "{Region}"
                         }
                     ]
                 },
@@ -174,12 +309,13 @@
         {
             "conditions": [],
             "endpoint": {
-                "url": "https://networkmanager.us-west-2.api.aws",
+                "url": "https://networkmanager.{Region}.{PartitionResult#dualStackDnsSuffix}",
                 "properties": {
                     "authSchemes": [
                         {
                             "name": "sigv4",
-                            "signingRegion": "us-west-2"
+                            "signingName": "networkmanager",
+                            "signingRegion": "{Region}"
                         }
                     ]
                 },
@@ -190,12 +326,13 @@
         {
             "conditions": [],
             "endpoint": {
-                "url": "https://networkmanager-fips.us-west-2.amazonaws.com",
+                "url": "https://networkmanager.{Region}.{PartitionResult#dnsSuffix}",
                 "properties": {
                     "authSchemes": [
                         {
                             "name": "sigv4",
-                            "signingRegion": "us-west-2"
+                            "signingName": "networkmanager",
+                            "signingRegion": "{Region}"
                         }
                     ]
                 },
@@ -205,51 +342,8 @@
         },
         {
             "conditions": [],
-            "endpoint": {
-                "url": "https://networkmanager-fips.us-west-2.api.aws",
-                "properties": {
-                    "authSchemes": [
-                        {
-                            "name": "sigv4",
-                            "signingRegion": "us-west-2"
-                        }
-                    ]
-                },
-                "headers": {}
-            },
-            "type": "endpoint"
-        },
-        {
-            "conditions": [],
-            "endpoint": {
-                "url": "https://networkmanager.us-gov-west-1.amazonaws.com",
-                "properties": {
-                    "authSchemes": [
-                        {
-                            "name": "sigv4",
-                            "signingRegion": "us-gov-west-1"
-                        }
-                    ]
-                },
-                "headers": {}
-            },
-            "type": "endpoint"
-        },
-        {
-            "conditions": [],
-            "endpoint": {
-                "url": "https://networkmanager.us-gov-west-1.api.aws",
-                "properties": {
-                    "authSchemes": [
-                        {
-                            "name": "sigv4",
-                            "signingRegion": "us-gov-west-1"
-                        }
-                    ]
-                },
-                "headers": {}
-            },
-            "type": "endpoint"
+            "error": "Invalid Configuration: Region {Region} is not a valid host label",
+            "type": "error"
         },
         {
             "conditions": [],
@@ -269,11 +363,6 @@
         },
         {
             "conditions": [],
-            "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
-            "type": "error"
-        },
-        {
-            "conditions": [],
             "endpoint": {
                 "url": "https://networkmanager-fips.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dnsSuffix}",
                 "properties": {
@@ -287,11 +376,6 @@
                 "headers": {}
             },
             "type": "endpoint"
-        },
-        {
-            "conditions": [],
-            "error": "FIPS is enabled but this partition does not support FIPS",
-            "type": "error"
         },
         {
             "conditions": [],
@@ -311,11 +395,6 @@
         },
         {
             "conditions": [],
-            "error": "DualStack is enabled but this partition does not support DualStack",
-            "type": "error"
-        },
-        {
-            "conditions": [],
             "endpoint": {
                 "url": "https://networkmanager.{PartitionResult#implicitGlobalRegion}.{PartitionResult#dnsSuffix}",
                 "properties": {
@@ -332,11 +411,113 @@
         },
         {
             "conditions": [],
+            "endpoint": {
+                "url": "https://networkmanager.us-gov-west-1.{PartitionResult#dualStackDnsSuffix}",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "name": "sigv4",
+                            "signingName": "networkmanager",
+                            "signingRegion": "us-gov-west-1"
+                        }
+                    ]
+                },
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://networkmanager.us-gov-west-1.{PartitionResult#dnsSuffix}",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "name": "sigv4",
+                            "signingName": "networkmanager",
+                            "signingRegion": "us-gov-west-1"
+                        }
+                    ]
+                },
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://networkmanager-fips.us-west-2.{PartitionResult#dualStackDnsSuffix}",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "name": "sigv4",
+                            "signingName": "networkmanager",
+                            "signingRegion": "us-west-2"
+                        }
+                    ]
+                },
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://networkmanager.us-west-2.{PartitionResult#dualStackDnsSuffix}",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "name": "sigv4",
+                            "signingName": "networkmanager",
+                            "signingRegion": "us-west-2"
+                        }
+                    ]
+                },
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://networkmanager-fips.us-west-2.{PartitionResult#dnsSuffix}",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "name": "sigv4",
+                            "signingName": "networkmanager",
+                            "signingRegion": "us-west-2"
+                        }
+                    ]
+                },
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://networkmanager.us-west-2.{PartitionResult#dnsSuffix}",
+                "properties": {
+                    "authSchemes": [
+                        {
+                            "name": "sigv4",
+                            "signingName": "networkmanager",
+                            "signingRegion": "us-west-2"
+                        }
+                    ]
+                },
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
             "error": "Invalid Configuration: Missing Region",
             "type": "error"
         }
     ],
     "root": 2,
-    "nodeCount": 19,
-    "nodes": "/////wAAAAH/////AAAAAAAAABIAAAADAAAAAQAAAAQF9eERAAAAAgAAAAUF9eERAAAAAwAAAAoAAAAGAAAABAAAAAkAAAAHAAAABQAAAAgF9eEQAAAABwX14Q4F9eEPAAAABQX14QUF9eEEAAAABAAAABEAAAALAAAABQAAAA4AAAAMAAAABgX14QgAAAANAAAACAX14QwF9eENAAAABgX14QkAAAAPAAAABwAAABAF9eELAAAACAX14QoF9eELAAAABQX14QcF9eEGAAAAAwX14QEAAAATAAAABQX14QIF9eED"
+    "nodeCount": 35,
+    "nodes": "/////wAAAAH/////AAAAAAAAACIAAAADAAAAAQAAAAQF9eEVAAAAAgAAAAUF9eEVAAAAAwAAABsAAAAGAAAABAAAAAcAAAANAAAABQAAAAgAAAANAAAABgAAAAkAAAANAAAABwAAAAoAAAANAAAACAAAAAsAAAANAAAACQAAAAwAAAANAAAACgAAABsAAAANAAAADAAAABQAAAAOAAAADgAAABEAAAAPAAAAEAX14RAAAAAQAAAAEQX14RQF9eEOAAAADwAAABIF9eEFAAAAEAX14Q8AAAATAAAAEQX14RIF9eENAAAADQAAABUF9eEGAAAADgAAABgAAAAWAAAAEAX14RAAAAAXAAAAEQX14RMF9eEMAAAADwAAABkF9eEFAAAAEAX14Q8AAAAaAAAAEQX14REF9eELAAAACwAAABwF9eEKAAAADAAAAB8AAAAdAAAADgAAAB4F9eEJAAAADwX14QgF9eEFAAAADQAAACAF9eEGAAAADgAAACEF9eEHAAAADwX14QQF9eEFAAAADAX14QEAAAAjAAAADgX14QIF9eED"
 }

@@ -1,6 +1,18 @@
 {
   "version": "1.0",
   "examples": {
+    "AddDBClusterToDBClusterGroup": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup",
+          "DBClusterGroupUpgradeWave": 2,
+          "DBClusterIdentifier": "mydbcluster3"
+        },
+        "description": "The following example adds a DB cluster to a DB cluster group and assigns it to upgrade wave 2.",
+        "id": "example-1",
+        "title": "To add a DB cluster to a DB cluster group"
+      }
+    ],
     "AddRoleToDBCluster": [
       {
         "input": {
@@ -424,6 +436,61 @@
         "description": "The following example creates a blue/green deployment for an Aurora MySQL DB cluster.",
         "id": "example-2",
         "title": "To create a blue/green deployment for an Aurora MySQL DB cluster"
+      }
+    ],
+    "CreateBranch": [
+      {
+        "input": {
+          "BranchName": "my-branch",
+          "SourceDBClusterIdentifier": "my-cluster",
+          "Tags": [
+            {
+              "Key": "team",
+              "Value": "dev"
+            }
+          ],
+          "TtlSeconds": 86400
+        },
+        "output": {
+          "Branch": {
+            "BranchArn": "arn:aws:rds:aa-example-1:111122223333:branch:br-0a1b2c3d4eEXAMPLE",
+            "BranchCreateTime": "2026-12-02T17:20:20.629Z",
+            "BranchExpiryTime": "2026-12-03T17:20:20.629Z",
+            "BranchName": "my-branch",
+            "BranchResourceId": "br-0a1b2c3d4eEXAMPLE",
+            "DBClusterParameterGroup": "default.aurora-postgresql17",
+            "DBSubnetGroup": "default",
+            "Endpoint": "0a1b2c3d4eEXAMPLE.branch.aa-example-1.rds.amazonaws.com",
+            "Engine": "aurora-postgresql",
+            "EngineVersion": "17.9",
+            "IAMDatabaseAuthenticationEnabled": false,
+            "InternetAccessGatewayEnabled": false,
+            "Port": 5432,
+            "RootArn": "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster",
+            "ScalingConfiguration": {
+              "MaxCapacity": 16.0,
+              "SecondsUntilAutoPause": 300
+            },
+            "SourceArn": "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster",
+            "Status": "creating",
+            "TagList": [
+              {
+                "Key": "team",
+                "Value": "dev"
+              }
+            ],
+            "TtlSeconds": 86400,
+            "VpcSecurityGroups": [
+              {
+                "Status": "active",
+                "VpcSecurityGroupId": "sg-0a1b2c3d4eEXAMPLE"
+              }
+            ]
+          }
+        },
+        "description": "The following AWS CLI example creates a branch named my-branch of the Aurora PostgreSQL DB cluster my-cluster. Amazon RDS deletes the branch after 24 hours (86400 seconds).",
+        "id": "example-1",
+        "title": "Example&ndash;To create a branch of a DB cluster"
       }
     ],
     "CreateDBCapacityReservation": [
@@ -943,6 +1010,92 @@
         "description": "The following example creates a custom DB cluster endpoint and associate it with the specified Aurora DB cluster.",
         "id": "example-1",
         "title": "To create a custom DB cluster endpoint"
+      }
+    ],
+    "CreateDBClusterGroup": [
+      {
+        "input": {
+          "AdminUserPassword": "choose-a-strong-password",
+          "AdminUsername": "admin",
+          "BackupRetentionPeriod": 7,
+          "DBClusterGroupIdentifier": "mydbclustergroup",
+          "EnableRouting": true,
+          "Engine": "aurora-mysql",
+          "RoutingEndpointConfiguration": {
+            "VpcSecurityGroupIds": [
+              "sg-0123456789abcdef0"
+            ],
+            "VpcSubnetIds": [
+              "subnet-0123456789abcdef0",
+              "subnet-0123456789abcdef1",
+              "subnet-0123456789abcdef2"
+            ]
+          }
+        },
+        "output": {
+          "DBClusterGroup": {
+            "AdminUsername": "admin",
+            "BackupRetentionPeriod": 7,
+            "CopyTagsToSnapshot": false,
+            "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupCreateTime": "2026-11-30T18:11:06.854Z",
+            "DBClusterGroupIdentifier": "mydbclustergroup",
+            "DBClusterGroupMembers": [],
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "DeletionProtection": false,
+            "Engine": "aurora-mysql",
+            "PreferredBackupWindow": "03:00-03:30",
+            "PreferredMaintenanceWindow": "Sun:05:00-Sun:05:30",
+            "RoutingEnabled": true,
+            "RoutingEndpointConfigurationInfo": {
+              "Endpoint": "mydbclustergroup.rw-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com",
+              "NetworkType": "IPV4",
+              "Port": 3306,
+              "ReaderEndpoint": "mydbclustergroup.ro-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com",
+              "Status": "creating",
+              "VpcId": "vpc-0123456789abcdef0",
+              "VpcSecurityGroupIds": [
+                "sg-0123456789abcdef0"
+              ],
+              "VpcSubnetIds": [
+                "subnet-0123456789abcdef0",
+                "subnet-0123456789abcdef1",
+                "subnet-0123456789abcdef2"
+              ]
+            },
+            "Status": "creating",
+            "TagList": []
+          }
+        },
+        "description": "The following example creates an Aurora MySQL DB cluster group with routing enabled. Amazon RDS creates a routing endpoint in the specified subnets that applications connect to instead of connecting to each member DB cluster.",
+        "id": "example-1",
+        "title": "To create a DB cluster group with routing enabled"
+      }
+    ],
+    "CreateDBClusterGroupSnapshot": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup",
+          "DBClusterGroupSnapshotIdentifier": "mydbclustergroup-snapshot"
+        },
+        "output": {
+          "DBClusterGroupSnapshot": {
+            "DBClusterGroupIdentifier": "mydbclustergroup",
+            "DBClusterGroupMemberSnapshots": [],
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupSnapshotArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group-snapshot:clustergroupsnapshot-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupSnapshotIdentifier": "mydbclustergroup-snapshot",
+            "Engine": "aurora-mysql",
+            "PreferredBackupWindow": "03:00-03:30",
+            "SnapshotCreateTime": "2026-11-30T20:54:14.648Z",
+            "SnapshotType": "manual",
+            "Status": "creating",
+            "TagList": []
+          }
+        },
+        "description": "The following example creates a manual snapshot of a DB cluster group and its member DB clusters. The response doesn't list the member DB cluster snapshots yet. To see them, use DescribeDBClusterGroupSnapshots.",
+        "id": "example-1",
+        "title": "To create a DB cluster group snapshot"
       }
     ],
     "CreateDBClusterParameterGroup": [
@@ -1482,6 +1635,54 @@
         "title": "To delete resources in green environment for an Aurora MySQL DB cluster"
       }
     ],
+    "DeleteBranch": [
+      {
+        "input": {
+          "BranchName": "my-branch",
+          "DBClusterIdentifier": "my-cluster"
+        },
+        "output": {
+          "Branch": {
+            "BranchArn": "arn:aws:rds:aa-example-1:111122223333:branch:br-0a1b2c3d4eEXAMPLE",
+            "BranchCreateTime": "2026-12-02T17:20:20.629Z",
+            "BranchExpiryTime": "2026-12-03T17:20:20.629Z",
+            "BranchName": "my-branch",
+            "BranchResourceId": "br-0a1b2c3d4eEXAMPLE",
+            "DBClusterParameterGroup": "default.aurora-postgresql17",
+            "DBSubnetGroup": "default",
+            "Endpoint": "0a1b2c3d4eEXAMPLE.branch.aa-example-1.rds.amazonaws.com",
+            "Engine": "aurora-postgresql",
+            "EngineVersion": "17.9",
+            "IAMDatabaseAuthenticationEnabled": false,
+            "InternetAccessGatewayEnabled": false,
+            "Port": 5432,
+            "RootArn": "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster",
+            "ScalingConfiguration": {
+              "MaxCapacity": 16.0,
+              "SecondsUntilAutoPause": 300
+            },
+            "SourceArn": "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster",
+            "Status": "deleting",
+            "TagList": [
+              {
+                "Key": "team",
+                "Value": "dev"
+              }
+            ],
+            "TtlSeconds": 86400,
+            "VpcSecurityGroups": [
+              {
+                "Status": "active",
+                "VpcSecurityGroupId": "sg-0a1b2c3d4eEXAMPLE"
+              }
+            ]
+          }
+        },
+        "description": "The following AWS CLI example deletes the branch my-branch of the DB cluster my-cluster.",
+        "id": "example-1",
+        "title": "Example&ndash;To delete a branch of a DB cluster"
+      }
+    ],
     "DeleteDBCluster": [
       {
         "input": {
@@ -1607,6 +1808,104 @@
         "description": "The following example deletes the specified custom DB cluster endpoint.",
         "id": "example-1",
         "title": "To delete a custom DB cluster endpoint"
+      }
+    ],
+    "DeleteDBClusterGroup": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup",
+          "DeleteAutomatedBackups": false
+        },
+        "output": {
+          "DBClusterGroup": {
+            "BackupRetentionPeriod": 7,
+            "CopyTagsToSnapshot": false,
+            "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupCreateTime": "2026-11-30T18:11:06.854Z",
+            "DBClusterGroupIdentifier": "mydbclustergroup",
+            "DBClusterGroupMembers": [],
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "DeletionProtection": false,
+            "EarliestRestorableTime": "2026-11-30T18:19:40.926Z",
+            "Engine": "aurora-mysql",
+            "LatestRestorableTime": "2026-12-01T09:05:12.000Z",
+            "PreferredBackupWindow": "03:00-03:30",
+            "PreferredMaintenanceWindow": "Sun:05:00-Sun:05:30",
+            "RoutingEnabled": false,
+            "Status": "deleting",
+            "TagList": []
+          }
+        },
+        "description": "The following example deletes a DB cluster group that has no member DB clusters and keeps its automated backups.",
+        "id": "example-1",
+        "title": "To delete a DB cluster group"
+      }
+    ],
+    "DeleteDBClusterGroupAutomatedBackup": [
+      {
+        "input": {
+          "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef"
+        },
+        "output": {
+          "DBClusterGroupAutomatedBackup": {
+            "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupAutomatedBackupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group-auto-backup:cgab-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupIdentifier": "mydbclustergroup",
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "Engine": "aurora-mysql",
+            "Region": "aa-example-1",
+            "RestoreWindow": {
+              "EarliestTime": "2026-11-30T18:19:40.926Z",
+              "LatestTime": "2026-12-01T09:05:12.000Z"
+            },
+            "Status": "deleting",
+            "TagList": []
+          }
+        },
+        "description": "The following example deletes the automated backups that Amazon RDS kept after you deleted their DB cluster group.",
+        "id": "example-1",
+        "title": "To delete the retained automated backups of a deleted DB cluster group"
+      }
+    ],
+    "DeleteDBClusterGroupSnapshot": [
+      {
+        "input": {
+          "DBClusterGroupSnapshotIdentifier": "mydbclustergroup-snapshot"
+        },
+        "output": {
+          "DBClusterGroupSnapshot": {
+            "DBClusterGroupIdentifier": "mydbclustergroup",
+            "DBClusterGroupMemberSnapshots": [
+              {
+                "DBClusterIdentifier": "mydbcluster1",
+                "DBClusterResourceId": "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY1",
+                "EngineVersion": "8.4.mysql_aurora.8.4.900",
+                "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                "StorageEncryptionType": "sse-kms"
+              },
+              {
+                "DBClusterIdentifier": "mydbcluster2",
+                "DBClusterResourceId": "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY2",
+                "EngineVersion": "8.4.mysql_aurora.8.4.900",
+                "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                "StorageEncryptionType": "sse-kms"
+              }
+            ],
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupSnapshotArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group-snapshot:clustergroupsnapshot-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupSnapshotIdentifier": "mydbclustergroup-snapshot",
+            "Engine": "aurora-mysql",
+            "PreferredBackupWindow": "03:00-03:30",
+            "SnapshotCreateTime": "2026-11-30T20:54:14.648Z",
+            "SnapshotDatabaseTime": "2026-11-30T20:50:00.000Z",
+            "SnapshotType": "manual",
+            "Status": "deleting",
+            "TagList": []
+          }
+        },
+        "description": "The following example deletes a manual DB cluster group snapshot.",
+        "id": "example-1",
+        "title": "To delete a DB cluster group snapshot"
       }
     ],
     "DeleteDBClusterParameterGroup": [
@@ -2148,6 +2447,56 @@
         "title": "To describe a blue/green deployment for an Aurora MySQL cluster after switchover"
       }
     ],
+    "DescribeBranches": [
+      {
+        "input": {
+          "BranchName": "my-branch",
+          "DBClusterIdentifier": "my-cluster"
+        },
+        "output": {
+          "Branches": [
+            {
+              "BranchArn": "arn:aws:rds:aa-example-1:111122223333:branch:br-0a1b2c3d4eEXAMPLE",
+              "BranchCreateTime": "2026-12-02T17:20:20.629Z",
+              "BranchExpiryTime": "2026-12-03T17:20:20.629Z",
+              "BranchName": "my-branch",
+              "BranchResourceId": "br-0a1b2c3d4eEXAMPLE",
+              "DBClusterParameterGroup": "default.aurora-postgresql17",
+              "DBSubnetGroup": "default",
+              "Endpoint": "0a1b2c3d4eEXAMPLE.branch.aa-example-1.rds.amazonaws.com",
+              "Engine": "aurora-postgresql",
+              "EngineVersion": "17.9",
+              "IAMDatabaseAuthenticationEnabled": false,
+              "InternetAccessGatewayEnabled": false,
+              "Port": 5432,
+              "RootArn": "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster",
+              "ScalingConfiguration": {
+                "MaxCapacity": 16.0,
+                "SecondsUntilAutoPause": 300
+              },
+              "SourceArn": "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster",
+              "Status": "available",
+              "TagList": [
+                {
+                  "Key": "team",
+                  "Value": "dev"
+                }
+              ],
+              "TtlSeconds": 86400,
+              "VpcSecurityGroups": [
+                {
+                  "Status": "active",
+                  "VpcSecurityGroupId": "sg-0a1b2c3d4eEXAMPLE"
+                }
+              ]
+            }
+          ]
+        },
+        "description": "The following AWS CLI example describes the branch my-branch of the DB cluster my-cluster.",
+        "id": "example-1",
+        "title": "Example&ndash;To describe a branch of a DB cluster"
+      }
+    ],
     "DescribeCertificates": [
       {
         "input": {},
@@ -2357,6 +2706,174 @@
         "description": "The following example retrieves details for the DB cluster endpoints of a single specified DB cluster. Aurora Serverless clusters have only a single endpoint with a type of WRITER.",
         "id": "example-2",
         "title": "To describe DB cluster endpoints of a single DB cluster"
+      }
+    ],
+    "DescribeDBClusterGroupAutomatedBackupMembers": [
+      {
+        "input": {
+          "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+          "RestoreToTime": "2026-12-01T09:00:00.000Z"
+        },
+        "output": {
+          "DBClusterGroupAutomatedBackupMembers": [
+            {
+              "DBClusterIdentifier": "mydbcluster1",
+              "DBClusterResourceId": "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY1",
+              "EnableIAMDatabaseAuthentication": false,
+              "EngineVersion": "8.4.mysql_aurora.8.4.900",
+              "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+            },
+            {
+              "DBClusterIdentifier": "mydbcluster2",
+              "DBClusterResourceId": "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY2",
+              "EnableIAMDatabaseAuthentication": false,
+              "EngineVersion": "8.4.mysql_aurora.8.4.900",
+              "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+            }
+          ]
+        },
+        "description": "The following example lists the DB clusters that were members of a DB cluster group at the specified time, from its automated backups.",
+        "id": "example-1",
+        "title": "To list the member DB clusters of a DB cluster group at a point in time"
+      }
+    ],
+    "DescribeDBClusterGroupAutomatedBackups": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup"
+        },
+        "output": {
+          "DBClusterGroupAutomatedBackups": [
+            {
+              "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+              "DBClusterGroupAutomatedBackupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group-auto-backup:cgab-0123456789abcdef0123456789abcdef",
+              "DBClusterGroupIdentifier": "mydbclustergroup",
+              "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+              "Engine": "aurora-mysql",
+              "Region": "aa-example-1",
+              "RestoreWindow": {
+                "EarliestTime": "2026-11-30T18:19:40.926Z",
+                "LatestTime": "2026-12-01T09:05:12.000Z"
+              },
+              "Status": "active",
+              "TagList": []
+            }
+          ]
+        },
+        "description": "The following example retrieves the automated backups of a DB cluster group, including the time range you can restore to.",
+        "id": "example-1",
+        "title": "To describe the automated backups of a DB cluster group"
+      }
+    ],
+    "DescribeDBClusterGroupSnapshots": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup",
+          "SnapshotType": "manual"
+        },
+        "output": {
+          "DBClusterGroupSnapshots": [
+            {
+              "DBClusterGroupIdentifier": "mydbclustergroup",
+              "DBClusterGroupMemberSnapshots": [
+                {
+                  "DBClusterIdentifier": "mydbcluster1",
+                  "DBClusterResourceId": "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY1",
+                  "EngineVersion": "8.4.mysql_aurora.8.4.900",
+                  "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                  "StorageEncryptionType": "sse-kms"
+                },
+                {
+                  "DBClusterIdentifier": "mydbcluster2",
+                  "DBClusterResourceId": "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY2",
+                  "EngineVersion": "8.4.mysql_aurora.8.4.900",
+                  "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+                  "StorageEncryptionType": "sse-kms"
+                }
+              ],
+              "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+              "DBClusterGroupSnapshotArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group-snapshot:clustergroupsnapshot-0123456789abcdef0123456789abcdef",
+              "DBClusterGroupSnapshotIdentifier": "mydbclustergroup-snapshot",
+              "Engine": "aurora-mysql",
+              "PreferredBackupWindow": "03:00-03:30",
+              "SnapshotCreateTime": "2026-11-30T20:54:14.648Z",
+              "SnapshotDatabaseTime": "2026-11-30T20:50:00.000Z",
+              "SnapshotType": "manual",
+              "Status": "available",
+              "TagList": []
+            }
+          ]
+        },
+        "description": "The following example retrieves the manual snapshots of a DB cluster group.",
+        "id": "example-1",
+        "title": "To describe the manual snapshots of a DB cluster group"
+      }
+    ],
+    "DescribeDBClusterGroups": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup"
+        },
+        "output": {
+          "DBClusterGroups": [
+            {
+              "AdminUsername": "admin",
+              "BackupRetentionPeriod": 7,
+              "CopyTagsToSnapshot": false,
+              "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+              "DBClusterGroupCreateTime": "2026-11-30T18:11:06.854Z",
+              "DBClusterGroupIdentifier": "mydbclustergroup",
+              "DBClusterGroupMembers": [
+                {
+                  "DBClusterArn": "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster1"
+                },
+                {
+                  "DBClusterArn": "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster2"
+                }
+              ],
+              "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+              "DeletionProtection": false,
+              "EarliestRestorableTime": "2026-11-30T18:19:40.926Z",
+              "Engine": "aurora-mysql",
+              "LatestRestorableTime": "2026-12-01T09:05:12.000Z",
+              "PreferredBackupWindow": "03:00-03:30",
+              "PreferredMaintenanceWindow": "Sun:05:00-Sun:05:30",
+              "RoutingEnabled": true,
+              "RoutingEndpointConfigurationInfo": {
+                "Endpoint": "mydbclustergroup.rw-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com",
+                "NetworkType": "IPV4",
+                "Parameters": {
+                  "autocommit": "1",
+                  "enable_cloudwatch_logs_exports": "",
+                  "long_query_time": "10",
+                  "server_audit_events": "CONNECT,QUERY",
+                  "server_audit_excl_users": "",
+                  "server_audit_incl_users": "",
+                  "sql_mode": "",
+                  "time_zone": "+00:00",
+                  "transaction_isolation": "REPEATABLE-READ"
+                },
+                "Port": 3306,
+                "ReaderEndpoint": "mydbclustergroup.ro-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com",
+                "Status": "available",
+                "VpcId": "vpc-0123456789abcdef0",
+                "VpcSecurityGroupIds": [
+                  "sg-0123456789abcdef0"
+                ],
+                "VpcSubnetIds": [
+                  "subnet-0123456789abcdef0",
+                  "subnet-0123456789abcdef1",
+                  "subnet-0123456789abcdef2"
+                ]
+              },
+              "Status": "available",
+              "TagList": []
+            }
+          ]
+        },
+        "description": "The following example retrieves the details of a DB cluster group.",
+        "id": "example-1",
+        "title": "To describe a DB cluster group"
       }
     ],
     "DescribeDBClusterParameterGroups": [
@@ -4158,6 +4675,45 @@
         "title": "To modify a custom DB cluster endpoint"
       }
     ],
+    "ModifyDBClusterGroup": [
+      {
+        "input": {
+          "BackupRetentionPeriod": 14,
+          "DBClusterGroupIdentifier": "mydbclustergroup",
+          "PreferredBackupWindow": "04:00-04:30"
+        },
+        "output": {
+          "DBClusterGroup": {
+            "BackupRetentionPeriod": 14,
+            "CopyTagsToSnapshot": false,
+            "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupCreateTime": "2026-11-30T18:11:06.854Z",
+            "DBClusterGroupIdentifier": "mydbclustergroup",
+            "DBClusterGroupMembers": [
+              {
+                "DBClusterArn": "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster1"
+              },
+              {
+                "DBClusterArn": "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster2"
+              }
+            ],
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "DeletionProtection": false,
+            "EarliestRestorableTime": "2026-11-30T18:19:40.926Z",
+            "Engine": "aurora-mysql",
+            "LatestRestorableTime": "2026-12-01T09:05:12.000Z",
+            "PreferredBackupWindow": "04:00-04:30",
+            "PreferredMaintenanceWindow": "Sun:05:00-Sun:05:30",
+            "RoutingEnabled": false,
+            "Status": "available",
+            "TagList": []
+          }
+        },
+        "description": "The following example changes the backup retention period and the preferred backup window of a DB cluster group.",
+        "id": "example-1",
+        "title": "To change the backup settings of a DB cluster group"
+      }
+    ],
     "ModifyDBClusterParameterGroup": [
       {
         "input": {
@@ -4595,6 +5151,17 @@
         "title": "To reboot a DB instance"
       }
     ],
+    "RemoveDBClusterFromDBClusterGroup": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup",
+          "DBClusterIdentifier": "mydbcluster3"
+        },
+        "description": "The following example removes a DB cluster from a DB cluster group.",
+        "id": "example-1",
+        "title": "To remove a DB cluster from a DB cluster group"
+      }
+    ],
     "RemoveFromGlobalCluster": [
       {
         "input": {
@@ -4941,6 +5508,69 @@
         "title": "To restore a DB cluster from a snapshot with an associated IAM role"
       }
     ],
+    "RestoreDBClusterGroupFromSnapshot": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup-restored",
+          "DBClusterGroupSnapshotIdentifier": "mydbclustergroup-snapshot",
+          "MemberClusterProvisioningConfiguration": {
+            "DBSubnetGroupName": "mydbsubnetgroup",
+            "DeletionProtection": true
+          }
+        },
+        "output": {
+          "DBClusterGroup": {
+            "BackupRetentionPeriod": 7,
+            "CopyTagsToSnapshot": false,
+            "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupCreateTime": "2026-11-30T18:11:06.854Z",
+            "DBClusterGroupIdentifier": "mydbclustergroup-restored",
+            "DBClusterGroupMembers": [],
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "DeletionProtection": false,
+            "Engine": "aurora-mysql",
+            "PreferredBackupWindow": "03:00-03:30",
+            "PreferredMaintenanceWindow": "Sun:05:00-Sun:05:30",
+            "RoutingEnabled": false,
+            "Status": "creating",
+            "TagList": []
+          }
+        },
+        "description": "The following example restores a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates one DB cluster for each member DB cluster snapshot.",
+        "id": "example-1",
+        "title": "To restore a DB cluster group from a snapshot"
+      }
+    ],
+    "RestoreDBClusterGroupToPointInTime": [
+      {
+        "input": {
+          "DBClusterGroupIdentifier": "mydbclustergroup-pitr",
+          "SourceDBClusterGroupIdentifier": "mydbclustergroup",
+          "UseLatestRestorableTime": true
+        },
+        "output": {
+          "DBClusterGroup": {
+            "BackupRetentionPeriod": 7,
+            "CopyTagsToSnapshot": false,
+            "DBClusterGroupArn": "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef",
+            "DBClusterGroupCreateTime": "2026-11-30T18:11:06.854Z",
+            "DBClusterGroupIdentifier": "mydbclustergroup-pitr",
+            "DBClusterGroupMembers": [],
+            "DBClusterGroupResourceId": "clustergroup-0123456789abcdef0123456789abcdef",
+            "DeletionProtection": false,
+            "Engine": "aurora-mysql",
+            "PreferredBackupWindow": "03:00-03:30",
+            "PreferredMaintenanceWindow": "Sun:05:00-Sun:05:30",
+            "RoutingEnabled": false,
+            "Status": "creating",
+            "TagList": []
+          }
+        },
+        "description": "The following example restores a new DB cluster group from the automated backups of a source DB cluster group, to the latest restorable time.",
+        "id": "example-1",
+        "title": "To restore a DB cluster group to a point in time"
+      }
+    ],
     "RestoreDBClusterToPointInTime": [
       {
         "input": {
@@ -5172,6 +5802,30 @@
         "description": "The following example restores test-instance to a new DB instance named restored-test-instance, as of the specified time.",
         "id": "example-1",
         "title": "To restore a DB instance to a point in time"
+      }
+    ],
+    "ResyncIntegration": [
+      {
+        "input": {
+          "IntegrationIdentifier": "5b9f3d79-7392-4a3e-EXAMPLE-58eaa1b53231",
+          "Tables": [
+            "mydb.public.orders",
+            "mydb.public.customers"
+          ]
+        },
+        "output": {
+          "CreateTime": "2023-12-28T17:20:20.629Z",
+          "IntegrationArn": "arn:aws:rds:aa-example-1:111122223333:integration:5b9f3d79-7392-4a3e-896c-58eaa1b53231",
+          "IntegrationCreateTime": "2023-12-28T17:20:20.629Z",
+          "IntegrationName": "my-integration",
+          "KMSKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "SourceArn": "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster",
+          "Status": "syncing",
+          "TargetArn": "arn:aws:s3tables:aa-example-1:111122223333:bucket/amzn-s3-demo-table-bucket"
+        },
+        "description": "The following AWS CLI example resyncs two tables in an integration with Amazon S3 Tables:",
+        "id": "example-1",
+        "title": "Example – To resync tables in an integration"
       }
     ],
     "RevokeDBSecurityGroupIngress": [

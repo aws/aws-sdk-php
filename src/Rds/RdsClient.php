@@ -721,7 +721,7 @@ use Aws\PresignUrlMiddleware;
  * @method \Aws\Result describeEvents(array $args = [])
  * @phpstan-method \Aws\Result describeEvents(array{
  *     SourceIdentifier?: string,
- *     SourceType?: 'blue-green-deployment'|'custom-engine-version'|'db-cluster'|'db-cluster-snapshot'|'db-instance'|'db-parameter-group'|'db-proxy'|'db-security-group'|'db-shard-group'|'db-snapshot'|'zero-etl',
+ *     SourceType?: 'blue-green-deployment'|'custom-engine-version'|'data-group'|'db-cluster'|'db-cluster-group'|'db-cluster-group-snapshot'|'db-cluster-snapshot'|'db-instance'|'db-parameter-group'|'db-proxy'|'db-security-group'|'db-shard-group'|'db-snapshot'|'integration-s3tables'|'zero-etl',
  *     StartTime?: int|string|\DateTimeInterface,
  *     EndTime?: int|string|\DateTimeInterface,
  *     Duration?: int,
@@ -734,7 +734,7 @@ use Aws\PresignUrlMiddleware;
  * @method \GuzzleHttp\Promise\Promise describeEventsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeEventsAsync(array{
  *     SourceIdentifier?: string,
- *     SourceType?: 'blue-green-deployment'|'custom-engine-version'|'db-cluster'|'db-cluster-snapshot'|'db-instance'|'db-parameter-group'|'db-proxy'|'db-security-group'|'db-shard-group'|'db-snapshot'|'zero-etl',
+ *     SourceType?: 'blue-green-deployment'|'custom-engine-version'|'data-group'|'db-cluster'|'db-cluster-group'|'db-cluster-group-snapshot'|'db-cluster-snapshot'|'db-instance'|'db-parameter-group'|'db-proxy'|'db-security-group'|'db-shard-group'|'db-snapshot'|'integration-s3tables'|'zero-etl',
  *     StartTime?: int|string|\DateTimeInterface,
  *     EndTime?: int|string|\DateTimeInterface,
  *     Duration?: int,
@@ -1476,6 +1476,10 @@ use Aws\PresignUrlMiddleware;
  *     EC2SecurityGroupOwnerId?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result addDBClusterToDBClusterGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result addDBClusterToDBClusterGroup(array{DBClusterGroupIdentifier?: string, DBClusterIdentifier?: string, DBClusterGroupUpgradeWave?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise addDBClusterToDBClusterGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise addDBClusterToDBClusterGroupAsync(array{DBClusterGroupIdentifier?: string, DBClusterIdentifier?: string, DBClusterGroupUpgradeWave?: int, ...} $args = [])
  * @method \Aws\Result addRoleToDBCluster(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result addRoleToDBCluster(array{DBClusterIdentifier?: string, RoleArn?: string, FeatureName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise addRoleToDBClusterAsync(array $args = []) (supported in versions 2014-10-31)
@@ -1580,6 +1584,26 @@ use Aws\PresignUrlMiddleware;
  *     TargetAllocatedStorage?: int,
  *     TargetStorageThroughput?: int,
  *     TargetResourceConfigurations?: list<array{SourceArn?: string, TargetKmsKeyId?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createBranch(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result createBranch(array{
+ *     BranchName?: string,
+ *     ScalingConfiguration?: array{MaxCapacity?: float, SecondsUntilAutoPause?: int, ...},
+ *     SourceBranchName?: string,
+ *     SourceDBClusterIdentifier?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TtlSeconds?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createBranchAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise createBranchAsync(array{
+ *     BranchName?: string,
+ *     ScalingConfiguration?: array{MaxCapacity?: float, SecondsUntilAutoPause?: int, ...},
+ *     SourceBranchName?: string,
+ *     SourceDBClusterIdentifier?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TtlSeconds?: int,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createCustomDBEngineVersion(array $args = []) (supported in versions 2014-10-31)
@@ -1820,6 +1844,66 @@ use Aws\PresignUrlMiddleware;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createDBClusterGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result createDBClusterGroup(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     Engine?: string,
+ *     PreferredMaintenanceWindow?: string,
+ *     CopyTagsToSnapshot?: bool,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TagSpecifications?: list<array{ResourceType?: string, Tags?: list<array>, ...}>,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createDBClusterGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise createDBClusterGroupAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     Engine?: string,
+ *     PreferredMaintenanceWindow?: string,
+ *     CopyTagsToSnapshot?: bool,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TagSpecifications?: list<array{ResourceType?: string, Tags?: list<array>, ...}>,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createDBClusterGroupSnapshot(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result createDBClusterGroupSnapshot(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupSnapshotIdentifier?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createDBClusterGroupSnapshotAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise createDBClusterGroupSnapshotAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupSnapshotIdentifier?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createDBClusterParameterGroup(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result createDBClusterParameterGroup(array{
  *     DBClusterParameterGroupName?: string,
@@ -1944,6 +2028,28 @@ use Aws\PresignUrlMiddleware;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createDataGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result createDataGroup(array{
+ *     DBClusterIdentifier?: string,
+ *     DataGroupName?: string,
+ *     KmsKeyId?: string,
+ *     AdditionalEncryptionContext?: array<string, string>,
+ *     EnableEndpoint?: bool,
+ *     DataGroupEndpointName?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createDataGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise createDataGroupAsync(array{
+ *     DBClusterIdentifier?: string,
+ *     DataGroupName?: string,
+ *     KmsKeyId?: string,
+ *     AdditionalEncryptionContext?: array<string, string>,
+ *     EnableEndpoint?: bool,
+ *     DataGroupEndpointName?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createGlobalCluster(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result createGlobalCluster(array{
  *     GlobalClusterIdentifier?: string,
@@ -1980,6 +2086,7 @@ use Aws\PresignUrlMiddleware;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     DataFilter?: string,
  *     Description?: string,
+ *     DataRules?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createIntegrationAsync(array $args = []) (supported in versions 2014-10-31)
@@ -1992,6 +2099,7 @@ use Aws\PresignUrlMiddleware;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     DataFilter?: string,
  *     Description?: string,
+ *     DataRules?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createTenantDatabase(array $args = []) (supported in versions 2014-10-31)
@@ -2024,6 +2132,10 @@ use Aws\PresignUrlMiddleware;
  * @phpstan-method \Aws\Result deleteBlueGreenDeployment(array{BlueGreenDeploymentIdentifier?: string, DeleteTarget?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteBlueGreenDeploymentAsync(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteBlueGreenDeploymentAsync(array{BlueGreenDeploymentIdentifier?: string, DeleteTarget?: bool, ...} $args = [])
+ * @method \Aws\Result deleteBranch(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result deleteBranch(array{BranchName?: string, DBClusterIdentifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteBranchAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteBranchAsync(array{BranchName?: string, DBClusterIdentifier?: string, ...} $args = [])
  * @method \Aws\Result deleteCustomDBEngineVersion(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result deleteCustomDBEngineVersion(array{Engine?: string, EngineVersion?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteCustomDBEngineVersionAsync(array $args = []) (supported in versions 2014-10-31)
@@ -2054,6 +2166,18 @@ use Aws\PresignUrlMiddleware;
  * @phpstan-method \Aws\Result deleteDBClusterEndpoint(array{DBClusterEndpointIdentifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteDBClusterEndpointAsync(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteDBClusterEndpointAsync(array{DBClusterEndpointIdentifier?: string, ...} $args = [])
+ * @method \Aws\Result deleteDBClusterGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result deleteDBClusterGroup(array{DBClusterGroupIdentifier?: string, DeleteAutomatedBackups?: bool, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteDBClusterGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteDBClusterGroupAsync(array{DBClusterGroupIdentifier?: string, DeleteAutomatedBackups?: bool, ...} $args = [])
+ * @method \Aws\Result deleteDBClusterGroupAutomatedBackup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result deleteDBClusterGroupAutomatedBackup(array{DBClusterGroupResourceId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteDBClusterGroupAutomatedBackupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteDBClusterGroupAutomatedBackupAsync(array{DBClusterGroupResourceId?: string, ...} $args = [])
+ * @method \Aws\Result deleteDBClusterGroupSnapshot(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result deleteDBClusterGroupSnapshot(array{DBClusterGroupSnapshotIdentifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteDBClusterGroupSnapshotAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteDBClusterGroupSnapshotAsync(array{DBClusterGroupSnapshotIdentifier?: string, ...} $args = [])
  * @method \Aws\Result deleteDBClusterParameterGroup(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result deleteDBClusterParameterGroup(array{DBClusterParameterGroupName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteDBClusterParameterGroupAsync(array $args = []) (supported in versions 2014-10-31)
@@ -2078,6 +2202,10 @@ use Aws\PresignUrlMiddleware;
  * @phpstan-method \Aws\Result deleteDBShardGroup(array{DBShardGroupIdentifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteDBShardGroupAsync(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteDBShardGroupAsync(array{DBShardGroupIdentifier?: string, ...} $args = [])
+ * @method \Aws\Result deleteDataGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result deleteDataGroup(array{DataGroupIdentifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteDataGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteDataGroupAsync(array{DataGroupIdentifier?: string, ...} $args = [])
  * @method \Aws\Result deleteGlobalCluster(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result deleteGlobalCluster(array{GlobalClusterIdentifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteGlobalClusterAsync(array $args = []) (supported in versions 2014-10-31)
@@ -2133,6 +2261,24 @@ use Aws\PresignUrlMiddleware;
  * @method \GuzzleHttp\Promise\Promise describeBlueGreenDeploymentsAsync(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \GuzzleHttp\Promise\Promise describeBlueGreenDeploymentsAsync(array{
  *     BlueGreenDeploymentIdentifier?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     Marker?: string,
+ *     MaxRecords?: int,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result describeBranches(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeBranches(array{
+ *     BranchName?: string,
+ *     DBClusterIdentifier?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     Marker?: string,
+ *     MaxRecords?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeBranchesAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeBranchesAsync(array{
+ *     BranchName?: string,
+ *     DBClusterIdentifier?: string,
  *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
  *     Marker?: string,
  *     MaxRecords?: int,
@@ -2224,6 +2370,80 @@ use Aws\PresignUrlMiddleware;
  *     Marker?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result describeDBClusterGroupAutomatedBackupMembers(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeDBClusterGroupAutomatedBackupMembers(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupResourceId?: string,
+ *     DBClusterResourceId?: string,
+ *     RestoreToTime?: int|string|\DateTimeInterface,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeDBClusterGroupAutomatedBackupMembersAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeDBClusterGroupAutomatedBackupMembersAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupResourceId?: string,
+ *     DBClusterResourceId?: string,
+ *     RestoreToTime?: int|string|\DateTimeInterface,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result describeDBClusterGroupAutomatedBackups(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeDBClusterGroupAutomatedBackups(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupResourceId?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeDBClusterGroupAutomatedBackupsAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeDBClusterGroupAutomatedBackupsAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupResourceId?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result describeDBClusterGroupSnapshots(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeDBClusterGroupSnapshots(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupSnapshotIdentifier?: string,
+ *     SnapshotType?: 'automated'|'awsbackup'|'manual',
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeDBClusterGroupSnapshotsAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeDBClusterGroupSnapshotsAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     DBClusterGroupSnapshotIdentifier?: string,
+ *     SnapshotType?: 'automated'|'awsbackup'|'manual',
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result describeDBClusterGroups(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeDBClusterGroups(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeDBClusterGroupsAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeDBClusterGroupsAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result describeDBClusterParameterGroups(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result describeDBClusterParameterGroups(array{
  *     DBClusterParameterGroupName?: string,
@@ -2262,6 +2482,22 @@ use Aws\PresignUrlMiddleware;
  * @phpstan-method \Aws\Result describeDBClusterSnapshotAttributes(array{DBClusterSnapshotIdentifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeDBClusterSnapshotAttributesAsync(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \GuzzleHttp\Promise\Promise describeDBClusterSnapshotAttributesAsync(array{DBClusterSnapshotIdentifier?: string, ...} $args = [])
+ * @method \Aws\Result describeDBClusterSnapshotDataGroups(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeDBClusterSnapshotDataGroups(array{
+ *     DBClusterSnapshotIdentifier?: string,
+ *     DataGroupIdentifier?: string,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeDBClusterSnapshotDataGroupsAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeDBClusterSnapshotDataGroupsAsync(array{
+ *     DBClusterSnapshotIdentifier?: string,
+ *     DataGroupIdentifier?: string,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result describeDBClusterSnapshots(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result describeDBClusterSnapshots(array{
  *     DBClusterIdentifier?: string,
@@ -2460,6 +2696,42 @@ use Aws\PresignUrlMiddleware;
  *     MaxRecords?: int,
  *     Marker?: string,
  *     DbiResourceId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result describeDataGroupRestoreWindows(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeDataGroupRestoreWindows(array{
+ *     DataGroupIdentifier?: string,
+ *     DBClusterAutomatedBackupsArn?: string,
+ *     RestoreToTime?: int|string|\DateTimeInterface,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeDataGroupRestoreWindowsAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeDataGroupRestoreWindowsAsync(array{
+ *     DataGroupIdentifier?: string,
+ *     DBClusterAutomatedBackupsArn?: string,
+ *     RestoreToTime?: int|string|\DateTimeInterface,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result describeDataGroups(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result describeDataGroups(array{
+ *     DataGroupIdentifier?: string,
+ *     DBClusterIdentifier?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     MaxRecords?: int,
+ *     Marker?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeDataGroupsAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeDataGroupsAsync(array{
+ *     DataGroupIdentifier?: string,
+ *     DBClusterIdentifier?: string,
+ *     Filters?: list<array{Name?: string, Values?: list<string>, ...}>,
+ *     MaxRecords?: int,
+ *     Marker?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result describeEngineDefaultClusterParameters(array $args = []) (supported in versions 2014-10-31)
@@ -2739,6 +3011,7 @@ use Aws\PresignUrlMiddleware;
  *     EnableInternetAccessGateway?: bool,
  *     EnableVPCNetworking?: bool,
  *     DBSubnetGroupName?: string,
+ *     DBClusterGroupUpgradeWave?: int,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise modifyDBClusterAsync(array $args = []) (supported in versions 2014-10-31)
@@ -2802,6 +3075,7 @@ use Aws\PresignUrlMiddleware;
  *     EnableInternetAccessGateway?: bool,
  *     EnableVPCNetworking?: bool,
  *     DBSubnetGroupName?: string,
+ *     DBClusterGroupUpgradeWave?: int,
  *     ...,
  * } $args = [])
  * @method \Aws\Result modifyDBClusterEndpoint(array $args = []) (supported in versions 2014-10-31)
@@ -2818,6 +3092,50 @@ use Aws\PresignUrlMiddleware;
  *     EndpointType?: string,
  *     StaticMembers?: list<string>,
  *     ExcludedMembers?: list<string>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result modifyDBClusterGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result modifyDBClusterGroup(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     PreferredMaintenanceWindow?: string,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     CopyTagsToSnapshot?: bool,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     EngineVersion?: string,
+ *     ApplyImmediately?: bool,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise modifyDBClusterGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise modifyDBClusterGroupAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     PreferredMaintenanceWindow?: string,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     CopyTagsToSnapshot?: bool,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     EngineVersion?: string,
+ *     ApplyImmediately?: bool,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result modifyDBClusterParameterGroup(array $args = []) (supported in versions 2014-10-31)
@@ -2990,6 +3308,10 @@ use Aws\PresignUrlMiddleware;
  *     ValuesToRemove?: list<string>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result modifyDataGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result modifyDataGroup(array{DataGroupIdentifier?: string, EnableEndpoint?: bool, DataGroupEndpointName?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise modifyDataGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise modifyDataGroupAsync(array{DataGroupIdentifier?: string, EnableEndpoint?: bool, DataGroupEndpointName?: string, ...} $args = [])
  * @method \Aws\Result modifyGlobalCluster(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result modifyGlobalCluster(array{
  *     GlobalClusterIdentifier?: string,
@@ -3014,6 +3336,7 @@ use Aws\PresignUrlMiddleware;
  *     IntegrationName?: string,
  *     DataFilter?: string,
  *     Description?: string,
+ *     DataRules?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise modifyIntegrationAsync(array $args = []) (supported in versions 2014-10-31)
@@ -3022,6 +3345,7 @@ use Aws\PresignUrlMiddleware;
  *     IntegrationName?: string,
  *     DataFilter?: string,
  *     Description?: string,
+ *     DataRules?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result modifyTenantDatabase(array $args = []) (supported in versions 2014-10-31)
@@ -3044,6 +3368,20 @@ use Aws\PresignUrlMiddleware;
  *     ManageMasterUserPassword?: bool,
  *     RotateMasterUserPassword?: bool,
  *     MasterUserSecretKmsKeyId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result moveDataGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result moveDataGroup(array{
+ *     DataGroupIdentifier?: string,
+ *     MoveOperation?: 'cancel-move'|'execute-move'|'prepare-move',
+ *     TargetDBClusterIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise moveDataGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise moveDataGroupAsync(array{
+ *     DataGroupIdentifier?: string,
+ *     MoveOperation?: 'cancel-move'|'execute-move'|'prepare-move',
+ *     TargetDBClusterIdentifier?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result promoteReadReplicaDBCluster(array $args = []) (supported in versions 2014-10-31)
@@ -3074,6 +3412,10 @@ use Aws\PresignUrlMiddleware;
  *     DBClusterIdentifiers?: list<string>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result removeDBClusterFromDBClusterGroup(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result removeDBClusterFromDBClusterGroup(array{DBClusterGroupIdentifier?: string, DBClusterIdentifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise removeDBClusterFromDBClusterGroupAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise removeDBClusterFromDBClusterGroupAsync(array{DBClusterGroupIdentifier?: string, DBClusterIdentifier?: string, ...} $args = [])
  * @method \Aws\Result removeFromGlobalCluster(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result removeFromGlobalCluster(array{GlobalClusterIdentifier?: string, DbClusterIdentifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise removeFromGlobalClusterAsync(array $args = []) (supported in versions 2014-10-31)
@@ -3268,6 +3610,12 @@ use Aws\PresignUrlMiddleware;
  *     EnableVPCNetworking?: bool,
  *     EnableInternetAccessGateway?: bool,
  *     AssociatedRoles?: list<array{RoleArn?: string, FeatureName?: string, ...}>,
+ *     DataGroupRestoreConfigurations?: list<array{
+ *         DataGroupIdentifier?: string,
+ *         AdditionalEncryptionContext?: array<string, string>,
+ *         KmsKeyId?: string,
+ *         ...,
+ *     }>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise restoreDBClusterFromSnapshotAsync(array $args = []) (supported in versions 2014-10-31)
@@ -3326,6 +3674,174 @@ use Aws\PresignUrlMiddleware;
  *     EnableVPCNetworking?: bool,
  *     EnableInternetAccessGateway?: bool,
  *     AssociatedRoles?: list<array{RoleArn?: string, FeatureName?: string, ...}>,
+ *     DataGroupRestoreConfigurations?: list<array{
+ *         DataGroupIdentifier?: string,
+ *         AdditionalEncryptionContext?: array<string, string>,
+ *         KmsKeyId?: string,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result restoreDBClusterGroupFromSnapshot(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result restoreDBClusterGroupFromSnapshot(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     MemberClusterProvisioningConfiguration?: array{
+ *         CopyTagsToSnapshot?: bool,
+ *         DBSubnetGroupName?: string,
+ *         DeletionProtection?: bool,
+ *         EngineLifecycleSupport?: string,
+ *         KmsKeyId?: string,
+ *         Tags?: list<array>,
+ *         TagSpecifications?: list<array>,
+ *         ...,
+ *     },
+ *     MemberClusterOverrides?: list<array{
+ *         SourceDBClusterResourceId?: string,
+ *         DBClusterIdentifier?: string,
+ *         ProvisioningConfiguration?: array,
+ *         ...,
+ *     }>,
+ *     PreferredMaintenanceWindow?: string,
+ *     CopyTagsToSnapshot?: bool,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TagSpecifications?: list<array{ResourceType?: string, Tags?: list<array>, ...}>,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
+ *     DBClusterGroupSnapshotIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise restoreDBClusterGroupFromSnapshotAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise restoreDBClusterGroupFromSnapshotAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     MemberClusterProvisioningConfiguration?: array{
+ *         CopyTagsToSnapshot?: bool,
+ *         DBSubnetGroupName?: string,
+ *         DeletionProtection?: bool,
+ *         EngineLifecycleSupport?: string,
+ *         KmsKeyId?: string,
+ *         Tags?: list<array>,
+ *         TagSpecifications?: list<array>,
+ *         ...,
+ *     },
+ *     MemberClusterOverrides?: list<array{
+ *         SourceDBClusterResourceId?: string,
+ *         DBClusterIdentifier?: string,
+ *         ProvisioningConfiguration?: array,
+ *         ...,
+ *     }>,
+ *     PreferredMaintenanceWindow?: string,
+ *     CopyTagsToSnapshot?: bool,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TagSpecifications?: list<array{ResourceType?: string, Tags?: list<array>, ...}>,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
+ *     DBClusterGroupSnapshotIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result restoreDBClusterGroupToPointInTime(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result restoreDBClusterGroupToPointInTime(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     MemberClusterProvisioningConfiguration?: array{
+ *         CopyTagsToSnapshot?: bool,
+ *         DBSubnetGroupName?: string,
+ *         DeletionProtection?: bool,
+ *         EngineLifecycleSupport?: string,
+ *         KmsKeyId?: string,
+ *         Tags?: list<array>,
+ *         TagSpecifications?: list<array>,
+ *         ...,
+ *     },
+ *     MemberClusterOverrides?: list<array{
+ *         SourceDBClusterResourceId?: string,
+ *         DBClusterIdentifier?: string,
+ *         ProvisioningConfiguration?: array,
+ *         ...,
+ *     }>,
+ *     PreferredMaintenanceWindow?: string,
+ *     CopyTagsToSnapshot?: bool,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TagSpecifications?: list<array{ResourceType?: string, Tags?: list<array>, ...}>,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
+ *     SourceDBClusterGroupIdentifier?: string,
+ *     SourceDBClusterGroupResourceId?: string,
+ *     RestoreToTime?: int|string|\DateTimeInterface,
+ *     UseLatestRestorableTime?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise restoreDBClusterGroupToPointInTimeAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise restoreDBClusterGroupToPointInTimeAsync(array{
+ *     DBClusterGroupIdentifier?: string,
+ *     MemberClusterProvisioningConfiguration?: array{
+ *         CopyTagsToSnapshot?: bool,
+ *         DBSubnetGroupName?: string,
+ *         DeletionProtection?: bool,
+ *         EngineLifecycleSupport?: string,
+ *         KmsKeyId?: string,
+ *         Tags?: list<array>,
+ *         TagSpecifications?: list<array>,
+ *         ...,
+ *     },
+ *     MemberClusterOverrides?: list<array{
+ *         SourceDBClusterResourceId?: string,
+ *         DBClusterIdentifier?: string,
+ *         ProvisioningConfiguration?: array,
+ *         ...,
+ *     }>,
+ *     PreferredMaintenanceWindow?: string,
+ *     CopyTagsToSnapshot?: bool,
+ *     PreferredBackupWindow?: string,
+ *     BackupRetentionPeriod?: int,
+ *     DeletionProtection?: bool,
+ *     EnableRouting?: bool,
+ *     RoutingEndpointConfiguration?: array{
+ *         VpcSubnetIds?: list<string>,
+ *         VpcSecurityGroupIds?: list<string>,
+ *         NetworkType?: 'DUAL'|'IPV4'|'IPV6',
+ *         Parameters?: array<string, string>,
+ *         ...,
+ *     },
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     TagSpecifications?: list<array{ResourceType?: string, Tags?: list<array>, ...}>,
+ *     AdminUsername?: string,
+ *     AdminUserPassword?: string,
+ *     SourceDBClusterGroupIdentifier?: string,
+ *     SourceDBClusterGroupResourceId?: string,
+ *     RestoreToTime?: int|string|\DateTimeInterface,
+ *     UseLatestRestorableTime?: bool,
  *     ...,
  * } $args = [])
  * @method \Aws\Result restoreDBClusterToPointInTime(array $args = []) (supported in versions 2014-10-31)
@@ -3384,6 +3900,12 @@ use Aws\PresignUrlMiddleware;
  *     EnableVPCNetworking?: bool,
  *     EnableInternetAccessGateway?: bool,
  *     AssociatedRoles?: list<array{RoleArn?: string, FeatureName?: string, ...}>,
+ *     DataGroupRestoreConfigurations?: list<array{
+ *         DataGroupIdentifier?: string,
+ *         AdditionalEncryptionContext?: array<string, string>,
+ *         KmsKeyId?: string,
+ *         ...,
+ *     }>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise restoreDBClusterToPointInTimeAsync(array $args = []) (supported in versions 2014-10-31)
@@ -3442,6 +3964,12 @@ use Aws\PresignUrlMiddleware;
  *     EnableVPCNetworking?: bool,
  *     EnableInternetAccessGateway?: bool,
  *     AssociatedRoles?: list<array{RoleArn?: string, FeatureName?: string, ...}>,
+ *     DataGroupRestoreConfigurations?: list<array{
+ *         DataGroupIdentifier?: string,
+ *         AdditionalEncryptionContext?: array<string, string>,
+ *         KmsKeyId?: string,
+ *         ...,
+ *     }>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result restoreDBInstanceFromS3(array $args = []) (supported in versions 2014-10-31)
@@ -3578,6 +4106,10 @@ use Aws\PresignUrlMiddleware;
  *     TagSpecifications?: list<array{ResourceType?: string, Tags?: list<array>, ...}>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result resyncIntegration(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \Aws\Result resyncIntegration(array{IntegrationIdentifier?: string, Tables?: list<string>, FullResync?: bool, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise resyncIntegrationAsync(array $args = []) (supported in versions 2014-10-31)
+ * @phpstan-method \GuzzleHttp\Promise\Promise resyncIntegrationAsync(array{IntegrationIdentifier?: string, Tables?: list<string>, FullResync?: bool, ...} $args = [])
  * @method \Aws\Result startActivityStream(array $args = []) (supported in versions 2014-10-31)
  * @phpstan-method \Aws\Result startActivityStream(array{
  *     ResourceArn?: string,

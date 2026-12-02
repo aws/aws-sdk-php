@@ -15,6 +15,21 @@
     "xmlNamespace":"http://rds.amazonaws.com/doc/2014-10-31/"
   },
   "operations":{
+    "AddDBClusterToDBClusterGroup":{
+      "name":"AddDBClusterToDBClusterGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AddDBClusterToDBClusterGroupMessage"},
+      "errors":[
+        {"shape":"DBClusterGroupMemberQuotaExceededFault"},
+        {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"InvalidDBClusterGroupStateFault"},
+        {"shape":"DBClusterGroupNotFoundFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ]
+    },
     "AddRoleToDBCluster":{
       "name":"AddRoleToDBCluster",
       "http":{
@@ -76,12 +91,17 @@
         {"shape":"DBProxyEndpointNotFoundFault"},
         {"shape":"InvalidDBClusterEndpointStateFault"},
         {"shape":"InvalidDBInstanceStateFault"},
+        {"shape":"DBClusterGroupNotFoundFault"},
         {"shape":"DBShardGroupNotFoundFault"},
         {"shape":"DBClusterNotFoundFault"},
+        {"shape":"DBClusterGroupAutomatedBackupNotFoundFault"},
         {"shape":"DBInstanceNotFoundFault"},
         {"shape":"DBProxyTargetGroupNotFoundFault"},
         {"shape":"InvalidDBClusterStateFault"},
-        {"shape":"DBCapacityReservationNotFoundFault"}
+        {"shape":"DBCapacityReservationNotFoundFault"},
+        {"shape":"DBClusterGroupSnapshotNotFoundFault"},
+        {"shape":"DataGroupNotFoundFault"},
+        {"shape":"BranchNotFoundFault"}
       ]
     },
     "ApplyPendingMaintenanceAction":{
@@ -98,6 +118,7 @@
       "errors":[
         {"shape":"ResourceNotFoundFault"},
         {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"InvalidDBClusterGroupStateFault"},
         {"shape":"InvalidDBInstanceStateFault"}
       ]
     },
@@ -284,6 +305,29 @@
         {"shape":"DBClusterQuotaExceededFault"}
       ]
     },
+    "CreateBranch":{
+      "name":"CreateBranch",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateBranchMessage"},
+      "output":{
+        "shape":"CreateBranchResult",
+        "resultWrapper":"CreateBranchResult"
+      },
+      "errors":[
+        {"shape":"BranchQuotaExceededFault"},
+        {"shape":"InvalidBranchSourceFault"},
+        {"shape":"InvalidVPCNetworkStateFault"},
+        {"shape":"InvalidBranchStateFault"},
+        {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"BranchAlreadyExistsFault"},
+        {"shape":"InsufficientCapacityFault"},
+        {"shape":"BranchNotFoundFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ]
+    },
     "CreateCustomDBEngineVersion":{
       "name":"CreateCustomDBEngineVersion",
       "http":{
@@ -380,6 +424,42 @@
         {"shape":"InvalidDBClusterStateFault"},
         {"shape":"InvalidDBInstanceStateFault"},
         {"shape":"DBClusterNotFoundFault"}
+      ]
+    },
+    "CreateDBClusterGroup":{
+      "name":"CreateDBClusterGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateDBClusterGroupMessage"},
+      "output":{
+        "shape":"CreateDBClusterGroupResult",
+        "resultWrapper":"CreateDBClusterGroupResult"
+      },
+      "errors":[
+        {"shape":"InsufficientAvailableIPsInSubnetFault"},
+        {"shape":"DBClusterGroupQuotaExceededFault"},
+        {"shape":"DBClusterGroupAlreadyExistsFault"},
+        {"shape":"InvalidSubnet"}
+      ]
+    },
+    "CreateDBClusterGroupSnapshot":{
+      "name":"CreateDBClusterGroupSnapshot",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateDBClusterGroupSnapshotMessage"},
+      "output":{
+        "shape":"CreateDBClusterGroupSnapshotResult",
+        "resultWrapper":"CreateDBClusterGroupSnapshotResult"
+      },
+      "errors":[
+        {"shape":"DBClusterGroupSnapshotQuotaExceededFault"},
+        {"shape":"DBClusterGroupSnapshotAlreadyExistsFault"},
+        {"shape":"InvalidDBClusterGroupStateFault"},
+        {"shape":"DBClusterGroupNotFoundFault"}
       ]
     },
     "CreateDBClusterParameterGroup":{
@@ -624,6 +704,28 @@
         {"shape":"InvalidSubnet"}
       ]
     },
+    "CreateDataGroup":{
+      "name":"CreateDataGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateDataGroupMessage"},
+      "output":{
+        "shape":"CreateDataGroupResult",
+        "resultWrapper":"CreateDataGroupResult"
+      },
+      "errors":[
+        {"shape":"DataGroupNameInUseFault"},
+        {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"DataGroupEndpointNameRequiredFault"},
+        {"shape":"DataGroupEndpointQuotaExceededFault"},
+        {"shape":"DataGroupQuotaExceededFault"},
+        {"shape":"KMSKeyNotAccessibleFault"},
+        {"shape":"DataGroupEndpointAlreadyExistsFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ]
+    },
     "CreateEventSubscription":{
       "name":"CreateEventSubscription",
       "http":{
@@ -736,6 +838,23 @@
         {"shape":"BlueGreenDeploymentNotFoundFault"}
       ]
     },
+    "DeleteBranch":{
+      "name":"DeleteBranch",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteBranchMessage"},
+      "output":{
+        "shape":"DeleteBranchResult",
+        "resultWrapper":"DeleteBranchResult"
+      },
+      "errors":[
+        {"shape":"InvalidBranchStateFault"},
+        {"shape":"BranchNotFoundFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ]
+    },
     "DeleteCustomDBEngineVersion":{
       "name":"DeleteCustomDBEngineVersion",
       "http":{
@@ -805,6 +924,54 @@
         {"shape":"DBClusterEndpointNotFoundFault"},
         {"shape":"InvalidDBClusterStateFault"},
         {"shape":"InvalidDBClusterEndpointStateFault"}
+      ]
+    },
+    "DeleteDBClusterGroup":{
+      "name":"DeleteDBClusterGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteDBClusterGroupMessage"},
+      "output":{
+        "shape":"DeleteDBClusterGroupResult",
+        "resultWrapper":"DeleteDBClusterGroupResult"
+      },
+      "errors":[
+        {"shape":"InvalidDBClusterGroupStateFault"},
+        {"shape":"DBClusterGroupNotFoundFault"}
+      ]
+    },
+    "DeleteDBClusterGroupAutomatedBackup":{
+      "name":"DeleteDBClusterGroupAutomatedBackup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteDBClusterGroupAutomatedBackupMessage"},
+      "output":{
+        "shape":"DeleteDBClusterGroupAutomatedBackupResult",
+        "resultWrapper":"DeleteDBClusterGroupAutomatedBackupResult"
+      },
+      "errors":[
+        {"shape":"DBClusterGroupAutomatedBackupNotFoundFault"},
+        {"shape":"InvalidDBClusterGroupAutomatedBackupStateFault"}
+      ]
+    },
+    "DeleteDBClusterGroupSnapshot":{
+      "name":"DeleteDBClusterGroupSnapshot",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteDBClusterGroupSnapshotMessage"},
+      "output":{
+        "shape":"DeleteDBClusterGroupSnapshotResult",
+        "resultWrapper":"DeleteDBClusterGroupSnapshotResult"
+      },
+      "errors":[
+        {"shape":"DBClusterGroupSnapshotNotFoundFault"},
+        {"shape":"InvalidDBClusterGroupSnapshotStateFault"}
       ]
     },
     "DeleteDBClusterParameterGroup":{
@@ -974,6 +1141,23 @@
         {"shape":"DBSubnetGroupNotFoundFault"}
       ]
     },
+    "DeleteDataGroup":{
+      "name":"DeleteDataGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteDataGroupMessage"},
+      "output":{
+        "shape":"DeleteDataGroupResult",
+        "resultWrapper":"DeleteDataGroupResult"
+      },
+      "errors":[
+        {"shape":"InvalidDataGroupStateFault"},
+        {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"DataGroupNotFoundFault"}
+      ]
+    },
     "DeleteEventSubscription":{
       "name":"DeleteEventSubscription",
       "http":{
@@ -1099,6 +1283,23 @@
         {"shape":"BlueGreenDeploymentNotFoundFault"}
       ]
     },
+    "DescribeBranches":{
+      "name":"DescribeBranches",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeBranchesMessage"},
+      "output":{
+        "shape":"DescribeBranchesResponse",
+        "resultWrapper":"DescribeBranchesResult"
+      },
+      "errors":[
+        {"shape":"BranchNotFoundFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ],
+      "readonly":true
+    },
     "DescribeCertificates":{
       "name":"DescribeCertificates",
       "http":{
@@ -1175,6 +1376,70 @@
         {"shape":"DBClusterNotFoundFault"}
       ]
     },
+    "DescribeDBClusterGroupAutomatedBackupMembers":{
+      "name":"DescribeDBClusterGroupAutomatedBackupMembers",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeDBClusterGroupAutomatedBackupMembersMessage"},
+      "output":{
+        "shape":"DescribeDBClusterGroupAutomatedBackupMembersResponse",
+        "resultWrapper":"DescribeDBClusterGroupAutomatedBackupMembersResult"
+      },
+      "errors":[
+        {"shape":"DBClusterGroupAutomatedBackupNotFoundFault"}
+      ],
+      "readonly":true
+    },
+    "DescribeDBClusterGroupAutomatedBackups":{
+      "name":"DescribeDBClusterGroupAutomatedBackups",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeDBClusterGroupAutomatedBackupsMessage"},
+      "output":{
+        "shape":"DescribeDBClusterGroupAutomatedBackupsResponse",
+        "resultWrapper":"DescribeDBClusterGroupAutomatedBackupsResult"
+      },
+      "errors":[
+        {"shape":"DBClusterGroupAutomatedBackupNotFoundFault"}
+      ],
+      "readonly":true
+    },
+    "DescribeDBClusterGroupSnapshots":{
+      "name":"DescribeDBClusterGroupSnapshots",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeDBClusterGroupSnapshotsMessage"},
+      "output":{
+        "shape":"DescribeDBClusterGroupSnapshotsResponse",
+        "resultWrapper":"DescribeDBClusterGroupSnapshotsResult"
+      },
+      "errors":[
+        {"shape":"DBClusterGroupSnapshotNotFoundFault"}
+      ],
+      "readonly":true
+    },
+    "DescribeDBClusterGroups":{
+      "name":"DescribeDBClusterGroups",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeDBClusterGroupsMessage"},
+      "output":{
+        "shape":"DescribeDBClusterGroupsResponse",
+        "resultWrapper":"DescribeDBClusterGroupsResult"
+      },
+      "errors":[
+        {"shape":"DBClusterGroupNotFoundFault"}
+      ],
+      "readonly":true
+    },
     "DescribeDBClusterParameterGroups":{
       "name":"DescribeDBClusterParameterGroups",
       "http":{
@@ -1219,6 +1484,23 @@
       "errors":[
         {"shape":"DBClusterSnapshotNotFoundFault"}
       ]
+    },
+    "DescribeDBClusterSnapshotDataGroups":{
+      "name":"DescribeDBClusterSnapshotDataGroups",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeDBClusterSnapshotDataGroupsMessage"},
+      "output":{
+        "shape":"DescribeDBClusterSnapshotDataGroupsResponse",
+        "resultWrapper":"DescribeDBClusterSnapshotDataGroupsResult"
+      },
+      "errors":[
+        {"shape":"DBClusterSnapshotNotFoundFault"},
+        {"shape":"DBClusterSnapshotDataGroupNotFoundFault"}
+      ],
+      "readonly":true
     },
     "DescribeDBClusterSnapshots":{
       "name":"DescribeDBClusterSnapshots",
@@ -1521,6 +1803,40 @@
       "errors":[
         {"shape":"DBSubnetGroupNotFoundFault"}
       ]
+    },
+    "DescribeDataGroupRestoreWindows":{
+      "name":"DescribeDataGroupRestoreWindows",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeDataGroupRestoreWindowsMessage"},
+      "output":{
+        "shape":"DescribeDataGroupRestoreWindowsResponse",
+        "resultWrapper":"DescribeDataGroupRestoreWindowsResult"
+      },
+      "errors":[
+        {"shape":"DBClusterAutomatedBackupNotFoundFault"},
+        {"shape":"DataGroupRestoreWindowNotFoundFault"}
+      ],
+      "readonly":true
+    },
+    "DescribeDataGroups":{
+      "name":"DescribeDataGroups",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeDataGroupsMessage"},
+      "output":{
+        "shape":"DescribeDataGroupsResponse",
+        "resultWrapper":"DescribeDataGroupsResult"
+      },
+      "errors":[
+        {"shape":"DataGroupNotFoundFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ],
+      "readonly":true
     },
     "DescribeEngineDefaultClusterParameters":{
       "name":"DescribeEngineDefaultClusterParameters",
@@ -1880,11 +2196,16 @@
         {"shape":"BlueGreenDeploymentNotFoundFault"},
         {"shape":"DBSnapshotNotFoundFault"},
         {"shape":"DBProxyEndpointNotFoundFault"},
+        {"shape":"DBClusterGroupNotFoundFault"},
         {"shape":"DBShardGroupNotFoundFault"},
         {"shape":"DBClusterNotFoundFault"},
+        {"shape":"DBClusterGroupAutomatedBackupNotFoundFault"},
         {"shape":"DBInstanceNotFoundFault"},
         {"shape":"DBProxyTargetGroupNotFoundFault"},
-        {"shape":"DBCapacityReservationNotFoundFault"}
+        {"shape":"DBCapacityReservationNotFoundFault"},
+        {"shape":"DBClusterGroupSnapshotNotFoundFault"},
+        {"shape":"DataGroupNotFoundFault"},
+        {"shape":"BranchNotFoundFault"}
       ]
     },
     "ModifyActivityStream":{
@@ -2022,6 +2343,25 @@
         {"shape":"InvalidDBClusterStateFault"},
         {"shape":"InvalidDBClusterEndpointStateFault"},
         {"shape":"InvalidDBInstanceStateFault"}
+      ]
+    },
+    "ModifyDBClusterGroup":{
+      "name":"ModifyDBClusterGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ModifyDBClusterGroupMessage"},
+      "output":{
+        "shape":"ModifyDBClusterGroupResult",
+        "resultWrapper":"ModifyDBClusterGroupResult"
+      },
+      "errors":[
+        {"shape":"InsufficientAvailableIPsInSubnetFault"},
+        {"shape":"InvalidDBClusterGroupStateFault"},
+        {"shape":"DBClusterGroupAlreadyExistsFault"},
+        {"shape":"DBClusterGroupNotFoundFault"},
+        {"shape":"InvalidSubnet"}
       ]
     },
     "ModifyDBClusterParameterGroup":{
@@ -2247,6 +2587,27 @@
         {"shape":"InvalidSubnet"}
       ]
     },
+    "ModifyDataGroup":{
+      "name":"ModifyDataGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ModifyDataGroupMessage"},
+      "output":{
+        "shape":"ModifyDataGroupResult",
+        "resultWrapper":"ModifyDataGroupResult"
+      },
+      "errors":[
+        {"shape":"InvalidDataGroupStateFault"},
+        {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"DataGroupEndpointNameRequiredFault"},
+        {"shape":"DataGroupEndpointQuotaExceededFault"},
+        {"shape":"DataGroupNotFoundFault"},
+        {"shape":"DataGroupEndpointAlreadyExistsFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ]
+    },
     "ModifyEventSubscription":{
       "name":"ModifyEventSubscription",
       "http":{
@@ -2336,6 +2697,28 @@
         {"shape":"TenantDatabaseAlreadyExistsFault"},
         {"shape":"InvalidDBInstanceStateFault"},
         {"shape":"KMSKeyNotAccessibleFault"}
+      ]
+    },
+    "MoveDataGroup":{
+      "name":"MoveDataGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"MoveDataGroupMessage"},
+      "output":{
+        "shape":"MoveDataGroupResult",
+        "resultWrapper":"MoveDataGroupResult"
+      },
+      "errors":[
+        {"shape":"InvalidDataGroupStateFault"},
+        {"shape":"DataGroupNameInUseFault"},
+        {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"DataGroupEndpointQuotaExceededFault"},
+        {"shape":"DataGroupQuotaExceededFault"},
+        {"shape":"KMSKeyNotAccessibleFault"},
+        {"shape":"DataGroupNotFoundFault"},
+        {"shape":"DBClusterNotFoundFault"}
       ]
     },
     "PromoteReadReplica":{
@@ -2460,6 +2843,20 @@
         {"shape":"DBClusterNotFoundFault"}
       ]
     },
+    "RemoveDBClusterFromDBClusterGroup":{
+      "name":"RemoveDBClusterFromDBClusterGroup",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RemoveDBClusterFromDBClusterGroupMessage"},
+      "errors":[
+        {"shape":"InvalidDBClusterStateFault"},
+        {"shape":"InvalidDBClusterGroupStateFault"},
+        {"shape":"DBClusterGroupNotFoundFault"},
+        {"shape":"DBClusterNotFoundFault"}
+      ]
+    },
     "RemoveFromGlobalCluster":{
       "name":"RemoveFromGlobalCluster",
       "http":{
@@ -2537,12 +2934,17 @@
         {"shape":"DBProxyEndpointNotFoundFault"},
         {"shape":"InvalidDBClusterEndpointStateFault"},
         {"shape":"InvalidDBInstanceStateFault"},
+        {"shape":"DBClusterGroupNotFoundFault"},
         {"shape":"DBShardGroupNotFoundFault"},
         {"shape":"DBClusterNotFoundFault"},
+        {"shape":"DBClusterGroupAutomatedBackupNotFoundFault"},
         {"shape":"DBInstanceNotFoundFault"},
         {"shape":"DBProxyTargetGroupNotFoundFault"},
         {"shape":"InvalidDBClusterStateFault"},
-        {"shape":"DBCapacityReservationNotFoundFault"}
+        {"shape":"DBCapacityReservationNotFoundFault"},
+        {"shape":"DBClusterGroupSnapshotNotFoundFault"},
+        {"shape":"DataGroupNotFoundFault"},
+        {"shape":"BranchNotFoundFault"}
       ]
     },
     "ResetDBClusterParameterGroup":{
@@ -2643,6 +3045,57 @@
         {"shape":"DBClusterRoleQuotaExceededFault"},
         {"shape":"DBSubnetGroupNotFoundFault"},
         {"shape":"InvalidRestoreFault"},
+        {"shape":"DBClusterQuotaExceededFault"}
+      ]
+    },
+    "RestoreDBClusterGroupFromSnapshot":{
+      "name":"RestoreDBClusterGroupFromSnapshot",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RestoreDBClusterGroupFromSnapshotMessage"},
+      "output":{
+        "shape":"RestoreDBClusterGroupFromSnapshotResult",
+        "resultWrapper":"RestoreDBClusterGroupFromSnapshotResult"
+      },
+      "errors":[
+        {"shape":"InsufficientAvailableIPsInSubnetFault"},
+        {"shape":"DBClusterGroupQuotaExceededFault"},
+        {"shape":"InvalidVPCNetworkStateFault"},
+        {"shape":"DBClusterAlreadyExistsFault"},
+        {"shape":"DBClusterGroupAlreadyExistsFault"},
+        {"shape":"DBSubnetGroupNotFoundFault"},
+        {"shape":"KMSKeyNotAccessibleFault"},
+        {"shape":"DBClusterGroupSnapshotNotFoundFault"},
+        {"shape":"DBClusterQuotaExceededFault"},
+        {"shape":"InvalidSubnet"},
+        {"shape":"InvalidDBClusterGroupSnapshotStateFault"}
+      ]
+    },
+    "RestoreDBClusterGroupToPointInTime":{
+      "name":"RestoreDBClusterGroupToPointInTime",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"RestoreDBClusterGroupToPointInTimeMessage"},
+      "output":{
+        "shape":"RestoreDBClusterGroupToPointInTimeResult",
+        "resultWrapper":"RestoreDBClusterGroupToPointInTimeResult"
+      },
+      "errors":[
+        {"shape":"InsufficientAvailableIPsInSubnetFault"},
+        {"shape":"DBClusterGroupAlreadyExistsFault"},
+        {"shape":"KMSKeyNotAccessibleFault"},
+        {"shape":"DBClusterGroupNotFoundFault"},
+        {"shape":"InvalidSubnet"},
+        {"shape":"DBClusterGroupQuotaExceededFault"},
+        {"shape":"DBClusterGroupAutomatedBackupNotFoundFault"},
+        {"shape":"InvalidVPCNetworkStateFault"},
+        {"shape":"DBClusterAlreadyExistsFault"},
+        {"shape":"InvalidDBClusterGroupStateFault"},
+        {"shape":"DBSubnetGroupNotFoundFault"},
         {"shape":"DBClusterQuotaExceededFault"}
       ]
     },
@@ -2801,6 +3254,23 @@
         {"shape":"PointInTimeRestoreNotEnabledFault"},
         {"shape":"DBSubnetGroupNotFoundFault"},
         {"shape":"InvalidRestoreFault"}
+      ]
+    },
+    "ResyncIntegration":{
+      "name":"ResyncIntegration",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ResyncIntegrationMessage"},
+      "output":{
+        "shape":"Integration",
+        "resultWrapper":"ResyncIntegrationResult"
+      },
+      "errors":[
+        {"shape":"InvalidIntegrationStateFault"},
+        {"shape":"IntegrationNotFoundFault"},
+        {"shape":"IntegrationConflictOperationFault"}
       ]
     },
     "RevokeDBSecurityGroupIngress":{
@@ -3108,6 +3578,24 @@
         "stopping"
       ]
     },
+    "AddDBClusterToDBClusterGroupMessage":{
+      "type":"structure",
+      "required":[
+        "DBClusterGroupIdentifier",
+        "DBClusterIdentifier"
+      ],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterIdentifier":{"shape":"String"},
+        "DBClusterGroupUpgradeWave":{"shape":"AddDBClusterToDBClusterGroupMessageDBClusterGroupUpgradeWaveInteger"}
+      }
+    },
+    "AddDBClusterToDBClusterGroupMessageDBClusterGroupUpgradeWaveInteger":{
+      "type":"integer",
+      "box":true,
+      "max":10,
+      "min":1
+    },
     "AddRoleToDBClusterMessage":{
       "type":"structure",
       "required":[
@@ -3408,6 +3896,12 @@
       },
       "exception":true
     },
+    "BackupWindow":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "pattern":"[0-9:\\-]+"
+    },
     "BlueGreenDeployment":{
       "type":"structure",
       "members":{
@@ -3479,6 +3973,98 @@
     "BooleanOptional":{
       "type":"boolean",
       "box":true
+    },
+    "Branch":{
+      "type":"structure",
+      "members":{
+        "BranchArn":{"shape":"String"},
+        "BranchCreateTime":{"shape":"TStamp"},
+        "BranchExpiryTime":{"shape":"TStamp"},
+        "BranchName":{"shape":"BranchName"},
+        "BranchResourceId":{"shape":"String"},
+        "DBClusterParameterGroup":{"shape":"String"},
+        "DBSubnetGroup":{"shape":"String"},
+        "Endpoint":{"shape":"String"},
+        "Engine":{"shape":"String"},
+        "EngineVersion":{"shape":"String"},
+        "HttpEndpointEnabled":{"shape":"BooleanOptional"},
+        "IAMDatabaseAuthenticationEnabled":{"shape":"BooleanOptional"},
+        "InternetAccessGatewayEnabled":{"shape":"BooleanOptional"},
+        "Port":{"shape":"IntegerOptional"},
+        "RootArn":{"shape":"String"},
+        "ScalingConfiguration":{"shape":"BranchScalingConfiguration"},
+        "SourceArn":{"shape":"String"},
+        "Status":{"shape":"BranchStatus"},
+        "TagList":{"shape":"TagList"},
+        "TtlSeconds":{"shape":"LongOptional"},
+        "VpcSecurityGroups":{"shape":"VpcSecurityGroupMembershipList"}
+      },
+      "wrapper":true
+    },
+    "BranchAlreadyExistsFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"BranchAlreadyExists",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "BranchList":{
+      "type":"list",
+      "member":{
+        "shape":"Branch",
+        "locationName":"Branch"
+      }
+    },
+    "BranchName":{
+      "type":"string",
+      "max":63,
+      "min":1
+    },
+    "BranchNotFoundFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"BranchNotFound",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "BranchQuotaExceededFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"BranchQuotaExceeded",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "BranchScalingConfiguration":{
+      "type":"structure",
+      "members":{
+        "MaxCapacity":{"shape":"DoubleOptional"},
+        "SecondsUntilAutoPause":{"shape":"IntegerOptional"}
+      }
+    },
+    "BranchSourceIdentifier":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "BranchStatus":{
+      "type":"string",
+      "enum":[
+        "creating",
+        "available",
+        "deleting",
+        "failed",
+        "insufficient-capacity",
+        "incompatible-network"
+      ]
     },
     "BucketName":{
       "type":"string",
@@ -3772,6 +4358,27 @@
         "BlueGreenDeployment":{"shape":"BlueGreenDeployment"}
       }
     },
+    "CreateBranchMessage":{
+      "type":"structure",
+      "required":[
+        "BranchName",
+        "SourceDBClusterIdentifier"
+      ],
+      "members":{
+        "BranchName":{"shape":"BranchName"},
+        "ScalingConfiguration":{"shape":"BranchScalingConfiguration"},
+        "SourceBranchName":{"shape":"BranchSourceIdentifier"},
+        "SourceDBClusterIdentifier":{"shape":"BranchSourceIdentifier"},
+        "Tags":{"shape":"TagList"},
+        "TtlSeconds":{"shape":"LongOptional"}
+      }
+    },
+    "CreateBranchResult":{
+      "type":"structure",
+      "members":{
+        "Branch":{"shape":"Branch"}
+      }
+    },
     "CreateCustomDBEngineVersionFault":{
       "type":"structure",
       "members":{},
@@ -3845,6 +4452,52 @@
         "StaticMembers":{"shape":"StringList"},
         "ExcludedMembers":{"shape":"StringList"},
         "Tags":{"shape":"TagList"}
+      }
+    },
+    "CreateDBClusterGroupMessage":{
+      "type":"structure",
+      "required":[
+        "DBClusterGroupIdentifier",
+        "Engine"
+      ],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "Engine":{"shape":"String"},
+        "PreferredMaintenanceWindow":{"shape":"String"},
+        "CopyTagsToSnapshot":{"shape":"BooleanOptional"},
+        "PreferredBackupWindow":{"shape":"String"},
+        "BackupRetentionPeriod":{"shape":"IntegerOptional"},
+        "DeletionProtection":{"shape":"BooleanOptional"},
+        "EnableRouting":{"shape":"BooleanOptional"},
+        "RoutingEndpointConfiguration":{"shape":"RoutingEndpointConfiguration"},
+        "Tags":{"shape":"TagList"},
+        "TagSpecifications":{"shape":"TagSpecificationList"},
+        "AdminUsername":{"shape":"String"},
+        "AdminUserPassword":{"shape":"SensitiveString"}
+      }
+    },
+    "CreateDBClusterGroupResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroup":{"shape":"DBClusterGroup"}
+      }
+    },
+    "CreateDBClusterGroupSnapshotMessage":{
+      "type":"structure",
+      "required":[
+        "DBClusterGroupIdentifier",
+        "DBClusterGroupSnapshotIdentifier"
+      ],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupSnapshotIdentifier":{"shape":"DBClusterGroupSnapshotIdentifier"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "CreateDBClusterGroupSnapshotResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupSnapshot":{"shape":"DBClusterGroupSnapshot"}
       }
     },
     "CreateDBClusterMessage":{
@@ -4254,6 +4907,28 @@
         "DBSubnetGroup":{"shape":"DBSubnetGroup"}
       }
     },
+    "CreateDataGroupMessage":{
+      "type":"structure",
+      "required":[
+        "DBClusterIdentifier",
+        "DataGroupName"
+      ],
+      "members":{
+        "DBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "DataGroupName":{"shape":"DataGroupName"},
+        "KmsKeyId":{"shape":"KmsKeyIdOrArn"},
+        "AdditionalEncryptionContext":{"shape":"EncryptionContextMap"},
+        "EnableEndpoint":{"shape":"BooleanOptional"},
+        "DataGroupEndpointName":{"shape":"DataGroupEndpointName"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "CreateDataGroupResult":{
+      "type":"structure",
+      "members":{
+        "DataGroup":{"shape":"DataGroup"}
+      }
+    },
     "CreateEventSubscriptionMessage":{
       "type":"structure",
       "required":[
@@ -4312,7 +4987,8 @@
         "AdditionalEncryptionContext":{"shape":"EncryptionContextMap"},
         "Tags":{"shape":"TagList"},
         "DataFilter":{"shape":"DataFilter"},
-        "Description":{"shape":"IntegrationDescription"}
+        "Description":{"shape":"IntegrationDescription"},
+        "DataRules":{"shape":"DataRules"}
       }
     },
     "CreateOptionGroupMessage":{
@@ -4617,7 +5293,11 @@
         "CertificateDetails":{"shape":"CertificateDetails"},
         "EngineLifecycleSupport":{"shape":"String"},
         "VPCNetworkingEnabled":{"shape":"BooleanOptional"},
-        "InternetAccessGatewayEnabled":{"shape":"BooleanOptional"}
+        "InternetAccessGatewayEnabled":{"shape":"BooleanOptional"},
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupUpgradeWave":{"shape":"IntegerOptional"},
+        "CustomDataGroupPresent":{"shape":"BooleanOptional"},
+        "DataGroupDomainIdentifier":{"shape":"DataGroupDomainIdentifier"}
       },
       "wrapper":true
     },
@@ -4678,7 +5358,8 @@
         "Iops":{"shape":"IntegerOptional"},
         "StorageThroughput":{"shape":"IntegerOptional"},
         "AwsBackupRecoveryPointArn":{"shape":"String"},
-        "TagList":{"shape":"TagList"}
+        "TagList":{"shape":"TagList"},
+        "CustomDataGroupPresent":{"shape":"BooleanOptional"}
       },
       "wrapper":true
     },
@@ -4715,6 +5396,12 @@
         "senderFault":true
       },
       "exception":true
+    },
+    "DBClusterAutomatedBackupsArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:aws[a-z-]*:rds(-[a-z]+)?:[a-z0-9-]*:[0-9]*:cluster-auto-backup:.*"
     },
     "DBClusterBacktrack":{
       "type":"structure",
@@ -4819,6 +5506,321 @@
         "senderFault":true
       },
       "exception":true
+    },
+    "DBClusterGroup":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupResourceId":{"shape":"String"},
+        "DBClusterGroupArn":{"shape":"String"},
+        "Status":{"shape":"DBClusterGroupStatus"},
+        "Engine":{"shape":"String"},
+        "MinEngineVersion":{"shape":"String"},
+        "MaxEngineVersion":{"shape":"String"},
+        "PendingModifiedValues":{"shape":"DBClusterGroupPendingModifiedValues"},
+        "PreferredMaintenanceWindow":{"shape":"String"},
+        "CopyTagsToSnapshot":{"shape":"BooleanOptional"},
+        "PreferredBackupWindow":{"shape":"String"},
+        "BackupRetentionPeriod":{"shape":"IntegerOptional"},
+        "EarliestRestorableTime":{"shape":"TStamp"},
+        "LatestRestorableTime":{"shape":"TStamp"},
+        "DBClusterGroupCreateTime":{"shape":"TStamp"},
+        "DeletionProtection":{"shape":"BooleanOptional"},
+        "RoutingEnabled":{"shape":"BooleanOptional"},
+        "RoutingEndpointConfigurationInfo":{"shape":"RoutingEndpointConfigurationInfo"},
+        "TagList":{"shape":"TagList"},
+        "DBClusterGroupMembers":{"shape":"DBClusterGroupMemberList"},
+        "AdminUsername":{"shape":"String"}
+      },
+      "wrapper":true
+    },
+    "DBClusterGroupAlreadyExistsFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupAlreadyExists",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupArn":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"arn:aws[a-z\\-]*:rds:[a-z0-9\\-]*:[0-9]*:cluster-group:clustergroup-[a-f0-9]+"
+    },
+    "DBClusterGroupAutomatedBackup":{
+      "type":"structure",
+      "members":{
+        "Engine":{"shape":"DBClusterGroupEngine"},
+        "DBClusterGroupAutomatedBackupArn":{"shape":"DBClusterGroupAutomatedBackupArn"},
+        "DBClusterGroupArn":{"shape":"DBClusterGroupArn"},
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupResourceId":{"shape":"DBClusterGroupResourceId"},
+        "RestoreWindow":{"shape":"RestoreWindow"},
+        "Region":{"shape":"DBClusterGroupRegion"},
+        "Status":{"shape":"DBClusterGroupAutomatedBackupStatus"},
+        "BackupRetentionPeriod":{"shape":"IntegerOptional"},
+        "PreferredBackupWindow":{"shape":"BackupWindow"},
+        "DBClusterGroupCreateTime":{"shape":"TStamp"},
+        "TagList":{"shape":"TagList"}
+      }
+    },
+    "DBClusterGroupAutomatedBackupArn":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"arn:aws[a-z\\-]*:rds:[a-z0-9\\-]*:[0-9]*:cluster-group-auto-backup:cgab-[a-f0-9]+"
+    },
+    "DBClusterGroupAutomatedBackupList":{
+      "type":"list",
+      "member":{
+        "shape":"DBClusterGroupAutomatedBackup",
+        "locationName":"DBClusterGroupAutomatedBackup"
+      }
+    },
+    "DBClusterGroupAutomatedBackupMember":{
+      "type":"structure",
+      "members":{
+        "DBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "DBClusterResourceId":{"shape":"DBClusterResourceId"},
+        "KmsKeyId":{"shape":"KmsKeyIdOrArn"},
+        "StorageEncryptionType":{"shape":"StorageEncryptionType"},
+        "EnableIAMDatabaseAuthentication":{"shape":"BooleanOptional"},
+        "EngineVersion":{"shape":"EngineVersion"},
+        "MembershipInterval":{"shape":"MembershipInterval"}
+      }
+    },
+    "DBClusterGroupAutomatedBackupMemberList":{
+      "type":"list",
+      "member":{
+        "shape":"DBClusterGroupAutomatedBackupMember",
+        "locationName":"DBClusterGroupAutomatedBackupMember"
+      }
+    },
+    "DBClusterGroupAutomatedBackupNotFoundFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupAutomatedBackupNotFound",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupAutomatedBackupStatus":{
+      "type":"string",
+      "enum":[
+        "active",
+        "retained",
+        "deleting",
+        "creating"
+      ]
+    },
+    "DBClusterGroupEngine":{
+      "type":"string",
+      "enum":[
+        "aurora-postgresql",
+        "aurora-mysql"
+      ]
+    },
+    "DBClusterGroupIdentifier":{
+      "type":"string",
+      "max":63,
+      "min":1,
+      "pattern":"[a-zA-Z](?:-?[a-zA-Z0-9]+)*"
+    },
+    "DBClusterGroupList":{
+      "type":"list",
+      "member":{
+        "shape":"DBClusterGroup",
+        "locationName":"DBClusterGroup"
+      }
+    },
+    "DBClusterGroupMarker":{
+      "type":"string",
+      "max":340,
+      "min":1
+    },
+    "DBClusterGroupMaxRecords":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":20
+    },
+    "DBClusterGroupMember":{
+      "type":"structure",
+      "members":{
+        "DBClusterArn":{"shape":"String"}
+      }
+    },
+    "DBClusterGroupMemberList":{
+      "type":"list",
+      "member":{
+        "shape":"DBClusterGroupMember",
+        "locationName":"DBClusterGroupMember"
+      }
+    },
+    "DBClusterGroupMemberQuotaExceededFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupMemberQuotaExceeded",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupMemberSnapshot":{
+      "type":"structure",
+      "members":{
+        "DBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "DBClusterResourceId":{"shape":"DBClusterResourceId"},
+        "KmsKeyId":{"shape":"KmsKeyIdOrArn"},
+        "EngineVersion":{"shape":"EngineVersion"},
+        "StorageEncryptionType":{"shape":"StorageEncryptionType"}
+      }
+    },
+    "DBClusterGroupMemberSnapshotList":{
+      "type":"list",
+      "member":{
+        "shape":"DBClusterGroupMemberSnapshot",
+        "locationName":"DBClusterGroupMemberSnapshot"
+      }
+    },
+    "DBClusterGroupNotFoundFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupNotFound",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupPendingModifiedValues":{
+      "type":"structure",
+      "members":{
+        "EngineVersion":{"shape":"String"}
+      }
+    },
+    "DBClusterGroupQuotaExceededFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupQuotaExceeded",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupRegion":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "pattern":"[a-z]{2,4}(-[a-z]+)*-\\d+"
+    },
+    "DBClusterGroupResourceId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"clustergroup-[a-f0-9]+"
+    },
+    "DBClusterGroupSnapshot":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupSnapshotIdentifier":{"shape":"DBClusterGroupSnapshotIdentifier"},
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupResourceId":{"shape":"DBClusterGroupResourceId"},
+        "DBClusterGroupSnapshotArn":{"shape":"DBClusterGroupSnapshotArn"},
+        "SnapshotType":{"shape":"DBClusterGroupSnapshotType"},
+        "SnapshotCreateTime":{"shape":"TStamp"},
+        "Engine":{"shape":"DBClusterGroupEngine"},
+        "Status":{"shape":"DBClusterGroupSnapshotStatus"},
+        "SnapshotDatabaseTime":{"shape":"TStamp"},
+        "DBClusterGroupMemberSnapshots":{"shape":"DBClusterGroupMemberSnapshotList"},
+        "BackupRetentionPeriod":{"shape":"IntegerOptional"},
+        "PreferredBackupWindow":{"shape":"BackupWindow"},
+        "AdminUsername":{"shape":"String"},
+        "TagList":{"shape":"TagList"}
+      }
+    },
+    "DBClusterGroupSnapshotAlreadyExistsFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupSnapshotAlreadyExists",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupSnapshotArn":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"arn:aws[a-z\\-]*:rds:[a-z0-9\\-]*:[0-9]*:cluster-group-snapshot:[a-zA-Z0-9:\\-]+"
+    },
+    "DBClusterGroupSnapshotIdentifier":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"[a-zA-Z0-9:][a-zA-Z0-9:\\-]*"
+    },
+    "DBClusterGroupSnapshotList":{
+      "type":"list",
+      "member":{
+        "shape":"DBClusterGroupSnapshot",
+        "locationName":"DBClusterGroupSnapshot"
+      }
+    },
+    "DBClusterGroupSnapshotNotFoundFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupSnapshotNotFound",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupSnapshotQuotaExceededFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterGroupSnapshotQuotaExceeded",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterGroupSnapshotStatus":{
+      "type":"string",
+      "enum":[
+        "available",
+        "creating",
+        "deleting",
+        "failed"
+      ]
+    },
+    "DBClusterGroupSnapshotType":{
+      "type":"string",
+      "enum":[
+        "manual",
+        "automated",
+        "awsbackup"
+      ]
+    },
+    "DBClusterGroupStatus":{
+      "type":"string",
+      "enum":[
+        "creating",
+        "available",
+        "deleting",
+        "modifying",
+        "incompatible-restore"
+      ]
     },
     "DBClusterIdentifier":{
       "type":"string",
@@ -4938,6 +5940,12 @@
       },
       "exception":true
     },
+    "DBClusterResourceId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"cluster-[A-Z0-9]+"
+    },
     "DBClusterRole":{
       "type":"structure",
       "members":{
@@ -5014,7 +6022,8 @@
         "StorageType":{"shape":"String"},
         "StorageThroughput":{"shape":"IntegerOptional"},
         "DbClusterResourceId":{"shape":"String"},
-        "DBSystemId":{"shape":"String"}
+        "DBSystemId":{"shape":"String"},
+        "CustomDataGroupPresent":{"shape":"BooleanOptional"}
       },
       "wrapper":true
     },
@@ -5049,6 +6058,36 @@
         "DBClusterSnapshotAttributes":{"shape":"DBClusterSnapshotAttributeList"}
       },
       "wrapper":true
+    },
+    "DBClusterSnapshotDataGroup":{
+      "type":"structure",
+      "members":{
+        "DBClusterSnapshotIdentifier":{"shape":"String"},
+        "DBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "DataGroupName":{"shape":"DataGroupName"},
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "DBClusterSnapshotCreateTime":{"shape":"TStamp"},
+        "KmsKeyId":{"shape":"KmsKeyArn"},
+        "AdditionalEncryptionContext":{"shape":"EncryptionContextMap"},
+        "StorageEncryptionType":{"shape":"StorageEncryptionType"}
+      }
+    },
+    "DBClusterSnapshotDataGroupNotFoundFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DBClusterSnapshotDataGroupNotFoundFault",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DBClusterSnapshotDataGroupsList":{
+      "type":"list",
+      "member":{
+        "shape":"DBClusterSnapshotDataGroup",
+        "locationName":"DBClusterSnapshotDataGroup"
+      }
     },
     "DBClusterSnapshotList":{
       "type":"list",
@@ -5129,7 +6168,9 @@
         "SupportedCACertificateIdentifiers":{"shape":"CACertificateIdentifiersList"},
         "SupportsLocalWriteForwarding":{"shape":"BooleanOptional"},
         "SupportsIntegrations":{"shape":"Boolean"},
-        "ServerlessV2FeaturesSupport":{"shape":"ServerlessV2FeaturesSupport"}
+        "SupportsDataGroups":{"shape":"BooleanOptional"},
+        "ServerlessV2FeaturesSupport":{"shape":"ServerlessV2FeaturesSupport"},
+        "SupportsDBClusterGroup":{"shape":"BooleanOptional"}
       }
     },
     "DBEngineVersionList":{
@@ -6197,6 +7238,190 @@
       "min":1,
       "pattern":"[a-zA-Z0-9_ \"\\\\\\-$,*.:?+\\/]*"
     },
+    "DataGroup":{
+      "type":"structure",
+      "members":{
+        "DBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "TargetDBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "DataGroupName":{"shape":"DataGroupName"},
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "DataGroupArn":{"shape":"DataGroupArn"},
+        "KmsKeyId":{"shape":"KmsKeyIdOrArn"},
+        "AdditionalEncryptionContext":{"shape":"EncryptionContextMap"},
+        "Status":{"shape":"DataGroupStatus"},
+        "Endpoint":{"shape":"String"},
+        "ReaderEndpoint":{"shape":"String"},
+        "HostedZoneId":{"shape":"String"},
+        "TagList":{"shape":"TagList"},
+        "DataGroupCreateTime":{"shape":"TStamp"},
+        "StorageEncryptionType":{"shape":"StorageEncryptionType"}
+      },
+      "wrapper":true
+    },
+    "DataGroupArn":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+    },
+    "DataGroupDomainIdentifier":{
+      "type":"string",
+      "max":26,
+      "min":26,
+      "pattern":"dg-domain-[a-f0-9]{16}"
+    },
+    "DataGroupEndpointAlreadyExistsFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DataGroupEndpointAlreadyExistsFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DataGroupEndpointName":{
+      "type":"string",
+      "max":63,
+      "min":1,
+      "pattern":"[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*"
+    },
+    "DataGroupEndpointNameRequiredFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DataGroupEndpointNameRequiredFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DataGroupEndpointQuotaExceededFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DataGroupEndpointQuotaExceededFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DataGroupIdentifier":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"(arn:aws[a-z\\-]*:rds(-[a-z]*)?:[a-z0-9\\-]*:[0-9]*:data-group:)?dg-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+    },
+    "DataGroupList":{
+      "type":"list",
+      "member":{
+        "shape":"DataGroup",
+        "locationName":"DataGroup"
+      }
+    },
+    "DataGroupName":{
+      "type":"string",
+      "max":63,
+      "min":1,
+      "pattern":"[a-zA-Z][a-zA-Z0-9]*([-][a-zA-Z0-9]+)*"
+    },
+    "DataGroupNameInUseFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DataGroupNameInUseFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DataGroupNotFoundFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DataGroupNotFoundFault",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DataGroupQuotaExceededFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DataGroupQuotaExceededFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DataGroupRestoreConfiguration":{
+      "type":"structure",
+      "required":["DataGroupIdentifier"],
+      "members":{
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "AdditionalEncryptionContext":{"shape":"EncryptionContextMap"},
+        "KmsKeyId":{"shape":"KmsKeyIdOrArn"}
+      }
+    },
+    "DataGroupRestoreConfigurationList":{
+      "type":"list",
+      "member":{
+        "shape":"DataGroupRestoreConfiguration",
+        "locationName":"DataGroupRestoreConfiguration"
+      },
+      "max":100,
+      "min":0
+    },
+    "DataGroupRestoreWindow":{
+      "type":"structure",
+      "members":{
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "DBClusterAutomatedBackupsArn":{"shape":"DBClusterAutomatedBackupsArn"},
+        "KmsKeyId":{"shape":"KmsKeyArn"},
+        "StorageEncryptionType":{"shape":"StorageEncryptionType"},
+        "AdditionalEncryptionContext":{"shape":"EncryptionContextMap"},
+        "RestoreWindow":{"shape":"RestoreWindow"}
+      }
+    },
+    "DataGroupRestoreWindowList":{
+      "type":"list",
+      "member":{
+        "shape":"DataGroupRestoreWindow",
+        "locationName":"DataGroupRestoreWindow"
+      }
+    },
+    "DataGroupRestoreWindowNotFoundFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"DataGroupRestoreWindowNotFoundFault",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "DataGroupStatus":{
+      "type":"string",
+      "enum":[
+        "creating",
+        "create-failed",
+        "active",
+        "inaccessible-encryption-credentials",
+        "preparing-for-move",
+        "cancelling-move",
+        "ready-to-move",
+        "move-in-progress",
+        "deleting",
+        "restoring",
+        "modifying"
+      ]
+    },
+    "DataRules":{
+      "type":"string",
+      "max":2097152,
+      "min":1
+    },
     "DatabaseArn":{
       "type":"string",
       "max":2048,
@@ -6231,6 +7456,23 @@
         "BlueGreenDeployment":{"shape":"BlueGreenDeployment"}
       }
     },
+    "DeleteBranchMessage":{
+      "type":"structure",
+      "required":[
+        "BranchName",
+        "DBClusterIdentifier"
+      ],
+      "members":{
+        "BranchName":{"shape":"BranchSourceIdentifier"},
+        "DBClusterIdentifier":{"shape":"BranchSourceIdentifier"}
+      }
+    },
+    "DeleteBranchResult":{
+      "type":"structure",
+      "members":{
+        "Branch":{"shape":"Branch"}
+      }
+    },
     "DeleteCustomDBEngineVersionMessage":{
       "type":"structure",
       "required":[
@@ -6260,6 +7502,46 @@
       "required":["DBClusterEndpointIdentifier"],
       "members":{
         "DBClusterEndpointIdentifier":{"shape":"String"}
+      }
+    },
+    "DeleteDBClusterGroupAutomatedBackupMessage":{
+      "type":"structure",
+      "required":["DBClusterGroupResourceId"],
+      "members":{
+        "DBClusterGroupResourceId":{"shape":"DBClusterGroupResourceId"}
+      }
+    },
+    "DeleteDBClusterGroupAutomatedBackupResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupAutomatedBackup":{"shape":"DBClusterGroupAutomatedBackup"}
+      }
+    },
+    "DeleteDBClusterGroupMessage":{
+      "type":"structure",
+      "required":["DBClusterGroupIdentifier"],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DeleteAutomatedBackups":{"shape":"BooleanOptional"}
+      }
+    },
+    "DeleteDBClusterGroupResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroup":{"shape":"DBClusterGroup"}
+      }
+    },
+    "DeleteDBClusterGroupSnapshotMessage":{
+      "type":"structure",
+      "required":["DBClusterGroupSnapshotIdentifier"],
+      "members":{
+        "DBClusterGroupSnapshotIdentifier":{"shape":"DBClusterGroupSnapshotIdentifier"}
+      }
+    },
+    "DeleteDBClusterGroupSnapshotResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupSnapshot":{"shape":"DBClusterGroupSnapshot"}
       }
     },
     "DeleteDBClusterMessage":{
@@ -6395,6 +7677,19 @@
         "DBSubnetGroupName":{"shape":"String"}
       }
     },
+    "DeleteDataGroupMessage":{
+      "type":"structure",
+      "required":["DataGroupIdentifier"],
+      "members":{
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"}
+      }
+    },
+    "DeleteDataGroupResult":{
+      "type":"structure",
+      "members":{
+        "DataGroup":{"shape":"DataGroup"}
+      }
+    },
     "DeleteEventSubscriptionMessage":{
       "type":"structure",
       "required":["SubscriptionName"],
@@ -6488,6 +7783,23 @@
         "Marker":{"shape":"String"}
       }
     },
+    "DescribeBranchesMessage":{
+      "type":"structure",
+      "members":{
+        "BranchName":{"shape":"BranchSourceIdentifier"},
+        "DBClusterIdentifier":{"shape":"BranchSourceIdentifier"},
+        "Filters":{"shape":"FilterList"},
+        "Marker":{"shape":"Marker"},
+        "MaxRecords":{"shape":"MaxRecords"}
+      }
+    },
+    "DescribeBranchesResponse":{
+      "type":"structure",
+      "members":{
+        "Branches":{"shape":"BranchList"},
+        "Marker":{"shape":"Marker"}
+      }
+    },
     "DescribeCertificatesMessage":{
       "type":"structure",
       "members":{
@@ -6544,6 +7856,75 @@
         "Marker":{"shape":"String"}
       }
     },
+    "DescribeDBClusterGroupAutomatedBackupMembersMessage":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupResourceId":{"shape":"DBClusterGroupResourceId"},
+        "DBClusterResourceId":{"shape":"DBClusterResourceId"},
+        "RestoreToTime":{"shape":"TStamp"},
+        "MaxRecords":{"shape":"DBClusterGroupMaxRecords"},
+        "Marker":{"shape":"DBClusterGroupMarker"}
+      }
+    },
+    "DescribeDBClusterGroupAutomatedBackupMembersResponse":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupAutomatedBackupMembers":{"shape":"DBClusterGroupAutomatedBackupMemberList"},
+        "Marker":{"shape":"DBClusterGroupMarker"}
+      }
+    },
+    "DescribeDBClusterGroupAutomatedBackupsMessage":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupResourceId":{"shape":"DBClusterGroupResourceId"},
+        "Filters":{"shape":"FilterList"},
+        "MaxRecords":{"shape":"DBClusterGroupMaxRecords"},
+        "Marker":{"shape":"DBClusterGroupMarker"}
+      }
+    },
+    "DescribeDBClusterGroupAutomatedBackupsResponse":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupAutomatedBackups":{"shape":"DBClusterGroupAutomatedBackupList"},
+        "Marker":{"shape":"DBClusterGroupMarker"}
+      }
+    },
+    "DescribeDBClusterGroupSnapshotsMessage":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterGroupSnapshotIdentifier":{"shape":"DBClusterGroupSnapshotIdentifier"},
+        "SnapshotType":{"shape":"DBClusterGroupSnapshotType"},
+        "MaxRecords":{"shape":"IntegerOptional"},
+        "Marker":{"shape":"String"},
+        "Filters":{"shape":"FilterList"}
+      }
+    },
+    "DescribeDBClusterGroupSnapshotsResponse":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupSnapshots":{"shape":"DBClusterGroupSnapshotList"},
+        "Marker":{"shape":"String"}
+      }
+    },
+    "DescribeDBClusterGroupsMessage":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "Filters":{"shape":"FilterList"},
+        "MaxRecords":{"shape":"IntegerOptional"},
+        "Marker":{"shape":"String"}
+      }
+    },
+    "DescribeDBClusterGroupsResponse":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroups":{"shape":"DBClusterGroupList"},
+        "Marker":{"shape":"String"}
+      }
+    },
     "DescribeDBClusterParameterGroupsMessage":{
       "type":"structure",
       "members":{
@@ -6575,6 +7956,22 @@
       "type":"structure",
       "members":{
         "DBClusterSnapshotAttributesResult":{"shape":"DBClusterSnapshotAttributesResult"}
+      }
+    },
+    "DescribeDBClusterSnapshotDataGroupsMessage":{
+      "type":"structure",
+      "members":{
+        "DBClusterSnapshotIdentifier":{"shape":"String"},
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "MaxRecords":{"shape":"IntegerOptional"},
+        "Marker":{"shape":"Marker"}
+      }
+    },
+    "DescribeDBClusterSnapshotDataGroupsResponse":{
+      "type":"structure",
+      "members":{
+        "DBClusterSnapshotDataGroups":{"shape":"DBClusterSnapshotDataGroupsList"},
+        "Marker":{"shape":"Marker"}
       }
     },
     "DescribeDBClusterSnapshotsMessage":{
@@ -6858,6 +8255,40 @@
         "Filters":{"shape":"FilterList"},
         "MaxRecords":{"shape":"IntegerOptional"},
         "Marker":{"shape":"String"}
+      }
+    },
+    "DescribeDataGroupRestoreWindowsMessage":{
+      "type":"structure",
+      "members":{
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "DBClusterAutomatedBackupsArn":{"shape":"DBClusterAutomatedBackupsArn"},
+        "RestoreToTime":{"shape":"TStamp"},
+        "MaxRecords":{"shape":"IntegerOptional"},
+        "Marker":{"shape":"Marker"}
+      }
+    },
+    "DescribeDataGroupRestoreWindowsResponse":{
+      "type":"structure",
+      "members":{
+        "DataGroupRestoreWindows":{"shape":"DataGroupRestoreWindowList"},
+        "Marker":{"shape":"Marker"}
+      }
+    },
+    "DescribeDataGroupsMessage":{
+      "type":"structure",
+      "members":{
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "DBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "Filters":{"shape":"FilterList"},
+        "MaxRecords":{"shape":"IntegerOptional"},
+        "Marker":{"shape":"Marker"}
+      }
+    },
+    "DescribeDataGroupsResponse":{
+      "type":"structure",
+      "members":{
+        "DataGroups":{"shape":"DataGroupList"},
+        "Marker":{"shape":"Marker"}
       }
     },
     "DescribeEngineDefaultClusterParametersMessage":{
@@ -7272,6 +8703,12 @@
       "type":"list",
       "member":{"shape":"String"}
     },
+    "EngineVersion":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9_.-]+"
+    },
     "Event":{
       "type":"structure",
       "members":{
@@ -7671,6 +9108,16 @@
       },
       "exception":true
     },
+    "InsufficientCapacityFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"InsufficientCapacity",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
     "InsufficientDBClusterCapacityFault":{
       "type":"structure",
       "members":{},
@@ -7717,10 +9164,14 @@
         "AdditionalEncryptionContext":{"shape":"EncryptionContextMap"},
         "Status":{"shape":"IntegrationStatus"},
         "Tags":{"shape":"TagList"},
+        "ErrorMessage":{"shape":"String"},
+        "IntegrationCreateTime":{"shape":"TStamp"},
         "DataFilter":{"shape":"DataFilter"},
         "Description":{"shape":"IntegrationDescription"},
+        "DataRules":{"shape":"DataRules"},
         "CreateTime":{"shape":"TStamp"},
-        "Errors":{"shape":"IntegrationErrorList"}
+        "Errors":{"shape":"IntegrationErrorList"},
+        "Statistics":{"shape":"IntegrationStatistics"}
       }
     },
     "IntegrationAlreadyExistsFault":{
@@ -7809,6 +9260,15 @@
       },
       "exception":true
     },
+    "IntegrationStatistics":{
+      "type":"structure",
+      "members":{
+        "ReplicationLagMilliseconds":{"shape":"LongOptional"},
+        "TablesReplicating":{"shape":"LongOptional"},
+        "TablesErrored":{"shape":"LongOptional"},
+        "TablesDropped":{"shape":"LongOptional"}
+      }
+    },
     "IntegrationStatus":{
       "type":"string",
       "enum":[
@@ -7826,6 +9286,26 @@
       "members":{},
       "error":{
         "code":"InvalidBlueGreenDeploymentStateFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidBranchSourceFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"InvalidBranchSource",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidBranchStateFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"InvalidBranchState",
         "httpStatusCode":400,
         "senderFault":true
       },
@@ -7876,6 +9356,36 @@
       "members":{},
       "error":{
         "code":"InvalidDBClusterEndpointStateFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidDBClusterGroupAutomatedBackupStateFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"InvalidDBClusterGroupAutomatedBackupState",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidDBClusterGroupSnapshotStateFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"InvalidDBClusterGroupSnapshotState",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidDBClusterGroupStateFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"InvalidDBClusterGroupState",
         "httpStatusCode":400,
         "senderFault":true
       },
@@ -8006,6 +9516,16 @@
       "members":{},
       "error":{
         "code":"InvalidDBSubnetStateFault",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidDataGroupStateFault":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"InvalidDataGroupStateFault",
         "httpStatusCode":400,
         "senderFault":true
       },
@@ -8151,6 +9671,12 @@
       "type":"list",
       "member":{"shape":"String"}
     },
+    "KmsKeyArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:aws[a-z-]*:kms:[a-z0-9-]*:[0-9]*:key/.*"
+    },
     "KmsKeyIdOrArn":{
       "type":"string",
       "max":2048,
@@ -8211,6 +9737,12 @@
       "type":"long",
       "box":true
     },
+    "MaintenanceWindow":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "pattern":"[a-zA-Z0-9:\\-]+"
+    },
     "MajorEngineVersion":{
       "type":"string",
       "max":50,
@@ -8251,6 +9783,41 @@
       "box":true,
       "max":100,
       "min":20
+    },
+    "MemberClusterOverride":{
+      "type":"structure",
+      "required":["SourceDBClusterResourceId"],
+      "members":{
+        "SourceDBClusterResourceId":{"shape":"DBClusterResourceId"},
+        "DBClusterIdentifier":{"shape":"DBClusterIdentifier"},
+        "ProvisioningConfiguration":{"shape":"MemberClusterProvisioningConfiguration"}
+      }
+    },
+    "MemberClusterOverrideList":{
+      "type":"list",
+      "member":{
+        "shape":"MemberClusterOverride",
+        "locationName":"MemberClusterOverride"
+      }
+    },
+    "MemberClusterProvisioningConfiguration":{
+      "type":"structure",
+      "members":{
+        "CopyTagsToSnapshot":{"shape":"BooleanOptional"},
+        "DBSubnetGroupName":{"shape":"SubnetGroupName"},
+        "DeletionProtection":{"shape":"BooleanOptional"},
+        "EngineLifecycleSupport":{"shape":"String"},
+        "KmsKeyId":{"shape":"KmsKeyIdOrArn"},
+        "Tags":{"shape":"TagList"},
+        "TagSpecifications":{"shape":"TagSpecificationList"}
+      }
+    },
+    "MembershipInterval":{
+      "type":"structure",
+      "members":{
+        "Start":{"shape":"TStamp"},
+        "End":{"shape":"TStamp"}
+      }
     },
     "Metric":{
       "type":"structure",
@@ -8393,6 +9960,30 @@
         "ExcludedMembers":{"shape":"StringList"}
       }
     },
+    "ModifyDBClusterGroupMessage":{
+      "type":"structure",
+      "required":["DBClusterGroupIdentifier"],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "PreferredMaintenanceWindow":{"shape":"String"},
+        "PreferredBackupWindow":{"shape":"String"},
+        "BackupRetentionPeriod":{"shape":"IntegerOptional"},
+        "CopyTagsToSnapshot":{"shape":"BooleanOptional"},
+        "DeletionProtection":{"shape":"BooleanOptional"},
+        "EnableRouting":{"shape":"BooleanOptional"},
+        "RoutingEndpointConfiguration":{"shape":"RoutingEndpointConfiguration"},
+        "EngineVersion":{"shape":"String"},
+        "ApplyImmediately":{"shape":"Boolean"},
+        "AdminUsername":{"shape":"String"},
+        "AdminUserPassword":{"shape":"SensitiveString"}
+      }
+    },
+    "ModifyDBClusterGroupResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroup":{"shape":"DBClusterGroup"}
+      }
+    },
     "ModifyDBClusterMessage":{
       "type":"structure",
       "required":["DBClusterIdentifier"],
@@ -8447,8 +10038,15 @@
         "EngineLifecycleSupport":{"shape":"String"},
         "EnableInternetAccessGateway":{"shape":"BooleanOptional"},
         "EnableVPCNetworking":{"shape":"BooleanOptional"},
-        "DBSubnetGroupName":{"shape":"String"}
+        "DBSubnetGroupName":{"shape":"String"},
+        "DBClusterGroupUpgradeWave":{"shape":"ModifyDBClusterMessageDBClusterGroupUpgradeWaveInteger"}
       }
+    },
+    "ModifyDBClusterMessageDBClusterGroupUpgradeWaveInteger":{
+      "type":"integer",
+      "box":true,
+      "max":10,
+      "min":1
     },
     "ModifyDBClusterParameterGroupMessage":{
       "type":"structure",
@@ -8702,6 +10300,21 @@
         "DBSubnetGroup":{"shape":"DBSubnetGroup"}
       }
     },
+    "ModifyDataGroupMessage":{
+      "type":"structure",
+      "required":["DataGroupIdentifier"],
+      "members":{
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "EnableEndpoint":{"shape":"BooleanOptional"},
+        "DataGroupEndpointName":{"shape":"DataGroupEndpointName"}
+      }
+    },
+    "ModifyDataGroupResult":{
+      "type":"structure",
+      "members":{
+        "DataGroup":{"shape":"DataGroup"}
+      }
+    },
     "ModifyEventSubscriptionMessage":{
       "type":"structure",
       "required":["SubscriptionName"],
@@ -8743,7 +10356,8 @@
         "IntegrationIdentifier":{"shape":"IntegrationIdentifier"},
         "IntegrationName":{"shape":"IntegrationName"},
         "DataFilter":{"shape":"DataFilter"},
-        "Description":{"shape":"IntegrationDescription"}
+        "Description":{"shape":"IntegrationDescription"},
+        "DataRules":{"shape":"DataRules"}
       }
     },
     "ModifyOptionGroupMessage":{
@@ -8782,6 +10396,32 @@
       "type":"structure",
       "members":{
         "TenantDatabase":{"shape":"TenantDatabase"}
+      }
+    },
+    "MoveDataGroupMessage":{
+      "type":"structure",
+      "required":[
+        "DataGroupIdentifier",
+        "MoveOperation"
+      ],
+      "members":{
+        "DataGroupIdentifier":{"shape":"DataGroupIdentifier"},
+        "MoveOperation":{"shape":"MoveDataGroupOperation"},
+        "TargetDBClusterIdentifier":{"shape":"DBClusterIdentifier"}
+      }
+    },
+    "MoveDataGroupOperation":{
+      "type":"string",
+      "enum":[
+        "prepare-move",
+        "execute-move",
+        "cancel-move"
+      ]
+    },
+    "MoveDataGroupResult":{
+      "type":"structure",
+      "members":{
+        "DataGroup":{"shape":"DataGroup"}
       }
     },
     "NetworkTypeNotSupported":{
@@ -9072,7 +10712,8 @@
         "SupportsDedicatedLogVolume":{"shape":"Boolean"},
         "SupportsAdditionalStorageVolumes":{"shape":"BooleanOptional"},
         "SupportsHttpEndpoint":{"shape":"Boolean"},
-        "AvailableAdditionalStorageVolumesOptions":{"shape":"AvailableAdditionalStorageVolumesOptionList"}
+        "AvailableAdditionalStorageVolumesOptions":{"shape":"AvailableAdditionalStorageVolumesOptionList"},
+        "SupportsDBClusterGroup":{"shape":"BooleanOptional"}
       },
       "wrapper":true
     },
@@ -9465,6 +11106,17 @@
         "DBProxyTargets":{"shape":"TargetList"}
       }
     },
+    "RemoveDBClusterFromDBClusterGroupMessage":{
+      "type":"structure",
+      "required":[
+        "DBClusterGroupIdentifier",
+        "DBClusterIdentifier"
+      ],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "DBClusterIdentifier":{"shape":"String"}
+      }
+    },
     "RemoveFromGlobalClusterMessage":{
       "type":"structure",
       "required":[
@@ -9791,13 +11443,74 @@
         "TagSpecifications":{"shape":"TagSpecificationList"},
         "EnableVPCNetworking":{"shape":"BooleanOptional"},
         "EnableInternetAccessGateway":{"shape":"BooleanOptional"},
-        "AssociatedRoles":{"shape":"DBClusterAssociatedRoles"}
+        "AssociatedRoles":{"shape":"DBClusterAssociatedRoles"},
+        "DataGroupRestoreConfigurations":{"shape":"DataGroupRestoreConfigurationList"}
       }
     },
     "RestoreDBClusterFromSnapshotResult":{
       "type":"structure",
       "members":{
         "DBCluster":{"shape":"DBCluster"}
+      }
+    },
+    "RestoreDBClusterGroupFromSnapshotMessage":{
+      "type":"structure",
+      "required":[
+        "DBClusterGroupIdentifier",
+        "DBClusterGroupSnapshotIdentifier"
+      ],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "MemberClusterProvisioningConfiguration":{"shape":"MemberClusterProvisioningConfiguration"},
+        "MemberClusterOverrides":{"shape":"MemberClusterOverrideList"},
+        "PreferredMaintenanceWindow":{"shape":"MaintenanceWindow"},
+        "CopyTagsToSnapshot":{"shape":"BooleanOptional"},
+        "PreferredBackupWindow":{"shape":"BackupWindow"},
+        "BackupRetentionPeriod":{"shape":"IntegerOptional"},
+        "DeletionProtection":{"shape":"BooleanOptional"},
+        "EnableRouting":{"shape":"BooleanOptional"},
+        "RoutingEndpointConfiguration":{"shape":"RoutingEndpointConfiguration"},
+        "Tags":{"shape":"TagList"},
+        "TagSpecifications":{"shape":"TagSpecificationList"},
+        "AdminUsername":{"shape":"String"},
+        "AdminUserPassword":{"shape":"SensitiveString"},
+        "DBClusterGroupSnapshotIdentifier":{"shape":"DBClusterGroupSnapshotIdentifier"}
+      }
+    },
+    "RestoreDBClusterGroupFromSnapshotResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroup":{"shape":"DBClusterGroup"}
+      }
+    },
+    "RestoreDBClusterGroupToPointInTimeMessage":{
+      "type":"structure",
+      "required":["DBClusterGroupIdentifier"],
+      "members":{
+        "DBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "MemberClusterProvisioningConfiguration":{"shape":"MemberClusterProvisioningConfiguration"},
+        "MemberClusterOverrides":{"shape":"MemberClusterOverrideList"},
+        "PreferredMaintenanceWindow":{"shape":"MaintenanceWindow"},
+        "CopyTagsToSnapshot":{"shape":"BooleanOptional"},
+        "PreferredBackupWindow":{"shape":"BackupWindow"},
+        "BackupRetentionPeriod":{"shape":"IntegerOptional"},
+        "DeletionProtection":{"shape":"BooleanOptional"},
+        "EnableRouting":{"shape":"BooleanOptional"},
+        "RoutingEndpointConfiguration":{"shape":"RoutingEndpointConfiguration"},
+        "Tags":{"shape":"TagList"},
+        "TagSpecifications":{"shape":"TagSpecificationList"},
+        "AdminUsername":{"shape":"String"},
+        "AdminUserPassword":{"shape":"SensitiveString"},
+        "SourceDBClusterGroupIdentifier":{"shape":"DBClusterGroupIdentifier"},
+        "SourceDBClusterGroupResourceId":{"shape":"DBClusterGroupResourceId"},
+        "RestoreToTime":{"shape":"TStamp"},
+        "UseLatestRestorableTime":{"shape":"BooleanOptional"}
+      }
+    },
+    "RestoreDBClusterGroupToPointInTimeResult":{
+      "type":"structure",
+      "members":{
+        "DBClusterGroup":{"shape":"DBClusterGroup"}
       }
     },
     "RestoreDBClusterToPointInTimeMessage":{
@@ -9844,7 +11557,8 @@
         "TagSpecifications":{"shape":"TagSpecificationList"},
         "EnableVPCNetworking":{"shape":"BooleanOptional"},
         "EnableInternetAccessGateway":{"shape":"BooleanOptional"},
-        "AssociatedRoles":{"shape":"DBClusterAssociatedRoles"}
+        "AssociatedRoles":{"shape":"DBClusterAssociatedRoles"},
+        "DataGroupRestoreConfigurations":{"shape":"DataGroupRestoreConfigurationList"}
       }
     },
     "RestoreDBClusterToPointInTimeResult":{
@@ -10061,6 +11775,15 @@
         "LatestTime":{"shape":"TStamp"}
       }
     },
+    "ResyncIntegrationMessage":{
+      "type":"structure",
+      "required":["IntegrationIdentifier"],
+      "members":{
+        "IntegrationIdentifier":{"shape":"IntegrationIdentifier"},
+        "Tables":{"shape":"TableIdentifierList"},
+        "FullResync":{"shape":"BooleanOptional"}
+      }
+    },
     "RevokeDBSecurityGroupIngressMessage":{
       "type":"structure",
       "required":["DBSecurityGroupName"],
@@ -10077,6 +11800,47 @@
       "members":{
         "DBSecurityGroup":{"shape":"DBSecurityGroup"}
       }
+    },
+    "RoutingEndpointConfiguration":{
+      "type":"structure",
+      "members":{
+        "VpcSubnetIds":{"shape":"SubnetIdentifierList"},
+        "VpcSecurityGroupIds":{"shape":"VpcSecurityGroupIdList"},
+        "NetworkType":{"shape":"EndpointNetworkType"},
+        "Parameters":{"shape":"RoutingEndpointConfigurationParameterMap"}
+      }
+    },
+    "RoutingEndpointConfigurationInfo":{
+      "type":"structure",
+      "members":{
+        "VpcSubnetIds":{"shape":"SubnetIdentifierList"},
+        "VpcSecurityGroupIds":{"shape":"VpcSecurityGroupIdList"},
+        "NetworkType":{"shape":"EndpointNetworkType"},
+        "Status":{"shape":"RoutingEndpointStatus"},
+        "Endpoint":{"shape":"String"},
+        "ReaderEndpoint":{"shape":"String"},
+        "Port":{"shape":"IntegerOptional"},
+        "VpcId":{"shape":"String"},
+        "Parameters":{"shape":"RoutingEndpointConfigurationParameterMap"}
+      }
+    },
+    "RoutingEndpointConfigurationParameterMap":{
+      "type":"map",
+      "key":{"shape":"String"},
+      "value":{"shape":"String"},
+      "max":100,
+      "min":0
+    },
+    "RoutingEndpointStatus":{
+      "type":"string",
+      "enum":[
+        "available",
+        "modifying",
+        "incompatible-network",
+        "insufficient-resource-limits",
+        "creating",
+        "deleting"
+      ]
     },
     "SNSInvalidTopicFault":{
       "type":"structure",
@@ -10284,7 +12048,11 @@
         "db-proxy",
         "blue-green-deployment",
         "db-shard-group",
-        "zero-etl"
+        "zero-etl",
+        "db-cluster-group",
+        "integration-s3tables",
+        "db-cluster-group-snapshot",
+        "data-group"
       ]
     },
     "StartActivityStreamRequest":{
@@ -10501,6 +12269,12 @@
       },
       "exception":true
     },
+    "SubnetGroupName":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"[A-Za-z][0-9A-Za-z-:._ ]*"
+    },
     "SubnetIdentifierList":{
       "type":"list",
       "member":{
@@ -10642,6 +12416,18 @@
       "min":30
     },
     "TStamp":{"type":"timestamp"},
+    "TableIdentifier":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "pattern":"([a-zA-Z0-9_-]+|[*])([.]([a-zA-Z0-9_-]+|[*]))*"
+    },
+    "TableIdentifierList":{
+      "type":"list",
+      "member":{"shape":"TableIdentifier"},
+      "max":100,
+      "min":1
+    },
     "Tag":{
       "type":"structure",
       "members":{
@@ -10886,7 +12672,8 @@
         "SupportsBabelfish":{"shape":"BooleanOptional"},
         "SupportsLimitlessDatabase":{"shape":"BooleanOptional"},
         "SupportsLocalWriteForwarding":{"shape":"BooleanOptional"},
-        "SupportsIntegrations":{"shape":"BooleanOptional"}
+        "SupportsIntegrations":{"shape":"BooleanOptional"},
+        "SupportsDataGroups":{"shape":"BooleanOptional"}
       }
     },
     "UserAuthConfig":{

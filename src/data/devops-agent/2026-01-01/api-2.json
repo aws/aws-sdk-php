@@ -1541,7 +1541,8 @@
         "pagerduty":{"shape":"RegisteredPagerDutyDetails"},
         "mcpserversigv4":{"shape":"RegisteredMCPServerSigV4Details"},
         "remoteagent":{"shape":"RegisteredRemoteAgentDetails"},
-        "remoteagentsigv4":{"shape":"RegisteredRemoteAgentSigV4Details"}
+        "remoteagentsigv4":{"shape":"RegisteredRemoteAgentSigV4Details"},
+        "agentspace":{"shape":"RegisteredAgentSpaceServiceDetails"}
       },
       "union":true
     },
@@ -1570,6 +1571,25 @@
         "agentSpaceId":{"shape":"AgentSpaceId"},
         "preferences":{"shape":"AgentSpacePreferences"},
         "awsSourceMode":{"shape":"AwsSourceMode"}
+      }
+    },
+    "AgentSpaceArn":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"arn:(aws|aws-cn|aws-us-gov):aidevops:[a-z0-9-]+:\\d{12}:agentspace/[a-z0-9-]+"
+    },
+    "AgentSpaceConfiguration":{
+      "type":"structure",
+      "required":[
+        "targetAgentSpaceArn",
+        "relationshipType"
+      ],
+      "members":{
+        "targetAgentSpaceArn":{"shape":"AgentSpaceArn"},
+        "relationshipType":{"shape":"AgentSpaceRelationshipType"},
+        "targetAgentSpaceName":{"shape":"AgentSpaceName"},
+        "targetAgentSpaceDescription":{"shape":"Description"}
       }
     },
     "AgentSpaceId":{
@@ -1601,6 +1621,22 @@
       "value":{"shape":"Boolean"},
       "max":25,
       "min":0
+    },
+    "AgentSpaceRelationshipType":{
+      "type":"string",
+      "enum":[
+        "lead",
+        "member",
+        "dependency",
+        "consumer"
+      ]
+    },
+    "AgentSpaceServiceDetails":{
+      "type":"structure",
+      "required":["assumableRoleArn"],
+      "members":{
+        "assumableRoleArn":{"shape":"RoleArn"}
+      }
     },
     "ApiKeyValue":{
       "type":"string",
@@ -4822,7 +4858,8 @@
         "azureidentity",
         "mcpserversigv4",
         "remoteagent",
-        "remoteagentsigv4"
+        "remoteagentsigv4",
+        "agentspace"
       ]
     },
     "Priority":{
@@ -5058,6 +5095,13 @@
         "additionalStep":{"shape":"AdditionalServiceRegistrationStep"},
         "kmsKeyArn":{"shape":"KmsKeyArn"},
         "tags":{"shape":"Tags"}
+      }
+    },
+    "RegisteredAgentSpaceServiceDetails":{
+      "type":"structure",
+      "required":["assumableRoleArn"],
+      "members":{
+        "assumableRoleArn":{"shape":"RoleArn"}
       }
     },
     "RegisteredAzureDevOpsServiceDetails":{
@@ -5747,7 +5791,8 @@
         "azureidentity",
         "mcpserversigv4",
         "remoteagent",
-        "remoteagentsigv4"
+        "remoteagentsigv4",
+        "agentspace"
       ]
     },
     "ServiceConfiguration":{
@@ -5774,6 +5819,7 @@
         "remoteagent":{"shape":"RemoteAgentConfiguration"},
         "remoteagentsigv4":{"shape":"RemoteAgentSigV4Configuration"},
         "msteams":{"shape":"MSTeamsConfiguration"},
+        "agentspace":{"shape":"AgentSpaceConfiguration"},
         "releaseManagement":{"shape":"ReleaseManagementConfiguration"}
       },
       "union":true
@@ -5794,7 +5840,8 @@
         "azureidentity":{"shape":"RegisteredAzureIdentityDetails"},
         "mcpserversigv4":{"shape":"MCPServerSigV4ServiceDetails"},
         "remoteagent":{"shape":"RemoteAgentServiceDetails"},
-        "remoteagentsigv4":{"shape":"RemoteAgentSigV4ServiceDetails"}
+        "remoteagentsigv4":{"shape":"RemoteAgentSigV4ServiceDetails"},
+        "agentspace":{"shape":"AgentSpaceServiceDetails"}
       },
       "union":true
     },
