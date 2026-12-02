@@ -64,6 +64,7 @@ final class StsAssumeRoleProvider implements
     private ?string $configFilePath = null;
     private ?ProfileCredentialProvider $profileCredentialProvider = null;
     private ?ContainerCredentialProvider $containerCredentialProvider = null;
+    private ?SsoSessionProvider $ssoSessionProvider = null;
 
     /**
      * Create an STS assume-role provider.
@@ -75,9 +76,11 @@ final class StsAssumeRoleProvider implements
         ?callable $clientFactory = null,
         private readonly ?int $refreshWindowSeconds = null,
         ?ContainerCredentialProvider $containerCredentialProvider = null,
+        ?SsoSessionProvider $ssoSessionProvider = null,
     ) {
         $this->clientFactory = $clientFactory;
         $this->containerCredentialProvider = $containerCredentialProvider;
+        $this->ssoSessionProvider = $ssoSessionProvider;
     }
 
     /**
@@ -325,6 +328,18 @@ final class StsAssumeRoleProvider implements
             return $this->resolveAssumeRoleProfile($sourceProfile, $properties, $nextVisited);
         }
 
+        if ($sourceProfile->hasSsoSessionCredentialSource()) {
+            return $this->resolveSsoSessionSource($sourceProfile);
+        }
+
+        if ($sourceProfile->hasLegacySsoCredentialSource()) {
+            throw new NonRecoverableIdentityException(
+                'Source profile ' . $sourceProfile->name
+                . ' uses SSO settings without an sso_session, which is not supported;'
+                . ' add an sso_session to the profile'
+            );
+        }
+
         $command = $sourceProfile->get('credential_process');
         if ($command !== null) {
             return $this->resolveCredentialProcess($command);
@@ -389,6 +404,19 @@ final class StsAssumeRoleProvider implements
             $provider,
             $this->resolveCurrentProfile(),
             'credential_source=Ec2InstanceMetadata did not produce credentials',
+        );
+    }
+
+    private function resolveSsoSessionSource(
+        AwsProfile $sourceProfile
+    ): AwsCredentialsIdentityInterface
+    {
+        $provider = $this->ssoSessionProvider ?? new SsoSessionProvider();
+
+        return $this->resolveSetupIdentity(
+            $provider,
+            $sourceProfile,
+            'Source profile ' . $sourceProfile->name . ' did not produce SSO session credentials',
         );
     }
 
