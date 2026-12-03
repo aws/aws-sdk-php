@@ -2118,10 +2118,6 @@ class CredentialDaemonProviderTest extends TestCase
         ],
     ];
 
-    private const PHP_FEATURE_IDS = [
-        'source-profile' => ['Aq', 'i'],
-    ];
-
     private const ERROR_KINDS = [
         CredentialDaemonException::NOT_RUNNING => 'notRunning',
         CredentialDaemonException::REAUTH_REQUIRED => 'reauthRequired',
@@ -2167,10 +2163,6 @@ class CredentialDaemonProviderTest extends TestCase
     public static function daemonCaseProvider(): \Generator
     {
         foreach (self::phpDaemonCases() as $case) {
-            // The source-profile case has separate resolution and metric tests.
-            if ($case->id === 'source-profile') {
-                continue;
-            }
             yield $case->id => [$case->id];
         }
     }
@@ -2198,13 +2190,12 @@ class CredentialDaemonProviderTest extends TestCase
             }
         }
         $caseIds = array_keys(iterator_to_array(self::daemonCaseProvider()));
-        $caseIds[] = 'source-profile';
         $this->assertCount(55, $caseIds);
         $this->assertEqualsCanonicalizing($ids, $caseIds);
         $this->assertSame(
             [],
             array_diff(
-                array_keys(self::PHP_OUTCOMES + self::PHP_FEATURE_IDS),
+                array_keys(self::PHP_OUTCOMES),
                 $ids
             )
         );
@@ -2222,8 +2213,7 @@ class CredentialDaemonProviderTest extends TestCase
      * defaultProvider() contacts the daemon.
      *
      * A case marked `requiresCredentialRefresh` is an expected failure
-     * until credential refresh support is released in this SDK. The
-     * source-profile case has separate resolution and metric tests.
+     * until credential refresh support is released in this SDK.
      */
     #[DataProvider('daemonCaseProvider')]
     public function testDaemonCase(string $id): void
@@ -2243,34 +2233,6 @@ class CredentialDaemonProviderTest extends TestCase
                 $outcome['documentation']
             );
         }
-    }
-
-    public function testSourceProfileResolvesThroughDaemon(): void
-    {
-        $outcome = $this->daemonCaseOutcome('source-profile');
-        $expected = $outcome['expected'];
-        $actual = $outcome['actual'];
-        unset($expected['featureIds'], $actual['featureIds']);
-
-        $this->assertEquals($expected, $actual, $outcome['documentation']);
-    }
-
-    public function testUserAgentCaptureDaemonSourceProfileMetrics(): void
-    {
-        $outcome = $this->daemonCaseOutcome('source-profile');
-        $actualFeatures = $outcome['actual']['featureIds'] ?? null;
-
-        $this->assertSame(
-            self::PHP_FEATURE_IDS['source-profile'],
-            $actualFeatures,
-            'Source profile metrics changed. Update the deferred metrics coverage.'
-        );
-        $this->assertNotEquals(
-            $outcome['expected']['featureIds'],
-            $actualFeatures,
-            'Expected failure: missing source-profile feature ID "o". '
-            . 'Remove this exception when the modeled metrics match.'
-        );
     }
 
     /**

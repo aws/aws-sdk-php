@@ -48,6 +48,7 @@ final class MetricsBuilder
     const CREDENTIALS_STS_ASSUME_ROLE = "i";
     const CREDENTIALS_STS_ASSUME_ROLE_WEB_ID = "k";
     const CREDENTIALS_PROFILE = "n";
+    const CREDENTIALS_PROFILE_SOURCE_PROFILE = "o";
     const CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN = "q";
     const CREDENTIALS_HTTP = "z";
     const CREDENTIALS_IMDS = "0";
@@ -258,7 +259,10 @@ final class MetricsBuilder
                 self::CREDENTIALS_PROFILE_LOGIN,
             CredentialSources::CREDENTIAL_DAEMON =>
                 self::CREDENTIAL_DAEMON,
+            // A role whose source_profile chain ends at a credential
+            // daemon profile.
             CredentialSources::STS_ASSUME_ROLE_CREDENTIAL_DAEMON => [
+                self::CREDENTIALS_PROFILE_SOURCE_PROFILE,
                 self::CREDENTIAL_DAEMON,
                 self::CREDENTIALS_STS_ASSUME_ROLE,
             ],

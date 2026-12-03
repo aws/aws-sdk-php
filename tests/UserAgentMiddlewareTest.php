@@ -1471,6 +1471,9 @@ EOF;
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertTrue(
+                    in_array(MetricsBuilder::CREDENTIALS_PROFILE_SOURCE_PROFILE, $metrics)
+                );
+                $this->assertTrue(
                     in_array(MetricsBuilder::CREDENTIAL_DAEMON, $metrics)
                 );
                 $this->assertTrue(
