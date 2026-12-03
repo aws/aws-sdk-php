@@ -76,6 +76,18 @@ else
   fi
 fi
 
+# --- cut the 3.x history off the split --------------------------------------
+# v4 branched from master, so its history holds ~8800 3.x commits. Walking them
+# makes each split take ~15 minutes, and src/Credentials would carry its 3.x
+# commits into the mirror. V4_ROOT is the first v4-only commit ("remove V3
+# SDK source"); it is made parentless in a private replace namespace, so the
+# real refs and objects are untouched.
+V4_ROOT="${V4_ROOT:-4a4153678109c2121c87ec17b10d58dfe9504e1b}"
+export GIT_REPLACE_REF_BASE="refs/split-replace/"
+if git cat-file -e "${V4_ROOT}^{commit}" 2>/dev/null; then
+  git replace -f --graft "${V4_ROOT}"
+fi
+
 # --- scratch work dir for per-package clones --------------------------------
 CLEANUP_WORK=0
 if [[ -z "${WORK_DIR:-}" ]]; then
@@ -84,7 +96,10 @@ if [[ -z "${WORK_DIR:-}" ]]; then
 fi
 mkdir -p "${WORK_DIR}"
 # An if (not &&) keeps the exit status 0 when WORK_DIR was given by the caller.
-cleanup() { if [[ "${CLEANUP_WORK}" == "1" ]]; then rm -rf "${WORK_DIR}"; fi; }
+cleanup() {
+  git -C "${MONOREPO}" replace -d "${V4_ROOT}" >/dev/null 2>&1 || true
+  if [[ "${CLEANUP_WORK}" == "1" ]]; then rm -rf "${WORK_DIR}"; fi
+}
 trap cleanup EXIT
 
 echo "=== monorepo:   ${MONOREPO}"
