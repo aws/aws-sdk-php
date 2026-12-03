@@ -27,8 +27,8 @@ use Smithy\Core\Shape\ServiceInterface;
 use Smithy\Core\Transport\TransportInterface;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
-use Smithy\Protocol\Aws\AwsQueryProtocol;
-use Smithy\Protocol\ProtocolInterface;
+use Smithy\Protocol\Aws\AwsQueryClientProtocol;
+use Smithy\Protocol\ClientProtocolInterface;
 
 /**
  * Configuration for {@see SnsClient}.
@@ -60,7 +60,7 @@ final class SnsClientConfig extends AbstractAwsClientConfig
         ?HttpClientInterface $httpClient = null,
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
-        ?ProtocolInterface $protocol = null,
+        ?ClientProtocolInterface $protocol = null,
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
@@ -191,9 +191,9 @@ final class SnsClientConfig extends AbstractAwsClientConfig
         );
     }
 
-    protected function createProtocol(): ProtocolInterface
+    protected function createProtocol(): ClientProtocolInterface
     {
-        return new AwsQueryProtocol('2010-03-31');
+        return new AwsQueryClientProtocol(SnsService::instance());
     }
 
     protected function getHttpClient(): HttpClientInterface
