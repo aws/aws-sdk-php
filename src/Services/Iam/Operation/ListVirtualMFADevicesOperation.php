@@ -1,0 +1,162 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Services\Iam\Operation;
+
+use Aws\Services\Iam\Exception\IamException;
+use Aws\Services\Iam\Input\ListVirtualMFADevicesRequest;
+use Aws\Services\Iam\Output\ListVirtualMFADevicesResponse;
+use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
+use Smithy\Core\Shape\OperationInterface;
+use Smithy\Core\Shape\ShapeType;
+
+/**
+ * Lists the virtual MFA devices defined in the Amazon Web Services account by assignment status. If you do not specify
+ * an assignment status, the operation returns a list of all virtual MFA devices. Assignment status can be Assigned,
+ * Unassigned, or Any. IAM resource-listing operations return a subset of the available attributes for the resource. For
+ * example, this operation does not return tags, even though they are an attribute of the returned object. To view tag
+ * information for a virtual MFA device, see ListMFADeviceTags. You can paginate the results using the MaxItems and
+ * Marker parameters.
+ */
+final class ListVirtualMFADevicesOperation implements OperationInterface
+{
+    public const NAME = 'ListVirtualMFADevices';
+    public const ID = 'com.amazonaws.iam#ListVirtualMFADevices';
+    public const SERVICE_ID = 'com.amazonaws.iam#AWSIdentityManagementV20100508';
+    public const INPUT_CLASS = ListVirtualMFADevicesRequest::class;
+    public const OUTPUT_CLASS = ListVirtualMFADevicesResponse::class;
+    public const AUTH_SCHEMES = [
+        'aws.auth#sigv4'
+    ];
+    public const ERRORS = [];
+    public const TARGET = 'ListVirtualMFADevices';
+
+    private static ?self $INSTANCE = null;
+    private static ?Schema $SCHEMA = null;
+
+    public static function instance(): self
+    {
+        return self::$INSTANCE ??= new self();
+    }
+
+    private function __construct() {}
+
+    public function getName(): string
+    {
+        return self::NAME;
+    }
+
+    public function getId(): string
+    {
+        return self::ID;
+    }
+
+    public function getServiceId(): string
+    {
+        return self::SERVICE_ID;
+    }
+
+    public function getServiceExceptionClass(): string
+    {
+        return IamException::class;
+    }
+
+    public function getRuntimeIdentity(): string
+    {
+        return self::class;
+    }
+
+    public function getEffectiveAuthSchemes(): array
+    {
+        return self::AUTH_SCHEMES;
+    }
+
+    /**
+     * Get the shape schema.
+     */
+    public static function schema(): Schema
+    {
+        return self::$SCHEMA ??= new Schema(
+            id: 'com.amazonaws.iam#ListVirtualMFADevices',
+            type: ShapeType::Operation,
+            traits: [
+                Schema::T_PAGINATED => [
+                    'inputToken' => 'Marker',
+                    'outputToken' => 'Marker',
+                    'items' => 'VirtualMFADevices',
+                    'pageSize' => 'MaxItems'
+                ]
+            ]
+        );
+    }
+
+    public function getSchema(): Schema
+    {
+        return self::schema();
+    }
+
+    public static function inputSchema(): Schema
+    {
+        return ListVirtualMFADevicesRequest::schema();
+    }
+
+    public function getInputSchema(): Schema
+    {
+        return self::inputSchema();
+    }
+
+    public static function outputSchema(): Schema
+    {
+        return ListVirtualMFADevicesResponse::schema();
+    }
+
+    public function getOutputSchema(): Schema
+    {
+        return self::outputSchema();
+    }
+
+    /**
+     * @return list<Schema> Modeled error schemas.
+     */
+    public function getErrorSchemas(): array
+    {
+        return [];
+    }
+
+    public function createInput(array $members): SerializableStructInterface
+    {
+        return ListVirtualMFADevicesRequest::fromMembers($members);
+    }
+
+    public function createOutput(array $members): SerializableStructInterface
+    {
+        return ListVirtualMFADevicesResponse::fromMembers($members);
+    }
+
+    public function getRequestTarget(): string
+    {
+        return self::TARGET;
+    }
+
+    public function resolveErrorSchema(string $discriminator): ?Schema
+    {
+        return null;
+    }
+
+    public function getInputStreamMember(): ?Schema
+    {
+        return null;
+    }
+
+    public function getOutputStreamMember(): ?Schema
+    {
+        return null;
+    }
+}
