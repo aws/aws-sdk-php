@@ -1,0 +1,161 @@
+<?php
+
+/*
+ * Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+declare(strict_types=1);
+
+namespace Aws\Services\Sesv2\Input;
+
+use Aws\Services\Sesv2\Schemas;
+use Smithy\Client\Pagination\PageSizePaginatedRequestInterface;
+use Smithy\Client\Pagination\PaginatedRequestInterface;
+use Smithy\Core\Serde\Schema;
+use Smithy\Core\Serde\SerializableStructInterface;
+use Smithy\Core\Serde\ShapeSerializerInterface;
+use Smithy\Core\Shape\ArraySerializableTrait;
+use Smithy\Core\Shape\FromMembersTrait;
+
+final class ListContactListsRequest implements
+    SerializableStructInterface,
+    PaginatedRequestInterface,
+    PageSizePaginatedRequestInterface
+{
+    use ArraySerializableTrait;
+    use FromMembersTrait;
+
+    public const SHAPE_ID = 'com.amazonaws.sesv2#ListContactListsRequest';
+
+    private static Schema $SCHEMA;
+    private static Schema $SCHEMA_PAGE_SIZE;
+    private static Schema $SCHEMA_NEXT_TOKEN;
+
+    /**
+     * @param ?int $pageSize Maximum number of contact lists to return at once. Use this parameter to paginate results. If
+     *        additional contact lists exist beyond the specified limit, the NextToken element is sent in the response. Use
+     * the
+     *        NextToken value in subsequent requests to retrieve additional lists.
+     * @param ?string $nextToken A string token indicating that there might be additional contact lists available to be
+     *        listed. Use the token provided in the Response to use in the subsequent call to ListContactLists with the same
+     *        parameters to retrieve the next page of contact lists.
+     */
+    public function __construct(
+        public readonly ?int $pageSize = null,
+        public readonly ?string $nextToken = null
+    ) {}
+
+    /**
+     * Get the shape schema.
+     */
+    public static function schema(): Schema
+    {
+        if (isset(self::$SCHEMA)) {
+            return self::$SCHEMA;
+        }
+        $s = Schemas::listContactListsRequest();
+        $m = $s->getMembersByIndex();
+        self::$SCHEMA_PAGE_SIZE = $m[0];
+        self::$SCHEMA_NEXT_TOKEN = $m[1];
+        return self::$SCHEMA = $s;
+    }
+
+    /**
+     * Get the shape schema for this instance.
+     */
+    public function getSchema(): Schema
+    {
+        return self::schema();
+    }
+
+    /**
+     * Get the pagination token.
+     */
+    public function getPaginationToken(): ?string
+    {
+        return $this->nextToken;
+    }
+
+    /**
+     * Create a copy with a pagination token.
+     *
+     * @param string|array<array-key, mixed>|null $token Token of type `string|null`.
+     */
+    public function withPaginationToken(string|array|null $token): self
+    {
+        self::schema();
+
+        return $this->withMemberValue(self::$SCHEMA_NEXT_TOKEN, $token);
+    }
+
+    /**
+     * Get the pagination page size.
+     */
+    public function getPaginationPageSize(): ?int
+    {
+        return $this->pageSize;
+    }
+
+    /**
+     * Create a copy with a pagination page size.
+     */
+    public function withPaginationPageSize(int $pageSize): self
+    {
+        self::schema();
+
+        return $this->withMemberValue(self::$SCHEMA_PAGE_SIZE, $pageSize);
+    }
+
+    /**
+     * Serialize the shape to the desired wire format.
+     *
+     * @return void
+     */
+    public function serialize(ShapeSerializerInterface $serializer, int $idx): void
+    {
+        $serializer->serializeStruct(self::schema(), $this, $idx);
+    }
+
+    /**
+     * Serialize the shape members to the desired wire format.
+     *
+     * @return void
+     */
+    public function serializeMembers(ShapeSerializerInterface $serializer): void
+    {
+        if (isset($this->pageSize)) {
+            $serializer->serializeInteger(self::$SCHEMA_PAGE_SIZE, $this->pageSize, 0);
+        }
+        if (isset($this->nextToken)) {
+            $serializer->serializeString(self::$SCHEMA_NEXT_TOKEN, $this->nextToken, 1);
+        }
+    }
+
+    /**
+     * Get a modeled member value.
+     */
+    public function getMemberValue(Schema $member): mixed
+    {
+        return match ($member->memberIndex) {
+            0 => $this->pageSize,
+            1 => $this->nextToken,
+            default => null,
+        };
+    }
+
+    /**
+     * Return a copy with one member replaced.
+     */
+    public function withMemberValue(Schema $member, mixed $value): static
+    {
+        $members = [
+            $this->pageSize,
+            $this->nextToken
+        ];
+        $members[$member->memberIndex] = $value;
+
+        return new self(...$members);
+    }
+
+}
