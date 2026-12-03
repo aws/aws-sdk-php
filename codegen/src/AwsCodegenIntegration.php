@@ -50,6 +50,19 @@ final class AwsCodegenIntegration extends AbstractCodegenIntegration
         'aws.auth#sigv4a'
     ];
 
+    /**
+     * Service exception class names, by client name.
+     *
+     * The generated service exception is named `<Client>Exception`. A
+     * service that models an error with that class name gets another
+     * name here: both classes share the error namespace, and the
+     * generator rejects the collision.
+     */
+    private const SERVICE_EXCEPTION_NAMES = [
+        'MarketplaceCommerceAnalytics' =>
+            'MarketplaceCommerceAnalyticsServiceException'
+    ];
+
     private const WAITER_RESOURCE_INITIALISMS = [
         'acme' => 'ACME',
         'ami' => 'AMI',
@@ -223,6 +236,17 @@ final class AwsCodegenIntegration extends AbstractCodegenIntegration
                 $settings->operationSchemaTraits
             )
         ]);
+
+        $serviceException = self::SERVICE_EXCEPTION_NAMES[
+            self::serviceShortName($settings)
+        ] ?? null;
+        if ($serviceException !== null
+            && $settings->serviceExceptionClass === null
+        ) {
+            $settings = $settings->copyWith([
+                'serviceExceptionClass' => $serviceException
+            ]);
+        }
 
         $this->resolvedModel = $model;
         $this->resolvedSettings = $settings;
