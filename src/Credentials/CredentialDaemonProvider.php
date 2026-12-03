@@ -8,7 +8,8 @@ use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * Credential provider that gets credentials from a local credential daemon
- * for a profile in the shared config file that sets `credential_daemon`.
+ * for a profile that sets `credential_daemon` in the shared config or
+ * credentials file.
  *
  * Each fetch sends one JSON-RPC 2.0 request over a Unix domain socket, found
  * at the first of:
@@ -66,7 +67,7 @@ class CredentialDaemonProvider
      *   environment variable, or "default".
      * - filename: (string) Shared config file to read. Defaults to the
      *   AWS_CONFIG_FILE environment variable, or ~/.aws/config, resolved on
-     *   each call.
+     *   each call. The shared credentials file is read too.
      * - connect_timeout: (float) Seconds to wait for the connection to the
      *   credential daemon. Defaults to 1.
      * - timeout: (float) Seconds the whole call to the credential daemon may
@@ -114,25 +115,20 @@ class CredentialDaemonProvider
     public function __invoke($previousCredentials = null): PromiseInterface
     {
         $file = $this->filename ?? CredentialProvider::getConfigFileName();
-        if (!@is_readable($file)) {
-            return self::reject("Cannot read credential daemon configuration from {$file}");
-        }
-        $data = \Aws\parse_ini_file($file, true, INI_SCANNER_RAW);
-        if (!is_array($data)) {
-            return self::reject("Invalid config file: {$file}");
-        }
-        $sectionName = self::findSection($data, $this->profile);
-        if ($sectionName === null) {
-            return self::reject("Profile {$this->profile} does not exist in {$file}.");
-        }
-        if (!is_array($data[$sectionName])
-            || !self::sectionUsesDaemon($data[$sectionName])
-        ) {
+        $credentialsFile = CredentialProvider::getCredentialsFileName(null);
+        $profile = self::loadProfile($this->profile, $file);
+        if ($profile === null) {
             return self::reject(
-                "Profile {$sectionName} in {$file} does not use a credential daemon."
+                "Profile {$this->profile} does not exist in {$file} or {$credentialsFile}."
             );
         }
-        return $this->fetchForSection($data[$sectionName], $sectionName, $file);
+        [$section, $sectionName, $sectionFile] = $profile;
+        if (!self::sectionUsesDaemon($section)) {
+            return self::reject(
+                "Profile {$sectionName} in {$sectionFile} does not use a credential daemon."
+            );
+        }
+        return $this->fetchForSection($section, $sectionName, $sectionFile);
     }
 
     /**
@@ -170,31 +166,56 @@ class CredentialDaemonProvider
     }
 
     /**
-     * Returns true when the named profile of the shared config file gets its
-     * credentials from a credential daemon.
+     * Returns true when the named profile gets its credentials from a
+     * credential daemon, from the shared config and credentials files.
      *
      * @internal
      *
-     * @param string      $profile Profile name, without the "profile " prefix.
-     * @param string|null $file    Config file. Defaults to the shared config file.
+     * @param string      $profile         Profile name, without the "profile " prefix.
+     * @param string|null $file            Config file. Defaults to the shared config file.
+     * @param string|null $credentialsFile Credentials file. Defaults to the shared
+     *                                     credentials file.
      *
      * @return bool
      */
-    public static function profileUsesDaemon(string $profile, ?string $file = null): bool
+    public static function profileUsesDaemon(
+        string $profile,
+        ?string $file = null,
+        ?string $credentialsFile = null
+    ): bool
     {
-        $file = $file ?? CredentialProvider::getConfigFileName();
-        if (!@is_readable($file)) {
-            return false;
-        }
-        $data = \Aws\parse_ini_file($file, true, INI_SCANNER_RAW);
-        if (!is_array($data)) {
-            return false;
-        }
-        $sectionName = self::findSection($data, $profile);
+        $settings = self::profileSettings($profile, $file, $credentialsFile);
 
-        return $sectionName !== null
-            && is_array($data[$sectionName])
-            && self::sectionUsesDaemon($data[$sectionName]);
+        return $settings !== null && self::sectionUsesDaemon($settings);
+    }
+
+    /**
+     * Returns the named profile's settings from the shared config and
+     * credentials files, the credentials file winning for a key both set, or
+     * null when neither file has the profile.
+     *
+     * @internal
+     *
+     * @param string      $profile         Profile name, without the "profile " prefix.
+     * @param string|null $file            Config file. Defaults to the shared config file.
+     * @param string|null $credentialsFile Credentials file. Defaults to the shared
+     *                                     credentials file.
+     *
+     * @return array|null
+     */
+    public static function profileSettings(
+        string $profile,
+        ?string $file = null,
+        ?string $credentialsFile = null
+    ): ?array
+    {
+        $loaded = self::loadProfile(
+            $profile,
+            $file ?? CredentialProvider::getConfigFileName(),
+            $credentialsFile
+        );
+
+        return $loaded === null ? null : $loaded[0];
     }
 
     /**
@@ -765,6 +786,66 @@ class CredentialDaemonProvider
     {
         return self::isSsoSection($section)
             && empty($section['sso_account_id']) !== empty($section['sso_role_name']);
+    }
+
+    /**
+     * Returns the profile's settings from the shared config and credentials
+     * files, with the section name and file to name in errors, or null when
+     * neither file has the profile.
+     *
+     * The settings are the config file section with the credentials file
+     * section on top, so the credentials file wins for a key both set. For
+     * example, `[profile dev]` with `credential_daemon = a` in the config file
+     * and `[dev]` with `credential_daemon = b` in the credentials file give
+     * `b`. Errors name the file that sets `credential_daemon`, or the config
+     * file when only it has the profile.
+     *
+     * @return array{0: array, 1: string, 2: string}|null
+     */
+    private static function loadProfile(
+        string $profile,
+        string $configFile,
+        ?string $credentialsFile = null
+    ): ?array
+    {
+        $config = self::readIni($configFile);
+        $configName = self::findSection($config, $profile);
+        $configSection = $configName !== null && is_array($config[$configName])
+            ? $config[$configName]
+            : null;
+
+        $credentialsFile = CredentialProvider::getCredentialsFileName($credentialsFile);
+        $credentials = self::readIni($credentialsFile);
+        $credentialsSection = isset($credentials[$profile]) && is_array($credentials[$profile])
+            ? $credentials[$profile]
+            : null;
+
+        if ($credentialsSection === null) {
+            return $configSection === null
+                ? null
+                : [$configSection, $configName, $configFile];
+        }
+        $section = array_replace($configSection ?? [], $credentialsSection);
+        if ($configSection !== null
+            && !array_key_exists('credential_daemon', $credentialsSection)
+        ) {
+            return [$section, $configName, $configFile];
+        }
+
+        return [$section, $profile, $credentialsFile];
+    }
+
+    /**
+     * Returns the sections of an ini file, or [] when it can't be read.
+     */
+    private static function readIni(string $file): array
+    {
+        if (!@is_readable($file)) {
+            return [];
+        }
+        $data = \Aws\parse_ini_file($file, true, INI_SCANNER_RAW);
+
+        return is_array($data) ? $data : [];
     }
 
     /**

@@ -772,7 +772,7 @@ class CredentialDaemonProviderTest extends TestCase
         $this->assertSame(CredentialDaemonException::NOT_RUNNING, $e->getErrorCode());
     }
 
-    public function testDaemonCredentialInCredentialsFileIsIgnoredForSource(): void
+    public function testDaemonCredentialInCredentialsFileIsUsedForSource(): void
     {
         file_put_contents($this->dir . '/credentials', "[role]\n"
             . "role_arn = arn:aws:iam::123456789012:role/r\nsource_profile = dev\n"
@@ -780,9 +780,11 @@ class CredentialDaemonProviderTest extends TestCase
             . "credential_process = echo {}\n");
         $this->writeConfig('');
 
-        $this->expectException(CredentialsException::class);
-        $this->expectExceptionMessage('credential_process does not return valid credentials');
-        CredentialProvider::ini('role')()->wait();
+        $e = $this->daemonError(function () {
+            CredentialProvider::ini('role')()->wait();
+        });
+
+        $this->assertSame(CredentialDaemonException::NOT_RUNNING, $e->getErrorCode());
     }
 
     private const ROLE_SSO_SOURCE = "[profile admin]\n"
@@ -845,7 +847,7 @@ class CredentialDaemonProviderTest extends TestCase
         $this->assertSame('ASIADAEMON', $creds->getAccessKeyId());
     }
 
-    public function testDaemonCredentialInCredentialsFileIsIgnored(): void
+    public function testDaemonCredentialInCredentialsFileUsesDaemon(): void
     {
         $this->writeConfig("[profile dev]\nregion = us-east-1\n");
         file_put_contents(
@@ -858,8 +860,84 @@ class CredentialDaemonProviderTest extends TestCase
 
         $creds = CredentialProvider::defaultProvider()()->wait();
 
-        $this->assertSame('AKIDCREDS', $creds->getAccessKeyId());
-        $this->assertSame([], $this->requests());
+        $this->assertSame('ASIADAEMON', $creds->getAccessKeyId());
+        $requests = $this->requests();
+        $this->assertCount(1, $requests);
+        $this->assertSame('dev', $requests[0]['params']['credential']);
+        $this->assertTrue(CredentialDaemonProvider::profileUsesDaemon('dev'));
+    }
+
+    public function testDaemonCredentialInCredentialsFileWinsOverConfig(): void
+    {
+        $this->writeConfig("[profile dev]\ncredential_daemon = from-config\n");
+        file_put_contents(
+            $this->dir . '/credentials',
+            "[dev]\ncredential_daemon = from-credentials\n"
+        );
+        $this->setEnv('AWS_PROFILE', 'dev');
+        $this->startDaemon([['reply' => self::successReply()]]);
+
+        $creds = CredentialProvider::defaultProvider()()->wait();
+
+        $this->assertSame('ASIADAEMON', $creds->getAccessKeyId());
+        $requests = $this->requests();
+        $this->assertCount(1, $requests);
+        $this->assertSame('from-credentials', $requests[0]['params']['credential']);
+    }
+
+    public function testDirectIniOnConfigUsesDaemonCredentialFromCredentialsFile(): void
+    {
+        $file = $this->writeConfig(
+            "[profile dev]\naws_access_key_id = AKIDSTATIC\naws_secret_access_key = s\n"
+        );
+        file_put_contents($this->dir . '/credentials', "[dev]\ncredential_daemon = dev\n");
+        $this->startDaemon([['reply' => self::successReply()]]);
+
+        $creds = CredentialProvider::ini('profile dev', $file)()->wait();
+
+        $this->assertSame('ASIADAEMON', $creds->getAccessKeyId());
+    }
+
+    public function testIniWithCustomCredentialsFileIgnoresDefaultCredentialsFile(): void
+    {
+        $this->writeConfig("[profile dev]\nregion = us-east-1\n");
+        file_put_contents($this->dir . '/credentials', "[dev]\ncredential_daemon = dev\n");
+        $custom = $this->dir . '/custom-credentials';
+        file_put_contents(
+            $custom,
+            "[dev]\naws_access_key_id = AKIDCUSTOM\naws_secret_access_key = s\n"
+        );
+
+        $creds = CredentialProvider::ini('dev', $custom)()->wait();
+
+        $this->assertSame('AKIDCUSTOM', $creds->getAccessKeyId());
+    }
+
+    public function testIniWithCustomCredentialsFileReadsDaemonFromIt(): void
+    {
+        $this->writeConfig("[profile dev]\nregion = us-east-1\n");
+        $custom = $this->dir . '/custom-credentials';
+        file_put_contents(
+            $custom,
+            "[dev]\ncredential_daemon = dev\naws_access_key_id = AKIDCUSTOM\n"
+            . "aws_secret_access_key = s\n"
+        );
+
+        $this->expectException(CredentialsException::class);
+        $this->expectExceptionMessage("Profile 'dev' uses a credential daemon");
+        CredentialProvider::ini('dev', $custom)()->wait();
+    }
+
+    public function testProcessWithCustomCredentialsFileIgnoresDefaultCredentialsFile(): void
+    {
+        $this->writeConfig("[profile dev]\nregion = us-east-1\n");
+        file_put_contents($this->dir . '/credentials', "[dev]\ncredential_daemon = dev\n");
+        $custom = $this->dir . '/custom-credentials';
+        file_put_contents($custom, "[dev]\nregion = us-east-1\n");
+
+        $this->expectException(CredentialsException::class);
+        $this->expectExceptionMessage('No credential_process present');
+        CredentialProvider::process('dev', $custom)()->wait();
     }
 
     public function testEnvCredentialsWinOverDaemonProfile(): void
@@ -2073,12 +2151,22 @@ class CredentialDaemonProviderTest extends TestCase
         );
     }
 
+    /**
+     * The cases that apply to this SDK.
+     */
+    private static function phpDaemonCases(): array
+    {
+        return array_values(array_filter(
+            self::daemonCases(),
+            function ($case) {
+                return !isset($case->appliesTo) || in_array('php', $case->appliesTo, true);
+            }
+        ));
+    }
+
     public static function daemonCaseProvider(): \Generator
     {
-        foreach (self::daemonCases() as $case) {
-            if (isset($case->appliesTo) && !in_array('php', $case->appliesTo, true)) {
-                continue;
-            }
+        foreach (self::phpDaemonCases() as $case) {
             // The source-profile case has separate resolution and metric tests.
             if ($case->id === 'source-profile') {
                 continue;
@@ -2090,13 +2178,14 @@ class CredentialDaemonProviderTest extends TestCase
     public function testDaemonCasesAreAllRun(): void
     {
         $this->assertSame(
-            '3c7353876f86bf9387026d87a4fbacda7e6fdd451cb3d6a262080baa1ee136f1',
+            '3a795b181f28178fe92d81ec1bf1c0c588fe621e802631fc7e1b9b368bc63539',
             hash_file('sha256', self::CASES_FILE)
         );
-        $ids = array_column(self::daemonCases(), 'id');
-        $this->assertCount(54, $ids);
+        $this->assertCount(60, self::daemonCases());
+        $ids = array_column(self::phpDaemonCases(), 'id');
+        $this->assertCount(55, $ids);
         $roles = ['home-socket', 'link', 'link-stale', 'link-dangling', 'env', 'env-file'];
-        foreach (self::daemonCases() as $case) {
+        foreach (self::phpDaemonCases() as $case) {
             foreach ($case->daemon->sockets as $role) {
                 $this->assertContains($role, $roles, $case->id);
             }
@@ -2110,7 +2199,7 @@ class CredentialDaemonProviderTest extends TestCase
         }
         $caseIds = array_keys(iterator_to_array(self::daemonCaseProvider()));
         $caseIds[] = 'source-profile';
-        $this->assertCount(54, $caseIds);
+        $this->assertCount(55, $caseIds);
         $this->assertEqualsCanonicalizing($ids, $caseIds);
         $this->assertSame(
             [],
@@ -2642,7 +2731,7 @@ class CredentialDaemonProviderTest extends TestCase
         CredentialProvider::defaultProvider(['credentials' => $cache])()->wait();
 
         $cached = $cache->get('aws_cached_credential_daemon_credentials_'
-            . sha1($this->dir . "/config\0dev"));
+            . sha1($this->dir . "/config\0" . $this->dir . "/credentials\0dev"));
         $this->assertInstanceOf(Credentials::class, $cached);
         $this->assertSame('ASIADAEMON', $cached->getAccessKeyId());
     }

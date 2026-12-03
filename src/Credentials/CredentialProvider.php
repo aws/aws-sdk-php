@@ -62,8 +62,9 @@ class CredentialProvider
      * Create a default credential provider that
      * first checks for environment variables,
      * then checks for assumed role via web identity,
-     * then checks for a credential daemon when the profile in ~/.aws/config
-     * sets `credential_daemon` (a credential daemon error ends the chain),
+     * then checks for a credential daemon when the profile sets
+     * `credential_daemon` in ~/.aws/config or ~/.aws/credentials (a
+     * credential daemon error ends the chain),
      * then checks for cached SSO credentials from the CLI,
      * then check for credential_process in the "default" profile in ~/.aws/credentials,
      * then checks for the "default" profile in ~/.aws/credentials,
@@ -367,8 +368,8 @@ class CredentialProvider
 
     /**
      * Credential provider that gets credentials from a local credential
-     * daemon for a profile in the shared config file that sets
-     * `credential_daemon`.
+     * daemon for a profile that sets `credential_daemon` in the shared config
+     * or credentials file.
      *
      * @param array $config Array of configuration data.
      *
@@ -574,24 +575,25 @@ class CredentialProvider
                 return self::reject("'$profile' not found in credentials file");
             }
 
-            // A config file profile that uses a credential daemon gets its
-            // credentials only from the credential daemon.
-            if ($useProfileFallback
-                && is_array($data[$profile])
-                && CredentialDaemonProvider::sectionUsesDaemon($data[$profile])
-            ) {
+            // A profile that uses a credential daemon gets its credentials
+            // only from the credential daemon, here for the config file and
+            // its profile as read with the credentials file. A custom
+            // credentials file is the one checked, for example
+            // ini('dev', '/custom/credentials') reads `credential_daemon` from
+            // /custom/credentials and not from ~/.aws/credentials.
+            if (self::usesCredentialDaemon(
+                $profile,
+                $useProfileFallback ? null : $filename
+            )) {
+                if (!$useProfileFallback) {
+                    return self::reject("Profile '$profile' uses a credential daemon");
+                }
                 $daemon = new CredentialDaemonProvider(
-                    self::credentialDaemonProviderOptions($config)
+                    ['profile' => self::stripProfilePrefix($profile)]
+                    + self::credentialDaemonProviderOptions($config)
                 );
 
-                return $daemon->fetchForSection(
-                    $data[$profile],
-                    $profile,
-                    $filename
-                );
-            }
-            if (!$useProfileFallback && self::usesCredentialDaemon($profile)) {
-                return self::reject("Profile '$profile' uses a credential daemon");
+                return $daemon();
             }
 
             /*
@@ -686,7 +688,10 @@ class CredentialProvider
             if (!isset($data[$profile])) {
                 return self::reject("'$profile' not found in credentials file");
             }
-            if (self::usesCredentialDaemon($profile)) {
+            if (self::usesCredentialDaemon(
+                $profile,
+                $useProfileFallback ? null : $filename
+            )) {
                 return self::reject("Profile '$profile' uses a credential daemon");
             }
             if (!isset($data[$profile]['credential_process'])) {
@@ -842,8 +847,9 @@ class CredentialProvider
         }
 
         $sourceProfileName = "";
-        // `credential_daemon` is read only from the shared config file, so a
-        // daemon source profile need not be in the file the role is in.
+        // `credential_daemon` is read from the shared config and credentials
+        // files, so a daemon source profile need not be in the file the role
+        // is in.
         $daemonSource = !empty($roleProfile['source_profile'])
             && CredentialDaemonProvider::profileUsesDaemon($roleProfile['source_profile']);
         if (!empty($roleProfile['source_profile'])) {
@@ -1057,31 +1063,45 @@ class CredentialProvider
     {
         return function () use ($provider, $cache, $profileName) {
             // The cache is read before the provider reads the profile, so its
-            // credentials must apply only to this profile and config file,
-            // and only while the profile still uses a credential daemon.
+            // credentials must apply only to this profile and these shared
+            // files, and only while the profile still uses a credential daemon.
             $file = self::getConfigFileName();
             if (!CredentialDaemonProvider::profileUsesDaemon($profileName, $file)) {
                 return self::reject("Profile {$profileName} does not use a credential daemon");
             }
             $cacheKey = 'aws_cached_credential_daemon_credentials_'
-                . sha1($file . "\0" . $profileName);
+                . sha1($file . "\0" . self::getCredentialsFileName(null) . "\0" . $profileName);
 
             return self::cache($provider, $cache, $cacheKey)();
         };
     }
 
     /**
-     * Returns true when the shared config file gives the profile a credential
-     * daemon. Then the profile's other credential settings, in either file,
-     * must not be used.
+     * Returns true when the shared config or credentials file gives the
+     * profile a credential daemon. Then the profile's other credential
+     * settings, in either file, must not be used.
+     *
+     * @param string      $profile
+     * @param string|null $credentialsFile Credentials file to read instead of
+     *                                     the shared credentials file.
      */
-    private static function usesCredentialDaemon(string $profile): bool
+    private static function usesCredentialDaemon(
+        string $profile,
+        ?string $credentialsFile = null
+    ): bool
     {
-        if (strpos($profile, 'profile ') === 0) {
-            $profile = substr($profile, strlen('profile '));
-        }
+        return CredentialDaemonProvider::profileUsesDaemon(
+            self::stripProfilePrefix($profile),
+            null,
+            $credentialsFile
+        );
+    }
 
-        return CredentialDaemonProvider::profileUsesDaemon($profile);
+    private static function stripProfilePrefix(string $profile): string
+    {
+        return strpos($profile, 'profile ') === 0
+            ? substr($profile, strlen('profile '))
+            : $profile;
     }
 
     /**
