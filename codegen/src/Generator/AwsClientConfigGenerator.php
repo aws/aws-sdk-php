@@ -114,18 +114,6 @@ final class AwsClientConfigGenerator
         $endpointParameters = $this->endpointIntrospector->extraParameters(
             $serviceShapeId
         );
-        $endpointParameters = [
-            ...\array_values(\array_filter(
-                $endpointParameters,
-                static fn(EndpointRulesetParameter $parameter): bool =>
-                    $parameter->required && $parameter->default === null
-            )),
-            ...\array_values(\array_filter(
-                $endpointParameters,
-                static fn(EndpointRulesetParameter $parameter): bool =>
-                    !$parameter->required || $parameter->default !== null
-            ))
-        ];
 
         $writer = new PhpCodeWriter($this->settings->namespace);
         $this->addImports(
@@ -394,14 +382,15 @@ final class AwsClientConfigGenerator
         $property = $this->normalizePropertyName(
             $parameter->phpPropertyName
         );
+        // A parameter with no default is optional here even when the
+        // ruleset marks it required: an operation can supply its value
+        // (static, input or path context), and the endpoint evaluator
+        // rejects a required parameter that is still null at resolution.
         $type = $parameter->phpType;
-        if (!$parameter->required && $parameter->default === null) {
+        if ($parameter->default === null) {
             $type = '?' . $type;
         }
-        $default = $parameter->required
-            && $parameter->default === null
-                ? ''
-                : ' = ' . $this->exportLiteral($parameter->default);
+        $default = ' = ' . $this->exportLiteral($parameter->default);
         $writer->writeLine(
             "public readonly {$type} \${$property}{$default},"
         );
