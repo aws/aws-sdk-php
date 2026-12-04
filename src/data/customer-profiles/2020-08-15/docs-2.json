@@ -11,6 +11,7 @@
     "CreateCalculatedAttributeDefinition": "<p>Creates a new calculated attribute definition. After creation, new object data ingested into Customer Profiles will be included in the calculated attribute, which can be retrieved for a profile using the <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetCalculatedAttributeForProfile.html\">GetCalculatedAttributeForProfile</a> API. Defining a calculated attribute makes it available for all profiles within a domain. Each calculated attribute can only reference one <code>ObjectType</code> and at most, two fields from that <code>ObjectType</code>.</p>",
     "CreateDomain": "<p>Creates a domain, which is a container for all customer data, such as customer profile attributes, object types, profile keys, and encryption keys. You can create multiple domains, and each domain can have multiple third-party integrations.</p> <p>Each Connect Customer instance can be associated with only one domain. Multiple Connect Customer instances can be associated with one domain.</p> <p>Use this API or <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomain.html\">UpdateDomain</a> to enable <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html\">identity resolution</a>: set <code>Matching</code> to true.</p> <p>To prevent cross-service impersonation when you call this API, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html\">Cross-service confused deputy prevention</a> for sample policies that you should apply. </p> <note> <p>It is not possible to associate a Customer Profiles domain with an Amazon Connect Instance directly from the API. If you would like to create a domain and associate a Customer Profiles domain, use the Amazon Connect admin website. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/enable-customer-profiles.html#enable-customer-profiles-step1\">Enable Customer Profiles</a>.</p> <p>Each Amazon Connect instance can be associated with only one domain. Multiple Amazon Connect instances can be associated with one domain.</p> </note>",
     "CreateDomainLayout": "<p>Creates the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
+    "CreateDomainReplicaDefinition": "<p>Creates a replica definition for a domain. The replica definition enables replication of the domain's Customer Profiles configuration to the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p> <p>A domain can have only one replica definition. Replication is supported between US East (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair. You can create a replica definition only for a domain that contains no profiles, and you cannot create one for a domain that was itself created by replication. After you create a replica definition, you cannot change its <code>KmsKey</code>.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p>",
     "CreateEventStream": "<p>Creates an event stream, which is a subscription to real-time events, such as when profiles are created and updated through Connect Customer Customer Profiles.</p> <p>Each event stream can be associated with only one Kinesis Data Stream destination in the same region and Amazon Web Services account as the customer profiles domain</p>",
     "CreateEventTrigger": "<p>Creates an event trigger, which specifies the rules when to perform action based on customer's ingested data.</p> <p>Each event stream can be associated with only one integration in the same region and AWS account as the event stream. </p>",
     "CreateIntegrationWorkflow": "<p> Creates an integration workflow. An integration workflow is an async process which ingests historic data and sets up an integration for ongoing updates. The supported Amazon AppFlow sources are Salesforce, ServiceNow, and Marketo. </p>",
@@ -48,6 +49,7 @@
     "GetDomain": "<p>Returns information about a specific domain.</p>",
     "GetDomainLayout": "<p>Gets the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
     "GetDomainObjectType": "<p>Return a DomainObjectType for the input Domain and ObjectType names. </p>",
+    "GetDomainReplicaDefinition": "<p>Returns the replica definition of a domain for the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>",
     "GetEventStream": "<p>Returns information about the specified event stream in a specific domain.</p>",
     "GetEventTrigger": "<p>Get a specific Event Trigger from the domain.</p>",
     "GetIdentityResolutionJob": "<p>Returns information about an Identity Resolution Job in a specific domain. </p> <p>Identity Resolution Jobs are set up using the Amazon Connect admin console. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/use-identity-resolution.html\">Use Identity Resolution to consolidate similar profiles</a>.</p>",
@@ -78,6 +80,7 @@
     "ListCalculatedAttributesForProfile": "<p>Retrieve a list of calculated attributes for a customer profile.</p>",
     "ListDomainLayouts": "<p>Lists the existing layouts that can be used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
     "ListDomainObjectTypes": "<p>List all DomainObjectType(s) in a Customer Profiles domain. </p>",
+    "ListDomainReplicaDefinitions": "<p>Returns the replica definitions of a domain.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>",
     "ListDomains": "<p>Returns a list of all the domains for an AWS account that have been created.</p>",
     "ListEventStreams": "<p>Returns a list of all the event streams in a specific domain.</p>",
     "ListEventTriggers": "<p>List all Event Triggers under a domain.</p>",
@@ -119,6 +122,7 @@
     "UpdateCalculatedAttributeDefinition": "<p>Updates an existing calculated attribute definition. When updating the Conditions, note that increasing the date range of a calculated attribute will not trigger inclusion of historical data greater than the current date range.</p>",
     "UpdateDomain": "<p>Updates the properties of a domain, including creating or selecting a dead letter queue or an encryption key.</p> <p>After a domain is created, the name can’t be changed.</p> <p>Use this API or <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomain.html\">CreateDomain</a> to enable <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html\">identity resolution</a>: set <code>Matching</code> to true.</p> <p>To prevent cross-service impersonation when you call this API, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html\">Cross-service confused deputy prevention</a> for sample policies that you should apply. </p> <p>To add or remove tags on an existing Domain, see <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html\">TagResource</a>/<a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html\">UntagResource</a>.</p>",
     "UpdateDomainLayout": "<p>Updates the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
+    "UpdateDomainReplicaDefinition": "<p>Updates the replica definition of a domain for the specified replica Region. Only <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and <code>KmsKey</code> cannot be changed.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>",
     "UpdateEventTrigger": "<p>Update the properties of an Event Trigger.</p>",
     "UpdateProfile": "<p>Updates the properties of a profile. The ProfileId is required for updating a customer profile.</p> <p>When calling the UpdateProfile API, specifying an empty string value means that any existing value will be removed. Not specifying a string value means that any value already there will be kept.</p>",
     "UpdateRecommender": "<p>Updates the properties of an existing recommender, allowing you to modify its configuration and description.</p>"
@@ -145,6 +149,7 @@
         "CreateDomainLayoutRequest$DomainName": "<p>The unique name of the domain.</p>",
         "CreateDomainLayoutRequest$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "CreateDomainLayoutResponse$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
+        "CreateDomainReplicaDefinitionRequest$DomainName": "<p>The unique name of the domain.</p>",
         "CreateDomainRequest$DomainName": "<p>The unique name of the domain.</p>",
         "CreateDomainResponse$DomainName": "<p>The unique name of the domain.</p>",
         "CreateEventStreamRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -214,6 +219,7 @@
         "GetDomainLayoutRequest$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "GetDomainLayoutResponse$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "GetDomainObjectTypeRequest$DomainName": "<p>The unique name of the domain.</p>",
+        "GetDomainReplicaDefinitionRequest$DomainName": "<p>The unique name of the domain.</p>",
         "GetDomainRequest$DomainName": "<p>The unique name of the domain.</p>",
         "GetDomainResponse$DomainName": "<p>The unique name of the domain.</p>",
         "GetEventStreamRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -277,6 +283,7 @@
         "ListDomainItem$DomainName": "<p>The unique name of the domain.</p>",
         "ListDomainLayoutsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListDomainObjectTypesRequest$DomainName": "<p>The unique name of the domain.</p>",
+        "ListDomainReplicaDefinitionsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListEventStreamsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListEventTriggersRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListIdentityResolutionJobsRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -341,6 +348,7 @@
         "UpdateDomainLayoutRequest$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateDomainLayoutRequest$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "UpdateDomainLayoutResponse$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
+        "UpdateDomainReplicaDefinitionRequest$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateDomainRequest$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateDomainResponse$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateEventTriggerRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -771,6 +779,10 @@
         "UpdateCalculatedAttributeDefinitionResponse$Conditions": "<p>The conditions including range, object count, and threshold for the calculated attribute.</p>"
       }
     },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource.</p>",
+      "refs": {}
+    },
     "ConflictResolution": {
       "base": "<p>How the auto-merging process should resolve conflicts between different profiles.</p>",
       "refs": {
@@ -845,6 +857,14 @@
       "refs": {}
     },
     "CreateDomainLayoutResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDomainReplicaDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDomainReplicaDefinitionResponse": {
       "base": null,
       "refs": {}
     },
@@ -1306,6 +1326,21 @@
         "DomainObjectTypesList$member": null
       }
     },
+    "DomainReplicaDefinition": {
+      "base": "<p>The configuration for replicating a domain to a replica Region.</p>",
+      "refs": {
+        "CreateDomainReplicaDefinitionResponse$DomainReplicaDefinition": "<p>The replica definition that was created.</p>",
+        "DomainReplicaDefinitionList$member": null,
+        "GetDomainReplicaDefinitionResponse$DomainReplicaDefinition": "<p>The replica definition for the specified Region.</p>",
+        "UpdateDomainReplicaDefinitionResponse$DomainReplicaDefinition": "<p>The updated replica definition.</p>"
+      }
+    },
+    "DomainReplicaDefinitionList": {
+      "base": null,
+      "refs": {
+        "ListDomainReplicaDefinitionsResponse$DomainReplicaDefinitions": "<p>The replica definitions of the domain.</p>"
+      }
+    },
     "DomainStats": {
       "base": "<p>Usage-specific statistics about the domain.</p>",
       "refs": {
@@ -1697,6 +1732,14 @@
       "refs": {}
     },
     "GetDomainObjectTypeResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDomainReplicaDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDomainReplicaDefinitionResponse": {
       "base": null,
       "refs": {}
     },
@@ -2332,6 +2375,14 @@
       "refs": {}
     },
     "ListDomainObjectTypesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDomainReplicaDefinitionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDomainReplicaDefinitionsResponse": {
       "base": null,
       "refs": {}
     },
@@ -3979,6 +4030,14 @@
       "base": null,
       "refs": {}
     },
+    "UpdateDomainReplicaDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateDomainReplicaDefinitionResponse": {
+      "base": null,
+      "refs": {}
+    },
     "UpdateDomainRequest": {
       "base": null,
       "refs": {}
@@ -4145,6 +4204,15 @@
         "AttributeMap$key": null
       }
     },
+    "awsRegion": {
+      "base": null,
+      "refs": {
+        "CreateDomainReplicaDefinitionRequest$Region": "<p>The Region to replicate the domain to. If you call this API in US East (N. Virginia), this must be US West (Oregon), and the other way around.</p>",
+        "DomainReplicaDefinition$Region": "<p>The Region that the domain is replicated to.</p>",
+        "GetDomainReplicaDefinitionRequest$Region": "<p>The replica Region of the definition to return.</p>",
+        "UpdateDomainReplicaDefinitionRequest$Region": "<p>The replica Region of the definition to update.</p>"
+      }
+    },
     "boolean": {
       "base": null,
       "refs": {
@@ -4187,9 +4255,11 @@
     "encryptionKey": {
       "base": null,
       "refs": {
+        "CreateDomainReplicaDefinitionRequest$KmsKey": "<p>The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt the domain's data in the replica Region. You cannot change this value after the replica definition is created.</p>",
         "CreateDomainRequest$DefaultEncryptionKey": "<p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>",
         "CreateDomainResponse$DefaultEncryptionKey": "<p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>",
         "CreateSegmentSnapshotRequest$EncryptionKey": "<p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the exported segment.</p>",
+        "DomainReplicaDefinition$KmsKey": "<p>The customer managed AWS Key Management Service key ARN in the replica Region that is used to encrypt the domain's data in the replica Region.</p>",
         "GetDomainObjectTypeResponse$EncryptionKey": "<p>The customer provided KMS key used to encrypt this type of domain object.</p>",
         "GetDomainResponse$DefaultEncryptionKey": "<p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>",
         "GetProfileObjectTypeResponse$EncryptionKey": "<p>The customer-provided key to encrypt the profile object that will be created in this profile object type.</p>",
@@ -4274,6 +4344,7 @@
         "ListCalculatedAttributesForProfileRequest$MaxResults": "<p>The maximum number of calculated attributes returned per page.</p>",
         "ListDomainLayoutsRequest$MaxResults": "<p>The maximum number of objects returned per page.</p>",
         "ListDomainObjectTypesRequest$MaxResults": "<p>The maximum number of domain object types returned per page.</p>",
+        "ListDomainReplicaDefinitionsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "ListDomainsRequest$MaxResults": "<p>The maximum number of objects returned per page.</p>",
         "ListEventStreamsRequest$MaxResults": "<p>The maximum number of objects returned per page.</p>",
         "ListEventTriggersRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
@@ -4317,6 +4388,7 @@
       "refs": {
         "AccessDeniedException$Message": null,
         "BadRequestException$Message": null,
+        "ConflictException$Message": null,
         "DeleteDomainLayoutResponse$Message": "<p>A message that indicates the delete request is done.</p>",
         "DeleteDomainResponse$Message": "<p>A message that indicates the delete request is done.</p>",
         "DeleteEventTriggerResponse$Message": "<p>A message that indicates the delete request is done.</p>",
@@ -4578,9 +4650,12 @@
     "sqsQueueUrl": {
       "base": null,
       "refs": {
+        "CreateDomainReplicaDefinitionRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.</p>",
         "CreateDomainRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>",
         "CreateDomainResponse$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications.</p>",
+        "DomainReplicaDefinition$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.</p>",
         "GetDomainResponse$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications.</p>",
+        "UpdateDomainReplicaDefinitionRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications. To remove the dead letter queue, specify an empty string.</p>",
         "UpdateDomainRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. If specified as an empty string, it will clear any existing value. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>",
         "UpdateDomainResponse$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications.</p>"
       }
@@ -4647,6 +4722,8 @@
         "CalculatedAttributeValue$IsDataPartial": "<p>Indicates whether the calculated attribute's value is based on partial data. If the data is partial, it is set to true.</p>",
         "CalculatedAttributeValue$Value": "<p>The value of the calculated attribute.</p>",
         "CandidateIdList$member": null,
+        "ConflictException$ResourceId": "<p>The identifier of the resource that caused the conflict, if available.</p>",
+        "ConflictException$ResourceType": "<p>The type of the resource that caused the conflict, if available.</p>",
         "ConflictResolution$SourceName": "<p>The <code>ObjectType</code> name that is used to resolve profile merging conflicts when choosing <code>SOURCE</code> as the <code>ConflictResolvingModel</code>.</p>",
         "ContactPreference$KeyValue": "<p>The key value used to look up profile based off the keyName.</p>",
         "CreateDomainLayoutResponse$Version": "<p>The version used to create layout.</p>",
@@ -4794,6 +4871,8 @@
         "DestinationSummary$UnhealthySince": "<p>The timestamp when the status last changed to <code>UNHEALHY</code>.</p>",
         "DomainObjectTypesListItem$CreatedAt": "<p>The timestamp of when the domain object type was created.</p>",
         "DomainObjectTypesListItem$LastUpdatedAt": "<p>The timestamp of when the domain object type was most recently edited.</p>",
+        "DomainReplicaDefinition$CreatedAt": "<p>The timestamp of when the replica definition was created.</p>",
+        "DomainReplicaDefinition$LastUpdatedAt": "<p>The timestamp of when the replica definition was most recently updated.</p>",
         "EventStreamDestinationDetails$UnhealthySince": "<p>The timestamp when the status last changed to <code>UNHEALHY</code>.</p>",
         "EventStreamSummary$StoppedSince": "<p>The timestamp when the <code>State</code> changed to <code>STOPPED</code>.</p>",
         "EventTriggerSummaryItem$CreatedAt": "<p>The timestamp of when the event trigger was created.</p>",
@@ -4913,6 +4992,8 @@
         "ListDomainLayoutsResponse$NextToken": "<p>Identifies the next page of results to return.</p>",
         "ListDomainObjectTypesRequest$NextToken": "<p>The pagination token from the previous call to ListDomainObjectTypes.</p>",
         "ListDomainObjectTypesResponse$NextToken": "<p>The pagination token from the previous call to ListDomainObjectTypes.</p>",
+        "ListDomainReplicaDefinitionsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "ListDomainReplicaDefinitionsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListDomainsRequest$NextToken": "<p>The pagination token from the previous ListDomain API call.</p>",
         "ListDomainsResponse$NextToken": "<p>The pagination token from the previous ListDomains API call.</p>",
         "ListEventStreamsRequest$NextToken": "<p>Identifies the next page of results to return.</p>",

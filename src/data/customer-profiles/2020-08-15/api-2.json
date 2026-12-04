@@ -161,6 +161,23 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "CreateDomainReplicaDefinition":{
+      "name":"CreateDomainReplicaDefinition",
+      "http":{
+        "method":"POST",
+        "requestUri":"/domains/{DomainName}/replica-definitions"
+      },
+      "input":{"shape":"CreateDomainReplicaDefinitionRequest"},
+      "output":{"shape":"CreateDomainReplicaDefinitionResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
     "CreateEventStream":{
       "name":"CreateEventStream",
       "http":{
@@ -771,6 +788,22 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "GetDomainReplicaDefinition":{
+      "name":"GetDomainReplicaDefinition",
+      "http":{
+        "method":"GET",
+        "requestUri":"/domains/{DomainName}/replica-definitions/{Region}"
+      },
+      "input":{"shape":"GetDomainReplicaDefinitionRequest"},
+      "output":{"shape":"GetDomainReplicaDefinitionResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
     "GetEventStream":{
       "name":"GetEventStream",
       "http":{
@@ -1267,6 +1300,22 @@
         {"shape":"BadRequestException"},
         {"shape":"AccessDeniedException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "ListDomainReplicaDefinitions":{
+      "name":"ListDomainReplicaDefinitions",
+      "http":{
+        "method":"GET",
+        "requestUri":"/domains/{DomainName}/replica-definitions"
+      },
+      "input":{"shape":"ListDomainReplicaDefinitionsRequest"},
+      "output":{"shape":"ListDomainReplicaDefinitionsResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ]
@@ -1934,6 +1983,22 @@
       },
       "input":{"shape":"UpdateDomainLayoutRequest"},
       "output":{"shape":"UpdateDomainLayoutResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "UpdateDomainReplicaDefinition":{
+      "name":"UpdateDomainReplicaDefinition",
+      "http":{
+        "method":"POST",
+        "requestUri":"/domains/{DomainName}/replica-definitions/{Region}"
+      },
+      "input":{"shape":"UpdateDomainReplicaDefinitionRequest"},
+      "output":{"shape":"UpdateDomainReplicaDefinitionResponse"},
       "errors":[
         {"shape":"BadRequestException"},
         {"shape":"ResourceNotFoundException"},
@@ -2694,6 +2759,17 @@
       },
       "sensitive":true
     },
+    "ConflictException":{
+      "type":"structure",
+      "required":["Message"],
+      "members":{
+        "Message":{"shape":"message"},
+        "ResourceId":{"shape":"string1To255"},
+        "ResourceType":{"shape":"string1To255"}
+      },
+      "error":{"httpStatusCode":409},
+      "exception":true
+    },
     "ConflictResolution":{
       "type":"structure",
       "required":["ConflictResolvingModel"],
@@ -2863,6 +2939,31 @@
         "Tags":{"shape":"TagMap"},
         "CreatedAt":{"shape":"timestamp"},
         "LastUpdatedAt":{"shape":"timestamp"}
+      }
+    },
+    "CreateDomainReplicaDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "Region",
+        "KmsKey"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "Region":{"shape":"awsRegion"},
+        "KmsKey":{"shape":"encryptionKey"},
+        "DeadLetterQueueUrl":{"shape":"sqsQueueUrl"}
+      }
+    },
+    "CreateDomainReplicaDefinitionResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinition"],
+      "members":{
+        "DomainReplicaDefinition":{"shape":"DomainReplicaDefinition"}
       }
     },
     "CreateDomainRequest":{
@@ -4004,6 +4105,26 @@
         "Tags":{"shape":"TagMap"}
       }
     },
+    "DomainReplicaDefinition":{
+      "type":"structure",
+      "required":[
+        "Region",
+        "KmsKey",
+        "CreatedAt",
+        "LastUpdatedAt"
+      ],
+      "members":{
+        "Region":{"shape":"awsRegion"},
+        "KmsKey":{"shape":"encryptionKey"},
+        "DeadLetterQueueUrl":{"shape":"sqsQueueUrl"},
+        "CreatedAt":{"shape":"timestamp"},
+        "LastUpdatedAt":{"shape":"timestamp"}
+      }
+    },
+    "DomainReplicaDefinitionList":{
+      "type":"list",
+      "member":{"shape":"DomainReplicaDefinition"}
+    },
     "DomainStats":{
       "type":"structure",
       "members":{
@@ -4599,6 +4720,32 @@
         "CreatedAt":{"shape":"timestamp"},
         "LastUpdatedAt":{"shape":"timestamp"},
         "Tags":{"shape":"TagMap"}
+      }
+    },
+    "GetDomainReplicaDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "Region"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "Region":{
+          "shape":"awsRegion",
+          "location":"uri",
+          "locationName":"Region"
+        }
+      }
+    },
+    "GetDomainReplicaDefinitionResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinition"],
+      "members":{
+        "DomainReplicaDefinition":{"shape":"DomainReplicaDefinition"}
       }
     },
     "GetDomainRequest":{
@@ -6284,6 +6431,35 @@
       "type":"structure",
       "members":{
         "Items":{"shape":"DomainObjectTypesList"},
+        "NextToken":{"shape":"token"}
+      }
+    },
+    "ListDomainReplicaDefinitionsRequest":{
+      "type":"structure",
+      "required":["DomainName"],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "MaxResults":{
+          "shape":"maxSize100",
+          "location":"querystring",
+          "locationName":"max-results"
+        },
+        "NextToken":{
+          "shape":"token",
+          "location":"querystring",
+          "locationName":"next-token"
+        }
+      }
+    },
+    "ListDomainReplicaDefinitionsResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinitions"],
+      "members":{
+        "DomainReplicaDefinitions":{"shape":"DomainReplicaDefinitionList"},
         "NextToken":{"shape":"token"}
       }
     },
@@ -9273,6 +9449,34 @@
         "Tags":{"shape":"TagMap"}
       }
     },
+    "UpdateDomainReplicaDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "Region",
+        "DeadLetterQueueUrl"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "Region":{
+          "shape":"awsRegion",
+          "location":"uri",
+          "locationName":"Region"
+        },
+        "DeadLetterQueueUrl":{"shape":"sqsQueueUrl"}
+      }
+    },
+    "UpdateDomainReplicaDefinitionResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinition"],
+      "members":{
+        "DomainReplicaDefinition":{"shape":"DomainReplicaDefinition"}
+      }
+    },
     "UpdateDomainRequest":{
       "type":"structure",
       "required":["DomainName"],
@@ -9586,6 +9790,12 @@
       "max":64,
       "min":1,
       "pattern":"^[a-zA-Z0-9_.-]+$"
+    },
+    "awsRegion":{
+      "type":"string",
+      "max":31,
+      "min":8,
+      "pattern":"^[a-z]{2,4}(-[a-z]+){1,3}(-[0-9]+)?$"
     },
     "boolean":{"type":"boolean"},
     "displayName":{

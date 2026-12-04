@@ -630,6 +630,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionPI(array $args = [])
  * @method \Aws\PartnerCentralAccount\PartnerCentralAccountClient createPartnerCentralAccount(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionPartnerCentralAccount(array $args = [])
+ * @method \Aws\PartnerCentralAnalytics\PartnerCentralAnalyticsClient createPartnerCentralAnalytics(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionPartnerCentralAnalytics(array $args = [])
  * @method \Aws\PartnerCentralBenefits\PartnerCentralBenefitsClient createPartnerCentralBenefits(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionPartnerCentralBenefits(array $args = [])
  * @method \Aws\PartnerCentralChannel\PartnerCentralChannelClient createPartnerCentralChannel(array $args = [])

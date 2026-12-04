@@ -546,6 +546,7 @@
         "ProcurementPortalName":{"shape":"ProcurementPortalName"},
         "BuyerDomain":{"shape":"BuyerDomain"},
         "BuyerIdentifier":{"shape":"BasicStringWithoutSpace"},
+        "EinvoiceDeliveryEmail":{"shape":"EmailString"},
         "SupplierDomain":{"shape":"SupplierDomain"},
         "SupplierIdentifier":{"shape":"BasicStringWithoutSpace"},
         "Selector":{"shape":"ProcurementPortalPreferenceSelector"},
@@ -712,7 +713,8 @@
       "type":"string",
       "max":1024,
       "min":1,
-      "pattern":"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+      "pattern":"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+      "sensitive":true
     },
     "Entity":{
       "type":"structure",
@@ -922,7 +924,9 @@
       "enum":[
         "INVOICE",
         "CREDIT_MEMO",
-        "PAYMENT_RECEIPT"
+        "PAYMENT_RECEIPT",
+        "SETTLEMENT_STATEMENT",
+        "SETTLEMENT_STATEMENT_CREDIT"
       ]
     },
     "InvoiceUnit":{
@@ -1135,7 +1139,8 @@
       "type":"string",
       "enum":[
         "SAP_BUSINESS_NETWORK",
-        "COUPA"
+        "COUPA",
+        "ZIP"
       ]
     },
     "ProcurementPortalPreference":{
@@ -1160,6 +1165,7 @@
         "ProcurementPortalName":{"shape":"ProcurementPortalName"},
         "BuyerDomain":{"shape":"BuyerDomain"},
         "BuyerIdentifier":{"shape":"BasicStringWithoutSpace"},
+        "EinvoiceDeliveryEmail":{"shape":"EmailString"},
         "SupplierDomain":{"shape":"SupplierDomain"},
         "SupplierIdentifier":{"shape":"BasicStringWithoutSpace"},
         "Selector":{"shape":"ProcurementPortalPreferenceSelector"},
@@ -1272,7 +1278,10 @@
     },
     "Protocol":{
       "type":"string",
-      "enum":["CXML"]
+      "enum":[
+        "CXML",
+        "UBL"
+      ]
     },
     "PurchaseOrderDataSource":{
       "type":"structure",
@@ -1533,7 +1542,8 @@
         "SupplierIdentifier":{"shape":"BasicStringWithoutSpace"},
         "ProcurementPortalSharedSecret":{"shape":"BasicStringWithoutSpace"},
         "ProcurementPortalInstanceEndpoint":{"shape":"BasicStringWithoutSpace"},
-        "PurchaseOrderRetrievalEndpoint":{"shape":"BasicStringWithoutSpace"}
+        "PurchaseOrderRetrievalEndpoint":{"shape":"BasicStringWithoutSpace"},
+        "EinvoiceDeliveryEmail":{"shape":"EmailString"}
       }
     },
     "TestEnvPreferenceInput":{
@@ -1550,7 +1560,8 @@
         "SupplierDomain":{"shape":"SupplierDomain"},
         "SupplierIdentifier":{"shape":"BasicStringWithoutSpace"},
         "ProcurementPortalSharedSecret":{"shape":"BasicStringWithoutSpace"},
-        "ProcurementPortalInstanceEndpoint":{"shape":"BasicStringWithoutSpace"}
+        "ProcurementPortalInstanceEndpoint":{"shape":"BasicStringWithoutSpace"},
+        "EinvoiceDeliveryEmail":{"shape":"EmailString"}
       }
     },
     "ThrottlingException":{

@@ -1,0 +1,296 @@
+{
+  "version": "2.0",
+  "service": "<p>Partner Central Analytics Service</p>",
+  "operations": {
+    "CreateDataSubscription": "<p>Creates a data subscription that delivers a partner analytics dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.</p>",
+    "DeleteDataSubscription": "<p>Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.</p>",
+    "GetDataSubscription": "<p>Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.</p>",
+    "ListDataSubscriptions": "<p>Lists the data subscriptions owned by the calling account in the given catalog. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.</p>",
+    "ListTagsForResource": "<p>Lists the tags on a data subscription owned by the calling account.</p>",
+    "TagResource": "<p>Adds or overwrites tags on a data subscription owned by the calling account.</p>",
+    "UntagResource": "<p>Removes the named tag keys from a data subscription owned by the calling account.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>This exception is thrown when the client is not authorized to perform an action</p>",
+      "refs": {}
+    },
+    "BadRequestException": {
+      "base": "<p>This exception is thrown when the request is not formatted correctly.</p>",
+      "refs": {}
+    },
+    "Catalog": {
+      "base": "<p>Specifies the catalog associated with the request.</p>",
+      "refs": {
+        "CreateDataSubscriptionInput$catalog": "<p>The catalog the subscription belongs to.</p>",
+        "DeleteDataSubscriptionInput$catalog": "<p>The catalog the subscription belongs to.</p>",
+        "GetDataSubscriptionInput$catalog": "<p>The catalog the subscription belongs to.</p>",
+        "GetDataSubscriptionOutput$catalog": null,
+        "ListDataSubscriptionsInput$catalog": "<p>The catalog whose subscriptions to list.</p>",
+        "ListTagsForResourceInput$catalog": "<p>The catalog the subscription belongs to.</p>",
+        "TagResourceInput$catalog": "<p>The catalog the subscription belongs to.</p>",
+        "UntagResourceInput$catalog": "<p>The catalog the subscription belongs to.</p>"
+      }
+    },
+    "ClientToken": {
+      "base": "<p>A unique, case-sensitive idempotency token.</p>",
+      "refs": {
+        "CreateDataSubscriptionInput$clientToken": "<p>A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.</p>"
+      }
+    },
+    "ConflictException": {
+      "base": "<p>An active data subscription with the same dataset, delivery method, and destination already exists for the caller.</p>",
+      "refs": {}
+    },
+    "CreateDataSubscriptionInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDataSubscriptionOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DataSubscriptionIdentifier": {
+      "base": "<p>The ARN of a data subscription.</p>",
+      "refs": {
+        "CreateDataSubscriptionOutput$dataSubscriptionIdentifier": "<p>The ARN of the created data subscription.</p>",
+        "DataSubscriptionSummary$dataSubscriptionIdentifier": null,
+        "DeleteDataSubscriptionInput$dataSubscriptionIdentifier": "<p>The ARN of the data subscription to delete.</p>",
+        "GetDataSubscriptionInput$dataSubscriptionIdentifier": "<p>The ARN of the data subscription.</p>",
+        "GetDataSubscriptionOutput$dataSubscriptionIdentifier": null,
+        "ListTagsForResourceInput$resourceArn": "<p>The ARN of the data subscription.</p>",
+        "TagResourceInput$resourceArn": "<p>The ARN of the data subscription to tag.</p>",
+        "UntagResourceInput$resourceArn": "<p>The ARN of the data subscription to untag.</p>"
+      }
+    },
+    "DataSubscriptionSummary": {
+      "base": "<p>A summary of a data subscription.</p>",
+      "refs": {
+        "DataSubscriptionSummaryList$member": null
+      }
+    },
+    "DataSubscriptionSummaryList": {
+      "base": null,
+      "refs": {
+        "ListDataSubscriptionsOutput$dataSubscriptions": "<p>The data subscriptions owned by the caller, as summaries. Empty when the caller has no subscriptions. Call GetDataSubscription for the full detail of an entry.</p>"
+      }
+    },
+    "DatasetName": {
+      "base": "<p>Specifies the name of a dataset. A bare dataset name (not an ARN); the resource ARN is composed by the runtime/authorizer.</p>",
+      "refs": {
+        "CreateDataSubscriptionInput$datasetName": "<p>The name of the dataset to subscribe to.</p>",
+        "DataSubscriptionSummary$datasetName": null,
+        "GetDataSubscriptionOutput$datasetName": null
+      }
+    },
+    "DeleteDataSubscriptionInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteDataSubscriptionOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeliveryMethod": {
+      "base": "<p>How a dataset is delivered.</p>",
+      "refs": {
+        "CreateDataSubscriptionInput$deliveryMethod": "<p>How the dataset is delivered.</p>",
+        "GetDataSubscriptionOutput$deliveryMethod": null
+      }
+    },
+    "DeliveryState": {
+      "base": "<p>The delivery state of a data subscription, from your point of view as the subscriber:</p> <ul> <li>ACTIVE: data is being delivered normally and your bucket is current.</li> <li>INITIAL_DELIVERY: the first fill of the dataset's history is in progress. See initialDeliveryProgress for how many days have been delivered.</li> <li>DELAYED: delivery is more than 48 hours behind. No action is needed from you; delivery catches up on its own.</li> <li>ACTION_NEEDED: the last write to your bucket was refused. Fix the bucket policy or the KMS key policy, then delivery resumes. See deliveryStateMessage for details.</li> <li>CANCELLED: the subscription was deleted and no further data is delivered. Data already delivered stays in your bucket.</li> </ul>",
+      "refs": {
+        "DataSubscriptionSummary$deliveryState": "<p>The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what each value means. Absent when the service cannot determine it.</p>",
+        "GetDataSubscriptionOutput$deliveryState": "<p>The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what each value means. Absent when the service cannot determine it.</p>"
+      }
+    },
+    "DeliveryStateMessage": {
+      "base": "<p>A message explaining the delivery state, written for the subscriber. Never contains internal service detail.</p>",
+      "refs": {
+        "DataSubscriptionSummary$deliveryStateMessage": "<p>A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your bucket was refused so you can fix the bucket policy or KMS key.</p>",
+        "GetDataSubscriptionOutput$deliveryStateMessage": "<p>A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your bucket was refused so you can fix the bucket policy or KMS key.</p>"
+      }
+    },
+    "DeliveryStatus": {
+      "base": "<p>The lifecycle state of a data subscription.</p>",
+      "refs": {
+        "GetDataSubscriptionOutput$deliveryStatus": "<p>The lifecycle state of the subscription.</p>"
+      }
+    },
+    "DeliveryStatusMessage": {
+      "base": "<p>Additional detail about a delivery status.</p>",
+      "refs": {
+        "GetDataSubscriptionOutput$deliveryStatusMessage": "<p>Additional detail about the delivery status, when available.</p>"
+      }
+    },
+    "GetDataSubscriptionInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDataSubscriptionOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "IdempotentParameterMismatchException": {
+      "base": "<p>The supplied clientToken was used on a prior successful request with different parameters.</p>",
+      "refs": {}
+    },
+    "InitialDeliveryProgress": {
+      "base": "<p>Progress of the initial delivery, which is the first fill of the dataset's history. Present while deliveryState is INITIAL_DELIVERY. Delivery is complete when daysDelivered equals daysTotal.</p>",
+      "refs": {
+        "DataSubscriptionSummary$initialDeliveryProgress": "<p>How far the first fill of the dataset's history has progressed. Present only when deliveryState is INITIAL_DELIVERY.</p>",
+        "GetDataSubscriptionOutput$initialDeliveryProgress": "<p>How far the first fill of the dataset's history has progressed. Present only when deliveryState is INITIAL_DELIVERY.</p>"
+      }
+    },
+    "InitialDeliveryProgressDaysDeliveredInteger": {
+      "base": null,
+      "refs": {
+        "InitialDeliveryProgress$daysDelivered": "<p>The number of days of history delivered to your bucket so far. Zero before the first day is delivered.</p>"
+      }
+    },
+    "InitialDeliveryProgressDaysTotalInteger": {
+      "base": null,
+      "refs": {
+        "InitialDeliveryProgress$daysTotal": "<p>The total number of days of history the initial delivery covers, from the dataset's first available date up to the most recent complete day.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>Thrown when an unexpected error occurs while processing the request</p>",
+      "refs": {}
+    },
+    "KmsKeyAccessException": {
+      "base": "<p>The KMS key is not usable by the delivery principal for the destination bucket. Check the key policy.</p>",
+      "refs": {}
+    },
+    "KmsKeyArn": {
+      "base": "<p>The ARN of a KMS key.</p>",
+      "refs": {
+        "CreateDataSubscriptionInput$kmsKeyArn": "<p>The ARN of the caller-owned KMS key used to encrypt delivered objects.</p>",
+        "GetDataSubscriptionOutput$kmsKeyArn": null
+      }
+    },
+    "ListDataSubscriptionsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDataSubscriptionsInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListDataSubscriptionsInput$maxResults": "<p>The maximum number of subscriptions to return per page.</p>"
+      }
+    },
+    "ListDataSubscriptionsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "NextToken": {
+      "base": "<p>Opaque pagination token.</p>",
+      "refs": {
+        "ListDataSubscriptionsInput$nextToken": "<p>Opaque pagination token from a previous response.</p>",
+        "ListDataSubscriptionsOutput$nextToken": "<p>Opaque pagination token to fetch the next page. Absent when no more results exist.</p>"
+      }
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>Thrown when the requested resource does not exist</p>",
+      "refs": {}
+    },
+    "S3AccessException": {
+      "base": "<p>The destination S3 bucket is not accessible to the delivery principal. Check the bucket policy and ownership.</p>",
+      "refs": {}
+    },
+    "S3BucketArn": {
+      "base": "<p>The ARN of an S3 bucket.</p>",
+      "refs": {
+        "CreateDataSubscriptionInput$s3Arn": "<p>The ARN of the S3 bucket in the caller's account that receives deliveries.</p>",
+        "GetDataSubscriptionOutput$s3Arn": null
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>Creating the data subscription would exceed the per-dataset subscription quota for the caller.</p>",
+      "refs": {}
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$message": null,
+        "BadRequestException$message": null,
+        "ConflictException$message": null,
+        "IdempotentParameterMismatchException$message": null,
+        "InternalServerException$message": null,
+        "KmsKeyAccessException$message": null,
+        "ResourceNotFoundException$message": null,
+        "S3AccessException$message": null,
+        "ServiceQuotaExceededException$message": null,
+        "TooManyRequestsException$message": null
+      }
+    },
+    "TagKey": {
+      "base": null,
+      "refs": {
+        "TagKeyList$member": null,
+        "TagMap$key": null
+      }
+    },
+    "TagKeyList": {
+      "base": "<p>Tag keys to remove on UntagResource.</p>",
+      "refs": {
+        "UntagResourceInput$tagKeys": "<p>The tag keys to remove.</p>"
+      }
+    },
+    "TagMap": {
+      "base": "<p>A map of tag keys to tag values. Up to 50 entries; key length 1-128, value length 0-256. Keys beginning with the reserved <code>aws:</code> prefix are rejected on write (enforced by the backend).</p>",
+      "refs": {
+        "CreateDataSubscriptionInput$tags": "<p>Optional tags to apply to the subscription at creation (tag-on-create). Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved <code>aws:</code> prefix are rejected. The backend authorizes the tags (aws:RequestTag / aws:TagKeys) and registers them with Tagris as part of the create.</p>",
+        "ListTagsForResourceOutput$tags": "<p>The tags on the subscription.</p>",
+        "TagResourceInput$tags": "<p>The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved <code>aws:</code> prefix are rejected.</p>"
+      }
+    },
+    "TagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagValue": {
+      "base": null,
+      "refs": {
+        "TagMap$value": null
+      }
+    },
+    "Timestamp": {
+      "base": null,
+      "refs": {
+        "DataSubscriptionSummary$deliveredThrough": "<p>The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent until the first successful delivery.</p>",
+        "DataSubscriptionSummary$lastDeliveryTime": "<p>When the most recent delivery cycle finished. Absent until a delivery cycle has finished.</p>",
+        "GetDataSubscriptionOutput$createTimestamp": "<p>When the subscription was created.</p>",
+        "GetDataSubscriptionOutput$deliveryCompleteness": "<p>The extract date through which data has been delivered. Absent until the first successful delivery.</p>",
+        "GetDataSubscriptionOutput$deleteTimestamp": "<p>When the subscription was deleted. Present only on deleted subscriptions.</p>",
+        "GetDataSubscriptionOutput$deliveredThrough": "<p>The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent until the first successful delivery.</p>",
+        "GetDataSubscriptionOutput$lastDeliveryTime": "<p>When the most recent delivery cycle finished. Absent until a delivery cycle has finished.</p>"
+      }
+    },
+    "TooManyRequestsException": {
+      "base": "<p>The request was denied due to request throttling. Reduce your request rate and retry with exponential backoff.</p>",
+      "refs": {}
+    },
+    "UntagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UntagResourceOutput": {
+      "base": null,
+      "refs": {}
+    }
+  }
+}

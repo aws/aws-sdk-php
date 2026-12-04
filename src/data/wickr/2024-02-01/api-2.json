@@ -487,6 +487,26 @@
       ],
       "readonly":true
     },
+    "GetServerlessDataRetentionResources":{
+      "name":"GetServerlessDataRetentionResources",
+      "http":{
+        "method":"GET",
+        "requestUri":"/networks/{networkId}/data-retention-bots/serverless/resources",
+        "responseCode":200
+      },
+      "input":{"shape":"GetServerlessDataRetentionResourcesRequest"},
+      "output":{"shape":"GetServerlessDataRetentionResourcesResponse"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ],
+      "readonly":true
+    },
     "GetUser":{
       "name":"GetUser",
       "http":{
@@ -666,6 +686,26 @@
       ],
       "readonly":true
     },
+    "ListTagsForResource":{
+      "name":"ListTagsForResource",
+      "http":{
+        "method":"GET",
+        "requestUri":"/tags/{arn}",
+        "responseCode":200
+      },
+      "input":{"shape":"ListTagsForResourceRequest"},
+      "output":{"shape":"ListTagsForResourceResponse"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ],
+      "readonly":true
+    },
     "ListUsers":{
       "name":"ListUsers",
       "http":{
@@ -685,6 +725,26 @@
         {"shape":"RateLimitError"}
       ],
       "readonly":true
+    },
+    "PutServerlessDataRetentionResources":{
+      "name":"PutServerlessDataRetentionResources",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/networks/{networkId}/data-retention-bots/serverless/resources",
+        "responseCode":200
+      },
+      "input":{"shape":"PutServerlessDataRetentionResourcesRequest"},
+      "output":{"shape":"PutServerlessDataRetentionResourcesResponse"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ],
+      "idempotent":true
     },
     "RegisterOidcConfig":{
       "name":"RegisterOidcConfig",
@@ -742,6 +802,101 @@
         {"shape":"InternalServerError"},
         {"shape":"RateLimitError"}
       ]
+    },
+    "RegisterServerlessDataRetentionPortfolio":{
+      "name":"RegisterServerlessDataRetentionPortfolio",
+      "http":{
+        "method":"POST",
+        "requestUri":"/networks/{networkId}/data-retention-bots/serverless/portfolio",
+        "responseCode":200
+      },
+      "input":{"shape":"RegisterServerlessDataRetentionPortfolioRequest"},
+      "output":{"shape":"RegisterServerlessDataRetentionPortfolioResponse"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ]
+    },
+    "StartServerlessDataRetentionBotDevice":{
+      "name":"StartServerlessDataRetentionBotDevice",
+      "http":{
+        "method":"POST",
+        "requestUri":"/networks/{networkId}/data-retention-bots/device/start",
+        "responseCode":200
+      },
+      "input":{"shape":"StartServerlessDataRetentionBotDeviceRequest"},
+      "output":{"shape":"StartServerlessDataRetentionBotDeviceResponse"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ]
+    },
+    "StopDataRetentionBotDevice":{
+      "name":"StopDataRetentionBotDevice",
+      "http":{
+        "method":"POST",
+        "requestUri":"/networks/{networkId}/data-retention-bots/device/stop",
+        "responseCode":200
+      },
+      "input":{"shape":"StopDataRetentionBotDeviceRequest"},
+      "output":{"shape":"StopDataRetentionBotDeviceResponse"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ]
+    },
+    "TagResource":{
+      "name":"TagResource",
+      "http":{
+        "method":"POST",
+        "requestUri":"/tags/{arn}",
+        "responseCode":200
+      },
+      "input":{"shape":"TagResourceRequest"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ],
+      "idempotent":true
+    },
+    "UntagResource":{
+      "name":"UntagResource",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/tags/{arn}",
+        "responseCode":200
+      },
+      "input":{"shape":"UntagResourceRequest"},
+      "errors":[
+        {"shape":"ValidationError"},
+        {"shape":"BadRequestError"},
+        {"shape":"ResourceNotFoundError"},
+        {"shape":"ForbiddenError"},
+        {"shape":"UnauthorizedError"},
+        {"shape":"InternalServerError"},
+        {"shape":"RateLimitError"}
+      ],
+      "idempotent":true
     },
     "UpdateBot":{
       "name":"UpdateBot",
@@ -1263,7 +1418,8 @@
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"[a-zA-Z0-9-_:]+"
+      "pattern":"[a-zA-Z0-9-_:]+",
+      "sensitive":true
     },
     "ConsentPopupConfig":{
       "type":"structure",
@@ -1370,7 +1526,14 @@
         "networkName":{"shape":"GenericString"},
         "accessLevel":{"shape":"AccessLevel"},
         "enablePremiumFreeTrial":{"shape":"Boolean"},
-        "encryptionKeyArn":{"shape":"GenericString"}
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true,
+          "location":"header",
+          "locationName":"X-Client-Token"
+        },
+        "encryptionKeyArn":{"shape":"GenericString"},
+        "tags":{"shape":"NetworkTags"}
       }
     },
     "CreateNetworkResponse":{
@@ -1668,7 +1831,8 @@
         "standing":{"shape":"Integer"},
         "freeTrialExpiration":{"shape":"GenericString"},
         "migrationState":{"shape":"Integer"},
-        "encryptionKeyArn":{"shape":"GenericString"}
+        "encryptionKeyArn":{"shape":"GenericString"},
+        "tags":{"shape":"NetworkTags"}
       }
     },
     "GetNetworkSettingsRequest":{
@@ -1700,41 +1864,65 @@
         },
         "clientId":{
           "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"clientId"
         },
         "code":{
           "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"code"
         },
         "grantType":{
           "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"grantType"
         },
         "redirectUri":{
           "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"redirectUri"
         },
         "url":{
           "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"url"
         },
         "clientSecret":{
           "shape":"SensitiveString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"clientSecret"
         },
         "codeVerifier":{
           "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"codeVerifier"
         },
         "certificate":{
           "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05",
           "location":"querystring",
           "locationName":"certificate"
         }
@@ -1744,7 +1932,12 @@
       "type":"structure",
       "members":{
         "openidConnectInfo":{"shape":"OidcConfigInfo"},
-        "tokenInfo":{"shape":"OidcTokenInfo"}
+        "tokenInfo":{
+          "shape":"OidcTokenInfo",
+          "deprecated":true,
+          "deprecatedMessage":"Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.",
+          "deprecatedSince":"2026-10-05"
+        }
       }
     },
     "GetOpentdfConfigRequest":{
@@ -1797,6 +1990,25 @@
       "required":["securityGroup"],
       "members":{
         "securityGroup":{"shape":"SecurityGroup"}
+      }
+    },
+    "GetServerlessDataRetentionResourcesRequest":{
+      "type":"structure",
+      "required":["networkId"],
+      "members":{
+        "networkId":{
+          "shape":"NetworkId",
+          "location":"uri",
+          "locationName":"networkId"
+        }
+      }
+    },
+    "GetServerlessDataRetentionResourcesResponse":{
+      "type":"structure",
+      "members":{
+        "s3BucketName":{"shape":"GenericString"},
+        "kmsKeyArn":{"shape":"GenericString"},
+        "passwordRecoveryKmsKeyArn":{"shape":"GenericString"}
       }
     },
     "GetUserRequest":{
@@ -2240,6 +2452,23 @@
         "nextToken":{"shape":"GenericString"}
       }
     },
+    "ListTagsForResourceRequest":{
+      "type":"structure",
+      "required":["arn"],
+      "members":{
+        "arn":{
+          "shape":"NetworkResourceArn",
+          "location":"uri",
+          "locationName":"arn"
+        }
+      }
+    },
+    "ListTagsForResourceResponse":{
+      "type":"structure",
+      "members":{
+        "tags":{"shape":"NetworkTags"}
+      }
+    },
     "ListUsersRequest":{
       "type":"structure",
       "required":["networkId"],
@@ -2325,7 +2554,8 @@
         "standing":{"shape":"Integer"},
         "freeTrialExpiration":{"shape":"GenericString"},
         "migrationState":{"shape":"Integer"},
-        "encryptionKeyArn":{"shape":"GenericString"}
+        "encryptionKeyArn":{"shape":"GenericString"},
+        "tags":{"shape":"NetworkTags"}
       }
     },
     "NetworkId":{
@@ -2338,6 +2568,12 @@
       "type":"list",
       "member":{"shape":"Network"}
     },
+    "NetworkResourceArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}"
+    },
     "NetworkSettings":{
       "type":"structure",
       "members":{
@@ -2347,6 +2583,13 @@
         "enableTrustedDataFormat":{"shape":"Boolean"},
         "consentPopup":{"shape":"ConsentPopupConfig"}
       }
+    },
+    "NetworkTags":{
+      "type":"map",
+      "key":{"shape":"TagKey"},
+      "value":{"shape":"TagValue"},
+      "max":50,
+      "min":0
     },
     "OidcConfigInfo":{
       "type":"structure",
@@ -2388,7 +2631,10 @@
         "refreshToken":{"shape":"GenericString"},
         "tokenType":{"shape":"GenericString"},
         "expiresIn":{"shape":"Long"}
-      }
+      },
+      "deprecated":true,
+      "deprecatedMessage":"Do not use GetOidcInfo for OIDC token exchange. This shape is retained only for backward compatibility.",
+      "deprecatedSince":"2026-10-05"
     },
     "PasswordRequirements":{
       "type":"structure",
@@ -2418,6 +2664,30 @@
     "PermittedWickrEnterpriseNetworksList":{
       "type":"list",
       "member":{"shape":"PermittedWickrEnterpriseNetwork"}
+    },
+    "PutServerlessDataRetentionResourcesRequest":{
+      "type":"structure",
+      "required":[
+        "networkId",
+        "s3BucketName",
+        "kmsKeyArn"
+      ],
+      "members":{
+        "networkId":{
+          "shape":"NetworkId",
+          "location":"uri",
+          "locationName":"networkId"
+        },
+        "s3BucketName":{"shape":"GenericString"},
+        "kmsKeyArn":{"shape":"GenericString"},
+        "passwordRecoveryKmsKeyArn":{"shape":"GenericString"}
+      }
+    },
+    "PutServerlessDataRetentionResourcesResponse":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"GenericString"}
+      }
     },
     "RateLimitError":{
       "type":"structure",
@@ -2567,6 +2837,24 @@
         "provider":{"shape":"GenericString"}
       }
     },
+    "RegisterServerlessDataRetentionPortfolioRequest":{
+      "type":"structure",
+      "required":["networkId"],
+      "members":{
+        "networkId":{
+          "shape":"NetworkId",
+          "location":"uri",
+          "locationName":"networkId"
+        }
+      }
+    },
+    "RegisterServerlessDataRetentionPortfolioResponse":{
+      "type":"structure",
+      "required":["portfolioId"],
+      "members":{
+        "portfolioId":{"shape":"GenericString"}
+      }
+    },
     "ResourceNotFoundError":{
       "type":"structure",
       "members":{
@@ -2712,6 +3000,23 @@
         "DESC"
       ]
     },
+    "StartServerlessDataRetentionBotDeviceRequest":{
+      "type":"structure",
+      "required":["networkId"],
+      "members":{
+        "networkId":{
+          "shape":"NetworkId",
+          "location":"uri",
+          "locationName":"networkId"
+        }
+      }
+    },
+    "StartServerlessDataRetentionBotDeviceResponse":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"GenericString"}
+      }
+    },
     "Status":{
       "type":"string",
       "enum":[
@@ -2720,6 +3025,27 @@
         "FORCE_ENABLED"
       ]
     },
+    "StopDataRetentionBotDeviceRequest":{
+      "type":"structure",
+      "required":[
+        "networkId",
+        "dataRetentionType"
+      ],
+      "members":{
+        "networkId":{
+          "shape":"NetworkId",
+          "location":"uri",
+          "locationName":"networkId"
+        },
+        "dataRetentionType":{"shape":"GenericString"}
+      }
+    },
+    "StopDataRetentionBotDeviceResponse":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"GenericString"}
+      }
+    },
     "StringList":{
       "type":"list",
       "member":{"shape":"GenericString"}
@@ -2727,6 +3053,37 @@
     "SyntheticTimestamp_epoch_seconds":{
       "type":"timestamp",
       "timestampFormat":"unixTimestamp"
+    },
+    "TagKey":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "TagKeyList":{
+      "type":"list",
+      "member":{"shape":"TagKey"},
+      "max":50,
+      "min":0
+    },
+    "TagResourceRequest":{
+      "type":"structure",
+      "required":[
+        "arn",
+        "tags"
+      ],
+      "members":{
+        "arn":{
+          "shape":"NetworkResourceArn",
+          "location":"uri",
+          "locationName":"arn"
+        },
+        "tags":{"shape":"NetworkTags"}
+      }
+    },
+    "TagValue":{
+      "type":"string",
+      "max":256,
+      "min":0
     },
     "Uname":{"type":"string"},
     "Unames":{
@@ -2743,6 +3100,25 @@
         "senderFault":true
       },
       "exception":true
+    },
+    "UntagResourceRequest":{
+      "type":"structure",
+      "required":[
+        "arn",
+        "tagKeys"
+      ],
+      "members":{
+        "arn":{
+          "shape":"NetworkResourceArn",
+          "location":"uri",
+          "locationName":"arn"
+        },
+        "tagKeys":{
+          "shape":"TagKeyList",
+          "location":"querystring",
+          "locationName":"tagKeys"
+        }
+      }
     },
     "UpdateBotRequest":{
       "type":"structure",
@@ -2944,9 +3320,24 @@
         "suspended":{"shape":"Boolean"},
         "modified":{"shape":"Integer"},
         "status":{"shape":"Integer"},
-        "inviteCode":{"shape":"GenericString"},
-        "inviteExpiration":{"shape":"Integer"},
-        "codeValidation":{"shape":"Boolean"}
+        "inviteCode":{
+          "shape":"GenericString",
+          "deprecated":true,
+          "deprecatedMessage":"Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.",
+          "deprecatedSince":"2026-07-30"
+        },
+        "inviteExpiration":{
+          "shape":"Integer",
+          "deprecated":true,
+          "deprecatedMessage":"Invite code fields are no longer returned in UpdateUser responses.",
+          "deprecatedSince":"2026-07-30"
+        },
+        "codeValidation":{
+          "shape":"Boolean",
+          "deprecated":true,
+          "deprecatedMessage":"Invite code fields are no longer returned in UpdateUser responses.",
+          "deprecatedSince":"2026-07-30"
+        }
       }
     },
     "User":{

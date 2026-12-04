@@ -9604,6 +9604,10 @@
         "Hlg2020Settings": {
           "shape": "Hlg2020Settings",
           "locationName": "hlg2020Settings"
+        },
+        "DolbyVision84Settings": {
+          "shape": "DolbyVision84Settings",
+          "locationName": "dolbyVision84Settings"
         }
       }
     },
@@ -26094,6 +26098,14 @@
         "TargetPsnr": {
           "shape": "__doubleMin32Max46",
           "locationName": "targetPsnr"
+        },
+        "FrequencyMode": {
+          "shape": "AbWatermarkingFrequencyMode",
+          "locationName": "frequencyMode"
+        },
+        "InitialOffset": {
+          "shape": "__integerMinNegative1",
+          "locationName": "initialOffset"
         }
       },
       "required": [
@@ -26110,7 +26122,8 @@
         "DEFAULT",
         "HQ",
         "MEZZANINE",
-        "ROBUST"
+        "ROBUST",
+        "VMASK"
       ]
     },
     "CmafIngestAbWatermarkerIrdetoSettings": {
@@ -26147,6 +26160,10 @@
         "WatermarkIdLength": {
           "shape": "AbWatermarkerIdLength",
           "locationName": "watermarkIdLength"
+        },
+        "VmaskProfile": {
+          "shape": "AbWatermarkingVmaskProfile",
+          "locationName": "vmaskProfile"
         }
       },
       "required": [
@@ -26198,6 +26215,10 @@
         "WatermarkIdLength": {
           "shape": "AbWatermarkerIdLength",
           "locationName": "watermarkIdLength"
+        },
+        "VmaskProfile": {
+          "shape": "AbWatermarkingVmaskProfile",
+          "locationName": "vmaskProfile"
         }
       },
       "required": [
@@ -26384,6 +26405,82 @@
       }
     },
     "__integerMin1Max63": {
+      "type": "integer"
+    },
+    "AbWatermarkingFrequencyMode": {
+      "type": "string",
+      "enum": [
+        "FRAMES",
+        "MILLISECONDS",
+        "NONE",
+        "PERIODICAL"
+      ]
+    },
+    "AbWatermarkingVmaskPreset": {
+      "type": "string",
+      "enum": [
+        "CUSTOM",
+        "LIGHT",
+        "MEDIUM",
+        "STRONG"
+      ]
+    },
+    "AbWatermarkingVmaskProfile": {
+      "type": "structure",
+      "members": {
+        "EmbeddingFrequency": {
+          "shape": "__double",
+          "locationName": "embeddingFrequency"
+        },
+        "FrequencyMode": {
+          "shape": "AbWatermarkingFrequencyMode",
+          "locationName": "frequencyMode"
+        },
+        "InitialOffset": {
+          "shape": "__integerMinNegative1",
+          "locationName": "initialOffset"
+        },
+        "Preset": {
+          "shape": "AbWatermarkingVmaskPreset",
+          "locationName": "preset"
+        },
+        "PsnrHf": {
+          "shape": "__doubleMin34Max40",
+          "locationName": "psnrHf"
+        },
+        "PsnrLf": {
+          "shape": "__doubleMin40Max48",
+          "locationName": "psnrLf"
+        },
+        "SceneCut": {
+          "shape": "__doubleMinNegative1Max5",
+          "locationName": "sceneCut"
+        },
+        "Strength": {
+          "shape": "__doubleMin1Max10",
+          "locationName": "strength"
+        }
+      },
+      "required": [
+        "Preset",
+        "SceneCut",
+        "EmbeddingFrequency"
+      ]
+    },
+    "DolbyVision84Settings": {
+      "type": "structure",
+      "members": {}
+    },
+    "__doubleMin1Max10": {
+      "type": "double"
+    },
+    "__doubleMin34Max40": {
+      "type": "double"
+    },
+    "__doubleMin40Max48": {
+      "type": "double"
+    },
+    "__integerMinNegative1": {
       "type": "integer"
     }
   }

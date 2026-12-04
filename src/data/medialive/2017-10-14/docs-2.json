@@ -1434,7 +1434,7 @@
     "H265AlternativeTransferFunction": {
       "base": "H265 Alternative Transfer Function",
       "refs": {
-        "H265Settings$AlternativeTransferFunction": "Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays."
+        "H265Settings$AlternativeTransferFunction": "When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays.\n- 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18.\n- 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI.\nFor Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)"
       }
     },
     "H265ColorMetadata": {
@@ -1831,7 +1831,7 @@
       "base": "codec in increasing order of complexity",
       "refs": {
         "InputSpecification$Codec": "Input codec",
-        "JpegXsInputSpecification$Codec": "Input codec. Must be JPEGXS."
+        "JpegXsInputSpecification$Codec": "The input codec. The only valid value is JPEGXS."
       }
     },
     "InputDeblockFilter": {
@@ -3843,7 +3843,8 @@
         "GetCloudWatchAlarmTemplateResponseContent$Threshold": "The threshold value to compare with the specified statistic.",
         "UpdateCloudWatchAlarmTemplateRequestContent$Threshold": "The threshold value to compare with the specified statistic.",
         "UpdateCloudWatchAlarmTemplateResponseContent$Threshold": "The threshold value to compare with the specified statistic.",
-        "AbWatermarkingCustomProfile$EmbeddingFrequency": "The frequency with which watermarks will be embedded, in milliseconds."
+        "AbWatermarkingCustomProfile$EmbeddingFrequency": "The frequency at which watermarks will be embedded\nWhen frequencyMode is milliseconds, this field represents milliseconds\nWhen frequencyMode is frames or periodical, this field represents a frame count\nWhen frequencyMode is none, watermarking is disabled and this field will have no effect\nSee the documentation for frequencyMode for more detail about how these values are used.\nIt is recommended that this setting results in at least one watermarked frame per GOP.",
+        "AbWatermarkingVmaskProfile$EmbeddingFrequency": "The frequency at which watermarks will be embedded\nWhen frequencyMode is milliseconds, this field represents milliseconds\nWhen frequencyMode is frames or periodical, this field represents a frame count\nWhen frequencyMode is none, watermarking is disabled and this field will have no effect\nSee the documentation for frequencyMode for more detail about how these values are used.\nIt is recommended that this setting results in at least one watermarked frame per GOP."
       }
     },
     "__doubleMin0": {
@@ -3898,7 +3899,8 @@
     "__doubleMinNegative1Max5": {
       "base": null,
       "refs": {
-        "AbWatermarkingCustomProfile$SceneCut": "The number of frames after scene-cut to embed the watermark"
+        "AbWatermarkingCustomProfile$SceneCut": "The number of frames after scene-cut to embed the watermark.\nSet to -1 to disable watermarking by scene-cut detection.",
+        "AbWatermarkingVmaskProfile$SceneCut": "The number of frames after scene-cut to embed the watermark.\nSet to -1 to disable watermarking by scene-cut detection."
       }
     },
     "__doubleMinNegative59Max0": {
@@ -7764,7 +7766,7 @@
       }
     },
     "AbWatermarkingCustomProfile": {
-      "base": "The vendor-specified custom profile options",
+      "base": "Choose this profile when watermark robustness and detectability are your top priority. Provides direct control over embedding strength (PSNR) and frequency.",
       "refs": {
       }
     },
@@ -7904,24 +7906,24 @@
       }
     },
     "JpegXsInputMaximumBitrate": {
-      "base": "Maximum JPEG XS input bitrate in megabits per second",
+      "base": "The maximum bitrate of a JPEG XS input, in megabits per second. MAX_500_MBPS is 500 Mbps.",
       "refs": {
-        "JpegXsInputSpecification$MaximumBitrate": "Maximum JPEG XS input bitrate"
+        "JpegXsInputSpecification$MaximumBitrate": "The maximum input bitrate. The only valid value is MAX_500_MBPS."
       }
     },
     "JpegXsInputResolution": {
-      "base": "Maximum JPEG XS input resolution; HD is 720 to 1080 lines of vertical resolution",
+      "base": "The maximum resolution of a JPEG XS input. HD is 720 to 1080 lines of vertical resolution.",
       "refs": {
-        "JpegXsInputSpecification$Resolution": "Maximum JPEG XS input resolution"
+        "JpegXsInputSpecification$Resolution": "The maximum input resolution. The only valid value is HD."
       }
     },
     "JpegXsInputSpecification": {
-      "base": "Specification of the JPEG XS input for this channel. Use instead of inputSpecification when the input codec is JPEG XS.",
+      "base": "Specification of the JPEG XS (TR-07) input for a channel. Use this specification instead of InputSpecification for a channel that ingests JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or MEDIACONNECT_ROUTER inputs. All three fields are required, and each field has one valid value.",
       "refs": {
-        "Channel$JpegXsInputSpecification": "Specification of JPEG XS inputs for this channel",
-        "ChannelSummary$JpegXsInputSpecification": "Specification of JPEG XS inputs for this channel",
-        "CreateChannel$JpegXsInputSpecification": "Specification of JPEG XS inputs for this channel",
-        "UpdateChannel$JpegXsInputSpecification": "Specification of JPEG XS inputs for this channel"
+        "Channel$JpegXsInputSpecification": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.",
+        "ChannelSummary$JpegXsInputSpecification": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video. Such a channel uses this specification instead of inputSpecification.",
+        "CreateChannel$JpegXsInputSpecification": "Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.",
+        "UpdateChannel$JpegXsInputSpecification": "Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first."
       }
     },
     "EmbeddedModeType": {
@@ -7940,6 +7942,55 @@
       "base": null,
       "refs": {
         "EmbeddedDestinationSettings$CaptionServiceChannel": "CC Channel / Service number for 608/708 encode mode. Serves as both the 608 CC channel\nand the 708 service number (e.g., 1 = CC1 + Service 1). Only takes effect when the source\nis non-embedded (teletext, smart captions, etc.) \u2014 ignored in passthrough mode.\n\nRange 1-4: valid for embedded608Only, embedded708Only, or embedded608And708.\nRange 5-63: valid for embedded708Only."
+      }
+    },
+    "AbWatermarkingFrequencyMode": {
+      "base": "The frequency mode for watermark embedding.\nControls how embedding_frequency and initial_offset parameters are interpreted.",
+      "refs": {
+        "AbWatermarkingCustomProfile$FrequencyMode": "The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.\n'none' - Periodic watermarking is disabled\n'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked\n'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.\n'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.",
+        "AbWatermarkingVmaskProfile$FrequencyMode": "The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.\n'none' - Periodic watermarking is disabled\n'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked\n'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.\n'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period."
+      }
+    },
+    "AbWatermarkingVmaskPreset": {
+      "base": "Preset for the visibility mask mode.",
+      "refs": {
+        "AbWatermarkingVmaskProfile$Preset": "The visibility mask preset. When set to \"custom\", the psnrLf, psnrHf, and strength\nvalues are used directly. Other presets use predefined PSNR and strength values."
+      }
+    },
+    "AbWatermarkingVmaskProfile": {
+      "base": "Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained control over visibility.",
+      "refs": {
+      }
+    },
+    "DolbyVision84Settings": {
+      "base": "Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.\nTwo signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.",
+      "refs": {
+        "H265ColorSpaceSettings$DolbyVision84Settings": null
+      }
+    },
+    "__doubleMin1Max10": {
+      "base": null,
+      "refs": {
+        "AbWatermarkingVmaskProfile$Strength": "The visibility mask strength.\nHigher values provide stronger masking of the watermark in visually sensitive regions.\nThis value is required when preset is set to \"custom\""
+      }
+    },
+    "__doubleMin34Max40": {
+      "base": null,
+      "refs": {
+        "AbWatermarkingVmaskProfile$PsnrHf": "The base PSNR value for high-frequency embedding.\nControls watermark strength in textured/detailed areas of the frame.\nThis value is required when preset is set to \"custom\""
+      }
+    },
+    "__doubleMin40Max48": {
+      "base": null,
+      "refs": {
+        "AbWatermarkingVmaskProfile$PsnrLf": "The base PSNR value for low-frequency embedding.\nControls watermark strength in smooth/flat areas of the frame.\nThis value is required when preset is set to \"custom\""
+      }
+    },
+    "__integerMinNegative1": {
+      "base": null,
+      "refs": {
+        "AbWatermarkingCustomProfile$InitialOffset": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this paramter to -1 if there are no particular preferences.",
+        "AbWatermarkingVmaskProfile$InitialOffset": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this paramter to -1 if there are no particular preferences."
       }
     }
   },

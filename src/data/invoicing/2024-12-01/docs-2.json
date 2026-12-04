@@ -13,7 +13,7 @@
     "ListInvoiceSummaries": "<p>Retrieves your invoice details programmatically, without line item details.</p>",
     "ListInvoiceUnits": "<p>This fetches a list of all invoice unit definitions for a given account, as of the provided <code>AsOf</code> date.</p>",
     "ListProcurementPortalPreferences": "<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href=\"https://aws.amazon.com/service-terms/\">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Retrieves a list of procurement portal preferences associated with the Amazon Web Services account.</p>",
-    "ListProcurementPortalSuppliers": "<p>Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.</p>",
+    "ListProcurementPortalSuppliers": "<p>Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.</p>",
     "ListProcurementPortals": "<p>Returns the Amazon Web Services-supported procurement portals for e-invoice delivery and purchase order retrieval. Each entry includes the portal identifier, name, and default feature configurations, which define the supported document and attachment types. For faster, more reliable responses, use pagination.</p>",
     "ListTagsForResource": "<p>Lists the tags for a resource. </p>",
     "PutProcurementPortalPreference": "<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href=\"https://aws.amazon.com/service-terms/\">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Updates an existing procurement portal preference configuration. This operation can modify settings for e-invoice delivery and purchase order retrieval.</p>",
@@ -128,7 +128,7 @@
       "refs": {
         "CreateInvoiceUnitRequest$ClientToken": "<p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>",
         "CreateProcurementPortalPreferenceRequest$BuyerIdentifier": "<p>The unique identifier for the buyer in the procurement portal. </p>",
-        "CreateProcurementPortalPreferenceRequest$SupplierIdentifier": "<p>The unique identifier for the supplier in the procurement portal.</p>",
+        "CreateProcurementPortalPreferenceRequest$SupplierIdentifier": "<p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>",
         "CreateProcurementPortalPreferenceRequest$ProcurementPortalInstanceEndpoint": "<p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>",
         "CreateProcurementPortalPreferenceRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>",
         "DeleteInvoiceUnitRequest$ClientToken": "<p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>",
@@ -143,24 +143,24 @@
         "ListProcurementPortalsResponse$NextToken": "<p>The token to use to retrieve the next set of results, or null if there are no more results.</p>",
         "MarketplacePunchOutPreference$ApprovalRequestRedirectUrl": "<p>The URL that buyers are redirected to for approval requests in the procurement portal. This is only supported for Coupa. When provided together with the procurement portal instance endpoint, its host must match the host of that endpoint.</p>",
         "ProcurementPortalPreference$BuyerIdentifier": "<p>The unique identifier for the buyer in the procurement portal.</p>",
-        "ProcurementPortalPreference$SupplierIdentifier": "<p>The unique identifier for the supplier in the procurement portal.</p>",
+        "ProcurementPortalPreference$SupplierIdentifier": "<p>The supplier identifier in the procurement portal.</p>",
         "ProcurementPortalPreference$ProcurementPortalSharedSecret": "<p>The shared secret or authentication credential used for secure communication with the procurement portal.</p>",
         "ProcurementPortalPreference$ProcurementPortalInstanceEndpoint": "<p>The endpoint URL where e-invoices are delivered to the procurement portal.</p>",
         "ProcurementPortalPreference$PurchaseOrderRetrievalEndpoint": "<p>The endpoint URL used for retrieving purchase orders from the procurement portal.</p>",
         "ProcurementPortalPreferenceSummary$BuyerIdentifier": "<p>The unique identifier for the buyer in the procurement portal.</p>",
-        "ProcurementPortalPreferenceSummary$SupplierIdentifier": "<p>The unique identifier for the supplier in the procurement portal.</p>",
+        "ProcurementPortalPreferenceSummary$SupplierIdentifier": "<p>The supplier identifier in the procurement portal.</p>",
         "ProcurementPortalSupplier$SellerOfRecord": "<p>The Amazon Web Services seller of record associated with the supplier—the Amazon Web Services legal entity that issues invoices for the account (for example, <code>AWS_INC</code> or <code>AWS_EUROPE</code>).</p>",
         "PutProcurementPortalPreferenceRequest$ProcurementPortalInstanceEndpoint": "<p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>",
         "PutProcurementPortalPreferenceRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>",
         "SellerOfRecords$member": null,
         "SendProcurementPortalValidationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>",
         "TestEnvPreference$BuyerIdentifier": "<p>The unique identifier for the buyer in the test environment of the procurement portal.</p>",
-        "TestEnvPreference$SupplierIdentifier": "<p>The unique identifier for the supplier in the test environment of the procurement portal.</p>",
+        "TestEnvPreference$SupplierIdentifier": "<p>Specifies the supplier identifier in the test environment of the procurement portal.</p>",
         "TestEnvPreference$ProcurementPortalSharedSecret": "<p>The shared secret or authentication credential used for secure communication with the test environment.</p>",
         "TestEnvPreference$ProcurementPortalInstanceEndpoint": "<p>The endpoint URL where e-invoices are delivered in the test environment.</p>",
         "TestEnvPreference$PurchaseOrderRetrievalEndpoint": "<p>The endpoint URL used for retrieving purchase orders in the test environment.</p>",
         "TestEnvPreferenceInput$BuyerIdentifier": "<p>The unique identifier to use for the buyer in the test environment.</p>",
-        "TestEnvPreferenceInput$SupplierIdentifier": "<p>The unique identifier to use for the supplier in the test environment.</p>",
+        "TestEnvPreferenceInput$SupplierIdentifier": "<p>Specifies the supplier identifier in the test environment. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, use the exact <code>SupplierIdentifier</code> that <code>ListProcurementPortalSuppliers</code> returns for the test environment.</p> </li> </ul>",
         "TestEnvPreferenceInput$ProcurementPortalSharedSecret": "<p>The shared secret or authentication credential to use for secure communication in the test environment.</p>",
         "TestEnvPreferenceInput$ProcurementPortalInstanceEndpoint": "<p>The endpoint URL where e-invoices will be delivered in the test environment.</p>",
         "UpdateInvoiceUnitRequest$ClientToken": "<p> A unique, case-sensitive identifier that you provide to ensure idempotency of the request. </p>",
@@ -207,16 +207,16 @@
       "refs": {
         "CreateProcurementPortalPreferenceRequest$EinvoiceDeliveryEnabled": "<p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.</p>",
         "CreateProcurementPortalPreferenceRequest$PurchaseOrderRetrievalEnabled": "<p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>",
-        "CreateProcurementPortalPreferenceRequest$MarketplacePunchOutEnabled": "<p>Defaults to false if not provided.</p>",
+        "CreateProcurementPortalPreferenceRequest$MarketplacePunchOutEnabled": "<p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>",
         "ProcurementPortalPreference$EinvoiceDeliveryEnabled": "<p>Indicates whether e-invoice delivery is enabled for this procurement portal preference.</p>",
         "ProcurementPortalPreference$PurchaseOrderRetrievalEnabled": "<p>Indicates whether purchase order retrieval is enabled for this procurement portal preference.</p>",
-        "ProcurementPortalPreference$MarketplacePunchOutEnabled": "<p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>",
+        "ProcurementPortalPreference$MarketplacePunchOutEnabled": "<p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>",
         "ProcurementPortalPreferenceSummary$EinvoiceDeliveryEnabled": "<p>Indicates whether e-invoice delivery is enabled for this procurement portal preference.</p>",
         "ProcurementPortalPreferenceSummary$PurchaseOrderRetrievalEnabled": "<p>Indicates whether purchase order retrieval is enabled for this procurement portal preference.</p>",
-        "ProcurementPortalPreferenceSummary$MarketplacePunchOutEnabled": "<p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>",
+        "ProcurementPortalPreferenceSummary$MarketplacePunchOutEnabled": "<p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>",
         "PutProcurementPortalPreferenceRequest$EinvoiceDeliveryEnabled": "<p>Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.</p>",
         "PutProcurementPortalPreferenceRequest$PurchaseOrderRetrievalEnabled": "<p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>",
-        "PutProcurementPortalPreferenceRequest$MarketplacePunchOutEnabled": "<p>Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.</p>"
+        "PutProcurementPortalPreferenceRequest$MarketplacePunchOutEnabled": "<p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>"
       }
     },
     "BuyerDomain": {
@@ -380,7 +380,11 @@
     "EmailString": {
       "base": null,
       "refs": {
-        "Contact$Email": "<p>The email address of the contact person or role.</p>"
+        "Contact$Email": "<p>The email address of the contact person or role.</p>",
+        "CreateProcurementPortalPreferenceRequest$EinvoiceDeliveryEmail": "<p>The production email address that receives customer invoices for Zip.</p>",
+        "ProcurementPortalPreference$EinvoiceDeliveryEmail": "<p>The production email address that receives customer invoices for Zip.</p>",
+        "TestEnvPreference$EinvoiceDeliveryEmail": "<p>The test environment email address that receives customer invoices for Zip.</p>",
+        "TestEnvPreferenceInput$EinvoiceDeliveryEmail": "<p>The test environment email address that receives customer invoices for Zip.</p>"
       }
     },
     "Entity": {
@@ -650,11 +654,11 @@
       }
     },
     "MarketplacePunchOutPreference": {
-      "base": "<p>Represents the Marketplace PunchOut configuration for a procurement portal preference.</p>",
+      "base": "<p>Represents the Amazon Web Services Marketplace PunchOut configuration for a procurement portal preference.</p>",
       "refs": {
-        "CreateProcurementPortalPreferenceRequest$MarketplacePunchOutPreference": "<p>Required for Coupa when MarketplacePunchOutEnabled is true.</p>",
-        "ProcurementPortalPreference$MarketplacePunchOutPreference": "<p>The Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>",
-        "PutProcurementPortalPreferenceRequest$MarketplacePunchOutPreference": "<p>Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.</p>"
+        "CreateProcurementPortalPreferenceRequest$MarketplacePunchOutPreference": "<p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>",
+        "ProcurementPortalPreference$MarketplacePunchOutPreference": "<p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>",
+        "PutProcurementPortalPreferenceRequest$MarketplacePunchOutPreference": "<p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"
       }
     },
     "MaxResults": {
@@ -798,7 +802,7 @@
     "Protocol": {
       "base": null,
       "refs": {
-        "EinvoiceDeliveryPreference$Protocol": "<p>The communication protocol to use for e-invoice delivery.</p>"
+        "EinvoiceDeliveryPreference$Protocol": "<p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>"
       }
     },
     "PurchaseOrderDataSource": {
@@ -954,7 +958,7 @@
     "SupplierIdString": {
       "base": null,
       "refs": {
-        "ProcurementPortalSupplier$SupplierIdentifier": "<p>The unique identifier of the supplier within the procurement portal.</p>"
+        "ProcurementPortalSupplier$SupplierIdentifier": "<p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>"
       }
     },
     "TagResourceRequest": {

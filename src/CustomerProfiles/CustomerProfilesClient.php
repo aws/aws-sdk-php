@@ -213,6 +213,10 @@ use Aws\AwsClient;
  *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createDomainReplicaDefinition(array $args = [])
+ * @phpstan-method \Aws\Result createDomainReplicaDefinition(array{DomainName?: string, Region?: string, KmsKey?: string, DeadLetterQueueUrl?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise createDomainReplicaDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createDomainReplicaDefinitionAsync(array{DomainName?: string, Region?: string, KmsKey?: string, DeadLetterQueueUrl?: string, ...} $args = [])
  * @method \Aws\Result createEventStream(array $args = [])
  * @phpstan-method \Aws\Result createEventStream(array{DomainName?: string, Uri?: string, EventStreamName?: string, Tags?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createEventStreamAsync(array $args = [])
@@ -695,6 +699,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getDomainObjectType(array{DomainName?: string, ObjectTypeName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDomainObjectTypeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getDomainObjectTypeAsync(array{DomainName?: string, ObjectTypeName?: string, ...} $args = [])
+ * @method \Aws\Result getDomainReplicaDefinition(array $args = [])
+ * @phpstan-method \Aws\Result getDomainReplicaDefinition(array{DomainName?: string, Region?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getDomainReplicaDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getDomainReplicaDefinitionAsync(array{DomainName?: string, Region?: string, ...} $args = [])
  * @method \Aws\Result getEventStream(array $args = [])
  * @phpstan-method \Aws\Result getEventStream(array{DomainName?: string, EventStreamName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getEventStreamAsync(array $args = [])
@@ -855,6 +863,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listDomainObjectTypes(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listDomainObjectTypesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listDomainObjectTypesAsync(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listDomainReplicaDefinitions(array $args = [])
+ * @phpstan-method \Aws\Result listDomainReplicaDefinitions(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listDomainReplicaDefinitionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listDomainReplicaDefinitionsAsync(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listDomains(array $args = [])
  * @phpstan-method \Aws\Result listDomains(array{NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listDomainsAsync(array $args = [])
@@ -1463,6 +1475,10 @@ use Aws\AwsClient;
  *     Layout?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateDomainReplicaDefinition(array $args = [])
+ * @phpstan-method \Aws\Result updateDomainReplicaDefinition(array{DomainName?: string, Region?: string, DeadLetterQueueUrl?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateDomainReplicaDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateDomainReplicaDefinitionAsync(array{DomainName?: string, Region?: string, DeadLetterQueueUrl?: string, ...} $args = [])
  * @method \Aws\Result updateEventTrigger(array $args = [])
  * @phpstan-method \Aws\Result updateEventTrigger(array{
  *     DomainName?: string,

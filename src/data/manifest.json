@@ -2513,6 +2513,14 @@
         },
         "serviceIdentifier": "partnercentral_account"
     },
+    "partnercentral-analytics": {
+        "namespace": "PartnerCentralAnalytics",
+        "versions": {
+            "latest": "2018-05-10",
+            "2018-05-10": "2018-05-10"
+        },
+        "serviceIdentifier": "partnercentral_analytics"
+    },
     "partnercentral-benefits": {
         "namespace": "PartnerCentralBenefits",
         "versions": {

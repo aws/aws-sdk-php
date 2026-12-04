@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "service": "<p>Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your organization. This allows IT and security teams to easily manage and secure applications using a standard schema, and employees can complete everyday tasks faster using generative artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as setting up audit log ingestions or viewing user access. For more information about AppFabric, including the required permissions to use the service, see the <a href=\"https://docs.aws.amazon.com/appfabric/latest/adminguide/\">Amazon Web Services AppFabric Administration Guide</a>. For more information about using the Command Line Interface (CLI) to manage your AppFabric resources, see the <a href=\"https://docs.aws.amazon.com/cli/latest/reference/appfabric/index.html\">AppFabric section of the CLI Reference</a>.</p>",
+  "service": "<p> Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your organization. This allows IT and security teams to easily manage and secure applications using a standard schema, and employees can complete everyday tasks faster using generative artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as setting up audit log ingestions or viewing user access. For more information about AppFabric, including the required permissions to use the service, see the <a href=\"https://docs.aws.amazon.com/appfabric/latest/adminguide/\"> Amazon Web Services AppFabric Administration Guide</a>. For more information about using the Command Line Interface (CLI) to manage your AppFabric resources, see the <a href=\"https://docs.aws.amazon.com/cli/latest/reference/appfabric/index.html\">AppFabric section of the CLI Reference</a>.</p>",
   "operations": {
     "BatchGetUserAccessTasks": "<p>Gets user access details in a batch request.</p> <p>This action polls data from the tasks that are kicked off by the <code>StartUserAccessTasks</code> action.</p>",
     "ConnectAppAuthorization": "<p>Establishes a connection between Amazon Web Services AppFabric and an application, which allows AppFabric to call the APIs of the application.</p>",
@@ -32,8 +32,7 @@
   "shapes": {
     "AccessDeniedException": {
       "base": "<p>You are not authorized to perform this operation.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ApiKeyCredential": {
       "base": "<p>Contains API key credential information.</p>",
@@ -136,68 +135,55 @@
     },
     "BatchGetUserAccessTasksRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "BatchGetUserAccessTasksResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ConflictException": {
       "base": "<p>The request has created a conflict. Check the request parameters and try again.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ConnectAppAuthorizationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ConnectAppAuthorizationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateAppAuthorizationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateAppAuthorizationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateAppBundleRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateAppBundleResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateIngestionDestinationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateIngestionDestinationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateIngestionRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateIngestionResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Credential": {
       "base": "<p>Contains credential information for an application.</p>",
@@ -220,43 +206,35 @@
     },
     "DeleteAppAuthorizationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteAppAuthorizationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteAppBundleRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteAppBundleResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteIngestionDestinationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteIngestionDestinationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteIngestionRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteIngestionResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Destination": {
       "base": "<p>Contains information about an audit log destination.</p>",
@@ -280,9 +258,9 @@
       }
     },
     "FirehoseStream": {
-      "base": "<p>Contains information about an Amazon Kinesis Data Firehose delivery stream.</p>",
+      "base": "<p>Contains information about an Amazon Data Firehose delivery stream.</p>",
       "refs": {
-        "Destination$firehoseStream": "<p>Contains information about an Amazon Kinesis Data Firehose delivery stream.</p>"
+        "Destination$firehoseStream": "<p>Contains information about an Amazon Data Firehose delivery stream.</p>"
       }
     },
     "Format": {
@@ -293,43 +271,35 @@
     },
     "GetAppAuthorizationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetAppAuthorizationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetAppBundleRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetAppBundleResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetIngestionDestinationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetIngestionDestinationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetIngestionRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetIngestionResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Identifier": {
       "base": null,
@@ -442,58 +412,47 @@
     },
     "InternalServerException": {
       "base": "<p>The request processing has failed because of an unknown error, exception, or failure with an internal server.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ListAppAuthorizationsRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListAppAuthorizationsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListAppBundlesRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListAppBundlesResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListIngestionDestinationsRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListIngestionDestinationsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListIngestionsRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListIngestionsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTagsForResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTagsForResourceResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "MaxResults": {
       "base": null,
@@ -531,8 +490,7 @@
     },
     "ResourceNotFoundException": {
       "base": "<p>The specified resource does not exist.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ResultStatus": {
       "base": null,
@@ -566,38 +524,31 @@
     },
     "ServiceQuotaExceededException": {
       "base": "<p>The request exceeds a service quota.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "StartIngestionRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "StartIngestionResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "StartUserAccessTasksRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "StartUserAccessTasksResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "StopIngestionRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "StopIngestionResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "String": {
       "base": null,
@@ -672,7 +623,7 @@
     "String64": {
       "base": null,
       "refs": {
-        "FirehoseStream$streamName": "<p>The name of the Amazon Kinesis Data Firehose delivery stream.</p>"
+        "FirehoseStream$streamName": "<p>The name of the Amazon Data Firehose delivery stream.</p>"
       }
     },
     "Tag": {
@@ -707,13 +658,11 @@
     },
     "TagResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "TagResourceResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "TagValue": {
       "base": null,
@@ -756,8 +705,7 @@
     },
     "ThrottlingException": {
       "base": "<p>The request rate exceeds the limit.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "UUID": {
       "base": null,
@@ -773,33 +721,27 @@
     },
     "UntagResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UntagResourceResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateAppAuthorizationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateAppAuthorizationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateIngestionDestinationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateIngestionDestinationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UserAccessResultItem": {
       "base": "<p>Contains information about a user's access to an application.</p>",
@@ -827,8 +769,7 @@
     },
     "ValidationException": {
       "base": "<p>The request has invalid or missing parameters.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ValidationExceptionField": {
       "base": "<p>The input failed to meet the constraints specified by the Amazon Web Services service in a specified field.</p>",

@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\` - Fixes auth scheme selection asking the credential provider once per candidate auth scheme. Credentials are now checked once per selection, and a failure is chained to the `UnresolvedAuthSchemeException`.
+* `Aws\ControlCatalog` - Documentation update release for AWS service
+* `Aws\AppFabric` - Documentation update release for AWS service
+* `Aws\ConnectHealth` - Documentation update for EncounterContext.unstructuredContext. The description now covers its two uses, background context the service uses to generate the clinical documentation after the session, and the optional periodontal exam setup block for real-time periodontal chart events (preview).
+* `Aws\Invoicing` - Add Zip as an AWS-supported 3rd party procurement portal.
+* `Aws\EFS` - We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.
+* `Aws\MedicalImaging` - Documentation update release for AWS service
+* `Aws\MediaLive` - AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs.
+* `Aws\ApplicationInsights` - Documentation update release for AWS service
+* `Aws\GroundStation` - Documentation update release for AWS service
+* `Aws\MarketplaceReporting` - This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own.
+* `Aws\MarketplaceCatalog` - This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+* `Aws\Connect` - Updating workspace visibility in docs for end customer workspace launch
+* `Aws\Wickr` - Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags.
+* `Aws\PartnerCentralAnalytics` - This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own.
+* `Aws\QuickSight` - Adds support for new capability configurations.
+* `Aws\CustomerProfiles` - Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.
+
 ## 3.411.1 - 2026-12-02
 
 * `Aws\NetworkManager` - Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more.

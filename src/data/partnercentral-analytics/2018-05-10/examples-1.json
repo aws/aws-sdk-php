@@ -1,0 +1,158 @@
+{
+  "version": "1.0",
+  "examples": {
+    "CreateDataSubscription": [
+      {
+        "input": {
+          "catalog": "AWS",
+          "datasetName": "opportunity_pipeline",
+          "deliveryMethod": "S3",
+          "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "s3Arn": "arn:aws:s3:::example-partner-analytics-bucket"
+        },
+        "output": {
+          "dataSubscriptionIdentifier": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "description": "The following example creates a subscription that delivers the ACE Opportunity Pipeline dataset to an S3 bucket in the calling account, encrypted with a KMS key the account owns.",
+        "id": "example-1",
+        "title": "Creating a data subscription"
+      },
+      {
+        "input": {
+          "catalog": "AWS",
+          "clientToken": "7d3c1f0e-5b2a-4c9d-8e6f-0a1b2c3d4e5f",
+          "datasetName": "leads",
+          "deliveryMethod": "S3",
+          "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "s3Arn": "arn:aws:s3:::example-partner-analytics-bucket",
+          "tags": {
+            "environment": "production",
+            "team": "analytics"
+          }
+        },
+        "output": {
+          "dataSubscriptionIdentifier": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Engagement_V1/DataSubscription/ds-1a2b3c4d5e6f7g8"
+        },
+        "description": "The following example subscribes to the ACE Leads dataset, applies tags at creation, and supplies a client token so the request can be retried safely for 24 hours.",
+        "id": "example-2",
+        "title": "Creating a data subscription with tags and an idempotency token"
+      }
+    ],
+    "DeleteDataSubscription": [
+      {
+        "input": {
+          "catalog": "AWS",
+          "dataSubscriptionIdentifier": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "output": {},
+        "description": "The following example deletes a data subscription. Delivery stops immediately; objects already delivered remain in the bucket.",
+        "id": "example-1",
+        "title": "Deleting a data subscription"
+      }
+    ],
+    "GetDataSubscription": [
+      {
+        "input": {
+          "catalog": "AWS",
+          "dataSubscriptionIdentifier": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "output": {
+          "catalog": "AWS",
+          "createTimestamp": "2026-11-18T17:30:00Z",
+          "dataSubscriptionIdentifier": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+          "datasetName": "opportunity_pipeline",
+          "deliveredThrough": "2026-11-19T00:00:00Z",
+          "deliveryCompleteness": "2026-11-19T00:00:00Z",
+          "deliveryMethod": "S3",
+          "deliveryState": "ACTIVE",
+          "deliveryStatus": "Created",
+          "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "lastDeliveryTime": "2026-11-20T05:12:00Z",
+          "s3Arn": "arn:aws:s3:::example-partner-analytics-bucket"
+        },
+        "description": "The following example returns a data subscription whose delivery is active, including the extract date through which data has been delivered and when the most recent delivery cycle finished.",
+        "id": "example-1",
+        "title": "Getting a data subscription"
+      }
+    ],
+    "ListDataSubscriptions": [
+      {
+        "input": {
+          "catalog": "AWS",
+          "maxResults": 10
+        },
+        "output": {
+          "dataSubscriptions": [
+            {
+              "dataSubscriptionIdentifier": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+              "datasetName": "opportunity_pipeline",
+              "deliveredThrough": "2026-11-19T00:00:00Z",
+              "deliveryState": "ACTIVE",
+              "lastDeliveryTime": "2026-11-20T05:12:00Z"
+            },
+            {
+              "dataSubscriptionIdentifier": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Engagement_V1/DataSubscription/ds-1a2b3c4d5e6f7g8",
+              "datasetName": "leads",
+              "deliveryState": "INITIAL_DELIVERY",
+              "initialDeliveryProgress": {
+                "daysDelivered": 1,
+                "daysTotal": 2
+              }
+            }
+          ]
+        },
+        "description": "The following example lists the data subscriptions owned by the calling account in the AWS catalog, up to ten per page. One subscription is active and the other is still receiving its initial delivery. The response carries no nextToken, so there are no further pages.",
+        "id": "example-1",
+        "title": "Listing data subscriptions"
+      }
+    ],
+    "ListTagsForResource": [
+      {
+        "input": {
+          "catalog": "AWS",
+          "resourceArn": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "output": {
+          "tags": {
+            "environment": "production",
+            "team": "analytics"
+          }
+        },
+        "description": "The following example lists the tags on a data subscription.",
+        "id": "example-1",
+        "title": "Listing the tags on a data subscription"
+      }
+    ],
+    "TagResource": [
+      {
+        "input": {
+          "catalog": "AWS",
+          "resourceArn": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+          "tags": {
+            "environment": "production",
+            "team": "analytics"
+          }
+        },
+        "output": {},
+        "description": "The following example adds two tags to a data subscription.",
+        "id": "example-1",
+        "title": "Adding tags to a data subscription"
+      }
+    ],
+    "UntagResource": [
+      {
+        "input": {
+          "catalog": "AWS",
+          "resourceArn": "arn:aws:partnercentral::123456789012:catalog/AWS/ReportingData/Opportunity_V1/DataSubscription/ds-0123456789abcde",
+          "tagKeys": [
+            "environment"
+          ]
+        },
+        "output": {},
+        "description": "The following example removes the environment tag from a data subscription.",
+        "id": "example-1",
+        "title": "Removing tags from a data subscription"
+      }
+    ]
+  }
+}
