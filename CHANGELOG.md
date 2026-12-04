@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.412.0 - 2026-12-04
 
 * `Aws\` - Fixes auth scheme selection asking the credential provider once per candidate auth scheme. Credentials are now checked once per selection, and a failure is chained to the `UnresolvedAuthSchemeException`.
 * `Aws\ControlCatalog` - Documentation update release for AWS service
