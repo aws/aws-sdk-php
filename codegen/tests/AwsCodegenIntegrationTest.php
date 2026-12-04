@@ -110,6 +110,104 @@ final class AwsCodegenIntegrationTest extends TestCase
         self::assertSame(400, $error->getHttpStatusCode());
     }
 
+    public function testNamesTheServiceExceptionOfCommerceAnalytics(): void
+    {
+        $integration = new AwsCodegenIntegration();
+        $files = $this->generate(
+            $integration,
+            $this->commerceAnalyticsModel()
+        );
+
+        self::assertSame(
+            'Aws\\Generated\\MarketplaceCommerceAnalytics\\Exception'
+                . '\\MarketplaceCommerceAnalyticsServiceException',
+            $integration->getResolvedSettings()
+                ->resolveServiceExceptionClass()
+        );
+        self::assertStringContainsString(
+            'class MarketplaceCommerceAnalyticsServiceException'
+                . " extends AwsException\n",
+            $this->content(
+                $files,
+                'MarketplaceCommerceAnalyticsServiceException.php'
+            )
+        );
+        self::assertStringContainsString(
+            'final class MarketplaceCommerceAnalyticsException'
+                . ' extends MarketplaceCommerceAnalyticsServiceException ',
+            $this->content(
+                $files,
+                'MarketplaceCommerceAnalyticsException.php'
+            )
+        );
+        self::assertStringContainsString(
+            'return MarketplaceCommerceAnalyticsServiceException::class;',
+            $this->content($files, 'DoThingOperation.php')
+        );
+    }
+
+    public function testKeepsAConfiguredServiceExceptionClass(): void
+    {
+        $settings = (new AwsCodegenIntegration())->customizeSettings(
+            new CodegenSettings(
+                namespace: 'Aws\\Generated\\Example',
+                outputDir: '/tmp/aws-codegen-test',
+                serviceExceptionClass: 'AnalyticsFailure'
+            ),
+            $this->commerceAnalyticsModel()
+        );
+
+        self::assertSame(
+            'AnalyticsFailure',
+            $settings->serviceExceptionClass
+        );
+    }
+
+    public function testKeepsTheDefaultServiceExceptionName(): void
+    {
+        $integration = new AwsCodegenIntegration();
+        $this->generate($integration, $this->model());
+
+        self::assertNull(
+            $integration->getResolvedSettings()->serviceExceptionClass
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function sdkIdNearAMapKeyProvider(): array
+    {
+        return [
+            'the key is a prefix' => [
+                'Marketplace Commerce Analytics Reports'
+            ],
+            'the key is a suffix' => [
+                'Aws Marketplace Commerce Analytics'
+            ],
+            'the key in another letter case' => [
+                'MarketplaceCommerce Analytics'
+            ]
+        ];
+    }
+
+    #[DataProvider('sdkIdNearAMapKeyProvider')]
+    public function testKeepsTheDefaultNameForAClientNameNearAMapKey(
+        string $sdkId
+    ): void
+    {
+        $data = $this->modelData();
+        $service = &$data['shapes']['example.aws#ExampleService'];
+        $service['traits']['aws.api#service']['sdkId'] = $sdkId;
+        unset($service);
+        $integration = new AwsCodegenIntegration();
+        $this->generate($integration, SmithyModel::fromArray($data));
+
+        self::assertNull(
+            $integration->getResolvedSettings()->serviceExceptionClass
+        );
+    }
+
     public function testSkipsTheClientConfigWhenDisabled(): void
     {
         $files = $this->generate(
@@ -283,6 +381,33 @@ final class AwsCodegenIntegrationTest extends TestCase
     private function model(): SmithyModel
     {
         return SmithyModel::fromArray($this->modelData());
+    }
+
+    /**
+     * The fixture with the service ID, the protocol and the error shape
+     * of AWS Marketplace Commerce Analytics.
+     */
+    private function commerceAnalyticsModel(): SmithyModel
+    {
+        $data = $this->modelData();
+        $error = 'example.aws#MarketplaceCommerceAnalyticsException';
+        $service = &$data['shapes']['example.aws#ExampleService'];
+        $service['traits']['aws.api#service']['sdkId'] =
+            'Marketplace Commerce Analytics';
+        unset($service['traits']['aws.protocols#awsQuery']);
+        $service['traits']['aws.protocols#awsJson1_1'] = [];
+        unset($service);
+        unset($data['shapes']['example.aws#ExampleError']);
+        $data['shapes'][$error] = [
+            'type' => 'structure',
+            'members' => ['message' => ['target' => 'smithy.api#String']],
+            'traits' => ['smithy.api#error' => 'server']
+        ];
+        $data['shapes']['example.aws#DoThing']['errors'] = [
+            ['target' => $error]
+        ];
+
+        return SmithyModel::fromArray($data);
     }
 
     /**
