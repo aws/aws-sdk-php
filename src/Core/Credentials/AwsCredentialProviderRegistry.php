@@ -27,7 +27,7 @@ use Smithy\Auth\ChainIdentityProviderInterface;
  * Core holds the providers that resolve credentials locally, from the
  * environment, the shared files, a process, or an HTTP metadata endpoint. The
  * standard registry also adds the STS and SSO providers (WebIdentity, SSO
- * session, then AssumeRole) when the `aws/aws-sdk-php-credentials`
+ * session, then AssumeRole) when the `aws-sdk/credentials`
  * package is installed. It finds them by class name, so core imports nothing
  * from that package and the dependency between core and STS/SSO stays one-way.
  * A registry without that package omits the
