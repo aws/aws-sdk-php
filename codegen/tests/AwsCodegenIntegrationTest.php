@@ -173,6 +173,41 @@ final class AwsCodegenIntegrationTest extends TestCase
         );
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function sdkIdNearAMapKeyProvider(): array
+    {
+        return [
+            'the key is a prefix' => [
+                'Marketplace Commerce Analytics Reports'
+            ],
+            'the key is a suffix' => [
+                'Aws Marketplace Commerce Analytics'
+            ],
+            'the key in another letter case' => [
+                'MarketplaceCommerce Analytics'
+            ]
+        ];
+    }
+
+    #[DataProvider('sdkIdNearAMapKeyProvider')]
+    public function testKeepsTheDefaultNameForAClientNameNearAMapKey(
+        string $sdkId
+    ): void
+    {
+        $data = $this->modelData();
+        $service = &$data['shapes']['example.aws#ExampleService'];
+        $service['traits']['aws.api#service']['sdkId'] = $sdkId;
+        unset($service);
+        $integration = new AwsCodegenIntegration();
+        $this->generate($integration, SmithyModel::fromArray($data));
+
+        self::assertNull(
+            $integration->getResolvedSettings()->serviceExceptionClass
+        );
+    }
+
     public function testSkipsTheClientConfigWhenDisabled(): void
     {
         $files = $this->generate(
