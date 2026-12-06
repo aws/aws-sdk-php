@@ -364,8 +364,12 @@ final class AwsClientConfigGenerator
         EndpointRulesetParameter $parameter
     ): void
     {
+        // `array` is the type of a ruleset `stringArray`; its elements
+        // are strings.
+        $isStringArray = $parameter->phpType === 'array';
         if ($parameter->documentation !== null
             || $parameter->builtIn !== null
+            || $isStringArray
         ) {
             $lines = [];
             if ($parameter->documentation !== null) {
@@ -375,6 +379,10 @@ final class AwsClientConfigGenerator
             }
             if ($parameter->builtIn !== null) {
                 $lines[] = '@builtIn ' . $parameter->builtIn;
+            }
+            if ($isStringArray) {
+                $lines[] = '@var list<string>'
+                    . ($parameter->default === null ? '|null' : '');
             }
             $writer->writeDocBlock($lines);
         }
