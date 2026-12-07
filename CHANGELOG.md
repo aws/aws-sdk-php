@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.412.1 - 2026-12-07
 
 * `Aws\STS` - AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
 * `Aws\Organizations` - This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.
