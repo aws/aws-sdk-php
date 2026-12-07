@@ -191,6 +191,56 @@ final class AwsClientConfigGeneratorTest extends TestCase
         );
     }
 
+    public function testStringArrayEndpointParameterDeclaresItsElementType(): void
+    {
+        $model = $this->modelWithEndpointParameters()->toArray();
+        $parameters = &$model['shapes']['example.aws#ExampleService']['traits'][
+            'smithy.rules#endpointBdd'
+        ]['parameters'];
+        $parameters['ResourceArnList'] = [
+            'required' => false,
+            'documentation' => 'ResourceArnList containing list of resource arns',
+            'type' => 'stringArray'
+        ];
+        $parameters['Zones'] = [
+            'type' => 'stringArray',
+            'default' => ['first']
+        ];
+        unset($parameters);
+        $settings = new CodegenSettings(
+            namespace: 'Aws\\Generated\\Example',
+            outputDir: '/tmp/aws-codegen-test'
+        );
+
+        $file = (new AwsClientConfigGenerator(
+            SmithyModel::fromArray($model),
+            $settings
+        ))->generate('example.aws#ExampleService');
+
+        self::assertStringContainsString(
+            "        /**\n"
+            . "         * ResourceArnList containing list of resource arns\n"
+            . "         * @var list<string>|null\n"
+            . "         */\n"
+            . "        public readonly ?array \$resourceArnList = null,\n",
+            $file->content
+        );
+        self::assertStringContainsString(
+            "        /**\n"
+            . "         * @var list<string>\n"
+            . "         */\n"
+            . "        public readonly array \$zones = ",
+            $file->content
+        );
+        self::assertStringContainsString(
+            "         * The bucket used for endpoint routing.\n"
+            . "         */\n"
+            . "        public readonly ?string \$bucket = null,\n",
+            $file->content,
+            'A string parameter gets no element type.'
+        );
+    }
+
     public function testGeneratesS3PathPreservationSettings(): void
     {
         $model = $this->modelWithEndpointParameters()->toArray();
