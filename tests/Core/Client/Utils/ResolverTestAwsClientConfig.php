@@ -64,7 +64,7 @@ final class ResolverTestAwsClientConfig extends AbstractAwsClientConfig
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
-        ?bool $protocolIsExplicit = null
+        ?array $configSources = null
     ) {
         parent::__construct(
             region: $region,
@@ -92,7 +92,7 @@ final class ResolverTestAwsClientConfig extends AbstractAwsClientConfig
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             service: $service,
-            protocolIsExplicit: $protocolIsExplicit
+            configSources: $configSources
         );
     }
 
@@ -164,8 +164,7 @@ final class ResolverTestAwsClientConfig extends AbstractAwsClientConfig
                 ? $overrides['protocolId']
                 : $this->protocolId,
             service: $overrides['service'] ?? $this->service,
-            protocolIsExplicit: $overrides['protocolIsExplicit']
-                ?? $this->hasExplicitProtocol()
+            configSources: $this->configSourcesFor($overrides)
         );
     }
 }

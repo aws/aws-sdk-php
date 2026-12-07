@@ -29,6 +29,7 @@ use Smithy\Auth\CachingIdentityResolver;
 use Smithy\Auth\HttpBearerAuthScheme;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\StaticTokenProvider;
+use Smithy\Client\Config\ConfigSources;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
 use Smithy\Client\Interceptor\AbstractInterceptor;
@@ -376,6 +377,30 @@ final class AwsDynamicClientConfigTest extends TestCase
 
             $this->assertSame('us-west-2', $config->region);
         });
+    }
+
+    public function testRecordsRegionSourceAndKeepsItAcrossCopies(): void
+    {
+        $this->withEnv('AWS_REGION', 'us-west-2', function (): void {
+            $config = $this->configWith(['region' => null]);
+
+            $this->assertSame(
+                ConfigSources::Environment,
+                $config->getConfigSource('region')
+            );
+            $this->assertSame(
+                ConfigSources::Environment,
+                $config->withUseFips(true)->getConfigSource('region')
+            );
+            $this->assertSame(
+                ConfigSources::Code,
+                $config->withRegion('eu-west-1')->getConfigSource('region')
+            );
+        });
+        $this->assertSame(
+            ConfigSources::Code,
+            $this->createConfig()->getConfigSource('region')
+        );
     }
 
     public function testDefaultCredentialsHelperBuildsAwsCredentialChain(): void

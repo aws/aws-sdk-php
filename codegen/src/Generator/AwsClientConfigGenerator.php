@@ -240,11 +240,13 @@ final class AwsClientConfigGenerator
         $writer->writeLine(') {');
         $writer->pushIndent();
         $writer->writeLine(
-            '[$region, $context] = self::resolveRegionAndContext('
+            '[$region, $context, $configSources] = '
+                . 'self::resolveRegionAndContext('
         );
         $writer->pushIndent();
         $writer->writeLine('$region,');
-        $writer->writeLine('$context');
+        $writer->writeLine('$context,');
+        $writer->writeLine('$configSources');
         $writer->popIndent();
         $writer->writeLine(');');
 
@@ -307,7 +309,7 @@ final class AwsClientConfigGenerator
             'protocolResolver',
             'protocolId',
             'service',
-            'protocolIsExplicit'
+            'configSources'
         ] as $name) {
             $writer->writeLine("{$name}: \${$name},");
         }
@@ -353,7 +355,7 @@ final class AwsClientConfigGenerator
             '?ProtocolResolverInterface $protocolResolver = null,',
             '?string $protocolId = null,',
             '?ServiceInterface $service = null,',
-            '?bool $protocolIsExplicit = null,',
+            '?array $configSources = null,',
             '?string $endpoint = null,',
             '?EndpointResolverInterface $endpointResolver = null'
         ];
@@ -460,11 +462,8 @@ final class AwsClientConfigGenerator
             $this->writeCopyArgument($writer, $name);
         }
         $writer->writeLine(
-            'protocolIsExplicit: $overrides[\'protocolIsExplicit\']'
+            'configSources: $this->configSourcesFor($overrides),'
         );
-        $writer->pushIndent();
-        $writer->writeLine('?? $this->hasExplicitProtocol(),');
-        $writer->popIndent();
         $writer->writeLine(
             'endpointResolver: $this->endpointResolverForCopy($overrides)'
         );

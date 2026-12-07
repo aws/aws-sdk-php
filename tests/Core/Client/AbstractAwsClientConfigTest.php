@@ -11,6 +11,7 @@ namespace Aws\Tests\Core\Client;
 
 use Aws\Core\Client\AbstractAwsClientConfig;
 use Aws\Core\Credentials\AwsCredentialChain;
+use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\DefaultCredentialChain;
 use Aws\Tests\Core\Client\Utils\NoopAwsClient;
 use Aws\Tests\Core\Client\Utils\TestAbstractAwsClientConfigForClient;
@@ -25,8 +26,10 @@ use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\SigV4AuthScheme;
 use Smithy\Auth\NoAuthScheme;
 use Smithy\Client\Auth\StaticAuthSchemeResolver;
+use Smithy\Client\Config\ConfigSources;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
 use Smithy\Client\Endpoint\StaticEndpointResolver;
+use Smithy\Client\Retry\StandardRetryStrategy;
 use Smithy\Core\Endpoint\Endpoint;
 
 #[CoversClass(AbstractAwsClientConfig::class)]
@@ -212,6 +215,323 @@ final class AbstractAwsClientConfigTest extends TestCase
                 );
             }
         );
+    }
+
+    public function testRegionPassedInCodeRecordsCode(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $config = new TestAbstractAwsClientConfigForClient(
+                region: 'us-east-1',
+                credentials: new AwsCredentials('AKID', 'SECRET'),
+                context: $this->emptyFileContext()
+            );
+
+            $this->assertSame(
+                ConfigSources::Code,
+                $config->getConfigSource('region')
+            );
+        });
+    }
+
+    public function testRegionFromEnvironmentRecordsEnvironment(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $config = new TestAbstractAwsClientConfigForClient(
+                credentials: new AwsCredentials('AKID', 'SECRET'),
+                context: $this->emptyFileContext()
+            );
+
+            $this->assertSame('eu-west-1', $config->region);
+            $this->assertSame(
+                ConfigSources::Environment,
+                $config->getConfigSource('region')
+            );
+        }, ['AWS_REGION' => 'eu-west-1']);
+    }
+
+    public function testRegionFromConfigFileRecordsConfigFile(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $file = $this->writeConfigFile(
+                "[default]\nregion = ap-south-1\nretry_mode = standard\n"
+                . "max_attempts = 5\n"
+            );
+            try {
+                $config = new TestAbstractAwsClientConfigForClient(
+                    credentials: new AwsCredentials('AKID', 'SECRET'),
+                    context: $this->emptyFileContext($file)
+                );
+
+                $this->assertSame('ap-south-1', $config->region);
+                $this->assertSame(
+                    ConfigSources::ConfigFile,
+                    $config->getConfigSource('region')
+                );
+                $this->assertSame(
+                    ConfigSources::ConfigFile,
+                    $config->getConfigSource('retryMode')
+                );
+                $this->assertSame(
+                    ConfigSources::ConfigFile,
+                    $config->getConfigSource('maxAttempts')
+                );
+            } finally {
+                \unlink($file);
+            }
+        });
+    }
+
+    public function testSettingsWithoutAnySourceRecordDefault(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $config = new TestAbstractAwsClientConfigForClient(
+                region: 'us-east-1',
+                context: $this->emptyFileContext()
+            );
+
+            foreach ([
+                'credentials',
+                'userAgentAppId',
+                'authSchemePreference',
+                'retryMode',
+                'maxAttempts',
+                'requestChecksumCalculation',
+                'responseChecksumValidation',
+                'retryStrategy',
+                'useFips',
+                'useDualStack',
+                'endpoint',
+                'profile',
+            ] as $key) {
+                $this->assertSame(
+                    ConfigSources::Default,
+                    $config->getConfigSource($key),
+                    $key
+                );
+            }
+        });
+    }
+
+    public function testSettingsFromEnvironmentRecordEnvironment(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $config = new TestAbstractAwsClientConfigForClient(
+                region: 'us-east-1',
+                context: $this->emptyFileContext()
+            );
+
+            foreach ([
+                'userAgentAppId',
+                'authSchemePreference',
+                'retryMode',
+                'maxAttempts',
+                'requestChecksumCalculation',
+                'responseChecksumValidation',
+                'profile',
+            ] as $key) {
+                $this->assertSame(
+                    ConfigSources::Environment,
+                    $config->getConfigSource($key),
+                    $key
+                );
+            }
+        }, [
+            'AWS_SDK_UA_APP_ID' => 'app',
+            'AWS_AUTH_SCHEME_PREFERENCE' => 'sigv4',
+            'AWS_RETRY_MODE' => 'standard',
+            'AWS_MAX_ATTEMPTS' => '3',
+            'AWS_REQUEST_CHECKSUM_CALCULATION' => 'when_required',
+            'AWS_RESPONSE_CHECKSUM_VALIDATION' => 'when_required',
+            'AWS_PROFILE' => 'other',
+        ]);
+    }
+
+    public function testSettingsPassedInCodeRecordCode(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $config = new TestAbstractAwsClientConfigForClient(
+                region: 'us-east-1',
+                credentials: new AwsCredentials('AKID', 'SECRET'),
+                useFips: true,
+                useDualStack: true,
+                userAgentAppId: 'app',
+                retryMode: 'standard',
+                maxAttempts: 2,
+                authSchemePreference: ['sigv4'],
+                requestChecksumCalculation: 'when_required',
+                responseChecksumValidation: 'when_required',
+                retryStrategy: new StandardRetryStrategy(),
+                endpoint: 'https://endpoint.test',
+                context: $this->emptyFileContext() + [
+                    AwsCredentialChainContext::PROFILE_NAME_OVERRIDE
+                        => 'custom'
+                ]
+            );
+
+            foreach ([
+                'region',
+                'credentials',
+                'userAgentAppId',
+                'authSchemePreference',
+                'retryMode',
+                'maxAttempts',
+                'requestChecksumCalculation',
+                'responseChecksumValidation',
+                'retryStrategy',
+                'useFips',
+                'useDualStack',
+                'endpoint',
+                'profile',
+            ] as $key) {
+                $this->assertSame(
+                    ConfigSources::Code,
+                    $config->getConfigSource($key),
+                    $key
+                );
+            }
+        });
+    }
+
+    public function testCopyKeepsSourcesAndWithMethodsRecordCode(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $config = new TestAbstractAwsClientConfigForClient(
+                credentials: new AwsCredentials('AKID', 'SECRET'),
+                context: $this->emptyFileContext()
+            );
+
+            $copy = $config->withUseFips(true)->withUserAgentAppId('app');
+
+            $this->assertSame(
+                ConfigSources::Environment,
+                $copy->getConfigSource('region')
+            );
+            $this->assertSame(
+                ConfigSources::Code,
+                $copy->getConfigSource('useFips')
+            );
+            $this->assertSame(
+                ConfigSources::Code,
+                $copy->getConfigSource('userAgentAppId')
+            );
+            $this->assertSame(
+                ConfigSources::Default,
+                $copy->getConfigSource('maxAttempts')
+            );
+            $this->assertSame(
+                ConfigSources::Environment,
+                $config->getConfigSource('region')
+            );
+            $this->assertSame(
+                ConfigSources::Code,
+                $copy->withRegion('us-west-2')->getConfigSource('region')
+            );
+        }, ['AWS_REGION' => 'eu-west-1']);
+    }
+
+    public function testCredentialsEndpointRetryAndChecksumCopiesRecordSources(): void
+    {
+        $this->withCleanEnv(function (): void {
+            $config = new TestAbstractAwsClientConfigForClient(
+                region: 'us-east-1',
+                context: $this->emptyFileContext()
+            );
+
+            $this->assertSame(
+                ConfigSources::Code,
+                $config->withCredentials(new AwsCredentials('AKID', 'SECRET'))
+                    ->getConfigSource('credentials')
+            );
+            $this->assertSame(
+                ConfigSources::Code,
+                $config->withEndpointResolver(
+                    new StaticEndpointResolver(new Endpoint('https://b.test'))
+                )->getConfigSource('endpoint')
+            );
+            $this->assertSame(
+                ConfigSources::Code,
+                $config->withRetryStrategy(new StandardRetryStrategy())
+                    ->getConfigSource('retryStrategy')
+            );
+            $this->assertSame(
+                ConfigSources::Default,
+                $config->withResolvedRetryStrategy(
+                    new StandardRetryStrategy()
+                )->getConfigSource('retryStrategy')
+            );
+
+            $checksum = $config
+                ->withRequestChecksumCalculation('when_required')
+                ->withResponseChecksumValidation('when_required');
+            $this->assertSame(
+                ConfigSources::Code,
+                $checksum->getConfigSource('requestChecksumCalculation')
+            );
+            $this->assertSame(
+                ConfigSources::Code,
+                $checksum->getConfigSource('responseChecksumValidation')
+            );
+
+            $reset = $checksum
+                ->withRequestChecksumCalculation(null)
+                ->withResponseChecksumValidation(null);
+            $this->assertSame(
+                ConfigSources::Environment,
+                $reset->getConfigSource('requestChecksumCalculation')
+            );
+            $this->assertSame(
+                ConfigSources::Default,
+                $reset->getConfigSource('responseChecksumValidation')
+            );
+        }, ['AWS_REQUEST_CHECKSUM_CALCULATION' => 'when_required']);
+    }
+
+    /**
+     * @param array<string, string|null> $vars
+     */
+    private function withCleanEnv(
+        callable $callback,
+        array $vars = []
+    ): void
+    {
+        $this->withEnv([
+            'AWS_REGION' => null,
+            'AWS_DEFAULT_REGION' => null,
+            'AWS_PROFILE' => null,
+            'AWS_SDK_UA_APP_ID' => null,
+            'AWS_AUTH_SCHEME_PREFERENCE' => null,
+            'AWS_RETRY_MODE' => null,
+            'AWS_MAX_ATTEMPTS' => null,
+            'AWS_REQUEST_CHECKSUM_CALCULATION' => null,
+            'AWS_RESPONSE_CHECKSUM_VALIDATION' => null,
+            ...$vars,
+        ], $callback);
+    }
+
+    /**
+     * Context that reads the given config file and no credentials file.
+     *
+     * @return array<string, mixed>
+     */
+    private function emptyFileContext(?string $configFile = null): array
+    {
+        $empty = $configFile ?? $this->writeConfigFile('');
+        if ($configFile === null) {
+            \register_shutdown_function(static fn() => @\unlink($empty));
+        }
+
+        return [
+            AwsCredentialChainContext::CONFIG_FILE_PATH => $empty,
+            AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $empty,
+        ];
+    }
+
+    private function writeConfigFile(string $contents): string
+    {
+        $file = \tempnam(\sys_get_temp_dir(), 'aws-config-');
+        \file_put_contents($file, $contents);
+
+        return $file;
     }
 
     /**
