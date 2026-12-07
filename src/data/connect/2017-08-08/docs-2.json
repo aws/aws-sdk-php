@@ -16012,7 +16012,8 @@
       "refs": {
         "GetFederationTokenResponse$SignInUrl": "<p>The URL to sign into the user's instance. </p>",
         "Instance$InstanceAccessUrl": "<p>This URL allows contact center users to access the Connect Customer admin website.</p>",
-        "InstanceSummary$InstanceAccessUrl": "<p>This URL allows contact center users to access the Connect Customer admin website.</p>"
+        "InstanceSummary$InstanceAccessUrl": "<p>This URL allows contact center users to access the Connect Customer admin website.</p>",
+        "ReplicationStatusSummary$RegionalAccessUrl": "<p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>"
       }
     },
     "UrlMetadataSignedHeaders": {

@@ -354,7 +354,6 @@
       "type":"structure",
       "required":[
         "RoleArn",
-        "RoleSessionName",
         "WebIdentityToken"
       ],
       "members":{

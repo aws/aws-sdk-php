@@ -779,9 +779,9 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateGatewaySoftwareNow(array $args = [])
- * @phpstan-method \Aws\Result updateGatewaySoftwareNow(array{GatewayARN?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result updateGatewaySoftwareNow(array{GatewayARN?: string, TargetSoftwareVersion?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateGatewaySoftwareNowAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise updateGatewaySoftwareNowAsync(array{GatewayARN?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateGatewaySoftwareNowAsync(array{GatewayARN?: string, TargetSoftwareVersion?: string, ...} $args = [])
  * @method \Aws\Result updateMaintenanceStartTime(array $args = [])
  * @phpstan-method \Aws\Result updateMaintenanceStartTime(array{
  *     GatewayARN?: string,
@@ -894,6 +894,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateSMBFileShareVisibility(array{GatewayARN?: string, FileSharesVisible?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateSMBFileShareVisibilityAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateSMBFileShareVisibilityAsync(array{GatewayARN?: string, FileSharesVisible?: bool, ...} $args = [])
+ * @method \Aws\Result updateSMBLdapsSettings(array $args = [])
+ * @phpstan-method \Aws\Result updateSMBLdapsSettings(array{GatewayARN?: string, Transport?: 'LDAP'|'LDAPS', LdapsCaCertificateBundle?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateSMBLdapsSettingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateSMBLdapsSettingsAsync(array{GatewayARN?: string, Transport?: 'LDAP'|'LDAPS', LdapsCaCertificateBundle?: string, ...} $args = [])
  * @method \Aws\Result updateSMBLocalGroups(array $args = [])
  * @phpstan-method \Aws\Result updateSMBLocalGroups(array{GatewayARN?: string, SMBLocalGroups?: array{GatewayAdmins?: list<string>, ...}, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateSMBLocalGroupsAsync(array $args = [])

@@ -24019,7 +24019,8 @@
       "members":{
         "Region":{"shape":"AwsRegion"},
         "ReplicationStatus":{"shape":"InstanceReplicationStatus"},
-        "ReplicationStatusReason":{"shape":"ReplicationStatusReason"}
+        "ReplicationStatusReason":{"shape":"ReplicationStatusReason"},
+        "RegionalAccessUrl":{"shape":"Url"}
       }
     },
     "ReplicationStatusSummaryList":{

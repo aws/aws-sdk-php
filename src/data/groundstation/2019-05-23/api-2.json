@@ -1215,7 +1215,8 @@
       "members":{
         "source":{"shape":"Source"},
         "destination":{"shape":"Destination"},
-        "errorMessage":{"shape":"String"}
+        "errorMessage":{"shape":"String"},
+        "dataflowId":{"shape":"Uuid"}
       }
     },
     "DataflowEdge":{
@@ -1802,9 +1803,14 @@
         "units"
       ],
       "members":{
-        "value":{"shape":"Double"},
+        "value":{"shape":"FrequencyBandwidthValueDouble"},
         "units":{"shape":"BandwidthUnits"}
       }
+    },
+    "FrequencyBandwidthValueDouble":{
+      "type":"double",
+      "box":true,
+      "min":0.0
     },
     "FrequencyUnits":{
       "type":"string",
@@ -2843,9 +2849,15 @@
         "tleData":{"shape":"TLEDataList"}
       }
     },
+    "TagKey":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[a-zA-Z0-9 _.:/=+@-]+"
+    },
     "TagKeys":{
       "type":"list",
-      "member":{"shape":"UnboundedString"},
+      "member":{"shape":"TagKey"},
       "max":500,
       "min":0
     },
@@ -2868,10 +2880,16 @@
       "type":"structure",
       "members":{}
     },
+    "TagValue":{
+      "type":"string",
+      "max":256,
+      "min":0,
+      "pattern":"[a-zA-Z0-9 _.:/=+@-]*"
+    },
     "TagsMap":{
       "type":"map",
-      "key":{"shape":"String"},
-      "value":{"shape":"String"}
+      "key":{"shape":"TagKey"},
+      "value":{"shape":"TagValue"}
     },
     "TelemetrySinkConfig":{
       "type":"structure",
@@ -3153,7 +3171,8 @@
       "required":["centerFrequency"],
       "members":{
         "centerFrequency":{"shape":"Frequency"},
-        "polarization":{"shape":"Polarization"}
+        "polarization":{"shape":"Polarization"},
+        "bandwidth":{"shape":"FrequencyBandwidth"}
       }
     },
     "Uuid":{

@@ -5161,6 +5161,19 @@
         {"shape":"ResourceLimitExceeded"}
       ]
     },
+    "UpdateTrainingPlan":{
+      "name":"UpdateTrainingPlan",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateTrainingPlanRequest"},
+      "output":{"shape":"UpdateTrainingPlanResponse"},
+      "errors":[
+        {"shape":"ConflictException"},
+        {"shape":"ResourceNotFound"}
+      ]
+    },
     "UpdateTrial":{
       "name":"UpdateTrial",
       "http":{
@@ -16439,6 +16452,7 @@
         "ReservedCapacityType":{"shape":"ReservedCapacityType"},
         "Status":{"shape":"ReservedCapacityStatus"},
         "AvailabilityZone":{"shape":"AvailabilityZone"},
+        "AvailabilityZoneId":{"shape":"AvailabilityZoneId"},
         "DurationHours":{"shape":"ReservedCapacityDurationHours"},
         "DurationMinutes":{"shape":"ReservedCapacityDurationMinutes"},
         "StartTime":{"shape":"Timestamp"},
@@ -16663,6 +16677,7 @@
         "AvailableSpareInstanceCount":{"shape":"AvailableSpareInstanceCount"},
         "TotalUltraServerCount":{"shape":"UltraServerCount"},
         "TargetResources":{"shape":"SageMakerResourceNames"},
+        "ResourceAssociations":{"shape":"ResourceAssociations"},
         "ReservedCapacitySummaries":{"shape":"ReservedCapacitySummaries"}
       }
     },
@@ -26309,7 +26324,7 @@
     "ModelMonitorSamplingMaxRecords":{
       "type":"integer",
       "box":true,
-      "max":5000,
+      "max":10000,
       "min":1
     },
     "ModelMonitorSamplingPercentage":{
@@ -30911,6 +30926,7 @@
           "box":true
         },
         "AvailabilityZone":{"shape":"AvailabilityZone"},
+        "AvailabilityZoneId":{"shape":"AvailabilityZoneId"},
         "DurationHours":{"shape":"ReservedCapacityDurationHours"},
         "DurationMinutes":{"shape":"ReservedCapacityDurationMinutes"},
         "StartTime":{"shape":"Timestamp"},
@@ -30992,6 +31008,31 @@
       "max":256,
       "min":0,
       "pattern":"arn:aws[a-z-]*:sagemaker:[a-z0-9-]*:[0-9]{12}:.+"
+    },
+    "ResourceAssociation":{
+      "type":"structure",
+      "required":[
+        "TargetResource",
+        "Status"
+      ],
+      "members":{
+        "TargetResource":{"shape":"SageMakerResourceName"},
+        "Status":{"shape":"ResourceAssociationStatus"}
+      }
+    },
+    "ResourceAssociationStatus":{
+      "type":"string",
+      "enum":[
+        "Pending",
+        "Active",
+        "Failed",
+        "Deleting"
+      ]
+    },
+    "ResourceAssociations":{
+      "type":"list",
+      "member":{"shape":"ResourceAssociation"},
+      "min":0
     },
     "ResourceCatalog":{
       "type":"structure",
@@ -34189,6 +34230,7 @@
       "members":{
         "TrainingPlanOfferingId":{"shape":"TrainingPlanOfferingId"},
         "TargetResources":{"shape":"SageMakerResourceNames"},
+        "EligibleResources":{"shape":"SageMakerResourceNames"},
         "RequestedStartTimeAfter":{"shape":"Timestamp"},
         "RequestedEndTimeBefore":{"shape":"Timestamp"},
         "DurationHours":{"shape":"TrainingPlanDurationHours"},
@@ -36101,6 +36143,30 @@
       "required":["TrainingJobArn"],
       "members":{
         "TrainingJobArn":{"shape":"TrainingJobArn"}
+      }
+    },
+    "UpdateTrainingPlanRequest":{
+      "type":"structure",
+      "required":[
+        "TrainingPlanArn",
+        "TargetResources"
+      ],
+      "members":{
+        "TrainingPlanArn":{"shape":"TrainingPlanArn"},
+        "TargetResources":{"shape":"SageMakerResourceNames"}
+      }
+    },
+    "UpdateTrainingPlanResponse":{
+      "type":"structure",
+      "required":[
+        "TrainingPlanArn",
+        "Status"
+      ],
+      "members":{
+        "TrainingPlanArn":{"shape":"TrainingPlanArn"},
+        "Status":{"shape":"TrainingPlanStatus"},
+        "TargetResources":{"shape":"SageMakerResourceNames"},
+        "ResourceAssociations":{"shape":"ResourceAssociations"}
       }
     },
     "UpdateTrialComponentRequest":{

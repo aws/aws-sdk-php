@@ -2665,6 +2665,13 @@
         "WORKFLOW"
       ]
     },
+    "AgenticManagementMode":{
+      "type":"string",
+      "enum":[
+        "SELF_MANAGED",
+        "AMAZON_MANAGED"
+      ]
+    },
     "AgenticModelIdList":{
       "type":"list",
       "member":{"shape":"ModelId"},
@@ -2690,7 +2697,8 @@
         "AgenticContextIds":{"shape":"AgenticContextIdList"},
         "CreatedAt":{"shape":"Timestamp"},
         "WorkspaceEnforcedPolicyId":{"shape":"WorkspaceEnforcedPolicyId"},
-        "AgentEnforcedPolicyId":{"shape":"AgentEnforcedPolicyId"}
+        "AgentEnforcedPolicyId":{"shape":"AgentEnforcedPolicyId"},
+        "AgenticManagementMode":{"shape":"AgenticManagementMode"}
       }
     },
     "AgenticPersonaConfigurationDescription":{
@@ -2753,7 +2761,8 @@
       "members":{
         "Id":{"shape":"AgenticPersonaConfigurationId"},
         "Name":{"shape":"AgenticPersonaConfigurationName"},
-        "Description":{"shape":"AgenticPersonaConfigurationDescription"}
+        "Description":{"shape":"AgenticPersonaConfigurationDescription"},
+        "AgenticManagementMode":{"shape":"AgenticManagementMode"}
       }
     },
     "AgenticPersonaConfigurationSummaryPage":{
@@ -2821,7 +2830,8 @@
         "Contexts":{"shape":"WorkspaceAgenticContextList"},
         "WorkspaceEnforcedPolicy":{"shape":"WorkspaceEnforcedPolicyAssociation"},
         "AgentEnforcedPolicy":{"shape":"AgentEnforcedPolicyAssociation"},
-        "AgenticRuntimeState":{"shape":"AgenticRuntimeState"}
+        "AgenticRuntimeState":{"shape":"AgenticRuntimeState"},
+        "AgenticManagementMode":{"shape":"AgenticManagementMode"}
       }
     },
     "Alias":{"type":"string"},
@@ -3659,6 +3669,7 @@
         "AgenticContextIds":{"shape":"AgenticContextIdList"},
         "WorkspaceEnforcedPolicyId":{"shape":"WorkspaceEnforcedPolicyId"},
         "AgentEnforcedPolicyId":{"shape":"AgentEnforcedPolicyId"},
+        "AgenticManagementMode":{"shape":"AgenticManagementMode"},
         "Tags":{"shape":"TagList"}
       }
     },

@@ -501,7 +501,7 @@
     "JobSubmitPluginNameString": {
       "base": null,
       "refs": {
-        "JobSubmitPlugin$name": "<p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>"
+        "JobSubmitPlugin$name": "<p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>"
       }
     },
     "JobSubmitPluginType": {

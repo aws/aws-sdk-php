@@ -148,6 +148,7 @@ use Aws\AwsClient;
  *     AgenticContextIds?: list<string>,
  *     WorkspaceEnforcedPolicyId?: string,
  *     AgentEnforcedPolicyId?: string,
+ *     AgenticManagementMode?: 'AMAZON_MANAGED'|'SELF_MANAGED',
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])
@@ -161,6 +162,7 @@ use Aws\AwsClient;
  *     AgenticContextIds?: list<string>,
  *     WorkspaceEnforcedPolicyId?: string,
  *     AgentEnforcedPolicyId?: string,
+ *     AgenticManagementMode?: 'AMAZON_MANAGED'|'SELF_MANAGED',
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])

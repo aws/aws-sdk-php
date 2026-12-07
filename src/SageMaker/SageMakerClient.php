@@ -9111,6 +9111,18 @@ use Aws\AwsClient;
  *     RemoteDebugConfig?: array{EnableRemoteDebug?: bool, ...},
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateTrainingPlan(array $args = [])
+ * @phpstan-method \Aws\Result updateTrainingPlan(array{
+ *     TrainingPlanArn?: string,
+ *     TargetResources?: list<'endpoint'|'hyperpod-cluster'|'studio-apps'|'training-job'>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateTrainingPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateTrainingPlanAsync(array{
+ *     TrainingPlanArn?: string,
+ *     TargetResources?: list<'endpoint'|'hyperpod-cluster'|'studio-apps'|'training-job'>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateTrial(array $args = [])
  * @phpstan-method \Aws\Result updateTrial(array{TrialName?: string, DisplayName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateTrialAsync(array $args = [])

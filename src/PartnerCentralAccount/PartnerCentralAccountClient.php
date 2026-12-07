@@ -27,6 +27,30 @@ use Aws\AwsClient;
  *     EmailVerificationCode?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result associateBusinessPlan(array $args = [])
+ * @phpstan-method \Aws\Result associateBusinessPlan(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     PlanItemId?: string,
+ *     AssociationResourceIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise associateBusinessPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise associateBusinessPlanAsync(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     PlanItemId?: string,
+ *     AssociationResourceIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result cancelBusinessPlan(array $args = [])
+ * @phpstan-method \Aws\Result cancelBusinessPlan(array{Catalog?: string, Identifier?: string, ClientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise cancelBusinessPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise cancelBusinessPlanAsync(array{Catalog?: string, Identifier?: string, ClientToken?: string, ...} $args = [])
+ * @method \Aws\Result cancelBusinessPlanSubmissionTask(array $args = [])
+ * @phpstan-method \Aws\Result cancelBusinessPlanSubmissionTask(array{Catalog?: string, PlanIdentifier?: string, ClientToken?: string, TaskId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise cancelBusinessPlanSubmissionTaskAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise cancelBusinessPlanSubmissionTaskAsync(array{Catalog?: string, PlanIdentifier?: string, ClientToken?: string, TaskId?: string, ...} $args = [])
  * @method \Aws\Result cancelConnection(array $args = [])
  * @phpstan-method \Aws\Result cancelConnection(array{
  *     Catalog?: string,
@@ -53,6 +77,64 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result cancelProfileUpdateTask(array{Catalog?: string, Identifier?: string, ClientToken?: string, TaskId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise cancelProfileUpdateTaskAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise cancelProfileUpdateTaskAsync(array{Catalog?: string, Identifier?: string, ClientToken?: string, TaskId?: string, ...} $args = [])
+ * @method \Aws\Result createBusinessPlan(array $args = [])
+ * @phpstan-method \Aws\Result createBusinessPlan(array{
+ *     Catalog?: string,
+ *     ClientToken?: string,
+ *     Name?: string,
+ *     EndedAt?: int|string|\DateTimeInterface,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     AnalysisDocument?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createBusinessPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createBusinessPlanAsync(array{
+ *     Catalog?: string,
+ *     ClientToken?: string,
+ *     Name?: string,
+ *     EndedAt?: int|string|\DateTimeInterface,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     AnalysisDocument?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createBusinessPlanItem(array $args = [])
+ * @phpstan-method \Aws\Result createBusinessPlanItem(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     Name?: string,
+ *     Status?: 'AT_RISK'|'COMPLETED'|'DROPPED'|'MISSED'|'NOT_COMPLETE'|'NOT_STARTED'|'ON_TRACK',
+ *     Owner?: string,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     Stage?: 'BUILD'|'MARKET'|'ONBOARD'|'SELL',
+ *     DueAt?: int|string|\DateTimeInterface,
+ *     ParentItemId?: string,
+ *     ContributesToItemIds?: list<string>,
+ *     Keywords?: list<string>,
+ *     Detail?: array,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createBusinessPlanItemAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createBusinessPlanItemAsync(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     Name?: string,
+ *     Status?: 'AT_RISK'|'COMPLETED'|'DROPPED'|'MISSED'|'NOT_COMPLETE'|'NOT_STARTED'|'ON_TRACK',
+ *     Owner?: string,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     Stage?: 'BUILD'|'MARKET'|'ONBOARD'|'SELL',
+ *     DueAt?: int|string|\DateTimeInterface,
+ *     ParentItemId?: string,
+ *     ContributesToItemIds?: list<string>,
+ *     Keywords?: list<string>,
+ *     Detail?: array,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createConnectionInvitation(array $args = [])
  * @phpstan-method \Aws\Result createConnectionInvitation(array{
  *     Catalog?: string,
@@ -97,14 +179,66 @@ use Aws\AwsClient;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result deleteBusinessPlanAttachment(array $args = [])
+ * @phpstan-method \Aws\Result deleteBusinessPlanAttachment(array{Catalog?: string, PlanIdentifier?: string, FileName?: string, ClientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteBusinessPlanAttachmentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteBusinessPlanAttachmentAsync(array{Catalog?: string, PlanIdentifier?: string, FileName?: string, ClientToken?: string, ...} $args = [])
+ * @method \Aws\Result deleteBusinessPlanItem(array $args = [])
+ * @phpstan-method \Aws\Result deleteBusinessPlanItem(array{Catalog?: string, PlanIdentifier?: string, PlanItemId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteBusinessPlanItemAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteBusinessPlanItemAsync(array{Catalog?: string, PlanIdentifier?: string, PlanItemId?: string, ...} $args = [])
  * @method \Aws\Result disassociateAwsTrainingCertificationEmailDomain(array $args = [])
  * @phpstan-method \Aws\Result disassociateAwsTrainingCertificationEmailDomain(array{Catalog?: string, Identifier?: string, ClientToken?: string, DomainName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise disassociateAwsTrainingCertificationEmailDomainAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise disassociateAwsTrainingCertificationEmailDomainAsync(array{Catalog?: string, Identifier?: string, ClientToken?: string, DomainName?: string, ...} $args = [])
+ * @method \Aws\Result disassociateBusinessPlan(array $args = [])
+ * @phpstan-method \Aws\Result disassociateBusinessPlan(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     PlanItemId?: string,
+ *     AssociationResourceIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise disassociateBusinessPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise disassociateBusinessPlanAsync(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     PlanItemId?: string,
+ *     AssociationResourceIdentifier?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result getAllianceLeadContact(array $args = [])
  * @phpstan-method \Aws\Result getAllianceLeadContact(array{Catalog?: string, Identifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getAllianceLeadContactAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getAllianceLeadContactAsync(array{Catalog?: string, Identifier?: string, ...} $args = [])
+ * @method \Aws\Result getBusinessPlan(array $args = [])
+ * @phpstan-method \Aws\Result getBusinessPlan(array{Catalog?: string, Identifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getBusinessPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getBusinessPlanAsync(array{Catalog?: string, Identifier?: string, ...} $args = [])
+ * @method \Aws\Result getBusinessPlanAttachment(array $args = [])
+ * @phpstan-method \Aws\Result getBusinessPlanAttachment(array{Catalog?: string, PlanIdentifier?: string, FileName?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getBusinessPlanAttachmentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getBusinessPlanAttachmentAsync(array{Catalog?: string, PlanIdentifier?: string, FileName?: string, ...} $args = [])
+ * @method \Aws\Result getBusinessPlanAttachmentImportTask(array $args = [])
+ * @phpstan-method \Aws\Result getBusinessPlanAttachmentImportTask(array{Catalog?: string, PlanIdentifier?: string, TaskId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getBusinessPlanAttachmentImportTaskAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getBusinessPlanAttachmentImportTaskAsync(array{Catalog?: string, PlanIdentifier?: string, TaskId?: string, ...} $args = [])
+ * @method \Aws\Result getBusinessPlanItem(array $args = [])
+ * @phpstan-method \Aws\Result getBusinessPlanItem(array{Catalog?: string, PlanIdentifier?: string, PlanItemId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getBusinessPlanItemAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getBusinessPlanItemAsync(array{Catalog?: string, PlanIdentifier?: string, PlanItemId?: string, ...} $args = [])
+ * @method \Aws\Result getBusinessPlanItemSchema(array $args = [])
+ * @phpstan-method \Aws\Result getBusinessPlanItemSchema(array{Catalog?: string, PlanIdentifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getBusinessPlanItemSchemaAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getBusinessPlanItemSchemaAsync(array{Catalog?: string, PlanIdentifier?: string, ...} $args = [])
+ * @method \Aws\Result getBusinessPlanSettings(array $args = [])
+ * @phpstan-method \Aws\Result getBusinessPlanSettings(array{Catalog?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getBusinessPlanSettingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getBusinessPlanSettingsAsync(array{Catalog?: string, ...} $args = [])
+ * @method \Aws\Result getBusinessPlanSubmissionTask(array $args = [])
+ * @phpstan-method \Aws\Result getBusinessPlanSubmissionTask(array{Catalog?: string, PlanIdentifier?: string, TaskId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getBusinessPlanSubmissionTaskAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getBusinessPlanSubmissionTaskAsync(array{Catalog?: string, PlanIdentifier?: string, TaskId?: string, ...} $args = [])
  * @method \Aws\Result getConnection(array $args = [])
  * @phpstan-method \Aws\Result getConnection(array{Catalog?: string, Identifier?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getConnectionAsync(array $args = [])
@@ -145,6 +279,124 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getVerification(array{VerificationType?: 'BUSINESS_VERIFICATION'|'REGISTRANT_VERIFICATION', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getVerificationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getVerificationAsync(array{VerificationType?: 'BUSINESS_VERIFICATION'|'REGISTRANT_VERIFICATION', ...} $args = [])
+ * @method \Aws\Result listBusinessPlanAssociations(array $args = [])
+ * @phpstan-method \Aws\Result listBusinessPlanAssociations(array{
+ *     Catalog?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     PlanIdentifier?: string,
+ *     AssociationResourceIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listBusinessPlanAssociationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listBusinessPlanAssociationsAsync(array{
+ *     Catalog?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     PlanIdentifier?: string,
+ *     AssociationResourceIdentifier?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listBusinessPlanAttachmentImportTasks(array $args = [])
+ * @phpstan-method \Aws\Result listBusinessPlanAttachmentImportTasks(array{Catalog?: string, PlanIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listBusinessPlanAttachmentImportTasksAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listBusinessPlanAttachmentImportTasksAsync(array{Catalog?: string, PlanIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listBusinessPlanAttachments(array $args = [])
+ * @phpstan-method \Aws\Result listBusinessPlanAttachments(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     PlanItemId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listBusinessPlanAttachmentsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listBusinessPlanAttachmentsAsync(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     PlanItemId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listBusinessPlanHistory(array $args = [])
+ * @phpstan-method \Aws\Result listBusinessPlanHistory(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Scope?: 'ITEM'|'PLAN',
+ *     PlanItemId?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listBusinessPlanHistoryAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listBusinessPlanHistoryAsync(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Scope?: 'ITEM'|'PLAN',
+ *     PlanItemId?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listBusinessPlanItems(array $args = [])
+ * @phpstan-method \Aws\Result listBusinessPlanItems(array{
+ *     Catalog?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     PlanIdentifier?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     Status?: 'AT_RISK'|'COMPLETED'|'DROPPED'|'MISSED'|'NOT_COMPLETE'|'NOT_STARTED'|'ON_TRACK',
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     ParentItemId?: string,
+ *     ContributionByItemId?: string,
+ *     ContributionToItemId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listBusinessPlanItemsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listBusinessPlanItemsAsync(array{
+ *     Catalog?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     PlanIdentifier?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     Status?: 'AT_RISK'|'COMPLETED'|'DROPPED'|'MISSED'|'NOT_COMPLETE'|'NOT_STARTED'|'ON_TRACK',
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     ParentItemId?: string,
+ *     ContributionByItemId?: string,
+ *     ContributionToItemId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listBusinessPlanSubmissionTasks(array $args = [])
+ * @phpstan-method \Aws\Result listBusinessPlanSubmissionTasks(array{Catalog?: string, PlanIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listBusinessPlanSubmissionTasksAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listBusinessPlanSubmissionTasksAsync(array{Catalog?: string, PlanIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listBusinessPlans(array $args = [])
+ * @phpstan-method \Aws\Result listBusinessPlans(array{
+ *     Catalog?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Status?: 'ACTIVE'|'CANCELED'|'COMPLETED'|'DRAFT'|'IN_REVIEW',
+ *     Name?: string,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     EndedAfter?: int|string|\DateTimeInterface,
+ *     EndedBefore?: int|string|\DateTimeInterface,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listBusinessPlansAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listBusinessPlansAsync(array{
+ *     Catalog?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Status?: 'ACTIVE'|'CANCELED'|'COMPLETED'|'DRAFT'|'IN_REVIEW',
+ *     Name?: string,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     EndedAfter?: int|string|\DateTimeInterface,
+ *     EndedBefore?: int|string|\DateTimeInterface,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listConnectionInvitations(array $args = [])
  * @phpstan-method \Aws\Result listConnectionInvitations(array{
  *     Catalog?: string,
@@ -209,6 +461,10 @@ use Aws\AwsClient;
  *     EmailVerificationCode?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result putBusinessPlanSettings(array $args = [])
+ * @phpstan-method \Aws\Result putBusinessPlanSettings(array{Catalog?: string, AllowAwsEngagement?: 'DISABLED'|'ENABLED', ClientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise putBusinessPlanSettingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putBusinessPlanSettingsAsync(array{Catalog?: string, AllowAwsEngagement?: 'DISABLED'|'ENABLED', ClientToken?: string, ...} $args = [])
  * @method \Aws\Result putProfileVisibility(array $args = [])
  * @phpstan-method \Aws\Result putProfileVisibility(array{Catalog?: string, Identifier?: string, Visibility?: 'PRIVATE'|'PUBLIC', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putProfileVisibilityAsync(array $args = [])
@@ -221,6 +477,28 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result sendEmailVerificationCode(array{Catalog?: string, Email?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise sendEmailVerificationCodeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise sendEmailVerificationCodeAsync(array{Catalog?: string, Email?: string, ...} $args = [])
+ * @method \Aws\Result startBusinessPlanAttachmentImportTask(array $args = [])
+ * @phpstan-method \Aws\Result startBusinessPlanAttachmentImportTask(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     FileUrl?: string,
+ *     PlanItemId?: string,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise startBusinessPlanAttachmentImportTaskAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startBusinessPlanAttachmentImportTaskAsync(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     FileUrl?: string,
+ *     PlanItemId?: string,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result startBusinessPlanSubmissionTask(array $args = [])
+ * @phpstan-method \Aws\Result startBusinessPlanSubmissionTask(array{Catalog?: string, PlanIdentifier?: string, ClientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise startBusinessPlanSubmissionTaskAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startBusinessPlanSubmissionTaskAsync(array{Catalog?: string, PlanIdentifier?: string, ClientToken?: string, ...} $args = [])
  * @method \Aws\Result startProfileUpdateTask(array $args = [])
  * @phpstan-method \Aws\Result startProfileUpdateTask(array{
  *     Catalog?: string,
@@ -331,6 +609,62 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result untagResource(array{ResourceArn?: string, TagKeys?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise untagResourceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise untagResourceAsync(array{ResourceArn?: string, TagKeys?: list<string>, ...} $args = [])
+ * @method \Aws\Result updateBusinessPlan(array $args = [])
+ * @phpstan-method \Aws\Result updateBusinessPlan(array{
+ *     Catalog?: string,
+ *     Identifier?: string,
+ *     Name?: string,
+ *     EndedAt?: int|string|\DateTimeInterface,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     AnalysisDocument?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateBusinessPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateBusinessPlanAsync(array{
+ *     Catalog?: string,
+ *     Identifier?: string,
+ *     Name?: string,
+ *     EndedAt?: int|string|\DateTimeInterface,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     AnalysisDocument?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateBusinessPlanItem(array $args = [])
+ * @phpstan-method \Aws\Result updateBusinessPlanItem(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     Name?: string,
+ *     Status?: 'AT_RISK'|'COMPLETED'|'DROPPED'|'MISSED'|'NOT_COMPLETE'|'NOT_STARTED'|'ON_TRACK',
+ *     Owner?: string,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     Stage?: 'BUILD'|'MARKET'|'ONBOARD'|'SELL',
+ *     DueAt?: int|string|\DateTimeInterface,
+ *     ParentItemId?: string,
+ *     ContributesToItemIds?: list<string>,
+ *     Keywords?: list<string>,
+ *     Detail?: array,
+ *     PlanItemId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateBusinessPlanItemAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateBusinessPlanItemAsync(array{
+ *     Catalog?: string,
+ *     PlanIdentifier?: string,
+ *     Type?: 'ACTIVITY'|'GOAL'|'INITIATIVE'|'KPI'|'PARTNERSHIP_GOAL'|'STRATEGIC_GOAL',
+ *     Name?: string,
+ *     Status?: 'AT_RISK'|'COMPLETED'|'DROPPED'|'MISSED'|'NOT_COMPLETE'|'NOT_STARTED'|'ON_TRACK',
+ *     Owner?: string,
+ *     Location?: 'AD'|'AE'|'AF'|'AG'|'AI'|'AL'|'AM'|'AO'|'AQ'|'AR'|'AS'|'ASIA_PACIFIC_AND_JAPAN'|'AT'|'AU'|'AUSTRALIA_AND_NEW_ZEALAND'|'AW'|'AX'|'AZ'|'BA'|'BB'|'BD'|'BE'|'BF'|'BG'|'BH'|'BI'|'BJ'|'BL'|'BM'|'BN'|'BO'|'BQ'|'BR'|'BRAZIL_SUB_REGION'|'BS'|'BT'|'BV'|'BW'|'BY'|'BZ'|'CA'|'CANADA_SUB_REGION'|'CD'|'CF'|'CG'|'CH'|'CHINA_MAINLAND_AND_HONG_KONG'|'CI'|'CL'|'CM'|'CN'|'CO'|'CR'|'CU'|'CV'|'CW'|'CY'|'CZ'|'DE'|'DJ'|'DK'|'DM'|'DO'|'DZ'|'EC'|'EE'|'EG'|'EH'|'ER'|'ES'|'ET'|'EUROPE_CENTRAL'|'EUROPE_MIDDLE_EAST_AND_AFRICA'|'EUROPE_NORTH'|'EUROPE_SOUTH'|'FI'|'FJ'|'FK'|'FM'|'FO'|'FR'|'FRANCE_SUB_REGION'|'GA'|'GB'|'GD'|'GE'|'GERMANY_SUB_REGION'|'GF'|'GG'|'GH'|'GI'|'GL'|'GLOBAL'|'GM'|'GN'|'GP'|'GQ'|'GR'|'GREATER_CHINA'|'GS'|'GT'|'GU'|'GW'|'GY'|'HK'|'HN'|'HR'|'HT'|'HU'|'ID'|'IE'|'IL'|'IM'|'IN'|'INDIA_SUB_REGION'|'IO'|'IQ'|'IR'|'IS'|'ISRAEL_SUB_REGION'|'IT'|'JAPAN_SUB_REGION'|'JE'|'JM'|'JO'|'JP'|'KE'|'KG'|'KH'|'KI'|'KM'|'KN'|'KOREA_SUB_REGION'|'KR'|'KW'|'KY'|'KZ'|'LA'|'LATIN_AMERICA'|'LB'|'LC'|'LI'|'LK'|'LR'|'LS'|'LT'|'LU'|'LV'|'LY'|'MA'|'MC'|'MD'|'ME'|'MEXICO_SUB_REGION'|'MF'|'MG'|'MH'|'MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY'|'MK'|'ML'|'MM'|'MN'|'MO'|'MP'|'MQ'|'MR'|'MS'|'MT'|'MU'|'MV'|'MW'|'MX'|'MY'|'MZ'|'NA'|'NC'|'NE'|'NF'|'NG'|'NI'|'NL'|'NO'|'NORTHERN_LATIN_AMERICA'|'NORTH_AMERICA'|'NP'|'NR'|'NU'|'NZ'|'OM'|'PA'|'PE'|'PF'|'PG'|'PH'|'PK'|'PL'|'PM'|'PN'|'PR'|'PS'|'PT'|'PW'|'PY'|'QA'|'RE'|'RO'|'RS'|'RU'|'RW'|'SA'|'SB'|'SC'|'SD'|'SE'|'SG'|'SH'|'SI'|'SK'|'SL'|'SM'|'SN'|'SO'|'SOUTHEAST_ASIA'|'SOUTHERN_LATIN_AMERICA'|'SR'|'SS'|'ST'|'SUB_SAHARAN_AFRICA'|'SV'|'SX'|'SY'|'SZ'|'TAIWAN_SUB_REGION'|'TC'|'TD'|'TF'|'TG'|'TH'|'TJ'|'TK'|'TL'|'TM'|'TN'|'TO'|'TR'|'TT'|'TV'|'TW'|'TZ'|'UA'|'UG'|'UM'|'UNITED_KINGDOM_AND_IRELAND'|'UNITED_STATES_SUB_REGION'|'US'|'UY'|'UZ'|'VA'|'VC'|'VE'|'VG'|'VI'|'VN'|'VU'|'WF'|'XK'|'YE'|'YT'|'ZA'|'ZM'|'ZW',
+ *     Stage?: 'BUILD'|'MARKET'|'ONBOARD'|'SELL',
+ *     DueAt?: int|string|\DateTimeInterface,
+ *     ParentItemId?: string,
+ *     ContributesToItemIds?: list<string>,
+ *     Keywords?: list<string>,
+ *     Detail?: array,
+ *     PlanItemId?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateConnectionPreferences(array $args = [])
  * @phpstan-method \Aws\Result updateConnectionPreferences(array{
  *     Catalog?: string,

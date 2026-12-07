@@ -57,6 +57,67 @@
         "description": "Bill is the owner of an organization, and he invites Juan's account (222222222222) to join his organization. The following example shows Juan's account accepting the handshake and thus agreeing to the invitation.",
         "id": "to-accept-a-handshake-from-another-account-1472500561150",
         "title": "To accept a handshake from another account"
+      },
+      {
+        "input": {
+          "HandshakeId": "h-examplehandshakeid111",
+          "OneTimePasscode": "A1B2C3"
+        },
+        "output": {
+          "Handshake": {
+            "Action": "INVITE",
+            "Arn": "arn:aws:organizations::111122223333:handshake/o-exampleorgid/invite/h-examplehandshakeid111",
+            "ExpirationTimestamp": "20170228T1215Z",
+            "Id": "h-examplehandshakeid111",
+            "Parties": [
+              {
+                "Id": "o-exampleorgid",
+                "Type": "ORGANIZATION"
+              },
+              {
+                "Id": "arnav_desai@example.com",
+                "Type": "EMAIL"
+              }
+            ],
+            "RequestedTimestamp": "20170214T1215Z",
+            "Resources": [
+              {
+                "Resources": [
+                  {
+                    "Type": "MASTER_EMAIL",
+                    "Value": "diego_ramirez@example.com"
+                  },
+                  {
+                    "Type": "MASTER_NAME",
+                    "Value": "Org management account"
+                  },
+                  {
+                    "Type": "ORGANIZATION_FEATURE_SET",
+                    "Value": "ALL"
+                  }
+                ],
+                "Type": "ORGANIZATION",
+                "Value": "o-exampleorgid"
+              },
+              {
+                "Type": "ACCOUNT",
+                "Value": "444455556666"
+              },
+              {
+                "Type": "VERIFICATION_METHOD",
+                "Value": "ONE_TIME_PASSCODE"
+              }
+            ],
+            "State": "ACCEPTED"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "Diego Ramirez is the owner of an organization, and he invites an account (444455556666) owned by Arnav Desai to join his organization. The invitation requires a one-time passcode. The following example calls AcceptHandshake to accept the handshake for Arnav's account with the passcode that was sent to the primary email address of his account.",
+        "id": "to-accept-a-handshake-that-requires-a-one-time-passcode",
+        "title": "To accept a handshake that requires a one-time passcode"
       }
     ],
     "AttachPolicy": [
@@ -1490,6 +1551,23 @@
         "description": "The following example shows you how to remove an account from an organization:",
         "id": "to-remove-an-account-from-an-organization-as-the-master-account",
         "title": "To remove an account from an organization as the master account"
+      }
+    ],
+    "ResendOneTimePasscode": [
+      {
+        "input": {
+          "ResourceId": "h-examplehandshakeid111"
+        },
+        "output": {
+          "PasscodesRemaining": 2
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example calls ResendOneTimePasscode to request a new one-time passcode for an invitation that an account owned by Arnav Desai received to join an organization. The response shows that Arnav can request two more passcodes for this invitation.",
+        "id": "to-request-a-new-one-time-passcode",
+        "title": "To request a new one-time passcode"
       }
     ],
     "TerminateResponsibilityTransfer": [

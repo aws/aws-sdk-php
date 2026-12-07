@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\STS` - AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+* `Aws\Organizations` - This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.
+* `Aws\GroundStation` - Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls.
+* `Aws\IAM` - Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity.
+* `Aws\SageMaker` - SageMaker Training Plans can now be used with multiple SageMaker resource types
+* `Aws\WorkSpaces` - Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed.
+* `Aws\PCS` - Change API Reference Documentation for JobSubmitPlugin name
+* `Aws\CloudHSMV2` - Add PENDING ROLLBACK as a possible CloudHSM Cluster state
+* `Aws\ChimeSDKVoice` - Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict.
+* `Aws\PartnerCentralAccount` - Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans.
+* `Aws\StorageGateway` - Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry.
+* `Aws\Connect` - Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+* `Aws\Assurance` - Minor formatting updates - no functional change
+* `Aws\RedshiftDataAPIService` - Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration
+
 ## 3.412.0 - 2026-12-04
 
 * `Aws\` - Fixes auth scheme selection asking the credential provider once per candidate auth scheme. Credentials are now checked once per selection, and a failure is chained to the `UnresolvedAuthSchemeException`.

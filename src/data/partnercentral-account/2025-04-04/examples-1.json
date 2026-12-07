@@ -1,4 +1,906 @@
 {
   "version": "1.0",
-  "examples": {}
+  "examples": {
+    "AssociateBusinessPlan": [
+      {
+        "input": {
+          "AssociationResourceIdentifier": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/opportunity/O1234567890",
+          "Catalog": "AWS",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-5abcd3ef6gh7k"
+        },
+        "output": {},
+        "id": "example-1",
+        "title": "Associate an opportunity with a business plan item"
+      }
+    ],
+    "CancelBusinessPlan": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "ClientToken": "cancel-bp-2026-emea-v1",
+          "Identifier": "bp-3jwr6tbe5pcly"
+        },
+        "output": {
+          "AnalysisDocument": "# Partnership Overview\n\nExpansion plan for co-sell motions in Europe, the Middle East and Africa.",
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-3jwr6tbe5pcly",
+          "Catalog": "AWS",
+          "CreatedAt": "2026-07-14T09:00:00.000Z",
+          "EndedAt": "2026-12-31T00:00:00.000Z",
+          "Id": "bp-3jwr6tbe5pcly",
+          "Location": "EUROPE_MIDDLE_EAST_AND_AFRICA",
+          "Name": "AnyCompany FY2026 EMEA Expansion Plan",
+          "Status": "CANCELED",
+          "UpdatedAt": "2026-09-02T10:05:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Cancel a business plan"
+      }
+    ],
+    "CancelBusinessPlanSubmissionTask": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "ClientToken": "cancel-submit-bp-2026-v1",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "TaskId": "bptask-2a3b4c5d6e7fh"
+        },
+        "output": {
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "EndedAt": "2026-10-20T11:05:00.000Z",
+          "Id": "bp-7fkq2mxd4hzna",
+          "StartedAt": "2026-10-20T09:20:00.000Z",
+          "Status": "CANCELED",
+          "TaskId": "bptask-2a3b4c5d6e7fh"
+        },
+        "id": "example-1",
+        "title": "Cancel a submission that is in review"
+      }
+    ],
+    "CreateBusinessPlan": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "ClientToken": "create-bp-2026-anycompany-growth",
+          "EndedAt": "2026-12-31T00:00:00.000Z",
+          "Location": "US",
+          "Name": "AnyCompany FY2026 Growth Plan",
+          "Tags": [
+            {
+              "Key": "team",
+              "Value": "partner-growth"
+            },
+            {
+              "Key": "fiscal-year",
+              "Value": "2026"
+            }
+          ]
+        },
+        "output": {
+          "AnalysisDocument": "# Partnership Overview\n\n## Executive Summary\n",
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "CreatedAt": "2026-08-19T16:30:00.000Z",
+          "EndedAt": "2026-12-31T00:00:00.000Z",
+          "Id": "bp-7fkq2mxd4hzna",
+          "Location": "US",
+          "Name": "AnyCompany FY2026 Growth Plan",
+          "Status": "DRAFT",
+          "UpdatedAt": "2026-08-19T16:30:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Create a business plan"
+      }
+    ],
+    "CreateBusinessPlanItem": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "ClientToken": "create-item-2026-anycompany-activity-1",
+          "ContributesToItemIds": [
+            "bpitem-5abcd3ef6gh7k",
+            "bpitem-3fgk7mn2pq4rs"
+          ],
+          "Detail": {
+            "ActivityType": "WEBINAR_VIRTUAL_EVENT",
+            "Description": "Run a joint webinar with the NAMER field team.",
+            "EventName": "AWS Summit NAMER",
+            "Name": "NAMER co-sell launch webinar",
+            "StartedAt": "2026-11-02T00:00:00Z"
+          },
+          "DueAt": "2026-11-30T00:00:00.000Z",
+          "Keywords": [
+            "co-sell",
+            "namer"
+          ],
+          "Location": "US",
+          "Name": "NAMER co-sell launch webinar",
+          "Owner": "Partner Marketing Manager",
+          "ParentItemId": "bpitem-4ac2bhd3ef5gq",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "Stage": "MARKET",
+          "Status": "NOT_STARTED",
+          "Type": "ACTIVITY"
+        },
+        "output": {
+          "Catalog": "AWS",
+          "ContributesToItemIds": [
+            "bpitem-5abcd3ef6gh7k",
+            "bpitem-3fgk7mn2pq4rs"
+          ],
+          "CreatedAt": "2026-09-10T06:30:00.000Z",
+          "Detail": {
+            "ActivityType": "WEBINAR_VIRTUAL_EVENT",
+            "Description": "Run a joint webinar with the NAMER field team.",
+            "EventName": "AWS Summit NAMER",
+            "Name": "NAMER co-sell launch webinar",
+            "StartedAt": "2026-11-02T00:00:00Z"
+          },
+          "DueAt": "2026-11-30T00:00:00.000Z",
+          "Keywords": [
+            "co-sell",
+            "namer"
+          ],
+          "Location": "US",
+          "Name": "NAMER co-sell launch webinar",
+          "Owner": "Partner Marketing Manager",
+          "ParentItemId": "bpitem-4ac2bhd3ef5gq",
+          "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "PlanId": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-6cudeq4fza7bk",
+          "Stage": "MARKET",
+          "Status": "NOT_STARTED",
+          "Type": "ACTIVITY",
+          "UpdatedAt": "2026-09-10T06:30:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Create a marketing activity under an initiative"
+      }
+    ],
+    "DeleteBusinessPlanAttachment": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "ClientToken": "delete-q3-evidence-v1",
+          "FileName": "q3-evidence.pdf",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Attachment": {
+            "ContentType": "application/pdf",
+            "CreatedAt": "2026-10-21T11:02:13.000Z",
+            "FileName": "q3-evidence.pdf",
+            "SizeBytes": 184320,
+            "Source": "PARTNER"
+          },
+          "Catalog": "AWS",
+          "Id": "bp-7fkq2mxd4hzna"
+        },
+        "id": "example-1",
+        "title": "Delete an attachment"
+      }
+    ],
+    "DeleteBusinessPlanItem": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-2wnhs5ktvy3ma"
+        },
+        "output": {},
+        "id": "example-1",
+        "title": "Delete an item that has no links"
+      }
+    ],
+    "DisassociateBusinessPlan": [
+      {
+        "input": {
+          "AssociationResourceIdentifier": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/opportunity/O1234567890",
+          "Catalog": "AWS",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-5abcd3ef6gh7k"
+        },
+        "output": {},
+        "id": "example-1",
+        "title": "Remove an opportunity association from a business plan item"
+      }
+    ],
+    "GetBusinessPlan": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "Identifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "AnalysisDocument": "# Partnership Overview\n\n## Executive Summary\n",
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "CreatedAt": "2026-08-19T16:30:00.000Z",
+          "EndedAt": "2026-12-31T00:00:00.000Z",
+          "Id": "bp-7fkq2mxd4hzna",
+          "Location": "US",
+          "Name": "AnyCompany FY2026 Growth Plan",
+          "Status": "DRAFT",
+          "UpdatedAt": "2026-08-19T16:30:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Get a business plan"
+      }
+    ],
+    "GetBusinessPlanAttachment": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "FileName": "q3-evidence.pdf",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Attachment": {
+            "ContentType": "application/pdf",
+            "CreatedAt": "2026-10-21T11:02:13.000Z",
+            "FileName": "q3-evidence.pdf",
+            "SizeBytes": 184320,
+            "Source": "PARTNER"
+          },
+          "Catalog": "AWS",
+          "DownloadUrl": "https://amzn-s3-demo-bucket.s3.us-east-1.amazonaws.com/bp-7fkq2mxd4hzna/q3-evidence.pdf?X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20261024%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=EXAMPLE1234567890abcdef",
+          "Id": "bp-7fkq2mxd4hzna"
+        },
+        "id": "example-1",
+        "title": "Get an attachment and its download URL"
+      }
+    ],
+    "GetBusinessPlanAttachmentImportTask": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "TaskId": "bptask-3kr7mq6xz2abc"
+        },
+        "output": {
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "EndedAt": "2026-10-21T11:02:13.000Z",
+          "FileName": "q3-evidence.pdf",
+          "Id": "bp-7fkq2mxd4hzna",
+          "StartedAt": "2026-10-21T11:01:31.000Z",
+          "Status": "SUCCEEDED",
+          "TaskId": "bptask-3kr7mq6xz2abc"
+        },
+        "id": "example-1",
+        "title": "Get an attachment import task"
+      }
+    ],
+    "GetBusinessPlanItem": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-4ac2bhd3ef5gq"
+        },
+        "output": {
+          "Catalog": "AWS",
+          "ContributesToItemIds": [
+            "bpitem-5abcd3ef6gh7k"
+          ],
+          "CreatedAt": "2026-08-20T10:15:00.000Z",
+          "Detail": {
+            "Budget": 50000,
+            "Description": "Expand co-sell revenue through ISV Accelerate and AWS Marketplace private offers in FY2026.",
+            "Name": "AWS Co-Sell Revenue Growth Initiative",
+            "Priority": "HIGH",
+            "Programs": [
+              "ISV_ACCELERATE",
+              "CO_SELL"
+            ]
+          },
+          "DueAt": "2026-12-31T23:59:59.000Z",
+          "Keywords": [
+            "ISV Accelerate",
+            "co-sell"
+          ],
+          "Location": "US",
+          "Owner": "Partner Development Manager",
+          "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "PlanId": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-4ac2bhd3ef5gq",
+          "Stage": "SELL",
+          "Status": "ON_TRACK",
+          "Type": "INITIATIVE",
+          "UpdatedAt": "2026-08-27T14:22:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Get an initiative"
+      }
+    ],
+    "GetBusinessPlanItemSchema": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Catalog": "AWS",
+          "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "PlanId": "bp-7fkq2mxd4hzna",
+          "Schema": {
+            "ItemSchemas": {
+              "GOAL": {
+                "$ref": "#/definitions/goalDetail"
+              }
+            },
+            "definitions": {
+              "goalDetail": {
+                "type": "object",
+                "required": [
+                  "MetricName",
+                  "Targets"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "MetricName": {
+                    "$ref": "#/definitions/goalMetricType"
+                  },
+                  "PathToGreen": {
+                    "$ref": "#/definitions/itemDescription"
+                  },
+                  "Programs": {
+                    "$ref": "#/definitions/programs"
+                  },
+                  "SuccessMetric": {
+                    "$ref": "#/definitions/itemDescription"
+                  },
+                  "Targets": {
+                    "$ref": "#/definitions/targets"
+                  }
+                }
+              },
+              "goalMetricType": {
+                "type": "string",
+                "enum": [
+                  "TOTAL_LAUNCHED_ARR",
+                  "AWS_ORIGINATED_LAUNCHED_ARR",
+                  "PARTNER_ORIGINATED_LAUNCHED_ARR",
+                  "LAUNCHED_ARR_GENAI",
+                  "TOTAL_CUSTOMER_WINS",
+                  "AWS_ORIGINATED_CUSTOMER_WINS",
+                  "PARTNER_ORIGINATED_CUSTOMER_WINS",
+                  "CUSTOMER_WINS_GENAI",
+                  "DESIGN_WINS",
+                  "TOTAL_AWS_RESELL_REVENUE",
+                  "AWS_MARKETPLACE_TOTAL_CONTRACT_VALUE",
+                  "AWS_MARKETPLACE_WINS",
+                  "MARKETPLACE_TCV_MPPO",
+                  "AWS_MARKETPLACE_PRIVATE_OFFER_WINS",
+                  "MARKETPLACE_TCV_CPPO_SPPO",
+                  "MARKETPLACE_WINS_CPPO_SPPO"
+                ]
+              },
+              "itemDescription": {
+                "type": "string",
+                "maxLength": 1000,
+                "minLength": 1
+              },
+              "program": {
+                "type": "string",
+                "enum": [
+                  "GREENFIELD",
+                  "ISV_ACCELERATE",
+                  "MAP",
+                  "CPPO",
+                  "CO_SELL",
+                  "MARKETPLACE",
+                  "SAAS",
+                  "TRAINING_AND_CERTIFICATION"
+                ]
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/program"
+                },
+                "uniqueItems": true
+              },
+              "targetValue": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "targetYear": {
+                "type": "integer",
+                "maximum": 9999,
+                "minimum": 1000
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/yearTarget"
+                },
+                "maxItems": 3,
+                "minItems": 1
+              },
+              "yearTarget": {
+                "type": "object",
+                "required": [
+                  "Year",
+                  "TargetValue"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "TargetValue": {
+                    "$ref": "#/definitions/targetValue"
+                  },
+                  "Year": {
+                    "$ref": "#/definitions/targetYear"
+                  }
+                }
+              }
+            },
+            "description": "Describes the Detail payload accepted by CreateBusinessPlanItem and UpdateBusinessPlanItem for each item Type."
+          }
+        },
+        "id": "example-1",
+        "title": "Get the item schema a business plan is bound to"
+      }
+    ],
+    "GetBusinessPlanSettings": [
+      {
+        "input": {
+          "Catalog": "AWS"
+        },
+        "output": {
+          "AllowAwsEngagement": "ENABLED",
+          "UpdatedAt": "2026-10-15T01:00:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Get the business plan settings of a catalog"
+      }
+    ],
+    "GetBusinessPlanSubmissionTask": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "TaskId": "bptask-7a6b5c4d3e2fg"
+        },
+        "output": {
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "EndedAt": "2026-10-24T10:30:45.000Z",
+          "ErrorDetailList": [
+            {
+              "Message": "AWS is working on the business plan.",
+              "Reason": "REWORK_NEEDED"
+            }
+          ],
+          "Id": "bp-7fkq2mxd4hzna",
+          "StartedAt": "2026-10-23T09:15:00.000Z",
+          "Status": "FAILED",
+          "TaskId": "bptask-7a6b5c4d3e2fg"
+        },
+        "id": "example-1",
+        "title": "Get a submission task that AWS sent back for rework"
+      }
+    ],
+    "ListBusinessPlanAssociations": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "MaxResults": 10,
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Associations": [
+            {
+              "AssociatedAt": "2026-08-22T09:00:00.000Z",
+              "AssociationResourceArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/campaign/3f9a1c2b7d4e",
+              "Catalog": "AWS",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "PlanItemId": "bpitem-5abcd3ef6gh7k"
+            },
+            {
+              "AssociatedAt": "2026-08-21T14:30:00.000Z",
+              "AssociationResourceArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/opportunity/O1234567890",
+              "Catalog": "AWS",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "PlanItemId": "bpitem-3fgk7mn2pq4rs"
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "List the associations of a business plan"
+      }
+    ],
+    "ListBusinessPlanAttachmentImportTasks": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "MaxResults": 25,
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Tasks": [
+            {
+              "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "Catalog": "AWS",
+              "EndedAt": "2026-10-21T11:02:13.000Z",
+              "FileName": "q3-evidence.pdf",
+              "Id": "bp-7fkq2mxd4hzna",
+              "StartedAt": "2026-10-21T11:01:31.000Z",
+              "Status": "SUCCEEDED",
+              "TaskId": "bptask-3kr7mq6xz2abc"
+            },
+            {
+              "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "Catalog": "AWS",
+              "EndedAt": "2026-10-18T08:45:00.000Z",
+              "FileName": "webinar-agenda.pdf",
+              "Id": "bp-7fkq2mxd4hzna",
+              "PlanItemId": "bpitem-6cudeq4fza7bk",
+              "StartedAt": "2026-10-18T08:44:31.000Z",
+              "Status": "SUCCEEDED",
+              "TaskId": "bptask-5ht2vn5wq4cde"
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "List the attachment import tasks of a business plan"
+      }
+    ],
+    "ListBusinessPlanAttachments": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "MaxResults": 10,
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "AttachmentSummaryList": [
+            {
+              "Catalog": "AWS",
+              "ContentType": "application/pdf",
+              "CreatedAt": "2026-10-21T11:02:13.000Z",
+              "FileName": "q3-evidence.pdf",
+              "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "SizeBytes": 184320,
+              "Source": "PARTNER"
+            },
+            {
+              "Catalog": "AWS",
+              "ContentType": "application/pdf",
+              "CreatedAt": "2026-10-18T08:45:00.000Z",
+              "FileName": "webinar-agenda.pdf",
+              "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "PlanItemId": "bpitem-6cudeq4fza7bk",
+              "SizeBytes": 52480,
+              "Source": "PARTNER"
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "List the attachments of a business plan"
+      }
+    ],
+    "ListBusinessPlanHistory": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "MaxResults": 10,
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "Scope": "PLAN"
+        },
+        "output": {
+          "Entries": [
+            {
+              "Action": "UPDATE",
+              "Catalog": "AWS",
+              "ChangedAt": "2026-08-25T18:40:12.418Z",
+              "ChangedBy": "PARTNER",
+              "Changes": [
+                {
+                  "AttributeName": "Name",
+                  "NewValue": "AnyCompany FY2026 Growth Plan (Revised)",
+                  "OldValue": "AnyCompany FY2026 Growth Plan"
+                },
+                {
+                  "AttributeName": "Location",
+                  "NewValue": "NORTH_AMERICA",
+                  "OldValue": "US"
+                }
+              ],
+              "Id": "bphistory-a6d3f6h2j5n2p",
+              "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "Scope": "PLAN"
+            },
+            {
+              "Action": "CREATE",
+              "Catalog": "AWS",
+              "ChangedAt": "2026-08-19T16:30:00.000Z",
+              "ChangedBy": "PARTNER",
+              "Changes": [
+                {
+                  "AttributeName": "Name",
+                  "NewValue": "AnyCompany FY2026 Growth Plan"
+                },
+                {
+                  "AttributeName": "EndedAt",
+                  "NewValue": "2026-12-31T00:00:00.000Z"
+                },
+                {
+                  "AttributeName": "Location",
+                  "NewValue": "US"
+                },
+                {
+                  "AttributeName": "Status",
+                  "NewValue": "DRAFT"
+                }
+              ],
+              "Id": "bphistory-k2m7q4xaz5b3c",
+              "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "Scope": "PLAN"
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "List the plan-level change history of a business plan"
+      }
+    ],
+    "ListBusinessPlanItems": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "MaxResults": 10,
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "Status": "ON_TRACK"
+        },
+        "output": {
+          "BusinessPlanItemSummaryList": [
+            {
+              "Catalog": "AWS",
+              "DisplayName": "NAMER co-sell launch webinar",
+              "Location": "US",
+              "Owner": "Partner Marketing Manager",
+              "ParentItemId": "bpitem-4ac2bhd3ef5gq",
+              "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "PlanItemId": "bpitem-6cudeq4fza7bk",
+              "Stage": "MARKET",
+              "Status": "ON_TRACK",
+              "Type": "ACTIVITY",
+              "UpdatedAt": "2026-09-11T09:12:00.000Z"
+            },
+            {
+              "Catalog": "AWS",
+              "DisplayName": "AWS Co-Sell Revenue Growth Initiative",
+              "Location": "US",
+              "Owner": "Partner Development Manager",
+              "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "PlanId": "bp-7fkq2mxd4hzna",
+              "PlanItemId": "bpitem-4ac2bhd3ef5gq",
+              "Stage": "SELL",
+              "Status": "ON_TRACK",
+              "Type": "INITIATIVE",
+              "UpdatedAt": "2026-08-27T14:22:00.000Z"
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "List the on-track items of a business plan"
+      }
+    ],
+    "ListBusinessPlanSubmissionTasks": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "MaxResults": 10,
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Tasks": [
+            {
+              "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "Catalog": "AWS",
+              "EndedAt": "2026-10-24T10:30:45.000Z",
+              "ErrorDetailList": [
+                {
+                  "Message": "AWS is working on the business plan.",
+                  "Reason": "REWORK_NEEDED"
+                }
+              ],
+              "Id": "bp-7fkq2mxd4hzna",
+              "StartedAt": "2026-10-23T09:15:00.000Z",
+              "Status": "FAILED",
+              "TaskId": "bptask-7a6b5c4d3e2fg"
+            },
+            {
+              "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "Catalog": "AWS",
+              "EndedAt": "2026-10-20T11:05:00.000Z",
+              "Id": "bp-7fkq2mxd4hzna",
+              "StartedAt": "2026-10-20T09:20:00.000Z",
+              "Status": "CANCELED",
+              "TaskId": "bptask-2a3b4c5d6e7fh"
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "List the submission tasks of a business plan"
+      }
+    ],
+    "ListBusinessPlans": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "Location": "NORTH_AMERICA",
+          "MaxResults": 2,
+          "Status": "DRAFT"
+        },
+        "output": {
+          "BusinessPlanSummaryList": [
+            {
+              "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+              "Catalog": "AWS",
+              "CreatedAt": "2026-08-19T16:30:00.000Z",
+              "EndedAt": "2026-12-31T00:00:00.000Z",
+              "Id": "bp-7fkq2mxd4hzna",
+              "Location": "NORTH_AMERICA",
+              "Name": "AnyCompany FY2026 Growth Plan (Revised)",
+              "Status": "DRAFT",
+              "UpdatedAt": "2026-08-25T18:40:12.418Z"
+            },
+            {
+              "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-4axmc7gu2rkve",
+              "Catalog": "AWS",
+              "CreatedAt": "2026-07-01T08:00:00.000Z",
+              "EndedAt": "2026-12-31T00:00:00.000Z",
+              "Id": "bp-4axmc7gu2rkve",
+              "Location": "NORTH_AMERICA",
+              "Name": "AnyCompany FY2026 Canada Co-Sell Plan",
+              "Status": "DRAFT",
+              "UpdatedAt": "2026-07-28T11:45:00.000Z"
+            }
+          ],
+          "NextToken": "AAHk9Xz3Qm7Lp0RtVb2Nc8Ff1Gh4Jd6KsWyEu5Ao9Zi3Bx7Cq2Ml0Pn8Rt6Vw4Yb"
+        },
+        "id": "example-1",
+        "title": "List draft business plans for a location"
+      }
+    ],
+    "PutBusinessPlanSettings": [
+      {
+        "input": {
+          "AllowAwsEngagement": "ENABLED",
+          "Catalog": "AWS",
+          "ClientToken": "enable-aws-engagement-v1"
+        },
+        "output": {
+          "AllowAwsEngagement": "ENABLED",
+          "UpdatedAt": "2026-10-15T01:00:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Allow AWS to engage on business plans in a catalog"
+      }
+    ],
+    "StartBusinessPlanAttachmentImportTask": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "ClientToken": "import-q3-evidence-v1",
+          "FileUrl": "arn:aws:s3:::amzn-s3-demo-bucket/123456789012/q3-evidence.pdf?versionId=EXAMPLEK4x9",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "FileName": "q3-evidence.pdf",
+          "Id": "bp-7fkq2mxd4hzna",
+          "StartedAt": "2026-10-21T11:01:31.000Z",
+          "Status": "IN_PROGRESS",
+          "TaskId": "bptask-3kr7mq6xz2abc"
+        },
+        "id": "example-1",
+        "title": "Start importing a staged file as a business plan attachment"
+      }
+    ],
+    "StartBusinessPlanSubmissionTask": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "ClientToken": "submit-bp-2026-v2",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna"
+        },
+        "output": {
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "Id": "bp-7fkq2mxd4hzna",
+          "StartedAt": "2026-10-23T09:15:00.000Z",
+          "Status": "IN_PROGRESS",
+          "TaskId": "bptask-7a6b5c4d3e2fg"
+        },
+        "id": "example-1",
+        "title": "Submit a business plan for AWS review"
+      }
+    ],
+    "UpdateBusinessPlan": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "Identifier": "bp-7fkq2mxd4hzna",
+          "Location": "NORTH_AMERICA",
+          "Name": "AnyCompany FY2026 Growth Plan (Revised)"
+        },
+        "output": {
+          "AnalysisDocument": "# Partnership Overview\n\n## Executive Summary\n",
+          "Arn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "Catalog": "AWS",
+          "CreatedAt": "2026-08-19T16:30:00.000Z",
+          "EndedAt": "2026-12-31T00:00:00.000Z",
+          "Id": "bp-7fkq2mxd4hzna",
+          "Location": "NORTH_AMERICA",
+          "Name": "AnyCompany FY2026 Growth Plan (Revised)",
+          "Status": "DRAFT",
+          "UpdatedAt": "2026-08-25T18:40:12.418Z"
+        },
+        "id": "example-1",
+        "title": "Rename a business plan and change its location"
+      }
+    ],
+    "UpdateBusinessPlanItem": [
+      {
+        "input": {
+          "Catalog": "AWS",
+          "Detail": {
+            "ActivityType": "WEBINAR_VIRTUAL_EVENT",
+            "Description": "Run a joint webinar with the NAMER and LATAM field teams.",
+            "EventName": "AWS Summit NAMER",
+            "Name": "NAMER co-sell launch webinar",
+            "StartedAt": "2026-11-02T00:00:00Z"
+          },
+          "Name": "NAMER co-sell launch webinar",
+          "PlanIdentifier": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-6cudeq4fza7bk",
+          "Status": "ON_TRACK"
+        },
+        "output": {
+          "Catalog": "AWS",
+          "ContributesToItemIds": [
+            "bpitem-5abcd3ef6gh7k",
+            "bpitem-3fgk7mn2pq4rs"
+          ],
+          "CreatedAt": "2026-09-10T06:30:00.000Z",
+          "Detail": {
+            "ActivityType": "WEBINAR_VIRTUAL_EVENT",
+            "Description": "Run a joint webinar with the NAMER and LATAM field teams.",
+            "EventName": "AWS Summit NAMER",
+            "Name": "NAMER co-sell launch webinar",
+            "StartedAt": "2026-11-02T00:00:00Z"
+          },
+          "DueAt": "2026-11-30T00:00:00.000Z",
+          "Keywords": [
+            "co-sell",
+            "namer"
+          ],
+          "Location": "US",
+          "Name": "NAMER co-sell launch webinar",
+          "Owner": "Partner Marketing Manager",
+          "ParentItemId": "bpitem-4ac2bhd3ef5gq",
+          "PlanArn": "arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/business-plan/bp-7fkq2mxd4hzna",
+          "PlanId": "bp-7fkq2mxd4hzna",
+          "PlanItemId": "bpitem-6cudeq4fza7bk",
+          "Stage": "MARKET",
+          "Status": "ON_TRACK",
+          "Type": "ACTIVITY",
+          "UpdatedAt": "2026-09-11T09:12:00.000Z"
+        },
+        "id": "example-1",
+        "title": "Update the status and detail of an activity"
+      }
+    ]
+  }
 }

@@ -4956,7 +4956,7 @@
         "Tags":{"shape":"tagListType"},
         "ContextProvider":{"shape":"ContextProvider"},
         "IdentityCenterInstanceArn":{"shape":"identityCenterInstanceArnType"},
-        "IdentityStoreArn":{"shape":"arnType"}
+        "IdentityStoreArn":{"shape":"identityStoreArnType"}
       }
     },
     "GetOrganizationsAccessReportRequest":{
@@ -5097,7 +5097,7 @@
         "AssertionEncryptionMode":{"shape":"assertionEncryptionModeType"},
         "PrivateKeyList":{"shape":"privateKeyList"},
         "IdentityCenterInstanceArn":{"shape":"identityCenterInstanceArnType"},
-        "IdentityStoreArn":{"shape":"arnType"}
+        "IdentityStoreArn":{"shape":"identityStoreArnType"}
       }
     },
     "GetSSHPublicKeyRequest":{
@@ -8312,7 +8312,12 @@
     "identityCenterInstanceArnType":{
       "type":"string",
       "max":1224,
-      "min":1
+      "min":10
+    },
+    "identityStoreArnType":{
+      "type":"string",
+      "max":93,
+      "min":62
     },
     "inlinePolicyTemplateListType":{
       "type":"list",
