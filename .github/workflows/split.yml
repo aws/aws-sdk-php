@@ -1,0 +1,169 @@
+name: Split packages
+
+# Splits the v4 monorepo into per-package read-only repositories on every v4
+# version tag, propagating the SAME tag to each split repo so all packages share
+# one version. Release tags start with 4. and are plain semver, e.g. 4.0.0, or a
+# Composer pre-release such as 4.0.0-alpha.1 (-alpha.N, -beta.N, -RC.N).
+# This repository also carries thousands of 3.x tags; they never trigger the
+# split, and a manual run refuses any tag that does not start with 4.
+# split.sh uses `git subtree split`, which ships with git; each job splits one
+# package. A package whose directory is missing at the tag is skipped.
+# A manual run (Run workflow, enter a tag) retries the split for that tag.
+
+on:
+  push:
+    tags:
+      - '4.[0-9]+.[0-9]+'
+      - '4.[0-9]+.[0-9]+-*'
+  # Retry a release: re-runs the split for a tag that already exists.
+  # Mirrors that already hold the split are left alone.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing 4.x tag to split and push, e.g. 4.0.0-alpha.1'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  split:
+    name: Split ${{ matrix.pkg.slug }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # GUARD: only run in the canonical upstream repo. Forks and clones that push
+    # a tag will NOT trigger the split (and have no SSH key or org access anyway).
+    if: github.repository == 'aws/aws-sdk-php'
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # One split repo per package. Keep in sync with tools/split/packages.map.
+        pkg:
+          - { subdir: Core,            slug: aws-sdk-php-core }
+          - { subdir: Credentials,     slug: aws-sdk-php-credentials }
+          - { subdir: Services/S3,     slug: aws-sdk-php-s3 }
+          - { subdir: Services/Sts,    slug: aws-sdk-php-sts }
+          - { subdir: Services/Lambda, slug: aws-sdk-php-lambda }
+          - { subdir: Services/Ec2,    slug: aws-sdk-php-ec2 }
+          - { subdir: Services/Sso,    slug: aws-sdk-php-sso }
+          - { subdir: Services/SsoOidc, slug: aws-sdk-php-sso-oidc }
+          - { subdir: Services/Sns,    slug: aws-sdk-php-sns }
+          - { subdir: Services/Sesv2,  slug: aws-sdk-php-sesv2 }
+          - { subdir: Services/Iam,    slug: aws-sdk-php-iam }
+          - { subdir: Services/Sqs,    slug: aws-sdk-php-sqs }
+
+    steps:
+      # The tag comes from the pushed ref or the typed input. It reaches the
+      # shell only through env, and must be a 4.x release tag.
+      - name: Resolve tag
+        id: tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ ! "${TAG}" =~ ^4\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            # The raw value is not echoed, so it cannot inject a workflow command.
+            echo "::error::The tag is not a v4 release tag like 4.0.0 or 4.0.0-alpha.1."
+            exit 1
+          fi
+          if ! git ls-remote --exit-code --tags "https://github.com/${GITHUB_REPOSITORY}.git" "refs/tags/${TAG}" >/dev/null; then
+            echo "::error::Tag '${TAG}' does not exist in ${GITHUB_REPOSITORY}. Push the tag first."
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout monorepo at the tag (full history)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          fetch-depth: 0   # git subtree split needs the whole history
+          persist-credentials: false
+
+      # One write-deploy-key secret per split repo. Each step names its secret
+      # statically so the runner receives only that one secret.
+      - name: Add deploy key (Core)
+        if: matrix.pkg.subdir == 'Core'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_CORE }}
+
+      - name: Add deploy key (Credentials)
+        if: matrix.pkg.subdir == 'Credentials'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_CREDENTIALS }}
+
+      - name: Add deploy key (Services/S3)
+        if: matrix.pkg.subdir == 'Services/S3'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_S3 }}
+
+      - name: Add deploy key (Services/Sts)
+        if: matrix.pkg.subdir == 'Services/Sts'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_STS }}
+
+      - name: Add deploy key (Services/Lambda)
+        if: matrix.pkg.subdir == 'Services/Lambda'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_LAMBDA }}
+
+      - name: Add deploy key (Services/Ec2)
+        if: matrix.pkg.subdir == 'Services/Ec2'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_EC2 }}
+
+      - name: Add deploy key (Services/Sso)
+        if: matrix.pkg.subdir == 'Services/Sso'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_SSO }}
+
+      - name: Add deploy key (Services/SsoOidc)
+        if: matrix.pkg.subdir == 'Services/SsoOidc'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_SSO_OIDC }}
+
+      - name: Add deploy key (Services/Sns)
+        if: matrix.pkg.subdir == 'Services/Sns'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_SNS }}
+
+      - name: Add deploy key (Services/Sesv2)
+        if: matrix.pkg.subdir == 'Services/Sesv2'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_SESV2 }}
+
+      - name: Add deploy key (Services/Iam)
+        if: matrix.pkg.subdir == 'Services/Iam'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_IAM }}
+
+      - name: Add deploy key (Services/Sqs)
+        if: matrix.pkg.subdir == 'Services/Sqs'
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SPLIT_KEY_SQS }}
+
+      - name: Split and push ${{ matrix.pkg.slug }}
+        env:
+          SPLIT_ORG: ${{ vars.SPLIT_ORG || 'aws' }}   # org var overrides; defaults to aws
+          TAG: ${{ steps.tag.outputs.tag }}
+          BRANCH: main
+          PUSH: '1'
+          # Limit this matrix leg to one package by filtering the map at runtime.
+          MAP_FILE: ${{ runner.temp }}/one.map
+          SUBDIR: ${{ matrix.pkg.subdir }}
+        run: |
+          grep -E "^${SUBDIR}[[:space:]]" tools/split/packages.map > "${MAP_FILE}"
+          bash tools/split/split.sh
