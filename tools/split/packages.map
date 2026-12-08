@@ -7,15 +7,15 @@
 # If a <src-subdir> is missing from the working tree the split script skips it
 # and logs a notice.
 
-Core              aws/aws-sdk-php-core        aws-sdk-php-core
-Credentials       aws/aws-sdk-php-credentials aws-sdk-php-credentials
-Services/S3       aws/aws-sdk-php-s3          aws-sdk-php-s3
-Services/Sts      aws/aws-sdk-php-sts         aws-sdk-php-sts
-Services/Lambda   aws/aws-sdk-php-lambda      aws-sdk-php-lambda
-Services/Ec2      aws/aws-sdk-php-ec2         aws-sdk-php-ec2
-Services/Sso      aws/aws-sdk-php-sso         aws-sdk-php-sso
-Services/SsoOidc  aws/aws-sdk-php-sso-oidc    aws-sdk-php-sso-oidc
-Services/Sns      aws/aws-sdk-php-sns         aws-sdk-php-sns
-Services/Sesv2    aws/aws-sdk-php-sesv2       aws-sdk-php-sesv2
-Services/Iam      aws/aws-sdk-php-iam         aws-sdk-php-iam
-Services/Sqs      aws/aws-sdk-php-sqs         aws-sdk-php-sqs
+Core              aws-sdk/core aws-sdk-php-core
+Credentials       aws-sdk/credentials aws-sdk-php-credentials
+Services/S3       aws-sdk/s3 aws-sdk-php-s3
+Services/Sts      aws-sdk/sts aws-sdk-php-sts
+Services/Lambda   aws-sdk/lambda aws-sdk-php-lambda
+Services/Ec2      aws-sdk/ec2 aws-sdk-php-ec2
+Services/Sso      aws-sdk/sso aws-sdk-php-sso
+Services/SsoOidc  aws-sdk/sso-oidc aws-sdk-php-sso-oidc
+Services/Sns      aws-sdk/sns aws-sdk-php-sns
+Services/Sesv2    aws-sdk/sesv2 aws-sdk-php-sesv2
+Services/Iam      aws-sdk/iam aws-sdk-php-iam
+Services/Sqs      aws-sdk/sqs aws-sdk-php-sqs

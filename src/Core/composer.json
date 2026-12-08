@@ -1,5 +1,5 @@
 {
-    "name": "aws/aws-sdk-php-core",
+    "name": "aws-sdk/core",
     "description": "AWS SDK for PHP V4 - shared core (credentials, signing, endpoints, retry, checksums, AWS protocols).",
     "type": "library",
     "license": "Apache-2.0",
@@ -14,7 +14,7 @@
         "smithy/protocol-aws": "^0.1.0-RC.8"
     },
     "suggest": {
-        "aws/aws-sdk-php-credentials": "Adds the service-backed credential providers (STS AssumeRole/WebIdentity, SSO session) and the full standard credential chain. Core resolves the remaining sources on its own."
+        "aws-sdk/credentials": "Adds the service-backed credential providers (STS AssumeRole/WebIdentity, SSO session) and the full standard credential chain. Core resolves the remaining sources on its own."
     },
     "autoload": {
         "psr-4": {

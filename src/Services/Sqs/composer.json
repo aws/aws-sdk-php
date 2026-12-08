@@ -1,5 +1,5 @@
 {
-    "name": "aws/aws-sdk-php-sqs",
+    "name": "aws-sdk/sqs",
     "description": "AWS SQS client for the AWS SDK for PHP V4.",
     "type": "library",
     "homepage": "https://github.com/aws/aws-sdk-php",
@@ -9,7 +9,7 @@
         "source": "https://github.com/aws/aws-sdk-php"
     },
     "require": {
-        "aws/aws-sdk-php-core": "self.version",
+        "aws-sdk/core": "self.version",
         "php": ">=8.2",
         "smithy/auth": "^0.1.0-RC.8",
         "smithy/client": "^0.1.0-RC.8",
