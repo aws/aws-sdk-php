@@ -478,13 +478,18 @@ final class AwsClientConfigResolver
      * Find the first non-empty environment or profile value of a setting.
      *
      * @return array{0:string, 1:ConfigSources}|null The value and the
-     *     source that supplied it, or null when neither holds one.
+     *     source that supplied it, or null when neither holds one or the
+     *     setting has no environment or profile name.
      */
     private function lookup(
         AwsClientConfigContext $context,
         string $key
     ): ?array
     {
+        if (!isset(self::SETTINGS[$key])) {
+            return null;
+        }
+
         [$envNames, $profileKey] = self::SETTINGS[$key];
         foreach ($envNames as $name) {
             $value = $context->env($name);

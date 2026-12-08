@@ -11,8 +11,10 @@ namespace Aws\Tests\Core\Client;
 
 use Aws\Core\Checksum\RequestChecksumCalculation;
 use Aws\Core\Checksum\ResponseChecksumValidation;
+use Aws\Core\Client\AwsClientConfigContext;
 use Aws\Core\Client\AwsClientConfigResolver;
 use Aws\Core\Credentials\AwsCredentialChain;
+use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Retry\RetryMetadataException;
 use Aws\Core\Retry\StandardRetryPlugin;
@@ -21,6 +23,7 @@ use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
+use Smithy\Client\Config\ConfigSources;
 use Smithy\Client\Plugin\RequestCompressionPlugin as CompressionPlugin;
 use Smithy\Client\Retry\StandardRetryStrategy;
 
@@ -160,6 +163,36 @@ final class AwsClientConfigResolverTest extends TestCase
         } finally {
             $this->deleteSharedConfigFiles($paths);
         }
+    }
+
+    public function testConfigSourceOfKeyWithoutEnvOrProfileSettingIsDefault(): void
+    {
+        $context = new AwsClientConfigContext(
+            env: [],
+            profileName: 'default',
+            credentialsFilePath: null,
+            configFilePath: null,
+            profileFile: new AwsConfigFile([]),
+            profile: null
+        );
+        $warnings = [];
+        set_error_handler(
+            static function (int $no, string $message) use (&$warnings): bool {
+                $warnings[] = $message;
+
+                return true;
+            }
+        );
+
+        try {
+            $source = (new AwsClientConfigResolver())
+                ->resolveConfigSource($context, 'credentials');
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([], $warnings);
+        $this->assertSame(ConfigSources::Default, $source);
     }
 
     public function testAdaptiveRetryModeIsRejected(): void
