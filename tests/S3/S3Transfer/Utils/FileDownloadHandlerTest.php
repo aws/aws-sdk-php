@@ -318,4 +318,131 @@ final class FileDownloadHandlerTest extends TestCase
 
         $this->assertFileDoesNotExist($tempFile);
     }
+
+    /**
+     * @param FileDownloadHandler $handler
+     * @param string $content
+     *
+     * @return bool
+     */
+    private function sendSinglePart(FileDownloadHandler $handler, string $content): bool
+    {
+        $length = strlen($content);
+        $response = [
+            'ContentLength' => $length,
+            'ContentRange' => 'bytes 0-' . ($length - 1) . '/' . $length,
+            'Body' => Utils::streamFor($content)
+        ];
+        $snapshot = new TransferProgressSnapshot('test-key', $length, $length, $response);
+
+        return $handler->bytesTransferred([
+            AbstractTransferListener::PROGRESS_SNAPSHOT_KEY => $snapshot
+        ]);
+    }
+
+    public function testTransferInitiatedPicksRandomNameWithoutCreatingFile(): void
+    {
+        $destination = $this->tempDir . 'file.txt';
+        $handler = new FileDownloadHandler($destination, false);
+        $handler->transferInitiated([]);
+
+        $tempFile = $handler->getTemporaryFilePath();
+        $this->assertMatchesRegularExpression(
+            '/' . preg_quote($destination, '/') . '\.s3tmp\.[0-9a-f]{16}$/',
+            $tempFile
+        );
+        $this->assertFileDoesNotExist($tempFile);
+        $this->assertSame([], glob($destination . '.s3tmp.*'));
+    }
+
+    public function testCreatesTemporaryFileExclusivelyOnFirstPart(): void
+    {
+        $destination = $this->tempDir . 'file.txt';
+        $handler = new FileDownloadHandler($destination, false);
+        $handler->transferInitiated([]);
+        $tempFile = $handler->getTemporaryFilePath();
+
+        $this->assertTrue($this->sendSinglePart($handler, 'new content'));
+        $this->assertFileExists($tempFile);
+        $this->assertFalse(is_link($tempFile));
+        $this->assertSame('new content', file_get_contents($tempFile));
+
+        $handler->transferFail([AbstractTransferListener::REASON_KEY => 'Test failure']);
+        $this->assertFileDoesNotExist($tempFile);
+    }
+
+    public function testHandlersForSameDestinationUseDifferentTemporaryFiles(): void
+    {
+        $destination = $this->tempDir . 'file.txt';
+        $first = new FileDownloadHandler($destination, false);
+        $second = new FileDownloadHandler($destination, false);
+        $first->transferInitiated([]);
+        $second->transferInitiated([]);
+
+        $this->assertNotSame(
+            $first->getTemporaryFilePath(),
+            $second->getTemporaryFilePath()
+        );
+        $this->assertTrue($this->sendSinglePart($first, 'first'));
+        $this->assertTrue($this->sendSinglePart($second, 'second'));
+        $this->assertSame('first', file_get_contents($first->getTemporaryFilePath()));
+        $this->assertSame('second', file_get_contents($second->getTemporaryFilePath()));
+
+        $first->transferFail([AbstractTransferListener::REASON_KEY => 'Test failure']);
+        $second->transferFail([AbstractTransferListener::REASON_KEY => 'Test failure']);
+    }
+
+    public function testDoesNotWriteThroughSymlinkPlantedAtTemporaryPath(): void
+    {
+        if (PHP_OS_FAMILY === 'Windows') {
+            $this->markTestSkipped('Symlinks are not reliably available on Windows.');
+        }
+
+        $victim = $this->tempDir . 'victim.txt';
+        file_put_contents($victim, 'original content');
+        $destination = $this->tempDir . 'file.txt';
+
+        $handler = new FileDownloadHandler($destination, false);
+        $handler->transferInitiated([]);
+        $plantedPath = $handler->getTemporaryFilePath();
+
+        // Plant a symlink at the chosen name before the first part arrives.
+        symlink($victim, $plantedPath);
+
+        $this->assertTrue($this->sendSinglePart($handler, 'new content'));
+        $this->assertSame('original content', file_get_contents($victim));
+        $this->assertTrue(is_link($plantedPath));
+
+        $tempFile = $handler->getTemporaryFilePath();
+        $this->assertNotSame($plantedPath, $tempFile);
+        $this->assertFalse(is_link($tempFile));
+        $this->assertSame('new content', file_get_contents($tempFile));
+
+        $handler->transferFail([AbstractTransferListener::REASON_KEY => 'Test failure']);
+        $this->assertSame('original content', file_get_contents($victim));
+        $this->assertFileDoesNotExist($tempFile);
+        unlink($plantedPath);
+    }
+
+    public function testLeavesNoFileWhenTransferFailsBeforeFirstPart(): void
+    {
+        $destination = $this->tempDir . 'file.txt';
+        $handler = new FileDownloadHandler($destination, false, true);
+        $handler->transferInitiated([]);
+
+        $tempFile = $handler->getTemporaryFilePath();
+        $handler->transferFail([AbstractTransferListener::REASON_KEY => 'NoSuchKey']);
+
+        $this->assertFileDoesNotExist($tempFile);
+        $this->assertSame([], glob($destination . '.s3tmp.*'));
+    }
+
+    public function testInitializeDestinationFailsBeforeTransferIsInitiated(): void
+    {
+        $handler = new FileDownloadHandler($this->tempDir . 'file.txt', false);
+
+        $this->expectException(FileDownloadException::class);
+        $this->expectExceptionMessage('Failed to initialize destination for downloading.');
+        $handler->initializeDestination(['ContentRange' => 'bytes 0-9/10']);
+    }
 }
