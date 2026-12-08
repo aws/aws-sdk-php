@@ -102,6 +102,23 @@
       ],
       "idempotent":true
     },
+    "GetEinvoiceDocument":{
+      "name":"GetEinvoiceDocument",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetEinvoiceDocumentRequest"},
+      "output":{"shape":"GetEinvoiceDocumentResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"InternalServerException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "readonly":true
+    },
     "GetInvoicePDF":{
       "name":"GetInvoicePDF",
       "http":{
@@ -496,7 +513,7 @@
       "type":"list",
       "member":{"shape":"Contact"},
       "max":1,
-      "min":1
+      "min":0
     },
     "CountryCode":{
       "type":"string",
@@ -539,8 +556,7 @@
         "SupplierDomain",
         "SupplierIdentifier",
         "EinvoiceDeliveryEnabled",
-        "PurchaseOrderRetrievalEnabled",
-        "Contacts"
+        "PurchaseOrderRetrievalEnabled"
       ],
       "members":{
         "ProcurementPortalName":{"shape":"ProcurementPortalName"},
@@ -657,6 +673,19 @@
       "type":"list",
       "member":{"shape":"DiscountsBreakdownAmount"}
     },
+    "DocumentContent":{
+      "type":"string",
+      "max":10485760,
+      "min":1,
+      "sensitive":true
+    },
+    "DocumentFormat":{
+      "type":"string",
+      "enum":[
+        "UBL_2_1",
+        "CXML_1_2"
+      ]
+    },
     "EinvoiceDeliveryAttachmentType":{
       "type":"string",
       "enum":[
@@ -709,6 +738,12 @@
         "NOT_DELIVERED"
       ]
     },
+    "EinvoiceIdString":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"\\S+"
+    },
     "EmailString":{
       "type":"string",
       "max":1024,
@@ -755,6 +790,30 @@
         "InvoiceReceivers":{"shape":"AccountIdList"},
         "Accounts":{"shape":"AccountIdList"},
         "BillSourceAccounts":{"shape":"AccountIdList"}
+      }
+    },
+    "GetEinvoiceDocumentRequest":{
+      "type":"structure",
+      "required":[
+        "EinvoiceId",
+        "DocumentFormat"
+      ],
+      "members":{
+        "EinvoiceId":{"shape":"EinvoiceIdString"},
+        "DocumentFormat":{"shape":"DocumentFormat"}
+      }
+    },
+    "GetEinvoiceDocumentResponse":{
+      "type":"structure",
+      "required":[
+        "EinvoiceId",
+        "DocumentFormat",
+        "Document"
+      ],
+      "members":{
+        "EinvoiceId":{"shape":"EinvoiceIdString"},
+        "DocumentFormat":{"shape":"DocumentFormat"},
+        "Document":{"shape":"DocumentContent"}
       }
     },
     "GetInvoicePDFRequest":{
@@ -1140,7 +1199,8 @@
       "enum":[
         "SAP_BUSINESS_NETWORK",
         "COUPA",
-        "ZIP"
+        "ZIP",
+        "CUSTOM"
       ]
     },
     "ProcurementPortalPreference":{
@@ -1306,8 +1366,7 @@
       "required":[
         "ProcurementPortalPreferenceArn",
         "EinvoiceDeliveryEnabled",
-        "PurchaseOrderRetrievalEnabled",
-        "Contacts"
+        "PurchaseOrderRetrievalEnabled"
       ],
       "members":{
         "ProcurementPortalPreferenceArn":{"shape":"ProcurementPortalPreferenceArnString"},

@@ -249,6 +249,44 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getPolicy(array{policyArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getPolicyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getPolicyAsync(array{policyArn?: string, ...} $args = [])
+ * @method \Aws\Result getResilienceScore(array $args = [])
+ * @phpstan-method \Aws\Result getResilienceScore(array{
+ *     serviceArn?: string,
+ *     signals?: array{
+ *         failureModeAssessment?: array{
+ *             failureModeFindingSeverity?: array,
+ *             failureModeFindingResolutionRate?: array,
+ *             policyAchievability?: array,
+ *             failureModeAssessmentRecency?: array,
+ *             ...,
+ *         },
+ *         resilienceTesting?: array{testRunSuccessRate?: array, ...},
+ *         ...,
+ *     },
+ *     scoreThresholds?: array{good?: int, fair?: int, ...},
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise getResilienceScoreAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getResilienceScoreAsync(array{
+ *     serviceArn?: string,
+ *     signals?: array{
+ *         failureModeAssessment?: array{
+ *             failureModeFindingSeverity?: array,
+ *             failureModeFindingResolutionRate?: array,
+ *             policyAchievability?: array,
+ *             failureModeAssessmentRecency?: array,
+ *             ...,
+ *         },
+ *         resilienceTesting?: array{testRunSuccessRate?: array, ...},
+ *         ...,
+ *     },
+ *     scoreThresholds?: array{good?: int, fair?: int, ...},
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result getScoringConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result getScoringConfiguration(array{...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getScoringConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getScoringConfigurationAsync(array{...} $args = [])
  * @method \Aws\Result getService(array $args = [])
  * @phpstan-method \Aws\Result getService(array{serviceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getServiceAsync(array $args = [])
@@ -493,6 +531,24 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listServiceFunctions(array{serviceArn?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listServiceFunctionsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listServiceFunctionsAsync(array{serviceArn?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listServiceScoreEvents(array $args = [])
+ * @phpstan-method \Aws\Result listServiceScoreEvents(array{
+ *     serviceArn?: string,
+ *     startTime?: int|string|\DateTimeInterface,
+ *     endTime?: int|string|\DateTimeInterface,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listServiceScoreEventsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listServiceScoreEventsAsync(array{
+ *     serviceArn?: string,
+ *     startTime?: int|string|\DateTimeInterface,
+ *     endTime?: int|string|\DateTimeInterface,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listServiceTopologyEdges(array $args = [])
  * @phpstan-method \Aws\Result listServiceTopologyEdges(array{serviceArn?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listServiceTopologyEdgesAsync(array $args = [])
@@ -629,6 +685,42 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listUserJourneys(array{systemArn?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listUserJourneysAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listUserJourneysAsync(array{systemArn?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result putScoringConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result putScoringConfiguration(array{
+ *     status?: 'DISABLED'|'ENABLED',
+ *     scope?: 'ACCOUNT'|'ORG_STANDARD',
+ *     signals?: array{
+ *         failureModeAssessment?: array{
+ *             failureModeFindingSeverity?: array,
+ *             failureModeFindingResolutionRate?: array,
+ *             policyAchievability?: array,
+ *             failureModeAssessmentRecency?: array,
+ *             ...,
+ *         },
+ *         resilienceTesting?: array{testRunSuccessRate?: array, ...},
+ *         ...,
+ *     },
+ *     scoreThresholds?: array{good?: int, fair?: int, ...},
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putScoringConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putScoringConfigurationAsync(array{
+ *     status?: 'DISABLED'|'ENABLED',
+ *     scope?: 'ACCOUNT'|'ORG_STANDARD',
+ *     signals?: array{
+ *         failureModeAssessment?: array{
+ *             failureModeFindingSeverity?: array,
+ *             failureModeFindingResolutionRate?: array,
+ *             policyAchievability?: array,
+ *             failureModeAssessmentRecency?: array,
+ *             ...,
+ *         },
+ *         resilienceTesting?: array{testRunSuccessRate?: array, ...},
+ *         ...,
+ *     },
+ *     scoreThresholds?: array{good?: int, fair?: int, ...},
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result putTestSources(array $args = [])
  * @phpstan-method \Aws\Result putTestSources(array{
  *     testId?: string,

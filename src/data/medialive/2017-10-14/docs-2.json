@@ -4839,7 +4839,8 @@
         "InputSecurityGroup$Channels": "The list of channels currently using this Input Security Group as their channel security group.",
         "NodeInterfaceMapping$PhysicalInterfaceIpAddresses": "The IP addresses associated with the physical interface on the node hardware.",
         "UpdateChannel$ChannelSecurityGroups": "A list of IDs for all the Input Security Groups attached to the channel.",
-        "MediaConnectRouterGroupSettings$AvailabilityZones": "The names of the Availability Zones in which to write output to MediaConnect Router."
+        "MediaConnectRouterGroupSettings$AvailabilityZones": "The names of the Availability Zones in which to write output to MediaConnect Router.",
+        "MotionGraphicsOverlay$VideoDescriptionNames": "The names of the video descriptions this overlay is composited onto."
       }
     },
     "__longMin0Max1099511627775": {
@@ -5331,7 +5332,10 @@
         "MulticastSourceCreateRequest$SecondarySourceIp": "This represents the ip address of the device sending the secondary multicast stream.",
         "MulticastSourceCreateRequest$SecondaryUrl": "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.",
         "MulticastSourceUpdateRequest$SecondarySourceIp": "This represents the ip address of the device sending the secondary multicast stream.",
-        "MulticastSourceUpdateRequest$SecondaryUrl": "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from."
+        "MulticastSourceUpdateRequest$SecondaryUrl": "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.",
+        "MotionGraphicsOverlayActivateSettings$PasswordParam": "Key used to extract the password from EC2 Parameter store",
+        "MotionGraphicsOverlayActivateSettings$Url": "URI of the HTML5 content to be rendered into this overlay.",
+        "MotionGraphicsOverlayActivateSettings$Username": "Username if credentials are required to access a file. This must be a reference to an AWS parameter store name from which the password can be retrieved. AWS Parameter store format: \\\"ssm://<parameter name>\\\""
       }
     },
     "__stringMax1000": {
@@ -7989,8 +7993,39 @@
     "__integerMinNegative1": {
       "base": null,
       "refs": {
-        "AbWatermarkingCustomProfile$InitialOffset": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this paramter to -1 if there are no particular preferences.",
-        "AbWatermarkingVmaskProfile$InitialOffset": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this paramter to -1 if there are no particular preferences."
+        "AbWatermarkingCustomProfile$InitialOffset": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this parameter to -1 if there are no particular preferences.",
+        "AbWatermarkingVmaskProfile$InitialOffset": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this parameter to -1 if there are no particular preferences."
+      }
+    },
+    "MotionGraphicsOverlay": {
+      "base": "A named motion graphics overlay composited onto one or more named video descriptions (for example a Starfish\nsmart-crop rendition). An activate action references an overlay by name to give it its own HTML content; a\ndeactivate action clears every overlay.",
+      "refs": {
+        "__listOfMotionGraphicsOverlay$member": null
+      }
+    },
+    "MotionGraphicsOverlayActivateSettings": {
+      "base": "Settings to specify the content to render into one named motion graphics overlay.",
+      "refs": {
+        "__listOfMotionGraphicsOverlayActivateSettings$member": null
+      }
+    },
+    "__listOfMotionGraphicsOverlay": {
+      "base": null,
+      "refs": {
+        "MotionGraphicsConfiguration$MotionGraphicsOverlays": "Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each\noverlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame\noverlay."
+      }
+    },
+    "__listOfMotionGraphicsOverlayActivateSettings": {
+      "base": null,
+      "refs": {
+        "MotionGraphicsActivateScheduleActionSettings$Overlays": "Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry."
+      }
+    },
+    "__stringMin1Max64": {
+      "base": null,
+      "refs": {
+        "MotionGraphicsOverlay$Name": "A name for this overlay, unique within motionGraphicsOverlays. Schedule action overlays reference it by name.",
+        "MotionGraphicsOverlayActivateSettings$Name": "The name of a motion graphics overlay configured in encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the channel."
       }
     }
   },

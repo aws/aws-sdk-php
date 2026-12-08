@@ -42,6 +42,38 @@
       "error":{"httpStatusCode":403},
       "exception":true
     },
+    "AutomatedInteractionSummary":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Content":{"shape":"AutomatedInteractionSummaryContent"},
+        "Status":{"shape":"AutomatedInteractionSummaryStatus"},
+        "FailureCode":{"shape":"AutomatedInteractionSummaryFailureCode"}
+      }
+    },
+    "AutomatedInteractionSummaryContent":{
+      "type":"string",
+      "max":1762,
+      "min":1
+    },
+    "AutomatedInteractionSummaryFailureCode":{
+      "type":"string",
+      "enum":[
+        "QUOTA_EXCEEDED",
+        "INSUFFICIENT_CONVERSATION_CONTENT",
+        "FAILED_SAFETY_GUIDELINES",
+        "INVALID_ANALYSIS_CONFIGURATION",
+        "INTERNAL_ERROR",
+        "CRIS_ONLY_FEATURE"
+      ]
+    },
+    "AutomatedInteractionSummaryStatus":{
+      "type":"string",
+      "enum":[
+        "FAILED",
+        "COMPLETED"
+      ]
+    },
     "Categories":{
       "type":"structure",
       "required":[
@@ -50,7 +82,8 @@
       ],
       "members":{
         "MatchedCategories":{"shape":"MatchedCategories"},
-        "MatchedDetails":{"shape":"MatchedDetails"}
+        "MatchedDetails":{"shape":"MatchedDetails"},
+        "InteractionStage":{"shape":"InteractionStage"}
       }
     },
     "CategoriesAttributeAndCondition":{
@@ -118,7 +151,8 @@
         "ExtractionDefinitionName":{"shape":"ExtractionDefinitionName"},
         "ExtractionDefinitionDisplayLabel":{"shape":"ExtractionDefinitionDisplayLabel"},
         "ExtractedValues":{"shape":"ExtractedInformationValues"},
-        "FailureCode":{"shape":"ExtractedInformationFailureCode"}
+        "FailureCode":{"shape":"ExtractedInformationFailureCode"},
+        "InteractionStage":{"shape":"InteractionStage"}
       }
     },
     "ExtractedInformationContent":{
@@ -168,11 +202,26 @@
       "min":1,
       "pattern":".*\\S.*"
     },
+    "InputType":{
+      "type":"string",
+      "enum":[
+        "DTMF",
+        "VOICE"
+      ]
+    },
     "InstanceId":{
       "type":"string",
       "max":256,
       "min":1,
       "pattern":".*\\S.*"
+    },
+    "InteractionStage":{
+      "type":"string",
+      "enum":[
+        "AUTOMATED_INTERACTION",
+        "AGENT_INTERACTION",
+        "AFTER_CONTACT_WORK"
+      ]
     },
     "InternalServiceException":{
       "type":"structure",
@@ -311,7 +360,8 @@
         "INSUFFICIENT_CONVERSATION_CONTENT",
         "FAILED_SAFETY_GUIDELINES",
         "INVALID_ANALYSIS_CONFIGURATION",
-        "INTERNAL_ERROR"
+        "INTERNAL_ERROR",
+        "CRIS_ONLY_FEATURE"
       ]
     },
     "PostContactSummaryStatus":{
@@ -333,7 +383,8 @@
         "Transcript":{"shape":"Transcript"},
         "Categories":{"shape":"Categories"},
         "PostContactSummary":{"shape":"PostContactSummary"},
-        "ExtractedInformation":{"shape":"ExtractedInformation"}
+        "ExtractedInformation":{"shape":"ExtractedInformation"},
+        "AutomatedInteractionSummary":{"shape":"AutomatedInteractionSummary"}
       }
     },
     "RealtimeContactAnalysisSegments":{
@@ -421,7 +472,9 @@
         "EndOffsetMillis":{"shape":"OffsetMillis"},
         "Sentiment":{"shape":"SentimentValue"},
         "IssuesDetected":{"shape":"IssuesDetected"},
-        "LanguageCode":{"shape":"LanguageCode"}
+        "LanguageCode":{"shape":"LanguageCode"},
+        "InteractionStage":{"shape":"InteractionStage"},
+        "InputType":{"shape":"InputType"}
       }
     },
     "TranscriptContent":{

@@ -12797,6 +12797,10 @@
         "Username": {
           "shape": "__string",
           "locationName": "username"
+        },
+        "Overlays": {
+          "shape": "__listOfMotionGraphicsOverlayActivateSettings",
+          "locationName": "overlays"
         }
       }
     },
@@ -12810,6 +12814,10 @@
         "MotionGraphicsSettings": {
           "shape": "MotionGraphicsSettings",
           "locationName": "motionGraphicsSettings"
+        },
+        "MotionGraphicsOverlays": {
+          "shape": "__listOfMotionGraphicsOverlay",
+          "locationName": "motionGraphicsOverlays"
         }
       },
       "required": [
@@ -26482,6 +26490,63 @@
     },
     "__integerMinNegative1": {
       "type": "integer"
+    },
+    "MotionGraphicsOverlay": {
+      "type": "structure",
+      "members": {
+        "Name": {
+          "shape": "__stringMin1Max64",
+          "locationName": "name"
+        },
+        "VideoDescriptionNames": {
+          "shape": "__listOf__string",
+          "locationName": "videoDescriptionNames"
+        }
+      },
+      "required": [
+        "VideoDescriptionNames",
+        "Name"
+      ]
+    },
+    "MotionGraphicsOverlayActivateSettings": {
+      "type": "structure",
+      "members": {
+        "Name": {
+          "shape": "__stringMin1Max64",
+          "locationName": "name"
+        },
+        "PasswordParam": {
+          "shape": "__string",
+          "locationName": "passwordParam"
+        },
+        "Url": {
+          "shape": "__string",
+          "locationName": "url"
+        },
+        "Username": {
+          "shape": "__string",
+          "locationName": "username"
+        }
+      },
+      "required": [
+        "Url",
+        "Name"
+      ]
+    },
+    "__listOfMotionGraphicsOverlay": {
+      "type": "list",
+      "member": {
+        "shape": "MotionGraphicsOverlay"
+      }
+    },
+    "__listOfMotionGraphicsOverlayActivateSettings": {
+      "type": "list",
+      "member": {
+        "shape": "MotionGraphicsOverlayActivateSettings"
+      }
+    },
+    "__stringMin1Max64": {
+      "type": "string"
     }
   }
 }

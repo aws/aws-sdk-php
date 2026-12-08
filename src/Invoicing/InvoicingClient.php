@@ -33,7 +33,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \Aws\Result createProcurementPortalPreference(array $args = [])
  * @phpstan-method \Aws\Result createProcurementPortalPreference(array{
- *     ProcurementPortalName?: 'COUPA'|'SAP_BUSINESS_NETWORK'|'ZIP',
+ *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'SAP_BUSINESS_NETWORK'|'ZIP',
  *     BuyerDomain?: 'NetworkID',
  *     BuyerIdentifier?: string,
  *     EinvoiceDeliveryEmail?: string,
@@ -72,7 +72,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createProcurementPortalPreferenceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createProcurementPortalPreferenceAsync(array{
- *     ProcurementPortalName?: 'COUPA'|'SAP_BUSINESS_NETWORK'|'ZIP',
+ *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'SAP_BUSINESS_NETWORK'|'ZIP',
  *     BuyerDomain?: 'NetworkID',
  *     BuyerIdentifier?: string,
  *     EinvoiceDeliveryEmail?: string,
@@ -117,6 +117,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteProcurementPortalPreference(array{ProcurementPortalPreferenceArn?: string, ClientToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteProcurementPortalPreferenceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteProcurementPortalPreferenceAsync(array{ProcurementPortalPreferenceArn?: string, ClientToken?: string, ...} $args = [])
+ * @method \Aws\Result getEinvoiceDocument(array $args = [])
+ * @phpstan-method \Aws\Result getEinvoiceDocument(array{EinvoiceId?: string, DocumentFormat?: 'CXML_1_2'|'UBL_2_1', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getEinvoiceDocumentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getEinvoiceDocumentAsync(array{EinvoiceId?: string, DocumentFormat?: 'CXML_1_2'|'UBL_2_1', ...} $args = [])
  * @method \Aws\Result getInvoicePDF(array $args = [])
  * @phpstan-method \Aws\Result getInvoicePDF(array{InvoiceId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getInvoicePDFAsync(array $args = [])

@@ -19622,6 +19622,12 @@
       "max":5,
       "min":0
     },
+    "HiddenSpaceFeaturesList":{
+      "type":"list",
+      "member":{"shape":"SpaceFeature"},
+      "max":3,
+      "min":0
+    },
     "HolidayConfig":{
       "type":"list",
       "member":{"shape":"HolidayConfigAttributes"},
@@ -32372,6 +32378,14 @@
       "max":16384,
       "min":5
     },
+    "SpaceFeature":{
+      "type":"string",
+      "enum":[
+        "RemoteAccess",
+        "QuickStartTemplates",
+        "SharedSpaceCreation"
+      ]
+    },
     "SpaceIdleSettings":{
       "type":"structure",
       "members":{
@@ -33017,7 +33031,8 @@
         "HiddenAppTypes":{"shape":"HiddenAppTypesList"},
         "HiddenInstanceTypes":{"shape":"HiddenInstanceTypesList"},
         "HiddenSageMakerImageVersionAliases":{"shape":"HiddenSageMakerImageVersionAliasesList"},
-        "ExecutionRoleSessionNameMode":{"shape":"ExecutionRoleSessionNameMode"}
+        "ExecutionRoleSessionNameMode":{"shape":"ExecutionRoleSessionNameMode"},
+        "HiddenSpaceFeatures":{"shape":"HiddenSpaceFeaturesList"}
       }
     },
     "SubnetId":{

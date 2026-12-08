@@ -413,6 +413,7 @@
       "input":{"shape":"GetAccountSettingsRequest"},
       "output":{"shape":"GetAccountSettingsResponse"},
       "errors":[
+        {"shape":"InvalidParameterValueException"},
         {"shape":"ServiceException"},
         {"shape":"TooManyRequestsException"}
       ],
@@ -1434,6 +1435,7 @@
       "input":{"shape":"RemovePermissionRequest"},
       "errors":[
         {"shape":"InvalidParameterValueException"},
+        {"shape":"ResourceConflictException"},
         {"shape":"PublicPolicyException"},
         {"shape":"ServiceException"},
         {"shape":"TooManyRequestsException"},

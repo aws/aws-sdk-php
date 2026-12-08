@@ -3468,7 +3468,8 @@
       "type":"structure",
       "required":["destinationTableBucketARN"],
       "members":{
-        "destinationTableBucketARN":{"shape":"TableBucketARN"}
+        "destinationTableBucketARN":{"shape":"TableBucketARN"},
+        "metrics":{"shape":"ReplicationMetrics"}
       }
     },
     "ReplicationDestinationStatusModel":{
@@ -3503,6 +3504,20 @@
       "members":{
         "sourceTableARN":{"shape":"TableARN"}
       }
+    },
+    "ReplicationMetrics":{
+      "type":"structure",
+      "required":["status"],
+      "members":{
+        "status":{"shape":"ReplicationMetricsStatus"}
+      }
+    },
+    "ReplicationMetricsStatus":{
+      "type":"string",
+      "enum":[
+        "enabled",
+        "disabled"
+      ]
     },
     "ReplicationStatus":{
       "type":"string",

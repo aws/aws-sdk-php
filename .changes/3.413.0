@@ -1,0 +1,47 @@
+[
+    {
+        "type": "api-change",
+        "category": "Evs",
+        "description": "Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl."
+    },
+    {
+        "type": "api-change",
+        "category": "Lambda",
+        "description": "Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed."
+    },
+    {
+        "type": "api-change",
+        "category": "ConnectContactLens",
+        "description": "Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments."
+    },
+    {
+        "type": "api-change",
+        "category": "SageMaker",
+        "description": "Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio."
+    },
+    {
+        "type": "api-change",
+        "category": "S3Tables",
+        "description": "Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it."
+    },
+    {
+        "type": "api-change",
+        "category": "Invoicing",
+        "description": "Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences."
+    },
+    {
+        "type": "feature",
+        "category": "Startups",
+        "description": "Initial release of the AWS Startups service"
+    },
+    {
+        "type": "api-change",
+        "category": "Resiliencehubv2",
+        "description": "AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the \"Failed to complete\" test run status and a reasonCode field explaining why a test run did not pass."
+    },
+    {
+        "type": "api-change",
+        "category": "MediaLive",
+        "description": "AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions."
+    }
+]

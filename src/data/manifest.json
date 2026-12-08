@@ -3362,6 +3362,14 @@
         },
         "serviceIdentifier": "sso"
     },
+    "startups": {
+        "namespace": "Startups",
+        "versions": {
+            "latest": "2026-05-15",
+            "2026-05-15": "2026-05-15"
+        },
+        "serviceIdentifier": "startups"
+    },
     "states": {
         "namespace": "Sfn",
         "versions": {
