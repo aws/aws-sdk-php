@@ -15,6 +15,7 @@ use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\Aws\SigV4AuthScheme;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Client\Auth\AuthSchemeResolverInterface;
+use Smithy\Client\Config\ConfigSources;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
 use Smithy\Client\Interceptor\InterceptorChain;
 use Smithy\Client\Plugin\PluginState;
@@ -85,7 +86,7 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
         ?PluginState $pluginState = null,
         ?TransportInterface $transport = null,
         ?ServiceInterface $service = null,
-        ?bool $protocolIsExplicit = null,
+        ?array $configSources = null,
         ?string $endpoint = null
     ) {
         if ($resolvedSigningName === '') {
@@ -102,9 +103,10 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
             );
         }
 
-        [$region, $context] = self::resolveRegionAndContext(
+        [$region, $context, $configSources] = self::resolveRegionAndContext(
             $region,
-            $context
+            $context,
+            $configSources
         );
         if ($enableSigV4
             && !self::containsSigV4($supportedAuthSchemes)
@@ -144,7 +146,7 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             service: $service,
-            protocolIsExplicit: $protocolIsExplicit,
+            configSources: $configSources,
             endpoint: $endpoint
         );
     }
@@ -233,8 +235,7 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
                 : $this->getPluginState(),
             transport: $this->transportForCopy($overrides),
             service: $overrides['service'] ?? $this->service,
-            protocolIsExplicit: $overrides['protocolIsExplicit']
-                ?? $this->hasExplicitProtocol()
+            configSources: $this->configSourcesFor($overrides)
         );
     }
 
@@ -263,7 +264,7 @@ final class AwsDynamicClientConfig extends AbstractAwsClientConfig
                     HttpPathLabelPolicy::PreserveGreedySegments
                 )
             ),
-            'protocolIsExplicit' => false
+            'configSources' => ['protocol' => ConfigSources::Default]
         ]);
     }
 

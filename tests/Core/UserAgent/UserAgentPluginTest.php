@@ -397,7 +397,7 @@ final class UserAgentPluginTest extends TestCase
 
         $this->assertIsString($method->invoke(null, 'phpunit/phpunit'));
         $this->assertNull(
-            $method->invoke(null, 'aws/aws-sdk-php-not-installed')
+            $method->invoke(null, 'aws-sdk/not-installed')
         );
     }
 

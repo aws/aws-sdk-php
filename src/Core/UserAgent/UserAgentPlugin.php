@@ -37,7 +37,7 @@ final class UserAgentPlugin extends AbstractPlugin
     /** Metric ID for standard retry, the only supported retry mode. */
     private const STANDARD_RETRY_ID = 'E';
 
-    private const CORE_PACKAGE = 'aws/aws-sdk-php-core';
+    private const CORE_PACKAGE = 'aws-sdk/core';
     private const ROOT_PACKAGE = 'aws/aws-sdk-php';
     private const FALLBACK_VERSION = '4.0.0-dev';
     private const ILLEGAL = '/[^!#$%&\'*+\-.^_`|~0-9A-Za-z\/]/';
@@ -45,10 +45,9 @@ final class UserAgentPlugin extends AbstractPlugin
     /**
      * @var array<string, string> Namespace segment to package suffix.
      *
-     * SSO and SSO OIDC ship together as `aws/aws-sdk-php-sso-oidc`.
+     * SSO OIDC ships as `aws-sdk/sso-oidc`; SSO is its own `aws-sdk/sso`.
      */
     private const PACKAGE_SUFFIXES = [
-        'Sso' => 'sso-oidc',
         'SsoOidc' => 'sso-oidc',
     ];
 
@@ -177,7 +176,7 @@ final class UserAgentPlugin extends AbstractPlugin
             ->getTraitById(self::SERVICE_TRAIT)['sdkId'] ?? $service->getName();
         $segments = \explode('\\', $service::class);
         $segment = $segments[1] ?? '';
-        $package = 'aws/aws-sdk-php-'
+        $package = 'aws-sdk/'
             . (self::PACKAGE_SUFFIXES[$segment] ?? \strtolower($segment));
         $version = self::packageVersion($package)
             ?? $service->getVersion();

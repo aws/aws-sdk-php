@@ -7,18 +7,32 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.2",
-        "smithy/auth": "^0.1.0-RC.7",
-        "smithy/client": "^0.1.0-RC.7",
-        "smithy/core": "^0.1.0-RC.7",
-        "smithy/http": "^0.1.0-RC.7",
-        "smithy/protocol": "^0.1.0-RC.7",
-        "smithy/protocol-aws": "^0.1.0-RC.7"
+        "smithy/auth": "^0.1.0-RC.8",
+        "smithy/client": "^0.1.0-RC.8",
+        "smithy/core": "^0.1.0-RC.8",
+        "smithy/http": "^0.1.0-RC.8",
+        "smithy/protocol": "^0.1.0-RC.8",
+        "smithy/protocol-aws": "^0.1.0-RC.8"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.3",
         "phpunit/phpunit": "^11.0",
-        "smithy/async": "^0.1.0-RC.7",
-        "smithy/codegen": "^0.1.0-RC.7"
+        "smithy/async": "^0.1.0-RC.8",
+        "smithy/codegen": "^0.1.0-RC.8"
+    },
+    "replace": {
+        "aws-sdk/core": "self.version",
+        "aws-sdk/credentials": "self.version",
+        "aws-sdk/s3": "self.version",
+        "aws-sdk/sts": "self.version",
+        "aws-sdk/lambda": "self.version",
+        "aws-sdk/ec2": "self.version",
+        "aws-sdk/sso": "self.version",
+        "aws-sdk/sso-oidc": "self.version",
+        "aws-sdk/sns": "self.version",
+        "aws-sdk/sesv2": "self.version",
+        "aws-sdk/iam": "self.version",
+        "aws-sdk/sqs": "self.version"
     },
     "autoload": {
         "psr-4": {

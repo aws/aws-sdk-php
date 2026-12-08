@@ -1,5 +1,5 @@
 {
-    "name": "aws/aws-sdk-php-lambda",
+    "name": "aws-sdk/lambda",
     "description": "AWS Lambda client for the AWS SDK for PHP V4.",
     "type": "library",
     "homepage": "https://github.com/aws/aws-sdk-php",
@@ -9,14 +9,14 @@
         "source": "https://github.com/aws/aws-sdk-php"
     },
     "require": {
-        "aws/aws-sdk-php-core": "self.version",
+        "aws-sdk/core": "self.version",
         "php": ">=8.2",
-        "smithy/auth": "^0.1.0-RC.7",
-        "smithy/client": "^0.1.0-RC.7",
-        "smithy/core": "^0.1.0-RC.7",
-        "smithy/http": "^0.1.0-RC.7",
-        "smithy/protocol": "^0.1.0-RC.7",
-        "smithy/protocol-aws": "^0.1.0-RC.7"
+        "smithy/auth": "^0.1.0-RC.8",
+        "smithy/client": "^0.1.0-RC.8",
+        "smithy/core": "^0.1.0-RC.8",
+        "smithy/http": "^0.1.0-RC.8",
+        "smithy/protocol": "^0.1.0-RC.8",
+        "smithy/protocol-aws": "^0.1.0-RC.8"
     },
     "autoload": {
         "psr-4": {

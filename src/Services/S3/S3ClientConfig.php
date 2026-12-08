@@ -129,13 +129,14 @@ final class S3ClientConfig extends AbstractAwsClientConfig
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
-        ?bool $protocolIsExplicit = null,
+        ?array $configSources = null,
         ?string $endpoint = null,
         ?EndpointResolverInterface $endpointResolver = null
     ) {
-        [$region, $context] = self::resolveRegionAndContext(
+        [$region, $context, $configSources] = self::resolveRegionAndContext(
             $region,
-            $context
+            $context,
+            $configSources
         );
 
         $effectiveSigningRegion = $signingRegion ?? $region;
@@ -173,7 +174,7 @@ final class S3ClientConfig extends AbstractAwsClientConfig
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             service: $service,
-            protocolIsExplicit: $protocolIsExplicit,
+            configSources: $configSources,
             endpoint: $endpoint,
             endpointResolver: $endpointResolver
         );
@@ -289,8 +290,7 @@ final class S3ClientConfig extends AbstractAwsClientConfig
             service: \array_key_exists('service', $overrides)
                 ? $overrides['service']
                 : $this->service,
-            protocolIsExplicit: $overrides['protocolIsExplicit']
-                ?? $this->hasExplicitProtocol(),
+            configSources: $this->configSourcesFor($overrides),
             endpointResolver: $this->endpointResolverForCopy($overrides)
         );
     }

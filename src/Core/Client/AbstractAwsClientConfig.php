@@ -13,6 +13,7 @@ use Aws\Core\Checksum\RequestChecksumCalculation;
 use Aws\Core\Checksum\ResponseChecksumValidation;
 use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
+use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\DefaultCredentialChain;
 use Aws\Core\Endpoint\Bytecode\AwsOpcodeHandler;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
@@ -27,6 +28,7 @@ use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResolvers;
 use Smithy\Client\AbstractClientConfig;
 use Smithy\Client\Auth\AuthSchemeResolverInterface;
+use Smithy\Client\Config\ConfigSources;
 use Smithy\Client\Endpoint\Bytecode\Bytecode;
 use Smithy\Client\Endpoint\Bytecode\BytecodeEndpointResolver;
 use Smithy\Client\Endpoint\EndpointResolverInterface;
@@ -183,7 +185,10 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
      *     modeled protocol when no explicit implementation is configured.
      * @param string|null $protocolId Explicit modeled protocol shape ID.
      * @param ServiceInterface|null $service Runtime service metadata.
-     * @param bool|null $protocolIsExplicit Internal protocol provenance.
+     * @param array<string, ConfigSources>|null $configSources Internal
+     *     source map threaded through {@see copyWith()}. Keys absent from
+     *     the map record where this constructor found the value: code,
+     *     environment, shared config file or default.
      * @param string|null $endpoint Endpoint URL. With endpoint rules, it is
      *     the `Endpoint` rule input, kept in `context` so copies carry it.
      *     With no endpoint rules, every operation goes to this URL.
@@ -220,19 +225,46 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
-        ?bool $protocolIsExplicit = null,
+        ?array $configSources = null,
         ?string $endpoint = null,
         ?EndpointResolverInterface $endpointResolver = null
     ) {
-        [$resolvedRegion, $context] = self::resolveRegionAndContext(
-            $region,
-            $context
-        );
+        [$resolvedRegion, $context, $configSources] =
+            self::resolveRegionAndContext($region, $context, $configSources);
         $configResolver = new AwsClientConfigResolver();
         $awsContext = $configResolver->storedContextFromContext($context);
         if (!$awsContext instanceof AwsClientConfigContext) {
             throw new \LogicException('AWS client config context was not initialized.');
         }
+
+        $configSources = self::recordConfigSources(
+            $configSources,
+            $awsContext,
+            $context,
+            [
+                'credentials' => $credentials !== null,
+                'userAgentAppId' => $userAgentAppId !== null
+                    && $userAgentAppId !== '',
+                'authSchemePreference' => $authSchemePreference !== null,
+                'retryMode' => $retryMode !== null,
+                'maxAttempts' => $maxAttempts !== null,
+                'requestChecksumCalculation' =>
+                    $requestChecksumCalculation !== null
+                    || isset($context[
+                        self::EXPLICIT_REQUEST_CHECKSUM_CALCULATION_KEY
+                    ]),
+                'responseChecksumValidation' =>
+                    $responseChecksumValidation !== null
+                    || isset($context[
+                        self::EXPLICIT_RESPONSE_CHECKSUM_VALIDATION_KEY
+                    ]),
+                'retryStrategy' => $retryStrategy !== null,
+                'useFips' => $useFips,
+                'useDualStack' => $useDualStack,
+                'endpoint' => $endpoint !== null
+                    || $endpointResolver !== null,
+            ]
+        );
 
         // The default chain is built on the first signed call, so clients
         // that never sign do not build it.
@@ -357,7 +389,7 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
             ]),
             service: $service,
             pluginState: $pluginState,
-            protocolIsExplicit: $protocolIsExplicit,
+            configSources: $configSources,
             endpoint: $endpoint
         );
     }
@@ -554,7 +586,14 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
                     : RequestChecksumCalculation::fromString($setting);
         }
 
-        return $this->copyWithContext($context);
+        return $this->copyWithContext($context, [
+            'configSources' => [
+                'requestChecksumCalculation' => $this->checksumSource(
+                    'requestChecksumCalculation',
+                    $setting !== null
+                )
+            ]
+        ]);
     }
 
     public function withResponseChecksumValidation(
@@ -574,7 +613,14 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
                     : ResponseChecksumValidation::fromString($setting);
         }
 
-        return $this->copyWithContext($context);
+        return $this->copyWithContext($context, [
+            'configSources' => [
+                'responseChecksumValidation' => $this->checksumSource(
+                    'responseChecksumValidation',
+                    $setting !== null
+                )
+            ]
+        ]);
     }
 
     public function withResolvedChecksumSettings(
@@ -624,28 +670,106 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
             ...$this->context,
             self::EXPLICIT_RETRY_STRATEGY_CONTEXT_KEY => false
         ], [
-            'retryStrategy' => $strategy
+            'retryStrategy' => $strategy,
+            'configSources' => ['retryStrategy' => ConfigSources::Default]
         ]);
     }
 
     /**
      * Build and store the shared AWS context, then resolve the region if needed.
      *
+     * The third element is `$configSources` with the region source added
+     * when the map does not hold one yet.
+     *
      * @param array<string, mixed> $context
-     * @return array{0:string, 1:array<string, mixed>}
+     * @param array<string, ConfigSources>|null $configSources
+     *
+     * @return array{0:string, 1:array<string, mixed>, 2:array<string, ConfigSources>}
      */
     protected static function resolveRegionAndContext(
         ?string $region,
-        array $context
+        array $context,
+        ?array $configSources = null
     ): array
     {
         $resolver = new AwsClientConfigResolver();
         $awsContext = $resolver->buildContext($context);
+        $configSources ??= [];
+        $configSources['region'] ??= $region !== null
+            ? ConfigSources::Code
+            : $resolver->resolveConfigSource($awsContext, 'region');
 
         return [
             $region ?? $resolver->resolveRegion($awsContext),
-            $resolver->storeContext($context, $awsContext)
+            $resolver->storeContext($context, $awsContext),
+            $configSources
         ];
+    }
+
+    /**
+     * Add the source of each setting the map does not hold yet.
+     *
+     * @param array<string, ConfigSources> $sources
+     * @param array<string, mixed> $context
+     * @param array<string, bool> $setInCode Setting name to whether the
+     *     caller passed it in code.
+     *
+     * @return array<string, ConfigSources>
+     */
+    private static function recordConfigSources(
+        array $sources,
+        AwsClientConfigContext $awsContext,
+        array $context,
+        array $setInCode
+    ): array
+    {
+        $resolver = new AwsClientConfigResolver();
+        foreach ($setInCode as $key => $isSetInCode) {
+            $sources[$key] ??= $isSetInCode
+                ? ConfigSources::Code
+                : $resolver->resolveConfigSource($awsContext, $key);
+        }
+        $profile = $context[AwsCredentialChainContext::PROFILE_NAME_OVERRIDE]
+            ?? null;
+        $sources['profile'] ??= \is_string($profile) && $profile !== ''
+            ? ConfigSources::Code
+            : $resolver->resolveConfigSource($awsContext, 'profile');
+
+        return $sources;
+    }
+
+    /**
+     * Source of a checksum setting that was reset or set on a copy.
+     */
+    private function checksumSource(string $key, bool $setInCode): ConfigSources
+    {
+        if ($setInCode) {
+            return ConfigSources::Code;
+        }
+
+        $resolver = new AwsClientConfigResolver();
+        $awsContext = $resolver->storedContext($this);
+
+        return $awsContext === null
+            ? ConfigSources::Default
+            : $resolver->resolveConfigSource($awsContext, $key);
+    }
+
+    /**
+     * @param array<string, mixed> $overrides
+     *
+     * @return array<string, ConfigSources>
+     */
+    protected function configSourcesFor(array $overrides): array
+    {
+        if (isset($overrides['endpointResolver'])) {
+            $overrides['configSources'] = [
+                'endpoint' => ConfigSources::Code,
+                ...($overrides['configSources'] ?? [])
+            ];
+        }
+
+        return parent::configSourcesFor($overrides);
     }
 
     /**

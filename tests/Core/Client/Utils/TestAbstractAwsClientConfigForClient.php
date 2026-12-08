@@ -90,8 +90,7 @@ final class TestAbstractAwsClientConfigForClient extends AbstractAwsClientConfig
                 ? $overrides['protocolId']
                 : $this->protocolId,
             service: $overrides['service'] ?? $this->service,
-            protocolIsExplicit: $overrides['protocolIsExplicit']
-                ?? $this->hasExplicitProtocol(),
+            configSources: $this->configSourcesFor($overrides),
             endpointResolver: $this->endpointResolverForCopy($overrides)
         );
     }

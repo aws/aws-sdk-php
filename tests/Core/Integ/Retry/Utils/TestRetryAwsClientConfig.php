@@ -44,7 +44,7 @@ final class TestRetryAwsClientConfig extends AbstractAwsClientConfig
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
-        ?bool $protocolIsExplicit = null
+        ?array $configSources = null
     ) {
         parent::__construct(
             region: $region,
@@ -63,7 +63,7 @@ final class TestRetryAwsClientConfig extends AbstractAwsClientConfig
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             service: $service,
-            protocolIsExplicit: $protocolIsExplicit
+            configSources: $configSources
         );
     }
 
@@ -151,12 +151,7 @@ final class TestRetryAwsClientConfig extends AbstractAwsClientConfig
             service: \array_key_exists('service', $overrides)
                 ? $overrides['service']
                 : $this->service,
-            protocolIsExplicit: \array_key_exists(
-                'protocolIsExplicit',
-                $overrides
-            )
-                ? $overrides['protocolIsExplicit']
-                : null
+            configSources: $this->configSourcesFor($overrides)
         );
     }
 }

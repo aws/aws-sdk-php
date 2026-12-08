@@ -19,6 +19,7 @@ use Aws\Core\Credentials\AwsProfile;
 use Aws\Core\Credentials\Provider\SharedConfigProvider;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\IdentityChainInterface;
+use Smithy\Client\Config\ConfigSources;
 use Smithy\Client\Plugin\RequestCompressionPlugin as CompressionPlugin;
 use Smithy\Client\Retry\StandardRetryStrategy;
 
@@ -44,6 +45,34 @@ final class AwsClientConfigResolver
         'AWS_DISABLE_REQUEST_COMPRESSION';
     public const ENV_REQUEST_MIN_COMPRESSION_SIZE_BYTES =
         'AWS_REQUEST_MIN_COMPRESSION_SIZE_BYTES';
+
+    /**
+     * Settings that environment variables or the shared config file can
+     * set: setting name to the environment variable names and the profile
+     * key. Values and sources both come from this table.
+     */
+    private const SETTINGS = [
+        'region' => [
+            [self::ENV_REGION, self::ENV_DEFAULT_REGION],
+            'region'
+        ],
+        'profile' => [[SharedConfigProvider::ENV_PROFILE], null],
+        'userAgentAppId' => [[self::ENV_UA_APP_ID], 'sdk_ua_app_id'],
+        'authSchemePreference' => [
+            [self::ENV_AUTH_SCHEME_PREFERENCE],
+            'auth_scheme_preference'
+        ],
+        'retryMode' => [[self::ENV_RETRY_MODE], 'retry_mode'],
+        'maxAttempts' => [[self::ENV_MAX_ATTEMPTS], 'max_attempts'],
+        'requestChecksumCalculation' => [
+            [self::ENV_REQUEST_CHECKSUM_CALCULATION],
+            'request_checksum_calculation'
+        ],
+        'responseChecksumValidation' => [
+            [self::ENV_RESPONSE_CHECKSUM_VALIDATION],
+            'response_checksum_validation'
+        ],
+    ];
 
     /**
      * Build the AWS config context for one client.
@@ -93,11 +122,9 @@ final class AwsClientConfigResolver
      */
     public function resolveRegion(AwsClientConfigContext $context): string
     {
-        $region = $context->env(self::ENV_REGION)
-            ?? $context->env(self::ENV_DEFAULT_REGION)
-            ?? $context->profile?->get('region');
-        if ($region !== null) {
-            return $region;
+        $found = $this->lookup($context, 'region');
+        if ($found !== null) {
+            return $found[0];
         }
 
         throw new \InvalidArgumentException(
@@ -112,17 +139,11 @@ final class AwsClientConfigResolver
      */
     public function resolveRetryMode(AwsClientConfigContext $context): string
     {
-        $envRetryMode = $context->env(self::ENV_RETRY_MODE);
-        if ($envRetryMode !== null) {
-            return $this->normalizeRetryMode($envRetryMode);
-        }
+        $found = $this->lookup($context, 'retryMode');
 
-        $profileRetryMode = $context->profile?->get('retry_mode');
-        if ($profileRetryMode !== null) {
-            return $this->normalizeRetryMode($profileRetryMode);
-        }
-
-        return 'standard';
+        return $found !== null
+            ? $this->normalizeRetryMode($found[0])
+            : 'standard';
     }
 
     /**
@@ -136,17 +157,11 @@ final class AwsClientConfigResolver
         ?string $explicit
     ): ?string
     {
-        foreach ([
-            $explicit,
-            $context->env(self::ENV_UA_APP_ID),
-            $context->profile?->get('sdk_ua_app_id')
-        ] as $candidate) {
-            if ($candidate !== null && $candidate !== '') {
-                return $candidate;
-            }
+        if ($explicit !== null && $explicit !== '') {
+            return $explicit;
         }
 
-        return null;
+        return $this->lookup($context, 'userAgentAppId')[0] ?? null;
     }
 
     /**
@@ -157,19 +172,13 @@ final class AwsClientConfigResolver
         string $signingName
     ): int
     {
-        $envMaxAttempts = $context->env(self::ENV_MAX_ATTEMPTS);
-        if ($envMaxAttempts !== null) {
+        $found = $this->lookup($context, 'maxAttempts');
+        if ($found !== null) {
             return $this->parseMaxAttempts(
-                $envMaxAttempts,
-                'environment variable ' . self::ENV_MAX_ATTEMPTS
-            );
-        }
-
-        $profileMaxAttempts = $context->profile?->get('max_attempts');
-        if ($profileMaxAttempts !== null) {
-            return $this->parseMaxAttempts(
-                $profileMaxAttempts,
-                'shared config max_attempts'
+                $found[0],
+                $found[1] === ConfigSources::Environment
+                    ? 'environment variable ' . self::ENV_MAX_ATTEMPTS
+                    : 'shared config max_attempts'
             );
         }
 
@@ -185,26 +194,18 @@ final class AwsClientConfigResolver
         AwsClientConfigContext $context
     ): array
     {
-        $envValue = $context->env(self::ENV_AUTH_SCHEME_PREFERENCE);
-        if ($envValue !== null) {
-            return $this->parseAuthSchemePreference(
-                $envValue,
-                'environment variable '
+        $found = $this->lookup($context, 'authSchemePreference');
+        if ($found === null) {
+            return [];
+        }
+
+        return $this->parseAuthSchemePreference(
+            $found[0],
+            $found[1] === ConfigSources::Environment
+                ? 'environment variable '
                     . self::ENV_AUTH_SCHEME_PREFERENCE
-            );
-        }
-
-        $profileValue = $context->profile?->get(
-            'auth_scheme_preference'
+                : 'shared config auth_scheme_preference'
         );
-        if ($profileValue !== null) {
-            return $this->parseAuthSchemePreference(
-                $profileValue,
-                'shared config auth_scheme_preference'
-            );
-        }
-
-        return [];
     }
 
     /**
@@ -214,21 +215,11 @@ final class AwsClientConfigResolver
         AwsClientConfigContext $context
     ): RequestChecksumCalculation
     {
-        $envValue = $context->env(
-            self::ENV_REQUEST_CHECKSUM_CALCULATION
-        );
-        if ($envValue !== null) {
-            return RequestChecksumCalculation::fromString($envValue);
-        }
+        $found = $this->lookup($context, 'requestChecksumCalculation');
 
-        $profileValue = $context->profile?->get(
-            'request_checksum_calculation'
-        );
-        if ($profileValue !== null) {
-            return RequestChecksumCalculation::fromString($profileValue);
-        }
-
-        return RequestChecksumCalculation::WHEN_SUPPORTED;
+        return $found !== null
+            ? RequestChecksumCalculation::fromString($found[0])
+            : RequestChecksumCalculation::WHEN_SUPPORTED;
     }
 
     /**
@@ -238,21 +229,27 @@ final class AwsClientConfigResolver
         AwsClientConfigContext $context
     ): ResponseChecksumValidation
     {
-        $envValue = $context->env(
-            self::ENV_RESPONSE_CHECKSUM_VALIDATION
-        );
-        if ($envValue !== null) {
-            return ResponseChecksumValidation::fromString($envValue);
-        }
+        $found = $this->lookup($context, 'responseChecksumValidation');
 
-        $profileValue = $context->profile?->get(
-            'response_checksum_validation'
-        );
-        if ($profileValue !== null) {
-            return ResponseChecksumValidation::fromString($profileValue);
-        }
+        return $found !== null
+            ? ResponseChecksumValidation::fromString($found[0])
+            : ResponseChecksumValidation::WHEN_SUPPORTED;
+    }
 
-        return ResponseChecksumValidation::WHEN_SUPPORTED;
+    /**
+     * Return where a setting that was not passed in code comes from.
+     *
+     * Order: environment variable, shared config file, default. Empty
+     * values count as absent, the same as when the value is resolved.
+     *
+     * @internal
+     */
+    public function resolveConfigSource(
+        AwsClientConfigContext $context,
+        string $key
+    ): ConfigSources
+    {
+        return $this->lookup($context, $key)[1] ?? ConfigSources::Default;
     }
 
     /**
@@ -428,7 +425,9 @@ final class AwsClientConfigResolver
             return $profileName;
         }
 
-        return $env[SharedConfigProvider::ENV_PROFILE] ?? 'default';
+        $envProfile = $env[SharedConfigProvider::ENV_PROFILE] ?? '';
+
+        return $envProfile !== '' ? $envProfile : 'default';
     }
 
     /**
@@ -473,6 +472,34 @@ final class AwsClientConfigResolver
         }
 
         return $profileFile->getProfile($profileName);
+    }
+
+    /**
+     * Find the first non-empty environment or profile value of a setting.
+     *
+     * @return array{0:string, 1:ConfigSources}|null The value and the
+     *     source that supplied it, or null when neither holds one.
+     */
+    private function lookup(
+        AwsClientConfigContext $context,
+        string $key
+    ): ?array
+    {
+        [$envNames, $profileKey] = self::SETTINGS[$key];
+        foreach ($envNames as $name) {
+            $value = $context->env($name);
+            if ($value !== null && $value !== '') {
+                return [$value, ConfigSources::Environment];
+            }
+        }
+
+        $value = $profileKey === null
+            ? null
+            : $context->profile?->get($profileKey);
+
+        return $value !== null && $value !== ''
+            ? [$value, ConfigSources::ConfigFile]
+            : null;
     }
 
     private function normalizeRetryMode(string $retryMode): string
