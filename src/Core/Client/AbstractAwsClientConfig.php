@@ -15,7 +15,6 @@ use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\DefaultCredentialChain;
-use Aws\Core\Credentials\Provider\SharedConfigProvider;
 use Aws\Core\Endpoint\Bytecode\AwsOpcodeHandler;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\Aws\SigV4AuthScheme;
@@ -82,45 +81,6 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
         'aws.resolvedResponseChecksumValidation';
     private const SUPPORTS_FLEXIBLE_CHECKSUMS_KEY =
         'aws.supportsFlexibleChecksums';
-
-    /**
-     * Settings that environment variables or the shared config file can
-     * set: setting name to the environment variable names and the profile key.
-     */
-    private const SOURCE_LOOKUPS = [
-        'region' => [
-            [
-                AwsClientConfigResolver::ENV_REGION,
-                AwsClientConfigResolver::ENV_DEFAULT_REGION
-            ],
-            'region'
-        ],
-        'profile' => [[SharedConfigProvider::ENV_PROFILE], null],
-        'userAgentAppId' => [
-            [AwsClientConfigResolver::ENV_UA_APP_ID],
-            'sdk_ua_app_id'
-        ],
-        'authSchemePreference' => [
-            [AwsClientConfigResolver::ENV_AUTH_SCHEME_PREFERENCE],
-            'auth_scheme_preference'
-        ],
-        'retryMode' => [
-            [AwsClientConfigResolver::ENV_RETRY_MODE],
-            'retry_mode'
-        ],
-        'maxAttempts' => [
-            [AwsClientConfigResolver::ENV_MAX_ATTEMPTS],
-            'max_attempts'
-        ],
-        'requestChecksumCalculation' => [
-            [AwsClientConfigResolver::ENV_REQUEST_CHECKSUM_CALCULATION],
-            'request_checksum_calculation'
-        ],
-        'responseChecksumValidation' => [
-            [AwsClientConfigResolver::ENV_RESPONSE_CHECKSUM_VALIDATION],
-            'response_checksum_validation'
-        ],
-    ];
 
     /**
      * Endpoint rules wire names mapped to modeled AWS auth scheme IDs.
@@ -737,7 +697,7 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
         $configSources ??= [];
         $configSources['region'] ??= $region !== null
             ? ConfigSources::Code
-            : self::lookupSource($awsContext, 'region');
+            : $resolver->resolveConfigSource($awsContext, 'region');
 
         return [
             $region ?? $resolver->resolveRegion($awsContext),
@@ -763,47 +723,19 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
         array $setInCode
     ): array
     {
+        $resolver = new AwsClientConfigResolver();
         foreach ($setInCode as $key => $isSetInCode) {
             $sources[$key] ??= $isSetInCode
                 ? ConfigSources::Code
-                : self::lookupSource($awsContext, $key);
+                : $resolver->resolveConfigSource($awsContext, $key);
         }
         $profile = $context[AwsCredentialChainContext::PROFILE_NAME_OVERRIDE]
             ?? null;
         $sources['profile'] ??= \is_string($profile) && $profile !== ''
             ? ConfigSources::Code
-            : self::lookupSource($awsContext, 'profile');
+            : $resolver->resolveConfigSource($awsContext, 'profile');
 
         return $sources;
-    }
-
-    /**
-     * Find where a setting that was not passed in code comes from.
-     *
-     * Order: environment variable, shared config file, default.
-     */
-    private static function lookupSource(
-        AwsClientConfigContext $awsContext,
-        string $key
-    ): ConfigSources
-    {
-        $lookup = self::SOURCE_LOOKUPS[$key] ?? null;
-        if ($lookup === null) {
-            return ConfigSources::Default;
-        }
-
-        [$envNames, $profileKey] = $lookup;
-        foreach ($envNames as $name) {
-            if ($awsContext->env($name) !== null) {
-                return ConfigSources::Environment;
-            }
-        }
-
-        $value = $profileKey === null
-            ? null
-            : $awsContext->profile?->get($profileKey);
-
-        return $value !== null ? ConfigSources::ConfigFile : ConfigSources::Default;
     }
 
     /**
@@ -815,12 +747,12 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
             return ConfigSources::Code;
         }
 
-        $awsContext = (new AwsClientConfigResolver())
-            ->storedContext($this);
+        $resolver = new AwsClientConfigResolver();
+        $awsContext = $resolver->storedContext($this);
 
         return $awsContext === null
             ? ConfigSources::Default
-            : self::lookupSource($awsContext, $key);
+            : $resolver->resolveConfigSource($awsContext, $key);
     }
 
     /**

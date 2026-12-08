@@ -10,8 +10,12 @@ declare(strict_types=1);
 namespace Aws\Tests\Core\Client;
 
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Core\Client\AwsClientConfigContext;
+use Aws\Core\Client\AwsClientConfigResolver;
+use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
+use Aws\Core\Credentials\AwsProfile;
 use Aws\Core\Credentials\DefaultCredentialChain;
 use Aws\Tests\Core\Client\Utils\NoopAwsClient;
 use Aws\Tests\Core\Client\Utils\TestAbstractAwsClientConfigForClient;
@@ -21,6 +25,7 @@ use Aws\Tests\Core\Integ\Retry\Utils\{
     TestOperation
 };
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\SigV4AuthScheme;
@@ -390,6 +395,183 @@ final class AbstractAwsClientConfigTest extends TestCase
                 );
             }
         });
+    }
+
+    /**
+     * Setting name, environment variable, valid environment value, config
+     * file key, config file value and the value passed in code.
+     *
+     * @return array<string, array{0:string, 1:string, 2:string, 3:?string, 4:?string, 5:mixed}>
+     */
+    public static function envBackedSettingsProvider(): array
+    {
+        return [
+            'region' => [
+                'region', 'AWS_REGION', 'us-east-2', 'region', 'us-west-1',
+                'us-west-2'
+            ],
+            'profile' => [
+                'profile', 'AWS_PROFILE', 'default', null, null, null
+            ],
+            'userAgentAppId' => [
+                'userAgentAppId', 'AWS_SDK_UA_APP_ID', 'env-app',
+                'sdk_ua_app_id', 'file-app', 'code-app'
+            ],
+            'authSchemePreference' => [
+                'authSchemePreference', 'AWS_AUTH_SCHEME_PREFERENCE',
+                'sigv4', 'auth_scheme_preference', 'sigv4', ['sigv4']
+            ],
+            'retryMode' => [
+                'retryMode', 'AWS_RETRY_MODE', 'standard', 'retry_mode',
+                'standard', 'standard'
+            ],
+            'maxAttempts' => [
+                'maxAttempts', 'AWS_MAX_ATTEMPTS', '3', 'max_attempts', '4',
+                2
+            ],
+            'requestChecksumCalculation' => [
+                'requestChecksumCalculation',
+                'AWS_REQUEST_CHECKSUM_CALCULATION', 'when_required',
+                'request_checksum_calculation', 'when_required',
+                'when_required'
+            ],
+            'responseChecksumValidation' => [
+                'responseChecksumValidation',
+                'AWS_RESPONSE_CHECKSUM_VALIDATION', 'when_required',
+                'response_checksum_validation', 'when_required',
+                'when_required'
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, array{0:string, 1:string, 2:string, 3:?string, 4:?string, 5:mixed}>
+     */
+    public static function settingsWithDefaultProvider(): array
+    {
+        $settings = self::envBackedSettingsProvider();
+        unset($settings['region']);
+
+        return $settings;
+    }
+
+    /**
+     * @return array<string, array{0:string, 1:string, 2:string, 3:?string, 4:?string, 5:mixed}>
+     */
+    public static function settingsWithConfigFileProvider(): array
+    {
+        $settings = self::envBackedSettingsProvider();
+        unset($settings['profile']);
+
+        return $settings;
+    }
+
+    /**
+     * @return array<string, array{0:string, 1:string, 2:string, 3:?string, 4:?string, 5:mixed}>
+     */
+    public static function settingsWithCodeProvider(): array
+    {
+        return self::settingsWithConfigFileProvider();
+    }
+
+    #[DataProvider('settingsWithDefaultProvider')]
+    public function testEmptyEnvironmentValueWithoutFileValueRecordsDefault(
+        string $key,
+        string $envName
+    ): void
+    {
+        $config = $this->createSnapshotConfig($key, [$envName => ''], []);
+
+        $this->assertSame(ConfigSources::Default, $config->getConfigSource($key));
+    }
+
+    #[DataProvider('settingsWithConfigFileProvider')]
+    public function testEmptyEnvironmentValueWithFileValueRecordsConfigFile(
+        string $key,
+        string $envName,
+        string $envValue,
+        string $fileKey,
+        string $fileValue
+    ): void
+    {
+        $config = $this->createSnapshotConfig(
+            $key,
+            [$envName => ''],
+            [$fileKey => $fileValue]
+        );
+
+        $this->assertSame(ConfigSources::ConfigFile, $config->getConfigSource($key));
+    }
+
+    #[DataProvider('envBackedSettingsProvider')]
+    public function testValidEnvironmentValueRecordsEnvironment(
+        string $key,
+        string $envName,
+        string $envValue
+    ): void
+    {
+        $config = $this->createSnapshotConfig($key, [$envName => $envValue], []);
+
+        $this->assertSame(ConfigSources::Environment, $config->getConfigSource($key));
+    }
+
+    #[DataProvider('settingsWithCodeProvider')]
+    public function testValueInCodeRecordsCodeOverEmptyEnvironmentValue(
+        string $key,
+        string $envName,
+        string $envValue,
+        ?string $fileKey,
+        ?string $fileValue,
+        mixed $codeValue
+    ): void
+    {
+        $config = $this->createSnapshotConfig(
+            $key,
+            [$envName => ''],
+            [$fileKey => $fileValue],
+            [$key => $codeValue]
+        );
+
+        $this->assertSame(ConfigSources::Code, $config->getConfigSource($key));
+    }
+
+    /**
+     * Build a config from a context snapshot that holds the given env and
+     * profile values, so empty environment values reach the resolver.
+     *
+     * The region defaults to one in code unless `$key` is the region.
+     *
+     * @param array<string, string> $env
+     * @param array<string, string|null> $profile
+     * @param array<string, mixed> $code
+     */
+    private function createSnapshotConfig(
+        string $key,
+        array $env,
+        array $profile,
+        array $code = []
+    ): TestAbstractAwsClientConfigForClient
+    {
+        $awsProfile = new AwsProfile(
+            'default',
+            \array_filter($profile, static fn($v) => $v !== null)
+        );
+        $context = new AwsClientConfigContext(
+            env: $env,
+            profileName: 'default',
+            credentialsFilePath: null,
+            configFilePath: null,
+            profileFile: new AwsConfigFile(['default' => $awsProfile]),
+            profile: $awsProfile
+        );
+
+        return new TestAbstractAwsClientConfigForClient(
+            ...[
+                ...($key === 'region' ? [] : ['region' => 'us-east-1']),
+                ...$code,
+                'context' => [AwsClientConfigResolver::CONTEXT_KEY => $context]
+            ]
+        );
     }
 
     public function testCopyKeepsSourcesAndWithMethodsRecordCode(): void
