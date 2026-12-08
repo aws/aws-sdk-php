@@ -1,6 +1,7 @@
 <?php
 namespace Aws\Token;
 
+use Aws\Credentials\CredentialDaemonProvider;
 use Aws\Exception\TokenException;
 use Aws\SSOOIDC\SSOOIDCClient;
 use GuzzleHttp\Promise;
@@ -99,9 +100,15 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
             }
 
             $profile = $profiles[$this->profileName];
-            if (array_key_exists('daemon_credential', $profile)
-                && !empty($profile['sso_account_id'])
-                && !empty($profile['sso_role_name'])
+            // The profile's settings from both shared files, so a
+            // `credential_daemon` in the credentials file counts too.
+            $merged = CredentialDaemonProvider::profileSettings(
+                $this->profileName,
+                $this->configFilePath
+            ) ?? [];
+            if (array_key_exists('credential_daemon', $merged)
+                && !empty($merged['sso_account_id'])
+                && !empty($merged['sso_role_name'])
             ) {
                 throw new TokenException(
                     "Profile `{$this->profileName}` in {$this->configFilePath} gets its SSO session"
