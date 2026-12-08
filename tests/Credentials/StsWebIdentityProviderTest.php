@@ -19,6 +19,7 @@ use Aws\Services\Sts\StsClient;
 use Aws\Tests\Credentials\Utils\FakeWebIdentityStsClient;
 use Aws\Tests\Credentials\Utils\TestExpiredTokenException;
 use Aws\Tests\Credentials\Utils\TestIdpCommunicationErrorException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
@@ -390,6 +391,100 @@ CFG);
         $this->assertSame('PROFILEKEY', $identity->getAccessKeyId());
         $this->assertSame([['eu-west-1', true]], $factoryCalls);
         $this->assertSame('profile-session', $requests[0]->roleSessionName);
+    }
+
+    /**
+     * @param array<string, string> $env
+     */
+    #[DataProvider('endpointModeProvider')]
+    public function testResolveIdentityChoosesStsEndpoint(
+        string $profileLines,
+        array $env,
+        string $expectedRegion,
+        bool $expectedGlobal,
+    ): void
+    {
+        $dir = $this->makeTempDir();
+        $tokenFile = $dir . '/token';
+        file_put_contents($tokenFile, 'TOKEN');
+        file_put_contents($dir . '/config', "[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\n"
+            . "web_identity_token_file = {$tokenFile}\n" . $profileLines);
+        foreach ($env as $name => $value) {
+            putenv($name . '=' . $value);
+            $_ENV[$name] = $value;
+        }
+
+        $factoryCalls = [];
+        $requests = [];
+        $provider = new StsWebIdentityProvider(
+            clientFactory: static function (string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = [$region, $useGlobalEndpoint];
+                return new FakeWebIdentityStsClient(
+                    $requests,
+                    static fn (): AssumeRoleWithWebIdentityResponse
+                        => new AssumeRoleWithWebIdentityResponse(
+                            credentials: new Credentials(
+                                accessKeyId: 'KEY',
+                                secretAccessKey: 'SECRET',
+                                sessionToken: 'TOKEN',
+                                expiration: (float) (time() + 3600),
+                            ),
+                        )
+                );
+            },
+        );
+
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
+        $setup = new ChainSetup([
+            'aws.configFilePath' => $dir . '/config',
+            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+        ]);
+        $setup->setCurrentProvider($provider);
+        $provider->setup($setup);
+        $setup->registrations()[0]['resolver']->resolveIdentity()->unwrap();
+
+        $this->assertSame([[$expectedRegion, $expectedGlobal]], $factoryCalls);
+    }
+
+    /**
+     * @return iterable<string, array{string, array<string, string>, string, bool}>
+     */
+    public static function endpointModeProvider(): iterable
+    {
+        yield 'no region uses us-east-1 regional' => ['', [], 'us-east-1', false];
+        yield 'no region with legacy env uses us-east-1 global' => [
+            '',
+            ['AWS_STS_REGIONAL_ENDPOINTS' => 'legacy'],
+            'us-east-1',
+            true,
+        ];
+        yield 'no region with legacy profile uses us-east-1 global' => [
+            "sts_regional_endpoints = legacy\n",
+            [],
+            'us-east-1',
+            true,
+        ];
+        yield 'region from AWS_REGION is regional' => ['', ['AWS_REGION' => 'eu-west-2'], 'eu-west-2', false];
+        yield 'region from profile is regional' => ["region = ap-south-1\n", [], 'ap-south-1', false];
+        yield 'region with legacy is global' => [
+            "region = ap-south-1\n",
+            ['AWS_STS_REGIONAL_ENDPOINTS' => 'LEGACY'],
+            'ap-south-1',
+            true,
+        ];
+        yield 'region with regional mode is regional' => [
+            "region = ap-south-1\n",
+            ['AWS_STS_REGIONAL_ENDPOINTS' => 'regional'],
+            'ap-south-1',
+            false,
+        ];
+        yield 'region with unknown mode is regional' => [
+            "region = ap-south-1\nsts_regional_endpoints = bogus\n",
+            [],
+            'ap-south-1',
+            false,
+        ];
+        yield 'no region with unknown mode is regional' => ['', ['AWS_STS_REGIONAL_ENDPOINTS' => 'bogus'], 'us-east-1', false];
     }
 
     public function testDefaultStsClientNeverBuildsTheDefaultCredentialChain(): void

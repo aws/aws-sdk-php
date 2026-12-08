@@ -448,15 +448,9 @@ final class StsWebIdentityProvider implements
         $mode = self::readEnv(self::STS_REGIONAL_ENDPOINTS_ENV)
             ?? $profile?->get('sts_regional_endpoints');
 
-        if ($region === null) {
-            return [
-                'region' => 'us-east-1',
-                'useGlobalEndpoint' => true,
-                'key' => 'us-east-1|global',
-            ];
-        }
-
+        // Regional endpoints are the default; only `legacy` selects the global endpoint.
         $useGlobalEndpoint = \strcasecmp((string) $mode, 'legacy') === 0;
+        $region ??= 'us-east-1';
 
         return [
             'region' => $region,
