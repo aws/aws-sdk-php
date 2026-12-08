@@ -123,8 +123,8 @@ class InstanceProfileProvider
     public function __invoke($previousCredentials = null)
     {
         $this->attempts = 0;
-        // In defaultProvider(), memoize() keeps the previous credentials,
-        // so this provider doesn't fall back to them.
+        // Under memoize(), the cached credentials are kept there, so this
+        // provider doesn't fall back to them.
         if (!$this->legacyStaticStability) {
             $previousCredentials = null;
         }
@@ -259,7 +259,7 @@ class InstanceProfileProvider
             }
 
             // Used directly, extend expired credentials as before. Under
-            // defaultProvider(), memoize() handles this.
+            // memoize(), it backs off instead.
             if ($this->legacyStaticStability && $credentials->isExpired()) {
                 $credentials->extendExpiration();
             }

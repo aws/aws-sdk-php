@@ -295,6 +295,12 @@ class CredentialProvider
      */
     public static function memoize(callable $provider)
     {
+        // Use memoize()'s backoff instead of the IMDS provider's own fallback
+        // and expiration extension. Cached credentials are still returned.
+        if ($provider instanceof InstanceProfileProvider) {
+            $provider = $provider->withRefreshLifecycle();
+        }
+
         return function () use ($provider) {
             // Lifecycle state, persisted across calls.
             static $cached;

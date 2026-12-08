@@ -1049,6 +1049,23 @@ EOT;
         $this->assertFalse($this->getPropertyValue($imds[0], 'legacyStaticStability'));
     }
 
+    public function testMemoizeLeavesImdsStaticStabilityToMemoize(): void
+    {
+        $direct = CredentialProvider::instanceProfile();
+        $memoized = CredentialProvider::memoize($direct);
+        $wrapped = (new \ReflectionFunction($memoized))->getStaticVariables()['provider'];
+
+        $this->assertInstanceOf(InstanceProfileProvider::class, $wrapped);
+        $this->assertFalse(
+            $this->getPropertyValue($wrapped, 'legacyStaticStability'),
+            'memoize() owns static stability for a wrapped IMDS provider'
+        );
+        $this->assertTrue(
+            $this->getPropertyValue($direct, 'legacyStaticStability'),
+            'the caller\'s provider object is unchanged'
+        );
+    }
+
     public function testCreatesFromEcsCredentialProvider(): void
     {
         $p = CredentialProvider::ecsCredentials();
