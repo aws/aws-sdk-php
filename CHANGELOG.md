@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.413.0 - 2026-12-08
 
 * `Aws\Evs` - Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl.
 * `Aws\Lambda` - Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.
