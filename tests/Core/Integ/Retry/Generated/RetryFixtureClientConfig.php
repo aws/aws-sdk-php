@@ -45,7 +45,7 @@ final class RetryFixtureClientConfig extends AbstractAwsClientConfig
         ?ProtocolResolverInterface $protocolResolver = null,
         ?string $protocolId = null,
         ?ServiceInterface $service = null,
-        ?bool $protocolIsExplicit = null
+        ?array $configSources = null
     ) {
         if ($supportedAuthSchemes === []) {
             $supportedAuthSchemes = [NoAuthScheme::instance()];
@@ -69,7 +69,7 @@ final class RetryFixtureClientConfig extends AbstractAwsClientConfig
             protocolResolver: $protocolResolver,
             protocolId: $protocolId,
             service: $service,
-            protocolIsExplicit: $protocolIsExplicit
+            configSources: $configSources
         );
     }
 
@@ -148,8 +148,7 @@ final class RetryFixtureClientConfig extends AbstractAwsClientConfig
                 ? $overrides['protocolId']
                 : $this->protocolId,
             service: $overrides['service'] ?? $this->service,
-            protocolIsExplicit: $overrides['protocolIsExplicit']
-                ?? $this->hasExplicitProtocol()
+            configSources: $this->configSourcesFor($overrides)
         );
     }
 }
