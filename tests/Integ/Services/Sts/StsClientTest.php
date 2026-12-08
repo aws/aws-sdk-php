@@ -134,7 +134,7 @@ final class StsClientTest extends TestCase
     public function testRegionalEndpoint(): void
     {
         $http = new RecordingHttpClient();
-        $client = self::client('us-west-2', false, $http);
+        $client = self::client('us-west-2', $http);
 
         $result = $client->getCallerIdentity();
 
@@ -142,25 +142,12 @@ final class StsClientTest extends TestCase
         self::assertSame('sts.us-west-2.amazonaws.com', $http->lastHost());
     }
 
-    public function testGlobalEndpoint(): void
-    {
-        $http = new RecordingHttpClient();
-        $client = self::client('us-east-1', true, $http);
-
-        $result = $client->getCallerIdentity();
-
-        self::assertNotNull($result->account);
-        self::assertSame('sts.amazonaws.com', $http->lastHost());
-    }
-
     private static function client(
         ?string $region = null,
-        bool $useGlobalEndpoint = false,
         ?RecordingHttpClient $http = null
     ): StsClient
     {
         return new StsClient(new StsClientConfig(
-            useGlobalEndpoint: $useGlobalEndpoint,
             region: $region ?? self::$region,
             httpClient: $http
         ));
