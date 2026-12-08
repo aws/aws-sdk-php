@@ -896,6 +896,146 @@ class RestJsonSerializerTest extends TestCase
         ];
     }
 
+    #[DataProvider('networkPathReferenceProvider')]
+    public function testUriMembersCannotChangeEndpointAuthority(
+        string $endpoint,
+        string $requestUri,
+        array $pathParams,
+        array $queryParams,
+        string $expected
+    ): void
+    {
+        $service = $this->getEndpointTestService($requestUri);
+        $command = new Command(
+            'testOperation',
+            array_merge($pathParams, ['query' => $queryParams])
+        );
+
+        $serializer = new RestJsonSerializer($service, $endpoint);
+        $request = $serializer($command);
+
+        $this->assertSame('foo.com', $request->getUri()->getHost());
+        $this->assertSame($expected, (string) $request->getUri());
+    }
+
+    #[DataProvider('networkPathReferenceProvider')]
+    public function testUriMembersCannotChangeEndpointV2Authority(
+        string $endpoint,
+        string $requestUri,
+        array $pathParams,
+        array $queryParams,
+        string $expected
+    ): void
+    {
+        $service = $this->getEndpointTestService($requestUri);
+        $command = new Command(
+            'testOperation',
+            array_merge($pathParams, ['query' => $queryParams])
+        );
+
+        $serializer = new RestJsonSerializer($service, $endpoint);
+        $request = $serializer($command, new RulesetEndpoint($endpoint));
+
+        $this->assertSame('foo.com', $request->getUri()->getHost());
+        $this->assertSame($expected, (string) $request->getUri());
+    }
+
+    public static function networkPathReferenceProvider(): \Generator
+    {
+        yield 'greedy_leading_slash_no_base_path' => [
+            'endpoint' => 'https://foo.com',
+            'requestUri' => '/{path+}',
+            'pathParams' => ['path' => '/evil.example/x'],
+            'queryParams' => [],
+            'expected' => 'https://foo.com//evil.example/x',
+        ];
+
+        yield 'greedy_leading_slash_root_base_path' => [
+            'endpoint' => 'https://foo.com/',
+            'requestUri' => '/{path+}',
+            'pathParams' => ['path' => '/evil.example/x'],
+            'queryParams' => [],
+            'expected' => 'https://foo.com//evil.example/x',
+        ];
+
+        yield 'greedy_double_slash_with_base_path' => [
+            'endpoint' => 'https://foo.com/api',
+            'requestUri' => '/{path+}',
+            'pathParams' => ['path' => '//evil.example/x'],
+            'queryParams' => [],
+            'expected' => 'https://foo.com/api///evil.example/x',
+        ];
+
+        yield 'greedy_leading_slash_with_query' => [
+            'endpoint' => 'https://foo.com',
+            'requestUri' => '/{path+}',
+            'pathParams' => ['path' => '/evil.example/x'],
+            'queryParams' => ['a' => 'b'],
+            'expected' => 'https://foo.com//evil.example/x?a=b',
+        ];
+
+        yield 'greedy_double_slash_with_base_path_and_query' => [
+            'endpoint' => 'https://foo.com/api',
+            'requestUri' => '/{path+}',
+            'pathParams' => ['path' => '//evil.example/x'],
+            'queryParams' => ['a' => 'b'],
+            'expected' => 'https://foo.com/api///evil.example/x?a=b',
+        ];
+
+        yield 'empty_leading_label' => [
+            'endpoint' => 'https://foo.com',
+            'requestUri' => '/{userId}/{path+}',
+            'pathParams' => ['userId' => '', 'path' => 'evil.example/x'],
+            'queryParams' => [],
+            'expected' => 'https://foo.com//evil.example/x',
+        ];
+
+        yield 'greedy_mid_path_double_slash' => [
+            'endpoint' => 'https://foo.com',
+            'requestUri' => '/files/{path+}',
+            'pathParams' => ['path' => '/x'],
+            'queryParams' => [],
+            'expected' => 'https://foo.com/files//x',
+        ];
+
+        yield 'greedy_normal_path' => [
+            'endpoint' => 'https://foo.com',
+            'requestUri' => '/{path+}',
+            'pathParams' => ['path' => 'a/b/c'],
+            'queryParams' => [],
+            'expected' => 'https://foo.com/a/b/c',
+        ];
+    }
+
+    public function testMediaStoreDataPathCannotChangeEndpointHost(): void
+    {
+        $captured = null;
+        $client = new \Aws\MediaStoreData\MediaStoreDataClient([
+            'region' => 'us-east-1',
+            'version' => 'latest',
+            'endpoint' => 'https://abcd1234.data.mediastore.us-east-1.amazonaws.com',
+            'credentials' => ['key' => 'foo', 'secret' => 'bar'],
+            'http_handler' => function (RequestInterface $request) use (&$captured) {
+                $captured = $request;
+                return \GuzzleHttp\Promise\Create::promiseFor(
+                    new \GuzzleHttp\Psr7\Response(200)
+                );
+            },
+        ]);
+
+        $client->putObject(['Path' => '/evil.example/x', 'Body' => 'data']);
+
+        $this->assertNotNull($captured);
+        $this->assertSame(
+            'abcd1234.data.mediastore.us-east-1.amazonaws.com',
+            $captured->getUri()->getHost()
+        );
+        $this->assertSame(
+            'https://abcd1234.data.mediastore.us-east-1.amazonaws.com//evil.example/x',
+            (string) $captured->getUri()
+        );
+    }
+
     public static function geoServiceEndpointResolutionProvider(): \Generator
     {
         yield 'geo_places_v2' => [

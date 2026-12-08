@@ -564,7 +564,40 @@ abstract class RestSerializer
             }
         }
 
+        // A reference beginning with "//" is a network-path reference
+        // (RFC 3986 section 4.2) whose first segment would replace the
+        // endpoint's authority. Values bound into greedy labels can produce
+        // one, so keep the endpoint's authority and treat it as a literal path.
+        if (str_starts_with($relativeUri, '//')) {
+            return $this->buildLiteralPathUri($relativeUri);
+        }
+
         return UriResolver::resolve($this->endpoint, new Uri($relativeUri));
+    }
+
+    /**
+     * Builds a URI on the endpoint's authority, using the given reference
+     * as a literal path and query rather than resolving it.
+     *
+     * @param string $relativeUri
+     *
+     * @return UriInterface
+     */
+    private function buildLiteralPathUri(string $relativeUri): UriInterface
+    {
+        $parts = explode('?', $relativeUri, 2);
+        $path = $parts[0];
+        $query = $parts[1] ?? '';
+        $basePath = $this->endpoint->getPath();
+
+        if ($basePath !== '' && $basePath !== '/') {
+            $path = $basePath . $path;
+        }
+
+        return $this->endpoint
+            ->withPath($path)
+            ->withQuery($query)
+            ->withFragment('');
     }
 
     /**
