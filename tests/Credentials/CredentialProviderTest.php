@@ -1743,6 +1743,85 @@ EOT);
         $this->assertSame([], $warnings);
     }
 
+    /**
+     * An expired SSO token with no refresh token rejects with a
+     * non-recoverable error that chains SsoTokenExpiredException, so
+     * memoize() can keep valid cached role credentials.
+     */
+    public function testSsoProfileProviderReportsExpiredTokenThatCannotBeRefreshed(): void
+    {
+        $awsDir = $this->createAwsHome();
+        file_put_contents($awsDir . '/config', <<<EOT
+[default]
+sso_account_id = 12345
+sso_session = session-name
+sso_role_name = roleName
+
+[sso-session session-name]
+sso_start_url = url.co.uk
+sso_region = us-west-2
+EOT);
+        $tokenLocation = SsoTokenProvider::getTokenLocation('session-name');
+        if (!is_dir(dirname($tokenLocation))) {
+            mkdir(dirname($tokenLocation), 0777, true);
+        }
+        file_put_contents($tokenLocation, json_encode([
+            'startUrl' => 'https://d-123.awsapps.com/start',
+            'region' => 'us-west-2',
+            'accessToken' => 'token',
+            'expiresAt' => gmdate('Y-m-d\TH:i:s\Z', time() - 60),
+        ]));
+        touch($tokenLocation, time() - 31);
+
+        $sso = $this->getTestClient('Sso', ['credentials' => false]);
+        try {
+            call_user_func(
+                CredentialProvider::sso('default', $awsDir . '/config', ['ssoClient' => $sso])
+            )->wait();
+            $this->fail('Expected a NonRecoverableCredentialsException.');
+        } catch (NonRecoverableCredentialsException $e) {
+            $this->assertStringContainsString('has expired and could not be refreshed', $e->getMessage());
+            $this->assertInstanceOf(\Aws\Exception\SsoTokenExpiredException::class, $e->getPrevious());
+        }
+    }
+
+    public function testSsoProfileProviderReportsTokenFileThatIsNotJson(): void
+    {
+        $awsDir = $this->createAwsHome();
+        file_put_contents($awsDir . '/config', <<<EOT
+[default]
+sso_account_id = 12345
+sso_session = session-name
+sso_role_name = roleName
+
+[sso-session session-name]
+sso_start_url = url.co.uk
+sso_region = us-west-2
+EOT);
+        $tokenLocation = SsoTokenProvider::getTokenLocation('session-name');
+        if (!is_dir(dirname($tokenLocation))) {
+            mkdir(dirname($tokenLocation), 0777, true);
+        }
+        file_put_contents(
+            $tokenLocation,
+            '{"accessToken": "sso-access-token", "expiresAt": '
+        );
+
+        $sso = $this->getTestClient('Sso', ['credentials' => false]);
+        try {
+            call_user_func(
+                CredentialProvider::sso('default', $awsDir . '/config', ['ssoClient' => $sso])
+            )->wait();
+            $this->fail('Expected a NonRecoverableCredentialsException.');
+        } catch (NonRecoverableCredentialsException $e) {
+            $this->assertInstanceOf(\Aws\Exception\TokenException::class, $e->getPrevious());
+            $this->assertStringContainsString(
+                'does not contain valid JSON',
+                $e->getPrevious()->getMessage()
+            );
+        }
+    }
+
     public function testSsoProfileProviderAddedToDefaultChain(): void
     {
         $awsDir = $this->createAwsHome();
@@ -2591,6 +2670,45 @@ EOT;
         unset($_SERVER['aws_time']);
     }
 
+    public function testMemoizeRefreshWarningHasOnePeriodAfterSourceError(): void
+    {
+        $now = 1000000000;
+        $_SERVER['aws_time'] = $now;
+
+        $initial = new Credentials('AKID1', 'secret1', null, $now + 21600, null, CredentialSources::STS_ASSUME_ROLE);
+
+        $calls = 0;
+        $f = static function () use (&$calls, $initial) {
+            $calls++;
+            return $calls === 1
+                ? Create::promiseFor($initial)
+                : Create::rejectionFor(new CredentialsException('STS is unavailable.'));
+        };
+
+        $p = CredentialProvider::memoize($f);
+        $this->assertSame($initial, $p()->wait());
+
+        $warning = null;
+        set_error_handler(static function ($errno, $errstr) use (&$warning) {
+            $warning = $errstr;
+            return true;
+        }, E_USER_WARNING);
+
+        try {
+            $_SERVER['aws_time'] = $now + 21600 - 800;
+            $this->assertSame($initial, $p()->wait());
+        } finally {
+            restore_error_handler();
+            unset($_SERVER['aws_time']);
+        }
+
+        $this->assertStringContainsString(
+            'Credential refresh failed: STS is unavailable. The SDK will',
+            $warning
+        );
+        $this->assertStringNotContainsString('..', $warning);
+    }
+
     /**
      * A refresh that returns credentials without an expiration is a failed
      * refresh when the cached credentials have one. The cached credentials are
@@ -2657,6 +2775,83 @@ EOT;
         $this->assertSame($noExpiry, $p()->wait());
         $this->assertSame($noExpiry, $p()->wait());
         $this->assertSame(1, $calls);
+    }
+
+    /**
+     * An SSO token that expired and could not be refreshed is recoverable
+     * while the cached role credentials are valid: memoize() keeps them,
+     * backs off and logs. Once they expire, it raises the error.
+     */
+    public function testMemoizeExpiredSsoTokenKeepsValidCachedCredentials(): void
+    {
+        $now = 1000000000;
+        $_SERVER['aws_time'] = $now;
+
+        $initial = new Credentials('AKID1', 'secret1', null, $now + 3600, null, CredentialSources::PROFILE_SSO);
+        $expiredToken = new NonRecoverableCredentialsException(
+            'The SSO token for profile default has expired and could not be refreshed. Please run `aws sso login`.',
+            0,
+            new \Aws\Exception\SsoTokenExpiredException('Cached SSO token returned an expired token')
+        );
+
+        $calls = 0;
+        $f = static function () use (&$calls, $initial, $expiredToken) {
+            $calls++;
+            return $calls === 1
+                ? Create::promiseFor($initial)
+                : Create::rejectionFor($expiredToken);
+        };
+        $p = CredentialProvider::memoize($f);
+        $this->assertSame($initial, $p()->wait());
+
+        $warning = null;
+        set_error_handler(static function ($errno, $errstr) use (&$warning) {
+            $warning = $errstr;
+            return true;
+        }, E_USER_WARNING);
+        try {
+            // Advisory window: the role credentials are still valid.
+            $_SERVER['aws_time'] = $now + 3600 - 600;
+            $this->assertSame($initial, $p()->wait());
+            $this->assertSame(2, $calls);
+            $this->assertStringContainsString('could not be refreshed', $warning);
+
+            // The role credentials have expired: the error is raised.
+            $_SERVER['aws_time'] = $now + 3600 + 600;
+            try {
+                $p()->wait();
+                $this->fail('Expected the expired SSO token error.');
+            } catch (NonRecoverableCredentialsException $e) {
+                $this->assertSame($expiredToken, $e);
+            }
+            $this->assertSame(3, $calls);
+        } finally {
+            restore_error_handler();
+            unset($_SERVER['aws_time']);
+        }
+    }
+
+    /**
+     * An SSO token that expired and could not be refreshed raises on the
+     * initial fetch, since there are no cached role credentials.
+     */
+    public function testMemoizeExpiredSsoTokenRaisesOnInitialFetch(): void
+    {
+        $expiredToken = new NonRecoverableCredentialsException(
+            'The SSO token for profile default has expired and could not be refreshed. Please run `aws sso login`.',
+            0,
+            new \Aws\Exception\SsoTokenExpiredException('Cached SSO token returned an expired token')
+        );
+        $p = CredentialProvider::memoize(static function () use ($expiredToken) {
+            return Create::rejectionFor($expiredToken);
+        });
+
+        try {
+            $p()->wait();
+            $this->fail('Expected the expired SSO token error.');
+        } catch (NonRecoverableCredentialsException $e) {
+            $this->assertSame($expiredToken, $e);
+        }
     }
 
     /**

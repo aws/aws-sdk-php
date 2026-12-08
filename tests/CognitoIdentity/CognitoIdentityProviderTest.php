@@ -7,6 +7,7 @@ use Aws\CognitoIdentity\Exception\CognitoIdentityException;
 use Aws\Command;
 use Aws\Credentials\CredentialProvider;
 use Aws\Credentials\CredentialSources;
+use Aws\Exception\CredentialsException;
 use Aws\MockHandler;
 use Aws\Result;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -41,6 +42,30 @@ class CognitoIdentityProviderTest extends TestCase
         $this->assertSame('baz', $credentials->getSecurityToken());
         $this->assertFalse($credentials->isExpired());
         $this->assertSame(CredentialSources::COGNITO_IDENTITY, $credentials->getSource());
+    }
+
+    public function testMissingExpirationNamesTheField()
+    {
+        $options = [
+            'region' => 'not-a-region',
+            'version' => 'latest',
+            'handler' => new MockHandler([
+                new Result(['IdentityId' => 'foo:bar:baz']),
+                new Result([
+                    'Credentials' => [
+                        'AccessKeyId' => 'foo',
+                        'SecretKey' => 'bar',
+                        'SessionToken' => 'baz',
+                    ]
+                ]),
+            ]),
+        ];
+
+        $provider = new CognitoIdentityProvider('poolId', $options);
+
+        $this->expectException(CredentialsException::class);
+        $this->expectExceptionMessage('missing Credentials.Expiration');
+        $provider()->wait();
     }
 
     public function testMemoizedCognitoCredentialsKeepCachedCredentialsWhenRefreshFails()

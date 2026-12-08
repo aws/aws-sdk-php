@@ -70,14 +70,16 @@ class AssumeRoleCredentialProvider
                     // immediately rather than retrying or backing off. The
                     // original STS error is preserved as the previous exception.
                     throw new NonRecoverableCredentialsException(
-                        "Error in retrieving assume role credentials.",
+                        "Error in retrieving assume role credentials: "
+                        . $exception->getMessage(),
                         0,
                         $exception
                     );
                 }
 
                 throw new CredentialsException(
-                    "Error in retrieving assume role credentials.",
+                    "Error in retrieving assume role credentials: "
+                    . $exception->getMessage(),
                     0,
                     $exception
                 );

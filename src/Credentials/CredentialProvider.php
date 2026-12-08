@@ -9,6 +9,7 @@ use Aws\Exception\CredentialsException;
 use Aws\Exception\NoCredentialsException;
 use Aws\Exception\NonRecoverableCredentialsException;
 use Aws\Exception\NonRecoverableCredentialsExceptionInterface;
+use Aws\Exception\SsoTokenExpiredException;
 use Aws\Exception\TokenException;
 use Aws\Sts\StsClient;
 use GuzzleHttp\Promise;
@@ -540,7 +541,15 @@ class CredentialProvider
             ) {
                 $now = time();
 
-                if ($reason instanceof NonRecoverableCredentialsExceptionInterface) {
+                // An expired SSO token that could not be refreshed is
+                // recoverable while the cached role credentials are valid.
+                $keepsCached = self::isExpiredSsoToken($reason)
+                    && $cached->getExpiration() !== null
+                    && $cached->getExpiration() > $now;
+
+                if ($reason instanceof NonRecoverableCredentialsExceptionInterface
+                    && !$keepsCached
+                ) {
                     $cachedError = $reason;
                     $cachedErrorExpiresAt = self::errorCacheExpiry($now);
                     return new Promise\RejectedPromise($reason);
@@ -594,6 +603,20 @@ class CredentialProvider
     }
 
     /**
+     * Returns true when the error comes from an SSO token that has expired and
+     * could not be refreshed.
+     */
+    private static function isExpiredSsoToken($reason): bool
+    {
+        for ($e = $reason; $e instanceof \Throwable; $e = $e->getPrevious()) {
+            if ($e instanceof SsoTokenExpiredException) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Returns true when the credentials' source is in
      * REFRESH_LIFECYCLE_SOURCES. Other CredentialsInterface implementations
      * return false.
@@ -643,6 +666,8 @@ class CredentialProvider
 
     private static function warnRefreshFailed($error, $backoff)
     {
+        // Messages that end in a period would otherwise end up with two.
+        $error = rtrim((string) $error, '.');
         $message = "Credential refresh failed: {$error}. The SDK will "
             . "continue using cached credentials. A refresh of these "
             . "credentials will be attempted again after {$backoff} seconds.";
@@ -1535,8 +1560,19 @@ class CredentialProvider
         );
         try {
             $token = $tokenPromise()->wait();
+        } catch (SsoTokenExpiredException $e) {
+            // Non-recoverable here. memoize() treats it as recoverable while
+            // the cached role credentials are still valid.
+            return new Promise\RejectedPromise(
+                new NonRecoverableCredentialsException(
+                    "The SSO token for profile {$ssoProfileName} has expired "
+                    . "and could not be refreshed. Please run `aws sso login`.",
+                    0,
+                    $e
+                )
+            );
         } catch (TokenException $e) {
-            // The cached SSO token is missing, expired, or malformed, detected
+            // The cached SSO token is missing or malformed, detected
             // client-side before calling GetRoleCredentials.
             return new Promise\RejectedPromise(
                 new NonRecoverableCredentialsException(

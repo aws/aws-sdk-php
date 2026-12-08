@@ -335,7 +335,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             // Per the Assume Role Web Identity specification, InvalidIdentityToken is
             // non-retryable, it surfaces immediately and is not retried.
             $this->assertSame(
-                'Error assuming role from web identity credentials',
+                'Error assuming role from web identity credentials: foo',
                 $e->getMessage()
             );
             $this->assertSame(1, $calls, 'InvalidIdentityToken must not be retried');

@@ -132,7 +132,8 @@ final class LoginCredentialProvider
                 } catch (SigninException $e) {
                     // For SigninException not handled by refresh(), re-throw
                     throw new CredentialsException(
-                        'Unable to refresh login credentials: ' . $e->getAwsErrorMessage(),
+                        'Unable to refresh login credentials: '
+                        . $e->getMessage(),
                         $e->getCode(),
                         $e
                     );

@@ -167,14 +167,16 @@ class AssumeRoleWithWebIdentityCredentialProvider
                     );
                     if ($isNonRecoverable) {
                         throw new NonRecoverableCredentialsException(
-                            "Error assuming role from web identity credentials",
+                            "Error assuming role from web identity credentials: "
+                            . $e->getMessage(),
                             0,
                             $e
                         );
                     }
 
                     throw new CredentialsException(
-                        "Error assuming role from web identity credentials",
+                        "Error assuming role from web identity credentials: "
+                        . $e->getMessage(),
                         0,
                         $e
                     );

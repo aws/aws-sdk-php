@@ -95,7 +95,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
 
     public function testThrowsExceptionWhenRetrievingAssumeRoleCredentialFails()
     {
-        $this->expectExceptionMessage("Error in retrieving assume role credentials.");
+        $this->expectExceptionMessage("Error in retrieving assume role credentials: ");
         $this->expectException(\Aws\Exception\CredentialsException::class);
         $sts = new StsClient([
             'region' => 'us-west-2',
@@ -222,7 +222,10 @@ class AssumeRoleCredentialProviderTest extends TestCase
             $provider()->wait();
             $this->fail('Expected a CredentialsException to be thrown.');
         } catch (\Aws\Exception\CredentialsException $e) {
-            $this->assertSame('Error in retrieving assume role credentials.', $e->getMessage());
+            $this->assertSame(
+                'Error in retrieving assume role credentials: Request cancelled',
+                $e->getMessage()
+            );
             $this->assertSame($exception, $e->getPrevious());
         }
     }

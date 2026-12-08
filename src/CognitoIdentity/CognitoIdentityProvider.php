@@ -4,6 +4,7 @@ namespace Aws\CognitoIdentity;
 use Aws\Credentials\Credentials;
 use Aws\Credentials\CredentialSources;
 use Aws\Credentials\CredentialsUtils;
+use Aws\Exception\CredentialsException;
 use GuzzleHttp\Promise;
 
 class CognitoIdentityProvider
@@ -48,6 +49,14 @@ class CognitoIdentityProvider
             $result = (yield $this->client->getCredentialsForIdentity([
                 'IdentityId' => $id['IdentityId'],
             ] + $params));
+
+            // Name the missing field instead of failing on a null value.
+            if (!isset($result['Credentials']['Expiration'])) {
+                throw new CredentialsException(
+                    'Cognito GetCredentialsForIdentity response is missing '
+                    . 'Credentials.Expiration'
+                );
+            }
 
             yield new Credentials(
                 $result['Credentials']['AccessKeyId'],
