@@ -67,7 +67,7 @@ final class AwsCredentialProviderRegistryTest extends TestCase
     {
         $registry = AwsCredentialProviderRegistry::standard();
 
-        // The STS providers come from the aws/aws-sdk-php-credentials package,
+        // The STS providers come from the aws-sdk/credentials package,
         // which the monorepo autoloads, so the standard registry carries them.
         $this->assertCount(8, $registry->providers());
         $this->assertInstanceOf(EnvCredentialProvider::class, $registry->providers()[0]);

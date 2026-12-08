@@ -20,6 +20,20 @@
         "smithy/async": "^0.1.0-RC.7",
         "smithy/codegen": "^0.1.0-RC.7"
     },
+    "replace": {
+        "aws-sdk/core": "self.version",
+        "aws-sdk/credentials": "self.version",
+        "aws-sdk/s3": "self.version",
+        "aws-sdk/sts": "self.version",
+        "aws-sdk/lambda": "self.version",
+        "aws-sdk/ec2": "self.version",
+        "aws-sdk/sso": "self.version",
+        "aws-sdk/sso-oidc": "self.version",
+        "aws-sdk/sns": "self.version",
+        "aws-sdk/sesv2": "self.version",
+        "aws-sdk/iam": "self.version",
+        "aws-sdk/sqs": "self.version"
+    },
     "autoload": {
         "psr-4": {
             "Aws\\Codegen\\": "codegen/src/",
