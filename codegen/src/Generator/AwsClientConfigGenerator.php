@@ -111,13 +111,9 @@ final class AwsClientConfigGenerator
         $supportsChecksums = $this->supportsFlexibleChecksums(
             $serviceShapeId
         );
-        // STS endpoints are always regional, so the ruleset default
-        // (false) applies and no config property is generated.
-        $endpointParameters = \array_values(\array_filter(
-            $this->endpointIntrospector->extraParameters($serviceShapeId),
-            static fn(EndpointRulesetParameter $parameter): bool =>
-                $parameter->builtIn !== 'AWS::STS::UseGlobalEndpoint'
-        ));
+        $endpointParameters = $this->endpointIntrospector->extraParameters(
+            $serviceShapeId
+        );
 
         $writer = new PhpCodeWriter($this->settings->namespace);
         $this->addImports(

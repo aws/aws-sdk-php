@@ -141,49 +141,6 @@ final class AwsClientConfigGeneratorTest extends TestCase
         );
     }
 
-    public function testOmitsStsGlobalEndpointParameter(): void
-    {
-        $model = $this->modelWithEndpointParameters()->toArray();
-        $model['shapes']['example.aws#ExampleService']['traits'][
-            'smithy.rules#endpointBdd'
-        ]['parameters']['UseGlobalEndpoint'] = [
-            'type' => 'boolean',
-            'builtIn' => 'AWS::STS::UseGlobalEndpoint',
-            'default' => false
-        ];
-        $model['shapes']['example.aws#ExampleService']['traits'][
-            'smithy.rules#endpointBdd'
-        ]['parameters']['S3Global'] = [
-            'type' => 'boolean',
-            'builtIn' => 'AWS::S3::UseGlobalEndpoint',
-            'default' => false
-        ];
-
-        $file = (new AwsClientConfigGenerator(
-            SmithyModel::fromJson(
-                \json_encode($model, JSON_THROW_ON_ERROR)
-            ),
-            new CodegenSettings(
-                namespace: 'Aws\\Generated\\Example',
-                outputDir: '/tmp/aws-codegen-test',
-                generateEndpointKeyBuilder: true
-            )
-        ))->generate('example.aws#ExampleService');
-
-        self::assertStringNotContainsString(
-            'AWS::STS::UseGlobalEndpoint',
-            $file->content
-        );
-        self::assertStringNotContainsString(
-            '$useGlobalEndpoint',
-            $file->content
-        );
-        self::assertStringContainsString(
-            'public readonly bool $s3Global = false,',
-            $file->content
-        );
-    }
-
     public function testRequiredEndpointParameterWithoutDefaultIsOptional(): void
     {
         $model = $this->modelWithEndpointParameters()->toArray();

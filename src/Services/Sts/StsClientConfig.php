@@ -39,6 +39,11 @@ use Smithy\Protocol\ClientProtocolInterface;
 final class StsClientConfig extends AbstractAwsClientConfig
 {
     public function __construct(
+        /**
+         * Whether the global endpoint should be used, rather then the regional endpoint for us-east-1.
+         * @builtIn AWS::STS::UseGlobalEndpoint
+         */
+        public readonly bool $useGlobalEndpoint = false,
         ?string $region = null,
         IdentityResolverInterface|AwsCredentialsIdentityInterface|null $credentials = null,
         ?IdentityResolverInterface $tokenProvider = null,
@@ -121,6 +126,9 @@ final class StsClientConfig extends AbstractAwsClientConfig
     protected function copyWith(array $overrides): static
     {
         return new static(
+            useGlobalEndpoint: \array_key_exists('useGlobalEndpoint', $overrides)
+                ? $overrides['useGlobalEndpoint']
+                : $this->useGlobalEndpoint,
             region: \array_key_exists('region', $overrides)
                 ? $overrides['region']
                 : $this->region,
@@ -205,6 +213,9 @@ final class StsClientConfig extends AbstractAwsClientConfig
     {
         return $this->bytecodeEndpointResolver(
             StsEndpointBytecode::get(),
+            staticContext: [
+                'UseGlobalEndpoint' => $this->useGlobalEndpoint
+            ],
             keyBuilder: StsEndpointKeyBuilder::build()
         );
     }

@@ -29,7 +29,7 @@ use Smithy\Auth\Aws\AwsCredentials;
  * Verify the generated STS client against an in-memory HTTP client.
  *
  * Covers awsQuery request serialization, response parsing, modeled error
- * mapping, and regional endpoint selection.
+ * mapping, and regional versus global endpoint selection.
  */
 final class StsClientTest extends TestCase
 {
@@ -153,22 +153,23 @@ final class StsClientTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{string, string}>
+     * @return iterable<string, array{string, bool, string}>
      */
     public static function endpointProvider(): iterable
     {
-        yield 'regional us-west-2' => ['us-west-2', 'sts.us-west-2.amazonaws.com'];
-        yield 'regional us-east-1' => ['us-east-1', 'sts.us-east-1.amazonaws.com'];
-        yield 'regional eu-west-1' => ['eu-west-1', 'sts.eu-west-1.amazonaws.com'];
+        yield 'regional us-west-2' => ['us-west-2', false, 'sts.us-west-2.amazonaws.com'];
+        yield 'regional us-east-1' => ['us-east-1', false, 'sts.us-east-1.amazonaws.com'];
+        yield 'global us-east-1' => ['us-east-1', true, 'sts.amazonaws.com'];
+        yield 'regional eu-west-1' => ['eu-west-1', false, 'sts.eu-west-1.amazonaws.com'];
     }
 
     #[DataProvider('endpointProvider')]
-    public function testEndpointSelection(string $region, string $host): void
+    public function testEndpointSelection(string $region, bool $global, string $host): void
     {
         $http = new MockHttpClient();
         $http->willReturn($this->identityXml());
 
-        $this->client($http, $region)->getCallerIdentity();
+        $this->client($http, $region, $global)->getCallerIdentity();
 
         self::assertSame($host, $this->lastRequest($http)->getUri()->getHost());
     }
@@ -186,11 +187,13 @@ final class StsClientTest extends TestCase
 
     private function client(
         MockHttpClient $http,
-        string $region = 'us-west-2'
+        string $region = 'us-west-2',
+        bool $global = false
     ): StsClient
     {
         return TemporaryAwsEnvironment::run(
             static fn(): StsClient => new StsClient(new StsClientConfig(
+                useGlobalEndpoint: $global,
                 region: $region,
                 credentials: new AwsCredentials('AKID', 'SECRET'),
                 httpClient: $http
