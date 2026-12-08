@@ -155,8 +155,8 @@ CFG);
         $factoryCalls = [];
         $requests = [];
         $provider = new StsAssumeRoleProvider(
-            clientFactory: static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
-                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), $region, $useGlobalEndpoint];
+            clientFactory: static function ($sourceCredentials, string $region) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), ...array_slice(func_get_args(), 1)];
                 return new FakeAssumeRoleStsClient(
                     $requests,
                     accessKeyId: 'ROLEKEY',
@@ -180,7 +180,7 @@ CFG);
         $identity = $resolver->resolveIdentity()->unwrap();
 
         $this->assertSame('ROLEKEY', $identity->getAccessKeyId());
-        $this->assertSame([['AKID', 'eu-west-1', true]], $factoryCalls);
+        $this->assertSame([['AKID', 'eu-west-1']], $factoryCalls);
         $this->assertCount(1, $requests);
         $this->assertSame('arn:aws:iam::123456789012:role/demo', $requests[0]->roleArn);
         $this->assertSame('demo-session', $requests[0]->roleSessionName);
@@ -228,8 +228,8 @@ CFG);
         $factoryCalls = [];
         $requests = [];
         $provider = new StsAssumeRoleProvider(
-            clientFactory: static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
-                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), $region, $useGlobalEndpoint];
+            clientFactory: static function ($sourceCredentials, string $region) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), ...array_slice(func_get_args(), 1)];
                 return new FakeAssumeRoleStsClient(
                     $requests,
                     accessKeyIdFor: static fn(AssumeRoleRequest $request): string => str_contains(
@@ -256,8 +256,8 @@ CFG);
 
         $this->assertSame('ROLEAKEY', $identity->getAccessKeyId());
         $this->assertSame([
-            ['BASEKEY', 'us-east-1', false],
-            ['ROLEBKEY', 'us-east-1', false],
+            ['BASEKEY', 'us-east-1'],
+            ['ROLEBKEY', 'us-east-1'],
         ], $factoryCalls);
         $this->assertCount(2, $requests);
         $this->assertSame('arn:aws:iam::123456789012:role/RoleB', $requests[0]->roleArn);
@@ -297,7 +297,7 @@ CFG);
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/demo
 credential_source = Environment
-CFG, static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$requests): object {
+CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
         });
 
@@ -347,7 +347,7 @@ CFG);
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/demo
 credential_source = EcsContainer
-CFG, static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$requests): object {
+CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
         }, new ContainerCredentialProvider($httpClient));
 
@@ -368,7 +368,7 @@ aws_access_key_id = SELFKEY
 aws_secret_access_key = SELFSECRET
 role_arn = arn:aws:iam::123456789012:role/demo
 source_profile = default
-CFG, static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$requests): object {
+CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeAssumeRoleStsClient($requests);
         });
 
@@ -464,8 +464,8 @@ CFG;
         $requests = [];
         $resolver = $this->providerForConfig(
             $config,
-            static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
-                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), $region, $useGlobalEndpoint];
+            static function ($sourceCredentials, string $region) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = [$sourceCredentials->getAccessKeyId(), ...array_slice(func_get_args(), 1)];
                 return new FakeAssumeRoleStsClient(
                     $requests,
                     secretAccessKey: 'ASSUMEDSECRET',
@@ -478,7 +478,7 @@ CFG;
         $identity = $resolver->resolveIdentity()->unwrap();
 
         $this->assertSame('ASSUMED', $identity->getAccessKeyId());
-        $this->assertSame([['SESSIONKEY', 'us-east-1', false]], $factoryCalls);
+        $this->assertSame([['SESSIONKEY', 'us-east-1']], $factoryCalls);
         $this->assertCount(1, $requests);
         $this->assertCount(1, $ssoRequests);
         $this->assertSame('SampleRole', $ssoRequests[0]->roleName);
@@ -495,7 +495,6 @@ CFG;
         string $profileLines,
         array $env,
         string $expectedRegion,
-        bool $expectedGlobal,
     ): void
     {
         foreach ($env as $name => $value) {
@@ -509,56 +508,45 @@ CFG;
             "[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\nsource_profile = base\n"
                 . $profileLines
                 . "\n[profile base]\naws_access_key_id = AKID\naws_secret_access_key = SECRET\n",
-            static function ($sourceCredentials, string $region, bool $useGlobalEndpoint) use (&$factoryCalls, &$requests): object {
-                $factoryCalls[] = [$region, $useGlobalEndpoint];
+            static function ($sourceCredentials, string $region) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = array_slice(func_get_args(), 1);
                 return new FakeAssumeRoleStsClient($requests);
             },
         );
 
         $resolver->resolveIdentity()->unwrap();
 
-        $this->assertSame([[$expectedRegion, $expectedGlobal]], $factoryCalls);
+        $this->assertSame([[$expectedRegion]], $factoryCalls);
     }
 
     /**
-     * @return iterable<string, array{string, array<string, string>, string, bool}>
+     * @return iterable<string, array{string, array<string, string>, string}>
      */
     public static function endpointModeProvider(): iterable
     {
-        yield 'no region uses us-east-1 regional' => ['', [], 'us-east-1', false];
-        yield 'no region with legacy env uses us-east-1 global' => [
+        yield 'no region uses us-east-1 regional' => ['', [], 'us-east-1'];
+        yield 'region from AWS_REGION is regional' => ['', ['AWS_REGION' => 'eu-west-2'], 'eu-west-2'];
+        yield 'region from profile is regional' => ["region = ap-south-1\n", [], 'ap-south-1'];
+        yield 'legacy env is ignored without a region' => [
             '',
             ['AWS_STS_REGIONAL_ENDPOINTS' => 'legacy'],
             'us-east-1',
-            true,
         ];
-        yield 'no region with legacy profile uses us-east-1 global' => [
+        yield 'legacy profile key is ignored without a region' => [
             "sts_regional_endpoints = legacy\n",
             [],
             'us-east-1',
-            true,
         ];
-        yield 'region from AWS_REGION is regional' => ['', ['AWS_REGION' => 'eu-west-2'], 'eu-west-2', false];
-        yield 'region from profile is regional' => ["region = ap-south-1\n", [], 'ap-south-1', false];
-        yield 'region with legacy is global' => [
+        yield 'legacy env is ignored with a region' => [
             "region = ap-south-1\n",
             ['AWS_STS_REGIONAL_ENDPOINTS' => 'LEGACY'],
             'ap-south-1',
-            true,
         ];
-        yield 'region with regional mode is regional' => [
-            "region = ap-south-1\n",
-            ['AWS_STS_REGIONAL_ENDPOINTS' => 'regional'],
-            'ap-south-1',
-            false,
-        ];
-        yield 'region with unknown mode is regional' => [
-            "region = ap-south-1\nsts_regional_endpoints = bogus\n",
+        yield 'legacy profile key is ignored with a region' => [
+            "region = ap-south-1\nsts_regional_endpoints = legacy\n",
             [],
             'ap-south-1',
-            false,
         ];
-        yield 'no region with unknown mode is regional' => ['', ['AWS_STS_REGIONAL_ENDPOINTS' => 'bogus'], 'us-east-1', false];
     }
 
     /**

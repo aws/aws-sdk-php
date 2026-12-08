@@ -48,7 +48,6 @@ final class StsWebIdentityProvider implements
     private const TOKEN_FILE_ENV = 'AWS_WEB_IDENTITY_TOKEN_FILE';
     private const ROLE_ARN_ENV = 'AWS_ROLE_ARN';
     private const ROLE_SESSION_NAME_ENV = 'AWS_ROLE_SESSION_NAME';
-    private const STS_REGIONAL_ENDPOINTS_ENV = 'AWS_STS_REGIONAL_ENDPOINTS';
     private const AWS_REGION_ENV = 'AWS_REGION';
     private const AWS_DEFAULT_REGION_ENV = 'AWS_DEFAULT_REGION';
     private const EXPIRED_TOKEN_ERROR_CODES = ['ExpiredToken', 'ExpiredTokenException'];
@@ -60,7 +59,7 @@ final class StsWebIdentityProvider implements
 
     private static ?string $generatedSessionName = null;
 
-    /** @var null|callable(string, bool):object */
+    /** @var null|callable(string):object */
     private readonly mixed $clientFactory;
     private ?AwsProfile $profile = null;
     private ?AwsConfigFile $profileFile = null;
@@ -73,10 +72,9 @@ final class StsWebIdentityProvider implements
     /**
      * Create an STS web identity provider.
      *
-     * @param null|callable(string, bool):object $clientFactory Create STS
-     *                                                          clients for the
-     *                                                          resolved
-     *                                                          endpoint.
+     * @param null|callable(string):object $clientFactory Create STS
+     *                                                       clients for the
+     *                                                       resolved region.
      */
     public function __construct(
         ?callable $clientFactory = null,
@@ -298,7 +296,7 @@ final class StsWebIdentityProvider implements
     /**
      * @param array{roleArn:string, tokenFile:string, roleSessionName:?string,
      *              region:?string} $source
-     * @param array{region:string, useGlobalEndpoint:bool, key:string} $endpoint
+     * @param array{region:string, key:string} $endpoint
      */
     private function resolveFreshCredentials(array $source, array $endpoint): AwsCredentials
     {
@@ -349,7 +347,7 @@ final class StsWebIdentityProvider implements
     }
 
     /**
-     * @param array{region:string, useGlobalEndpoint:bool, key:string} $endpoint
+     * @param array{region:string, key:string} $endpoint
      */
     private function assumeRoleWithWebIdentity(
         string $roleArn,
@@ -358,7 +356,7 @@ final class StsWebIdentityProvider implements
         array $endpoint,
     ): AssumeRoleWithWebIdentityResponse
     {
-        $client = $this->getStsClient($endpoint['region'], $endpoint['useGlobalEndpoint']);
+        $client = $this->getStsClient($endpoint['region']);
         if (!method_exists($client, 'assumeRoleWithWebIdentity')) {
             throw new \RuntimeException(
                 'Configured STS client does not support AssumeRoleWithWebIdentity'
@@ -427,7 +425,7 @@ final class StsWebIdentityProvider implements
     /**
      * @param ?string $sourceRegion
      * @param array<string, mixed> $properties
-     * @return array{region:string, useGlobalEndpoint:bool, key:string}
+     * @return array{region:string, key:string}
      */
     private function resolveEndpointConfig(
         ?string $sourceRegion,
@@ -445,33 +443,26 @@ final class StsWebIdentityProvider implements
         $region ??= self::readEnv(self::AWS_DEFAULT_REGION_ENV);
         $region ??= $profile?->get('region');
 
-        $mode = self::readEnv(self::STS_REGIONAL_ENDPOINTS_ENV)
-            ?? $profile?->get('sts_regional_endpoints');
-
-        // Regional endpoints are the default; only `legacy` selects the global endpoint.
-        $useGlobalEndpoint = \strcasecmp((string) $mode, 'legacy') === 0;
         $region ??= 'us-east-1';
 
         return [
             'region' => $region,
-            'useGlobalEndpoint' => $useGlobalEndpoint,
-            'key' => $region . '|' . ($useGlobalEndpoint ? 'global' : 'regional'),
+            'key' => $region . '|regional',
         ];
     }
 
-    private function getStsClient(string $region, bool $useGlobalEndpoint): object
+    private function getStsClient(string $region): object
     {
-        $key = $region . '|' . ($useGlobalEndpoint ? 'global' : 'regional');
+        $key = $region . '|regional';
         if (isset($this->stsClients[$key])) {
             return $this->stsClients[$key];
         }
 
         $client = $this->clientFactory !== null
-            ? ($this->clientFactory)($region, $useGlobalEndpoint)
+            ? ($this->clientFactory)($region)
             : new StsClient(new StsClientConfig(
                 region: $region,
                 credentials: null,
-                useGlobalEndpoint: $useGlobalEndpoint,
                 supportedAuthSchemes: [NoAuthScheme::instance()],
                 authSchemeResolver: StaticAuthSchemeResolver::noAuth(),
             ));

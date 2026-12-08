@@ -36,7 +36,6 @@ final class AwsCredentialChainTest extends TestCase
         'AWS_ROLE_SESSION_NAME',
         'AWS_REGION',
         'AWS_DEFAULT_REGION',
-        'AWS_STS_REGIONAL_ENDPOINTS',
         'AWS_CONTAINER_CREDENTIALS_FULL_URI',
     ];
 
