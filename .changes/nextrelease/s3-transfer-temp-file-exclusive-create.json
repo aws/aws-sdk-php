@@ -1,0 +1,7 @@
+[
+    {
+        "type": "bugfix",
+        "category": "S3",
+        "description": "`FileDownloadHandler` now uses a random temporary file name and creates the file exclusively when the first part arrives, then writes every part through that same handle."
+    }
+]
