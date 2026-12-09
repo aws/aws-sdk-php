@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.413.1 - 2026-12-09
 
 * `Aws\S3` - Presigned S3 URLs no longer place SSE-C customer key, key MD5 or algorithm headers in the query string. They remain signed headers that the client must send.
 * `Aws\` - Keeps the endpoint host when a URI member value, such as a greedy label, begins with a slash in REST protocol requests.
