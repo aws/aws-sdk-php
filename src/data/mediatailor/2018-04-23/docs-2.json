@@ -1063,6 +1063,18 @@
         "PrefetchSchedule$ScheduleType": "<p>The frequency that MediaTailor creates prefetch schedules. <code>SINGLE</code> indicates that this schedule applies to one ad break. <code>RECURRING</code> indicates that MediaTailor automatically creates a schedule for each ad avail in a live event.</p> <p>For more information about the prefetch types and when you might use each, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/prefetching-ads.html\">Prefetching ads in Elemental MediaTailor.</a> </p>"
       }
     },
+    "ProgramStartEndMarkers": {
+      "base": "<p>Configuration for SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end). Both <code>SegmentationUpidType</code> and <code>SegmentationUpid</code> are required.</p>",
+      "refs": {
+        "Scte35Markers$ProgramStartEndMarkers": "<p>The configuration for program start and end boundary markers. When specified, Channel Assembly emits SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end) at the content boundaries.</p>"
+      }
+    },
+    "ProgramStartEndMarkersSegmentationUpidString": {
+      "base": null,
+      "refs": {
+        "ProgramStartEndMarkers$SegmentationUpid": "<p>The Unique Program Identifier (UPID) value in the SCTE-35 segmentation descriptor. The format depends on <code>SegmentationUpidType</code>. The value can be up to 255 bytes and can contain only printable ASCII characters. If <code>SegmentationUpidType</code> is 0, specify an empty string.</p>"
+      }
+    },
     "PutChannelPolicyRequest": {
       "base": null,
       "refs": {}
@@ -1178,6 +1190,18 @@
         "ScheduleEntry$ScheduleEntryType": "<p>The type of schedule entry.</p>"
       }
     },
+    "Scte35Markers": {
+      "base": "<p>Container for SCTE-35 marker configuration on a program or alternate media item. Markers are emitted only when <code>ProgramStartEndMarkers</code> is specified.</p>",
+      "refs": {
+        "AlternateMedia$Scte35Markers": "<p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>",
+        "CreateProgramRequest$Scte35Markers": "<p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>",
+        "CreateProgramResponse$Scte35Markers": "<p>The SCTE-35 marker configuration for the program, if configured.</p>",
+        "DescribeProgramResponse$Scte35Markers": "<p>The SCTE-35 marker configuration for the program, if configured.</p>",
+        "ScheduleEntry$Scte35Markers": "<p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>",
+        "UpdateProgramRequest$Scte35Markers": "<p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>",
+        "UpdateProgramResponse$Scte35Markers": "<p>The SCTE-35 marker configuration for the program, if configured.</p>"
+      }
+    },
     "SecretsManagerAccessTokenConfiguration": {
       "base": "<p>AWS Secrets Manager access token configuration parameters. For information about Secrets Manager access token authentication, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-access-configuration-access-token.html\">Working with AWS Secrets Manager access token authentication</a>.</p>",
       "refs": {
@@ -1200,6 +1224,12 @@
       "base": null,
       "refs": {
         "TimeSignalMessage$SegmentationDescriptors": "<p>The configurations for the SCTE-35 <code>segmentation_descriptor</code> message(s) sent with the <code>time_signal</code> message.</p>"
+      }
+    },
+    "SegmentationUpidTypeValue": {
+      "base": null,
+      "refs": {
+        "ProgramStartEndMarkers$SegmentationUpidType": "<p>An integer from 0 to 17 that identifies the format of the Unique Program Identifier (UPID), as defined in Table 20 of the SCTE-35 specification. If you specify 0 (not used), <code>SegmentationUpid</code> must be an empty string.</p>"
       }
     },
     "SequentialExecutorConfiguration": {

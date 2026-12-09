@@ -408,6 +408,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteStackSet(array{StackSetName?: string, CallAs?: 'DELEGATED_ADMIN'|'SELF', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteStackSetAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteStackSetAsync(array{StackSetName?: string, CallAs?: 'DELEGATED_ADMIN'|'SELF', ...} $args = [])
+ * @method \Aws\Result deleteTypePolicy(array $args = [])
+ * @phpstan-method \Aws\Result deleteTypePolicy(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', TypeName?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteTypePolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteTypePolicyAsync(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', TypeName?: string, ...} $args = [])
  * @method \Aws\Result deregisterType(array $args = [])
  * @phpstan-method \Aws\Result deregisterType(array{Arn?: string, Type?: 'HOOK'|'MODULE'|'RESOURCE', TypeName?: string, VersionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deregisterTypeAsync(array $args = [])
@@ -660,6 +664,10 @@ use Aws\AwsClient;
  *     TemplateSummaryConfig?: array{TreatUnrecognizedResourceTypesAsWarnings?: bool, ...},
  *     ...,
  * } $args = [])
+ * @method \Aws\Result getTypePolicy(array $args = [])
+ * @phpstan-method \Aws\Result getTypePolicy(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', TypeName?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getTypePolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getTypePolicyAsync(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', TypeName?: string, ...} $args = [])
  * @method \Aws\Result importStacksToStackSet(array $args = [])
  * @phpstan-method \Aws\Result importStacksToStackSet(array{
  *     StackSetName?: string,
@@ -946,7 +954,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \Aws\Result listTypes(array $args = [])
  * @phpstan-method \Aws\Result listTypes(array{
- *     Visibility?: 'PRIVATE'|'PUBLIC',
+ *     Visibility?: 'ORG'|'PRIVATE'|'PUBLIC',
  *     ProvisioningType?: 'FULLY_MUTABLE'|'IMMUTABLE'|'NON_PROVISIONABLE',
  *     DeprecatedStatus?: 'DEPRECATED'|'LIVE',
  *     Type?: 'HOOK'|'MODULE'|'RESOURCE',
@@ -962,7 +970,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listTypesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listTypesAsync(array{
- *     Visibility?: 'PRIVATE'|'PUBLIC',
+ *     Visibility?: 'ORG'|'PRIVATE'|'PUBLIC',
  *     ProvisioningType?: 'FULLY_MUTABLE'|'IMMUTABLE'|'NON_PROVISIONABLE',
  *     DeprecatedStatus?: 'DEPRECATED'|'LIVE',
  *     Type?: 'HOOK'|'MODULE'|'RESOURCE',
@@ -980,6 +988,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result publishType(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', Arn?: string, TypeName?: string, PublicVersionNumber?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise publishTypeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise publishTypeAsync(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', Arn?: string, TypeName?: string, PublicVersionNumber?: string, ...} $args = [])
+ * @method \Aws\Result putTypePolicy(array $args = [])
+ * @phpstan-method \Aws\Result putTypePolicy(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', TypeName?: string, PolicyDocument?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise putTypePolicyAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putTypePolicyAsync(array{Type?: 'HOOK'|'MODULE'|'RESOURCE', TypeName?: string, PolicyDocument?: string, ...} $args = [])
  * @method \Aws\Result recordHandlerProgress(array $args = [])
  * @phpstan-method \Aws\Result recordHandlerProgress(array{
  *     BearerToken?: string,

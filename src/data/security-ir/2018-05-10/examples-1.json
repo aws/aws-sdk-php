@@ -232,7 +232,10 @@
           "findingsInvestigatedInProgress": 40,
           "findingsTriaged": 165,
           "findingsTriagedFalsePositive": 30,
-          "findingsTruePositive": 6
+          "findingsTriagedInProgress": 10,
+          "findingsTruePositive": 6,
+          "postureFindings": 25,
+          "totalFindingsInvestigated": 100
         },
         "id": "example-1",
         "title": "Retrieve finding-lifecycle metrics for a membership"

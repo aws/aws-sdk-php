@@ -1,7 +1,0 @@
-[
-    {
-        "type": "bugfix",
-        "category": "S3",
-        "description": "Presigned S3 URLs no longer place SSE-C customer key, key MD5 or algorithm headers in the query string. They remain signed headers that the client must send."
-    }
-]

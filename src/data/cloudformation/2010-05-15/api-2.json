@@ -295,6 +295,23 @@
         {"shape":"OperationInProgressException"}
       ]
     },
+    "DeleteTypePolicy":{
+      "name":"DeleteTypePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteTypePolicyInput"},
+      "output":{
+        "shape":"DeleteTypePolicyOutput",
+        "resultWrapper":"DeleteTypePolicyResult"
+      },
+      "errors":[
+        {"shape":"CFNRegistryException"},
+        {"shape":"TypeNotFoundException"}
+      ],
+      "idempotent":true
+    },
     "DeregisterType":{
       "name":"DeregisterType",
       "http":{
@@ -746,6 +763,24 @@
         {"shape":"StackSetNotFoundException"}
       ]
     },
+    "GetTypePolicy":{
+      "name":"GetTypePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetTypePolicyInput"},
+      "output":{
+        "shape":"GetTypePolicyOutput",
+        "resultWrapper":"GetTypePolicyResult"
+      },
+      "errors":[
+        {"shape":"CFNRegistryException"},
+        {"shape":"TypeNotFoundException"},
+        {"shape":"TypePolicyNotFoundException"}
+      ],
+      "idempotent":true
+    },
     "ImportStacksToStackSet":{
       "name":"ImportStacksToStackSet",
       "http":{
@@ -1077,6 +1112,24 @@
       ],
       "idempotent":true
     },
+    "PutTypePolicy":{
+      "name":"PutTypePolicy",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"PutTypePolicyInput"},
+      "output":{
+        "shape":"PutTypePolicyOutput",
+        "resultWrapper":"PutTypePolicyResult"
+      },
+      "errors":[
+        {"shape":"CFNRegistryException"},
+        {"shape":"TypeNotFoundException"},
+        {"shape":"ValidationException"}
+      ],
+      "idempotent":true
+    },
     "RecordHandlerProgress":{
       "name":"RecordHandlerProgress",
       "http":{
@@ -1389,6 +1442,11 @@
       ]
     },
     "AccountGateStatusReason":{"type":"string"},
+    "AccountId":{
+      "type":"string",
+      "max":12,
+      "min":1
+    },
     "AccountLimit":{
       "type":"structure",
       "members":{
@@ -2108,6 +2166,21 @@
       }
     },
     "DeleteStackSetOutput":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteTypePolicyInput":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "TypeName"
+      ],
+      "members":{
+        "Type":{"shape":"RegistryType"},
+        "TypeName":{"shape":"TypeName"}
+      }
+    },
+    "DeleteTypePolicyOutput":{
       "type":"structure",
       "members":{}
     },
@@ -2919,6 +2992,26 @@
         "DeclaredTransforms":{"shape":"TransformsList"},
         "ResourceIdentifierSummaries":{"shape":"ResourceIdentifierSummaries"},
         "Warnings":{"shape":"Warnings"}
+      }
+    },
+    "GetTypePolicyInput":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "TypeName"
+      ],
+      "members":{
+        "Type":{"shape":"RegistryType"},
+        "TypeName":{"shape":"TypeName"}
+      }
+    },
+    "GetTypePolicyOutput":{
+      "type":"structure",
+      "members":{
+        "PolicyDocument":{"shape":"TypePolicyDocument"},
+        "OrganizationId":{"shape":"OrganizationId"},
+        "OwnerAccountId":{"shape":"AccountId"},
+        "UpdatedAt":{"shape":"Timestamp"}
       }
     },
     "HandlerErrorCode":{
@@ -3835,6 +3928,12 @@
       "type":"string",
       "max":4096
     },
+    "OrganizationId":{
+      "type":"string",
+      "max":34,
+      "min":12,
+      "pattern":"o-[a-z0-9]{10,32}"
+    },
     "OrganizationStatus":{
       "type":"string",
       "enum":[
@@ -4028,6 +4127,23 @@
         "VERIFIED",
         "UNVERIFIED"
       ]
+    },
+    "PutTypePolicyInput":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "TypeName",
+        "PolicyDocument"
+      ],
+      "members":{
+        "Type":{"shape":"RegistryType"},
+        "TypeName":{"shape":"TypeName"},
+        "PolicyDocument":{"shape":"TypePolicyDocument"}
+      }
+    },
+    "PutTypePolicyOutput":{
+      "type":"structure",
+      "members":{}
     },
     "Reason":{"type":"string"},
     "RecordHandlerProgressInput":{
@@ -5964,6 +6080,21 @@
       },
       "exception":true
     },
+    "TypePolicyDocument":{
+      "type":"string",
+      "max":8192,
+      "min":1
+    },
+    "TypePolicyNotFoundException":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"TypePolicyNotFoundException",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
     "TypeSchema":{
       "type":"string",
       "max":16777216,
@@ -6186,6 +6317,16 @@
         "DeclaredTransforms":{"shape":"TransformsList"}
       }
     },
+    "ValidationException":{
+      "type":"structure",
+      "members":{},
+      "error":{
+        "code":"ValidationException",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
     "ValidationName":{"type":"string"},
     "ValidationPath":{"type":"string"},
     "ValidationStatus":{
@@ -6209,7 +6350,8 @@
       "type":"string",
       "enum":[
         "PUBLIC",
-        "PRIVATE"
+        "PRIVATE",
+        "ORG"
       ]
     },
     "WarningDetail":{

@@ -87,6 +87,7 @@
         "DeliverToQBusinessAction$ActionFailurePolicy": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the specified application has been deleted or the role lacks necessary permissions to call the <code>qbusiness:BatchPutDocument</code> API.</p>",
         "InvokeLambdaAction$ActionFailurePolicy": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the Amazon Web Services Lambda function no longer exists.</p>",
         "RelayAction$ActionFailurePolicy": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the specified relay has been deleted.</p>",
+        "ReplyAction$ActionFailurePolicy": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the engine no longer exists.</p>",
         "S3Action$ActionFailurePolicy": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the specified the bucket has been deleted.</p>",
         "SendAction$ActionFailurePolicy": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the caller does not have the permissions to call the sendRawEmail API.</p>",
         "SnsAction$ActionFailurePolicy": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, specified SNS topic has been deleted or the role lacks necessary permissions to call the <code>sns:Publish</code> API.</p>"
@@ -242,6 +243,42 @@
         "AddressFilter$AddressPrefix": "<p>Filter to limit the results to addresses having the provided prefix.</p>"
       }
     },
+    "AgentCoreHarnessReplyEngine": {
+      "base": "<p>The Amazon Bedrock AgentCore harness that generates the reply.</p>",
+      "refs": {
+        "ReplyEngine$AgentCoreHarness": "<p>An Amazon Bedrock AgentCore harness that generates the reply.</p>"
+      }
+    },
+    "AgentCoreRuntimeReplyEngine": {
+      "base": "<p>The Amazon Bedrock AgentCore Runtime that generates the reply.</p>",
+      "refs": {
+        "ReplyEngine$AgentCoreRuntime": "<p>An Amazon Bedrock AgentCore Runtime that generates the reply.</p>"
+      }
+    },
+    "AgentHarnessArn": {
+      "base": null,
+      "refs": {
+        "AgentCoreHarnessReplyEngine$AgentHarnessArn": "<p>The Amazon Resource Name (ARN) of the AgentCore harness that generates the reply.</p>"
+      }
+    },
+    "AgentHarnessQualifier": {
+      "base": null,
+      "refs": {
+        "AgentCoreHarnessReplyEngine$HarnessQualifier": "<p>The name of the AgentCore harness endpoint. AgentCore uses <code>DEFAULT</code> when you omit this value.</p>"
+      }
+    },
+    "AgentRuntimeArn": {
+      "base": null,
+      "refs": {
+        "AgentCoreRuntimeReplyEngine$AgentRuntimeArn": "<p>The Amazon Resource Name (ARN) of the AgentCore Runtime that generates the reply.</p>"
+      }
+    },
+    "AgentRuntimeQualifier": {
+      "base": null,
+      "refs": {
+        "AgentCoreRuntimeReplyEngine$RuntimeQualifier": "<p>The name of the AgentCore Runtime endpoint. AgentCore uses <code>DEFAULT</code> when you omit this value.</p>"
+      }
+    },
     "Analysis": {
       "base": "<p>The result of an analysis can be used in conditions to trigger actions. Analyses can inspect the email content and report a certain aspect of the email.</p>",
       "refs": {
@@ -343,6 +380,12 @@
         "UpdateArchiveRequest$ArchiveId": "<p>The identifier of the archive to update.</p>"
       }
     },
+    "ArchiveMessageThread": {
+      "base": "<p>Contains the archived messages that belong to one conversation in one archive, along with status information about completeness.</p>",
+      "refs": {
+        "GetArchiveMessageResponse$Thread": "<p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>"
+      }
+    },
     "ArchiveNameString": {
       "base": null,
       "refs": {
@@ -391,9 +434,35 @@
         "ArchiveStringExpression$Evaluate": "<p>The attribute of the email to evaluate.</p>"
       }
     },
+    "ArchiveThreadLinkState": {
+      "base": "<p>How a thread entry links to its parent. ParentArchivedMessageId is absent for ROOT, UNLINKED, and CONFLICT. This value lets a client tell a conversation root from an entry whose parent is not in this archive or matches more than one archived message, so it can show holes in the tree.</p>",
+      "refs": {
+        "ArchiveThreadMessage$LinkState": "<p>How the entry relates to its parent entry in the thread. This is a logical parent-child relationship, not a hyperlink. Valid values:</p> <ul> <li> <p> <code>ROOT</code> – The entry has no parent.</p> </li> <li> <p> <code>LINKED</code> – Exactly one entry of the thread is the parent.</p> </li> <li> <p> <code>UNLINKED</code> – The entry has a parent, but no entry of the thread is that parent.</p> </li> <li> <p> <code>CONFLICT</code> – The entry has a parent, and more than one entry of the thread matches it.</p> </li> </ul>"
+      }
+    },
+    "ArchiveThreadMessage": {
+      "base": "<p>Contains information about one archived message in a thread, including its identifier, timestamp, and link state.</p>",
+      "refs": {
+        "ArchiveThreadMessageList$member": null
+      }
+    },
+    "ArchiveThreadMessageList": {
+      "base": null,
+      "refs": {
+        "ArchiveMessageThread$Messages": "<p>The entries of the thread, ordered by <code>ReceivedTimestamp</code> and then by <code>ArchivedMessageId</code>. When <code>Status</code> is <code>TRUNCATED</code>, this list holds at most 100 consecutive entries around the requested message.</p>"
+      }
+    },
+    "ArchiveThreadStatus": {
+      "base": "<p>Whether a thread holds every archived message of the conversation.</p>",
+      "refs": {
+        "ArchiveMessageThread$Status": "<p>Specifies whether <code>Messages</code> holds every archived message of the conversation. Valid values:</p> <ul> <li> <p> <code>COMPLETE</code> – <code>Messages</code> holds every archived message of the conversation.</p> </li> <li> <p> <code>TRUNCATED</code> – The conversation has more archived messages than <code>Messages</code> holds.</p> </li> </ul>"
+      }
+    },
     "ArchivedMessageId": {
       "base": null,
       "refs": {
+        "ArchiveThreadMessage$ArchivedMessageId": "<p>The archived message ID of the entry. You can use this ID with <code>GetArchiveMessage</code> and <code>GetArchiveMessageContent</code>.</p>",
+        "ArchiveThreadMessage$ParentArchivedMessageId": "<p>The archived message ID of the parent entry. This member is present only when <code>LinkState</code> is <code>LINKED</code>. When the thread <code>Status</code> is <code>TRUNCATED</code>, the parent can be outside <code>Messages</code>.</p>",
         "GetArchiveMessageContentRequest$ArchivedMessageId": "<p>The unique identifier of the archived email message.</p>",
         "GetArchiveMessageRequest$ArchivedMessageId": "<p>The unique identifier of the archived email message.</p>",
         "Row$ArchivedMessageId": "<p>The unique identifier of the archived message.</p>"
@@ -429,6 +498,12 @@
       "base": null,
       "refs": {
         "TrustStore$CAContent": "<p>The PEM-encoded certificate authority (CA) certificates bundle for the trust store.</p>"
+      }
+    },
+    "ConfigurationSetName": {
+      "base": null,
+      "refs": {
+        "ReplyAction$ConfigurationSetName": "<p>The name of the Amazon SES configuration set to use when sending the reply.</p>"
       }
     },
     "ConflictException": {
@@ -626,6 +701,18 @@
       "base": null,
       "refs": {
         "Row$ReceivedHeaders": "<p>The received headers from the email delivery path.</p>"
+      }
+    },
+    "EmailReferencesList": {
+      "base": null,
+      "refs": {
+        "Row$References": "<p>The message IDs in the References header. The list has at most 100 entries.</p>"
+      }
+    },
+    "EmailReplyToList": {
+      "base": null,
+      "refs": {
+        "Row$ReplyTo": "<p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>"
       }
     },
     "Envelope": {
@@ -837,6 +924,7 @@
         "DeliverToMailboxAction$RoleArn": "<p>The Amazon Resource Name (ARN) of an IAM role to use to execute this action. The role must have access to the workmail:DeliverToMailbox API.</p>",
         "DeliverToQBusinessAction$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM Role to use while delivering to Amazon Q Business. This role must have access to the <code>qbusiness:BatchPutDocument</code> API for the given application and index.</p>",
         "InvokeLambdaAction$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to use to invoke the Lambda function.</p>",
+        "ReplyAction$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role to use to invoke the engine and to send the reply.</p>",
         "S3Action$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM Role to use while writing to S3. This role must have access to the s3:PutObject, kms:Encrypt, and kms:GenerateDataKey APIs for the given bucket.</p>",
         "SendAction$RoleArn": "<p>The Amazon Resource Name (ARN) of the role to use for this action. This role must have access to the ses:SendRawEmail API.</p>",
         "SnsAction$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM Role to use while writing to Amazon SNS. This role must have access to the <code>sns:Publish</code> API for the given topic.</p>"
@@ -1209,13 +1297,20 @@
     "LambdaFunctionArn": {
       "base": null,
       "refs": {
-        "InvokeLambdaAction$FunctionArn": "<p>The Amazon Resource Name (ARN) of the Lambda function to invoke.</p>"
+        "InvokeLambdaAction$FunctionArn": "<p>The Amazon Resource Name (ARN) of the Lambda function to invoke.</p>",
+        "LambdaReplyEngine$FunctionArn": "<p>The Amazon Resource Name (ARN) of the Lambda function to invoke.</p>"
       }
     },
     "LambdaInvocationType": {
       "base": null,
       "refs": {
         "InvokeLambdaAction$InvocationType": "<p>The invocation type of the Lambda function. Use EVENT for asynchronous invocation or REQUEST_RESPONSE for synchronous invocation.</p>"
+      }
+    },
+    "LambdaReplyEngine": {
+      "base": "<p>The Amazon Web Services Lambda function that generates the reply.</p>",
+      "refs": {
+        "ReplyEngine$Lambda": "<p>An Amazon Web Services Lambda function that generates the reply.</p>"
       }
     },
     "LambdaRetryTimeMinutes": {
@@ -1570,6 +1665,30 @@
         "RuleAction$ReplaceRecipient": "<p>The action replaces certain or all recipients with a different set of recipients.</p>"
       }
     },
+    "ReplyAction": {
+      "base": "<p>The action to reply to the sender of the email. When executed, this action sends the email to the engine that you specify. The engine generates the reply, or tells the action not to send a reply. The action sends the reply with Amazon SES.</p> <p>The action does not send a reply if the sender of the email is not authenticated, or if the email is an automatic message, such as a bulk or auto-submitted email.</p> <p>A rule can have one Reply action. A rule set can have up to 10 Reply actions.</p>",
+      "refs": {
+        "RuleAction$Reply": "<p>This action sends a reply to the sender of the email. An engine that you specify generates the reply. The engine is an Amazon Web Services Lambda function or an Amazon Bedrock AgentCore Runtime.</p>"
+      }
+    },
+    "ReplyEngine": {
+      "base": "<p>The engine that generates the reply. You must specify exactly one member.</p>",
+      "refs": {
+        "ReplyAction$Engine": "<p>The engine that generates the reply.</p>"
+      }
+    },
+    "ReplyFromEmailAddress": {
+      "base": null,
+      "refs": {
+        "ReplyAction$FromEmailAddress": "<p>The email address that the reply is sent from. You can include a display name. For example, <code>Example Support &lt;support@example.com&gt;</code>. The value can have a maximum of 998 characters and cannot contain carriage returns or line feeds.</p>"
+      }
+    },
+    "ReplyRetryTimeMinutes": {
+      "base": null,
+      "refs": {
+        "ReplyAction$RetryTimeMinutes": "<p>The maximum time in minutes that the email processing can be retried if the reply fails. The maximum value is 2160 minutes (36 hours).</p>"
+      }
+    },
     "ResourceNotFoundException": {
       "base": "<p>Occurs when a requested resource is not found.</p>",
       "refs": {}
@@ -1600,7 +1719,7 @@
       }
     },
     "Rule": {
-      "base": "<p>A rule contains conditions, \"unless conditions\" and actions. For each envelope recipient of an email, if all conditions match and none of the \"unless conditions\" match, then all of the actions are executed sequentially. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only \"unless conditions\" are provided, the rule applies if the email does not match the evaluation of the \"unless conditions\".</p>",
+      "base": "<p>A rule contains conditions, \"unless conditions\" and actions. For each envelope recipient of an email, if all conditions match and none of the \"unless conditions\" match, then all of the actions are executed sequentially. Conditions on <code>TO</code> or <code>CC</code> check the message headers, which are the same for every recipient; use <code>RECIPIENT</code> to evaluate each recipient separately. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only \"unless conditions\" are provided, the rule applies if the email does not match the evaluation of the \"unless conditions\".</p>",
       "refs": {
         "Rules$member": null
       }
@@ -1626,7 +1745,7 @@
     "RuleAddressListEmailAttribute": {
       "base": null,
       "refs": {
-        "RuleIsInAddressList$Attribute": "<p>The email attribute that needs to be evaluated against the address list.</p>"
+        "RuleIsInAddressList$Attribute": "<p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>"
       }
     },
     "RuleBooleanEmailAttribute": {
@@ -1780,6 +1899,24 @@
         "GetRuleSetResponse$RuleSetArn": "<p>The Amazon Resource Name (ARN) of the rule set resource.</p>"
       }
     },
+    "RuleSetFilter": {
+      "base": null,
+      "refs": {
+        "ListRuleSetsRequest$Filter": "<p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>"
+      }
+    },
+    "RuleSetFilterKey": {
+      "base": null,
+      "refs": {
+        "RuleSetFilter$key": null
+      }
+    },
+    "RuleSetFilterValue": {
+      "base": null,
+      "refs": {
+        "RuleSetFilter$value": null
+      }
+    },
     "RuleSetId": {
       "base": null,
       "refs": {
@@ -1789,6 +1926,7 @@
         "GetIngressPointResponse$RuleSetId": "<p>The identifier of a rule set resource associated with the ingress endpoint.</p>",
         "GetRuleSetRequest$RuleSetId": "<p>The identifier of an existing rule set to be retrieved.</p>",
         "GetRuleSetResponse$RuleSetId": "<p>The identifier of the rule set resource.</p>",
+        "IngressPoint$RuleSetId": "<p>The identifier of the rule set resource associated with the ingress endpoint.</p>",
         "Metadata$RuleSetId": "<p>The ID of the rule set that processed the email.</p>",
         "RuleSet$RuleSetId": "<p>The identifier of the rule set.</p>",
         "UpdateIngressPointRequest$RuleSetId": "<p>The identifier of an existing rule set that you attach to an ingress endpoint resource.</p>",
@@ -2099,6 +2237,8 @@
       "base": null,
       "refs": {
         "EmailReceivedHeadersList$member": null,
+        "EmailReferencesList$member": null,
+        "EmailReplyToList$member": null,
         "Envelope$Helo": "<p>The HELO used by the host from which the email was received.</p>",
         "Envelope$From": "<p>The RCPT FROM given by the host from which the email was received.</p>",
         "IngressPointPasswordConfiguration$SmtpPasswordVersion": "<p>The current password expiry timestamp of the ingress endpoint resource.</p>",
@@ -2215,6 +2355,7 @@
         "AddressList$CreatedTimestamp": "<p>The timestamp of when the address list was created.</p>",
         "AddressList$LastUpdatedTimestamp": "<p>The timestamp of when the address list was last updated.</p>",
         "Archive$LastUpdatedTimestamp": "<p>The timestamp of when the archive was last updated.</p>",
+        "ArchiveThreadMessage$ReceivedTimestamp": "<p>The time that orders the entry in the thread.</p>",
         "ExportStatus$SubmissionTimestamp": "<p>The timestamp of when the export job was submitted.</p>",
         "ExportStatus$CompletionTimestamp": "<p>The timestamp of when the export job completed (if finished).</p>",
         "GetAddonInstanceResponse$CreatedTimestamp": "<p>The timestamp of when the Add On instance was created.</p>",
@@ -2292,6 +2433,7 @@
         "GetIngressPointResponse$TrafficPolicyId": "<p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>",
         "GetTrafficPolicyRequest$TrafficPolicyId": "<p>The identifier of the traffic policy resource.</p>",
         "GetTrafficPolicyResponse$TrafficPolicyId": "<p>The identifier of the traffic policy resource.</p>",
+        "IngressPoint$TrafficPolicyId": "<p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>",
         "Metadata$TrafficPolicyId": "<p>The ID of the traffic policy that was in effect when the email was received.</p>",
         "TrafficPolicy$TrafficPolicyId": "<p>The identifier of the traffic policy resource.</p>",
         "UpdateIngressPointRequest$TrafficPolicyId": "<p>The identifier of an existing traffic policy that you attach to an ingress endpoint resource.</p>",
@@ -2376,6 +2518,12 @@
     "ValidationException": {
       "base": "<p>The request validation has failed. For details, see the accompanying error message.</p>",
       "refs": {}
+    },
+    "ValidationExceptionReason": {
+      "base": null,
+      "refs": {
+        "ValidationException$Reason": "<p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p> <ul> <li> <p> <code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p> </li> <li> <p> <code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p> </li> <li> <p> <code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p> </li> <li> <p> <code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p> </li> </ul>"
+      }
     },
     "VpcEndpointId": {
       "base": null,

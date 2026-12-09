@@ -200,6 +200,7 @@ use Aws\AwsClient;
  *     SourceLocationName?: string,
  *     VodSourceName?: string,
  *     AudienceMedia?: list<array{Audience?: string, AlternateMedia?: list<array>, ...}>,
+ *     Scte35Markers?: array{ProgramStartEndMarkers?: array{SegmentationUpidType?: int, SegmentationUpid?: string, ...}, ...},
  *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
@@ -232,6 +233,7 @@ use Aws\AwsClient;
  *     SourceLocationName?: string,
  *     VodSourceName?: string,
  *     AudienceMedia?: list<array{Audience?: string, AlternateMedia?: list<array>, ...}>,
+ *     Scte35Markers?: array{ProgramStartEndMarkers?: array{SegmentationUpidType?: int, SegmentationUpid?: string, ...}, ...},
  *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
@@ -764,6 +766,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     AudienceMedia?: list<array{Audience?: string, AlternateMedia?: list<array>, ...}>,
+ *     Scte35Markers?: array{ProgramStartEndMarkers?: array{SegmentationUpidType?: int, SegmentationUpid?: string, ...}, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateProgramAsync(array $args = [])
@@ -785,6 +788,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     AudienceMedia?: list<array{Audience?: string, AlternateMedia?: list<array>, ...}>,
+ *     Scte35Markers?: array{ProgramStartEndMarkers?: array{SegmentationUpidType?: int, SegmentationUpid?: string, ...}, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateSourceLocation(array $args = [])

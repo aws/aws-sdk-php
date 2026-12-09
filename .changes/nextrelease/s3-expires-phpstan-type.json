@@ -1,7 +1,0 @@
-[
-    {
-        "type": "bugfix",
-        "category": "S3",
-        "description": "Fixes the `@phpstan-method` annotations for S3 operations that accept `Expires`, so the type is `int|string|\\DateTimeInterface` instead of `string`. This matches what the client accepts at runtime."
-    }
-]

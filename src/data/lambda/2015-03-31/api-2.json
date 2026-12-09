@@ -180,6 +180,23 @@
         {"shape":"ResourceNotFoundException"}
       ]
     },
+    "CreateLayer":{
+      "name":"CreateLayer",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2018-10-31/layers",
+        "responseCode":202
+      },
+      "input":{"shape":"CreateLayerRequest"},
+      "output":{"shape":"CreateLayerResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ResourceConflictException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"}
+      ],
+      "idempotent":true
+    },
     "DeleteAlias":{
       "name":"DeleteAlias",
       "http":{
@@ -351,6 +368,24 @@
         {"shape":"TooManyRequestsException"},
         {"shape":"ResourceNotFoundException"}
       ]
+    },
+    "DeleteLayer":{
+      "name":"DeleteLayer",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/2018-10-31/layers/{LayerName}",
+        "responseCode":202
+      },
+      "input":{"shape":"DeleteLayerRequest"},
+      "output":{"shape":"DeleteLayerResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ResourceConflictException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ResourceNotFoundException"}
+      ],
+      "idempotent":true
     },
     "DeleteLayerVersion":{
       "name":"DeleteLayerVersion",
@@ -677,6 +712,23 @@
       },
       "input":{"shape":"GetFunctionUrlConfigRequest"},
       "output":{"shape":"GetFunctionUrlConfigResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ResourceNotFoundException"}
+      ],
+      "readonly":true
+    },
+    "GetLayer":{
+      "name":"GetLayer",
+      "http":{
+        "method":"GET",
+        "requestUri":"/2018-10-31/layers/{LayerName}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetLayerRequest"},
+      "output":{"shape":"GetLayerResponse"},
       "errors":[
         {"shape":"InvalidParameterValueException"},
         {"shape":"ServiceException"},
@@ -1720,6 +1772,24 @@
         {"shape":"TooManyRequestsException"},
         {"shape":"ResourceNotFoundException"}
       ]
+    },
+    "UpdateLayer":{
+      "name":"UpdateLayer",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/2018-10-31/layers/{LayerName}",
+        "responseCode":202
+      },
+      "input":{"shape":"UpdateLayerRequest"},
+      "output":{"shape":"UpdateLayerResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ResourceConflictException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ResourceNotFoundException"}
+      ],
+      "idempotent":true
     }
   },
   "shapes":{
@@ -2651,6 +2721,30 @@
         "InvokeMode":{"shape":"InvokeMode"}
       }
     },
+    "CreateLayerRequest":{
+      "type":"structure",
+      "required":["LayerName"],
+      "members":{
+        "LayerName":{"shape":"LayerNameOrArn"},
+        "Description":{"shape":"Description"},
+        "Tags":{"shape":"Tags"}
+      }
+    },
+    "CreateLayerResponse":{
+      "type":"structure",
+      "members":{
+        "LayerName":{"shape":"LayerName"},
+        "LayerArn":{"shape":"LayerArn"},
+        "Description":{"shape":"Description"},
+        "State":{"shape":"LayerState"},
+        "LastModified":{"shape":"Timestamp"},
+        "StateReason":{"shape":"StateReason"},
+        "StateReasonCode":{"shape":"LayerStateReasonCode"},
+        "LastUpdateStatus":{"shape":"LastUpdateStatus"},
+        "LastUpdateStatusReason":{"shape":"LastUpdateStatusReason"},
+        "LastUpdateStatusReasonCode":{"shape":"LayerLastUpdateStatusReasonCode"}
+      }
+    },
     "DatabaseName":{
       "type":"string",
       "max":63,
@@ -2822,6 +2916,27 @@
           "location":"querystring",
           "locationName":"Qualifier"
         }
+      }
+    },
+    "DeleteLayerRequest":{
+      "type":"structure",
+      "required":["LayerName"],
+      "members":{
+        "LayerName":{
+          "shape":"LayerNameOrArn",
+          "location":"uri",
+          "locationName":"LayerName"
+        }
+      }
+    },
+    "DeleteLayerResponse":{
+      "type":"structure",
+      "members":{
+        "LayerName":{"shape":"LayerName"},
+        "LayerArn":{"shape":"LayerArn"},
+        "Description":{"shape":"Description"},
+        "State":{"shape":"LayerState"},
+        "LastModified":{"shape":"Timestamp"}
       }
     },
     "DeleteLayerVersionRequest":{
@@ -4159,6 +4274,32 @@
         "InvokeMode":{"shape":"InvokeMode"}
       }
     },
+    "GetLayerRequest":{
+      "type":"structure",
+      "required":["LayerName"],
+      "members":{
+        "LayerName":{
+          "shape":"LayerNameOrArn",
+          "location":"uri",
+          "locationName":"LayerName"
+        }
+      }
+    },
+    "GetLayerResponse":{
+      "type":"structure",
+      "members":{
+        "LayerName":{"shape":"LayerName"},
+        "LayerArn":{"shape":"LayerArn"},
+        "Description":{"shape":"Description"},
+        "State":{"shape":"LayerState"},
+        "LastModified":{"shape":"Timestamp"},
+        "StateReason":{"shape":"StateReason"},
+        "StateReasonCode":{"shape":"LayerStateReasonCode"},
+        "LastUpdateStatus":{"shape":"LastUpdateStatus"},
+        "LastUpdateStatusReason":{"shape":"LastUpdateStatusReason"},
+        "LastUpdateStatusReasonCode":{"shape":"LayerLastUpdateStatusReasonCode"}
+      }
+    },
     "GetLayerVersionByArnRequest":{
       "type":"structure",
       "required":["Arn"],
@@ -4877,6 +5018,10 @@
       "min":1,
       "pattern":"arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+"
     },
+    "LayerLastUpdateStatusReasonCode":{
+      "type":"string",
+      "enum":["InternalError"]
+    },
     "LayerList":{
       "type":"list",
       "member":{"shape":"LayerVersionArn"}
@@ -4904,6 +5049,35 @@
       "max":10000,
       "min":0,
       "pattern":"\\d{12}|\\*|arn:(aws[a-zA-Z-]*):iam::\\d{12}:root"
+    },
+    "LayerState":{
+      "type":"string",
+      "enum":[
+        "Active",
+        "Deleting",
+        "Failed",
+        "Pending"
+      ]
+    },
+    "LayerStateFilter":{
+      "type":"string",
+      "enum":[
+        "None",
+        "Active",
+        "Deleting",
+        "Failed",
+        "Pending"
+      ]
+    },
+    "LayerStateFilters":{
+      "type":"list",
+      "member":{"shape":"LayerStateFilter"},
+      "max":5,
+      "min":1
+    },
+    "LayerStateReasonCode":{
+      "type":"string",
+      "enum":["InternalError"]
     },
     "LayerVersionArn":{
       "type":"string",
@@ -4958,6 +5132,8 @@
       "members":{
         "LayerName":{"shape":"LayerName"},
         "LayerArn":{"shape":"LayerArn"},
+        "Description":{"shape":"Description"},
+        "State":{"shape":"LayerState"},
         "LatestMatchingVersion":{"shape":"LayerVersionsListItem"}
       }
     },
@@ -5354,6 +5530,11 @@
           "shape":"MaxLayerListItems",
           "location":"querystring",
           "locationName":"MaxItems"
+        },
+        "States":{
+          "shape":"LayerStateFilters",
+          "location":"querystring",
+          "locationName":"States"
         }
       }
     },
@@ -7114,7 +7295,7 @@
       "type":"string",
       "max":10000,
       "min":1,
-      "pattern":"arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})"
+      "pattern":"arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|layer:([a-zA-Z0-9-_]+)|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})"
     },
     "Tags":{
       "type":"map",
@@ -7521,6 +7702,33 @@
         "CreationTime":{"shape":"Timestamp"},
         "LastModifiedTime":{"shape":"Timestamp"},
         "InvokeMode":{"shape":"InvokeMode"}
+      }
+    },
+    "UpdateLayerRequest":{
+      "type":"structure",
+      "required":["LayerName"],
+      "members":{
+        "LayerName":{
+          "shape":"LayerNameOrArn",
+          "location":"uri",
+          "locationName":"LayerName"
+        },
+        "Description":{"shape":"Description"}
+      }
+    },
+    "UpdateLayerResponse":{
+      "type":"structure",
+      "members":{
+        "LayerName":{"shape":"LayerName"},
+        "LayerArn":{"shape":"LayerArn"},
+        "Description":{"shape":"Description"},
+        "State":{"shape":"LayerState"},
+        "LastModified":{"shape":"Timestamp"},
+        "StateReason":{"shape":"StateReason"},
+        "StateReasonCode":{"shape":"LayerStateReasonCode"},
+        "LastUpdateStatus":{"shape":"LastUpdateStatus"},
+        "LastUpdateStatusReason":{"shape":"LastUpdateStatusReason"},
+        "LastUpdateStatusReasonCode":{"shape":"LayerLastUpdateStatusReasonCode"}
       }
     },
     "UpdateRuntimeOn":{

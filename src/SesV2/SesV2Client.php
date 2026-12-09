@@ -42,7 +42,18 @@ use Aws\AwsClient;
  * @method \Aws\Result createConfigurationSet(array $args = [])
  * @phpstan-method \Aws\Result createConfigurationSet(array{
  *     ConfigurationSetName?: string,
- *     TrackingOptions?: array{CustomRedirectDomain?: string, HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY', ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     DeliveryOptions?: array{
  *         TlsPolicy?: 'OPTIONAL'|'REQUIRE',
  *         SendingPoolName?: string,
@@ -71,7 +82,18 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise createConfigurationSetAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createConfigurationSetAsync(array{
  *     ConfigurationSetName?: string,
- *     TrackingOptions?: array{CustomRedirectDomain?: string, HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY', ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     DeliveryOptions?: array{
  *         TlsPolicy?: 'OPTIONAL'|'REQUIRE',
  *         SendingPoolName?: string,
@@ -1129,12 +1151,36 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateConfigurationSet(array{
  *     ConfigurationSetName?: string,
  *     MessageSecurityOptions?: array{SigningScheme?: array{DefaultScheme?: array, SmimeScheme?: array, ...}, ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateConfigurationSetAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateConfigurationSetAsync(array{
  *     ConfigurationSetName?: string,
  *     MessageSecurityOptions?: array{SigningScheme?: array{DefaultScheme?: array, SmimeScheme?: array, ...}, ...},
+ *     TrackingOptions?: array{
+ *         CustomRedirectDomain?: string,
+ *         HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY',
+ *         MessageThreading?: array{
+ *             Status?: 'DISABLED'|'ENABLED',
+ *             ReplyToLocalPartPrefix?: string,
+ *             ReplyToDisplayName?: string,
+ *             ReplyRuleSetArn?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateConfigurationSetEventDestination(array $args = [])

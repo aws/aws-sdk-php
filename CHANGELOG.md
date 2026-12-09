@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\S3` - Presigned S3 URLs no longer place SSE-C customer key, key MD5 or algorithm headers in the query string. They remain signed headers that the client must send.
+* `Aws\` - Keeps the endpoint host when a URI member value, such as a greedy label, begins with a slash in REST protocol requests.
+* `Aws\S3` - Fixes the `@phpstan-method` annotations for S3 operations that accept `Expires`, so the type is `int|string|\DateTimeInterface` instead of `string`. This matches what the client accepts at runtime.
+* `Aws\S3` - `FileDownloadHandler` now uses a random temporary file name and creates the file exclusively when the first part arrives, then writes every part through that same handle.
+* `Aws\SESv2` - Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set.
+* `Aws\EKS` - Adds support for worker node Certificate Authorities (CA) cluster insights.
+* `Aws\MediaTailor` - AWS Elemental MediaTailor - Channel assembly programs can now optionally emit SCTE-35 program start (0x10) and program end (0x11) markers in HLS and DASH output. Set Scte35Markers with ProgramStartEndMarkers on CreateProgram, UpdateProgram, or an AlternateMedia item to turn the markers on.
+* `Aws\ElasticLoadBalancingv2` - Update documentation for ELB SslPolicies
+* `Aws\ElementalInference` - Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.
+* `Aws\AgentRegistry` - Minor formatting changes, no functional change
+* `Aws\DataZone` - Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs.
+* `Aws\Connect` - This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance.
+* `Aws\SecurityIR` - Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.
+* `Aws\EC2` - Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+* `Aws\CloudFormation` - Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.
+* `Aws\Lambda` - Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state.
+* `Aws\MailManager` - Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message.
+* `Aws\AgentRegistryControl` - Minor formatting changes, no functional difference
+* `Aws\HealthLake` - Updates documentation for AWS HealthLake backup and restore operations, adds a length constraint to the ProfileName parameter, and adds warnings to the TransformData documentation
+* `Aws\IoTSiteWise` - Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions.
+
 ## 3.413.0 - 2026-12-08
 
 * `Aws\Evs` - Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl.

@@ -1498,7 +1498,7 @@
     },
     "ProfileNameString":{
       "type":"string",
-      "max":256,
+      "max":255,
       "min":1
     },
     "ProfileVersion":{

@@ -1183,13 +1183,16 @@
         "findingsIngestedGuardDuty":{"shape":"Long"},
         "findingsTriaged":{"shape":"Long"},
         "findingsTriagedFalsePositive":{"shape":"Long"},
+        "totalFindingsInvestigated":{"shape":"Long"},
         "findingsInvestigated":{"shape":"Long"},
         "findingsInvestigatedFalsePositive":{"shape":"Long"},
         "findingsEscalated":{"shape":"Long"},
         "findingsEscalatedFalsePositive":{"shape":"Long"},
         "findingsTruePositive":{"shape":"Long"},
+        "findingsTriagedInProgress":{"shape":"Long"},
         "findingsInvestigatedInProgress":{"shape":"Long"},
-        "findingsEscalatedInProgress":{"shape":"Long"}
+        "findingsEscalatedInProgress":{"shape":"Long"},
+        "postureFindings":{"shape":"Long"}
       }
     },
     "GetMembershipAccountDetailError":{

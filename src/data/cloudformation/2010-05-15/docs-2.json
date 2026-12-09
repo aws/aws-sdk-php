@@ -20,6 +20,7 @@
     "DeleteStack": "<p>Deletes a specified stack. Once the call completes successfully, stack deletion starts. Deleted stacks don't show up in the <a>DescribeStacks</a> operation if the deletion has been completed successfully.</p> <p>For more information about deleting a stack, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-delete-stack.html\">Delete a stack from the CloudFormation console</a> in the <i>CloudFormation User Guide</i>.</p>",
     "DeleteStackInstances": "<p>Deletes stack instances for the specified accounts, in the specified Amazon Web Services Regions.</p> <note> <p>The maximum number of organizational unit (OUs) supported by a <code>DeleteStackInstances</code> operation is 50.</p> <p>If you need more than 50, consider the following options:</p> <ul> <li> <p> <i>Batch processing:</i> If you don't want to expose your OU hierarchy, split up the operations into multiple calls with less than 50 OUs each.</p> </li> <li> <p> <i>Parent OU strategy:</i> If you don't mind exposing the OU hierarchy, target a parent OU that contains all desired child OUs.</p> </li> </ul> </note>",
     "DeleteStackSet": "<p>Deletes a StackSet. Before you can delete a StackSet, all its member stack instances must be deleted. For more information about how to complete this, see <a>DeleteStackInstances</a>.</p>",
+    "DeleteTypePolicy": "<p>Deletes the type policy for a private resource type. The type must be in your current account and Region. After you delete the policy, other accounts can't use the type. Only the management account can call this action. The account must belong to an organization in Organizations.</p> <p>Deleting a type policy doesn't deregister or change the type. The type stays registered in your account. The type might have no type policy. In that case, the call still succeeds and changes nothing.</p> <p>Before you delete a type policy, check your member accounts. They might have stacks that use this type. After you delete the policy, those accounts can't use the type. Stack operations that rely on it might fail.</p> <p>CloudFormation records <code>DeleteTypePolicy</code> calls as events in CloudTrail. These events appear in the management account. We recommend that you watch them.</p> <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>",
     "DeregisterType": "<p>Marks an extension or extension version as <code>DEPRECATED</code> in the CloudFormation registry, removing it from active use. Deprecated extensions or extension versions cannot be used in CloudFormation operations.</p> <p>To deregister an entire extension, you must individually deregister all active versions of that extension. If an extension has only a single active version, deregistering that version results in the extension itself being deregistered and marked as deprecated in the registry.</p> <p>You can't deregister the default version of an extension if there are other active version of that extension. If you do deregister the default version of an extension, the extension type itself is deregistered as well and marked as deprecated.</p> <p>To view the deprecation status of an extension or extension version, use <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DescribeType.html\">DescribeType</a>.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-private-deregister-extension.html\">Remove third-party private extensions from your account</a> in the <i>CloudFormation User Guide</i>.</p>",
     "DescribeAccountLimits": "<p>Retrieves your account's CloudFormation limits, such as the maximum number of stacks that you can create in your account. For more information about account limits, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.html\">Understand CloudFormation quotas</a> in the <i>CloudFormation User Guide</i>.</p>",
     "DescribeChangeSet": "<p>Returns the inputs for the change set and a list of changes that CloudFormation will make if you execute the change set. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html\">Update CloudFormation stacks using change sets</a> in the <i>CloudFormation User Guide</i>.</p>",
@@ -52,6 +53,7 @@
     "GetStackPolicy": "<p>Returns the stack policy for a specified stack. If a stack doesn't have a policy, a null value is returned.</p>",
     "GetTemplate": "<p>Returns the template body for a specified stack. You can get the template for running or deleted stacks.</p> <p>For deleted stacks, <code>GetTemplate</code> returns the template for up to 90 days after the stack has been deleted.</p> <note> <p>If the template doesn't exist, a <code>ValidationError</code> is returned.</p> </note>",
     "GetTemplateSummary": "<p>Returns information about a new or existing template. The <code>GetTemplateSummary</code> action is useful for viewing parameter information, such as default parameter values and parameter types, before you create or update a stack or StackSet.</p> <p>You can use the <code>GetTemplateSummary</code> action when you submit a template, or you can get template information for a StackSet, or a running or deleted stack.</p> <p>For deleted stacks, <code>GetTemplateSummary</code> returns the template information for up to 90 days after the stack has been deleted. If the template doesn't exist, a <code>ValidationError</code> is returned.</p>",
+    "GetTypePolicy": "<p>Returns the type policy for a private resource type. The type must be in your current account and Region. A type policy says which accounts can use the type. Those accounts are in your organization. Only the management account can call this action. The account must belong to an organization in Organizations.</p> <p>The type might have no type policy yet. In that case, this action returns a <code>TypePolicyNotFoundException</code> error.</p> <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>",
     "ImportStacksToStackSet": "<p>Import existing stacks into a new StackSets. Use the stack import operation to import up to 10 stacks into a new StackSet in the same account as the source stack or in a different administrator account and Region, by specifying the stack ID of the stack you intend to import.</p>",
     "ListChangeSets": "<p>Returns the ID and status of each active change set for a stack. For example, CloudFormation lists change sets that are in the <code>CREATE_IN_PROGRESS</code> or <code>CREATE_PENDING</code> state.</p>",
     "ListExports": "<p>Lists all exported output values in the account and Region in which you call this action. Use this action to see the exported output values that you can import into other stacks. To import values, use the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-importvalue.html\"> Fn::ImportValue</a> function.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html\">Get exported outputs from a deployed CloudFormation stack</a>.</p>",
@@ -75,6 +77,7 @@
     "ListTypeVersions": "<p>Returns summary information about the versions of an extension.</p>",
     "ListTypes": "<p>Returns summary information about all extensions, including your private resource types, modules, and Hooks as well as all public extensions from Amazon Web Services and third-party publishers.</p>",
     "PublishType": "<p>Publishes the specified extension to the CloudFormation registry as a public extension in this Region. Public extensions are available for use by all CloudFormation users. For more information about publishing extensions, see <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html\">Publishing extensions to make them available for public use</a> in the <i>CloudFormation Command Line Interface (CLI) User Guide</i>.</p> <p>To publish an extension, you must be registered as a publisher with CloudFormation. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterPublisher.html\">RegisterPublisher</a>.</p>",
+    "PutTypePolicy": "<p>Creates or replaces the type policy for a private resource type. The type must be in your current account and Region. A type policy shares the type with other accounts. Those accounts are in your organization in Organizations. Allowed accounts can use the type in their templates. They refer to it by its type name. They don't need to register or activate it.</p> <p>You must call this action as the organization's management account. That account must own the type. To register the type, use <a>RegisterType</a>. You can share only private resource types (<code>RESOURCE</code>). You can't share modules or Hooks. You can't share a type with accounts outside the organization. A type policy works only in the Region where you create it.</p> <p>Each type has no more than one type policy. If a policy already exists, <code>PutTypePolicy</code> replaces it.</p> <p>A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The document can be up to 8,192 characters. A type policy must meet the following requirements:</p> <ul> <li> <p> <code>Version</code> must be <code>2012-10-17</code>.</p> </li> <li> <p> <code>Effect</code> must be <code>Allow</code> or <code>Deny</code>. An explicit <code>Deny</code> beats any <code>Allow</code>.</p> </li> <li> <p> <code>Action</code> must be exactly <code>cloudformation:DescribeType</code>.</p> </li> <li> <p> <code>Resource</code> must be the unversioned ARN of the type. Use the ARN in the management account and current Region. For example: <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>. Don't add a version ID. Don't add a trailing wildcard such as <code>/*</code>.</p> </li> <li> <p> <code>Principal</code> must be <code>\"*\"</code> or an <code>AWS</code> principal. An <code>AWS</code> principal lists 1 to 50 account IDs or account root ARNs. A <code>\"*\"</code> principal must also include a <code>Condition</code>. The condition must use <code>aws:PrincipalOrgID</code> or <code>aws:PrincipalOrgPaths</code>.</p> </li> <li> <p> <code>Condition</code> supports only a few operators and keys. Use <code>StringEquals</code> with <code>aws:PrincipalOrgID</code>. Or use <code>ForAnyValue:StringEquals</code> or <code>ForAnyValue:StringLike</code> with <code>aws:PrincipalOrgPaths</code>. Condition values must stay in your own organization. <code>ForAnyValue:StringEquals</code> matches an account's full path. To cover an organizational unit (OU), use <code>ForAnyValue:StringLike</code>. This also covers its child OUs. Use a path that ends in <code>/*</code>.</p> </li> <li> <p> <code>NotAction</code>, <code>NotResource</code>, and <code>NotPrincipal</code> aren't supported. <code>Sid</code> values must be alphanumeric.</p> </li> </ul> <p>A shared type has these security notes:</p> <ul> <li> <p> <b>Credentials in member accounts</b> – The type's execution role isn't shared. The management account set that role. It did so when it registered the type. In a member account, the type's handlers need Amazon Web Services credentials. They get them from the stack operation's <code>RoleARN</code> parameter. The caller sets this service role. Without a <code>RoleARN</code>, the handlers get no credentials. CloudFormation doesn't pass the caller's credentials to them. The shared type might call Amazon Web Services services. Then the member account must set a <code>RoleARN</code>. That role must grant the permissions the type needs.</p> </li> <li> <p> <b>Handler logs</b> – The management account can set a logging configuration (<code>LoggingConfig</code>). It sets this when it registers the type. If it does, CloudFormation sends handler logs to the management account's log group. These logs come from stack operations in member accounts. They can include resource property values. They can also include error messages.</p> </li> <li> <p> <b>Name precedence</b> – Templates refer to types by name. A member account might have its own private type with the same name. A public or Amazon Web Services type might also share the name. In either case, CloudFormation uses that type instead of the shared type. To prevent this, deny <code>cloudformation:RegisterType</code> for those accounts. Use IAM policies or service control policies (SCPs).</p> </li> <li> <p> <b>Monitoring</b> – CloudFormation records <code>PutTypePolicy</code> and <code>DeleteTypePolicy</code> calls as events in CloudTrail. These events appear in the management account. Watch them. They track which accounts can use your types.</p> </li> </ul> <p>To view a type policy, use <a>GetTypePolicy</a>. To stop sharing a type, use <a>DeleteTypePolicy</a>.</p> <p>Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or the Amazon Web Services China Regions.</p>",
     "RecordHandlerProgress": "<p>Reports progress of a resource handler to CloudFormation.</p> <p>Reserved for use by the <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html\">CloudFormation CLI</a>. Don't use this API in your code.</p>",
     "RegisterPublisher": "<p>Registers your account as a publisher of public extensions in the CloudFormation registry. Public extensions are available for use by all CloudFormation users. This publisher ID applies to your account in all Amazon Web Services Regions.</p> <p>For information about requirements for registering as a public extension publisher, see <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/publish-extension.html#publish-extension-prereqs\">Prerequisite: Registering your account to publish CloudFormation extensions</a> in the <i>CloudFormation Command Line Interface (CLI) User Guide</i>.</p> <p/>",
     "RegisterType": "<p>Registers an extension with the CloudFormation service. Registering an extension makes it available for use in CloudFormation templates in your Amazon Web Services account, and includes:</p> <ul> <li> <p>Validating the extension schema.</p> </li> <li> <p>Determining which handlers, if any, have been specified for the extension.</p> </li> <li> <p>Making the extension available for use in your account.</p> </li> </ul> <p>For more information about how to develop extensions and ready them for registration, see <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-types.html\">Creating resource types using the CloudFormation CLI</a> in the <i>CloudFormation Command Line Interface (CLI) User Guide</i>.</p> <p>You can have a maximum of 50 resource extension versions registered at a time. This maximum is per account and per Region. Use <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeregisterType.html\">DeregisterType</a> to deregister specific extension versions if necessary.</p> <p>Once you have initiated a registration request using <a>RegisterType</a>, you can use <a>DescribeTypeRegistration</a> to monitor the progress of the registration request.</p> <p>Once you have registered a private extension in your account and Region, use <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_SetTypeConfiguration.html\">SetTypeConfiguration</a> to specify configuration properties for the extension. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-set-configuration.html\">Edit configuration data for extensions in your account</a> in the <i>CloudFormation User Guide</i>.</p>",
@@ -136,6 +139,12 @@
       "base": null,
       "refs": {
         "AccountGateResult$StatusReason": "<p>The reason for the account gate status assigned to this account and Region for the StackSet operation.</p>"
+      }
+    },
+    "AccountId": {
+      "base": null,
+      "refs": {
+        "GetTypePolicyOutput$OwnerAccountId": "<p>The ID of the Amazon Web Services account that owns the resource type and the type policy. This is the management account of the organization.</p>"
       }
     },
     "AccountLimit": {
@@ -761,6 +770,14 @@
       "base": null,
       "refs": {}
     },
+    "DeleteTypePolicyInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteTypePolicyOutput": {
+      "base": null,
+      "refs": {}
+    },
     "DeletionMode": {
       "base": null,
       "refs": {
@@ -1336,6 +1353,14 @@
     },
     "GetTemplateSummaryOutput": {
       "base": "<p>The output for the <a>GetTemplateSummary</a> action.</p>",
+      "refs": {}
+    },
+    "GetTypePolicyInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetTypePolicyOutput": {
+      "base": null,
       "refs": {}
     },
     "HandlerErrorCode": {
@@ -2169,6 +2194,12 @@
         "DescribeTypeOutput$DocumentationUrl": "<p>The URL of a page providing detailed documentation for this extension.</p>"
       }
     },
+    "OrganizationId": {
+      "base": null,
+      "refs": {
+        "GetTypePolicyOutput$OrganizationId": "<p>The ID of the organization in Organizations that the type policy applies to.</p>"
+      }
+    },
     "OrganizationStatus": {
       "base": null,
       "refs": {
@@ -2466,6 +2497,14 @@
         "DescribePublisherOutput$PublisherStatus": "<p>Whether the publisher is verified. Currently, all registered publishers are verified.</p>"
       }
     },
+    "PutTypePolicyInput": {
+      "base": null,
+      "refs": {}
+    },
+    "PutTypePolicyOutput": {
+      "base": null,
+      "refs": {}
+    },
     "Reason": {
       "base": null,
       "refs": {
@@ -2589,12 +2628,15 @@
     "RegistryType": {
       "base": null,
       "refs": {
+        "DeleteTypePolicyInput$Type": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
         "DeregisterTypeInput$Type": "<p>The kind of extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "DescribeTypeInput$Type": "<p>The kind of extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "DescribeTypeOutput$Type": "<p>The kind of extension.</p>",
+        "GetTypePolicyInput$Type": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
         "ListTypeRegistrationsInput$Type": "<p>The kind of extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "ListTypeVersionsInput$Type": "<p>The kind of the extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "ListTypesInput$Type": "<p>The type of extension.</p>",
+        "PutTypePolicyInput$Type": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
         "RegisterTypeInput$Type": "<p>The kind of extension.</p>",
         "SetTypeDefaultVersionInput$Type": "<p>The kind of extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "TypeSummary$Type": "<p>The kind of extension.</p>",
@@ -4211,6 +4253,7 @@
         "DescribeTypeOutput$LastUpdated": "<p>When the specified extension version was registered. This applies only to:</p> <ul> <li> <p>Private extensions you have registered in your account. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RegisterType.html\">RegisterType</a>.</p> </li> <li> <p>Public extensions you have activated in your account with auto-update specified. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ActivateType.html\">ActivateType</a>.</p> </li> </ul>",
         "DescribeTypeOutput$TimeCreated": "<p>When the specified private extension version was registered or activated in your account.</p>",
         "GetHookResultOutput$InvokedAt": "<p>The timestamp when the Hook was invoked.</p>",
+        "GetTypePolicyOutput$UpdatedAt": "<p>The date and time when the type policy was created or last updated.</p>",
         "HookResultSummary$InvokedAt": "<p>The timestamp when the Hook was invoked.</p> <p>Only shown in responses when the request does not specify <code>TargetType</code> and <code>TargetId</code> filters.</p>",
         "LiveResourceDrift$DriftDetectionTimestamp": "<p>The timestamp when drift was detected for this resource property.</p>",
         "OperationEvent$Timestamp": "<p>Time the status was updated.</p>",
@@ -4379,13 +4422,16 @@
         "ActivateTypeInput$TypeName": "<p>The name of the extension.</p> <p>Conditional: You must specify <code>PublicTypeArn</code>, or <code>TypeName</code>, <code>Type</code>, and <code>PublisherId</code>.</p>",
         "ActivateTypeInput$TypeNameAlias": "<p>An alias to assign to the public extension in this account and Region. If you specify an alias for the extension, CloudFormation treats the alias as the extension type name within this account and Region. You must use the alias to refer to the extension in your templates, API calls, and CloudFormation console.</p> <p>An extension alias must be unique within a given account and Region. You can activate the same public resource multiple times in the same account and Region, using different type name aliases.</p>",
         "DeactivateTypeInput$TypeName": "<p>The type name of the extension in this account and Region. If you specified a type name alias when enabling the extension, use the type name alias.</p> <p>Conditional: You must specify either <code>Arn</code>, or <code>TypeName</code> and <code>Type</code>.</p>",
+        "DeleteTypePolicyInput$TypeName": "<p>The name of the private resource type whose type policy you want to delete, for example <code>MyOrg::Storage::Bucket</code>.</p>",
         "DeregisterTypeInput$TypeName": "<p>The name of the extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "DescribeTypeInput$TypeName": "<p>The name of the extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "DescribeTypeOutput$TypeName": "<p>The name of the extension.</p> <p>If the extension is a public third-party type you have activated with a type name alias, CloudFormation returns the type name alias. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ActivateType.html\">ActivateType</a>.</p>",
         "DescribeTypeOutput$OriginalTypeName": "<p>For public extensions that have been activated for this account and Region, the type name of the public extension.</p> <p>If you specified a <code>TypeNameAlias</code> when enabling the extension in this account and Region, CloudFormation treats that alias as the extension's type name within the account and Region, not the type name of the public extension. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public.html#registry-public-enable-alias\">Use aliases to refer to extensions</a> in the <i>CloudFormation User Guide</i>.</p>",
+        "GetTypePolicyInput$TypeName": "<p>The name of the private resource type whose type policy you want to return, for example <code>MyOrg::Storage::Bucket</code>.</p>",
         "ListTypeRegistrationsInput$TypeName": "<p>The name of the extension.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "ListTypeVersionsInput$TypeName": "<p>The name of the extension for which you want version summary information.</p> <p>Conditional: You must specify either <code>TypeName</code> and <code>Type</code>, or <code>Arn</code>.</p>",
         "PublishTypeInput$TypeName": "<p>The name of the extension.</p> <p>Conditional: You must specify <code>Arn</code>, or <code>TypeName</code> and <code>Type</code>.</p>",
+        "PutTypePolicyInput$TypeName": "<p>The name of the private resource type to share, for example <code>MyOrg::Storage::Bucket</code>. The resource type must be registered in the management account in the current Region and must not be deprecated.</p>",
         "RegisterTypeInput$TypeName": "<p>The name of the extension being registered.</p> <p>We suggest that extension names adhere to the following patterns:</p> <ul> <li> <p>For resource types, <code>company_or_organization::service::type</code>.</p> </li> <li> <p>For modules, <code>company_or_organization::service::type::MODULE</code>.</p> </li> <li> <p>For Hooks, <code>MyCompany::Testing::MyTestHook</code>.</p> </li> </ul> <note> <p>The following organization namespaces are reserved and can't be used in your extension names:</p> <ul> <li> <p> <code>Alexa</code> </p> </li> <li> <p> <code>AMZN</code> </p> </li> <li> <p> <code>Amazon</code> </p> </li> <li> <p> <code>AWS</code> </p> </li> <li> <p> <code>Custom</code> </p> </li> <li> <p> <code>Dev</code> </p> </li> </ul> </note>",
         "RequiredActivatedType$TypeNameAlias": "<p>An alias assigned to the public extension, in this account and Region. If you specify an alias for the extension, CloudFormation treats the alias as the extension type name within this account and Region. You must use the alias to refer to the extension in your templates, API calls, and CloudFormation console.</p>",
         "RequiredActivatedType$OriginalTypeName": "<p>The type name of the public extension.</p> <p>If you specified a <code>TypeNameAlias</code> when enabling the extension in this account and Region, CloudFormation treats that alias as the extension's type name within the account and Region, not the type name of the public extension. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public.html#registry-public-enable-alias\">Use aliases to refer to extensions</a> in the <i>CloudFormation User Guide</i>.</p>",
@@ -4407,6 +4453,17 @@
     },
     "TypeNotFoundException": {
       "base": "<p>The specified extension doesn't exist in the CloudFormation registry.</p>",
+      "refs": {}
+    },
+    "TypePolicyDocument": {
+      "base": null,
+      "refs": {
+        "GetTypePolicyOutput$PolicyDocument": "<p>The type policy document, in JSON format. CloudFormation returns the policy in a normalized form, so key order and whitespace might differ from the document that you specified in <a>PutTypePolicy</a>.</p>",
+        "PutTypePolicyInput$PolicyDocument": "<p>The type policy document, in JSON format, that specifies which accounts in your organization can use the resource type. The document can be up to 8,192 characters.</p> <p>Each statement's <code>Resource</code> must be exactly the unversioned ARN of the resource type, for example <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>, with no version ID and no trailing wildcard. For the full list of policy requirements, see <a>PutTypePolicy</a>.</p>"
+      }
+    },
+    "TypePolicyNotFoundException": {
+      "base": "<p>The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.</p>",
       "refs": {}
     },
     "TypeSchema": {
@@ -4541,6 +4598,10 @@
     },
     "ValidateTemplateOutput": {
       "base": "<p>The output for <a>ValidateTemplate</a> action.</p>",
+      "refs": {}
+    },
+    "ValidationException": {
+      "base": "<p>The request isn't valid. For example, the type policy document doesn't meet the requirements for <a>PutTypePolicy</a>.</p>",
       "refs": {}
     },
     "ValidationName": {

@@ -6095,6 +6095,43 @@
         "title": "To disable application status check suppression"
       }
     ],
+    "DisableAwsOrganizationsFeature": [
+      {
+        "input": {
+          "Feature": "image-organization-path-stamping"
+        },
+        "output": {
+          "Return": true
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example disables image organization path stamping for the organization in the current Region.",
+        "id": "ec2-disable-aws-organizations-feature-1",
+        "title": "To disable a feature of the EC2 integration with AWS Organizations"
+      }
+    ],
+    "DisableAwsOrganizationsManagement": [
+      {
+        "input": {
+        },
+        "output": {
+          "Return": true
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example turns off the Amazon EC2 integration with AWS Organizations for the organization.",
+        "id": "ec2-disable-aws-organizations-management-1",
+        "title": "To turn off the EC2 integration with AWS Organizations"
+      }
+    ],
     "DisableVgwRoutePropagation": [
       {
         "input": {
@@ -6231,6 +6268,46 @@
         "title": "To enable application status check suppression"
       }
     ],
+    "EnableAwsOrganizationsFeature": [
+      {
+        "input": {
+          "Feature": "image-organization-path-stamping"
+        },
+        "output": {
+          "Return": true
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example enables image organization path stamping for the organization in the current Region.",
+        "id": "ec2-enable-aws-organizations-feature-1",
+        "title": "To enable a feature of the EC2 integration with AWS Organizations"
+      }
+    ],
+    "EnableAwsOrganizationsManagement": [
+      {
+        "input": {
+          "Features": [
+            "image-organization-path-stamping"
+          ]
+        },
+        "output": {
+          "Return": true
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example turns on the Amazon EC2 integration with AWS Organizations and enables image organization path stamping in the current Region in the same call.",
+        "id": "ec2-enable-aws-organizations-management-1",
+        "title": "To turn on the EC2 integration with AWS Organizations and enable a feature"
+      }
+    ],
     "EnableVgwRoutePropagation": [
       {
         "input": {
@@ -6262,6 +6339,26 @@
         "description": "This example enables I/O on volume ``vol-1234567890abcdef0``.",
         "id": "to-enable-io-for-a-volume-1472508114867",
         "title": "To enable I/O for a volume"
+      }
+    ],
+    "GetAwsOrganizationsFeatureState": [
+      {
+        "input": {
+          "Feature": "image-organization-path-stamping"
+        },
+        "output": {
+          "Feature": "image-organization-path-stamping",
+          "State": "enabled"
+        },
+        "comments": {
+          "input": {
+          },
+          "output": {
+          }
+        },
+        "description": "This example checks whether image organization path stamping is enabled for the organization in the current Region.",
+        "id": "ec2-get-aws-organizations-feature-state-1",
+        "title": "To check the state of a feature of the EC2 integration with AWS Organizations"
       }
     ],
     "GetConsoleOutput": [

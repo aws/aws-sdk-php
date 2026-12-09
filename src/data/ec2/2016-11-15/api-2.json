@@ -4729,6 +4729,24 @@
       "input":{"shape":"DisableAwsNetworkPerformanceMetricSubscriptionRequest"},
       "output":{"shape":"DisableAwsNetworkPerformanceMetricSubscriptionResult"}
     },
+    "DisableAwsOrganizationsFeature":{
+      "name":"DisableAwsOrganizationsFeature",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisableAwsOrganizationsFeatureRequest"},
+      "output":{"shape":"DisableAwsOrganizationsFeatureResult"}
+    },
+    "DisableAwsOrganizationsManagement":{
+      "name":"DisableAwsOrganizationsManagement",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisableAwsOrganizationsManagementRequest"},
+      "output":{"shape":"DisableAwsOrganizationsManagementResult"}
+    },
     "DisableCapacityManager":{
       "name":"DisableCapacityManager",
       "http":{
@@ -5113,6 +5131,24 @@
       "input":{"shape":"EnableAwsNetworkPerformanceMetricSubscriptionRequest"},
       "output":{"shape":"EnableAwsNetworkPerformanceMetricSubscriptionResult"}
     },
+    "EnableAwsOrganizationsFeature":{
+      "name":"EnableAwsOrganizationsFeature",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"EnableAwsOrganizationsFeatureRequest"},
+      "output":{"shape":"EnableAwsOrganizationsFeatureResult"}
+    },
+    "EnableAwsOrganizationsManagement":{
+      "name":"EnableAwsOrganizationsManagement",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"EnableAwsOrganizationsManagementRequest"},
+      "output":{"shape":"EnableAwsOrganizationsManagementResult"}
+    },
     "EnableCapacityManager":{
       "name":"EnableCapacityManager",
       "http":{
@@ -5398,6 +5434,15 @@
       },
       "input":{"shape":"GetAwsNetworkPerformanceDataRequest"},
       "output":{"shape":"GetAwsNetworkPerformanceDataResult"}
+    },
+    "GetAwsOrganizationsFeatureState":{
+      "name":"GetAwsOrganizationsFeatureState",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetAwsOrganizationsFeatureStateRequest"},
+      "output":{"shape":"GetAwsOrganizationsFeatureStateResult"}
     },
     "GetCapacityManagerAttributes":{
       "name":"GetCapacityManagerAttributes",
@@ -11158,6 +11203,24 @@
         "shape":"InstanceCapacity",
         "locationName":"item"
       }
+    },
+    "AwsOrganizationsFeature":{
+      "type":"string",
+      "enum":["image-organization-path-stamping"]
+    },
+    "AwsOrganizationsFeatureList":{
+      "type":"list",
+      "member":{
+        "shape":"AwsOrganizationsFeature",
+        "locationName":"item"
+      }
+    },
+    "AwsOrganizationsFeatureStateValue":{
+      "type":"string",
+      "enum":[
+        "enabled",
+        "disabled"
+      ]
     },
     "BandwidthWeightingType":{
       "type":"string",
@@ -28779,6 +28842,38 @@
         }
       }
     },
+    "DisableAwsOrganizationsFeatureRequest":{
+      "type":"structure",
+      "required":["Feature"],
+      "members":{
+        "Feature":{"shape":"AwsOrganizationsFeature"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "DisableAwsOrganizationsFeatureResult":{
+      "type":"structure",
+      "members":{
+        "Return":{
+          "shape":"Boolean",
+          "locationName":"return"
+        }
+      }
+    },
+    "DisableAwsOrganizationsManagementRequest":{
+      "type":"structure",
+      "members":{
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "DisableAwsOrganizationsManagementResult":{
+      "type":"structure",
+      "members":{
+        "Return":{
+          "shape":"Boolean",
+          "locationName":"return"
+        }
+      }
+    },
     "DisableCapacityManagerRequest":{
       "type":"structure",
       "members":{
@@ -30701,6 +30796,42 @@
         "Output":{
           "shape":"Boolean",
           "locationName":"output"
+        }
+      }
+    },
+    "EnableAwsOrganizationsFeatureRequest":{
+      "type":"structure",
+      "required":["Feature"],
+      "members":{
+        "Feature":{"shape":"AwsOrganizationsFeature"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "EnableAwsOrganizationsFeatureResult":{
+      "type":"structure",
+      "members":{
+        "Return":{
+          "shape":"Boolean",
+          "locationName":"return"
+        }
+      }
+    },
+    "EnableAwsOrganizationsManagementRequest":{
+      "type":"structure",
+      "members":{
+        "DryRun":{"shape":"Boolean"},
+        "Features":{
+          "shape":"AwsOrganizationsFeatureList",
+          "locationName":"Feature"
+        }
+      }
+    },
+    "EnableAwsOrganizationsManagementResult":{
+      "type":"structure",
+      "members":{
+        "Return":{
+          "shape":"Boolean",
+          "locationName":"return"
         }
       }
     },
@@ -33658,6 +33789,27 @@
         "NextToken":{
           "shape":"String",
           "locationName":"nextToken"
+        }
+      }
+    },
+    "GetAwsOrganizationsFeatureStateRequest":{
+      "type":"structure",
+      "required":["Feature"],
+      "members":{
+        "Feature":{"shape":"AwsOrganizationsFeature"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "GetAwsOrganizationsFeatureStateResult":{
+      "type":"structure",
+      "members":{
+        "Feature":{
+          "shape":"AwsOrganizationsFeature",
+          "locationName":"feature"
+        },
+        "State":{
+          "shape":"AwsOrganizationsFeatureStateValue",
+          "locationName":"state"
         }
       }
     },
@@ -36741,6 +36893,10 @@
         "InstanceTypeSpecification":{
           "shape":"InstanceTypeSpecification",
           "locationName":"instanceTypeSpecification"
+        },
+        "OwnerOrganizationPaths":{
+          "shape":"OwnerOrganizationPathList",
+          "locationName":"ownerOrganizationPathSet"
         },
         "ImageId":{
           "shape":"String",
@@ -51957,6 +52113,22 @@
         "csv",
         "parquet"
       ]
+    },
+    "OwnerOrganizationPath":{
+      "type":"structure",
+      "members":{
+        "Path":{
+          "shape":"String",
+          "locationName":"path"
+        }
+      }
+    },
+    "OwnerOrganizationPathList":{
+      "type":"list",
+      "member":{
+        "shape":"OwnerOrganizationPath",
+        "locationName":"item"
+      }
     },
     "OwnerStringList":{
       "type":"list",

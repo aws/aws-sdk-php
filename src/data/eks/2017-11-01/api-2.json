@@ -1796,7 +1796,8 @@
       "enum":[
         "UPGRADE_READINESS",
         "MISCONFIGURATION",
-        "ROLLBACK_READINESS"
+        "ROLLBACK_READINESS",
+        "CA_ROTATION"
       ]
     },
     "CategoryList":{

@@ -44,6 +44,7 @@
     "DeleteDataset": "<p>Deletes a dataset. This can't be undone. Deleting a session dataset also deletes the underlying time series data in the session. You can't delete a session dataset while a curated dataset references its data segments. First delete the curated dataset or disassociate the data segments. Deleting a curated dataset doesn't delete the underlying data in the source session datasets.</p>",
     "DeleteGateway": "<p>Deletes a gateway from IoT SiteWise. When you delete a gateway, some of the gateway's files remain in your gateway's file system.</p>",
     "DeletePipeline": "<p>Deletes a pipeline from the specified workspace. A pipeline cannot be deleted if it has any active executions. Wait for all executions to complete before attempting to delete the pipeline, or use <a href=\"https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CancelPipelineExecution.html\">CancelPipelineExecution</a> to stop a running execution.</p>",
+    "DeletePipelineExecutionArtifacts": "<p>Deletes the retained artifacts of a FAILED pipeline execution before their retention period ends, including the shared storage that its compute nodes used. The pipeline execution remains FAILED, but it can no longer be re-driven once deletion begins. This operation is asynchronous: it returns DELETING while the retained artifacts are being deleted and DELETED once they are deleted. This operation is idempotent: calling it when retained artifacts are already DELETING or DELETED returns success with the current status. Calling it on an execution that is not FAILED returns a conflict error. Use DescribePipelineExecution to check the deletion status.</p>",
     "DeletePortal": "<p>Deletes a portal from IoT SiteWise Monitor.</p>",
     "DeleteProject": "<p>Deletes a project from IoT SiteWise Monitor.</p>",
     "DeleteTask": "<p>Deletes a task from the specified workspace. A task cannot be deleted if it is currently referenced by any existing pipeline. Remove the task from all pipelines before attempting to delete it.</p>",
@@ -71,7 +72,7 @@
     "DescribeGatewayCapabilityConfiguration": "<p>Each gateway capability defines data sources for a gateway. This is the namespace of the gateway capability.</p> <p>. The namespace follows the format <code>service:capability:version</code>, where:</p> <ul> <li> <p> <code>service</code> - The service providing the capability, or <code>iotsitewise</code>.</p> </li> <li> <p> <code>capability</code> - The specific capability type. Options include: <code>opcuacollector</code> for the OPC UA data source collector, or <code>publisher</code> for data publisher capability.</p> </li> <li> <p> <code>version</code> - The version number of the capability. Option include <code>2</code> for Classic streams, V2 gateways, and <code>3</code> for MQTT-enabled, V3 gateways.</p> </li> </ul> <p>After updating a capability configuration, the sync status becomes <code>OUT_OF_SYNC</code> until the gateway processes the configuration.Use <code>DescribeGatewayCapabilityConfiguration</code> to check the sync status and verify the configuration was applied.</p> <p>A gateway can have multiple capability configurations with different namespaces.</p>",
     "DescribeLoggingOptions": "<p>Retrieves the current IoT SiteWise logging options.</p>",
     "DescribePipeline": "<p>Retrieves detailed information about a specific pipeline in a workspace.</p>",
-    "DescribePipelineExecution": "<p>Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, and error details.</p>",
+    "DescribePipelineExecution": "<p>Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, error details, and the lifecycle of retained execution artifacts.</p>",
     "DescribePortal": "<p>Retrieves information about a portal.</p>",
     "DescribeProject": "<p>Retrieves information about a project.</p>",
     "DescribeQuery": "<p>Retrieves information about a query, including its status.</p>",
@@ -131,6 +132,7 @@
     "PutDefaultEncryptionConfiguration": "<p>Sets the default encryption configuration for the Amazon Web Services account. For more information, see <a href=\"https://docs.aws.amazon.com/iot-sitewise/latest/userguide/key-management.html\">Key management</a> in the <i>IoT SiteWise User Guide</i>.</p>",
     "PutLoggingOptions": "<p>Sets logging options for IoT SiteWise.</p>",
     "PutStorageConfiguration": "<p>Configures storage settings for IoT SiteWise.</p>",
+    "RedrivePipelineExecution": "<p>Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline execution. Compute nodes that succeeded are not re-run, and compute nodes that were blocked by a failure run after their parents succeed. The execution keeps its inputs.</p> <p>When computeNodeNames is omitted, every compute node that is FAILED at the time of the call is re-run. When computeNodeNames is provided, only the named compute nodes are re-run. In both cases the pipeline execution can be FAILED or RUNNING.</p> <p>A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or been deleted. Calling it on an execution in any state other than FAILED or RUNNING returns a conflict error. Calling it on a FAILED execution whose retained artifacts have expired, are being deleted or have been deleted returns a conflict error. Calling it when no compute node is FAILED, or when a named compute node is not FAILED (for example, because it is already being re-run), returns a conflict error. This operation is asynchronous; use DescribePipelineExecution to see the execution status.</p>",
     "StartPipelineExecution": "<p>Starts execution of a pipeline in the specified workspace. Each compute node runs according to the DAG dependency order defined in the pipeline. Nodes without dependencies start immediately, while dependent nodes wait for all upstream nodes to complete successfully.</p> <p>You can provide runtime environment variable overrides that take the highest priority in the environment variable hierarchy, without modifying the pipeline definition.</p>",
     "StartQuery": "<p>Starts an asynchronous SQL query against workspace telemetry, annotations, data segment, and dataset data.</p>",
     "StartSearch": "<p>Starts an asynchronous search over the data in a workspace. The search runs in the background; the response returns immediately with a <code>searchId</code> and an initial status of <code>QUEUED</code>. Use <code>DescribeSearch</code> to poll for completion and <code>GetSearchResults</code> to retrieve the results once the search reaches <code>SUCCEEDED</code>. The request is idempotent on <code>clientToken</code>: repeating a call with the same token returns the original search instead of starting a new one.</p>",
@@ -385,6 +387,23 @@
       "base": "<p>Summary of an application for list operations</p>",
       "refs": {
         "ApplicationList$member": null
+      }
+    },
+    "ArtifactsPersistenceConfiguration": {
+      "base": "<p>Configures how long artifacts from failed pipeline executions are retained.</p>",
+      "refs": {
+        "CreatePipelineRequest$artifactsPersistenceConfiguration": "<p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>",
+        "DescribePipelineExecutionResponse$artifactsPersistenceConfiguration": "<p>The effective artifacts persistence configuration captured when this execution was started. This value is unaffected by subsequent updates to the pipeline.</p>",
+        "DescribePipelineResponse$artifactsPersistenceConfiguration": "<p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>",
+        "StartPipelineExecutionRequest$executionArtifactsPersistenceConfigurationOverrides": "<p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>",
+        "UpdatePipelineRequest$artifactsPersistenceConfiguration": "<p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>"
+      }
+    },
+    "ArtifactsPersistenceStatus": {
+      "base": "<p>The status of a pipeline execution's retained artifacts.</p>",
+      "refs": {
+        "DeletePipelineExecutionArtifactsResponse$artifactsPersistenceStatus": "<p>The deletion status of the pipeline execution's retained artifacts. Can only be DELETING or DELETED.</p>",
+        "DescribePipelineExecutionResponse$artifactsPersistenceStatus": "<p>The current status of the pipeline execution's retained artifacts. Use this value to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent for executions that do not participate in retained-artifact lifecycle management.</p>"
       }
     },
     "AssetBindingValueFilter": {
@@ -1336,6 +1355,7 @@
         "ExecuteActionRequest$clientToken": "<p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>",
         "ExecuteQueryRequest$clientToken": "<p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>",
         "PutAssetModelInterfaceRelationshipRequest$clientToken": "<p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>",
+        "RedrivePipelineExecutionRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>",
         "StartPipelineExecutionRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>",
         "StartQueryRequest$clientToken": "<p>A unique case-sensitive identifier that you can provide to ensure the idempotency of the request. Don't reuse this client token if a new idempotent request is required.</p>",
         "StartSearchRequest$clientToken": "<p>A unique, case-sensitive identifier you provide to ensure the request is idempotent. Repeating a StartSearch call with the same <code>clientToken</code> returns the original search rather than starting a new one. If omitted, the SDK autogenerates one.</p>",
@@ -1607,6 +1627,12 @@
       "base": "<p>Contains detailed execution information for a compute node within a pipeline execution.</p>",
       "refs": {
         "ComputeNodeExecutionDetailsList$member": null
+      }
+    },
+    "ComputeNodeExecutionDetailsAttemptNumberInteger": {
+      "base": null,
+      "refs": {
+        "ComputeNodeExecutionDetails$attemptNumber": "<p>The attempt number for this compute node execution. The first attempt is 1, and the value increases each time the compute node is re-driven.</p>"
       }
     },
     "ComputeNodeExecutionDetailsList": {
@@ -2266,6 +2292,14 @@
     },
     "DeleteGatewayRequest": {
       "base": null,
+      "refs": {}
+    },
+    "DeletePipelineExecutionArtifactsRequest": {
+      "base": "<p>Request structure for DeletePipelineExecutionArtifacts operation.</p>",
+      "refs": {}
+    },
+    "DeletePipelineExecutionArtifactsResponse": {
+      "base": "<p>Response structure for DeletePipelineExecutionArtifacts operation.</p>",
       "refs": {}
     },
     "DeletePipelineRequest": {
@@ -3149,6 +3183,12 @@
         "BatchDisassociateDataSegmentsFromDatasetResponse$failedDisassociations": "<p>A list of data segment disassociations that failed.</p>"
       }
     },
+    "FailedExecutionRetentionInHours": {
+      "base": "<p>The number of hours to retain artifacts from a failed pipeline execution.</p>",
+      "refs": {
+        "ArtifactsPersistenceConfiguration$failedExecutionRetentionInHours": "<p>The number of hours to retain artifacts from a failed pipeline execution. Specify 0 to delete artifacts when the execution fails.</p>"
+      }
+    },
     "File": {
       "base": "<p>The file in Amazon S3 where your data is saved. </p>",
       "refs": {
@@ -3486,6 +3526,7 @@
         "DeleteDataSegmentEntry$timeSeriesId": "<p>The ID of the time series.</p>",
         "DeleteDatasetRequest$datasetId": "<p>The ID of the dataset.</p>",
         "DeleteGatewayRequest$gatewayId": "<p>The ID of the gateway to delete.</p>",
+        "DeletePipelineExecutionArtifactsRequest$pipelineExecutionId": "<p>The unique identifier of the failed pipeline execution whose retained artifacts to delete.</p>",
         "DeletePortalRequest$portalId": "<p>The ID of the portal to delete.</p>",
         "DeleteProjectRequest$projectId": "<p>The ID of the project.</p>",
         "DescribeAccessPolicyRequest$accessPolicyId": "<p>The ID of the access policy.</p>",
@@ -3586,6 +3627,8 @@
         "PutAssetModelInterfaceRelationshipResponse$interfaceAssetModelId": "<p>The ID of the interface asset model.</p>",
         "PutAssetPropertyValueEntry$assetId": "<p>The ID of the asset to update.</p>",
         "PutAssetPropertyValueEntry$propertyId": "<p>The ID of the asset property for this entry.</p>",
+        "RedrivePipelineExecutionRequest$pipelineExecutionId": "<p>The unique identifier of the pipeline execution to re-drive.</p>",
+        "RedrivePipelineExecutionResponse$pipelineExecutionId": "<p>The unique identifier of the pipeline execution that was re-driven.</p>",
         "ResolveTo$assetId": "<p>The ID of the asset that the resource resolves to.</p>",
         "StartPipelineExecutionResponse$pipelineExecutionId": "<p>The unique identifier of the created pipeline execution.</p>",
         "TargetResource$assetId": "<p>The ID of the asset, in UUID format.</p>",
@@ -5103,6 +5146,21 @@
         "PropertyValueNullValue$valueType": "<p>The type of null asset property data.</p>"
       }
     },
+    "RedriveComputeNodeNameList": {
+      "base": "<p>A list of compute node names to re-drive. A pipeline has at most 50 compute nodes.</p>",
+      "refs": {
+        "RedrivePipelineExecutionRequest$computeNodeNames": "<p>The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run.</p>",
+        "RedrivePipelineExecutionResponse$computeNodeNames": "<p>The names of the compute nodes accepted for re-drive: the compute nodes that were FAILED at the time of the call.</p>"
+      }
+    },
+    "RedrivePipelineExecutionRequest": {
+      "base": "<p>Request structure for RedrivePipelineExecution operation.</p>",
+      "refs": {}
+    },
+    "RedrivePipelineExecutionResponse": {
+      "base": "<p>Response structure for RedrivePipelineExecution operation.</p>",
+      "refs": {}
+    },
     "Reference": {
       "base": "<p>Contains the reference information.</p>",
       "refs": {
@@ -5192,6 +5250,7 @@
         "CreatePipelineResponse$pipelineName": "<p>The name of the created pipeline.</p>",
         "CreateTaskRequest$taskName": "<p>The name of the task to create. Must be unique within the workspace.</p>",
         "CreateTaskResponse$taskName": "<p>The name of the created task.</p>",
+        "DeletePipelineExecutionArtifactsRequest$pipelineName": "<p>The name of the pipeline.</p>",
         "DeletePipelineRequest$pipelineName": "<p>The name of the pipeline to delete.</p>",
         "DeleteTaskRequest$taskName": "<p>The name of the task to delete.</p>",
         "DescribePipelineExecutionRequest$pipelineName": "<p>The name of the pipeline.</p>",
@@ -5203,6 +5262,8 @@
         "ListPipelineExecutionsRequest$pipelineName": "<p>The name of the pipeline.</p>",
         "Mount$name": "<p>A unique name for the mount within the task.</p>",
         "PipelineSummary$pipelineName": "<p>The name of the pipeline.</p>",
+        "RedriveComputeNodeNameList$member": null,
+        "RedrivePipelineExecutionRequest$pipelineName": "<p>The name of the pipeline.</p>",
         "StartPipelineExecutionRequest$pipelineName": "<p>The name of the pipeline to execute.</p>",
         "TaskSummary$taskName": "<p>The name of the task.</p>",
         "UpdatePipelineRequest$pipelineName": "<p>The name of the pipeline to update.</p>",
@@ -5795,6 +5856,7 @@
         "DescribeGatewayResponse$lastUpdateDate": "<p>The date the gateway was last updated, in Unix epoch time.</p>",
         "DescribePipelineExecutionResponse$startTime": "<p>The time the pipeline execution started, in Unix epoch time.</p>",
         "DescribePipelineExecutionResponse$endTime": "<p>The time the pipeline execution completed, in Unix epoch time.</p>",
+        "DescribePipelineExecutionResponse$artifactsPersistenceExpiresAt": "<p>The timestamp when the pipeline execution's retained artifacts expire. This field is present after an expiration time has been assigned to the execution.</p>",
         "DescribePipelineResponse$createdAt": "<p>The time the pipeline was created, in Unix epoch time.</p>",
         "DescribePipelineResponse$updatedAt": "<p>The time the pipeline was last updated, in Unix epoch time.</p>",
         "DescribePortalResponse$portalCreationDate": "<p>The date the portal was created, in Unix epoch time.</p>",
@@ -6167,6 +6229,7 @@
         "CreateWorkspaceResponse$workspaceName": "<p>The name of the workspace.</p>",
         "DeleteApplicationRequest$workspaceName": "<p>Name of the workspace to associate with the underlying Application</p>",
         "DeleteDatasetRequest$workspaceName": "<p>The name of the workspace that contains the dataset.</p>",
+        "DeletePipelineExecutionArtifactsRequest$workspaceName": "<p>The name of the workspace.</p>",
         "DeletePipelineRequest$workspaceName": "<p>The name of the workspace.</p>",
         "DeleteTaskRequest$workspaceName": "<p>The name of the workspace.</p>",
         "DeleteTimeSeriesRequest$workspaceName": "<p>The name of the workspace.</p>",
@@ -6214,6 +6277,7 @@
         "ListTimeSeriesRequest$workspaceName": "<p>The name of the workspace.</p>",
         "ListTimeSeriesResponse$workspaceName": "<p>The name of the workspace.</p>",
         "PutLoggingOptionsRequest$workspaceName": "<p>The name of the workspace.</p>",
+        "RedrivePipelineExecutionRequest$workspaceName": "<p>The name of the workspace.</p>",
         "SearchResult$workspaceName": "<p>The name of the workspace the search ran against.</p>",
         "SearchSummary$workspaceName": "<p>The name of the workspace the search runs against.</p>",
         "StartPipelineExecutionRequest$workspaceName": "<p>The name of the workspace containing the pipeline.</p>",

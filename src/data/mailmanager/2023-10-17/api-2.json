@@ -1066,6 +1066,46 @@
       "min":1,
       "sensitive":true
     },
+    "AgentCoreHarnessReplyEngine":{
+      "type":"structure",
+      "required":["AgentHarnessArn"],
+      "members":{
+        "AgentHarnessArn":{"shape":"AgentHarnessArn"},
+        "HarnessQualifier":{"shape":"AgentHarnessQualifier"}
+      }
+    },
+    "AgentCoreRuntimeReplyEngine":{
+      "type":"structure",
+      "required":["AgentRuntimeArn"],
+      "members":{
+        "AgentRuntimeArn":{"shape":"AgentRuntimeArn"},
+        "RuntimeQualifier":{"shape":"AgentRuntimeQualifier"}
+      }
+    },
+    "AgentHarnessArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}"
+    },
+    "AgentHarnessQualifier":{
+      "type":"string",
+      "max":48,
+      "min":1,
+      "pattern":"[a-zA-Z][a-zA-Z0-9_]{0,47}"
+    },
+    "AgentRuntimeArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z0-9_-]+"
+    },
+    "AgentRuntimeQualifier":{
+      "type":"string",
+      "max":100,
+      "min":1,
+      "pattern":"[a-zA-Z0-9_-]+"
+    },
     "Analysis":{
       "type":"structure",
       "required":[
@@ -1161,6 +1201,17 @@
       "max":66,
       "min":1
     },
+    "ArchiveMessageThread":{
+      "type":"structure",
+      "required":[
+        "Status",
+        "Messages"
+      ],
+      "members":{
+        "Status":{"shape":"ArchiveThreadStatus"},
+        "Messages":{"shape":"ArchiveThreadMessageList"}
+      }
+    },
     "ArchiveNameString":{
       "type":"string",
       "max":64,
@@ -1188,6 +1239,10 @@
         "FROM",
         "CC",
         "SUBJECT",
+        "MESSAGE_ID",
+        "IN_REPLY_TO",
+        "REFERENCES",
+        "REPLY_TO",
         "ENVELOPE_TO",
         "ENVELOPE_FROM"
       ]
@@ -1215,6 +1270,42 @@
         "Attribute":{"shape":"ArchiveStringEmailAttribute"}
       },
       "union":true
+    },
+    "ArchiveThreadLinkState":{
+      "type":"string",
+      "enum":[
+        "ROOT",
+        "LINKED",
+        "UNLINKED",
+        "CONFLICT"
+      ]
+    },
+    "ArchiveThreadMessage":{
+      "type":"structure",
+      "required":[
+        "ArchivedMessageId",
+        "ReceivedTimestamp",
+        "LinkState"
+      ],
+      "members":{
+        "ArchivedMessageId":{"shape":"ArchivedMessageId"},
+        "ParentArchivedMessageId":{"shape":"ArchivedMessageId"},
+        "ReceivedTimestamp":{"shape":"Timestamp"},
+        "LinkState":{"shape":"ArchiveThreadLinkState"}
+      }
+    },
+    "ArchiveThreadMessageList":{
+      "type":"list",
+      "member":{"shape":"ArchiveThreadMessage"},
+      "max":100,
+      "min":0
+    },
+    "ArchiveThreadStatus":{
+      "type":"string",
+      "enum":[
+        "COMPLETE",
+        "TRUNCATED"
+      ]
     },
     "ArchivedMessageId":{"type":"string"},
     "ArchivesList":{
@@ -1257,6 +1348,12 @@
       "min":1,
       "pattern":"[\\P{C}\\s]*",
       "sensitive":true
+    },
+    "ConfigurationSetName":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-zA-Z0-9_-]+"
     },
     "ConflictException":{
       "type":"structure",
@@ -1643,6 +1740,18 @@
       "type":"list",
       "member":{"shape":"String"}
     },
+    "EmailReferencesList":{
+      "type":"list",
+      "member":{"shape":"String"},
+      "max":100,
+      "min":0
+    },
+    "EmailReplyToList":{
+      "type":"list",
+      "member":{"shape":"String"},
+      "max":100,
+      "min":0
+    },
     "Envelope":{
       "type":"structure",
       "members":{
@@ -1831,7 +1940,8 @@
       "members":{
         "MessageDownloadLink":{"shape":"S3PresignedURL"},
         "Metadata":{"shape":"Metadata"},
-        "Envelope":{"shape":"Envelope"}
+        "Envelope":{"shape":"Envelope"},
+        "Thread":{"shape":"ArchiveMessageThread"}
       }
     },
     "GetArchiveRequest":{
@@ -2223,7 +2333,9 @@
         "IngressPointId":{"shape":"IngressPointId"},
         "Status":{"shape":"IngressPointStatus"},
         "Type":{"shape":"IngressPointType"},
-        "ARecord":{"shape":"IngressPointARecord"}
+        "ARecord":{"shape":"IngressPointARecord"},
+        "RuleSetId":{"shape":"RuleSetId"},
+        "TrafficPolicyId":{"shape":"TrafficPolicyId"}
       }
     },
     "IngressPointARecord":{"type":"string"},
@@ -2451,6 +2563,13 @@
         "REQUEST_RESPONSE"
       ]
     },
+    "LambdaReplyEngine":{
+      "type":"structure",
+      "required":["FunctionArn"],
+      "members":{
+        "FunctionArn":{"shape":"LambdaFunctionArn"}
+      }
+    },
     "LambdaRetryTimeMinutes":{
       "type":"integer",
       "box":true,
@@ -2614,6 +2733,7 @@
     "ListRuleSetsRequest":{
       "type":"structure",
       "members":{
+        "Filter":{"shape":"RuleSetFilter"},
         "NextToken":{"shape":"PaginationToken"},
         "PageSize":{"shape":"PageSize"}
       }
@@ -2867,6 +2987,44 @@
         "ReplaceWith":{"shape":"Recipients"}
       }
     },
+    "ReplyAction":{
+      "type":"structure",
+      "required":[
+        "RoleArn",
+        "Engine",
+        "FromEmailAddress"
+      ],
+      "members":{
+        "ActionFailurePolicy":{"shape":"ActionFailurePolicy"},
+        "RoleArn":{"shape":"IamRoleArn"},
+        "Engine":{"shape":"ReplyEngine"},
+        "FromEmailAddress":{"shape":"ReplyFromEmailAddress"},
+        "RetryTimeMinutes":{"shape":"ReplyRetryTimeMinutes"},
+        "ConfigurationSetName":{"shape":"ConfigurationSetName"}
+      }
+    },
+    "ReplyEngine":{
+      "type":"structure",
+      "members":{
+        "Lambda":{"shape":"LambdaReplyEngine"},
+        "AgentCoreRuntime":{"shape":"AgentCoreRuntimeReplyEngine"},
+        "AgentCoreHarness":{"shape":"AgentCoreHarnessReplyEngine"}
+      },
+      "union":true
+    },
+    "ReplyFromEmailAddress":{
+      "type":"string",
+      "max":998,
+      "min":1,
+      "pattern":"[^\\r\\n]*",
+      "sensitive":true
+    },
+    "ReplyRetryTimeMinutes":{
+      "type":"integer",
+      "box":true,
+      "max":2160,
+      "min":0
+    },
     "ResourceNotFoundException":{
       "type":"structure",
       "members":{
@@ -2919,6 +3077,8 @@
         "HasAttachments":{"shape":"Boolean"},
         "ReceivedHeaders":{"shape":"EmailReceivedHeadersList"},
         "InReplyTo":{"shape":"String"},
+        "ReplyTo":{"shape":"EmailReplyToList"},
+        "References":{"shape":"EmailReferencesList"},
         "XMailer":{"shape":"String"},
         "XOriginalMailer":{"shape":"String"},
         "XPriority":{"shape":"String"},
@@ -2957,7 +3117,8 @@
         "DeliverToQBusiness":{"shape":"DeliverToQBusinessAction"},
         "PublishToSns":{"shape":"SnsAction"},
         "Bounce":{"shape":"BounceAction"},
-        "InvokeLambda":{"shape":"InvokeLambdaAction"}
+        "InvokeLambda":{"shape":"InvokeLambdaAction"},
+        "Reply":{"shape":"ReplyAction"}
       },
       "union":true
     },
@@ -3186,6 +3347,20 @@
       }
     },
     "RuleSetArn":{"type":"string"},
+    "RuleSetFilter":{
+      "type":"map",
+      "key":{"shape":"RuleSetFilterKey"},
+      "value":{"shape":"RuleSetFilterValue"}
+    },
+    "RuleSetFilterKey":{
+      "type":"string",
+      "enum":["CONTAINS_ACTION_TYPE"]
+    },
+    "RuleSetFilterValue":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
     "RuleSetId":{
       "type":"string",
       "max":100,
@@ -3331,7 +3506,7 @@
     },
     "S3Bucket":{
       "type":"string",
-      "max":62,
+      "max":63,
       "min":1,
       "pattern":"[a-zA-Z0-9.-]+"
     },
@@ -3608,8 +3783,7 @@
     "TagKey":{
       "type":"string",
       "max":128,
-      "min":1,
-      "pattern":"[a-zA-Z0-9/_\\+=\\.:@\\-]+"
+      "min":1
     },
     "TagKeyList":{
       "type":"list",
@@ -3641,8 +3815,7 @@
     "TagValue":{
       "type":"string",
       "max":256,
-      "min":0,
-      "pattern":"[a-zA-Z0-9/_\\+=\\.:@\\-]*"
+      "min":0
     },
     "TaggableResourceArn":{
       "type":"string",
@@ -3812,13 +3985,23 @@
     "ValidationException":{
       "type":"structure",
       "members":{
-        "Message":{"shape":"ErrorMessage"}
+        "Message":{"shape":"ErrorMessage"},
+        "Reason":{"shape":"ValidationExceptionReason"}
       },
       "error":{
         "httpStatusCode":400,
         "senderFault":true
       },
       "exception":true
+    },
+    "ValidationExceptionReason":{
+      "type":"string",
+      "enum":[
+        "SECRET_NOT_FOUND",
+        "CANNOT_ACCESS_SECRET",
+        "CANNOT_DECRYPT_SECRET",
+        "SECRET_HAS_INCORRECT_FORMAT"
+      ]
     },
     "VpcEndpointId":{
       "type":"string",
