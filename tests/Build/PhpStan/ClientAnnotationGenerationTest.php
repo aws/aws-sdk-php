@@ -24,4 +24,19 @@ class ClientAnnotationGenerationTest extends TestCase
 
         $this->assertStringContainsString('@phpstan-method', $contents);
     }
+
+    public function testS3ExpiresIsTypedAsTimestamp(): void
+    {
+        foreach (['S3Client', 'S3ClientInterface', 'S3MultiRegionClient'] as $class) {
+            $contents = file_get_contents(
+                __DIR__ . "/../../../src/S3/{$class}.php"
+            );
+
+            $this->assertStringContainsString(
+                'Expires?: int|string|\\DateTimeInterface,',
+                $contents
+            );
+            $this->assertStringNotContainsString('Expires?: string,', $contents);
+        }
+    }
 }
