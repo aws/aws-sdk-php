@@ -1,0 +1,7 @@
+[
+    {
+        "type": "feature",
+        "category": "BedrockRuntime",
+        "description": "Adds `BedrockRuntimeClient::invokeModelWithBidirectionalStream()`, a full-duplex HTTP/2 session for speech-to-speech models such as Amazon Nova Sonic. Requires ext-curl with HTTP/2 support."
+    }
+]

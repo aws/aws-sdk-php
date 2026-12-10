@@ -2,6 +2,9 @@
 namespace Aws\BedrockRuntime;
 
 use Aws\AwsClient;
+use Aws\Signature\EventStreamSigner;
+use Aws\Signature\SignatureV4;
+use GuzzleHttp\Psr7\Request;
 
 /**
  * This client is used to interact with the **Amazon Bedrock Runtime** service.
@@ -276,4 +279,44 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  */
-class BedrockRuntimeClient extends AwsClient {}
+class BedrockRuntimeClient extends AwsClient
+{
+    /**
+     * Opens a full-duplex InvokeModelWithBidirectionalStream session over
+     * HTTP/2 (e.g. Amazon Nova Sonic speech-to-speech). Requires ext-curl
+     * built with HTTP/2 support.
+     *
+     * @param array $args 'modelId' (required); '@http' => ['curl' => [...]]
+     *                    for extra curl options.
+     */
+    public function invokeModelWithBidirectionalStream(array $args): BidirectionalStream
+    {
+        if (empty($args['modelId'])) {
+            throw new \InvalidArgumentException('The "modelId" argument is required.');
+        }
+
+        $endpoint = $this->getEndpointProvider()
+            ->resolveEndpoint($this->getEndpointProviderArgs())
+            ->getUrl();
+        $request = new Request(
+            'POST',
+            rtrim($endpoint, '/') . '/model/' . rawurlencode($args['modelId'])
+                . '/invoke-with-bidirectional-stream',
+            [
+                'Content-Type' => 'application/vnd.amazon.eventstream',
+                SignatureV4::AMZ_CONTENT_SHA256_HEADER => 'STREAMING-AWS4-HMAC-SHA256-EVENTS',
+            ]
+        );
+        $credentials = $this->getCredentials()->wait();
+        $signingName = $this->getApi()->getSigningName();
+        $request = (new SignatureV4($signingName, $this->getRegion()))
+            ->signRequest($request, $credentials);
+        preg_match('/Signature=(\w+)$/', $request->getHeaderLine('Authorization'), $m);
+
+        return new BidirectionalStream(
+            $request,
+            new EventStreamSigner($credentials, $this->getRegion(), $signingName, $m[1]),
+            $args['@http']['curl'] ?? []
+        );
+    }
+}
