@@ -28,6 +28,7 @@ use Smithy\Auth\IdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResult;
 use Smithy\Auth\NoAuthScheme;
+use Smithy\Auth\NonRecoverableIdentityException;
 use Smithy\Auth\OrderingConstraint;
 use Smithy\Client\Auth\StaticAuthSchemeResolver;
 
@@ -36,7 +37,9 @@ use Smithy\Client\Auth\StaticAuthSchemeResolver;
  *
  * This provider prefers environment configuration over shared-config profile
  * settings, re-reads the token file before each STS refresh, and caches the
- * returned credentials until they near expiration.
+ * returned credentials until they near expiration. It requires a resolved
+ * region (the `region` property, `AWS_REGION`, `AWS_DEFAULT_REGION` or
+ * profile `region`) and otherwise raises {@see NonRecoverableIdentityException}.
  *
  * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
@@ -443,7 +446,12 @@ final class StsWebIdentityProvider implements
         $region ??= self::readEnv(self::AWS_DEFAULT_REGION_ENV);
         $region ??= $profile?->get('region');
 
-        $region ??= 'us-east-1';
+        if ($region === null) {
+            throw new NonRecoverableIdentityException(
+                'StsWebIdentityProvider could not resolve a region for STS. Set the region option, AWS_REGION, '
+                . 'or `region` in the profile.'
+            );
+        }
 
         return [
             'region' => $region,

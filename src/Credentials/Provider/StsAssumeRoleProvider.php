@@ -40,7 +40,7 @@ use Smithy\Auth\OrderingConstraint;
  * This provider handles role profiles configured with `role_arn` plus either
  * `source_profile` or `credential_source`. It preserves the specification's
  * special static-credential termination behavior for chained source profiles.
- * Configuration errors that no retry can fix raise
+ * Configuration errors that no retry can fix, including a missing region, raise
  * {@see NonRecoverableIdentityException}.
  *
  * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
@@ -541,7 +541,12 @@ final class StsAssumeRoleProvider implements
         $region ??= self::readEnv(self::AWS_DEFAULT_REGION_ENV);
         $region ??= $profile?->get('region');
 
-        $region ??= 'us-east-1';
+        if ($region === null) {
+            throw new NonRecoverableIdentityException(
+                'StsAssumeRoleProvider could not resolve a region for STS. Set the region option, AWS_REGION, '
+                . 'or `region` in the profile.'
+            );
+        }
 
         return [
             'region' => $region,
