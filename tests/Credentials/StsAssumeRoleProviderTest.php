@@ -194,6 +194,7 @@ CFG);
         $resolver = $this->providerForConfig(<<<CFG
 [default]
 role_arn = arn:aws:iam::123456789012:role/demo
+region = us-east-1
 source_profile = base
 
 [profile base]
@@ -214,10 +215,12 @@ CFG, static function () use (&$requests): object {
         file_put_contents($dir . '/config', <<<CFG
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/RoleA
+region = us-east-1
 source_profile = B
 
 [profile B]
 role_arn = arn:aws:iam::123456789012:role/RoleB
+region = us-east-1
 source_profile = C
 
 [profile C]
@@ -296,6 +299,7 @@ CFG);
         $provider = $this->providerForConfig(<<<CFG
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/demo
+region = us-east-1
 credential_source = Environment
 CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
@@ -346,6 +350,7 @@ CFG);
         $provider = $this->providerForConfig(<<<CFG
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/demo
+region = us-east-1
 credential_source = EcsContainer
 CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
@@ -367,6 +372,7 @@ CFG, static function ($sourceCredentials, string $region) use (&$requests): obje
 aws_access_key_id = SELFKEY
 aws_secret_access_key = SELFSECRET
 role_arn = arn:aws:iam::123456789012:role/demo
+region = us-east-1
 source_profile = default
 CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeAssumeRoleStsClient($requests);
@@ -426,6 +432,7 @@ CFG);
         $config = <<<CFG
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/RoleA
+region = us-east-1
 source_profile = session
 
 [profile session]
@@ -487,6 +494,60 @@ CFG;
         $this->assertSame('arn:aws:iam::123456789012:role/RoleA', $requests[0]->roleArn);
     }
 
+    #[DataProvider('noRegionProvider')]
+    public function testResolveIdentityFailsWhenNoRegionIsResolved(string $profileLines): void
+    {
+        $factoryCalls = [];
+        $requests = [];
+        $resolver = $this->providerForConfig(
+            "[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\nsource_profile = base\n"
+                . $profileLines
+                . "\n[profile base]\naws_access_key_id = AKID\naws_secret_access_key = SECRET\n",
+            static function ($sourceCredentials, string $region) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = $region;
+                return new FakeAssumeRoleStsClient($requests);
+            },
+        );
+
+        try {
+            $resolver->resolveIdentity()->unwrap();
+            $this->fail('Expected a missing region failure');
+        } catch (NonRecoverableIdentityException $e) {
+            $this->assertStringContainsString('StsAssumeRoleProvider', $e->getMessage());
+            $this->assertStringContainsString('region option, AWS_REGION', $e->getMessage());
+            $this->assertStringContainsString('`region` in the profile', $e->getMessage());
+        }
+
+        $this->assertSame([], $factoryCalls);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function noRegionProvider(): iterable
+    {
+        yield 'no region anywhere' => [''];
+        yield 'legacy profile key without a region' => ["sts_regional_endpoints = legacy\n"];
+    }
+
+    public function testResolveIdentityUsesRegionFromProperties(): void
+    {
+        $factoryCalls = [];
+        $requests = [];
+        $resolver = $this->providerForConfig(
+            "[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\nsource_profile = base\n"
+                . "\n[profile base]\naws_access_key_id = AKID\naws_secret_access_key = SECRET\n",
+            static function ($sourceCredentials, string $region) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = $region;
+                return new FakeAssumeRoleStsClient($requests);
+            },
+        );
+
+        $resolver->resolveIdentity(['region' => 'sa-east-1'])->unwrap();
+
+        $this->assertSame(['sa-east-1'], $factoryCalls);
+    }
+
     /**
      * @param array<string, string> $env
      */
@@ -524,19 +585,9 @@ CFG;
      */
     public static function endpointModeProvider(): iterable
     {
-        yield 'no region uses us-east-1 regional' => ['', [], 'us-east-1'];
         yield 'region from AWS_REGION is regional' => ['', ['AWS_REGION' => 'eu-west-2'], 'eu-west-2'];
         yield 'region from profile is regional' => ["region = ap-south-1\n", [], 'ap-south-1'];
-        yield 'legacy env is ignored without a region' => [
-            '',
-            ['AWS_STS_REGIONAL_ENDPOINTS' => 'legacy'],
-            'us-east-1',
-        ];
-        yield 'legacy profile key is ignored without a region' => [
-            "sts_regional_endpoints = legacy\n",
-            [],
-            'us-east-1',
-        ];
+        yield 'region from AWS_DEFAULT_REGION is regional' => ['', ['AWS_DEFAULT_REGION' => 'eu-north-1'], 'eu-north-1'];
         yield 'legacy env is ignored with a region' => [
             "region = ap-south-1\n",
             ['AWS_STS_REGIONAL_ENDPOINTS' => 'LEGACY'],

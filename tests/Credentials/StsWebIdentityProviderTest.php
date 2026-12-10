@@ -23,6 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
+use Smithy\Auth\NonRecoverableIdentityException;
 
 final class StsWebIdentityProviderTest extends TestCase
 {
@@ -393,6 +394,53 @@ CFG);
         $this->assertSame('profile-session', $requests[0]->roleSessionName);
     }
 
+    #[DataProvider('noRegionProvider')]
+    public function testResolveIdentityFailsWhenNoRegionIsResolved(string $profileLines): void
+    {
+        $dir = $this->makeTempDir();
+        $tokenFile = $dir . '/token';
+        file_put_contents($tokenFile, 'TOKEN');
+        file_put_contents($dir . '/config', "[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\n"
+            . "web_identity_token_file = {$tokenFile}\n" . $profileLines);
+
+        $factoryCalls = [];
+        $requests = [];
+        $provider = new StsWebIdentityProvider(
+            clientFactory: static function (string $region) use (&$factoryCalls, &$requests): object {
+                $factoryCalls[] = $region;
+                return new FakeWebIdentityStsClient($requests, static fn (): never => throw new \LogicException());
+            },
+        );
+
+        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
+        $setup = new ChainSetup([
+            'aws.configFilePath' => $dir . '/config',
+            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+        ]);
+        $setup->setCurrentProvider($provider);
+        $provider->setup($setup);
+
+        try {
+            $setup->registrations()[0]['resolver']->resolveIdentity()->unwrap();
+            $this->fail('Expected a missing region failure');
+        } catch (NonRecoverableIdentityException $e) {
+            $this->assertStringContainsString('StsWebIdentityProvider', $e->getMessage());
+            $this->assertStringContainsString('region option, AWS_REGION', $e->getMessage());
+            $this->assertStringContainsString('`region` in the profile', $e->getMessage());
+        }
+
+        $this->assertSame([], $factoryCalls);
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function noRegionProvider(): iterable
+    {
+        yield 'no region anywhere' => [''];
+        yield 'legacy profile key without a region' => ["sts_regional_endpoints = legacy\n"];
+    }
+
     /**
      * @param array<string, string> $env
      */
@@ -450,19 +498,9 @@ CFG);
      */
     public static function endpointModeProvider(): iterable
     {
-        yield 'no region uses us-east-1 regional' => ['', [], 'us-east-1'];
         yield 'region from AWS_REGION is regional' => ['', ['AWS_REGION' => 'eu-west-2'], 'eu-west-2'];
         yield 'region from profile is regional' => ["region = ap-south-1\n", [], 'ap-south-1'];
-        yield 'legacy env is ignored without a region' => [
-            '',
-            ['AWS_STS_REGIONAL_ENDPOINTS' => 'legacy'],
-            'us-east-1',
-        ];
-        yield 'legacy profile key is ignored without a region' => [
-            "sts_regional_endpoints = legacy\n",
-            [],
-            'us-east-1',
-        ];
+        yield 'region from AWS_DEFAULT_REGION is regional' => ['', ['AWS_DEFAULT_REGION' => 'eu-north-1'], 'eu-north-1'];
         yield 'legacy env is ignored with a region' => [
             "region = ap-south-1\n",
             ['AWS_STS_REGIONAL_ENDPOINTS' => 'LEGACY'],
