@@ -323,6 +323,9 @@ class CredentialProvider
             // True when the cached credentials come from a source outside
             // REFRESH_LIFECYCLE_SOURCES.
             static $isLegacy = false;
+            // True when the cached IMDS credentials arrived without an
+            // expiration and were given a short one, as before.
+            static $noExpiration = false;
 
             // A nested wait() or cancel() can settle a shared fetch or
             // refresh promise before the source answers. Guzzle then skips
@@ -423,6 +426,7 @@ class CredentialProvider
                 &$cached,
                 &$isConstant,
                 &$isLegacy,
+                &$noExpiration,
                 &$advisoryWindow,
                 &$nextRefreshAllowedAt,
                 &$cachedError,
@@ -430,11 +434,25 @@ class CredentialProvider
             ) {
                 $now = time();
 
-                // The source returned credentials without an expiration. If the
-                // cached credentials have one, treat this as a failed refresh.
-                // Otherwise, cache the credentials as constant.
+                // The source returned credentials without an expiration.
                 if (!$creds->getExpiration()) {
-                    if (!$isInitial && !$isLegacy && $cached->getExpiration()) {
+                    // IMDS keeps its previous behavior: the credentials expire
+                    // in 5 to 10 minutes and are fetched again 60 seconds
+                    // before that.
+                    if (($isInitial || $noExpiration) && self::isImds($creds)) {
+                        $noExpiration = true;
+                        $cached = self::withShortExpiration($creds, $now);
+                        $advisoryWindow = self::REFRESH_WINDOW;
+                        $nextRefreshAllowedAt = null;
+                        $cachedError = null;
+                        $cachedErrorExpiresAt = null;
+                        return $cached;
+                    }
+                    // If the cached credentials have one, it is a failed
+                    // refresh. Otherwise, cache the credentials as constant.
+                    if (!$isInitial && !$isLegacy && !$noExpiration
+                        && $cached->getExpiration()
+                    ) {
                         $backoff = self::refreshBackoff($cached, $now);
                         $nextRefreshAllowedAt = $now + $backoff;
                         self::warnRefreshFailed(
@@ -444,6 +462,7 @@ class CredentialProvider
                         return $cached;
                     }
                     $isConstant = true;
+                    $noExpiration = false;
                     $cached = $creds;
                     $cachedError = null;
                     $cachedErrorExpiresAt = null;
@@ -453,6 +472,7 @@ class CredentialProvider
                 // Cached as returned, including expired credentials, to match
                 // the previous behavior for this source.
                 if (!self::usesRefreshLifecycle($creds)) {
+                    $noExpiration = false;
                     $isLegacy = true;
                     $cached = $creds;
                     $advisoryWindow = null;
@@ -469,13 +489,14 @@ class CredentialProvider
                         // Initial fetch: nothing is cached to fall back on, so
                         // return the expired credentials instead of raising and
                         // let the service decide.
+                        $noExpiration = false;
                         $cached = $creds;
                         $advisoryWindow = self::advisoryWindow($creds, $now);
                         $cachedError = null;
                         $cachedErrorExpiresAt = null;
                         return $creds;
                     }
-                    $backoff = self::refreshBackoff($cached, $now);
+                    $backoff = self::refreshBackoff($cached, $now, $noExpiration);
                     $nextRefreshAllowedAt = $now + $backoff;
                     self::warnRefreshFailed(
                         'Credential source returned expired credentials',
@@ -485,6 +506,7 @@ class CredentialProvider
                 }
 
                 // Success: replace cache, recompute window, clear failure state.
+                $noExpiration = false;
                 $cached = $creds;
                 $advisoryWindow = self::advisoryWindow($creds, $now);
                 $nextRefreshAllowedAt = null;
@@ -561,6 +583,7 @@ class CredentialProvider
             // cached credentials.
             $onRefreshFailure = static function ($reason) use (
                 &$cached,
+                &$noExpiration,
                 &$nextRefreshAllowedAt,
                 &$cachedError,
                 &$cachedErrorExpiresAt
@@ -581,7 +604,7 @@ class CredentialProvider
                     return new Promise\RejectedPromise($reason);
                 }
 
-                $backoff = self::refreshBackoff($cached, $now);
+                $backoff = self::refreshBackoff($cached, $now, $noExpiration);
                 $nextRefreshAllowedAt = $now + $backoff;
                 $error = $reason instanceof \Throwable
                     ? $reason->getMessage()
@@ -671,15 +694,46 @@ class CredentialProvider
     /**
      * Returns a random delay before retrying a failed refresh. The upper bound
      * is half the remaining lifetime, kept between 90 seconds and 10 minutes.
+     * Credentials that arrived without an expiration use the full 1 to 10
+     * minutes.
      */
-    private static function refreshBackoff(CredentialsInterface $cached, int $now): int
+    private static function refreshBackoff(
+        CredentialsInterface $cached,
+        int $now,
+        bool $noExpiration = false
+    ): int
     {
+        if ($noExpiration) {
+            return mt_rand(self::MIN_BACKOFF, self::MAX_BACKOFF);
+        }
         $remaining = max($cached->getExpiration() - $now, 0);
         $upper = max(
             self::MIN_BACKOFF_UPPER,
             min((int) ($remaining / 2), self::MAX_BACKOFF)
         );
         return mt_rand(self::MIN_BACKOFF, $upper);
+    }
+
+    private static function isImds(CredentialsInterface $creds): bool
+    {
+        return $creds instanceof Credentials
+            && $creds->getSource() === CredentialSources::IMDS;
+    }
+
+    /**
+     * Returns a copy that expires in 5 to 10 minutes, as the IMDS provider
+     * did before for credentials without an expiration.
+     */
+    private static function withShortExpiration(Credentials $creds, int $now): Credentials
+    {
+        return new Credentials(
+            $creds->getAccessKeyId(),
+            $creds->getSecretKey(),
+            $creds->getSecurityToken(),
+            $now + mt_rand(5, 10) * 60,
+            $creds->getAccountId(),
+            $creds->getSource()
+        );
     }
 
     /**

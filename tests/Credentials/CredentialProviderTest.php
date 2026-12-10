@@ -2781,7 +2781,7 @@ EOT;
      */
     public function testMemoizeInitialFetchWithoutExpirationIsConstant(): void
     {
-        $noExpiry = new Credentials('AKID1', 'secret1', null, null, null, CredentialSources::IMDS);
+        $noExpiry = new Credentials('AKID1', 'secret1', null, null, null, CredentialSources::ECS);
         $calls = 0;
         $f = static function () use (&$calls, $noExpiry) {
             $calls++;
@@ -2874,6 +2874,64 @@ EOT;
             $this->assertSame('AKID3', $p()->wait()->getAccessKeyId());
             $this->assertSame(3, $calls);
         } finally {
+            unset($_SERVER['aws_time']);
+        }
+    }
+
+    /**
+     * IMDS credentials without an expiration keep the previous behavior: they
+     * expire in 5 to 10 minutes and are fetched again 60 seconds before that.
+     * A failed refresh keeps them and backs off for 1 to 10 minutes.
+     */
+    public function testMemoizeImdsWithoutExpirationIsFetchedAgainAsBefore(): void
+    {
+        $now = 1000000000;
+        $_SERVER['aws_time'] = $now;
+
+        $responses = [
+            1 => Create::promiseFor(new Credentials('AKID1', 'secret1', null, null, null, CredentialSources::IMDS)),
+            2 => Create::promiseFor(new Credentials('AKID2', 'secret2', null, null, null, CredentialSources::IMDS)),
+            3 => Create::rejectionFor(new CredentialsException('IMDS is unavailable')),
+            4 => Create::promiseFor(new Credentials('AKID4', 'secret4', null, $now + 7200, null, CredentialSources::IMDS)),
+        ];
+        $calls = 0;
+        $f = static function () use (&$calls, $responses) {
+            return $responses[++$calls];
+        };
+        $p = CredentialProvider::memoize($f);
+
+        set_error_handler(static function () {
+            return true;
+        }, E_USER_WARNING);
+        try {
+            $first = $p()->wait();
+            $this->assertSame('AKID1', $first->getAccessKeyId());
+            $this->assertGreaterThanOrEqual($now + 300, $first->getExpiration());
+            $this->assertLessThanOrEqual($now + 600, $first->getExpiration());
+            $this->assertSame($first, $p()->wait());
+            $this->assertSame(1, $calls);
+
+            // 60 seconds before the short expiration, IMDS is called again.
+            $_SERVER['aws_time'] = $now = $first->getExpiration() - 60;
+            $second = $p()->wait();
+            $this->assertSame('AKID2', $second->getAccessKeyId());
+            $this->assertGreaterThanOrEqual($now + 300, $second->getExpiration());
+            $this->assertSame(2, $calls);
+
+            // A failed refresh keeps the cached credentials.
+            $_SERVER['aws_time'] = $now = $second->getExpiration() - 60;
+            $this->assertSame($second, $p()->wait());
+            $this->assertSame(3, $calls);
+
+            // The backoff is at least 60 seconds and at most 10 minutes.
+            $_SERVER['aws_time'] = $now + 59;
+            $this->assertSame($second, $p()->wait());
+            $this->assertSame(3, $calls);
+            $_SERVER['aws_time'] = $now + 601;
+            $this->assertSame('AKID4', $p()->wait()->getAccessKeyId());
+            $this->assertSame(4, $calls);
+        } finally {
+            restore_error_handler();
             unset($_SERVER['aws_time']);
         }
     }
