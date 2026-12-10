@@ -324,6 +324,17 @@ class CredentialProvider
             // REFRESH_LIFECYCLE_SOURCES.
             static $isLegacy = false;
 
+            // A nested wait() or cancel() can settle a shared fetch or
+            // refresh promise before the source answers. Guzzle then skips
+            // the handlers that clear it, so drop it here. Otherwise every
+            // later call would get the same rejected promise.
+            if ($fetchPromise !== null && !Promise\Is::pending($fetchPromise)) {
+                $fetchPromise = null;
+            }
+            if ($refreshPromise !== null && !Promise\Is::pending($refreshPromise)) {
+                $refreshPromise = null;
+            }
+
             $now = time();
 
             // Constant credentials (no expiration) never need refreshing.

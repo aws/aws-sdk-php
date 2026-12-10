@@ -2795,6 +2795,90 @@ EOT;
     }
 
     /**
+     * A nested wait() on the shared fetch promise rejects it before the
+     * source answers, which skips the handlers that clear it. The next call
+     * must reach the source again instead of getting the same rejection.
+     */
+    public function testMemoizeRecoversAfterNestedWaitOnSharedFetch(): void
+    {
+        $p = null;
+        $calls = 0;
+        $f = static function () use (&$p, &$calls) {
+            if (++$calls > 1) {
+                return Create::promiseFor(new Credentials('AKID2', 'secret2'));
+            }
+            $source = new Promise\Promise(static function () use (&$source, &$p) {
+                try {
+                    $p()->wait();
+                } catch (\Throwable $e) {
+                }
+                $source->resolve(new Credentials('AKID1', 'secret1'));
+            });
+            return $source;
+        };
+        $p = CredentialProvider::memoize($f);
+
+        try {
+            $p()->wait();
+            $this->fail('Expected the nested wait() to reject the shared promise.');
+        } catch (\Throwable $e) {
+        }
+
+        $this->assertSame('AKID2', $p()->wait()->getAccessKeyId());
+        $this->assertSame(2, $calls);
+    }
+
+    public function testMemoizeRecoversAfterCancelOnSharedFetch(): void
+    {
+        $calls = 0;
+        $f = static function () use (&$calls) {
+            return ++$calls === 1
+                ? new Promise\Promise()
+                : Create::promiseFor(new Credentials('AKID2', 'secret2'));
+        };
+        $p = CredentialProvider::memoize($f);
+
+        $p()->cancel();
+
+        $this->assertSame('AKID2', $p()->wait()->getAccessKeyId());
+        $this->assertSame(2, $calls);
+    }
+
+    public function testMemoizeRecoversAfterCancelOnSharedRefresh(): void
+    {
+        $now = 1000000000;
+        $_SERVER['aws_time'] = $now;
+        $calls = 0;
+        $f = static function () use (&$calls, $now) {
+            $calls++;
+            if ($calls === 1) {
+                return Create::promiseFor(new Credentials(
+                    'AKID1', 'secret1', null, $now + 30, null, CredentialSources::STS_ASSUME_ROLE
+                ));
+            }
+            if ($calls === 2) {
+                return new Promise\Promise();
+            }
+            return Create::promiseFor(new Credentials(
+                'AKID3', 'secret3', null, $now + 3600, null, CredentialSources::STS_ASSUME_ROLE
+            ));
+        };
+
+        try {
+            $p = CredentialProvider::memoize($f);
+            $this->assertSame('AKID1', $p()->wait()->getAccessKeyId());
+
+            // Within the mandatory window the caller gets the shared refresh.
+            $p()->cancel();
+
+            $this->assertSame('AKID3', $p()->wait()->getAccessKeyId());
+            $this->assertSame(3, $calls);
+        } finally {
+            unset($_SERVER['aws_time']);
+        }
+    }
+
+    /**
      * An SSO token that expired and could not be refreshed is recoverable
      * while the cached role credentials are valid: memoize() keeps them,
      * backs off and logs. Once they expire, it raises the error.
