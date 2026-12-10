@@ -176,6 +176,24 @@
         {"shape":"DisabledOperationException"}
       ]
     },
+    "CancelIngestionJob":{
+      "name":"CancelIngestionJob",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel"
+      },
+      "input":{"shape":"CancelIngestionJobRequest"},
+      "output":{"shape":"CancelIngestionJobResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "CancelServiceSoftwareUpdate":{
       "name":"CancelServiceSoftwareUpdate",
       "http":{
@@ -260,6 +278,48 @@
         {"shape":"DisabledOperationException"},
         {"shape":"DependencyFailureException"},
         {"shape":"ThrottlingException"}
+      ]
+    },
+    "CreateIngestionJob":{
+      "name":"CreateIngestionJob",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionJob"
+      },
+      "input":{"shape":"CreateIngestionJobRequest"},
+      "output":{"shape":"CreateIngestionJobResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"DependencyFailureException"}
+      ]
+    },
+    "CreateIngestionStream":{
+      "name":"CreateIngestionStream",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionStream"
+      },
+      "input":{"shape":"CreateIngestionStreamRequest"},
+      "output":{"shape":"CreateIngestionStreamResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"DependencyFailureException"}
       ]
     },
     "CreateOutboundConnection":{
@@ -408,6 +468,25 @@
         {"shape":"DependencyFailureException"},
         {"shape":"ThrottlingException"}
       ]
+    },
+    "DeleteIngestionStream":{
+      "name":"DeleteIngestionStream",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}"
+      },
+      "input":{"shape":"DeleteIngestionStreamRequest"},
+      "output":{"shape":"DeleteIngestionStreamResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "idempotent":true
     },
     "DeleteOutboundConnection":{
       "name":"DeleteOutboundConnection",
@@ -950,6 +1029,42 @@
         {"shape":"ThrottlingException"}
       ]
     },
+    "GetIngestionJob":{
+      "name":"GetIngestionJob",
+      "http":{
+        "method":"GET",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}"
+      },
+      "input":{"shape":"GetIngestionJobRequest"},
+      "output":{"shape":"GetIngestionJobResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "GetIngestionStream":{
+      "name":"GetIngestionStream",
+      "http":{
+        "method":"GET",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}"
+      },
+      "input":{"shape":"GetIngestionStreamRequest"},
+      "output":{"shape":"GetIngestionStreamResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
     "GetMigration":{
       "name":"GetMigration",
       "http":{
@@ -1144,6 +1259,42 @@
         {"shape":"AccessDeniedException"},
         {"shape":"ValidationException"}
       ]
+    },
+    "ListIngestionJobs":{
+      "name":"ListIngestionJobs",
+      "http":{
+        "method":"GET",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs"
+      },
+      "input":{"shape":"ListIngestionJobsRequest"},
+      "output":{"shape":"ListIngestionJobsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
+    },
+    "ListIngestionStreams":{
+      "name":"ListIngestionStreams",
+      "http":{
+        "method":"GET",
+        "requestUri":"/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams"
+      },
+      "input":{"shape":"ListIngestionStreamsRequest"},
+      "output":{"shape":"ListIngestionStreamsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalException"},
+        {"shape":"DisabledOperationException"},
+        {"shape":"ThrottlingException"}
+      ],
+      "readonly":true
     },
     "ListInsights":{
       "name":"ListInsights",
@@ -2300,6 +2451,34 @@
         "DryRun":{"shape":"DryRun"}
       }
     },
+    "CancelIngestionJobRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IngestionJobId"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IngestionJobId":{
+          "shape":"IngestionJobId",
+          "location":"uri",
+          "locationName":"IngestionJobId"
+        }
+      }
+    },
+    "CancelIngestionJobResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionJobId":{"shape":"IngestionJobId"},
+        "DomainName":{"shape":"DomainName"},
+        "IngestionJobName":{"shape":"IngestionJobName"},
+        "Status":{"shape":"IngestionJobStatus"}
+      }
+    },
     "CancelServiceSoftwareUpdateRequest":{
       "type":"structure",
       "required":["DomainName"],
@@ -2748,6 +2927,62 @@
         "Status":{"shape":"IndexStatus"}
       }
     },
+    "CreateIngestionJobRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IngestionJobName",
+        "IndexName",
+        "Source"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IngestionJobName":{"shape":"IngestionJobName"},
+        "IndexName":{"shape":"IngestionIndexName"},
+        "FailureIndexName":{"shape":"IngestionIndexName"},
+        "Source":{"shape":"IngestionJobSource"},
+        "TagList":{"shape":"TagList"}
+      }
+    },
+    "CreateIngestionJobResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionJobDetail":{"shape":"IngestionJobDetail"}
+      }
+    },
+    "CreateIngestionStreamRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IngestionStreamName",
+        "IndexName",
+        "Source",
+        "RoleArn"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IngestionStreamName":{"shape":"IngestionStreamName"},
+        "IndexName":{"shape":"IngestionIndexName"},
+        "FailureIndexName":{"shape":"IngestionIndexName"},
+        "Source":{"shape":"IngestionStreamSource"},
+        "RoleArn":{"shape":"IngestionRoleArn"},
+        "TagList":{"shape":"TagList"}
+      }
+    },
+    "CreateIngestionStreamResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionStreamDetail":{"shape":"IngestionStreamDetail"}
+      }
+    },
     "CreateOutboundConnectionRequest":{
       "type":"structure",
       "required":[
@@ -3037,6 +3272,34 @@
       "required":["Status"],
       "members":{
         "Status":{"shape":"IndexStatus"}
+      }
+    },
+    "DeleteIngestionStreamRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IngestionStreamId"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IngestionStreamId":{
+          "shape":"IngestionStreamId",
+          "location":"uri",
+          "locationName":"IngestionStreamId"
+        }
+      }
+    },
+    "DeleteIngestionStreamResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionStreamId":{"shape":"IngestionStreamId"},
+        "DomainName":{"shape":"DomainName"},
+        "IngestionStreamName":{"shape":"IngestionStreamName"},
+        "Status":{"shape":"IngestionStreamStatus"}
       }
     },
     "DeleteOutboundConnectionRequest":{
@@ -4417,6 +4680,56 @@
         "IndexSchema":{"shape":"IndexSchema"}
       }
     },
+    "GetIngestionJobRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IngestionJobId"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IngestionJobId":{
+          "shape":"IngestionJobId",
+          "location":"uri",
+          "locationName":"IngestionJobId"
+        }
+      }
+    },
+    "GetIngestionJobResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionJobDetail":{"shape":"IngestionJobDetail"}
+      }
+    },
+    "GetIngestionStreamRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IngestionStreamId"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IngestionStreamId":{
+          "shape":"IngestionStreamId",
+          "location":"uri",
+          "locationName":"IngestionStreamId"
+        }
+      }
+    },
+    "GetIngestionStreamResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionStreamDetail":{"shape":"IngestionStreamDetail"}
+      }
+    },
     "GetMigrationRequest":{
       "type":"structure",
       "required":["migrationId"],
@@ -4695,6 +5008,278 @@
         "UPDATED",
         "DELETED"
       ]
+    },
+    "IngestionBucketOwnerAccountId":{
+      "type":"string",
+      "max":12,
+      "min":12,
+      "pattern":"^[0-9]{12}$"
+    },
+    "IngestionIndexName":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"^([a-z0-9][a-z0-9._-]*|\\.[a-z0-9_-][a-z0-9._-]*|\\.\\.[a-z0-9._-]+)$"
+    },
+    "IngestionInitialScan":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "IngestionIssue":{
+      "type":"structure",
+      "members":{
+        "Code":{"shape":"IngestionIssueCode"},
+        "Message":{"shape":"String"}
+      }
+    },
+    "IngestionIssueCode":{
+      "type":"string",
+      "enum":[
+        "SOURCE_ACCESS_DENIED",
+        "SOURCE_RESOURCE_NOT_FOUND",
+        "DESTINATION_ACCESS_DENIED",
+        "DESTINATION_RESOURCE_NOT_FOUND",
+        "INTERNAL_SERVER_ERROR"
+      ]
+    },
+    "IngestionIssues":{
+      "type":"list",
+      "member":{"shape":"IngestionIssue"},
+      "max":10
+    },
+    "IngestionJobArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-job/[a-z0-9]{20,64}$"
+    },
+    "IngestionJobDetail":{
+      "type":"structure",
+      "members":{
+        "IngestionJobId":{"shape":"IngestionJobId"},
+        "Arn":{"shape":"IngestionJobArn"},
+        "DomainArn":{"shape":"DomainArn"},
+        "DomainName":{"shape":"DomainName"},
+        "IngestionJobName":{"shape":"IngestionJobName"},
+        "IndexName":{"shape":"IngestionIndexName"},
+        "FailureIndexName":{"shape":"IngestionIndexName"},
+        "Source":{"shape":"IngestionJobSource"},
+        "Status":{"shape":"IngestionJobStatus"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"},
+        "State":{"shape":"IngestionState"},
+        "Statistics":{"shape":"IngestionStatistics"},
+        "FailureReasons":{"shape":"IngestionIssues"},
+        "ActiveAlerts":{"shape":"IngestionIssues"}
+      }
+    },
+    "IngestionJobId":{
+      "type":"string",
+      "max":64,
+      "min":20,
+      "pattern":"^[a-z0-9]+$"
+    },
+    "IngestionJobName":{
+      "type":"string",
+      "max":32,
+      "min":3,
+      "pattern":"^[a-z][a-z0-9-]*$"
+    },
+    "IngestionJobS3Source":{
+      "type":"structure",
+      "required":["Bucket"],
+      "members":{
+        "Bucket":{"shape":"IngestionS3BucketNameOrArn"},
+        "BucketOwnerAccountId":{"shape":"IngestionBucketOwnerAccountId"},
+        "KeyPrefix":{"shape":"IngestionS3KeyPrefix"}
+      }
+    },
+    "IngestionJobSource":{
+      "type":"structure",
+      "required":["S3"],
+      "members":{
+        "S3":{"shape":"IngestionJobS3Source"}
+      }
+    },
+    "IngestionJobStatus":{
+      "type":"string",
+      "enum":[
+        "CREATING",
+        "ACTIVE",
+        "COMPLETED",
+        "CANCELLING",
+        "CANCELLED",
+        "FAILED",
+        "CREATE_FAILED",
+        "CANCEL_FAILED"
+      ]
+    },
+    "IngestionJobSummaries":{
+      "type":"list",
+      "member":{"shape":"IngestionJobSummary"}
+    },
+    "IngestionJobSummary":{
+      "type":"structure",
+      "members":{
+        "IngestionJobId":{"shape":"IngestionJobId"},
+        "Arn":{"shape":"IngestionJobArn"},
+        "IngestionJobName":{"shape":"IngestionJobName"},
+        "IndexName":{"shape":"IngestionIndexName"},
+        "Status":{"shape":"IngestionJobStatus"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "IngestionMaxResults":{
+      "type":"integer",
+      "max":100,
+      "min":1
+    },
+    "IngestionRoleArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"^arn:aws[a-z-]*:iam::\\d{12}:role/.+$"
+    },
+    "IngestionS3BucketNameOrArn":{
+      "type":"string",
+      "max":2048,
+      "min":3,
+      "pattern":"^(arn:[a-z0-9\\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$"
+    },
+    "IngestionS3KeyPrefix":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
+    "IngestionS3Statistics":{
+      "type":"structure",
+      "members":{
+        "ObjectsDiscovered":{"shape":"Long"},
+        "ObjectsIngested":{"shape":"Long"},
+        "ObjectsFailed":{"shape":"Long"}
+      }
+    },
+    "IngestionSqsArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"^arn:aws[a-z-]*:sqs:[a-z0-9-]+:\\d{12}:.+$"
+    },
+    "IngestionState":{
+      "type":"string",
+      "enum":[
+        "STARTING",
+        "SCANNING",
+        "INGESTION_IN_PROGRESS",
+        "INGESTION_COMPLETE",
+        "STOPPED",
+        "FAILED"
+      ]
+    },
+    "IngestionStatistics":{
+      "type":"structure",
+      "members":{
+        "S3":{"shape":"IngestionS3Statistics"}
+      }
+    },
+    "IngestionStreamArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-stream/[a-z0-9]{20,64}$"
+    },
+    "IngestionStreamBucketConfig":{
+      "type":"structure",
+      "required":["Bucket"],
+      "members":{
+        "Bucket":{"shape":"IngestionS3BucketNameOrArn"},
+        "BucketOwnerAccountId":{"shape":"IngestionBucketOwnerAccountId"},
+        "InitialScan":{"shape":"IngestionInitialScan"}
+      }
+    },
+    "IngestionStreamBucketConfigs":{
+      "type":"list",
+      "member":{"shape":"IngestionStreamBucketConfig"},
+      "max":5
+    },
+    "IngestionStreamDetail":{
+      "type":"structure",
+      "members":{
+        "IngestionStreamId":{"shape":"IngestionStreamId"},
+        "Arn":{"shape":"IngestionStreamArn"},
+        "DomainArn":{"shape":"DomainArn"},
+        "DomainName":{"shape":"DomainName"},
+        "IngestionStreamName":{"shape":"IngestionStreamName"},
+        "IndexName":{"shape":"IngestionIndexName"},
+        "FailureIndexName":{"shape":"IngestionIndexName"},
+        "Source":{"shape":"IngestionStreamSource"},
+        "RoleArn":{"shape":"IngestionRoleArn"},
+        "Status":{"shape":"IngestionStreamStatus"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"},
+        "State":{"shape":"IngestionState"},
+        "Statistics":{"shape":"IngestionStatistics"},
+        "FailureReasons":{"shape":"IngestionIssues"},
+        "ActiveAlerts":{"shape":"IngestionIssues"}
+      }
+    },
+    "IngestionStreamId":{
+      "type":"string",
+      "max":64,
+      "min":20,
+      "pattern":"^[a-z0-9]+$"
+    },
+    "IngestionStreamName":{
+      "type":"string",
+      "max":32,
+      "min":3,
+      "pattern":"^[a-z][a-z0-9-]*$"
+    },
+    "IngestionStreamS3Source":{
+      "type":"structure",
+      "required":["SqsArn"],
+      "members":{
+        "SqsArn":{"shape":"IngestionSqsArn"},
+        "Buckets":{"shape":"IngestionStreamBucketConfigs"}
+      }
+    },
+    "IngestionStreamSource":{
+      "type":"structure",
+      "required":["S3"],
+      "members":{
+        "S3":{"shape":"IngestionStreamS3Source"}
+      }
+    },
+    "IngestionStreamStatus":{
+      "type":"string",
+      "enum":[
+        "CREATING",
+        "ACTIVE",
+        "DELETING",
+        "DELETED",
+        "CREATE_FAILED",
+        "DELETE_FAILED"
+      ]
+    },
+    "IngestionStreamSummaries":{
+      "type":"list",
+      "member":{"shape":"IngestionStreamSummary"}
+    },
+    "IngestionStreamSummary":{
+      "type":"structure",
+      "members":{
+        "IngestionStreamId":{"shape":"IngestionStreamId"},
+        "Arn":{"shape":"IngestionStreamArn"},
+        "IngestionStreamName":{"shape":"IngestionStreamName"},
+        "IndexName":{"shape":"IngestionIndexName"},
+        "Status":{"shape":"IngestionStreamStatus"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
     },
     "InitiatedBy":{
       "type":"string",
@@ -5174,6 +5759,62 @@
       "members":{
         "DomainPackageDetailsList":{"shape":"DomainPackageDetailsList"},
         "NextToken":{"shape":"String"}
+      }
+    },
+    "ListIngestionJobsRequest":{
+      "type":"structure",
+      "required":["DomainName"],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "MaxResults":{
+          "shape":"IngestionMaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListIngestionJobsResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionJobSummaries":{"shape":"IngestionJobSummaries"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListIngestionStreamsRequest":{
+      "type":"structure",
+      "required":["DomainName"],
+      "members":{
+        "DomainName":{
+          "shape":"DomainName",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "MaxResults":{
+          "shape":"IngestionMaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListIngestionStreamsResponse":{
+      "type":"structure",
+      "members":{
+        "IngestionStreamSummaries":{"shape":"IngestionStreamSummaries"},
+        "NextToken":{"shape":"NextToken"}
       }
     },
     "ListInsightsRequest":{

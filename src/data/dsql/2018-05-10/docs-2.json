@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "service": "<p>This is an interface reference for Amazon Aurora DSQL. It contains documentation for one of the programming or command line interfaces you can use to manage Amazon Aurora DSQL.</p> <p>Amazon Aurora DSQL is a serverless, distributed SQL database suitable for workloads of any size. is available in both single-Region and multi-Region configurations, so your clusters and databases are always available even if an Availability Zone or an Amazon Web Services Region are unavailable. lets you focus on using your data to acquire new insights for your business and customers.</p>",
+  "service": "<p>This is an interface reference for Amazon Aurora DSQL. It contains documentation for one of the programming or command line interfaces you can use to manage Amazon Aurora DSQL.</p> <p>Amazon Aurora DSQL is a serverless, distributed SQL database suitable for workloads of any size. Aurora DSQL is available in both single-Region and multi-Region configurations, so your clusters and databases are always available even if an Availability Zone or an Amazon Web Services Region are unavailable. Aurora DSQL lets you focus on using your data to acquire new insights for your business and customers.</p> <p>To investigate cluster cost and performance, such as database load, top SQL statements, and wait events, use Amazon CloudWatch Database Insights. For more information, see <a href=\"https://docs.aws.amazon.com/aurora-dsql/latest/userguide/dsql-db-insights.html\">Monitoring Aurora DSQL clusters with Aurora DSQL Database Insights</a> in the <i>Aurora DSQL User Guide</i>.</p>",
   "operations": {
-    "CreateCluster": "<p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>",
-    "CreateStream": "<p>Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination.</p> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateStream</dt> <dd> <p>Permission to create a new stream.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/cluster-id</code> </p> </dd> <dt>iam:PassRole</dt> <dd> <p>Permission to pass the IAM role specified in the target definition to the service.</p> <p>Resources: ARN of the IAM role specified in <code>targetDefinition.kinesis.roleArn</code> </p> </dd> <dt>kms:Decrypt</dt> <dd> <p>Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK.</p> <p>Resources: ARN of the KMS key used by the cluster</p> </dd> </dl>",
+    "CreateCluster": "<p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission, you can set the cluster's recovery period. You need this permission in the following cases:</p> <ul> <li> <p>You create an empty cluster and specify <code>recoveryPeriodInDays</code>.</p> </li> <li> <p>You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify <code>recoveryPeriodInDays</code>, the new cluster copies the source cluster's recovery period.</p> </li> </ul> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:CreateClusterFromSource</dt> <dd> <p>With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify <code>source</code>.</p> <p>Resources: exact ARN of the source cluster</p> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>",
+    "CreateStream": "<p>Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.</p> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateStream</dt> <dd> <p>Permission to create a new stream.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/cluster-id</code> </p> </dd> <dt>iam:PassRole</dt> <dd> <p>Permission to pass the IAM role specified in the target definition to the Aurora DSQL service.</p> <p>Resources: ARN of the IAM role specified in <code>targetDefinition.kinesis.roleArn</code> </p> </dd> <dt>kms:Decrypt</dt> <dd> <p>Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK.</p> <p>Resources: ARN of the KMS key used by the cluster</p> </dd> </dl>",
     "DeleteCluster": "<p>Deletes a cluster in Amazon Aurora DSQL.</p>",
     "DeleteClusterPolicy": "<p>Deletes the resource-based policy attached to a cluster. This removes all access permissions defined by the policy, reverting to default access controls.</p>",
     "DeleteStream": "<p>Deletes a stream from a cluster.</p>",
@@ -17,7 +17,7 @@
     "PutClusterPolicy": "<p>Attaches a resource-based policy to a cluster. This policy defines access permissions and conditions for the cluster, allowing you to control which principals can perform actions on the cluster.</p>",
     "TagResource": "<p>Tags a resource with a map of key and value pairs.</p>",
     "UntagResource": "<p>Removes a tag from a resource.</p>",
-    "UpdateCluster": "<p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.</p> <note> <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <p>Permission to retrieve cluster information.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>Permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:RemovePeerCluster</dt> <dd> <p>Permission to remove peer clusters. When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need this permission for each current peer cluster that your list omits.</p> <p>Resources:</p> <ul> <li> <p>Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region</p> </li> </ul> </dd> </dl> <dl> <dt>dsql:PutWitnessRegion</dt> <dd> <p>Permission to set a witness Region.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> <p>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)</p> <p> <b>This permission is checked both in the cluster Region and in the witness Region.</b> </p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> <li> <p>When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need <code>dsql:AddPeerCluster</code> for every peer cluster in your request. You need <code>dsql:RemovePeerCluster</code> only for the peer clusters that the update removes.</p> </li> </ul> </important>"
+    "UpdateCluster": "<p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set the witness Region and peer clusters of a multi-Region cluster.</p> <note> <p> <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster is in the <code>PENDING_SETUP</code> state. After peering completes, <i>UpdateCluster</i> rejects any request that includes <i>multiRegionProperties</i>. To use a different witness Region or peer clusters, create a new multi-Region cluster.</p> <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission, you can set the cluster's recovery period. You need this permission when you specify <code>recoveryPeriodInDays</code>.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <p>Permission to retrieve cluster information.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>Permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:RemovePeerCluster</dt> <dd> <p>Permission to remove peer clusters. When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need this permission for each current peer cluster that your list omits.</p> <p>Resources:</p> <ul> <li> <p>Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region</p> </li> </ul> </dd> </dl> <dl> <dt>dsql:PutWitnessRegion</dt> <dd> <p>Permission to set a witness Region.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> <p>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)</p> <p> <b>This permission is checked both in the cluster Region and in the witness Region.</b> </p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> <li> <p>When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need <code>dsql:AddPeerCluster</code> for every peer cluster in your request. You need <code>dsql:RemovePeerCluster</code> only for the peer clusters that the update removes.</p> </li> </ul> </important>"
   },
   "shapes": {
     "AccessDeniedException": {
@@ -59,22 +59,29 @@
         "CreateClusterOutput$arn": "<p>The ARN of the created cluster.</p>",
         "DeleteClusterOutput$arn": "<p>The ARN of the deleted cluster.</p>",
         "GetClusterOutput$arn": "<p>The ARN of the retrieved cluster.</p>",
+        "PointInTimeSourceDetails$sourceClusterArn": "<p>The ARN of the source cluster.</p>",
         "UpdateClusterOutput$arn": "<p>The ARN of the updated cluster.</p>"
       }
     },
     "ClusterArnList": {
       "base": "<p>A list of the Amazon Resource Names of the cluster.</p>",
       "refs": {
-        "MultiRegionProperties$clusters": "<p>The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.</p>"
+        "MultiRegionProperties$clusters": "<p>The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Amazon Web Services Region.</p>"
       }
     },
     "ClusterCreationTime": {
       "base": "<p>The timestamp when the cluster was created.</p>",
       "refs": {
-        "CreateClusterOutput$creationTime": "<p>The time of when created the cluster.</p>",
+        "CreateClusterOutput$creationTime": "<p>The time when Aurora DSQL created the cluster.</p>",
         "DeleteClusterOutput$creationTime": "<p>The time of when the cluster was created.</p>",
         "GetClusterOutput$creationTime": "<p>The time of when the cluster was created.</p>",
         "UpdateClusterOutput$creationTime": "<p>The time of when the cluster was created.</p>"
+      }
+    },
+    "ClusterDeletionTime": {
+      "base": "<p>The time when you deleted the cluster.</p>",
+      "refs": {
+        "GetClusterOutput$deletionTime": "<p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>"
       }
     },
     "ClusterId": {
@@ -102,10 +109,29 @@
         "UpdateClusterOutput$identifier": "<p>The ID of the cluster to update.</p>"
       }
     },
+    "ClusterIdentifier": {
+      "base": "<p>A cluster's ID or ARN. You can specify either of the following:</p> <ul> <li> <p>The cluster ID, such as <code>abcdefghijklmnopqrst1234uv</code>.</p> </li> <li> <p>The cluster ARN, such as <code>arn:aws:dsql:us-east-1:111122223333:cluster/abcdefghijklmnopqrst1234uv</code>.</p> </li> </ul>",
+      "refs": {
+        "PointInTimeSource$sourceClusterIdentifier": "<p>The source cluster's ID or ARN. You can specify the source cluster as either of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>"
+      }
+    },
     "ClusterList": {
       "base": "<p>The list of clusters.</p>",
       "refs": {
         "ListClustersOutput$clusters": "<p>An array of the returned clusters.</p>"
+      }
+    },
+    "ClusterSource": {
+      "base": "<p>Specifies where a new cluster's data comes from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you don't specify a source, the cluster is created empty.</p>",
+      "refs": {
+        "CreateClusterInput$source": "<p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p> <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p> <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>"
+      }
+    },
+    "ClusterSourceDetails": {
+      "base": "<p>Contains information about the source that you created a cluster from, including the source cluster's ARN.</p>",
+      "refs": {
+        "CreateClusterOutput$source": "<p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>",
+        "GetClusterOutput$source": "<p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>"
       }
     },
     "ClusterStatus": {
@@ -115,6 +141,18 @@
         "DeleteClusterOutput$status": "<p>The status of the cluster.</p>",
         "GetClusterOutput$status": "<p>The status of the retrieved cluster.</p>",
         "UpdateClusterOutput$status": "<p>The status of the updated cluster.</p>"
+      }
+    },
+    "ClusterStatusReason": {
+      "base": "<p>Contains the reason that a cluster is in its current status. <i>GetCluster</i> returns it when the status is <code>FAILED</code>, for example when a cluster that you create from a source can't be restored.</p>",
+      "refs": {
+        "GetClusterOutput$statusReason": "<p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>"
+      }
+    },
+    "ClusterStatusReasonCode": {
+      "base": "<p>The reason that a cluster is in its current status. New codes might be added. The following codes are available:</p> <dl> <dt>SOURCE_CMK_INACCESSIBLE</dt> <dd> <p>Aurora DSQL can't access the AWS Key Management Service (AWS KMS) key that encrypts the source cluster.</p> </dd> <dt>CLUSTER_CMK_INACCESSIBLE</dt> <dd> <p>Aurora DSQL can't access the AWS KMS key that you specified for the new cluster.</p> </dd> <dt>REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE</dt> <dd> <p>In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster's source cluster.</p> </dd> <dt>REMOTE_CLUSTER_CMK_INACCESSIBLE</dt> <dd> <p>In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster.</p> </dd> <dt>SOURCE_TIME_OUT_OF_RANGE</dt> <dd> <p>The point in time is outside the source cluster's recovery window.</p> </dd> <dt>REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE</dt> <dd> <p>In a multi-Region cluster, the point in time is outside the recovery window of a peer cluster's source cluster.</p> </dd> <dt>REMOTE_SOURCE_CLUSTER_ID_MISMATCH</dt> <dd> <p>In a multi-Region cluster, the peer clusters were created from source clusters that aren't peers of each other.</p> </dd> <dt>REMOTE_SOURCE_TIME_MISMATCH</dt> <dd> <p>In a multi-Region cluster, the peer clusters were created from different points in time.</p> </dd> <dt>REMOTE_SOURCE_PRESENCE_MISMATCH</dt> <dd> <p>In a multi-Region cluster, some peer clusters were created from a source and others weren't.</p> </dd> <dt>INTERNAL_ERROR</dt> <dd> <p>An internal error occurred.</p> </dd> </dl>",
+      "refs": {
+        "ClusterStatusReason$error": "<p>The reason code.</p>"
       }
     },
     "ClusterSummary": {
@@ -148,6 +186,12 @@
     "CreateStreamOutput": {
       "base": "<p>The output of a created stream.</p>",
       "refs": {}
+    },
+    "CreationProgressPercent": {
+      "base": "<p>The percentage of a cluster's data restored so far when you create the cluster from a source.</p>",
+      "refs": {
+        "GetClusterOutput$creationProgressPercent": "<p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>"
+      }
     },
     "DeleteClusterInput": {
       "base": null,
@@ -240,6 +284,13 @@
       "base": null,
       "refs": {}
     },
+    "IncludeDeleted": {
+      "base": "<p>Specifies whether to include deleted clusters that you can still recover.</p>",
+      "refs": {
+        "GetClusterInput$includeDeleted": "<p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>",
+        "ListClustersInput$includeDeleted": "<p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>"
+      }
+    },
     "Integer": {
       "base": null,
       "refs": {
@@ -308,7 +359,7 @@
       }
     },
     "MetricGroup": {
-      "base": "<p>The name of an advanced monitoring metric group. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. You choose which metric groups to collect for each cluster.</p> <p>The following metric groups are available:</p> <dl> <dt>STATEMENT_STATISTICS</dt> <dd> <p>Shows which SQL statements run most often or take the most time. Collects execution count, execution time, and rows for each statement.</p> </dd> </dl>",
+      "base": "<p>The name of an advanced monitoring metric group. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. You choose which metric groups to collect for each cluster.</p> <p>The following metric groups are available:</p> <dl> <dt>STATEMENT_STATISTICS</dt> <dd> <p>Shows which SQL statements run most often or take the most time. Collects execution count, execution time, and rows for each statement.</p> </dd> </dl>",
       "refs": {
         "MetricGroupRequest$metricGroup": "<p>The name of the metric group to enable.</p>",
         "MetricGroupResponse$metricGroup": "<p>The name of the metric group that you enabled.</p>"
@@ -323,7 +374,7 @@
     "MetricGroupRequestList": {
       "base": "<p>A list of metric groups to enable for advanced monitoring. Each metric group can appear only once.</p>",
       "refs": {
-        "CreateClusterInput$metricGroups": "<p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>",
+        "CreateClusterInput$metricGroups": "<p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>",
         "UpdateClusterInput$metricGroups": "<p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>[]</code>). If you omit this parameter, the current setting doesn't change.</p> <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>"
       }
     },
@@ -358,6 +409,24 @@
         "ListStreamsOutput$nextToken": "<p>If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token.</p>"
       }
     },
+    "PointInTimeSource": {
+      "base": "<p>Specifies the source cluster and the point in its history to create a new cluster from. The point in time must be within the source cluster's recovery window. Creating a cluster from a source doesn't change the source cluster.</p>",
+      "refs": {
+        "ClusterSource$pointInTime": "<p>Creates the cluster from a source cluster's data at a point in time.</p>"
+      }
+    },
+    "PointInTimeSourceDetails": {
+      "base": "<p>Contains information about the source cluster that you created a cluster from.</p>",
+      "refs": {
+        "ClusterSourceDetails$pointInTime": "<p>The source cluster that the cluster was created from.</p>"
+      }
+    },
+    "PointInTimeTarget": {
+      "base": "<p>Specifies a point in a source cluster's history, either as a timestamp to millisecond precision or as a <code>Timespec</code> to nanosecond precision. Specify exactly one.</p>",
+      "refs": {
+        "PointInTimeSource$target": "<p>The point in the source cluster's history to create the cluster from.</p>"
+      }
+    },
     "PolicyDocument": {
       "base": "<p>A resource-based policy document in JSON format. Length constraints: Minimum length of 1. Maximum length of 20480 characters (approximately 20KB).</p>",
       "refs": {
@@ -384,10 +453,25 @@
       "base": null,
       "refs": {}
     },
-    "Region": {
-      "base": "<p> Region name.</p>",
+    "RecoveryDetails": {
+      "base": "<p>Contains a cluster's point-in-time recovery settings and recovery window. You can recover a cluster to any point from <code>earliestRecoverableTime</code> to the current time. After you delete a cluster, you can recover it until <code>recoverableUntil</code>.</p>",
       "refs": {
-        "MultiRegionProperties$witnessRegion": "<p>The Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.</p>"
+        "CreateClusterOutput$recoveryDetails": "<p>The point-in-time recovery settings of the created cluster.</p>",
+        "GetClusterOutput$recoveryDetails": "<p>The point-in-time recovery settings and recovery window of the cluster.</p>"
+      }
+    },
+    "RecoveryPeriodInDays": {
+      "base": "<p>How far back, in days, you can recover a cluster to an earlier point in time. A value of 0 opts the cluster out of point-in-time recovery.</p>",
+      "refs": {
+        "CreateClusterInput$recoveryPeriodInDays": "<p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p> <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>",
+        "RecoveryDetails$recoveryPeriodInDays": "<p>The number of days that you can recover the cluster to an earlier point in time. A value of 0 means that the cluster is opted out of point-in-time recovery.</p>",
+        "UpdateClusterInput$recoveryPeriodInDays": "<p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>"
+      }
+    },
+    "Region": {
+      "base": "<p>Amazon Web Services Region name.</p>",
+      "refs": {
+        "MultiRegionProperties$witnessRegion": "<p>The Amazon Web Services Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.</p>"
       }
     },
     "ResourceNotFoundException": {
@@ -428,7 +512,7 @@
     "StreamCreationTime": {
       "base": "<p>The timestamp when the stream was created.</p>",
       "refs": {
-        "CreateStreamOutput$creationTime": "<p>The time when created the stream.</p>",
+        "CreateStreamOutput$creationTime": "<p>The time when Aurora DSQL created the stream.</p>",
         "DeleteStreamOutput$creationTime": "<p>The time when the stream was created.</p>",
         "GetStreamOutput$creationTime": "<p>The time when the stream was created.</p>",
         "StreamSummary$creationTime": "<p>The timestamp when the stream was created.</p>"
@@ -557,9 +641,30 @@
       "base": "<p>The request was denied due to request throttling.</p>",
       "refs": {}
     },
+    "Timespec": {
+      "base": "<p>Specifies a point in time to nanosecond precision, as a number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z) plus a number of nanoseconds within that second. Use it when you need finer precision than a timestamp.</p>",
+      "refs": {
+        "PointInTimeTarget$timespec": "<p>The point in time, to nanosecond precision.</p>"
+      }
+    },
+    "TimespecNanosecondsInteger": {
+      "base": null,
+      "refs": {
+        "Timespec$nanoseconds": "<p>The number of nanoseconds after <code>seconds</code>. The default is 0.</p>"
+      }
+    },
+    "TimespecSecondsLong": {
+      "base": null,
+      "refs": {
+        "Timespec$seconds": "<p>The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The maximum value is 9999-12-31T23:59:59Z.</p>"
+      }
+    },
     "Timestamp": {
       "base": null,
       "refs": {
+        "PointInTimeTarget$timestamp": "<p>The point in time, to millisecond precision.</p>",
+        "RecoveryDetails$earliestRecoverableTime": "<p>The earliest point in time that you can recover the cluster to. Absent when <code>recoveryPeriodInDays</code> is 0.</p>",
+        "RecoveryDetails$recoverableUntil": "<p>The time when the recovery window of a deleted cluster closes: its deletion time plus its recovery period. After this time, you can no longer recover the cluster. Present only when the status is <code>DELETED</code>.</p>",
         "StatusReason$updatedAt": "<p>The timestamp when the status was updated.</p>"
       }
     },

@@ -18139,6 +18139,8 @@
         "VolumeModification$OriginalSize": "<p>The original size of the volume, in GiB.</p>",
         "VolumeModification$OriginalIops": "<p>The original IOPS rate of the volume.</p>",
         "VolumeModification$OriginalThroughput": "<p>The original throughput of the volume, in MiB/s.</p>",
+        "VolumePlacement$PartitionNumber": "<p>Reserved for future use.</p>",
+        "VolumePlacementResponse$PartitionNumber": "<p>Reserved for future use.</p>",
         "VolumeRecycleBinInfo$Size": "<p>The size of the volume, in GiB.</p>",
         "VolumeRecycleBinInfo$Iops": "<p>The number of I/O operations per second (IOPS) for the volume.</p>",
         "VolumeRecycleBinInfo$Throughput": "<p>The throughput that the volume supports, in MiB/s.</p>",
@@ -24180,7 +24182,9 @@
         "Placement$GroupId": "<p>The ID of the placement group that the instance is in.</p> <p>On input, you can specify <code>GroupId</code> or <code>GroupName</code>, but not both.</p>",
         "PlacementGroup$LinkedGroupId": "<p>Reserved for future use.</p>",
         "PlacementGroup$ParentGroupId": "<p>The ID of the parent placement group.</p>",
-        "PlacementGroupIdStringList$member": null
+        "PlacementGroupIdStringList$member": null,
+        "VolumePlacement$GroupId": "<p>Reserved for future use.</p>",
+        "VolumePlacementResponse$GroupId": "<p>Reserved for future use.</p>"
       }
     },
     "PlacementGroupIdStringList": {
@@ -34753,6 +34757,19 @@
       "base": null,
       "refs": {
         "VolumeModification$ModificationState": "<p>The current modification state.</p>"
+      }
+    },
+    "VolumePlacement": {
+      "base": "<p>Reserved for future use.</p>",
+      "refs": {
+        "CreateVolumeRequest$VolumePlacement": "<p>Reserved for future use.</p>",
+        "EbsBlockDevice$VolumePlacement": "<p>Reserved for future use.</p>"
+      }
+    },
+    "VolumePlacementResponse": {
+      "base": "<p>Reserved for future use.</p>",
+      "refs": {
+        "Volume$VolumePlacement": "<p>Reserved for future use.</p>"
       }
     },
     "VolumeRecycleBinInfo": {

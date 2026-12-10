@@ -1,5 +1,17 @@
 {
   "pagination": {
+    "ListAgreementAcceptances": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "agreementAcceptances"
+    },
+    "ListAgreements": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "agreements"
+    },
     "ListBrandProfileAttributes": {
       "input_token": "nextToken",
       "output_token": "nextToken",

@@ -18697,6 +18697,7 @@
           "shape":"String",
           "idempotencyToken":true
         },
+        "VolumePlacement":{"shape":"VolumePlacement"},
         "VolumeInitializationRate":{"shape":"Integer"},
         "Operator":{"shape":"OperatorRequest"},
         "MultiAvailabilityZoneConfiguration":{"shape":"MultiAvailabilityZoneVolumeConfigurationRequest"},
@@ -30070,7 +30071,8 @@
         },
         "VolumeInitializationRate":{"shape":"Integer"},
         "AvailabilityZoneId":{"shape":"String"},
-        "EbsCardIndex":{"shape":"Integer"}
+        "EbsCardIndex":{"shape":"Integer"},
+        "VolumePlacement":{"shape":"VolumePlacement"}
       }
     },
     "EbsBlockDeviceResponse":{
@@ -66823,6 +66825,10 @@
           "shape":"Integer",
           "locationName":"volumeInitializationRate"
         },
+        "VolumePlacement":{
+          "shape":"VolumePlacementResponse",
+          "locationName":"volumePlacement"
+        },
         "VolumeArn":{
           "shape":"String",
           "locationName":"volumeArn"
@@ -67126,6 +67132,26 @@
         "completed",
         "failed"
       ]
+    },
+    "VolumePlacement":{
+      "type":"structure",
+      "members":{
+        "GroupId":{"shape":"PlacementGroupId"},
+        "PartitionNumber":{"shape":"Integer"}
+      }
+    },
+    "VolumePlacementResponse":{
+      "type":"structure",
+      "members":{
+        "GroupId":{
+          "shape":"PlacementGroupId",
+          "locationName":"groupId"
+        },
+        "PartitionNumber":{
+          "shape":"Integer",
+          "locationName":"partitionNumber"
+        }
+      }
     },
     "VolumeRecycleBinInfo":{
       "type":"structure",

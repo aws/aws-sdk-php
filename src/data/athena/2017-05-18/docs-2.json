@@ -1982,6 +1982,12 @@
         "GetSessionResponse$SessionConfiguration": "<p>Contains the workgroup configuration information used by the session.</p>"
       }
     },
+    "SessionEndpointAuthToken": {
+      "base": null,
+      "refs": {
+        "GetSessionEndpointResponse$AuthToken": "<p>Authentication token for the connection</p>"
+      }
+    },
     "SessionId": {
       "base": null,
       "refs": {
@@ -2130,7 +2136,6 @@
         "EncryptionConfiguration$KmsKey": "<p>For <code>SSE_KMS</code> and <code>CSE_KMS</code>, this is the KMS key ARN or ID.</p>",
         "GetResourceDashboardResponse$Url": "<p>The Live UI/Persistence UI url for a session.</p>",
         "GetSessionEndpointResponse$EndpointUrl": "<p>The endpoint for connecting to the session.</p>",
-        "GetSessionEndpointResponse$AuthToken": "<p>Authentication token for the connection</p>",
         "QueryExecution$SubstatementType": "<p>The kind of query statement that was run.</p>",
         "QueryExecutionStatistics$DataManifestLocation": "<p>The location and file name of a data manifest file. The manifest file is saved to the Athena query results location in Amazon S3. The manifest file tracks files that the query wrote to Amazon S3. If the query fails, the manifest file also tracks files that the query intended to write. The manifest is useful for identifying orphaned files resulting from a failed query. For more information, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/querying.html\">Working with Query Results, Output Files, and Query History</a> in the <i>Amazon Athena User Guide</i>.</p>",
         "QueryExecutionStatus$StateChangeReason": "<p>Further detail about the status of the query.</p>",

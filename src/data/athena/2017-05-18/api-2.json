@@ -1153,7 +1153,8 @@
     },
     "AuthToken":{
       "type":"string",
-      "max":2048
+      "max":2048,
+      "sensitive":true
     },
     "AuthenticationType":{
       "type":"string",
@@ -2446,7 +2447,7 @@
       ],
       "members":{
         "EndpointUrl":{"shape":"String"},
-        "AuthToken":{"shape":"String"},
+        "AuthToken":{"shape":"SessionEndpointAuthToken"},
         "AuthTokenExpirationTime":{"shape":"Timestamp"}
       }
     },
@@ -3780,6 +3781,10 @@
         "SessionIdleTimeoutInMinutes":{"shape":"SessionIdleTimeoutInMinutes"},
         "EncryptionConfiguration":{"shape":"EncryptionConfiguration"}
       }
+    },
+    "SessionEndpointAuthToken":{
+      "type":"string",
+      "sensitive":true
     },
     "SessionId":{
       "type":"string",

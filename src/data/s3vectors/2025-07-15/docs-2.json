@@ -10,6 +10,7 @@
     "DeleteVectors": "<p>Deletes one or more vectors in a vector index. To specify the vector index, you can either use both the vector bucket name and vector index name, or use the vector index Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:DeleteVectors</code> permission to use this operation. </p> </dd> </dl>",
     "GetIndex": "<p>Returns vector index attributes. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetIndex</code> permission to use this operation. </p> </dd> </dl>",
     "GetVectorBucket": "<p>Returns vector bucket attributes. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucket</code> permission to use this operation. </p> </dd> </dl>",
+    "GetVectorBucketLogging": "<p>Gets the server access logging configuration for a vector bucket. To specify the bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html\">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucketLogging</code> permission to use this operation.</p> </dd> </dl>",
     "GetVectorBucketPolicy": "<p>Gets details about a vector bucket policy. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>",
     "GetVectors": "<p>Returns vector attributes. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:GetVectors</code> permission to use this operation. </p> </dd> </dl>",
     "ListIndexes": "<p>Returns a list of all the vector indexes within the specified vector bucket. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:ListIndexes</code> permission to use this operation. </p> </dd> </dl>",
@@ -17,6 +18,7 @@
     "ListVectorBuckets": "<p>Returns a list of all the vector buckets that are owned by the authenticated sender of the request.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:ListVectorBuckets</code> permission to use this operation. </p> </dd> </dl>",
     "ListVectors": "<p>List vectors in the specified vector index. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN). </p> <p> <code>ListVectors</code> operations proceed sequentially; however, for faster performance on a large number of vectors in a vector index, applications can request a parallel <code>ListVectors</code> operation by providing the <code>segmentCount</code> and <code>segmentIndex</code> parameters.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:ListVectors</code> permission to use this operation. Additional permissions are required based on the request parameters you specify:</p> <ul> <li> <p>With only <code>s3vectors:ListVectors</code> permission, you can list vector keys when <code>returnData</code> and <code>returnMetadata</code> are both set to false or not specified..</p> </li> <li> <p>If you set <code>returnData</code> or <code>returnMetadata</code> to true, you must have both <code>s3vectors:ListVectors</code> and <code>s3vectors:GetVectors</code> permissions. The request fails with a <code>403 Forbidden</code> error if you request vector data or metadata without the <code>s3vectors:GetVectors</code> permission.</p> </li> </ul> </dd> </dl>",
     "PutVectorBucketDefaultIndexMode": "<p>Updates the default index mode for a vector bucket. The updated default applies to vector indexes that you create after the request succeeds. The operation doesn't change existing vector indexes. To specify the vector bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketDefaultIndexMode</code> permission to use this operation.</p> </dd> </dl>",
+    "PutVectorBucketLogging": "<p>Sets, updates, or removes the server access logging configuration for a vector bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the vector bucket and its vector indexes to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>vectorBucketLoggingStatus</code>. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html\">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <p>To specify the vector bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <p>When you enable or update logging, <code>PutVectorBucketLogging</code> checks that the target bucket is in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check fails, the request returns a <code>ValidationException</code> that identifies the failed requirement.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketLogging</code> permission to use this operation.</p> <p>To enable or update logging, you also need the <code>s3:ListBucket</code>, <code>s3:GetBucketLocation</code>, <code>s3:GetEncryptionConfiguration</code>, and <code>s3:GetBucketObjectLockConfiguration</code> permissions on the target bucket. S3 Vectors uses your permissions to check the target bucket requirements.</p> <p>To deliver logs, the target bucket must have a bucket policy that grants <code>s3:PutObject</code> to the logging service principal (<code>logging.s3.amazonaws.com</code>). If you enable logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you must add this bucket policy. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html\">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>",
     "PutVectorBucketPolicy": "<p>Creates a bucket policy for a vector bucket. To specify the bucket, you must use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketPolicy</code> permission to use this operation. </p> </dd> </dl>",
     "PutVectors": "<p>Adds one or more vectors to a vector index. To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN). </p> <p>For more information about limits, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html\">Limitations and restrictions</a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>When inserting vector data into your vector index, you must provide the vector data as <code>float32</code> (32-bit floating point) values. If you pass higher-precision values to an Amazon Web Services SDK, S3 Vectors converts the values to 32-bit floating point before storing them, and <code>GetVectors</code>, <code>ListVectors</code>, and <code>QueryVectors</code> operations return the float32 values. Different Amazon Web Services SDKs may have different default numeric types, so ensure your vectors are properly formatted as <code>float32</code> values regardless of which SDK you're using. For example, in Python, use <code>numpy.float32</code> or explicitly cast your values.</p> </note> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectors</code> permission to use this operation. </p> </dd> </dl>",
     "QueryVectors": "<p>Returns matching vector keys from a vector index ranked by vector similarity, full-text relevance, or both. Specify <code>queryVector</code> to perform a vector search, specify <code>queryTexts</code> to perform a full-text search, or specify both to perform a hybrid search. Full-text search ranks results using BM25. Hybrid search combines the vector and full-text rankings using Reciprocal Rank Fusion (RRF).</p> <p>Amazon S3 Vectors ranks results by distance for a vector-only search, by BM25 score for a full-text-only search, and by RRF score for a hybrid search. You can optionally include computed distances, relevance scores, and vector metadata in the response. Full-text and hybrid searches require a vector index in <code>ENHANCED</code> mode.</p> <p>To specify the vector index, you can either use both the vector bucket name and the vector index name, or use the vector index Amazon Resource Name (ARN). </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:QueryVectors</code> permission to use this operation. Additional permissions are required based on the request parameters you specify:</p> <ul> <li> <p>With only <code>s3vectors:QueryVectors</code> permission, you can retrieve vector keys of approximate nearest neighbors and computed distances between these vectors. This permission is sufficient only when you don't set <code>queryTexts</code>, don't set any metadata filters, and don't request metadata (by keeping the <code>returnMetadata</code> parameter set to <code>false</code> or not specified).</p> </li> <li> <p>To use <code>queryTexts</code>, a metadata filter, or <code>returnMetadata</code> set to <code>true</code> with this operation, you must have both the <code>s3vectors:QueryVectors</code> and <code>s3vectors:GetVectors</code> permissions. If you use any of these options without the <code>s3vectors:GetVectors</code> permission, Amazon S3 Vectors returns an <code>AccessDeniedException</code>.</p> </li> </ul> </dd> </dl>",
@@ -203,6 +205,14 @@
       }
     },
     "GetVectorBucketInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetVectorBucketLoggingInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetVectorBucketLoggingOutput": {
       "base": null,
       "refs": {}
     },
@@ -414,7 +424,7 @@
     "ListVectorsMaxResults": {
       "base": null,
       "refs": {
-        "ListVectorsInput$maxResults": "<p>The maximum number of vectors to return on a page.</p> <p>If you don't specify <code>maxResults</code>, the <code>ListVectors</code> operation uses a default value of 500.</p> <p>If the processed dataset size exceeds 1 MB before reaching the <code>maxResults</code> value, the operation stops and returns the vectors that are retrieved up to that point, along with a <code>nextToken</code> that you can use in a subsequent request to retrieve the next set of results.</p>"
+        "ListVectorsInput$maxResults": "<p>The maximum number of vectors to return on a page.</p> <p>If you don't specify <code>maxResults</code>, the <code>ListVectors</code> operation uses a default value of 500.</p> <p>If the processed dataset size exceeds 60 MB before reaching the <code>maxResults</code> value, the operation stops and returns the vectors that are retrieved up to that point, along with a <code>nextToken</code> that you can use in a subsequent request to retrieve the next set of results.</p>"
       }
     },
     "ListVectorsNextToken": {
@@ -444,6 +454,24 @@
       "base": null,
       "refs": {
         "ListVectorsInput$segmentIndex": "<p>For a parallel <code>ListVectors</code> request, <code>segmentIndex</code> is the index of the segment from which to list vectors in the current request. It identifies an individual segment to be listed by an application worker. </p> <p>Segment IDs are zero-based, so the first segment is always 0. For example, if you want to use four application threads to list vectors in a vector index, then the first thread specifies a <code>segmentIndex</code> value of 0, the second thread specifies 1, and so on. </p> <p>The value of <code>segmentIndex</code> must be less than the value provided for <code>segmentCount</code>. </p> <p>If you provide <code>segmentIndex</code>, you must also provide <code>segmentCount</code>.</p>"
+      }
+    },
+    "LoggingEnabled": {
+      "base": "<p>Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.</p>",
+      "refs": {
+        "VectorBucketLoggingStatus$loggingEnabled": "<p>Where logs for the vector bucket are delivered and how the log objects are named. Must be populated to enable logging.</p>"
+      }
+    },
+    "LoggingTargetBucket": {
+      "base": null,
+      "refs": {
+        "LoggingEnabled$targetBucket": "<p>The name of the general purpose bucket that logs are delivered to. The bucket must be in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption and can't have S3 Object Lock enabled.</p> <p>The bucket also can't have Requester Pays enabled. S3 Vectors doesn't check for Requester Pays when you enable or update logging. If the target bucket has Requester Pays enabled, log records can't be delivered and are lost.</p> <p>You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different <code>targetPrefix</code> for each vector bucket so that you can tell their log objects apart.</p>"
+      }
+    },
+    "LoggingTargetPrefix": {
+      "base": null,
+      "refs": {
+        "LoggingEnabled$targetPrefix": "<p>The prefix for the keys of the log objects that are delivered to the target bucket. Specify an empty string if you don't want to add a prefix. The prefix can be up to 800 bytes in UTF-8 encoding.</p>"
       }
     },
     "MetadataConfiguration": {
@@ -497,6 +525,18 @@
       "base": "<p>The request was rejected because the specified resource can't be found.</p>",
       "refs": {}
     },
+    "PartitionDateSource": {
+      "base": null,
+      "refs": {
+        "PartitionedPrefix$partitionDateSource": "<p>The date to use for the log object key partitions. Valid values are <code>EventTime</code>, the time that the requests in the log were made, and <code>DeliveryTime</code>, the time that the log was delivered.</p>"
+      }
+    },
+    "PartitionedPrefix": {
+      "base": "<p>Amazon S3 keys for log objects are partitioned in the following format: <code>[DestinationPrefix][SourceAccountId]/[SourceRegion]/[SourceBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]</code> </p> <p> <code>DestinationPrefix</code> is the value of <code>targetPrefix</code>, and <code>SourceBucket</code> is the name of the source vector bucket.</p>",
+      "refs": {
+        "TargetObjectKeyFormat$partitionedPrefix": "<p>Partitions log object keys by date.</p>"
+      }
+    },
     "PutInputVector": {
       "base": "<p>The attributes of a vector to add to a vector index.</p>",
       "refs": {
@@ -508,6 +548,14 @@
       "refs": {}
     },
     "PutVectorBucketDefaultIndexModeOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "PutVectorBucketLoggingInput": {
+      "base": null,
+      "refs": {}
+    },
+    "PutVectorBucketLoggingOutput": {
       "base": null,
       "refs": {}
     },
@@ -654,6 +702,12 @@
         "TagResourceInput$tags": "<p>The user-defined tag that you want to add to the specified S3 Vectors resource. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html\">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p>"
       }
     },
+    "TargetObjectKeyFormat": {
+      "base": "<p>The key format of the log objects. Only <code>partitionedPrefix</code> is supported.</p>",
+      "refs": {
+        "LoggingEnabled$targetObjectKeyFormat": "<p>The key format of the log objects. Log object keys are always partitioned by date.</p>"
+      }
+    },
     "TextSearchConfiguration": {
       "base": "<p>A full-text search configuration for a single metadata key.</p>",
       "refs": {
@@ -746,12 +800,21 @@
         "DeleteVectorBucketInput$vectorBucketArn": "<p>The ARN of the vector bucket to delete.</p>",
         "DeleteVectorBucketPolicyInput$vectorBucketArn": "<p>The ARN of the vector bucket to delete the policy from.</p>",
         "GetVectorBucketInput$vectorBucketArn": "<p>The ARN of the vector bucket to retrieve information about.</p>",
+        "GetVectorBucketLoggingInput$vectorBucketArn": "<p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>",
         "GetVectorBucketPolicyInput$vectorBucketArn": "<p>The ARN of the vector bucket.</p>",
         "ListIndexesInput$vectorBucketArn": "<p>The ARN of the vector bucket that contains the vector indexes.</p>",
         "PutVectorBucketDefaultIndexModeInput$vectorBucketArn": "<p>The Amazon Resource Name (ARN) of the vector bucket to update.</p>",
+        "PutVectorBucketLoggingInput$vectorBucketArn": "<p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>",
         "PutVectorBucketPolicyInput$vectorBucketArn": "<p>The Amazon Resource Name (ARN) of the vector bucket.</p>",
         "VectorBucket$vectorBucketArn": "<p>The Amazon Resource Name (ARN) of the vector bucket. </p>",
         "VectorBucketSummary$vectorBucketArn": "<p>The Amazon Resource Name (ARN) of the vector bucket. </p>"
+      }
+    },
+    "VectorBucketLoggingStatus": {
+      "base": "<p>The server access logging status of a vector bucket. To enable logging, specify <code>loggingEnabled</code>. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>",
+      "refs": {
+        "GetVectorBucketLoggingOutput$vectorBucketLoggingStatus": "<p>The logging status of the vector bucket. If logging is disabled, <code>loggingEnabled</code> is absent.</p>",
+        "PutVectorBucketLoggingInput$vectorBucketLoggingStatus": "<p>The logging status to apply to the vector bucket. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>"
       }
     },
     "VectorBucketName": {
@@ -765,6 +828,7 @@
         "DeleteVectorsInput$vectorBucketName": "<p>The name of the vector bucket that contains the vector index. </p>",
         "GetIndexInput$vectorBucketName": "<p>The name of the vector bucket that contains the vector index. </p>",
         "GetVectorBucketInput$vectorBucketName": "<p>The name of the vector bucket to retrieve information about.</p>",
+        "GetVectorBucketLoggingInput$vectorBucketName": "<p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>",
         "GetVectorBucketPolicyInput$vectorBucketName": "<p>The name of the vector bucket.</p>",
         "GetVectorsInput$vectorBucketName": "<p>The name of the vector bucket that contains the vector index. </p>",
         "Index$vectorBucketName": "<p>The name of the vector bucket that contains the vector index. </p>",
@@ -772,6 +836,7 @@
         "ListIndexesInput$vectorBucketName": "<p>The name of the vector bucket that contains the vector indexes. </p>",
         "ListVectorsInput$vectorBucketName": "<p>The name of the vector bucket. </p>",
         "PutVectorBucketDefaultIndexModeInput$vectorBucketName": "<p>The name of the vector bucket to update.</p>",
+        "PutVectorBucketLoggingInput$vectorBucketName": "<p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>",
         "PutVectorBucketPolicyInput$vectorBucketName": "<p>The name of the vector bucket.</p>",
         "PutVectorsInput$vectorBucketName": "<p>The name of the vector bucket that contains the vector index. </p>",
         "QueryVectorsInput$vectorBucketName": "<p>The name of the vector bucket that contains the vector index. </p>",

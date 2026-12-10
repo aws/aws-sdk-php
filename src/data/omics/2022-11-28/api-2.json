@@ -6069,6 +6069,10 @@
       "type":"long",
       "box":true
     },
+    "ManifestLogStream":{
+      "type":"string",
+      "pattern":"[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+    },
     "Md5":{
       "type":"string",
       "max":255,
@@ -6956,7 +6960,8 @@
       "type":"structure",
       "members":{
         "engineLogStream":{"shape":"EngineLogStream"},
-        "runLogStream":{"shape":"RunLogStream"}
+        "runLogStream":{"shape":"RunLogStream"},
+        "manifestLogStream":{"shape":"ManifestLogStream"}
       }
     },
     "RunLogStream":{
@@ -7381,7 +7386,7 @@
       "type":"string",
       "max":2048,
       "min":20,
-      "pattern":".*arn:([^: ]*):([^: ]*):([^: ]*):([0-9]{12}):([^: ]*).*"
+      "pattern":".*arn:([^:\\n]*):([^:\\n]*):([^:\\n]*):([0-9]{12}):([^:\\n]*).*"
     },
     "StartAnnotationImportRequest":{
       "type":"structure",

@@ -19,7 +19,7 @@
     "GetAgreementEntitlements": "<p>Obtains details about the entitlements of an agreement.</p>",
     "GetAgreementPaymentRequest": "<p>Retrieves detailed information about a specific payment request. Both sellers (proposers) and buyers (acceptors) can use this operation to view payment requests associated with their agreements. The response includes the current status, charge details, timestamps, and the charge ID if the request has been approved.</p> <note> <p>The calling identity must be either the acceptor or proposer of the payment request. A <code>ResourceNotFoundException</code> is returned if the payment request does not exist.</p> </note>",
     "GetAgreementRequest": "<p>Retrieves detailed information about a specific agreement request, including its status, intent, approval requirement, and charges. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.</p>",
-    "GetAgreementRequestApprovalPlans": "<p>Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>",
+    "GetAgreementRequestApprovalPlans": "<p>Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>",
     "GetAgreementRequestTerms": "<p>Retrieves the terms proposed for an agreement request, such as pricing, legal, and renewal terms. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. This operation is similar to <code>GetAgreementTerms</code>, but it takes an <code>agreementRequestId</code> instead of an <code>agreementId</code>.</p>",
     "GetAgreementTerms": "<p>Obtains details about the terms in an agreement that you participated in as proposer or acceptor.</p> <p>The details include:</p> <ul> <li> <p> <code>TermType</code> – The type of term, such as <code>LegalTerm</code>, <code>RenewalTerm</code>, or <code>ConfigurableUpfrontPricingTerm</code>.</p> </li> <li> <p> <code>TermID</code> – The ID of the particular term, which is common between offer and agreement.</p> </li> <li> <p> <code>TermPayload</code> – The key information contained in the term, such as the EULA for <code>LegalTerm</code> or pricing and dimensions for various pricing terms, such as <code>ConfigurableUpfrontPricingTerm</code> or <code>UsageBasedPricingTerm</code>.</p> </li> </ul> <ul> <li> <p> <code>Configuration</code> – The buyer/acceptor's selection at the time of agreement creation, such as the number of units purchased for a dimension or setting the <code>EnableAutoRenew</code> flag.</p> </li> </ul>",
     "GetBillingAdjustmentRequest": "<p>Retrieves detailed information about a specific billing adjustment request. Sellers (proposers) can use this operation to view the status and details of a billing adjustment request they submitted.</p>",
@@ -865,6 +865,42 @@
         "BuyerAgreementApprovalPlan$levels": "<p>The approval levels of the plan, in the order they are evaluated. Approvers at a level can act only after the previous level is approved.</p>"
       }
     },
+    "BuyerAgreementApprovalPolicyId": {
+      "base": null,
+      "refs": {
+        "BuyerAgreementApprovalPolicySource$approvalPolicyId": "<p>The identifier of the approval policy, a <code>ProcurementPolicy</code> entity in the AWS Marketplace Catalog API.</p>"
+      }
+    },
+    "BuyerAgreementApprovalPolicyRevision": {
+      "base": null,
+      "refs": {
+        "BuyerAgreementApprovalPolicySource$approvalPolicyRevision": "<p>The revision of the approval policy that was evaluated for the agreement request.</p>"
+      }
+    },
+    "BuyerAgreementApprovalPolicyRule": {
+      "base": "<p>An approval rule in an approval policy.</p>",
+      "refs": {
+        "BuyerAgreementApprovalPolicyRules$member": null
+      }
+    },
+    "BuyerAgreementApprovalPolicyRuleName": {
+      "base": null,
+      "refs": {
+        "BuyerAgreementApprovalPolicyRule$name": "<p>The name of the approval rule, as defined in the approval policy.</p>"
+      }
+    },
+    "BuyerAgreementApprovalPolicyRules": {
+      "base": null,
+      "refs": {
+        "BuyerAgreementApprovalPolicySource$matchedRules": "<p>The approval rules in the approval policy that matched the agreement request and require this approval plan.</p>"
+      }
+    },
+    "BuyerAgreementApprovalPolicySource": {
+      "base": "<p>The approval policy, and the approval rules in it that matched the agreement request, that require an approval plan. One approval plan can come from several matched rules. Rules that use the same approval chain share one approval plan.</p>",
+      "refs": {
+        "BuyerAgreementApprovalPlan$policySource": "<p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>"
+      }
+    },
     "BuyerAgreementApprovalRejectionInput": {
       "base": "<p>The rejection decision for an agreement approval.</p>",
       "refs": {
@@ -1413,12 +1449,22 @@
         "InvoiceBillingPeriod$year": "<p>The billing period year.</p>"
       }
     },
+    "InvoiceDescription": {
+      "base": null,
+      "refs": {
+        "GetAgreementPaymentRequestOutput$invoiceDescription": "<p>The description included on the invoice for the payment request.</p>",
+        "SendAgreementPaymentRequestInput$invoiceDescription": "<p>An optional description to include on the invoice generated for the payment request.</p>",
+        "SendAgreementPaymentRequestOutput$invoiceDescription": "<p>The description included on the invoice for the payment request.</p>"
+      }
+    },
     "InvoiceId": {
       "base": null,
       "refs": {
         "BatchCreateBillingAdjustmentRequestEntry$originalInvoiceId": "<p>The identifier of the original invoice to adjust.</p>",
         "BillingAdjustmentSummary$originalInvoiceId": "<p>The identifier of the original invoice being adjusted.</p>",
-        "GetBillingAdjustmentRequestOutput$originalInvoiceId": "<p>The identifier of the original invoice being adjusted.</p>"
+        "GetAgreementPaymentRequestOutput$invoiceId": "<p>The unique identifier of the invoice generated for the payment request.</p>",
+        "GetBillingAdjustmentRequestOutput$originalInvoiceId": "<p>The identifier of the original invoice being adjusted.</p>",
+        "PaymentRequestSummary$invoiceId": "<p>The unique identifier of the invoice generated for the payment request.</p>"
       }
     },
     "InvoiceType": {
@@ -1609,7 +1655,14 @@
     "PaymentRequestApprovalStrategy": {
       "base": null,
       "refs": {
+        "PaymentRequestApprovalStrategyList$member": null,
         "VariablePaymentTermConfiguration$paymentRequestApprovalStrategy": "<p>Defines the strategy for approving payment requests. Values include <code>AUTO_APPROVE_ON_EXPIRATION</code> and <code>WAIT_FOR_APPROVAL</code> </p>"
+      }
+    },
+    "PaymentRequestApprovalStrategyList": {
+      "base": null,
+      "refs": {
+        "VariablePaymentTerm$paymentRequestApprovalStrategies": "<p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>"
       }
     },
     "PaymentRequestDescription": {

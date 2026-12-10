@@ -1408,7 +1408,8 @@
         "TargetType":{"shape":"TargetTypeEnum"},
         "Tags":{"shape":"TagList"},
         "IpAddressType":{"shape":"TargetGroupIpAddressTypeEnum"},
-        "TargetControlPort":{"shape":"TargetControlPort"}
+        "TargetControlPort":{"shape":"TargetControlPort"},
+        "QuicCidEncryptionEnabled":{"shape":"QuicCidEncryptionEnabled"}
       }
     },
     "CreateTargetGroupOutput":{
@@ -2638,6 +2639,34 @@
       "type":"list",
       "member":{"shape":"QueryStringKeyValuePair"}
     },
+    "QuicCidEncryption":{
+      "type":"structure",
+      "members":{
+        "SecretArn":{"shape":"QuicCidEncryptionSecretArn"},
+        "SecretStatus":{"shape":"QuicCidEncryptionSecretStatusEnum"},
+        "Reason":{"shape":"QuicCidEncryptionSecretReasonEnum"}
+      }
+    },
+    "QuicCidEncryptionEnabled":{"type":"boolean"},
+    "QuicCidEncryptionSecretArn":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "QuicCidEncryptionSecretReasonEnum":{
+      "type":"string",
+      "enum":[
+        "Secret.AccessDenied",
+        "Secret.Deleted"
+      ]
+    },
+    "QuicCidEncryptionSecretStatusEnum":{
+      "type":"string",
+      "enum":[
+        "active",
+        "impaired"
+      ]
+    },
     "QuicServerId":{
       "type":"string",
       "max":256,
@@ -3169,7 +3198,8 @@
         "TargetType":{"shape":"TargetTypeEnum"},
         "ProtocolVersion":{"shape":"ProtocolVersion"},
         "IpAddressType":{"shape":"TargetGroupIpAddressTypeEnum"},
-        "TargetControlPort":{"shape":"TargetControlPort"}
+        "TargetControlPort":{"shape":"TargetControlPort"},
+        "QuicCidEncryption":{"shape":"QuicCidEncryption"}
       }
     },
     "TargetGroupArn":{"type":"string"},

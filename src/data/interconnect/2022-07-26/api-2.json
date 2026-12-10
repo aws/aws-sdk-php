@@ -33,6 +33,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "idempotent":true
@@ -52,6 +53,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "idempotent":true
@@ -71,6 +73,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "idempotent":true
@@ -90,6 +93,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "readonly":true
@@ -109,6 +113,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "readonly":true
@@ -128,6 +133,27 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
+        {"shape":"InterconnectServerException"}
+      ],
+      "readonly":true
+    },
+    "GetPartnerAvailabilitySearch":{
+      "name":"GetPartnerAvailabilitySearch",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetPartnerAvailabilitySearchRequest"},
+      "output":{"shape":"GetPartnerAvailabilitySearchResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InterconnectClientException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InterconnectValidationException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "readonly":true
@@ -147,6 +173,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "readonly":true
@@ -166,6 +193,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "readonly":true
@@ -185,6 +213,27 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
+        {"shape":"InterconnectServerException"}
+      ],
+      "readonly":true
+    },
+    "ListPartnerAvailabilitySearches":{
+      "name":"ListPartnerAvailabilitySearches",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListPartnerAvailabilitySearchesRequest"},
+      "output":{"shape":"ListPartnerAvailabilitySearchesResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InterconnectClientException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InterconnectValidationException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "readonly":true
@@ -204,9 +253,29 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "readonly":true
+    },
+    "StartPartnerAvailabilitySearch":{
+      "name":"StartPartnerAvailabilitySearch",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"StartPartnerAvailabilitySearchRequest"},
+      "output":{"shape":"StartPartnerAvailabilitySearchResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InterconnectClientException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InterconnectValidationException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
+        {"shape":"InterconnectServerException"}
+      ]
     },
     "TagResource":{
       "name":"TagResource",
@@ -223,6 +292,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ]
     },
@@ -241,6 +311,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ]
     },
@@ -259,6 +330,7 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InterconnectValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"},
         {"shape":"InterconnectServerException"}
       ],
       "idempotent":true
@@ -304,6 +376,55 @@
       "max":2048,
       "min":1,
       "sensitive":true
+    },
+    "Address":{
+      "type":"structure",
+      "required":[
+        "street",
+        "locality",
+        "region",
+        "postalCode",
+        "country"
+      ],
+      "members":{
+        "street":{"shape":"AddressStreetString"},
+        "addressNumber":{"shape":"AddressAddressNumberString"},
+        "locality":{"shape":"AddressLocalityString"},
+        "region":{"shape":"AddressRegionString"},
+        "postalCode":{"shape":"AddressPostalCodeString"},
+        "country":{"shape":"AddressCountryString"}
+      },
+      "sensitive":true
+    },
+    "AddressAddressNumberString":{
+      "type":"string",
+      "max":64,
+      "min":0
+    },
+    "AddressCountryString":{
+      "type":"string",
+      "max":3,
+      "min":2
+    },
+    "AddressLocalityString":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "AddressPostalCodeString":{
+      "type":"string",
+      "max":32,
+      "min":1
+    },
+    "AddressRegionString":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "AddressStreetString":{
+      "type":"string",
+      "max":256,
+      "min":1
     },
     "AmazonResourceName":{
       "type":"string",
@@ -361,6 +482,17 @@
       "type":"string",
       "max":32,
       "min":0
+    },
+    "ConflictException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"String"}
+      },
+      "error":{
+        "httpStatusCode":409,
+        "senderFault":true
+      },
+      "exception":true
     },
     "Connection":{
       "type":"structure",
@@ -578,6 +710,37 @@
         "unavailable"
       ]
     },
+    "EstimatedInstallationTime":{
+      "type":"structure",
+      "required":[
+        "min",
+        "max",
+        "unit"
+      ],
+      "members":{
+        "min":{"shape":"EstimatedInstallationTimeMinInteger"},
+        "max":{"shape":"EstimatedInstallationTimeMaxInteger"},
+        "unit":{"shape":"EstimatedInstallationTimeUnit"}
+      }
+    },
+    "EstimatedInstallationTimeMaxInteger":{
+      "type":"integer",
+      "box":true,
+      "min":1
+    },
+    "EstimatedInstallationTimeMinInteger":{
+      "type":"integer",
+      "box":true,
+      "min":1
+    },
+    "EstimatedInstallationTimeUnit":{
+      "type":"string",
+      "enum":[
+        "CALENDAR_DAYS",
+        "BUSINESS_DAYS",
+        "WEEKS"
+      ]
+    },
     "GetConnectionRequest":{
       "type":"structure",
       "required":["identifier"],
@@ -603,6 +766,24 @@
       "required":["environment"],
       "members":{
         "environment":{"shape":"Environment"}
+      }
+    },
+    "GetPartnerAvailabilitySearchRequest":{
+      "type":"structure",
+      "required":["searchIdentifier"],
+      "members":{
+        "searchIdentifier":{"shape":"SearchIdentifier"}
+      }
+    },
+    "GetPartnerAvailabilitySearchResponse":{
+      "type":"structure",
+      "required":[
+        "metadata",
+        "results"
+      ],
+      "members":{
+        "metadata":{"shape":"PartnerAvailabilitySearchMetadata"},
+        "results":{"shape":"PartnerAvailabilitySearchResultList"}
       }
     },
     "InterconnectClientException":{
@@ -696,6 +877,21 @@
         "nextToken":{"shape":"String"}
       }
     },
+    "ListPartnerAvailabilitySearchesRequest":{
+      "type":"structure",
+      "members":{
+        "maxResults":{"shape":"MaxResults"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListPartnerAvailabilitySearchesResponse":{
+      "type":"structure",
+      "required":["items"],
+      "members":{
+        "items":{"shape":"PartnerAvailabilitySearchSummaryList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
     "ListTagsForResourceRequest":{
       "type":"structure",
       "required":["arn"],
@@ -730,6 +926,99 @@
       "max":12,
       "min":12,
       "pattern":"[0-9]{12}"
+    },
+    "PartnerAvailabilitySearchMetadata":{
+      "type":"structure",
+      "required":[
+        "id",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "address"
+      ],
+      "members":{
+        "id":{"shape":"SearchIdentifier"},
+        "status":{"shape":"SearchStatus"},
+        "createdAt":{"shape":"Timestamp"},
+        "updatedAt":{"shape":"Timestamp"},
+        "address":{"shape":"Address"}
+      }
+    },
+    "PartnerAvailabilitySearchResult":{
+      "type":"structure",
+      "required":[
+        "partnerId",
+        "partnerName",
+        "canonicalAddress",
+        "availableBandwidths",
+        "status"
+      ],
+      "members":{
+        "partnerId":{"shape":"String"},
+        "partnerName":{"shape":"String"},
+        "canonicalAddress":{"shape":"Address"},
+        "availableBandwidths":{"shape":"BandwidthList"},
+        "status":{"shape":"String"},
+        "estimatedInstallationTime":{"shape":"EstimatedInstallationTime"},
+        "portTypes":{"shape":"PortTypeList"},
+        "sla":{"shape":"PartnerAvailabilitySearchResultSlaDouble"},
+        "partnerPortal":{"shape":"PartnerAvailabilitySearchResultPartnerPortalString"},
+        "moreInformationUri":{"shape":"PartnerAvailabilitySearchResultMoreInformationUriString"}
+      }
+    },
+    "PartnerAvailabilitySearchResultList":{
+      "type":"list",
+      "member":{"shape":"PartnerAvailabilitySearchResult"},
+      "max":100,
+      "min":0
+    },
+    "PartnerAvailabilitySearchResultMoreInformationUriString":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "PartnerAvailabilitySearchResultPartnerPortalString":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "PartnerAvailabilitySearchResultSlaDouble":{
+      "type":"double",
+      "box":true,
+      "max":100,
+      "min":0
+    },
+    "PartnerAvailabilitySearchSummary":{
+      "type":"structure",
+      "required":[
+        "id",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "members":{
+        "id":{"shape":"SearchIdentifier"},
+        "status":{"shape":"SearchStatus"},
+        "createdAt":{"shape":"Timestamp"},
+        "updatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "PartnerAvailabilitySearchSummaryList":{
+      "type":"list",
+      "member":{"shape":"PartnerAvailabilitySearchSummary"},
+      "max":100,
+      "min":0
+    },
+    "PortType":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "PortTypeList":{
+      "type":"list",
+      "member":{"shape":"PortType"},
+      "max":10,
+      "min":0
     },
     "ProductType":{
       "type":"string",
@@ -775,6 +1064,21 @@
       },
       "exception":true
     },
+    "SearchIdentifier":{
+      "type":"string",
+      "max":36,
+      "min":36,
+      "pattern":"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+    },
+    "SearchStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "PARTIAL",
+        "COMPLETE",
+        "FAILED"
+      ]
+    },
     "ServiceQuotaExceededException":{
       "type":"structure",
       "members":{
@@ -785,6 +1089,34 @@
         "senderFault":true
       },
       "exception":true
+    },
+    "StartPartnerAvailabilitySearchRequest":{
+      "type":"structure",
+      "required":["address"],
+      "members":{
+        "address":{"shape":"Address"},
+        "bandwidth":{"shape":"ConnectionBandwidth"},
+        "clientToken":{
+          "shape":"StartPartnerAvailabilitySearchRequestClientTokenString",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "StartPartnerAvailabilitySearchRequestClientTokenString":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "StartPartnerAvailabilitySearchResponse":{
+      "type":"structure",
+      "required":[
+        "id",
+        "canonicalAddress"
+      ],
+      "members":{
+        "id":{"shape":"SearchIdentifier"},
+        "canonicalAddress":{"shape":"Address"}
+      }
     },
     "String":{"type":"string"},
     "TagKey":{
@@ -832,6 +1164,7 @@
       },
       "exception":true
     },
+    "Timestamp":{"type":"timestamp"},
     "UntagResourceRequest":{
       "type":"structure",
       "required":[

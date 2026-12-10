@@ -117,6 +117,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteWhatsAppMessageTemplate(array{metaTemplateId?: string, deleteAllLanguages?: bool, id?: string, templateName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteWhatsAppMessageTemplateAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteWhatsAppMessageTemplateAsync(array{metaTemplateId?: string, deleteAllLanguages?: bool, id?: string, templateName?: string, ...} $args = [])
+ * @method \Aws\Result deleteWhatsAppUsername(array $args = [])
+ * @phpstan-method \Aws\Result deleteWhatsAppUsername(array{originationPhoneNumberId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteWhatsAppUsernameAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteWhatsAppUsernameAsync(array{originationPhoneNumberId?: string, ...} $args = [])
  * @method \Aws\Result deprecateWhatsAppFlow(array $args = [])
  * @phpstan-method \Aws\Result deprecateWhatsAppFlow(array{id?: string, flowId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deprecateWhatsAppFlowAsync(array $args = [])
@@ -195,6 +199,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listWhatsAppTemplateLibrary(array{nextToken?: string, maxResults?: int, id?: string, filters?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listWhatsAppTemplateLibraryAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listWhatsAppTemplateLibraryAsync(array{nextToken?: string, maxResults?: int, id?: string, filters?: array<string, string>, ...} $args = [])
+ * @method \Aws\Result listWhatsAppUsernameSuggestions(array $args = [])
+ * @phpstan-method \Aws\Result listWhatsAppUsernameSuggestions(array{originationPhoneNumberId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listWhatsAppUsernameSuggestionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listWhatsAppUsernameSuggestionsAsync(array{originationPhoneNumberId?: string, ...} $args = [])
  * @method \Aws\Result postWhatsAppMessageMedia(array $args = [])
  * @phpstan-method \Aws\Result postWhatsAppMessageMedia(array{
  *     originationPhoneNumberId?: string,
@@ -345,5 +353,9 @@ use Aws\AwsClient;
  *     ctaUrlLinkTrackingOptedOut?: bool,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateWhatsAppUsername(array $args = [])
+ * @phpstan-method \Aws\Result updateWhatsAppUsername(array{originationPhoneNumberId?: string, username?: string, transferAction?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateWhatsAppUsernameAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateWhatsAppUsernameAsync(array{originationPhoneNumberId?: string, username?: string, transferAction?: string, ...} $args = [])
  */
 class SocialMessagingClient extends AwsClient {}

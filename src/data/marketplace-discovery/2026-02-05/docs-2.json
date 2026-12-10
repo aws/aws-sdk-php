@@ -8,21 +8,22 @@
     "GetOfferTerms": "<p>Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>",
     "GetProduct": "<p>Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options.</p>",
     "ListFulfillmentOptions": "<p>Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>",
-    "ListListingAttributes": "<p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>",
+    "ListListingAttributes": "<p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <important> <p> <b>Do not depend on the order of attribute types in the response.</b> The order does not follow the order of the values in <code>attributeTypes</code>. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.</p> </important>",
     "ListPurchaseOptions": "<p>Retrieves the purchase options (offers and offer sets) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>",
     "SearchFacets": "<p>Retrieves the available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.</p>",
     "SearchListings": "<p>Searches for listings that match your search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>"
   },
   "shapes": {
     "AccessDeniedException": {
-      "base": "<p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>",
+      "base": "<p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href=\"https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html\">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>",
       "refs": {}
     },
     "AgreementResourceId": {
       "base": null,
       "refs": {
         "GetOfferOutput$agreementProposalId": "<p>An encoded string that you pass when you accept the terms and create an agreement.</p>",
-        "GetOfferOutput$replacementAgreementId": "<p>The identifier of the existing agreement that this offer would replace.</p>"
+        "GetOfferOutput$replacementAgreementId": "<p>The identifier of the existing agreement that this offer would replace.</p>",
+        "GetOfferOutput$amendmentAgreementId": "<p>The identifier of the existing agreement that this offer would amend.</p>"
       }
     },
     "AmazonMachineImageCidrIpAddressList": {
@@ -135,6 +136,12 @@
         "Ec2ImageBuilderComponentFulfillmentOption$awsSupportedServices": "<p>The AWS services that this EC2 Image Builder component supports.</p>",
         "EksAddOnFulfillmentOption$awsSupportedServices": "<p>The AWS services supported by this EKS add-on.</p>",
         "HelmFulfillmentOption$awsSupportedServices": "<p>The AWS services supported by this Helm chart deployment.</p>"
+      }
+    },
+    "AwsVpcSseConnectFulfillmentOption": {
+      "base": "<p>Describes an AWS VPC SSE Connect fulfillment option.</p>",
+      "refs": {
+        "FulfillmentOption$awsVpcSseConnectFulfillmentOption": "<p>An AWS VPC SSE Connect fulfillment option.</p>"
       }
     },
     "BillingPeriodType": {
@@ -350,6 +357,12 @@
         "Ec2ImageBuilderComponentFulfillmentOption$operatingSystems": "<p>The operating systems supported by this EC2 Image Builder component.</p>"
       }
     },
+    "CountryCode": {
+      "base": "<p>An International Organization for Standardization (ISO) 3166-1 alpha-2 country code.</p>",
+      "refs": {
+        "SellerComplianceDocumentMap$key": null
+      }
+    },
     "CurrencyCode": {
       "base": null,
       "refs": {
@@ -371,6 +384,12 @@
       "base": null,
       "refs": {
         "DataExchangeFulfillmentOption$dataArtifacts": "<p>The data artifacts included in this Data Exchange fulfillment option.</p>"
+      }
+    },
+    "DataAsAServiceFulfillmentOption": {
+      "base": "<p>Describes a Data as a Service fulfillment option, where the seller delivers data to you as a service.</p>",
+      "refs": {
+        "FulfillmentOption$dataAsAServiceFulfillmentOption": "<p>A Data as a Service fulfillment option for data that the seller delivers to you as a service.</p>"
       }
     },
     "DataExchangeFulfillmentOption": {
@@ -422,6 +441,12 @@
         "FulfillmentOption$ec2ImageBuilderComponentFulfillmentOption": "<p>An Amazon Elastic Compute Cloud (Amazon EC2) Image Builder component fulfillment option.</p>"
       }
     },
+    "EcrPublicFulfillmentOption": {
+      "base": "<p>Describes an Amazon Elastic Container Registry (Amazon ECR) Public fulfillment option, where you pull the seller's container images from Amazon ECR Public.</p>",
+      "refs": {
+        "FulfillmentOption$ecrPublicFulfillmentOption": "<p>An Amazon ECR Public fulfillment option for container images that you pull from Amazon ECR Public.</p>"
+      }
+    },
     "EksAddOnFulfillmentOption": {
       "base": "<p>Describes an Amazon Elastic Kubernetes Service (Amazon EKS) add-on fulfillment option.</p>",
       "refs": {
@@ -459,7 +484,7 @@
     "FacetTypeList": {
       "base": null,
       "refs": {
-        "SearchFacetsInput$facetTypes": "<p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>"
+        "SearchFacetsInput$facetTypes": "<p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>"
       }
     },
     "FixedPercentage": {
@@ -501,18 +526,22 @@
       }
     },
     "FulfillmentOptionType": {
-      "base": "<p>The type of a fulfillment option, which is how you deploy or access the product. This field has one of the following values:</p> <dl> <dt>AMAZON_MACHINE_IMAGE</dt> <dd> <p>An Amazon Machine Image (AMI) that you launch on Amazon EC2.</p> </dd> <dt>API</dt> <dd> <p>An API that you call, such as an agent, a guardrail, a knowledge base, or a Model Context Protocol (MCP) server.</p> </dd> <dt>CLOUDFORMATION_TEMPLATE</dt> <dd> <p>An AWS CloudFormation template that you deploy.</p> </dd> <dt>CONTAINER</dt> <dd> <p>A container image.</p> </dd> <dt>DATA_EXCHANGE</dt> <dd> <p>A data set that you access through AWS Data Exchange.</p> </dd> <dt>EC2_IMAGE_BUILDER_COMPONENT</dt> <dd> <p>An EC2 Image Builder component.</p> </dd> <dt>EKS_ADD_ON</dt> <dd> <p>An Amazon EKS add-on.</p> </dd> <dt>HELM</dt> <dd> <p>A Helm chart.</p> </dd> <dt>PROFESSIONAL_SERVICES</dt> <dd> <p>A professional service that the seller delivers to you.</p> </dd> <dt>SAAS</dt> <dd> <p>A Software as a Service (SaaS) product that you access through the seller's website.</p> </dd> <dt>SAGEMAKER_ALGORITHM</dt> <dd> <p>An Amazon SageMaker algorithm.</p> </dd> <dt>SAGEMAKER_MODEL</dt> <dd> <p>An Amazon SageMaker model.</p> </dd> </dl>",
+      "base": "<p>The type of a fulfillment option, which is how you deploy or access the product. This field has one of the following values:</p> <dl> <dt>AMAZON_MACHINE_IMAGE</dt> <dd> <p>An Amazon Machine Image (AMI) that you launch on Amazon EC2.</p> </dd> <dt>API</dt> <dd> <p>An API that you call, such as an agent, a guardrail, a knowledge base, or a Model Context Protocol (MCP) server.</p> </dd> <dt>AWS_VPC_SSE_CONNECT</dt> <dd> <p>An AWS VPC SSE Connect fulfillment option.</p> </dd> <dt>CLOUDFORMATION_TEMPLATE</dt> <dd> <p>An AWS CloudFormation template that you deploy.</p> </dd> <dt>CONTAINER</dt> <dd> <p>A container image.</p> </dd> <dt>DATA_AS_A_SERVICE</dt> <dd> <p>A Data as a Service fulfillment option.</p> </dd> <dt>DATA_EXCHANGE</dt> <dd> <p>A data set that you access through AWS Data Exchange.</p> </dd> <dt>EC2_IMAGE_BUILDER_COMPONENT</dt> <dd> <p>An EC2 Image Builder component.</p> </dd> <dt>ECR_PUBLIC</dt> <dd> <p>An Amazon Elastic Container Registry (Amazon ECR) Public fulfillment option.</p> </dd> <dt>EKS_ADD_ON</dt> <dd> <p>An Amazon EKS add-on.</p> </dd> <dt>HELM</dt> <dd> <p>A Helm chart.</p> </dd> <dt>PROFESSIONAL_SERVICES</dt> <dd> <p>A professional service that the seller delivers to you.</p> </dd> <dt>RTB_MODULE</dt> <dd> <p>An AWS RTB Fabric Module fulfillment option.</p> </dd> <dt>SAAS</dt> <dd> <p>A Software as a Service (SaaS) product that you access through the seller's website.</p> </dd> <dt>SAGEMAKER_ALGORITHM</dt> <dd> <p>An Amazon SageMaker algorithm.</p> </dd> <dt>SAGEMAKER_MODEL</dt> <dd> <p>An Amazon SageMaker model.</p> </dd> </dl>",
       "refs": {
         "AmazonMachineImageFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "ApiFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
+        "AwsVpcSseConnectFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "CloudFormationFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "ContainerFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
+        "DataAsAServiceFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "DataExchangeFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "Ec2ImageBuilderComponentFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
+        "EcrPublicFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "EksAddOnFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "FulfillmentOptionSummary$fulfillmentOptionType": "<p>The machine-readable type of the fulfillment option, such as <code>SAAS</code> or <code>AMAZON_MACHINE_IMAGE</code>.</p>",
         "HelmFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "ProfessionalServicesFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
+        "RtbModuleFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "SaasFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "SageMakerAlgorithmFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>",
         "SageMakerModelFulfillmentOption$fulfillmentOptionType": "<p>The category of the fulfillment option.</p>"
@@ -701,7 +730,7 @@
     "ListingAttributeResultsList": {
       "base": "<p>The requested listing attributes.</p>",
       "refs": {
-        "ListListingAttributesOutput$listingAttributes": "<p>The requested attributes. Each entry contains one attribute type.</p>"
+        "ListListingAttributesOutput$listingAttributes": "<p>The requested attributes. Each entry contains one attribute type.</p> <p>The order of attribute types in this list is not guaranteed.</p>"
       }
     },
     "ListingAttributeType": {
@@ -713,7 +742,7 @@
     "ListingAttributeTypeList": {
       "base": "<p>The attribute types to retrieve.</p>",
       "refs": {
-        "ListListingAttributesInput$attributeTypes": "<p>The attribute types to retrieve. Specify one or more of the following values:</p> <dl> <dt>CASE_STUDY</dt> <dd> <p>Case studies associated with the listing.</p> </dd> <dt>SPECIALIZATION_DETAIL</dt> <dd> <p>Specializations earned for the listing.</p> </dd> <dt>TRUST_CENTER_CERTIFICATION</dt> <dd> <p>Trust center certifications associated with the listing.</p> </dd> <dt>TRUST_CENTER_CONTROL</dt> <dd> <p>Trust center controls associated with the listing.</p> </dd> <dt>TRUST_CENTER_DOCUMENT</dt> <dd> <p>Trust center documents associated with the listing.</p> </dd> <dt>TRUST_CENTER_FAQ</dt> <dd> <p>The trust center FAQ associated with the listing.</p> </dd> <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates associated with the listing.</p> </dd> </dl>"
+        "ListListingAttributesInput$attributeTypes": "<p>The attribute types to retrieve. Specify one or more of the following values:</p> <dl> <dt>CASE_STUDY</dt> <dd> <p>Case studies associated with the listing.</p> </dd> <dt>SPECIALIZATION_DETAIL</dt> <dd> <p>Specializations earned for the listing.</p> </dd> <dt>TRUST_CENTER_CERTIFICATION</dt> <dd> <p>Trust center certifications associated with the listing.</p> </dd> <dt>TRUST_CENTER_CONTROL</dt> <dd> <p>Trust center controls associated with the listing.</p> </dd> <dt>TRUST_CENTER_DOCUMENT</dt> <dd> <p>Trust center documents associated with the listing.</p> </dd> <dt>TRUST_CENTER_FAQ</dt> <dd> <p>The trust center FAQ associated with the listing.</p> </dd> <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates associated with the listing.</p> </dd> </dl> <p>The order of these values does not control the order of attribute types in the response.</p>"
       }
     },
     "ListingBadge": {
@@ -782,7 +811,7 @@
       }
     },
     "Locale": {
-      "base": "<p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>",
+      "base": "<p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>",
       "refs": {
         "GetListingInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "GetListingOutput$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
@@ -1122,7 +1151,7 @@
       }
     },
     "PurchaseIndicatorType": {
-      "base": "<p>The type of purchase condition that applies to a product or listing.</p> <dl> <dt>AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION</dt> <dd> <p>Indicates the product can be used without a subscription.</p> </dd> <dt>NOT_AVAILABLE_FOR_SUBSCRIPTION</dt> <dd> <p>Indicates the product is not available for new subscriptions.</p> </dd> </dl>",
+      "base": "<p>The type of purchase condition that applies to a product or listing. This field has one of the following values:</p> <dl> <dt>AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION</dt> <dd> <p>Indicates the product can be used without a subscription.</p> </dd> <dt>NOT_AVAILABLE_FOR_SUBSCRIPTION</dt> <dd> <p>Indicates the product is not available for new subscriptions.</p> </dd> </dl>",
       "refs": {
         "PurchaseIndicator$indicatorType": "<p>The type of purchase indicator.</p>"
       }
@@ -1154,7 +1183,7 @@
       }
     },
     "PurchaseOptionBadgeType": {
-      "base": "<p>The type of a purchase option badge. This field has one of the following values:</p> <dl> <dt>AUTO_RENEW</dt> <dd> <p>The purchase option includes auto-renewal terms that the seller configured.</p> </dd> <dt>FUTURE_DATED</dt> <dd> <p>The purchase option is future-dated.</p> </dd> <dt>PRIVATE_PRICING</dt> <dd> <p>The purchase option has private pricing.</p> </dd> <dt>REPLACEMENT_OFFER</dt> <dd> <p>The purchase option replaces an existing agreement.</p> </dd> </dl>",
+      "base": "<p>The type of a purchase option badge. This field has one of the following values:</p> <dl> <dt>AMENDMENT</dt> <dd> <p>The purchase option amends an existing agreement.</p> </dd> <dt>AUTO_RENEW</dt> <dd> <p>The purchase option includes auto-renewal terms that the seller configured.</p> </dd> <dt>FUTURE_DATED</dt> <dd> <p>The purchase option is future-dated.</p> </dd> <dt>PRIVATE_PRICING</dt> <dd> <p>The purchase option has private pricing.</p> </dd> <dt>REPLACEMENT_OFFER</dt> <dd> <p>The purchase option replaces an existing agreement.</p> </dd> </dl>",
       "refs": {
         "PurchaseOptionBadge$badgeType": "<p>The machine-readable type of the badge. See <code>PurchaseOptionBadgeType</code> for the values.</p>"
       }
@@ -1274,6 +1303,7 @@
       "refs": {
         "CaseStudyResource$contentType": "<p>The format of the resource value.</p>",
         "Resource$contentType": "<p>The format of the resource content, such as a URL, email address, or text. This field has one of the following values:</p> <dl> <dt>EMAIL</dt> <dd> <p>An email address.</p> </dd> <dt>LINK</dt> <dd> <p>A URL.</p> </dd> <dt>OTHER</dt> <dd> <p>Text in another format.</p> </dd> <dt>PHONE_NUMBER</dt> <dd> <p>A phone number.</p> </dd> </dl>",
+        "SellerComplianceDocument$contentType": "<p>The format of the document value.</p>",
         "TrustCenterDocumentAttribute$contentType": "<p>The format of the document resource value.</p>",
         "TrustCenterSource$contentType": "<p>The format of the trust center source value.</p>",
         "TrustCenterSourceSummary$contentType": "<p>The format of the trust center source value.</p>"
@@ -1319,6 +1349,12 @@
       "refs": {
         "GetListingOutput$reviewSummary": "<p>A summary of customer reviews available for the listing, including average rating and total review count by source.</p>",
         "ListingSummary$reviewSummary": "<p>A summary of customer reviews for the listing.</p>"
+      }
+    },
+    "RtbModuleFulfillmentOption": {
+      "base": "<p>Describes an AWS RTB Fabric Module fulfillment option, where you attach the seller's module to your AWS RTB Fabric links.</p>",
+      "refs": {
+        "FulfillmentOption$rtbModuleFulfillmentOption": "<p>An AWS RTB Fabric Module fulfillment option for a module that you attach to your AWS RTB Fabric links.</p>"
       }
     },
     "SaasCloudFormationDeploymentTemplate": {
@@ -1447,7 +1483,7 @@
     "SearchFilterFilterValuesList": {
       "base": null,
       "refs": {
-        "SearchFilter$filterValues": "<p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl> <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>"
+        "SearchFilter$filterValues": "<p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl>"
       }
     },
     "SearchFilterList": {
@@ -1506,6 +1542,42 @@
       "base": null,
       "refs": {
         "Selector$type": "<p>The category of the selector, such as <code>Duration</code>.</p>"
+      }
+    },
+    "SellerComplianceDocument": {
+      "base": "<p>A tax or regulatory compliance document that the seller provides.</p>",
+      "refs": {
+        "SellerComplianceDocumentList$member": null
+      }
+    },
+    "SellerComplianceDocumentDisplayNameString": {
+      "base": null,
+      "refs": {
+        "SellerComplianceDocument$displayName": "<p>The document name.</p>"
+      }
+    },
+    "SellerComplianceDocumentList": {
+      "base": "<p>A list of seller compliance documents.</p>",
+      "refs": {
+        "SellerComplianceDocumentMap$value": null
+      }
+    },
+    "SellerComplianceDocumentMap": {
+      "base": "<p>Seller compliance documents, keyed by country code.</p>",
+      "refs": {
+        "GetOfferOutput$sellerComplianceDocuments": "<p>Compliance documents provided by the seller.</p>"
+      }
+    },
+    "SellerComplianceDocumentType": {
+      "base": "<p>The type of a seller compliance document. This field has one of the following values:</p> <dl> <dt>IN_FORM_41</dt> <dd> <p>A Form 41 tax filing.</p> </dd> <dt>IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION</dt> <dd> <p>A No Permanent Establishment declaration.</p> </dd> <dt>IN_TAX_RESIDENCY_CERTIFICATE</dt> <dd> <p>A tax residency certificate.</p> </dd> </dl>",
+      "refs": {
+        "SellerComplianceDocument$documentType": "<p>The type of compliance document.</p>"
+      }
+    },
+    "SellerComplianceDocumentValueString": {
+      "base": null,
+      "refs": {
+        "SellerComplianceDocument$value": "<p>The document value.</p>"
       }
     },
     "SellerEngagement": {
@@ -1619,6 +1691,10 @@
         "AwsSupportedService$supportedServiceType": "<p>The machine-readable identifier of the supported service.</p>",
         "AwsSupportedService$displayName": "<p>The human-readable name of the supported service.</p>",
         "AwsSupportedService$description": "<p>A description of the supported service.</p>",
+        "AwsVpcSseConnectFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
+        "AwsVpcSseConnectFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
+        "AwsVpcSseConnectFulfillmentOption$usageInstructions": "<p>Instructions on how to access and use this fulfillment option.</p>",
+        "AwsVpcSseConnectFulfillmentOption$fulfillmentUrl": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>",
         "CloudFormationFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
         "CloudFormationFulfillmentOption$fulfillmentOptionName": "<p>The display name of the fulfillment option version.</p>",
         "CloudFormationFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
@@ -1639,6 +1715,10 @@
         "DataArtifact$resourceArn": "<p>The Amazon Resource Name (ARN) of the data artifact.</p>",
         "DataArtifact$resourceType": "<p>The type of the data artifact resource.</p>",
         "DataArtifact$dataClassification": "<p>The classification of sensitive data contained in the dataset.</p>",
+        "DataAsAServiceFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
+        "DataAsAServiceFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
+        "DataAsAServiceFulfillmentOption$usageInstructions": "<p>Instructions on how to access and use this fulfillment option.</p>",
+        "DataAsAServiceFulfillmentOption$fulfillmentUrl": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>",
         "DataExchangeFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
         "DataExchangeFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
         "DocumentItem$version": "<p>The version of the standard contract, if applicable.</p>",
@@ -1648,6 +1728,10 @@
         "Ec2ImageBuilderComponentFulfillmentOption$fulfillmentOptionVersion": "<p>The version identifier of the fulfillment option.</p>",
         "Ec2ImageBuilderComponentFulfillmentOption$releaseNotes": "<p>Release notes that describe the changes in this version of the fulfillment option.</p>",
         "Ec2ImageBuilderComponentFulfillmentOption$usageInstructions": "<p>Instructions on how to deploy and use this EC2 Image Builder component.</p>",
+        "EcrPublicFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
+        "EcrPublicFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
+        "EcrPublicFulfillmentOption$usageInstructions": "<p>Instructions on how to access and use this fulfillment option.</p>",
+        "EcrPublicFulfillmentOption$fulfillmentUrl": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>",
         "EksAddOnFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
         "EksAddOnFulfillmentOption$fulfillmentOptionName": "<p>The display name of the fulfillment option version.</p>",
         "EksAddOnFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
@@ -1666,6 +1750,10 @@
         "HelmOperatingSystem$operatingSystemName": "<p>The specific operating system name.</p>",
         "ProfessionalServicesFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
         "ProfessionalServicesFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
+        "RtbModuleFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
+        "RtbModuleFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
+        "RtbModuleFulfillmentOption$usageInstructions": "<p>Instructions on how to access and use this fulfillment option.</p>",
+        "RtbModuleFulfillmentOption$fulfillmentUrl": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>",
         "SaasCloudFormationDeploymentTemplate$templateName": "<p>The display name of the deployment template.</p>",
         "SaasCloudFormationDeploymentTemplate$defaultStackName": "<p>The default CloudFormation stack name used when deploying this template.</p>",
         "SaasFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
@@ -2010,6 +2098,18 @@
       "base": "<p>Describes a validity term that specifies the duration or date range of an agreement.</p>",
       "refs": {
         "OfferTerm$validityTerm": null
+      }
+    },
+    "VariablePaymentRequestApprovalStrategy": {
+      "base": "<p>The approval strategy for payment requests that the seller submits under a variable payment term. This field has one of the following values:</p> <dl> <dt>AUTO_APPROVE_ON_CREATION</dt> <dd> <p>The payment request is approved when the seller submits it. You don't need to take any action.</p> </dd> <dt>AUTO_APPROVE_ON_EXPIRATION</dt> <dd> <p>The payment request is approved automatically if you don't approve or reject it before the approval period ends.</p> </dd> <dt>WAIT_FOR_APPROVAL</dt> <dd> <p>The payment request is charged only after you approve it.</p> </dd> </dl>",
+      "refs": {
+        "VariablePaymentRequestApprovalStrategyList$member": null
+      }
+    },
+    "VariablePaymentRequestApprovalStrategyList": {
+      "base": "<p>A list of payment request approval strategies for a variable payment term.</p>",
+      "refs": {
+        "VariablePaymentTerm$paymentRequestApprovalStrategies": "<p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>"
       }
     },
     "VariablePaymentTerm": {

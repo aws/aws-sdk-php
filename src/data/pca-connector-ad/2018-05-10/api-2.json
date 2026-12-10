@@ -2,16 +2,15 @@
   "version":"2.0",
   "metadata":{
     "apiVersion":"2018-05-10",
+    "auth":["aws.auth#sigv4"],
     "endpointPrefix":"pca-connector-ad",
-    "jsonVersion":"1.1",
     "protocol":"rest-json",
     "protocols":["rest-json"],
     "serviceFullName":"PcaConnectorAd",
     "serviceId":"Pca Connector Ad",
     "signatureVersion":"v4",
     "signingName":"pca-connector-ad",
-    "uid":"pca-connector-ad-2018-05-10",
-    "auth":["aws.auth#sigv4"]
+    "uid":"pca-connector-ad-2018-05-10"
   },
   "operations":{
     "CreateConnector":{
@@ -210,7 +209,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetDirectoryRegistration":{
       "name":"GetDirectoryRegistration",
@@ -227,7 +227,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetServicePrincipalName":{
       "name":"GetServicePrincipalName",
@@ -244,7 +245,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetTemplate":{
       "name":"GetTemplate",
@@ -261,7 +263,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "GetTemplateGroupAccessControlEntry":{
       "name":"GetTemplateGroupAccessControlEntry",
@@ -278,7 +281,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListConnectors":{
       "name":"ListConnectors",
@@ -294,7 +298,8 @@
         {"shape":"ValidationException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListDirectoryRegistrations":{
       "name":"ListDirectoryRegistrations",
@@ -310,7 +315,8 @@
         {"shape":"ValidationException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListServicePrincipalNames":{
       "name":"ListServicePrincipalNames",
@@ -327,7 +333,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListTagsForResource":{
       "name":"ListTagsForResource",
@@ -344,7 +351,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListTemplateGroupAccessControlEntries":{
       "name":"ListTemplateGroupAccessControlEntries",
@@ -361,7 +369,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "ListTemplates":{
       "name":"ListTemplates",
@@ -378,7 +387,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "readonly":true
     },
     "TagResource":{
       "name":"TagResource",
@@ -452,11 +462,11 @@
     "AccessControlEntry":{
       "type":"structure",
       "members":{
-        "AccessRights":{"shape":"AccessRights"},
-        "CreatedAt":{"shape":"Timestamp"},
         "GroupDisplayName":{"shape":"DisplayName"},
         "GroupSecurityIdentifier":{"shape":"GroupSecurityIdentifier"},
+        "AccessRights":{"shape":"AccessRights"},
         "TemplateArn":{"shape":"TemplateArn"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -467,11 +477,11 @@
     "AccessControlEntrySummary":{
       "type":"structure",
       "members":{
-        "AccessRights":{"shape":"AccessRights"},
-        "CreatedAt":{"shape":"Timestamp"},
         "GroupDisplayName":{"shape":"DisplayName"},
         "GroupSecurityIdentifier":{"shape":"GroupSecurityIdentifier"},
+        "AccessRights":{"shape":"AccessRights"},
         "TemplateArn":{"shape":"TemplateArn"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -497,8 +507,8 @@
     "AccessRights":{
       "type":"structure",
       "members":{
-        "AutoEnroll":{"shape":"AccessRight"},
-        "Enroll":{"shape":"AccessRight"}
+        "Enroll":{"shape":"AccessRight"},
+        "AutoEnroll":{"shape":"AccessRight"}
       }
     },
     "ApplicationPolicies":{
@@ -512,8 +522,8 @@
     "ApplicationPolicy":{
       "type":"structure",
       "members":{
-        "PolicyObjectIdentifier":{"shape":"CustomObjectIdentifier"},
-        "PolicyType":{"shape":"ApplicationPolicyType"}
+        "PolicyType":{"shape":"ApplicationPolicyType"},
+        "PolicyObjectIdentifier":{"shape":"CustomObjectIdentifier"}
       },
       "union":true
     },
@@ -603,17 +613,17 @@
       "type":"string",
       "max":200,
       "min":5,
-      "pattern":"^arn:[\\w-]+:acm-pca:[\\w-]+:[0-9]+:certificate-authority\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+      "pattern":"arn:[\\w-]+:acm-pca:[\\w-]+:[0-9]+:certificate-authority\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"
     },
     "CertificateValidity":{
       "type":"structure",
       "required":[
-        "RenewalPeriod",
-        "ValidityPeriod"
+        "ValidityPeriod",
+        "RenewalPeriod"
       ],
       "members":{
-        "RenewalPeriod":{"shape":"ValidityPeriod"},
-        "ValidityPeriod":{"shape":"ValidityPeriod"}
+        "ValidityPeriod":{"shape":"ValidityPeriod"},
+        "RenewalPeriod":{"shape":"ValidityPeriod"}
       }
     },
     "ClientCompatibilityV2":{
@@ -649,7 +659,7 @@
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"^[!-~]+$"
+      "pattern":"[!-~]+"
     },
     "ConflictException":{
       "type":"structure",
@@ -675,19 +685,19 @@
         "Arn":{"shape":"ConnectorArn"},
         "CertificateAuthorityArn":{"shape":"CertificateAuthorityArn"},
         "CertificateEnrollmentPolicyServerEndpoint":{"shape":"String"},
-        "CreatedAt":{"shape":"Timestamp"},
         "DirectoryId":{"shape":"DirectoryId"},
+        "VpcInformation":{"shape":"VpcInformation"},
         "Status":{"shape":"ConnectorStatus"},
         "StatusReason":{"shape":"ConnectorStatusReason"},
-        "UpdatedAt":{"shape":"Timestamp"},
-        "VpcInformation":{"shape":"VpcInformation"}
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
       }
     },
     "ConnectorArn":{
       "type":"string",
       "max":200,
       "min":5,
-      "pattern":"^arn:[\\w-]+:pca-connector-ad:[\\w-]+:[0-9]+:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+      "pattern":"arn:[\\w-]+:pca-connector-ad:[\\w-]+:[0-9]+:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"
     },
     "ConnectorList":{
       "type":"list",
@@ -724,30 +734,30 @@
         "Arn":{"shape":"ConnectorArn"},
         "CertificateAuthorityArn":{"shape":"CertificateAuthorityArn"},
         "CertificateEnrollmentPolicyServerEndpoint":{"shape":"String"},
-        "CreatedAt":{"shape":"Timestamp"},
         "DirectoryId":{"shape":"DirectoryId"},
+        "VpcInformation":{"shape":"VpcInformation"},
         "Status":{"shape":"ConnectorStatus"},
         "StatusReason":{"shape":"ConnectorStatusReason"},
-        "UpdatedAt":{"shape":"Timestamp"},
-        "VpcInformation":{"shape":"VpcInformation"}
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
       }
     },
     "CreateConnectorRequest":{
       "type":"structure",
       "required":[
-        "CertificateAuthorityArn",
         "DirectoryId",
+        "CertificateAuthorityArn",
         "VpcInformation"
       ],
       "members":{
+        "DirectoryId":{"shape":"DirectoryId"},
         "CertificateAuthorityArn":{"shape":"CertificateAuthorityArn"},
+        "VpcInformation":{"shape":"VpcInformation"},
         "ClientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
         },
-        "DirectoryId":{"shape":"DirectoryId"},
-        "Tags":{"shape":"Tags"},
-        "VpcInformation":{"shape":"VpcInformation"}
+        "Tags":{"shape":"Tags"}
       }
     },
     "CreateConnectorResponse":{
@@ -760,11 +770,11 @@
       "type":"structure",
       "required":["DirectoryId"],
       "members":{
+        "DirectoryId":{"shape":"DirectoryId"},
         "ClientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
         },
-        "DirectoryId":{"shape":"DirectoryId"},
         "Tags":{"shape":"Tags"}
       }
     },
@@ -777,46 +787,46 @@
     "CreateServicePrincipalNameRequest":{
       "type":"structure",
       "required":[
-        "ConnectorArn",
-        "DirectoryRegistrationArn"
+        "DirectoryRegistrationArn",
+        "ConnectorArn"
       ],
       "members":{
-        "ClientToken":{
-          "shape":"ClientToken",
-          "idempotencyToken":true
+        "DirectoryRegistrationArn":{
+          "shape":"DirectoryRegistrationArn",
+          "location":"uri",
+          "locationName":"DirectoryRegistrationArn"
         },
         "ConnectorArn":{
           "shape":"ConnectorArn",
           "location":"uri",
           "locationName":"ConnectorArn"
         },
-        "DirectoryRegistrationArn":{
-          "shape":"DirectoryRegistrationArn",
-          "location":"uri",
-          "locationName":"DirectoryRegistrationArn"
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
         }
       }
     },
     "CreateTemplateGroupAccessControlEntryRequest":{
       "type":"structure",
       "required":[
-        "AccessRights",
-        "GroupDisplayName",
+        "TemplateArn",
         "GroupSecurityIdentifier",
-        "TemplateArn"
+        "GroupDisplayName",
+        "AccessRights"
       ],
       "members":{
-        "AccessRights":{"shape":"AccessRights"},
-        "ClientToken":{
-          "shape":"ClientToken",
-          "idempotencyToken":true
-        },
-        "GroupDisplayName":{"shape":"DisplayName"},
-        "GroupSecurityIdentifier":{"shape":"GroupSecurityIdentifier"},
         "TemplateArn":{
           "shape":"TemplateArn",
           "location":"uri",
           "locationName":"TemplateArn"
+        },
+        "GroupSecurityIdentifier":{"shape":"GroupSecurityIdentifier"},
+        "GroupDisplayName":{"shape":"DisplayName"},
+        "AccessRights":{"shape":"AccessRights"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
         }
       }
     },
@@ -824,17 +834,17 @@
       "type":"structure",
       "required":[
         "ConnectorArn",
-        "Definition",
-        "Name"
+        "Name",
+        "Definition"
       ],
       "members":{
+        "ConnectorArn":{"shape":"ConnectorArn"},
+        "Name":{"shape":"TemplateName"},
+        "Definition":{"shape":"TemplateDefinition"},
         "ClientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
         },
-        "ConnectorArn":{"shape":"ConnectorArn"},
-        "Definition":{"shape":"TemplateDefinition"},
-        "Name":{"shape":"TemplateName"},
         "Tags":{"shape":"Tags"}
       }
     },
@@ -859,7 +869,7 @@
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"^([0-2])\\.([0-9]|([0-3][0-9]))(\\.([0-9]+)){0,126}$"
+      "pattern":"([0-2])\\.([0-9]|([0-3][0-9]))(\\.([0-9]+)){0,126}"
     },
     "DeleteConnectorRequest":{
       "type":"structure",
@@ -886,38 +896,38 @@
     "DeleteServicePrincipalNameRequest":{
       "type":"structure",
       "required":[
-        "ConnectorArn",
-        "DirectoryRegistrationArn"
+        "DirectoryRegistrationArn",
+        "ConnectorArn"
       ],
       "members":{
-        "ConnectorArn":{
-          "shape":"ConnectorArn",
-          "location":"uri",
-          "locationName":"ConnectorArn"
-        },
         "DirectoryRegistrationArn":{
           "shape":"DirectoryRegistrationArn",
           "location":"uri",
           "locationName":"DirectoryRegistrationArn"
+        },
+        "ConnectorArn":{
+          "shape":"ConnectorArn",
+          "location":"uri",
+          "locationName":"ConnectorArn"
         }
       }
     },
     "DeleteTemplateGroupAccessControlEntryRequest":{
       "type":"structure",
       "required":[
-        "GroupSecurityIdentifier",
-        "TemplateArn"
+        "TemplateArn",
+        "GroupSecurityIdentifier"
       ],
       "members":{
-        "GroupSecurityIdentifier":{
-          "shape":"GroupSecurityIdentifier",
-          "location":"uri",
-          "locationName":"GroupSecurityIdentifier"
-        },
         "TemplateArn":{
           "shape":"TemplateArn",
           "location":"uri",
           "locationName":"TemplateArn"
+        },
+        "GroupSecurityIdentifier":{
+          "shape":"GroupSecurityIdentifier",
+          "location":"uri",
+          "locationName":"GroupSecurityIdentifier"
         }
       }
     },
@@ -934,16 +944,16 @@
     },
     "DirectoryId":{
       "type":"string",
-      "pattern":"^d-[0-9a-f]{10}$"
+      "pattern":"d-[0-9a-f]{10}"
     },
     "DirectoryRegistration":{
       "type":"structure",
       "members":{
         "Arn":{"shape":"DirectoryRegistrationArn"},
-        "CreatedAt":{"shape":"Timestamp"},
         "DirectoryId":{"shape":"DirectoryId"},
         "Status":{"shape":"DirectoryRegistrationStatus"},
         "StatusReason":{"shape":"DirectoryRegistrationStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -951,7 +961,7 @@
       "type":"string",
       "max":200,
       "min":5,
-      "pattern":"^arn:[\\w-]+:pca-connector-ad:[\\w-]+:[0-9]+:directory-registration\\/d-[0-9a-f]{10}$"
+      "pattern":"arn:[\\w-]+:pca-connector-ad:[\\w-]+:[0-9]+:directory-registration\\/d-[0-9a-f]{10}"
     },
     "DirectoryRegistrationList":{
       "type":"list",
@@ -981,10 +991,10 @@
       "type":"structure",
       "members":{
         "Arn":{"shape":"DirectoryRegistrationArn"},
-        "CreatedAt":{"shape":"Timestamp"},
         "DirectoryId":{"shape":"DirectoryId"},
         "Status":{"shape":"DirectoryRegistrationStatus"},
         "StatusReason":{"shape":"DirectoryRegistrationStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -992,60 +1002,60 @@
       "type":"string",
       "max":256,
       "min":0,
-      "pattern":"^[\\x20-\\x7E]+$"
+      "pattern":"[\\x20-\\x7E]+"
     },
     "EnrollmentFlagsV2":{
       "type":"structure",
       "members":{
-        "EnableKeyReuseOnNtTokenKeysetStorageFull":{"shape":"Boolean"},
         "IncludeSymmetricAlgorithms":{"shape":"Boolean"},
-        "NoSecurityExtension":{"shape":"Boolean"},
+        "UserInteractionRequired":{"shape":"Boolean"},
         "RemoveInvalidCertificateFromPersonalStore":{"shape":"Boolean"},
-        "UserInteractionRequired":{"shape":"Boolean"}
+        "NoSecurityExtension":{"shape":"Boolean"},
+        "EnableKeyReuseOnNtTokenKeysetStorageFull":{"shape":"Boolean"}
       }
     },
     "EnrollmentFlagsV3":{
       "type":"structure",
       "members":{
-        "EnableKeyReuseOnNtTokenKeysetStorageFull":{"shape":"Boolean"},
         "IncludeSymmetricAlgorithms":{"shape":"Boolean"},
-        "NoSecurityExtension":{"shape":"Boolean"},
+        "UserInteractionRequired":{"shape":"Boolean"},
         "RemoveInvalidCertificateFromPersonalStore":{"shape":"Boolean"},
-        "UserInteractionRequired":{"shape":"Boolean"}
+        "NoSecurityExtension":{"shape":"Boolean"},
+        "EnableKeyReuseOnNtTokenKeysetStorageFull":{"shape":"Boolean"}
       }
     },
     "EnrollmentFlagsV4":{
       "type":"structure",
       "members":{
-        "EnableKeyReuseOnNtTokenKeysetStorageFull":{"shape":"Boolean"},
         "IncludeSymmetricAlgorithms":{"shape":"Boolean"},
-        "NoSecurityExtension":{"shape":"Boolean"},
+        "UserInteractionRequired":{"shape":"Boolean"},
         "RemoveInvalidCertificateFromPersonalStore":{"shape":"Boolean"},
-        "UserInteractionRequired":{"shape":"Boolean"}
+        "NoSecurityExtension":{"shape":"Boolean"},
+        "EnableKeyReuseOnNtTokenKeysetStorageFull":{"shape":"Boolean"}
       }
     },
     "ExtensionsV2":{
       "type":"structure",
       "required":["KeyUsage"],
       "members":{
-        "ApplicationPolicies":{"shape":"ApplicationPolicies"},
-        "KeyUsage":{"shape":"KeyUsage"}
+        "KeyUsage":{"shape":"KeyUsage"},
+        "ApplicationPolicies":{"shape":"ApplicationPolicies"}
       }
     },
     "ExtensionsV3":{
       "type":"structure",
       "required":["KeyUsage"],
       "members":{
-        "ApplicationPolicies":{"shape":"ApplicationPolicies"},
-        "KeyUsage":{"shape":"KeyUsage"}
+        "KeyUsage":{"shape":"KeyUsage"},
+        "ApplicationPolicies":{"shape":"ApplicationPolicies"}
       }
     },
     "ExtensionsV4":{
       "type":"structure",
       "required":["KeyUsage"],
       "members":{
-        "ApplicationPolicies":{"shape":"ApplicationPolicies"},
-        "KeyUsage":{"shape":"KeyUsage"}
+        "KeyUsage":{"shape":"KeyUsage"},
+        "ApplicationPolicies":{"shape":"ApplicationPolicies"}
       }
     },
     "GeneralFlagsV2":{
@@ -1106,19 +1116,19 @@
     "GetServicePrincipalNameRequest":{
       "type":"structure",
       "required":[
-        "ConnectorArn",
-        "DirectoryRegistrationArn"
+        "DirectoryRegistrationArn",
+        "ConnectorArn"
       ],
       "members":{
-        "ConnectorArn":{
-          "shape":"ConnectorArn",
-          "location":"uri",
-          "locationName":"ConnectorArn"
-        },
         "DirectoryRegistrationArn":{
           "shape":"DirectoryRegistrationArn",
           "location":"uri",
           "locationName":"DirectoryRegistrationArn"
+        },
+        "ConnectorArn":{
+          "shape":"ConnectorArn",
+          "location":"uri",
+          "locationName":"ConnectorArn"
         }
       }
     },
@@ -1131,19 +1141,19 @@
     "GetTemplateGroupAccessControlEntryRequest":{
       "type":"structure",
       "required":[
-        "GroupSecurityIdentifier",
-        "TemplateArn"
+        "TemplateArn",
+        "GroupSecurityIdentifier"
       ],
       "members":{
-        "GroupSecurityIdentifier":{
-          "shape":"GroupSecurityIdentifier",
-          "location":"uri",
-          "locationName":"GroupSecurityIdentifier"
-        },
         "TemplateArn":{
           "shape":"TemplateArn",
           "location":"uri",
           "locationName":"TemplateArn"
+        },
+        "GroupSecurityIdentifier":{
+          "shape":"GroupSecurityIdentifier",
+          "location":"uri",
+          "locationName":"GroupSecurityIdentifier"
         }
       }
     },
@@ -1174,7 +1184,7 @@
       "type":"string",
       "max":256,
       "min":7,
-      "pattern":"^S-[0-9]-([0-9]+-){1,14}[0-9]+$"
+      "pattern":"S-[0-9]-([0-9]+-){1,14}[0-9]+"
     },
     "HashAlgorithm":{
       "type":"string",
@@ -1224,18 +1234,18 @@
     "KeyUsageFlags":{
       "type":"structure",
       "members":{
-        "DataEncipherment":{"shape":"Boolean"},
         "DigitalSignature":{"shape":"Boolean"},
-        "KeyAgreement":{"shape":"Boolean"},
+        "NonRepudiation":{"shape":"Boolean"},
         "KeyEncipherment":{"shape":"Boolean"},
-        "NonRepudiation":{"shape":"Boolean"}
+        "DataEncipherment":{"shape":"Boolean"},
+        "KeyAgreement":{"shape":"Boolean"}
       }
     },
     "KeyUsageProperty":{
       "type":"structure",
       "members":{
-        "PropertyFlags":{"shape":"KeyUsagePropertyFlags"},
-        "PropertyType":{"shape":"KeyUsagePropertyType"}
+        "PropertyType":{"shape":"KeyUsagePropertyType"},
+        "PropertyFlags":{"shape":"KeyUsagePropertyFlags"}
       },
       "union":true
     },
@@ -1299,11 +1309,6 @@
       "type":"structure",
       "required":["DirectoryRegistrationArn"],
       "members":{
-        "DirectoryRegistrationArn":{
-          "shape":"DirectoryRegistrationArn",
-          "location":"uri",
-          "locationName":"DirectoryRegistrationArn"
-        },
         "MaxResults":{
           "shape":"MaxResults",
           "location":"querystring",
@@ -1313,14 +1318,19 @@
           "shape":"NextToken",
           "location":"querystring",
           "locationName":"NextToken"
+        },
+        "DirectoryRegistrationArn":{
+          "shape":"DirectoryRegistrationArn",
+          "location":"uri",
+          "locationName":"DirectoryRegistrationArn"
         }
       }
     },
     "ListServicePrincipalNamesResponse":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"NextToken"},
-        "ServicePrincipalNames":{"shape":"ServicePrincipalNameList"}
+        "ServicePrincipalNames":{"shape":"ServicePrincipalNameList"},
+        "NextToken":{"shape":"NextToken"}
       }
     },
     "ListTagsForResourceRequest":{
@@ -1372,11 +1382,6 @@
       "type":"structure",
       "required":["ConnectorArn"],
       "members":{
-        "ConnectorArn":{
-          "shape":"ConnectorArn",
-          "location":"querystring",
-          "locationName":"ConnectorArn"
-        },
         "MaxResults":{
           "shape":"MaxResults",
           "location":"querystring",
@@ -1386,14 +1391,19 @@
           "shape":"NextToken",
           "location":"querystring",
           "locationName":"NextToken"
+        },
+        "ConnectorArn":{
+          "shape":"ConnectorArn",
+          "location":"querystring",
+          "locationName":"ConnectorArn"
         }
       }
     },
     "ListTemplatesResponse":{
       "type":"structure",
       "members":{
-        "NextToken":{"shape":"NextToken"},
-        "Templates":{"shape":"TemplateList"}
+        "Templates":{"shape":"TemplateList"},
+        "NextToken":{"shape":"NextToken"}
       }
     },
     "MaxResults":{
@@ -1406,7 +1416,7 @@
       "type":"string",
       "max":1000,
       "min":1,
-      "pattern":"^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}==|[A-Za-z0-9_-]{3}=)?$"
+      "pattern":"(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}==|[A-Za-z0-9_-]{3}=)?"
     },
     "PrivateKeyAlgorithm":{
       "type":"string",
@@ -1420,13 +1430,13 @@
     "PrivateKeyAttributesV2":{
       "type":"structure",
       "required":[
-        "KeySpec",
-        "MinimalKeyLength"
+        "MinimalKeyLength",
+        "KeySpec"
       ],
       "members":{
-        "CryptoProviders":{"shape":"CryptoProvidersList"},
+        "MinimalKeyLength":{"shape":"PrivateKeyAttributesV2MinimalKeyLengthInteger"},
         "KeySpec":{"shape":"KeySpec"},
-        "MinimalKeyLength":{"shape":"PrivateKeyAttributesV2MinimalKeyLengthInteger"}
+        "CryptoProviders":{"shape":"CryptoProvidersList"}
       }
     },
     "PrivateKeyAttributesV2MinimalKeyLengthInteger":{
@@ -1437,17 +1447,17 @@
     "PrivateKeyAttributesV3":{
       "type":"structure",
       "required":[
-        "Algorithm",
+        "MinimalKeyLength",
         "KeySpec",
         "KeyUsageProperty",
-        "MinimalKeyLength"
+        "Algorithm"
       ],
       "members":{
-        "Algorithm":{"shape":"PrivateKeyAlgorithm"},
-        "CryptoProviders":{"shape":"CryptoProvidersList"},
+        "MinimalKeyLength":{"shape":"PrivateKeyAttributesV3MinimalKeyLengthInteger"},
         "KeySpec":{"shape":"KeySpec"},
+        "CryptoProviders":{"shape":"CryptoProvidersList"},
         "KeyUsageProperty":{"shape":"KeyUsageProperty"},
-        "MinimalKeyLength":{"shape":"PrivateKeyAttributesV3MinimalKeyLengthInteger"}
+        "Algorithm":{"shape":"PrivateKeyAlgorithm"}
       }
     },
     "PrivateKeyAttributesV3MinimalKeyLengthInteger":{
@@ -1458,15 +1468,15 @@
     "PrivateKeyAttributesV4":{
       "type":"structure",
       "required":[
-        "KeySpec",
-        "MinimalKeyLength"
+        "MinimalKeyLength",
+        "KeySpec"
       ],
       "members":{
-        "Algorithm":{"shape":"PrivateKeyAlgorithm"},
-        "CryptoProviders":{"shape":"CryptoProvidersList"},
+        "MinimalKeyLength":{"shape":"PrivateKeyAttributesV4MinimalKeyLengthInteger"},
         "KeySpec":{"shape":"KeySpec"},
+        "CryptoProviders":{"shape":"CryptoProvidersList"},
         "KeyUsageProperty":{"shape":"KeyUsageProperty"},
-        "MinimalKeyLength":{"shape":"PrivateKeyAttributesV4MinimalKeyLengthInteger"}
+        "Algorithm":{"shape":"PrivateKeyAlgorithm"}
       }
     },
     "PrivateKeyAttributesV4MinimalKeyLengthInteger":{
@@ -1478,31 +1488,31 @@
       "type":"structure",
       "required":["ClientVersion"],
       "members":{
-        "ClientVersion":{"shape":"ClientCompatibilityV2"},
         "ExportableKey":{"shape":"Boolean"},
-        "StrongKeyProtectionRequired":{"shape":"Boolean"}
+        "StrongKeyProtectionRequired":{"shape":"Boolean"},
+        "ClientVersion":{"shape":"ClientCompatibilityV2"}
       }
     },
     "PrivateKeyFlagsV3":{
       "type":"structure",
       "required":["ClientVersion"],
       "members":{
-        "ClientVersion":{"shape":"ClientCompatibilityV3"},
         "ExportableKey":{"shape":"Boolean"},
+        "StrongKeyProtectionRequired":{"shape":"Boolean"},
         "RequireAlternateSignatureAlgorithm":{"shape":"Boolean"},
-        "StrongKeyProtectionRequired":{"shape":"Boolean"}
+        "ClientVersion":{"shape":"ClientCompatibilityV3"}
       }
     },
     "PrivateKeyFlagsV4":{
       "type":"structure",
       "required":["ClientVersion"],
       "members":{
-        "ClientVersion":{"shape":"ClientCompatibilityV4"},
         "ExportableKey":{"shape":"Boolean"},
+        "StrongKeyProtectionRequired":{"shape":"Boolean"},
         "RequireAlternateSignatureAlgorithm":{"shape":"Boolean"},
         "RequireSameKeyRenewal":{"shape":"Boolean"},
-        "StrongKeyProtectionRequired":{"shape":"Boolean"},
-        "UseLegacyProvider":{"shape":"Boolean"}
+        "UseLegacyProvider":{"shape":"Boolean"},
+        "ClientVersion":{"shape":"ClientCompatibilityV4"}
       }
     },
     "ResourceNotFoundException":{
@@ -1527,7 +1537,7 @@
       "type":"string",
       "max":20,
       "min":11,
-      "pattern":"^(?:sg-[0-9a-f]{8}|sg-[0-9a-f]{17})$"
+      "pattern":"(?:sg-[0-9a-f]{8}|sg-[0-9a-f]{17})"
     },
     "SecurityGroupIdList":{
       "type":"list",
@@ -1538,11 +1548,11 @@
     "ServicePrincipalName":{
       "type":"structure",
       "members":{
-        "ConnectorArn":{"shape":"ConnectorArn"},
-        "CreatedAt":{"shape":"Timestamp"},
         "DirectoryRegistrationArn":{"shape":"DirectoryRegistrationArn"},
+        "ConnectorArn":{"shape":"ConnectorArn"},
         "Status":{"shape":"ServicePrincipalNameStatus"},
         "StatusReason":{"shape":"ServicePrincipalNameStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -1567,17 +1577,18 @@
         "DIRECTORY_RESOURCE_NOT_FOUND",
         "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT",
         "SPN_LIMIT_EXCEEDED",
-        "INTERNAL_FAILURE"
+        "INTERNAL_FAILURE",
+        "DIRECTORY_NOT_ACTIVE"
       ]
     },
     "ServicePrincipalNameSummary":{
       "type":"structure",
       "members":{
-        "ConnectorArn":{"shape":"ConnectorArn"},
-        "CreatedAt":{"shape":"Timestamp"},
         "DirectoryRegistrationArn":{"shape":"DirectoryRegistrationArn"},
+        "ConnectorArn":{"shape":"ConnectorArn"},
         "Status":{"shape":"ServicePrincipalNameStatus"},
         "StatusReason":{"shape":"ServicePrincipalNameStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -1585,17 +1596,17 @@
       "type":"structure",
       "required":[
         "Message",
-        "QuotaCode",
         "ResourceId",
         "ResourceType",
-        "ServiceCode"
+        "ServiceCode",
+        "QuotaCode"
       ],
       "members":{
         "Message":{"shape":"String"},
-        "QuotaCode":{"shape":"String"},
         "ResourceId":{"shape":"String"},
         "ResourceType":{"shape":"String"},
-        "ServiceCode":{"shape":"String"}
+        "ServiceCode":{"shape":"String"},
+        "QuotaCode":{"shape":"String"}
       },
       "error":{
         "httpStatusCode":402,
@@ -1607,46 +1618,46 @@
     "SubjectNameFlagsV2":{
       "type":"structure",
       "members":{
-        "RequireCommonName":{"shape":"Boolean"},
-        "RequireDirectoryPath":{"shape":"Boolean"},
+        "SanRequireDomainDns":{"shape":"Boolean"},
+        "SanRequireSpn":{"shape":"Boolean"},
+        "SanRequireDirectoryGuid":{"shape":"Boolean"},
+        "SanRequireUpn":{"shape":"Boolean"},
+        "SanRequireEmail":{"shape":"Boolean"},
+        "SanRequireDns":{"shape":"Boolean"},
         "RequireDnsAsCn":{"shape":"Boolean"},
         "RequireEmail":{"shape":"Boolean"},
-        "SanRequireDirectoryGuid":{"shape":"Boolean"},
-        "SanRequireDns":{"shape":"Boolean"},
-        "SanRequireDomainDns":{"shape":"Boolean"},
-        "SanRequireEmail":{"shape":"Boolean"},
-        "SanRequireSpn":{"shape":"Boolean"},
-        "SanRequireUpn":{"shape":"Boolean"}
+        "RequireCommonName":{"shape":"Boolean"},
+        "RequireDirectoryPath":{"shape":"Boolean"}
       }
     },
     "SubjectNameFlagsV3":{
       "type":"structure",
       "members":{
-        "RequireCommonName":{"shape":"Boolean"},
-        "RequireDirectoryPath":{"shape":"Boolean"},
+        "SanRequireDomainDns":{"shape":"Boolean"},
+        "SanRequireSpn":{"shape":"Boolean"},
+        "SanRequireDirectoryGuid":{"shape":"Boolean"},
+        "SanRequireUpn":{"shape":"Boolean"},
+        "SanRequireEmail":{"shape":"Boolean"},
+        "SanRequireDns":{"shape":"Boolean"},
         "RequireDnsAsCn":{"shape":"Boolean"},
         "RequireEmail":{"shape":"Boolean"},
-        "SanRequireDirectoryGuid":{"shape":"Boolean"},
-        "SanRequireDns":{"shape":"Boolean"},
-        "SanRequireDomainDns":{"shape":"Boolean"},
-        "SanRequireEmail":{"shape":"Boolean"},
-        "SanRequireSpn":{"shape":"Boolean"},
-        "SanRequireUpn":{"shape":"Boolean"}
+        "RequireCommonName":{"shape":"Boolean"},
+        "RequireDirectoryPath":{"shape":"Boolean"}
       }
     },
     "SubjectNameFlagsV4":{
       "type":"structure",
       "members":{
-        "RequireCommonName":{"shape":"Boolean"},
-        "RequireDirectoryPath":{"shape":"Boolean"},
+        "SanRequireDomainDns":{"shape":"Boolean"},
+        "SanRequireSpn":{"shape":"Boolean"},
+        "SanRequireDirectoryGuid":{"shape":"Boolean"},
+        "SanRequireUpn":{"shape":"Boolean"},
+        "SanRequireEmail":{"shape":"Boolean"},
+        "SanRequireDns":{"shape":"Boolean"},
         "RequireDnsAsCn":{"shape":"Boolean"},
         "RequireEmail":{"shape":"Boolean"},
-        "SanRequireDirectoryGuid":{"shape":"Boolean"},
-        "SanRequireDns":{"shape":"Boolean"},
-        "SanRequireDomainDns":{"shape":"Boolean"},
-        "SanRequireEmail":{"shape":"Boolean"},
-        "SanRequireSpn":{"shape":"Boolean"},
-        "SanRequireUpn":{"shape":"Boolean"}
+        "RequireCommonName":{"shape":"Boolean"},
+        "RequireDirectoryPath":{"shape":"Boolean"}
       }
     },
     "TagKeyList":{
@@ -1678,13 +1689,13 @@
       "members":{
         "Arn":{"shape":"TemplateArn"},
         "ConnectorArn":{"shape":"ConnectorArn"},
-        "CreatedAt":{"shape":"Timestamp"},
         "Definition":{"shape":"TemplateDefinition"},
         "Name":{"shape":"TemplateName"},
         "ObjectIdentifier":{"shape":"CustomObjectIdentifier"},
         "PolicySchema":{"shape":"Integer"},
-        "Revision":{"shape":"TemplateRevision"},
         "Status":{"shape":"TemplateStatus"},
+        "Revision":{"shape":"TemplateRevision"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -1692,7 +1703,7 @@
       "type":"string",
       "max":200,
       "min":5,
-      "pattern":"^arn:[\\w-]+:pca-connector-ad:[\\w-]+:[0-9]+:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\\/template\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+      "pattern":"arn:[\\w-]+:pca-connector-ad:[\\w-]+:[0-9]+:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\\/template\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"
     },
     "TemplateDefinition":{
       "type":"structure",
@@ -1711,7 +1722,7 @@
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"^(?!^\\s+$)((?![\\x5c'\\x2b,;<=>#\\x22])([\\x20-\\x7E]))+$"
+      "pattern":"(?!^\\s+$)((?![\\x5c'\\x2b,;<=>#\\x22])([\\x20-\\x7E]))+"
     },
     "TemplateNameList":{
       "type":"list",
@@ -1742,13 +1753,13 @@
       "members":{
         "Arn":{"shape":"TemplateArn"},
         "ConnectorArn":{"shape":"ConnectorArn"},
-        "CreatedAt":{"shape":"Timestamp"},
         "Definition":{"shape":"TemplateDefinition"},
         "Name":{"shape":"TemplateName"},
         "ObjectIdentifier":{"shape":"CustomObjectIdentifier"},
         "PolicySchema":{"shape":"Integer"},
-        "Revision":{"shape":"TemplateRevision"},
         "Status":{"shape":"TemplateStatus"},
+        "Revision":{"shape":"TemplateRevision"},
+        "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
     },
@@ -1756,69 +1767,69 @@
       "type":"structure",
       "required":[
         "CertificateValidity",
-        "EnrollmentFlags",
-        "Extensions",
-        "GeneralFlags",
         "PrivateKeyAttributes",
         "PrivateKeyFlags",
-        "SubjectNameFlags"
+        "EnrollmentFlags",
+        "SubjectNameFlags",
+        "GeneralFlags",
+        "Extensions"
       ],
       "members":{
         "CertificateValidity":{"shape":"CertificateValidity"},
-        "EnrollmentFlags":{"shape":"EnrollmentFlagsV2"},
-        "Extensions":{"shape":"ExtensionsV2"},
-        "GeneralFlags":{"shape":"GeneralFlagsV2"},
+        "SupersededTemplates":{"shape":"TemplateNameList"},
         "PrivateKeyAttributes":{"shape":"PrivateKeyAttributesV2"},
         "PrivateKeyFlags":{"shape":"PrivateKeyFlagsV2"},
+        "EnrollmentFlags":{"shape":"EnrollmentFlagsV2"},
         "SubjectNameFlags":{"shape":"SubjectNameFlagsV2"},
-        "SupersededTemplates":{"shape":"TemplateNameList"}
+        "GeneralFlags":{"shape":"GeneralFlagsV2"},
+        "Extensions":{"shape":"ExtensionsV2"}
       }
     },
     "TemplateV3":{
       "type":"structure",
       "required":[
         "CertificateValidity",
-        "EnrollmentFlags",
-        "Extensions",
-        "GeneralFlags",
-        "HashAlgorithm",
         "PrivateKeyAttributes",
         "PrivateKeyFlags",
-        "SubjectNameFlags"
+        "EnrollmentFlags",
+        "SubjectNameFlags",
+        "GeneralFlags",
+        "HashAlgorithm",
+        "Extensions"
       ],
       "members":{
         "CertificateValidity":{"shape":"CertificateValidity"},
-        "EnrollmentFlags":{"shape":"EnrollmentFlagsV3"},
-        "Extensions":{"shape":"ExtensionsV3"},
-        "GeneralFlags":{"shape":"GeneralFlagsV3"},
-        "HashAlgorithm":{"shape":"HashAlgorithm"},
+        "SupersededTemplates":{"shape":"TemplateNameList"},
         "PrivateKeyAttributes":{"shape":"PrivateKeyAttributesV3"},
         "PrivateKeyFlags":{"shape":"PrivateKeyFlagsV3"},
+        "EnrollmentFlags":{"shape":"EnrollmentFlagsV3"},
         "SubjectNameFlags":{"shape":"SubjectNameFlagsV3"},
-        "SupersededTemplates":{"shape":"TemplateNameList"}
+        "GeneralFlags":{"shape":"GeneralFlagsV3"},
+        "HashAlgorithm":{"shape":"HashAlgorithm"},
+        "Extensions":{"shape":"ExtensionsV3"}
       }
     },
     "TemplateV4":{
       "type":"structure",
       "required":[
         "CertificateValidity",
-        "EnrollmentFlags",
-        "Extensions",
-        "GeneralFlags",
         "PrivateKeyAttributes",
         "PrivateKeyFlags",
-        "SubjectNameFlags"
+        "EnrollmentFlags",
+        "SubjectNameFlags",
+        "GeneralFlags",
+        "Extensions"
       ],
       "members":{
         "CertificateValidity":{"shape":"CertificateValidity"},
-        "EnrollmentFlags":{"shape":"EnrollmentFlagsV4"},
-        "Extensions":{"shape":"ExtensionsV4"},
-        "GeneralFlags":{"shape":"GeneralFlagsV4"},
-        "HashAlgorithm":{"shape":"HashAlgorithm"},
+        "SupersededTemplates":{"shape":"TemplateNameList"},
         "PrivateKeyAttributes":{"shape":"PrivateKeyAttributesV4"},
         "PrivateKeyFlags":{"shape":"PrivateKeyFlagsV4"},
+        "EnrollmentFlags":{"shape":"EnrollmentFlagsV4"},
         "SubjectNameFlags":{"shape":"SubjectNameFlagsV4"},
-        "SupersededTemplates":{"shape":"TemplateNameList"}
+        "GeneralFlags":{"shape":"GeneralFlagsV4"},
+        "HashAlgorithm":{"shape":"HashAlgorithm"},
+        "Extensions":{"shape":"ExtensionsV4"}
       }
     },
     "ThrottlingException":{
@@ -1826,8 +1837,8 @@
       "required":["Message"],
       "members":{
         "Message":{"shape":"String"},
-        "QuotaCode":{"shape":"String"},
-        "ServiceCode":{"shape":"String"}
+        "ServiceCode":{"shape":"String"},
+        "QuotaCode":{"shape":"String"}
       },
       "error":{
         "httpStatusCode":429,
@@ -1859,35 +1870,35 @@
     "UpdateTemplateGroupAccessControlEntryRequest":{
       "type":"structure",
       "required":[
-        "GroupSecurityIdentifier",
-        "TemplateArn"
+        "TemplateArn",
+        "GroupSecurityIdentifier"
       ],
       "members":{
-        "AccessRights":{"shape":"AccessRights"},
-        "GroupDisplayName":{"shape":"DisplayName"},
+        "TemplateArn":{
+          "shape":"TemplateArn",
+          "location":"uri",
+          "locationName":"TemplateArn"
+        },
         "GroupSecurityIdentifier":{
           "shape":"GroupSecurityIdentifier",
           "location":"uri",
           "locationName":"GroupSecurityIdentifier"
         },
-        "TemplateArn":{
-          "shape":"TemplateArn",
-          "location":"uri",
-          "locationName":"TemplateArn"
-        }
+        "GroupDisplayName":{"shape":"DisplayName"},
+        "AccessRights":{"shape":"AccessRights"}
       }
     },
     "UpdateTemplateRequest":{
       "type":"structure",
       "required":["TemplateArn"],
       "members":{
-        "Definition":{"shape":"TemplateDefinition"},
-        "ReenrollAllCertificateHolders":{"shape":"Boolean"},
         "TemplateArn":{
           "shape":"TemplateArn",
           "location":"uri",
           "locationName":"TemplateArn"
-        }
+        },
+        "Definition":{"shape":"TemplateDefinition"},
+        "ReenrollAllCertificateHolders":{"shape":"Boolean"}
       }
     },
     "ValidationException":{
@@ -1907,8 +1918,8 @@
       "type":"string",
       "enum":[
         "FIELD_VALIDATION_FAILED",
-        "INVALID_CA_SUBJECT",
         "INVALID_PERMISSION",
+        "INVALID_CA_SUBJECT",
         "INVALID_STATE",
         "MISMATCHED_CONNECTOR",
         "MISMATCHED_VPC",
@@ -1920,12 +1931,12 @@
     "ValidityPeriod":{
       "type":"structure",
       "required":[
-        "Period",
-        "PeriodType"
+        "PeriodType",
+        "Period"
       ],
       "members":{
-        "Period":{"shape":"ValidityPeriodPeriodLong"},
-        "PeriodType":{"shape":"ValidityPeriodType"}
+        "PeriodType":{"shape":"ValidityPeriodType"},
+        "Period":{"shape":"ValidityPeriodPeriodLong"}
       }
     },
     "ValidityPeriodPeriodLong":{

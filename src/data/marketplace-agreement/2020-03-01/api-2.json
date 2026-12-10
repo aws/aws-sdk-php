@@ -1560,7 +1560,8 @@
       "members":{
         "planReference":{"shape":"AgreementApprovalPlanReference"},
         "name":{"shape":"AgreementApprovalPlanName"},
-        "levels":{"shape":"BuyerAgreementApprovalPlanLevels"}
+        "levels":{"shape":"BuyerAgreementApprovalPlanLevels"},
+        "policySource":{"shape":"BuyerAgreementApprovalPolicySource"}
       }
     },
     "BuyerAgreementApprovalPlanGroup":{
@@ -1601,6 +1602,48 @@
       "member":{"shape":"BuyerAgreementApprovalPlanLevel"},
       "max":6,
       "min":1
+    },
+    "BuyerAgreementApprovalPolicyId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[\\w\\-]+"
+    },
+    "BuyerAgreementApprovalPolicyRevision":{
+      "type":"long",
+      "box":true,
+      "min":1
+    },
+    "BuyerAgreementApprovalPolicyRule":{
+      "type":"structure",
+      "required":["name"],
+      "members":{
+        "name":{"shape":"BuyerAgreementApprovalPolicyRuleName"}
+      }
+    },
+    "BuyerAgreementApprovalPolicyRuleName":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"(.)+"
+    },
+    "BuyerAgreementApprovalPolicyRules":{
+      "type":"list",
+      "member":{"shape":"BuyerAgreementApprovalPolicyRule"},
+      "max":10,
+      "min":1
+    },
+    "BuyerAgreementApprovalPolicySource":{
+      "type":"structure",
+      "required":[
+        "approvalPolicyId",
+        "matchedRules"
+      ],
+      "members":{
+        "approvalPolicyId":{"shape":"BuyerAgreementApprovalPolicyId"},
+        "approvalPolicyRevision":{"shape":"BuyerAgreementApprovalPolicyRevision"},
+        "matchedRules":{"shape":"BuyerAgreementApprovalPolicyRules"}
+      }
     },
     "BuyerAgreementApprovalRejectionInput":{
       "type":"structure",
@@ -2198,9 +2241,11 @@
         "statusMessage":{"shape":"PaymentRequestStatusMessage"},
         "name":{"shape":"PaymentRequestName"},
         "description":{"shape":"PaymentRequestDescription"},
+        "invoiceDescription":{"shape":"InvoiceDescription"},
         "chargeId":{"shape":"ChargeId"},
         "chargeAmount":{"shape":"PositiveAmountUpto8Decimals"},
         "currencyCode":{"shape":"CurrencyCode"},
+        "invoiceId":{"shape":"InvoiceId"},
         "createdAt":{"shape":"Timestamp"},
         "updatedAt":{"shape":"Timestamp"}
       }
@@ -2374,6 +2419,12 @@
       "box":true,
       "max":2050,
       "min":2023
+    },
+    "InvoiceDescription":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "sensitive":true
     },
     "InvoiceId":{
       "type":"string",
@@ -2621,8 +2672,15 @@
       "type":"string",
       "enum":[
         "AUTO_APPROVE_ON_EXPIRATION",
-        "WAIT_FOR_APPROVAL"
+        "WAIT_FOR_APPROVAL",
+        "AUTO_APPROVE_ON_CREATION"
       ]
+    },
+    "PaymentRequestApprovalStrategyList":{
+      "type":"list",
+      "member":{"shape":"PaymentRequestApprovalStrategy"},
+      "max":3,
+      "min":0
     },
     "PaymentRequestDescription":{
       "type":"string",
@@ -2669,6 +2727,7 @@
         "chargeId":{"shape":"ChargeId"},
         "chargeAmount":{"shape":"PositiveAmountUpto8Decimals"},
         "currencyCode":{"shape":"CurrencyCode"},
+        "invoiceId":{"shape":"InvoiceId"},
         "createdAt":{"shape":"Timestamp"},
         "updatedAt":{"shape":"Timestamp"}
       }
@@ -3129,7 +3188,8 @@
         "termId":{"shape":"TermId"},
         "name":{"shape":"PaymentRequestName"},
         "chargeAmount":{"shape":"PositiveAmountUpto8Decimals"},
-        "description":{"shape":"PaymentRequestDescription"}
+        "description":{"shape":"PaymentRequestDescription"},
+        "invoiceDescription":{"shape":"InvoiceDescription"}
       }
     },
     "SendAgreementPaymentRequestOutput":{
@@ -3140,6 +3200,7 @@
         "status":{"shape":"PaymentRequestStatus"},
         "name":{"shape":"PaymentRequestName"},
         "description":{"shape":"PaymentRequestDescription"},
+        "invoiceDescription":{"shape":"InvoiceDescription"},
         "chargeAmount":{"shape":"PositiveAmountUpto8Decimals"},
         "currencyCode":{"shape":"CurrencyCode"},
         "createdAt":{"shape":"Timestamp"}
@@ -3457,7 +3518,8 @@
         "id":{"shape":"TermId"},
         "currencyCode":{"shape":"CurrencyCode"},
         "maxTotalChargeAmount":{"shape":"BoundedString"},
-        "configuration":{"shape":"VariablePaymentTermConfiguration"}
+        "configuration":{"shape":"VariablePaymentTermConfiguration"},
+        "paymentRequestApprovalStrategies":{"shape":"PaymentRequestApprovalStrategyList"}
       }
     },
     "VariablePaymentTermConfiguration":{

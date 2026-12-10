@@ -49,14 +49,13 @@
     },
     "AccessDeniedException": {
       "base": "<p>You can receive this error if you attempt to create a resource share when you don't have the required permissions. This can be caused by insufficient permissions in policies attached to your Amazon Web Services Identity and Access Management (IAM) principal. It can also happen because of restrictions in place from an Amazon Web Services Organizations service control policy (SCP) that affects your Amazon Web Services account. </p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "AccessRight": {
       "base": null,
       "refs": {
-        "AccessRights$AutoEnroll": "<p>Allow or deny an Active Directory group from autoenrolling certificates issued against a template. The Active Directory group must be allowed to enroll to allow autoenrollment</p>",
-        "AccessRights$Enroll": "<p>Allow or deny an Active Directory group from enrolling certificates issued against a template.</p>"
+        "AccessRights$Enroll": "<p>Allow or deny an Active Directory group from enrolling certificates issued against a template.</p>",
+        "AccessRights$AutoEnroll": "<p>Allow or deny an Active Directory group from autoenrolling certificates issued against a template. The Active Directory group must be allowed to enroll to allow autoenrollment</p>"
       }
     },
     "AccessRights": {
@@ -98,21 +97,21 @@
       "base": null,
       "refs": {
         "ApplicationPolicies$Critical": "<p>Marks the application policy extension as critical.</p>",
-        "EnrollmentFlagsV2$EnableKeyReuseOnNtTokenKeysetStorageFull": "<p>Allow renewal using the same key.</p>",
         "EnrollmentFlagsV2$IncludeSymmetricAlgorithms": "<p>Include symmetric algorithms allowed by the subject.</p>",
-        "EnrollmentFlagsV2$NoSecurityExtension": "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>",
-        "EnrollmentFlagsV2$RemoveInvalidCertificateFromPersonalStore": "<p>Delete expired or revoked certificates instead of archiving them.</p>",
         "EnrollmentFlagsV2$UserInteractionRequired": "<p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>",
-        "EnrollmentFlagsV3$EnableKeyReuseOnNtTokenKeysetStorageFull": "<p>Allow renewal using the same key.</p>",
+        "EnrollmentFlagsV2$RemoveInvalidCertificateFromPersonalStore": "<p>Delete expired or revoked certificates instead of archiving them.</p>",
+        "EnrollmentFlagsV2$NoSecurityExtension": "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>",
+        "EnrollmentFlagsV2$EnableKeyReuseOnNtTokenKeysetStorageFull": "<p>Allow renewal using the same key.</p>",
         "EnrollmentFlagsV3$IncludeSymmetricAlgorithms": "<p>Include symmetric algorithms allowed by the subject.</p>",
-        "EnrollmentFlagsV3$NoSecurityExtension": "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>",
-        "EnrollmentFlagsV3$RemoveInvalidCertificateFromPersonalStore": "<p>Delete expired or revoked certificates instead of archiving them.</p>",
         "EnrollmentFlagsV3$UserInteractionRequired": "<p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>",
-        "EnrollmentFlagsV4$EnableKeyReuseOnNtTokenKeysetStorageFull": "<p>Allow renewal using the same key.</p>",
+        "EnrollmentFlagsV3$RemoveInvalidCertificateFromPersonalStore": "<p>Delete expired or revoked certificates instead of archiving them.</p>",
+        "EnrollmentFlagsV3$NoSecurityExtension": "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>",
+        "EnrollmentFlagsV3$EnableKeyReuseOnNtTokenKeysetStorageFull": "<p>Allow renewal using the same key.</p>",
         "EnrollmentFlagsV4$IncludeSymmetricAlgorithms": "<p>Include symmetric algorithms allowed by the subject.</p>",
-        "EnrollmentFlagsV4$NoSecurityExtension": "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>",
-        "EnrollmentFlagsV4$RemoveInvalidCertificateFromPersonalStore": "<p>Delete expired or revoked certificates instead of archiving them.</p>",
         "EnrollmentFlagsV4$UserInteractionRequired": "<p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>",
+        "EnrollmentFlagsV4$RemoveInvalidCertificateFromPersonalStore": "<p>Delete expired or revoked certificates instead of archiving them.</p>",
+        "EnrollmentFlagsV4$NoSecurityExtension": "<p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>",
+        "EnrollmentFlagsV4$EnableKeyReuseOnNtTokenKeysetStorageFull": "<p>Allow renewal using the same key.</p>",
         "GeneralFlagsV2$AutoEnrollment": "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>",
         "GeneralFlagsV2$MachineType": "<p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users.</p>",
         "GeneralFlagsV3$AutoEnrollment": "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>",
@@ -120,54 +119,54 @@
         "GeneralFlagsV4$AutoEnrollment": "<p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>",
         "GeneralFlagsV4$MachineType": "<p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users</p>",
         "KeyUsage$Critical": "<p>Sets the key usage extension to critical.</p>",
-        "KeyUsageFlags$DataEncipherment": "<p>DataEncipherment is asserted when the subject public key is used for directly enciphering raw user data without the use of an intermediate symmetric cipher.</p>",
         "KeyUsageFlags$DigitalSignature": "<p>The digitalSignature is asserted when the subject public key is used for verifying digital signatures.</p>",
-        "KeyUsageFlags$KeyAgreement": "<p>KeyAgreement is asserted when the subject public key is used for key agreement.</p>",
-        "KeyUsageFlags$KeyEncipherment": "<p>KeyEncipherment is asserted when the subject public key is used for enciphering private or secret keys, i.e., for key transport.</p>",
         "KeyUsageFlags$NonRepudiation": "<p>NonRepudiation is asserted when the subject public key is used to verify digital signatures.</p>",
+        "KeyUsageFlags$KeyEncipherment": "<p>KeyEncipherment is asserted when the subject public key is used for enciphering private or secret keys, i.e., for key transport.</p>",
+        "KeyUsageFlags$DataEncipherment": "<p>DataEncipherment is asserted when the subject public key is used for directly enciphering raw user data without the use of an intermediate symmetric cipher.</p>",
+        "KeyUsageFlags$KeyAgreement": "<p>KeyAgreement is asserted when the subject public key is used for key agreement.</p>",
         "KeyUsagePropertyFlags$Decrypt": "<p>Allows key for encryption and decryption.</p>",
         "KeyUsagePropertyFlags$KeyAgreement": "<p>Allows key exchange without encryption.</p>",
         "KeyUsagePropertyFlags$Sign": "<p>Allow key use for digital signature.</p>",
         "PrivateKeyFlagsV2$ExportableKey": "<p>Allows the private key to be exported.</p>",
         "PrivateKeyFlagsV2$StrongKeyProtectionRequired": "<p>Require user input when using the private key for enrollment.</p>",
         "PrivateKeyFlagsV3$ExportableKey": "<p>Allows the private key to be exported.</p>",
-        "PrivateKeyFlagsV3$RequireAlternateSignatureAlgorithm": "<p>Reguires the PKCS #1 v2.1 signature format for certificates. You should verify that your CA, objects, and applications can accept this signature format.</p>",
         "PrivateKeyFlagsV3$StrongKeyProtectionRequired": "<p>Requirer user input when using the private key for enrollment.</p>",
+        "PrivateKeyFlagsV3$RequireAlternateSignatureAlgorithm": "<p>Reguires the PKCS #1 v2.1 signature format for certificates. You should verify that your CA, objects, and applications can accept this signature format.</p>",
         "PrivateKeyFlagsV4$ExportableKey": "<p>Allows the private key to be exported.</p>",
+        "PrivateKeyFlagsV4$StrongKeyProtectionRequired": "<p>Require user input when using the private key for enrollment.</p>",
         "PrivateKeyFlagsV4$RequireAlternateSignatureAlgorithm": "<p>Requires the PKCS #1 v2.1 signature format for certificates. You should verify that your CA, objects, and applications can accept this signature format.</p>",
         "PrivateKeyFlagsV4$RequireSameKeyRenewal": "<p>Renew certificate using the same private key.</p>",
-        "PrivateKeyFlagsV4$StrongKeyProtectionRequired": "<p>Require user input when using the private key for enrollment.</p>",
         "PrivateKeyFlagsV4$UseLegacyProvider": "<p>Specifies the cryptographic service provider category used to generate private keys. Set to TRUE to use Legacy Cryptographic Service Providers and FALSE to use Key Storage Providers.</p>",
-        "SubjectNameFlagsV2$RequireCommonName": "<p>Include the common name in the subject name.</p>",
-        "SubjectNameFlagsV2$RequireDirectoryPath": "<p>Include the directory path in the subject name.</p>",
+        "SubjectNameFlagsV2$SanRequireDomainDns": "<p>Include the domain DNS in the subject alternate name.</p>",
+        "SubjectNameFlagsV2$SanRequireSpn": "<p>Include the service principal name (SPN) in the subject alternate name.</p>",
+        "SubjectNameFlagsV2$SanRequireDirectoryGuid": "<p>Include the globally unique identifier (GUID) in the subject alternate name.</p>",
+        "SubjectNameFlagsV2$SanRequireUpn": "<p>Include the user principal name (UPN) in the subject alternate name.</p>",
+        "SubjectNameFlagsV2$SanRequireEmail": "<p>Include the subject's email in the subject alternate name.</p>",
+        "SubjectNameFlagsV2$SanRequireDns": "<p>Include the DNS in the subject alternate name.</p>",
         "SubjectNameFlagsV2$RequireDnsAsCn": "<p>Include the DNS as common name in the subject name.</p>",
         "SubjectNameFlagsV2$RequireEmail": "<p>Include the subject's email in the subject name.</p>",
-        "SubjectNameFlagsV2$SanRequireDirectoryGuid": "<p>Include the globally unique identifier (GUID) in the subject alternate name.</p>",
-        "SubjectNameFlagsV2$SanRequireDns": "<p>Include the DNS in the subject alternate name.</p>",
-        "SubjectNameFlagsV2$SanRequireDomainDns": "<p>Include the domain DNS in the subject alternate name.</p>",
-        "SubjectNameFlagsV2$SanRequireEmail": "<p>Include the subject's email in the subject alternate name.</p>",
-        "SubjectNameFlagsV2$SanRequireSpn": "<p>Include the service principal name (SPN) in the subject alternate name.</p>",
-        "SubjectNameFlagsV2$SanRequireUpn": "<p>Include the user principal name (UPN) in the subject alternate name.</p>",
-        "SubjectNameFlagsV3$RequireCommonName": "<p>Include the common name in the subject name. </p>",
-        "SubjectNameFlagsV3$RequireDirectoryPath": "<p>Include the directory path in the subject name.</p>",
+        "SubjectNameFlagsV2$RequireCommonName": "<p>Include the common name in the subject name.</p>",
+        "SubjectNameFlagsV2$RequireDirectoryPath": "<p>Include the directory path in the subject name.</p>",
+        "SubjectNameFlagsV3$SanRequireDomainDns": "<p>Include the domain DNS in the subject alternate name.</p>",
+        "SubjectNameFlagsV3$SanRequireSpn": "<p>Include the service principal name (SPN) in the subject alternate name.</p>",
+        "SubjectNameFlagsV3$SanRequireDirectoryGuid": "<p>Include the globally unique identifier (GUID) in the subject alternate name.</p>",
+        "SubjectNameFlagsV3$SanRequireUpn": "<p>Include the user principal name (UPN) in the subject alternate name.</p>",
+        "SubjectNameFlagsV3$SanRequireEmail": "<p>Include the subject's email in the subject alternate name.</p>",
+        "SubjectNameFlagsV3$SanRequireDns": "<p>Include the DNS in the subject alternate name.</p>",
         "SubjectNameFlagsV3$RequireDnsAsCn": "<p>Include the DNS as common name in the subject name.</p>",
         "SubjectNameFlagsV3$RequireEmail": "<p>Include the subject's email in the subject name.</p>",
-        "SubjectNameFlagsV3$SanRequireDirectoryGuid": "<p>Include the globally unique identifier (GUID) in the subject alternate name.</p>",
-        "SubjectNameFlagsV3$SanRequireDns": "<p>Include the DNS in the subject alternate name.</p>",
-        "SubjectNameFlagsV3$SanRequireDomainDns": "<p>Include the domain DNS in the subject alternate name.</p>",
-        "SubjectNameFlagsV3$SanRequireEmail": "<p>Include the subject's email in the subject alternate name.</p>",
-        "SubjectNameFlagsV3$SanRequireSpn": "<p>Include the service principal name (SPN) in the subject alternate name.</p>",
-        "SubjectNameFlagsV3$SanRequireUpn": "<p>Include the user principal name (UPN) in the subject alternate name.</p>",
-        "SubjectNameFlagsV4$RequireCommonName": "<p>Include the common name in the subject name.</p>",
-        "SubjectNameFlagsV4$RequireDirectoryPath": "<p>Include the directory path in the subject name.</p>",
+        "SubjectNameFlagsV3$RequireCommonName": "<p>Include the common name in the subject name. </p>",
+        "SubjectNameFlagsV3$RequireDirectoryPath": "<p>Include the directory path in the subject name.</p>",
+        "SubjectNameFlagsV4$SanRequireDomainDns": "<p>Include the domain DNS in the subject alternate name.</p>",
+        "SubjectNameFlagsV4$SanRequireSpn": "<p>Include the service principal name (SPN) in the subject alternate name.</p>",
+        "SubjectNameFlagsV4$SanRequireDirectoryGuid": "<p>Include the globally unique identifier (GUID) in the subject alternate name.</p>",
+        "SubjectNameFlagsV4$SanRequireUpn": "<p>Include the user principal name (UPN) in the subject alternate name.</p>",
+        "SubjectNameFlagsV4$SanRequireEmail": "<p>Include the subject's email in the subject alternate name.</p>",
+        "SubjectNameFlagsV4$SanRequireDns": "<p>Include the DNS in the subject alternate name.</p>",
         "SubjectNameFlagsV4$RequireDnsAsCn": "<p>Include the DNS as common name in the subject name.</p>",
         "SubjectNameFlagsV4$RequireEmail": "<p>Include the subject's email in the subject name.</p>",
-        "SubjectNameFlagsV4$SanRequireDirectoryGuid": "<p>Include the globally unique identifier (GUID) in the subject alternate name.</p>",
-        "SubjectNameFlagsV4$SanRequireDns": "<p>Include the DNS in the subject alternate name.</p>",
-        "SubjectNameFlagsV4$SanRequireDomainDns": "<p>Include the domain DNS in the subject alternate name.</p>",
-        "SubjectNameFlagsV4$SanRequireEmail": "<p>Include the subject's email in the subject alternate name.</p>",
-        "SubjectNameFlagsV4$SanRequireSpn": "<p>Include the service principal name (SPN) in the subject alternate name.</p>",
-        "SubjectNameFlagsV4$SanRequireUpn": "<p>Include the user principal name (UPN) in the subject alternate name.</p>",
+        "SubjectNameFlagsV4$RequireCommonName": "<p>Include the common name in the subject name.</p>",
+        "SubjectNameFlagsV4$RequireDirectoryPath": "<p>Include the directory path in the subject name.</p>",
         "UpdateTemplateRequest$ReenrollAllCertificateHolders": "<p>This setting allows the major version of a template to be increased automatically. All members of Active Directory groups that are allowed to enroll with a template will receive a new certificate issued using that template.</p>"
       }
     },
@@ -217,8 +216,7 @@
     },
     "ConflictException": {
       "base": "<p>This request cannot be completed for one of the following reasons because the requested resource was being concurrently modified by another request.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "Connector": {
       "base": "<p>Amazon Web Services Private CA Connector for Active Directory is a service that links your Active Directory with Amazon Web Services Private CA. The connector brokers the exchange of certificates from Amazon Web Services Private CA to domain-joined users and machines managed with Active Directory.</p>",
@@ -273,43 +271,35 @@
     },
     "CreateConnectorRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateConnectorResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateDirectoryRegistrationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateDirectoryRegistrationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateServicePrincipalNameRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateTemplateGroupAccessControlEntryRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateTemplateRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CreateTemplateResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "CryptoProvidersList": {
       "base": null,
@@ -335,28 +325,23 @@
     },
     "DeleteConnectorRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteDirectoryRegistrationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteServicePrincipalNameRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteTemplateGroupAccessControlEntryRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeleteTemplateRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DirectoryId": {
       "base": null,
@@ -482,53 +467,43 @@
     },
     "GetConnectorRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetConnectorResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetDirectoryRegistrationRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetDirectoryRegistrationResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetServicePrincipalNameRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetServicePrincipalNameResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetTemplateGroupAccessControlEntryRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetTemplateGroupAccessControlEntryResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetTemplateRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetTemplateResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GroupSecurityIdentifier": {
       "base": null,
@@ -559,8 +534,7 @@
     },
     "InternalServerException": {
       "base": "<p>The request processing has failed because of an unknown error, exception or failure with an internal server. </p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "IpAddressType": {
       "base": null,
@@ -611,63 +585,51 @@
     },
     "ListConnectorsRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListConnectorsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListDirectoryRegistrationsRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListDirectoryRegistrationsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListServicePrincipalNamesRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListServicePrincipalNamesResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTagsForResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTagsForResourceResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTemplateGroupAccessControlEntriesRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTemplateGroupAccessControlEntriesResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTemplatesRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTemplatesResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "MaxResults": {
       "base": null,
@@ -757,8 +719,7 @@
     },
     "ResourceNotFoundException": {
       "base": "<p>The operation tried to access a nonexistent resource. The resource might not be specified correctly, or its status might not be ACTIVE.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "SecurityGroupId": {
       "base": null,
@@ -806,8 +767,7 @@
     },
     "ServiceQuotaExceededException": {
       "base": "<p>Request would cause a service quota to be exceeded.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "String": {
       "base": null,
@@ -824,17 +784,17 @@
         "ResourceNotFoundException$ResourceId": "<p>The identifier of the Amazon Web Services resource.</p>",
         "ResourceNotFoundException$ResourceType": "<p>The resource type, which can be one of <code>Connector</code>, <code>Template</code>, <code>TemplateGroupAccessControlEntry</code>, <code>ServicePrincipalName</code>, or <code>DirectoryRegistration</code>.</p>",
         "ServiceQuotaExceededException$Message": null,
-        "ServiceQuotaExceededException$QuotaCode": "<p>The code associated with the service quota.</p>",
         "ServiceQuotaExceededException$ResourceId": "<p>The identifier of the Amazon Web Services resource.</p>",
         "ServiceQuotaExceededException$ResourceType": "<p>The resource type, which can be one of <code>Connector</code>, <code>Template</code>, <code>TemplateGroupAccessControlEntry</code>, <code>ServicePrincipalName</code>, or <code>DirectoryRegistration</code>.</p>",
         "ServiceQuotaExceededException$ServiceCode": "<p>Identifies the originating service.</p>",
+        "ServiceQuotaExceededException$QuotaCode": "<p>The code associated with the service quota.</p>",
         "TagKeyList$member": null,
         "TagResourceRequest$ResourceArn": "<p>The Amazon Resource Name (ARN) that was returned when you created the resource. </p>",
         "Tags$key": null,
         "Tags$value": null,
         "ThrottlingException$Message": null,
-        "ThrottlingException$QuotaCode": "<p>The code associated with the quota.</p>",
         "ThrottlingException$ServiceCode": "<p>Identifies the originating service.</p>",
+        "ThrottlingException$QuotaCode": "<p>The code associated with the quota.</p>",
         "UntagResourceRequest$ResourceArn": "<p>The Amazon Resource Name (ARN) that was returned when you created the resource.</p>",
         "ValidationException$Message": null
       }
@@ -865,8 +825,7 @@
     },
     "TagResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Tags": {
       "base": null,
@@ -974,8 +933,7 @@
     },
     "ThrottlingException": {
       "base": "<p>The limit on the number of requests per second was exceeded. </p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "Timestamp": {
       "base": null,
@@ -1004,23 +962,19 @@
     },
     "UntagResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateTemplateGroupAccessControlEntryRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateTemplateRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ValidationException": {
       "base": "<p>An input validation error occurred. For example, invalid characters in a template name, or if a pagination token is invalid. </p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ValidationExceptionReason": {
       "base": null,
@@ -1031,8 +985,8 @@
     "ValidityPeriod": {
       "base": "<p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in hours, days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value. </p>",
       "refs": {
-        "CertificateValidity$RenewalPeriod": "<p>Renewal period is the period of time before certificate expiration when a new certificate will be requested.</p>",
-        "CertificateValidity$ValidityPeriod": "<p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value.</p>"
+        "CertificateValidity$ValidityPeriod": "<p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value.</p>",
+        "CertificateValidity$RenewalPeriod": "<p>Renewal period is the period of time before certificate expiration when a new certificate will be requested.</p>"
       }
     },
     "ValidityPeriodPeriodLong": {

@@ -177,6 +177,26 @@
       ],
       "readonly":true
     },
+    "GetVectorBucketLogging":{
+      "name":"GetVectorBucketLogging",
+      "http":{
+        "method":"POST",
+        "requestUri":"/GetVectorBucketLogging",
+        "responseCode":200
+      },
+      "input":{"shape":"GetVectorBucketLoggingInput"},
+      "output":{"shape":"GetVectorBucketLoggingOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ServiceUnavailableException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"RequestTimeoutException"},
+        {"shape":"NotFoundException"}
+      ],
+      "readonly":true
+    },
     "GetVectorBucketPolicy":{
       "name":"GetVectorBucketPolicy",
       "http":{
@@ -316,6 +336,27 @@
         {"shape":"InternalServerException"},
         {"shape":"AccessDeniedException"},
         {"shape":"RequestTimeoutException"},
+        {"shape":"NotFoundException"}
+      ],
+      "idempotent":true
+    },
+    "PutVectorBucketLogging":{
+      "name":"PutVectorBucketLogging",
+      "http":{
+        "method":"POST",
+        "requestUri":"/PutVectorBucketLogging",
+        "responseCode":200
+      },
+      "input":{"shape":"PutVectorBucketLoggingInput"},
+      "output":{"shape":"PutVectorBucketLoggingOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ServiceUnavailableException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"RequestTimeoutException"},
+        {"shape":"ConflictException"},
         {"shape":"NotFoundException"}
       ],
       "idempotent":true
@@ -689,6 +730,20 @@
         "vectorBucketArn":{"shape":"VectorBucketArn"}
       }
     },
+    "GetVectorBucketLoggingInput":{
+      "type":"structure",
+      "members":{
+        "vectorBucketName":{"shape":"VectorBucketName"},
+        "vectorBucketArn":{"shape":"VectorBucketArn"}
+      }
+    },
+    "GetVectorBucketLoggingOutput":{
+      "type":"structure",
+      "required":["vectorBucketLoggingStatus"],
+      "members":{
+        "vectorBucketLoggingStatus":{"shape":"VectorBucketLoggingStatus"}
+      }
+    },
     "GetVectorBucketOutput":{
       "type":"structure",
       "required":["vectorBucket"],
@@ -1023,6 +1078,25 @@
       "max":15,
       "min":0
     },
+    "LoggingEnabled":{
+      "type":"structure",
+      "required":[
+        "targetBucket",
+        "targetPrefix",
+        "targetObjectKeyFormat"
+      ],
+      "members":{
+        "targetBucket":{"shape":"LoggingTargetBucket"},
+        "targetPrefix":{"shape":"LoggingTargetPrefix"},
+        "targetObjectKeyFormat":{"shape":"TargetObjectKeyFormat"}
+      }
+    },
+    "LoggingTargetBucket":{
+      "type":"string",
+      "max":63,
+      "min":3
+    },
+    "LoggingTargetPrefix":{"type":"string"},
     "MetadataConfiguration":{
       "type":"structure",
       "members":{
@@ -1077,6 +1151,20 @@
       },
       "exception":true
     },
+    "PartitionDateSource":{
+      "type":"string",
+      "enum":[
+        "EventTime",
+        "DeliveryTime"
+      ]
+    },
+    "PartitionedPrefix":{
+      "type":"structure",
+      "required":["partitionDateSource"],
+      "members":{
+        "partitionDateSource":{"shape":"PartitionDateSource"}
+      }
+    },
     "PutInputVector":{
       "type":"structure",
       "required":[
@@ -1099,6 +1187,19 @@
       }
     },
     "PutVectorBucketDefaultIndexModeOutput":{
+      "type":"structure",
+      "members":{}
+    },
+    "PutVectorBucketLoggingInput":{
+      "type":"structure",
+      "required":["vectorBucketLoggingStatus"],
+      "members":{
+        "vectorBucketName":{"shape":"VectorBucketName"},
+        "vectorBucketArn":{"shape":"VectorBucketArn"},
+        "vectorBucketLoggingStatus":{"shape":"VectorBucketLoggingStatus"}
+      }
+    },
+    "PutVectorBucketLoggingOutput":{
       "type":"structure",
       "members":{}
     },
@@ -1304,6 +1405,13 @@
       "key":{"shape":"TagKey"},
       "value":{"shape":"TagValue"}
     },
+    "TargetObjectKeyFormat":{
+      "type":"structure",
+      "required":["partitionedPrefix"],
+      "members":{
+        "partitionedPrefix":{"shape":"PartitionedPrefix"}
+      }
+    },
     "TextSearchConfiguration":{
       "type":"structure",
       "required":["metadataKey"],
@@ -1441,6 +1549,12 @@
     "VectorBucketArn":{
       "type":"string",
       "pattern":"arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]"
+    },
+    "VectorBucketLoggingStatus":{
+      "type":"structure",
+      "members":{
+        "loggingEnabled":{"shape":"LoggingEnabled"}
+      }
     },
     "VectorBucketName":{
       "type":"string",
