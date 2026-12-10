@@ -219,6 +219,9 @@ class CredentialProvider
         }
 
         return function ($previousCreds = null) use ($links) {
+            // Every error moves on to the next provider, as before. These
+            // pick the error to raise when every provider fails.
+            $nonRecoverableError = null;
             // First error from a provider that reached its credential source.
             $sourceError = null;
             /** @var callable $parent */
@@ -228,14 +231,13 @@ class CredentialProvider
                 $promise = $promise->otherwise(function ($reason) use (
                     $next,
                     $previousCreds,
+                    &$nonRecoverableError,
                     &$sourceError
                 ) {
-                    // Providers raise a non-recoverable error only after finding
-                    // their own configuration. Stopping here lets memoize() raise
-                    // it. Falling through would replace it with a later provider's
-                    // error or resolve a different identity.
-                    if ($reason instanceof NonRecoverableCredentialsExceptionInterface) {
-                        return Promise\Create::rejectionFor($reason);
+                    if ($nonRecoverableError === null
+                        && $reason instanceof NonRecoverableCredentialsExceptionInterface
+                    ) {
+                        $nonRecoverableError = $reason;
                     }
                     if ($sourceError === null && self::reachedCredentialSource($reason)) {
                         $sourceError = $reason;
@@ -249,14 +251,21 @@ class CredentialProvider
                 });
             }
 
-            // When every provider fails, report the configured provider's
-            // source failure (for example an STS timeout) rather than the last
-            // provider's error, which is usually "not configured".
-            return $promise->otherwise(function ($reason) use (&$sourceError) {
-                if ($reason instanceof NonRecoverableCredentialsExceptionInterface) {
-                    return Promise\Create::rejectionFor($reason);
+            // When every provider fails, raise the first non-recoverable error,
+            // then the first source failure (for example an STS timeout),
+            // rather than the last provider's "not configured" error.
+            return $promise->otherwise(function ($reason) use (
+                &$nonRecoverableError,
+                &$sourceError
+            ) {
+                if ($nonRecoverableError === null
+                    && $reason instanceof NonRecoverableCredentialsExceptionInterface
+                ) {
+                    $nonRecoverableError = $reason;
                 }
-                return Promise\Create::rejectionFor($sourceError ?? $reason);
+                return Promise\Create::rejectionFor(
+                    $nonRecoverableError ?? $sourceError ?? $reason
+                );
             });
         };
     }
@@ -1226,6 +1235,9 @@ class CredentialProvider
                     $resolvedProfile,
                     $config['region'] ?? null
                 );
+            } catch (NonRecoverableCredentialsExceptionInterface $e) {
+                // Keep the type, such as a missing token cache file.
+                return Promise\Create::rejectionFor($e);
             } catch (\Exception $e) {
                 return self::reject(
                     "Failed to initialize login credential provider for profile '{$resolvedProfile}': " 

@@ -2089,7 +2089,7 @@ EOT
             ],
             'login_session' => [
                 'login_session = arn:aws:iam::012345678910:user/test',
-                "Failed to initialize login credential provider for profile 'src'",
+                "Failed to load cached credentials for profile 'src'",
             ],
         ];
     }
@@ -3660,10 +3660,28 @@ EOT;
         $this->assertSame($ecsCredential->getSecretKey(), $credentials->getSecretKey());
     }
 
-    public function testChainStopsAtNonRecoverableError(): void
+    public function testChainMovesPastNonRecoverableError(): void
+    {
+        $nextCalls = 0;
+        $chain = CredentialProvider::chain(
+            static function () {
+                return Create::rejectionFor(
+                    new NonRecoverableCredentialsException('customer action required')
+                );
+            },
+            static function () use (&$nextCalls) {
+                $nextCalls++;
+                return Create::promiseFor(new Credentials('foo', 'bar'));
+            }
+        );
+
+        $this->assertSame('foo', $chain()->wait()->getAccessKeyId());
+        $this->assertSame(1, $nextCalls);
+    }
+
+    public function testChainRaisesNonRecoverableErrorWhenEveryProviderFails(): void
     {
         $error = new NonRecoverableCredentialsException('customer action required');
-        $nextCalls = 0;
         $chain = CredentialProvider::chain(
             static function () {
                 return Create::rejectionFor(new CredentialsException('not configured'));
@@ -3671,9 +3689,17 @@ EOT;
             static function () use ($error) {
                 return Create::rejectionFor($error);
             },
-            static function () use (&$nextCalls) {
-                $nextCalls++;
-                return Create::promiseFor(new Credentials('foo', 'bar'));
+            static function () {
+                return Create::rejectionFor(new CredentialsException(
+                    'Error in retrieving assume role credentials.',
+                    0,
+                    new StsException('timed out', new Command('AssumeRole'), ['code' => 'RequestTimeout'])
+                ));
+            },
+            static function () {
+                return Create::rejectionFor(
+                    new NonRecoverableCredentialsException('later non-recoverable error')
+                );
             }
         );
 
@@ -3683,7 +3709,6 @@ EOT;
         } catch (NonRecoverableCredentialsException $e) {
             $this->assertSame($error, $e);
         }
-        $this->assertSame(0, $nextCalls);
     }
 
     public function testChainReportsSourceErrorWhenEveryProviderFails(): void
@@ -3770,6 +3795,46 @@ EOT;
     public function testDefaultProviderRaisesNonRecoverableRoleProfileError(): void
     {
         $this->createDefaultRoleProfile();
+        putenv('AWS_EC2_METADATA_DISABLED=true');
+        $stsCalls = 0;
+        $sts = new StsClient([
+            'region' => 'us-west-2',
+            'version' => 'latest',
+            'credentials' => false,
+            'retries' => 0,
+            'handler' => static function () use (&$stsCalls) {
+                $stsCalls++;
+                return Create::rejectionFor(new StsException(
+                    'access denied',
+                    new Command('AssumeRole'),
+                    ['code' => 'AccessDenied']
+                ));
+            },
+        ]);
+
+        try {
+            $provider = CredentialProvider::defaultProvider(['stsClient' => $sts]);
+            try {
+                $provider()->wait();
+                $this->fail('Expected a non-recoverable STS error.');
+            } catch (NonRecoverableCredentialsException $e) {
+                $this->assertInstanceOf(StsException::class, $e->getPrevious());
+            }
+            // The error is cached for 1 to 5 seconds, so STS is not called again.
+            try {
+                $provider()->wait();
+                $this->fail('Expected the cached non-recoverable error.');
+            } catch (NonRecoverableCredentialsException $e) {
+            }
+            $this->assertSame(1, $stsCalls);
+        } finally {
+            putenv('AWS_EC2_METADATA_DISABLED');
+        }
+    }
+
+    public function testDefaultProviderMovesPastNonRecoverableRoleProfileError(): void
+    {
+        $this->createDefaultRoleProfile();
         putenv('AWS_CONTAINER_CREDENTIALS_RELATIVE_URI=/credentials');
         $stsCalls = 0;
         $sts = new StsClient([
@@ -3802,21 +3867,10 @@ EOT;
                 'stsClient' => $sts,
                 'client' => $ecsClient,
             ]);
-            try {
-                $provider()->wait();
-                $this->fail('Expected a non-recoverable STS error.');
-            } catch (NonRecoverableCredentialsException $e) {
-                $this->assertInstanceOf(StsException::class, $e->getPrevious());
-            }
-            // The error is cached for 1 to 5 seconds, so STS is not called again.
-            try {
-                $provider()->wait();
-                $this->fail('Expected the cached non-recoverable error.');
-            } catch (NonRecoverableCredentialsException $e) {
-            }
+            // As before, the chain moves on to the container provider.
+            $this->assertSame('ecsKey', $provider()->wait()->getAccessKeyId());
             $this->assertSame(1, $stsCalls);
-            // The chain stopped before the ECS provider.
-            $this->assertSame(0, $ecsCalls);
+            $this->assertSame(1, $ecsCalls);
         } finally {
             putenv('AWS_CONTAINER_CREDENTIALS_RELATIVE_URI=');
             unset($_SERVER['AWS_CONTAINER_CREDENTIALS_RELATIVE_URI']);
@@ -5084,7 +5138,7 @@ djiIaHK3dBvvdE7MGj5HsepzLm3Kj91bqA==
         $this->assertSame($creds1->getSecretKey(), $creds2->getSecretKey());
     }
 
-    public function testLoginMemoizeCleansUpOnError(): void
+    public function testLoginMemoizeCachesMissingTokenError(): void
     {
         $awsDir = $this->createAwsHome();
         
@@ -5103,11 +5157,17 @@ EOT;
         };
         
         $memoized = CredentialProvider::memoize($baseProvider);
-        
-        $memoized()->wait(false);
-        $memoized()->wait(false);
-        
-        $this->assertSame(2, $called);
+
+        foreach ([1, 2] as $attempt) {
+            try {
+                $memoized()->wait();
+                $this->fail("Expected a non-recoverable error on call {$attempt}.");
+            } catch (NonRecoverableCredentialsException $e) {
+                $this->assertStringContainsString('Failed to load cached credentials', $e->getMessage());
+            }
+        }
+        // The non-recoverable error is cached for 1 to 5 seconds.
+        $this->assertSame(1, $called);
     }
 
     public function testLoginWithMissingConfigFile(): void

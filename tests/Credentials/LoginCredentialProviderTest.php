@@ -230,7 +230,7 @@ EOT;
 
     public function testConstructorFailsWithMissingCacheFile(): void
     {
-        $this->expectException(CredentialsException::class);
+        $this->expectException(NonRecoverableCredentialsException::class);
         $this->expectExceptionMessage('Failed to load cached credentials');
         
         $awsDir = $this->createAwsHome();

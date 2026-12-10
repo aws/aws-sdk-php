@@ -468,7 +468,7 @@ final class LoginCredentialProvider
             ?: CredentialProvider::getHomeDir() . self::DEFAULT_CACHE_DIRECTORY;
         $cacheFile = $cacheDirectory . DIRECTORY_SEPARATOR . hash('sha256', trim($session)) . '.json';
         if (!@is_readable($cacheFile)) {
-            throw new CredentialsException(
+            throw new NonRecoverableCredentialsException(
                 "Failed to load cached credentials for profile "
                 . "'{$profileName}'." . self::REAUTHENTICATE_MSG
             );
