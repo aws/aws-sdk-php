@@ -2,6 +2,9 @@
 namespace Aws\CognitoIdentity;
 
 use Aws\Credentials\Credentials;
+use Aws\Credentials\CredentialSources;
+use Aws\Credentials\CredentialsUtils;
+use Aws\Exception\CredentialsException;
 use GuzzleHttp\Promise;
 
 class CognitoIdentityProvider
@@ -24,6 +27,10 @@ class CognitoIdentityProvider
         $this->identityPoolId = $poolId;
         $this->logins = $logins;
         $this->accountId = $accountId;
+        // Timeouts the caller set in $clientOptions['http'] are kept.
+        $clientOptions['http'] = CredentialsUtils::withSourceClientTimeouts(
+            $clientOptions['http'] ?? []
+        );
         $this->client = new CognitoIdentityClient($clientOptions + [
             'credentials' => false,
         ]);
@@ -43,11 +50,21 @@ class CognitoIdentityProvider
                 'IdentityId' => $id['IdentityId'],
             ] + $params));
 
+            // Name the missing field instead of failing on a null value.
+            if (!isset($result['Credentials']['Expiration'])) {
+                throw new CredentialsException(
+                    'Cognito GetCredentialsForIdentity response is missing '
+                    . 'Credentials.Expiration'
+                );
+            }
+
             yield new Credentials(
                 $result['Credentials']['AccessKeyId'],
                 $result['Credentials']['SecretKey'],
                 $result['Credentials']['SessionToken'],
-                (int) $result['Credentials']['Expiration']->format('U')
+                (int) $result['Credentials']['Expiration']->format('U'),
+                null,
+                CredentialSources::COGNITO_IDENTITY
             );
         });
     }

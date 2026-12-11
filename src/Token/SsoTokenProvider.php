@@ -1,6 +1,7 @@
 <?php
 namespace Aws\Token;
 
+use Aws\Exception\SsoTokenExpiredException;
 use Aws\Exception\TokenException;
 use Aws\SSOOIDC\SSOOIDCClient;
 use GuzzleHttp\Promise;
@@ -123,17 +124,52 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
                 }
             }
 
-            $tokenData = $this->refresh();
             $tokenLocation = self::getTokenLocation($ssoSessionName);
+            try {
+                $tokenData = $this->refresh();
+            } catch (\Throwable $e) {
+                // Report an expired token that could not be refreshed as such.
+                // Other errors propagate unchanged.
+                $this->throwIfTokenExpired($tokenLocation, $e);
+                throw $e;
+            }
             $this->validateTokenData($tokenLocation, $tokenData);
             $ssoToken = SsoToken::fromTokenData($tokenData);
             // To make sure the token is not expired
             if ($ssoToken->isExpired()) {
-                throw new TokenException("Cached SSO token returned an expired token.");
+                throw new SsoTokenExpiredException("Cached SSO token returned an expired token.");
             }
 
             yield $ssoToken;
         });
+    }
+
+    /**
+     * Throws SsoTokenExpiredException, chaining $previous, when the cached
+     * token file holds an access token whose expiration has passed. Returns
+     * when the file is missing, malformed or the token is still valid.
+     */
+    private function throwIfTokenExpired(string $tokenLocation, \Throwable $previous): void
+    {
+        if (!is_readable($tokenLocation)) {
+            return;
+        }
+        $tokenData = json_decode(file_get_contents($tokenLocation), true);
+        if (!is_array($tokenData)
+            || empty($tokenData['accessToken'])
+            || empty($tokenData['expiresAt'])
+        ) {
+            return;
+        }
+        $expiration = strtotime($tokenData['expiresAt']);
+        if ($expiration !== false && $expiration < time()) {
+            throw new SsoTokenExpiredException(
+                "Cached SSO token returned an expired token and could not be refreshed: "
+                . $previous->getMessage(),
+                0,
+                $previous
+            );
+        }
     }
 
     /**
@@ -233,7 +269,16 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
             throw new TokenException("Unable to read token file at {$tokenLocation}");
         }
 
-        return json_decode(file_get_contents($tokenLocation), true);
+        $tokenData = json_decode(file_get_contents($tokenLocation), true);
+        // A TokenException marks the token as unusable. Returning null would
+        // raise a TypeError, which callers treat as a recoverable failure.
+        if (!is_array($tokenData)) {
+            throw new TokenException(
+                "Token file at {$tokenLocation} does not contain valid JSON"
+            );
+        }
+
+        return $tokenData;
     }
 
     /**
@@ -255,7 +300,7 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
         if ($expiration === false) {
             throw new TokenException("Cached SSO token returned an invalid expiration");
         } elseif ($expiration < time()) {
-            throw new TokenException("Cached SSO token returned an expired token");
+            throw new SsoTokenExpiredException("Cached SSO token returned an expired token");
         }
 
         return $tokenData;
