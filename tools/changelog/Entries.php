@@ -69,8 +69,7 @@ final class Entries
         $added = [];
         \exec(
             'git -C ' . \escapeshellarg($root) . ' diff --name-only --diff-filter=A '
-                . \escapeshellarg($base . '...HEAD') . ' -- ' . \escapeshellarg(self::DIRECTORY . '/*.json')
-                . ' 2>/dev/null',
+                . \escapeshellarg($base . '...HEAD') . ' -- ' . \escapeshellarg(self::DIRECTORY . '/*.json'),
             $added,
             $status
         );
