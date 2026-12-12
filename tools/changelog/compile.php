@@ -15,9 +15,10 @@ use Aws\Tools\Changelog\Entry;
 require __DIR__ . '/bootstrap.php';
 
 /*
- * Writes the pending entries into CHANGELOG.md and into the CHANGELOG.md of
- * each package they name, then deletes the entry files. The package files sit
- * inside the package directory, so the split carries them along.
+ * Merges the pending entries into .changes/<version>, writes them into
+ * CHANGELOG.md and into the CHANGELOG.md of each package they name, then
+ * deletes the entry files and the nextrelease directory. The package files
+ * sit inside the package directory, so the split carries them along.
  */
 $version = $argv[1] ?? '';
 if (\count($argv) !== 2 || \preg_match('/^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/', $version) !== 1) {
@@ -33,6 +34,11 @@ if ($loaded['errors'] !== []) {
 
 if ($loaded['entries'] === []) {
     changelogFail('No entries in ' . Entries::DIRECTORY . '.');
+}
+
+$release = $root . '/' . Entries::RELEASES . '/' . $version;
+if (\file_exists($release)) {
+    changelogFail(Entries::RELEASES . "/{$version} already exists.");
 }
 
 $entries = \array_values($loaded['entries']);
@@ -61,6 +67,9 @@ foreach ($targets as $path => $section) {
     $texts[$path] = Changelog::prepend($existing, $section);
 }
 
+\file_put_contents($release, Entries::encodeRelease($entries));
+echo 'Wrote ' . Entries::RELEASES . "/{$version}\n";
+
 foreach ($texts as $path => $text) {
     \file_put_contents($path, $text);
     echo 'Updated ' . \substr($path, \strlen($root) + 1) . "\n";
@@ -70,4 +79,8 @@ foreach (\array_keys($loaded['entries']) as $file) {
     \unlink($root . '/' . Entries::DIRECTORY . '/' . $file);
 }
 
-echo 'Removed ' . \count($loaded['entries']) . " entry files.\n";
+if (!\rmdir($root . '/' . Entries::DIRECTORY)) {
+    changelogFail('Cannot remove ' . Entries::DIRECTORY . '; it holds files that are not entries.');
+}
+
+echo 'Removed ' . \count($loaded['entries']) . ' entry files and ' . Entries::DIRECTORY . ".\n";

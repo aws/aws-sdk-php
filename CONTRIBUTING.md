@@ -69,9 +69,11 @@ branch and holds:
 
 All packages share one version. At release time a maintainer runs
 `composer changelog:compile -- <version>`, which writes `CHANGELOG.md` and the
-`CHANGELOG.md` of each affected package, and deletes the entries. A pull
-request that needs no entry gets the `no-changelog` label from a maintainer;
-the check ignores the label when anyone else applied it.
+`CHANGELOG.md` of each affected package, merges the entries into
+`.changes/<version>`, and deletes `.changes/nextrelease/`, which exists again
+when the next entry is added. A pull request that needs no entry gets the
+`no-changelog` label from a maintainer; the check ignores the label when
+anyone else applied it.
 
 ## Documentation contributions
 

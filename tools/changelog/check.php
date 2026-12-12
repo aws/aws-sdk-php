@@ -14,7 +14,8 @@ use Aws\Tools\Changelog\MaintainerLabel;
 require __DIR__ . '/bootstrap.php';
 
 /*
- * Validates the entry files. With --base=REF the pull request must also add
+ * Validates the entry files. A missing .changes/nextrelease directory means
+ * there are none. With --base=REF the pull request must also add
  * an entry file since REF, unless it carries the no-changelog label and the
  * label was applied by a maintainer. The label is read from PR_LABELS (a
  * comma separated list); the maintainer check uses GITHUB_TOKEN,

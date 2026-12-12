@@ -10,13 +10,18 @@ declare(strict_types=1);
 namespace Aws\Tools\Changelog;
 
 /**
- * The entry files in a .changes/nextrelease directory.
+ * The entry files in a .changes/nextrelease directory, which exists only
+ * while unreleased entries do, and the .changes/<version> file that holds
+ * them once released.
  *
  * @internal
  */
 final class Entries
 {
-    public const DIRECTORY = '.changes/nextrelease';
+    /** Holds one file per released version, named by the version. */
+    public const RELEASES = '.changes';
+
+    public const DIRECTORY = self::RELEASES . '/nextrelease';
 
     /**
      * Reads every .json file in the directory.
@@ -63,6 +68,24 @@ final class Entries
     {
         return \json_encode(
             ['type' => $type, 'packages' => $packages, 'description' => $description],
+            \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_THROW_ON_ERROR
+        ) . "\n";
+    }
+
+    /**
+     * The JSON text of a release file: the array of its entries.
+     *
+     * @param list<Entry> $entries
+     */
+    public static function encodeRelease(array $entries): string
+    {
+        $list = [];
+        foreach ($entries as $entry) {
+            $list[] = ['type' => $entry->type, 'packages' => $entry->packages, 'description' => $entry->description];
+        }
+
+        return \json_encode(
+            $list,
             \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_THROW_ON_ERROR
         ) . "\n";
     }

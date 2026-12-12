@@ -11,6 +11,7 @@ namespace Aws\Tests\Tools\Changelog;
 
 use PHPUnit\Framework\TestCase;
 use Aws\Tools\Changelog\Entries;
+use Aws\Tools\Changelog\Entry;
 use Aws\Tools\Changelog\Packages;
 
 /**
@@ -59,6 +60,34 @@ final class EntriesTest extends TestCase
             "{\n    \"type\": \"misc\",\n    \"packages\": [\n        \"core\"\n    ],\n"
                 . "    \"description\": \"A/B\"\n}\n",
             Entries::encode('misc', ['core'], 'A/B')
+        );
+    }
+
+    public function testAMissingDirectoryHasNoEntries(): void
+    {
+        $loaded = Entries::load($this->directory . '/nextrelease', Packages::fromMap("Core smithy/core x\n"));
+
+        $this->assertSame([], $loaded['entries']);
+        $this->assertSame([], $loaded['errors']);
+    }
+
+    public function testEncodeReleaseWritesTheEntriesAsAnArray(): void
+    {
+        $known = ['core', 'http'];
+        $entries = [
+            Entry::fromJson('{"type":"bugfix","packages":["core"],"description":"A/B"}', $known),
+            Entry::fromJson('{"type":"misc","packages":["*"],"description":"C"}', $known)
+        ];
+        $json = Entries::encodeRelease($entries);
+
+        $this->assertStringStartsWith("[\n    {\n        \"type\": \"bugfix\",\n", $json);
+        $this->assertStringEndsWith("}\n]\n", $json);
+        $this->assertSame(
+            [
+                ['type' => 'bugfix', 'packages' => ['core'], 'description' => 'A/B'],
+                ['type' => 'misc', 'packages' => ['*'], 'description' => 'C']
+            ],
+            \json_decode($json, true)
         );
     }
 }

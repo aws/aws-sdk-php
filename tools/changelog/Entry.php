@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace Aws\Tools\Changelog;
 
 /**
- * One change described by a file in .changes/nextrelease.
+ * One change described by a file in .changes/nextrelease, or by an item in a
+ * .changes/<version> file.
  *
  * @internal
  */
