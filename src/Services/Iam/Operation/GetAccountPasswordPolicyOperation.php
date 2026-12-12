@@ -13,11 +13,11 @@ use Aws\Services\Iam\Exception\IamException;
 use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Output\GetAccountPasswordPolicyResponse;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Retrieves the password policy for the Amazon Web Services account. This tells you the complexity requirements and

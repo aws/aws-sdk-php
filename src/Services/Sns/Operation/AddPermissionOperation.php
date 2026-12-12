@@ -15,11 +15,11 @@ use Aws\Services\Sns\Exception\InvalidParameterException;
 use Aws\Services\Sns\Exception\NotFoundException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\AddPermissionInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Adds a statement to a topic's access control policy, granting access for the specified Amazon Web Services accounts

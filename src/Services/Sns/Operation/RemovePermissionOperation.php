@@ -15,11 +15,11 @@ use Aws\Services\Sns\Exception\InvalidParameterException;
 use Aws\Services\Sns\Exception\NotFoundException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\RemovePermissionInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Removes a statement from a topic's access control policy. To remove the ability to change topic permissions, you must

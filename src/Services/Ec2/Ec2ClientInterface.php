@@ -1616,12 +1616,12 @@ use Aws\Services\Ec2\Output\ValidateSecurityGroupQuotasForInterfaceResult;
 use Aws\Services\Ec2\Output\Volume;
 use Aws\Services\Ec2\Output\VolumeAttachment;
 use Aws\Services\Ec2\Output\WithdrawByoipCidrResult;
-use Aws\Services\Ec2\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Waiter\WaiterConfig;
 use Smithy\Client\Waiter\WaiterFailureException;
 use Smithy\Client\Waiter\WaiterResult;
+use Smithy\Core\Unit;
 
 /**
  * Public contract for the Ec2 service client.

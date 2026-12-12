@@ -43,8 +43,10 @@ final class ProvisionIpamPoolCidrRequest implements SerializableStructInterface
      *        request and provides an error response. If you have the required permissions, the error response is
      * DryRunOperation.
      *        Otherwise, it is UnauthorizedOperation.
-     * @param ?string $cidr The CIDR you want to assign to the IPAM pool. Either "NetmaskLength" or "Cidr" is required. This
-     *        value will be null if you specify "NetmaskLength" and will be filled in during the provisioning process.
+     * @param ?string $cidr The CIDR you want to assign to the IPAM pool. Either &quot;NetmaskLength&quot; or
+     * &quot;Cidr&quot; is required. This
+     *        value will be null if you specify &quot;NetmaskLength&quot; and will be filled in during the provisioning
+     * process.
      * @param ?IpamCidrAuthorizationContext $cidrAuthorizationContext A signed document that proves that you are authorized
      *        to bring a specified IP address range to Amazon using BYOIP. This option only applies to IPv4 and IPv6 pools
      * in the
@@ -52,7 +54,8 @@ final class ProvisionIpamPoolCidrRequest implements SerializableStructInterface
      * @param ?int $netmaskLength The netmask length of the CIDR you'd like to provision to a pool. Can be used for
      *        provisioning Amazon-provided IPv6 CIDRs to top-level pools and for provisioning CIDRs to pools with source
      * pools.
-     *        Cannot be used to provision BYOIP CIDRs to top-level pools. Either "NetmaskLength" or "Cidr" is required.
+     *        Cannot be used to provision BYOIP CIDRs to top-level pools. Either &quot;NetmaskLength&quot; or
+     * &quot;Cidr&quot; is required.
      * @param ?string $clientToken A unique, case-sensitive identifier that you provide to ensure the idempotency of the
      *        request. For more information, see Ensuring idempotency.
      * @param ?VerificationMethod $verificationMethod The method for verifying control of a public IP address range.

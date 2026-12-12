@@ -69,7 +69,8 @@ final class PublishInput implements SerializableStructInterface, JsonSerializabl
      * notifications are
      *        JSON encoded (meaning that the characters will be reescaped for sending). Values have a minimum length of 0
      * (the
-     *        empty string, "", is allowed). Values have a maximum length bounded by the overall message size (so, including
+     *        empty string, &quot;&quot;, is allowed). Values have a maximum length bounded by the overall message size (so,
+     * including
      *        multiple protocols may limit message sizes). Non-string values will cause the key to be ignored. Keys that do
      * not
      *        correspond to supported transport protocols are ignored. Duplicate keys are not allowed. Failure to parse or
@@ -82,7 +83,8 @@ final class PublishInput implements SerializableStructInterface, JsonSerializabl
      * @param ?string $phoneNumber The phone number to which you want to deliver an SMS message. Use E.164 format. If you
      *        don't specify a value for the PhoneNumber parameter, you must specify a value for the TargetArn or TopicArn
      *        parameters.
-     * @param ?string $subject Optional parameter to be used as the "Subject" line when the message is delivered to email
+     * @param ?string $subject Optional parameter to be used as the &quot;Subject&quot; line when the message is delivered
+     * to email
      *        endpoints. This field will also be included, if present, in the standard JSON messages delivered to other
      * endpoints.
      *        Constraints: Subjects must be UTF-8 text with no line breaks or control characters, and less than 100
@@ -93,15 +95,16 @@ final class PublishInput implements SerializableStructInterface, JsonSerializabl
      * longer
      *        message to your email subscribers. If you set MessageStructure to json, the value of the Message parameter
      * must: be a
-     *        syntactically valid JSON object; and contain at least a top-level JSON key of "default" with a value that is a
+     *        syntactically valid JSON object; and contain at least a top-level JSON key of &quot;default&quot; with a value
+     * that is a
      *        string. You can define other top-level keys that define the message you want to send to a specific transport
      * protocol
-     *        (e.g., "http"). Valid value: json
+     *        (e.g., &quot;http&quot;). Valid value: json
      * @param array<string, \Aws\Services\Sns\Shape\MessageAttributeValue>|null $messageAttributes
      * @param ?string $messageDeduplicationId This parameter applies only to FIFO (first-in-first-out) topics. The
      *        MessageDeduplicationId can contain up to 128 alphanumeric characters (a-z, A-Z, 0-9) and punctuation
-     *        (!"#$%&'()*+,-./:;?@[\]^_`{|}~). Every message must have a unique MessageDeduplicationId, which is a token
-     * used for
+     *        (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~). Every message must have a unique MessageDeduplicationId, which is a
+     * token used for
      *        deduplication of sent messages within the 5 minute minimum deduplication interval. The scope of deduplication
      * depends
      *        on the FifoThroughputScope attribute, when set to Topic the message deduplication scope is across the entire
@@ -131,8 +134,8 @@ final class PublishInput implements SerializableStructInterface, JsonSerializabl
      * deduplication
      *        scope and interval, and only one copy of the message is delivered.
      * @param ?string $messageGroupId The MessageGroupId can contain up to 128 alphanumeric characters (a-z, A-Z, 0-9) and
-     *        punctuation (!"#$%&'()*+,-./:;?@[\]^_`{|}~). For FIFO topics: The MessageGroupId is a tag that specifies that
-     * a
+     *        punctuation (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~). For FIFO topics: The MessageGroupId is a tag that specifies
+     * that a
      *        message belongs to a specific message group. Messages that belong to the same message group are processed in a
      * FIFO
      *        manner (however, messages in different message groups might be processed out of order). Every message must

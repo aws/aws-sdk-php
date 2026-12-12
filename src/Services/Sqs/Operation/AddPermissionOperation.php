@@ -17,11 +17,11 @@ use Aws\Services\Sqs\Exception\RequestThrottledException;
 use Aws\Services\Sqs\Exception\SqsException;
 use Aws\Services\Sqs\Exception\UnsupportedOperationException;
 use Aws\Services\Sqs\Input\AddPermissionRequest;
-use Aws\Services\Sqs\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Adds a permission to a queue for a specific principal. This allows sharing access to the queue. When you create a

@@ -14,11 +14,11 @@ use Aws\Services\Iam\Exception\IamException;
 use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Input\UntagRoleRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Removes the specified tags from the role. For more information about tagging, see Tagging IAM resources in the IAM

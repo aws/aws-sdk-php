@@ -11,11 +11,11 @@ namespace Aws\Services\Ec2\Operation;
 
 use Aws\Services\Ec2\Exception\Ec2Exception;
 use Aws\Services\Ec2\Input\DisassociateRouteTableRequest;
-use Aws\Services\Ec2\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Disassociates a subnet or gateway from a route table. After you perform this action, the subnet no longer uses the

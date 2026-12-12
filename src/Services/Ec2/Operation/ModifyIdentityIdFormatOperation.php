@@ -11,11 +11,11 @@ namespace Aws\Services\Ec2\Operation;
 
 use Aws\Services\Ec2\Exception\Ec2Exception;
 use Aws\Services\Ec2\Input\ModifyIdentityIdFormatRequest;
-use Aws\Services\Ec2\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Modifies the ID format of a resource for a specified IAM user, IAM role, or the root user for an account; or all IAM

@@ -15,11 +15,11 @@ use Aws\Services\Iam\Exception\InvalidInputException;
 use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Input\DeleteOpenIDConnectProviderRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes an OpenID Connect identity provider (IdP) resource object in IAM. Deleting the provider also deletes its

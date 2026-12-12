@@ -15,11 +15,11 @@ use Aws\Services\Iam\Exception\MalformedPolicyDocumentException;
 use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Input\PutUserPolicyRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Adds or updates an inline policy document that is embedded in the specified IAM user. An IAM user can also have a

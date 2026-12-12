@@ -71,10 +71,10 @@ use Aws\Services\Sqs\Output\ReceiveMessageResult;
 use Aws\Services\Sqs\Output\SendMessageBatchResult;
 use Aws\Services\Sqs\Output\SendMessageResult;
 use Aws\Services\Sqs\Output\StartMessageMoveTaskResult;
-use Aws\Services\Sqs\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
+use Smithy\Core\Unit;
 
 /**
  * Client for the Sqs service.

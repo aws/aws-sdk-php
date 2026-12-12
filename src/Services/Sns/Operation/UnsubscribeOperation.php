@@ -16,11 +16,11 @@ use Aws\Services\Sns\Exception\InvalidSecurityException;
 use Aws\Services\Sns\Exception\NotFoundException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\UnsubscribeInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes a subscription. If the subscription requires authentication for deletion, only the owner of the subscription

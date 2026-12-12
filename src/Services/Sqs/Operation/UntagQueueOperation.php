@@ -16,11 +16,11 @@ use Aws\Services\Sqs\Exception\RequestThrottledException;
 use Aws\Services\Sqs\Exception\SqsException;
 use Aws\Services\Sqs\Exception\UnsupportedOperationException;
 use Aws\Services\Sqs\Input\UntagQueueRequest;
-use Aws\Services\Sqs\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Remove cost allocation tags from the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues

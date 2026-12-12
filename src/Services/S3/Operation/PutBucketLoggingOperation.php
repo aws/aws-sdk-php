@@ -11,11 +11,11 @@ namespace Aws\Services\S3\Operation;
 
 use Aws\Services\S3\Exception\S3Exception;
 use Aws\Services\S3\Input\PutBucketLoggingRequest;
-use Aws\Services\S3\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control

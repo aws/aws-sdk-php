@@ -11,11 +11,11 @@ namespace Aws\Services\S3\Operation;
 
 use Aws\Services\S3\Exception\S3Exception;
 use Aws\Services\S3\Input\WriteGetObjectResponseRequest;
-use Aws\Services\S3\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * This operation is not supported for directory buckets. Passes transformed objects to a GetObject operation when using
@@ -115,6 +115,7 @@ final class WriteGetObjectResponseOperation implements OperationInterface
                 'aws.auth#unsignedPayload' => []
             ],
             directTraitsById: [
+                'smithy.api#endpoint' => ['hostPrefix' => '{RequestRoute}.'],
                 'smithy.rules#staticContextParams' => ['UseObjectLambdaEndpoint' => ['value' => true]]
             ]
         );

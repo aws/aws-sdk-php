@@ -37,14 +37,15 @@ final class RestoreStatus implements SerializableStructInterface
     /**
      * @param ?bool $isRestoreInProgress Specifies whether the object is currently being restored. If the object restoration
      *        is in progress, the header returns the value TRUE. For example: x-amz-optional-object-attributes:
-     *        IsRestoreInProgress="true" If the object restoration has completed, the header returns the value FALSE. For
-     * example:
-     *        x-amz-optional-object-attributes: IsRestoreInProgress="false", RestoreExpiryDate="2012-12-21T00:00:00.000Z" If
-     * the
+     *        IsRestoreInProgress=&quot;true&quot; If the object restoration has completed, the header returns the value
+     * FALSE. For example:
+     *        x-amz-optional-object-attributes: IsRestoreInProgress=&quot;false&quot;,
+     * RestoreExpiryDate=&quot;2012-12-21T00:00:00.000Z&quot; If the
      *        object hasn't been restored, there is no header response.
      * @param ?float $restoreExpiryDate Indicates when the restored copy will expire. This value is populated only if the
-     *        object has already been restored. For example: x-amz-optional-object-attributes: IsRestoreInProgress="false",
-     *        RestoreExpiryDate="2012-12-21T00:00:00.000Z"
+     *        object has already been restored. For example: x-amz-optional-object-attributes:
+     * IsRestoreInProgress=&quot;false&quot;,
+     *        RestoreExpiryDate=&quot;2012-12-21T00:00:00.000Z&quot;
      */
     public function __construct(
         public readonly ?bool $isRestoreInProgress = null,

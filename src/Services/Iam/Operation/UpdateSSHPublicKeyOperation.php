@@ -13,11 +13,11 @@ use Aws\Services\Iam\Exception\IamException;
 use Aws\Services\Iam\Exception\InvalidInputException;
 use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Input\UpdateSSHPublicKeyRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Sets the status of an IAM user's SSH public key to active or inactive. SSH public keys that are inactive cannot be

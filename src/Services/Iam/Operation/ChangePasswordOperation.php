@@ -17,11 +17,11 @@ use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\PasswordPolicyViolationException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Input\ChangePasswordRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Changes the password of the IAM user who is calling this operation. This operation can be performed using the CLI,

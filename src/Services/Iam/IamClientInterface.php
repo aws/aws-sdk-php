@@ -282,12 +282,12 @@ use Aws\Services\Iam\Output\UpdateSAMLProviderResponse;
 use Aws\Services\Iam\Output\UploadSSHPublicKeyResponse;
 use Aws\Services\Iam\Output\UploadServerCertificateResponse;
 use Aws\Services\Iam\Output\UploadSigningCertificateResponse;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Waiter\WaiterConfig;
 use Smithy\Client\Waiter\WaiterFailureException;
 use Smithy\Client\Waiter\WaiterResult;
+use Smithy\Core\Unit;
 
 /**
  * Public contract for the Iam service client.

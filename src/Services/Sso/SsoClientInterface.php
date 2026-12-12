@@ -17,9 +17,9 @@ use Aws\Services\Sso\Input\LogoutRequest;
 use Aws\Services\Sso\Output\GetRoleCredentialsResponse;
 use Aws\Services\Sso\Output\ListAccountRolesResponse;
 use Aws\Services\Sso\Output\ListAccountsResponse;
-use Aws\Services\Sso\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\RequestOverrideConfig;
+use Smithy\Core\Unit;
 
 /**
  * Public contract for the Sso service client.

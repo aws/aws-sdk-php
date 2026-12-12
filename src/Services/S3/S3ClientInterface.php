@@ -193,12 +193,12 @@ use Aws\Services\S3\Output\SelectObjectContentOutput;
 use Aws\Services\S3\Output\UpdateObjectEncryptionResponse;
 use Aws\Services\S3\Output\UploadPartCopyOutput;
 use Aws\Services\S3\Output\UploadPartOutput;
-use Aws\Services\S3\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Waiter\WaiterConfig;
 use Smithy\Client\Waiter\WaiterFailureException;
 use Smithy\Client\Waiter\WaiterResult;
+use Smithy\Core\Unit;
 
 /**
  * Public contract for the S3 service client.

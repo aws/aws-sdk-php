@@ -18,11 +18,11 @@ use Aws\Services\Sqs\Exception\RequestThrottledException;
 use Aws\Services\Sqs\Exception\SqsException;
 use Aws\Services\Sqs\Exception\UnsupportedOperationException;
 use Aws\Services\Sqs\Input\ChangeMessageVisibilityRequest;
-use Aws\Services\Sqs\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Changes the visibility timeout of a specified message in a queue to a new value. The default visibility timeout for a

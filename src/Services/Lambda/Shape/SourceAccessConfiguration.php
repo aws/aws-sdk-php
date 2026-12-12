@@ -35,8 +35,8 @@ final class SourceAccessConfiguration implements SerializableStructInterface
 
     /**
      * @param ?SourceAccessType $type The type of authentication protocol, VPC components, or virtual host for your event
-     *        source. For example: "Type":"SASL_SCRAM_512_AUTH". BASIC_AUTH – (Amazon MQ) The Secrets Manager secret that
-     * stores
+     *        source. For example: &quot;Type&quot;:&quot;SASL_SCRAM_512_AUTH&quot;. BASIC_AUTH – (Amazon MQ) The Secrets
+     * Manager secret that stores
      *        your broker credentials. BASIC_AUTH – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key
      * used
      *        for SASL/PLAIN authentication of your Apache Kafka brokers. VPC_SUBNET – (Self-managed Apache Kafka) The
@@ -90,8 +90,8 @@ final class SourceAccessConfiguration implements SerializableStructInterface
      *        there is no secret to provide. Omit the URI field for this type. This type requires OAUTHBEARER_AUDIENCE and
      * does not
      *        support the other OAUTHBEARER types.
-     * @param ?string $uRI The value for your chosen configuration in Type. For example: "URI":
-     *        "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName".
+     * @param ?string $uRI The value for your chosen configuration in Type. For example: &quot;URI&quot;:
+     *        &quot;arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName&quot;.
      */
     public function __construct(
         SourceAccessType|string|null $type = null,

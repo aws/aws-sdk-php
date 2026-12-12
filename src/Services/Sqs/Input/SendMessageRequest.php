@@ -91,7 +91,7 @@ final class SendMessageRequest implements SerializableStructInterface
      * message
      *        is received and deleted. The maximum length of MessageDeduplicationId is 128 characters.
      * MessageDeduplicationId can
-     *        contain alphanumeric characters (a-z, A-Z, 0-9) and punctuation (!"#$%&'()*+,-./:;?@[\]^_`{|}~). For best
+     *        contain alphanumeric characters (a-z, A-Z, 0-9) and punctuation (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~). For best
      * practices
      *        of using MessageDeduplicationId, see Using the MessageDeduplicationId Property in the Amazon SQS Developer
      * Guide.
@@ -131,8 +131,8 @@ final class SendMessageRequest implements SerializableStructInterface
      * queues. We
      *        recommend that you include a MessageGroupId in all messages when using fair queues. The length of
      * MessageGroupId is
-     *        128 characters. Valid values: alphanumeric characters and punctuation (!"#$%&'()*+,-./:;?@[\]^_`{|}~). For
-     * best
+     *        128 characters. Valid values: alphanumeric characters and punctuation (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~).
+     * For best
      *        practices of using MessageGroupId, see Using the MessageGroupId Property in the Amazon SQS Developer Guide.
      */
     public function __construct(

@@ -260,13 +260,13 @@ use Aws\Services\Lambda\Output\StopDurableExecutionResponse;
 use Aws\Services\Lambda\Output\UpdateCapacityProviderResponse;
 use Aws\Services\Lambda\Output\UpdateCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\UpdateFunctionUrlConfigResponse;
-use Aws\Services\Lambda\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Waiter\WaiterConfig;
 use Smithy\Client\Waiter\WaiterFailureException;
 use Smithy\Client\Waiter\WaiterResult;
+use Smithy\Core\Unit;
 
 /**
  * Client for the Lambda service.

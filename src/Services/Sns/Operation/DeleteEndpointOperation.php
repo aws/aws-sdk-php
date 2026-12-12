@@ -14,11 +14,11 @@ use Aws\Services\Sns\Exception\InternalErrorException;
 use Aws\Services\Sns\Exception\InvalidParameterException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\DeleteEndpointInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes the endpoint for a device and mobile app from Amazon SNS. This action is idempotent. For more information,

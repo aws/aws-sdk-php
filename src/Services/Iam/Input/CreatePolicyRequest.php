@@ -33,7 +33,7 @@ final class CreatePolicyRequest implements SerializableStructInterface
     /**
      * @param ?string $policyName The friendly name of the policy. IAM user, group, role, and policy names must be unique
      *        within the account. Names are not distinguished by case. For example, you cannot create resources named both
-     *        "MyResource" and "myresource".
+     *        &quot;MyResource&quot; and &quot;myresource&quot;.
      * @param ?string $policyDocument The JSON policy document that you want to use as the content for the new policy. You
      *        must provide policies in JSON format in IAM. However, for CloudFormation templates formatted in YAML, you can
      * provide
@@ -62,8 +62,8 @@ final class CreatePolicyRequest implements SerializableStructInterface
      * cannot
      *        use an asterisk (*) in the path name.
      * @param ?string $description A friendly description of the policy. Typically used to store information about the
-     *        permissions defined in the policy. For example, "Grants access to production DynamoDB tables." The policy
-     * description
+     *        permissions defined in the policy. For example, &quot;Grants access to production DynamoDB tables.&quot; The
+     * policy description
      *        is immutable. After a value is assigned, it cannot be changed.
      * @param list<\Aws\Services\Iam\Shape\Tag>|null $tags
      */
