@@ -2,7 +2,7 @@ name: Changelog
 
 on:
   pull_request:
-    branches: [v4]
+    branches: [main]
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   changelog:
     name: Changelog entry
-    if: github.repository_owner == 'aws' && github.event.pull_request.user.login != 'dependabot[bot]'
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -41,5 +41,4 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           BASE_REF: ${{ github.base_ref }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: php tools/changelog/check.php --base="origin/$BASE_REF"
