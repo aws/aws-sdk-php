@@ -11,11 +11,11 @@ namespace Aws\Services\Ec2\Operation;
 
 use Aws\Services\Ec2\Exception\Ec2Exception;
 use Aws\Services\Ec2\Input\DeleteVolumeRequest;
-use Aws\Services\Ec2\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes the specified EBS volume. The volume must be in the available state (not attached to an instance). The volume

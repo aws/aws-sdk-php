@@ -15,11 +15,11 @@ use Aws\Services\Iam\Exception\InvalidInputException;
 use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Input\UpdateOpenIDConnectProviderRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Updates the configuration of an existing IAM OpenID Connect (OIDC) identity provider resource object. Use this

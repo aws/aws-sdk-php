@@ -11,11 +11,11 @@ namespace Aws\Services\S3\Operation;
 
 use Aws\Services\S3\Exception\S3Exception;
 use Aws\Services\S3\Input\UpdateBucketMetadataInventoryTableConfigurationRequest;
-use Aws\Services\S3\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Enables or disables a live inventory table for an S3 Metadata configuration on a general purpose bucket. For more

@@ -15,11 +15,11 @@ use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Exception\UnmodifiableEntityException;
 use Aws\Services\Iam\Input\RemoveRoleFromInstanceProfileRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Removes the specified IAM role from the specified Amazon EC2 instance profile. Make sure that you do not have any

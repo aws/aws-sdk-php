@@ -11,11 +11,11 @@ namespace Aws\Services\Ec2\Operation;
 
 use Aws\Services\Ec2\Exception\Ec2Exception;
 use Aws\Services\Ec2\Input\ModifyIdFormatRequest;
-use Aws\Services\Ec2\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Modifies the ID format for the specified resource on a per-Region basis. You can specify that resources should

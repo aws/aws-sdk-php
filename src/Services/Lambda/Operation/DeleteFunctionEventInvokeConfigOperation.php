@@ -16,11 +16,11 @@ use Aws\Services\Lambda\Exception\ResourceNotFoundException;
 use Aws\Services\Lambda\Exception\ServiceException;
 use Aws\Services\Lambda\Exception\TooManyRequestsException;
 use Aws\Services\Lambda\Input\DeleteFunctionEventInvokeConfigRequest;
-use Aws\Services\Lambda\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes the configuration for asynchronous invocation for a function, version, or alias. To configure options for

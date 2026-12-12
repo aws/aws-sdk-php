@@ -11,11 +11,11 @@ namespace Aws\Services\S3\Operation;
 
 use Aws\Services\S3\Exception\S3Exception;
 use Aws\Services\S3\Input\PutBucketAbacRequest;
-use Aws\Services\S3\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Sets the attribute-based access control (ABAC) property of the general purpose bucket. You must have s3:PutBucketABAC

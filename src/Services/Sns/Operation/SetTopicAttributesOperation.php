@@ -16,11 +16,11 @@ use Aws\Services\Sns\Exception\InvalidSecurityException;
 use Aws\Services\Sns\Exception\NotFoundException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\SetTopicAttributesInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Allows a topic owner to set an attribute of the topic to a new value. To remove the ability to change topic

@@ -14,11 +14,11 @@ use Aws\Services\Sso\Exception\SsoException;
 use Aws\Services\Sso\Exception\TooManyRequestsException;
 use Aws\Services\Sso\Exception\UnauthorizedException;
 use Aws\Services\Sso\Input\LogoutRequest;
-use Aws\Services\Sso\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Removes the locally stored SSO tokens from the client-side cache and sends an API call to the IAM Identity Center

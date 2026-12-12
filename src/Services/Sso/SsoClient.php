@@ -22,10 +22,10 @@ use Aws\Services\Sso\Operation\LogoutOperation;
 use Aws\Services\Sso\Output\GetRoleCredentialsResponse;
 use Aws\Services\Sso\Output\ListAccountRolesResponse;
 use Aws\Services\Sso\Output\ListAccountsResponse;
-use Aws\Services\Sso\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
+use Smithy\Core\Unit;
 
 /**
  * Client for the Sso service.

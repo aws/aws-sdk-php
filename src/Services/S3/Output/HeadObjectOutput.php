@@ -108,14 +108,15 @@ final class HeadObjectOutput implements SerializableStructInterface, \ArrayAcces
      * expiration
      *        information. The value of the rule-id is URL-encoded. Object expiration information is not returned in
      * directory
-     *        buckets and this header returns the value "NotImplemented" in all responses for directory buckets.
+     *        buckets and this header returns the value &quot;NotImplemented&quot; in all responses for directory buckets.
      * @param ?string $restore If the object is an archived object (an object whose storage class is GLACIER), the response
      *        includes this header if either the archive restoration is in progress (see RestoreObject or an archive copy is
      *        already restored. If an archive copy is already restored, the header value indicates when Amazon S3 is
      * scheduled to
-     *        delete the object copy. For example: x-amz-restore: ongoing-request="false", expiry-date="Fri, 21 Dec 2012
-     * 00:00:00
-     *        GMT" If the object restoration is in progress, the header returns the value ongoing-request="true". For more
+     *        delete the object copy. For example: x-amz-restore: ongoing-request=&quot;false&quot;, expiry-date=&quot;Fri,
+     * 21 Dec 2012 00:00:00
+     *        GMT&quot; If the object restoration is in progress, the header returns the value
+     * ongoing-request=&quot;true&quot;. For more
      *        information about archiving objects, see Transitioning Objects: General Considerations. This functionality is
      * not
      *        supported for directory buckets. Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone

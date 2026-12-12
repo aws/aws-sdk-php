@@ -11,11 +11,11 @@ namespace Aws\Services\S3\Operation;
 
 use Aws\Services\S3\Exception\S3Exception;
 use Aws\Services\S3\Input\CreateBucketMetadataConfigurationRequest;
-use Aws\Services\S3\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Creates an S3 Metadata V2 metadata configuration for a general purpose bucket. For more information, see Accelerating

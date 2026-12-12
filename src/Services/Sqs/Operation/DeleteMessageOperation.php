@@ -18,11 +18,11 @@ use Aws\Services\Sqs\Exception\RequestThrottledException;
 use Aws\Services\Sqs\Exception\SqsException;
 use Aws\Services\Sqs\Exception\UnsupportedOperationException;
 use Aws\Services\Sqs\Input\DeleteMessageRequest;
-use Aws\Services\Sqs\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes the specified message from the specified queue. To select the message to delete, use the ReceiptHandle of the

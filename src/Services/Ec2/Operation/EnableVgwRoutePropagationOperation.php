@@ -11,11 +11,11 @@ namespace Aws\Services\Ec2\Operation;
 
 use Aws\Services\Ec2\Exception\Ec2Exception;
 use Aws\Services\Ec2\Input\EnableVgwRoutePropagationRequest;
-use Aws\Services\Ec2\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Enables a virtual private gateway (VGW) to propagate routes to the specified route table of a VPC.

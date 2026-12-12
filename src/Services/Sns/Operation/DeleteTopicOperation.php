@@ -19,11 +19,11 @@ use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Exception\StaleTagException;
 use Aws\Services\Sns\Exception\TagPolicyException;
 use Aws\Services\Sns\Input\DeleteTopicInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes a topic and all its subscriptions. Deleting a topic might prevent some messages previously sent to the topic

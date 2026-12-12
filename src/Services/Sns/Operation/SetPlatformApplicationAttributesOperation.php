@@ -15,11 +15,11 @@ use Aws\Services\Sns\Exception\InvalidParameterException;
 use Aws\Services\Sns\Exception\NotFoundException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\SetPlatformApplicationAttributesInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Sets the attributes of the platform application object for the supported push notification services, such as APNS and

@@ -12,11 +12,11 @@ namespace Aws\Services\Iam\Operation;
 use Aws\Services\Iam\Exception\FeatureEnabledException;
 use Aws\Services\Iam\Exception\IamException;
 use Aws\Services\Iam\Output\EnableOutboundWebIdentityFederationResponse;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Enables the outbound identity federation feature for your Amazon Web Services account. When enabled, IAM principals

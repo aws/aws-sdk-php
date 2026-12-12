@@ -16,11 +16,11 @@ use Aws\Services\Lambda\Exception\ResourceNotFoundException;
 use Aws\Services\Lambda\Exception\ServiceException;
 use Aws\Services\Lambda\Exception\TooManyRequestsException;
 use Aws\Services\Lambda\Input\DeleteProvisionedConcurrencyConfigRequest;
-use Aws\Services\Lambda\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes the provisioned concurrency configuration for a function.

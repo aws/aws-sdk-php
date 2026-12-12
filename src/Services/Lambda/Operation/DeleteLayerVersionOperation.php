@@ -15,11 +15,11 @@ use Aws\Services\Lambda\Exception\ResourceNotFoundException;
 use Aws\Services\Lambda\Exception\ServiceException;
 use Aws\Services\Lambda\Exception\TooManyRequestsException;
 use Aws\Services\Lambda\Input\DeleteLayerVersionRequest;
-use Aws\Services\Lambda\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid

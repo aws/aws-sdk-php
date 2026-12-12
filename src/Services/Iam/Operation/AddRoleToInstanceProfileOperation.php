@@ -16,11 +16,11 @@ use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\ServiceFailureException;
 use Aws\Services\Iam\Exception\UnmodifiableEntityException;
 use Aws\Services\Iam\Input\AddRoleToInstanceProfileRequest;
-use Aws\Services\Iam\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Adds the specified IAM role to the specified instance profile. An instance profile can contain only one role, and

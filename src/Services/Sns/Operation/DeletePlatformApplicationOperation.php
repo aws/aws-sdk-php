@@ -14,11 +14,11 @@ use Aws\Services\Sns\Exception\InternalErrorException;
 use Aws\Services\Sns\Exception\InvalidParameterException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\DeletePlatformApplicationInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Deletes a platform application object for one of the supported push notification services, such as APNS and GCM

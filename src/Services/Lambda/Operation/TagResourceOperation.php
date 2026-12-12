@@ -16,11 +16,11 @@ use Aws\Services\Lambda\Exception\ResourceNotFoundException;
 use Aws\Services\Lambda\Exception\ServiceException;
 use Aws\Services\Lambda\Exception\TooManyRequestsException;
 use Aws\Services\Lambda\Input\TagResourceRequest;
-use Aws\Services\Lambda\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Adds tags to a function, event source mapping, or code signing configuration.

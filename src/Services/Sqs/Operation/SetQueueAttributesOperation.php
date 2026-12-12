@@ -19,11 +19,11 @@ use Aws\Services\Sqs\Exception\RequestThrottledException;
 use Aws\Services\Sqs\Exception\SqsException;
 use Aws\Services\Sqs\Exception\UnsupportedOperationException;
 use Aws\Services\Sqs\Input\SetQueueAttributesRequest;
-use Aws\Services\Sqs\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Sets the value of one or more queue attributes, like a policy. When you change a queue's attributes, the change can

@@ -126,10 +126,10 @@ use Aws\Services\Sns\Output\SubscribeResponse;
 use Aws\Services\Sns\Output\TagResourceResponse;
 use Aws\Services\Sns\Output\UntagResourceResponse;
 use Aws\Services\Sns\Output\VerifySMSSandboxPhoneNumberResult;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
+use Smithy\Core\Unit;
 
 /**
  * Client for the Sns service.

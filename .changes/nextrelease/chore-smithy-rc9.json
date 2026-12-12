@@ -1,0 +1,18 @@
+{
+    "type": "enhancement",
+    "packages": [
+        "core",
+        "credentials",
+        "s3",
+        "sts",
+        "lambda",
+        "ec2",
+        "sso",
+        "sso-oidc",
+        "sns",
+        "sesv2",
+        "iam",
+        "sqs"
+    ],
+    "description": "Require smithy-php 0.1.0-RC.9 and regenerate the preview services."
+}

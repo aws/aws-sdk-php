@@ -46,15 +46,16 @@ final class PublishBatchRequestEntry implements SerializableStructInterface
      * longer
      *        message to your email subscribers. If you set MessageStructure to json, the value of the Message parameter
      * must: be a
-     *        syntactically valid JSON object; and contain at least a top-level JSON key of "default" with a value that is a
+     *        syntactically valid JSON object; and contain at least a top-level JSON key of &quot;default&quot; with a value
+     * that is a
      *        string. You can define other top-level keys that define the message you want to send to a specific transport
      * protocol
      *        (for example, http).
      * @param array<string, \Aws\Services\Sns\Shape\MessageAttributeValue>|null $messageAttributes
      * @param ?string $messageDeduplicationId This parameter applies only to FIFO (first-in-first-out) topics. This
      *        parameter applies only to FIFO (first-in-first-out) topics. The MessageDeduplicationId can contain up to 128
-     *        alphanumeric characters (a-z, A-Z, 0-9) and punctuation (!"#$%&'()*+,-./:;?@[\]^_`{|}~). Every message must
-     * have a
+     *        alphanumeric characters (a-z, A-Z, 0-9) and punctuation (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~). Every message
+     * must have a
      *        unique MessageDeduplicationId, which is a token used for deduplication of sent messages within the 5 minute
      * minimum
      *        deduplication interval. The scope of deduplication depends on the FifoThroughputScope attribute, when set to
@@ -102,7 +103,7 @@ final class PublishBatchRequestEntry implements SerializableStructInterface
      *        MessageGroupId is not used for, or sent to, any other endpoint types. The length of MessageGroupId is 128
      * characters.
      *        MessageGroupId can contain alphanumeric characters (a-z, A-Z, 0-9) and punctuation
-     * (!"#$%&'()*+,-./:;?@[\]^_`{|}~).
+     * (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~).
      */
     public function __construct(
         public readonly ?string $id = null,

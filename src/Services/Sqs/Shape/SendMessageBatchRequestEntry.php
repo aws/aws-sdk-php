@@ -80,7 +80,7 @@ final class SendMessageBatchRequestEntry implements SerializableStructInterface
      * message
      *        deduplication ID even after the message is received and deleted. The length of MessageDeduplicationId is 128
      *        characters. MessageDeduplicationId can contain alphanumeric characters (a-z, A-Z, 0-9) and punctuation
-     *        (!"#$%&'()*+,-./:;?@[\]^_`{|}~). For best practices of using MessageDeduplicationId, see Using the
+     *        (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~). For best practices of using MessageDeduplicationId, see Using the
      *        MessageDeduplicationId Property in the Amazon SQS Developer Guide.
      * @param ?string $messageGroupId MessageGroupId is an attribute used in Amazon SQS FIFO (First-In-First-Out) and
      *        standard queues. In FIFO queues, MessageGroupId organizes messages into distinct groups. Messages within the
@@ -118,8 +118,8 @@ final class SendMessageBatchRequestEntry implements SerializableStructInterface
      * queues. We
      *        recommend that you include a MessageGroupId in all messages when using fair queues. The length of
      * MessageGroupId is
-     *        128 characters. Valid values: alphanumeric characters and punctuation (!"#$%&'()*+,-./:;?@[\]^_`{|}~). For
-     * best
+     *        128 characters. Valid values: alphanumeric characters and punctuation (!&quot;#$%&'()*+,-./:;?@[\]^_`{|}~).
+     * For best
      *        practices of using MessageGroupId, see Using the MessageGroupId Property in the Amazon SQS Developer Guide.
      */
     public function __construct(

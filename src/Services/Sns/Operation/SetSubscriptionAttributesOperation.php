@@ -17,11 +17,11 @@ use Aws\Services\Sns\Exception\NotFoundException;
 use Aws\Services\Sns\Exception\ReplayLimitExceededException;
 use Aws\Services\Sns\Exception\SnsException;
 use Aws\Services\Sns\Input\SetSubscriptionAttributesInput;
-use Aws\Services\Sns\Shape\Unit;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
+use Smithy\Core\Unit;
 
 /**
  * Allows a subscription owner to set an attribute of the subscription to a new value.

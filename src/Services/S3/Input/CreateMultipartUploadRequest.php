@@ -155,8 +155,8 @@ final class CreateMultipartUploadRequest implements SerializableStructInterface,
      * Amazon Web
      *        Services General Reference. For example, the following x-amz-grant-read header grants the Amazon Web Services
      *        accounts identified by account IDs permissions to read object data and its metadata: x-amz-grant-read:
-     *        id="11112222333", id="444455556666" This functionality is not supported for directory buckets. This
-     * functionality is
+     *        id=&quot;11112222333&quot;, id=&quot;444455556666&quot; This functionality is not supported for directory
+     * buckets. This functionality is
      *        not supported for Amazon S3 on Outposts.
      * @param ?string $grantRead Specify access permissions explicitly to allow grantee to read the object data and its
      *        metadata. By default, all objects are private. Only the owner has full access control. When uploading an
@@ -180,8 +180,8 @@ final class CreateMultipartUploadRequest implements SerializableStructInterface,
      * example,
      *        the following x-amz-grant-read header grants the Amazon Web Services accounts identified by account IDs
      * permissions
-     *        to read object data and its metadata: x-amz-grant-read: id="11112222333", id="444455556666" This functionality
-     * is not
+     *        to read object data and its metadata: x-amz-grant-read: id=&quot;11112222333&quot;,
+     * id=&quot;444455556666&quot; This functionality is not
      *        supported for directory buckets. This functionality is not supported for Amazon S3 on Outposts.
      * @param ?string $grantReadACP Specify access permissions explicitly to allows grantee to read the object ACL. By
      *        default, all objects are private. Only the owner has full access control. When uploading an object, you can
@@ -205,8 +205,8 @@ final class CreateMultipartUploadRequest implements SerializableStructInterface,
      * the
      *        following x-amz-grant-read header grants the Amazon Web Services accounts identified by account IDs
      * permissions to
-     *        read object data and its metadata: x-amz-grant-read: id="11112222333", id="444455556666" This functionality is
-     * not
+     *        read object data and its metadata: x-amz-grant-read: id=&quot;11112222333&quot;, id=&quot;444455556666&quot;
+     * This functionality is not
      *        supported for directory buckets. This functionality is not supported for Amazon S3 on Outposts.
      * @param ?string $grantWriteACP Specify access permissions explicitly to allows grantee to allow grantee to write the
      *        ACL for the applicable object. By default, all objects are private. Only the owner has full access control.
@@ -229,8 +229,8 @@ final class CreateMultipartUploadRequest implements SerializableStructInterface,
      * Amazon Web
      *        Services General Reference. For example, the following x-amz-grant-read header grants the Amazon Web Services
      *        accounts identified by account IDs permissions to read object data and its metadata: x-amz-grant-read:
-     *        id="11112222333", id="444455556666" This functionality is not supported for directory buckets. This
-     * functionality is
+     *        id=&quot;11112222333&quot;, id=&quot;444455556666&quot; This functionality is not supported for directory
+     * buckets. This functionality is
      *        not supported for Amazon S3 on Outposts.
      * @param array<string, string>|null $metadata
      * @param ?ServerSideEncryption $serverSideEncryption The server-side encryption algorithm used when you store this
