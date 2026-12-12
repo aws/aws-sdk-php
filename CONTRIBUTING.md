@@ -46,6 +46,33 @@ See
 for the active design questions. Open an issue when the problem is an error or
 omission in the preview documentation.
 
+## Changelog entries
+
+Every pull request to `v4` adds one file to `.changes/nextrelease/`. Run
+`composer changelog:add` (or `make changelog-add`) and answer the prompts, or
+pass `--type`, `--packages` and `--description`. The file is named after your
+branch and holds:
+
+```json
+{
+    "type": "bugfix",
+    "packages": ["core", "s3"],
+    "description": "Fix the retry delay for throttled responses."
+}
+```
+
+- `type` is one of `breaking`, `feature`, `enhancement`, `api-change`,
+  `bugfix`, `docs` or `misc`.
+- `packages` lists names from `tools/split/packages.map` without the vendor
+  (`core`, `s3`, `sso-oidc`), or `["*"]` for all.
+- `description` is one sentence for the release notes.
+
+All packages share one version. At release time a maintainer runs
+`composer changelog:compile -- <version>`, which writes `CHANGELOG.md` and the
+`CHANGELOG.md` of each affected package, and deletes the entries. A pull
+request that needs no entry gets the `no-changelog` label from a maintainer;
+the check ignores the label when anyone else applied it.
+
 ## Documentation contributions
 
 Small corrections are welcome. Before starting a substantial contribution:

@@ -1,0 +1,5 @@
+{
+    "type": "feature",
+    "packages": ["*"],
+    "description": "Add changelog entry tooling: .changes/nextrelease files, a CI check, and a compile step that writes CHANGELOG.md for the repository and each package."
+}

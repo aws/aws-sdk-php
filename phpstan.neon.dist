@@ -4,5 +4,6 @@ parameters:
         - src
         - codegen/src
         - tests
+        - tools/changelog
     parallel:
         buffer: 536870912
