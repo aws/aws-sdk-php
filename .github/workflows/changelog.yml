@@ -2,7 +2,7 @@ name: Changelog
 
 on:
   pull_request:
-    branches: [main]
+    branches: [v4]
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   changelog:
     name: Changelog entry
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    if: github.repository_owner == 'aws' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
