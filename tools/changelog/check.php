@@ -35,14 +35,8 @@ $errors = $loaded['errors'];
 $base = $options['base'] ?? null;
 if (\is_string($base)) {
     $labels = \array_map('trim', \explode(',', (string) \getenv('PR_LABELS')));
-    $added = [];
-    \exec(
-        'git -C ' . \escapeshellarg($root) . ' diff --name-only --diff-filter=A '
-            . \escapeshellarg($base . '...HEAD') . ' -- ' . \escapeshellarg(Entries::DIRECTORY . '/*.json'),
-        $added,
-        $status
-    );
-    if ($status !== 0) {
+    $added = Entries::added($root, $base);
+    if ($added === null) {
         changelogFail("Cannot list the files added since {$base}.");
     }
 

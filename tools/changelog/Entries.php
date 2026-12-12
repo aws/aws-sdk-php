@@ -24,7 +24,8 @@ final class Entries
     public const DIRECTORY = self::RELEASES . '/nextrelease';
 
     /**
-     * Reads every .json file in the directory.
+     * Reads every file in the directory. Only .json entry files may be
+     * there: any other file and any subdirectory is an error.
      *
      * @return array{entries: array<string, Entry>, errors: list<string>}
      *     The valid entries keyed by file name, and one line for each
@@ -34,19 +35,47 @@ final class Entries
     {
         $entries = [];
         $errors = [];
-        $files = \glob(\rtrim($directory, '/') . '/*.json') ?: [];
-        \sort($files);
+        $names = \is_dir($directory) ? \array_diff(\scandir($directory) ?: [], ['.', '..']) : [];
+        \sort($names);
 
-        foreach ($files as $file) {
-            $name = \basename($file);
-            try {
-                $entries[$name] = Entry::fromJson((string) \file_get_contents($file), $packages->names());
-            } catch (\InvalidArgumentException $exception) {
-                $errors[] = "{$name}: {$exception->getMessage()}";
+        foreach ($names as $name) {
+            $file = \rtrim($directory, '/') . '/' . $name;
+            if (\is_dir($file)) {
+                $errors[] = self::DIRECTORY . "/{$name}: subdirectories are not allowed";
+            } elseif (!\str_ends_with($name, '.json')) {
+                $errors[] = self::DIRECTORY . "/{$name}: only .json entry files are allowed";
+            } else {
+                try {
+                    $entries[$name] = Entry::fromJson((string) \file_get_contents($file), $packages->names());
+                } catch (\InvalidArgumentException $exception) {
+                    $errors[] = "{$name}: {$exception->getMessage()}";
+                }
             }
         }
 
         return ['entries' => $entries, 'errors' => $errors];
+    }
+
+    /**
+     * Lists the entry files a branch adds, compared with a base ref.
+     *
+     * A file that the branch only changes or deletes does not count.
+     *
+     * @return list<string>|null File names relative to the repository root,
+     *     or null when git cannot list them.
+     */
+    public static function added(string $root, string $base): ?array
+    {
+        $added = [];
+        \exec(
+            'git -C ' . \escapeshellarg($root) . ' diff --name-only --diff-filter=A '
+                . \escapeshellarg($base . '...HEAD') . ' -- ' . \escapeshellarg(self::DIRECTORY . '/*.json')
+                . ' 2>/dev/null',
+            $added,
+            $status
+        );
+
+        return $status === 0 ? $added : null;
     }
 
     /**
