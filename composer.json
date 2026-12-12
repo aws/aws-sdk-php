@@ -44,6 +44,7 @@
     "autoload-dev": {
         "psr-4": {
             "Aws\\Codegen\\Tests\\": "codegen/tests/",
+            "Aws\\Tools\\Changelog\\": "tools/changelog/",
             "Aws\\Tests\\": "tests/"
         }
     },
@@ -53,6 +54,9 @@
     "scripts": {
         "test": "phpunit",
         "license:check": "php tools/check-license-headers.php",
+        "changelog:add": "php tools/changelog/add.php",
+        "changelog:check": "php tools/changelog/check.php",
+        "changelog:compile": "php tools/changelog/compile.php",
         "static-analysis": "sh -c 'if find src codegen/src tests -type f -name \"*.php\" 2>/dev/null | grep -q .; then phpstan analyse --no-progress; else echo \"static-analysis: no PHP source yet; skipping.\"; fi'"
     }
 }

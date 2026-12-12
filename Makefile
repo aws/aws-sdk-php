@@ -9,7 +9,7 @@ SERVICE_KEEP_FILES ?= composer.json
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install autoload test integ lint static-analysis codegen generate-services license-check check clean
+.PHONY: help install autoload test integ lint static-analysis codegen generate-services license-check changelog-add changelog-check changelog-compile check clean
 .NOTPARALLEL: check
 
 help: ## List available targets
@@ -73,11 +73,21 @@ generate-services: ## Regenerate the preview services; MODELS_DIR=<dir>, FRESH=1
 license-check: ## Check source license headers
 	$(PHP) tools/check-license-headers.php
 
+changelog-add: ## Add a changelog entry; pass flags with ARGS, e.g. ARGS="--type=bugfix --packages=core --description=..."
+	$(PHP) tools/changelog/add.php $(ARGS)
+
+changelog-check: ## Validate the files in .changes/nextrelease
+	$(PHP) tools/changelog/check.php
+
+changelog-compile: ## Write entries into the changelogs; VERSION=<version>
+	$(PHP) tools/changelog/compile.php $(VERSION)
+
 check: ## Run checks used by CI
 	$(MAKE) lint
 	$(MAKE) static-analysis ARGS=
 	$(MAKE) test ARGS=
 	$(MAKE) license-check
+	$(MAKE) changelog-check
 
 clean: ## Remove generated build and test artifacts
 	rm -rf build .phpunit.cache
