@@ -22,13 +22,13 @@ AWS service is its own Composer package, and all of them share
 Install only the services you use. Preview versions are alpha, so allow alpha
 packages or name the version:
 
-```
+```bash
 composer require aws-sdk/s3:^4.0@alpha
 ```
 
 Or, for the whole project:
 
-```
+```bash
 composer config minimum-stability alpha
 composer config prefer-stable true
 composer require aws-sdk/s3
