@@ -16,12 +16,8 @@ use Aws\Core\Checksum\{
 };
 use Aws\Core\Endpoint\AwsFunctions;
 use Aws\Core\Retry\StandardRetryPlugin;
-use Aws\Core\Services\S3\Plugin\{
-    S3AddressingPlugin,
-    S3ErrorPlugin,
-    S3ResponsePlugin,
-    S3UseArnRegionPlugin
-};
+use Aws\Core\Services\S3\Plugin\S3AddressingPlugin;
+use Aws\Core\Services\S3\S3DefaultPlugins;
 use Aws\Core\UserAgent\{
     UserAgentPlugin,
     WaiterFeaturePlugin
@@ -44,7 +40,10 @@ use Smithy\Client\Endpoint\{
     EndpointResolverInterface
 };
 use Smithy\Client\Interceptor\InterceptorChain;
-use Smithy\Client\Plugin\PluginCollection;
+use Smithy\Client\Plugin\{
+    PluginCollection,
+    PluginInterface
+};
 use Smithy\Client\Protocol\{
     ProtocolResolver,
     ProtocolResolverInterface
@@ -178,15 +177,11 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
             : $model;
         $model = self::normalizeModel($model);
         $serviceId = self::resolveServiceId($model, $serviceId);
-        $isS3 = self::isS3($model, $serviceId);
-        if ($isS3) {
-            $plugins = $plugins->add(self::s3AddressingPlugin(
-                $context,
-                $endpointParameters
-            ))->add(new S3UseArnRegionPlugin());
-            if ($httpClient === null && $transport === null) {
-                $httpClient = new CurlClient(preservePath: true);
-            }
+        if (self::isS3($model, $serviceId)
+            && $httpClient === null
+            && $transport === null
+        ) {
+            $httpClient = new CurlClient(preservePath: true);
         }
         $context[self::CONFIG_OPTIONS] = [
             'region' => $region,
@@ -260,8 +255,9 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
             $model,
             self::resolveServiceId($model, $serviceId)
         )) {
-            $plugins = $plugins->add(new S3ErrorPlugin());
-            $plugins = $plugins->add(new S3ResponsePlugin());
+            foreach (self::s3Plugins($config) as $plugin) {
+                $plugins = $plugins->add($plugin);
+            }
         }
         $plugins = $plugins->add(StandardRetryPlugin::instance());
         $plugins = $plugins->add(UserAgentPlugin::instance());
@@ -519,25 +515,19 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
     }
 
     /**
-     * Build the S3 addressing plugin from the client endpoint parameters.
+     * Build the S3 plugins, reading path-style and acceleration settings
+     * from the client endpoint parameters.
      *
-     * @param array<string, mixed> $context Client context.
-     * @param array<string, mixed> $endpointParameters Client endpoint
-     *     parameter values.
+     * @return list<PluginInterface>
      */
-    private static function s3AddressingPlugin(
-        array $context,
-        array $endpointParameters
-    ): S3AddressingPlugin
+    private static function s3Plugins(AwsDynamicClientConfig $config): array
     {
-        $configured = $context[EndpointResolverInterface::CONTEXT_PARAMETERS]
-            ?? [];
-        $parameters = [
-            ...(\is_array($configured) ? $configured : []),
-            ...$endpointParameters
-        ];
+        $parameters = $config->context[
+            EndpointResolverInterface::CONTEXT_PARAMETERS
+        ] ?? [];
+        $parameters = \is_array($parameters) ? $parameters : [];
 
-        return new S3AddressingPlugin(
+        return S3DefaultPlugins::create(
             ($parameters['ForcePathStyle'] ?? false) === true,
             ($parameters['Accelerate'] ?? false) === true
         );

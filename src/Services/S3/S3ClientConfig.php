@@ -12,10 +12,7 @@ namespace Aws\Services\S3;
 use Aws\Core\Checksum\RequestChecksumCalculation;
 use Aws\Core\Checksum\ResponseChecksumValidation;
 use Aws\Core\Client\AbstractAwsClientConfig;
-use Aws\Core\Services\S3\Plugin\S3AddressingPlugin;
-use Aws\Core\Services\S3\Plugin\S3ErrorPlugin;
-use Aws\Core\Services\S3\Plugin\S3ResponsePlugin;
-use Aws\Core\Services\S3\Plugin\S3UseArnRegionPlugin;
+use Aws\Core\Services\S3\S3DefaultPlugins;
 use Aws\Services\S3\Endpoint\S3EndpointBytecode;
 use Aws\Services\S3\Endpoint\S3EndpointKeyBuilder;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
@@ -343,12 +340,7 @@ final class S3ClientConfig extends AbstractAwsClientConfig
      */
     public function getDefaultPlugins(): array
     {
-        return [
-            new S3ErrorPlugin(),
-            new S3ResponsePlugin(),
-            new S3AddressingPlugin($this->forcePathStyle, $this->accelerate),
-            new S3UseArnRegionPlugin($this->useArnRegion)
-        ];
+        return S3DefaultPlugins::create($this->forcePathStyle, $this->accelerate, $this->useArnRegion);
     }
 
     protected function getSigningName(): string

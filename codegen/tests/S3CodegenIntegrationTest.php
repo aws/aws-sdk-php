@@ -60,11 +60,7 @@ final class S3CodegenIntegrationTest extends TestCase
 
         $config = $this->content($files, 'S3ClientConfig.php');
         self::assertStringContainsString(
-            'new S3AddressingPlugin(false, false),',
-            $config
-        );
-        self::assertStringContainsString(
-            'new S3UseArnRegionPlugin(null)',
+            'return S3DefaultPlugins::create(false, false, null);',
             $config
         );
     }
