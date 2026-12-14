@@ -4,9 +4,16 @@ namespace Aws\Credentials;
 use Aws;
 use Aws\Api\DateTimeResult;
 use Aws\CacheInterface;
+use Aws\Exception\AwsException;
 use Aws\Exception\CredentialsException;
+use Aws\Exception\NoCredentialsException;
+use Aws\Exception\NonRecoverableCredentialsException;
+use Aws\Exception\NonRecoverableCredentialsExceptionInterface;
+use Aws\Exception\SsoTokenExpiredException;
+use Aws\Exception\TokenException;
 use Aws\Sts\StsClient;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 /**
  * Credential providers are functions that accept no arguments and return a
  * promise that is fulfilled with an {@see \Aws\Credentials\CredentialsInterface}
@@ -57,6 +64,30 @@ class CredentialProvider
     public const FALLBACK_REGION = 'us-east-1';
     public const REFRESH_WINDOW = 60;
 
+    // memoize() refresh settings, in seconds.
+    private const MANDATORY_REFRESH_WINDOW = 60;
+    private const MIN_BACKOFF = 60;
+    private const MIN_BACKOFF_UPPER = 90;
+    private const MAX_BACKOFF = 600;
+    private const MIN_ERROR_CACHE = 1;
+    private const MAX_ERROR_CACHE = 5;
+
+    // Sources that get the refresh lifecycle in memoize(). The SEP excludes
+    // credential_process and customer-provided providers, so credentials from
+    // any other source keep the previous behavior.
+    private const REFRESH_LIFECYCLE_SOURCES = [
+        CredentialSources::STS_ASSUME_ROLE,
+        CredentialSources::STS_WEB_ID_TOKEN,
+        CredentialSources::ENVIRONMENT_STS_WEB_ID_TOKEN,
+        CredentialSources::PROFILE_STS_WEB_ID_TOKEN,
+        CredentialSources::PROFILE_SSO,
+        CredentialSources::PROFILE_SSO_LEGACY,
+        CredentialSources::PROFILE_LOGIN,
+        CredentialSources::ECS,
+        CredentialSources::IMDS,
+        CredentialSources::COGNITO_IDENTITY,
+    ];
+
     /**
      * Create a default credential provider that
      * first checks for environment variables,
@@ -81,13 +112,13 @@ class CredentialProvider
     public static function defaultProvider(array $config = [])
     {
         $cacheable = [
-            'web_identity',
-            'sso',
-            'login',
-            'process_credentials',
-            'process_config',
-            'ecs',
-            'instance'
+            'web_identity' => true,
+            'sso' => true,
+            'login' => true,
+            'process_credentials' => false,
+            'process_config' => false,
+            'ecs' => true,
+            'instance' => true
         ];
 
         $profileName = getenv(self::ENV_PROFILE) ?: 'default';
@@ -120,18 +151,30 @@ class CredentialProvider
         if (self::shouldUseEcs()) {
             $defaultChain['ecs'] = self::ecsCredentials($config);
         } else {
-            $defaultChain['instance'] = self::instanceProfile($config);
+            $defaultChain['instance'] = self::instanceProfile($config)
+                ->withRefreshLifecycle();
         }
 
         if (isset($config['credentials'])
             && $config['credentials'] instanceof CacheInterface
         ) {
-            foreach ($cacheable as $provider) {
-                if (isset($defaultChain[$provider])) {
+            foreach ($cacheable as $provider => $usesLifecycleCache) {
+                if (!isset($defaultChain[$provider])) {
+                    continue;
+                }
+
+                $cacheKey = 'aws_cached_' . $provider . '_credentials';
+                if ($usesLifecycleCache) {
+                    $defaultChain[$provider] = self::cacheCredentials(
+                        $defaultChain[$provider],
+                        $config['credentials'],
+                        $cacheKey
+                    );
+                } else {
                     $defaultChain[$provider] = self::cache(
                         $defaultChain[$provider],
                         $config['credentials'],
-                        'aws_cached_' . $provider . '_credentials'
+                        $cacheKey
                     );
                 }
             }
@@ -176,28 +219,84 @@ class CredentialProvider
         }
 
         return function ($previousCreds = null) use ($links) {
+            // Every error moves on to the next provider, as before. These
+            // pick the error to raise when every provider fails.
+            $nonRecoverableError = null;
+            // First error from a provider that reached its credential source.
+            $sourceError = null;
             /** @var callable $parent */
             $parent = array_shift($links);
             $promise = $parent();
             while ($next = array_shift($links)) {
-                if ($next instanceof InstanceProfileProvider
-                    && $previousCreds instanceof Credentials
+                $promise = $promise->otherwise(function ($reason) use (
+                    $next,
+                    $previousCreds,
+                    &$nonRecoverableError,
+                    &$sourceError
                 ) {
-                    $promise = $promise->otherwise(
-                        function () use ($next, $previousCreds) {return $next($previousCreds);}
-                    );
-                } else {
-                    $promise = $promise->otherwise($next);
-                }
+                    if ($nonRecoverableError === null
+                        && $reason instanceof NonRecoverableCredentialsExceptionInterface
+                    ) {
+                        $nonRecoverableError = $reason;
+                    }
+                    if ($sourceError === null && self::reachedCredentialSource($reason)) {
+                        $sourceError = $reason;
+                    }
+                    if ($next instanceof InstanceProfileProvider
+                        && $previousCreds instanceof Credentials
+                    ) {
+                        return $next($previousCreds);
+                    }
+                    return $next($reason);
+                });
             }
-            return $promise;
+
+            // When every provider fails, raise the first non-recoverable error,
+            // then the first source failure (for example an STS timeout),
+            // rather than the last provider's "not configured" error.
+            return $promise->otherwise(function ($reason) use (
+                &$nonRecoverableError,
+                &$sourceError
+            ) {
+                if ($nonRecoverableError === null
+                    && $reason instanceof NonRecoverableCredentialsExceptionInterface
+                ) {
+                    $nonRecoverableError = $reason;
+                }
+                return Promise\Create::rejectionFor(
+                    $nonRecoverableError ?? $sourceError ?? $reason
+                );
+            });
         };
     }
 
     /**
-     * Wraps a credential provider and caches previously provided credentials.
+     * Returns true when a provider's rejection came from a call to its
+     * credential source (an AwsException in the chain), as opposed to the
+     * provider not being configured.
+     */
+    private static function reachedCredentialSource($reason): bool
+    {
+        for ($e = $reason; $e instanceof \Throwable; $e = $e->getPrevious()) {
+            if ($e instanceof AwsException) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Wraps a credential provider and caches the credentials it returns.
      *
-     * Ensures that cached credentials are refreshed when they expire.
+     * Refreshes the credentials before they expire, using two windows: an
+     * advisory window sized to the credential lifetime, and a 60-second
+     * mandatory window. When a refresh fails, keeps the cached credentials
+     * (even past expiry) and waits a jittered backoff before retrying. The
+     * backoff scales with the credentials remaining lifetime (1 to 10
+     * minutes), so credentials near expiry are retried sooner. The target
+     * service decides whether to accept them.
+     *
+     * State is held in closure-scoped static variables.
      *
      * @param callable $provider Credentials provider function to wrap.
      *
@@ -205,45 +304,518 @@ class CredentialProvider
      */
     public static function memoize(callable $provider)
     {
+        // Use memoize()'s backoff instead of the IMDS provider's own fallback
+        // and expiration extension. Cached credentials are still returned.
+        if ($provider instanceof InstanceProfileProvider) {
+            $provider = $provider->withRefreshLifecycle();
+        }
+
         return function () use ($provider) {
-            static $result;
-            static $isConstant;
+            // Lifecycle state, persisted across calls.
+            static $cached;
+            static $isConstant = false;
+            static $advisoryWindow;
+            static $nextRefreshAllowedAt;
+            static $cachedError;
+            static $cachedErrorExpiresAt;
+            static $fetchPromise;
+            static $refreshPromise;
+            // True when the cached credentials come from a source outside
+            // REFRESH_LIFECYCLE_SOURCES.
+            static $isLegacy = false;
+            // True when the cached IMDS credentials arrived without an
+            // expiration and were given a short one, as before.
+            static $noExpiration = false;
 
-            // Constant credentials will be returned constantly.
+            // A nested wait() or cancel() can settle a shared fetch or
+            // refresh promise before the source answers. Guzzle then skips
+            // the handlers that clear it, so drop it here. Otherwise every
+            // later call would get the same rejected promise.
+            if ($fetchPromise !== null && !Promise\Is::pending($fetchPromise)) {
+                $fetchPromise = null;
+            }
+            if ($refreshPromise !== null && !Promise\Is::pending($refreshPromise)) {
+                $refreshPromise = null;
+            }
+
+            $now = time();
+
+            // Constant credentials (no expiration) never need refreshing.
             if ($isConstant) {
-                return $result;
+                return Promise\Create::promiseFor($cached);
             }
 
-            // Create the initial promise that will be used as the cached value
-            // until it expires.
-            if (null === $result) {
-                $result = $provider();
+            // Previous behavior, for sources outside the SEP's scope.
+            // Refreshes within REFRESH_WINDOW of expiry. Concurrent callers
+            // share one refresh. A failed refresh clears the cache and
+            // raises the error.
+            if ($cached !== null && $isLegacy) {
+                if ($cached->getExpiration() - $now > self::REFRESH_WINDOW) {
+                    return Promise\Create::promiseFor($cached);
+                }
+                if ($refreshPromise !== null) {
+                    return $refreshPromise;
+                }
+
+                $refreshPromise = self::callSource($provider, $cached)
+                    ->then(
+                        function ($creds) use (
+                            &$refreshPromise,
+                            &$cached,
+                            &$isLegacy,
+                            &$isConstant,
+                            &$advisoryWindow,
+                            &$nextRefreshAllowedAt,
+                            &$cachedError,
+                            &$cachedErrorExpiresAt
+                        ) {
+                            $refreshPromise = null;
+                            if (!$creds instanceof CredentialsInterface) {
+                                $cached = null;
+                                $isLegacy = false;
+                                return new Promise\RejectedPromise(
+                                    new CredentialsException(
+                                        'The credential source did not return credentials.'
+                                    )
+                                );
+                            }
+                            $cached = $creds;
+                            $isConstant = !$creds->getExpiration();
+                            $isLegacy = !self::usesRefreshLifecycle($creds);
+                            $advisoryWindow = $isConstant || $isLegacy
+                                ? null
+                                : self::advisoryWindow($creds, time());
+                            $nextRefreshAllowedAt = null;
+                            $cachedError = null;
+                            $cachedErrorExpiresAt = null;
+                            return $creds;
+                        },
+                        function ($reason) use (&$refreshPromise, &$cached, &$isLegacy) {
+                            $refreshPromise = null;
+                            $cached = null;
+                            $isLegacy = false;
+                            return new Promise\RejectedPromise($reason);
+                        }
+                    );
+
+                return $refreshPromise;
             }
 
-            // Return credentials that could expire and refresh when needed.
-            return $result
-                ->then(function (CredentialsInterface $creds) use ($provider, &$isConstant, &$result) {
-                    // Determine if these are constant credentials.
-                    if (!$creds->getExpiration()) {
-                        $isConstant = true;
+            if ($cached !== null) {
+                $remaining = $cached->getExpiration() - $now;
+
+                // State 2: valid credentials, outside every window.
+                if ($remaining > $advisoryWindow) {
+                    return Promise\Create::promiseFor($cached);
+                }
+
+                // Backoff gate: a previous refresh failed and the backoff
+                // has not elapsed.
+                if ($nextRefreshAllowedAt !== null && $now < $nextRefreshAllowedAt) {
+                    return Promise\Create::promiseFor($cached);
+                }
+            }
+
+            // Everything below only runs when a fetch or refresh is needed.
+
+            // Handles credentials returned by the source (fresh or stale).
+            $onSourceCredentials = static function (
+                CredentialsInterface $creds,
+                bool $isInitial
+            ) use (
+                &$cached,
+                &$isConstant,
+                &$isLegacy,
+                &$noExpiration,
+                &$advisoryWindow,
+                &$nextRefreshAllowedAt,
+                &$cachedError,
+                &$cachedErrorExpiresAt
+            ) {
+                $now = time();
+
+                // The source returned credentials without an expiration.
+                if (!$creds->getExpiration()) {
+                    // IMDS keeps its previous behavior: the credentials expire
+                    // in 5 to 10 minutes and are fetched again 60 seconds
+                    // before that.
+                    if (($isInitial || $noExpiration) && self::isImds($creds)) {
+                        $noExpiration = true;
+                        $cached = self::withShortExpiration($creds, $now);
+                        $advisoryWindow = self::REFRESH_WINDOW;
+                        $nextRefreshAllowedAt = null;
+                        $cachedError = null;
+                        $cachedErrorExpiresAt = null;
+                        return $cached;
+                    }
+                    // If the cached credentials have one, it is a failed
+                    // refresh. Otherwise, cache the credentials as constant.
+                    if (!$isInitial && !$isLegacy && !$noExpiration
+                        && $cached->getExpiration()
+                    ) {
+                        $backoff = self::refreshBackoff($cached, $now);
+                        $nextRefreshAllowedAt = $now + $backoff;
+                        self::warnRefreshFailed(
+                            'Credential source returned credentials without an expiration',
+                            $backoff
+                        );
+                        return $cached;
+                    }
+                    $isConstant = true;
+                    $noExpiration = false;
+                    $cached = $creds;
+                    $cachedError = null;
+                    $cachedErrorExpiresAt = null;
+                    return $creds;
+                }
+
+                // Cached as returned, including expired credentials, to match
+                // the previous behavior for this source.
+                if (!self::usesRefreshLifecycle($creds)) {
+                    $noExpiration = false;
+                    $isLegacy = true;
+                    $cached = $creds;
+                    $advisoryWindow = null;
+                    $nextRefreshAllowedAt = null;
+                    $cachedError = null;
+                    $cachedErrorExpiresAt = null;
+                    return $creds;
+                }
+                $isLegacy = false;
+
+                // Response with already-expired credentials.
+                if ($creds->getExpiration() <= $now) {
+                    if ($isInitial) {
+                        // Initial fetch: nothing is cached to fall back on, so
+                        // return the expired credentials instead of raising and
+                        // let the service decide.
+                        $noExpiration = false;
+                        $cached = $creds;
+                        $advisoryWindow = self::advisoryWindow($creds, $now);
+                        $cachedError = null;
+                        $cachedErrorExpiresAt = null;
                         return $creds;
                     }
+                    $backoff = self::refreshBackoff($cached, $now, $noExpiration);
+                    $nextRefreshAllowedAt = $now + $backoff;
+                    self::warnRefreshFailed(
+                        'Credential source returned expired credentials',
+                        $backoff
+                    );
+                    return $cached;
+                }
 
-                    // Check if credentials are expired or will expire in 1 minute
-                    $needsRefresh = $creds->getExpiration() - time() <= self::REFRESH_WINDOW;
+                // Success: replace cache, recompute window, clear failure state.
+                $noExpiration = false;
+                $cached = $creds;
+                $advisoryWindow = self::advisoryWindow($creds, $now);
+                $nextRefreshAllowedAt = null;
+                $cachedError = null;
+                $cachedErrorExpiresAt = null;
+                return $creds;
+            };
 
-                    // Refresh if expired or expiring soon
-                    if (!$needsRefresh && !$creds->isExpired()) {
-                        return $creds;
-                    }
+            // State 1: no credentials yet. Concurrent callers share one fetch.
+            // A cached non-recoverable error is re-raised without calling the
+            // source.
+            if ($cached === null) {
+                if ($cachedError !== null && $now < $cachedErrorExpiresAt) {
+                    return Promise\Create::rejectionFor($cachedError);
+                }
+                if ($fetchPromise !== null) {
+                    return $fetchPromise;
+                }
 
-                    // Refresh the result and forward the promise.
-                    return $result = $provider($creds);
-                })
-                ->otherwise(function($reason) use (&$result) {
-                    // Cleanup rejected promise.
-                    $result = null;
+                $fetchPromise = self::callSource($provider)
+                    ->then(
+                        function ($creds) use (&$fetchPromise, $onSourceCredentials) {
+                            $fetchPromise = null;
+                            if (!$creds instanceof CredentialsInterface) {
+                                return new Promise\RejectedPromise(
+                                    new NoCredentialsException(
+                                        'Could not load credentials: the credential '
+                                        . 'source did not return credentials.'
+                                    )
+                                );
+                            }
+                            return $onSourceCredentials($creds, true);
+                        },
+                        function ($reason) use (
+                            &$fetchPromise,
+                            &$cachedError,
+                            &$cachedErrorExpiresAt
+                        ) {
+                            $fetchPromise = null;
+                            if ($reason instanceof NonRecoverableCredentialsExceptionInterface) {
+                                $cachedError = $reason;
+                                $cachedErrorExpiresAt = self::errorCacheExpiry(time());
+                                return new Promise\RejectedPromise($reason);
+                            }
+                            $message = $reason instanceof \Throwable
+                                ? 'Could not load credentials: ' . $reason->getMessage()
+                                : (string) $reason;
+                            $previous = $reason instanceof \Throwable ? $reason : null;
+                            return new Promise\RejectedPromise(
+                                new NoCredentialsException($message, 0, $previous)
+                            );
+                        }
+                    );
+
+                return $fetchPromise;
+            }
+
+            // States 3 to 5. Within the mandatory window (or expired) the
+            // caller waits for the refresh. Otherwise it is an advisory
+            // refresh and the caller gets the cached credentials if one is
+            // already in flight.
+            if ($refreshPromise !== null) {
+                return $remaining <= self::MANDATORY_REFRESH_WINDOW
+                    ? $refreshPromise
+                    : Promise\Create::promiseFor($cached);
+            }
+
+            if ($cachedError !== null && $now < $cachedErrorExpiresAt) {
+                return Promise\Create::rejectionFor($cachedError);
+            }
+
+            // Refresh failure handler. Non-recoverable errors are cached briefly
+            // and re-raised. Any other failure backs off, logs, and keeps the
+            // cached credentials.
+            $onRefreshFailure = static function ($reason) use (
+                &$cached,
+                &$noExpiration,
+                &$nextRefreshAllowedAt,
+                &$cachedError,
+                &$cachedErrorExpiresAt
+            ) {
+                $now = time();
+
+                // An expired SSO token that could not be refreshed is
+                // recoverable while the cached role credentials are valid.
+                $keepsCached = self::isExpiredSsoToken($reason)
+                    && $cached->getExpiration() !== null
+                    && $cached->getExpiration() > $now;
+
+                if ($reason instanceof NonRecoverableCredentialsExceptionInterface
+                    && !$keepsCached
+                ) {
+                    $cachedError = $reason;
+                    $cachedErrorExpiresAt = self::errorCacheExpiry($now);
                     return new Promise\RejectedPromise($reason);
+                }
+
+                $backoff = self::refreshBackoff($cached, $now, $noExpiration);
+                $nextRefreshAllowedAt = $now + $backoff;
+                $error = $reason instanceof \Throwable
+                    ? $reason->getMessage()
+                    : (string) $reason;
+                self::warnRefreshFailed($error, $backoff);
+                return $cached;
+            };
+
+            $refreshPromise = self::callSource($provider, $cached)
+                ->then(
+                    function ($creds) use (
+                        &$refreshPromise,
+                        $onSourceCredentials,
+                        $onRefreshFailure
+                    ) {
+                        $refreshPromise = null;
+                        if (!$creds instanceof CredentialsInterface) {
+                            return $onRefreshFailure(new CredentialsException(
+                                'The credential source did not return credentials.'
+                            ));
+                        }
+                        return $onSourceCredentials($creds, false);
+                    },
+                    function ($reason) use (&$refreshPromise, $onRefreshFailure) {
+                        $refreshPromise = null;
+                        return $onRefreshFailure($reason);
+                    }
+                );
+
+            return $refreshPromise;
+        };
+    }
+
+    /**
+     * Calls the credential source. A source that throws is treated the same
+     * as one that returns a rejected promise.
+     */
+    private static function callSource(callable $provider, ...$args): PromiseInterface
+    {
+        try {
+            return Promise\Create::promiseFor($provider(...$args));
+        } catch (\Throwable $e) {
+            return Promise\Create::rejectionFor($e);
+        }
+    }
+
+    /**
+     * Returns true when the error comes from an SSO token that has expired and
+     * could not be refreshed.
+     */
+    private static function isExpiredSsoToken($reason): bool
+    {
+        for ($e = $reason; $e instanceof \Throwable; $e = $e->getPrevious()) {
+            if ($e instanceof SsoTokenExpiredException) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Returns true when the credentials' source is in
+     * REFRESH_LIFECYCLE_SOURCES. Other CredentialsInterface implementations
+     * return false.
+     */
+    private static function usesRefreshLifecycle(CredentialsInterface $creds): bool
+    {
+        return $creds instanceof Credentials
+            && in_array($creds->getSource(), self::REFRESH_LIFECYCLE_SOURCES, true);
+    }
+
+    /**
+     * Returns the advisory refresh window, sized to the credential lifetime.
+     */
+    private static function advisoryWindow(CredentialsInterface $creds, int $now): int
+    {
+        $lifetime = $creds->getExpiration() - $now;
+        if ($lifetime <= 1200) {   // <= 20 min
+            return 300;             // 5 min
+        }
+        if ($lifetime < 5400) {    // > 20 and < 90 min
+            return 900;             // 15 min
+        }
+        return 3600;                // >= 90 min -> 60 min
+    }
+
+    /**
+     * Returns a random delay before retrying a failed refresh. The upper bound
+     * is half the remaining lifetime, kept between 90 seconds and 10 minutes.
+     * Credentials that arrived without an expiration use the full 1 to 10
+     * minutes.
+     */
+    private static function refreshBackoff(
+        CredentialsInterface $cached,
+        int $now,
+        bool $noExpiration = false
+    ): int
+    {
+        if ($noExpiration) {
+            return mt_rand(self::MIN_BACKOFF, self::MAX_BACKOFF);
+        }
+        $remaining = max($cached->getExpiration() - $now, 0);
+        $upper = max(
+            self::MIN_BACKOFF_UPPER,
+            min((int) ($remaining / 2), self::MAX_BACKOFF)
+        );
+        return mt_rand(self::MIN_BACKOFF, $upper);
+    }
+
+    private static function isImds(CredentialsInterface $creds): bool
+    {
+        return $creds instanceof Credentials
+            && $creds->getSource() === CredentialSources::IMDS;
+    }
+
+    /**
+     * Returns a copy that expires in 5 to 10 minutes, as the IMDS provider
+     * did before for credentials without an expiration.
+     */
+    private static function withShortExpiration(Credentials $creds, int $now): Credentials
+    {
+        return new Credentials(
+            $creds->getAccessKeyId(),
+            $creds->getSecretKey(),
+            $creds->getSecurityToken(),
+            $now + mt_rand(5, 10) * 60,
+            $creds->getAccountId(),
+            $creds->getSource()
+        );
+    }
+
+    /**
+     * Returns when a cached non-recoverable error expires.
+     */
+    private static function errorCacheExpiry(int $now): int
+    {
+        return $now + mt_rand(self::MIN_ERROR_CACHE, self::MAX_ERROR_CACHE);
+    }
+
+    private static function warnRefreshFailed($error, $backoff)
+    {
+        // Messages that end in a period would otherwise end up with two.
+        $error = rtrim((string) $error, '.');
+        $message = "Credential refresh failed: {$error}. The SDK will "
+            . "continue using cached credentials. A refresh of these "
+            . "credentials will be attempted again after {$backoff} seconds.";
+
+        try {
+            trigger_error($message, E_USER_WARNING);
+        } catch (\Throwable $e) {
+            error_log($message);
+        }
+    }
+
+    /**
+     * Loads stored credentials once so later refreshes reach the source.
+     *
+     * @param callable $provider Credentials provider function to wrap
+     * @param CacheInterface $cache Cache to store credentials
+     * @param string $cacheKey Cache key to use
+     *
+     * @return callable
+     */
+    private static function cacheCredentials(
+        callable $provider,
+        CacheInterface $cache,
+        $cacheKey
+    ) {
+        return function () use ($provider, $cache, $cacheKey) {
+            static $initialized = false;
+
+            if (!$initialized) {
+                $found = $cache->get($cacheKey);
+                // An expired entry falls through to the source, so memoize()
+                // handles it as a normal initial fetch.
+                if ($found instanceof CredentialsInterface
+                    && !$found->isExpired()
+                ) {
+                    $initialized = true;
+                    return Promise\Create::promiseFor($found);
+                }
+            }
+
+            $isInitial = !$initialized;
+            return $provider()
+                ->then(function (CredentialsInterface $creds) use (
+                    &$initialized,
+                    $cache,
+                    $cacheKey,
+                    $isInitial
+                ) {
+                    $initialized = true;
+
+                    if (!$isInitial && $creds->isExpired()) {
+                        return new Promise\RejectedPromise(
+                            new CredentialsException(
+                                'Credential source returned expired credentials'
+                            )
+                        );
+                    }
+
+                    // Same TTL as cache(). A TTL of 0 stores without expiry, so
+                    // expired credentials are returned but not stored.
+                    $expiration = $creds->getExpiration();
+                    if ($expiration === null) {
+                        $cache->set($cacheKey, $creds, 0);
+                    } elseif ($expiration - time() > 0) {
+                        $cache->set($cacheKey, $creds, $expiration - time());
+                    }
+
+                    return $creds;
                 });
         };
     }
@@ -732,6 +1304,9 @@ class CredentialProvider
                     $resolvedProfile,
                     $config['region'] ?? null
                 );
+            } catch (NonRecoverableCredentialsExceptionInterface $e) {
+                // Keep the type, such as a missing token cache file.
+                return Promise\Create::rejectionFor($e);
             } catch (\Exception $e) {
                 return self::reject(
                     "Failed to initialize login credential provider for profile '{$resolvedProfile}': " 
@@ -830,10 +1405,27 @@ class CredentialProvider
             $stsClient = self::createDefaultStsClient($sourceCredentials, $region);
         }
 
-        $result = $stsClient->assumeRole([
-            'RoleArn' => $roleArn,
-            'RoleSessionName' => $roleSessionName
-        ]);
+        try {
+            $result = $stsClient->assumeRole([
+                'RoleArn' => $roleArn,
+                'RoleSessionName' => $roleSessionName
+            ]);
+        } catch (AwsException $e) {
+            $isNonRecoverable = in_array(
+                $e->getAwsErrorCode(),
+                NonRecoverableCredentialsException::STS_NON_RECOVERABLE_ERROR_CODES,
+                true
+            );
+            if ($isNonRecoverable) {
+                throw new NonRecoverableCredentialsException(
+                    'Error in retrieving assume role credentials.',
+                    0,
+                    $e
+                );
+            }
+            throw $e;
+        }
+
         $credentials = $stsClient->createCredentials(
             $result,
             CredentialSources::STS_ASSUME_ROLE
@@ -961,6 +1553,23 @@ class CredentialProvider
     }
 
     /**
+     * Builds a rejected promise carrying a non-recoverable credentials error,
+     * used for failures that require customer action (e.g., an expired or
+     * invalid cached SSO token). The caching layer raises these immediately
+     * without applying the refresh backoff.
+     *
+     * @param string $msg
+     *
+     * @return Promise\RejectedPromise
+     */
+    private static function rejectNonRecoverable($msg)
+    {
+        return new Promise\RejectedPromise(
+            new NonRecoverableCredentialsException($msg)
+        );
+    }
+
+    /**
      * Locates shared configuration file by first checking for AWS_CONFIG,
      * then falling back to the default location.  Returns the path of the
      * resolved configuration file.
@@ -1024,7 +1633,8 @@ class CredentialProvider
             $ssoOidcClient = new Aws\SSOOIDC\SSOOIDCClient([
                 'region' => $ssoSession['sso_region'],
                 'version' => '2019-06-10',
-                'credentials' => false
+                'credentials' => false,
+                'http' => CredentialsUtils::withSourceClientTimeouts(),
             ]);
         } else {
             $ssoOidcClient = $config['ssoClient'];
@@ -1035,7 +1645,32 @@ class CredentialProvider
             $filename,
             $ssoOidcClient
         );
-        $token = $tokenPromise()->wait();
+        try {
+            $token = $tokenPromise()->wait();
+        } catch (SsoTokenExpiredException $e) {
+            // Non-recoverable here. memoize() treats it as recoverable while
+            // the cached role credentials are still valid.
+            return new Promise\RejectedPromise(
+                new NonRecoverableCredentialsException(
+                    "The SSO token for profile {$ssoProfileName} has expired "
+                    . "and could not be refreshed. Please run `aws sso login`.",
+                    0,
+                    $e
+                )
+            );
+        } catch (TokenException $e) {
+            // The cached SSO token is missing or malformed, detected
+            // client-side before calling GetRoleCredentials.
+            return new Promise\RejectedPromise(
+                new NonRecoverableCredentialsException(
+                    "Unable to load SSO token for profile {$ssoProfileName}; "
+                    . "the SSO token is missing, expired, or invalid. "
+                    . "Please run `aws sso login`.",
+                    0,
+                    $e
+                )
+            );
+        }
         $ssoCredentials = CredentialProvider::getCredentialsFromSsoService(
             $ssoProfile,
             $ssoSession['sso_region'],
@@ -1043,8 +1678,12 @@ class CredentialProvider
             $config
         );
 
-        //Expiration value is returned in epoch milliseconds. Conversion to seconds
-        $expiration = intdiv($ssoCredentials['expiration'], 1000);
+        // Expiration is returned in epoch milliseconds. It is optional in the
+        // SSO model, so a missing or 0 value means no expiration.
+        $expirationMs = $ssoCredentials['expiration'] ?? null;
+        $expiration = is_numeric($expirationMs) && $expirationMs > 0
+            ? intdiv((int) $expirationMs, 1000)
+            : null;
         return Promise\Create::promiseFor(
             new Credentials(
                 $ssoCredentials['accessKeyId'],
@@ -1083,22 +1722,22 @@ class CredentialProvider
             . ".json";
 
         if (!@is_readable($tokenLocation)) {
-            return self::reject("Unable to read token file at $tokenLocation");
+            return self::rejectNonRecoverable("Unable to read token file at $tokenLocation");
         }
         $tokenData = json_decode(file_get_contents($tokenLocation), true);
         if (empty($tokenData['accessToken']) || empty($tokenData['expiresAt'])) {
-            return self::reject(
+            return self::rejectNonRecoverable(
                 "Token file at {$tokenLocation} must contain an access token and an expiration"
             );
         }
         try {
             $expiration = (new DateTimeResult($tokenData['expiresAt']))->getTimestamp();
         } catch (\Exception $e) {
-            return self::reject("Cached SSO credentials returned an invalid expiration");
+            return self::rejectNonRecoverable("Cached SSO credentials returned an invalid expiration");
         }
         $now = time();
         if ($expiration < $now) {
-            return self::reject("Cached SSO credentials returned expired credentials");
+            return self::rejectNonRecoverable("Cached SSO credentials returned expired credentials");
         }
         $ssoCredentials = CredentialProvider::getCredentialsFromSsoService(
             $ssoProfile,
@@ -1130,16 +1769,30 @@ class CredentialProvider
             $ssoClient = new Aws\SSO\SSOClient([
                 'region' => $clientRegion,
                 'version' => '2019-06-10',
-                'credentials' => false
+                'credentials' => false,
+                'http' => CredentialsUtils::withSourceClientTimeouts(),
             ]);
         } else {
             $ssoClient = $config['ssoClient'];
         }
-        $ssoResponse = $ssoClient->getRoleCredentials([
-            'accessToken' => $accessToken,
-            'accountId' => $ssoProfile['sso_account_id'],
-            'roleName' => $ssoProfile['sso_role_name']
-        ]);
+        $ssoResponse = null;
+        try {
+            $ssoResponse = $ssoClient->getRoleCredentials([
+                'accessToken' => $accessToken,
+                'accountId' => $ssoProfile['sso_account_id'],
+                'roleName' => $ssoProfile['sso_role_name']
+            ]);
+        } catch (AwsException $e) {
+            if ($e->getAwsErrorCode() === 'UnauthorizedException') {
+                throw new NonRecoverableCredentialsException(
+                    "SSO GetRoleCredentials was unauthorized; the SSO token is "
+                    . "invalid or expired. Please run `aws sso login`.",
+                    0,
+                    $e
+                );
+            }
+            throw $e;
+        }
 
         $ssoCredentials = $ssoResponse['roleCredentials'];
         return $ssoCredentials;
@@ -1192,7 +1845,8 @@ class CredentialProvider
 
         return new StsClient([
             'credentials' => $credentials,
-            'region' => $region
+            'region' => $region,
+            'http' => CredentialsUtils::withSourceClientTimeouts(),
         ]);
     }
 }
