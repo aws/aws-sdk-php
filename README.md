@@ -1,43 +1,104 @@
 # AWS SDK for PHP V4
 
 > [!IMPORTANT]
-> This branch is under construction. It holds work in progress on the next
-> major version of the AWS SDK for PHP. Use
-> [Version 3](https://github.com/aws/aws-sdk-php/tree/master) for all
-> applications.
+> AWS SDK for PHP V4 is in developer preview. APIs can change before
+> general availability. Keep using
+> [Version 3](https://github.com/aws/aws-sdk-php/tree/master) for production
+> workloads.
 
-## Status
+V4 gives you typed clients, requests, results, errors and configuration. Each
+AWS service is its own Composer package, and all of them share
+`aws-sdk/core`. The runtime is built on
+[Smithy PHP](https://github.com/smithy-lang/smithy-php).
 
-| Area | Status |
+## Requirements
+
+- PHP 8.2 or later
+- Composer
+- AWS credentials and an AWS Region
+
+## Install
+
+Install only the services you use. Preview versions are alpha, so allow alpha
+packages or name the version:
+
+```bash
+composer require aws-sdk/s3:^4.0@alpha
+```
+
+Or, for the whole project:
+
+```bash
+composer config minimum-stability alpha
+composer config prefer-stable true
+composer require aws-sdk/s3
+```
+
+## Packages in the preview
+
+| Service | Package |
 | --- | --- |
-| SDK implementation | In progress |
-| Composer package | Unreleased |
-| API compatibility | Unstable |
-| Production support | V3 only |
+| Amazon S3 | `aws-sdk/s3` |
+| AWS STS | `aws-sdk/sts` |
+| AWS Lambda | `aws-sdk/lambda` |
+| Amazon EC2 | `aws-sdk/ec2` |
+| AWS IAM Identity Center (SSO) | `aws-sdk/sso` |
+| AWS IAM Identity Center (SSO OIDC) | `aws-sdk/sso-oidc` |
+| Amazon SES (SESv2) | `aws-sdk/sesv2` |
+| Amazon SQS | `aws-sdk/sqs` |
+| AWS IAM | `aws-sdk/iam` |
+| Amazon SNS | `aws-sdk/sns` |
 
-Code on this branch changes often. Names, signatures and behavior can change
-or be removed at any time before V4 is released.
+Two more packages support them:
 
-## Explore the proposal
+| Package | Contents |
+| --- | --- |
+| `aws-sdk/core` | Shared client code. Every service package requires it. |
+| `aws-sdk/credentials` | Credential providers that call AWS: assume role, web identity and IAM Identity Center sessions. |
 
-The V4 design preview lives in
-[pull request #3408](https://github.com/aws/aws-sdk-php/pull/3408). Its pages
-describe the proposed developer experience:
+## Make your first call
 
-- [Design overview](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/design-overview.md)
-- [Client configuration](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/client-configuration.md)
-- [Typed operations](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/typed-operations.md)
-- [Concurrency](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/concurrency.md)
-- [Credentials and regions](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/credentials-and-regions.md)
-- [Per-request and HTTP configuration](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/request-configuration.md)
-- [Streaming and checksums](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/streaming-and-checksums.md)
-- [Pagination and waiters](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/pagination-and-waiters.md)
-- [Errors and retries](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/errors-and-retries.md)
-- [Inspecting requests and responses](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/interceptors.md)
-- [Extensibility and testing](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/extensibility-and-testing.md)
-- [Migration from V3](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/migration-from-v3.md)
-- [Feature coverage and open design areas](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/feature-coverage.md)
-- [Illustrative examples](https://github.com/aws/aws-sdk-php/blob/docs-v4-preview/docs/examples/README.md)
+```php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
+use Aws\Services\S3\Input\PutObjectRequest;
+use Aws\Services\S3\S3Client;
+use Aws\Services\S3\S3ClientConfig;
+
+$s3 = new S3Client(new S3ClientConfig(region: 'us-west-2'));
+
+foreach ($s3->listBuckets()->buckets ?? [] as $bucket) {
+    echo $bucket->name . PHP_EOL;
+}
+
+$s3->putObject(new PutObjectRequest(
+    bucket: 'amzn-s3-demo-bucket',
+    key: 'hello.txt',
+    body: 'Hello from PHP!',
+));
+```
+
+Credentials come from the default chain: environment variables, the shared
+`~/.aws/config` and `~/.aws/credentials` files, web identity, IAM Identity
+Center sessions, assume role, a credential process, container credentials and
+Amazon EC2 instance metadata.
+
+## Not supported in the preview
+
+- **Other services.** Only the ten services above are included.
+- **Event streams**, such as Lambda response streaming.
+- **Presigned URLs.**
+- **High-level S3 helpers.**
+- **SigV4a signing.**
+- **S3 Express.**
+- **Retry modes `adaptive` and `legacy`.** Only `standard` is accepted.
+- **Legacy IAM Identity Center profiles.** Profiles with `sso_start_url` and
+  no `sso_session` fail with an error. Only the `sso_session` format works.
+- **Login credentials** (`aws login`).
+- **Other `credential_source` values.** Assume role profiles accept
+  `Environment`, `Ec2InstanceMetadata` and `EcsContainer`.
 
 ## Share feedback
 
