@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.414.0 - 2026-12-14
 
 * `Aws\Credentials` - Added a refresh lifecycle to CredentialProvider::memoize() for STS, web identity, SSO, Login, ECS, IMDS and Cognito credentials. A failed refresh now keeps the cached credentials and retries after a backoff, and non-recoverable errors are raised immediately by memoize(). CredentialProvider::memoize(CredentialProvider::instanceProfile()) now uses this backoff instead of extending expired IMDS credentials. Credential source clients now use a 2-second connect timeout and a 30-second request timeout.
 * `Aws\InspectorScan` - Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
