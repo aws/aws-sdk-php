@@ -155,7 +155,9 @@ class RateLimiter
             $time = $provider();
             return $time;
         }
-        return microtime(true);
+        // A monotonic clock: the limiter only measures elapsed time, and the
+        // time of day can be set back while the process runs.
+        return hrtime(true) / 1e9;
     }
 
     private function updateMeasuredRate()
