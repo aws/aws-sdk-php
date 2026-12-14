@@ -89,9 +89,6 @@ Amazon EC2 instance metadata.
 
 - **Other services.** Only the ten services above are included.
 - **Event streams**, such as Lambda response streaming.
-- **Streaming bodies in the dynamic client.** `AwsDynamicClient` rejects
-  operations with a streaming input or output member. Generated clients
-  support streaming bodies.
 - **Presigned URLs.**
 - **High-level S3 helpers.**
 - **SigV4a signing.**
