@@ -55,6 +55,15 @@
       "output_token": "NextMarker",
       "result_key": "HostedZones"
     },
+    "ListHostedZonesByVPC": {
+      "input_token": "NextToken",
+      "limit_key": "MaxItems",
+      "non_aggregate_keys": [
+        "MaxItems"
+      ],
+      "output_token": "NextToken",
+      "result_key": "HostedZoneSummaries"
+    },
     "ListQueryLoggingConfigs": {
       "input_token": "NextToken",
       "limit_key": "MaxResults",

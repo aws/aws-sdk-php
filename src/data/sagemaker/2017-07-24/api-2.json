@@ -12772,7 +12772,8 @@
         "SessionChainingConfig":{"shape":"SessionChainingConfig"},
         "ServerlessJobConfig":{"shape":"ServerlessJobConfig"},
         "MlflowConfig":{"shape":"MlflowConfig"},
-        "ModelPackageConfig":{"shape":"ModelPackageConfig"}
+        "ModelPackageConfig":{"shape":"ModelPackageConfig"},
+        "DetailedObservabilityConfig":{"shape":"DetailedObservabilityConfig"}
       }
     },
     "CreateTrainingJobResponse":{
@@ -13297,6 +13298,21 @@
       "required":["DatasetArn"],
       "members":{
         "DatasetArn":{"shape":"HubDataSetArn"}
+      }
+    },
+    "DcgmMetricLevel":{
+      "type":"string",
+      "enum":[
+        "DISABLED",
+        "BASIC",
+        "ADVANCED"
+      ]
+    },
+    "DcgmMetrics":{
+      "type":"structure",
+      "required":["MetricLevel"],
+      "members":{
+        "MetricLevel":{"shape":"DcgmMetricLevel"}
       }
     },
     "DebugHookConfig":{
@@ -16625,7 +16641,8 @@
         "ModelPackageConfig":{"shape":"ModelPackageConfig"},
         "MlflowDetails":{"shape":"MlflowDetails"},
         "ProgressInfo":{"shape":"TrainingProgressInfo"},
-        "OutputModelPackageArn":{"shape":"ModelPackageArn"}
+        "OutputModelPackageArn":{"shape":"ModelPackageArn"},
+        "DetailedObservabilityConfig":{"shape":"DetailedObservabilityConfig"}
       }
     },
     "DescribeTrainingPlanExtensionHistoryRequest":{
@@ -16939,6 +16956,15 @@
         "Completed",
         "Failed"
       ]
+    },
+    "DetailedObservabilityConfig":{
+      "type":"structure",
+      "members":{
+        "DcgmMetrics":{"shape":"DcgmMetrics"},
+        "HostMetrics":{"shape":"HostMetrics"},
+        "NcclMetrics":{"shape":"NcclMetrics"},
+        "NetworkMetrics":{"shape":"NetworkMetrics"}
+      }
     },
     "Device":{
       "type":"structure",
@@ -19655,6 +19681,21 @@
       "min":0
     },
     "Horovod":{"type":"boolean"},
+    "HostMetricLevel":{
+      "type":"string",
+      "enum":[
+        "DISABLED",
+        "BASIC",
+        "ADVANCED"
+      ]
+    },
+    "HostMetrics":{
+      "type":"structure",
+      "required":["MetricLevel"],
+      "members":{
+        "MetricLevel":{"shape":"HostMetricLevel"}
+      }
+    },
     "HubAccessConfig":{
       "type":"structure",
       "required":["HubContentArn"],
@@ -27479,6 +27520,20 @@
       "min":0,
       "pattern":"[a-zA-Z0-9\\-]+"
     },
+    "NcclMetricLevel":{
+      "type":"string",
+      "enum":[
+        "DISABLED",
+        "ENABLED"
+      ]
+    },
+    "NcclMetrics":{
+      "type":"structure",
+      "required":["MetricLevel"],
+      "members":{
+        "MetricLevel":{"shape":"NcclMetricLevel"}
+      }
+    },
     "NeoVpcConfig":{
       "type":"structure",
       "required":[
@@ -27546,6 +27601,20 @@
       }
     },
     "NetworkInterfaceId":{"type":"string"},
+    "NetworkMetricLevel":{
+      "type":"string",
+      "enum":[
+        "DISABLED",
+        "ENABLED"
+      ]
+    },
+    "NetworkMetrics":{
+      "type":"structure",
+      "required":["MetricLevel"],
+      "members":{
+        "MetricLevel":{"shape":"NetworkMetricLevel"}
+      }
+    },
     "NextToken":{
       "type":"string",
       "max":8192,

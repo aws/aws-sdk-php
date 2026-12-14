@@ -5388,7 +5388,8 @@
         "ActiveCertificateAuthority",
         "TrustedCertificateAuthorities",
         "CertificateAuthorityId",
-        "SigningStatus"
+        "SigningStatus",
+        "PreviousPlatformVersion"
       ]
     },
     "UpdateParams":{
@@ -5476,7 +5477,8 @@
         "ControlPlaneEgressUpdate",
         "VersionRollback",
         "ControlPlaneComponentConfigUpdate",
-        "CertificateAuthorityUpdate"
+        "CertificateAuthorityUpdate",
+        "PlatformVersionUpdate"
       ]
     },
     "UpgradePolicyRequest":{

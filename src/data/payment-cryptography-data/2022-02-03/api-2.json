@@ -761,7 +761,8 @@
       "members":{
         "KeyArn":{"shape":"KeyArn"},
         "KeyCheckValue":{"shape":"KeyCheckValue"},
-        "CipherText":{"shape":"CipherTextType"}
+        "CipherText":{"shape":"CipherTextType"},
+        "RandomValue":{"shape":"ZkaRandomValue"}
       }
     },
     "EncryptedPinBlockType":{
@@ -777,7 +778,9 @@
         "Symmetric":{"shape":"SymmetricEncryptionAttributes"},
         "Asymmetric":{"shape":"AsymmetricEncryptionAttributes"},
         "Dukpt":{"shape":"DukptEncryptionAttributes"},
-        "Emv":{"shape":"EmvEncryptionAttributes"}
+        "Emv":{"shape":"EmvEncryptionAttributes"},
+        "ZkaEncrypt":{"shape":"ZkaEncryptAttributes"},
+        "ZkaDecrypt":{"shape":"ZkaDecryptAttributes"}
       },
       "union":true
     },
@@ -946,7 +949,8 @@
       "members":{
         "KeyArn":{"shape":"KeyArn"},
         "KeyCheckValue":{"shape":"KeyCheckValue"},
-        "Mac":{"shape":"MacOutputType"}
+        "Mac":{"shape":"MacOutputType"},
+        "RandomValue":{"shape":"ZkaRandomValue"}
       }
     },
     "GeneratePinDataInput":{
@@ -1130,6 +1134,13 @@
       },
       "union":true
     },
+    "IncomingZkaPekDerivationAttributes":{
+      "type":"structure",
+      "required":["RandomValue"],
+      "members":{
+        "RandomValue":{"shape":"ZkaRandomValue"}
+      }
+    },
     "InitializationVectorType":{
       "type":"string",
       "max":32,
@@ -1276,6 +1287,25 @@
         "SessionKeyDerivationValue":{"shape":"SessionKeyDerivationValue"}
       }
     },
+    "MacAlgorithmZkaGenerate":{
+      "type":"structure",
+      "required":["Algorithm"],
+      "members":{
+        "Algorithm":{"shape":"ZkaMacAlgorithm"},
+        "RandomValue":{"shape":"ZkaRandomValue"}
+      }
+    },
+    "MacAlgorithmZkaVerify":{
+      "type":"structure",
+      "required":[
+        "Algorithm",
+        "RandomValue"
+      ],
+      "members":{
+        "Algorithm":{"shape":"ZkaMacAlgorithm"},
+        "RandomValue":{"shape":"ZkaRandomValue"}
+      }
+    },
     "MacAttributes":{
       "type":"structure",
       "members":{
@@ -1283,7 +1313,9 @@
         "EmvMac":{"shape":"MacAlgorithmEmv"},
         "DukptIso9797Algorithm1":{"shape":"MacAlgorithmDukpt"},
         "DukptIso9797Algorithm3":{"shape":"MacAlgorithmDukpt"},
-        "DukptCmac":{"shape":"MacAlgorithmDukpt"}
+        "DukptCmac":{"shape":"MacAlgorithmDukpt"},
+        "ZkaGenerate":{"shape":"MacAlgorithmZkaGenerate"},
+        "ZkaVerify":{"shape":"MacAlgorithmZkaVerify"}
       },
       "union":true
     },
@@ -1348,6 +1380,12 @@
       "required":["WrappingKeyIdentifier"],
       "members":{
         "WrappingKeyIdentifier":{"shape":"KeyArnOrKeyAliasType"}
+      }
+    },
+    "OutgoingZkaPekDerivationAttributes":{
+      "type":"structure",
+      "members":{
+        "RandomValue":{"shape":"ZkaRandomValue"}
       }
     },
     "PaddingType":{
@@ -1778,7 +1816,9 @@
         "OutgoingDukptAttributes":{"shape":"DukptDerivationAttributes"},
         "IncomingWrappedKey":{"shape":"WrappedKey"},
         "OutgoingWrappedKey":{"shape":"WrappedKey"},
-        "IncomingAs2805Attributes":{"shape":"As2805PekDerivationAttributes"}
+        "IncomingAs2805Attributes":{"shape":"As2805PekDerivationAttributes"},
+        "IncomingZkaAttributes":{"shape":"IncomingZkaPekDerivationAttributes"},
+        "OutgoingZkaAttributes":{"shape":"OutgoingZkaPekDerivationAttributes"}
       }
     },
     "TranslatePinDataOutput":{
@@ -1791,7 +1831,8 @@
       "members":{
         "PinBlock":{"shape":"EncryptedPinBlockType"},
         "KeyArn":{"shape":"KeyArn"},
-        "KeyCheckValue":{"shape":"KeyCheckValue"}
+        "KeyCheckValue":{"shape":"KeyCheckValue"},
+        "RandomValue":{"shape":"ZkaRandomValue"}
       }
     },
     "TranslationIsoFormats":{
@@ -2101,6 +2142,42 @@
         "KeyCheckValue":{"shape":"KeyCheckValue"},
         "WrappedKeyMaterialFormat":{"shape":"WrappedKeyMaterialFormat"}
       }
+    },
+    "ZkaDecryptAttributes":{
+      "type":"structure",
+      "required":[
+        "Mode",
+        "RandomValue"
+      ],
+      "members":{
+        "Mode":{"shape":"ZkaEncryptionMode"},
+        "RandomValue":{"shape":"ZkaRandomValue"},
+        "InitializationVector":{"shape":"InitializationVectorType"}
+      }
+    },
+    "ZkaEncryptAttributes":{
+      "type":"structure",
+      "required":["Mode"],
+      "members":{
+        "Mode":{"shape":"ZkaEncryptionMode"},
+        "RandomValue":{"shape":"ZkaRandomValue"},
+        "InitializationVector":{"shape":"InitializationVectorType"}
+      }
+    },
+    "ZkaEncryptionMode":{
+      "type":"string",
+      "enum":["CBC"]
+    },
+    "ZkaMacAlgorithm":{
+      "type":"string",
+      "enum":["ISO9797_ALGORITHM3"]
+    },
+    "ZkaRandomValue":{
+      "type":"string",
+      "max":32,
+      "min":32,
+      "pattern":"[0-9a-fA-F]{32}",
+      "sensitive":true
     }
   }
 }

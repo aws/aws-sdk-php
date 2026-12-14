@@ -173,6 +173,42 @@
         {"shape":"AccessDeniedException"}
       ]
     },
+    "CreateTestTemplate":{
+      "name":"CreateTestTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v2/create-test-template",
+        "responseCode":200
+      },
+      "input":{"shape":"CreateTestTemplateRequest"},
+      "output":{"shape":"CreateTestTemplateResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ]
+    },
+    "CreateTestTemplateVersion":{
+      "name":"CreateTestTemplateVersion",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v2/create-test-template-version",
+        "responseCode":200
+      },
+      "input":{"shape":"CreateTestTemplateVersionRequest"},
+      "output":{"shape":"CreateTestTemplateVersionResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ]
+    },
     "CreateUserJourney":{
       "name":"CreateUserJourney",
       "http":{
@@ -341,6 +377,25 @@
         {"shape":"ConflictException"},
         {"shape":"AccessDeniedException"}
       ]
+    },
+    "DeleteTestTemplate":{
+      "name":"DeleteTestTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v2/delete-test-template",
+        "responseCode":200
+      },
+      "input":{"shape":"DeleteTestTemplateRequest"},
+      "output":{"shape":"DeleteTestTemplateResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "idempotent":true
     },
     "DeleteUserJourney":{
       "name":"DeleteUserJourney",
@@ -990,6 +1045,24 @@
       ],
       "readonly":true
     },
+    "ListTestTemplateVersions":{
+      "name":"ListTestTemplateVersions",
+      "http":{
+        "method":"GET",
+        "requestUri":"/v2/list-test-template-versions",
+        "responseCode":200
+      },
+      "input":{"shape":"ListTestTemplateVersionsRequest"},
+      "output":{"shape":"ListTestTemplateVersionsResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "readonly":true
+    },
     "ListTestTemplates":{
       "name":"ListTestTemplates",
       "http":{
@@ -1314,6 +1387,24 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ValidationException"},
         {"shape":"ConflictException"},
+        {"shape":"AccessDeniedException"}
+      ]
+    },
+    "UpdateTestTemplate":{
+      "name":"UpdateTestTemplate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v2/update-test-template",
+        "responseCode":200
+      },
+      "input":{"shape":"UpdateTestTemplateRequest"},
+      "output":{"shape":"UpdateTestTemplateResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
         {"shape":"AccessDeniedException"}
       ]
     },
@@ -1698,6 +1789,7 @@
       "members":{
         "serviceArn":{"shape":"Arn"},
         "reportType":{"shape":"ReportType"},
+        "testRunId":{"shape":"TestRunId"},
         "clientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
@@ -1823,7 +1915,8 @@
         "loggingConfiguration":{"shape":"LoggingConfiguration"},
         "stopConditions":{"shape":"StopConditionList"},
         "roleName":{"shape":"IamRoleName"},
-        "parameters":{"shape":"TestParameters"}
+        "parameters":{"shape":"TestParameters"},
+        "testTemplateVersion":{"shape":"TestTemplateVersionId"}
       }
     },
     "CreateTestResponse":{
@@ -1831,6 +1924,57 @@
       "required":["test"],
       "members":{
         "test":{"shape":"Test"}
+      }
+    },
+    "CreateTestTemplateRequest":{
+      "type":"structure",
+      "required":[
+        "name",
+        "description",
+        "testBoundary",
+        "evaluationCriteria",
+        "actions"
+      ],
+      "members":{
+        "name":{"shape":"EntityName"},
+        "description":{"shape":"EntityDescription"},
+        "testBoundary":{"shape":"TestTemplateTestBoundary"},
+        "evaluationCriteria":{"shape":"TestTemplateEvaluationCriteria"},
+        "actions":{"shape":"TestTemplateActionInputsList"},
+        "tags":{"shape":"TagMap"},
+        "sharingEnabled":{"shape":"Boolean"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateTestTemplateResponse":{
+      "type":"structure",
+      "required":["testTemplate"],
+      "members":{
+        "testTemplate":{"shape":"TestTemplate"}
+      }
+    },
+    "CreateTestTemplateVersionRequest":{
+      "type":"structure",
+      "required":["testTemplateArn"],
+      "members":{
+        "testTemplateArn":{"shape":"ServiceOwnedArn"},
+        "evaluationCriteria":{"shape":"TestTemplateEvaluationCriteria"},
+        "actions":{"shape":"TestTemplateActionInputsList"},
+        "versionDescription":{"shape":"EntityDescription"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateTestTemplateVersionResponse":{
+      "type":"structure",
+      "required":["testTemplate"],
+      "members":{
+        "testTemplate":{"shape":"TestTemplate"}
       }
     },
     "CreateUserJourneyRequest":{
@@ -2040,6 +2184,20 @@
     "DeleteTestSourcesResponse":{
       "type":"structure",
       "members":{}
+    },
+    "DeleteTestTemplateRequest":{
+      "type":"structure",
+      "required":["testTemplateArn"],
+      "members":{
+        "testTemplateArn":{"shape":"ServiceOwnedArn"}
+      }
+    },
+    "DeleteTestTemplateResponse":{
+      "type":"structure",
+      "required":["testTemplateArn"],
+      "members":{
+        "testTemplateArn":{"shape":"ServiceOwnedArn"}
+      }
     },
     "DeleteUserJourneyRequest":{
       "type":"structure",
@@ -2767,6 +2925,11 @@
           "shape":"ServiceOwnedArn",
           "location":"querystring",
           "locationName":"testTemplateArn"
+        },
+        "testTemplateVersion":{
+          "shape":"TestTemplateVersionId",
+          "location":"querystring",
+          "locationName":"testTemplateVersion"
         }
       }
     },
@@ -3879,9 +4042,43 @@
         "nextToken":{"shape":"NextToken"}
       }
     },
+    "ListTestTemplateVersionsRequest":{
+      "type":"structure",
+      "required":["testTemplateArn"],
+      "members":{
+        "testTemplateArn":{
+          "shape":"ServiceOwnedArn",
+          "location":"querystring",
+          "locationName":"testTemplateArn"
+        },
+        "maxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListTestTemplateVersionsResponse":{
+      "type":"structure",
+      "required":["testTemplateVersions"],
+      "members":{
+        "testTemplateVersions":{"shape":"TestTemplateVersionSummaryList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
     "ListTestTemplatesRequest":{
       "type":"structure",
       "members":{
+        "source":{
+          "shape":"TestTemplateSource",
+          "location":"querystring",
+          "locationName":"source"
+        },
         "maxResults":{
           "shape":"MaxResults",
           "location":"querystring",
@@ -5600,6 +5797,7 @@
       "members":{
         "testId":{"shape":"TestId"},
         "testTemplateArn":{"shape":"ServiceOwnedArn"},
+        "testTemplateVersion":{"shape":"TestTemplateVersionId"},
         "serviceArn":{"shape":"Arn"},
         "name":{"shape":"String"},
         "actions":{"shape":"TestActionList"},
@@ -5607,6 +5805,9 @@
         "stopConditions":{"shape":"StopConditionList"},
         "roleName":{"shape":"IamRoleName"},
         "parameters":{"shape":"TestParameters"},
+        "evaluationCriteria":{"shape":"TestEvaluationCriteria"},
+        "testBoundary":{"shape":"TestBoundary"},
+        "maxDurationInMinutes":{"shape":"Integer"},
         "totalTestRuns":{"shape":"Integer"},
         "successfulTestRuns":{"shape":"Integer"},
         "creationTime":{"shape":"Timestamp"}
@@ -5621,12 +5822,30 @@
       "members":{
         "actionId":{"shape":"String"},
         "description":{"shape":"String"},
-        "resourceType":{"shape":"String"}
+        "resourceType":{"shape":"String"},
+        "actionName":{"shape":"TestTemplateActionName"},
+        "parameters":{"shape":"TestTemplateActionParameters"},
+        "startAfter":{"shape":"TestTemplateActionStartAfterList"}
       }
     },
     "TestActionList":{
       "type":"list",
       "member":{"shape":"TestAction"}
+    },
+    "TestBoundary":{
+      "type":"string",
+      "enum":[
+        "MULTI_REGION",
+        "AVAILABILITY_ZONE",
+        "REGION"
+      ]
+    },
+    "TestEvaluationCriteria":{
+      "type":"string",
+      "enum":[
+        "RTO",
+        "SUSTAINED_HEALTH"
+      ]
     },
     "TestId":{
       "type":"string",
@@ -5658,12 +5877,14 @@
         "experiments":{"shape":"ExperimentDetailsList"},
         "eventCount":{"shape":"Integer"},
         "parameters":{"shape":"TestParameters"},
+        "maxDurationInMinutes":{"shape":"Integer"},
         "errorMessage":{"shape":"String"},
         "reasonCode":{"shape":"TestRunReasonCode"},
         "stopConditions":{"shape":"StopConditionList"},
         "loggingConfiguration":{"shape":"LoggingConfiguration"},
         "roleName":{"shape":"IamRoleName"},
         "testTemplateArn":{"shape":"ServiceOwnedArn"},
+        "testTemplateVersion":{"shape":"TestTemplateVersionId"},
         "reportConfiguration":{"shape":"TestRunReportConfiguration"},
         "policy":{"shape":"TestRunPolicySnapshot"},
         "effectivePolicyValues":{"shape":"TestRunEffectivePolicyValues"},
@@ -5988,6 +6209,7 @@
         "startedAt":{"shape":"Timestamp"},
         "endedAt":{"shape":"Timestamp"},
         "testTemplateArn":{"shape":"ServiceOwnedArn"},
+        "testTemplateVersion":{"shape":"TestTemplateVersionId"},
         "serviceArn":{"shape":"Arn"},
         "errorMessage":{"shape":"String"},
         "reasonCode":{"shape":"TestRunReasonCode"},
@@ -6054,6 +6276,7 @@
       "members":{
         "testId":{"shape":"TestId"},
         "testTemplateArn":{"shape":"ServiceOwnedArn"},
+        "testTemplateVersion":{"shape":"TestTemplateVersionId"},
         "serviceArn":{"shape":"Arn"},
         "totalTestRuns":{"shape":"Integer"},
         "successfulTestRuns":{"shape":"Integer"},
@@ -6073,10 +6296,83 @@
       "members":{
         "testTemplateArn":{"shape":"ServiceOwnedArn"},
         "name":{"shape":"String"},
+        "testBoundary":{"shape":"TestTemplateTestBoundary"},
+        "evaluationCriteria":{"shape":"TestTemplateEvaluationCriteria"},
         "description":{"shape":"String"},
+        "versionDescription":{"shape":"String"},
         "parameters":{"shape":"TestTemplateParameterList"},
-        "actions":{"shape":"TestActionList"}
+        "actions":{"shape":"TestActionList"},
+        "maxDurationInMinutes":{"shape":"Integer"},
+        "version":{"shape":"TestTemplateVersionId"},
+        "createdAt":{"shape":"Timestamp"},
+        "updatedAt":{"shape":"Timestamp"},
+        "versionCreatedAt":{"shape":"Timestamp"},
+        "tags":{"shape":"TagMap"},
+        "sharingEnabled":{"shape":"Boolean"},
+        "organizationId":{"shape":"OrganizationId"}
       }
+    },
+    "TestTemplateActionId":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"\\S{1,255}"
+    },
+    "TestTemplateActionInput":{
+      "type":"structure",
+      "required":[
+        "actionName",
+        "actionId"
+      ],
+      "members":{
+        "actionName":{"shape":"TestTemplateActionName"},
+        "actionId":{"shape":"TestTemplateActionId"},
+        "parameters":{"shape":"TestTemplateActionParameters"},
+        "startAfter":{"shape":"TestTemplateActionStartAfterList"}
+      }
+    },
+    "TestTemplateActionInputsList":{
+      "type":"list",
+      "member":{"shape":"TestTemplateActionInput"},
+      "max":10,
+      "min":0
+    },
+    "TestTemplateActionName":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"\\S{1,255}"
+    },
+    "TestTemplateActionParamKey":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"\\S{1,255}"
+    },
+    "TestTemplateActionParamValue":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "TestTemplateActionParameters":{
+      "type":"map",
+      "key":{"shape":"TestTemplateActionParamKey"},
+      "value":{"shape":"TestTemplateActionParamValue"},
+      "max":60,
+      "min":0
+    },
+    "TestTemplateActionStartAfterList":{
+      "type":"list",
+      "member":{"shape":"TestTemplateActionName"},
+      "max":9,
+      "min":0
+    },
+    "TestTemplateEvaluationCriteria":{
+      "type":"string",
+      "enum":[
+        "RTO",
+        "SUSTAINED_HEALTH"
+      ]
     },
     "TestTemplateParameter":{
       "type":"structure",
@@ -6098,6 +6394,14 @@
       "type":"list",
       "member":{"shape":"TestTemplateParameter"}
     },
+    "TestTemplateSource":{
+      "type":"string",
+      "enum":[
+        "AWS",
+        "SELF",
+        "CROSS_ACCOUNT"
+      ]
+    },
     "TestTemplateSummary":{
       "type":"structure",
       "required":[
@@ -6108,12 +6412,49 @@
       "members":{
         "testTemplateArn":{"shape":"ServiceOwnedArn"},
         "name":{"shape":"String"},
-        "description":{"shape":"String"}
+        "description":{"shape":"String"},
+        "testBoundary":{"shape":"TestTemplateTestBoundary"},
+        "latestVersion":{"shape":"TestTemplateVersionId"},
+        "source":{"shape":"TestTemplateSource"},
+        "createdAt":{"shape":"Timestamp"},
+        "sharingEnabled":{"shape":"Boolean"},
+        "organizationId":{"shape":"OrganizationId"}
       }
     },
     "TestTemplateSummaryList":{
       "type":"list",
       "member":{"shape":"TestTemplateSummary"}
+    },
+    "TestTemplateTestBoundary":{
+      "type":"string",
+      "enum":[
+        "MULTI_REGION",
+        "AVAILABILITY_ZONE",
+        "REGION"
+      ]
+    },
+    "TestTemplateVersionId":{
+      "type":"string",
+      "pattern":"[1-9][0-9]{0,9}"
+    },
+    "TestTemplateVersionSummary":{
+      "type":"structure",
+      "required":[
+        "testTemplateArn",
+        "name"
+      ],
+      "members":{
+        "testTemplateArn":{"shape":"ServiceOwnedArn"},
+        "name":{"shape":"String"},
+        "description":{"shape":"String"},
+        "versionDescription":{"shape":"String"},
+        "versionCreatedAt":{"shape":"Timestamp"},
+        "version":{"shape":"TestTemplateVersionId"}
+      }
+    },
+    "TestTemplateVersionSummaryList":{
+      "type":"list",
+      "member":{"shape":"TestTemplateVersionSummary"}
     },
     "TestingRecommendation":{
       "type":"structure",
@@ -6340,7 +6681,8 @@
         "loggingConfiguration":{"shape":"LoggingConfiguration"},
         "stopConditions":{"shape":"StopConditionList"},
         "roleName":{"shape":"IamRoleName"},
-        "parameters":{"shape":"TestParameters"}
+        "parameters":{"shape":"TestParameters"},
+        "testTemplateVersion":{"shape":"TestTemplateVersionId"}
       }
     },
     "UpdateTestResponse":{
@@ -6348,6 +6690,22 @@
       "required":["test"],
       "members":{
         "test":{"shape":"Test"}
+      }
+    },
+    "UpdateTestTemplateRequest":{
+      "type":"structure",
+      "required":["testTemplateArn"],
+      "members":{
+        "testTemplateArn":{"shape":"ServiceOwnedArn"},
+        "description":{"shape":"EntityDescription"},
+        "sharingEnabled":{"shape":"Boolean"}
+      }
+    },
+    "UpdateTestTemplateResponse":{
+      "type":"structure",
+      "required":["testTemplate"],
+      "members":{
+        "testTemplate":{"shape":"TestTemplate"}
       }
     },
     "UpdateUserJourneyRequest":{

@@ -1483,11 +1483,41 @@
         "Value":{"shape":"ContainerAttributeValue"}
       }
     },
+    "ContainerAttributeFilterGroup":{
+      "type":"structure",
+      "members":{
+        "AttributeFilters":{"shape":"ContainerAttributePredicates"}
+      }
+    },
+    "ContainerAttributeFilterGroups":{
+      "type":"list",
+      "member":{"shape":"ContainerAttributeFilterGroup"},
+      "max":10
+    },
     "ContainerAttributeKey":{
       "type":"string",
       "max":256,
       "min":1,
       "pattern":"\\S+"
+    },
+    "ContainerAttributeNegated":{"type":"boolean"},
+    "ContainerAttributePredicate":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Value"
+      ],
+      "members":{
+        "Key":{"shape":"ContainerAttributeKey"},
+        "Value":{"shape":"ContainerAttributeValue"},
+        "Negated":{"shape":"ContainerAttributeNegated"}
+      }
+    },
+    "ContainerAttributePredicates":{
+      "type":"list",
+      "member":{"shape":"ContainerAttributePredicate"},
+      "max":10,
+      "min":1
     },
     "ContainerAttributeValue":{
       "type":"string",
@@ -1504,7 +1534,8 @@
       "required":["ClusterArn"],
       "members":{
         "ClusterArn":{"shape":"ResourceArn"},
-        "AttributeFilters":{"shape":"ContainerAttributes"}
+        "AttributeFilters":{"shape":"ContainerAttributes"},
+        "AttributeFilterGroups":{"shape":"ContainerAttributeFilterGroups"}
       }
     },
     "ContainerMonitoringConfigurations":{

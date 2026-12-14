@@ -1235,6 +1235,7 @@
       "errors":[
         {"shape":"ValidationException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"ServiceQuotaExceededException"},
@@ -1866,7 +1867,8 @@
         "customDomainName":{"shape":"ServiceCustomDomainName"},
         "certificateArn":{"shape":"CertificateArn"},
         "authType":{"shape":"AuthType"},
-        "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"}
+        "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"},
+        "maxRequestDurationSeconds":{"shape":"MaxRequestDurationSeconds"}
       }
     },
     "CreateServiceResponse":{
@@ -1880,6 +1882,7 @@
         "status":{"shape":"ServiceStatus"},
         "authType":{"shape":"AuthType"},
         "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"},
+        "maxRequestDurationSeconds":{"shape":"MaxRequestDurationSeconds"},
         "dnsEntry":{"shape":"DnsEntry"}
       }
     },
@@ -2689,6 +2692,7 @@
         "status":{"shape":"ServiceStatus"},
         "authType":{"shape":"AuthType"},
         "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"},
+        "maxRequestDurationSeconds":{"shape":"MaxRequestDurationSeconds"},
         "failureCode":{"shape":"FailureCode"},
         "failureMessage":{"shape":"FailureMessage"}
       }
@@ -3443,6 +3447,12 @@
         "httpCode":{"shape":"HttpCodeMatcher"}
       },
       "union":true
+    },
+    "MaxRequestDurationSeconds":{
+      "type":"integer",
+      "box":true,
+      "max":1800,
+      "min":60
     },
     "MaxResults":{
       "type":"integer",
@@ -4819,7 +4829,8 @@
         },
         "certificateArn":{"shape":"CertificateArn"},
         "authType":{"shape":"AuthType"},
-        "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"}
+        "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"},
+        "maxRequestDurationSeconds":{"shape":"MaxRequestDurationSeconds"}
       }
     },
     "UpdateServiceResponse":{
@@ -4831,7 +4842,8 @@
         "customDomainName":{"shape":"ServiceCustomDomainName"},
         "certificateArn":{"shape":"CertificateArn"},
         "authType":{"shape":"AuthType"},
-        "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"}
+        "idleTimeoutSeconds":{"shape":"IdleTimeoutSeconds"},
+        "maxRequestDurationSeconds":{"shape":"MaxRequestDurationSeconds"}
       }
     },
     "UpdateTargetGroupRequest":{

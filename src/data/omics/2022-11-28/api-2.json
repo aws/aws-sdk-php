@@ -4576,7 +4576,9 @@
         "instanceType":{"shape":"TaskInstanceType"},
         "failureReason":{"shape":"TaskFailureReason"},
         "imageDetails":{"shape":"ImageDetails"},
-        "uuid":{"shape":"TaskUuid"}
+        "uuid":{"shape":"TaskUuid"},
+        "networkingMode":{"shape":"NetworkingMode"},
+        "configuration":{"shape":"ConfigurationDetails"}
       }
     },
     "GetRunTaskResponseCpusInteger":{

@@ -11,6 +11,8 @@
     "CreateServiceFunctionResources": "<p>Associates resources with a service function.</p>",
     "CreateSystem": "<p>Creates a system that represents a logical grouping of services.</p>",
     "CreateTest": "<p>Creates a test for a service by configuring a test template. Each service has one test per template.</p>",
+    "CreateTestTemplate": "<p>The <code>CreateTestTemplate</code> operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1.</p> <p>You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a <code>ServiceQuotaExceededException</code>.</p>",
+    "CreateTestTemplateVersion": "<p>Creates a new version of a custom test template. You must specify at least one of <code>evaluationCriteria</code>, <code>actions</code>, or <code>versionDescription</code>. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version.</p> <p>Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.</p>",
     "CreateUserJourney": "<p>Creates a user journey within a system.</p>",
     "DeleteAssertion": "<p>Deletes a resilience assertion from a service.</p>",
     "DeleteInputSource": "<p>Deletes an input source.</p>",
@@ -21,6 +23,7 @@
     "DeleteSystem": "<p>Deletes a system.</p>",
     "DeleteTest": "<p>Deletes a test.</p>",
     "DeleteTestSources": "<p>Removes monitoring sources from a test. The operation is transactional and idempotent — removing a source that is not attached is a no-op.</p>",
+    "DeleteTestTemplate": "<p>Deletes a custom test template and all of its versions. You can't delete recommended test templates.</p>",
     "DeleteUserJourney": "<p>Deletes a user journey.</p>",
     "GetDependencyInsights": "<p>Retrieves the dependency insights generated for a service. The response reports the current generation status; insights are populated once generation has completed. If generation failed, the response includes an error code, whose possible values are listed under the response's errorCode field, and a message describing the cause. To use this operation, you must have the <code>resiliencehub:GetDependencyInsights</code> permission on the service.</p>",
     "GetFailureModeFinding": "<p>Retrieves a finding by findingId.</p>",
@@ -59,6 +62,7 @@
     "ListTestRunSources": "<p>Lists the monitoring source snapshots captured for a test run, optionally filtered by type.</p>",
     "ListTestRuns": "<p>Lists the runs of a test, or all test runs for a service.</p>",
     "ListTestSources": "<p>Lists the monitoring sources attached to a test, optionally filtered by type.</p>",
+    "ListTestTemplateVersions": "<p>Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
     "ListTestTemplates": "<p>Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.</p>",
     "ListTests": "<p>Lists the tests configured for a service.</p>",
     "ListUserJourneys": "<p>Lists user journeys for a system.</p>",
@@ -78,6 +82,7 @@
     "UpdateServiceFunction": "<p>Updates a service function.</p>",
     "UpdateSystem": "<p>Updates an existing system.</p>",
     "UpdateTest": "<p>Updates the configuration of an existing test.</p>",
+    "UpdateTestTemplate": "<p>Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use <code>CreateTestTemplateVersion</code>.</p>",
     "UpdateUserJourney": "<p>Updates an existing user journey.</p>"
   },
   "shapes": {
@@ -443,15 +448,19 @@
       "refs": {
         "CreatePolicyRequest$sharingEnabled": "<p>Specifies whether cross-account sharing is enabled for the policy. Only a delegated administrator or the management account can enable sharing.</p>",
         "CreateSystemRequest$sharingEnabled": "<p>Indicates whether cross-account sharing is enabled for the system.</p>",
+        "CreateTestTemplateRequest$sharingEnabled": "<p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.</p>",
         "ImportAppRequest$skipManuallyAddedResources": "<p>Whether to skip manually added resources during import.</p>",
         "ListResourcesRequest$billable": "<p>Specifies whether to filter non-billable resources. When true (the default), the operation returns only billable resources.</p>",
         "Policy$sharingEnabled": "<p>Specifies whether cross-account sharing is enabled.</p>",
         "PolicySummary$sharingEnabled": "<p>Specifies whether cross-account sharing is enabled.</p>",
         "Service$rerunAssessment": "<p>Indicates whether the assessment should be rerun.</p>",
         "System$sharingEnabled": "<p>Indicates whether cross-account sharing is enabled.</p>",
+        "TestTemplate$sharingEnabled": "<p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>",
         "TestTemplateParameter$required": "<p>Indicates whether the parameter is required.</p>",
+        "TestTemplateSummary$sharingEnabled": "<p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>",
         "UpdatePolicyRequest$sharingEnabled": "<p>Specifies whether cross-account sharing is enabled for the policy. Disabling sharing stops member services from using the policy.</p>",
-        "UpdateSystemRequest$sharingEnabled": "<p>Whether cross-account sharing is enabled for the system.</p>"
+        "UpdateSystemRequest$sharingEnabled": "<p>Whether cross-account sharing is enabled for the system.</p>",
+        "UpdateTestTemplateRequest$sharingEnabled": "<p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.</p>"
       }
     },
     "ClientToken": {
@@ -464,6 +473,8 @@
         "CreateServiceFunctionRequest$clientToken": null,
         "CreateServiceRequest$clientToken": null,
         "CreateSystemRequest$clientToken": null,
+        "CreateTestTemplateRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.</p>",
+        "CreateTestTemplateVersionRequest$clientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.</p>",
         "CreateUserJourneyRequest$clientToken": null,
         "ImportAppRequest$clientToken": null,
         "ImportPolicyRequest$clientToken": null,
@@ -561,6 +572,22 @@
       "refs": {}
     },
     "CreateTestResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateTestTemplateRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateTestTemplateResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateTestTemplateVersionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateTestTemplateVersionResponse": {
       "base": null,
       "refs": {}
     },
@@ -675,6 +702,14 @@
       "refs": {}
     },
     "DeleteTestSourcesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteTestTemplateRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteTestTemplateResponse": {
       "base": null,
       "refs": {}
     },
@@ -959,6 +994,8 @@
       "refs": {
         "CreateServiceFunctionRequest$description": null,
         "CreateSystemRequest$description": null,
+        "CreateTestTemplateRequest$description": "<p>A description of the test template. You must provide a description, and it can't be blank.</p>",
+        "CreateTestTemplateVersionRequest$versionDescription": "<p>A description of the changes in this version.</p>",
         "CreateUserJourneyRequest$description": null,
         "Finding$description": null,
         "FindingSummary$description": null,
@@ -967,6 +1004,7 @@
         "System$description": null,
         "UpdateServiceFunctionRequest$description": null,
         "UpdateSystemRequest$description": null,
+        "UpdateTestTemplateRequest$description": "<p>The new description of the test template.</p>",
         "UpdateUserJourneyRequest$description": null,
         "UserJourney$description": null
       }
@@ -1006,6 +1044,7 @@
         "CreatePolicyRequest$name": null,
         "CreateServiceRequest$name": null,
         "CreateSystemRequest$name": null,
+        "CreateTestTemplateRequest$name": "<p>The name of the test template. The name must meet the following requirements:</p> <ul> <li> <p>Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.</p> </li> <li> <p>Doesn't start with <code>aws</code>, in any combination of uppercase and lowercase letters.</p> </li> <li> <p>Is unique among the test templates in your account and Region.</p> </li> </ul> <p>You can't change the name after you create the template.</p>",
         "DisasterRecoverySource$policyName": null,
         "Policy$name": null,
         "PolicySummary$name": null,
@@ -1354,13 +1393,16 @@
         "SystemSummary$userJourneysCount": "<p>The number of user journeys in the system.</p>",
         "SystemSummary$servicesCount": "<p>The number of services in the system.</p>",
         "TargetSource$value": "<p>The RTO or RPO value in minutes.</p>",
+        "Test$maxDurationInMinutes": "<p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>",
         "Test$totalTestRuns": "<p>The total number of runs of the test.</p>",
         "Test$successfulTestRuns": "<p>The number of successful runs of the test.</p>",
         "TestRun$eventCount": "<p>The number of events recorded for the test run. Use ListTestRunEvents to retrieve the details.</p>",
+        "TestRun$maxDurationInMinutes": "<p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>",
         "TestRunSuccessRateDetails$totalTestRunCount": "<p>The number of recommended test templates whose latest run passed or failed.</p>",
         "TestRunSuccessRateDetails$passedTestRunCount": "<p>The number of recommended test templates whose latest run passed.</p>",
         "TestSummary$totalTestRuns": "<p>The total number of runs of the test.</p>",
         "TestSummary$successfulTestRuns": "<p>The number of successful runs of the test.</p>",
+        "TestTemplate$maxDurationInMinutes": "<p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>",
         "TestTemplateParameter$maxValues": "<p>The maximum number of values the parameter accepts.</p>",
         "ThrottlingException$retryAfterSeconds": "<p>The number of seconds to wait before retrying the request.</p>"
       }
@@ -1574,6 +1616,14 @@
       "base": null,
       "refs": {}
     },
+    "ListTestTemplateVersionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTestTemplateVersionsResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListTestTemplatesRequest": {
       "base": null,
       "refs": {}
@@ -1650,6 +1700,7 @@
         "ListTestRunSourcesRequest$maxResults": null,
         "ListTestRunsRequest$maxResults": null,
         "ListTestSourcesRequest$maxResults": null,
+        "ListTestTemplateVersionsRequest$maxResults": "<p>The maximum number of results to return in a single call. The default is 100.</p>",
         "ListTestTemplatesRequest$maxResults": null,
         "ListTestsRequest$maxResults": null,
         "ListUserJourneysRequest$maxResults": null
@@ -1762,6 +1813,8 @@
         "ListTestRunsResponse$nextToken": null,
         "ListTestSourcesRequest$nextToken": null,
         "ListTestSourcesResponse$nextToken": null,
+        "ListTestTemplateVersionsRequest$nextToken": "<p>The token for the next page of results.</p>",
+        "ListTestTemplateVersionsResponse$nextToken": "<p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>",
         "ListTestTemplatesRequest$nextToken": null,
         "ListTestTemplatesResponse$nextToken": null,
         "ListTestsRequest$nextToken": null,
@@ -1802,7 +1855,9 @@
         "Service$organizationId": "<p>The AWS Organizations identifier for the service.</p>",
         "ServiceSummary$organizationId": "<p>Displayed only if caller has access.</p>",
         "System$organizationId": "<p>The AWS Organizations identifier for the system.</p>",
-        "SystemSummary$organizationId": "<p>Displayed only if caller has access.</p>"
+        "SystemSummary$organizationId": "<p>Displayed only if caller has access.</p>",
+        "TestTemplate$organizationId": "<p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>",
+        "TestTemplateSummary$organizationId": "<p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>"
       }
     },
     "OuId": {
@@ -2453,14 +2508,20 @@
       "base": "<p>An ARN owned by the service. Accepts either a standard 12-digit account ID or the literal \"aws\" for AWS-managed resources, such as AWS-managed test templates.</p>",
       "refs": {
         "CreateTestRequest$testTemplateArn": "<p>The ARN of the test template to configure.</p>",
+        "CreateTestTemplateVersionRequest$testTemplateArn": "<p>The ARN of the test template to create a version of.</p>",
+        "DeleteTestTemplateRequest$testTemplateArn": "<p>The ARN of the test template to delete.</p>",
+        "DeleteTestTemplateResponse$testTemplateArn": "<p>The ARN of the deleted test template.</p>",
         "GetTestTemplateRequest$testTemplateArn": "<p>The ARN of the test template to retrieve.</p>",
+        "ListTestTemplateVersionsRequest$testTemplateArn": "<p>The ARN of the test template to list versions for.</p>",
         "ReportGenerationResult$testTemplateArn": null,
         "Test$testTemplateArn": "<p>The ARN of the test template the test was created from.</p>",
         "TestRun$testTemplateArn": "<p>The ARN of the test template snapshotted from the test when the run was started.</p>",
         "TestRunSummary$testTemplateArn": "<p>The ARN of the test template the test run was based on.</p>",
         "TestSummary$testTemplateArn": "<p>The ARN of the test template the test was created from.</p>",
         "TestTemplate$testTemplateArn": "<p>The ARN of the test template.</p>",
-        "TestTemplateSummary$testTemplateArn": "<p>The ARN of the test template.</p>"
+        "TestTemplateSummary$testTemplateArn": "<p>The ARN of the test template.</p>",
+        "TestTemplateVersionSummary$testTemplateArn": "<p>The ARN of the test template.</p>",
+        "UpdateTestTemplateRequest$testTemplateArn": "<p>The Amazon Resource Name (ARN) of the test template to update.</p>"
       }
     },
     "ServicePolicyAssociatedMetadata": {
@@ -2801,11 +2862,15 @@
         "TestRunSummary$errorMessage": "<p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>",
         "TestTemplate$name": "<p>The name of the test template.</p>",
         "TestTemplate$description": "<p>A description of the test template.</p>",
+        "TestTemplate$versionDescription": "<p>The description of the changes in this version. Absent when the version has no description.</p>",
         "TestTemplateParameter$name": "<p>The name of the parameter.</p>",
         "TestTemplateParameter$description": "<p>A description of the parameter.</p>",
         "TestTemplateParameter$defaultValue": "<p>The default value of the parameter.</p>",
         "TestTemplateSummary$name": "<p>The name of the test template.</p>",
         "TestTemplateSummary$description": "<p>A description of the test template.</p>",
+        "TestTemplateVersionSummary$name": "<p>The name of the test template.</p>",
+        "TestTemplateVersionSummary$description": "<p>The description of the test template.</p>",
+        "TestTemplateVersionSummary$versionDescription": "<p>The description of the changes in this version. Absent when the version has no description.</p>",
         "ThrottlingException$message": null,
         "UpdateDependencyRequest$comment": "<p>A comment about the dependency.</p>",
         "UpdateDependencyResponse$dependencyName": "<p>The name of the updated dependency.</p>",
@@ -2988,13 +3053,15 @@
         "CreatePolicyRequest$tags": null,
         "CreateServiceRequest$tags": null,
         "CreateSystemRequest$tags": null,
+        "CreateTestTemplateRequest$tags": "<p>The tags to add to the test template.</p>",
         "ImportAppRequest$tags": null,
         "ImportPolicyRequest$tags": null,
         "ListTagsForResourceResponse$tags": null,
         "Policy$tags": null,
         "Service$tags": null,
         "System$tags": null,
-        "TagResourceRequest$tags": null
+        "TagResourceRequest$tags": null,
+        "TestTemplate$tags": "<p>The tags on the test template. Recommended test templates don't have tags.</p>"
       }
     },
     "TagResourceRequest": {
@@ -3046,6 +3113,18 @@
       "refs": {
         "Test$actions": "<p>The fault actions the test runs.</p>",
         "TestTemplate$actions": "<p>The fault actions the test template runs.</p>"
+      }
+    },
+    "TestBoundary": {
+      "base": "<p>The scope of the disruption that a test simulates. Same values as <code>TestTemplateTestBoundary</code>.</p>",
+      "refs": {
+        "Test$testBoundary": "<p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>"
+      }
+    },
+    "TestEvaluationCriteria": {
+      "base": "<p>How AWS Resilience Hub evaluates the runs of a test. Same values as <code>TestTemplateEvaluationCriteria</code>.</p>",
+      "refs": {
+        "Test$evaluationCriteria": "<p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>"
       }
     },
     "TestId": {
@@ -3179,6 +3258,7 @@
     "TestRunId": {
       "base": "<p>The unique identifier of a test run.</p>",
       "refs": {
+        "CreateReportRequest$testRunId": "<p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>",
         "GetTestRunRequest$testRunId": "<p>The identifier of the test run to retrieve.</p>",
         "ListReportsRequest$testRunId": null,
         "ListResolvedTestRunTargetResourcesRequest$testRunId": "<p>The identifier of the test run to list resolved target resources for.</p>",
@@ -3377,7 +3457,71 @@
     "TestTemplate": {
       "base": "<p>A pre-configured, AWS recommended test that defines which resilience capability to validate, the fault actions it runs, and the parameters it accepts.</p>",
       "refs": {
-        "GetTestTemplateResponse$testTemplate": "<p>The requested test template.</p>"
+        "CreateTestTemplateResponse$testTemplate": "<p>The test template that was created.</p>",
+        "CreateTestTemplateVersionResponse$testTemplate": "<p>The test template at the new version.</p>",
+        "GetTestTemplateResponse$testTemplate": "<p>The requested test template.</p>",
+        "UpdateTestTemplateResponse$testTemplate": "<p>The updated test template.</p>"
+      }
+    },
+    "TestTemplateActionId": {
+      "base": null,
+      "refs": {
+        "TestTemplateActionInput$actionId": "<p>The identifier of the AWS Fault Injection Service (FIS) action to run, for example <code>aws:ec2:stop-instances</code>.</p>"
+      }
+    },
+    "TestTemplateActionInput": {
+      "base": "<p>Defines a fault action in a custom test template.</p>",
+      "refs": {
+        "TestTemplateActionInputsList$member": null
+      }
+    },
+    "TestTemplateActionInputsList": {
+      "base": null,
+      "refs": {
+        "CreateTestTemplateRequest$actions": "<p>The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.</p>",
+        "CreateTestTemplateVersionRequest$actions": "<p>The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.</p>"
+      }
+    },
+    "TestTemplateActionName": {
+      "base": null,
+      "refs": {
+        "TestAction$actionName": "<p>The name of the action within the test template. Present for custom test templates only.</p>",
+        "TestTemplateActionInput$actionName": "<p>A name for the action that is unique within the test template. The name can have up to 64 characters and can't contain whitespace. Other actions use this name in <code>startAfter</code>.</p>",
+        "TestTemplateActionStartAfterList$member": null
+      }
+    },
+    "TestTemplateActionParamKey": {
+      "base": null,
+      "refs": {
+        "TestTemplateActionParameters$key": null
+      }
+    },
+    "TestTemplateActionParamValue": {
+      "base": null,
+      "refs": {
+        "TestTemplateActionParameters$value": null
+      }
+    },
+    "TestTemplateActionParameters": {
+      "base": null,
+      "refs": {
+        "TestAction$parameters": "<p>The parameters of the FIS action. Present for custom test templates only.</p>",
+        "TestTemplateActionInput$parameters": "<p>The parameters of the FIS action, as key-value pairs.</p>"
+      }
+    },
+    "TestTemplateActionStartAfterList": {
+      "base": null,
+      "refs": {
+        "TestAction$startAfter": "<p>The names of the actions in the same test template that must finish before this action starts.</p>",
+        "TestTemplateActionInput$startAfter": "<p>The names of the actions in the same test template that must finish before this action starts. You can specify up to 9 unique action names, and the actions can't form a loop. If you don't specify any, the action starts when the test run starts.</p>"
+      }
+    },
+    "TestTemplateEvaluationCriteria": {
+      "base": "<p>How AWS Resilience Hub evaluates the runs of tests that you create from a test template. The value is one of the following:</p> <ul> <li> <p>RTO — the service must recover within its recovery time objective (RTO).</p> </li> <li> <p>SUSTAINED_HEALTH — the service must stay healthy for the whole test run.</p> </li> </ul>",
+      "refs": {
+        "CreateTestTemplateRequest$evaluationCriteria": "<p>How AWS Resilience Hub evaluates the runs of tests that you create from this template.</p>",
+        "CreateTestTemplateVersionRequest$evaluationCriteria": "<p>How AWS Resilience Hub evaluates the runs of tests that use this version.</p>",
+        "TestTemplate$evaluationCriteria": "<p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>"
       }
     },
     "TestTemplateParameter": {
@@ -3392,6 +3536,13 @@
         "TestTemplate$parameters": "<p>The parameters the test template accepts.</p>"
       }
     },
+    "TestTemplateSource": {
+      "base": "<p>Where a test template comes from, relative to you. The value is one of the following:</p> <ul> <li> <p>AWS — a recommended test template owned by AWS.</p> </li> <li> <p>SELF — a custom test template in your account, including one that you share with your organization.</p> </li> <li> <p>CROSS_ACCOUNT — a custom test template that another account in your organization shares with you.</p> </li> </ul>",
+      "refs": {
+        "ListTestTemplatesRequest$source": "<p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>",
+        "TestTemplateSummary$source": "<p>Where the test template comes from, relative to you.</p>"
+      }
+    },
     "TestTemplateSummary": {
       "base": "<p>Contains summary information about a test template.</p>",
       "refs": {
@@ -3402,6 +3553,41 @@
       "base": null,
       "refs": {
         "ListTestTemplatesResponse$testTemplates": "<p>The list of test template summaries.</p>"
+      }
+    },
+    "TestTemplateTestBoundary": {
+      "base": "<p>The scope of the disruption that a test template simulates. The value is one of the following:</p> <ul> <li> <p>AVAILABILITY_ZONE — the actions affect a single Availability Zone. Every action must be able to target a single Availability Zone.</p> </li> <li> <p>REGION — the actions affect a single AWS Region.</p> </li> <li> <p>MULTI_REGION — the actions affect more than one AWS Region.</p> </li> </ul>",
+      "refs": {
+        "CreateTestTemplateRequest$testBoundary": "<p>The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.</p>",
+        "TestTemplate$testBoundary": "<p>The scope of the disruption that the test template simulates.</p>",
+        "TestTemplateSummary$testBoundary": "<p>The scope of the disruption that the test template simulates.</p>"
+      }
+    },
+    "TestTemplateVersionId": {
+      "base": null,
+      "refs": {
+        "CreateTestRequest$testTemplateVersion": "<p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>",
+        "GetTestTemplateRequest$testTemplateVersion": "<p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>",
+        "Test$testTemplateVersion": "<p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>",
+        "TestRun$testTemplateVersion": "<p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>",
+        "TestRunSummary$testTemplateVersion": "<p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>",
+        "TestSummary$testTemplateVersion": "<p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>",
+        "TestTemplate$version": "<p>The version of the test template. Recommended test templates have a single version, 1.</p>",
+        "TestTemplateSummary$latestVersion": "<p>The latest version of the test template.</p>",
+        "TestTemplateVersionSummary$version": "<p>The version number.</p>",
+        "UpdateTestRequest$testTemplateVersion": "<p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p> <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>"
+      }
+    },
+    "TestTemplateVersionSummary": {
+      "base": "<p>Contains summary information about a version of a test template.</p>",
+      "refs": {
+        "TestTemplateVersionSummaryList$member": null
+      }
+    },
+    "TestTemplateVersionSummaryList": {
+      "base": null,
+      "refs": {
+        "ListTestTemplateVersionsResponse$testTemplateVersions": "<p>The versions of the test template.</p>"
       }
     },
     "TestingRecommendation": {
@@ -3483,6 +3669,11 @@
         "TestRunSummary$startedAt": "<p>The timestamp when the test run started.</p>",
         "TestRunSummary$endedAt": "<p>The timestamp when the test run ended.</p>",
         "TestSummary$creationTime": "<p>The timestamp when the test was created.</p>",
+        "TestTemplate$createdAt": "<p>The date and time that the test template was created.</p>",
+        "TestTemplate$updatedAt": "<p>The date and time that the description or organization sharing of the test template was last updated.</p>",
+        "TestTemplate$versionCreatedAt": "<p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>",
+        "TestTemplateSummary$createdAt": "<p>The date and time that the test template was created.</p>",
+        "TestTemplateVersionSummary$versionCreatedAt": "<p>The date and time that this version was created. Absent for version 1. For version 1, see the <code>createdAt</code> of the test template.</p>",
         "UpdateDependencyResponse$updatedAt": "<p>The timestamp when the dependency was updated.</p>",
         "UserJourney$createdAt": "<p>The timestamp when the user journey was created.</p>",
         "UserJourney$updatedAt": "<p>The timestamp when the user journey was last updated.</p>",
@@ -3571,6 +3762,14 @@
       "refs": {}
     },
     "UpdateTestResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateTestTemplateRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateTestTemplateResponse": {
       "base": null,
       "refs": {}
     },

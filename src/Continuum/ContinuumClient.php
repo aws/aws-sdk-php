@@ -21,6 +21,38 @@ use Aws\AwsClient;
  *     collectorDataAccessRoleArn?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result batchDeletePentests(array $args = [])
+ * @phpstan-method \Aws\Result batchDeletePentests(array{pentestIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchDeletePentestsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchDeletePentestsAsync(array{pentestIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \Aws\Result batchGetPentestFindings(array $args = [])
+ * @phpstan-method \Aws\Result batchGetPentestFindings(array{environmentId?: string, findingIds?: list<string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetPentestFindingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetPentestFindingsAsync(array{environmentId?: string, findingIds?: list<string>, ...} $args = [])
+ * @method \Aws\Result batchGetPentestJobTasks(array $args = [])
+ * @phpstan-method \Aws\Result batchGetPentestJobTasks(array{environmentId?: string, taskIds?: list<string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetPentestJobTasksAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetPentestJobTasksAsync(array{environmentId?: string, taskIds?: list<string>, ...} $args = [])
+ * @method \Aws\Result batchGetPentestJobs(array $args = [])
+ * @phpstan-method \Aws\Result batchGetPentestJobs(array{pentestJobIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetPentestJobsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetPentestJobsAsync(array{pentestJobIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \Aws\Result batchGetPentestThreatModelRuns(array $args = [])
+ * @phpstan-method \Aws\Result batchGetPentestThreatModelRuns(array{pentestThreatModelRunIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetPentestThreatModelRunsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetPentestThreatModelRunsAsync(array{pentestThreatModelRunIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \Aws\Result batchGetPentestThreats(array $args = [])
+ * @phpstan-method \Aws\Result batchGetPentestThreats(array{threatIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetPentestThreatsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetPentestThreatsAsync(array{threatIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \Aws\Result batchGetPentests(array $args = [])
+ * @phpstan-method \Aws\Result batchGetPentests(array{pentestIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetPentestsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetPentestsAsync(array{pentestIds?: list<string>, environmentId?: string, ...} $args = [])
+ * @method \Aws\Result batchGetTargetDomains(array $args = [])
+ * @phpstan-method \Aws\Result batchGetTargetDomains(array{targetDomainIds?: list<string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetTargetDomainsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetTargetDomainsAsync(array{targetDomainIds?: list<string>, ...} $args = [])
  * @method \Aws\Result createCodeFinding(array $args = [])
  * @phpstan-method \Aws\Result createCodeFinding(array{environmentId?: string, ocsfDocument?: array, clientToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createCodeFindingAsync(array $args = [])
@@ -34,6 +66,7 @@ use Aws\AwsClient;
  *     type?: 'AWS_COLLECTOR',
  *     kubernetesClusterRole?: array{roleArn?: string, externalId?: string, ...},
  *     clientToken?: string,
+ *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createCollectorAsync(array $args = [])
@@ -41,18 +74,29 @@ use Aws\AwsClient;
  *     type?: 'AWS_COLLECTOR',
  *     kubernetesClusterRole?: array{roleArn?: string, externalId?: string, ...},
  *     clientToken?: string,
+ *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createEnvironment(array $args = [])
  * @phpstan-method \Aws\Result createEnvironment(array{
  *     name?: string,
- *     configuration?: array{codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...}, ...},
+ *     configuration?: array{
+ *         codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...},
+ *         pentestConfiguration?: array{awsResources?: array, targetDomainIds?: list<string>, ...},
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createEnvironmentAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createEnvironmentAsync(array{
  *     name?: string,
- *     configuration?: array{codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...}, ...},
+ *     configuration?: array{
+ *         codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...},
+ *         pentestConfiguration?: array{awsResources?: array, targetDomainIds?: list<string>, ...},
+ *         ...,
+ *     },
+ *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createIntegration(array $args = [])
@@ -87,6 +131,58 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createPackageDecision(array{purl?: string, clientToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createPackageDecisionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createPackageDecisionAsync(array{purl?: string, clientToken?: string, ...} $args = [])
+ * @method \Aws\Result createPentest(array $args = [])
+ * @phpstan-method \Aws\Result createPentest(array{
+ *     title?: string,
+ *     assets?: array{
+ *         endpoints?: list<array>,
+ *         actors?: list<array>,
+ *         documents?: list<array>,
+ *         sourceCode?: list<array>,
+ *         integratedRepositories?: list<array>,
+ *         trustedCaCertificates?: list<array>,
+ *         clientCertificates?: list<array>,
+ *         ...,
+ *     },
+ *     excludeRiskTypes?: list<'ARBITRARY_FILE_UPLOAD'|'BUSINESS_LOGIC_VULNERABILITIES'|'CODE_INJECTION'|'COMMAND_INJECTION'|'CROSS_SITE_SCRIPTING'|'CRYPTOGRAPHIC_VULNERABILITIES'|'DATABASE_ACCESS'|'DATABASE_MODIFICATION'|'DEFAULT_CREDENTIALS'|'DENIAL_OF_SERVICE'|'FILE_ACCESS'|'FILE_CREATION'|'FILE_DELETION'|'GRAPHQL_VULNERABILITIES'|'INFORMATION_DISCLOSURE'|'INSECURE_DESERIALIZATION'|'INSECURE_DIRECT_OBJECT_REFERENCE'|'JSON_WEB_TOKEN_VULNERABILITIES'|'LOCAL_FILE_INCLUSION'|'OTHER'|'OUTBOUND_SERVICE_REQUEST'|'PATH_TRAVERSAL'|'PRIVILEGE_ESCALATION'|'SERVER_SIDE_REQUEST_FORGERY'|'SERVER_SIDE_TEMPLATE_INJECTION'|'SQL_INJECTION'|'UNKNOWN'|'XML_EXTERNAL_ENTITY'>,
+ *     serviceRole?: string,
+ *     logConfig?: array{logGroup?: string, logStream?: string, ...},
+ *     environmentId?: string,
+ *     networkTrafficConfig?: array{rules?: list<array>, customHeaders?: list<array>, ...},
+ *     codeRemediationStrategy?: 'AUTOMATIC'|'DISABLED',
+ *     threatModelingStrategy?: 'DISABLED'|'EVERY_RUN'|'ONCE',
+ *     cleanUpStrategy?: 'BEST_EFFORT_DELETE'|'RETAIN_ALL',
+ *     disableManagedSkills?: list<'FINDING_PERSONALIZATION'|'LOGIN_OPTIMIZATION'>,
+ *     vpcConfig?: array{vpcArn?: string, securityGroupArns?: list<string>, subnetArns?: list<string>, ...},
+ *     maxTaskHours?: float,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createPentestAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createPentestAsync(array{
+ *     title?: string,
+ *     assets?: array{
+ *         endpoints?: list<array>,
+ *         actors?: list<array>,
+ *         documents?: list<array>,
+ *         sourceCode?: list<array>,
+ *         integratedRepositories?: list<array>,
+ *         trustedCaCertificates?: list<array>,
+ *         clientCertificates?: list<array>,
+ *         ...,
+ *     },
+ *     excludeRiskTypes?: list<'ARBITRARY_FILE_UPLOAD'|'BUSINESS_LOGIC_VULNERABILITIES'|'CODE_INJECTION'|'COMMAND_INJECTION'|'CROSS_SITE_SCRIPTING'|'CRYPTOGRAPHIC_VULNERABILITIES'|'DATABASE_ACCESS'|'DATABASE_MODIFICATION'|'DEFAULT_CREDENTIALS'|'DENIAL_OF_SERVICE'|'FILE_ACCESS'|'FILE_CREATION'|'FILE_DELETION'|'GRAPHQL_VULNERABILITIES'|'INFORMATION_DISCLOSURE'|'INSECURE_DESERIALIZATION'|'INSECURE_DIRECT_OBJECT_REFERENCE'|'JSON_WEB_TOKEN_VULNERABILITIES'|'LOCAL_FILE_INCLUSION'|'OTHER'|'OUTBOUND_SERVICE_REQUEST'|'PATH_TRAVERSAL'|'PRIVILEGE_ESCALATION'|'SERVER_SIDE_REQUEST_FORGERY'|'SERVER_SIDE_TEMPLATE_INJECTION'|'SQL_INJECTION'|'UNKNOWN'|'XML_EXTERNAL_ENTITY'>,
+ *     serviceRole?: string,
+ *     logConfig?: array{logGroup?: string, logStream?: string, ...},
+ *     environmentId?: string,
+ *     networkTrafficConfig?: array{rules?: list<array>, customHeaders?: list<array>, ...},
+ *     codeRemediationStrategy?: 'AUTOMATIC'|'DISABLED',
+ *     threatModelingStrategy?: 'DISABLED'|'EVERY_RUN'|'ONCE',
+ *     cleanUpStrategy?: 'BEST_EFFORT_DELETE'|'RETAIN_ALL',
+ *     disableManagedSkills?: list<'FINDING_PERSONALIZATION'|'LOGIN_OPTIMIZATION'>,
+ *     vpcConfig?: array{vpcArn?: string, securityGroupArns?: list<string>, subnetArns?: list<string>, ...},
+ *     maxTaskHours?: float,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createSupplyChainPolicy(array $args = [])
  * @phpstan-method \Aws\Result createSupplyChainPolicy(array{
  *     policy?: array{name?: string, description?: string, rules?: list<array>, ...},
@@ -131,6 +227,20 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createTargetDomain(array $args = [])
+ * @phpstan-method \Aws\Result createTargetDomain(array{
+ *     targetDomainName?: string,
+ *     verificationMethod?: 'DNS_TXT'|'HTTP_ROUTE'|'PRIVATE_VPC',
+ *     tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createTargetDomainAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createTargetDomainAsync(array{
+ *     targetDomainName?: string,
+ *     verificationMethod?: 'DNS_TXT'|'HTTP_ROUTE'|'PRIVATE_VPC',
+ *     tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result deleteCollector(array $args = [])
  * @phpstan-method \Aws\Result deleteCollector(array{collectorId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteCollectorAsync(array $args = [])
@@ -151,6 +261,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteSupplyChainPolicyException(array{id?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteSupplyChainPolicyExceptionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteSupplyChainPolicyExceptionAsync(array{id?: string, ...} $args = [])
+ * @method \Aws\Result deleteTargetDomain(array $args = [])
+ * @phpstan-method \Aws\Result deleteTargetDomain(array{targetDomainId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteTargetDomainAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteTargetDomainAsync(array{targetDomainId?: string, ...} $args = [])
  * @method \Aws\Result disassociateCollector(array $args = [])
  * @phpstan-method \Aws\Result disassociateCollector(array{environmentId?: string, collectorArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise disassociateCollectorAsync(array $args = [])
@@ -281,6 +395,136 @@ use Aws\AwsClient;
  *     nextToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listPentestActorMessages(array $args = [])
+ * @phpstan-method \Aws\Result listPentestActorMessages(array{
+ *     environmentId?: string,
+ *     pentestId?: string,
+ *     actorIdentifier?: string,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestActorMessagesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestActorMessagesAsync(array{
+ *     environmentId?: string,
+ *     pentestId?: string,
+ *     actorIdentifier?: string,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listPentestDiscoveredEndpoints(array $args = [])
+ * @phpstan-method \Aws\Result listPentestDiscoveredEndpoints(array{
+ *     maxResults?: int,
+ *     pentestJobId?: string,
+ *     environmentId?: string,
+ *     prefix?: string,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestDiscoveredEndpointsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestDiscoveredEndpointsAsync(array{
+ *     maxResults?: int,
+ *     pentestJobId?: string,
+ *     environmentId?: string,
+ *     prefix?: string,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listPentestFindings(array $args = [])
+ * @phpstan-method \Aws\Result listPentestFindings(array{
+ *     maxResults?: int,
+ *     pentestJobId?: string,
+ *     environmentId?: string,
+ *     nextToken?: string,
+ *     riskLevel?: 'CRITICAL'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM'|'UNKNOWN',
+ *     status?: 'ACCEPTED'|'ACTIVE'|'FALSE_POSITIVE'|'RESOLVED',
+ *     confidence?: 'FALSE_POSITIVE'|'HIGH'|'LOW'|'MEDIUM'|'UNCONFIRMED',
+ *     name?: string,
+ *     riskType?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestFindingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestFindingsAsync(array{
+ *     maxResults?: int,
+ *     pentestJobId?: string,
+ *     environmentId?: string,
+ *     nextToken?: string,
+ *     riskLevel?: 'CRITICAL'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM'|'UNKNOWN',
+ *     status?: 'ACCEPTED'|'ACTIVE'|'FALSE_POSITIVE'|'RESOLVED',
+ *     confidence?: 'FALSE_POSITIVE'|'HIGH'|'LOW'|'MEDIUM'|'UNCONFIRMED',
+ *     name?: string,
+ *     riskType?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listPentestIntegratedResources(array $args = [])
+ * @phpstan-method \Aws\Result listPentestIntegratedResources(array{
+ *     environmentId?: string,
+ *     integrationId?: string,
+ *     resourceType?: 'CODE_REPOSITORY',
+ *     nextToken?: string,
+ *     maxResults?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestIntegratedResourcesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestIntegratedResourcesAsync(array{
+ *     environmentId?: string,
+ *     integrationId?: string,
+ *     resourceType?: 'CODE_REPOSITORY',
+ *     nextToken?: string,
+ *     maxResults?: int,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listPentestJobTasks(array $args = [])
+ * @phpstan-method \Aws\Result listPentestJobTasks(array{
+ *     environmentId?: string,
+ *     maxResults?: int,
+ *     pentestJobId?: string,
+ *     stepName?: 'FINALIZING'|'PENTEST'|'PREFLIGHT'|'STATIC_ANALYSIS',
+ *     categoryName?: string,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestJobTasksAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestJobTasksAsync(array{
+ *     environmentId?: string,
+ *     maxResults?: int,
+ *     pentestJobId?: string,
+ *     stepName?: 'FINALIZING'|'PENTEST'|'PREFLIGHT'|'STATIC_ANALYSIS',
+ *     categoryName?: string,
+ *     nextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listPentestJobs(array $args = [])
+ * @phpstan-method \Aws\Result listPentestJobs(array{
+ *     maxResults?: int,
+ *     pentestId?: string,
+ *     environmentId?: string,
+ *     nextToken?: string,
+ *     jobType?: 'FULL'|'REVALIDATION',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestJobsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestJobsAsync(array{
+ *     maxResults?: int,
+ *     pentestId?: string,
+ *     environmentId?: string,
+ *     nextToken?: string,
+ *     jobType?: 'FULL'|'REVALIDATION',
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listPentestThreatModelRuns(array $args = [])
+ * @phpstan-method \Aws\Result listPentestThreatModelRuns(array{pentestId?: string, environmentId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestThreatModelRunsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestThreatModelRunsAsync(array{pentestId?: string, environmentId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result listPentestThreats(array $args = [])
+ * @phpstan-method \Aws\Result listPentestThreats(array{pentestThreatModelRunId?: string, environmentId?: string, nextToken?: string, maxResults?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestThreatsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestThreatsAsync(array{pentestThreatModelRunId?: string, environmentId?: string, nextToken?: string, maxResults?: int, ...} $args = [])
+ * @method \Aws\Result listPentests(array $args = [])
+ * @phpstan-method \Aws\Result listPentests(array{maxResults?: int, nextToken?: string, environmentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPentestsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPentestsAsync(array{maxResults?: int, nextToken?: string, environmentId?: string, ...} $args = [])
  * @method \Aws\Result listSupplyChainPolicies(array $args = [])
  * @phpstan-method \Aws\Result listSupplyChainPolicies(array{policyType?: 'CUSTOMER_MANAGED'|'SERVICE_MANAGED', maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listSupplyChainPoliciesAsync(array $args = [])
@@ -293,6 +537,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listTagsForResource(array{resourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array{resourceArn?: string, ...} $args = [])
+ * @method \Aws\Result listTargetDomains(array $args = [])
+ * @phpstan-method \Aws\Result listTargetDomains(array{nextToken?: string, maxResults?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listTargetDomainsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listTargetDomainsAsync(array{nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \Aws\Result putResourcePolicy(array $args = [])
  * @phpstan-method \Aws\Result putResourcePolicy(array{arn?: string, policy?: string, expectedRevisionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putResourcePolicyAsync(array $args = [])
@@ -301,6 +549,38 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result startIntegrationAuthorization(array{providerType?: 'GITHUB', name?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise startIntegrationAuthorizationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise startIntegrationAuthorizationAsync(array{providerType?: 'GITHUB', name?: string, ...} $args = [])
+ * @method \Aws\Result startPentestCodeRemediation(array $args = [])
+ * @phpstan-method \Aws\Result startPentestCodeRemediation(array{environmentId?: string, pentestJobId?: string, findingIds?: list<string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise startPentestCodeRemediationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startPentestCodeRemediationAsync(array{environmentId?: string, pentestJobId?: string, findingIds?: list<string>, ...} $args = [])
+ * @method \Aws\Result startPentestJob(array $args = [])
+ * @phpstan-method \Aws\Result startPentestJob(array{
+ *     environmentId?: string,
+ *     pentestId?: string,
+ *     jobType?: 'FULL'|'REVALIDATION',
+ *     selectedFindingIds?: list<string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise startPentestJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startPentestJobAsync(array{
+ *     environmentId?: string,
+ *     pentestId?: string,
+ *     jobType?: 'FULL'|'REVALIDATION',
+ *     selectedFindingIds?: list<string>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result startPentestThreatModelRun(array $args = [])
+ * @phpstan-method \Aws\Result startPentestThreatModelRun(array{environmentId?: string, pentestId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise startPentestThreatModelRunAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startPentestThreatModelRunAsync(array{environmentId?: string, pentestId?: string, ...} $args = [])
+ * @method \Aws\Result stopPentestJob(array $args = [])
+ * @phpstan-method \Aws\Result stopPentestJob(array{environmentId?: string, pentestJobId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise stopPentestJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise stopPentestJobAsync(array{environmentId?: string, pentestJobId?: string, ...} $args = [])
+ * @method \Aws\Result stopPentestThreatModelRun(array $args = [])
+ * @phpstan-method \Aws\Result stopPentestThreatModelRun(array{environmentId?: string, pentestThreatModelRunId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise stopPentestThreatModelRunAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise stopPentestThreatModelRunAsync(array{environmentId?: string, pentestThreatModelRunId?: string, ...} $args = [])
  * @method \Aws\Result tagResource(array $args = [])
  * @phpstan-method \Aws\Result tagResource(array{resourceArn?: string, tags?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])
@@ -327,14 +607,22 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateEnvironment(array{
  *     environmentId?: string,
  *     name?: string,
- *     configuration?: array{codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...}, ...},
+ *     configuration?: array{
+ *         codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...},
+ *         pentestConfiguration?: array{awsResources?: array, targetDomainIds?: list<string>, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateEnvironmentAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateEnvironmentAsync(array{
  *     environmentId?: string,
  *     name?: string,
- *     configuration?: array{codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...}, ...},
+ *     configuration?: array{
+ *         codeConfiguration?: array{sourceConfiguration?: array, environmentConfiguration?: array, ...},
+ *         pentestConfiguration?: array{awsResources?: array, targetDomainIds?: list<string>, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateIntegration(array $args = [])
@@ -347,6 +635,104 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise updateIntegrationAsync(array{
  *     integrationId?: string,
  *     providerConfiguration?: array{s3?: array{roleArn?: string, externalId?: string, ...}, ...},
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updatePentest(array $args = [])
+ * @phpstan-method \Aws\Result updatePentest(array{
+ *     pentestId?: string,
+ *     title?: string,
+ *     assets?: array{
+ *         endpoints?: list<array>,
+ *         actors?: list<array>,
+ *         documents?: list<array>,
+ *         sourceCode?: list<array>,
+ *         integratedRepositories?: list<array>,
+ *         trustedCaCertificates?: list<array>,
+ *         clientCertificates?: list<array>,
+ *         ...,
+ *     },
+ *     excludeRiskTypes?: list<'ARBITRARY_FILE_UPLOAD'|'BUSINESS_LOGIC_VULNERABILITIES'|'CODE_INJECTION'|'COMMAND_INJECTION'|'CROSS_SITE_SCRIPTING'|'CRYPTOGRAPHIC_VULNERABILITIES'|'DATABASE_ACCESS'|'DATABASE_MODIFICATION'|'DEFAULT_CREDENTIALS'|'DENIAL_OF_SERVICE'|'FILE_ACCESS'|'FILE_CREATION'|'FILE_DELETION'|'GRAPHQL_VULNERABILITIES'|'INFORMATION_DISCLOSURE'|'INSECURE_DESERIALIZATION'|'INSECURE_DIRECT_OBJECT_REFERENCE'|'JSON_WEB_TOKEN_VULNERABILITIES'|'LOCAL_FILE_INCLUSION'|'OTHER'|'OUTBOUND_SERVICE_REQUEST'|'PATH_TRAVERSAL'|'PRIVILEGE_ESCALATION'|'SERVER_SIDE_REQUEST_FORGERY'|'SERVER_SIDE_TEMPLATE_INJECTION'|'SQL_INJECTION'|'UNKNOWN'|'XML_EXTERNAL_ENTITY'>,
+ *     serviceRole?: string,
+ *     logConfig?: array{logGroup?: string, logStream?: string, ...},
+ *     environmentId?: string,
+ *     networkTrafficConfig?: array{rules?: list<array>, customHeaders?: list<array>, ...},
+ *     codeRemediationStrategy?: 'AUTOMATIC'|'DISABLED',
+ *     threatModelingStrategy?: 'DISABLED'|'EVERY_RUN'|'ONCE',
+ *     cleanUpStrategy?: 'BEST_EFFORT_DELETE'|'RETAIN_ALL',
+ *     disableManagedSkills?: list<'FINDING_PERSONALIZATION'|'LOGIN_OPTIMIZATION'>,
+ *     vpcConfig?: array{vpcArn?: string, securityGroupArns?: list<string>, subnetArns?: list<string>, ...},
+ *     maxTaskHours?: float,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updatePentestAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updatePentestAsync(array{
+ *     pentestId?: string,
+ *     title?: string,
+ *     assets?: array{
+ *         endpoints?: list<array>,
+ *         actors?: list<array>,
+ *         documents?: list<array>,
+ *         sourceCode?: list<array>,
+ *         integratedRepositories?: list<array>,
+ *         trustedCaCertificates?: list<array>,
+ *         clientCertificates?: list<array>,
+ *         ...,
+ *     },
+ *     excludeRiskTypes?: list<'ARBITRARY_FILE_UPLOAD'|'BUSINESS_LOGIC_VULNERABILITIES'|'CODE_INJECTION'|'COMMAND_INJECTION'|'CROSS_SITE_SCRIPTING'|'CRYPTOGRAPHIC_VULNERABILITIES'|'DATABASE_ACCESS'|'DATABASE_MODIFICATION'|'DEFAULT_CREDENTIALS'|'DENIAL_OF_SERVICE'|'FILE_ACCESS'|'FILE_CREATION'|'FILE_DELETION'|'GRAPHQL_VULNERABILITIES'|'INFORMATION_DISCLOSURE'|'INSECURE_DESERIALIZATION'|'INSECURE_DIRECT_OBJECT_REFERENCE'|'JSON_WEB_TOKEN_VULNERABILITIES'|'LOCAL_FILE_INCLUSION'|'OTHER'|'OUTBOUND_SERVICE_REQUEST'|'PATH_TRAVERSAL'|'PRIVILEGE_ESCALATION'|'SERVER_SIDE_REQUEST_FORGERY'|'SERVER_SIDE_TEMPLATE_INJECTION'|'SQL_INJECTION'|'UNKNOWN'|'XML_EXTERNAL_ENTITY'>,
+ *     serviceRole?: string,
+ *     logConfig?: array{logGroup?: string, logStream?: string, ...},
+ *     environmentId?: string,
+ *     networkTrafficConfig?: array{rules?: list<array>, customHeaders?: list<array>, ...},
+ *     codeRemediationStrategy?: 'AUTOMATIC'|'DISABLED',
+ *     threatModelingStrategy?: 'DISABLED'|'EVERY_RUN'|'ONCE',
+ *     cleanUpStrategy?: 'BEST_EFFORT_DELETE'|'RETAIN_ALL',
+ *     disableManagedSkills?: list<'FINDING_PERSONALIZATION'|'LOGIN_OPTIMIZATION'>,
+ *     vpcConfig?: array{vpcArn?: string, securityGroupArns?: list<string>, subnetArns?: list<string>, ...},
+ *     maxTaskHours?: float,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updatePentestFinding(array $args = [])
+ * @phpstan-method \Aws\Result updatePentestFinding(array{
+ *     findingId?: string,
+ *     environmentId?: string,
+ *     riskLevel?: 'CRITICAL'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM'|'UNKNOWN',
+ *     status?: 'ACCEPTED'|'ACTIVE'|'FALSE_POSITIVE'|'RESOLVED',
+ *     customerNote?: string,
+ *     name?: string,
+ *     description?: string,
+ *     riskType?: string,
+ *     riskScore?: string,
+ *     attackScript?: string,
+ *     reasoning?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updatePentestFindingAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updatePentestFindingAsync(array{
+ *     findingId?: string,
+ *     environmentId?: string,
+ *     riskLevel?: 'CRITICAL'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM'|'UNKNOWN',
+ *     status?: 'ACCEPTED'|'ACTIVE'|'FALSE_POSITIVE'|'RESOLVED',
+ *     customerNote?: string,
+ *     name?: string,
+ *     description?: string,
+ *     riskType?: string,
+ *     riskScore?: string,
+ *     attackScript?: string,
+ *     reasoning?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updatePentestIntegratedResources(array $args = [])
+ * @phpstan-method \Aws\Result updatePentestIntegratedResources(array{
+ *     environmentId?: string,
+ *     integrationId?: string,
+ *     items?: list<array{resource?: array, capabilities?: array, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updatePentestIntegratedResourcesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updatePentestIntegratedResourcesAsync(array{
+ *     environmentId?: string,
+ *     integrationId?: string,
+ *     items?: list<array{resource?: array, capabilities?: array, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateSupplyChainPolicy(array $args = [])
@@ -381,5 +767,13 @@ use Aws\AwsClient;
  *     },
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateTargetDomain(array $args = [])
+ * @phpstan-method \Aws\Result updateTargetDomain(array{targetDomainId?: string, verificationMethod?: 'DNS_TXT'|'HTTP_ROUTE'|'PRIVATE_VPC', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateTargetDomainAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateTargetDomainAsync(array{targetDomainId?: string, verificationMethod?: 'DNS_TXT'|'HTTP_ROUTE'|'PRIVATE_VPC', ...} $args = [])
+ * @method \Aws\Result verifyTargetDomain(array $args = [])
+ * @phpstan-method \Aws\Result verifyTargetDomain(array{targetDomainId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise verifyTargetDomainAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise verifyTargetDomainAsync(array{targetDomainId?: string, ...} $args = [])
  */
 class ContinuumClient extends AwsClient {}

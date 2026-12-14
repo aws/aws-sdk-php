@@ -3719,6 +3719,13 @@ use Aws\AwsClient;
  *     },
  *     MlflowConfig?: array{MlflowResourceArn?: string, MlflowExperimentName?: string, MlflowRunName?: string, ...},
  *     ModelPackageConfig?: array{ModelPackageGroupArn?: string, SourceModelPackageArn?: string, ...},
+ *     DetailedObservabilityConfig?: array{
+ *         DcgmMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         HostMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         NcclMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         NetworkMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createTrainingJobAsync(array $args = [])
@@ -3823,6 +3830,13 @@ use Aws\AwsClient;
  *     },
  *     MlflowConfig?: array{MlflowResourceArn?: string, MlflowExperimentName?: string, MlflowRunName?: string, ...},
  *     ModelPackageConfig?: array{ModelPackageGroupArn?: string, SourceModelPackageArn?: string, ...},
+ *     DetailedObservabilityConfig?: array{
+ *         DcgmMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         HostMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         NcclMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         NetworkMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result createTrainingPlan(array $args = [])

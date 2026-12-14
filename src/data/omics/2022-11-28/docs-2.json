@@ -544,6 +544,7 @@
       "base": "<p>Minimal details for a configuration resource.</p>",
       "refs": {
         "GetRunResponse$configuration": "<p>Configuration details for the workflow run.</p>",
+        "GetRunTaskResponse$configuration": "<p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>",
         "StartRunResponse$configuration": "<p>Configuration details for the workflow run.</p>"
       }
     },
@@ -2131,6 +2132,7 @@
       "refs": {
         "DefaultRunSetting$networkingMode": "<p>Optional configuration for run networking behavior. If not specified, this will default to RESTRICTED.</p>",
         "GetRunResponse$networkingMode": "<p>Configuration for run networking behavior. If absent, this will default to RESTRICTED.</p>",
+        "GetRunTaskResponse$networkingMode": "<p>Configuration for task networking behavior.</p>",
         "StartRunRequest$networkingMode": "<p>Optional configuration for run networking behavior. If not specified, this will default to RESTRICTED.</p>"
       }
     },

@@ -34,6 +34,8 @@ use Aws\AwsClient;
  *             InitializationVector?: string,
  *             ...,
  *         },
+ *         ZkaEncrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
+ *         ZkaDecrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
  *         ...,
  *     },
  *     WrappedKey?: array{
@@ -72,6 +74,8 @@ use Aws\AwsClient;
  *             InitializationVector?: string,
  *             ...,
  *         },
+ *         ZkaEncrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
+ *         ZkaDecrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
  *         ...,
  *     },
  *     WrappedKey?: array{
@@ -110,6 +114,8 @@ use Aws\AwsClient;
  *             InitializationVector?: string,
  *             ...,
  *         },
+ *         ZkaEncrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
+ *         ZkaDecrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
  *         ...,
  *     },
  *     WrappedKey?: array{
@@ -148,6 +154,8 @@ use Aws\AwsClient;
  *             InitializationVector?: string,
  *             ...,
  *         },
+ *         ZkaEncrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
+ *         ZkaDecrypt?: array{Mode?: 'CBC', RandomValue?: string, InitializationVector?: string, ...},
  *         ...,
  *     },
  *     WrappedKey?: array{
@@ -321,6 +329,8 @@ use Aws\AwsClient;
  *             DukptDerivationType?: 'AES_128'|'AES_192'|'AES_256'|'TDES_2KEY'|'TDES_3KEY',
  *             ...,
  *         },
+ *         ZkaGenerate?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
+ *         ZkaVerify?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
  *         ...,
  *     },
  *     MacLength?: int,
@@ -358,6 +368,8 @@ use Aws\AwsClient;
  *             DukptDerivationType?: 'AES_128'|'AES_192'|'AES_256'|'TDES_2KEY'|'TDES_3KEY',
  *             ...,
  *         },
+ *         ZkaGenerate?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
+ *         ZkaVerify?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
  *         ...,
  *     },
  *     MacLength?: int,
@@ -733,6 +745,8 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     IncomingAs2805Attributes?: array{SystemTraceAuditNumber?: string, TransactionAmount?: string, ...},
+ *     IncomingZkaAttributes?: array{RandomValue?: string, ...},
+ *     OutgoingZkaAttributes?: array{RandomValue?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise translatePinDataAsync(array $args = [])
@@ -779,6 +793,8 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     IncomingAs2805Attributes?: array{SystemTraceAuditNumber?: string, TransactionAmount?: string, ...},
+ *     IncomingZkaAttributes?: array{RandomValue?: string, ...},
+ *     OutgoingZkaAttributes?: array{RandomValue?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result verifyAuthRequestCryptogram(array $args = [])
@@ -930,6 +946,8 @@ use Aws\AwsClient;
  *             DukptDerivationType?: 'AES_128'|'AES_192'|'AES_256'|'TDES_2KEY'|'TDES_3KEY',
  *             ...,
  *         },
+ *         ZkaGenerate?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
+ *         ZkaVerify?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
  *         ...,
  *     },
  *     MacLength?: int,
@@ -968,6 +986,8 @@ use Aws\AwsClient;
  *             DukptDerivationType?: 'AES_128'|'AES_192'|'AES_256'|'TDES_2KEY'|'TDES_3KEY',
  *             ...,
  *         },
+ *         ZkaGenerate?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
+ *         ZkaVerify?: array{Algorithm?: 'ISO9797_ALGORITHM3', RandomValue?: string, ...},
  *         ...,
  *     },
  *     MacLength?: int,

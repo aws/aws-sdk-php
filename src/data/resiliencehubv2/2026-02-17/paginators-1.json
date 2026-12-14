@@ -138,6 +138,12 @@
       "limit_key": "maxResults",
       "result_key": "testSources"
     },
+    "ListTestTemplateVersions": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "testTemplateVersions"
+    },
     "ListTestTemplates": {
       "input_token": "nextToken",
       "output_token": "nextToken",

@@ -318,7 +318,7 @@
     "ListJobs": "<p>Lists jobs in a specified category. You can filter results by creation time, last modified time, name, and status. Results are sorted by the field you specify in <code>SortBy</code>. Use pagination to retrieve large result sets efficiently.</p> <p>The following operations are related to <code>ListJobs</code>:</p> <ul> <li> <p> <code>CreateJob</code> </p> </li> <li> <p> <code>DescribeJob</code> </p> </li> </ul>",
     "ListLabelingJobs": "<p>Gets a list of labeling jobs.</p>",
     "ListLabelingJobsForWorkteam": "<p>Gets a list of labeling jobs assigned to a specified work team.</p>",
-    "ListLeaderboards": "<p>Lists the leaderboards in the caller's account and Region.</p>",
+    "ListLeaderboards": "<p>Lists the leaderboards in your account in the current Region.</p>",
     "ListLineageGroups": "<p>A list of lineage groups shared with your Amazon Web Services account. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/xaccount-lineage-tracking.html\"> Cross-Account Lineage Tracking </a> in the <i>Amazon SageMaker Developer Guide</i>.</p>",
     "ListMlflowApps": "<p>Lists all MLflow Apps</p>",
     "ListMlflowTrackingServers": "<p>Lists all MLflow Tracking Servers.</p>",
@@ -6079,6 +6079,18 @@
         "DataSource$DatasetSource": "<p> The dataset resource that's associated with a channel. </p>"
       }
     },
+    "DcgmMetricLevel": {
+      "base": null,
+      "refs": {
+        "DcgmMetrics$MetricLevel": "<p>The level of NVIDIA GPU metrics to collect. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect NVIDIA GPU metrics.</p> </li> <li> <p> <code>BASIC</code>: Collect the basic set of NVIDIA GPU metrics.</p> </li> <li> <p> <code>ADVANCED</code>: Collect the basic set and additional NVIDIA GPU metrics.</p> </li> </ul>"
+      }
+    },
+    "DcgmMetrics": {
+      "base": "<p>The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM).</p>",
+      "refs": {
+        "DetailedObservabilityConfig$DcgmMetrics": "<p>The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM). The training job must use an instance type with NVIDIA GPUs.</p>"
+      }
+    },
     "DebugHookConfig": {
       "base": "<p>Configuration information for the Amazon SageMaker Debugger hook parameters, metric and tensor collections, and storage paths. To learn more about how to configure the <code>DebugHookConfig</code> parameter, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/debugger-createtrainingjob-api.html\">Use the SageMaker and Debugger Configuration API Operations to Create, Update, and Debug Your Training Job</a>.</p>",
       "refs": {
@@ -7404,6 +7416,13 @@
       "base": null,
       "refs": {
         "ModelPackageStatusItem$Status": "<p>The current status.</p>"
+      }
+    },
+    "DetailedObservabilityConfig": {
+      "base": "<p>The configuration for detailed metrics that SageMaker collects from the instances of a training job and publishes to Amazon CloudWatch in your account. Use these metrics to find slow or failing GPUs, communication bottlenecks, and network problems in distributed training. Each metric group is optional, and SageMaker collects only the metric groups that you specify. Higher metric levels publish more metrics.</p> <p>These are OpenTelemetry metrics, not classic CloudWatch metrics. They have no namespace or dimensions, and you query them with PromQL.</p> <p>To publish the metrics, the training job's execution role must have the <code>cloudwatch:PutMetricData</code> permission, the same permission that the training job's standard metrics use. If CloudWatch rejects the metrics, for example because the role lacks this permission, SageMaker drops the metrics, and the training job continues.</p> <p>For the Regions where detailed metrics are available, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions\">Supported AWS Regions</a>. Detailed metrics aren't supported for serverless training jobs, Amazon Nova training jobs, or training jobs that use a built-in algorithm or an AWS Marketplace algorithm. They also aren't supported for training jobs that another job or platform creates, such as hyperparameter tuning jobs.</p> <p>If a training job uses more than one instance type, at least one of them must meet a metric group's instance type requirement. Only the instances that meet it collect that metric group.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html\">Amazon SageMaker AI detailed observability for training jobs</a>.</p>",
+      "refs": {
+        "CreateTrainingJobRequest$DetailedObservabilityConfig": "<p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>",
+        "DescribeTrainingJobResponse$DetailedObservabilityConfig": "<p>The detailed metrics configuration of the training job.</p>"
       }
     },
     "Device": {
@@ -10099,6 +10118,18 @@
         "UpdateImageVersionRequest$Horovod": "<p>Indicates Horovod compatibility.</p>"
       }
     },
+    "HostMetricLevel": {
+      "base": null,
+      "refs": {
+        "HostMetrics$MetricLevel": "<p>The level of host metrics to collect. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect host metrics.</p> </li> <li> <p> <code>BASIC</code>: Collect CPU, memory, and disk I/O metrics.</p> </li> <li> <p> <code>ADVANCED</code>: Collect the basic set and additional host metrics.</p> </li> </ul>"
+      }
+    },
+    "HostMetrics": {
+      "base": "<p>The configuration for host metrics, such as CPU, memory, and disk I/O.</p>",
+      "refs": {
+        "DetailedObservabilityConfig$HostMetrics": "<p>The configuration for host metrics, such as CPU, memory, and disk I/O. Available on any instance type.</p>"
+      }
+    },
     "HubAccessConfig": {
       "base": "<p>The configuration for a private hub model reference that points to a public SageMaker JumpStart model.</p> <p>For more information about private hubs, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-curated-hubs.html\">Private curated hubs for foundation model access control in JumpStart</a>.</p>",
       "refs": {
@@ -12502,7 +12533,7 @@
         "GetCandidateResponse$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>",
         "GetLeaderboardRequest$Arn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
         "GetLeaderboardResponse$Arn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
-        "LeaderboardSummary$Arn": "<p>The ARN of the leaderboard.</p>",
+        "LeaderboardSummary$Arn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
         "ListCandidatesRequest$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
         "ProjectConfig$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of an existing leaderboard to use for the project. If you don't specify a leaderboard, SageMaker creates one.</p>",
         "ProjectConfigDetails$LeaderboardArn": "<p>The Amazon Resource Name (ARN) of the project's leaderboard.</p>"
@@ -12531,7 +12562,7 @@
     "LeaderboardCandidateDimensionList": {
       "base": "<p>A list of candidate dimensions. Each key can appear at most once.</p>",
       "refs": {
-        "LeaderboardCustomerModelConfig$Dimensions": "<p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>"
+        "LeaderboardCustomerModelConfig$Dimensions": "<p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>"
       }
     },
     "LeaderboardCandidateDimensionValue": {
@@ -12620,7 +12651,7 @@
       "base": "<p>The dataset the candidate was evaluated on: a SageMaker hub content DataSet ARN, optionally versioned, with a 12-digit or &quot;aws&quot; (public hub) account, or the S3 URI of an S3-backed dataset. These are the two forms the evaluation service records.</p>",
       "refs": {
         "LeaderboardCandidateFilters$DatasetArn": "<p>Returns only the candidates with this dataset. You can specify:</p> <ul> <li> <p>The ARN of a SageMaker hub content document of type <code>DataSet</code>.</p> </li> <li> <p>The S3 URI of the dataset.</p> </li> </ul>",
-        "LeaderboardCustomerModelConfig$DatasetArn": "<p>The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the dataset. Optional.</p>"
+        "LeaderboardCustomerModelConfig$DatasetArn": "<p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>"
       }
     },
     "LeaderboardDescription": {
@@ -12787,7 +12818,7 @@
       }
     },
     "LeaderboardSummary": {
-      "base": "<p>A leaderboard in a ListLeaderboards response.</p>",
+      "base": "<p>A leaderboard in a <code>ListLeaderboards</code> response.</p>",
       "refs": {
         "LeaderboardSummaryList$member": null
       }
@@ -16111,6 +16142,18 @@
         "ListTransformJobsRequest$NameContains": "<p>A string in the transform job name. This filter returns only transform jobs whose name contains the specified string.</p>"
       }
     },
+    "NcclMetricLevel": {
+      "base": null,
+      "refs": {
+        "NcclMetrics$MetricLevel": "<p>Whether to collect NCCL metrics. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect NCCL metrics.</p> </li> <li> <p> <code>ENABLED</code>: Collect NCCL metrics.</p> </li> </ul>"
+      }
+    },
+    "NcclMetrics": {
+      "base": "<p>The configuration for NVIDIA Collective Communications Library (NCCL) metrics, such as the duration and bus bandwidth of NCCL operations.</p> <p>For NCCL metrics, the training container must have NCCL 2.28 or later and glibc 2.34 or later. The training code must not set <code>NCCL_PROFILER_PLUGIN</code>. SageMaker can't check these requirements before the training job starts. If the container doesn't meet them, the training job runs without NCCL metrics.</p> <p>SageMaker rejects the configuration if the job's <code>Environment</code> sets any of the following variables, because only one NCCL profiler plugin can be active per process:</p> <ul> <li> <p> <code>NCCL_PROFILER_PLUGIN</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_ENABLE</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_PROM_DUMP</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_DUMP_DIR</code> </p> </li> </ul>",
+      "refs": {
+        "DetailedObservabilityConfig$NcclMetrics": "<p>The configuration for NVIDIA Collective Communications Library (NCCL) metrics. The training job must use an instance type with NVIDIA GPUs.</p>"
+      }
+    },
     "NeoVpcConfig": {
       "base": "<p>The <a href=\"https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_VpcConfig.html\">VpcConfig</a> configuration object that specifies the VPC that you want the compilation jobs to connect to. For more information on controlling access to your Amazon S3 buckets used for compilation job, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/neo-vpc.html\">Give Amazon SageMaker AI Compilation Jobs Access to Resources in Your Amazon VPC</a>.</p>",
       "refs": {
@@ -16167,6 +16210,18 @@
       "base": null,
       "refs": {
         "DescribeNotebookInstanceOutput$NetworkInterfaceId": "<p>The network interface IDs that SageMaker AI created at the time of creating the instance. </p>"
+      }
+    },
+    "NetworkMetricLevel": {
+      "base": null,
+      "refs": {
+        "NetworkMetrics$MetricLevel": "<p>Whether to collect EFA network metrics. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect EFA network metrics.</p> </li> <li> <p> <code>ENABLED</code>: Collect EFA network metrics.</p> </li> </ul>"
+      }
+    },
+    "NetworkMetrics": {
+      "base": "<p>The configuration for Elastic Fabric Adapter (EFA) network metrics.</p>",
+      "refs": {
+        "DetailedObservabilityConfig$NetworkMetrics": "<p>The configuration for Elastic Fabric Adapter (EFA) network metrics. The training job must use an instance type that supports EFA.</p>"
       }
     },
     "NextToken": {
@@ -18252,7 +18307,7 @@
     "ProjectStatusMessage": {
       "base": null,
       "refs": {
-        "ProjectConfigDetails$StatusMessage": "<p>Why creating the project failed. Set only when creation fails.</p>"
+        "ProjectConfigDetails$StatusMessage": "<p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>"
       }
     },
     "ProjectSummary": {
@@ -21835,8 +21890,8 @@
         "LeaderboardCandidateEvaluationResult$RecordedAt": "<p>When the evaluation result was produced.</p>",
         "LeaderboardEvaluationResult$RecordedAt": "<p>When the evaluation result was produced. <code>ListCandidates</code> uses this value to find the candidate's most recent evaluation run.</p>",
         "LeaderboardEvaluationResult$IngestedAt": "<p>When SageMaker added the result to the leaderboard. SageMaker sets this value. If you specify it in <code>AddCandidate</code>, SageMaker ignores it.</p>",
-        "LeaderboardSummary$CreationTime": "<p>When the leaderboard was created.</p>",
-        "LeaderboardSummary$LastModifiedTime": "<p>When the leaderboard was last modified.</p>",
+        "LeaderboardSummary$CreationTime": "<p>The time when the leaderboard was created.</p>",
+        "LeaderboardSummary$LastModifiedTime": "<p>The time when the leaderboard was last modified.</p>",
         "LineageGroupSummary$CreationTime": "<p>The creation time of the lineage group summary.</p>",
         "LineageGroupSummary$LastModifiedTime": "<p>The last modified time of the lineage group summary.</p>",
         "ListAIBenchmarkJobsRequest$CreationTimeAfter": "<p>A filter that returns only jobs created after the specified time.</p>",

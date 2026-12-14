@@ -1,0 +1,107 @@
+[
+    {
+        "type": "api-change",
+        "category": "InspectorScan",
+        "description": "Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request."
+    },
+    {
+        "type": "api-change",
+        "category": "Continuum",
+        "description": "Adds support for Continuum for penetration testing in the Continuum SDK"
+    },
+    {
+        "type": "api-change",
+        "category": "ObservabilityAdmin",
+        "description": "Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level"
+    },
+    {
+        "type": "api-change",
+        "category": "Omics",
+        "description": "Amazon HealthOmics adds support for task level VPC Configurations"
+    },
+    {
+        "type": "api-change",
+        "category": "PaymentCryptographyData",
+        "description": "Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API."
+    },
+    {
+        "type": "api-change",
+        "category": "ivschat",
+        "description": "Documentation update release for AWS service"
+    },
+    {
+        "type": "api-change",
+        "category": "Resiliencehubv2",
+        "description": "Adding support for custom test templates and on-demand test reports in AWS Resilience Hub."
+    },
+    {
+        "type": "enhancement",
+        "category": "S3",
+        "description": "Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported."
+    },
+    {
+        "type": "api-change",
+        "category": "VPCLattice",
+        "description": "Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services"
+    },
+    {
+        "type": "api-change",
+        "category": "Deadline",
+        "description": "Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region."
+    },
+    {
+        "type": "api-change",
+        "category": "EKS",
+        "description": "Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs."
+    },
+    {
+        "type": "api-change",
+        "category": "KinesisAnalyticsV2",
+        "description": "Documentation update release for AWS service"
+    },
+    {
+        "type": "enhancement",
+        "category": "DSQL",
+        "description": "Update the documentation of the point-in-time recover feature."
+    },
+    {
+        "type": "api-change",
+        "category": "SageMaker",
+        "description": "Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch"
+    },
+    {
+        "type": "api-change",
+        "category": "Detective",
+        "description": "Documentation update release for AWS service"
+    },
+    {
+        "type": "enhancement",
+        "category": "CostExplorer",
+        "description": "Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature."
+    },
+    {
+        "type": "api-change",
+        "category": "PaymentCryptography",
+        "description": "Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys."
+    },
+    {
+        "type": "api-change",
+        "category": "LicenseManager",
+        "description": "Documentation update release for AWS service"
+    },
+    {
+        "type": "api-change",
+        "category": "Route53",
+        "description": "Add paginator for ListHostedZonesByVPC API"
+    },
+    {
+        "type": "api-change",
+        "category": "NetworkFirewall",
+        "description": "Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules."
+    },
+    {
+        "type": "api-change",
+        "category": "LicenseManagerLinuxSubscriptions",
+        "description": "Documentation update release for AWS service"
+    }
+]

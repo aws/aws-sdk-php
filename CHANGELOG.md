@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\Credentials` - Added a refresh lifecycle to CredentialProvider::memoize() for STS, web identity, SSO, Login, ECS, IMDS and Cognito credentials. A failed refresh now keeps the cached credentials and retries after a backoff, and non-recoverable errors are raised immediately by memoize(). CredentialProvider::memoize(CredentialProvider::instanceProfile()) now uses this backoff instead of extending expired IMDS credentials. Credential source clients now use a 2-second connect timeout and a 30-second request timeout.
+* `Aws\InspectorScan` - Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+* `Aws\Continuum` - Adds support for Continuum for penetration testing in the Continuum SDK
+* `Aws\ObservabilityAdmin` - Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+* `Aws\Omics` - Amazon HealthOmics adds support for task level VPC Configurations
+* `Aws\PaymentCryptographyData` - Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.
+* `Aws\ivschat` - Documentation update release for AWS service
+* `Aws\Resiliencehubv2` - Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+* `Aws\S3` - Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+* `Aws\VPCLattice` - Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+* `Aws\Deadline` - Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.
+* `Aws\EKS` - Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+* `Aws\KinesisAnalyticsV2` - Documentation update release for AWS service
+* `Aws\DSQL` - Update the documentation of the point-in-time recover feature.
+* `Aws\SageMaker` - Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+* `Aws\Detective` - Documentation update release for AWS service
+* `Aws\CostExplorer` - Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+* `Aws\PaymentCryptography` - Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.
+* `Aws\LicenseManager` - Documentation update release for AWS service
+* `Aws\Route53` - Add paginator for ListHostedZonesByVPC API
+* `Aws\NetworkFirewall` - Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+* `Aws\LicenseManagerLinuxSubscriptions` - Documentation update release for AWS service
+
 ## 3.413.2 - 2026-12-10
 
 * `Aws\SocialMessaging` - AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username.
