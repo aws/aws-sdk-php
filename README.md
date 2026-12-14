@@ -1,15 +1,15 @@
 # AWS SDK for PHP V4
 
 > [!IMPORTANT]
-> AWS SDK for PHP V4 is in developer preview (4.0.0-alpha). APIs can change
-> before general availability. Keep using
+> AWS SDK for PHP V4 is in developer preview. APIs can change before
+> general availability. Keep using
 > [Version 3](https://github.com/aws/aws-sdk-php/tree/master) for production
 > workloads.
 
 V4 gives you typed clients, requests, results, errors and configuration. Each
 AWS service is its own Composer package, and all of them share
-`aws-sdk/core`. The runtime is built on the open source
-[Smithy PHP](https://github.com/smithy-lang/smithy-php) packages.
+`aws-sdk/core`. The runtime is built on
+[Smithy PHP](https://github.com/smithy-lang/smithy-php).
 
 ## Requirements
 
