@@ -7,6 +7,8 @@ use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+require_once __DIR__ . '/clock_hack.php';
+
 #[CoversClass(\Aws\Retry\RateLimiter::class)]
 class RateLimiterTest extends TestCase
 {
@@ -15,6 +17,11 @@ class RateLimiterTest extends TestCase
      * hiccups in process execution
      */
     const TEST_TIMING_BUFFER = 0.5;
+
+    protected function tearDown(): void
+    {
+        unset($_SERVER['aws_retry_clock_offset'], $_SERVER['aws_retry_sleeps']);
+    }
 
     public function testGetsTokenInInitialState()
     {
@@ -229,5 +236,41 @@ class RateLimiterTest extends TestCase
                 abs($case['new_token_bucket_rate'] - $refFillRate->getValue($rateLimiter))
             );
         }
+    }
+
+    public function testDefaultClockDoesNotFollowSystemClockSetBack()
+    {
+        $rateLimiter = new RateLimiter();
+        $time = (new \ReflectionClass($rateLimiter))->getMethod('time');
+
+        $before = $time->invoke($rateLimiter);
+        $_SERVER['aws_retry_clock_offset'] = -30;
+        $after = $time->invoke($rateLimiter);
+
+        $this->assertGreaterThanOrEqual($before, $after);
+    }
+
+    public function testSystemClockSetBackDoesNotStallRequests()
+    {
+        $requestAfterThrottle = function ($clockOffset) {
+            $_SERVER['aws_retry_sleeps'] = [];
+            $_SERVER['aws_retry_clock_offset'] = 0;
+            $rateLimiter = new RateLimiter();
+            $rateLimiter->updateSendingRate(true);
+            $_SERVER['aws_retry_clock_offset'] = $clockOffset;
+            $rateLimiter->getSendToken();
+            return array_sum($_SERVER['aws_retry_sleeps']);
+        };
+
+        $notMoved = $requestAfterThrottle(0);
+        $setBack = $requestAfterThrottle(-30);
+
+        $this->assertGreaterThan(0, $notMoved);
+        $this->assertEqualsWithDelta(
+            $notMoved,
+            $setBack,
+            0.1,
+            "A system clock set back 30 s made a request wait {$setBack} s instead of {$notMoved} s"
+        );
     }
 }
