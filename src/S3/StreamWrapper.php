@@ -555,6 +555,15 @@ class StreamWrapper
                 . 'supports copying objects');
         }
 
+        // Copying an object onto itself and then deleting the source would
+        // delete the only copy of the object
+        if ($partsFrom['Bucket'] === $partsTo['Bucket']
+            && $partsFrom['Key'] === $partsTo['Key']
+        ) {
+            return $this->triggerError('The source and destination of a '
+                . 'rename must be different objects');
+        }
+
         return $this->boolCall(function () use ($partsFrom, $partsTo) {
             $options = $this->getOptions(true);
             // Copy the object and allow overriding default parameters if
