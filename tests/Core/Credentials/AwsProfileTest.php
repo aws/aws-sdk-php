@@ -114,6 +114,35 @@ final class AwsProfileTest extends TestCase
         $this->assertFalse($legacy->hasSsoSessionCredentialSource());
     }
 
+    public function testDebugOutputMasksSecretValues(): void
+    {
+        $profile = new AwsProfile(
+            'dev',
+            [
+                'region' => 'us-west-2',
+                'aws_access_key_id' => 'AKID',
+                'aws_secret_access_key' => 'profile-secret',
+                'aws_session_token' => 'profile-token'
+            ],
+            credentialsFileProperties: [
+                'aws_secret_access_key' => 'profile-secret'
+            ]
+        );
+
+        $info = $profile->__debugInfo();
+        $this->assertSame('us-west-2', $info['properties']['region']);
+        $this->assertSame('AKID', $info['properties']['aws_access_key_id']);
+
+        \ob_start();
+        \var_dump($profile);
+        $dumped = (string) \ob_get_clean();
+        foreach ([\print_r($profile, true), $dumped] as $output) {
+            $this->assertStringContainsString('us-west-2', $output);
+            $this->assertStringNotContainsString('profile-secret', $output);
+            $this->assertStringNotContainsString('profile-token', $output);
+        }
+    }
+
     /**
      * @param array<string, string> $properties
      * @param list<AwsCredentialSource> $expected

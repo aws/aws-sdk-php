@@ -325,6 +325,22 @@ final class ContainerCredentialProviderTest extends TestCase
         $resolver->resolveIdentity();
     }
 
+    public function testDebugOutputMasksAuthorizationToken(): void
+    {
+        putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=http://127.0.0.1/credentials');
+        putenv('AWS_CONTAINER_AUTHORIZATION_TOKEN=container-token');
+
+        $resolver = $this->setupResolver(new ContainerCredentialProvider(new MockHttpClient()));
+
+        \ob_start();
+        \var_dump($resolver);
+        $dumped = (string) \ob_get_clean();
+        foreach ([\print_r($resolver, true), $dumped] as $output) {
+            $this->assertStringContainsString('http://127.0.0.1/credentials', $output);
+            $this->assertStringNotContainsString('container-token', $output);
+        }
+    }
+
     /**
      * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
      */

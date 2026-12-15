@@ -90,6 +90,30 @@ final class AwsClientConfigContextTest extends TestCase
         $this->assertNull($context->configFilePath);
     }
 
+    public function testDebugOutputMasksEnvironmentValues(): void
+    {
+        $context = $this->createContext([
+            'AWS_SECRET_ACCESS_KEY' => 'env-secret',
+            'DB_PASSWORD' => 'env-password'
+        ]);
+
+        $info = $context->__debugInfo();
+        $this->assertSame(
+            ['AWS_SECRET_ACCESS_KEY', 'DB_PASSWORD'],
+            \array_keys($info['env'])
+        );
+        $this->assertSame('default', $info['profileName']);
+
+        \ob_start();
+        \var_dump($context);
+        $dumped = (string) \ob_get_clean();
+        foreach ([\print_r($context, true), $dumped] as $output) {
+            $this->assertStringContainsString('AWS_SECRET_ACCESS_KEY', $output);
+            $this->assertStringNotContainsString('env-secret', $output);
+            $this->assertStringNotContainsString('env-password', $output);
+        }
+    }
+
     /**
      * @param array<string, string> $env
      */
