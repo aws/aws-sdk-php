@@ -9,21 +9,30 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Credentials;
 
+use Aws\Core\Credentials\AwsCredentialSource;
 use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\SsoSessionProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
+use Aws\Core\Credentials\Provider\StsWebIdentityProvider;
 use Aws\Services\Sts\Input\AssumeRoleRequest;
+use Aws\Services\Sts\Output\AssumeRoleWithWebIdentityResponse;
+use Aws\Services\Sts\Shape\Credentials;
 use Aws\Tests\Credentials\Utils\FakeAssumeRoleStsClient;
 use Aws\Tests\Credentials\Utils\FakeSourceAwareAssumeRoleStsClient;
 use Aws\Tests\Credentials\Utils\FakeSsoOidcClient;
 use Aws\Tests\Credentials\Utils\FakeSsoPortalClient;
+use Aws\Tests\Credentials\Utils\FakeWebIdentityStsClient;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
+use Smithy\Auth\IdentityNotFoundException;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\NonRecoverableIdentityException;
+use Smithy\Auth\SourceIdentityProviderInterface;
 use Smithy\Http\Message\Response;
 
 final class StsAssumeRoleProviderTest extends TestCase
@@ -84,7 +93,6 @@ aws_secret_access_key = SECRET
 CFG);
 
         $provider = new StsAssumeRoleProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -95,7 +103,7 @@ CFG);
         $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
         $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertCount(1, $setup->registrations());
         $this->assertTrue($setup->registrations()[0]['terminal']);
@@ -115,16 +123,18 @@ credential_source = Environment
 CFG);
 
         $provider = new StsAssumeRoleProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
-        $setup = new ChainSetup([
-            'aws.configFilePath' => $dir . '/config',
-            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
-        ]);
+        $setup = new ChainSetup(
+            [
+                'aws.configFilePath' => $dir . '/config',
+                'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+            ],
+            sourceProviders: [new EnvCredentialProvider()]
+        );
         $setup->setCurrentProvider($provider);
         $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
         $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertCount(1, $setup->registrations());
         $this->assertSame(
@@ -166,7 +176,6 @@ CFG);
             },
         );
 
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -175,10 +184,11 @@ CFG);
         $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
         $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
         $resolver = $setup->registrations()[0]['resolver'];
         $identity = $resolver->resolveIdentity()->unwrap();
 
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $identity);
         $this->assertSame('ROLEKEY', $identity->getAccessKeyId());
         $this->assertSame([['AKID', 'eu-west-1']], $factoryCalls);
         $this->assertCount(1, $requests);
@@ -243,7 +253,6 @@ CFG);
             },
         );
 
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -252,11 +261,12 @@ CFG);
         $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
         $setup->setProperty('aws.profile', $setup->getProperty('aws.profileFile')->getProfile('default'));
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
         $identity = $setup->registrations()[0]['resolver']
             ->resolveIdentity()
             ->unwrap();
 
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $identity);
         $this->assertSame('ROLEAKEY', $identity->getAccessKeyId());
         $this->assertSame([
             ['BASEKEY', 'us-east-1'],
@@ -267,9 +277,12 @@ CFG);
         $this->assertSame('arn:aws:iam::123456789012:role/RoleA', $requests[1]->roleArn);
     }
 
-    public function testResolveIdentityRejectsBothSourceProfileAndCredentialSource(): void
+    public function testSetupRejectsBothSourceProfileAndCredentialSource(): void
     {
-        $provider = $this->providerForConfig(<<<CFG
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid source profile default: sets both source_profile and credential_source');
+
+        $this->providerForConfig(<<<CFG
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/demo
 source_profile = base
@@ -279,11 +292,185 @@ credential_source = Environment
 aws_access_key_id = AKID
 aws_secret_access_key = SECRET
 CFG);
+    }
 
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('both source_profile and credential_source');
+    public function testSetupRejectsARoleWithoutASource(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid source profile default: sets neither source_profile nor credential_source');
 
-        $provider->resolveIdentity()->unwrap();
+        $this->providerForConfig("[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\n");
+    }
+
+    public function testSetupRejectsAMissingSourceProfile(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid source profile base: does not exist');
+
+        $this->providerForConfig("[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\nsource_profile = base\n");
+    }
+
+    public function testSetupRejectsASelfReferenceWithoutKeys(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid source profile default: names itself as source_profile without complete keys');
+
+        $this->providerForConfig("[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\nsource_profile = default\n");
+    }
+
+    public function testSetupRejectsASourceProfileWithoutACredentialSource(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid source profile base: has no credential source');
+
+        $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+source_profile = base
+
+[profile base]
+region = us-west-2
+CFG);
+    }
+
+    public function testSetupRejectsANamedSourceThatIsNotInstalled(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            "Credential source Ec2InstanceMetadata is not installed; add 'aws-sdk/core' to your dependencies."
+        );
+
+        $this->providerForConfig(
+            "[profile default]\nrole_arn = arn:aws:iam::123456789012:role/demo\ncredential_source = Ec2InstanceMetadata\n"
+        );
+    }
+
+    public function testSetupAppliesToAProfileWithCredentialProcess(): void
+    {
+        $requests = [];
+        $resolver = $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/demo
+region = us-east-1
+source_profile = base
+credential_process = /does/not/run
+
+[profile base]
+aws_access_key_id = AKID
+aws_secret_access_key = SECRET
+CFG, static function () use (&$requests): object {
+            return new FakeAssumeRoleStsClient($requests);
+        });
+
+        $identity = $resolver->resolveIdentity()->unwrap();
+        $this->assertInstanceOf(AwsCredentials::class, $identity);
+        $this->assertSame('ASSUMED', $identity->getAccessKeyId());
+        $this->assertCount(1, $requests);
+    }
+
+    public function testNestedSourceProfileKeysEndTheSourcePath(): void
+    {
+        $requests = [];
+        $resolver = $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/A
+region = us-east-1
+source_profile = B
+
+[profile B]
+aws_access_key_id = BKEY
+aws_secret_access_key = BSECRET
+role_arn = arn:aws:iam::123456789012:role/B
+source_profile = C
+CFG, static function ($sourceCredentials) use (&$requests): object {
+            return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
+        });
+
+        $resolver->resolveIdentity()->unwrap();
+
+        $this->assertCount(1, $requests);
+        $this->assertSame('BKEY', $requests[0]['sourceKey']);
+        $this->assertSame('arn:aws:iam::123456789012:role/A', $requests[0]['request']->roleArn);
+    }
+
+    public function testSourceProfileWithWebIdentityUsesTheWebIdentityProvider(): void
+    {
+        $token = $this->makeTempDir() . '/token';
+        file_put_contents($token, 'WEB-TOKEN');
+        $webRequests = [];
+        $requests = [];
+        $resolver = $this->providerForConfig(
+            <<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/A
+region = us-east-1
+source_profile = B
+
+[profile B]
+role_arn = arn:aws:iam::123456789012:role/B
+web_identity_token_file = {$token}
+region = us-east-1
+source_profile = missing
+CFG,
+            static function ($sourceCredentials) use (&$requests): object {
+                return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
+            },
+            [new StsWebIdentityProvider(
+                static function () use (&$webRequests): object {
+                    return new FakeWebIdentityStsClient(
+                        $webRequests,
+                        static fn (): AssumeRoleWithWebIdentityResponse => new AssumeRoleWithWebIdentityResponse(
+                            credentials: new Credentials(
+                                accessKeyId: 'WEBKEY',
+                                secretAccessKey: 'WEBSECRET',
+                                sessionToken: 'WEBTOKEN',
+                                expiration: (float) (time() + 3600),
+                            ),
+                        )
+                    );
+                },
+                source: AwsCredentialSource::PROFILE_WEB_IDENTITY
+            )]
+        );
+
+        $resolver->resolveIdentity()->unwrap();
+
+        $this->assertCount(1, $webRequests);
+        $this->assertSame('arn:aws:iam::123456789012:role/B', $webRequests[0]->roleArn);
+        $this->assertCount(1, $requests);
+        $this->assertSame('WEBKEY', $requests[0]['sourceKey']);
+        $this->assertSame('arn:aws:iam::123456789012:role/A', $requests[0]['request']->roleArn);
+    }
+
+    public function testSourceProfileWithAMissingProviderNamesIt(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            "Credential source ProfileSsoSession is not installed; add 'aws-sdk/credentials' to your dependencies."
+        );
+
+        $this->providerForConfig(<<<CFG
+[profile default]
+role_arn = arn:aws:iam::123456789012:role/A
+source_profile = B
+
+[profile B]
+sso_session = dev
+sso_account_id = 123456789012
+sso_role_name = role
+
+[sso-session dev]
+sso_region = us-west-2
+sso_start_url = https://example.awsapps.com/start
+CFG);
+    }
+
+    public function testUnassembledProviderReportsAMissAndSupportsInvalidation(): void
+    {
+        $provider = new StsAssumeRoleProvider();
+
+        $this->assertNull($provider->resolveIdentity()->identity);
+        $this->assertTrue($provider->isInvalidationSupported());
     }
 
     public function testResolveIdentitySupportsEnvironmentCredentialSource(): void
@@ -307,6 +494,7 @@ CFG, static function ($sourceCredentials, string $region) use (&$requests): obje
 
         $identity = $provider->resolveIdentity()->unwrap();
 
+        $this->assertInstanceOf(AwsCredentials::class, $identity);
         $this->assertSame('ASSUMED', $identity->getAccessKeyId());
         $this->assertCount(1, $requests);
         $this->assertSame('ENVKEY', $requests[0]['sourceKey']);
@@ -325,12 +513,8 @@ role_arn = arn:aws:iam::123456789012:role/demo
 credential_source = Environment
 CFG);
 
-        $this->expectException(
-            \RuntimeException::class
-        );
-        $this->expectExceptionMessage(
-            'credential_source=Environment produced partial credentials'
-        );
+        $this->expectException(IdentityNotFoundException::class);
+        $this->expectExceptionMessage('AWS credentials not found in environment');
 
         $provider->resolveIdentity()->unwrap();
     }
@@ -354,10 +538,11 @@ region = us-east-1
 credential_source = EcsContainer
 CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
-        }, new ContainerCredentialProvider($httpClient));
+        }, [new ContainerCredentialProvider($httpClient)]);
 
         $identity = $provider->resolveIdentity()->unwrap();
 
+        $this->assertInstanceOf(AwsCredentials::class, $identity);
         $this->assertSame('ASSUMED', $identity->getAccessKeyId());
         $this->assertCount(1, $requests);
         $this->assertSame('CONTAINERKEY', $requests[0]['sourceKey']);
@@ -380,13 +565,17 @@ CFG, static function ($sourceCredentials, string $region) use (&$requests): obje
 
         $identity = $provider->resolveIdentity()->unwrap();
 
+        $this->assertInstanceOf(AwsCredentials::class, $identity);
         $this->assertSame('ASSUMED', $identity->getAccessKeyId());
         $this->assertCount(1, $requests);
     }
 
-    public function testResolveIdentityRejectsCircularChainsEvenWhenVisitedProfileHasStaticCredentials(): void
+    public function testSetupRejectsCyclesEvenWhenVisitedProfileHasStaticCredentials(): void
     {
-        $provider = $this->providerForConfig(<<<CFG
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Source profile cycle: default -> B -> default');
+
+        $this->providerForConfig(<<<CFG
 [profile default]
 aws_access_key_id = ROOTKEY
 aws_secret_access_key = ROOTSECRET
@@ -397,16 +586,14 @@ source_profile = B
 role_arn = arn:aws:iam::123456789012:role/RoleB
 source_profile = default
 CFG);
-
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('circular assume-role chain');
-
-        $provider->resolveIdentity()->unwrap();
     }
 
-    public function testResolveIdentityRejectsSsoSourceProfileWithoutSession(): void
+    public function testSetupRejectsLegacySsoSourceProfileWithoutItsProvider(): void
     {
-        $resolver = $this->providerForConfig(<<<CFG
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Credential source ProfileLegacySso is not installed.');
+
+        $this->providerForConfig(<<<CFG
 [profile default]
 role_arn = arn:aws:iam::123456789012:role/RoleA
 source_profile = inline
@@ -417,11 +604,6 @@ sso_role_name = SampleRole
 sso_region = us-east-1
 sso_start_url = https://example.awsapps.com/start
 CFG);
-
-        $this->expectException(NonRecoverableIdentityException::class);
-        $this->expectExceptionMessage('Source profile inline uses SSO settings without an sso_session');
-
-        $resolver->resolveIdentity()->unwrap();
     }
 
     public function testResolveIdentitySupportsSsoSessionSourceProfile(): void
@@ -479,11 +661,12 @@ CFG;
                     sessionToken: 'ASSUMEDTOKEN'
                 );
             },
-            ssoSessionProvider: $ssoSessionProvider,
+            [$ssoSessionProvider],
         );
 
         $identity = $resolver->resolveIdentity()->unwrap();
 
+        $this->assertInstanceOf(AwsCredentials::class, $identity);
         $this->assertSame('ASSUMED', $identity->getAccessKeyId());
         $this->assertSame([['SESSIONKEY', 'us-east-1']], $factoryCalls);
         $this->assertCount(1, $requests);
@@ -601,33 +784,36 @@ CFG;
     }
 
     /**
-     * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
+     * Assemble the provider for the config's default profile, with the
+     * given providers available as named sources.
+     *
+     * @param list<SourceIdentityProviderInterface>|null $sourceProviders
+     *     Null makes `Environment` available.
+     * @return IdentityResolverInterface<\Smithy\Auth\IdentityInterface>
      */
     private function providerForConfig(
         string $config,
         ?callable $factory = null,
-        ?ContainerCredentialProvider $containerCredentialProvider = null,
-        ?SsoSessionProvider $ssoSessionProvider = null,
+        ?array $sourceProviders = null,
     ): IdentityResolverInterface
     {
+        $sourceProviders ??= [new EnvCredentialProvider()];
         $dir = $this->makeTempDir();
         file_put_contents($dir . '/config', $config);
 
-        $provider = new StsAssumeRoleProvider(
-            $factory,
-            containerCredentialProvider: $containerCredentialProvider,
-            ssoSessionProvider: $ssoSessionProvider,
+        $provider = new StsAssumeRoleProvider($factory);
+        $setup = new ChainSetup(
+            [
+                'aws.configFilePath' => $dir . '/config',
+                'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+            ],
+            sourceProviders: $sourceProviders
         );
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
-        $setup = new ChainSetup([
-            'aws.configFilePath' => $dir . '/config',
-            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
-        ]);
         $setup->setCurrentProvider($provider);
         $profileFile = \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config');
         $setup->setProperty('aws.profileFile', $profileFile);
         $setup->setProperty('aws.profile', $profileFile->getProfile('default'));
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         return $setup->registrations()[0]['resolver'];
     }

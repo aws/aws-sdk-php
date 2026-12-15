@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Aws\Core\Credentials\Provider;
 
-use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialSource;
@@ -22,7 +21,6 @@ use Aws\Services\Sts\StsClientConfig;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\CachingIdentityResolver;
-use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
@@ -30,22 +28,31 @@ use Smithy\Auth\IdentityResult;
 use Smithy\Auth\NoAuthScheme;
 use Smithy\Auth\NonRecoverableIdentityException;
 use Smithy\Auth\OrderingConstraint;
+use Smithy\Auth\SourceIdentityProviderInterface;
 use Smithy\Client\Auth\StaticAuthSchemeResolver;
 
 /**
  * Resolve credentials with STS AssumeRoleWithWebIdentity.
  *
- * This provider prefers environment configuration over shared-config profile
- * settings, re-reads the token file before each STS refresh, and caches the
+ * One instance owns one slot. `WEB_IDENTITY_TOKEN_ENV` (provider
+ * `WebIdentityTokenEnv`) reads `AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_ROLE_ARN`
+ * and `AWS_ROLE_SESSION_NAME`. `PROFILE_WEB_IDENTITY` (provider
+ * `ProfileWebIdentity`) reads `role_arn`, `web_identity_token_file` and
+ * `role_session_name` from the selected profile, or from the setup profile
+ * when another provider requests it as a named source. Settings are read
+ * during assembly. A resolver that is not assembled reads the environment,
+ * then the shared-config profile, on each call.
+ *
+ * The provider re-reads the token file before each STS refresh and caches the
  * returned credentials until they near expiration. It requires a resolved
  * region (the `region` property, `AWS_REGION`, `AWS_DEFAULT_REGION` or
- * profile `region`) and otherwise raises {@see NonRecoverableIdentityException}.
+ * profile `region`) and otherwise raises
+ * {@see NonRecoverableIdentityException}.
  *
- * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
  */
 final class StsWebIdentityProvider implements
-    ChainIdentityProviderInterface,
+    SourceIdentityProviderInterface,
     IdentityResolverInterface
 {
     private const TOKEN_FILE_ENV = 'AWS_WEB_IDENTITY_TOKEN_FILE';
@@ -65,10 +72,10 @@ final class StsWebIdentityProvider implements
     /** @var null|callable(string):object */
     private readonly mixed $clientFactory;
     private ?AwsProfile $profile = null;
-    private ?AwsConfigFile $profileFile = null;
-    private ?string $profileNameOverride = null;
-    private ?string $credentialsFilePath = null;
-    private ?string $configFilePath = null;
+    /** @var array{roleArn:string, tokenFile:string, roleSessionName:?string, region:?string}|null */
+    private ?array $boundSource = null;
+    /** @var array<string, ?string>|null */
+    private ?array $boundEnv = null;
     /** @var array<string, object> */
     private array $stsClients = [];
 
@@ -78,12 +85,26 @@ final class StsWebIdentityProvider implements
      * @param null|callable(string):object $clientFactory Create STS
      *                                                       clients for the
      *                                                       resolved region.
+     * @param AwsCredentialSource $source `WEB_IDENTITY_TOKEN_ENV` or
+     *     `PROFILE_WEB_IDENTITY`.
+     * @throws \InvalidArgumentException When `$source` is not a web identity
+     *     slot.
      */
     public function __construct(
         ?callable $clientFactory = null,
         private readonly ?int $refreshWindowSeconds = null,
         private readonly int $maxAttempts = self::DEFAULT_MAX_ATTEMPTS,
+        private readonly AwsCredentialSource $source = AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV,
     ) {
+        if ($source !== AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV
+            && $source !== AwsCredentialSource::PROFILE_WEB_IDENTITY
+        ) {
+            throw new \InvalidArgumentException(
+                'StsWebIdentityProvider supports WEB_IDENTITY_TOKEN_ENV and PROFILE_WEB_IDENTITY, not '
+                . $source->value
+            );
+        }
+
         $this->clientFactory = $clientFactory;
     }
 
@@ -92,7 +113,7 @@ final class StsWebIdentityProvider implements
      */
     public function name(): string
     {
-        return 'StsWebIdentity';
+        return $this->source->canonicalName();
     }
 
     /**
@@ -100,7 +121,7 @@ final class StsWebIdentityProvider implements
      */
     public function ordering(): OrderingConstraint
     {
-        return OrderingConstraint::after(AwsCredentialSource::SHARED_CONFIG->value);
+        return OrderingConstraint::standard($this->source->value);
     }
 
     /**
@@ -110,56 +131,76 @@ final class StsWebIdentityProvider implements
      */
     public function featureIds(): array
     {
-        return ['k'];
+        return $this->source === AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV
+            ? ['h', 'k']
+            : ['q', 'k'];
     }
 
     /**
-     * Register the provider when web identity configuration is available.
+     * Register a terminal resolver when this slot's web identity settings
+     * are present.
      *
      * @return void
      */
-    public function setup(ChainSetup $setup): void
+    public function setup(string $identityType, ChainSetup $setup): void
     {
-        $resolver = clone $this;
-        $profileFile = $setup->getProperty(AwsCredentialChainContext::PROFILE_FILE);
-        $resolver->profileFile = $profileFile instanceof AwsConfigFile ? $profileFile : null;
-        $resolver->profile = $resolver->resolveProfileFromSetup($setup);
-
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-        $resolver->profileNameOverride =
-            \is_string($profileName) && $profileName !== '' ? $profileName : null;
-
-        $credentialsFilePath = $setup->getProperty(
-            AwsCredentialChainContext::CREDENTIALS_FILE_PATH
-        );
-        $resolver->credentialsFilePath =
-            \is_string($credentialsFilePath) && $credentialsFilePath !== ''
-                ? $credentialsFilePath
-                : null;
-
-        $configFilePath = $setup->getProperty(AwsCredentialChainContext::CONFIG_FILE_PATH);
-        $resolver->configFilePath = \is_string($configFilePath) && $configFilePath !== ''
-            ? $configFilePath
-            : null;
-
-        if (!$resolver->hasAnySourceConfiguration()) {
-            return;
+        $resolver = $this->createResolver($identityType, $setup);
+        if ($resolver !== null) {
+            $setup->addTerminalResolver($resolver);
         }
-
-        $setup->addTerminalResolver(new CachingIdentityResolver(
-            $resolver,
-            $this->refreshWindowSeconds,
-            AwsCredentialChain::sameCredential(...)
-        ));
     }
 
     /**
-     * Resolve credentials from env or shared-config web identity settings.
+     * Create a caching resolver for this slot's web identity settings, or
+     * null when they are absent.
+     *
+     * @return CachingIdentityResolver<AwsCredentialsIdentityInterface>|null
+     */
+    public function createResolver(
+        string $identityType,
+        ChainSetup $setup
+    ): ?CachingIdentityResolver
+    {
+        if (!\is_a(AwsCredentials::class, $identityType, true)) {
+            return null;
+        }
+
+        $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
+        $profile = $profile instanceof AwsProfile ? $profile : null;
+        $source = $this->source === AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV
+            ? self::envSource($setup->getenv(...))
+            : self::profileSource($profile);
+        if ($source === null) {
+            return null;
+        }
+
+        $resolver = clone $this;
+        $resolver->profile = $profile;
+        $resolver->boundSource = $source;
+        $resolver->boundEnv = [
+            self::AWS_REGION_ENV => $setup->getenv(self::AWS_REGION_ENV),
+            self::AWS_DEFAULT_REGION_ENV => $setup->getenv(self::AWS_DEFAULT_REGION_ENV),
+        ];
+
+        return new CachingIdentityResolver(
+            $resolver,
+            $this->refreshWindowSeconds,
+            AwsCredentialChain::sameCredential(...)
+        );
+    }
+
+    /**
+     * Resolve credentials from the assembled web identity settings.
      */
     public function resolveIdentity(array $properties = []): IdentityResult
     {
-        $profile = $this->loadProfile() ?? $this->profile;
-        $source = $this->resolveSource($profile);
+        $profile = $this->profile;
+        $source = $this->boundSource;
+        if ($source === null) {
+            $profile = self::loadProfile();
+            $source = self::envSource(self::readEnv(...)) ?? self::profileSource($profile);
+        }
+
         if ($source === null) {
             return IdentityResult::notFound(
                 self::class,
@@ -182,6 +223,14 @@ final class StsWebIdentityProvider implements
     }
 
     /**
+     * Return true: each STS call returns new credentials.
+     */
+    public function isInvalidationSupported(): bool
+    {
+        return true;
+    }
+
+    /**
      * Reset the generated session name used by tests.
      *
      * @return void
@@ -192,20 +241,13 @@ final class StsWebIdentityProvider implements
     }
 
     /**
+     * @param callable(string): ?string $getenv
      * @return array{roleArn:string, tokenFile:string, roleSessionName:?string, region:?string}|null
      */
-    private function resolveSource(?AwsProfile $profile): ?array
+    private static function envSource(callable $getenv): ?array
     {
-        return $this->resolveEnvSource() ?? $this->resolveProfileSource($profile);
-    }
-
-    /**
-     * @return array{roleArn:string, tokenFile:string, roleSessionName:?string, region:?string}|null
-     */
-    private function resolveEnvSource(): ?array
-    {
-        $tokenFile = self::readEnv(self::TOKEN_FILE_ENV);
-        $roleArn = self::readEnv(self::ROLE_ARN_ENV);
+        $tokenFile = $getenv(self::TOKEN_FILE_ENV);
+        $roleArn = $getenv(self::ROLE_ARN_ENV);
         if ($tokenFile === null || $roleArn === null) {
             return null;
         }
@@ -213,7 +255,7 @@ final class StsWebIdentityProvider implements
         return [
             'roleArn' => $roleArn,
             'tokenFile' => $tokenFile,
-            'roleSessionName' => self::readEnv(self::ROLE_SESSION_NAME_ENV),
+            'roleSessionName' => $getenv(self::ROLE_SESSION_NAME_ENV),
             'region' => null,
         ];
     }
@@ -221,7 +263,7 @@ final class StsWebIdentityProvider implements
     /**
      * @return array{roleArn:string, tokenFile:string, roleSessionName:?string, region:?string}|null
      */
-    private function resolveProfileSource(?AwsProfile $profile): ?array
+    private static function profileSource(?AwsProfile $profile): ?array
     {
         if (!$profile instanceof AwsProfile) {
             return null;
@@ -241,59 +283,18 @@ final class StsWebIdentityProvider implements
         ];
     }
 
-    private function hasAnySourceConfiguration(): bool
+    private static function loadProfile(): ?AwsProfile
     {
-        return $this->resolveSource($this->profile ?? $this->loadProfile()) !== null;
-    }
-
-    /**
-     * @param ChainSetup<AwsCredentialsIdentityInterface> $setup
-     */
-    private function resolveProfileFromSetup(ChainSetup $setup): ?AwsProfile
-    {
-        $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
-        if ($profile instanceof AwsProfile) {
-            return $profile;
-        }
-
-        $credentialsFilePath = $setup->getProperty(
-            AwsCredentialChainContext::CREDENTIALS_FILE_PATH
-        );
-        $configFilePath = $setup->getProperty(AwsCredentialChainContext::CONFIG_FILE_PATH);
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-
-        return $this->loadProfile(
-            credentialsFilePath: \is_string($credentialsFilePath)
-                && $credentialsFilePath !== ''
-                ? $credentialsFilePath
-                : null,
-            configFilePath: \is_string($configFilePath)
-                && $configFilePath !== ''
-                ? $configFilePath
-                : null,
-            profileName: \is_string($profileName) && $profileName !== ''
-                ? $profileName
-                : null,
+        return SharedConfigProvider::loadConfigFile()->getProfile(
+            self::readEnv(SharedConfigProvider::ENV_PROFILE) ?? 'default'
         );
     }
 
-    private function loadProfile(
-        ?string $credentialsFilePath = null,
-        ?string $configFilePath = null,
-        ?string $profileName = null,
-    ): ?AwsProfile
+    private function env(string $name): ?string
     {
-        $profileFile = $this->profileFile ?? SharedConfigProvider::loadConfigFile(
-            $credentialsFilePath ?? $this->credentialsFilePath,
-            $configFilePath ?? $this->configFilePath
-        );
-
-        $resolvedProfileName = $profileName
-            ?? $this->profileNameOverride
-            ?? self::readEnv(SharedConfigProvider::ENV_PROFILE)
-            ?? 'default';
-
-        return $profileFile->getProfile($resolvedProfileName);
+        return $this->boundEnv === null
+            ? self::readEnv($name)
+            : $this->boundEnv[$name] ?? null;
     }
 
     /**
@@ -442,8 +443,8 @@ final class StsWebIdentityProvider implements
             $region = \is_string($override) && $override !== '' ? $override : null;
         }
 
-        $region ??= self::readEnv(self::AWS_REGION_ENV);
-        $region ??= self::readEnv(self::AWS_DEFAULT_REGION_ENV);
+        $region ??= $this->env(self::AWS_REGION_ENV);
+        $region ??= $this->env(self::AWS_DEFAULT_REGION_ENV);
         $region ??= $profile?->get('region');
 
         if ($region === null) {

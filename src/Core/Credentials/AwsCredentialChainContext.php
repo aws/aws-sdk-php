@@ -14,6 +14,11 @@ namespace Aws\Core\Credentials;
  */
 final class AwsCredentialChainContext
 {
+    /**
+     * Profile selected through an explicit option. It keeps the top-level
+     * `Environment` provider out of the chain; `AWS_PROFILE` selects a
+     * profile and keeps environment credentials first.
+     */
     public const PROFILE_NAME_OVERRIDE = 'aws.profileNameOverride';
     public const PROFILE_FILE = 'aws.profileFile';
     public const PROFILE = 'aws.profile';

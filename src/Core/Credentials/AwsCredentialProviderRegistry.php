@@ -12,9 +12,9 @@ namespace Aws\Core\Credentials;
 use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
-use Aws\Core\Credentials\Provider\ProfileCredentialProvider;
+use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
+use Aws\Core\Credentials\Provider\ProfileKeysProvider;
 use Aws\Core\Credentials\Provider\SharedConfigProvider;
-use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainIdentityProviderInterface;
 
 /**
@@ -26,13 +26,14 @@ use Smithy\Auth\ChainIdentityProviderInterface;
  *
  * Core holds the providers that resolve credentials locally, from the
  * environment, the shared files, a process, or an HTTP metadata endpoint. The
- * standard registry also adds the STS and SSO providers (WebIdentity, SSO
- * session, then AssumeRole) when the `aws-sdk/credentials`
- * package is installed. It finds them by class name, so core imports nothing
- * from that package and the dependency between core and STS/SSO stays one-way.
- * A registry without that package omits the
- * providers and their claimed slots, so the chain's missing-provider hints name
- * the package to install.
+ * standard registry also adds the STS and SSO providers (web identity from the
+ * environment and from the profile, assume role, SSO session) when the
+ * `aws-sdk/credentials` package is installed. It finds them by class name, so
+ * core imports nothing from that package and the dependency between core and
+ * STS/SSO stays one-way. A slot is claimed when a provider takes it with a
+ * standard ordering. A registry without that package leaves the STS and SSO
+ * slots unclaimed, so the chain's missing-provider hints name the package to
+ * install.
  */
 final class AwsCredentialProviderRegistry
 {
@@ -46,7 +47,7 @@ final class AwsCredentialProviderRegistry
     /**
      * Create a provider registry.
      *
-     * @param list<ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>> $providers
+     * @param list<ChainIdentityProviderInterface> $providers
      * @param list<AwsCredentialSource> $claimedSlots
      */
     public function __construct(
@@ -67,7 +68,7 @@ final class AwsCredentialProviderRegistry
     /**
      * Return a registry extended with one provider.
      *
-     * @param ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> $provider
+     * @param ChainIdentityProviderInterface $provider
      * @param list<AwsCredentialSource> $claimedSlots
      */
     public function withProvider(
@@ -84,7 +85,7 @@ final class AwsCredentialProviderRegistry
     /**
      * Return the registered providers.
      *
-     * @return list<ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>>
+     * @return list<ChainIdentityProviderInterface>
      */
     public function providers(): array
     {
@@ -102,17 +103,20 @@ final class AwsCredentialProviderRegistry
     }
 
     /**
-     * @return list<ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>>
+     * @return list<ChainIdentityProviderInterface>
      */
     private static function standardProviders(): array
     {
         return [
             new EnvCredentialProvider(),
+            ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER, AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV),
             new SharedConfigProvider(),
-            ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER),
-            ...self::installedProvider(self::SSO_SESSION_PROVIDER),
             ...self::installedProvider(self::STS_ASSUME_ROLE_PROVIDER),
-            new ProfileCredentialProvider(),
+            new ProfileKeysProvider(AwsCredentialSource::PROFILE_SESSION_KEYS),
+            new ProfileKeysProvider(AwsCredentialSource::PROFILE_STATIC_KEYS),
+            ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER, AwsCredentialSource::PROFILE_WEB_IDENTITY),
+            ...self::installedProvider(self::SSO_SESSION_PROVIDER),
+            new ProfileCredentialProcessProvider(),
             new ContainerCredentialProvider(),
             new InstanceProfileProvider()
         ];
@@ -121,16 +125,20 @@ final class AwsCredentialProviderRegistry
     /**
      * Return the provider when its class is installed, otherwise nothing.
      *
-     * @return list<ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>>
+     * @param AwsCredentialSource|null $source Slot passed to a provider
+     *     class that serves more than one slot.
+     * @return list<ChainIdentityProviderInterface>
      */
-    private static function installedProvider(string $class): array
+    private static function installedProvider(string $class, ?AwsCredentialSource $source = null): array
     {
         if (!\class_exists($class)) {
             return [];
         }
 
-        /** @var ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> $provider */
-        $provider = new $class();
+        /** @var ChainIdentityProviderInterface $provider */
+        $provider = $source === null
+            ? new $class()
+            : new $class(source: $source);
 
         return [$provider];
     }
@@ -157,42 +165,18 @@ final class AwsCredentialProviderRegistry
     }
 
     /**
-     * @param ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> $provider
+     * Return the slot a provider claims with a standard ordering.
+     *
+     * @param ChainIdentityProviderInterface $provider
      * @return list<AwsCredentialSource>
      */
     private static function inferClaimedSlots(
         ChainIdentityProviderInterface $provider
     ): array
     {
-        return match (true) {
-            $provider instanceof EnvCredentialProvider => [
-                AwsCredentialSource::ENVIRONMENT
-            ],
-            $provider instanceof SharedConfigProvider => [
-                AwsCredentialSource::SHARED_CONFIG
-            ],
-            $provider instanceof ProfileCredentialProvider => [
-                AwsCredentialSource::PROFILE_STATIC_KEYS,
-                AwsCredentialSource::PROFILE_SESSION_KEYS,
-                AwsCredentialSource::PROFILE_CREDENTIAL_PROCESS
-            ],
-            $provider instanceof ContainerCredentialProvider => [
-                AwsCredentialSource::ECS_CONTAINER
-            ],
-            $provider instanceof InstanceProfileProvider => [
-                AwsCredentialSource::EC2_INSTANCE_METADATA
-            ],
-            $provider::class === self::STS_WEB_IDENTITY_PROVIDER => [
-                AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV,
-                AwsCredentialSource::PROFILE_WEB_IDENTITY
-            ],
-            $provider::class === self::SSO_SESSION_PROVIDER => [
-                AwsCredentialSource::PROFILE_SSO_SESSION
-            ],
-            $provider::class === self::STS_ASSUME_ROLE_PROVIDER => [
-                AwsCredentialSource::PROFILE_ASSUME_ROLE
-            ],
-            default => []
-        };
+        $ordering = $provider->ordering();
+        $slot = AwsCredentialSource::tryFrom($ordering->slot);
+
+        return $ordering->isStandard() && $slot !== null ? [$slot] : [];
     }
 }

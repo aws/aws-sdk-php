@@ -301,7 +301,6 @@ CFG,
         file_put_contents($tokenPath, json_encode($tokenJson, JSON_THROW_ON_ERROR));
 
         $provider = new SsoSessionProvider($ssoFactory, $oidcFactory, cacheDirectory: $cacheDir);
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             'aws.configFilePath' => $dir . '/config',
             'aws.sharedCredentialsFilePath' => $dir . '/credentials',
@@ -310,9 +309,14 @@ CFG,
         $profileFile = \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config');
         $setup->setProperty('aws.profileFile', $profileFile);
         $setup->setProperty('aws.profile', $profileFile->getProfile('default'));
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
+        $this->assertTrue($setup->isTerminal());
+        $this->assertSame('ProfileSsoSession', $setup->registrations()[0]['metadata']->providerName);
 
-        return [$setup->registrations()[0]['resolver'], $tokenPath];
+        $resolver = $provider->createResolver(AwsCredentialsIdentityInterface::class, $setup);
+        $this->assertNotNull($resolver);
+
+        return [$resolver, $tokenPath];
     }
 
     /**

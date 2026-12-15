@@ -91,13 +91,18 @@ final class AwsClientConfigResolver
         $profileFile = $this->resolveProfileFile($context, $env);
         $profile = $this->resolveProfile($context, $profileFile, $profileName);
 
+        $profileNameOverride = $context[AwsCredentialChainContext::PROFILE_NAME_OVERRIDE] ?? null;
+
         return new AwsClientConfigContext(
             env: $env,
             profileName: $profileName,
             credentialsFilePath: $profileFile->credentialsFilePath,
             configFilePath: $profileFile->configFilePath,
             profileFile: $profileFile,
-            profile: $profile
+            profile: $profile,
+            profileNameOverride: \is_string($profileNameOverride) && $profileNameOverride !== ''
+                ? $profileNameOverride
+                : null
         );
     }
 
@@ -113,7 +118,8 @@ final class AwsClientConfigResolver
     {
         return new AwsCredentialChain(
             $registry,
-            $this->credentialChainProperties($context)
+            $this->credentialChainProperties($context),
+            $context->env(...)
         );
     }
 
@@ -398,7 +404,7 @@ final class AwsClientConfigResolver
     {
         return [
             AwsCredentialChainContext::PROFILE_NAME_OVERRIDE =>
-                $context->profileName,
+                $context->profileNameOverride,
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH =>
                 $context->credentialsFilePath,
             AwsCredentialChainContext::CONFIG_FILE_PATH =>

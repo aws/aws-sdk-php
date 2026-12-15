@@ -51,4 +51,9 @@ final class BoundContextCredentialProvider implements IdentityResolverInterface
     {
         $this->inner->invalidate($rejectedIdentity);
     }
+
+    public function isInvalidationSupported(): bool
+    {
+        return $this->inner->isInvalidationSupported();
+    }
 }

@@ -12,14 +12,24 @@ namespace Aws\Tests\Core\Credentials;
 use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
+use Aws\Core\Credentials\AwsCredentialSource;
 use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Services\Sts\StsClientConfig;
 use Aws\Tests\Core\Credentials\Utils\MissingChainProvider;
+use Aws\Tests\Core\Credentials\Utils\SimulatedResolver;
+use Aws\Tests\Core\Credentials\Utils\SpecificationCaseFixture;
 use Aws\Tests\Utils\Http\MockHttpClient;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
+use Smithy\Auth\BearerToken;
 use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
+use Smithy\Auth\IdentityChain;
+use Smithy\Auth\IdentityChainInterface;
+use Smithy\Auth\IdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResult;
 use Smithy\Auth\OrderingConstraint;
@@ -102,17 +112,15 @@ final class AwsCredentialChainTest extends TestCase
         $dir = $this->makeTempDir();
         file_put_contents($dir . '/config', "[default]\nrole_arn = arn:aws:iam::123456789012:role/demo\nsource_profile = missing\n");
 
-        $chain = new AwsCredentialChain(properties: [
+        // The profile has no usable source, so the assume-role provider fails
+        // assembly; its message shows the default chain selected it.
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid source profile missing: does not exist');
+
+        new AwsCredentialChain(properties: [
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
         ]);
-
-        // The profile has no usable source, so the assume-role provider fails
-        // before any STS call; its message shows the default chain selected it.
-        $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Source profile missing does not exist');
-
-        $chain->resolveIdentity()->unwrap();
     }
 
     public function testDefaultChainResolvesStaticKeysFromSharedCredentialsFile(): void
@@ -131,7 +139,7 @@ final class AwsCredentialChainTest extends TestCase
         $this->assertSame('AKID', $identity->getAccessKeyId());
         $this->assertSame('SECRET', $identity->getSecretAccessKey());
         $this->assertNull($identity->getSessionToken());
-        $this->assertSame('Profile', $chain->getLastResolvedMetadata()?->providerName);
+        $this->assertSame('ProfileStaticKeys', $chain->getLastResolvedMetadata()?->providerName);
     }
 
     public function testDefaultChainResolvesSessionKeysFromSharedCredentialsFile(): void
@@ -148,7 +156,7 @@ final class AwsCredentialChainTest extends TestCase
         $identity = $chain->resolveIdentity()->unwrap();
 
         $this->assertSame('TOKEN', $identity->getSessionToken());
-        $this->assertSame('Profile', $chain->getLastResolvedMetadata()?->providerName);
+        $this->assertSame('ProfileSessionKeys', $chain->getLastResolvedMetadata()?->providerName);
     }
 
     public function testDefaultChainResolvesCredentialProcessFromSelectedProfile(): void
@@ -176,7 +184,7 @@ PHP);
         $identity = $chain->resolveIdentity()->unwrap();
 
         $this->assertSame('PROC', $identity->getAccessKeyId());
-        $this->assertSame('Profile', $chain->getLastResolvedMetadata()?->providerName);
+        $this->assertSame('ProfileCredentialProcess', $chain->getLastResolvedMetadata()?->providerName);
     }
 
     public function testEnvironmentKeysWinOverEveryProfileSource(): void
@@ -196,7 +204,7 @@ PHP);
         $this->assertSame('Environment', $chain->getLastResolvedMetadata()?->providerName);
     }
 
-    public function testCredentialProcessWinsOverStaticKeysInTheSameProfile(): void
+    public function testStaticKeysWinOverCredentialProcessInTheSameProfile(): void
     {
         $dir = $this->makeTempDir();
         file_put_contents(
@@ -205,7 +213,7 @@ PHP);
                 . $this->processCommand('PROC') . "\n"
         );
 
-        $this->assertSame('PROC', $this->fileChain($dir)->resolveIdentity()->unwrap()->getAccessKeyId());
+        $this->assertSame('FILE', $this->fileChain($dir)->resolveIdentity()->unwrap()->getAccessKeyId());
     }
 
     public function testCredentialsFileKeysWinOverConfigFileKeysAndProcess(): void
@@ -233,12 +241,12 @@ PHP);
         $this->assertSame('CREDS', $this->fileChain($dir)->resolveIdentity()->unwrap()->getAccessKeyId());
     }
 
-    public function testConfigFileProcessWinsOverConfigFileKeys(): void
+    public function testConfigFileProcessResolvesWhenTheProfileHasNoKeys(): void
     {
         $dir = $this->makeTempDir();
         file_put_contents(
             $dir . '/config',
-            "[default]\naws_access_key_id = CONFIG\naws_secret_access_key = SECRET\ncredential_process = "
+            "[default]\naws_access_key_id = CONFIG\ncredential_process = "
                 . $this->processCommand('PROC') . "\n"
         );
 
@@ -248,11 +256,11 @@ PHP);
     public function testExplicitRegistryCanInstallCustomProviders(): void
     {
         $registry = (new AwsCredentialProviderRegistry())->withProvider(
-            new /** @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> */ class implements ChainIdentityProviderInterface {
+            new class implements ChainIdentityProviderInterface {
                 public function name(): string { return 'custom'; }
                 public function ordering(): OrderingConstraint { return OrderingConstraint::standard('ENVIRONMENT'); }
                 public function featureIds(): array { return ['x']; }
-                public function setup(ChainSetup $setup): void
+                public function setup(string $identityType, ChainSetup $setup): void
                 {
                     $setup->addTerminalResolver(new /** @implements IdentityResolverInterface<AwsCredentialsIdentityInterface> */ class implements IdentityResolverInterface {
                         public function resolveIdentity(
@@ -269,6 +277,11 @@ PHP);
                                 $rejectedIdentity
                         ): void
                         {
+                        }
+
+                        public function isInvalidationSupported(): bool
+                        {
+                            return false;
                         }
                     });
                 }
@@ -323,22 +336,57 @@ PHP);
         );
     }
 
-    public function testInvalidateRefreshesMatchingAccessKeyAndRetainsMetadata(): void
+    public function testEnvironmentSnapshotDoesNotSupportInvalidation(): void
     {
         putenv('AWS_ACCESS_KEY_ID=AKID');
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
 
         $chain = new AwsCredentialChain();
         $identity = $chain->resolveIdentity()->unwrap();
-        $this->assertSame('SECRET', $identity->getSecretAccessKey());
-        $this->assertNotNull($chain->getLastResolvedMetadata());
 
         putenv('AWS_SECRET_ACCESS_KEY=NEW_SECRET');
-        $chain->invalidate(new AwsCredentials('AKID', 'REJECTED_SECRET'));
+        $chain->invalidate($identity);
 
-        $refreshed = $chain->resolveIdentity()->unwrap();
-        $this->assertSame('NEW_SECRET', $refreshed->getSecretAccessKey());
-        $this->assertNotNull($chain->getLastResolvedMetadata());
+        $this->assertSame($identity, $chain->resolveIdentity()->unwrap());
+        $this->assertFalse($chain->isInvalidationSupported());
+        $this->assertSame(AwsCredentialsIdentityInterface::class, $chain->identityType());
+    }
+
+    public function testChainReadsTheInjectedEnvironment(): void
+    {
+        putenv('AWS_ACCESS_KEY_ID=PROCESS');
+        putenv('AWS_SECRET_ACCESS_KEY=SECRET');
+        $env = ['AWS_ACCESS_KEY_ID' => 'INJECTED', 'AWS_SECRET_ACCESS_KEY' => 'SECRET'];
+
+        $chain = new AwsCredentialChain(
+            new AwsCredentialProviderRegistry([new EnvCredentialProvider()]),
+            getenv: static fn(string $name): ?string => $env[$name] ?? null
+        );
+
+        $this->assertSame('INJECTED', $chain->resolveIdentity()->unwrap()->getAccessKeyId());
+        $this->assertSame(['Environment'], $chain->getLastProvidersTried());
+    }
+
+    public function testUnclaimedDetectedSlotsNameTheMissingModule(): void
+    {
+        $env = [
+            'AWS_WEB_IDENTITY_TOKEN_FILE' => '/token',
+            'AWS_ROLE_ARN' => 'arn:aws:iam::123456789012:role/demo',
+        ];
+        $chain = new AwsCredentialChain(
+            new AwsCredentialProviderRegistry([new EnvCredentialProvider()]),
+            getenv: static fn(string $name): ?string => $env[$name] ?? null
+        );
+
+        $this->assertSame(
+            [AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV],
+            $chain->getUnclaimedDetectedSlots()
+        );
+        $this->assertSame(
+            'No AWS credentials were found. No credential sources were available.'
+                . " Detected WEB_IDENTITY_TOKEN_ENV credentials; add 'aws-sdk/credentials' to your dependencies.",
+            $chain->resolveIdentity()->error
+        );
     }
 
     public function testInvalidateRefreshesRejectedContainerCredentials(): void
@@ -394,6 +442,178 @@ PHP);
         $this->assertSame($first, $second);
         $this->assertSame($first, $third);
         $this->assertSame(2, $httpClient->sendCallCount);
+    }
+
+    /**
+     * Run one case of the modular credential chains specification suite.
+     *
+     * @param array<string, mixed> $input
+     * @param array<string, mixed> $expected
+     */
+    #[DataProvider('specificationCases')]
+    public function testSpecificationCase(array $input, array $expected): void
+    {
+        if (isset($input['clientIdentityResolver'])) {
+            /** @var array<string, mixed> $credentials */
+            $credentials = $input['clientIdentityResolver'];
+            $identity = SimulatedResolver::credentials($credentials);
+            $this->assertNotNull($identity);
+            $config = new StsClientConfig(region: 'us-east-1', credentials: $identity);
+            $this->assertResolved($expected, $config->credentials->resolveIdentity()->unwrap());
+            $this->assertNull($expected['selectedProvider']);
+
+            return;
+        }
+
+        $fixture = new SpecificationCaseFixture($input, $this->makeTempDir());
+        $identityType = ($input['identityType'] ?? '') === 'TokenIdentity'
+            ? BearerToken::class
+            : AwsCredentialsIdentityInterface::class;
+
+        if (isset($expected['assemblyError'])) {
+            $this->expectException(\InvalidArgumentException::class);
+            $this->expectExceptionMessage(self::assemblyErrorMessage($expected['assemblyError']));
+        }
+
+        $chain = $identityType === BearerToken::class
+            ? new IdentityChain(
+                BearerToken::class,
+                $fixture->tokenProviders(),
+                AwsCredentialSource::slotOrder(),
+                $fixture->properties(),
+                $fixture->env()
+            )
+            : new AwsCredentialChain(
+                new AwsCredentialProviderRegistry($fixture->providers()),
+                $fixture->properties(),
+                $fixture->env()
+            );
+
+        if (isset($expected['assembledOrder'])) {
+            $inner = $chain instanceof AwsCredentialChain ? $chain->getInner() : $chain;
+            $this->assertSame($expected['assembledOrder'], $inner->getAssembledProviders());
+        }
+
+        if (isset($expected['invalidationSupported'])) {
+            $this->assertSame($expected['invalidationSupported'], $chain->isInvalidationSupported());
+        }
+
+        if (isset($input['invalidationIdentity'])) {
+            /** @var array<string, mixed> $rejected */
+            $rejected = $input['invalidationIdentity'];
+            $identity = SimulatedResolver::credentials($rejected);
+            $this->assertNotNull($identity);
+            $chain->invalidate($identity);
+            $this->assertSame($expected['invalidatedProviders'], $fixture->invalidations->names);
+            foreach ($fixture->invalidations->identities as $received) {
+                $this->assertSame($identity, $received);
+            }
+
+            return;
+        }
+
+        try {
+            $result = $chain->resolveIdentity(['region' => 'us-east-1']);
+        } catch (\RuntimeException $error) {
+            $this->assertArrayHasKey('resolutionError', $expected, $error->getMessage());
+            $this->assertResolutionError($expected['resolutionError'], $chain);
+
+            return;
+        }
+
+        if (isset($expected['resolutionError'])) {
+            $this->assertNull($result->identity);
+            $this->assertResolutionError($expected['resolutionError'], $chain);
+
+            return;
+        }
+
+        $this->assertNotNull($result->identity, (string) $result->error);
+        $this->assertResolved($expected, $result->identity);
+        $metadata = $chain->getLastResolvedMetadata();
+        if (\array_key_exists('selectedProvider', $expected)) {
+            $this->assertSame($expected['selectedProvider'], $metadata?->providerName);
+        }
+
+        if (isset($expected['featureIds'])) {
+            $want = $expected['featureIds'];
+            $got = $metadata->featureIds ?? [];
+            sort($want);
+            sort($got);
+            $this->assertSame($want, $got);
+        }
+
+        if (isset($expected['assumeRoleCalls'])) {
+            $this->assertSame($expected['assumeRoleCalls'], $fixture->assumeRoleCalls);
+        }
+    }
+
+    /**
+     * @return iterable<string, array{array<string, mixed>, array<string, mixed>}>
+     */
+    public static function specificationCases(): iterable
+    {
+        /** @var list<array{id: string, input: array<string, mixed>, expected: array<string, mixed>}> $cases */
+        $cases = json_decode(
+            (string) file_get_contents(__DIR__ . '/fixtures/modular-credential-chains-tests.json'),
+            true,
+            flags: JSON_THROW_ON_ERROR
+        );
+
+        foreach ($cases as $case) {
+            yield 'case ' . $case['id'] => [$case['input'], $case['expected']];
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $expected
+     */
+    private function assertResolved(array $expected, IdentityInterface $identity): void
+    {
+        /** @var array<string, ?string> $want */
+        $want = $expected['resolved'];
+        if (isset($want['token'])) {
+            $this->assertInstanceOf(BearerToken::class, $identity);
+            $this->assertSame($want['token'], $identity->getToken());
+
+            return;
+        }
+
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $identity);
+        $this->assertSame($want['accessKeyId'], $identity->getAccessKeyId());
+        $this->assertSame($want['secretAccessKey'], $identity->getSecretAccessKey());
+        $this->assertSame($want['sessionToken'] ?? null, $identity->getSessionToken());
+        $this->assertSame($want['accountId'] ?? null, $identity->getAccountId());
+    }
+
+    /**
+     * @param array{providersTried: list<string>, moduleSuggestions: list<string>} $expected
+     * @param IdentityChainInterface<IdentityInterface> $chain
+     */
+    private function assertResolutionError(array $expected, IdentityChainInterface $chain): void
+    {
+        $this->assertInstanceOf(AwsCredentialChain::class, $chain);
+        $this->assertSame($expected['providersTried'], $chain->getLastProvidersTried());
+        $tokens = [];
+        foreach ($chain->getUnclaimedDetectedSlots() as $slot) {
+            $tokens[SpecificationCaseFixture::moduleToken($slot)] = true;
+        }
+        $this->assertSame($expected['moduleSuggestions'], \array_keys($tokens));
+    }
+
+    /**
+     * @param array{reason: string, conflict?: string, detail?: string} $error
+     */
+    private static function assemblyErrorMessage(array $error): string
+    {
+        return match ($error['reason']) {
+            'DuplicateProviderName' => 'Duplicate provider name registered: ' . ($error['conflict'] ?? ''),
+            'DuplicateStandardSlot' => 'Multiple providers claim standard slot ' . ($error['conflict'] ?? ''),
+            'CircularSourceProfile' => 'Source profile cycle: ' . ($error['detail'] ?? ''),
+            'InvalidSourceProfile' => 'Invalid source profile ' . ($error['detail'] ?? '') . ':',
+            'MissingSourceProvider' => 'Credential source ' . ($error['detail'] ?? '') . ' is not installed',
+            default => throw new \LogicException('Unknown assembly error reason ' . $error['reason']),
+        };
     }
 
     private function fileChain(string $dir): AwsCredentialChain

@@ -15,13 +15,13 @@ use Psr\Http\Message\ResponseInterface;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\CachingIdentityResolver;
-use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResult;
 use Smithy\Auth\NonRecoverableIdentityException;
 use Smithy\Auth\OrderingConstraint;
+use Smithy\Auth\SourceIdentityProviderInterface;
 use Smithy\Core\Shape\SensitiveDataRedactor;
 use Smithy\Http\Client\Configuration\ConnectConfiguration;
 use Smithy\Http\Client\CurlClient;
@@ -36,11 +36,10 @@ use Smithy\Http\Message\Request;
  * validates loopback and approved link-local HTTP hosts, allows arbitrary
  * HTTPS hosts, and re-reads token files for each credentials request.
  *
- * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
  */
 final class ContainerCredentialProvider implements
-    ChainIdentityProviderInterface,
+    SourceIdentityProviderInterface,
     IdentityResolverInterface
 {
     private const FULL_URI_ENV = 'AWS_CONTAINER_CREDENTIALS_FULL_URI';
@@ -114,25 +113,47 @@ final class ContainerCredentialProvider implements
      *
      * @return void
      */
-    public function setup(ChainSetup $setup): void
+    public function setup(string $identityType, ChainSetup $setup): void
     {
-        $fullUri = self::readEnv(self::FULL_URI_ENV);
-        $relativeUri = self::readEnv(self::RELATIVE_URI_ENV);
-        if (!$this->hasEndpointConfiguration($fullUri, $relativeUri)) {
+        if (!$this->hasEndpointConfiguration(
+            $setup->getenv(self::FULL_URI_ENV),
+            $setup->getenv(self::RELATIVE_URI_ENV)
+        )) {
             return;
         }
 
-        $resolver = clone $this;
-        $resolver->fullUri = $fullUri;
-        $resolver->relativeUri = $relativeUri;
-        $resolver->authorizationTokenFile = self::readEnv(self::AUTH_TOKEN_FILE_ENV);
-        $resolver->authorizationToken = self::readEnv(self::AUTH_TOKEN_ENV);
+        $resolver = $this->createResolver($identityType, $setup);
+        if ($resolver !== null) {
+            $setup->addTerminalResolver($resolver);
+        }
+    }
 
-        $setup->addTerminalResolver(new CachingIdentityResolver(
+    /**
+     * Create a caching resolver over the endpoint settings in the chain
+     * environment.
+     *
+     * @return CachingIdentityResolver<AwsCredentialsIdentityInterface>|null
+     */
+    public function createResolver(
+        string $identityType,
+        ChainSetup $setup
+    ): ?CachingIdentityResolver
+    {
+        if (!\is_a(AwsCredentials::class, $identityType, true)) {
+            return null;
+        }
+
+        $resolver = clone $this;
+        $resolver->fullUri = $setup->getenv(self::FULL_URI_ENV);
+        $resolver->relativeUri = $setup->getenv(self::RELATIVE_URI_ENV);
+        $resolver->authorizationTokenFile = $setup->getenv(self::AUTH_TOKEN_FILE_ENV);
+        $resolver->authorizationToken = $setup->getenv(self::AUTH_TOKEN_ENV);
+
+        return new CachingIdentityResolver(
             $resolver,
             $this->refreshWindowSeconds,
             AwsCredentialChain::sameCredential(...)
-        ));
+        );
     }
 
     /**
@@ -166,6 +187,14 @@ final class ContainerCredentialProvider implements
      */
     public function invalidate(IdentityInterface $rejectedIdentity): void
     {
+    }
+
+    /**
+     * Return true: each request to the endpoint can return new credentials.
+     */
+    public function isInvalidationSupported(): bool
+    {
+        return true;
     }
 
     private function hasEndpointConfiguration(?string $fullUri, ?string $relativeUri): bool

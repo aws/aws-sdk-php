@@ -56,13 +56,12 @@ final class InstanceProfileProviderTest extends TestCase
     public function testSetupDoesNotRegisterWhenDisabledByProperty(): void
     {
         $provider = new InstanceProfileProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::DISABLE_EC2_METADATA => true,
         ]);
         $setup->setCurrentProvider($provider);
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertCount(0, $setup->registrations());
     }
@@ -71,14 +70,13 @@ final class InstanceProfileProviderTest extends TestCase
     {
         $provider = new InstanceProfileProvider();
         $profile = new AwsProfile('default', ['disable_ec2_metadata' => 'true']);
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::PROFILE => $profile,
             AwsCredentialChainContext::PROFILE_FILE => new AwsConfigFile(['default' => $profile]),
         ]);
         $setup->setCurrentProvider($provider);
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertCount(0, $setup->registrations());
     }
@@ -234,11 +232,10 @@ final class InstanceProfileProviderTest extends TestCase
                 static fn (string $path): string => throw new \LogicException('IMDS client should not be called during setup')
             ),
         );
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([]);
         $setup->setCurrentProvider($provider);
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertFalse($setup->registrations()[0]['terminal']);
     }
@@ -268,11 +265,14 @@ final class InstanceProfileProviderTest extends TestCase
     private function providerWithSetupProperties(array $properties, callable $clientFactory): IdentityResolverInterface
     {
         $provider = new InstanceProfileProvider($clientFactory);
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup($properties);
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
+        $this->assertCount(1, $setup->registrations());
 
-        return $setup->registrations()[0]['resolver'];
+        $resolver = $provider->createResolver(AwsCredentialsIdentityInterface::class, $setup);
+        $this->assertNotNull($resolver);
+
+        return $resolver;
     }
 }

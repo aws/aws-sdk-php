@@ -43,6 +43,11 @@ final class BoundContextCredentialProviderTest extends TestCase
             ): void
             {
             }
+
+            public function isInvalidationSupported(): bool
+            {
+                return false;
+            }
         };
 
         $provider = new BoundContextCredentialProvider(
@@ -77,6 +82,11 @@ final class BoundContextCredentialProviderTest extends TestCase
             ): void
             {
             }
+
+            public function isInvalidationSupported(): bool
+            {
+                return false;
+            }
         };
 
         $provider = new BoundContextCredentialProvider(
@@ -105,6 +115,11 @@ final class BoundContextCredentialProviderTest extends TestCase
                 IdentityInterface $rejectedIdentity
             ): void
             {
+            }
+
+            public function isInvalidationSupported(): bool
+            {
+                return false;
             }
         };
 
@@ -137,11 +152,17 @@ final class BoundContextCredentialProviderTest extends TestCase
             {
                 $this->invalidated = $rejectedIdentity;
             }
+
+            public function isInvalidationSupported(): bool
+            {
+                return true;
+            }
         };
         $provider = new BoundContextCredentialProvider($inner, []);
 
         $provider->invalidate($creds);
 
         $this->assertSame($creds, $inner->invalidated);
+        $this->assertTrue($provider->isInvalidationSupported());
     }
 }
