@@ -18,7 +18,8 @@
         "phpstan/phpstan": "^2.3",
         "phpunit/phpunit": "^11.0",
         "smithy/async": "^0.1.0-RC.9",
-        "smithy/codegen": "^0.1.0-RC.9"
+        "smithy/codegen": "^0.1.0-RC.9",
+        "nikic/php-fuzzer": "^0.0.11"
     },
     "replace": {
         "aws-sdk/core": "self.version",
@@ -44,6 +45,7 @@
     "autoload-dev": {
         "psr-4": {
             "Aws\\Codegen\\Tests\\": "codegen/tests/",
+            "Aws\\Fuzz\\Harness\\": "fuzz/Harness/",
             "Aws\\Tools\\Changelog\\": "tools/changelog/",
             "Aws\\Tests\\": "tests/"
         }
@@ -53,6 +55,10 @@
     ],
     "scripts": {
         "test": "phpunit",
+        "fuzz": [
+            "Composer\\Config::disableProcessTimeout",
+            "php fuzz/run.php"
+        ],
         "license:check": "php tools/check-license-headers.php",
         "changelog:add": "php tools/changelog/add.php",
         "changelog:check": "php tools/changelog/check.php",

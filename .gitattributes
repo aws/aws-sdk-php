@@ -18,3 +18,8 @@ tests/Services/*/Endpoint/** linguist-generated=true
 /tools export-ignore
 /codegen/tests export-ignore
 /codegen/README.md export-ignore
+/fuzz export-ignore
+
+# Fuzz seed and crash inputs are raw bytes; keep line endings as committed.
+/fuzz/corpus/** -text
+/fuzz/crashes/** -text

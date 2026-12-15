@@ -4,6 +4,7 @@ parameters:
         - src
         - codegen/src
         - tests
+        - fuzz
         - tools/changelog
     parallel:
         buffer: 536870912
