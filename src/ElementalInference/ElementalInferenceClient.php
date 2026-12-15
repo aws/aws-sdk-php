@@ -217,7 +217,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise putFeedPolicyAsync(array{id?: string, policy?: string, ...} $args = [])
  * @method \Aws\Result searchFixtures(array $args = [])
  * @phpstan-method \Aws\Result searchFixtures(array{
- *     sport?: 'american-football'|'basketball',
+ *     sport?: 'american-football'|'basketball'|'ice-hockey'|'soccer',
  *     startDate?: string,
  *     endDate?: string,
  *     filters?: list<array{name?: 'COMPETITOR', values?: list<string>, ...}>,
@@ -227,7 +227,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise searchFixturesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise searchFixturesAsync(array{
- *     sport?: 'american-football'|'basketball',
+ *     sport?: 'american-football'|'basketball'|'ice-hockey'|'soccer',
  *     startDate?: string,
  *     endDate?: string,
  *     filters?: list<array{name?: 'COMPETITOR', values?: list<string>, ...}>,

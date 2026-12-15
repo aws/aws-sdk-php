@@ -1,4 +1,38 @@
 {
   "version": "1.0",
-  "examples": {}
+  "examples": {
+    "DeletePipelineExecutionArtifacts": [
+      {
+        "input": {
+          "pipelineExecutionId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "pipelineName": "my-pipeline",
+          "workspaceName": "my-workspace"
+        },
+        "output": {
+          "artifactsPersistenceStatus": "DELETING"
+        },
+        "description": "Starts deleting the retained artifacts of a FAILED pipeline execution. The status is DELETING until deletion finishes.",
+        "id": "example-1",
+        "title": "Delete the retained artifacts of a failed pipeline execution"
+      }
+    ],
+    "RedrivePipelineExecution": [
+      {
+        "input": {
+          "pipelineExecutionId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "pipelineName": "my-pipeline",
+          "workspaceName": "my-workspace"
+        },
+        "output": {
+          "computeNodeNames": [
+            "transform-node"
+          ],
+          "pipelineExecutionId": "a1b2c3d4-5678-90ab-cdef-111122223333"
+        },
+        "description": "Re-runs every compute node that is FAILED in the pipeline execution. Omit computeNodeNames to re-run all failed compute nodes.",
+        "id": "example-1",
+        "title": "Re-drive the failed compute nodes of a pipeline execution"
+      }
+    ]
+  }
 }

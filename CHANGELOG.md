@@ -1,5 +1,229 @@
 # CHANGELOG
 
+## 3.414.0 - 2026-12-14
+
+* `Aws\Credentials` - Added a refresh lifecycle to CredentialProvider::memoize() for STS, web identity, SSO, Login, ECS, IMDS and Cognito credentials. A failed refresh now keeps the cached credentials and retries after a backoff, and non-recoverable errors are raised immediately by memoize(). CredentialProvider::memoize(CredentialProvider::instanceProfile()) now uses this backoff instead of extending expired IMDS credentials. Credential source clients now use a 2-second connect timeout and a 30-second request timeout.
+* `Aws\InspectorScan` - Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+* `Aws\Continuum` - Adds support for Continuum for penetration testing in the Continuum SDK
+* `Aws\ObservabilityAdmin` - Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+* `Aws\Omics` - Amazon HealthOmics adds support for task level VPC Configurations
+* `Aws\PaymentCryptographyData` - Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API.
+* `Aws\ivschat` - Documentation update release for AWS service
+* `Aws\Resiliencehubv2` - Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+* `Aws\S3` - Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+* `Aws\VPCLattice` - Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+* `Aws\Deadline` - Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region.
+* `Aws\EKS` - Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+* `Aws\KinesisAnalyticsV2` - Documentation update release for AWS service
+* `Aws\DSQL` - Update the documentation of the point-in-time recover feature.
+* `Aws\SageMaker` - Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+* `Aws\Detective` - Documentation update release for AWS service
+* `Aws\CostExplorer` - Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+* `Aws\PaymentCryptography` - Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys.
+* `Aws\LicenseManager` - Documentation update release for AWS service
+* `Aws\Route53` - Add paginator for ListHostedZonesByVPC API
+* `Aws\NetworkFirewall` - Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+* `Aws\LicenseManagerLinuxSubscriptions` - Documentation update release for AWS service
+
+## 3.413.2 - 2026-12-10
+
+* `Aws\SocialMessaging` - AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username.
+* `Aws\ElasticLoadBalancingv2` - This release adds support for QUIC connection ID encryption on Network Load Balancer target groups. When you create a QUIC target group, you can have your targets encrypt the server ID in QUIC connection IDs using keys that Elastic Load Balancing manages in AWS Secrets Manager.
+* `Aws\DSQL` - Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days.
+* `Aws\SESv2` - Fixes the CreateExportJob and ListExportJobs examples, adds a UTC time zone to the StartDate and EndDate values, and corrects the CreatedTimestamp value.
+* `Aws\OpenSearchService` - Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service.
+* `Aws\EndUserMessaging` - AWS End User Messaging now supports agreements. Use ListAgreements and GetAgreement to view terms, and CreateAgreementAcceptance, GetAgreementAcceptance, ListAgreementAcceptances, UpdateAgreementAcceptance, and DeleteAgreementAcceptance to manage your acceptance.
+* `Aws\Inspector2` - Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x.
+* `Aws\MarketplaceDiscovery` - GetOffer API now returns seller compliance documents by country, GetOfferTerms API adds payment request approval strategies to variable payment terms, and ListFulfillmentOptions API adds RTB Fabric Module, ECR Public, Data as a Service, and VPC SSE Connect fulfillment options.
+* `Aws\Interconnect` - Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address.
+* `Aws\MarketplaceAgreement` - This release adds invoiceDescription and invoiceId to the AWS Marketplace payment request APIs. Variable payment terms now return paymentRequestApprovalStrategies. GetAgreementRequestApprovalPlans returns the policySource of each buyer approval plan, and organization admins can now call it.
+* `Aws\EC2` - Adding new reserved volume parameters
+* `Aws\Omics` - Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest.
+* `Aws\PcaConnectorAd` - AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions.
+* `Aws\S3Vectors` - Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.
+* `Aws\Athena` - Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.
+
+## 3.413.1 - 2026-12-09
+
+* `Aws\S3` - Presigned S3 URLs no longer place SSE-C customer key, key MD5 or algorithm headers in the query string. They remain signed headers that the client must send.
+* `Aws\` - Keeps the endpoint host when a URI member value, such as a greedy label, begins with a slash in REST protocol requests.
+* `Aws\S3` - Fixes the `@phpstan-method` annotations for S3 operations that accept `Expires`, so the type is `int|string|\DateTimeInterface` instead of `string`. This matches what the client accepts at runtime.
+* `Aws\S3` - `FileDownloadHandler` now uses a random temporary file name and creates the file exclusively when the first part arrives, then writes every part through that same handle.
+* `Aws\SESv2` - Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set.
+* `Aws\EKS` - Adds support for worker node Certificate Authorities (CA) cluster insights.
+* `Aws\MediaTailor` - AWS Elemental MediaTailor - Channel assembly programs can now optionally emit SCTE-35 program start (0x10) and program end (0x11) markers in HLS and DASH output. Set Scte35Markers with ProgramStartEndMarkers on CreateProgram, UpdateProgram, or an AlternateMedia item to turn the markers on.
+* `Aws\ElasticLoadBalancingv2` - Update documentation for ELB SslPolicies
+* `Aws\ElementalInference` - Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.
+* `Aws\AgentRegistry` - Minor formatting changes, no functional change
+* `Aws\DataZone` - Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs.
+* `Aws\Connect` - This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance.
+* `Aws\SecurityIR` - Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.
+* `Aws\EC2` - Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+* `Aws\CloudFormation` - Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.
+* `Aws\Lambda` - Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state.
+* `Aws\MailManager` - Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message.
+* `Aws\AgentRegistryControl` - Minor formatting changes, no functional difference
+* `Aws\HealthLake` - Updates documentation for AWS HealthLake backup and restore operations, adds a length constraint to the ProfileName parameter, and adds warnings to the TransformData documentation
+* `Aws\IoTSiteWise` - Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions.
+
+## 3.413.0 - 2026-12-08
+
+* `Aws\Evs` - Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl.
+* `Aws\Lambda` - Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.
+* `Aws\ConnectContactLens` - Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments.
+* `Aws\SageMaker` - Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.
+* `Aws\S3Tables` - Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it.
+* `Aws\Invoicing` - Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences.
+* `Aws\Startups` - Initial release of the AWS Startups service
+* `Aws\Resiliencehubv2` - AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass.
+* `Aws\MediaLive` - AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions.
+
+## 3.412.1 - 2026-12-07
+
+* `Aws\STS` - AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+* `Aws\Organizations` - This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.
+* `Aws\GroundStation` - Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls.
+* `Aws\IAM` - Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity.
+* `Aws\SageMaker` - SageMaker Training Plans can now be used with multiple SageMaker resource types
+* `Aws\WorkSpaces` - Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed.
+* `Aws\PCS` - Change API Reference Documentation for JobSubmitPlugin name
+* `Aws\CloudHSMV2` - Add PENDING ROLLBACK as a possible CloudHSM Cluster state
+* `Aws\ChimeSDKVoice` - Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict.
+* `Aws\PartnerCentralAccount` - Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans.
+* `Aws\StorageGateway` - Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry.
+* `Aws\Connect` - Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+* `Aws\Assurance` - Minor formatting updates - no functional change
+* `Aws\RedshiftDataAPIService` - Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration
+
+## 3.412.0 - 2026-12-04
+
+* `Aws\` - Fixes auth scheme selection asking the credential provider once per candidate auth scheme. Credentials are now checked once per selection, and a failure is chained to the `UnresolvedAuthSchemeException`.
+* `Aws\ControlCatalog` - Documentation update release for AWS service
+* `Aws\AppFabric` - Documentation update release for AWS service
+* `Aws\ConnectHealth` - Documentation update for EncounterContext.unstructuredContext. The description now covers its two uses, background context the service uses to generate the clinical documentation after the session, and the optional periodontal exam setup block for real-time periodontal chart events (preview).
+* `Aws\Invoicing` - Add Zip as an AWS-supported 3rd party procurement portal.
+* `Aws\EFS` - We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.
+* `Aws\MedicalImaging` - Documentation update release for AWS service
+* `Aws\MediaLive` - AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs.
+* `Aws\ApplicationInsights` - Documentation update release for AWS service
+* `Aws\GroundStation` - Documentation update release for AWS service
+* `Aws\MarketplaceReporting` - This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own.
+* `Aws\MarketplaceCatalog` - This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+* `Aws\Connect` - Updating workspace visibility in docs for end customer workspace launch
+* `Aws\Wickr` - Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags.
+* `Aws\PartnerCentralAnalytics` - This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own.
+* `Aws\QuickSight` - Adds support for new capability configurations.
+* `Aws\CustomerProfiles` - Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.
+
+## 3.411.1 - 2026-12-02
+
+* `Aws\NetworkManager` - Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more.
+* `Aws\RDS` - Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups.
+* `Aws\DevOpsAgent` - AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams.
+
+## 3.411.0 - 2026-12-01
+
+* `Aws\EKS` - Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT.
+* `Aws\BedrockAgentCoreControl` - Amazon Bedrock AgentCore adds IAM for agents support in Gateway and Runtime, third-party guardrail providers in Policy, and a quarantineStatus field in Runtime.
+* `Aws\Continuum` - Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions.
+* `Aws\STS` - Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions.
+* `Aws\Athena` - Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format.
+* `Aws\Assurance` - Released on December 1, 2026, this SDK introduces AWS Assurance, a new continuous compliance and audit readiness service
+* `Aws\IAM` - Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.
+* `Aws\CostExplorer` - Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric.
+* `Aws\AgentRegistryControl` - Adds QuarantineRegisteredWorkload and UnquarantineRegisteredWorkload, registry record visibility, account-scoped auto-detection, auto-detection of Amazon Quick agents, AWS DevOps Agent agent spaces and Amazon EKS deployments with workload identity template ARN, and publisher associations on records.
+* `Aws\RedshiftServerless` - Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles.
+* `Aws\ACMPCA` - AWS Private CA adds a service-affiliated usage mode for CAs that only issues certificates to an affiliated AWS service. Today, we support AWS IAM for agents and workloads (in preview), which includes APIs to replicate a CA to multiple Regions and list CA replicas.
+* `Aws\Budgets` - AI Cost Governance - Account-level and user-based cost budgets
+* `Aws\Context` - Initial release of AWS Context. AWS Context helps agents understand how your business works. It connects to your data where it lives, maps what it means, and gets smarter every time agents and experts use it.
+
+## 3.410.0 - 2026-12-01
+
+* `Aws\LakeFormation` - AWS Lake Formation introduces AnalyzeAccess to inspect effective permissions, contributing grants, and restrictions on rows, columns, and cells. PutDataLakeSettings now support identity provider settings to configure trusted external accounts, organizations, and organizational units.
+* `Aws\DLM` - Amazon Data Lifecycle Manager now supports MultiAvailabilityZone policies for Amazon EBS Multi-AZ volumes. One policy per Region automatically snapshots every Multi-AZ volume every 15 minutes and keeps the latest snapshot, with optional cross-Region copy for disaster recovery.
+* `Aws\AmplifyGen3` - Release of AWS Amplify - reimagined service provides webapp hosting, database, and user sign-in.
+* `Aws\EC2` - Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types.
+* `Aws\BedrockAgent` - Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering.
+* `Aws\mgn` - Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults.
+* `Aws\ComputeOptimizer` - This release adds Amazon EBS gp3a and io2a volume types to Compute Optimizer EBS volume and idle recommendations, and adds the VolumeConsumedBytes utilization metric to EBS recommendation and export APIs.
+* `Aws\WAFV2` - AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2.
+* `Aws\drs` - AWS Elastic Disaster Recovery now supports Amazon EC2 source servers with Amazon EBS Multi-AZ volumes. After the volumes fail over to a standby instance in another Availability Zone, the same source server keeps replicating. DescribeSourceServers returns the new multiAzEnabledType field.
+
+## 3.409.1 - 2026-11-30
+
+* `Aws\Connect` - This is the combined reInvent release for Amazon Connect.
+* `Aws\SageMaker` - Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+* `Aws\BedrockAgentCoreControl` - Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86
+* `Aws\QuickSight` - This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+* `Aws\CloudFormation` - AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).
+* `Aws\QConnect` - Adding support for Context reuse
+* `Aws\ECRPublic` - ECR Public now supports premium content.
+* `Aws\CustomerProfiles` - Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions.
+* `Aws\BedrockAgentCore` - Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail.
+* `Aws\ECR` - ECR Pull Through Cache Support for ECR Public release
+
+## 3.409.0 - 2026-11-29
+
+* `Aws\ACM` - AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.
+* `Aws\Glue` - This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog.
+* `Aws\EMR` - Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases.
+* `Aws\EMRContainers` - This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors
+* `Aws\S3Control` - DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims.
+* `Aws\RedshiftServerless` - Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* `Aws\AppMonetization` - Initial release of AWS AppMonetization, a service that helps developers charge for applications built on AWS. Define pricing plans and usage metrics, record usage, check entitlements, manage subscriptions and checkout, and view revenue, usage, and infrastructure cost analytics.
+* `Aws\CredentialBrokerControl` - Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code.
+* `Aws\S3` - Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.
+* `Aws\EC2` - This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+* `Aws\BackupExternal` - AWS Backup adds support for on-premises and self-managed workloads.
+* `Aws\CredentialBroker` - Initial release of AWS IAM CredentialBroker Data Plane API reference, which enables your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, including on behalf of users, without storing long-lived secrets in code.
+* `Aws\Redshift` - Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* `Aws\CloudWatchOmni` - Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account.
+* `Aws\S3Tables` - Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows
+* `Aws\WorkSpaces` - Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies
+* `Aws\CloudExtensions` - Initial release of Cloud Extensions. Cloud Extensions extends AWS service capabilities by running logic that AWS builds and maintains directly in your compute environments. See documentation for more information.
+* `Aws\NetworkManager` - This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments.
+* `Aws\Backup` - AWS Backup adds support for on-premises and self-managed workloads.
+* `Aws\MWAAServerless` - Add support of Onbehalf of scheduling
+* `Aws\S3Files` - Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).
+* `Aws\AppConfigCloudExtension` - Initial release of SDK for Cloud Extension support
+* `Aws\EFS` - Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC).
+
+## 3.408.1 - 2026-11-27
+
+* `Aws\DynamoDb` - Adds `create_sid()` and `validateId()` to the DynamoDB `SessionHandler`, so PHP 8.6 no longer warns about them and strict session mode rejects unknown or expired session IDs. With strict mode on (the default in PHP 8.6), each resumed session makes one additional `GetItem` request, and the locking connection now also needs the `dynamodb:GetItem` permission.
+* `Aws\` - Reuse the default STS client across refreshes in `CredentialProvider::assumeRoleWithWebIdentityCredentialProvider()` to stop memory growth in long-running processes.
+* `Aws\NeptuneGraph` - Adds support for Graph Sessions, a new offering backed by on-demand ephemeral compute.
+* `Aws\RDS` - Aurora PostgreSQL and Aurora MySQL now let you delete a DB cluster and all its instances in a single API call or console action, without deleting each instance first. Cluster deletion also completes faster.
+* `Aws\OpenSearchService` - Catalog APIs for Optimized engine domains
+* `Aws\ElasticsearchService` - Catalog APIs for Optimized engine domains
+* `Aws\CloudWatch` - CloudWatch OTel enrichment supports a free basic option and a paid tag enrichment option, using the EnableTagEnrichment flag. Set it to true (default) to enrich vended metrics with resource ARN and tag labels for PromQL queries. Set it to false to get the free basic option without resource tags.
+* `Aws\MarketplaceAgreement` - This release adds per-Region pricing to AWS Marketplace usage-based pricing terms. Rate card items can now include Region-specific price overrides. When a Regional price is present for an AWS Region, it replaces the default price for that dimension.
+
+## 3.408.0 - 2026-11-25
+
+* `Aws\ELBProxy` - Introducing Elastic Load Balancing for Envoy. Run your existing Envoy configurations with AWS integrations, managed scaling, and automatic patching.
+* `Aws\WAFV2` - AWS WAF added support for associating AWS WAF web ACLs with Elastic Load Balancing proxies. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL with the ELB PROXY resource type to protect your proxies with AWS WAF
+
+## 3.407.3 - 2026-11-24
+
+* `Aws\Credentials` - `EcsCredentialProvider` and `InstanceProfileProvider` now set the original error as the previous exception of the `CredentialsException` they throw.
+* `Aws\BedrockAgentCore` - Adds the optional userLocation parameter to InvokeWebSearch. Specify a two-letter ISO 3166-1 alpha-2 country code to refine web search results for that country. InvokeWebSearch also accepts search queries in languages other than English.
+* `Aws\GlobalAccelerator` - AWS Global Accelerator supports Client IP Preservation for NLBs with TLS Listener endpoints.
+
+## 3.407.2 - 2026-11-23
+
+* `Aws\S3` - Validates response checksums against the raw body of `Content-Encoding` encoded objects, then inflates gzip and deflate bodies for callers.
+* `Aws\S3` - Skips `GetObject` response checksum validation for composite multipart checksums of objects with 1 or 10000 parts, which previously failed with a checksum mismatch.
+* `Aws\CloudFront` - Launch CloudFront in AWS European Sovereign Cloud.
+* `Aws\CloudWatchOmni` - Release of the new integration type in CreateIntegration API - Used to add Microsoft Azure resources to the Amazon CloudWatch Omni context graph through an AWS Config connector for your Azure tenant.
+* `Aws\FSx` - Adds support for new FSx for NetApp ONTAP resources
+* `Aws\CloudFrontKeyValueStore` - This release adds support for KVSHQ API in the AWS European Sovereign Cloud. Requests for key value stores in the aws-eusc partition are now routed to account-based endpoints under cloudfront-kvs.global.api.amazonwebservices.eu.
+
+## 3.407.1 - 2026-11-21
+
+* `Aws\SageMaker` - Amazon SageMaker AI adds APIs to view capacity reservations and their usage.
+* `Aws\QuickSight` - Quicksight public SDK release for November 20
+
 ## 3.407.0 - 2026-11-20
 
 * `Aws\` - Uses `spl_object_id()` instead of `spl_object_hash()`, which PHP 8.6 deprecates, to identify objects in `HandlerList` and `TraceMiddleware` debug output.

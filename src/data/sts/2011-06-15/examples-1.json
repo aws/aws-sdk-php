@@ -210,6 +210,28 @@
         "title": "To get details about a calling user federated with GetFederationToken"
       }
     ],
+    "GetCertificate": [
+      {
+        "input": {
+          "CertificateSigningRequest": "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAMPLE...\n-----END CERTIFICATE REQUEST-----",
+          "MaxDurationSeconds": 3600
+        },
+        "output": {
+          "Certificate": "-----BEGIN CERTIFICATE-----\nMIICxzCCAk2gAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+          "CertificateChain": "-----BEGIN CERTIFICATE-----\nMIICIjCCAaigAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+          "NotAfter": "2026-11-12T18:00:00Z",
+          "NotBefore": "2026-11-12T16:55:00Z",
+          "Subject": "spiffe://example.org/payments/checkout"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "",
+        "id": "to-get-a-certificate-for-a-workload-identity-1794500000001",
+        "title": "To get an X.509 certificate for the workload identity of the calling session"
+      }
+    ],
     "GetFederationToken": [
       {
         "input": {
@@ -300,6 +322,56 @@
         "description": "",
         "id": "to-get-temporary-credentials-for-an-iam-user-or-an-aws-account-1480540814038",
         "title": "To get temporary credentials for an IAM user or an AWS account"
+      }
+    ],
+    "GetTrustBundles": [
+      {
+        "input": {
+          "ProviderArn": "arn:aws:iam::444455556666:workload-identity-provider/provider-id"
+        },
+        "output": {
+          "TrustBundles": [
+            {
+              "Bundle": "{\"spiffe_refresh_hint\":300,\"keys\":[{\"use\":\"x509-svid\",\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"x5c\":[\"MIICIjCCAaigAwIBAgIQEXAMPLE...\"]},{\"use\":\"jwt-svid\",\"kty\":\"EC\",\"crv\":\"P-384\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"kid\":\"EXAMPLEKEYID\"}]}",
+              "TrustDomain": "example.org"
+            }
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "",
+        "id": "to-get-the-trust-bundles-for-a-workload-identity-provider-1794500000002",
+        "title": "To get the trust bundles for a workload identity provider"
+      }
+    ],
+    "IssueWorkloadIdentityContext": [
+      {
+        "input": {
+          "AttestationDocument": "{\"ClusterName\":\"prod-cluster\",\"Namespace\":\"payments\",\"ServiceAccount\":\"checkout\"}",
+          "DurationSeconds": 60,
+          "SessionDurationSeconds": 3600,
+          "TargetRoleArn": "arn:aws:iam::444455556666:role/checkout-role",
+          "WorkloadIdentityTemplateArn": "arn:aws:iam::444455556666:workload-identity-template/checkout"
+        },
+        "output": {
+          "Audience": "eks.amazonaws.com",
+          "Expiration": "2026-11-27T18:01:00Z",
+          "ProvidedContext": {
+            "ContextAssertion": "AQoDYXdzEXAMPLE...",
+            "ProviderArn": "arn:aws:iam::444455556666:workload-identity-provider/provider-id"
+          },
+          "SessionExpiration": "2026-11-27T19:00:00Z",
+          "Subject": "spiffe://example.org/payments/checkout"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "",
+        "id": "to-issue-a-workload-identity-context-1794500000002",
+        "title": "To issue a workload identity context for a workload"
       }
     ]
   }

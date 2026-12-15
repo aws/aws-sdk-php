@@ -59,6 +59,7 @@ final class MetricsBuilder
     const S3_TRANSFER_DOWNLOAD_DIRECTORY = "+";
     const CREDENTIALS_PROFILE_LOGIN = "AC";
     const CREDENTIAL_DAEMON = "Aq";
+    const CREDENTIALS_COGNITO = "8";
 
     /** @var int */
     private static $MAX_METRICS_SIZE = 1024; // 1KB or 1024 B
@@ -266,6 +267,8 @@ final class MetricsBuilder
                 self::CREDENTIAL_DAEMON,
                 self::CREDENTIALS_STS_ASSUME_ROLE,
             ],
+            CredentialSources::COGNITO_IDENTITY =>
+                self::CREDENTIALS_COGNITO,
         ];
         if (isset($credentialsMetricMapping[$source])) {
             foreach ((array) $credentialsMetricMapping[$source] as $metric) {

@@ -25,7 +25,7 @@
                   "*"
                 ]
               },
-              "EndDate": "2023-07-02T00:00:00",
+              "EndDate": "2023-07-02T00:00:00Z",
               "Metrics": [
                 {
                   "Aggregation": "VOLUME",
@@ -41,7 +41,7 @@
                 }
               ],
               "Namespace": "VDM",
-              "StartDate": "2023-07-01T00:00:00"
+              "StartDate": "2023-07-01T00:00:00Z"
             }
           },
           "ExportDestination": {
@@ -63,7 +63,7 @@
         "input": {
           "ExportDataSource": {
             "MessageInsightsDataSource": {
-              "EndDate": "2023-07-02T00:00:00",
+              "EndDate": "2023-07-02T00:00:00Z",
               "Exclude": {
                 "FromEmailAddress": [
                   "hello@example.com"
@@ -74,7 +74,7 @@
                   "Hello"
                 ]
               },
-              "StartDate": "2023-07-01T00:00:00"
+              "StartDate": "2023-07-01T00:00:00Z"
             }
           },
           "ExportDestination": {
@@ -296,7 +296,7 @@
         "output": {
           "ExportJobs": [
             {
-              "CreatedTimestamp": "167697473543",
+              "CreatedTimestamp": "1676974735430",
               "ExportSourceType": "METRICS_DATA",
               "JobId": "72de83a0-6b49-47ca-9783-8b812576887a",
               "JobStatus": "PROCESSING"

@@ -274,6 +274,41 @@
         {"shape":"BillingViewHealthStatusException"}
       ]
     },
+    "DescribeBudgetSpend":{
+      "name":"DescribeBudgetSpend",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeBudgetSpendRequest"},
+      "output":{"shape":"DescribeBudgetSpendResponse"},
+      "errors":[
+        {"shape":"InternalErrorException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"NotFoundException"},
+        {"shape":"InvalidNextTokenException"},
+        {"shape":"ExpiredNextTokenException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
+    "DescribeBudgetSpendForPrincipal":{
+      "name":"DescribeBudgetSpendForPrincipal",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DescribeBudgetSpendForPrincipalRequest"},
+      "output":{"shape":"DescribeBudgetSpendForPrincipalResponse"},
+      "errors":[
+        {"shape":"InternalErrorException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"InvalidNextTokenException"},
+        {"shape":"ExpiredNextTokenException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"}
+      ]
+    },
     "DescribeBudgets":{
       "name":"DescribeBudgets",
       "http":{
@@ -581,7 +616,8 @@
       "enum":[
         "APPLY_IAM_POLICY",
         "APPLY_SCP_POLICY",
-        "RUN_SSM_DOCUMENTS"
+        "RUN_SSM_DOCUMENTS",
+        "BLOCK_SERVICE"
       ]
     },
     "Actions":{
@@ -637,6 +673,17 @@
       },
       "exception":true
     },
+    "BlockServiceActionDefinition":{
+      "type":"structure",
+      "required":["Service"],
+      "members":{
+        "Service":{"shape":"BlockedService"}
+      }
+    },
+    "BlockedService":{
+      "type":"string",
+      "enum":["BEDROCK"]
+    },
     "Budget":{
       "type":"structure",
       "required":[
@@ -647,6 +694,8 @@
       "members":{
         "BudgetName":{"shape":"BudgetName"},
         "BudgetLimit":{"shape":"Spend"},
+        "BudgetLimitDimensions":{"shape":"BudgetLimitDimensions"},
+        "SpendAttributions":{"shape":"SpendAttributions"},
         "PlannedBudgetLimits":{"shape":"PlannedBudgetLimits"},
         "CostFilters":{
           "shape":"CostFilters",
@@ -669,8 +718,35 @@
         "FilterExpression":{"shape":"Expression"},
         "Metrics":{"shape":"Metrics"},
         "BillingViewArn":{"shape":"BillingViewArn"},
-        "HealthStatus":{"shape":"HealthStatus"}
+        "HealthStatus":{"shape":"HealthStatus"},
+        "SpendSummary":{"shape":"SpendSummary"}
       }
+    },
+    "BudgetLimitDimension":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "Key"
+      ],
+      "members":{
+        "Type":{"shape":"BudgetLimitDimensionType"},
+        "Key":{"shape":"BudgetLimitDimensionKey"}
+      }
+    },
+    "BudgetLimitDimensionKey":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "BudgetLimitDimensionType":{
+      "type":"string",
+      "enum":["DIMENSION"]
+    },
+    "BudgetLimitDimensions":{
+      "type":"list",
+      "member":{"shape":"BudgetLimitDimension"},
+      "max":1,
+      "min":0
     },
     "BudgetName":{
       "type":"string",
@@ -883,7 +959,8 @@
       "members":{
         "IamActionDefinition":{"shape":"IamActionDefinition"},
         "ScpActionDefinition":{"shape":"ScpActionDefinition"},
-        "SsmActionDefinition":{"shape":"SsmActionDefinition"}
+        "SsmActionDefinition":{"shape":"SsmActionDefinition"},
+        "BlockServiceActionDefinition":{"shape":"BlockServiceActionDefinition"}
       }
     },
     "DeleteBudgetActionRequest":{
@@ -1019,7 +1096,8 @@
       "members":{
         "AccountId":{"shape":"AccountId"},
         "MaxResults":{"shape":"MaxResults"},
-        "NextToken":{"shape":"GenericString"}
+        "NextToken":{"shape":"GenericString"},
+        "Metrics":{"shape":"MetricsFilter"}
       }
     },
     "DescribeBudgetActionsForAccountResponse":{
@@ -1057,7 +1135,8 @@
       "members":{
         "AccountId":{"shape":"AccountId"},
         "MaxResults":{"shape":"MaxResultsBudgetNotifications"},
-        "NextToken":{"shape":"GenericString"}
+        "NextToken":{"shape":"GenericString"},
+        "Metrics":{"shape":"MetricsFilter"}
       }
     },
     "DescribeBudgetNotificationsForAccountResponse":{
@@ -1106,6 +1185,54 @@
         "Budget":{"shape":"Budget"}
       }
     },
+    "DescribeBudgetSpendForPrincipalRequest":{
+      "type":"structure",
+      "required":[
+        "AccountId",
+        "Principal"
+      ],
+      "members":{
+        "AccountId":{"shape":"AccountId"},
+        "Principal":{"shape":"SpendPrincipal"},
+        "MaxResults":{"shape":"MaxResultsDescribeBudgets"},
+        "NextToken":{"shape":"SpendPaginationToken"}
+      }
+    },
+    "DescribeBudgetSpendForPrincipalResponse":{
+      "type":"structure",
+      "required":["SpendByBudget"],
+      "members":{
+        "SpendByBudget":{"shape":"PerBudgetSpendItemList"},
+        "NextToken":{"shape":"SpendPaginationToken"}
+      }
+    },
+    "DescribeBudgetSpendRequest":{
+      "type":"structure",
+      "required":[
+        "AccountId",
+        "BudgetName"
+      ],
+      "members":{
+        "AccountId":{"shape":"AccountId"},
+        "BudgetName":{"shape":"BudgetName"},
+        "GroupBy":{"shape":"GroupDefinitions"},
+        "FilterExpression":{"shape":"Expression"},
+        "MaxResults":{"shape":"MaxResultsDescribeBudgets"},
+        "NextToken":{"shape":"SpendPaginationToken"}
+      }
+    },
+    "DescribeBudgetSpendResponse":{
+      "type":"structure",
+      "members":{
+        "BudgetLimit":{"shape":"Spend"},
+        "BudgetLimitDimensions":{"shape":"BudgetLimitDimensions"},
+        "GroupDefinitions":{"shape":"GroupDefinitions"},
+        "SpendByGroup":{"shape":"SpendGroupList"},
+        "TimePeriod":{"shape":"TimePeriod"},
+        "LastUpdatedTime":{"shape":"GenericTimestamp"},
+        "NextToken":{"shape":"SpendPaginationToken"}
+      }
+    },
     "DescribeBudgetsRequest":{
       "type":"structure",
       "required":["AccountId"],
@@ -1113,7 +1240,8 @@
         "AccountId":{"shape":"AccountId"},
         "MaxResults":{"shape":"MaxResultsDescribeBudgets"},
         "NextToken":{"shape":"GenericString"},
-        "ShowFilterExpression":{"shape":"NullableBoolean"}
+        "ShowFilterExpression":{"shape":"NullableBoolean"},
+        "Metrics":{"shape":"MetricsFilter"}
       }
     },
     "DescribeBudgetsResponse":{
@@ -1175,6 +1303,9 @@
         "OPERATION",
         "PURCHASE_TYPE",
         "REGION",
+        "IDENTITY_CENTER_USER",
+        "IDENTITY_CENTER_GROUP",
+        "IAM_PRINCIPAL",
         "SERVICE",
         "SERVICE_CODE",
         "USAGE_TYPE",
@@ -1283,6 +1414,7 @@
         "And":{"shape":"Expressions"},
         "Not":{"shape":"Expression"},
         "Dimensions":{"shape":"ExpressionDimensionValues"},
+        "IdentityCenterAttributes":{"shape":"IdentityCenterAttributeValues"},
         "Tags":{"shape":"TagValues"},
         "CostCategories":{"shape":"CostCategoryValues"},
         "ProductAttributes":{"shape":"ProductAttributeValues"}
@@ -1317,6 +1449,23 @@
       "min":1,
       "pattern":"^([\\u0021-\\u007F]+\\u002F)?[\\w+=,.@-]+$"
     },
+    "GroupDefinition":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "Key"
+      ],
+      "members":{
+        "Type":{"shape":"BudgetLimitDimensionType"},
+        "Key":{"shape":"BudgetLimitDimensionKey"}
+      }
+    },
+    "GroupDefinitions":{
+      "type":"list",
+      "member":{"shape":"GroupDefinition"},
+      "max":2,
+      "min":0
+    },
     "Groups":{
       "type":"list",
       "member":{"shape":"Group"},
@@ -1337,7 +1486,8 @@
         "BILLING_VIEW_NO_ACCESS",
         "BILLING_VIEW_UNHEALTHY",
         "FILTER_INVALID",
-        "MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+        "MULTI_YEAR_HISTORICAL_DATA_DISABLED",
+        "IDENTITY_CENTER_PREFERENCE_CHANGED"
       ]
     },
     "HealthStatusValue":{
@@ -1364,6 +1514,43 @@
         "Groups":{"shape":"Groups"},
         "Users":{"shape":"Users"}
       }
+    },
+    "IdentityCenterAttributeName":{
+      "type":"string",
+      "enum":[
+        "organization",
+        "division",
+        "department",
+        "costCenter"
+      ]
+    },
+    "IdentityCenterAttributeValue":{
+      "type":"string",
+      "max":1024,
+      "min":1,
+      "pattern":"[^\\p{Cntrl}\\r\\n]*",
+      "sensitive":true
+    },
+    "IdentityCenterAttributeValueList":{
+      "type":"list",
+      "member":{"shape":"IdentityCenterAttributeValue"},
+      "max":200,
+      "min":1,
+      "sensitive":true
+    },
+    "IdentityCenterAttributeValues":{
+      "type":"structure",
+      "required":["Key"],
+      "members":{
+        "Key":{"shape":"IdentityCenterAttributeName"},
+        "Values":{"shape":"IdentityCenterAttributeValueList"},
+        "MatchOptions":{"shape":"MatchOptions"}
+      }
+    },
+    "InAlarmCount":{
+      "type":"integer",
+      "box":true,
+      "min":0
     },
     "InstanceId":{
       "type":"string",
@@ -1397,6 +1584,13 @@
         "Message":{"shape":"errorMessage"}
       },
       "exception":true
+    },
+    "LimitStatus":{
+      "type":"string",
+      "enum":[
+        "WITHIN_LIMIT",
+        "LIMIT_REACHED"
+      ]
     },
     "ListTagsForResourceRequest":{
       "type":"structure",
@@ -1456,13 +1650,21 @@
         "NetAmortizedCost",
         "UsageQuantity",
         "NormalizedUsageAmount",
-        "Hours"
+        "Hours",
+        "PublicOnDemandCost",
+        "EstimatedContractedCost"
       ]
     },
     "Metrics":{
       "type":"list",
       "member":{"shape":"Metric"},
       "max":1
+    },
+    "MetricsFilter":{
+      "type":"list",
+      "member":{"shape":"Metric"},
+      "max":10,
+      "min":1
     },
     "NotFoundException":{
       "type":"structure",
@@ -1483,7 +1685,8 @@
         "ComparisonOperator":{"shape":"ComparisonOperator"},
         "Threshold":{"shape":"NotificationThreshold"},
         "ThresholdType":{"shape":"ThresholdType"},
-        "NotificationState":{"shape":"NotificationState"}
+        "NotificationState":{"shape":"NotificationState"},
+        "InAlarmCount":{"shape":"InAlarmCount"}
       }
     },
     "NotificationState":{
@@ -1534,6 +1737,24 @@
       "max":2147483647,
       "min":1,
       "pattern":"([0-9]*\\.)?[0-9]+"
+    },
+    "PerBudgetSpendItem":{
+      "type":"structure",
+      "members":{
+        "BudgetName":{"shape":"BudgetName"},
+        "BudgetLimit":{"shape":"Spend"},
+        "TimePeriod":{"shape":"TimePeriod"},
+        "Spend":{"shape":"Spend"},
+        "LimitStatus":{"shape":"LimitStatus"},
+        "LastUsageTime":{"shape":"GenericTimestamp"},
+        "BudgetLimitDimensions":{"shape":"BudgetLimitDimensions"},
+        "LastUpdatedTime":{"shape":"GenericTimestamp"},
+        "Keys":{"shape":"SpendGroupKeys"}
+      }
+    },
+    "PerBudgetSpendItemList":{
+      "type":"list",
+      "member":{"shape":"PerBudgetSpendItem"}
     },
     "PlannedBudgetLimits":{
       "type":"map",
@@ -1660,6 +1881,91 @@
         "Unit":{"shape":"UnitValue"}
       }
     },
+    "SpendAttribution":{
+      "type":"string",
+      "enum":[
+        "IDENTITY_CENTER_USER",
+        "IAM_PRINCIPAL"
+      ]
+    },
+    "SpendAttributions":{
+      "type":"list",
+      "member":{"shape":"SpendAttribution"},
+      "max":1,
+      "min":1
+    },
+    "SpendGroup":{
+      "type":"structure",
+      "members":{
+        "Keys":{"shape":"SpendGroupKeys"},
+        "Spend":{"shape":"Spend"},
+        "LimitStatus":{"shape":"LimitStatus"},
+        "LastUsageTime":{"shape":"GenericTimestamp"}
+      }
+    },
+    "SpendGroupKey":{
+      "type":"string",
+      "max":2048,
+      "min":0,
+      "sensitive":true
+    },
+    "SpendGroupKeys":{
+      "type":"list",
+      "member":{"shape":"SpendGroupKey"},
+      "max":2,
+      "min":0,
+      "sensitive":true
+    },
+    "SpendGroupList":{
+      "type":"list",
+      "member":{"shape":"SpendGroup"}
+    },
+    "SpendPaginationToken":{
+      "type":"string",
+      "max":4096,
+      "min":1,
+      "pattern":"^[A-Za-z0-9+/=_-]+$",
+      "sensitive":true
+    },
+    "SpendPrincipal":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "Id"
+      ],
+      "members":{
+        "Type":{"shape":"SpendPrincipalType"},
+        "Id":{"shape":"SpendPrincipalInputId"}
+      }
+    },
+    "SpendPrincipalCount":{
+      "type":"integer",
+      "box":true,
+      "min":0
+    },
+    "SpendPrincipalInputId":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"^(([0-9a-f]{10}-)?[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}|arn:aws(-[a-z]+)*:(iam::[0-9]{12}:(root|(role|user)/([\\x21-\\x7E]{1,510}/)?[A-Za-z0-9+=,.@_-]{1,64})|sts::[0-9]{12}:(assumed-role/[A-Za-z0-9+=,.@_-]{1,64}/[A-Za-z0-9+=,.@_-]{2,64}|federated-user/[A-Za-z0-9+=,.@_-]{2,32})))$",
+      "sensitive":true
+    },
+    "SpendPrincipalType":{
+      "type":"string",
+      "enum":[
+        "IDENTITY_CENTER_USER",
+        "IAM_PRINCIPAL"
+      ]
+    },
+    "SpendSummary":{
+      "type":"structure",
+      "members":{
+        "PrincipalsWithSpend":{"shape":"SpendPrincipalCount"},
+        "LimitsReached":{"shape":"SpendPrincipalCount"},
+        "TotalSpend":{"shape":"Spend"},
+        "LastUpdatedTime":{"shape":"GenericTimestamp"}
+      }
+    },
     "SsmActionDefinition":{
       "type":"structure",
       "required":[
@@ -1770,6 +2076,7 @@
       "type":"string",
       "enum":[
         "DAILY",
+        "WEEKLY",
         "MONTHLY",
         "QUARTERLY",
         "ANNUALLY",

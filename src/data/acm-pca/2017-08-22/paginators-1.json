@@ -6,6 +6,18 @@
       "limit_key": "MaxResults",
       "result_key": "CertificateAuthorities"
     },
+    "ListCertificateAuthorityAssociations": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "Associations"
+    },
+    "ListCertificateAuthorityReplicas": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "Replicas"
+    },
     "ListPermissions": {
       "input_token": "NextToken",
       "output_token": "NextToken",

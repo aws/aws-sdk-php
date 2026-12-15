@@ -4,6 +4,7 @@ namespace Aws\Test\Auth;
 
 use Aws\Auth\Exception\UnresolvedAuthSchemeException;
 use Aws\Auth\AuthSchemeResolver;
+use Aws\Exception\CredentialsException;
 use Aws\Identity\AwsCredentialIdentity;
 use Aws\Identity\BearerTokenIdentity;
 use GuzzleHttp\Promise;
@@ -252,5 +253,43 @@ class AuthSchemeResolverTest extends TestCase
                 'resolved_auth_scheme' => 'error'
             ]
         ];
+    }
+
+    public function testChecksCredentialsOncePerSelection()
+    {
+        $calls = 0;
+        $resolver = new AuthSchemeResolver(function () use (&$calls) {
+            $calls++;
+            return Promise\Create::rejectionFor(new CredentialsException('no creds'));
+        });
+
+        try {
+            $resolver->selectAuthScheme(['aws.auth#sigv4', 'smithy.api#noAuth']);
+            $this->fail('Expected an UnresolvedAuthSchemeException.');
+        } catch (UnresolvedAuthSchemeException $e) {
+            $this->assertSame(1, $calls);
+        }
+
+        // A new selection checks again.
+        try {
+            $resolver->selectAuthScheme(['aws.auth#sigv4']);
+        } catch (UnresolvedAuthSchemeException $e) {
+        }
+        $this->assertSame(2, $calls);
+    }
+
+    public function testChainsCredentialsErrorWhenNoSchemeResolves()
+    {
+        $error = new CredentialsException('no creds');
+        $resolver = new AuthSchemeResolver(function () use ($error) {
+            return Promise\Create::rejectionFor($error);
+        });
+
+        try {
+            $resolver->selectAuthScheme(['aws.auth#sigv4']);
+            $this->fail('Expected an UnresolvedAuthSchemeException.');
+        } catch (UnresolvedAuthSchemeException $e) {
+            $this->assertSame($error, $e->getPrevious());
+        }
     }
 }

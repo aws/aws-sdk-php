@@ -7,6 +7,7 @@
     "AssociateContextStore": "<p>Associates a transit gateway with a context store. The transit gateway must be registered with the global network of the context store, and can't be associated with more than one context store. The context store must be in the <code>AVAILABLE</code> state.</p> <p>The association is in the <code>ASSOCIATING</code> state when it's created, and changes to <code>ASSOCIATED</code> when it's complete.</p>",
     "AssociateCustomerGateway": "<p>Associates a customer gateway with a device and optionally, with a link. If you specify a link, it must be associated with the specified device. </p> <p>You can only associate customer gateways that are connected to a VPN attachment on a transit gateway or core network registered in your global network. When you register a transit gateway or core network, customer gateways that are connected to the transit gateway are automatically included in the global network. To list customer gateways that are connected to a transit gateway, use the <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVpnConnections.html\">DescribeVpnConnections</a> EC2 API and filter by <code>transit-gateway-id</code>.</p> <p>You cannot associate a customer gateway with more than one device and link. </p>",
     "AssociateLink": "<p>Associates a link to a device. A device can be associated to multiple links and a link can be associated to multiple devices. The device and link must be in the same global network and the same site.</p>",
+    "AssociateNetworkScopePrincipal": "<p>Associates an AWS account with a network scope as a principal. The network scope must be in the <code>AVAILABLE</code> state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until <code>ListNetworkScopePrincipals</code> no longer returns it. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>",
     "AssociateTransitGatewayConnectPeer": "<p>Associates a transit gateway Connect peer with a device, and optionally, with a link. If you specify a link, it must be associated with the specified device. </p> <p>You can only associate transit gateway Connect peers that have been created on a transit gateway that's registered in your global network.</p> <p>You cannot associate a transit gateway Connect peer with more than one device and link. </p>",
     "CreateConnectAttachment": "<p>Creates a core network Connect attachment from a specified core network attachment. </p> <p>A core network Connect attachment is a GRE-based tunnel attachment that you can use to establish a connection between a core network and an appliance. A core network Connect attachment uses an existing VPC attachment as the underlying transport mechanism.</p>",
     "CreateConnectPeer": "<p>Creates a core network Connect peer for a specified core network connect attachment between a core network and an appliance. The peer address and transit gateway address must be the same IP address family (IPv4 or IPv6).</p>",
@@ -18,8 +19,12 @@
     "CreateDirectConnectGatewayAttachment": "<p>Creates an Amazon Web Services Direct Connect gateway attachment </p>",
     "CreateGlobalNetwork": "<p>Creates a new, empty global network.</p>",
     "CreateLink": "<p>Creates a new link for a specified site.</p>",
+    "CreateNetworkScope": "<p>Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes.</p> <p>The network scope starts in the <code>PENDING</code> state and moves to <code>AVAILABLE</code> when it's ready, or to <code>FAILED</code> if a prerequisite is missing. To associate accounts with it, call <code>AssociateNetworkScopePrincipal</code>.</p>",
     "CreateSite": "<p>Creates a new site in a global network.</p>",
     "CreateSiteToSiteVpnAttachment": "<p>Creates an Amazon Web Services site-to-site VPN attachment on an edge location of a core network.</p>",
+    "CreateSseConnect": "<p>Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress.</p> <p>You can create one SSE connect for each SSE provider in your account. The SSE provider must be available in each Amazon Web Services Region that you specify. To find these Regions, use <a>ListSSERegions</a>.</p>",
+    "CreateSseConnectAttachment": "<p>Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>The attachment propagates default routes (<code>0.0.0.0/0</code> and <code>::/0</code>) toward your core network. To send traffic to the SSE provider, place the attachment in a network function group and use a <code>send-to</code> segment action in your core network policy.</p>",
+    "CreateSseConnectTransitGatewayAttachment": "<p>Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>If another account owns the transit gateway, the attachment is in the <code>PENDING_ATTACHMENT_ACCEPTANCE</code> state until the transit gateway owner accepts it. You can't change the transit gateway of an attachment.</p>",
     "CreateTransitGatewayPeering": "<p>Creates a transit gateway peering connection.</p>",
     "CreateTransitGatewayRouteTableAttachment": "<p>Creates a transit gateway route table attachment.</p>",
     "CreateVpcAttachment": "<p>Creates a VPC attachment on an edge location of a core network.</p>",
@@ -33,15 +38,19 @@
     "DeleteDevice": "<p>Deletes an existing device. You must first disassociate the device from any links and customer gateways.</p>",
     "DeleteGlobalNetwork": "<p>Deletes an existing global network. You must first delete all global network objects (devices, links, and sites), deregister all transit gateways, and delete any core networks.</p>",
     "DeleteLink": "<p>Deletes an existing link. You must first disassociate the link from any devices and customer gateways.</p>",
+    "DeleteNetworkScope": "<p>Deletes a network scope. You can delete a network scope that is in the <code>AVAILABLE</code>, <code>UPDATING</code>, or <code>FAILED</code> state. The response returns the network scope in the <code>DELETING</code> state. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already <code>DELETING</code>, or it became <code>DELETED</code> less than 2 hours ago, the operation returns it unchanged. After that, the operation returns <code>ResourceNotFoundException</code>.</p>",
     "DeletePeering": "<p>Deletes an existing peering connection.</p>",
     "DeleteResourcePolicy": "<p>Deletes a resource policy for the specified resource. This revokes the access of the principals specified in the resource policy.</p>",
     "DeleteSite": "<p>Deletes an existing site. The site cannot be associated with any device or link.</p>",
+    "DeleteSseConnect": "<p>Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider.</p>",
+    "DeleteSseConnectTransitGatewayAttachment": "<p>Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it.</p>",
     "DeregisterTransitGateway": "<p>Deregisters a transit gateway from your global network. This action does not delete your transit gateway, or modify any of its attachments. This action removes any customer gateway associations.</p>",
     "DescribeGlobalNetworks": "<p>Describes one or more global networks. By default, all global networks are described. To describe the objects in your global network, you must use the appropriate <code>Get*</code> action. For example, to list the transit gateways in your global network, use <a>GetTransitGatewayRegistrations</a>.</p>",
     "DisassociateConnectPeer": "<p>Disassociates a core network Connect peer from a device and a link. </p>",
     "DisassociateContextStore": "<p>Disassociates a transit gateway from a context store. The association must be in the <code>ASSOCIATED</code> or <code>FAILED</code> state. The association stays in the <code>DISASSOCIATING</code> state until the disassociation completes.</p>",
     "DisassociateCustomerGateway": "<p>Disassociates a customer gateway from a device and a link.</p>",
     "DisassociateLink": "<p>Disassociates an existing device from a link. You must first disassociate any customer gateways that are associated with the link.</p>",
+    "DisassociateNetworkScopePrincipal": "<p>Disassociates a principal from a network scope. The network scope must be in the <code>AVAILABLE</code> state. This operation is idempotent: if the principal is already <code>DISASSOCIATING</code>, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return <code>ResourceNotFoundException</code>. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>",
     "DisassociateTransitGatewayConnectPeer": "<p>Disassociates a transit gateway Connect peer from a device and link.</p>",
     "ExecuteCoreNetworkChangeSet": "<p>Executes a change set on your core network. Deploys changes globally based on the policy submitted..</p>",
     "GetConnectAttachment": "<p>Returns information about a core network Connect attachment.</p>",
@@ -64,11 +73,16 @@
     "GetNetworkResourceRelationships": "<p>Gets the network resource relationships for the specified global network.</p>",
     "GetNetworkResources": "<p>Describes the network resources for the specified global network.</p> <p>The results include information from the corresponding Describe call for the resource, minus any sensitive information such as pre-shared keys.</p>",
     "GetNetworkRoutes": "<p>Gets the network routes of the specified global network.</p>",
+    "GetNetworkScope": "<p>Returns information about a network scope.</p>",
     "GetNetworkTelemetry": "<p>Gets the network telemetry of the specified global network.</p>",
     "GetResourcePolicy": "<p>Returns information about a resource policy.</p>",
     "GetRouteAnalysis": "<p>Gets information about the specified route analysis.</p>",
     "GetSiteToSiteVpnAttachment": "<p>Returns information about a site-to-site VPN attachment.</p>",
     "GetSites": "<p>Gets information about one or more of your sites in a global network.</p>",
+    "GetSseConnect": "<p>Returns information about an SSE connect, including its state, link status, Regions, and peer health.</p>",
+    "GetSseConnectAttachment": "<p>Returns information about an attachment between an SSE connect and a Cloud WAN core network.</p>",
+    "GetSseConnectRoutes": "<p>Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+    "GetSseConnectTransitGatewayAttachment": "<p>Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment.</p>",
     "GetTransitGatewayConnectPeerAssociations": "<p>Gets information about one or more of your transit gateway Connect peer associations in a global network.</p>",
     "GetTransitGatewayPeering": "<p>Returns information about a transit gateway peer.</p>",
     "GetTransitGatewayRegistrations": "<p>Gets information about the transit gateway registrations in a specified global network.</p>",
@@ -82,12 +96,18 @@
     "ListContextStoreAssociations": "<p>Returns the transit gateway associations of a context store.</p>",
     "ListContextStores": "<p>Returns the context stores in your account. You can optionally return only the context stores in a specific global network.</p>",
     "ListContexts": "<p>Returns the context entries of a context store, and the version of the context entries. To get the context entries that were added or removed after this version, specify the returned <code>VersionId</code> in a <code>ListContextChanges</code> request. The context store must be in the <code>AVAILABLE</code> state.</p>",
+    "ListCoreNetworkDryRunRoutes": "<p>Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network.</p> <p>Before you call this operation, use <code>StartCoreNetworkPolicyDryRun</code> to start a dry run of the policy version, and wait for the dry run to reach the <code>AVAILABLE</code> state.</p>",
     "ListCoreNetworkPolicyVersions": "<p>Returns a list of core network policy versions.</p>",
     "ListCoreNetworkPrefixListAssociations": "<p>Lists the prefix list associations for a core network.</p>",
     "ListCoreNetworkRoutingInformation": "<p>Lists routing information for a core network, including routes and their attributes.</p>",
     "ListCoreNetworks": "<p>Returns a list of owned and shared core networks.</p>",
+    "ListNetworkScopePrincipals": "<p>Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use <code>NextToken</code>.</p>",
+    "ListNetworkScopes": "<p>Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use <code>NextToken</code>.</p>",
     "ListOrganizationServiceAccessStatus": "<p>Gets the status of the Service Linked Role (SLR) deployment for the accounts in a given Amazon Web Services Organization.</p>",
     "ListPeerings": "<p>Lists the peerings for a core network.</p>",
+    "ListSSERegions": "<p>Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+    "ListSseConnectTransitGatewayAttachments": "<p>Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+    "ListSseConnects": "<p>Lists the SSE connects in your account. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
     "ListTagsForResource": "<p>Lists the tags for a specified resource.</p>",
     "PutAttachmentRoutingPolicyLabel": "<p>Applies a routing policy label to an attachment for traffic routing decisions.</p>",
     "PutCoreNetworkPolicy": "<p>Creates a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and the submitted policy.</p>",
@@ -96,6 +116,7 @@
     "RejectAttachment": "<p>Rejects a core network attachment request.</p>",
     "RemoveAttachmentRoutingPolicyLabel": "<p>Removes a routing policy label from an attachment.</p>",
     "RestoreCoreNetworkPolicyVersion": "<p>Restores a previous policy version as a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and restored policy.</p>",
+    "StartCoreNetworkPolicyDryRun": "<p>Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use <code>ListCoreNetworkDryRunRoutes</code> to compare these routes to the current routes of your core network.</p> <p>The dry run is in the <code>PENDING</code> state when it starts, and changes to <code>AVAILABLE</code> when its results are ready. To check the state of a dry run, call <code>GetCoreNetworkPolicy</code> and check the <code>DryRunState</code> of the policy version.</p>",
     "StartOrganizationServiceAccessUpdate": "<p>Enables the Network Manager service for an Amazon Web Services Organization. This can only be called by a management account within the organization. </p>",
     "StartRouteAnalysis": "<p>Starts analyzing the routing path between the specified source and destination. For more information, see <a href=\"https://docs.aws.amazon.com/vpc/latest/tgw/route-analyzer.html\">Route Analyzer</a>.</p>",
     "TagResource": "<p>Tags a specified resource.</p>",
@@ -109,7 +130,9 @@
     "UpdateGlobalNetwork": "<p>Updates an existing global network. To remove information for any of the parameters, specify an empty string.</p>",
     "UpdateLink": "<p>Updates the details for an existing link. To remove information for any of the parameters, specify an empty string.</p>",
     "UpdateNetworkResourceMetadata": "<p>Updates the resource metadata for the specified global network.</p>",
+    "UpdateNetworkScope": "<p>Updates the name or the Regions of a network scope. You must specify at least one of <code>Name</code> or <code>NetworkScopeRegions</code>. The network scope must be in the <code>AVAILABLE</code> state. You can't change the access mode of a network scope.</p> <p>A change to the Regions takes effect asynchronously, and the network scope is in the <code>UPDATING</code> state until the change is complete. A change to the name only takes effect immediately.</p>",
     "UpdateSite": "<p>Updates the information for an existing site. To remove information for any of the parameters, specify an empty string.</p>",
+    "UpdateSseConnect": "<p>Updates the description or the Regions of an SSE connect. Specify at least one of <code>Description</code> or <code>SseRegions</code>. You can't change the SSE provider. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.</p>",
     "UpdateVpcAttachment": "<p>Updates a VPC attachment.</p>"
   },
   "shapes": {
@@ -124,7 +147,8 @@
         "NetworkResource$AccountId": "<p>The Amazon Web Services account ID.</p>",
         "NetworkTelemetry$AccountId": "<p>The Amazon Web Services account ID.</p>",
         "Peering$OwnerAccountId": "<p>The ID of the account owner.</p>",
-        "RouteAnalysis$OwnerAccountId": "<p>The ID of the AWS account that created the route analysis.</p>"
+        "RouteAnalysis$OwnerAccountId": "<p>The ID of the AWS account that created the route analysis.</p>",
+        "SseConnectTransitGatewayAttachment$OwnerAccountId": "<p>The ID of the account that owns the attachment.</p>"
       }
     },
     "AWSLocation": {
@@ -203,6 +227,14 @@
       "base": null,
       "refs": {}
     },
+    "AssociateNetworkScopePrincipalRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateNetworkScopePrincipalResponse": {
+      "base": null,
+      "refs": {}
+    },
     "AssociateTransitGatewayConnectPeerRequest": {
       "base": null,
       "refs": {}
@@ -221,6 +253,7 @@
         "DirectConnectGatewayAttachment$Attachment": null,
         "RejectAttachmentResponse$Attachment": "<p>Describes the rejected attachment request.</p>",
         "SiteToSiteVpnAttachment$Attachment": "<p>Provides details about a site-to-site VPN attachment.</p>",
+        "SseConnectAttachment$Attachment": "<p>The attachment details.</p>",
         "TransitGatewayRouteTableAttachment$Attachment": null,
         "VpcAttachment$Attachment": "<p>Provides details about the VPC attachment.</p>"
       }
@@ -260,6 +293,7 @@
         "GetConnectAttachmentRequest$AttachmentId": "<p>The ID of the attachment.</p>",
         "GetDirectConnectGatewayAttachmentRequest$AttachmentId": "<p>The ID of the Direct Connect gateway attachment that you want to see details about.</p>",
         "GetSiteToSiteVpnAttachmentRequest$AttachmentId": "<p>The ID of the attachment.</p>",
+        "GetSseConnectAttachmentRequest$AttachmentId": "<p>The ID of the attachment.</p>",
         "GetTransitGatewayRouteTableAttachmentRequest$AttachmentId": "<p>The ID of the transit gateway route table attachment.</p>",
         "GetVpcAttachmentRequest$AttachmentId": "<p>The ID of the attachment.</p>",
         "ListAttachmentNatConfigurationsRequest$AttachmentId": "<p>The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core network ID, the attachment ID is used.</p>",
@@ -271,6 +305,7 @@
         "RejectAttachmentRequest$AttachmentId": "<p>The ID of the attachment.</p>",
         "RemoveAttachmentRoutingPolicyLabelRequest$AttachmentId": "<p>The ID of the attachment to remove the routing policy label from.</p>",
         "RemoveAttachmentRoutingPolicyLabelResponse$AttachmentId": "<p>The ID of the attachment from which the routing policy label was removed.</p>",
+        "SseRouteCoreNetworkDestination$SseConnectCoreNetworkAttachmentId": "<p>The ID of the SSE connect core network attachment.</p>",
         "UpdateAttachmentNatConfigurationRequest$AttachmentId": "<p>The ID of the attachment to update the NAT configuration for.</p>",
         "UpdateAttachmentNatConfigurationResponse$AttachmentId": "<p>The ID of the attachment.</p>",
         "UpdateDirectConnectGatewayAttachmentRequest$AttachmentId": "<p>The ID of the Direct Connect gateway attachment for the updated edge locations. </p>",
@@ -341,11 +376,18 @@
         "CoreNetworkChangeValues$VpnEcmpSupport": "<p>Indicates whether Equal Cost Multipath (ECMP) is enabled for the core network.</p>",
         "CoreNetworkChangeValues$DnsSupport": "<p>Indicates whether public DNS support is supported. The default is <code>true</code>. </p>",
         "CoreNetworkChangeValues$SecurityGroupReferencingSupport": "<p>Indicates whether security group referencing is enabled for the core network.</p>",
+        "CreateSseConnectRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>",
+        "CreateSseConnectTransitGatewayAttachmentRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>",
+        "DeleteSseConnectRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>",
+        "DeleteSseConnectTransitGatewayAttachmentRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$IsOverlappingRoute": "<p>Specifies whether to return only overlapping routes.</p>",
         "NetworkResourceSummary$IsMiddlebox": "<p>Indicates whether this is a middlebox appliance.</p>",
+        "NetworkRoute$IsOverlappingRoute": "<p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>",
         "RouteAnalysis$IncludeReturnPath": "<p>Indicates whether to analyze the return path. The return path is not analyzed if the forward path analysis does not succeed.</p>",
         "RouteAnalysis$UseMiddleboxes": "<p>Indicates whether to include the location of middlebox appliances in the route analysis.</p>",
         "StartRouteAnalysisRequest$IncludeReturnPath": "<p>Indicates whether to analyze the return path. The default is <code>false</code>.</p>",
         "StartRouteAnalysisRequest$UseMiddleboxes": "<p>Indicates whether to include the location of middlebox appliances in the route analysis. The default is <code>false</code>.</p>",
+        "UpdateSseConnectRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>",
         "VpcOptions$Ipv6Support": "<p>Indicates whether IPv6 is supported.</p>",
         "VpcOptions$ApplianceModeSupport": "<p>Indicates whether appliance mode is supported. If enabled, traffic flow between a source and destination use the same Availability Zone for the VPC attachment for the lifetime of that flow. The default value is <code>false</code>.</p>",
         "VpcOptions$DnsSupport": "<p>Indicates whether DNS is supported.</p>",
@@ -399,12 +441,17 @@
         "CreateCoreNetworkPrefixListAssociationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "CreateCoreNetworkRequest$ClientToken": "<p>The client token associated with a core network request.</p>",
         "CreateDirectConnectGatewayAttachmentRequest$ClientToken": "<p>client token</p>",
+        "CreateNetworkScopeRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns <code>ConflictException</code>, and you need a new client token. If you reuse a client token with different parameters, the operation returns <code>ValidationException</code>. If you don't specify a client token, the AWS SDK generates one.</p>",
         "CreateSiteToSiteVpnAttachmentRequest$ClientToken": "<p>The client token associated with the request.</p>",
+        "CreateSseConnectAttachmentRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>",
+        "CreateSseConnectRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>",
+        "CreateSseConnectTransitGatewayAttachmentRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>",
         "CreateTransitGatewayPeeringRequest$ClientToken": "<p>The client token associated with the request.</p>",
         "CreateTransitGatewayRouteTableAttachmentRequest$ClientToken": "<p>The client token associated with the request.</p>",
         "CreateVpcAttachmentRequest$ClientToken": "<p>The client token associated with the request.</p>",
         "PutAttachmentRoutingPolicyLabelRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "PutCoreNetworkPolicyRequest$ClientToken": "<p>The client token associated with the request.</p>",
+        "StartCoreNetworkPolicyDryRunRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the <code>PENDING</code> state for the policy version, the service returns the current <code>DryRunState</code> of that dry run and doesn't start another dry run.</p>",
         "UpdateAttachmentNatConfigurationRequest$ClientToken": "<p>The client token associated with the request.</p>"
       }
     },
@@ -643,6 +690,7 @@
         "CreateLinkRequest$Provider": "<p>The provider of the link.</p> <p>Constraints: Maximum length of 128 characters. Cannot include the following characters: | \\ ^</p>",
         "CreateSiteRequest$Description": "<p>A description of your site.</p> <p>Constraints: Maximum length of 256 characters.</p>",
         "CreateSiteToSiteVpnAttachmentRequest$RoutingPolicyLabel": "<p>The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions.</p>",
+        "CreateSseConnectRequest$Description": "<p>A description of the SSE connect.</p>",
         "CreateTransitGatewayRouteTableAttachmentRequest$RoutingPolicyLabel": "<p>The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions.</p>",
         "CreateVpcAttachmentRequest$RoutingPolicyLabel": "<p>The routing policy label to apply to the VPC attachment for traffic routing decisions.</p>",
         "Device$Description": "<p>The description of the device.</p>",
@@ -650,6 +698,7 @@
         "Device$Vendor": "<p>The device vendor.</p>",
         "Device$Model": "<p>The device model.</p>",
         "Device$SerialNumber": "<p>The device serial number.</p>",
+        "DryRunRouteFilterList$member": null,
         "EdgeOverride$UseEdge": "<p>The edge that should be used when overriding the current edge order.</p>",
         "EdgeSet$member": null,
         "GetContextVersionResponse$VersionId": "<p>The current version of the context entries.</p>",
@@ -668,6 +717,8 @@
         "ListContextChangesResponse$FromVersionId": "<p>The version that the changes start from.</p>",
         "ListContextChangesResponse$ToVersionId": "<p>The version that the changes bring the context entries up to. To get later changes, specify this value as <code>FromVersionId</code> in your next request. All pages of the same request return the same version.</p>",
         "ListContextsResponse$VersionId": "<p>The version of the returned context entries. All pages of the same request return the same version.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$SegmentName": "<p>The name of the segment to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$NetworkFunctionGroupName": "<p>The name of the network function group to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>",
         "ListCoreNetworkRoutingInformationRequest$SegmentName": "<p>The name of the segment to filter routing information by.</p>",
         "Location$Address": "<p>The physical address.</p>",
         "Location$Latitude": "<p>The latitude.</p>",
@@ -707,6 +758,9 @@
         "RoutingInformationNextHop$ResourceType": "<p>The type of resource for the next hop.</p>",
         "RoutingInformationNextHop$SegmentName": "<p>The name of the segment for the next hop.</p>",
         "Site$Description": "<p>The description of the site.</p>",
+        "SseConnect$Description": "<p>The description of the SSE connect.</p>",
+        "SseConnectRoute$DestinationCidrBlock": "<p>The destination CIDR block of the route.</p>",
+        "SseConnectRouteCidrMatchList$member": null,
         "TransitGatewayRegistrationStateReason$Message": "<p>The message for the state reason.</p>",
         "UpdateConnectionRequest$Description": "<p>A description of the connection.</p> <p>Length Constraints: Maximum length of 256 characters.</p>",
         "UpdateContextStoreRequest$Description": "<p>The new description of the context store.</p> <p>Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.</p>",
@@ -721,6 +775,7 @@
         "UpdateLinkRequest$Type": "<p>The type of the link.</p> <p>Constraints: Maximum length of 128 characters.</p>",
         "UpdateLinkRequest$Provider": "<p>The provider of the link.</p> <p>Constraints: Maximum length of 128 characters.</p>",
         "UpdateSiteRequest$Description": "<p>A description of your site.</p> <p>Constraints: Maximum length of 256 characters.</p>",
+        "UpdateSseConnectRequest$Description": "<p>The new description of the SSE connect. If you omit this parameter, the description is unchanged.</p>",
         "WhenSentToSegmentsList$member": null
       }
     },
@@ -937,6 +992,7 @@
         "CreateCoreNetworkPrefixListAssociationResponse$CoreNetworkId": "<p>The ID of the core network associated with the prefix list.</p>",
         "CreateDirectConnectGatewayAttachmentRequest$CoreNetworkId": "<p>The ID of the Cloud WAN core network that the Direct Connect gateway attachment should be attached to.</p>",
         "CreateSiteToSiteVpnAttachmentRequest$CoreNetworkId": "<p>The ID of a core network where you're creating a site-to-site VPN attachment.</p>",
+        "CreateSseConnectAttachmentRequest$CoreNetworkId": "<p>The ID of the core network to attach to the SSE connect.</p>",
         "CreateTransitGatewayPeeringRequest$CoreNetworkId": "<p>The ID of a core network.</p>",
         "CreateVpcAttachmentRequest$CoreNetworkId": "<p>The ID of a core network for the VPC attachment.</p>",
         "DeleteCoreNetworkPolicyVersionRequest$CoreNetworkId": "<p>The ID of a core network for the deleted policy.</p>",
@@ -955,6 +1011,7 @@
         "ListAttachmentRoutingPolicyAssociationsRequest$CoreNetworkId": "<p>The ID of the core network to list attachment routing policy associations for.</p>",
         "ListAttachmentsRequest$CoreNetworkId": "<p>The ID of a core network.</p>",
         "ListConnectPeersRequest$CoreNetworkId": "<p>The ID of a core network.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$CoreNetworkId": "<p>The ID of the core network.</p>",
         "ListCoreNetworkPolicyVersionsRequest$CoreNetworkId": "<p>The ID of a core network.</p>",
         "ListCoreNetworkPrefixListAssociationsRequest$CoreNetworkId": "<p>The ID of the core network to list prefix list associations for.</p>",
         "ListCoreNetworkRoutingInformationRequest$CoreNetworkId": "<p>The ID of the core network to retrieve routing information for.</p>",
@@ -969,6 +1026,8 @@
         "RemoveAttachmentRoutingPolicyLabelRequest$CoreNetworkId": "<p>The ID of the core network containing the attachment.</p>",
         "RemoveAttachmentRoutingPolicyLabelResponse$CoreNetworkId": "<p>The ID of the core network containing the attachment.</p>",
         "RestoreCoreNetworkPolicyVersionRequest$CoreNetworkId": "<p>The ID of a core network.</p>",
+        "StartCoreNetworkPolicyDryRunRequest$CoreNetworkId": "<p>The ID of the core network.</p>",
+        "StartCoreNetworkPolicyDryRunResponse$CoreNetworkId": "<p>The ID of the core network.</p>",
         "UpdateCoreNetworkRequest$CoreNetworkId": "<p>The ID of a core network.</p>"
       }
     },
@@ -1176,6 +1235,14 @@
       "base": null,
       "refs": {}
     },
+    "CreateNetworkScopeRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateNetworkScopeResponse": {
+      "base": null,
+      "refs": {}
+    },
     "CreateSiteRequest": {
       "base": null,
       "refs": {}
@@ -1189,6 +1256,30 @@
       "refs": {}
     },
     "CreateSiteToSiteVpnAttachmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSseConnectAttachmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSseConnectAttachmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSseConnectRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSseConnectResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSseConnectTransitGatewayAttachmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateSseConnectTransitGatewayAttachmentResponse": {
       "base": null,
       "refs": {}
     },
@@ -1265,15 +1356,22 @@
         "CoreNetwork$CreatedAt": "<p>The timestamp when a core network was created.</p>",
         "CoreNetworkChangeEvent$EventTime": "<p>The timestamp for an event change in status.</p>",
         "CoreNetworkPolicy$CreatedAt": "<p>The timestamp when a core network policy was created.</p>",
+        "CoreNetworkPolicy$DryRunUpdatedAt": "<p>The timestamp when the dry run state of the policy version was last updated.</p>",
         "CoreNetworkPolicyVersion$CreatedAt": "<p>The timestamp when a core network policy version was created.</p>",
         "Device$CreatedAt": "<p>The date and time that the site was created.</p>",
-        "GetNetworkRoutesResponse$RouteTableTimestamp": "<p>The route table creation time.</p>",
+        "GetNetworkRoutesResponse$RouteTableTimestamp": "<p>The time when Network Manager last collected the routes in the route table.</p>",
         "GlobalNetwork$CreatedAt": "<p>The date and time that the global network was created.</p>",
         "Link$CreatedAt": "<p>The date and time that the link was created.</p>",
         "NetworkResource$DefinitionTimestamp": "<p>The time that the resource definition was retrieved.</p>",
+        "NetworkScope$CreatedAt": "<p>The date and time that the network scope was created.</p>",
+        "NetworkScopeSummary$CreatedAt": "<p>The date and time that the network scope was created.</p>",
         "Peering$CreatedAt": "<p>The timestamp when the attachment peer was created.</p>",
         "RouteAnalysis$StartTimestamp": "<p>The time that the analysis started.</p>",
-        "Site$CreatedAt": "<p>The date and time that the site was created.</p>"
+        "Site$CreatedAt": "<p>The date and time that the site was created.</p>",
+        "SseConnect$CreatedAt": "<p>The timestamp when the SSE connect was created.</p>",
+        "SseConnect$UpdatedAt": "<p>The timestamp when the SSE connect was last updated.</p>",
+        "SseConnectTransitGatewayAttachment$CreatedAt": "<p>The timestamp when the attachment was created.</p>",
+        "SseConnectTransitGatewayAttachment$UpdatedAt": "<p>The timestamp when the attachment was last updated.</p>"
       }
     },
     "DeleteAttachmentRequest": {
@@ -1356,6 +1454,14 @@
       "base": null,
       "refs": {}
     },
+    "DeleteNetworkScopeRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteNetworkScopeResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DeletePeeringRequest": {
       "base": null,
       "refs": {}
@@ -1377,6 +1483,22 @@
       "refs": {}
     },
     "DeleteSiteResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteSseConnectRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteSseConnectResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteSseConnectTransitGatewayAttachmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteSseConnectTransitGatewayAttachmentResponse": {
       "base": null,
       "refs": {}
     },
@@ -1500,6 +1622,14 @@
       "base": null,
       "refs": {}
     },
+    "DisassociateNetworkScopePrincipalRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateNetworkScopePrincipalResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DisassociateTransitGatewayConnectPeerRequest": {
       "base": null,
       "refs": {}
@@ -1507,6 +1637,64 @@
     "DisassociateTransitGatewayConnectPeerResponse": {
       "base": null,
       "refs": {}
+    },
+    "DryRunChangeState": {
+      "base": null,
+      "refs": {
+        "DryRunRouteChangeStateList$member": null,
+        "NetworkRoute$DryRunChangeState": "<p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p> <p>Possible values:</p> <p> <code>ADDED</code> - The policy version adds the route.</p> <p> <code>REMOVED</code> - The policy version removes the route.</p> <p> <code>UPDATED</code> - The policy version changes the route.</p> <p> <code>NO_CHANGES</code> - The policy version doesn't change the route.</p>"
+      }
+    },
+    "DryRunFilterMap": {
+      "base": null,
+      "refs": {
+        "ListCoreNetworkDryRunRoutesRequest$DestinationFilters": "<p>Filters the routes by destination. Possible values: <code>TRANSIT_GATEWAY_ATTACHMENT_ID</code>, <code>RESOURCE_ID</code>, or <code>RESOURCE_TYPE</code>. You can specify up to 20 filters, with up to 20 values for each filter.</p>"
+      }
+    },
+    "DryRunFilterValues": {
+      "base": null,
+      "refs": {
+        "DryRunFilterMap$value": null
+      }
+    },
+    "DryRunOperation": {
+      "base": "<p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>",
+      "refs": {}
+    },
+    "DryRunRouteChangeStateList": {
+      "base": null,
+      "refs": {
+        "ListCoreNetworkDryRunRoutesRequest$DryRunChangeStates": "<p>The change states that the routes must have. For a description of each change state, see <code>NetworkRoute$DryRunChangeState</code>.</p>"
+      }
+    },
+    "DryRunRouteFilterList": {
+      "base": null,
+      "refs": {
+        "ListCoreNetworkDryRunRoutesRequest$ExactCidrMatches": "<p>The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$LongestPrefixMatches": "<p>The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$SubnetOfMatches": "<p>The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$SupernetOfMatches": "<p>The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$PrefixListIds": "<p>The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.</p>"
+      }
+    },
+    "DryRunRouteStateList": {
+      "base": null,
+      "refs": {
+        "ListCoreNetworkDryRunRoutesRequest$States": "<p>The states of the routes to return. You can specify up to 10 values.</p>"
+      }
+    },
+    "DryRunRouteTypeList": {
+      "base": null,
+      "refs": {
+        "ListCoreNetworkDryRunRoutesRequest$Types": "<p>The types of the routes to return. You can specify up to 10 values.</p>"
+      }
+    },
+    "DryRunState": {
+      "base": null,
+      "refs": {
+        "CoreNetworkPolicy$DryRunState": "<p>The state of the dry run for the policy version.</p> <p>Possible values:</p> <p> <code>PENDING</code> - The dry run is in progress.</p> <p> <code>AVAILABLE</code> - The dry run results are ready.</p> <p> <code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p> <p> <code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>",
+        "StartCoreNetworkPolicyDryRunResponse$DryRunState": "<p>The state of the dry run.</p>"
+      }
     },
     "EdgeOverride": {
       "base": "<p>Describes the edge that's used for the override. </p>",
@@ -1525,6 +1713,13 @@
       "refs": {
         "EdgeOverride$EdgeSets": "<p>The list of edge locations.</p>",
         "MultipathResilienceChangeValues$EdgeSets": "<p>A set of two edge locations.</p>"
+      }
+    },
+    "ErrorReasonCode": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$ReasonCode": "<p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>",
+        "ValidationException$ReasonCode": "<p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>"
       }
     },
     "ExceptionContextKey": {
@@ -1570,14 +1765,21 @@
         "GetNetworkResourceRelationshipsRequest$AwsRegion": "<p>The Amazon Web Services Region.</p>",
         "GetNetworkResourcesRequest$AwsRegion": "<p>The Amazon Web Services Region.</p>",
         "GetNetworkTelemetryRequest$AwsRegion": "<p>The Amazon Web Services Region.</p>",
+        "GetSseConnectRoutesRequest$RegionName": "<p>The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.</p>",
         "ListAttachmentsRequest$EdgeLocation": "<p>The Region where the edge is located.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$EdgeLocation": "<p>The edge location to return routes for.</p>",
         "ListCoreNetworkRoutingInformationRequest$EdgeLocation": "<p>The edge location to filter routing information by.</p>",
         "ListPeeringsRequest$EdgeLocation": "<p>Returns a list edge locations for the </p>",
         "NetworkResource$AwsRegion": "<p>The Amazon Web Services Region.</p>",
         "NetworkRouteDestination$EdgeLocation": "<p>The edge location for the network destination.</p>",
+        "NetworkScopeRegionList$member": null,
         "NetworkTelemetry$AwsRegion": "<p>The Amazon Web Services Region.</p>",
         "Peering$EdgeLocation": "<p>The edge location for the peer.</p>",
-        "RoutingInformationNextHop$EdgeLocation": "<p>The edge location for the next hop.</p>"
+        "RoutingInformationNextHop$EdgeLocation": "<p>The edge location for the next hop.</p>",
+        "SseConnectAttachmentRegion$RegionName": "<p>The name of the Region.</p>",
+        "SseConnectSseRegion$RegionName": "<p>The name of the Region.</p>",
+        "SseRegionNameList$member": null,
+        "SseRouteSseDestination$SseRegion": "<p>The Region of the SSE provider destination.</p>"
       }
     },
     "ExternalRegionCodeList": {
@@ -1589,6 +1791,7 @@
         "CoreNetworkNetworkFunctionGroup$EdgeLocations": "<p>The core network edge locations.</p>",
         "CoreNetworkSegment$EdgeLocations": "<p>The Regions where the edges are located.</p>",
         "CreateDirectConnectGatewayAttachmentRequest$EdgeLocations": "<p>One or more core network edge locations that the Direct Connect gateway attachment is associated with. </p>",
+        "ListSSERegionsResponse$Regions": "<p>The Regions where the SSE provider is available.</p>",
         "UpdateDirectConnectGatewayAttachmentRequest$EdgeLocations": "<p>One or more edge locations to update for the Direct Connect gateway attachment. The updated array of edge locations overwrites the previous array of locations. <code>EdgeLocations</code> is only used for Direct Connect gateway attachments.</p>"
       }
     },
@@ -1603,13 +1806,17 @@
     "FilterName": {
       "base": null,
       "refs": {
-        "FilterMap$key": null
+        "DryRunFilterMap$key": null,
+        "FilterMap$key": null,
+        "SseConnectRouteDestinationFilterMap$key": null
       }
     },
     "FilterValue": {
       "base": null,
       "refs": {
-        "FilterValues$member": null
+        "DryRunFilterValues$member": null,
+        "FilterValues$member": null,
+        "SseConnectRouteFilterValues$member": null
       }
     },
     "FilterValues": {
@@ -1778,6 +1985,14 @@
       "base": null,
       "refs": {}
     },
+    "GetNetworkScopeRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetNetworkScopeResponse": {
+      "base": null,
+      "refs": {}
+    },
     "GetNetworkTelemetryRequest": {
       "base": null,
       "refs": {}
@@ -1815,6 +2030,38 @@
       "refs": {}
     },
     "GetSitesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectAttachmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectAttachmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectRoutesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectRoutesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectTransitGatewayAttachmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSseConnectTransitGatewayAttachmentResponse": {
       "base": null,
       "refs": {}
     },
@@ -1986,12 +2233,15 @@
         "GetCoreNetworkChangeEventsRequest$PolicyVersionId": "<p>The ID of the policy version.</p>",
         "GetCoreNetworkChangeSetRequest$PolicyVersionId": "<p>The ID of the policy version.</p>",
         "GetCoreNetworkPolicyRequest$PolicyVersionId": "<p>The ID of a core network policy version.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$PolicyVersionId": "<p>The ID of the policy version that the dry run was started for.</p>",
         "NetworkResourceCount$Count": "<p>The resource count.</p>",
         "PathComponent$Sequence": "<p>The sequence number in the path. The destination is 0.</p>",
         "ProposedNetworkFunctionGroupChange$AttachmentPolicyRuleNumber": "<p>The proposed new attachment policy rule number for the network function group.</p>",
         "ProposedSegmentChange$AttachmentPolicyRuleNumber": "<p>The rule number in the policy document that applies to this change.</p>",
         "PutCoreNetworkPolicyRequest$LatestVersionId": "<p>The ID of a core network policy. </p>",
-        "RestoreCoreNetworkPolicyVersionRequest$PolicyVersionId": "<p>The ID of the policy version to restore.</p>"
+        "RestoreCoreNetworkPolicyVersionRequest$PolicyVersionId": "<p>The ID of the policy version to restore.</p>",
+        "StartCoreNetworkPolicyDryRunRequest$PolicyVersionId": "<p>The ID of the policy version for which to start the dry run.</p>",
+        "StartCoreNetworkPolicyDryRunResponse$PolicyVersionId": "<p>The ID of the policy version.</p>"
       }
     },
     "InternalServerException": {
@@ -2140,6 +2390,14 @@
       "base": null,
       "refs": {}
     },
+    "ListCoreNetworkDryRunRoutesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCoreNetworkDryRunRoutesResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListCoreNetworkPolicyVersionsRequest": {
       "base": null,
       "refs": {}
@@ -2172,6 +2430,22 @@
       "base": null,
       "refs": {}
     },
+    "ListNetworkScopePrincipalsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListNetworkScopePrincipalsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListNetworkScopesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListNetworkScopesResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListOrganizationServiceAccessStatusRequest": {
       "base": null,
       "refs": {}
@@ -2185,6 +2459,30 @@
       "refs": {}
     },
     "ListPeeringsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSSERegionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSSERegionsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSseConnectTransitGatewayAttachmentsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSseConnectTransitGatewayAttachmentsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSseConnectsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListSseConnectsResponse": {
       "base": null,
       "refs": {}
     },
@@ -2235,6 +2533,7 @@
         "GetNetworkRoutesRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "GetNetworkTelemetryRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "GetSitesRequest$MaxResults": "<p>The maximum number of results to return.</p>",
+        "GetSseConnectRoutesRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "GetTransitGatewayConnectPeerAssociationsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "GetTransitGatewayRegistrationsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "ListAttachmentNatConfigurationsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
@@ -2245,12 +2544,18 @@
         "ListContextStoreAssociationsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "ListContextStoresRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "ListContextsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "ListCoreNetworkPolicyVersionsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
         "ListCoreNetworkPrefixListAssociationsRequest$MaxResults": "<p>The maximum number of results to return in a single page.</p>",
         "ListCoreNetworkRoutingInformationRequest$MaxResults": "<p>The maximum number of routing information entries to return in a single page.</p>",
         "ListCoreNetworksRequest$MaxResults": "<p>The maximum number of results to return.</p>",
+        "ListNetworkScopePrincipalsRequest$MaxResults": "<p>The maximum number of results to return. Valid values are from 1 to 500.</p>",
+        "ListNetworkScopesRequest$MaxResults": "<p>The maximum number of results to return. Valid values are from 1 to 500.</p>",
         "ListOrganizationServiceAccessStatusRequest$MaxResults": "<p>The maximum number of results to return.</p>",
-        "ListPeeringsRequest$MaxResults": "<p>The maximum number of results to return.</p>"
+        "ListPeeringsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
+        "ListSSERegionsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
+        "ListSseConnectTransitGatewayAttachmentsRequest$MaxResults": "<p>The maximum number of results to return.</p>",
+        "ListSseConnectsRequest$MaxResults": "<p>The maximum number of results to return.</p>"
       }
     },
     "MultipathResilienceChangeValues": {
@@ -2402,7 +2707,124 @@
     "NetworkRouteList": {
       "base": null,
       "refs": {
-        "GetNetworkRoutesResponse$NetworkRoutes": "<p>The network routes.</p>"
+        "GetNetworkRoutesResponse$NetworkRoutes": "<p>The network routes.</p>",
+        "ListCoreNetworkDryRunRoutesResponse$NetworkRoutes": "<p>The routes that the policy version produces.</p>"
+      }
+    },
+    "NetworkScope": {
+      "base": "<p>Describes a network scope.</p>",
+      "refs": {
+        "CreateNetworkScopeResponse$NetworkScope": "<p>Information about the network scope.</p>",
+        "DeleteNetworkScopeResponse$NetworkScope": "<p>Information about the network scope.</p>",
+        "GetNetworkScopeResponse$NetworkScope": "<p>Information about the network scope.</p>",
+        "UpdateNetworkScopeResponse$NetworkScope": "<p>Information about the network scope.</p>"
+      }
+    },
+    "NetworkScopeAccessMode": {
+      "base": null,
+      "refs": {
+        "CreateNetworkScopeRequest$AccessMode": "<p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>",
+        "NetworkScope$AccessMode": "<p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>",
+        "NetworkScopeSummary$AccessMode": "<p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>"
+      }
+    },
+    "NetworkScopeArn": {
+      "base": null,
+      "refs": {
+        "NetworkScope$NetworkScopeArn": "<p>The Amazon Resource Name (ARN) of the network scope.</p>",
+        "NetworkScopeSummary$NetworkScopeArn": "<p>The Amazon Resource Name (ARN) of the network scope.</p>"
+      }
+    },
+    "NetworkScopeId": {
+      "base": null,
+      "refs": {
+        "AssociateNetworkScopePrincipalRequest$NetworkScopeId": "<p>The ID of the network scope to associate the principal with.</p>",
+        "AssociateNetworkScopePrincipalResponse$NetworkScopeId": "<p>The ID of the network scope.</p>",
+        "DeleteNetworkScopeRequest$NetworkScopeId": "<p>The ID of the network scope to delete.</p>",
+        "DisassociateNetworkScopePrincipalRequest$NetworkScopeId": "<p>The ID of the network scope to disassociate the principal from.</p>",
+        "DisassociateNetworkScopePrincipalResponse$NetworkScopeId": "<p>The ID of the network scope.</p>",
+        "GetNetworkScopeRequest$NetworkScopeId": "<p>The ID of the network scope to describe.</p>",
+        "ListNetworkScopePrincipalsRequest$NetworkScopeId": "<p>The ID of the network scope.</p>",
+        "NetworkScope$NetworkScopeId": "<p>The ID of the network scope.</p>",
+        "NetworkScopePrincipal$NetworkScopeId": "<p>The ID of the network scope.</p>",
+        "NetworkScopeSummary$NetworkScopeId": "<p>The ID of the network scope.</p>",
+        "UpdateNetworkScopeRequest$NetworkScopeId": "<p>The ID of the network scope to update.</p>"
+      }
+    },
+    "NetworkScopePrincipal": {
+      "base": "<p>Describes a principal associated with a network scope.</p>",
+      "refs": {
+        "NetworkScopePrincipalList$member": null
+      }
+    },
+    "NetworkScopePrincipalList": {
+      "base": null,
+      "refs": {
+        "ListNetworkScopePrincipalsResponse$NetworkScopePrincipals": "<p>Information about the principals.</p>"
+      }
+    },
+    "NetworkScopePrincipalState": {
+      "base": null,
+      "refs": {
+        "AssociateNetworkScopePrincipalResponse$State": "<p>The state of the principal, which is <code>ASSOCIATING</code> while the association is being applied.</p>",
+        "DisassociateNetworkScopePrincipalResponse$State": "<p>The state of the principal, which is <code>DISASSOCIATING</code> while the principal is being removed.</p>",
+        "NetworkScopePrincipal$State": "<p>The state of the principal. The possible values are the following:</p> <ul> <li> <p> <code>ASSOCIATING</code>: The principal is being associated with the network scope.</p> </li> <li> <p> <code>ASSOCIATED</code>: The principal is associated with the network scope.</p> </li> <li> <p> <code>FAILED</code>: The principal isn't covered in any Region of the network scope. If you must fix the cause, <code>StateReason</code> describes it. The association is retried, and the principal becomes <code>ASSOCIATED</code> when it's covered in at least one Region.</p> </li> <li> <p> <code>DISASSOCIATING</code>: The principal is being disassociated from the network scope.</p> </li> <li> <p> <code>DISASSOCIATED</code>: The principal is disassociated from the network scope. The network scope then removes the principal, so <code>ListNetworkScopePrincipals</code> no longer returns it.</p> </li> <li> <p> <code>INACTIVE</code>: The principal no longer qualifies for the network scope, because the account left the organization or the network scope's owner lost its standing in the organization. The network scope keeps the principal but doesn't cover it, and <code>StateReason</code> describes the cause. The principal returns to <code>ASSOCIATING</code> when the cause is resolved. This state applies only to network scopes with the <code>ORGANIZATIONS</code> access mode.</p> </li> </ul>"
+      }
+    },
+    "NetworkScopePrincipalStateReason": {
+      "base": "<p>Contains a code and a message that describe why a network scope principal is in its current state, for example why the account isn't covered in a Region of the network scope.</p>",
+      "refs": {
+        "AssociateNetworkScopePrincipalResponse$StateReason": "<p>The reason for the current state of the principal, if a reason applies.</p>",
+        "DisassociateNetworkScopePrincipalResponse$StateReason": "<p>The reason for the current state of the principal, if a reason applies. A reason is included only when the removal has already started and is blocked by a prerequisite that you must complete.</p>",
+        "NetworkScopePrincipal$StateReason": "<p>The reason for the current state of the principal. A reason is always returned for a principal in the <code>INACTIVE</code> state. For a principal in the <code>FAILED</code> state, or in the <code>ASSOCIATED</code> state when it covers only some of the Regions of the network scope, a reason is returned when the cause is one that you must fix. A reason is also returned for a principal in the <code>DISASSOCIATING</code> state when you must complete a prerequisite to finish removing it.</p>"
+      }
+    },
+    "NetworkScopePrincipalStateReasonCode": {
+      "base": null,
+      "refs": {
+        "NetworkScopePrincipalStateReason$Code": "<p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>"
+      }
+    },
+    "NetworkScopeRegionList": {
+      "base": null,
+      "refs": {
+        "AssociateNetworkScopePrincipalResponse$PrincipalRegions": "<p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. To see whether the account is covered in each Region, call <code>ListNetworkScopePrincipals</code>.</p>",
+        "CreateNetworkScopeRequest$NetworkScopeRegions": "<p>The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.</p>",
+        "NetworkScope$NetworkScopeRegions": "<p>The AWS Regions that the network scope covers.</p>",
+        "NetworkScopePrincipal$PrincipalRegions": "<p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. If the account isn't covered in a Region for a reason that you must fix, <code>StateReason</code> says so.</p>",
+        "UpdateNetworkScopeRequest$NetworkScopeRegions": "<p>The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged.</p>"
+      }
+    },
+    "NetworkScopeState": {
+      "base": null,
+      "refs": {
+        "NetworkScope$State": "<p>The state of the network scope. The possible values are the following:</p> <ul> <li> <p> <code>PENDING</code>: The network scope is being created.</p> </li> <li> <p> <code>AVAILABLE</code>: The network scope is ready to use.</p> </li> <li> <p> <code>UPDATING</code>: A change to the Regions of the network scope is being applied.</p> </li> <li> <p> <code>DELETING</code>: The network scope is being deleted.</p> </li> <li> <p> <code>DELETED</code>: The network scope is deleted. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return it for 2 hours.</p> </li> <li> <p> <code>FAILED</code>: A prerequisite that you must complete blocked the creation or the deletion of the network scope. The network scope isn't in use, <code>StateReason</code> describes what to complete, and deleting the network scope is the only way to leave this state. A change that's blocked by a prerequisite that you must complete leaves the network scope <code>AVAILABLE</code> with a <code>StateReason</code>. If a change fails for another reason, the network scope stays <code>UPDATING</code> while the change is retried.</p> </li> </ul>",
+        "NetworkScopeSummary$State": "<p>The state of the network scope. To see the Regions of the network scope, call <code>GetNetworkScope</code>.</p>"
+      }
+    },
+    "NetworkScopeStateReason": {
+      "base": "<p>Contains a code and a message that describe why a network scope is in its current state.</p>",
+      "refs": {
+        "NetworkScope$StateReason": "<p>The reason for the current state of the network scope. A <code>FAILED</code> network scope always has a reason. An <code>AVAILABLE</code> network scope has a reason when there's a prerequisite that you must complete. For an <code>AVAILABLE</code> network scope, the reason clears after you resolve the cause and the network scope is next checked. A <code>FAILED</code> network scope keeps its reason until you delete it.</p>",
+        "NetworkScopeSummary$StateReason": "<p>The reason for the current state of the network scope, if a reason applies.</p>"
+      }
+    },
+    "NetworkScopeStateReasonCode": {
+      "base": null,
+      "refs": {
+        "NetworkScopeStateReason$Code": "<p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>"
+      }
+    },
+    "NetworkScopeSummary": {
+      "base": "<p>Describes a network scope returned by <code>ListNetworkScopes</code>.</p>",
+      "refs": {
+        "NetworkScopeSummaryList$member": null
+      }
+    },
+    "NetworkScopeSummaryList": {
+      "base": null,
+      "refs": {
+        "ListNetworkScopesResponse$NetworkScopes": "<p>Information about the network scopes.</p>"
       }
     },
     "NetworkTelemetry": {
@@ -2450,6 +2872,8 @@
         "GetNetworkTelemetryResponse$NextToken": "<p>The token for the next page of results.</p>",
         "GetSitesRequest$NextToken": "<p>The token for the next page of results.</p>",
         "GetSitesResponse$NextToken": "<p>The token for the next page of results.</p>",
+        "GetSseConnectRoutesRequest$NextToken": "<p>The token for the next page of results.</p>",
+        "GetSseConnectRoutesResponse$NextToken": "<p>The token for the next page of results.</p>",
         "GetTransitGatewayConnectPeerAssociationsRequest$NextToken": "<p>The token for the next page of results.</p>",
         "GetTransitGatewayConnectPeerAssociationsResponse$NextToken": "<p>The token to use for the next page of results.</p>",
         "GetTransitGatewayRegistrationsRequest$NextToken": "<p>The token for the next page of results.</p>",
@@ -2470,6 +2894,8 @@
         "ListContextStoresResponse$NextToken": "<p>The token for the next page of results.</p>",
         "ListContextsRequest$NextToken": "<p>The token for the next page of results.</p>",
         "ListContextsResponse$NextToken": "<p>The token for the next page of results.</p>",
+        "ListCoreNetworkDryRunRoutesRequest$NextToken": "<p>The token for the next page of results.</p>",
+        "ListCoreNetworkDryRunRoutesResponse$NextToken": "<p>The token for the next page of results.</p>",
         "ListCoreNetworkPolicyVersionsRequest$NextToken": "<p>The token for the next page of results.</p>",
         "ListCoreNetworkPolicyVersionsResponse$NextToken": "<p>The token for the next page of results.</p>",
         "ListCoreNetworkPrefixListAssociationsRequest$NextToken": "<p>The token for the next page of results.</p>",
@@ -2478,10 +2904,20 @@
         "ListCoreNetworkRoutingInformationResponse$NextToken": "<p>The token for the next page of results.</p>",
         "ListCoreNetworksRequest$NextToken": "<p>The token for the next page of results.</p>",
         "ListCoreNetworksResponse$NextToken": "<p>The token for the next page of results.</p>",
+        "ListNetworkScopePrincipalsRequest$NextToken": "<p>The token for the next page of results.</p>",
+        "ListNetworkScopePrincipalsResponse$NextToken": "<p>The token for the next page of results.</p>",
+        "ListNetworkScopesRequest$NextToken": "<p>The token for the next page of results.</p>",
+        "ListNetworkScopesResponse$NextToken": "<p>The token for the next page of results.</p>",
         "ListOrganizationServiceAccessStatusRequest$NextToken": "<p>The token for the next page of results.</p>",
         "ListOrganizationServiceAccessStatusResponse$NextToken": "<p>The token for the next page of results.</p>",
         "ListPeeringsRequest$NextToken": "<p>The token for the next page of results.</p>",
-        "ListPeeringsResponse$NextToken": "<p>The token for the next page of results.</p>"
+        "ListPeeringsResponse$NextToken": "<p>The token for the next page of results.</p>",
+        "ListSSERegionsRequest$NextToken": "<p>The token for the next page of results.</p>",
+        "ListSSERegionsResponse$NextToken": "<p>The token for the next page of results.</p>",
+        "ListSseConnectTransitGatewayAttachmentsRequest$NextToken": "<p>The token for the next page of results.</p>",
+        "ListSseConnectTransitGatewayAttachmentsResponse$NextToken": "<p>The token for the next page of results.</p>",
+        "ListSseConnectsRequest$NextToken": "<p>The token for the next page of results.</p>",
+        "ListSseConnectsResponse$NextToken": "<p>The token for the next page of results.</p>"
       }
     },
     "OrganizationAwsServiceAccessStatus": {
@@ -2598,6 +3034,23 @@
       "base": null,
       "refs": {
         "ListCoreNetworkPrefixListAssociationsResponse$PrefixListAssociations": "<p>The list of prefix list associations for the core network.</p>"
+      }
+    },
+    "Principal": {
+      "base": null,
+      "refs": {
+        "AssociateNetworkScopePrincipalRequest$Principal": "<p>The 12-digit ID of the AWS account to associate with the network scope.</p>",
+        "AssociateNetworkScopePrincipalResponse$Principal": "<p>The principal.</p>",
+        "DisassociateNetworkScopePrincipalRequest$Principal": "<p>The principal to disassociate.</p>",
+        "DisassociateNetworkScopePrincipalResponse$Principal": "<p>The principal.</p>",
+        "NetworkScopePrincipal$Principal": "<p>The principal.</p>",
+        "PrincipalList$member": null
+      }
+    },
+    "PrincipalList": {
+      "base": null,
+      "refs": {
+        "ListNetworkScopePrincipalsRequest$Principals": "<p>The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than <code>MaxResults</code> principals and still include a <code>NextToken</code>. You can specify from 1 to 100 principals.</p>"
       }
     },
     "ProposedNetworkFunctionGroupChange": {
@@ -2721,6 +3174,15 @@
         "UpdateNetworkResourceMetadataResponse$ResourceArn": "<p>The ARN of the resource.</p>"
       }
     },
+    "ResourceName": {
+      "base": null,
+      "refs": {
+        "CreateNetworkScopeRequest$Name": "<p>The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -</p>",
+        "NetworkScope$Name": "<p>The name of the network scope.</p>",
+        "NetworkScopeSummary$Name": "<p>The name of the network scope.</p>",
+        "UpdateNetworkScopeRequest$Name": "<p>The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -. If you omit this parameter, the name is unchanged.</p>"
+      }
+    },
     "ResourceNotFoundException": {
       "base": "<p>The specified resource could not be found.</p>",
       "refs": {}
@@ -2802,7 +3264,8 @@
     "RouteState": {
       "base": null,
       "refs": {
-        "NetworkRoute$State": "<p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>",
+        "DryRunRouteStateList$member": null,
+        "NetworkRoute$State": "<p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p> <p> <code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>",
         "RouteStateList$member": null
       }
     },
@@ -2827,6 +3290,7 @@
     "RouteType": {
       "base": null,
       "refs": {
+        "DryRunRouteTypeList$member": null,
         "NetworkRoute$Type": "<p>The route type. The possible values are <code>PROPAGATED</code>, <code>STATIC</code>, and <code>SYSTEM</code>. A <code>SYSTEM</code> route is installed by the core network for the NAT CIDR block of an attachment's NAT rule.</p>",
         "RouteTypeList$member": null
       }
@@ -2893,11 +3357,15 @@
         "ConflictException$ResourceType": "<p>The resource type.</p>",
         "ConnectPeerError$Message": "<p>The message associated with the error <code>code</code>.</p>",
         "ConnectPeerError$RequestId": "<p>The ID of the Connect peer request.</p>",
+        "CoreNetworkPolicy$DryRunFailureReason": "<p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>",
         "CoreNetworkPolicyError$ErrorCode": "<p>The error code associated with a core network policy error.</p>",
         "CoreNetworkPolicyError$Message": "<p>The message associated with a core network policy error code.</p>",
         "CoreNetworkPolicyError$Path": "<p>The JSON path where the error was discovered in the policy document.</p>",
         "CoreNetworkPolicyException$Message": null,
+        "DryRunOperation$Message": null,
         "InternalServerException$Message": null,
+        "NetworkScopePrincipalStateReason$Message": "<p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>",
+        "NetworkScopeStateReason$Message": "<p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>",
         "PeeringError$Message": "<p>The message associated with the error <code>code</code>.</p>",
         "PeeringError$RequestId": "<p>The ID of the Peering request.</p>",
         "PermissionsErrorContext$MissingPermission": "<p>The missing permissions.</p>",
@@ -2909,6 +3377,7 @@
         "ServiceQuotaExceededException$ResourceType": "<p>The resource type.</p>",
         "ServiceQuotaExceededException$LimitCode": "<p>The limit code.</p>",
         "ServiceQuotaExceededException$ServiceCode": "<p>The service code.</p>",
+        "SseConnectTransitGatewayAttachmentStateReason$Message": "<p>A message that describes the reason for the state.</p>",
         "ThrottlingException$Message": null,
         "ValidationException$Message": null,
         "ValidationExceptionField$Name": "<p>The name of the field.</p>",
@@ -2993,6 +3462,242 @@
         "GetSiteToSiteVpnAttachmentResponse$SiteToSiteVpnAttachment": "<p>Describes the site-to-site attachment.</p>"
       }
     },
+    "SseConnect": {
+      "base": "<p>Describes an SSE connect, which connects your transit gateways or core network to an SSE provider.</p>",
+      "refs": {
+        "CreateSseConnectResponse$SseConnect": "<p>Information about the SSE connect.</p>",
+        "DeleteSseConnectResponse$SseConnect": "<p>Information about the SSE connect.</p>",
+        "GetSseConnectResponse$SseConnect": "<p>Information about the SSE connect.</p>",
+        "SseConnectList$member": null,
+        "UpdateSseConnectResponse$SseConnect": "<p>Information about the SSE connect.</p>"
+      }
+    },
+    "SseConnectArn": {
+      "base": null,
+      "refs": {
+        "CreateSseConnectAttachmentRequest$SseConnectArn": "<p>The ARN of the SSE connect.</p>",
+        "SseConnect$SseConnectArn": "<p>The ARN of the SSE connect.</p>",
+        "SseConnectAttachment$SseConnectArn": "<p>The ARN of the SSE connect.</p>"
+      }
+    },
+    "SseConnectAttachment": {
+      "base": "<p>Describes an attachment between an SSE connect and a Cloud WAN core network.</p>",
+      "refs": {
+        "CreateSseConnectAttachmentResponse$SseConnectAttachment": "<p>Information about the SSE connect core network attachment.</p>",
+        "GetSseConnectAttachmentResponse$SseConnectAttachment": "<p>Information about the SSE connect core network attachment.</p>"
+      }
+    },
+    "SseConnectAttachmentRegion": {
+      "base": "<p>Describes a Region where an SSE connect has attachments.</p>",
+      "refs": {
+        "SseConnectAttachmentRegionList$member": null
+      }
+    },
+    "SseConnectAttachmentRegionList": {
+      "base": null,
+      "refs": {
+        "SseConnect$AttachmentRegions": "<p>The Regions where the SSE connect has attachments.</p>"
+      }
+    },
+    "SseConnectId": {
+      "base": null,
+      "refs": {
+        "CreateSseConnectTransitGatewayAttachmentRequest$SseConnectId": "<p>The ID of the SSE connect.</p>",
+        "DeleteSseConnectRequest$SseConnectId": "<p>The ID of the SSE connect to delete.</p>",
+        "GetSseConnectRequest$SseConnectId": "<p>The ID of the SSE connect.</p>",
+        "GetSseConnectRoutesRequest$SseConnectId": "<p>The ID of the SSE connect.</p>",
+        "ListSseConnectTransitGatewayAttachmentsRequest$SseConnectId": "<p>The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.</p>",
+        "SseConnect$SseConnectId": "<p>The ID of the SSE connect.</p>",
+        "SseConnectTransitGatewayAttachment$SseConnectId": "<p>The ID of the SSE connect.</p>",
+        "UpdateSseConnectRequest$SseConnectId": "<p>The ID of the SSE connect to update.</p>"
+      }
+    },
+    "SseConnectList": {
+      "base": null,
+      "refs": {
+        "ListSseConnectsResponse$SseConnects": "<p>The SSE connects.</p>"
+      }
+    },
+    "SseConnectPartnerLinkStatus": {
+      "base": null,
+      "refs": {
+        "SseConnect$PartnerLinkStatus": "<p>The status of the link between the SSE connect and your account with the SSE provider. The link status is separate from the state of the SSE connect. Link the SSE connect before you add attachments.</p> <ul> <li> <p> <code>PENDING</code> – Account linking is in progress.</p> </li> <li> <p> <code>LINKED</code> – Account linking is complete.</p> </li> <li> <p> <code>NOT_LINKED</code> – The SSE connect isn't linked to an account with the SSE provider.</p> </li> </ul>"
+      }
+    },
+    "SseConnectPeerHealthStatus": {
+      "base": null,
+      "refs": {
+        "SseConnectSseRegion$PeerHealthStatus": "<p>The health of the connection between the SSE connect and the SSE provider in the Region.</p>"
+      }
+    },
+    "SseConnectRoute": {
+      "base": "<p>Describes a route of an SSE connect.</p>",
+      "refs": {
+        "SseConnectRouteList$member": null
+      }
+    },
+    "SseConnectRouteCidrMatchList": {
+      "base": null,
+      "refs": {
+        "GetSseConnectRoutesRequest$ExactCidrMatches": "<p>Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.</p>"
+      }
+    },
+    "SseConnectRouteDestination": {
+      "base": "<p>Describes a destination of an SSE connect route. Exactly one of the members is set.</p>",
+      "refs": {
+        "SseConnectRouteDestinationList$member": null
+      }
+    },
+    "SseConnectRouteDestinationFilterMap": {
+      "base": null,
+      "refs": {
+        "GetSseConnectRoutesRequest$DestinationFilters": "<p>Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:</p> <ul> <li> <p> <code>sse-connect-transit-gateway-attachment-id</code> – The ID of an SSE connect transit gateway attachment.</p> </li> <li> <p> <code>sse-connect-core-network-attachment-id</code> – The ID of an SSE connect core network attachment.</p> </li> <li> <p> <code>sse-region</code> – The Region of the SSE provider destination.</p> </li> <li> <p> <code>sse-vendor</code> – The SSE provider of the destination.</p> </li> <li> <p> <code>sse-route-type</code> – The type of SSE provider route, <code>DEFAULT</code> or <code>SNAT</code>.</p> </li> </ul>"
+      }
+    },
+    "SseConnectRouteDestinationList": {
+      "base": null,
+      "refs": {
+        "SseConnectRoute$Destinations": "<p>The destinations of the route.</p>"
+      }
+    },
+    "SseConnectRouteFilterValues": {
+      "base": null,
+      "refs": {
+        "SseConnectRouteDestinationFilterMap$value": null
+      }
+    },
+    "SseConnectRouteList": {
+      "base": null,
+      "refs": {
+        "GetSseConnectRoutesResponse$Routes": "<p>The routes.</p>"
+      }
+    },
+    "SseConnectRouteSource": {
+      "base": null,
+      "refs": {
+        "SseConnectRoute$Source": "<p>The source of the traffic that this route applies to. Valid values:</p> <ul> <li> <p> <code>SSE</code> – Traffic that the SSE connect receives from the SSE provider.</p> </li> <li> <p> <code>ATTACHED_NETWORK</code> – Traffic that the SSE connect receives from an attached transit gateway or core network.</p> </li> </ul>"
+      }
+    },
+    "SseConnectSseRegion": {
+      "base": "<p>Describes a Region where an SSE connect peers with the SSE provider.</p>",
+      "refs": {
+        "SseRegionList$member": null
+      }
+    },
+    "SseConnectState": {
+      "base": null,
+      "refs": {
+        "SseConnect$State": "<p>The state of the SSE connect. Valid values:</p> <ul> <li> <p> <code>CREATING</code> – The SSE connect is being created.</p> </li> <li> <p> <code>AVAILABLE</code> – The SSE connect is available for use.</p> </li> <li> <p> <code>UPDATING</code> – An update is in progress.</p> </li> <li> <p> <code>FAILED</code> – The operation didn't complete.</p> </li> <li> <p> <code>DELETING</code> – The SSE connect is being deleted.</p> </li> <li> <p> <code>DELETED</code> – The SSE connect was deleted.</p> </li> </ul>"
+      }
+    },
+    "SseConnectTransitGatewayAttachment": {
+      "base": "<p>Describes an attachment between an SSE connect and a transit gateway.</p>",
+      "refs": {
+        "CreateSseConnectTransitGatewayAttachmentResponse$SseConnectTransitGatewayAttachment": "<p>Information about the SSE connect transit gateway attachment.</p>",
+        "DeleteSseConnectTransitGatewayAttachmentResponse$SseConnectTransitGatewayAttachment": "<p>Information about the SSE connect transit gateway attachment.</p>",
+        "GetSseConnectTransitGatewayAttachmentResponse$SseConnectTransitGatewayAttachment": "<p>Information about the SSE connect transit gateway attachment.</p>",
+        "SseConnectTransitGatewayAttachmentList$member": null
+      }
+    },
+    "SseConnectTransitGatewayAttachmentArn": {
+      "base": null,
+      "refs": {
+        "SseConnectTransitGatewayAttachment$SseConnectTransitGatewayAttachmentArn": "<p>The ARN of the SSE connect transit gateway attachment.</p>"
+      }
+    },
+    "SseConnectTransitGatewayAttachmentId": {
+      "base": null,
+      "refs": {
+        "DeleteSseConnectTransitGatewayAttachmentRequest$SseConnectTransitGatewayAttachmentId": "<p>The ID of the SSE connect transit gateway attachment to delete.</p>",
+        "GetSseConnectTransitGatewayAttachmentRequest$SseConnectTransitGatewayAttachmentId": "<p>The ID of the SSE connect transit gateway attachment.</p>",
+        "SseConnectTransitGatewayAttachment$SseConnectTransitGatewayAttachmentId": "<p>The ID of the SSE connect transit gateway attachment.</p>",
+        "SseRouteTransitGatewayDestination$SseConnectTransitGatewayAttachmentId": "<p>The ID of the SSE connect transit gateway attachment.</p>"
+      }
+    },
+    "SseConnectTransitGatewayAttachmentList": {
+      "base": null,
+      "refs": {
+        "ListSseConnectTransitGatewayAttachmentsResponse$SseConnectTransitGatewayAttachments": "<p>The SSE connect transit gateway attachments.</p>"
+      }
+    },
+    "SseConnectTransitGatewayAttachmentState": {
+      "base": null,
+      "refs": {
+        "SseConnectTransitGatewayAttachment$State": "<p>The state of the attachment. Valid values:</p> <ul> <li> <p> <code>CREATING</code> – The attachment is being created.</p> </li> <li> <p> <code>PENDING_ATTACHMENT_ACCEPTANCE</code> – The transit gateway owner must accept the attachment.</p> </li> <li> <p> <code>AVAILABLE</code> – The attachment is available for routing.</p> </li> <li> <p> <code>UPDATING</code> – An update is in progress.</p> </li> <li> <p> <code>FAILED</code> – The attachment couldn't be created or updated.</p> </li> <li> <p> <code>REJECTED</code> – The transit gateway owner rejected the attachment.</p> </li> <li> <p> <code>DELETING</code> – The attachment is being deleted.</p> </li> <li> <p> <code>DELETED</code> – The attachment was deleted.</p> </li> </ul>"
+      }
+    },
+    "SseConnectTransitGatewayAttachmentStateReason": {
+      "base": "<p>Describes the reason for the state of an SSE connect transit gateway attachment.</p>",
+      "refs": {
+        "SseConnectTransitGatewayAttachment$StateReason": "<p>The reason for the current state of the attachment, if available.</p>"
+      }
+    },
+    "SseConnectTransitGatewayAttachmentStateReasonCode": {
+      "base": null,
+      "refs": {
+        "SseConnectTransitGatewayAttachmentStateReason$Code": "<p>The reason code. <code>TRANSIT_GATEWAY_OWNER_REJECTED</code> means that the transit gateway owner rejected the attachment.</p>"
+      }
+    },
+    "SseLicenseModel": {
+      "base": null,
+      "refs": {
+        "CreateSseConnectRequest$SseLicenseModel": "<p>How you subscribe to the SSE provider. Valid values:</p> <ul> <li> <p> <code>BRING_YOUR_OWN_LICENSE</code> – You have an agreement directly with the SSE provider. This is the default.</p> </li> <li> <p> <code>AWS_MARKETPLACE</code> – You subscribed to the SSE provider through Amazon Web Services Marketplace.</p> </li> </ul>"
+      }
+    },
+    "SseRegionList": {
+      "base": null,
+      "refs": {
+        "SseConnect$SseRegions": "<p>The Regions where the SSE connect peers with the SSE provider, and the peer health in each Region.</p>"
+      }
+    },
+    "SseRegionNameList": {
+      "base": null,
+      "refs": {
+        "CreateSseConnectRequest$SseRegions": "<p>The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.</p>",
+        "UpdateSseConnectRequest$SseRegions": "<p>The complete list of Regions where the SSE connect peers with the SSE provider. This list replaces the current Regions. You must specify at least two Regions, and the SSE provider must be available in each Region. If you omit this parameter, the Regions are unchanged.</p>"
+      }
+    },
+    "SseRouteCoreNetworkDestination": {
+      "base": "<p>Describes a core network route destination.</p>",
+      "refs": {
+        "SseConnectRouteDestination$CoreNetworkDestination": "<p>The core network destination, if the route points to an SSE connect core network attachment.</p>"
+      }
+    },
+    "SseRouteSseDestination": {
+      "base": "<p>Describes an SSE provider route destination.</p>",
+      "refs": {
+        "SseConnectRouteDestination$SseDestination": "<p>The SSE provider destination, if the route points to the SSE provider.</p>"
+      }
+    },
+    "SseRouteTransitGatewayDestination": {
+      "base": "<p>Describes a transit gateway route destination.</p>",
+      "refs": {
+        "SseConnectRouteDestination$TransitGatewayDestination": "<p>The transit gateway destination, if the route points to an SSE connect transit gateway attachment.</p>"
+      }
+    },
+    "SseRouteType": {
+      "base": null,
+      "refs": {
+        "SseRouteSseDestination$SseRouteType": "<p>The type of SSE provider route. Valid values:</p> <ul> <li> <p> <code>DEFAULT</code> – A default route that sends traffic from your network to the SSE provider.</p> </li> <li> <p> <code>SNAT</code> – A route for the source NAT (SNAT) prefixes that the SSE provider assigned to your account.</p> </li> </ul>"
+      }
+    },
+    "SseVendor": {
+      "base": null,
+      "refs": {
+        "CreateSseConnectRequest$SseVendor": "<p>The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.</p>",
+        "ListSSERegionsRequest$SseVendor": "<p>The SSE provider.</p>",
+        "SseConnect$SseVendor": "<p>The SSE provider.</p>",
+        "SseRouteSseDestination$SseVendor": "<p>The SSE provider.</p>"
+      }
+    },
+    "StartCoreNetworkPolicyDryRunRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StartCoreNetworkPolicyDryRunResponse": {
+      "base": null,
+      "refs": {}
+    },
     "StartOrganizationServiceAccessUpdateRequest": {
       "base": null,
       "refs": {}
@@ -3066,8 +3771,12 @@
         "CreateDirectConnectGatewayAttachmentRequest$Tags": "<p>The key value tags to apply to the Direct Connect gateway attachment during creation.</p>",
         "CreateGlobalNetworkRequest$Tags": "<p>The tags to apply to the resource during creation.</p>",
         "CreateLinkRequest$Tags": "<p>The tags to apply to the resource during creation.</p>",
+        "CreateNetworkScopeRequest$Tags": "<p>The tags to apply to the resource during creation.</p>",
         "CreateSiteRequest$Tags": "<p>The tags to apply to the resource during creation.</p>",
         "CreateSiteToSiteVpnAttachmentRequest$Tags": "<p>The tags associated with the request.</p>",
+        "CreateSseConnectAttachmentRequest$Tags": "<p>The tags to apply to the attachment.</p>",
+        "CreateSseConnectRequest$Tags": "<p>The tags to apply to the SSE connect.</p>",
+        "CreateSseConnectTransitGatewayAttachmentRequest$Tags": "<p>The tags to apply to the attachment.</p>",
         "CreateTransitGatewayPeeringRequest$Tags": "<p>The list of key-value tags associated with the request.</p>",
         "CreateTransitGatewayRouteTableAttachmentRequest$Tags": "<p>The list of key-value tags associated with the request.</p>",
         "CreateVpcAttachmentRequest$Tags": "<p>The key-value tags associated with the request.</p>",
@@ -3080,6 +3789,8 @@
         "ProposedNetworkFunctionGroupChange$Tags": "<p>The list of proposed changes to the key-value tags associated with the network function group.</p>",
         "ProposedSegmentChange$Tags": "<p>The list of key-value tags that changed for the segment.</p>",
         "Site$Tags": "<p>The tags for the site.</p>",
+        "SseConnect$Tags": "<p>The tags associated with the SSE connect.</p>",
+        "SseConnectTransitGatewayAttachment$Tags": "<p>The tags associated with the attachment.</p>",
         "TagResourceRequest$Tags": "<p>The tags to apply to the specified resource.</p>"
       }
     },
@@ -3106,12 +3817,14 @@
       "refs": {
         "AssociateContextStoreRequest$TransitGatewayArn": "<p>The Amazon Resource Name (ARN) of the transit gateway to associate with the context store.</p>",
         "ContextStoreAssociation$TransitGatewayArn": "<p>The Amazon Resource Name (ARN) of the transit gateway.</p>",
+        "CreateSseConnectTransitGatewayAttachmentRequest$TransitGatewayArn": "<p>The ARN of the transit gateway to attach.</p>",
         "CreateTransitGatewayPeeringRequest$TransitGatewayArn": "<p>The ARN of the transit gateway for the peering request.</p>",
         "DeregisterTransitGatewayRequest$TransitGatewayArn": "<p>The Amazon Resource Name (ARN) of the transit gateway.</p>",
         "DisassociateContextStoreRequest$TransitGatewayArn": "<p>The Amazon Resource Name (ARN) of the transit gateway to disassociate from the context store.</p>",
         "GetContextStoreAssociationRequest$TransitGatewayArn": "<p>The Amazon Resource Name (ARN) of the transit gateway.</p>",
         "RegisterTransitGatewayRequest$TransitGatewayArn": "<p>The Amazon Resource Name (ARN) of the transit gateway.</p>",
         "RouteAnalysisEndpointOptions$TransitGatewayArn": "<p>The ARN of the transit gateway.</p>",
+        "SseConnectTransitGatewayAttachment$TransitGatewayArn": "<p>The ARN of the transit gateway.</p>",
         "TransitGatewayArnList$member": null,
         "TransitGatewayPeering$TransitGatewayArn": "<p>The ARN of the transit gateway.</p>",
         "TransitGatewayRegistration$TransitGatewayArn": "<p>The Amazon Resource Name (ARN) of the transit gateway.</p>"
@@ -3133,7 +3846,8 @@
     "TransitGatewayAttachmentId": {
       "base": null,
       "refs": {
-        "NetworkRouteDestination$TransitGatewayAttachmentId": "<p>The ID of the transit gateway attachment.</p>"
+        "NetworkRouteDestination$TransitGatewayAttachmentId": "<p>The ID of the transit gateway attachment.</p>",
+        "SseConnectTransitGatewayAttachment$TransitGatewayAttachmentId": "<p>The ID of the underlying transit gateway attachment. Use this ID to accept or reject the attachment and to configure transit gateway route table association and propagation.</p>"
       }
     },
     "TransitGatewayConnectPeerArn": {
@@ -3312,11 +4026,27 @@
       "base": null,
       "refs": {}
     },
+    "UpdateNetworkScopeRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateNetworkScopeResponse": {
+      "base": null,
+      "refs": {}
+    },
     "UpdateSiteRequest": {
       "base": null,
       "refs": {}
     },
     "UpdateSiteResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateSseConnectRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateSseConnectResponse": {
       "base": null,
       "refs": {}
     },

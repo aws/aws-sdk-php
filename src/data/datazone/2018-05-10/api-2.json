@@ -3938,7 +3938,8 @@
         "reviewerId":{"shape":"String"},
         "decisionComment":{"shape":"DecisionComment"},
         "existingSubscriptionId":{"shape":"SubscriptionId"},
-        "metadataForms":{"shape":"MetadataForms"}
+        "metadataForms":{"shape":"MetadataForms"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "AcceptSubscriptionRequestOutputSubscribedListingsList":{
@@ -5037,7 +5038,8 @@
         "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
         "subscribedListing":{"shape":"SubscribedListing"},
         "subscriptionRequestId":{"shape":"SubscriptionRequestId"},
-        "retainPermissions":{"shape":"Boolean"}
+        "retainPermissions":{"shape":"Boolean"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "CedarDesignationPolicy":{
@@ -6737,7 +6739,9 @@
         "clientToken":{
           "shape":"String",
           "idempotencyToken":true
-        }
+        },
+        "subscribedPrincipal":{"shape":"SubscribedPrincipalInput"},
+        "subscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "CreateSubscriptionGrantOutput":{
@@ -6764,6 +6768,8 @@
         "grantedEntity":{"shape":"GrantedEntity"},
         "status":{"shape":"SubscriptionGrantOverallStatus"},
         "assets":{"shape":"SubscribedAssets"},
+        "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
+        "subscribedLocation":{"shape":"SubscribedLocation"},
         "subscriptionId":{
           "shape":"SubscriptionId",
           "deprecated":true,
@@ -6794,7 +6800,8 @@
         },
         "metadataForms":{"shape":"MetadataFormInputs"},
         "assetPermissions":{"shape":"AssetPermissions"},
-        "assetScopes":{"shape":"AcceptedAssetScopes"}
+        "assetScopes":{"shape":"AcceptedAssetScopes"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "CreateSubscriptionRequestOutput":{
@@ -6824,7 +6831,8 @@
         "reviewerId":{"shape":"String"},
         "decisionComment":{"shape":"DecisionComment"},
         "existingSubscriptionId":{"shape":"SubscriptionId"},
-        "metadataForms":{"shape":"MetadataForms"}
+        "metadataForms":{"shape":"MetadataForms"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "CreateSubscriptionRequestOutputSubscribedListingsList":{
@@ -8035,6 +8043,8 @@
         "grantedEntity":{"shape":"GrantedEntity"},
         "status":{"shape":"SubscriptionGrantOverallStatus"},
         "assets":{"shape":"SubscribedAssets"},
+        "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
+        "subscribedLocation":{"shape":"SubscribedLocation"},
         "subscriptionId":{
           "shape":"SubscriptionId",
           "deprecated":true,
@@ -10703,6 +10713,8 @@
         "grantedEntity":{"shape":"GrantedEntity"},
         "status":{"shape":"SubscriptionGrantOverallStatus"},
         "assets":{"shape":"SubscribedAssets"},
+        "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
+        "subscribedLocation":{"shape":"SubscribedLocation"},
         "subscriptionId":{
           "shape":"SubscriptionId",
           "deprecated":true,
@@ -10752,7 +10764,8 @@
         "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
         "subscribedListing":{"shape":"SubscribedListing"},
         "subscriptionRequestId":{"shape":"SubscriptionRequestId"},
-        "retainPermissions":{"shape":"Boolean"}
+        "retainPermissions":{"shape":"Boolean"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "GetSubscriptionRequestDetailsInput":{
@@ -10801,7 +10814,8 @@
         "reviewerId":{"shape":"String"},
         "decisionComment":{"shape":"DecisionComment"},
         "existingSubscriptionId":{"shape":"SubscriptionId"},
-        "metadataForms":{"shape":"MetadataForms"}
+        "metadataForms":{"shape":"MetadataForms"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "GetSubscriptionRequestDetailsOutputSubscribedListingsList":{
@@ -13504,6 +13518,11 @@
           "location":"querystring",
           "locationName":"owningGroupId"
         },
+        "requesterId":{
+          "shape":"UserProfileId",
+          "location":"querystring",
+          "locationName":"requesterId"
+        },
         "sortBy":{
           "shape":"SortKey",
           "deprecated":true,
@@ -13580,6 +13599,11 @@
           "shape":"GroupProfileId",
           "location":"querystring",
           "locationName":"owningGroupId"
+        },
+        "requesterId":{
+          "shape":"UserProfileId",
+          "location":"querystring",
+          "locationName":"requesterId"
         },
         "sortBy":{
           "shape":"SortKey",
@@ -13709,6 +13733,11 @@
           "shape":"ProjectId",
           "location":"querystring",
           "locationName":"approverProjectId"
+        },
+        "requesterId":{
+          "shape":"UserProfileId",
+          "location":"querystring",
+          "locationName":"requesterId"
         },
         "sortBy":{
           "shape":"SortKey",
@@ -15561,7 +15590,8 @@
         "reviewerId":{"shape":"String"},
         "decisionComment":{"shape":"DecisionComment"},
         "existingSubscriptionId":{"shape":"SubscriptionId"},
-        "metadataForms":{"shape":"MetadataForms"}
+        "metadataForms":{"shape":"MetadataForms"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "RejectSubscriptionRequestOutputSubscribedListingsList":{
@@ -15877,7 +15907,8 @@
         "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
         "subscribedListing":{"shape":"SubscribedListing"},
         "subscriptionRequestId":{"shape":"SubscriptionRequestId"},
-        "retainPermissions":{"shape":"Boolean"}
+        "retainPermissions":{"shape":"Boolean"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "RoleArn":{
@@ -17259,6 +17290,17 @@
       },
       "union":true
     },
+    "SubscribedLocation":{
+      "type":"structure",
+      "required":[
+        "accountId",
+        "region"
+      ],
+      "members":{
+        "accountId":{"shape":"AwsAccountId"},
+        "region":{"shape":"AwsRegion"}
+      }
+    },
     "SubscribedPrincipal":{
       "type":"structure",
       "members":{
@@ -17382,6 +17424,8 @@
         "grantedEntity":{"shape":"GrantedEntity"},
         "status":{"shape":"SubscriptionGrantOverallStatus"},
         "assets":{"shape":"SubscribedAssets"},
+        "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
+        "subscribedLocation":{"shape":"SubscribedLocation"},
         "subscriptionId":{
           "shape":"SubscriptionId",
           "deprecated":true,
@@ -17436,7 +17480,8 @@
         "reviewerId":{"shape":"String"},
         "decisionComment":{"shape":"DecisionComment"},
         "existingSubscriptionId":{"shape":"SubscriptionId"},
-        "metadataFormsSummary":{"shape":"MetadataFormsSummary"}
+        "metadataFormsSummary":{"shape":"MetadataFormsSummary"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "SubscriptionRequestSummarySubscribedListingsList":{
@@ -17486,7 +17531,8 @@
         "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
         "subscribedListing":{"shape":"SubscribedListing"},
         "subscriptionRequestId":{"shape":"SubscriptionRequestId"},
-        "retainPermissions":{"shape":"Boolean"}
+        "retainPermissions":{"shape":"Boolean"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "SubscriptionTargetForm":{
@@ -18958,6 +19004,8 @@
         "grantedEntity":{"shape":"GrantedEntity"},
         "status":{"shape":"SubscriptionGrantOverallStatus"},
         "assets":{"shape":"SubscribedAssets"},
+        "subscribedPrincipal":{"shape":"SubscribedPrincipal"},
+        "subscribedLocation":{"shape":"SubscribedLocation"},
         "subscriptionId":{
           "shape":"SubscriptionId",
           "deprecated":true,
@@ -19013,7 +19061,8 @@
         "reviewerId":{"shape":"String"},
         "decisionComment":{"shape":"DecisionComment"},
         "existingSubscriptionId":{"shape":"SubscriptionId"},
-        "metadataForms":{"shape":"MetadataForms"}
+        "metadataForms":{"shape":"MetadataForms"},
+        "defaultSubscribedLocation":{"shape":"SubscribedLocation"}
       }
     },
     "UpdateSubscriptionRequestOutputSubscribedListingsList":{

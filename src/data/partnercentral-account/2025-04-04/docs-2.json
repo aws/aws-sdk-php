@@ -4,13 +4,28 @@
   "operations": {
     "AcceptConnectionInvitation": "<p>Accepts a connection invitation from another partner, establishing a formal partnership connection between the two parties.</p>",
     "AssociateAwsTrainingCertificationEmailDomain": "<p>Associates an email domain with AWS training and certification for the partner account, enabling automatic verification of employee certifications.</p>",
+    "AssociateBusinessPlan": "<p>Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.</p>",
+    "CancelBusinessPlan": "<p>Cancels a business plan in <code>DRAFT</code>, <code>IN_REVIEW</code>, or <code>ACTIVE</code> status and returns the canceled plan. You can't undo this action. Canceling an <code>IN_REVIEW</code> plan also cancels its open submission task.</p>",
+    "CancelBusinessPlanSubmissionTask": "<p>Cancels the open submission task of a business plan, which withdraws the plan from review. The task status changes to <code>CANCELED</code>, and the plan returns from <code>IN_REVIEW</code> to <code>DRAFT</code> status. You can cancel only the plan's most recent submission task, and only while its status is <code>IN_PROGRESS</code>.</p>",
     "CancelConnection": "<p>Cancels an existing connection between partners, terminating the partnership relationship.</p>",
     "CancelConnectionInvitation": "<p>Cancels a pending connection invitation before it has been accepted or rejected.</p>",
     "CancelProfileUpdateTask": "<p>Cancels an in-progress profile update task, stopping any pending changes to the partner profile.</p>",
+    "CreateBusinessPlan": "<p>Creates a business plan in <code>DRAFT</code> status. The UTC calendar year of <code>EndedAt</code> is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an <code>AnalysisDocument</code>, the plan starts with a narrative template.</p> <p>The <i>Rate of business plans per account per year</i> quota limits how many business plans you can create each year. For more information, see <a href=\"https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html\">Quotas for the AWS Partner Central Account API</a>. For more information about business plans, see <a href=\"https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html\">Working with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.</p>",
+    "CreateBusinessPlanItem": "<p>Creates an item in a business plan. An item is a goal, key performance indicator (KPI), initiative, or activity. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status.</p> <p>The item's <code>Detail</code> must follow the plan's item schema. To get the schema, call <code>GetBusinessPlanItemSchema</code>. The <i>Items per business plan</i> quota limits how many items a plan can contain. For more information, see <a href=\"https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html\">Quotas for the AWS Partner Central Account API</a>.</p>",
     "CreateConnectionInvitation": "<p>Creates a new connection invitation to establish a partnership with another organization.</p>",
     "CreatePartner": "<p>Creates a new partner account in the AWS Partner Network with the specified details and configuration.</p>",
+    "DeleteBusinessPlanAttachment": "<p>Deletes an attachment from a business plan and returns the details of the deleted attachment. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status. You can't delete an attachment while an attachment import task for it is in progress.</p>",
+    "DeleteBusinessPlanItem": "<p>Permanently deletes an item from a business plan. The plan must be in <code>DRAFT</code> status.</p> <p>Before you delete an item, remove its child activities, contribution links, and associations.</p> <p>To stop working on an item without deleting it, call <code>UpdateBusinessPlanItem</code> and set its <code>Status</code> to <code>DROPPED</code>.</p>",
     "DisassociateAwsTrainingCertificationEmailDomain": "<p>Removes the association between an email domain and AWS training and certification for the partner account.</p>",
+    "DisassociateBusinessPlan": "<p>Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.</p>",
     "GetAllianceLeadContact": "<p>Retrieves the alliance lead contact information for a partner account.</p>",
+    "GetBusinessPlan": "<p>Returns the details of a business plan. To get the plan's items, attachments, and change history, call <code>ListBusinessPlanItems</code>, <code>ListBusinessPlanAttachments</code>, and <code>ListBusinessPlanHistory</code>.</p>",
+    "GetBusinessPlanAttachment": "<p>Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.</p>",
+    "GetBusinessPlanAttachmentImportTask": "<p>Returns the details of an attachment import task. If the task status is <code>FAILED</code>, <code>ErrorDetailList</code> describes why the file wasn't attached.</p>",
+    "GetBusinessPlanItem": "<p>Returns the details of an item in a business plan, including its <code>Detail</code>. You can get the items of a plan in any status.</p>",
+    "GetBusinessPlanItemSchema": "<p>Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the <code>Detail</code> of each item. A plan keeps the schema that it was created with.</p>",
+    "GetBusinessPlanSettings": "<p>Returns your business plan settings for a catalog, including whether you allow AWS to make changes to your business plans. If you have never turned on AWS engagement in the catalog, <code>AllowAwsEngagement</code> is <code>DISABLED</code>.</p>",
+    "GetBusinessPlanSubmissionTask": "<p>Returns the details of a submission task. When AWS approves the plan, the task status is <code>SUCCEEDED</code> and the plan status is <code>ACTIVE</code>. When AWS asks for changes, the task status is <code>FAILED</code>, <code>ErrorDetailList</code> contains the reason <code>REWORK_NEEDED</code>, and the plan returns to <code>DRAFT</code> status.</p>",
     "GetConnection": "<p>Retrieves detailed information about a specific connection between partners.</p>",
     "GetConnectionInvitation": "<p>Retrieves detailed information about a specific connection invitation.</p>",
     "GetConnectionPreferences": "<p>Retrieves the connection preferences for a partner account, including access settings and exclusions.</p>",
@@ -21,20 +36,32 @@
     "GetQualificationsAssociationTask": "<p>Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by <code>StartQualificationsAssociationTask</code>.</p>",
     "GetQualificationsDisassociationTask": "<p>Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by <code>StartQualificationsDisassociationTask</code>.</p>",
     "GetVerification": "<p>Retrieves the current status and details of a verification process for a partner account. This operation allows partners to check the progress and results of business or registrant verification processes.</p>",
+    "ListBusinessPlanAssociations": "<p>Lists the associations between your business plan items and opportunities or campaigns, newest first. To narrow the results, filter by plan, by associated resource, or by both. Without filters, the operation lists the associations of all your plans in the catalog. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>",
+    "ListBusinessPlanAttachmentImportTasks": "<p>Lists the attachment import tasks of a business plan, newest first. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>",
+    "ListBusinessPlanAttachments": "<p>Lists the attachments of a business plan in file name order. The list includes only attachments whose import task succeeded.</p> <p>A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page. To download a file, call <code>GetBusinessPlanAttachment</code>.</p>",
+    "ListBusinessPlanHistory": "<p>Lists the change history of a business plan and its items, newest first. Each entry lists the attributes that one change modified, and whether you or AWS made the change. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>",
+    "ListBusinessPlanItems": "<p>Lists business plan items, most recently updated first. To list the items of one plan, provide <code>PlanIdentifier</code>. If you don't, the operation lists the items of all your plans in the catalog. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p> <p>The filters match item fields such as <code>Type</code> and <code>Status</code>, not the fields in an item's <code>Detail</code>. Use <code>ParentItemId</code> to list an initiative's activities, <code>ContributionByItemId</code> to list the goals and key performance indicators (KPIs) that an item contributes to, and <code>ContributionToItemId</code> to list the items that contribute to a goal or KPI.</p>",
+    "ListBusinessPlanSubmissionTasks": "<p>Lists the submission tasks of a business plan, newest first. The list includes every time that the plan was submitted for review. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>",
+    "ListBusinessPlans": "<p>Lists your business plans in a catalog, most recently updated first. You can filter the results by status, name, location, and end date. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p>",
     "ListConnectionInvitations": "<p>Lists connection invitations for the partner account, with optional filtering by status, type, and other criteria.</p>",
     "ListConnections": "<p>Lists active connections for the partner account, with optional filtering by connection type and participant.</p>",
     "ListPartners": "<p>Lists partner accounts in the catalog, providing a summary view of all partners.</p>",
     "ListTagsForResource": "<p>Lists all tags associated with a specific AWS Partner Central Account resource.</p>",
     "PutAllianceLeadContact": "<p>Creates or updates the alliance lead contact information for a partner account.</p>",
+    "PutBusinessPlanSettings": "<p>Updates your business plan settings for a catalog. To allow AWS to make changes to your business plans in the catalog, set <code>AllowAwsEngagement</code> to <code>ENABLED</code>. To stop allowing changes, set it to <code>DISABLED</code>. The setting doesn't affect AWS access to view your plans.</p> <p>AWS can make changes only when your account also has the <code>AWSServiceRoleForPartnerCentralAccount</code> service-linked role. This operation doesn't create the role. For more information, see <a href=\"https://docs.aws.amazon.com/partner-central/latest/getting-started/using-roles-for-partner-central-account.html\">Managing service-linked roles for business plans</a> in the <i>AWS Partner Central Getting Started Guide</i>.</p>",
     "PutProfileVisibility": "<p>Sets the visibility level for a partner profile, controlling who can view the profile information.</p>",
     "RejectConnectionInvitation": "<p>Rejects a connection invitation from another partner, declining the partnership request.</p>",
     "SendEmailVerificationCode": "<p>Sends an email verification code to the specified email address for account verification purposes.</p>",
+    "StartBusinessPlanAttachmentImportTask": "<p>Starts a task that attaches a file to a business plan. In <code>FileUrl</code>, provide an HTTPS URL for the file. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status.</p> <p>The attachment's file name is the last segment of the URL path. If the plan already has an attachment with that name, the new file replaces it. To check whether the file was attached, call <code>GetBusinessPlanAttachmentImportTask</code>. The <i>Attachments per business plan</i> quota limits how many attachments a plan can contain, including imports in progress. For more information, see <a href=\"https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html\">Quotas for the AWS Partner Central Account API</a>.</p>",
+    "StartBusinessPlanSubmissionTask": "<p>Submits a business plan in <code>DRAFT</code> status for AWS review. The plan status changes to <code>IN_REVIEW</code>, and the task status is <code>IN_PROGRESS</code>. To get the result of the review, call <code>GetBusinessPlanSubmissionTask</code>.</p> <p>The plan must contain the content that its item schema requires. A plan can have only one open submission task. For more information, see <a href=\"https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html\">Working with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.</p>",
     "StartProfileUpdateTask": "<p>Initiates a profile update task to modify partner profile information asynchronously.</p>",
     "StartQualificationsAssociationTask": "<p>Initiates an asynchronous task to associate your partner qualifications with a primary account. You must be a subsidiary of the primary account with an active subsidiary connection. Use <code>GetQualificationsAssociationTask</code> to monitor task progress.</p>",
     "StartQualificationsDisassociationTask": "<p>Initiates an asynchronous task to disassociate your partner qualifications from a primary account. You must currently be associated and cannot disassociate if you are the primary partner. Use <code>GetQualificationsDisassociationTask</code> to monitor task progress.</p>",
     "StartVerification": "<p>Initiates a new verification process for a partner account. This operation begins the verification workflow for either business registration or individual registrant identity verification as required by AWS Partner Central.</p>",
     "TagResource": "<p>Adds or updates tags for a specified AWS Partner Central Account resource.</p>",
     "UntagResource": "<p>Removes specified tags from an AWS Partner Central Account resource.</p>",
+    "UpdateBusinessPlan": "<p>Updates a business plan and returns the updated plan. Only the fields that you provide change. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status. If you change <code>EndedAt</code>, the new end date must be in the same UTC calendar year as the current one.</p>",
+    "UpdateBusinessPlanItem": "<p>Updates an item in a business plan and returns the updated item. Only the fields that you provide change. <code>ContributesToItemIds</code> and <code>Keywords</code> are exceptions: a list that you provide replaces the current list. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status, and you can't change the item's <code>Type</code>.</p> <p>You must provide <code>Name</code> in every update, even one that changes only the <code>Status</code>. To stop working on an item without deleting it, set its <code>Status</code> to <code>DROPPED</code>.</p>",
     "UpdateConnectionPreferences": "<p>Updates the connection preferences for a partner account, modifying access settings and exclusions.</p>"
   },
   "shapes": {
@@ -80,6 +107,17 @@
         "PutAllianceLeadContactResponse$AllianceLeadContact": "<p>The updated alliance lead contact information.</p>"
       }
     },
+    "AnalysisDocument": {
+      "base": null,
+      "refs": {
+        "CancelBusinessPlanResponse$AnalysisDocument": "<p>The narrative of the business plan, as Markdown text.</p>",
+        "CreateBusinessPlanRequest$AnalysisDocument": "<p>The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.</p>",
+        "CreateBusinessPlanResponse$AnalysisDocument": "<p>The narrative of the business plan, as Markdown text.</p>",
+        "GetBusinessPlanResponse$AnalysisDocument": "<p>The narrative of the business plan, as Markdown text.</p>",
+        "UpdateBusinessPlanRequest$AnalysisDocument": "<p>The new narrative of the business plan, as Markdown text. It replaces the current narrative.</p>",
+        "UpdateBusinessPlanResponse$AnalysisDocument": "<p>The narrative of the business plan, as Markdown text.</p>"
+      }
+    },
     "AssociateAwsTrainingCertificationEmailDomainRequest": {
       "base": null,
       "refs": {}
@@ -88,10 +126,78 @@
       "base": null,
       "refs": {}
     },
+    "AssociateBusinessPlanRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateBusinessPlanResponse": {
+      "base": null,
+      "refs": {}
+    },
     "AssociatedPartnerList": {
       "base": "<p>A list of partner profile and account identifiers representing all partners associated under the primary partner.</p>",
       "refs": {
         "GetQualificationsAssociationDetailsResponse$AssociatedPartners": "<p>The list of all partner profile and account identifiers currently associated under the primary partner. This field is null when the status is <code>NOT_ASSOCIATED</code>.</p>"
+      }
+    },
+    "AssociationResourceIdentifier": {
+      "base": null,
+      "refs": {
+        "AssociateBusinessPlanRequest$AssociationResourceIdentifier": "<p>The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match <code>Catalog</code>.</p>",
+        "AssociationSummary$AssociationResourceArn": "<p>The Amazon Resource Name (ARN) of the associated opportunity or campaign.</p>",
+        "DisassociateBusinessPlanRequest$AssociationResourceIdentifier": "<p>The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.</p>",
+        "ListBusinessPlanAssociationsRequest$AssociationResourceIdentifier": "<p>The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.</p>"
+      }
+    },
+    "AssociationSummary": {
+      "base": "<p>Contains information about an association between a business plan item and an opportunity or a campaign.</p>",
+      "refs": {
+        "AssociationSummaryList$member": null
+      }
+    },
+    "AssociationSummaryList": {
+      "base": null,
+      "refs": {
+        "ListBusinessPlanAssociationsResponse$Associations": "<p>The associations on this page. A page can be empty while more results remain.</p>"
+      }
+    },
+    "AttachmentDetail": {
+      "base": "<p>Contains information about an attachment in a business plan.</p>",
+      "refs": {
+        "GetBusinessPlanAttachmentResponse$Attachment": "<p>The details of the attachment.</p>"
+      }
+    },
+    "AttachmentDownloadUrl": {
+      "base": null,
+      "refs": {
+        "GetBusinessPlanAttachmentResponse$DownloadUrl": "<p>A presigned URL that you can use to download the file. The URL expires after 15 minutes. To get a new URL, call <code>GetBusinessPlanAttachment</code> again.</p>"
+      }
+    },
+    "AttachmentSize": {
+      "base": null,
+      "refs": {
+        "AttachmentDetail$SizeBytes": "<p>The size of the file, in bytes.</p>",
+        "AttachmentSummary$SizeBytes": "<p>The size of the file, in bytes.</p>"
+      }
+    },
+    "AttachmentSource": {
+      "base": null,
+      "refs": {
+        "AttachmentDetail$Source": "<p>Indicates who added the attachment: you (<code>PARTNER</code>) or AWS (<code>AWS</code>).</p>",
+        "AttachmentSummary$Source": "<p>Indicates who added the attachment: you (<code>PARTNER</code>) or AWS (<code>AWS</code>).</p>"
+      }
+    },
+    "AttachmentSummary": {
+      "base": "<p>Contains summary information about an attachment in a business plan. When you list attachments, each summary includes the ID, ARN, and catalog of the business plan. When you delete an attachment, the summary omits them.</p>",
+      "refs": {
+        "AttachmentSummaryList$member": null,
+        "DeleteBusinessPlanAttachmentResponse$Attachment": "<p>The details of the deleted attachment.</p>"
+      }
+    },
+    "AttachmentSummaryList": {
+      "base": null,
+      "refs": {
+        "ListBusinessPlanAttachmentsResponse$AttachmentSummaryList": "<p>The attachments on this page, in file name order. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain.</p>"
       }
     },
     "AwsAccountId": {
@@ -105,9 +211,449 @@
         "QualificationsAssociationPartner$AccountId": "<p>The 12-digit AWS account ID linked to the partner profile. Required in requests if <code>ProfileId</code> is not provided.</p>"
       }
     },
+    "AwsEngagement": {
+      "base": null,
+      "refs": {
+        "GetBusinessPlanSettingsResponse$AllowAwsEngagement": "<p>Indicates whether you allow AWS to make changes to your business plans in the catalog. The value is <code>DISABLED</code> if you have never turned on AWS engagement in the catalog.</p>",
+        "PutBusinessPlanSettingsRequest$AllowAwsEngagement": "<p>Specifies whether you allow AWS to make changes to your business plans in the catalog. If you don't provide a value, the current value doesn't change.</p>",
+        "PutBusinessPlanSettingsResponse$AllowAwsEngagement": "<p>Indicates whether you allow AWS to make changes to your business plans in the catalog.</p>"
+      }
+    },
+    "BusinessPlanArn": {
+      "base": null,
+      "refs": {
+        "AttachmentSummary$PlanArn": "<p>The Amazon Resource Name (ARN) of the business plan that contains the attachment.</p>",
+        "BusinessPlanAttachmentImportTask$Arn": "<p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>",
+        "BusinessPlanHistoryEntry$PlanArn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "BusinessPlanItemSummary$PlanArn": "<p>The Amazon Resource Name (ARN) of the business plan that contains the item.</p>",
+        "BusinessPlanSubmissionTask$Arn": "<p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>",
+        "BusinessPlanSummary$Arn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "CancelBusinessPlanResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "CancelBusinessPlanSubmissionTaskResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>",
+        "CreateBusinessPlanItemResponse$PlanArn": "<p>The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.</p>",
+        "CreateBusinessPlanResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "DeleteBusinessPlanAttachmentResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>",
+        "GetBusinessPlanAttachmentResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "GetBusinessPlanItemResponse$PlanArn": "<p>The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.</p>",
+        "GetBusinessPlanItemSchemaResponse$PlanArn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "GetBusinessPlanResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>",
+        "GetBusinessPlanSubmissionTaskResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>",
+        "StartBusinessPlanSubmissionTaskResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>",
+        "UpdateBusinessPlanItemResponse$PlanArn": "<p>The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.</p>",
+        "UpdateBusinessPlanResponse$Arn": "<p>The Amazon Resource Name (ARN) of the business plan.</p>"
+      }
+    },
+    "BusinessPlanAttachmentImportTask": {
+      "base": "<p>Contains information about an attachment import task.</p>",
+      "refs": {
+        "BusinessPlanAttachmentImportTaskList$member": null
+      }
+    },
+    "BusinessPlanAttachmentImportTaskId": {
+      "base": null,
+      "refs": {
+        "BusinessPlanAttachmentImportTask$TaskId": "<p>The ID of the attachment import task.</p>",
+        "GetBusinessPlanAttachmentImportTaskRequest$TaskId": "<p>The ID of the attachment import task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$TaskId": "<p>The ID of the attachment import task.</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$TaskId": "<p>The ID of the attachment import task.</p>"
+      }
+    },
+    "BusinessPlanAttachmentImportTaskList": {
+      "base": null,
+      "refs": {
+        "ListBusinessPlanAttachmentImportTasksResponse$Tasks": "<p>The attachment import tasks of the plan, newest first. The list is empty if the plan has no import tasks.</p>"
+      }
+    },
+    "BusinessPlanAttachmentImportTaskStatus": {
+      "base": null,
+      "refs": {
+        "BusinessPlanAttachmentImportTask$Status": "<p>The status of the attachment import task. An import task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - The file isn't attached yet.</p> </li> <li> <p> <code>SUCCEEDED</code> - The file passed the malware and file type checks and is attached.</p> </li> <li> <p> <code>FAILED</code> - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. <code>ErrorDetailList</code> gives each reason. To try again, start a new attachment import task.</p> </li> <li> <p> <code>CANCELED</code> - Attachment import tasks don't use this status.</p> </li> </ul>",
+        "GetBusinessPlanAttachmentImportTaskResponse$Status": "<p>The status of the attachment import task. An import task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - The file isn't attached yet.</p> </li> <li> <p> <code>SUCCEEDED</code> - The file passed the malware and file type checks and is attached.</p> </li> <li> <p> <code>FAILED</code> - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. <code>ErrorDetailList</code> gives each reason. To try again, start a new attachment import task.</p> </li> <li> <p> <code>CANCELED</code> - Attachment import tasks don't use this status.</p> </li> </ul>",
+        "StartBusinessPlanAttachmentImportTaskResponse$Status": "<p>The status of the attachment import task. An import task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - The file isn't attached yet.</p> </li> <li> <p> <code>SUCCEEDED</code> - The file passed the malware and file type checks and is attached.</p> </li> <li> <p> <code>FAILED</code> - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. <code>ErrorDetailList</code> gives each reason. To try again, start a new attachment import task.</p> </li> <li> <p> <code>CANCELED</code> - Attachment import tasks don't use this status.</p> </li> </ul>"
+      }
+    },
+    "BusinessPlanErrorDetail": {
+      "base": "<p>Contains information about why a task failed.</p>",
+      "refs": {
+        "BusinessPlanErrorDetailList$member": null
+      }
+    },
+    "BusinessPlanErrorDetailList": {
+      "base": null,
+      "refs": {
+        "BusinessPlanAttachmentImportTask$ErrorDetailList": "<p>The reasons that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>.</p>",
+        "BusinessPlanSubmissionTask$ErrorDetailList": "<p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>",
+        "CancelBusinessPlanSubmissionTaskResponse$ErrorDetailList": "<p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$ErrorDetailList": "<p>The reasons that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>.</p>",
+        "GetBusinessPlanSubmissionTaskResponse$ErrorDetailList": "<p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$ErrorDetailList": "<p>The reasons that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>.</p>",
+        "StartBusinessPlanSubmissionTaskResponse$ErrorDetailList": "<p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>"
+      }
+    },
+    "BusinessPlanHistoryAction": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryEntry$Action": "<p>The kind of change: <code>CREATE</code>, <code>UPDATE</code>, or <code>DELETE</code>.</p>"
+      }
+    },
+    "BusinessPlanHistoryAttributeChange": {
+      "base": "<p>Contains information about a change to one attribute, recorded in the change history of a business plan.</p>",
+      "refs": {
+        "BusinessPlanHistoryAttributeChangeList$member": null
+      }
+    },
+    "BusinessPlanHistoryAttributeChangeList": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryEntry$Changes": "<p>The attributes that the change modified. An <code>UPDATE</code> entry lists only the attributes whose values changed.</p>"
+      }
+    },
+    "BusinessPlanHistoryAttributeName": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryAttributeChange$AttributeName": "<p>The name of the attribute that changed. Fields in an item's <code>Detail</code> start with <code>Detail.</code>, for example <code>Detail.Priority</code>.</p>"
+      }
+    },
+    "BusinessPlanHistoryAttributeValue": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryAttributeChange$OldValue": "<p>The value before the change. The response doesn't include this field if the entry records a creation, or if the attribute had no value.</p>",
+        "BusinessPlanHistoryAttributeChange$NewValue": "<p>The value after the change. The response doesn't include this field if the change removed the value.</p>"
+      }
+    },
+    "BusinessPlanHistoryChangeActor": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryEntry$ChangedBy": "<p>Indicates who made the change: you (<code>PARTNER</code>) or AWS (<code>AWS</code>).</p>"
+      }
+    },
+    "BusinessPlanHistoryEntry": {
+      "base": "<p>Contains information about one change to a business plan or to one of its items. The entry lists the attributes that the change modified.</p>",
+      "refs": {
+        "BusinessPlanHistoryEntryList$member": null
+      }
+    },
+    "BusinessPlanHistoryEntryId": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryEntry$Id": "<p>The ID of the history entry.</p>"
+      }
+    },
+    "BusinessPlanHistoryEntryList": {
+      "base": null,
+      "refs": {
+        "ListBusinessPlanHistoryResponse$Entries": "<p>The history entries on this page, newest first. The list is empty if no entry matches the request.</p>"
+      }
+    },
+    "BusinessPlanHistoryScope": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryEntry$Scope": "<p>Indicates whether the entry records a change to the plan (<code>PLAN</code>) or to one of its items (<code>ITEM</code>).</p>",
+        "ListBusinessPlanHistoryRequest$Scope": "<p>Lists only changes to the plan (<code>PLAN</code>) or only changes to its items (<code>ITEM</code>). You can't use <code>PLAN</code> with <code>PlanItemId</code> or <code>Type</code>.</p>"
+      }
+    },
+    "BusinessPlanId": {
+      "base": null,
+      "refs": {
+        "AssociationSummary$PlanId": "<p>The ID of the business plan that contains the item.</p>",
+        "AttachmentSummary$PlanId": "<p>The ID of the business plan that contains the attachment.</p>",
+        "BusinessPlanAttachmentImportTask$Id": "<p>The ID of the business plan to attach the file to. The task's own ID is <code>TaskId</code>.</p>",
+        "BusinessPlanHistoryEntry$PlanId": "<p>The ID of the business plan.</p>",
+        "BusinessPlanItemSummary$PlanId": "<p>The ID of the business plan that contains the item.</p>",
+        "BusinessPlanSubmissionTask$Id": "<p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>",
+        "BusinessPlanSummary$Id": "<p>The ID of the business plan.</p>",
+        "CancelBusinessPlanResponse$Id": "<p>The ID of the business plan.</p>",
+        "CancelBusinessPlanSubmissionTaskResponse$Id": "<p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>",
+        "CreateBusinessPlanItemResponse$PlanId": "<p>The ID of the business plan that contains the item.</p>",
+        "CreateBusinessPlanResponse$Id": "<p>The ID of the business plan.</p>",
+        "DeleteBusinessPlanAttachmentResponse$Id": "<p>The ID of the business plan.</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$Id": "<p>The ID of the business plan to attach the file to. The task's own ID is <code>TaskId</code>.</p>",
+        "GetBusinessPlanAttachmentResponse$Id": "<p>The ID of the business plan.</p>",
+        "GetBusinessPlanItemResponse$PlanId": "<p>The ID of the business plan that contains the item.</p>",
+        "GetBusinessPlanItemSchemaResponse$PlanId": "<p>The ID of the business plan.</p>",
+        "GetBusinessPlanResponse$Id": "<p>The ID of the business plan.</p>",
+        "GetBusinessPlanSubmissionTaskResponse$Id": "<p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$Id": "<p>The ID of the business plan to attach the file to. The task's own ID is <code>TaskId</code>.</p>",
+        "StartBusinessPlanSubmissionTaskResponse$Id": "<p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>",
+        "UpdateBusinessPlanItemResponse$PlanId": "<p>The ID of the business plan that contains the item.</p>",
+        "UpdateBusinessPlanResponse$Id": "<p>The ID of the business plan.</p>"
+      }
+    },
+    "BusinessPlanIdentifier": {
+      "base": null,
+      "refs": {
+        "AssociateBusinessPlanRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "CancelBusinessPlanRequest$Identifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "CancelBusinessPlanSubmissionTaskRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "CreateBusinessPlanItemRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "DeleteBusinessPlanAttachmentRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "DeleteBusinessPlanItemRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "DisassociateBusinessPlanRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "GetBusinessPlanAttachmentImportTaskRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "GetBusinessPlanAttachmentRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "GetBusinessPlanItemRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "GetBusinessPlanItemSchemaRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "GetBusinessPlanRequest$Identifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "GetBusinessPlanSubmissionTaskRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "ListBusinessPlanAssociationsRequest$PlanIdentifier": "<p>The business plan, to list only that plan's associations. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "ListBusinessPlanAttachmentImportTasksRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "ListBusinessPlanAttachmentsRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "ListBusinessPlanHistoryRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "ListBusinessPlanItemsRequest$PlanIdentifier": "<p>The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use <code>ContributionByItemId</code> or <code>ContributionToItemId</code>. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "ListBusinessPlanSubmissionTasksRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "StartBusinessPlanAttachmentImportTaskRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "StartBusinessPlanSubmissionTaskRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "UpdateBusinessPlanItemRequest$PlanIdentifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>",
+        "UpdateBusinessPlanRequest$Identifier": "<p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>"
+      }
+    },
+    "BusinessPlanItemDetail": {
+      "base": null,
+      "refs": {
+        "CreateBusinessPlanItemRequest$Detail": "<p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>.</p>",
+        "CreateBusinessPlanItemResponse$Detail": "<p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>.</p>",
+        "GetBusinessPlanItemResponse$Detail": "<p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>.</p>",
+        "UpdateBusinessPlanItemRequest$Detail": "<p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>. Required when you create an item.</p>",
+        "UpdateBusinessPlanItemResponse$Detail": "<p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>.</p>"
+      }
+    },
+    "BusinessPlanItemDisplayName": {
+      "base": null,
+      "refs": {
+        "BusinessPlanItemSummary$DisplayName": "<p>The name of the item, taken from its <code>Detail</code>: the metric name of a goal or key performance indicator (KPI), or the name of an initiative or activity. The response doesn't include this field if the <code>Detail</code> doesn't include one.</p>"
+      }
+    },
+    "BusinessPlanItemId": {
+      "base": null,
+      "refs": {
+        "AssociateBusinessPlanRequest$PlanItemId": "<p>The ID of the business plan item to link.</p>",
+        "AssociationSummary$PlanItemId": "<p>The ID of the business plan item that the association links.</p>",
+        "AttachmentDetail$PlanItemId": "<p>The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to the whole plan.</p>",
+        "AttachmentSummary$PlanItemId": "<p>The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to the whole plan.</p>",
+        "BusinessPlanAttachmentImportTask$PlanItemId": "<p>The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.</p>",
+        "BusinessPlanHistoryEntry$PlanItemId": "<p>The ID of the item that changed. The response includes this field only when <code>Scope</code> is <code>ITEM</code>.</p>",
+        "BusinessPlanItemIdList$member": null,
+        "BusinessPlanItemSummary$PlanItemId": "<p>The ID of the item.</p>",
+        "BusinessPlanItemSummary$ParentItemId": "<p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>",
+        "CreateBusinessPlanItemRequest$ParentItemId": "<p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>",
+        "CreateBusinessPlanItemResponse$PlanItemId": "<p>The ID of the item.</p>",
+        "CreateBusinessPlanItemResponse$ParentItemId": "<p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>",
+        "DeleteBusinessPlanItemRequest$PlanItemId": "<p>The ID of the item to delete.</p>",
+        "DisassociateBusinessPlanRequest$PlanItemId": "<p>The ID of the business plan item to unlink.</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$PlanItemId": "<p>The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.</p>",
+        "GetBusinessPlanItemRequest$PlanItemId": "<p>The ID of the item.</p>",
+        "GetBusinessPlanItemResponse$PlanItemId": "<p>The ID of the item.</p>",
+        "GetBusinessPlanItemResponse$ParentItemId": "<p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>",
+        "ListBusinessPlanAttachmentsRequest$PlanItemId": "<p>The ID of a business plan item, to list only the attachments that relate to it.</p>",
+        "ListBusinessPlanHistoryRequest$PlanItemId": "<p>The ID of an item, to list only the changes to that item. The history of a deleted item remains available.</p>",
+        "ListBusinessPlanItemsRequest$ParentItemId": "<p>The ID of an initiative, to list its activities.</p>",
+        "ListBusinessPlanItemsRequest$ContributionByItemId": "<p>The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionToItemId</code>.</p>",
+        "ListBusinessPlanItemsRequest$ContributionToItemId": "<p>The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionByItemId</code>.</p>",
+        "StartBusinessPlanAttachmentImportTaskRequest$PlanItemId": "<p>The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$PlanItemId": "<p>The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.</p>",
+        "UpdateBusinessPlanItemRequest$ParentItemId": "<p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>",
+        "UpdateBusinessPlanItemRequest$PlanItemId": "<p>The ID of the item to update.</p>",
+        "UpdateBusinessPlanItemResponse$PlanItemId": "<p>The ID of the item.</p>",
+        "UpdateBusinessPlanItemResponse$ParentItemId": "<p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>"
+      }
+    },
+    "BusinessPlanItemIdList": {
+      "base": null,
+      "refs": {
+        "CreateBusinessPlanItemRequest$ContributesToItemIds": "<p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>",
+        "CreateBusinessPlanItemResponse$ContributesToItemIds": "<p>For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links.</p> <p>To get the types and names of these items, call <code>ListBusinessPlanItems</code> with <code>ContributionByItemId</code> set to this item's ID.</p>",
+        "GetBusinessPlanItemResponse$ContributesToItemIds": "<p>For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links.</p> <p>To get the types and names of these items, call <code>ListBusinessPlanItems</code> with <code>ContributionByItemId</code> set to this item's ID.</p>",
+        "UpdateBusinessPlanItemRequest$ContributesToItemIds": "<p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>",
+        "UpdateBusinessPlanItemResponse$ContributesToItemIds": "<p>For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links.</p> <p>To get the types and names of these items, call <code>ListBusinessPlanItems</code> with <code>ContributionByItemId</code> set to this item's ID.</p>"
+      }
+    },
+    "BusinessPlanItemKeyword": {
+      "base": null,
+      "refs": {
+        "BusinessPlanItemKeywordList$member": null
+      }
+    },
+    "BusinessPlanItemKeywordList": {
+      "base": null,
+      "refs": {
+        "CreateBusinessPlanItemRequest$Keywords": "<p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>",
+        "CreateBusinessPlanItemResponse$Keywords": "<p>The keywords of the item.</p>",
+        "GetBusinessPlanItemResponse$Keywords": "<p>The keywords of the item.</p>",
+        "UpdateBusinessPlanItemRequest$Keywords": "<p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>",
+        "UpdateBusinessPlanItemResponse$Keywords": "<p>The keywords of the item.</p>"
+      }
+    },
+    "BusinessPlanItemName": {
+      "base": "<p>The name that you give a business plan item.</p>",
+      "refs": {
+        "BusinessPlanItemSummary$Name": null,
+        "CreateBusinessPlanItemRequest$Name": "<p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>",
+        "CreateBusinessPlanItemResponse$Name": null,
+        "GetBusinessPlanItemResponse$Name": null,
+        "UpdateBusinessPlanItemRequest$Name": "<p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>",
+        "UpdateBusinessPlanItemResponse$Name": null
+      }
+    },
+    "BusinessPlanItemOwner": {
+      "base": null,
+      "refs": {
+        "BusinessPlanItemSummary$Owner": "<p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>",
+        "CreateBusinessPlanItemRequest$Owner": "<p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>",
+        "CreateBusinessPlanItemResponse$Owner": "<p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>",
+        "GetBusinessPlanItemResponse$Owner": "<p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>",
+        "UpdateBusinessPlanItemRequest$Owner": "<p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>",
+        "UpdateBusinessPlanItemResponse$Owner": "<p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>"
+      }
+    },
+    "BusinessPlanItemSchema": {
+      "base": null,
+      "refs": {
+        "GetBusinessPlanItemSchemaResponse$Schema": "<p>The JSON Schema (draft-07) document that describes the <code>Detail</code> of each item type in the plan.</p>"
+      }
+    },
+    "BusinessPlanItemStage": {
+      "base": null,
+      "refs": {
+        "BusinessPlanItemSummary$Stage": "<p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>",
+        "CreateBusinessPlanItemRequest$Stage": "<p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>",
+        "CreateBusinessPlanItemResponse$Stage": "<p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>",
+        "GetBusinessPlanItemResponse$Stage": "<p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>",
+        "UpdateBusinessPlanItemRequest$Stage": "<p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>",
+        "UpdateBusinessPlanItemResponse$Stage": "<p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>"
+      }
+    },
+    "BusinessPlanItemStatus": {
+      "base": null,
+      "refs": {
+        "BusinessPlanItemSummary$Status": "<p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>",
+        "CreateBusinessPlanItemRequest$Status": "<p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>",
+        "CreateBusinessPlanItemResponse$Status": "<p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>",
+        "GetBusinessPlanItemResponse$Status": "<p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>",
+        "ListBusinessPlanItemsRequest$Status": "<p>Lists only items with this status.</p>",
+        "UpdateBusinessPlanItemRequest$Status": "<p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>",
+        "UpdateBusinessPlanItemResponse$Status": "<p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>"
+      }
+    },
+    "BusinessPlanItemSummary": {
+      "base": "<p>Contains summary information about a business plan item.</p>",
+      "refs": {
+        "BusinessPlanItemSummaryList$member": null
+      }
+    },
+    "BusinessPlanItemSummaryList": {
+      "base": null,
+      "refs": {
+        "ListBusinessPlanItemsResponse$BusinessPlanItemSummaryList": "<p>The items on this page.</p>"
+      }
+    },
+    "BusinessPlanItemType": {
+      "base": null,
+      "refs": {
+        "BusinessPlanHistoryEntry$Type": "<p>The type of the item that changed. The response includes this field only when <code>Scope</code> is <code>ITEM</code>.</p>",
+        "BusinessPlanItemSummary$Type": "<p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>",
+        "CreateBusinessPlanItemRequest$Type": "<p>The type of the item. You can create items of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> </ul> <p>You can't create <code>PARTNERSHIP_GOAL</code> or <code>STRATEGIC_GOAL</code> items.</p>",
+        "CreateBusinessPlanItemResponse$Type": "<p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>",
+        "GetBusinessPlanItemResponse$Type": "<p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>",
+        "ListBusinessPlanHistoryRequest$Type": "<p>An item type, to list only the changes to items of that type.</p>",
+        "ListBusinessPlanItemsRequest$Type": "<p>Lists only items of this type.</p>",
+        "UpdateBusinessPlanItemRequest$Type": "<p>The type of the item. You can create items of type <code>GOAL</code>, <code>KPI</code>, <code>INITIATIVE</code>, and <code>ACTIVITY</code>. <code>PARTNERSHIP_GOAL</code> and <code>STRATEGIC_GOAL</code> items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.</p>",
+        "UpdateBusinessPlanItemResponse$Type": "<p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>"
+      }
+    },
+    "BusinessPlanLocation": {
+      "base": null,
+      "refs": {
+        "BusinessPlanItemSummary$Location": "<p>The location of the item. The response doesn't include this field if the item has the plan's location.</p>",
+        "BusinessPlanSummary$Location": "<p>The location that the business plan covers.</p>",
+        "CancelBusinessPlanResponse$Location": "<p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>",
+        "CreateBusinessPlanItemRequest$Location": "<p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>",
+        "CreateBusinessPlanItemResponse$Location": "<p>The location of the item. If the response doesn't include this field, the item has the plan's location.</p>",
+        "CreateBusinessPlanRequest$Location": "<p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>",
+        "CreateBusinessPlanResponse$Location": "<p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>",
+        "GetBusinessPlanItemResponse$Location": "<p>The location of the item. If the response doesn't include this field, the item has the plan's location.</p>",
+        "GetBusinessPlanResponse$Location": "<p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>",
+        "ListBusinessPlanItemsRequest$Location": "<p>Lists only items with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match items whose location is a sub-region or country in that region.</p>",
+        "ListBusinessPlansRequest$Location": "<p>Lists only plans with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match plans whose location is a sub-region or country in that region.</p>",
+        "UpdateBusinessPlanItemRequest$Location": "<p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>",
+        "UpdateBusinessPlanItemResponse$Location": "<p>The location of the item. If the response doesn't include this field, the item has the plan's location.</p>",
+        "UpdateBusinessPlanRequest$Location": "<p>The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is <code>CANADA_SUB_REGION</code>, the plan's location must be <code>CANADA_SUB_REGION</code>, <code>NORTH_AMERICA</code>, or <code>GLOBAL</code>.</p>",
+        "UpdateBusinessPlanResponse$Location": "<p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>"
+      }
+    },
+    "BusinessPlanName": {
+      "base": null,
+      "refs": {
+        "BusinessPlanSummary$Name": "<p>The name of the business plan.</p>",
+        "CancelBusinessPlanResponse$Name": "<p>The name of the business plan.</p>",
+        "CreateBusinessPlanRequest$Name": "<p>The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.</p>",
+        "CreateBusinessPlanResponse$Name": "<p>The name of the business plan.</p>",
+        "GetBusinessPlanResponse$Name": "<p>The name of the business plan.</p>",
+        "ListBusinessPlansRequest$Name": "<p>Lists only plans whose name contains this text. The match isn't case sensitive.</p>",
+        "UpdateBusinessPlanRequest$Name": "<p>The new name of the business plan. It must be unique among your business plans in the catalog.</p>",
+        "UpdateBusinessPlanResponse$Name": "<p>The name of the business plan.</p>"
+      }
+    },
+    "BusinessPlanStatus": {
+      "base": null,
+      "refs": {
+        "BusinessPlanSummary$Status": "<p>The status of the business plan.</p>",
+        "CancelBusinessPlanResponse$Status": "<p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>",
+        "CreateBusinessPlanResponse$Status": "<p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>",
+        "GetBusinessPlanResponse$Status": "<p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>",
+        "ListBusinessPlansRequest$Status": "<p>Lists only plans with this status.</p>",
+        "UpdateBusinessPlanResponse$Status": "<p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>"
+      }
+    },
+    "BusinessPlanSubmissionTask": {
+      "base": "<p>Contains information about a submission task.</p>",
+      "refs": {
+        "BusinessPlanSubmissionTaskList$member": null
+      }
+    },
+    "BusinessPlanSubmissionTaskId": {
+      "base": null,
+      "refs": {
+        "BusinessPlanSubmissionTask$TaskId": "<p>The ID of the submission task.</p>",
+        "CancelBusinessPlanSubmissionTaskRequest$TaskId": "<p>The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be <code>IN_PROGRESS</code>.</p>",
+        "CancelBusinessPlanSubmissionTaskResponse$TaskId": "<p>The ID of the submission task.</p>",
+        "GetBusinessPlanSubmissionTaskRequest$TaskId": "<p>The ID of the submission task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>",
+        "GetBusinessPlanSubmissionTaskResponse$TaskId": "<p>The ID of the submission task.</p>",
+        "StartBusinessPlanSubmissionTaskResponse$TaskId": "<p>The ID of the submission task.</p>"
+      }
+    },
+    "BusinessPlanSubmissionTaskList": {
+      "base": null,
+      "refs": {
+        "ListBusinessPlanSubmissionTasksResponse$Tasks": "<p>The submission tasks of the plan, newest first. The list is empty if the plan has never been submitted.</p>"
+      }
+    },
+    "BusinessPlanSubmissionTaskStatus": {
+      "base": null,
+      "refs": {
+        "BusinessPlanSubmissionTask$Status": "<p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>",
+        "CancelBusinessPlanSubmissionTaskResponse$Status": "<p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>",
+        "GetBusinessPlanSubmissionTaskResponse$Status": "<p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>",
+        "StartBusinessPlanSubmissionTaskResponse$Status": "<p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>"
+      }
+    },
+    "BusinessPlanSummary": {
+      "base": "<p>Contains summary information about a business plan.</p>",
+      "refs": {
+        "BusinessPlanSummaryList$member": null
+      }
+    },
+    "BusinessPlanSummaryList": {
+      "base": null,
+      "refs": {
+        "ListBusinessPlansResponse$BusinessPlanSummaryList": "<p>The business plans on this page, most recently updated first.</p>"
+      }
+    },
     "BusinessValidationCode": {
       "base": null,
       "refs": {
+        "BusinessPlanErrorDetail$Reason": "<p>The reason code for the failure.</p>",
         "BusinessValidationError$Code": "<p>A code identifying the specific business validation error.</p>"
       }
     },
@@ -129,6 +675,22 @@
       "refs": {
         "VerificationResponseDetails$BusinessVerificationResponse": "<p>The response details from a business verification process, including verification results and any additional business information discovered.</p>"
       }
+    },
+    "CancelBusinessPlanRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CancelBusinessPlanResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CancelBusinessPlanSubmissionTaskRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CancelBusinessPlanSubmissionTaskResponse": {
+      "base": null,
+      "refs": {}
     },
     "CancelConnectionInvitationRequest": {
       "base": null,
@@ -171,6 +733,18 @@
       "refs": {
         "AcceptConnectionInvitationRequest$Catalog": "<p>The catalog identifier where the connection invitation exists.</p>",
         "AssociateAwsTrainingCertificationEmailDomainRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
+        "AssociateBusinessPlanRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "AssociationSummary$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "AttachmentSummary$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "BusinessPlanAttachmentImportTask$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "BusinessPlanHistoryEntry$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "BusinessPlanItemSummary$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "BusinessPlanSubmissionTask$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "BusinessPlanSummary$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "CancelBusinessPlanRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "CancelBusinessPlanResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "CancelBusinessPlanSubmissionTaskRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "CancelBusinessPlanSubmissionTaskResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
         "CancelConnectionInvitationRequest$Catalog": "<p>The catalog identifier where the connection invitation exists.</p>",
         "CancelConnectionInvitationResponse$Catalog": "<p>The catalog identifier where the connection invitation was canceled.</p>",
         "CancelConnectionRequest$Catalog": "<p>The catalog identifier where the connection exists.</p>",
@@ -180,13 +754,34 @@
         "Connection$Catalog": "<p>The catalog identifier that the connection belongs to.</p>",
         "ConnectionInvitationSummary$Catalog": "<p>The catalog identifier where the connection invitation exists.</p>",
         "ConnectionSummary$Catalog": "<p>The catalog identifier where the connection exists.</p>",
+        "CreateBusinessPlanItemRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "CreateBusinessPlanItemResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "CreateBusinessPlanRequest$Catalog": "<p>The catalog to create the business plan in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "CreateBusinessPlanResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
         "CreateConnectionInvitationRequest$Catalog": "<p>The catalog identifier where the connection invitation will be created.</p>",
         "CreateConnectionInvitationResponse$Catalog": "<p>The catalog identifier where the connection invitation was created.</p>",
         "CreatePartnerRequest$Catalog": "<p>The catalog identifier where the partner account will be created.</p>",
         "CreatePartnerResponse$Catalog": "<p>The catalog identifier where the partner account was created.</p>",
+        "DeleteBusinessPlanAttachmentRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "DeleteBusinessPlanAttachmentResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "DeleteBusinessPlanItemRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
         "DisassociateAwsTrainingCertificationEmailDomainRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
+        "DisassociateBusinessPlanRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
         "GetAllianceLeadContactRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "GetAllianceLeadContactResponse$Catalog": "<p>The catalog identifier for the partner account.</p>",
+        "GetBusinessPlanAttachmentImportTaskRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "GetBusinessPlanAttachmentImportTaskResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "GetBusinessPlanAttachmentRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "GetBusinessPlanAttachmentResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "GetBusinessPlanItemRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "GetBusinessPlanItemResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "GetBusinessPlanItemSchemaRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "GetBusinessPlanItemSchemaResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "GetBusinessPlanRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "GetBusinessPlanResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "GetBusinessPlanSettingsRequest$Catalog": "<p>The catalog to get the settings for. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "GetBusinessPlanSubmissionTaskRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "GetBusinessPlanSubmissionTaskResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
         "GetConnectionInvitationRequest$Catalog": "<p>The catalog identifier where the connection invitation exists.</p>",
         "GetConnectionInvitationResponse$Catalog": "<p>The catalog identifier where the connection invitation exists.</p>",
         "GetConnectionPreferencesRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
@@ -205,23 +800,39 @@
         "GetQualificationsAssociationTaskResponse$Catalog": "<p>The catalog identifier echoed from the request.</p>",
         "GetQualificationsDisassociationTaskRequest$Catalog": "<p>The catalog in which to look up the qualifications disassociation task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>",
         "GetQualificationsDisassociationTaskResponse$Catalog": "<p>The catalog identifier echoed from the request.</p>",
+        "ListBusinessPlanAssociationsRequest$Catalog": "<p>The catalog to list associations in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "ListBusinessPlanAttachmentImportTasksRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "ListBusinessPlanAttachmentsRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "ListBusinessPlanHistoryRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "ListBusinessPlanItemsRequest$Catalog": "<p>The catalog to list items in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "ListBusinessPlanSubmissionTasksRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "ListBusinessPlansRequest$Catalog": "<p>The catalog to list business plans in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
         "ListConnectionInvitationsRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "ListConnectionsRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "ListPartnersRequest$Catalog": "<p>The catalog identifier to list partners from.</p>",
         "PartnerSummary$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "PutAllianceLeadContactRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "PutAllianceLeadContactResponse$Catalog": "<p>The catalog identifier for the partner account.</p>",
+        "PutBusinessPlanSettingsRequest$Catalog": "<p>The catalog to update the settings for. The setting applies only to this catalog. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
         "PutProfileVisibilityRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "PutProfileVisibilityResponse$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "RejectConnectionInvitationRequest$Catalog": "<p>The catalog identifier where the connection invitation exists.</p>",
         "RejectConnectionInvitationResponse$Catalog": "<p>The catalog identifier where the connection invitation was rejected.</p>",
         "SendEmailVerificationCodeRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
+        "StartBusinessPlanAttachmentImportTaskRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "StartBusinessPlanAttachmentImportTaskResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "StartBusinessPlanSubmissionTaskRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "StartBusinessPlanSubmissionTaskResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
         "StartProfileUpdateTaskRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "StartProfileUpdateTaskResponse$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "StartQualificationsAssociationTaskRequest$Catalog": "<p>The catalog in which to perform the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>",
         "StartQualificationsAssociationTaskResponse$Catalog": "<p>The catalog identifier echoed from the request.</p>",
         "StartQualificationsDisassociationTaskRequest$Catalog": "<p>The catalog in which to perform the qualifications disassociation. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>",
         "StartQualificationsDisassociationTaskResponse$Catalog": "<p>The catalog identifier echoed from the request.</p>",
+        "UpdateBusinessPlanItemRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "UpdateBusinessPlanItemResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
+        "UpdateBusinessPlanRequest$Catalog": "<p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>",
+        "UpdateBusinessPlanResponse$Catalog": "<p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>",
         "UpdateConnectionPreferencesRequest$Catalog": "<p>The catalog identifier for the partner account.</p>",
         "UpdateConnectionPreferencesResponse$Catalog": "<p>The catalog identifier for the partner account.</p>"
       }
@@ -231,17 +842,33 @@
       "refs": {
         "AcceptConnectionInvitationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "AssociateAwsTrainingCertificationEmailDomainRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CancelBusinessPlanRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
+        "CancelBusinessPlanSubmissionTaskRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
         "CancelConnectionInvitationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "CancelConnectionRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "CancelProfileUpdateTaskRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CreateBusinessPlanItemRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
+        "CreateBusinessPlanRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
         "CreateConnectionInvitationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "CreatePartnerRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "DeleteBusinessPlanAttachmentRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
         "DisassociateAwsTrainingCertificationEmailDomainRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "PutBusinessPlanSettingsRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
         "RejectConnectionInvitationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "StartBusinessPlanAttachmentImportTaskRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
+        "StartBusinessPlanSubmissionTaskRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>",
         "StartProfileUpdateTaskRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "StartQualificationsAssociationTaskRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "StartQualificationsDisassociationTaskRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
         "StartVerificationRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This prevents duplicate verification processes from being started accidentally.</p>"
+      }
+    },
+    "CompletionStatus": {
+      "base": null,
+      "refs": {
+        "CreateBusinessPlanItemResponse$CompletionStatus": "<p>Indicates whether a goal or key performance indicator (KPI) met its target: <code>COMPLETED</code> or <code>DID_NOT_MEET</code>. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.</p>",
+        "GetBusinessPlanItemResponse$CompletionStatus": "<p>Indicates whether a goal or key performance indicator (KPI) met its target: <code>COMPLETED</code> or <code>DID_NOT_MEET</code>. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.</p>",
+        "UpdateBusinessPlanItemResponse$CompletionStatus": "<p>Indicates whether a goal or key performance indicator (KPI) met its target: <code>COMPLETED</code> or <code>DID_NOT_MEET</code>. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.</p>"
       }
     },
     "CompletionUrl": {
@@ -401,12 +1028,35 @@
         "ConnectionSummary$ConnectionTypes": "<p>A map of connection types and their summary information for this connection.</p>"
       }
     },
+    "ContentType": {
+      "base": null,
+      "refs": {
+        "AttachmentDetail$ContentType": "<p>The media type of the file, detected when the file was scanned.</p>",
+        "AttachmentSummary$ContentType": "<p>The media type of the file, detected when the file was scanned.</p>"
+      }
+    },
     "CountryCode": {
       "base": null,
       "refs": {
         "BusinessVerificationDetails$CountryCode": "<p>The ISO 3166-1 alpha-2 country code where the business is legally registered and operates.</p>",
         "Headquarters$CountryCode": "<p>The ISO 3166-1 alpha-2 country code of the partner's headquarters. For example, <code>US</code>, <code>BR</code>, or <code>DE</code>.</p>"
       }
+    },
+    "CreateBusinessPlanItemRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateBusinessPlanItemResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateBusinessPlanRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateBusinessPlanResponse": {
+      "base": null,
+      "refs": {}
     },
     "CreateConnectionInvitationRequest": {
       "base": null,
@@ -439,7 +1089,24 @@
     "DateTime": {
       "base": null,
       "refs": {
+        "AssociationSummary$AssociatedAt": "<p>The date and time of the first association between the item and the resource, in ISO 8601 format (UTC). Associating them again doesn't change this value.</p>",
+        "AttachmentDetail$CreatedAt": "<p>The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).</p>",
+        "AttachmentSummary$CreatedAt": "<p>The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).</p>",
+        "BusinessPlanAttachmentImportTask$StartedAt": "<p>The date and time when the task started, in ISO 8601 format (UTC).</p>",
+        "BusinessPlanAttachmentImportTask$EndedAt": "<p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>",
+        "BusinessPlanHistoryEntry$ChangedAt": "<p>The date and time when the change was made, in ISO 8601 format (UTC).</p>",
+        "BusinessPlanItemSummary$UpdatedAt": "<p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>",
+        "BusinessPlanSubmissionTask$StartedAt": "<p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>",
+        "BusinessPlanSubmissionTask$EndedAt": "<p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>",
+        "BusinessPlanSummary$EndedAt": "<p>The end date of the business plan. Its UTC calendar year is the plan year.</p>",
+        "BusinessPlanSummary$CreatedAt": "<p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>",
+        "BusinessPlanSummary$UpdatedAt": "<p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>",
         "BusinessVerificationResponse$CompletionUrlExpiresAt": "<p>The timestamp when the completion URL expires and is no longer valid for accessing the verification workflow.</p>",
+        "CancelBusinessPlanResponse$EndedAt": "<p>The end date of the business plan. Its UTC calendar year is the plan year.</p>",
+        "CancelBusinessPlanResponse$CreatedAt": "<p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>",
+        "CancelBusinessPlanResponse$UpdatedAt": "<p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>",
+        "CancelBusinessPlanSubmissionTaskResponse$StartedAt": "<p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>",
+        "CancelBusinessPlanSubmissionTaskResponse$EndedAt": "<p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>",
         "CancelConnectionInvitationResponse$CreatedAt": "<p>The timestamp when the connection invitation was originally created.</p>",
         "CancelConnectionInvitationResponse$UpdatedAt": "<p>The timestamp when the connection invitation was last updated (canceled).</p>",
         "CancelConnectionInvitationResponse$ExpiresAt": "<p>The timestamp when the connection invitation would have expired if not canceled.</p>",
@@ -453,10 +1120,29 @@
         "ConnectionSummary$UpdatedAt": "<p>The timestamp when the connection was last updated.</p>",
         "ConnectionTypeDetail$CreatedAt": "<p>The timestamp when this connection type was created.</p>",
         "ConnectionTypeDetail$CanceledAt": "<p>The timestamp when this connection type was cancelled, if applicable.</p>",
+        "CreateBusinessPlanItemRequest$DueAt": "<p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>",
+        "CreateBusinessPlanItemResponse$DueAt": "<p>The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.</p>",
+        "CreateBusinessPlanItemResponse$CreatedAt": "<p>The date and time when the item was created, in ISO 8601 format (UTC).</p>",
+        "CreateBusinessPlanItemResponse$UpdatedAt": "<p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>",
+        "CreateBusinessPlanRequest$EndedAt": "<p>The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.</p>",
+        "CreateBusinessPlanResponse$EndedAt": "<p>The end date of the business plan. Its UTC calendar year is the plan year.</p>",
+        "CreateBusinessPlanResponse$CreatedAt": "<p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>",
+        "CreateBusinessPlanResponse$UpdatedAt": "<p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>",
         "CreateConnectionInvitationResponse$CreatedAt": "<p>The timestamp when the connection invitation was created.</p>",
         "CreateConnectionInvitationResponse$UpdatedAt": "<p>The timestamp when the connection invitation was last updated.</p>",
         "CreateConnectionInvitationResponse$ExpiresAt": "<p>The timestamp when the connection invitation will expire if not responded to.</p>",
         "CreatePartnerResponse$CreatedAt": "<p>The timestamp when the partner account was created.</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$StartedAt": "<p>The date and time when the task started, in ISO 8601 format (UTC).</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$EndedAt": "<p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>",
+        "GetBusinessPlanItemResponse$DueAt": "<p>The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.</p>",
+        "GetBusinessPlanItemResponse$CreatedAt": "<p>The date and time when the item was created, in ISO 8601 format (UTC).</p>",
+        "GetBusinessPlanItemResponse$UpdatedAt": "<p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>",
+        "GetBusinessPlanResponse$EndedAt": "<p>The end date of the business plan. Its UTC calendar year is the plan year.</p>",
+        "GetBusinessPlanResponse$CreatedAt": "<p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>",
+        "GetBusinessPlanResponse$UpdatedAt": "<p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>",
+        "GetBusinessPlanSettingsResponse$UpdatedAt": "<p>The date and time when the setting last changed, in ISO 8601 format (UTC). The response doesn't include this field if you have never turned on AWS engagement in the catalog.</p>",
+        "GetBusinessPlanSubmissionTaskResponse$StartedAt": "<p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>",
+        "GetBusinessPlanSubmissionTaskResponse$EndedAt": "<p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>",
         "GetConnectionInvitationResponse$CreatedAt": "<p>The timestamp when the connection invitation was created.</p>",
         "GetConnectionInvitationResponse$UpdatedAt": "<p>The timestamp when the connection invitation was last updated.</p>",
         "GetConnectionInvitationResponse$ExpiresAt": "<p>The timestamp when the connection invitation will expire.</p>",
@@ -472,26 +1158,65 @@
         "GetQualificationsDisassociationTaskResponse$EndedAt": "<p>The timestamp when the qualifications disassociation task ended, in ISO 8601 format. This field is present only when the status is <code>SUCCEEDED</code>.</p>",
         "GetVerificationResponse$StartedAt": "<p>The timestamp when the verification process was initiated.</p>",
         "GetVerificationResponse$CompletedAt": "<p>The timestamp when the verification process was completed. This field is null if the verification is still in progress.</p>",
+        "ListBusinessPlansRequest$EndedAfter": "<p>Lists only plans whose end date is on or after this date and time.</p>",
+        "ListBusinessPlansRequest$EndedBefore": "<p>Lists only plans whose end date is before this date and time.</p>",
         "PartnerDomain$RegisteredAt": "<p>The timestamp when the domain was registered and verified for the partner account.</p>",
         "PartnerSummary$CreatedAt": "<p>The timestamp when the partner account was created.</p>",
+        "PutBusinessPlanSettingsResponse$UpdatedAt": "<p>The date and time when the setting last changed, in ISO 8601 format (UTC). If the request didn't change the setting, this is the time of the earlier change. The response doesn't include this field if the setting has never been set in the catalog.</p>",
         "RegistrantVerificationResponse$CompletionUrlExpiresAt": "<p>The timestamp when the completion URL expires and is no longer valid for accessing the verification workflow.</p>",
         "RejectConnectionInvitationResponse$CreatedAt": "<p>The timestamp when the connection invitation was originally created.</p>",
         "RejectConnectionInvitationResponse$UpdatedAt": "<p>The timestamp when the connection invitation was last updated (rejected).</p>",
         "RejectConnectionInvitationResponse$ExpiresAt": "<p>The timestamp when the connection invitation would have expired.</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$StartedAt": "<p>The date and time when the task started, in ISO 8601 format (UTC).</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$EndedAt": "<p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>",
+        "StartBusinessPlanSubmissionTaskResponse$StartedAt": "<p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>",
+        "StartBusinessPlanSubmissionTaskResponse$EndedAt": "<p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>",
         "StartProfileUpdateTaskResponse$StartedAt": "<p>The timestamp when the profile update task was started.</p>",
         "StartProfileUpdateTaskResponse$EndedAt": "<p>The timestamp when the profile update task ended (null for in-progress tasks).</p>",
         "StartQualificationsAssociationTaskResponse$StartedAt": "<p>The timestamp when the qualifications association task started, in ISO 8601 format.</p>",
         "StartQualificationsDisassociationTaskResponse$StartedAt": "<p>The timestamp when the qualifications disassociation task started, in ISO 8601 format.</p>",
         "StartVerificationResponse$StartedAt": "<p>The timestamp when the verification process was successfully initiated.</p>",
         "StartVerificationResponse$CompletedAt": "<p>The timestamp when the verification process was completed. This field is typically null for newly started verifications unless they complete immediately.</p>",
+        "UpdateBusinessPlanItemRequest$DueAt": "<p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>",
+        "UpdateBusinessPlanItemResponse$DueAt": "<p>The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.</p>",
+        "UpdateBusinessPlanItemResponse$CreatedAt": "<p>The date and time when the item was created, in ISO 8601 format (UTC).</p>",
+        "UpdateBusinessPlanItemResponse$UpdatedAt": "<p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>",
+        "UpdateBusinessPlanRequest$EndedAt": "<p>The new end date of the business plan. It must be in the same UTC calendar year as the current end date.</p>",
+        "UpdateBusinessPlanResponse$EndedAt": "<p>The end date of the business plan. Its UTC calendar year is the plan year.</p>",
+        "UpdateBusinessPlanResponse$CreatedAt": "<p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>",
+        "UpdateBusinessPlanResponse$UpdatedAt": "<p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>",
         "UpdateConnectionPreferencesResponse$UpdatedAt": "<p>The timestamp when the connection preferences were last updated.</p>"
       }
+    },
+    "DeleteBusinessPlanAttachmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteBusinessPlanAttachmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteBusinessPlanItemRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteBusinessPlanItemResponse": {
+      "base": null,
+      "refs": {}
     },
     "DisassociateAwsTrainingCertificationEmailDomainRequest": {
       "base": null,
       "refs": {}
     },
     "DisassociateAwsTrainingCertificationEmailDomainResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateBusinessPlanRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateBusinessPlanResponse": {
       "base": null,
       "refs": {}
     },
@@ -550,11 +1275,85 @@
         "ValidationError$FieldValidationError": "<p>Details about a field-level validation error, if applicable.</p>"
       }
     },
+    "FileName": {
+      "base": null,
+      "refs": {
+        "AttachmentDetail$FileName": "<p>The file name of the attachment, which identifies it in the plan.</p>",
+        "AttachmentSummary$FileName": "<p>The file name of the attachment, which identifies it in the plan.</p>",
+        "BusinessPlanAttachmentImportTask$FileName": "<p>The file name of the attachment, taken from the last segment of the <code>FileUrl</code> path.</p>",
+        "DeleteBusinessPlanAttachmentRequest$FileName": "<p>The file name of the attachment to delete. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>",
+        "GetBusinessPlanAttachmentImportTaskResponse$FileName": "<p>The file name of the attachment, taken from the last segment of the <code>FileUrl</code> path.</p>",
+        "GetBusinessPlanAttachmentRequest$FileName": "<p>The file name of the attachment. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>",
+        "StartBusinessPlanAttachmentImportTaskResponse$FileName": "<p>The file name of the attachment, taken from the last segment of the <code>FileUrl</code> path.</p>"
+      }
+    },
+    "FileUrl": {
+      "base": null,
+      "refs": {
+        "StartBusinessPlanAttachmentImportTaskRequest$FileUrl": "<p>The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value.</p> <p>The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.</p>"
+      }
+    },
     "GetAllianceLeadContactRequest": {
       "base": null,
       "refs": {}
     },
     "GetAllianceLeadContactResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanAttachmentImportTaskRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanAttachmentImportTaskResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanAttachmentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanAttachmentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanItemRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanItemResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanItemSchemaRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanItemSchemaResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanSettingsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanSettingsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanSubmissionTaskRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetBusinessPlanSubmissionTaskResponse": {
       "base": null,
       "refs": {}
     },
@@ -691,6 +1490,62 @@
         "BusinessVerificationDetails$LegalName": "<p>The official legal name of the business as registered with the appropriate government authorities.</p>"
       }
     },
+    "ListBusinessPlanAssociationsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanAssociationsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanAttachmentImportTasksRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanAttachmentImportTasksResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanAttachmentsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanAttachmentsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanHistoryRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanHistoryResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanItemsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanItemsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanSubmissionTasksRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlanSubmissionTasksResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlansRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListBusinessPlansResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListConnectionInvitationsRequest": {
       "base": null,
       "refs": {}
@@ -765,6 +1620,13 @@
     "MaxResults": {
       "base": null,
       "refs": {
+        "ListBusinessPlanAssociationsRequest$MaxResults": "<p>The maximum number of results to return in one page. The default is 25.</p>",
+        "ListBusinessPlanAttachmentImportTasksRequest$MaxResults": "<p>The maximum number of results to return in one page. The default is 25.</p>",
+        "ListBusinessPlanAttachmentsRequest$MaxResults": "<p>The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.</p>",
+        "ListBusinessPlanHistoryRequest$MaxResults": "<p>The maximum number of results to return in one page. The default is 25.</p>",
+        "ListBusinessPlanItemsRequest$MaxResults": "<p>The maximum number of results to return in one page. The default is 25.</p>",
+        "ListBusinessPlanSubmissionTasksRequest$MaxResults": "<p>The maximum number of results to return in one page. The default is 25.</p>",
+        "ListBusinessPlansRequest$MaxResults": "<p>The maximum number of results to return in one page. The default is 25.</p>",
         "ListConnectionInvitationsRequest$MaxResults": "<p>The maximum number of connection invitations to return in a single response.</p>",
         "ListConnectionsRequest$MaxResults": "<p>The maximum number of connections to return in a single response.</p>"
       }
@@ -772,6 +1634,20 @@
     "NextToken": {
       "base": null,
       "refs": {
+        "ListBusinessPlanAssociationsRequest$NextToken": "<p>The token for the next page of results, from a previous response.</p>",
+        "ListBusinessPlanAssociationsResponse$NextToken": "<p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>",
+        "ListBusinessPlanAttachmentImportTasksRequest$NextToken": "<p>The token for the next page of results, from a previous response.</p>",
+        "ListBusinessPlanAttachmentImportTasksResponse$NextToken": "<p>The token for the next page of results. The response doesn't include this field when there are no more results.</p>",
+        "ListBusinessPlanAttachmentsRequest$NextToken": "<p>The token for the next page of results, from a previous response.</p>",
+        "ListBusinessPlanAttachmentsResponse$NextToken": "<p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>",
+        "ListBusinessPlanHistoryRequest$NextToken": "<p>The token for the next page of results, from a previous response.</p>",
+        "ListBusinessPlanHistoryResponse$NextToken": "<p>The token for the next page of results. The response doesn't include this field when there are no more results.</p>",
+        "ListBusinessPlanItemsRequest$NextToken": "<p>The token for the next page of results, from a previous response.</p>",
+        "ListBusinessPlanItemsResponse$NextToken": "<p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>",
+        "ListBusinessPlanSubmissionTasksRequest$NextToken": "<p>The token for the next page of results, from a previous response.</p>",
+        "ListBusinessPlanSubmissionTasksResponse$NextToken": "<p>The token for the next page of results. The response doesn't include this field when there are no more results.</p>",
+        "ListBusinessPlansRequest$NextToken": "<p>The token for the next page of results, from a previous response.</p>",
+        "ListBusinessPlansResponse$NextToken": "<p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>",
         "ListConnectionInvitationsRequest$NextToken": "<p>The token for retrieving the next page of results in paginated responses.</p>",
         "ListConnectionInvitationsResponse$NextToken": "<p>The token for retrieving the next page of results if more results are available.</p>",
         "ListConnectionsRequest$NextToken": "<p>The token for retrieving the next page of results in paginated responses.</p>",
@@ -981,6 +1857,14 @@
       "base": null,
       "refs": {}
     },
+    "PutBusinessPlanSettingsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "PutBusinessPlanSettingsResponse": {
+      "base": null,
+      "refs": {}
+    },
     "PutProfileVisibilityRequest": {
       "base": null,
       "refs": {}
@@ -1140,6 +2024,22 @@
         "ServiceQuotaExceededException$Reason": "<p>The specific reason for the service quota being exceeded.</p>"
       }
     },
+    "StartBusinessPlanAttachmentImportTaskRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StartBusinessPlanAttachmentImportTaskResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "StartBusinessPlanSubmissionTaskRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StartBusinessPlanSubmissionTaskResponse": {
+      "base": null,
+      "refs": {}
+    },
     "StartProfileUpdateTaskRequest": {
       "base": null,
       "refs": {}
@@ -1176,6 +2076,8 @@
       "base": null,
       "refs": {
         "AccessDeniedException$Message": null,
+        "BusinessPlanErrorDetail$Name": "<p>The name of the request field that caused the failure, such as <code>FileUrl</code>. The response doesn't include this field if the failure isn't about one field.</p>",
+        "BusinessPlanErrorDetail$Message": "<p>A description of the failure.</p>",
         "BusinessValidationError$Message": "<p>A description of the business validation error.</p>",
         "ConflictException$Message": null,
         "ErrorDetail$Locale": "<p>The locale or language code for the error message.</p>",
@@ -1219,6 +2121,7 @@
     "TagList": {
       "base": null,
       "refs": {
+        "CreateBusinessPlanRequest$Tags": "<p>The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call <code>ListTagsForResource</code>.</p>",
         "CreatePartnerRequest$Tags": "<p>A list of tags to associate with the partner account for organization and billing purposes.</p>",
         "ListTagsForResourceResponse$Tags": "<p>A list of tags associated with the specified resource.</p>",
         "TagResourceRequest$Tags": "<p>A list of tags to add or update for the specified resource.</p>"
@@ -1282,6 +2185,22 @@
       "refs": {}
     },
     "UntagResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateBusinessPlanItemRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateBusinessPlanItemResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateBusinessPlanRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateBusinessPlanResponse": {
       "base": null,
       "refs": {}
     },

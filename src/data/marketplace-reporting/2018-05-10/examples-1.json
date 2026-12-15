@@ -1,6 +1,52 @@
 {
   "version": "1.0",
   "examples": {
+    "CreateDataSubscription": [
+      {
+        "input": {
+          "datasetIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1",
+          "deliveryMethod": "S3",
+          "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "s3Arn": "arn:aws:s3:::example-seller-reporting-bucket"
+        },
+        "output": {
+          "dataSubscriptionIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "description": "The following example creates a subscription that delivers the billed revenue dataset to an S3 bucket in the calling account, encrypted with a KMS key the account owns.",
+        "id": "example-1",
+        "title": "Creating a data subscription"
+      },
+      {
+        "input": {
+          "clientToken": "7d3c1f0e-5b2a-4c9d-8e6f-0a1b2c3d4e5f",
+          "datasetIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/CollectionsAndDisbursements_V1",
+          "deliveryMethod": "S3",
+          "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "s3Arn": "arn:aws:s3:::example-seller-reporting-bucket",
+          "tags": {
+            "environment": "production",
+            "team": "finance"
+          }
+        },
+        "output": {
+          "dataSubscriptionIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-1a2b3c4d5e6f7g8"
+        },
+        "description": "The following example creates a subscription to the collections and disbursements dataset, applies tags at creation, and supplies a client token so the request can be retried safely for 24 hours.",
+        "id": "example-2",
+        "title": "Creating a data subscription with tags and an idempotency token"
+      }
+    ],
+    "DeleteDataSubscription": [
+      {
+        "input": {
+          "dataSubscriptionIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "output": {},
+        "description": "The following example deletes a data subscription. Delivery stops immediately; objects already delivered remain in the bucket.",
+        "id": "example-1",
+        "title": "Deleting a data subscription"
+      }
+    ],
     "GetBuyerDashboard": [
       {
         "input": {
@@ -37,6 +83,93 @@
         "description": "The following example shows how to obtain a dashboard for cost analysis",
         "id": "example-2",
         "title": "Getting a cost-analysis dashboard"
+      }
+    ],
+    "GetDataSubscription": [
+      {
+        "input": {
+          "dataSubscriptionIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "output": {
+          "createTimestamp": "2026-01-15T17:30:00Z",
+          "dataSubscriptionIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+          "datasetIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1",
+          "deliveryCompleteness": "2026-02-01T00:00:00Z",
+          "deliveryMethod": "S3",
+          "deliveryStatus": "Created",
+          "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "s3Arn": "arn:aws:s3:::example-seller-reporting-bucket"
+        },
+        "description": "The following example returns a data subscription, including its delivery status and the extract date through which data has been delivered.",
+        "id": "example-1",
+        "title": "Getting a data subscription"
+      }
+    ],
+    "ListDataSubscriptions": [
+      {
+        "input": {
+          "maxResults": 10
+        },
+        "output": {
+          "dataSubscriptions": [
+            {
+              "dataSubscriptionIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+              "datasetIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1"
+            },
+            {
+              "dataSubscriptionIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-1a2b3c4d5e6f7g8",
+              "datasetIdentifier": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/CollectionsAndDisbursements_V1"
+            }
+          ]
+        },
+        "description": "The following example lists the active data subscriptions owned by the calling account, up to ten per page. The response carries no nextToken, so there are no further pages.",
+        "id": "example-1",
+        "title": "Listing data subscriptions"
+      }
+    ],
+    "ListTagsForResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde"
+        },
+        "output": {
+          "tags": {
+            "environment": "production",
+            "team": "finance"
+          }
+        },
+        "description": "The following example lists the tags on a data subscription.",
+        "id": "example-1",
+        "title": "Listing the tags on a data subscription"
+      }
+    ],
+    "TagResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+          "tags": {
+            "environment": "production",
+            "team": "finance"
+          }
+        },
+        "output": {},
+        "description": "The following example adds two tags to a data subscription.",
+        "id": "example-1",
+        "title": "Adding tags to a data subscription"
+      }
+    ],
+    "UntagResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde",
+          "tagKeys": [
+            "environment"
+          ]
+        },
+        "output": {},
+        "description": "The following example removes the environment tag from a data subscription.",
+        "id": "example-1",
+        "title": "Removing tags from a data subscription"
       }
     ]
   }

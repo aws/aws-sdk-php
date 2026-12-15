@@ -31,6 +31,25 @@
         {"shape":"ConcurrentModificationException"}
       ]
     },
+    "AnalyzeAccess":{
+      "name":"AnalyzeAccess",
+      "http":{
+        "method":"POST",
+        "requestUri":"/AnalyzeAccess"
+      },
+      "input":{"shape":"AnalyzeAccessRequest"},
+      "output":{"shape":"AnalyzeAccessResponse"},
+      "errors":[
+        {"shape":"InvalidInputException"},
+        {"shape":"EntityNotFoundException"},
+        {"shape":"OperationTimeoutException"},
+        {"shape":"GlueEncryptionException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"FederationSourceException"},
+        {"shape":"FederationSourceRetryableException"}
+      ]
+    },
     "AssumeDecoratedRoleWithSAML":{
       "name":"AssumeDecoratedRoleWithSAML",
       "http":{
@@ -1175,6 +1194,30 @@
     }
   },
   "shapes":{
+    "AccessContribution":{
+      "type":"structure",
+      "members":{
+        "Principal":{"shape":"DataLakePrincipal"},
+        "Resource":{"shape":"Resource"},
+        "Actions":{"shape":"PermissionList"},
+        "IssuingSource":{"shape":"ValueString"},
+        "Condition":{"shape":"Condition"}
+      }
+    },
+    "AccessContributionList":{
+      "type":"list",
+      "member":{"shape":"AccessContribution"}
+    },
+    "AccessDecision":{
+      "type":"structure",
+      "members":{
+        "Principal":{"shape":"DataLakePrincipal"},
+        "AuthorizedActions":{"shape":"PermissionList"},
+        "SelectActionDetails":{"shape":"SelectActionDetails"},
+        "ContributingGrants":{"shape":"AccessContributionList"},
+        "ContributingRLSPolicies":{"shape":"RLSContributionList"}
+      }
+    },
     "AccessDeniedException":{
       "type":"structure",
       "members":{
@@ -1239,6 +1282,31 @@
       },
       "exception":true
     },
+    "AnalyzeAccessGroupList":{
+      "type":"list",
+      "member":{"shape":"ValueString"},
+      "max":1,
+      "min":1
+    },
+    "AnalyzeAccessRequest":{
+      "type":"structure",
+      "required":[
+        "Principal",
+        "Resource"
+      ],
+      "members":{
+        "Principal":{"shape":"DataLakePrincipal"},
+        "Groups":{"shape":"AnalyzeAccessGroupList"},
+        "ContextAttributes":{"shape":"ContextAttributesList"},
+        "Resource":{"shape":"Resource"}
+      }
+    },
+    "AnalyzeAccessResponse":{
+      "type":"structure",
+      "members":{
+        "AccessDecision":{"shape":"AccessDecision"}
+      }
+    },
     "AnyResource":{
       "type":"structure",
       "required":["ResourceType"],
@@ -1249,7 +1317,10 @@
     },
     "AnyResourceSupportedTypes":{
       "type":"string",
-      "enum":["TABLE"]
+      "enum":[
+        "TABLE",
+        "ALL"
+      ]
     },
     "ApplicationArn":{"type":"string"},
     "ApplicationStatus":{
@@ -1396,6 +1467,17 @@
         "Id":{"shape":"CatalogIdString"}
       }
     },
+    "CellFilter":{
+      "type":"structure",
+      "members":{
+        "ColumnName":{"shape":"NameString"},
+        "RowFilterExpression":{"shape":"PredicateString"}
+      }
+    },
+    "CellFilters":{
+      "type":"list",
+      "member":{"shape":"CellFilter"}
+    },
     "Column":{
       "type":"structure",
       "required":["Name"],
@@ -1483,6 +1565,36 @@
         "Message":{"shape":"MessageString"}
       },
       "exception":true
+    },
+    "ContextAttribute":{
+      "type":"structure",
+      "members":{
+        "Key":{"shape":"ContextAttributeKey"},
+        "Value":{"shape":"ContextAttributeValue"},
+        "ProviderType":{"shape":"ContextAttributeProviderType"}
+      }
+    },
+    "ContextAttributeKey":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "ContextAttributeProviderType":{
+      "type":"string",
+      "enum":[
+        "IAM",
+        "IDP"
+      ]
+    },
+    "ContextAttributeValue":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "ContextAttributesList":{
+      "type":"list",
+      "member":{"shape":"ContextAttribute"},
+      "max":50
     },
     "ContextKey":{
       "type":"string",
@@ -1677,7 +1789,8 @@
         "AllowExternalDataFiltering":{"shape":"NullableBoolean"},
         "AllowFullTableExternalDataAccess":{"shape":"NullableBoolean"},
         "ExternalDataFilteringAllowList":{"shape":"DataLakePrincipalList"},
-        "AuthorizedSessionTagValueList":{"shape":"AuthorizedSessionTagValueList"}
+        "AuthorizedSessionTagValueList":{"shape":"AuthorizedSessionTagValueList"},
+        "IdpSettings":{"shape":"IdpSettings"}
       }
     },
     "DataLocationResource":{
@@ -1968,6 +2081,33 @@
         "Status":{"shape":"EnableStatus"},
         "AuthorizedTargets":{"shape":"ScopeTargets"}
       }
+    },
+    "FederationSourceErrorCode":{
+      "type":"string",
+      "enum":[
+        "AccessDeniedException",
+        "ThrottlingException",
+        "InvalidInputException",
+        "InvalidResponseException",
+        "EntityNotFoundException",
+        "OperationNotSupportedException",
+        "InternalServiceException"
+      ]
+    },
+    "FederationSourceException":{
+      "type":"structure",
+      "members":{
+        "FederationSourceErrorCode":{"shape":"FederationSourceErrorCode"},
+        "Message":{"shape":"MessageString"}
+      },
+      "exception":true
+    },
+    "FederationSourceRetryableException":{
+      "type":"structure",
+      "members":{
+        "Message":{"shape":"MessageString"}
+      },
+      "exception":true
     },
     "FieldNameString":{
       "type":"string",
@@ -2377,6 +2517,19 @@
     },
     "IdentityCenterInstanceArn":{"type":"string"},
     "IdentityString":{"type":"string"},
+    "IdpScopeList":{
+      "type":"list",
+      "member":{"shape":"DataLakePrincipal"},
+      "max":100,
+      "min":0
+    },
+    "IdpSettings":{
+      "type":"structure",
+      "members":{
+        "Scope":{"shape":"IdpScopeList"},
+        "UseIAMRoleGrants":{"shape":"NullableBoolean"}
+      }
+    },
     "Integer":{
       "type":"integer",
       "box":true
@@ -2910,6 +3063,20 @@
       ]
     },
     "RAMResourceShareArn":{"type":"string"},
+    "RLSContribution":{
+      "type":"structure",
+      "members":{
+        "Principal":{"shape":"DataLakePrincipal"},
+        "Resource":{"shape":"Resource"},
+        "PolicyName":{"shape":"ValueString"},
+        "IssuingSource":{"shape":"ValueString"},
+        "Condition":{"shape":"Condition"}
+      }
+    },
+    "RLSContributionList":{
+      "type":"list",
+      "member":{"shape":"RLSContribution"}
+    },
     "RLSPolicy":{
       "type":"structure",
       "members":{
@@ -3172,6 +3339,14 @@
       }
     },
     "SecretAccessKeyString":{"type":"string"},
+    "SelectActionDetails":{
+      "type":"structure",
+      "members":{
+        "AuthorizedColumns":{"shape":"ColumnNames"},
+        "RowFilter":{"shape":"RowFilter"},
+        "CellFilters":{"shape":"CellFilters"}
+      }
+    },
     "ServiceAuthorization":{
       "type":"string",
       "enum":[

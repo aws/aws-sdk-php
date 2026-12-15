@@ -1,4 +1,659 @@
 {
   "version": "1.0",
-  "examples": {}
+  "examples": {
+    "AssociateNetworkScopePrincipal": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666"
+        },
+        "output": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666",
+          "PrincipalRegions": [
+            "us-east-1",
+            "us-west-2"
+          ],
+          "State": "ASSOCIATING"
+        },
+        "documentation": "The following example associates the specified AWS account with a network scope. The principal is returned in the ASSOCIATING state and covers every Region of the network scope:",
+        "id": "associate-network-scope-principal-example-1",
+        "title": "Example – Associating an account with a network scope"
+      }
+    ],
+    "CreateNetworkScope": [
+      {
+        "input": {
+          "AccessMode": "ACCOUNTS",
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "Name": "production-network",
+          "NetworkScopeRegions": [
+            "us-east-1",
+            "us-west-2"
+          ]
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2"
+            ],
+            "State": "PENDING"
+          }
+        },
+        "documentation": "The following example creates a network scope that covers two Regions and admits any AWS account as a principal. The network scope starts in the PENDING state:",
+        "id": "create-network-scope-example-1",
+        "title": "Example – Creating a network scope"
+      }
+    ],
+    "CreateSseConnect": [
+      {
+        "input": {
+          "Description": "Branch internet egress",
+          "SseLicenseModel": "BRING_YOUR_OWN_LICENSE",
+          "SseRegions": [
+            "aa-example-1",
+            "aa-example-2"
+          ],
+          "SseVendor": "PALO_ALTO",
+          "Tags": [
+            {
+              "Key": "Name",
+              "Value": "branch-egress"
+            }
+          ]
+        },
+        "output": {
+          "SseConnect": {
+            "Description": "Branch internet egress",
+            "PartnerLinkStatus": "PENDING",
+            "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+            "SseConnectId": "sse-connect-1234567890abcdef0",
+            "SseRegions": [
+              {
+                "RegionName": "aa-example-1"
+              },
+              {
+                "RegionName": "aa-example-2"
+              }
+            ],
+            "SseVendor": "PALO_ALTO",
+            "State": "CREATING",
+            "Tags": [
+              {
+                "Key": "Name",
+                "Value": "branch-egress"
+              }
+            ]
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example creates an SSE connect to an SSE provider in aa-example-1 and aa-example-2.",
+        "id": "to-create-an-sse-connect-1763578800001",
+        "title": "To create an SSE connect"
+      }
+    ],
+    "CreateSseConnectAttachment": [
+      {
+        "input": {
+          "CoreNetworkId": "core-network-1234567890abcdef0",
+          "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnectAttachment": {
+            "Attachment": {
+              "AttachmentId": "attachment-1234567890abcdef0",
+              "CoreNetworkId": "core-network-1234567890abcdef0",
+              "OwnerAccountId": "111122223333",
+              "State": "CREATING"
+            },
+            "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example creates an attachment between an SSE connect and a Cloud WAN core network.",
+        "id": "to-attach-a-core-network-to-an-sse-connect-1763578800008",
+        "title": "To attach a core network to an SSE connect"
+      }
+    ],
+    "CreateSseConnectTransitGatewayAttachment": [
+      {
+        "input": {
+          "SseConnectId": "sse-connect-1234567890abcdef0",
+          "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnectTransitGatewayAttachment": {
+            "OwnerAccountId": "111122223333",
+            "SseConnectId": "sse-connect-1234567890abcdef0",
+            "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+            "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+            "State": "CREATING",
+            "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example creates an attachment between an SSE connect and a transit gateway in aa-example-1.",
+        "id": "to-attach-a-transit-gateway-to-an-sse-connect-1763578800010",
+        "title": "To attach a transit gateway to an SSE connect"
+      }
+    ],
+    "DeleteNetworkScope": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0"
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2"
+            ],
+            "State": "DELETING"
+          }
+        },
+        "documentation": "The following example deletes the specified network scope. The network scope is returned in the DELETING state:",
+        "id": "delete-network-scope-example-1",
+        "title": "Example – Deleting a network scope"
+      }
+    ],
+    "DeleteSseConnect": [
+      {
+        "input": {
+          "SseConnectId": "sse-connect-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnect": {
+            "PartnerLinkStatus": "LINKED",
+            "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+            "SseConnectId": "sse-connect-1234567890abcdef0",
+            "SseVendor": "PALO_ALTO",
+            "State": "DELETING"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example deletes an SSE connect that has no attachments.",
+        "id": "to-delete-an-sse-connect-1763578800004",
+        "title": "To delete an SSE connect"
+      }
+    ],
+    "DeleteSseConnectTransitGatewayAttachment": [
+      {
+        "input": {
+          "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnectTransitGatewayAttachment": {
+            "OwnerAccountId": "111122223333",
+            "SseConnectId": "sse-connect-1234567890abcdef0",
+            "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+            "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+            "State": "DELETING",
+            "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0",
+            "TransitGatewayAttachmentId": "tgw-attach-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example deletes an SSE connect transit gateway attachment.",
+        "id": "to-delete-an-sse-connect-transit-gateway-attachment-1763578800012",
+        "title": "To delete an SSE connect transit gateway attachment"
+      }
+    ],
+    "DisassociateNetworkScopePrincipal": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666"
+        },
+        "output": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "Principal": "444455556666",
+          "State": "DISASSOCIATING"
+        },
+        "documentation": "The following example disassociates the specified AWS account from a network scope. The principal is returned in the DISASSOCIATING state:",
+        "id": "disassociate-network-scope-principal-example-1",
+        "title": "Example – Disassociating an account from a network scope"
+      }
+    ],
+    "GetNetworkScope": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0"
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2"
+            ],
+            "State": "AVAILABLE"
+          }
+        },
+        "documentation": "The following example returns the specified network scope, which is in the AVAILABLE state:",
+        "id": "get-network-scope-example-1",
+        "title": "Example – Getting a network scope"
+      }
+    ],
+    "GetSseConnect": [
+      {
+        "input": {
+          "SseConnectId": "sse-connect-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnect": {
+            "AttachmentRegions": [
+              {
+                "RegionName": "aa-example-1"
+              }
+            ],
+            "Description": "Branch internet egress",
+            "PartnerLinkStatus": "LINKED",
+            "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+            "SseConnectId": "sse-connect-1234567890abcdef0",
+            "SseRegions": [
+              {
+                "PeerHealthStatus": "HEALTHY",
+                "RegionName": "aa-example-1"
+              },
+              {
+                "PeerHealthStatus": "HEALTHY",
+                "RegionName": "aa-example-2"
+              }
+            ],
+            "SseVendor": "PALO_ALTO",
+            "State": "AVAILABLE"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example returns an SSE connect that is linked to the SSE provider and has an attachment in aa-example-1.",
+        "id": "to-get-an-sse-connect-1763578800002",
+        "title": "To get an SSE connect"
+      }
+    ],
+    "GetSseConnectAttachment": [
+      {
+        "input": {
+          "AttachmentId": "attachment-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnectAttachment": {
+            "Attachment": {
+              "AttachmentId": "attachment-1234567890abcdef0",
+              "CoreNetworkId": "core-network-1234567890abcdef0",
+              "OwnerAccountId": "111122223333",
+              "State": "AVAILABLE"
+            },
+            "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example returns an attachment between an SSE connect and a Cloud WAN core network.",
+        "id": "to-get-an-sse-connect-core-network-attachment-1763578800009",
+        "title": "To get an SSE connect core network attachment"
+      }
+    ],
+    "GetSseConnectRoutes": [
+      {
+        "input": {
+          "RegionName": "aa-example-1",
+          "SseConnectId": "sse-connect-1234567890abcdef0"
+        },
+        "output": {
+          "Routes": [
+            {
+              "DestinationCidrBlock": "0.0.0.0/0",
+              "Destinations": [
+                {
+                  "SseDestination": {
+                    "SseRegion": "aa-example-1",
+                    "SseRouteType": "DEFAULT",
+                    "SseVendor": "PALO_ALTO"
+                  }
+                }
+              ],
+              "Source": "ATTACHED_NETWORK"
+            },
+            {
+              "DestinationCidrBlock": "10.0.0.0/16",
+              "Destinations": [
+                {
+                  "TransitGatewayDestination": {
+                    "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0"
+                  }
+                }
+              ],
+              "Source": "SSE"
+            }
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example returns the routes of an SSE connect in aa-example-1. Traffic from the attached network uses the default route to reach the SSE provider. Traffic from the SSE provider uses the 10.0.0.0/16 route to reach the attached transit gateway.",
+        "id": "to-get-the-routes-of-an-sse-connect-1763578800006",
+        "title": "To get the routes of an SSE connect"
+      }
+    ],
+    "GetSseConnectTransitGatewayAttachment": [
+      {
+        "input": {
+          "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnectTransitGatewayAttachment": {
+            "OwnerAccountId": "111122223333",
+            "SseConnectId": "sse-connect-1234567890abcdef0",
+            "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+            "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+            "State": "PENDING_ATTACHMENT_ACCEPTANCE",
+            "TransitGatewayArn": "arn:aws:ec2:aa-example-1:444455556666:transit-gateway/tgw-1234567890abcdef0",
+            "TransitGatewayAttachmentId": "tgw-attach-1234567890abcdef0"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example returns an SSE connect transit gateway attachment that is waiting for the transit gateway owner to accept it.",
+        "id": "to-get-an-sse-connect-transit-gateway-attachment-1763578800011",
+        "title": "To get an SSE connect transit gateway attachment"
+      }
+    ],
+    "ListCoreNetworkDryRunRoutes": [
+      {
+        "input": {
+          "CoreNetworkId": "core-network-0123456789abcdef0",
+          "DryRunChangeStates": [
+            "ADDED"
+          ],
+          "EdgeLocation": "aa-example-1",
+          "MaxResults": 10,
+          "PolicyVersionId": 2,
+          "SegmentName": "prod"
+        },
+        "output": {
+          "NetworkRoutes": [
+            {
+              "DestinationCidrBlock": "10.24.34.0/24",
+              "Destinations": [
+                {
+                  "CoreNetworkAttachmentId": "attachment-0123456789abcdef0",
+                  "EdgeLocation": "aa-example-1",
+                  "ResourceId": "vpc-0123456789abcdef0",
+                  "ResourceType": "vpc",
+                  "SegmentName": "prod"
+                }
+              ],
+              "DryRunChangeState": "ADDED",
+              "IsOverlappingRoute": false,
+              "State": "ACTIVE",
+              "Type": "PROPAGATED"
+            }
+          ]
+        },
+        "documentation": "The following example lists the routes that policy version 2 adds to the prod segment in the aa-example-1 edge location, compared to the current routes of the core network:",
+        "id": "list-core-network-dry-run-routes-example-1",
+        "title": "Example – Listing the routes that a dry run adds to a segment"
+      }
+    ],
+    "ListNetworkScopePrincipals": [
+      {
+        "input": {
+          "MaxResults": 10,
+          "NetworkScopeId": "network-scope-0123456789abcdef0"
+        },
+        "output": {
+          "NetworkScopePrincipals": [
+            {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "444455556666",
+              "PrincipalRegions": [
+                "us-east-1",
+                "us-west-2"
+              ],
+              "State": "ASSOCIATED"
+            },
+            {
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "Principal": "777788889999",
+              "PrincipalRegions": [
+                "us-east-1",
+                "us-west-2"
+              ],
+              "State": "ASSOCIATING"
+            }
+          ]
+        },
+        "documentation": "The following example lists the principals that are associated with the specified network scope:",
+        "id": "list-network-scope-principals-example-1",
+        "title": "Example – Listing the principals of a network scope"
+      }
+    ],
+    "ListNetworkScopes": [
+      {
+        "input": {
+          "MaxResults": 10
+        },
+        "output": {
+          "NetworkScopes": [
+            {
+              "AccessMode": "ACCOUNTS",
+              "CreatedAt": "2026-12-02T17:00:00Z",
+              "Name": "production-network",
+              "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+              "NetworkScopeId": "network-scope-0123456789abcdef0",
+              "State": "AVAILABLE"
+            },
+            {
+              "AccessMode": "ORGANIZATIONS",
+              "CreatedAt": "2026-11-30T09:15:00Z",
+              "Name": "organization-network",
+              "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0abcdef1234567890",
+              "NetworkScopeId": "network-scope-0abcdef1234567890",
+              "State": "AVAILABLE"
+            }
+          ]
+        },
+        "documentation": "The following example lists the network scopes that the account owns in the current Region:",
+        "id": "list-network-scopes-example-1",
+        "title": "Example – Listing network scopes"
+      }
+    ],
+    "ListSSERegions": [
+      {
+        "input": {
+          "SseVendor": "PALO_ALTO"
+        },
+        "output": {
+          "Regions": [
+            "aa-example-3",
+            "aa-example-1",
+            "aa-example-2"
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example lists where an SSE provider is available.",
+        "id": "to-list-the-regions-of-an-sse-provider-1763578800007",
+        "title": "To list the Regions where an SSE provider is available"
+      }
+    ],
+    "ListSseConnectTransitGatewayAttachments": [
+      {
+        "input": {
+          "SseConnectId": "sse-connect-1234567890abcdef0"
+        },
+        "output": {
+          "SseConnectTransitGatewayAttachments": [
+            {
+              "OwnerAccountId": "111122223333",
+              "SseConnectId": "sse-connect-1234567890abcdef0",
+              "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+              "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+              "State": "AVAILABLE",
+              "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0",
+              "TransitGatewayAttachmentId": "tgw-attach-1234567890abcdef0"
+            }
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example lists the transit gateway attachments of an SSE connect.",
+        "id": "to-list-the-transit-gateway-attachments-of-an-sse-connect-1763578800013",
+        "title": "To list the transit gateway attachments of an SSE connect"
+      }
+    ],
+    "ListSseConnects": [
+      {
+        "input": {},
+        "output": {
+          "SseConnects": [
+            {
+              "Description": "Branch internet egress",
+              "PartnerLinkStatus": "LINKED",
+              "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+              "SseConnectId": "sse-connect-1234567890abcdef0",
+              "SseVendor": "PALO_ALTO",
+              "State": "AVAILABLE"
+            }
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example lists the SSE connects in your account.",
+        "id": "to-list-sse-connects-1763578800005",
+        "title": "To list SSE connects"
+      }
+    ],
+    "StartCoreNetworkPolicyDryRun": [
+      {
+        "input": {
+          "ClientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "CoreNetworkId": "core-network-0123456789abcdef0",
+          "PolicyVersionId": 2
+        },
+        "output": {
+          "CoreNetworkId": "core-network-0123456789abcdef0",
+          "DryRunState": "PENDING",
+          "PolicyVersionId": 2
+        },
+        "documentation": "The following example starts a dry run of policy version 2 for the specified core network. The response shows that the dry run is in the PENDING state:",
+        "id": "start-core-network-policy-dry-run-example-1",
+        "title": "Example – Starting a dry run of a core network policy version"
+      }
+    ],
+    "UpdateNetworkScope": [
+      {
+        "input": {
+          "NetworkScopeId": "network-scope-0123456789abcdef0",
+          "NetworkScopeRegions": [
+            "us-east-1",
+            "us-west-2",
+            "eu-west-1"
+          ]
+        },
+        "output": {
+          "NetworkScope": {
+            "AccessMode": "ACCOUNTS",
+            "CreatedAt": "2026-12-02T17:00:00Z",
+            "Name": "production-network",
+            "NetworkScopeArn": "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0",
+            "NetworkScopeId": "network-scope-0123456789abcdef0",
+            "NetworkScopeRegions": [
+              "us-east-1",
+              "us-west-2",
+              "eu-west-1"
+            ],
+            "State": "UPDATING"
+          }
+        },
+        "documentation": "The following example replaces the Regions of the specified network scope with three Regions. The network scope is in the UPDATING state until the change is complete:",
+        "id": "update-network-scope-example-1",
+        "title": "Example – Adding a Region to a network scope"
+      }
+    ],
+    "UpdateSseConnect": [
+      {
+        "input": {
+          "SseConnectId": "sse-connect-1234567890abcdef0",
+          "SseRegions": [
+            "aa-example-1",
+            "aa-example-2",
+            "aa-example-3"
+          ]
+        },
+        "output": {
+          "SseConnect": {
+            "Description": "Branch internet egress",
+            "PartnerLinkStatus": "LINKED",
+            "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+            "SseConnectId": "sse-connect-1234567890abcdef0",
+            "SseRegions": [
+              {
+                "RegionName": "aa-example-1"
+              },
+              {
+                "RegionName": "aa-example-2"
+              },
+              {
+                "RegionName": "aa-example-3"
+              }
+            ],
+            "SseVendor": "PALO_ALTO",
+            "State": "UPDATING"
+          }
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example replaces the Regions of an SSE connect with aa-example-1, aa-example-2, and aa-example-3.",
+        "id": "to-update-the-regions-of-an-sse-connect-1763578800003",
+        "title": "To update the Regions of an SSE connect"
+      }
+    ]
+  }
 }

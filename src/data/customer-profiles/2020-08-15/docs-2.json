@@ -5,11 +5,13 @@
     "AddProfileKey": "<p>Associates a new key value with a specific profile, such as a Contact Record ContactId.</p> <p>A profile object can have a single unique key and any number of additional keys that can be used to identify the profile that it belongs to.</p>",
     "AssociateStreamForSegments": "<p>Associates an Amazon Kinesis data stream to receive segment membership events for a given domain. This is a domain-level configuration that applies to all segment subscriptions within the domain. A domain can have only one associated stream at a time. </p>",
     "BatchGetCalculatedAttributeForProfile": "<p>Fetch the possible attribute values given the attribute name.</p>",
+    "BatchGetIntentForProfile": "<p>Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a <code>KeyName</code> and a <code>KeyValues</code> list.</p> <p>The search key must match exactly one profile. If no profile matches the search key, the operation returns a <code>ResourceNotFoundException</code>. If more than one profile matches the search key, the operation returns a <code>BadRequestException</code>.</p> <p>The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in <code>Errors</code>.</p>",
     "BatchGetProfile": "<p>Get a batch of profiles.</p>",
     "BatchPutProfileObject": "<p>Adds multiple profile objects to a domain of a given ObjectType in a single API call.</p> <p>When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile.</p> <p>When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition.</p> <p>BatchPutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.</p>",
     "CreateCalculatedAttributeDefinition": "<p>Creates a new calculated attribute definition. After creation, new object data ingested into Customer Profiles will be included in the calculated attribute, which can be retrieved for a profile using the <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetCalculatedAttributeForProfile.html\">GetCalculatedAttributeForProfile</a> API. Defining a calculated attribute makes it available for all profiles within a domain. Each calculated attribute can only reference one <code>ObjectType</code> and at most, two fields from that <code>ObjectType</code>.</p>",
     "CreateDomain": "<p>Creates a domain, which is a container for all customer data, such as customer profile attributes, object types, profile keys, and encryption keys. You can create multiple domains, and each domain can have multiple third-party integrations.</p> <p>Each Connect Customer instance can be associated with only one domain. Multiple Connect Customer instances can be associated with one domain.</p> <p>Use this API or <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomain.html\">UpdateDomain</a> to enable <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html\">identity resolution</a>: set <code>Matching</code> to true.</p> <p>To prevent cross-service impersonation when you call this API, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html\">Cross-service confused deputy prevention</a> for sample policies that you should apply. </p> <note> <p>It is not possible to associate a Customer Profiles domain with an Amazon Connect Instance directly from the API. If you would like to create a domain and associate a Customer Profiles domain, use the Amazon Connect admin website. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/enable-customer-profiles.html#enable-customer-profiles-step1\">Enable Customer Profiles</a>.</p> <p>Each Amazon Connect instance can be associated with only one domain. Multiple Amazon Connect instances can be associated with one domain.</p> </note>",
     "CreateDomainLayout": "<p>Creates the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
+    "CreateDomainReplicaDefinition": "<p>Creates a replica definition for a domain. The replica definition enables replication of the domain's Customer Profiles configuration to the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p> <p>A domain can have only one replica definition. Replication is supported between US East (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair. You can create a replica definition only for a domain that contains no profiles, and you cannot create one for a domain that was itself created by replication. After you create a replica definition, you cannot change its <code>KmsKey</code>.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p>",
     "CreateEventStream": "<p>Creates an event stream, which is a subscription to real-time events, such as when profiles are created and updated through Connect Customer Customer Profiles.</p> <p>Each event stream can be associated with only one Kinesis Data Stream destination in the same region and Amazon Web Services account as the customer profiles domain</p>",
     "CreateEventTrigger": "<p>Creates an event trigger, which specifies the rules when to perform action based on customer's ingested data.</p> <p>Each event stream can be associated with only one integration in the same region and AWS account as the event stream. </p>",
     "CreateIntegrationWorkflow": "<p> Creates an integration workflow. An integration workflow is an async process which ingests historic data and sets up an integration for ongoing updates. The supported Amazon AppFlow sources are Salesforce, ServiceNow, and Marketo. </p>",
@@ -28,6 +30,7 @@
     "DeleteEventStream": "<p>Disables and deletes the specified event stream.</p>",
     "DeleteEventTrigger": "<p>Disable and deletes the Event Trigger.</p> <note> <p>You cannot delete an Event Trigger with an active Integration associated.</p> </note>",
     "DeleteIntegration": "<p>Removes an integration from a specific domain.</p>",
+    "DeleteIntentDefinition": "<p>Deletes the intent definition for an intent domain in a domain.</p>",
     "DeleteProfile": "<p>Deletes the standard customer profile and all data pertaining to the profile.</p>",
     "DeleteProfileKey": "<p>Removes a searchable key from a customer profile.</p>",
     "DeleteProfileObject": "<p>Removes an object associated with a profile of a given ProfileObjectType.</p>",
@@ -46,10 +49,12 @@
     "GetDomain": "<p>Returns information about a specific domain.</p>",
     "GetDomainLayout": "<p>Gets the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
     "GetDomainObjectType": "<p>Return a DomainObjectType for the input Domain and ObjectType names. </p>",
+    "GetDomainReplicaDefinition": "<p>Returns the replica definition of a domain for the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>",
     "GetEventStream": "<p>Returns information about the specified event stream in a specific domain.</p>",
     "GetEventTrigger": "<p>Get a specific Event Trigger from the domain.</p>",
     "GetIdentityResolutionJob": "<p>Returns information about an Identity Resolution Job in a specific domain. </p> <p>Identity Resolution Jobs are set up using the Amazon Connect admin console. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/use-identity-resolution.html\">Use Identity Resolution to consolidate similar profiles</a>.</p>",
     "GetIntegration": "<p>Returns an integration for a domain.</p>",
+    "GetIntentDefinition": "<p>Returns the intent definition for an intent domain in a domain.</p>",
     "GetMatches": "<p>Before calling this API, use <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomain.html\">CreateDomain</a> or <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UpdateDomain.html\">UpdateDomain</a> to enable identity resolution: set <code>Matching</code> to true.</p> <p>GetMatches returns potentially matching profiles, based on the results of the latest run of a machine learning process. </p> <important> <p>The process of matching duplicate profiles. If <code>Matching</code> = <code>true</code>, Amazon Connect Customer Profiles starts a weekly batch process called Identity Resolution Job. If you do not specify a date and time for Identity Resolution Job to run, by default it runs every Saturday at 12AM UTC to detect duplicate profiles in your domains. </p> <p>After the Identity Resolution Job completes, use the <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html\">GetMatches</a> API to return and review the results. Or, if you have configured <code>ExportingConfig</code> in the <code>MatchingRequest</code>, you can download the results from S3.</p> </important> <p>Amazon Connect uses the following profile attributes to identify matches:</p> <ul> <li> <p>PhoneNumber</p> </li> <li> <p>HomePhoneNumber</p> </li> <li> <p>BusinessPhoneNumber</p> </li> <li> <p>MobilePhoneNumber</p> </li> <li> <p>EmailAddress</p> </li> <li> <p>PersonalEmailAddress</p> </li> <li> <p>BusinessEmailAddress</p> </li> <li> <p>FullName</p> </li> </ul> <p>For example, two or more profiles—with spelling mistakes such as <b>John Doe</b> and <b>Jhn Doe</b>, or different casing email addresses such as <b>JOHN_DOE@ANYCOMPANY.COM</b> and <b>johndoe@anycompany.com</b>, or different phone number formats such as <b>555-010-0000</b> and <b>+1-555-010-0000</b>—can be detected as belonging to the same customer <b>John Doe</b> and merged into a unified profile.</p>",
     "GetObjectTypeAttributeStatistics": "<p>The GetObjectTypeAttributeValues API delivers statistical insights about attributes within a specific object type, but is exclusively available for domains with data store enabled. This API performs daily calculations to provide statistical information about your attribute values, helping you understand patterns and trends in your data. The statistical calculations are performed once per day, providing a consistent snapshot of your attribute data characteristics.</p> <note> <p>You'll receive null values in two scenarios: </p> <p>During the first period after enabling data vault (unless a calculation cycle occurs, which happens once daily).</p> <p>For attributes that don't contain numeric values. </p> </note>",
     "GetProfileHistoryRecord": "<p>Returns a history record for a specific profile, for a specific domain.</p>",
@@ -75,11 +80,13 @@
     "ListCalculatedAttributesForProfile": "<p>Retrieve a list of calculated attributes for a customer profile.</p>",
     "ListDomainLayouts": "<p>Lists the existing layouts that can be used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
     "ListDomainObjectTypes": "<p>List all DomainObjectType(s) in a Customer Profiles domain. </p>",
+    "ListDomainReplicaDefinitions": "<p>Returns the replica definitions of a domain.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>",
     "ListDomains": "<p>Returns a list of all the domains for an AWS account that have been created.</p>",
     "ListEventStreams": "<p>Returns a list of all the event streams in a specific domain.</p>",
     "ListEventTriggers": "<p>List all Event Triggers under a domain.</p>",
     "ListIdentityResolutionJobs": "<p>Lists all of the Identity Resolution Jobs in your domain. The response sorts the list by <code>JobStartTime</code>.</p>",
     "ListIntegrations": "<p>Lists all of the integrations in your domain.</p>",
+    "ListIntentTypes": "<p>Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.</p>",
     "ListObjectTypeAttributeValues": "<p>The ListObjectTypeAttributeValues API provides access to the most recent distinct values for any specified attribute, making it valuable for real-time data validation and consistency checks within your object types. This API works across domain, supporting both custom and standard object types. The API accepts the object type name, attribute name, and domain name as input parameters and returns values up to the storage limit of approximately 350KB.</p>",
     "ListObjectTypeAttributes": "<p>Fetch the possible attribute values given the attribute name.</p>",
     "ListProfileAttributeValues": "<p>Fetch the possible attribute values given the attribute name.</p>",
@@ -100,6 +107,7 @@
     "MergeProfiles": "<p>Runs an AWS Lambda job that does the following:</p> <ol> <li> <p>All the profileKeys in the <code>ProfileToBeMerged</code> will be moved to the main profile.</p> </li> <li> <p>All the objects in the <code>ProfileToBeMerged</code> will be moved to the main profile.</p> </li> <li> <p>All the <code>ProfileToBeMerged</code> will be deleted at the end.</p> </li> <li> <p>All the profileKeys in the <code>ProfileIdsToBeMerged</code> will be moved to the main profile.</p> </li> <li> <p>Standard fields are merged as follows:</p> <ol> <li> <p>Fields are always \"union\"-ed if there are no conflicts in standard fields or attributeKeys.</p> </li> <li> <p>When there are conflicting fields:</p> <ol> <li> <p>If no <code>SourceProfileIds</code> entry is specified, the main Profile value is always taken. </p> </li> <li> <p>If a <code>SourceProfileIds</code> entry is specified, the specified profileId is always taken, even if it is a NULL value.</p> </li> </ol> </li> </ol> </li> </ol> <p>You can use MergeProfiles together with <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html\">GetMatches</a>, which returns potentially matching profiles, or use it with the results of another matching system. After profiles have been merged, they cannot be separated (unmerged).</p>",
     "PutDomainObjectType": "<p>Create/Update a DomainObjectType in a Customer Profiles domain. To create a new DomainObjectType, Data Store needs to be enabled on the Domain.</p>",
     "PutIntegration": "<p>Adds an integration between the service and a third-party service, which includes Amazon AppFlow and Amazon Connect.</p> <p>An integration can belong to only one domain.</p> <p>To add or remove tags on an existing Integration, see <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html\"> TagResource </a>/<a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html\"> UntagResource</a>.</p>",
+    "PutIntentDefinition": "<p>Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep.</p> <p>To add or remove tags on an existing intent definition, see <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html\">TagResource</a>/<a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html\">UntagResource</a>.</p>",
     "PutProfileObject": "<p>Adds additional objects to customer profiles of a given ObjectType.</p> <p>When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile.</p> <p>When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition.</p> <p>PutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.</p>",
     "PutProfileObjectType": "<p>Defines a ProfileObjectType.</p> <p>To add or remove tags on an existing ObjectType, see <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html\"> TagResource</a>/<a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html\">UntagResource</a>.</p>",
     "PutSegmentSubscription": "<p>Creates or updates a segment subscription for membership events. When a subscription is created, an initial snapshot is taken and the system begins monitoring for membership changes. </p> <p>You can optionally set a schedule configuration interval to control how often membership snapshots are run. The interval can be from 1 to 24 hours. If not set, the interval defaults to 24 hours. Scheduled snapshots run on a best-effort basis. If a scheduled snapshot takes longer than the configured interval, the next scheduled run does not start until the in-progress snapshot completes, so a run might be delayed or skipped and is not guaranteed to occur at exactly the requested time. </p> <p>For Classic segments, membership events are generated from these scheduled snapshots and also in near real-time as profile attribute changes occur. For SQL segments, membership events are generated only from the scheduled snapshots. </p>",
@@ -114,6 +122,7 @@
     "UpdateCalculatedAttributeDefinition": "<p>Updates an existing calculated attribute definition. When updating the Conditions, note that increasing the date range of a calculated attribute will not trigger inclusion of historical data greater than the current date range.</p>",
     "UpdateDomain": "<p>Updates the properties of a domain, including creating or selecting a dead letter queue or an encryption key.</p> <p>After a domain is created, the name can’t be changed.</p> <p>Use this API or <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateDomain.html\">CreateDomain</a> to enable <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_GetMatches.html\">identity resolution</a>: set <code>Matching</code> to true.</p> <p>To prevent cross-service impersonation when you call this API, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/cross-service-confused-deputy-prevention.html\">Cross-service confused deputy prevention</a> for sample policies that you should apply. </p> <p>To add or remove tags on an existing Domain, see <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html\">TagResource</a>/<a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html\">UntagResource</a>.</p>",
     "UpdateDomainLayout": "<p>Updates the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>",
+    "UpdateDomainReplicaDefinition": "<p>Updates the replica definition of a domain for the specified replica Region. Only <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and <code>KmsKey</code> cannot be changed.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>",
     "UpdateEventTrigger": "<p>Update the properties of an Event Trigger.</p>",
     "UpdateProfile": "<p>Updates the properties of a profile. The ProfileId is required for updating a customer profile.</p> <p>When calling the UpdateProfile API, specifying an empty string value means that any existing value will be removed. Not specifying a string value means that any value already there will be kept.</p>",
     "UpdateRecommender": "<p>Updates the properties of an existing recommender, allowing you to modify its configuration and description.</p>"
@@ -129,6 +138,7 @@
         "AssociateStreamForSegmentsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "AssociatedSegment$SegmentName": "<p>The unique name of the segment definition. </p>",
         "BatchGetCalculatedAttributeForProfileRequest$DomainName": "<p>The unique name of the domain.</p>",
+        "BatchGetIntentForProfileRequest$DomainName": "<p>The unique name of the Customer Profiles domain.</p>",
         "BatchGetProfileRequest$DomainName": "<p>The unique name of the domain.</p>",
         "BatchPutProfileObjectErrorItem$Id": "<p>The unique identifier of the item in the batch request that failed.</p>",
         "BatchPutProfileObjectRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -139,6 +149,7 @@
         "CreateDomainLayoutRequest$DomainName": "<p>The unique name of the domain.</p>",
         "CreateDomainLayoutRequest$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "CreateDomainLayoutResponse$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
+        "CreateDomainReplicaDefinitionRequest$DomainName": "<p>The unique name of the domain.</p>",
         "CreateDomainRequest$DomainName": "<p>The unique name of the domain.</p>",
         "CreateDomainResponse$DomainName": "<p>The unique name of the domain.</p>",
         "CreateEventStreamRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -176,6 +187,7 @@
         "DeleteEventTriggerRequest$DomainName": "<p>The unique name of the domain.</p>",
         "DeleteEventTriggerRequest$EventTriggerName": "<p>The unique name of the event trigger.</p>",
         "DeleteIntegrationRequest$DomainName": "<p>The unique name of the domain.</p>",
+        "DeleteIntentDefinitionRequest$DomainName": "<p>The unique name of the Customer Profiles domain.</p>",
         "DeleteProfileKeyRequest$KeyName": "<p>A searchable identifier of a customer profile.</p>",
         "DeleteProfileKeyRequest$DomainName": "<p>The unique name of the domain.</p>",
         "DeleteProfileObjectRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -207,6 +219,7 @@
         "GetDomainLayoutRequest$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "GetDomainLayoutResponse$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "GetDomainObjectTypeRequest$DomainName": "<p>The unique name of the domain.</p>",
+        "GetDomainReplicaDefinitionRequest$DomainName": "<p>The unique name of the domain.</p>",
         "GetDomainRequest$DomainName": "<p>The unique name of the domain.</p>",
         "GetDomainResponse$DomainName": "<p>The unique name of the domain.</p>",
         "GetEventStreamRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -220,6 +233,8 @@
         "GetIdentityResolutionJobResponse$DomainName": "<p>The unique name of the domain.</p>",
         "GetIntegrationRequest$DomainName": "<p>The unique name of the domain.</p>",
         "GetIntegrationResponse$DomainName": "<p>The unique name of the domain.</p>",
+        "GetIntentDefinitionRequest$DomainName": "<p>The unique name of the Customer Profiles domain.</p>",
+        "GetIntentDefinitionResponse$DomainName": "<p>The unique name of the Customer Profiles domain.</p>",
         "GetMatchesRequest$DomainName": "<p>The unique name of the domain.</p>",
         "GetObjectTypeAttributeStatisticsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "GetProfileHistoryRecordRequest$DomainName": "<p>The unique name of the domain for which to return a profile history record.</p>",
@@ -268,6 +283,7 @@
         "ListDomainItem$DomainName": "<p>The unique name of the domain.</p>",
         "ListDomainLayoutsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListDomainObjectTypesRequest$DomainName": "<p>The unique name of the domain.</p>",
+        "ListDomainReplicaDefinitionsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListEventStreamsRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListEventTriggersRequest$DomainName": "<p>The unique name of the domain.</p>",
         "ListIdentityResolutionJobsRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -298,6 +314,8 @@
         "PutDomainObjectTypeRequest$DomainName": "<p>The unique name of the domain.</p>",
         "PutIntegrationRequest$DomainName": "<p>The unique name of the domain.</p>",
         "PutIntegrationResponse$DomainName": "<p>The unique name of the domain.</p>",
+        "PutIntentDefinitionRequest$DomainName": "<p>The unique name of the Customer Profiles domain.</p>",
+        "PutIntentDefinitionResponse$DomainName": "<p>The unique name of the Customer Profiles domain.</p>",
         "PutProfileObjectRequest$DomainName": "<p>The unique name of the domain.</p>",
         "PutProfileObjectTypeRequest$DomainName": "<p>The unique name of the domain.</p>",
         "PutProfileObjectTypeRequest$TemplateId": "<p>A unique identifier for the object template. For some attributes in the request, the service will use the default value from the object template when TemplateId is present. If these attributes are present in the request, the service may return a <code>BadRequestException</code>. These attributes include: AllowProfileCreation, SourceLastUpdatedTimestampFormat, Fields, and Keys. For example, if AllowProfileCreation is set to true when TemplateId is set, the service may return a <code>BadRequestException</code>.</p>",
@@ -330,6 +348,7 @@
         "UpdateDomainLayoutRequest$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateDomainLayoutRequest$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
         "UpdateDomainLayoutResponse$LayoutDefinitionName": "<p>The unique name of the layout.</p>",
+        "UpdateDomainReplicaDefinitionRequest$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateDomainRequest$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateDomainResponse$DomainName": "<p>The unique name of the domain.</p>",
         "UpdateEventTriggerRequest$DomainName": "<p>The unique name of the domain.</p>",
@@ -432,7 +451,8 @@
       "refs": {
         "CreateRecommenderFilterResponse$RecommenderFilterArn": "<p>The Amazon Resource Name (ARN) of the recommender filter.</p>",
         "CreateRecommenderResponse$RecommenderArn": "<p>The ARN of the recommender</p>",
-        "CreateRecommenderSchemaResponse$RecommenderSchemaArn": "<p>The Amazon Resource Name (ARN) of the recommender schema.</p>"
+        "CreateRecommenderSchemaResponse$RecommenderSchemaArn": "<p>The Amazon Resource Name (ARN) of the recommender schema.</p>",
+        "PutIntentDefinitionResponse$IntentDefinitionArn": "<p>The Amazon Resource Name of the intent definition.</p>"
       }
     },
     "AssociateStreamForSegmentsRequest": {
@@ -575,6 +595,20 @@
       "refs": {}
     },
     "BatchGetCalculatedAttributeForProfileResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetIntentForProfileRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetIntentForProfileRequestKeyNameString": {
+      "base": null,
+      "refs": {
+        "BatchGetIntentForProfileRequest$KeyName": "<p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys\">Key definitions in Customer Profiles object type mappings</a>.</p>"
+      }
+    },
+    "BatchGetIntentForProfileResponse": {
       "base": null,
       "refs": {}
     },
@@ -745,6 +779,10 @@
         "UpdateCalculatedAttributeDefinitionResponse$Conditions": "<p>The conditions including range, object count, and threshold for the calculated attribute.</p>"
       }
     },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource.</p>",
+      "refs": {}
+    },
     "ConflictResolution": {
       "base": "<p>How the auto-merging process should resolve conflicts between different profiles.</p>",
       "refs": {
@@ -819,6 +857,14 @@
       "refs": {}
     },
     "CreateDomainLayoutResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDomainReplicaDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDomainReplicaDefinitionResponse": {
       "base": null,
       "refs": {}
     },
@@ -1037,6 +1083,14 @@
       "refs": {}
     },
     "DeleteIntegrationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIntentDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteIntentDefinitionResponse": {
       "base": null,
       "refs": {}
     },
@@ -1272,6 +1326,21 @@
         "DomainObjectTypesList$member": null
       }
     },
+    "DomainReplicaDefinition": {
+      "base": "<p>The configuration for replicating a domain to a replica Region.</p>",
+      "refs": {
+        "CreateDomainReplicaDefinitionResponse$DomainReplicaDefinition": "<p>The replica definition that was created.</p>",
+        "DomainReplicaDefinitionList$member": null,
+        "GetDomainReplicaDefinitionResponse$DomainReplicaDefinition": "<p>The replica definition for the specified Region.</p>",
+        "UpdateDomainReplicaDefinitionResponse$DomainReplicaDefinition": "<p>The updated replica definition.</p>"
+      }
+    },
+    "DomainReplicaDefinitionList": {
+      "base": null,
+      "refs": {
+        "ListDomainReplicaDefinitionsResponse$DomainReplicaDefinitions": "<p>The replica definitions of the domain.</p>"
+      }
+    },
     "DomainStats": {
       "base": "<p>Usage-specific statistics about the domain.</p>",
       "refs": {
@@ -1445,7 +1514,9 @@
     "EventTriggerLogicalOperator": {
       "base": null,
       "refs": {
-        "EventTriggerCondition$LogicalOperator": "<p>The operator used to combine multiple dimensions.</p>"
+        "EventTriggerCondition$LogicalOperator": "<p>The operator used to combine multiple dimensions.</p>",
+        "IntentFilterDefinition$LogicalOperator": "<p>The operator used to combine the groups.</p>",
+        "IntentFilterGroup$LogicalOperator": "<p>The operator used to combine the conditions in the group.</p>"
       }
     },
     "EventTriggerNames": {
@@ -1664,6 +1735,14 @@
       "base": null,
       "refs": {}
     },
+    "GetDomainReplicaDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDomainReplicaDefinitionResponse": {
+      "base": null,
+      "refs": {}
+    },
     "GetDomainRequest": {
       "base": null,
       "refs": {}
@@ -1701,6 +1780,14 @@
       "refs": {}
     },
     "GetIntegrationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIntentDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetIntentDefinitionResponse": {
       "base": null,
       "refs": {}
     },
@@ -1978,6 +2065,162 @@
         "ListIntegrationsResponse$Items": "<p>The list of ListIntegrations instances.</p>"
       }
     },
+    "Intent": {
+      "base": "<p>Identifies an intent by its intent domain and intent type.</p>",
+      "refs": {
+        "IntentFilterCondition$Intent": "<p>The intent to evaluate.</p>"
+      }
+    },
+    "IntentConfig": {
+      "base": "<p>The configuration of a single intent type. Specify exactly one member.</p>",
+      "refs": {
+        "IntentConfigList$member": null
+      }
+    },
+    "IntentConfigList": {
+      "base": null,
+      "refs": {
+        "GetIntentDefinitionResponse$Intents": "<p>The intent configurations of the intent definition.</p>",
+        "PutIntentDefinitionRequest$Intents": "<p>A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.</p>",
+        "PutIntentDefinitionResponse$Intents": "<p>The intent configurations of the intent definition.</p>"
+      }
+    },
+    "IntentDomain": {
+      "base": null,
+      "refs": {
+        "BatchGetIntentForProfileRequest$IntentDomain": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+        "DeleteIntentDefinitionRequest$IntentDomain": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+        "GetIntentDefinitionRequest$IntentDomain": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+        "GetIntentDefinitionResponse$IntentDomain": "<p>The intent domain of the intent definition.</p>",
+        "Intent$IntentDomain": "<p>The intent domain of the intent. The only supported value is <code>DEFAULT</code>.</p>",
+        "IntentTypeGroup$IntentDomain": "<p>The intent domain.</p>",
+        "ListIntentTypesRequest$IntentDomain": "<p>The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.</p>",
+        "PutIntentDefinitionRequest$IntentDomain": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+        "PutIntentDefinitionResponse$IntentDomain": "<p>The intent domain of the intent definition.</p>"
+      }
+    },
+    "IntentError": {
+      "base": "<p>An error for an intent type that couldn't be generated.</p>",
+      "refs": {
+        "IntentErrorList$member": null
+      }
+    },
+    "IntentErrorCode": {
+      "base": "<p>Error codes for intents that couldn't be generated.</p>",
+      "refs": {
+        "IntentError$Code": "<p>The error code that describes why the intent couldn't be generated.</p>"
+      }
+    },
+    "IntentErrorList": {
+      "base": "<p>A list of errors for intents that couldn't be generated.</p>",
+      "refs": {
+        "BatchGetIntentForProfileResponse$Errors": "<p>A list of errors for the requested intent types that couldn't be generated. The list is empty if every requested intent was generated.</p>"
+      }
+    },
+    "IntentErrorMessageString": {
+      "base": null,
+      "refs": {
+        "IntentError$Message": "<p>A message that describes the error.</p>"
+      }
+    },
+    "IntentFilterComparisonOperator": {
+      "base": null,
+      "refs": {
+        "IntentFilterCondition$ComparisonOperator": "<p>The operator used to compare the intent against the values. For <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code>, use <code>INCLUSIVE</code>, <code>EXCLUSIVE</code>, <code>EQUAL</code>, <code>GREATER_THAN</code>, <code>GREATER_THAN_OR_EQUAL</code>, <code>LESS_THAN</code>, or <code>LESS_THAN_OR_EQUAL</code>. For <code>LAST_SEARCH_INTENT</code>, use <code>CONTAINS</code>.</p>"
+      }
+    },
+    "IntentFilterCondition": {
+      "base": "<p>A condition that an intent of a profile must meet.</p>",
+      "refs": {
+        "IntentFilterConditions$member": null
+      }
+    },
+    "IntentFilterConditions": {
+      "base": null,
+      "refs": {
+        "IntentFilterGroup$Conditions": "<p>A list of intent conditions. You can specify up to 5 conditions, and each intent type can appear at most once in a group.</p>"
+      }
+    },
+    "IntentFilterDefinition": {
+      "base": "<p>Defines a filter on the intents of a profile. An event trigger with an intent filter triggers the destination only for profiles whose intents meet the filter.</p>",
+      "refs": {
+        "CreateEventTriggerRequest$IntentFilterDefinition": "<p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>",
+        "CreateEventTriggerResponse$IntentFilterDefinition": "<p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>",
+        "GetEventTriggerResponse$IntentFilterDefinition": "<p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>",
+        "UpdateEventTriggerRequest$IntentFilterDefinition": "<p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>",
+        "UpdateEventTriggerResponse$IntentFilterDefinition": "<p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>"
+      }
+    },
+    "IntentFilterGroup": {
+      "base": "<p>A group of intent conditions that are combined using a logical operator.</p>",
+      "refs": {
+        "IntentFilterGroups$member": null
+      }
+    },
+    "IntentFilterGroups": {
+      "base": null,
+      "refs": {
+        "IntentFilterDefinition$Groups": "<p>A list of groups of intent conditions. Only one group is supported.</p>"
+      }
+    },
+    "IntentFilterValues": {
+      "base": null,
+      "refs": {
+        "IntentFilterCondition$Values": "<p>A list of values used for comparison. For <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code>, specify exactly one value, <code>HIGH</code> or <code>LOW</code>. For <code>LAST_SEARCH_INTENT</code>, specify up to 10 search phrases. The condition is met if the last search intent of the profile contains any of the phrases.</p>"
+      }
+    },
+    "IntentResult": {
+      "base": "<p>An intent generated for a profile.</p>",
+      "refs": {
+        "IntentResultList$member": null
+      }
+    },
+    "IntentResultList": {
+      "base": "<p>List of successfully resolved intent results.</p>",
+      "refs": {
+        "BatchGetIntentForProfileResponse$Intents": "<p>A list of the intents that were generated. The list is empty if no intent could be generated.</p>"
+      }
+    },
+    "IntentType": {
+      "base": null,
+      "refs": {
+        "Intent$Type": "<p>The intent type. You can use <code>PRICE_SENSITIVITY</code>, <code>UPGRADE_UPSELL_PROPENSITY</code>, or <code>LAST_SEARCH_INTENT</code>. <code>WEB_SESSION_SUMMARY</code> can't be used in an intent filter.</p>",
+        "IntentError$IntentType": "<p>The intent type that couldn't be generated.</p>",
+        "IntentResult$IntentType": "<p>The intent type.</p>",
+        "IntentTypeInfo$IntentType": "<p>The intent type.</p>",
+        "IntentTypeList$member": null
+      }
+    },
+    "IntentTypeGroup": {
+      "base": "<p>The intent types that are available for an intent domain.</p>",
+      "refs": {
+        "IntentTypeGroupList$member": null
+      }
+    },
+    "IntentTypeGroupList": {
+      "base": null,
+      "refs": {
+        "ListIntentTypesResponse$Items": "<p>A list of intent types, grouped by intent domain.</p>"
+      }
+    },
+    "IntentTypeInfo": {
+      "base": "<p>Information about an intent type.</p>",
+      "refs": {
+        "IntentTypeInfoList$member": null
+      }
+    },
+    "IntentTypeInfoList": {
+      "base": null,
+      "refs": {
+        "IntentTypeGroup$Types": "<p>The intent types that are available for the intent domain.</p>"
+      }
+    },
+    "IntentTypeList": {
+      "base": "<p>The intent types that can be requested and returned.</p>",
+      "refs": {
+        "BatchGetIntentForProfileRequest$Intents": "<p>A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in <code>Errors</code> with the <code>INTENT_NOT_ENABLED</code> error code.</p>"
+      }
+    },
     "InternalServerException": {
       "base": "<p>An internal service error occurred.</p>",
       "refs": {}
@@ -2024,6 +2267,18 @@
         "PutProfileObjectTypeResponse$Keys": "<p>A list of unique keys that can be used to map data to the profile.</p>"
       }
     },
+    "KeyValueMember": {
+      "base": null,
+      "refs": {
+        "KeyValues$member": null
+      }
+    },
+    "KeyValues": {
+      "base": null,
+      "refs": {
+        "BatchGetIntentForProfileRequest$KeyValues": "<p>A list of key values. Provide one value for each field of the search key.</p>"
+      }
+    },
     "KeyValuesList": {
       "base": null,
       "refs": {
@@ -2034,6 +2289,12 @@
       "base": null,
       "refs": {
         "FlowDefinition$KmsArn": "<p>The Amazon Resource Name of the AWS Key Management Service (KMS) key you provide for encryption.</p>"
+      }
+    },
+    "LastSearchIntentConfig": {
+      "base": "<p>The configuration of the <code>LAST_SEARCH_INTENT</code> intent type.</p>",
+      "refs": {
+        "IntentConfig$LastSearchIntentConfig": "<p>The configuration of the <code>LAST_SEARCH_INTENT</code> intent type.</p>"
       }
     },
     "LayoutItem": {
@@ -2117,6 +2378,14 @@
       "base": null,
       "refs": {}
     },
+    "ListDomainReplicaDefinitionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDomainReplicaDefinitionsResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListDomainsRequest": {
       "base": null,
       "refs": {}
@@ -2160,6 +2429,20 @@
       "refs": {}
     },
     "ListIntegrationsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntentTypesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListIntentTypesRequestMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListIntentTypesRequest$MaxResults": "<p>The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.</p>"
+      }
+    },
+    "ListIntentTypesResponse": {
       "base": null,
       "refs": {}
     },
@@ -2610,6 +2893,12 @@
         "EngagementPreferences$Phone": "<p>A list of phone-related contact preferences</p>"
       }
     },
+    "PriceSensitivityConfig": {
+      "base": "<p>The configuration of the <code>PRICE_SENSITIVITY</code> intent type.</p>",
+      "refs": {
+        "IntentConfig$PriceSensitivityConfig": "<p>The configuration of the <code>PRICE_SENSITIVITY</code> intent type.</p>"
+      }
+    },
     "Profile": {
       "base": "<p>The standard profile of a customer.</p>",
       "refs": {
@@ -2783,6 +3072,14 @@
       "refs": {}
     },
     "PutIntegrationResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "PutIntentDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "PutIntentDefinitionResponse": {
       "base": null,
       "refs": {}
     },
@@ -3577,6 +3874,8 @@
         "PutDomainObjectTypeResponse$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "PutIntegrationRequest$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "PutIntegrationResponse$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
+        "PutIntentDefinitionRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a <code>BadRequestException</code>.</p>",
+        "PutIntentDefinitionResponse$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "PutProfileObjectTypeRequest$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "PutProfileObjectTypeResponse$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "RecommenderFilterSummary$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
@@ -3731,6 +4030,14 @@
       "base": null,
       "refs": {}
     },
+    "UpdateDomainReplicaDefinitionRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateDomainReplicaDefinitionResponse": {
+      "base": null,
+      "refs": {}
+    },
     "UpdateDomainRequest": {
       "base": null,
       "refs": {}
@@ -3762,6 +4069,12 @@
     "UpdateRecommenderResponse": {
       "base": null,
       "refs": {}
+    },
+    "UpgradeUpsellPropensityConfig": {
+      "base": "<p>The configuration of the <code>UPGRADE_UPSELL_PROPENSITY</code> intent type.</p>",
+      "refs": {
+        "IntentConfig$UpgradeUpsellPropensityConfig": "<p>The configuration of the <code>UPGRADE_UPSELL_PROPENSITY</code> intent type.</p>"
+      }
     },
     "UploadJobItem": {
       "base": "<p>The summary information for an individual upload job. </p>",
@@ -3818,6 +4131,12 @@
         "AttributeDimension$Values": "<p>The values to apply the DimensionType on. To reference a calculated attribute or profile attribute as a dynamic value, use handlebar notation: <code>{{_profile.ProfileAttributeName}}</code> or <code>{{_calculated_attribute.CalculatedAttributeName}}</code>.</p>",
         "CalculatedAttributeDimension$Values": "<p>The values to apply the DimensionType with. To reference a calculated attribute or profile attribute as a dynamic value, use handlebar notation: <code>{{_profile.ProfileAttributeName}}</code> or <code>{{_calculated_attribute.CalculatedAttributeName}}</code>.</p>",
         "ProfileDimension$Values": "<p>The values to apply the DimensionType on. To reference a calculated attribute or profile attribute as a dynamic value, use handlebar notation: <code>{{_profile.ProfileAttributeName}}</code> or <code>{{_calculated_attribute.CalculatedAttributeName}}</code>.</p>"
+      }
+    },
+    "WebSessionSummaryConfig": {
+      "base": "<p>The configuration of the <code>WEB_SESSION_SUMMARY</code> intent type.</p>",
+      "refs": {
+        "IntentConfig$WebSessionSummaryConfig": "<p>The configuration of the <code>WEB_SESSION_SUMMARY</code> intent type.</p>"
       }
     },
     "WorkflowAttributes": {
@@ -3885,6 +4204,15 @@
         "AttributeMap$key": null
       }
     },
+    "awsRegion": {
+      "base": null,
+      "refs": {
+        "CreateDomainReplicaDefinitionRequest$Region": "<p>The Region to replicate the domain to. If you call this API in US East (N. Virginia), this must be US West (Oregon), and the other way around.</p>",
+        "DomainReplicaDefinition$Region": "<p>The Region that the domain is replicated to.</p>",
+        "GetDomainReplicaDefinitionRequest$Region": "<p>The replica Region of the definition to return.</p>",
+        "UpdateDomainReplicaDefinitionRequest$Region": "<p>The replica Region of the definition to update.</p>"
+      }
+    },
     "boolean": {
       "base": null,
       "refs": {
@@ -3927,9 +4255,11 @@
     "encryptionKey": {
       "base": null,
       "refs": {
+        "CreateDomainReplicaDefinitionRequest$KmsKey": "<p>The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt the domain's data in the replica Region. You cannot change this value after the replica definition is created.</p>",
         "CreateDomainRequest$DefaultEncryptionKey": "<p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>",
         "CreateDomainResponse$DefaultEncryptionKey": "<p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>",
         "CreateSegmentSnapshotRequest$EncryptionKey": "<p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the exported segment.</p>",
+        "DomainReplicaDefinition$KmsKey": "<p>The customer managed AWS Key Management Service key ARN in the replica Region that is used to encrypt the domain's data in the replica Region.</p>",
         "GetDomainObjectTypeResponse$EncryptionKey": "<p>The customer provided KMS key used to encrypt this type of domain object.</p>",
         "GetDomainResponse$DefaultEncryptionKey": "<p>The default encryption key, which is an AWS managed key, is used when no specific type of encryption key is specified. It is used to encrypt all data before it is placed in permanent or semi-permanent storage.</p>",
         "GetProfileObjectTypeResponse$EncryptionKey": "<p>The customer-provided key to encrypt the profile object that will be created in this profile object type.</p>",
@@ -4014,6 +4344,7 @@
         "ListCalculatedAttributesForProfileRequest$MaxResults": "<p>The maximum number of calculated attributes returned per page.</p>",
         "ListDomainLayoutsRequest$MaxResults": "<p>The maximum number of objects returned per page.</p>",
         "ListDomainObjectTypesRequest$MaxResults": "<p>The maximum number of domain object types returned per page.</p>",
+        "ListDomainReplicaDefinitionsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "ListDomainsRequest$MaxResults": "<p>The maximum number of objects returned per page.</p>",
         "ListEventStreamsRequest$MaxResults": "<p>The maximum number of objects returned per page.</p>",
         "ListEventTriggersRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
@@ -4057,6 +4388,7 @@
       "refs": {
         "AccessDeniedException$Message": null,
         "BadRequestException$Message": null,
+        "ConflictException$Message": null,
         "DeleteDomainLayoutResponse$Message": "<p>A message that indicates the delete request is done.</p>",
         "DeleteDomainResponse$Message": "<p>A message that indicates the delete request is done.</p>",
         "DeleteEventTriggerResponse$Message": "<p>A message that indicates the delete request is done.</p>",
@@ -4103,17 +4435,21 @@
         "DataStoreResponse$Enabled": "<p>True if data store is enabled for this domain</p>",
         "GetCalculatedAttributeDefinitionResponse$UseHistoricalData": "<p>Whether historical data ingested before the Calculated Attribute was created should be included in calculations.</p>",
         "GetIntegrationResponse$IsUnstructured": "<p>Boolean that shows if the Flow that's associated with the Integration is created in Amazon Appflow, or with ObjectTypeName equals _unstructured via API/CLI in flowDefinition.</p>",
+        "LastSearchIntentConfig$Enabled": "<p>Whether the intent type is enabled.</p>",
         "ListAccountIntegrationsRequest$IncludeHidden": "<p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>",
         "ListCalculatedAttributeDefinitionItem$UseHistoricalData": "<p>Whether historical data ingested before the Calculated Attribute was created should be included in calculations.</p>",
         "ListIntegrationItem$IsUnstructured": "<p>Boolean that shows if the Flow that's associated with the Integration is created in Amazon Appflow, or with ObjectTypeName equals _unstructured via API/CLI in flowDefinition.</p>",
         "ListIntegrationsRequest$IncludeHidden": "<p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>",
         "MatchingRequest$Enabled": "<p>The flag that enables the matching process of duplicate profiles.</p>",
         "MatchingResponse$Enabled": "<p>The flag that enables the matching process of duplicate profiles.</p>",
+        "PriceSensitivityConfig$Enabled": "<p>Whether the intent type is enabled.</p>",
         "PutIntegrationResponse$IsUnstructured": "<p>Boolean that shows if the Flow that's associated with the Integration is created in Amazon Appflow, or with ObjectTypeName equals _unstructured via API/CLI in flowDefinition.</p>",
         "RecommendationDiversityConfig$Enabled": "<p>Whether diversity-aware recommendations are enabled for this request.</p>",
         "RuleBasedMatchingRequest$Enabled": "<p>The flag that enables the rule-based matching process of duplicate profiles.</p>",
         "RuleBasedMatchingResponse$Enabled": "<p>The flag that enables the rule-based matching process of duplicate profiles.</p>",
-        "UpdateCalculatedAttributeDefinitionResponse$UseHistoricalData": "<p>Whether historical data ingested before the Calculated Attribute was created should be included in calculations.</p>"
+        "UpdateCalculatedAttributeDefinitionResponse$UseHistoricalData": "<p>Whether historical data ingested before the Calculated Attribute was created should be included in calculations.</p>",
+        "UpgradeUpsellPropensityConfig$Enabled": "<p>Whether the intent type is enabled.</p>",
+        "WebSessionSummaryConfig$Enabled": "<p>Whether the intent type is enabled.</p>"
       }
     },
     "optionalLong": {
@@ -4243,6 +4579,7 @@
         "CreateProfileRequest$BusinessEmailAddress": "<p>The customer’s business email address.</p>",
         "CreateProfileRequest$PartyTypeString": "<p>An alternative to <code>PartyType</code> which accepts any string as input.</p>",
         "CreateProfileRequest$GenderString": "<p>An alternative to <code>Gender</code> which accepts any string as input.</p>",
+        "IntentResult$Value": "<p>The classification of the intent, such as <code>HIGH</code> or <code>LOW</code>. This is returned for the <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code> intent types.</p>",
         "Profile$AccountNumber": "<p>An account number that you have assigned to the customer.</p>",
         "Profile$BusinessName": "<p>The name of the customer’s business.</p>",
         "Profile$FirstName": "<p>The customer’s first name.</p>",
@@ -4266,6 +4603,7 @@
         "CreateSegmentDefinitionRequest$Description": "<p>The description of the segment definition.</p>",
         "CreateSegmentDefinitionResponse$Description": "<p>The description of the segment definition.</p>",
         "GetSegmentDefinitionResponse$Description": "<p>The description of the segment definition.</p>",
+        "IntentResult$Summary": "<p>A natural language summary of the intent. This is returned for the <code>WEB_SESSION_SUMMARY</code> and <code>LAST_SEARCH_INTENT</code> intent types.</p>",
         "SegmentDefinitionItem$Description": "<p>The description of the segment definition.</p>"
       }
     },
@@ -4312,9 +4650,12 @@
     "sqsQueueUrl": {
       "base": null,
       "refs": {
+        "CreateDomainReplicaDefinitionRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.</p>",
         "CreateDomainRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>",
         "CreateDomainResponse$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications.</p>",
+        "DomainReplicaDefinition$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.</p>",
         "GetDomainResponse$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications.</p>",
+        "UpdateDomainReplicaDefinitionRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications. To remove the dead letter queue, specify an empty string.</p>",
         "UpdateDomainRequest$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications. If specified as an empty string, it will clear any existing value. You must set up a policy on the DeadLetterQueue for the SendMessage operation to enable Amazon Connect Customer Profiles to send messages to the DeadLetterQueue.</p>",
         "UpdateDomainResponse$DeadLetterQueueUrl": "<p>The URL of the SQS dead letter queue, which is used for reporting errors associated with ingesting data from third party applications.</p>"
       }
@@ -4381,6 +4722,8 @@
         "CalculatedAttributeValue$IsDataPartial": "<p>Indicates whether the calculated attribute's value is based on partial data. If the data is partial, it is set to true.</p>",
         "CalculatedAttributeValue$Value": "<p>The value of the calculated attribute.</p>",
         "CandidateIdList$member": null,
+        "ConflictException$ResourceId": "<p>The identifier of the resource that caused the conflict, if available.</p>",
+        "ConflictException$ResourceType": "<p>The type of the resource that caused the conflict, if available.</p>",
         "ConflictResolution$SourceName": "<p>The <code>ObjectType</code> name that is used to resolve profile merging conflicts when choosing <code>SOURCE</code> as the <code>ConflictResolvingModel</code>.</p>",
         "ContactPreference$KeyValue": "<p>The key value used to look up profile based off the keyName.</p>",
         "CreateDomainLayoutResponse$Version": "<p>The version used to create layout.</p>",
@@ -4425,6 +4768,7 @@
         "GetStreamForSegmentsResponse$FailureReason": "<p>The reason why the stream is in an unhealthy state, if applicable. </p>",
         "GetUploadJobResponse$DisplayName": "<p>The unique name of the upload job. Could be a file name to identify the upload job. </p>",
         "GetWorkflowResponse$ErrorDescription": "<p>Workflow error messages during execution (if any).</p>",
+        "IntentFilterValues$member": null,
         "KeyValuesList$member": null,
         "ListAccountIntegrationsRequest$Uri": "<p>The URI of the S3 bucket or any other type of data source.</p>",
         "ListCalculatedAttributeForProfileItem$IsDataPartial": "<p>Indicates whether the calculated attribute’s value is based on partial data. If data is partial, it is set to true.</p>",
@@ -4495,6 +4839,7 @@
         "EventTriggerSummaryItem$Description": "<p>The description of the event trigger.</p>",
         "GetUploadJobPathResponse$ClientToken": "<p>The plaintext data key used to encrypt the upload file. </p> <p>To persist to the pre-signed url, use the client token and MD5 client token as header. The required headers are as follows: </p> <ul> <li> <p>x-amz-server-side-encryption-customer-key: Client Token </p> </li> <li> <p>x-amz-server-side-encryption-customer-key-MD5: MD5 Client Token </p> </li> <li> <p>x-amz-server-side-encryption-customer-algorithm: AES256 </p> </li> </ul>",
         "GetUploadJobResponse$UniqueKey": "<p>The unique key columns used for de-duping the keys in the upload job. </p>",
+        "IntentTypeInfo$Description": "<p>A description of the intent type.</p>",
         "ListProfileObjectTypeItem$Description": "<p>Description of the profile object type.</p>",
         "ObjectAttribute$Source": "<p>An attribute contained within a source object.</p>",
         "ObjectTypeField$Source": "<p>A field of a ProfileObject. For example: _source.FirstName, where “_source” is a ProfileObjectType of a Zendesk user and “FirstName” is a field in that ObjectType.</p>",
@@ -4526,6 +4871,8 @@
         "DestinationSummary$UnhealthySince": "<p>The timestamp when the status last changed to <code>UNHEALHY</code>.</p>",
         "DomainObjectTypesListItem$CreatedAt": "<p>The timestamp of when the domain object type was created.</p>",
         "DomainObjectTypesListItem$LastUpdatedAt": "<p>The timestamp of when the domain object type was most recently edited.</p>",
+        "DomainReplicaDefinition$CreatedAt": "<p>The timestamp of when the replica definition was created.</p>",
+        "DomainReplicaDefinition$LastUpdatedAt": "<p>The timestamp of when the replica definition was most recently updated.</p>",
         "EventStreamDestinationDetails$UnhealthySince": "<p>The timestamp when the status last changed to <code>UNHEALHY</code>.</p>",
         "EventStreamSummary$StoppedSince": "<p>The timestamp when the <code>State</code> changed to <code>STOPPED</code>.</p>",
         "EventTriggerSummaryItem$CreatedAt": "<p>The timestamp of when the event trigger was created.</p>",
@@ -4549,6 +4896,8 @@
         "GetIdentityResolutionJobResponse$JobExpirationTime": "<p>The timestamp of when the Identity Resolution Job will expire.</p>",
         "GetIntegrationResponse$CreatedAt": "<p>The timestamp of when the domain was created.</p>",
         "GetIntegrationResponse$LastUpdatedAt": "<p>The timestamp of when the domain was most recently edited.</p>",
+        "GetIntentDefinitionResponse$CreatedAt": "<p>The timestamp of when the intent definition was created.</p>",
+        "GetIntentDefinitionResponse$LastUpdatedAt": "<p>The timestamp of when the intent definition was most recently updated.</p>",
         "GetMatchesResponse$MatchGenerationDate": "<p>The timestamp this version of Match Result generated.</p>",
         "GetObjectTypeAttributeStatisticsResponse$CalculatedAt": "<p>Time when this statistics was calculated.</p>",
         "GetProfileHistoryRecordResponse$CreatedAt": "<p>The timestamp of when the profile history record was created.</p>",
@@ -4596,6 +4945,8 @@
         "PutDomainObjectTypeResponse$LastUpdatedAt": "<p>The timestamp of when the domain object type was most recently edited.</p>",
         "PutIntegrationResponse$CreatedAt": "<p>The timestamp of when the domain was created.</p>",
         "PutIntegrationResponse$LastUpdatedAt": "<p>The timestamp of when the domain was most recently edited.</p>",
+        "PutIntentDefinitionResponse$CreatedAt": "<p>The timestamp of when the intent definition was created.</p>",
+        "PutIntentDefinitionResponse$LastUpdatedAt": "<p>The timestamp of when the intent definition was most recently updated.</p>",
         "PutProfileObjectTypeResponse$CreatedAt": "<p>The timestamp of when the domain was created.</p>",
         "PutProfileObjectTypeResponse$LastUpdatedAt": "<p>The timestamp of when the domain was most recently edited.</p>",
         "PutSegmentSubscriptionResponse$StartedAt": "<p>The timestamp of when the subscription was started. </p>",
@@ -4641,6 +4992,8 @@
         "ListDomainLayoutsResponse$NextToken": "<p>Identifies the next page of results to return.</p>",
         "ListDomainObjectTypesRequest$NextToken": "<p>The pagination token from the previous call to ListDomainObjectTypes.</p>",
         "ListDomainObjectTypesResponse$NextToken": "<p>The pagination token from the previous call to ListDomainObjectTypes.</p>",
+        "ListDomainReplicaDefinitionsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "ListDomainReplicaDefinitionsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListDomainsRequest$NextToken": "<p>The pagination token from the previous ListDomain API call.</p>",
         "ListDomainsResponse$NextToken": "<p>The pagination token from the previous ListDomains API call.</p>",
         "ListEventStreamsRequest$NextToken": "<p>Identifies the next page of results to return.</p>",
@@ -4651,6 +5004,8 @@
         "ListIdentityResolutionJobsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListIntegrationsRequest$NextToken": "<p>The pagination token from the previous ListIntegrations API call.</p>",
         "ListIntegrationsResponse$NextToken": "<p>The pagination token from the previous ListIntegrations API call.</p>",
+        "ListIntentTypesRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "ListIntentTypesResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListObjectTypeAttributeValuesRequest$NextToken": "<p>The pagination token from the previous call.</p>",
         "ListObjectTypeAttributeValuesResponse$NextToken": "<p>The pagination token from the previous call to call ListObjectTypeAttributeValues. </p>",
         "ListObjectTypeAttributesRequest$NextToken": "<p>The pagination token from the previous call. </p>",

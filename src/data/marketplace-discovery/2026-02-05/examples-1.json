@@ -596,6 +596,21 @@
             "pricingModelType": "CONTRACT"
           },
           "replacementAgreementId": "agmt-sampleId",
+          "sellerComplianceDocuments": {
+            "IN": [
+              {
+                "value": "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-trc.pdf",
+                "contentType": "LINK",
+                "displayName": "Tax Residency Certificate",
+                "documentType": "IN_TAX_RESIDENCY_CERTIFICATE"
+              },
+              {
+                "value": "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-npe.pdf",
+                "contentType": "LINK",
+                "documentType": "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"
+              }
+            ]
+          },
           "sellerOfRecord": {
             "displayName": "sample contract seller",
             "sellerProfileId": "seller-sampleContractId"
@@ -603,6 +618,61 @@
         },
         "id": "example-1",
         "title": "Invoke GetOffer for Contract Pricing offer"
+      },
+      {
+        "input": {
+          "locale": "en-US",
+          "offerId": "offer-sampleContractId"
+        },
+        "output": {
+          "agreementProposalId": "at-sampleToken",
+          "amendmentAgreementId": "agmt-sampleId",
+          "associatedEntities": [
+            {
+              "offerSet": {
+                "offerSetId": "offerset-sampleId",
+                "sellerOfRecord": {
+                  "displayName": "sample contract seller",
+                  "sellerProfileId": "seller-sampleContractId"
+                }
+              },
+              "product": {
+                "manufacturer": {
+                  "displayName": "sample contract seller",
+                  "sellerProfileId": "seller-sampleContractId"
+                },
+                "productId": "prod-sampleContractId",
+                "productName": "sample contract product"
+              }
+            }
+          ],
+          "availableFromTime": "2023-01-01T00:00:00.000Z",
+          "badges": [
+            {
+              "badgeType": "PRIVATE_PRICING",
+              "displayName": "Private Pricing"
+            },
+            {
+              "badgeType": "AMENDMENT",
+              "displayName": "Amendment"
+            }
+          ],
+          "catalog": "AWSMarketplace",
+          "expirationTime": "2023-10-08T21:40:43.644Z",
+          "locale": "en-US",
+          "offerId": "offer-sampleContractId",
+          "offerName": "sample contract offer",
+          "pricingModel": {
+            "displayName": "Contract",
+            "pricingModelType": "CONTRACT"
+          },
+          "sellerOfRecord": {
+            "displayName": "sample contract seller",
+            "sellerProfileId": "seller-sampleContractId"
+          }
+        },
+        "id": "example-2",
+        "title": "Invoke GetOffer for an amendment offer"
       },
       {
         "input": {
@@ -644,7 +714,7 @@
             "sellerProfileId": "seller-sampleUsageId"
           }
         },
-        "id": "example-2",
+        "id": "example-3",
         "title": "Invoke GetOffer for Usage Pricing offer"
       },
       {
@@ -682,7 +752,7 @@
             "sellerProfileId": "seller-sampleByolId"
           }
         },
-        "id": "example-3",
+        "id": "example-4",
         "title": "Invoke GetOffer for BYOL Pricing offer"
       },
       {
@@ -720,7 +790,7 @@
             "sellerProfileId": "seller-sampleFreeId"
           }
         },
-        "id": "example-4",
+        "id": "example-5",
         "title": "Invoke GetOffer for FREE Pricing offer"
       }
     ],
@@ -1290,13 +1360,41 @@
                 "type": "VariablePaymentTerm",
                 "currencyCode": "USD",
                 "id": "term-variable-001",
-                "maxTotalChargeAmount": "10000.00"
+                "maxTotalChargeAmount": "10000.00",
+                "paymentRequestApprovalStrategies": [
+                  "AUTO_APPROVE_ON_EXPIRATION",
+                  "WAIT_FOR_APPROVAL"
+                ]
               }
             }
           ]
         },
         "id": "example-7",
         "title": "GetOfferTerms for variable payment"
+      },
+      {
+        "input": {
+          "locale": "en-US",
+          "offerId": "offer-sampleVariableAutoApproveId"
+        },
+        "output": {
+          "locale": "en-US",
+          "offerTerms": [
+            {
+              "variablePaymentTerm": {
+                "type": "VariablePaymentTerm",
+                "currencyCode": "USD",
+                "id": "term-variable-002",
+                "maxTotalChargeAmount": "10000.00",
+                "paymentRequestApprovalStrategies": [
+                  "AUTO_APPROVE_ON_CREATION"
+                ]
+              }
+            }
+          ]
+        },
+        "id": "example-8",
+        "title": "GetOfferTerms for variable payment with payment requests approved on creation"
       },
       {
         "input": {
@@ -1346,7 +1444,7 @@
             }
           ]
         },
-        "id": "example-8",
+        "id": "example-9",
         "title": "GetOfferTerms for renewal term"
       },
       {
@@ -1372,7 +1470,7 @@
             }
           ]
         },
-        "id": "example-9",
+        "id": "example-10",
         "title": "GetOfferTerms for renewal term with fixed percentage"
       },
       {
@@ -1393,7 +1491,7 @@
             }
           ]
         },
-        "id": "example-10",
+        "id": "example-11",
         "title": "GetOfferTerms for renewal term with identical pricing (no price increase)"
       },
       {
@@ -1413,7 +1511,7 @@
             }
           ]
         },
-        "id": "example-11",
+        "id": "example-12",
         "title": "GetOfferTerms for support term"
       },
       {
@@ -1435,7 +1533,7 @@
             }
           ]
         },
-        "id": "example-12",
+        "id": "example-13",
         "title": "GetOfferTerms for validity term with dates"
       },
       {
@@ -1455,7 +1553,7 @@
             }
           ]
         },
-        "id": "example-13",
+        "id": "example-14",
         "title": "GetOfferTerms for net payment term"
       }
     ],
@@ -2203,6 +2301,28 @@
         },
         "id": "example-12",
         "title": "List SageMaker Model Fulfillment Options"
+      },
+      {
+        "input": {
+          "locale": "en-US",
+          "productId": "prod-sampleEcrPublicId"
+        },
+        "output": {
+          "fulfillmentOptions": [
+            {
+              "ecrPublicFulfillmentOption": {
+                "fulfillmentOptionDisplayName": "ECR Public",
+                "fulfillmentOptionId": "fo-sampleEcrPublicId",
+                "fulfillmentOptionType": "ECR_PUBLIC",
+                "fulfillmentUrl": "https://gallery.ecr.aws/",
+                "usageInstructions": "Pull the image from the Amazon ECR Public Gallery."
+              }
+            }
+          ],
+          "locale": "en-US"
+        },
+        "id": "example-13",
+        "title": "List ECR Public Fulfillment Options"
       }
     ],
     "ListListingAttributes": [

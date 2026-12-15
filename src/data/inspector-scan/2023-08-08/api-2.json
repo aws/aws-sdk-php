@@ -89,12 +89,19 @@
       "members":{},
       "document":true
     },
+    "ScanDuplicates":{
+      "type":"boolean",
+      "box":true
+    },
     "ScanSbomRequest":{
       "type":"structure",
       "required":["sbom"],
       "members":{
         "sbom":{"shape":"Sbom"},
-        "outputFormat":{"shape":"OutputFormat"}
+        "outputFormat":{"shape":"OutputFormat"},
+        "truncated":{"shape":"Truncated"},
+        "scanDuplicates":{"shape":"ScanDuplicates"},
+        "useVendorAdvisories":{"shape":"UseVendorAdvisories"}
       }
     },
     "ScanSbomResponse":{
@@ -121,6 +128,14 @@
       },
       "exception":true,
       "retryable":{"throttling":true}
+    },
+    "Truncated":{
+      "type":"boolean",
+      "box":true
+    },
+    "UseVendorAdvisories":{
+      "type":"boolean",
+      "box":true
     },
     "ValidationException":{
       "type":"structure",

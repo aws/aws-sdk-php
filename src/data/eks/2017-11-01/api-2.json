@@ -1796,7 +1796,8 @@
       "enum":[
         "UPGRADE_READINESS",
         "MISCONFIGURATION",
-        "ROLLBACK_READINESS"
+        "ROLLBACK_READINESS",
+        "CA_ROTATION"
       ]
     },
     "CategoryList":{
@@ -2448,7 +2449,8 @@
         "tags":{"shape":"TagMap"},
         "disableSessionTags":{"shape":"BoxedBoolean"},
         "targetRoleArn":{"shape":"String"},
-        "policy":{"shape":"String"}
+        "policy":{"shape":"String"},
+        "workloadIdentityConfig":{"shape":"WorkloadIdentityConfigRequest"}
       }
     },
     "CreatePodIdentityAssociationResponse":{
@@ -4570,7 +4572,8 @@
         "disableSessionTags":{"shape":"BoxedBoolean"},
         "targetRoleArn":{"shape":"String"},
         "externalId":{"shape":"String"},
-        "policy":{"shape":"String"}
+        "policy":{"shape":"String"},
+        "workloadIdentityConfig":{"shape":"WorkloadIdentityConfigResponse"}
       }
     },
     "PodIdentityAssociationSummaries":{
@@ -5385,7 +5388,8 @@
         "ActiveCertificateAuthority",
         "TrustedCertificateAuthorities",
         "CertificateAuthorityId",
-        "SigningStatus"
+        "SigningStatus",
+        "PreviousPlatformVersion"
       ]
     },
     "UpdateParams":{
@@ -5416,7 +5420,8 @@
         },
         "disableSessionTags":{"shape":"BoxedBoolean"},
         "targetRoleArn":{"shape":"String"},
-        "policy":{"shape":"String"}
+        "policy":{"shape":"String"},
+        "workloadIdentityConfig":{"shape":"WorkloadIdentityConfigRequest"}
       }
     },
     "UpdatePodIdentityAssociationResponse":{
@@ -5472,7 +5477,8 @@
         "ControlPlaneEgressUpdate",
         "VersionRollback",
         "ControlPlaneComponentConfigUpdate",
-        "CertificateAuthorityUpdate"
+        "CertificateAuthorityUpdate",
+        "PlatformVersionUpdate"
       ]
     },
     "UpgradePolicyRequest":{
@@ -5536,6 +5542,22 @@
         "RUNNING",
         "HIBERNATED"
       ]
+    },
+    "WorkloadIdentityConfigRequest":{
+      "type":"structure",
+      "members":{
+        "enabled":{"shape":"BoxedBoolean"},
+        "templateArn":{"shape":"String"},
+        "providerArn":{"shape":"String"}
+      }
+    },
+    "WorkloadIdentityConfigResponse":{
+      "type":"structure",
+      "members":{
+        "enabled":{"shape":"BoxedBoolean"},
+        "templateArn":{"shape":"String"},
+        "providerArn":{"shape":"String"}
+      }
     },
     "ZeroCapacity":{
       "type":"integer",

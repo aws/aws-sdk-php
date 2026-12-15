@@ -862,7 +862,8 @@
         "VolumeReadBytesPerSecond",
         "VolumeWriteBytesPerSecond",
         "VolumeIOPSExceeded",
-        "VolumeThroughputExceeded"
+        "VolumeThroughputExceeded",
+        "VolumeConsumedBytes"
       ]
     },
     "EBSSavingsEstimationMode":{
@@ -1460,7 +1461,8 @@
         "UtilizationMetricsDatabaseConnectionsSum",
         "Finding",
         "FindingDescription",
-        "Tags"
+        "Tags",
+        "UtilizationMetricsVolumeConsumedBytesMaximum"
       ]
     },
     "ExportableIdleFields":{
@@ -1748,7 +1750,8 @@
         "RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage",
         "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts",
         "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts",
-        "EffectiveRecommendationPreferencesLookBackPeriod"
+        "EffectiveRecommendationPreferencesLookBackPeriod",
+        "UtilizationMetricsVolumeConsumedBytesMaximum"
       ]
     },
     "ExportableVolumeFields":{
@@ -2250,7 +2253,8 @@
         "GetTypeCmds",
         "SetTypeCmds",
         "ElastiCacheProcessingUnits",
-        "CurrConnections"
+        "CurrConnections",
+        "VolumeConsumedBytes"
       ]
     },
     "IdleRecommendation":{

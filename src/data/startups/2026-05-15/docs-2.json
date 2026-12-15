@@ -1,0 +1,155 @@
+{
+  "version": "2.0",
+  "service": "<p>AWS Startups</p>",
+  "operations": {
+    "GetSpendSummary": "<p>A startup-centric summary of the key spend metrics for your account</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>The calling identity has insufficient permission to perform this action.</p>",
+      "refs": {}
+    },
+    "CurrencyAmount": {
+      "base": "<p>A numeric value representing a localized currency's amount. Precision of the value is dependent on the associated currency unit.</p>",
+      "refs": {
+        "SpendSummaryCostBreakdownEntryServicesMap$value": null,
+        "SpendSummaryCostResult$lastMonth": "<p>The total amount spent last month</p>",
+        "SpendSummaryCostResult$lastThirtyDayAverage": "<p>Average daily amount for the last 30 days</p>",
+        "SpendSummaryCostResult$monthToDate": "<p>The total amount spent so far this month</p>",
+        "SpendSummaryCostResultLastThirtyDayServiceBreakdownMap$value": null,
+        "SpendSummaryCreditsResult$balance": "<p>Total credit balance</p>",
+        "SpendSummaryForecastResult$currentMonth": "<p>The total amount expected to be spent through the end of the current month</p>",
+        "SpendSummaryForecastResult$nextMonth": "<p>The total amount expected to be spent next month</p>"
+      }
+    },
+    "CurrencyUnit": {
+      "base": "<p>Three-character ISO-4217 codes representing which currency a given value is expressed as</p>",
+      "refs": {
+        "GetSpendSummaryOutput$currencyUnit": "<p>The unit that all currency values are expressed in</p>"
+      }
+    },
+    "GetSpendSummaryOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "InternalServerException$retryAfterSeconds": "<p>The recommended number of seconds to wait before retrying</p>",
+        "ThrottlingException$retryAfterSeconds": "<p>The recommended number of seconds to wait before retrying</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>An internal service error occurred.</p>",
+      "refs": {}
+    },
+    "Iso8601Date": {
+      "base": "<p>A date value formatted <code>yyyy-MM-dd</code></p>",
+      "refs": {
+        "GetSpendSummaryOutput$asOfDate": "<p>The UTC date all relative periods in this summary are calculated from.</p> <p>Month-relative values refer to the calendar month containing this date, while day-relative values cover the days before this date.</p>",
+        "SpendSummaryCostBreakdownEntry$start": "<p>The first day this entry represents, inclusive</p>",
+        "SpendSummaryCostBreakdownEntry$end": "<p>The last day this entry represents, inclusive</p>",
+        "SpendSummaryCreditsResult$estimatedExhaustionDate": "<p>Projected exhaustion date based on current balance and forecasted costs</p>"
+      }
+    },
+    "SpendSummaryCost": {
+      "base": "<p>Either the summary of costs incurred for your account or the error that prevented its generation</p>",
+      "refs": {
+        "GetSpendSummaryOutput$cost": "<p>Summary of costs incurred for your account</p>"
+      }
+    },
+    "SpendSummaryCostBreakdownEntry": {
+      "base": "<p>Which services contributed costs over a range of dates</p>",
+      "refs": {
+        "SpendSummaryCostResultWeeklyBreakdownList$member": null
+      }
+    },
+    "SpendSummaryCostBreakdownEntryServicesMap": {
+      "base": "<p>A mapping of service name to amounts</p>",
+      "refs": {
+        "SpendSummaryCostBreakdownEntry$services": "<p>The per-service contribution</p>"
+      }
+    },
+    "SpendSummaryCostResult": {
+      "base": "<p>The successfully generated summary of costs incurred for your account</p>",
+      "refs": {
+        "SpendSummaryCost$result": null
+      }
+    },
+    "SpendSummaryCostResultLastThirtyDayServiceBreakdownMap": {
+      "base": "<p>A mapping of service name to amounts</p>",
+      "refs": {
+        "SpendSummaryCostResult$lastThirtyDayServiceBreakdown": "<p>Breakdown of the last 30 days of cost by service</p>"
+      }
+    },
+    "SpendSummaryCostResultWeeklyBreakdownList": {
+      "base": "<p>A listing of which services contributed costs over ranges of dates</p>",
+      "refs": {
+        "SpendSummaryCostResult$weeklyBreakdown": "<p>Breakdown of the last 4 weeks of cost</p>"
+      }
+    },
+    "SpendSummaryCredits": {
+      "base": "<p>Either the summary of credits for your account or the error that prevented its generation</p>",
+      "refs": {
+        "GetSpendSummaryOutput$credits": "<p>Summary of credits for your account</p>"
+      }
+    },
+    "SpendSummaryCreditsResult": {
+      "base": "<p>The successfully generated summary of credits for your account</p>",
+      "refs": {
+        "SpendSummaryCredits$result": null
+      }
+    },
+    "SpendSummaryError": {
+      "base": "<p>The error that occurred when attempting to generate a summary section</p>",
+      "refs": {
+        "SpendSummaryCost$error": null,
+        "SpendSummaryCredits$error": null,
+        "SpendSummaryForecast$error": null
+      }
+    },
+    "SpendSummaryErrorCode": {
+      "base": "<p>A logical representation of the type of issue that occurred when attempting to access the underlying data</p>",
+      "refs": {
+        "SpendSummaryError$code": null
+      }
+    },
+    "SpendSummaryErrorMessage": {
+      "base": "<p>The human-readable explanation of the issue encountered and any diagnostic information needed to address it</p>",
+      "refs": {
+        "SpendSummaryError$message": null
+      }
+    },
+    "SpendSummaryForecast": {
+      "base": "<p>Either the summary of forecasted costs for your account or the error that prevented its generation</p>",
+      "refs": {
+        "GetSpendSummaryOutput$forecast": "<p>Summary of forecasted costs for your account</p>"
+      }
+    },
+    "SpendSummaryForecastResult": {
+      "base": "<p>The successfully generated summary of forecasted costs for your account</p>",
+      "refs": {
+        "SpendSummaryForecast$result": null
+      }
+    },
+    "SpendSummaryServiceName": {
+      "base": "<p>The human-readable name of the service, or &quot;Others&quot;</p>",
+      "refs": {
+        "SpendSummaryCostBreakdownEntryServicesMap$key": null,
+        "SpendSummaryCostResultLastThirtyDayServiceBreakdownMap$key": null
+      }
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$message": "<p>A human-readable explanation of the issue</p>",
+        "InternalServerException$message": "<p>A human-readable explanation of the issue</p>",
+        "ThrottlingException$message": "<p>A human-readable explanation of the issue</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was throttled and should be retried.</p>",
+      "refs": {}
+    }
+  }
+}

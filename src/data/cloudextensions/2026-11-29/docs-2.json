@@ -1,0 +1,995 @@
+{
+  "version": "2.0",
+  "service": "<p>AWS Cloud Extensions runs extensions on your hosts. An extension is a WebAssembly module that an AWS service publishes, and the Cloud Extensions Runtime runs it on a host and serves it to local clients. Use this API to find released extensions, add them to profiles as profile entries, and configure each entry's version policy, settings, approved capabilities, and authentication. A Cloud Extensions Runtime syncs one profile and runs that profile's entries.</p>",
+  "operations": {
+    "CreateProfile": "<p>Creates a new profile. The profile name must be unique within the account.</p>",
+    "CreateProfileEntry": "<p>Creates a profile entry that binds an extension to a profile. The extension must exist and the profile must not already have an entry for that extension.</p>",
+    "DeleteProfile": "<p>Deletes a profile and its profile entries.</p>",
+    "DeleteProfileEntry": "<p>Removes a profile entry, unbinding the extension from the profile.</p>",
+    "GetExtension": "<p>Retrieves a released extension by its id. By default returns the latest version; use the version parameter to retrieve a specific release.</p>",
+    "GetProfile": "<p>Retrieves a profile by its identifier (id or name).</p>",
+    "GetProfileEntry": "<p>Retrieves a profile entry by its profile identifier and entry identifier.</p>",
+    "ListExtensionVersions": "<p>Lists the released versions of an extension, newest first, optionally filtered by a version selector.</p>",
+    "ListExtensions": "<p>Lists released extensions. Returns the latest version of each extension.</p>",
+    "ListProfileEntries": "<p>Lists profile entries for a given profile.</p>",
+    "ListProfiles": "<p>Lists profiles in the account, optionally filtered by name.</p>",
+    "ListTagsForResource": "<p>Lists the tags on a profile or profile entry.</p>",
+    "TagResource": "<p>Adds tags to a profile or profile entry. A tag whose key the resource already has replaces that tag's value.</p>",
+    "UntagResource": "<p>Removes tags from a profile or profile entry.</p>",
+    "UpdateProfile": "<p>Updates a profile's mutable properties. Only provided fields are changed; omitted fields remain unchanged.</p>",
+    "UpdateProfileEntry": "<p>Updates a profile entry's configuration. Only provided fields are changed; omitted fields remain unchanged.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>The caller does not have permission to perform the operation.</p>",
+      "refs": {}
+    },
+    "AccessModeType": {
+      "base": "<p>The level of filesystem access.</p>",
+      "refs": {
+        "FileSystemCapability$accessMode": "<p>The level of filesystem access requested.</p>"
+      }
+    },
+    "ApprovedCapabilities": {
+      "base": "<p>A map of capability paths to their approved specifications. At most 100 entries.</p>",
+      "refs": {
+        "CreateProfileEntryOutput$approvedCapabilities": "<p>A map of capability paths to their approved specifications. Capabilities must be explicitly approved before the extension can use them.</p>",
+        "GetProfileEntryOutput$approvedCapabilities": "<p>A map of capability paths to their approved specifications. Capabilities must be explicitly approved before the extension can use them.</p>",
+        "UpdateProfileEntryOutput$approvedCapabilities": "<p>A map of capability paths to their approved specifications. Capabilities must be explicitly approved before the extension can use them.</p>"
+      }
+    },
+    "ArgList": {
+      "base": "<p>A list of command arguments. Between 1 and 50 entries.</p>",
+      "refs": {
+        "ExecCapability$args": "<p>Arguments passed to the command.</p>"
+      }
+    },
+    "Arn": {
+      "base": "<p>The Amazon Resource Name (ARN) that uniquely identifies a Cloud Extensions resource.</p>",
+      "refs": {
+        "ExtensionSummary$arn": "<p>The Amazon Resource Name (ARN) of the extension.</p>",
+        "GetExtensionOutput$arn": "<p>The Amazon Resource Name (ARN) of the extension.</p>",
+        "ListTagsForResourceInput$resourceArn": "<p>The ARN of the profile or profile entry whose tags to list.</p>",
+        "TagResourceInput$resourceArn": "<p>The ARN of the profile or profile entry to tag.</p>",
+        "UntagResourceInput$resourceArn": "<p>The ARN of the profile or profile entry to remove tags from.</p>"
+      }
+    },
+    "ArraySetting": {
+      "base": "<p>Specification for an array-typed setting. The element type is described in the itemDefinition.</p>",
+      "refs": {
+        "SettingDefinition$array": "<p>The setting's value is a JSON array whose items share one definition.</p>"
+      }
+    },
+    "ArraySettingMaxLengthInteger": {
+      "base": null,
+      "refs": {
+        "ArraySetting$maxLength": "<p>The most items the array may hold, between 1 and 100. Must be at least minLength.</p>"
+      }
+    },
+    "Authentication": {
+      "base": "<p>Controls how clients identify themselves when interacting with an extension.</p>",
+      "refs": {
+        "HttpInterfaceDefaults$authentication": "<p>The default authentication for clients calling an HTTP interface. Applies unless the profile entry sets authentication in that interface's options.</p>",
+        "HttpInterfaceOptions$authentication": "<p>How clients authenticate when calling this interface. Overrides the authentication in the profile's interfaceDefaults.</p>"
+      }
+    },
+    "AwsServiceCapability": {
+      "base": "<p>Requests permission to call AWS service APIs.</p>",
+      "refs": {
+        "CapabilityDefinition$aws": "<p>Permission to call AWS service APIs.</p>"
+      }
+    },
+    "BasePath": {
+      "base": "<p>The URL path segment an interface is served under, such as 'secretsmanager', without a leading slash. A segment that starts with '_' is reserved for the runtime's own endpoints.</p>",
+      "refs": {
+        "HttpInterfaceOptions$basePath": "<p>The path prefix under which this interface is served. Set by the service; a request that sets it is rejected.</p>"
+      }
+    },
+    "Boolean": {
+      "base": null,
+      "refs": {
+        "Authentication$none": "<p>Whether clients may interact with the extension interface without authenticating.</p>",
+        "BooleanSetting$default": "<p>The default value used when the deployer does not provide one.</p>",
+        "Capability$required": "<p>Whether this capability is mandatory for the extension to function. Defaults to false.</p>",
+        "Setting$required": "<p>Whether the deployer must provide a value for this setting. Defaults to false.</p>"
+      }
+    },
+    "BooleanSetting": {
+      "base": "<p>Specification for a boolean-typed setting.</p>",
+      "refs": {
+        "SettingDefinition$boolean": "<p>The setting's value is true or false.</p>"
+      }
+    },
+    "Capability": {
+      "base": "<p>Declares a host capability that an extension requires. Capabilities must be explicitly approved by the deployer before the extension can use them.</p>",
+      "refs": {
+        "CapabilityList$member": null
+      }
+    },
+    "CapabilityDefinition": {
+      "base": "<p>The definition for a requested capability. Exactly one member must be set, indicating the capability type.</p>",
+      "refs": {
+        "ApprovedCapabilities$value": "<p>The approved specification of the capability.</p>",
+        "Capability$definition": "<p>The type-specific details of the requested capability.</p>"
+      }
+    },
+    "CapabilityList": {
+      "base": null,
+      "refs": {
+        "ExtensionConfiguration$capabilities": "<p>The host capabilities this extension requires to function (filesystem access, AWS service calls, exec permissions).</p>",
+        "GroupSetting$capabilities": "<p>Optional capabilities scoped to this group.</p>"
+      }
+    },
+    "CapabilityPath": {
+      "base": "<p>The path of a capability declared by an extension: a capability id, optionally followed by dot-separated child ids or list indexes.</p>",
+      "refs": {
+        "ApprovedCapabilities$key": "<p>The path of an approved capability.</p>",
+        "CapabilityPathList$member": "<p>The path of a capability declared by the extension.</p>"
+      }
+    },
+    "CapabilityPathList": {
+      "base": "<p>A list of capability paths. At most 100 entries.</p>",
+      "refs": {
+        "CreateProfileEntryInput$approve": "<p>A list of capability paths to approve. Each path must correspond to a capability instance declared by the extension.</p>",
+        "UpdateProfileEntryInput$approve": "<p>The complete list of capability paths to approve, replacing the entry's current approvals. A capability left out of the list is no longer approved. Omit approve to keep the current approvals.</p>"
+      }
+    },
+    "ClearableDescription_256": {
+      "base": "<p>A human-readable description, up to 256 characters, or an empty string to remove the description.</p>",
+      "refs": {
+        "UpdateProfileEntryInput$description": "<p>A new description of the entry's purpose. An empty string removes the description.</p>",
+        "UpdateProfileInput$description": "<p>A human-readable description of the profile's purpose or target environment. An empty string removes the description.</p>"
+      }
+    },
+    "ClearableRoleArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an IAM role, or an empty string to remove the role.</p>",
+      "refs": {
+        "ExtensionDefaults$executionRole": "<p>The IAM role an extension should assume when calling AWS services. This role must be assumable by the Cloud Extensions Runtime's principal. On update, an empty string removes the default role.</p>",
+        "UpdateProfileEntryInput$executionRole": "<p>The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal. An empty string removes the entry's role, so the profile's default applies.</p>"
+      }
+    },
+    "ClientToken": {
+      "base": "<p>A unique, case-sensitive identifier that you provide to ensure the request is processed at most once.</p>",
+      "refs": {
+        "CreateProfileEntryInput$clientToken": null,
+        "CreateProfileInput$clientToken": null
+      }
+    },
+    "ConfigurationId": {
+      "base": "<p>A camelCase identifier for a setting or capability within an extension's configuration.</p>",
+      "refs": {
+        "Capability$id": "<p>A unique identifier for this capability within the extension's configuration.</p>",
+        "Setting$id": "<p>A unique identifier for this setting within the extension's configuration.</p>"
+      }
+    },
+    "Conflict": {
+      "base": "<p>What a request conflicts with. Exactly one member is set.</p>",
+      "refs": {
+        "ConflictException$conflict": "<p>The details of the conflict.</p>"
+      }
+    },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the resource.</p>",
+      "refs": {}
+    },
+    "ConstraintValueSources": {
+      "base": "<p>One entry per operand of a constraint, in the order the constraint lists them.</p>",
+      "refs": {
+        "FieldConstraint$constraintValuesFrom": "<p>Where each of the constraint's values came from, when any was read from another field. Each entry is the path of that field, or a {label} such as {account.maxExtensionSize} for a value the caller doesn't set.</p>"
+      }
+    },
+    "CreateModeType": {
+      "base": "<p>Controls the visibility of files created by an extension.</p>",
+      "refs": {
+        "FileSystemCapability$createMode": "<p>Controls the visibility of files created by the extension. Required when accessMode is READ_WRITE.</p>"
+      }
+    },
+    "CreateProfileEntryInput": {
+      "base": "<p>The profile, extension, and configuration for the new entry.</p>",
+      "refs": {}
+    },
+    "CreateProfileEntryOutput": {
+      "base": "<p>A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.</p>",
+      "refs": {}
+    },
+    "CreateProfileInput": {
+      "base": "<p>The properties for the new profile.</p>",
+      "refs": {}
+    },
+    "CreateProfileOutput": {
+      "base": "<p>A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.</p>",
+      "refs": {}
+    },
+    "DeleteProfileEntryInput": {
+      "base": "<p>Identifies the profile entry to delete.</p>",
+      "refs": {}
+    },
+    "DeleteProfileInput": {
+      "base": "<p>Identifies the profile to delete.</p>",
+      "refs": {}
+    },
+    "DependencyStateConflict": {
+      "base": "<p>A resource the request depends on is in a state that doesn't allow the request.</p>",
+      "refs": {
+        "Conflict$dependencyState": "<p>A resource the request depends on is in a state that doesn't allow the request, such as a draft revised after the caller read its draftRevision.</p>"
+      }
+    },
+    "Description_2048": {
+      "base": "<p>A human-readable description, up to 2048 characters. Must not start with a space or contain control characters.</p>",
+      "refs": {
+        "GetExtensionOutput$description": "<p>A full description of the extension's purpose and functionality.</p>"
+      }
+    },
+    "Description_256": {
+      "base": "<p>A human-readable description, up to 256 characters. Must not start with a space or contain control characters.</p>",
+      "refs": {
+        "Capability$purpose": "<p>A description of why the extension needs this capability and how it will be used.</p>",
+        "CreateProfileEntryInput$description": "<p>A description of the entry's purpose.</p>",
+        "CreateProfileEntryOutput$description": "<p>A description of the entry's purpose.</p>",
+        "CreateProfileInput$description": "<p>A human-readable description of the profile's purpose or target environment.</p>",
+        "CreateProfileOutput$description": "<p>A human-readable description of this profile's purpose or target environment.</p>",
+        "ExtensionSummary$overview": "<p>A short summary of what the extension does, suitable for a catalog listing.</p>",
+        "GetExtensionOutput$overview": "<p>A short summary of what the extension does, suitable for a catalog listing.</p>",
+        "GetProfileEntryOutput$description": "<p>A description of the entry's purpose.</p>",
+        "GetProfileOutput$description": "<p>A human-readable description of this profile's purpose or target environment.</p>",
+        "Setting$description": "<p>A description of what this setting controls and how it affects the extension's behavior.</p>",
+        "UpdateProfileEntryOutput$description": "<p>A description of the entry's purpose.</p>",
+        "UpdateProfileOutput$description": "<p>A human-readable description of this profile's purpose or target environment.</p>"
+      }
+    },
+    "DisplayName": {
+      "base": "<p>A human-readable name, such as AWS Secrets Manager. Up to 64 characters, without control characters or leading or trailing whitespace.</p>",
+      "refs": {
+        "CreateProfileEntryOutput$extensionDisplayName": "<p>The display name of the extension this entry references.</p>",
+        "ExtensionSummary$displayName": "<p>The extension's display name.</p>",
+        "GetExtensionOutput$displayName": "<p>The extension's display name.</p>",
+        "GetProfileEntryOutput$extensionDisplayName": "<p>The display name of the extension this entry references.</p>",
+        "ProfileEntrySummary$extensionDisplayName": "<p>The display name of the extension this entry references.</p>",
+        "Setting$displayName": "<p>A short, human-readable label for this setting, suitable for display in a UI.</p>",
+        "UpdateProfileEntryOutput$extensionDisplayName": "<p>The display name of the extension this entry references.</p>"
+      }
+    },
+    "Double": {
+      "base": null,
+      "refs": {
+        "FloatSetting$default": "<p>The default value used when the deployer does not provide one.</p>",
+        "FloatSetting$min": "<p>The smallest allowed value, inclusive.</p>",
+        "FloatSetting$max": "<p>The largest allowed value, inclusive. Must be at least min.</p>"
+      }
+    },
+    "DuplicateValueConflict": {
+      "base": "<p>A field that must be unique has a value another resource already uses.</p>",
+      "refs": {
+        "Conflict$duplicateValue": "<p>Another resource already has the value the request gives a field that must be unique, such as a profile's name.</p>"
+      }
+    },
+    "ExecCapability": {
+      "base": "<p>Requests permission to execute a host command.</p>",
+      "refs": {
+        "CapabilityDefinition$exec": "<p>Permission to execute a host command.</p>"
+      }
+    },
+    "ExtensionConfiguration": {
+      "base": "<p>The configuration schema declared by an extension, defining settings the deployer can customize and capabilities the extension requires from the host environment.</p>",
+      "refs": {
+        "GetExtensionOutput$configuration": "<p>The settings, capabilities and interfaces declared by this extension version.</p>"
+      }
+    },
+    "ExtensionDefaults": {
+      "base": "<p>Default runtime settings for the profile entries in this profile.</p>",
+      "refs": {
+        "CreateProfileEntryOutput$inherited": "<p>The profile's extension defaults. An option set in an entry's interfaces overrides the same option in the inherited interfaceDefaults.</p>",
+        "CreateProfileInput$extensionDefaults": "<p>Default values used by the extensions in this profile. These can be overridden at the profile entry level.</p>",
+        "CreateProfileOutput$extensionDefaults": "<p>Default values used by the extensions in this profile. These can be overridden at the profile entry level.</p>",
+        "GetProfileEntryOutput$inherited": "<p>The profile's extension defaults. An option set in an entry's interfaces overrides the same option in the inherited interfaceDefaults.</p>",
+        "GetProfileOutput$extensionDefaults": "<p>Default values used by the extensions in this profile. These can be overridden at the profile entry level.</p>",
+        "UpdateProfileEntryOutput$inherited": "<p>The profile's extension defaults. An option set in an entry's interfaces overrides the same option in the inherited interfaceDefaults.</p>",
+        "UpdateProfileInput$extensionDefaults": "<p>Default values used by the extensions in this profile. These can be overridden at the profile entry level.</p>",
+        "UpdateProfileOutput$extensionDefaults": "<p>Default values used by the extensions in this profile. These can be overridden at the profile entry level.</p>"
+      }
+    },
+    "ExtensionId": {
+      "base": "<p>An extension's id: its namespace and name joined by a colon, for example aws:secretsmanager.</p>",
+      "refs": {
+        "CreateProfileEntryInput$extensionIdentifier": "<p>The id of the extension to bind, such as aws:secretsmanager.</p>",
+        "CreateProfileEntryOutput$extensionId": "<p>The id of the extension this entry references, such as aws:secretsmanager.</p>",
+        "ExtensionSummary$id": "<p>The extension's id, in the form namespace:name, such as aws:secretsmanager.</p>",
+        "GetExtensionInput$identifier": "<p>The id of the extension, such as aws:secretsmanager.</p>",
+        "GetExtensionOutput$id": "<p>The extension's id, in the form namespace:name, such as aws:secretsmanager.</p>",
+        "GetProfileEntryOutput$extensionId": "<p>The id of the extension this entry references, such as aws:secretsmanager.</p>",
+        "ListExtensionVersionsInput$identifier": "<p>The id of the extension whose versions to list.</p>",
+        "ProfileEntrySummary$extensionId": "<p>The id of the extension this entry references, such as aws:secretsmanager.</p>",
+        "UpdateProfileEntryOutput$extensionId": "<p>The id of the extension this entry references, such as aws:secretsmanager.</p>"
+      }
+    },
+    "ExtensionKey": {
+      "base": "<p>A SigV4 key clients use to interact with an extension interface.</p>",
+      "refs": {
+        "Authentication$extensionKey": "<p>Clients sign requests with SigV4 using a key the service issues.</p>"
+      }
+    },
+    "ExtensionSummaries": {
+      "base": "<p>A list of extension summaries.</p>",
+      "refs": {
+        "ListExtensionVersionsOutput$items": "<p>The versions in this page of results, newest first.</p>",
+        "ListExtensionsOutput$items": "<p>The latest version of each extension in this page of results.</p>"
+      }
+    },
+    "ExtensionSummary": {
+      "base": "<p>A summary view of a released extension, returned in list operations.</p>",
+      "refs": {
+        "ExtensionSummaries$member": "<p>A summary of one extension version.</p>"
+      }
+    },
+    "FieldConstraint": {
+      "base": "<p>A field whose value failed a constraint.</p>",
+      "refs": {
+        "ValidationError$fieldConstraint": "<p>A field's value failed a constraint, such as a length limit or a pattern.</p>"
+      }
+    },
+    "FileSystemCapability": {
+      "base": "<p>Requests access to the host filesystem. The extension can read from or write to specified paths.</p>",
+      "refs": {
+        "CapabilityDefinition$filesystem": "<p>Access to the host filesystem.</p>"
+      }
+    },
+    "FloatSetting": {
+      "base": "<p>Specification for a floating-point-typed setting.</p>",
+      "refs": {
+        "SettingDefinition$float": "<p>The setting's value is a number that may have a fractional part.</p>"
+      }
+    },
+    "FormatType": {
+      "base": "<p>Named format constraints for string settings.</p>",
+      "refs": {
+        "StringSetting$format": "<p>A named format constraint that implies additional validation (e.g. 'arn' or 'filepath').</p>"
+      }
+    },
+    "GetExtensionInput": {
+      "base": "<p>Identifies the extension and optionally a specific version to retrieve.</p>",
+      "refs": {}
+    },
+    "GetExtensionOutput": {
+      "base": "<p>A released, immutable extension package. Represents a versioned unit of compute that can be deployed to profiles via profile entries. Each extension version is a published snapshot of an extension draft.</p>",
+      "refs": {}
+    },
+    "GetProfileEntryInput": {
+      "base": "<p>Identifies the profile entry to retrieve.</p>",
+      "refs": {}
+    },
+    "GetProfileEntryOutput": {
+      "base": "<p>A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.</p>",
+      "refs": {}
+    },
+    "GetProfileInput": {
+      "base": "<p>Identifies the profile to retrieve.</p>",
+      "refs": {}
+    },
+    "GetProfileOutput": {
+      "base": "<p>A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.</p>",
+      "refs": {}
+    },
+    "GroupSetting": {
+      "base": "<p>Specification for a group-typed setting. A group is a nested configuration block containing its own settings and optional capabilities, enabling hierarchical configuration.</p>",
+      "refs": {
+        "SettingDefinition$group": "<p>The setting's value is a JSON object holding a nested set of settings.</p>"
+      }
+    },
+    "HttpInterfaceDefaults": {
+      "base": "<p>Default options for the HTTP interfaces of the extensions in this profile.</p>",
+      "refs": {
+        "InterfaceDefaults$http": "<p>Default options for HTTP interfaces.</p>"
+      }
+    },
+    "HttpInterfaceOptions": {
+      "base": "<p>Options for an HTTP interface of an extension.</p>",
+      "refs": {
+        "InterfaceOptions$http": "<p>Options for an HTTP interface.</p>"
+      }
+    },
+    "Id": {
+      "base": "<p>A service-generated unique identifier. Lowercase alphanumeric, between 10 and 63 characters.</p>",
+      "refs": {
+        "CreateProfileEntryOutput$id": "<p>The service-generated id of the profile entry.</p>",
+        "CreateProfileEntryOutput$profileId": "<p>The id of the profile this entry belongs to.</p>",
+        "CreateProfileOutput$id": "<p>The service-generated id of the profile.</p>",
+        "GetProfileEntryOutput$id": "<p>The service-generated id of the profile entry.</p>",
+        "GetProfileEntryOutput$profileId": "<p>The id of the profile this entry belongs to.</p>",
+        "GetProfileOutput$id": "<p>The service-generated id of the profile.</p>",
+        "ProfileEntrySummary$id": "<p>The service-generated id of the profile entry.</p>",
+        "ProfileEntrySummary$profileId": "<p>The id of the profile this entry belongs to.</p>",
+        "ProfileSummary$id": "<p>The service-generated id of the profile.</p>",
+        "UpdateProfileEntryOutput$id": "<p>The service-generated id of the profile entry.</p>",
+        "UpdateProfileEntryOutput$profileId": "<p>The id of the profile this entry belongs to.</p>",
+        "UpdateProfileOutput$id": "<p>The service-generated id of the profile.</p>"
+      }
+    },
+    "Identifier": {
+      "base": "<p>A value used to look up a resource. Accepts either the resource's id or name.</p>",
+      "refs": {
+        "CreateProfileEntryInput$profileIdentifier": "<p>The identifier (id or name) of the profile to bind the extension to.</p>",
+        "DeleteProfileEntryInput$identifier": "<p>The identifier of the profile entry.</p>",
+        "DeleteProfileEntryInput$profileIdentifier": "<p>The identifier of the owning profile.</p>",
+        "DeleteProfileInput$identifier": "<p>The identifier (id or name) of the profile to delete.</p>",
+        "GetProfileEntryInput$identifier": "<p>The identifier (id or name) of the profile entry.</p>",
+        "GetProfileEntryInput$profileIdentifier": "<p>The identifier of the owning profile.</p>",
+        "GetProfileInput$identifier": "<p>The identifier (id or name) of the profile.</p>",
+        "ListProfileEntriesInput$profileIdentifier": "<p>The identifier of the profile whose entries to list.</p>",
+        "UpdateProfileEntryInput$identifier": "<p>The identifier of the profile entry</p>",
+        "UpdateProfileEntryInput$profileIdentifier": "<p>The identifier of the owning profile.</p>",
+        "UpdateProfileInput$identifier": "<p>The identifier (id or name) of the profile to update.</p>"
+      }
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "CreateProfileOutput$entryCount": "<p>The number of entries in this profile.</p>",
+        "GetProfileOutput$entryCount": "<p>The number of entries in this profile.</p>",
+        "InternalServerException$retryAfterSeconds": "<p>When present, the number of seconds to wait before retrying, from the Retry-After header.</p>",
+        "ProfileSummary$entryCount": "<p>The number of entries in this profile.</p>",
+        "ThrottlingException$retryAfterSeconds": "<p>When present, the number of seconds to wait before retrying, from the Retry-After header.</p>",
+        "UpdateProfileOutput$entryCount": "<p>The number of entries in this profile.</p>"
+      }
+    },
+    "IntegerSetting": {
+      "base": "<p>Specification for an integer-typed setting.</p>",
+      "refs": {
+        "SettingDefinition$integer": "<p>The setting's value is a whole number.</p>"
+      }
+    },
+    "Integer_1_10": {
+      "base": null,
+      "refs": {
+        "ExecCapability$timeoutInSeconds": "<p>Maximum time in seconds the command is allowed to run before being terminated.</p>"
+      }
+    },
+    "Interface": {
+      "base": "<p>Declares an HTTP interface that an extension serves to clients.</p>",
+      "refs": {
+        "InterfaceList$member": null
+      }
+    },
+    "InterfaceDefaults": {
+      "base": "<p>Default interface options, with one member per interface type. Each member applies to every interface of that type unless the profile entry sets the same option in that interface's options.</p>",
+      "refs": {
+        "ExtensionDefaults$interfaceDefaults": "<p>Default options for the interfaces of the extensions in this profile, by interface type.</p>"
+      }
+    },
+    "InterfaceId": {
+      "base": "<p>A camelCase identifier for an interface within an extension's configuration.</p>",
+      "refs": {
+        "Interface$id": "<p>A unique identifier for this interface within the extension's configuration.</p>",
+        "InterfaceOptionsMap$key": "<p>The id of an interface the extension declares.</p>"
+      }
+    },
+    "InterfaceList": {
+      "base": "<p>The interfaces an extension declares. At most 10 entries.</p>",
+      "refs": {
+        "ExtensionConfiguration$interfaces": "<p>The interfaces this extension serves to clients.</p>"
+      }
+    },
+    "InterfaceOptions": {
+      "base": "<p>Options for one interface of an extension. Exactly one member must be set.</p>",
+      "refs": {
+        "InterfaceOptionsMap$value": "<p>The options for the interface.</p>"
+      }
+    },
+    "InterfaceOptionsMap": {
+      "base": "<p>A map of interface ids to the options for that interface. At most 10 entries.</p>",
+      "refs": {
+        "CreateProfileEntryInput$interfaces": "<p>Per-interface options, keyed by the id of an interface the extension declares.</p>",
+        "CreateProfileEntryOutput$interfaces": "<p>Per-interface options for this entry, keyed by the id of an interface the extension declares.</p>",
+        "GetProfileEntryOutput$interfaces": "<p>Per-interface options for this entry, keyed by the id of an interface the extension declares.</p>",
+        "UpdateProfileEntryInput$interfaces": "<p>Per-interface options, keyed by the id of an interface the extension declares.</p>",
+        "UpdateProfileEntryOutput$interfaces": "<p>Per-interface options for this entry, keyed by the id of an interface the extension declares.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>The service couldn't process the request because of an internal error. Retry with capped exponential backoff and jitter.</p>",
+      "refs": {}
+    },
+    "IsoTimestamp": {
+      "base": null,
+      "refs": {
+        "CreateProfileEntryOutput$createdAt": "<p>When the profile entry was created.</p>",
+        "CreateProfileEntryOutput$updatedAt": "<p>When the profile entry was last updated. Equal to createdAt until the first update.</p>",
+        "CreateProfileOutput$createdAt": "<p>When the profile was created.</p>",
+        "CreateProfileOutput$updatedAt": "<p>When the profile was last updated. Equal to createdAt until the first update.</p>",
+        "ExtensionSummary$releasedAt": "<p>The timestamp when this version was released.</p>",
+        "GetExtensionOutput$releasedAt": "<p>The timestamp when this version was released.</p>",
+        "GetProfileEntryOutput$createdAt": "<p>When the profile entry was created.</p>",
+        "GetProfileEntryOutput$updatedAt": "<p>When the profile entry was last updated. Equal to createdAt until the first update.</p>",
+        "GetProfileOutput$createdAt": "<p>When the profile was created.</p>",
+        "GetProfileOutput$updatedAt": "<p>When the profile was last updated. Equal to createdAt until the first update.</p>",
+        "ProfileEntrySummary$createdAt": "<p>When the profile entry was created.</p>",
+        "ProfileEntrySummary$updatedAt": "<p>When the profile entry was last updated. Equal to createdAt until the first update.</p>",
+        "ProfileSummary$createdAt": "<p>When the profile was created.</p>",
+        "ProfileSummary$updatedAt": "<p>When the profile was last updated. Equal to createdAt until the first update.</p>",
+        "UpdateProfileEntryOutput$createdAt": "<p>When the profile entry was created.</p>",
+        "UpdateProfileEntryOutput$updatedAt": "<p>When the profile entry was last updated. Equal to createdAt until the first update.</p>",
+        "UpdateProfileOutput$createdAt": "<p>When the profile was created.</p>",
+        "UpdateProfileOutput$updatedAt": "<p>When the profile was last updated. Equal to createdAt until the first update.</p>"
+      }
+    },
+    "KeyId": {
+      "base": "<p>A service-generated extension key access key id: CXEK followed by 16 uppercase letters or digits.</p>",
+      "refs": {
+        "ExtensionKey$accessKeyId": "<p>The service-generated SigV4 access key id. Set by the service; a value supplied in a request is ignored.</p>"
+      }
+    },
+    "ListExtensionVersionsInput": {
+      "base": "<p>The extension whose versions to list, with an optional filter and pagination parameters.</p>",
+      "refs": {}
+    },
+    "ListExtensionVersionsOutput": {
+      "base": "<p>A page of extension versions.</p>",
+      "refs": {}
+    },
+    "ListExtensionsInput": {
+      "base": "<p>Pagination parameters.</p>",
+      "refs": {}
+    },
+    "ListExtensionsOutput": {
+      "base": "<p>A page of extensions.</p>",
+      "refs": {}
+    },
+    "ListProfileEntriesInput": {
+      "base": "<p>The profile whose entries to list, with pagination parameters.</p>",
+      "refs": {}
+    },
+    "ListProfileEntriesOutput": {
+      "base": "<p>A page of profile entries.</p>",
+      "refs": {}
+    },
+    "ListProfilesInput": {
+      "base": "<p>Optional filters and pagination parameters.</p>",
+      "refs": {}
+    },
+    "ListProfilesOutput": {
+      "base": "<p>A page of profiles.</p>",
+      "refs": {}
+    },
+    "ListTagsForResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "Long": {
+      "base": null,
+      "refs": {
+        "IntegerSetting$default": "<p>The default value used when the deployer does not provide one.</p>",
+        "IntegerSetting$min": "<p>The smallest allowed value, inclusive.</p>",
+        "IntegerSetting$max": "<p>The largest allowed value, inclusive. Must be at least min.</p>"
+      }
+    },
+    "MapServiceToOperationList": {
+      "base": "<p>A map of AWS service names to API operation names. Between 1 and 20 entries.</p>",
+      "refs": {
+        "AwsServiceCapability$services": "<p>A map of AWS service names to the list of API operations the extension is allowed to invoke.</p>"
+      }
+    },
+    "MaxResults": {
+      "base": "<p>The maximum number of results to return in one page, between 1 and 100.</p>",
+      "refs": {
+        "ListExtensionVersionsInput$maxResults": "<p>The maximum number of versions to return in one page.</p>",
+        "ListExtensionsInput$maxResults": "<p>The maximum number of extensions to return in one page.</p>",
+        "ListProfileEntriesInput$maxResults": "<p>The maximum number of profile entries to return in one page.</p>",
+        "ListProfilesInput$maxResults": "<p>The maximum number of profiles to return in one page.</p>"
+      }
+    },
+    "Name": {
+      "base": "<p>A name used to identify a resource. Starts with a lowercase letter and contains lowercase letters, digits, and single underscores or hyphens between them; between 2 and 32 characters.</p>",
+      "refs": {
+        "CreateProfileEntryInput$name": "<p>The entry's name, unique within the profile. Defaults to the name in the extension's id.</p>",
+        "CreateProfileEntryOutput$name": "<p>The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.</p>",
+        "CreateProfileEntryOutput$profileName": "<p>The name of the profile this entry belongs to.</p>",
+        "CreateProfileInput$name": "<p>The name of the profile. Must be unique within the account.</p>",
+        "CreateProfileOutput$name": "<p>The name of the profile.</p>",
+        "GetProfileEntryOutput$name": "<p>The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.</p>",
+        "GetProfileEntryOutput$profileName": "<p>The name of the profile this entry belongs to.</p>",
+        "GetProfileOutput$name": "<p>The name of the profile.</p>",
+        "ProfileEntrySummary$name": "<p>The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.</p>",
+        "ProfileEntrySummary$profileName": "<p>The name of the profile this entry belongs to.</p>",
+        "ProfileSummary$name": "<p>The name of the profile.</p>",
+        "UpdateProfileEntryInput$name": "<p>A new name for the entry, unique within the profile.</p>",
+        "UpdateProfileEntryOutput$name": "<p>The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.</p>",
+        "UpdateProfileEntryOutput$profileName": "<p>The name of the profile this entry belongs to.</p>",
+        "UpdateProfileInput$name": "<p>The new name of the profile. Must be unique within the account.</p>",
+        "UpdateProfileOutput$name": "<p>The name of the profile.</p>"
+      }
+    },
+    "NextToken": {
+      "base": "<p>An opaque token for retrieving the next page of results. Pass the value returned by the previous call.</p>",
+      "refs": {
+        "ListExtensionVersionsInput$nextToken": "<p>The token returned by a previous call, to retrieve the next page of results.</p>",
+        "ListExtensionVersionsOutput$nextToken": "<p>A token to retrieve the next page of results. Absent when there are no more results.</p>",
+        "ListExtensionsInput$nextToken": "<p>The token returned by a previous call, to retrieve the next page of results.</p>",
+        "ListExtensionsOutput$nextToken": "<p>A token to retrieve the next page of results. Absent when there are no more results.</p>",
+        "ListProfileEntriesInput$nextToken": "<p>The token returned by a previous call, to retrieve the next page of results.</p>",
+        "ListProfileEntriesOutput$nextToken": "<p>A token to retrieve the next page of results. Absent when there are no more results.</p>",
+        "ListProfilesInput$nextToken": "<p>The token returned by a previous call, to retrieve the next page of results.</p>",
+        "ListProfilesOutput$nextToken": "<p>A token to retrieve the next page of results. Absent when there are no more results.</p>"
+      }
+    },
+    "NonNegativeInteger": {
+      "base": null,
+      "refs": {
+        "ArraySetting$minLength": "<p>The fewest items the array may hold.</p>",
+        "StringSetting$minLength": "<p>The shortest length the value may have.</p>",
+        "StringSetting$maxLength": "<p>The longest length the value may have. Must be greater than 0 and at least minLength.</p>"
+      }
+    },
+    "OperationList": {
+      "base": "<p>A list of unique API operation names. Between 1 and 100 entries.</p>",
+      "refs": {
+        "MapServiceToOperationList$value": "<p>The API operations of the service the extension is allowed to invoke.</p>"
+      }
+    },
+    "PathList": {
+      "base": "<p>A list of file paths. At most 10 entries.</p>",
+      "refs": {
+        "FileSystemCapability$paths": "<p>Specific file paths to grant access to. Use when access to individual files is needed rather than an entire directory.</p>"
+      }
+    },
+    "ProfileArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a Cloud Extensions profile.</p>",
+      "refs": {
+        "CreateProfileOutput$arn": "<p>The Amazon Resource Name (ARN) of the profile.</p>",
+        "GetProfileOutput$arn": "<p>The Amazon Resource Name (ARN) of the profile.</p>",
+        "ProfileSummary$arn": "<p>The Amazon Resource Name (ARN) of the profile.</p>",
+        "UpdateProfileOutput$arn": "<p>The Amazon Resource Name (ARN) of the profile.</p>"
+      }
+    },
+    "ProfileEntryArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a Cloud Extensions profile entry.</p>",
+      "refs": {
+        "CreateProfileEntryOutput$arn": "<p>The Amazon Resource Name (ARN) of the profile entry.</p>",
+        "GetProfileEntryOutput$arn": "<p>The Amazon Resource Name (ARN) of the profile entry.</p>",
+        "ProfileEntrySummary$arn": "<p>The Amazon Resource Name (ARN) of the profile entry.</p>",
+        "UpdateProfileEntryOutput$arn": "<p>The Amazon Resource Name (ARN) of the profile entry.</p>"
+      }
+    },
+    "ProfileEntrySummaries": {
+      "base": "<p>A list of profile entry summaries.</p>",
+      "refs": {
+        "ListProfileEntriesOutput$items": "<p>The profile entries in this page of results.</p>"
+      }
+    },
+    "ProfileEntrySummary": {
+      "base": "<p>A summary view of a profile entry.</p>",
+      "refs": {
+        "ProfileEntrySummaries$member": "<p>A summary of one profile entry.</p>"
+      }
+    },
+    "ProfileSummaries": {
+      "base": "<p>A list of profile summaries.</p>",
+      "refs": {
+        "ListProfilesOutput$items": "<p>The profiles in this page of results.</p>"
+      }
+    },
+    "ProfileSummary": {
+      "base": "<p>A summary view of a profile, returned in list operations.</p>",
+      "refs": {
+        "ProfileSummaries$member": "<p>A summary of one profile.</p>"
+      }
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>The specified resource does not exist or the caller does not have permission to access it.</p>",
+      "refs": {}
+    },
+    "ResourceStateConflict": {
+      "base": "<p>The target resource's state doesn't allow the request.</p>",
+      "refs": {
+        "Conflict$resourceState": "<p>The target resource's state doesn't allow the request.</p>"
+      }
+    },
+    "RoleArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an IAM role used for execution or cross-service access.</p>",
+      "refs": {
+        "CreateProfileEntryInput$executionRole": "<p>The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal.</p>",
+        "CreateProfileEntryOutput$executionRole": "<p>The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal.</p>",
+        "GetProfileEntryOutput$executionRole": "<p>The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal.</p>",
+        "UpdateProfileEntryOutput$executionRole": "<p>The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal.</p>"
+      }
+    },
+    "RuntimeCredentials": {
+      "base": "<p>Verifies clients against the Cloud Extensions Runtime's own AWS credentials. Works only when the credential source returns the same credentials to every process that reads it, such as an instance profile, an ECS task role, a Lambda function's environment, or static keys in a shared credentials file. Credentials minted separately for each reader, such as from an assumed-role, IAM Identity Center, or web identity profile, can't be verified.</p>",
+      "refs": {
+        "Authentication$runtimeCredentials": "<p>Clients sign requests with SigV4 using the AWS credentials the Cloud Extensions Runtime gets from its environment.</p>"
+      }
+    },
+    "SecretKey": {
+      "base": "<p>A SigV4 secret key, supplied inline or by reference to a Secrets Manager secret. Exactly one member must be set.</p>",
+      "refs": {
+        "ExtensionKey$secretKey": "<p>The SigV4 secret key, supplied inline or by reference to a Secrets Manager secret. If omitted, the service generates a literal; an update that supplies no secret key rotates it.</p>"
+      }
+    },
+    "SecretLiteral": {
+      "base": "<p>A secret key value supplied inline: 16 to 36 letters, digits, or hyphens.</p>",
+      "refs": {
+        "SecretKey$literal": "<p>The secret key value supplied inline. Returned unmasked only in the create or update response that sets or rotates it; masked everywhere else.</p>"
+      }
+    },
+    "SecretReference": {
+      "base": "<p>The Amazon Resource Name (ARN) of a Secrets Manager secret.</p>",
+      "refs": {
+        "SecretKey$reference": "<p>The ARN of a Secrets Manager secret holding the secret key.</p>"
+      }
+    },
+    "SemanticError": {
+      "base": "<p>A problem with the request that a single field constraint doesn't describe.</p>",
+      "refs": {
+        "ValidationError$semanticError": "<p>The request has a problem that a single constraint doesn't describe, such as an approve entry that names no capability, or an expired nextToken.</p>"
+      }
+    },
+    "SemanticVersion": {
+      "base": "<p>A version string following semantic versioning (major.minor.patch).</p>",
+      "refs": {
+        "CreateProfileEntryOutput$resolvedVersion": "<p>The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs.</p>",
+        "CreateProfileEntryOutput$latestVersion": "<p>The extension's latest released version, whether or not the entry's version policy selects it.</p>",
+        "ExtensionSummary$version": "<p>The semantic version of this release.</p>",
+        "GetExtensionInput$extensionVersion": "<p>The version to retrieve. Omit it to retrieve the latest release.</p>",
+        "GetExtensionOutput$version": "<p>The semantic version of this release.</p>",
+        "GetProfileEntryOutput$resolvedVersion": "<p>The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs.</p>",
+        "GetProfileEntryOutput$latestVersion": "<p>The extension's latest released version, whether or not the entry's version policy selects it.</p>",
+        "ProfileEntrySummary$resolvedVersion": "<p>The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs.</p>",
+        "ProfileEntrySummary$latestVersion": "<p>The extension's latest released version, whether or not the entry's version policy selects it.</p>",
+        "UpdateProfileEntryOutput$resolvedVersion": "<p>The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs.</p>",
+        "UpdateProfileEntryOutput$latestVersion": "<p>The extension's latest released version, whether or not the entry's version policy selects it.</p>"
+      }
+    },
+    "SemanticVersionSelector": {
+      "base": "<p>A version selector that supports wildcards. Use 'x' in the minor or patch position to match any value within that range (e.g. '1.x.x' matches all versions with a major version of 1).</p>",
+      "refs": {
+        "ListExtensionVersionsInput$versionSelector": "<p>Optional selector that limits the results to matching versions, such as <code>1.x.x</code>.</p>",
+        "VersionPolicy$versionSelector": "<p>An optional version selector that constrains which versions are eligible. If the strategy is AUTOMATIC, this allows limiting updates to patches within a minor version. When MANUAL, the value must correspond to a specific Extension version</p>"
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request would exceed a service quota for the account.</p>",
+      "refs": {}
+    },
+    "Setting": {
+      "base": "<p>Defines a configurable setting that an extension exposes to deployers. Settings are part of an extension's declared configuration schema.</p>",
+      "refs": {
+        "SettingList$member": null
+      }
+    },
+    "SettingDefinition": {
+      "base": "<p>Defines the data type and validation constraints for a setting value. Exactly one member must be set.</p>",
+      "refs": {
+        "ArraySetting$itemDefinition": "<p>The definition for each element in the array.</p>",
+        "Setting$definition": "<p>The type and constraints for this setting's value.</p>"
+      }
+    },
+    "SettingList": {
+      "base": null,
+      "refs": {
+        "ExtensionConfiguration$settings": "<p>The configurable settings exposed by this extension.</p>",
+        "GroupSetting$settings": "<p>The settings within this group.</p>"
+      }
+    },
+    "Settings": {
+      "base": "<p>The setting values for an extension, as free-form JSON keyed by the extension's setting ids. Setting values are sensitive, so they are redacted from logs.</p>",
+      "refs": {
+        "CreateProfileEntryInput$settings": "<p>The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. A setting that is omitted or null takes its default, if it has one. A null inside an array is rejected.</p>",
+        "CreateProfileEntryOutput$effectiveSettings": "<p>The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions.</p>",
+        "GetProfileEntryOutput$effectiveSettings": "<p>The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions.</p>",
+        "UpdateProfileEntryInput$settings": "<p>Changes to the entry's setting values, applied as a JSON merge patch (RFC 7396). An omitted setting is unchanged, null removes a setting so it takes its default if it has one, an object merges into a group's stored values, and any other value replaces the stored one. An array replaces the whole stored array, and a null inside an array is rejected. Keys are the extension's setting ids and the merged values are validated against the extension's settings definitions.</p>",
+        "UpdateProfileEntryOutput$effectiveSettings": "<p>The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions.</p>"
+      }
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$message": "<p>A human-readable description of why the request was denied.</p>",
+        "ConflictException$message": "<p>A short summary that is the same for every ConflictException. Read conflict for the details.</p>",
+        "ConstraintValueSources$member": "<p>Where one operand came from: a field path, a {label}, or an empty string when the constraint states the value itself.</p>",
+        "DependencyStateConflict$dependency": "<p>The dependency causing the conflict.</p>",
+        "DependencyStateConflict$identifier": "<p>An identifier for the conflicting dependency.</p>",
+        "DependencyStateConflict$state": "<p>The state of the dependency that conflicts with the request.</p>",
+        "DependencyStateConflict$problem": "<p>The problem caused by the dependency's state.</p>",
+        "DuplicateValueConflict$field": "<p>The name of the field causing a conflict.</p>",
+        "DuplicateValueConflict$value": "<p>The value of the conflicting field.</p>",
+        "DuplicateValueConflict$conflictsWith": "<p>The identifier of the conflicting item.</p>",
+        "FieldConstraint$field": "<p>The path of the field that failed validation, with nested members joined by dots, such as <code>versionPolicy.versionSelector</code>.</p>",
+        "FieldConstraint$value": "<p>The value the constraint evaluated: the field's value, or its length when the constraint is len.</p>",
+        "FieldConstraint$constraint": "<p>The reason why the field's value is invalid.</p>",
+        "InternalServerException$message": "<p>A short summary that is the same for every InternalServerException.</p>",
+        "ResourceNotFoundException$message": "<p>A short summary that is the same for every ResourceNotFoundException. Read resourceType and identifier for the details.</p>",
+        "ResourceNotFoundException$resourceType": "<p>The type of resource that was not found.</p>",
+        "ResourceNotFoundException$identifier": "<p>The identifier that was used in the lookup.</p>",
+        "ResourceStateConflict$state": "<p>The state of the resource that conflicts with the request.</p>",
+        "ResourceStateConflict$problem": "<p>The problem caused by the resource's state.</p>",
+        "SemanticError$problem": "<p>An uppercase code naming the problem, such as <code>UNKNOWN_CAPABILITY</code> or <code>REQUIRES_EXACTLY_ONE_MEMBER</code>.</p>",
+        "SemanticError$item": "<p>The field or item the problem applies to, such as <code>approve</code> or <code>nextToken</code>.</p>",
+        "SemanticError$value": "<p>The value that caused the problem, when there is one.</p>",
+        "ServiceQuotaExceededException$message": "<p>A short summary that is the same for every ServiceQuotaExceededException. Read resourceType and resourceId for the details.</p>",
+        "ServiceQuotaExceededException$resourceType": "<p>The type of resource whose quota would be exceeded, such as the account that holds a set of profiles.</p>",
+        "ServiceQuotaExceededException$resourceId": "<p>The identifier of the resource whose quota would be exceeded.</p>",
+        "ServiceQuotaExceededException$serviceCode": "<p>The service code for quota lookup.</p>",
+        "ServiceQuotaExceededException$quotaCode": "<p>The quota code that would be exceeded.</p>",
+        "ThrottlingException$message": "<p>A human-readable description of the error.</p>",
+        "ValidationException$message": "<p>A short summary that is the same for every ValidationException. Read reason and errors for the details.</p>"
+      }
+    },
+    "StringEnumList": {
+      "base": null,
+      "refs": {
+        "StringSetting$enum": "<p>An explicit list of allowed values. The deployer must choose from this set.</p>"
+      }
+    },
+    "StringSetting": {
+      "base": "<p>Specification for a string-typed setting.</p>",
+      "refs": {
+        "SettingDefinition$string": "<p>The setting's value is a string.</p>"
+      }
+    },
+    "String_0_255": {
+      "base": null,
+      "refs": {
+        "FileSystemCapability$directory": "<p>A base directory path. If provided, grants access to this directory and its contents.</p>"
+      }
+    },
+    "String_12_512": {
+      "base": null,
+      "refs": {
+        "ExtensionSummary$releaseNotes": "<p>Author-provided notes describing what changed in this release.</p>",
+        "GetExtensionOutput$releaseNotes": "<p>Author-provided notes describing what changed in this release.</p>"
+      }
+    },
+    "String_1_128": {
+      "base": null,
+      "refs": {
+        "ArgList$member": "<p>An argument passed to the command.</p>",
+        "OperationList$member": "<p>The name of an API operation.</p>"
+      }
+    },
+    "String_1_16": {
+      "base": null,
+      "refs": {
+        "StringEnumList$member": "<p>An allowed value, between 1 and 16 characters.</p>"
+      }
+    },
+    "String_1_255": {
+      "base": null,
+      "refs": {
+        "PathList$member": "<p>A file path to grant access to.</p>"
+      }
+    },
+    "String_1_256": {
+      "base": null,
+      "refs": {
+        "Setting$activeWhen": "<p>A conditional expression referencing another setting's id. When specified, this setting is only active (visible and applicable) when the referenced condition is met.</p>",
+        "StringSetting$default": "<p>The default value used when the deployer does not provide one.</p>",
+        "StringSetting$pattern": "<p>A regular expression the value must match.</p>"
+      }
+    },
+    "String_1_32": {
+      "base": null,
+      "refs": {
+        "ListProfilesInput$name": "<p>Optional filter to match profiles by name.</p>",
+        "MapServiceToOperationList$key": "<p>The name of an AWS service.</p>"
+      }
+    },
+    "String_1_512": {
+      "base": null,
+      "refs": {
+        "ExecCapability$command": "<p>The command to execute.</p>"
+      }
+    },
+    "TagKey": {
+      "base": "<p>The key of a tag, between 1 and 128 characters.</p>",
+      "refs": {
+        "TagKeyList$member": "<p>The key of a tag.</p>",
+        "TagMap$key": "<p>The key of the tag.</p>"
+      }
+    },
+    "TagKeyList": {
+      "base": "<p>A list of tag keys. At most 50 entries.</p>",
+      "refs": {
+        "UntagResourceInput$tagKeys": "<p>The keys of the tags to remove.</p>"
+      }
+    },
+    "TagMap": {
+      "base": "<p>A map of tag keys to tag values. At most 50 tags.</p>",
+      "refs": {
+        "CreateProfileEntryInput$tags": "<p>Tags to assign to the profile entry.</p>",
+        "CreateProfileInput$tags": "<p>Tags to assign to the profile.</p>",
+        "ListTagsForResourceOutput$tags": "<p>The resource's tags.</p>",
+        "TagResourceInput$tags": "<p>The tags to add or replace.</p>"
+      }
+    },
+    "TagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagValue": {
+      "base": "<p>The value of a tag, up to 256 characters.</p>",
+      "refs": {
+        "TagMap$value": "<p>The value of the tag.</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request rate exceeded a limit. Retry with capped exponential backoff and jitter.</p>",
+      "refs": {}
+    },
+    "UntagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UntagResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateProfileEntryInput": {
+      "base": "<p>The identifier of the profile entry to update and the fields to change.</p>",
+      "refs": {}
+    },
+    "UpdateProfileEntryOutput": {
+      "base": "<p>A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.</p>",
+      "refs": {}
+    },
+    "UpdateProfileInput": {
+      "base": "<p>The identifier of the profile to update and the fields to change.</p>",
+      "refs": {}
+    },
+    "UpdateProfileOutput": {
+      "base": "<p>A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.</p>",
+      "refs": {}
+    },
+    "UpdateStrategy": {
+      "base": "<p>Controls how a profile entry tracks new extension releases.</p>",
+      "refs": {
+        "VersionPolicy$updateStrategy": "<p>The update strategy to use when a new extension version is available.</p>"
+      }
+    },
+    "Url": {
+      "base": "<p>An HTTPS URL.</p>",
+      "refs": {
+        "ExtensionSummary$documentationLink": "<p>A link to external documentation for this extension.</p>",
+        "GetExtensionOutput$documentationLink": "<p>A link to external documentation for this extension.</p>"
+      }
+    },
+    "ValidationError": {
+      "base": "<p>One reason a request failed validation. Exactly one member is set.</p>",
+      "refs": {
+        "ValidationErrors$member": "<p>One reason the request failed validation.</p>"
+      }
+    },
+    "ValidationErrors": {
+      "base": null,
+      "refs": {
+        "ValidationException$errors": "<p>A list of specific field-level validation errors, when available.</p>"
+      }
+    },
+    "ValidationException": {
+      "base": "<p>The request was malformed or contained invalid parameter values.</p>",
+      "refs": {}
+    },
+    "ValidationExceptionReason": {
+      "base": "<p>Why a request failed validation.</p>",
+      "refs": {
+        "ValidationException$reason": "<p>A machine-readable classification of the validation failure.</p>"
+      }
+    },
+    "VersionPolicy": {
+      "base": "<p>Specifies how a profile entry selects which extension version to use.</p>",
+      "refs": {
+        "CreateProfileEntryInput$versionPolicy": "<p>Controls which extension version this entry tracks and how it adopts new releases.</p>",
+        "CreateProfileEntryOutput$versionPolicy": "<p>Controls which extension version this entry tracks and how it adopts new releases.</p>",
+        "GetProfileEntryOutput$versionPolicy": "<p>Controls which extension version this entry tracks and how it adopts new releases.</p>",
+        "ProfileEntrySummary$versionPolicy": "<p>Controls which extension version this entry tracks and how it adopts new releases.</p>",
+        "UpdateProfileEntryInput$versionPolicy": "<p>Controls which extension version this entry tracks and how it adopts new releases.</p>",
+        "UpdateProfileEntryOutput$versionPolicy": "<p>Controls which extension version this entry tracks and how it adopts new releases.</p>"
+      }
+    }
+  }
+}

@@ -153,7 +153,7 @@
     "AcceleratorRuntime": {
       "base": null,
       "refs": {
-        "AcceleratorSelection$runtime": "<p>Specifies the runtime driver to use for the GPU accelerator. You must use the same runtime for all GPUs in a fleet. </p> <p>You can choose from the following runtimes:</p> <ul> <li> <p> <code>latest</code> - Use the latest runtime available for the chip. If you specify <code>latest</code> and a new version of the runtime is released, the new version of the runtime is used.</p> </li> <li> <p> <code>grid:r595</code> - <a href=\"https://docs.nvidia.com/vgpu/20.0/index.html\">NVIDIA vGPU software 20</a> </p> </li> <li> <p> <code>grid:r580</code> - <a href=\"https://docs.nvidia.com/vgpu/19.0/index.html\">NVIDIA vGPU software 19</a> </p> </li> </ul> <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p> <important> <p>All accelerator types support <code>grid:r595</code> and <code>grid:r580</code>.</p> <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p> </important> <note> <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p> </note>"
+        "AcceleratorSelection$runtime": "<p>Specifies the runtime driver to use for the GPU accelerator. You must use the same runtime for all GPUs in a fleet. </p> <p>You can choose from the following runtimes:</p> <ul> <li> <p> <code>latest</code> - Use the latest runtime available for the chip. If you specify <code>latest</code> and a new version of the runtime is released, the new version of the runtime is used.</p> </li> <li> <p> <code>grid:r595</code> - <a href=\"https://docs.nvidia.com/vgpu/20.0/index.html\">NVIDIA vGPU software 20</a> </p> </li> <li> <p> <code>grid:r580</code> - <a href=\"https://docs.nvidia.com/vgpu/19.0/index.html\">NVIDIA vGPU software 19</a> </p> </li> </ul> <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p> <important> <p>Most accelerator types support <code>grid:r595</code> and <code>grid:r580</code>. The <code>rtx-pro-4500</code> accelerator requires the <code>latest</code> runtime and does not support setting <code>grid:r595</code> or <code>grid:r580</code> directly.</p> <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p> </important> <note> <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p> </note>"
       }
     },
     "AcceleratorSelection": {
@@ -207,6 +207,12 @@
       "refs": {
         "BatchGetSessionActionItem$acquiredLimits": "<p>The limits that were acquired for the session action.</p>",
         "GetSessionActionResponse$acquiredLimits": "<p>The limits and their amounts acquired during a session action. If no limits were acquired during the session, this field isn't returned.</p>"
+      }
+    },
+    "AdditionalFleetRegions": {
+      "base": null,
+      "refs": {
+        "RegionSelectionConfiguration$regions": "<p>The list of additional Amazon Web Services Regions in which the fleet can launch workers. Each entry identifies one Region. To make the fleet single-Region, omit <code>multiRegionConfiguration</code>.</p>"
       }
     },
     "AggregationId": {
@@ -419,6 +425,15 @@
         "AssumeQueueRoleForReadResponse$credentials": "<p>The credentials for the queue role.</p>",
         "AssumeQueueRoleForUserResponse$credentials": "<p>The credentials for the queue role that a user has access to.</p>",
         "AssumeQueueRoleForWorkerResponse$credentials": "<p>The Amazon Web Services credentials for the role that the worker is assuming.</p>"
+      }
+    },
+    "AwsRegion": {
+      "base": null,
+      "refs": {
+        "HostPropertiesResponse$region": "<p>The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.</p>",
+        "RegionConfiguration$region": "<p>The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the fleet can launch workers.</p>",
+        "RegionalJobAttachmentSetting$region": "<p>The Amazon Web Services Region (for example, <code>us-west-2</code>) that these job attachments storage settings apply to.</p>",
+        "Statistics$region": "<p>The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred.</p>"
       }
     },
     "BatchGetJobEntityErrors": {
@@ -3356,6 +3371,18 @@
         "PersistentVolumeConfiguration$mountPath": "<p>The file system path where the persistent volume is mounted on the worker instance.</p>"
       }
     },
+    "MultiRegionConfiguration": {
+      "base": "<p>Defines how a multi-Region service managed Amazon EC2 fleet selects the Amazon Web Services Regions in which it launches workers.</p>",
+      "refs": {
+        "ServiceManagedEc2FleetConfiguration$multiRegionConfiguration": "<p>The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers.</p>"
+      }
+    },
+    "MultiRegionJobAttachmentSettings": {
+      "base": "<p>Describes where a queue's job attachments data is stored across additional Amazon Web Services Regions for use with a multi-Region fleet.</p>",
+      "refs": {
+        "JobAttachmentSettings$multiRegionSettings": "<p>The job attachment storage for additional Amazon Web Services Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.</p>"
+      }
+    },
     "NestedIntStringList": {
       "base": null,
       "refs": {
@@ -3870,6 +3897,30 @@
         "MonitorSummary$identityCenterRegion": "<p>The Region where IAM Identity Center is enabled.</p>"
       }
     },
+    "RegionConfiguration": {
+      "base": "<p>Identifies an Amazon Web Services Region in which a multi-Region fleet can launch workers.</p>",
+      "refs": {
+        "AdditionalFleetRegions$member": null
+      }
+    },
+    "RegionSelectionConfiguration": {
+      "base": "<p>Configures multi-Region selection using an explicit list of additional Amazon Web Services Regions, beyond the Region of the fleet's farm.</p>",
+      "refs": {
+        "MultiRegionConfiguration$regionSelection": "<p>Specifies the Amazon Web Services Regions in which the fleet can launch workers in addition to the Region of the fleet's farm.</p>"
+      }
+    },
+    "RegionalJobAttachmentSetting": {
+      "base": "<p>The job attachments storage settings for a single additional Amazon Web Services Region, including the Amazon S3 bucket name and an optional Amazon S3 prefix.</p>",
+      "refs": {
+        "RegionalJobAttachmentSettings$member": null
+      }
+    },
+    "RegionalJobAttachmentSettings": {
+      "base": null,
+      "refs": {
+        "MultiRegionJobAttachmentSettings$regions": "<p>The per-Region job attachment storage settings. When the queue is associated with a multi-Region fleet, every additional Region of the fleet must have an entry.</p>"
+      }
+    },
     "RequiredFileSystemLocationNames": {
       "base": null,
       "refs": {
@@ -3941,6 +3992,7 @@
       "refs": {
         "JobAttachmentSettings$s3BucketName": "<p>The Amazon S3 bucket name.</p>",
         "JobDetailsJobAttachmentSettings$s3BucketName": "<p>The Amazon S3 bucket name.</p>",
+        "RegionalJobAttachmentSetting$s3BucketName": "<p>The Amazon S3 bucket name for job attachments storage in this Region.</p>",
         "S3Location$bucketName": "<p>The name of the Amazon S3 bucket.</p>"
       }
     },
@@ -3960,7 +4012,8 @@
       "base": null,
       "refs": {
         "JobAttachmentSettings$rootPrefix": "<p>The root prefix.</p>",
-        "JobDetailsJobAttachmentSettings$rootPrefix": "<p>The root prefix.</p>"
+        "JobDetailsJobAttachmentSettings$rootPrefix": "<p>The root prefix.</p>",
+        "RegionalJobAttachmentSetting$rootPrefix": "<p>The root prefix for job attachments storage in this Region.</p>"
       }
     },
     "SchedulingConfiguration": {

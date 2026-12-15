@@ -980,6 +980,7 @@
         "GetEnvironmentProfileOutput$awsAccountId": "<p>The ID of the Amazon Web Services account where this environment profile exists.</p>",
         "ListEnvironmentProfilesInput$awsAccountId": "<p>The identifier of the Amazon Web Services account where you want to list environment profiles.</p>",
         "ListEnvironmentsInput$awsAccountId": "<p>The identifier of the Amazon Web Services account where you want to list environments.</p>",
+        "SubscribedLocation$accountId": "<p>The ID of the Amazon Web Services account in which the subscription grant is fulfilled.</p>",
         "UpdateEnvironmentOutput$awsAccountId": "<p>The identifier of the Amazon Web Services account in which the environment is to be updated.</p>",
         "UpdateEnvironmentProfileInput$awsAccountId": "<p>The Amazon Web Services account in which a specified environment profile is to be udpated.</p>",
         "UpdateEnvironmentProfileOutput$awsAccountId": "<p>The Amazon Web Services account in which a specified environment profile is to be udpated.</p>"
@@ -1026,6 +1027,7 @@
         "GetEnvironmentProfileOutput$awsAccountRegion": "<p>The Amazon Web Services region where this environment profile exists.</p>",
         "ListEnvironmentProfilesInput$awsAccountRegion": "<p>The Amazon Web Services region where you want to list environment profiles.</p>",
         "ListEnvironmentsInput$awsAccountRegion": "<p>The Amazon Web Services region where you want to list environments.</p>",
+        "SubscribedLocation$region": "<p>The Amazon Web Services Region in which the subscription grant is fulfilled.</p>",
         "UpdateEnvironmentOutput$awsAccountRegion": "<p>The Amazon Web Services Region in which the environment is updated.</p>",
         "UpdateEnvironmentProfileInput$awsAccountRegion": "<p>The Amazon Web Services Region in which a specified environment profile is to be updated.</p>",
         "UpdateEnvironmentProfileOutput$awsAccountRegion": "<p>The Amazon Web Services Region in which a specified environment profile is to be updated.</p>"
@@ -9275,24 +9277,52 @@
         "SubscribedListing$item": "<p>The published asset for which the subscription grant is created.</p>"
       }
     },
+    "SubscribedLocation": {
+      "base": "<p>The Amazon Web Services account and Region in which a subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource.</p>",
+      "refs": {
+        "AcceptSubscriptionRequestOutput$defaultSubscribedLocation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>",
+        "CancelSubscriptionOutput$defaultSubscribedLocation": "<p>The default location in which grants for this subscription are fulfilled.</p>",
+        "CreateSubscriptionGrantInput$subscribedLocation": "<p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>",
+        "CreateSubscriptionGrantOutput$subscribedLocation": "<p>The location in which the subscription grant is fulfilled.</p>",
+        "CreateSubscriptionRequestInput$defaultSubscribedLocation": "<p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>",
+        "CreateSubscriptionRequestOutput$defaultSubscribedLocation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>",
+        "DeleteSubscriptionGrantOutput$subscribedLocation": "<p>The location in which the subscription grant is fulfilled.</p>",
+        "GetSubscriptionGrantOutput$subscribedLocation": "<p>The location in which the subscription grant is fulfilled.</p>",
+        "GetSubscriptionOutput$defaultSubscribedLocation": "<p>The default location in which grants for this subscription are fulfilled.</p>",
+        "GetSubscriptionRequestDetailsOutput$defaultSubscribedLocation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>",
+        "RejectSubscriptionRequestOutput$defaultSubscribedLocation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>",
+        "RevokeSubscriptionOutput$defaultSubscribedLocation": "<p>The default location in which grants for this subscription are fulfilled.</p>",
+        "SubscriptionGrantSummary$subscribedLocation": "<p>The location in which the subscription grant is fulfilled.</p>",
+        "SubscriptionRequestSummary$defaultSubscribedLocation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>",
+        "SubscriptionSummary$defaultSubscribedLocation": "<p>The default location in which grants for this subscription are fulfilled.</p>",
+        "UpdateSubscriptionGrantStatusOutput$subscribedLocation": "<p>The location in which the subscription grant is fulfilled.</p>",
+        "UpdateSubscriptionRequestOutput$defaultSubscribedLocation": "<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"
+      }
+    },
     "SubscribedPrincipal": {
       "base": "<p>The principal that has the subscription grant for the asset.</p>",
       "refs": {
         "AcceptSubscriptionRequestOutputSubscribedPrincipalsList$member": null,
         "CancelSubscriptionOutput$subscribedPrincipal": "<p>The Amazon DataZone user who is made a subscriber to the specified asset by the subscription that is being cancelled.</p>",
+        "CreateSubscriptionGrantOutput$subscribedPrincipal": "<p>The principal that has the subscription grant.</p>",
         "CreateSubscriptionRequestOutputSubscribedPrincipalsList$member": null,
+        "DeleteSubscriptionGrantOutput$subscribedPrincipal": "<p>The principal that has the subscription grant.</p>",
+        "GetSubscriptionGrantOutput$subscribedPrincipal": "<p>The principal that has the subscription grant.</p>",
         "GetSubscriptionOutput$subscribedPrincipal": "<p>The principal that owns the subscription.</p>",
         "GetSubscriptionRequestDetailsOutputSubscribedPrincipalsList$member": null,
         "RejectSubscriptionRequestOutputSubscribedPrincipalsList$member": null,
         "RevokeSubscriptionOutput$subscribedPrincipal": "<p>The subscribed principal of the revoked subscription.</p>",
+        "SubscriptionGrantSummary$subscribedPrincipal": "<p>The principal that has the subscription grant.</p>",
         "SubscriptionRequestSummarySubscribedPrincipalsList$member": null,
         "SubscriptionSummary$subscribedPrincipal": "<p>The principal included in the subscription.</p>",
+        "UpdateSubscriptionGrantStatusOutput$subscribedPrincipal": "<p>The principal that has the subscription grant.</p>",
         "UpdateSubscriptionRequestOutputSubscribedPrincipalsList$member": null
       }
     },
     "SubscribedPrincipalInput": {
       "base": "<p>The principal that is to be given a subscriptiong grant.</p>",
       "refs": {
+        "CreateSubscriptionGrantInput$subscribedPrincipal": "<p>The principal to which the subscription grant is given.</p>",
         "SubscribedPrincipalInputs$member": null
       }
     },
@@ -10370,8 +10400,11 @@
         "CreateUserProfileOutput$id": "<p>The identifier of the user profile.</p>",
         "GetUserProfileOutput$id": "<p>The identifier of the user profile.</p>",
         "ListSubscriptionGrantsInput$owningUserId": "<p>The ID of the owning user.</p>",
+        "ListSubscriptionGrantsInput$requesterId": "<p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>",
         "ListSubscriptionRequestsInput$owningUserId": "<p>The ID of the owning user.</p>",
+        "ListSubscriptionRequestsInput$requesterId": "<p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>",
         "ListSubscriptionsInput$owningUserId": "<p>The ID of the owning user.</p>",
+        "ListSubscriptionsInput$requesterId": "<p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.</p>",
         "SubscribedUser$id": "<p>The ID of the subscribed user.</p>",
         "SubscribedUserInput$identifier": "<p>The ID of the subscribed user.</p>",
         "UpdateUserProfileOutput$id": "<p>The identifier of the user profile.</p>",

@@ -89,7 +89,7 @@
     "DeletePartition": "<p>Deletes a specified partition.</p>",
     "DeletePartitionIndex": "<p>Deletes a specified partition index from an existing table.</p>",
     "DeleteRegistry": "<p>Delete the entire registry including schema and all of its versions. To get the status of the delete operation, you can call the <code>GetRegistry</code> API after the asynchronous call. Deleting a registry will deactivate all online operations for the registry such as the <code>UpdateRegistry</code>, <code>CreateSchema</code>, <code>UpdateSchema</code>, and <code>RegisterSchemaVersion</code> APIs. </p>",
-    "DeleteResourcePolicy": "<p>Deletes a specified policy.</p>",
+    "DeleteResourcePolicy": "<p>Deletes a specified policy.</p> <p>To restrict who can delete the Data Catalog resource policy, use a <code>Deny</code> statement for <code>glue:DeleteResourcePolicy</code> in an identity-based policy or a service control policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy from blocking its own removal.</p>",
     "DeleteSchema": "<p>Deletes the entire schema set, including the schema set and all of its versions. To get the status of the delete operation, you can call <code>GetSchema</code> API after the asynchronous call. Deleting a registry will deactivate all online operations for the schema, such as the <code>GetSchemaByDefinition</code>, and <code>RegisterSchemaVersion</code> APIs.</p>",
     "DeleteSchemaVersions": "<p>Remove versions from the specified schema. A version number or range may be supplied. If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned. Calling the <code>GetSchemaVersions</code> API after this call will list the status of the deleted versions.</p> <p>When the range of version numbers contain check pointed version, the API will return a 409 conflict and will not proceed with the deletion. You have to remove the checkpoint first using the <code>DeleteSchemaCheckpoint</code> API before using this API.</p> <p>You cannot use the <code>DeleteSchemaVersions</code> API to delete the first schema version in the schema set. The first schema version can only be deleted by the <code>DeleteSchema</code> API. This operation will also delete the attached <code>SchemaVersionMetadata</code> under the schema versions. Hard deletes will be enforced on the database.</p> <p>If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned.</p>",
     "DeleteSecurityConfiguration": "<p>Deletes a specified security configuration.</p>",
@@ -112,6 +112,7 @@
     "GetBlueprintRun": "<p>Retrieves the details of a blueprint run.</p>",
     "GetBlueprintRuns": "<p>Retrieves the details of blueprint runs for a specified blueprint.</p>",
     "GetCatalog": "<p>The name of the Catalog to retrieve. This should be all lowercase.</p>",
+    "GetCatalogDiscovery": "<p>Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and any problems with the last change to it.</p>",
     "GetCatalogImportStatus": "<p>Retrieves the status of a migration operation.</p>",
     "GetCatalogs": "<p>Retrieves all catalogs defined in a catalog in the Glue Data Catalog. For a Redshift-federated catalog use case, this operation returns the list of catalogs mapped to Redshift databases in the Redshift namespace catalog.</p>",
     "GetClassifier": "<p>Retrieve a classifier by name.</p>",
@@ -156,6 +157,7 @@
     "GetJobRuns": "<p>Retrieves metadata for all runs of a given job definition.</p> <p> <code>GetJobRuns</code> returns the job runs in chronological order, with the newest jobs returned first.</p>",
     "GetJobUpgradeAnalysis": "<p>Retrieves the current status and results of an upgrade analysis.</p>",
     "GetJobs": "<p>Retrieves all current job definitions.</p>",
+    "GetLineageNode": "<p>Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it. A node represents one dataset or one run in the lineage graph.</p>",
     "GetMLTaskRun": "<p>Gets details for a specific task run on a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can check the stats of any task run by calling <code>GetMLTaskRun</code> with the <code>TaskRunID</code> and its parent transform's <code>TransformID</code>.</p>",
     "GetMLTaskRuns": "<p>Gets a list of runs for a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can get a sortable, filterable list of machine learning task runs by calling <code>GetMLTaskRuns</code> with their parent transform's <code>TransformID</code> and other optional parameters as documented in this section.</p> <p>This operation returns a list of historic runs and must be paginated.</p>",
     "GetMLTransform": "<p>Gets an Glue machine learning transform artifact and all its corresponding metadata. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. You can retrieve their metadata by calling <code>GetMLTransform</code>.</p>",
@@ -180,6 +182,7 @@
     "GetStatement": "<p>Retrieves the statement.</p>",
     "GetSystemLogsForJobRun": "<p>Retrieves the system logs for a job run.</p>",
     "GetSystemLogsForSession": "<p>Retrieves the system logs for an interactive session.</p>",
+    "GetSystemTable": "<p>Retrieves the status and configuration of a single Glue system table for the account in the current Region.</p>",
     "GetTable": "<p>Retrieves the <code>Table</code> definition in a Data Catalog for a specified table.</p>",
     "GetTableOptimizer": "<p>Returns the configuration of all optimizers associated with a specified table.</p>",
     "GetTableVersion": "<p>Retrieves a specified version of a table.</p>",
@@ -235,9 +238,11 @@
     "ListUsageProfiles": "<p>List all the Glue usage profiles.</p>",
     "ListWorkflows": "<p>Lists names of workflows created in the account.</p>",
     "ModifyIntegration": "<p>Modifies a Zero-ETL integration in the caller's account.</p>",
+    "PostLineageEvent": "<p>Publishes a lineage event to the Glue Data Catalog. The event describes a run and the datasets that it reads and writes. Glue uses the event to build the lineage graph that you retrieve with <code>GetLineageNode</code>.</p>",
     "PublishDataQualityResultV2": "<note> <p>This operation is intended for internal use. Do not call it directly.</p> </note> <p>AWS Glue Data Quality uses this operation to publish a data quality result.</p>",
     "PutAsset": "<p>Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation updates it; otherwise, a new asset is created.</p>",
     "PutAttachment": "<p>Attaches a form to an asset or an iterable form item in Glue Data Catalog. If an attachment with the same name already exists, it is overwritten.</p>",
+    "PutCatalogDiscovery": "<p>Turns business context and search on or off for the Glue Data Catalog in your account. Set <code>Mode</code> to <code>OPTED_IN</code> to turn it on, or to <code>OPTED_OUT</code> to turn it off.</p> <p>A call with the mode that is already set has no effect, unless the last change failed. In that case the call runs the change again. If an earlier change is still in progress, the call fails with a <code>ConflictException</code>.</p>",
     "PutDataCatalogEncryptionSettings": "<p>Sets the security configuration for a specified catalog. After the configuration has been set, the specified encryption is applied to every catalog write thereafter.</p>",
     "PutDataCatalogExportConfiguration": "<p>Creates or updates the export configuration for the Glue Data Catalog. Use this operation to enable or disable the export of catalog metadata to S3 Tables.</p>",
     "PutDataQualityProfileAnnotation": "<p>Annotate all datapoints for a Profile.</p>",
@@ -308,6 +313,7 @@
     "UpdateRegistry": "<p>Updates an existing registry which is used to hold a collection of schemas. The updated properties relate to the registry, and do not modify any of the schemas within the registry. </p>",
     "UpdateSchema": "<p>Updates the description, compatibility setting, or version checkpoint for a schema set.</p> <p>For updating the compatibility setting, the call will not validate compatibility for the entire set of schema versions with the new compatibility setting. If the value for <code>Compatibility</code> is provided, the <code>VersionNumber</code> (a checkpoint) is also required. The API will validate the checkpoint version number for consistency.</p> <p>If the value for the <code>VersionNumber</code> (checkpoint) is provided, <code>Compatibility</code> is optional and this can be used to set/reset a checkpoint for the schema.</p> <p>This update will happen only if the schema is in the AVAILABLE state.</p>",
     "UpdateSourceControlFromJob": "<p>Synchronizes a job to the source control repository. This operation takes the job artifacts from the Glue internal stores and makes a commit to the remote repository that is configured on the job.</p> <p>This API supports optional parameters which take in the repository information.</p>",
+    "UpdateSystemTable": "<p>Updates the status of a single Glue system table for the account in the current Region. Provisioning happens asynchronously; use <code>GetSystemTable</code> to retrieve the resulting state of the table.</p>",
     "UpdateTable": "<p>Updates a metadata table in the Data Catalog.</p>",
     "UpdateTableOptimizer": "<p>Updates the configuration for an existing table optimizer.</p>",
     "UpdateTrigger": "<p>Updates a trigger definition.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to keep them within the Job.</p>",
@@ -539,9 +545,11 @@
     "ArnString": {
       "base": null,
       "refs": {
+        "GetSystemTableResponse$TableArn": "<p>The Amazon Resource Name (ARN) of the system table. This field is not returned until the table has been provisioned.</p>",
         "GetUnfilteredTableMetadataRequest$ParentResourceArn": "<p>The resource ARN of the view.</p>",
         "GetUnfilteredTableMetadataRequest$RootResourceArn": "<p>The resource ARN of the root view in a chain of nested views.</p>",
         "GetUnfilteredTableMetadataResponse$ResourceArn": "<p>The resource ARN of the parent resource extracted from the request.</p>",
+        "SystemTableEncryptionConfiguration$KmsKeyArn": "<p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the system table. This field is required when <code>EncryptionType</code> is <code>SSE_KMS</code>, and must not be specified when <code>EncryptionType</code> is <code>SSE_S3</code>.</p>",
         "TableOptimizerConfiguration$roleArn": "<p>A role passed by the caller which gives the service permission to update the resources associated with the optimizer on the caller's behalf.</p>",
         "ViewDefinition$Definer": "<p>The definer of a view in SQL.</p>",
         "ViewDefinitionInput$Definer": "<p>The definer of a view in SQL.</p>",
@@ -696,6 +704,12 @@
         "GetDataCatalogExportConfigurationOutput$Assets": "<p>The export setting and current export state for asset metadata.</p>"
       }
     },
+    "AssetsSyncConfiguration": {
+      "base": "<p>Configuration for synchronizing assets from the external data source.</p>",
+      "refs": {
+        "SyncConfiguration$AssetsSyncConfiguration": "<p>Configuration for synchronizing assets, such as databases and tables.</p>"
+      }
+    },
     "AssociateGlossaryTermsRequest": {
       "base": null,
       "refs": {}
@@ -714,6 +728,7 @@
       "base": null,
       "refs": {
         "DeleteAttachmentRequest$AttachmentName": "<p>The name of the attachment to delete.</p>",
+        "DeleteAttachmentResponse$AttachmentName": "<p>The name of the attachment that was deleted.</p>",
         "PutAttachmentRequest$AttachmentName": "<p>The name of the attachment.</p>",
         "PutAttachmentResponse$AttachmentName": "<p>The name of the attachment.</p>"
       }
@@ -1507,6 +1522,39 @@
         "CodeGenConfigurationNode$CatalogDeltaSource": "<p>Specifies a Delta Lake data source that is registered in the Glue Data Catalog.</p>"
       }
     },
+    "CatalogDiscoveryError": {
+      "base": "<p>A problem with a change to the catalog discovery mode.</p>",
+      "refs": {
+        "CatalogDiscoveryErrors$member": null
+      }
+    },
+    "CatalogDiscoveryErrorCode": {
+      "base": null,
+      "refs": {
+        "CatalogDiscoveryError$ErrorCode": "<p>The code that identifies the problem.</p>"
+      }
+    },
+    "CatalogDiscoveryErrorMessage": {
+      "base": null,
+      "refs": {
+        "CatalogDiscoveryError$ErrorMessage": "<p>A description of the problem.</p>"
+      }
+    },
+    "CatalogDiscoveryErrors": {
+      "base": null,
+      "refs": {
+        "GetCatalogDiscoveryOutput$Errors": "<p>The problems with the last change to the catalog discovery mode. This includes the work that Glue runs in the background after the change. The list is empty when nothing failed.</p>",
+        "PutCatalogDiscoveryOutput$Errors": "<p>The problems that occurred while Glue set up the change and that you can fix, such as a missing permission. The mode is still set. After you fix a problem, call <code>PutCatalogDiscovery</code> again with the same mode to run the setup again. The list is empty when nothing failed.</p>"
+      }
+    },
+    "CatalogDiscoveryMode": {
+      "base": "<p>Whether business context and search is turned on for a Data Catalog.</p>",
+      "refs": {
+        "GetCatalogDiscoveryOutput$Mode": "<p>Whether business context and search is turned on for the Data Catalog. Valid values are <code>OPTED_IN</code> and <code>OPTED_OUT</code>.</p>",
+        "PutCatalogDiscoveryInput$Mode": "<p>The catalog discovery mode to set. Valid values are <code>OPTED_IN</code> and <code>OPTED_OUT</code>. This field is required.</p>",
+        "PutCatalogDiscoveryOutput$Mode": "<p>The catalog discovery mode that is set.</p>"
+      }
+    },
     "CatalogEncryptionMode": {
       "base": null,
       "refs": {
@@ -2215,6 +2263,12 @@
         "ConfigurationObject$MaxValue": "<p>A maximum allowed value for the parameter.</p>"
       }
     },
+    "ConfigurationKey": {
+      "base": null,
+      "refs": {
+        "SystemTablesConfigurationMap$key": null
+      }
+    },
     "ConfigurationMap": {
       "base": null,
       "refs": {
@@ -2232,6 +2286,12 @@
       "base": null,
       "refs": {
         "TableOptimizer$configurationSource": "<p> Specifies the source of the optimizer configuration. This indicates how the table optimizer was configured and which entity or service initiated the configuration. </p>"
+      }
+    },
+    "ConfigurationValue": {
+      "base": null,
+      "refs": {
+        "SystemTablesConfigurationMap$value": null
       }
     },
     "ConflictException": {
@@ -2272,6 +2332,7 @@
         "HudiTarget$ConnectionName": "<p>The name of the connection to use to connect to the Hudi target. If your Hudi files are stored in buckets that require VPC authorization, you can set their connection properties here.</p>",
         "IcebergTarget$ConnectionName": "<p>The name of the connection to use to connect to the Iceberg target.</p>",
         "JdbcTarget$ConnectionName": "<p>The name of the connection to use to connect to the JDBC target.</p>",
+        "LineageTarget$ConnectionName": "<p>The name of the connection to use to connect to the lineage source.</p>",
         "MongoDBTarget$ConnectionName": "<p>The name of the connection to use to connect to the Amazon DocumentDB or MongoDB target.</p>",
         "S3Target$ConnectionName": "<p>The name of a connection which allows a job or crawler to access data in Amazon S3 within an Amazon Virtual Private Cloud environment (Amazon VPC).</p>"
       }
@@ -2568,6 +2629,12 @@
         "CrawlerHistory$State": "<p>The state of the crawl.</p>"
       }
     },
+    "CrawlerHistorySummary": {
+      "base": null,
+      "refs": {
+        "CrawlerHistory$Summary": "<p>A run summary for the specific crawl in JSON. Contains the catalog tables and partitions that were added, updated, or deleted.</p>"
+      }
+    },
     "CrawlerLineageSettings": {
       "base": null,
       "refs": {
@@ -2611,6 +2678,12 @@
     "CrawlerNotRunningException": {
       "base": "<p>The specified crawler is not running.</p>",
       "refs": {}
+    },
+    "CrawlerProvisioningStatus": {
+      "base": null,
+      "refs": {
+        "ManagedCrawlerDetails$Status": "<p>The provisioning status of the managed crawler: <code>PROVISIONING</code>, <code>PROVISIONED</code>, or <code>FAILED</code>.</p>"
+      }
     },
     "CrawlerRunningException": {
       "base": "<p>The operation cannot be performed because the crawler is already running.</p>",
@@ -2947,6 +3020,10 @@
       "refs": {
         "GetAssetOutput$CreatedAt": "<p>The timestamp at which the asset was created.</p>",
         "GetDataCatalogExportConfigurationOutput$CreatedAt": "<p>The timestamp at which the export configuration was created.</p>",
+        "GetGlossaryResponse$CreatedAt": "<p>The timestamp at which the glossary was created.</p>",
+        "GetGlossaryTermResponse$CreatedAt": "<p>The timestamp at which the glossary term was created.</p>",
+        "GlossaryItem$CreatedAt": "<p>The timestamp at which the glossary was created.</p>",
+        "GlossaryTermItem$CreatedAt": "<p>The timestamp at which the glossary term was created.</p>",
         "PutAssetResponse$CreatedAt": "<p>The timestamp at which the asset was created.</p>",
         "SearchResultItem$CreatedAt": "<p>The timestamp at which the matched asset was created.</p>"
       }
@@ -2965,6 +3042,13 @@
         "SchemaVersionListItem$CreatedTime": "<p>The date and time the schema version was created.</p>"
       }
     },
+    "CredentialBrokerProperties": {
+      "base": "<p>Credential broker settings used to obtain OAuth tokens for a connection.</p>",
+      "refs": {
+        "AuthenticationConfiguration$CredentialBrokerProperties": "<p>Credential broker settings used to obtain OAuth tokens for this connection.</p>",
+        "AuthenticationConfigurationInput$CredentialBrokerProperties": "<p>Credential broker settings used to obtain OAuth tokens for this connection.</p>"
+      }
+    },
     "CredentialKey": {
       "base": null,
       "refs": {
@@ -2975,6 +3059,12 @@
       "base": null,
       "refs": {
         "AuthenticationConfigurationInput$CustomAuthenticationCredentials": "<p>The credentials used when the authentication type is custom authentication.</p>"
+      }
+    },
+    "CredentialProviderArn": {
+      "base": null,
+      "refs": {
+        "CredentialBrokerProperties$CredentialProviderArn": "<p>The Amazon Resource Name (ARN) of the credential broker OAuth credential provider used to obtain credentials for this connection.</p>"
       }
     },
     "CredentialValue": {
@@ -3405,6 +3495,19 @@
         "GetDataQualityResultResponse$EvaluationRunMode": "<p>How the evaluation run that produced the result started: <code>ON_DEMAND</code> for a run started by <code>StartDataQualityRulesetEvaluationRun</code>, or <code>EVALUATION_CONFIG</code> for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.</p>",
         "GetDataQualityResultV2Response$EvaluationRunMode": "<p>How the evaluation run that produced the result started: <code>ON_DEMAND</code> for a run started by <code>StartDataQualityRulesetEvaluationRun</code>, or <code>EVALUATION_CONFIG</code> for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.</p>",
         "UpdateDataQualityEvaluationConfigResponse$EvaluationRunMode": "<p>The evaluation run mode of the configuration's results, which is <code>EVALUATION_CONFIG</code>.</p>"
+      }
+    },
+    "DataQualityExport": {
+      "base": "<p>The export setting for data quality results.</p>",
+      "refs": {
+        "PutDataCatalogExportConfigurationInput$DataQuality": "<p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>",
+        "PutDataCatalogExportConfigurationOutput$DataQuality": "<p>The export setting for data quality results.</p>"
+      }
+    },
+    "DataQualityExportResult": {
+      "base": "<p>The export setting and current export state for data quality results.</p>",
+      "refs": {
+        "GetDataCatalogExportConfigurationOutput$DataQuality": "<p>The export setting and current export state for data quality results.</p>"
       }
     },
     "DataQualityFlagsEnabled": {
@@ -4788,6 +4891,7 @@
         "ColumnError$Error": "<p>An error message with the reason for the failure of an operation.</p>",
         "ColumnStatisticsError$Error": "<p>An error message with the reason for the failure of an operation.</p>",
         "ErrorByName$value": null,
+        "ManagedCrawlerDetails$Error": "<p>The error that occurred when provisioning the managed crawler failed.</p>",
         "PartitionError$ErrorDetail": "<p>The details about the partition error.</p>",
         "TableError$ErrorDetail": "<p>The details about the error.</p>",
         "TableStatus$Error": "<p>An error that will only appear when the state is \"FAILED\". This is a parent level exception message, there may be different <code>Error</code>s for each dialect.</p>",
@@ -4928,7 +5032,11 @@
       "base": "<p>The export setting for the data catalog.</p>",
       "refs": {
         "AssetsExport$S3TablesExport": "<p>Whether asset metadata is exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>",
-        "AssetsExportResult$S3TablesExport": "<p>Whether asset metadata is exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>"
+        "AssetsExportResult$S3TablesExport": "<p>Whether asset metadata is exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>",
+        "DataQualityExport$S3TablesExport": "<p>Whether data quality results are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>",
+        "DataQualityExportResult$S3TablesExport": "<p>Whether data quality results are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>",
+        "LineageExport$S3TablesExport": "<p>Whether lineage events are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>",
+        "LineageExportResult$S3TablesExport": "<p>Whether lineage events are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>"
       }
     },
     "ExportStatus": {
@@ -5195,7 +5303,20 @@
       "refs": {
         "AssetFormEntry$Content": "<p>The JSON content of the form, conforming to the schema of the specified form type.</p>",
         "AssetFormInput$Content": "<p>The JSON content of the form, conforming to the schema of the specified form type.</p>",
-        "PutAttachmentRequest$Content": "<p>The JSON content of the form, conforming to the schema of the specified form type.</p>"
+        "PutAttachmentRequest$Content": "<p>The JSON content of the form, conforming to the schema of the specified form type.</p>",
+        "PutAttachmentResponse$Content": "<p>The JSON content of the form that was attached.</p>"
+      }
+    },
+    "FormOutputContent": {
+      "base": null,
+      "refs": {
+        "LineageForm$Content": "<p>The content of the metadata form, as a JSON string.</p>"
+      }
+    },
+    "FormOutputTypeName": {
+      "base": null,
+      "refs": {
+        "LineageForm$TypeName": "<p>The name of the metadata form type.</p>"
       }
     },
     "FormTypeId": {
@@ -5407,6 +5528,8 @@
         "GetMLTaskRunResponse$ErrorString": "<p>The error strings that are associated with the task run.</p>",
         "GetSecurityConfigurationsRequest$NextToken": "<p>A continuation token, if this is a continuation call.</p>",
         "GetSecurityConfigurationsResponse$NextToken": "<p>A continuation token, if there are more security configurations to return.</p>",
+        "GetSystemTableResponse$Status": "<p>The current status of the system table. Valid values are:</p> <ul> <li> <p> <code>ENABLED</code> – The table has been enabled, but provisioning has not yet started.</p> </li> <li> <p> <code>IN_PROGRESS</code> – The table is being provisioned.</p> </li> <li> <p> <code>ACTIVE</code> – The table is provisioned and data is being published to it.</p> </li> <li> <p> <code>FAILED</code> – Provisioning failed. See <code>StatusDetails</code> for the reason.</p> </li> <li> <p> <code>INACTIVE</code> – The table is no longer receiving data.</p> </li> </ul>",
+        "GetSystemTableResponse$StatusDetails": "<p>Additional details about the status of the system table, such as the reason for a <code>FAILED</code> status.</p>",
         "GetTriggersRequest$NextToken": "<p>A continuation token, if this is a continuation call.</p>",
         "GetTriggersResponse$NextToken": "<p>A continuation token, if not all the requested triggers have yet been returned.</p>",
         "GetWorkflowRunsRequest$NextToken": "<p>The maximum size of the response.</p>",
@@ -5443,6 +5566,7 @@
         "StatementOutput$ErrorValue": "<p>The error value of the output.</p>",
         "StatementOutputData$TextPlain": "<p>The code execution output in text format.</p>",
         "StringList$member": null,
+        "SystemTableEncryptionConfiguration$EncryptionType": "<p>The type of encryption to use for the system table. Valid values are <code>SSE_S3</code> and <code>SSE_KMS</code>.</p>",
         "TaskRun$LogGroupName": "<p>The names of the log group for secure logging, associated with this task run.</p>",
         "TaskRun$ErrorString": "<p>The list of error strings associated with this task run.</p>",
         "Trigger$Schedule": "<p>A <code>cron</code> expression used to specify the schedule (see <a href=\"https://docs.aws.amazon.com/glue/latest/dg/monitor-data-warehouse-schedule.html\">Time-Based Schedules for Jobs and Crawlers</a>. For example, to run something every day at 12:15 UTC, you would specify: <code>cron(15 12 * * ? *)</code>.</p>",
@@ -5491,6 +5615,14 @@
     },
     "GetBlueprintRunsResponse": {
       "base": null,
+      "refs": {}
+    },
+    "GetCatalogDiscoveryInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCatalogDiscoveryOutput": {
+      "base": "<p>The catalog discovery mode returned by the <code>GetCatalogDiscovery</code> operation.</p>",
       "refs": {}
     },
     "GetCatalogImportStatusRequest": {
@@ -5866,6 +5998,14 @@
       "base": null,
       "refs": {}
     },
+    "GetLineageNodeRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetLineageNodeResponse": {
+      "base": "<p>The lineage node returned by the <code>GetLineageNode</code> operation.</p>",
+      "refs": {}
+    },
     "GetMLTaskRunRequest": {
       "base": null,
       "refs": {}
@@ -6061,6 +6201,14 @@
       "refs": {}
     },
     "GetSystemLogsForSessionResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSystemTableRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSystemTableResponse": {
       "base": null,
       "refs": {}
     },
@@ -6725,7 +6873,8 @@
         "DataLakeAccessPropertiesOutput$DataTransferRole": "<p>A role that will be assumed by Glue for transferring data into/out of the staging bucket during a query.</p>",
         "EncryptionAtRest$CatalogEncryptionServiceRole": "<p>The role that Glue assumes to encrypt and decrypt the Data Catalog objects on the caller's behalf.</p>",
         "IcebergOptimizationProperties$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that will be assumed to perform Iceberg table optimization operations.</p>",
-        "IcebergOptimizationPropertiesOutput$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that is used to perform Iceberg table optimization operations.</p>"
+        "IcebergOptimizationPropertiesOutput$RoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that is used to perform Iceberg table optimization operations.</p>",
+        "SyncConfiguration$RoleArn": "<p>The ARN of the IAM role that Glue assumes to synchronize the federated catalog.</p>"
       }
     },
     "IcebergCompactionConfiguration": {
@@ -7901,6 +8050,105 @@
         "UpdateCrawlerRequest$LineageConfiguration": "<p>Specifies data lineage configuration settings for the crawler.</p>"
       }
     },
+    "LineageEvent": {
+      "base": null,
+      "refs": {
+        "PostLineageEventRequest$Event": "<p>The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events.</p>"
+      }
+    },
+    "LineageEventTimestamp": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeResponse$EventTimestamp": "<p>The timestamp of the event described in the lineage node.</p>"
+      }
+    },
+    "LineageExport": {
+      "base": "<p>The export setting for lineage events.</p>",
+      "refs": {
+        "PutDataCatalogExportConfigurationInput$Lineage": "<p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>",
+        "PutDataCatalogExportConfigurationOutput$Lineage": "<p>The export setting for lineage events.</p>"
+      }
+    },
+    "LineageExportResult": {
+      "base": "<p>The export setting and current export state for lineage events.</p>",
+      "refs": {
+        "GetDataCatalogExportConfigurationOutput$Lineage": "<p>The export setting and current export state for lineage events.</p>"
+      }
+    },
+    "LineageForm": {
+      "base": "<p>The details of a metadata form on a lineage node.</p>",
+      "refs": {
+        "LineageFormList$member": null
+      }
+    },
+    "LineageFormList": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeResponse$FormsOutput": "<p>The metadata of the specified lineage node, as a list of forms.</p>"
+      }
+    },
+    "LineageNodeId": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeResponse$Id": "<p>The ID of the lineage node.</p>",
+        "LineageNodeReference$Id": "<p>The ID of the referenced lineage node.</p>"
+      }
+    },
+    "LineageNodeIdentifier": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeRequest$Identifier": "<p>The identifier of the lineage node that you want to get. Both a lineage node identifier and the <code>SourceIdentifier</code> of the lineage node are supported.</p>"
+      }
+    },
+    "LineageNodeName": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeResponse$Name": "<p>The name of the lineage node.</p>"
+      }
+    },
+    "LineageNodeReference": {
+      "base": "<p>A reference to a lineage node, returned in the upstream and downstream node lists. Use its ID with <code>GetLineageNode</code> to retrieve the full node.</p>",
+      "refs": {
+        "LineageNodeReferenceList$member": null
+      }
+    },
+    "LineageNodeReferenceList": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeResponse$UpstreamNodes": "<p>The upstream nodes of the specified lineage node.</p>",
+        "GetLineageNodeResponse$DownstreamNodes": "<p>The downstream nodes of the specified lineage node.</p>"
+      }
+    },
+    "LineageNodeSourceIdentifier": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeResponse$SourceIdentifier": "<p>The source identifier of the lineage node, such as the ARN of a Data Catalog table.</p>"
+      }
+    },
+    "LineageNodeTypeName": {
+      "base": null,
+      "refs": {
+        "GetLineageNodeResponse$TypeName": "<p>The name of the type of the specified lineage node.</p>"
+      }
+    },
+    "LineageSyncConfiguration": {
+      "base": "<p>Configuration for synchronizing lineage from the external data source.</p>",
+      "refs": {
+        "SyncConfiguration$LineageSyncConfiguration": "<p>Configuration for synchronizing lineage.</p>"
+      }
+    },
+    "LineageTarget": {
+      "base": "<p>Specifies a lineage source from which the crawler synchronizes lineage.</p>",
+      "refs": {
+        "LineageTargetList$member": null
+      }
+    },
+    "LineageTargetList": {
+      "base": null,
+      "refs": {
+        "CrawlerTargets$LineageTargets": "<p>Specifies lineage targets.</p>"
+      }
+    },
     "ListAssetTypesRequest": {
       "base": null,
       "refs": {}
@@ -8311,6 +8559,13 @@
         "JobUpdate$MaintenanceWindow": "<p>This field specifies a day of the week and hour for a maintenance window for streaming jobs. Glue periodically performs maintenance activities. During these maintenance windows, Glue will need to restart your streaming jobs.</p> <p>Glue will restart the job within 3 hours of the specified maintenance window. For instance, if you set up the maintenance window for Monday at 10:00AM GMT, your jobs will be restarted between 10:00AM GMT to 1:00PM GMT.</p>"
       }
     },
+    "ManagedCrawlerDetails": {
+      "base": "<p>Details of a crawler that Glue creates and manages to synchronize a federated catalog.</p>",
+      "refs": {
+        "AssetsSyncConfiguration$ManagedCrawlerDetails": "<p>Details of the managed crawler that performs assets synchronization.</p>",
+        "LineageSyncConfiguration$ManagedCrawlerDetails": "<p>Details of the managed crawler that performs lineage synchronization.</p>"
+      }
+    },
     "ManyInputs": {
       "base": null,
       "refs": {
@@ -8511,6 +8766,7 @@
         "CreateGlossaryRequest$Description": "<p>The description of the glossary.</p>",
         "CreateGlossaryResponse$Description": "<p>The description of the glossary.</p>",
         "GetGlossaryResponse$Description": "<p>The description of the glossary.</p>",
+        "GetLineageNodeResponse$Description": "<p>The description of the lineage node.</p>",
         "GlossaryItem$Description": "<p>The description of the glossary.</p>",
         "UpdateGlossaryResponse$Description": "<p>The description of the glossary.</p>"
       }
@@ -8680,7 +8936,6 @@
         "ConnectionPasswordEncryption$AwsKmsKeyId": "<p>An KMS key that is used to encrypt the connection password. </p> <p>If connection password protection is enabled, the caller of <code>CreateConnection</code> and <code>UpdateConnection</code> needs at least <code>kms:Encrypt</code> permission on the specified KMS key, to encrypt passwords before storing them in the Data Catalog. </p> <p>You can set the decrypt permission to enable or restrict access on the password key according to your security requirements.</p>",
         "ContextWords$member": null,
         "Crawler$Name": "<p>The name of the crawler.</p>",
-        "CrawlerHistory$Summary": "<p>A run summary for the specific crawl in JSON. Contains the catalog tables and partitions that were added, updated, or deleted.</p>",
         "CrawlerMetrics$CrawlerName": "<p>The name of the crawler.</p>",
         "CrawlerNameList$member": null,
         "CreateBlueprintResponse$Name": "<p>Returns the name of the blueprint that was registered.</p>",
@@ -9295,6 +9550,9 @@
         "CrawlerMetrics$TablesCreated": "<p>The number of tables created by this crawler.</p>",
         "CrawlerMetrics$TablesUpdated": "<p>The number of tables updated by this crawler.</p>",
         "CrawlerMetrics$TablesDeleted": "<p>The number of tables deleted by this crawler.</p>",
+        "CrawlerMetrics$AssetsCreated": "<p>The number of assets created by this crawler.</p>",
+        "CrawlerMetrics$AssetsUpdated": "<p>The number of assets updated by this crawler.</p>",
+        "CrawlerMetrics$AssetsDeleted": "<p>The number of assets deleted by this crawler.</p>",
         "Segment$SegmentNumber": "<p>The zero-based index number of the segment. For example, if the total number of segments is 4, <code>SegmentNumber</code> values range from 0 through 3.</p>",
         "Table$Retention": "<p>The retention time for this table.</p>",
         "TableInput$Retention": "<p>The retention time for this table.</p>"
@@ -9547,6 +9805,7 @@
     "OAuth2GrantType": {
       "base": null,
       "refs": {
+        "CredentialBrokerProperties$OAuth2GrantType": "<p>The OAuth2 grant type the credential broker uses to obtain tokens. Must be one of <code>CLIENT_CREDENTIALS</code>, <code>TOKEN_EXCHANGE</code>, <code>JWT_BEARER</code>, or <code>AUTHORIZATION_CODE</code>.</p>",
         "OAuth2Properties$OAuth2GrantType": "<p>The OAuth2 grant type. For example, <code>AUTHORIZATION_CODE</code>, <code>JWT_BEARER</code>, <code>REFRESH_TOKEN</code>, or <code>CLIENT_CREDENTIALS</code>.</p>",
         "OAuth2PropertiesInput$OAuth2GrantType": "<p>The OAuth2 grant type in the CreateConnection request. For example, <code>AUTHORIZATION_CODE</code>, <code>JWT_BEARER</code>, <code>REFRESH_TOKEN</code>, or <code>CLIENT_CREDENTIALS</code>.</p>"
       }
@@ -10189,6 +10448,14 @@
         "StreamingDataPreviewOptions$RecordPollingLimit": "<p>The limit to the number of records polled.</p>"
       }
     },
+    "PostLineageEventRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "PostLineageEventResponse": {
+      "base": "<p>The response of the <code>PostLineageEvent</code> operation. The operation returns no data.</p>",
+      "refs": {}
+    },
     "PostgreSQLCatalogSource": {
       "base": "<p>Specifies a PostgresSQL data source in the Glue Data Catalog.</p>",
       "refs": {
@@ -10442,6 +10709,14 @@
     },
     "PutAttachmentResponse": {
       "base": null,
+      "refs": {}
+    },
+    "PutCatalogDiscoveryInput": {
+      "base": null,
+      "refs": {}
+    },
+    "PutCatalogDiscoveryOutput": {
+      "base": "<p>The catalog discovery mode returned by the <code>PutCatalogDiscovery</code> operation.</p>",
       "refs": {}
     },
     "PutDataCatalogEncryptionSettingsRequest": {
@@ -10759,6 +11034,7 @@
         "Catalog$ResourceArn": "<p>The Amazon Resource Name (ARN) assigned to the catalog resource.</p>",
         "DataLakeAccessProperties$KmsKey": "<p>An encryption key that will be used for the staging bucket that will be created along with the catalog.</p>",
         "DataLakeAccessPropertiesOutput$KmsKey": "<p>An encryption key that will be used for the staging bucket that will be created along with the catalog.</p>",
+        "ManagedCrawlerDetails$CrawlerArn": "<p>The ARN of the managed crawler.</p>",
         "TargetRedshiftCatalog$CatalogArn": "<p>The Amazon Resource Name (ARN) of the catalog resource.</p>"
       }
     },
@@ -11140,7 +11416,9 @@
     "S3TablesExportState": {
       "base": "<p>The state of an export to S3 Tables. Glue sets this state.</p>",
       "refs": {
-        "AssetsExportResult$S3TablesExportState": "<p>The current state of the asset metadata export to S3 Tables.</p>"
+        "AssetsExportResult$S3TablesExportState": "<p>The current state of the asset metadata export to S3 Tables.</p>",
+        "DataQualityExportResult$S3TablesExportState": "<p>The current state of the data quality results export to S3 Tables. Data quality results are exported as they are produced, so this export has no <code>ENABLING</code> state.</p>",
+        "LineageExportResult$S3TablesExportState": "<p>The current state of the lineage events export to S3 Tables.</p>"
       }
     },
     "S3Target": {
@@ -11407,6 +11685,18 @@
         "GetSchemaVersionResponse$Status": "<p>The status of the schema version. </p>",
         "RegisterSchemaVersionResponse$Status": "<p>The status of the schema version.</p>",
         "SchemaVersionListItem$Status": "<p>The status of the schema version.</p>"
+      }
+    },
+    "ScopeValue": {
+      "base": null,
+      "refs": {
+        "Scopes$member": null
+      }
+    },
+    "Scopes": {
+      "base": null,
+      "refs": {
+        "CredentialBrokerProperties$Scopes": "<p>The list of OAuth scopes requested from the credential broker. If omitted, the credential provider's default scopes are used.</p>"
       }
     },
     "ScriptLocationString": {
@@ -12388,6 +12678,48 @@
         "GetUnfilteredTableMetadataRequest$SupportedDialect": "<p>A structure specifying the dialect and dialect version used by the query engine.</p>"
       }
     },
+    "SyncConfiguration": {
+      "base": "<p>Configures how a federated catalog is kept in sync with its external data source.</p>",
+      "refs": {
+        "FederatedCatalog$SyncConfiguration": "<p>Configuration for synchronizing assets and lineage from the external data source into the federated catalog.</p>"
+      }
+    },
+    "SyncRefreshIntervalMinutes": {
+      "base": null,
+      "refs": {
+        "AssetsSyncConfiguration$RefreshIntervalMinutes": "<p>How often assets are synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).</p>",
+        "LineageSyncConfiguration$RefreshIntervalMinutes": "<p>How often lineage is synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).</p>"
+      }
+    },
+    "SyncStatus": {
+      "base": null,
+      "refs": {
+        "AssetsSyncConfiguration$Status": "<p>Whether assets synchronization is <code>ENABLED</code> or <code>DISABLED</code>.</p>",
+        "LineageSyncConfiguration$Status": "<p>Whether lineage synchronization is <code>ENABLED</code> or <code>DISABLED</code>.</p>"
+      }
+    },
+    "SystemTableEncryptionConfiguration": {
+      "base": "<p>Specifies the encryption configuration for an Glue system table.</p>",
+      "refs": {
+        "GetSystemTableResponse$EncryptionConfiguration": "<p>The encryption configuration of the system table.</p>",
+        "UpdateSystemTableRequest$EncryptionConfiguration": "<p>The encryption configuration to apply to the system table. This field is valid only when <code>Action</code> is <code>ENABLE</code>. If you don't specify it, the table is encrypted using <code>SSE_S3</code>.</p>"
+      }
+    },
+    "SystemTableType": {
+      "base": null,
+      "refs": {
+        "GetSystemTableRequest$SystemTableType": "<p>The type of the system table to retrieve. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>",
+        "GetSystemTableResponse$SystemTableType": "<p>The type of the system table.</p>",
+        "UpdateSystemTableRequest$SystemTableType": "<p>The type of the system table to update. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>"
+      }
+    },
+    "SystemTablesConfigurationMap": {
+      "base": null,
+      "refs": {
+        "GetSystemTableResponse$AdditionalConfiguration": "<p>A map of additional configuration properties for the system table.</p>",
+        "UpdateSystemTableRequest$AdditionalConfiguration": "<p>A map of additional configuration properties to apply to the system table.</p>"
+      }
+    },
     "Table": {
       "base": "<p>Represents a collection of related data organized in columns and rows.</p>",
       "refs": {
@@ -12396,6 +12728,12 @@
         "StatusDetails$RequestedChange": "<p>A <code>Table</code> object representing the requested changes.</p>",
         "TableList$member": null,
         "TableVersion$Table": "<p>The table in question.</p>"
+      }
+    },
+    "TableAction": {
+      "base": null,
+      "refs": {
+        "UpdateSystemTableRequest$Action": "<p>The action to perform on the system table. Valid values are <code>ENABLE</code> and <code>DISABLE</code>.</p>"
       }
     },
     "TableAttributes": {
@@ -13580,6 +13918,14 @@
       "base": null,
       "refs": {}
     },
+    "UpdateSystemTableRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateSystemTableResponse": {
+      "base": null,
+      "refs": {}
+    },
     "UpdateTableOptimizerRequest": {
       "base": null,
       "refs": {}
@@ -13637,8 +13983,14 @@
     "UpdatedAt": {
       "base": null,
       "refs": {
+        "FormTypeItem$UpdatedAt": "<p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>",
         "GetAssetOutput$UpdatedAt": "<p>The timestamp at which the asset was last updated.</p>",
         "GetDataCatalogExportConfigurationOutput$UpdatedAt": "<p>The timestamp at which the export configuration was last updated.</p>",
+        "GetFormTypeResponse$UpdatedAt": "<p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>",
+        "GetGlossaryResponse$UpdatedAt": "<p>The timestamp at which the glossary was last updated.</p>",
+        "GetGlossaryTermResponse$UpdatedAt": "<p>The timestamp at which the glossary term was last updated.</p>",
+        "GlossaryItem$UpdatedAt": "<p>The timestamp at which the glossary was last updated.</p>",
+        "GlossaryTermItem$UpdatedAt": "<p>The timestamp at which the glossary term was last updated.</p>",
         "SearchResultItem$UpdatedAt": "<p>The timestamp at which the matched asset was last updated.</p>",
         "UpdateAssetResponse$UpdatedAt": "<p>The timestamp at which the asset was last updated.</p>"
       }

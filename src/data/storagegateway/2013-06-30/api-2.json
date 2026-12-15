@@ -1212,6 +1212,19 @@
         {"shape":"InternalServerError"}
       ]
     },
+    "UpdateSMBLdapsSettings":{
+      "name":"UpdateSMBLdapsSettings",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"UpdateSMBLdapsSettingsInput"},
+      "output":{"shape":"UpdateSMBLdapsSettingsOutput"},
+      "errors":[
+        {"shape":"InvalidGatewayRequestException"},
+        {"shape":"InternalServerError"}
+      ]
+    },
     "UpdateSMBLocalGroups":{
       "name":"UpdateSMBLocalGroups",
       "http":{
@@ -2380,7 +2393,8 @@
         "SMBGuestPasswordSet":{"shape":"Boolean"},
         "SMBSecurityStrategy":{"shape":"SMBSecurityStrategy"},
         "FileSharesVisible":{"shape":"Boolean"},
-        "SMBLocalGroups":{"shape":"SMBLocalGroups"}
+        "SMBLocalGroups":{"shape":"SMBLocalGroups"},
+        "SMBLdapsSettings":{"shape":"SMBLdapsSettings"}
       }
     },
     "DescribeSnapshotScheduleInput":{
@@ -2691,6 +2705,9 @@
         "LunAlreadyAllocated ",
         "LunInvalid",
         "JoinDomainInProgress",
+        "LdapsCertificateExpired",
+        "LdapsCertificateInvalid",
+        "LdapsCertificateNotFound",
         "MaximumContentLengthExceeded",
         "MaximumTapeCartridgeCountExceeded",
         "MaximumVolumeCountExceeded",
@@ -3050,6 +3067,19 @@
       "type":"string",
       "max":25,
       "min":1
+    },
+    "LdapTransport":{
+      "type":"string",
+      "enum":[
+        "LDAP",
+        "LDAPS"
+      ]
+    },
+    "LdapsCaCertificateBundle":{
+      "type":"string",
+      "max":32768,
+      "min":1,
+      "sensitive":true
     },
     "ListAutomaticTapeCreationPoliciesInput":{
       "type":"structure",
@@ -3594,6 +3624,33 @@
       "pattern":"^[ -~]+$",
       "sensitive":true
     },
+    "SMBLdapsCertificateInfo":{
+      "type":"structure",
+      "members":{
+        "CommonName":{"shape":"SMBLdapsCertificateName"},
+        "Issuer":{"shape":"SMBLdapsCertificateName"},
+        "ExpiresAt":{"shape":"Time"},
+        "ImportedAt":{"shape":"Time"}
+      }
+    },
+    "SMBLdapsCertificateInfoList":{
+      "type":"list",
+      "member":{"shape":"SMBLdapsCertificateInfo"},
+      "max":10,
+      "min":0
+    },
+    "SMBLdapsCertificateName":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "SMBLdapsSettings":{
+      "type":"structure",
+      "members":{
+        "Transport":{"shape":"LdapTransport"},
+        "Certificates":{"shape":"SMBLdapsCertificateInfoList"}
+      }
+    },
     "SMBLocalGroups":{
       "type":"structure",
       "members":{
@@ -3936,6 +3993,12 @@
       "min":1,
       "pattern":"^[-\\.;a-z0-9]+$"
     },
+    "TargetSoftwareVersion":{
+      "type":"string",
+      "max":32,
+      "min":5,
+      "pattern":"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
     "Time":{"type":"timestamp"},
     "TimeoutInSeconds":{
       "type":"integer",
@@ -4051,13 +4114,15 @@
       "type":"structure",
       "required":["GatewayARN"],
       "members":{
-        "GatewayARN":{"shape":"GatewayARN"}
+        "GatewayARN":{"shape":"GatewayARN"},
+        "TargetSoftwareVersion":{"shape":"TargetSoftwareVersion"}
       }
     },
     "UpdateGatewaySoftwareNowOutput":{
       "type":"structure",
       "members":{
-        "GatewayARN":{"shape":"GatewayARN"}
+        "GatewayARN":{"shape":"GatewayARN"},
+        "TargetSoftwareVersion":{"shape":"TargetSoftwareVersion"}
       }
     },
     "UpdateMaintenanceStartTimeInput":{
@@ -4158,6 +4223,24 @@
       }
     },
     "UpdateSMBFileShareVisibilityOutput":{
+      "type":"structure",
+      "members":{
+        "GatewayARN":{"shape":"GatewayARN"}
+      }
+    },
+    "UpdateSMBLdapsSettingsInput":{
+      "type":"structure",
+      "required":[
+        "GatewayARN",
+        "Transport"
+      ],
+      "members":{
+        "GatewayARN":{"shape":"GatewayARN"},
+        "Transport":{"shape":"LdapTransport"},
+        "LdapsCaCertificateBundle":{"shape":"LdapsCaCertificateBundle"}
+      }
+    },
+    "UpdateSMBLdapsSettingsOutput":{
       "type":"structure",
       "members":{
         "GatewayARN":{"shape":"GatewayARN"}

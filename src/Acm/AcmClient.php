@@ -88,6 +88,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteCertificate(array{CertificateArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteCertificateAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteCertificateAsync(array{CertificateArn?: string, ...} $args = [])
+ * @method \Aws\Result deleteMemberCertificate(array $args = [])
+ * @phpstan-method \Aws\Result deleteMemberCertificate(array{CertificateArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteMemberCertificateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteMemberCertificateAsync(array{CertificateArn?: string, ...} $args = [])
+ * @method \Aws\Result deleteMemberCertificateAuthority(array $args = [])
+ * @phpstan-method \Aws\Result deleteMemberCertificateAuthority(array{CertificateAuthorityArn?: string, PermanentDeletionTimeInDays?: int, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteMemberCertificateAuthorityAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteMemberCertificateAuthorityAsync(array{CertificateAuthorityArn?: string, PermanentDeletionTimeInDays?: int, ...} $args = [])
  * @method \Aws\Result describeAcmeAccount(array $args = [])
  * @phpstan-method \Aws\Result describeAcmeAccount(array{AcmeEndpointArn?: string, AccountUrl?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAcmeAccountAsync(array $args = [])
@@ -124,6 +132,36 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getCertificate(array{CertificateArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getCertificateAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getCertificateAsync(array{CertificateArn?: string, ...} $args = [])
+ * @method \Aws\Result getInventoryConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result getInventoryConfiguration(array{...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getInventoryConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getInventoryConfigurationAsync(array{...} $args = [])
+ * @method \Aws\Result getInventoryInsights(array $args = [])
+ * @phpstan-method \Aws\Result getInventoryInsights(array{
+ *     RequestedAggregates?: list<array{
+ *         ExpiryWindow?: array,
+ *         IssuanceType?: array,
+ *         Region?: array,
+ *         InUse?: array,
+ *         KeyAlgorithm?: array,
+ *         HighestFindingSeverity?: array,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise getInventoryInsightsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getInventoryInsightsAsync(array{
+ *     RequestedAggregates?: list<array{
+ *         ExpiryWindow?: array,
+ *         IssuanceType?: array,
+ *         Region?: array,
+ *         InUse?: array,
+ *         KeyAlgorithm?: array,
+ *         HighestFindingSeverity?: array,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result importCertificate(array $args = [])
  * @phpstan-method \Aws\Result importCertificate(array{
  *     CertificateArn?: string,
@@ -200,6 +238,30 @@ use Aws\AwsClient;
  *     SortOrder?: 'ASCENDING'|'DESCENDING',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listInventoryFindings(array $args = [])
+ * @phpstan-method \Aws\Result listInventoryFindings(array{
+ *     CertificateIdentifier?: string,
+ *     Severity?: 'CRITICAL'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM',
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listInventoryFindingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listInventoryFindingsAsync(array{
+ *     CertificateIdentifier?: string,
+ *     Severity?: 'CRITICAL'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM',
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listInventoryRelatedResources(array $args = [])
+ * @phpstan-method \Aws\Result listInventoryRelatedResources(array{CertificateIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listInventoryRelatedResourcesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listInventoryRelatedResourcesAsync(array{CertificateIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listInventoryUsages(array $args = [])
+ * @phpstan-method \Aws\Result listInventoryUsages(array{CertificateIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listInventoryUsagesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listInventoryUsagesAsync(array{CertificateIdentifier?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listTagsForCertificate(array $args = [])
  * @phpstan-method \Aws\Result listTagsForCertificate(array{CertificateArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTagsForCertificateAsync(array $args = [])
@@ -212,6 +274,52 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result putAccountConfiguration(array{ExpiryEvents?: array{DaysBeforeExpiry?: int, ...}, IdempotencyToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putAccountConfigurationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise putAccountConfigurationAsync(array{ExpiryEvents?: array{DaysBeforeExpiry?: int, ...}, IdempotencyToken?: string, ...} $args = [])
+ * @method \Aws\Result putInventoryConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result putInventoryConfiguration(array{
+ *     RegionalScope?: array{Mode?: 'ALL_REGIONS'|'EXCLUDE'|'INCLUDE', Regions?: list<string>, ...},
+ *     AccountScope?: array{
+ *         Mode?: 'ALL_ACCOUNTS'|'EXCLUDE'|'INCLUDE',
+ *         OrganizationalUnitIds?: list<string>,
+ *         AccountIds?: list<string>,
+ *         ...,
+ *     },
+ *     DataRetentionDays?: int,
+ *     Status?: 'DISABLED'|'ENABLED',
+ *     LifecycleManagement?: array{Status?: 'DISABLED'|'ENABLED', ...},
+ *     ExpiryNotification?: array{
+ *         Enabled?: bool,
+ *         Channel?: 'SNS',
+ *         TopicArn?: string,
+ *         LeadTimeDays?: int,
+ *         Frequency?: 'DAILY'|'ONCE'|'WEEKLY',
+ *         ...,
+ *     },
+ *     InventoryTier?: 'ESSENTIALS'|'PRO',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putInventoryConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putInventoryConfigurationAsync(array{
+ *     RegionalScope?: array{Mode?: 'ALL_REGIONS'|'EXCLUDE'|'INCLUDE', Regions?: list<string>, ...},
+ *     AccountScope?: array{
+ *         Mode?: 'ALL_ACCOUNTS'|'EXCLUDE'|'INCLUDE',
+ *         OrganizationalUnitIds?: list<string>,
+ *         AccountIds?: list<string>,
+ *         ...,
+ *     },
+ *     DataRetentionDays?: int,
+ *     Status?: 'DISABLED'|'ENABLED',
+ *     LifecycleManagement?: array{Status?: 'DISABLED'|'ENABLED', ...},
+ *     ExpiryNotification?: array{
+ *         Enabled?: bool,
+ *         Channel?: 'SNS',
+ *         TopicArn?: string,
+ *         LeadTimeDays?: int,
+ *         Frequency?: 'DAILY'|'ONCE'|'WEEKLY',
+ *         ...,
+ *     },
+ *     InventoryTier?: 'ESSENTIALS'|'PRO',
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result removeTagsFromCertificate(array $args = [])
  * @phpstan-method \Aws\Result removeTagsFromCertificate(array{CertificateArn?: string, Tags?: list<array{Key?: string, Value?: string, ...}>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise removeTagsFromCertificateAsync(array $args = [])
@@ -220,6 +328,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result renewCertificate(array{CertificateArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise renewCertificateAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise renewCertificateAsync(array{CertificateArn?: string, ...} $args = [])
+ * @method \Aws\Result renewMemberCertificate(array $args = [])
+ * @phpstan-method \Aws\Result renewMemberCertificate(array{CertificateArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise renewMemberCertificateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise renewMemberCertificateAsync(array{CertificateArn?: string, ...} $args = [])
  * @method \Aws\Result requestCertificate(array $args = [])
  * @phpstan-method \Aws\Result requestCertificate(array{
  *     DomainName?: string,
@@ -266,6 +378,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result resendValidationEmail(array{CertificateArn?: string, Domain?: string, ValidationDomain?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise resendValidationEmailAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise resendValidationEmailAsync(array{CertificateArn?: string, Domain?: string, ValidationDomain?: string, ...} $args = [])
+ * @method \Aws\Result restoreMemberCertificateAuthority(array $args = [])
+ * @phpstan-method \Aws\Result restoreMemberCertificateAuthority(array{CertificateAuthorityArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise restoreMemberCertificateAuthorityAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise restoreMemberCertificateAuthorityAsync(array{CertificateAuthorityArn?: string, ...} $args = [])
  * @method \Aws\Result revokeAcmeAccount(array $args = [])
  * @phpstan-method \Aws\Result revokeAcmeAccount(array{AcmeEndpointArn?: string, AccountUrl?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise revokeAcmeAccountAsync(array $args = [])
@@ -284,6 +400,32 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise revokeCertificateAsync(array{
  *     CertificateArn?: string,
  *     RevocationReason?: 'AFFILIATION_CHANGED'|'A_A_COMPROMISE'|'CA_COMPROMISE'|'CERTIFICATE_HOLD'|'CESSATION_OF_OPERATION'|'KEY_COMPROMISE'|'PRIVILEGE_WITHDRAWN'|'REMOVE_FROM_CRL'|'SUPERCEDED'|'SUPERSEDED'|'UNSPECIFIED',
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result revokeMemberCertificate(array $args = [])
+ * @phpstan-method \Aws\Result revokeMemberCertificate(array{
+ *     CertificateArn?: string,
+ *     RevocationReason?: 'AFFILIATION_CHANGED'|'A_A_COMPROMISE'|'CA_COMPROMISE'|'CERTIFICATE_HOLD'|'CESSATION_OF_OPERATION'|'KEY_COMPROMISE'|'PRIVILEGE_WITHDRAWN'|'REMOVE_FROM_CRL'|'SUPERCEDED'|'SUPERSEDED'|'UNSPECIFIED',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise revokeMemberCertificateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise revokeMemberCertificateAsync(array{
+ *     CertificateArn?: string,
+ *     RevocationReason?: 'AFFILIATION_CHANGED'|'A_A_COMPROMISE'|'CA_COMPROMISE'|'CERTIFICATE_HOLD'|'CESSATION_OF_OPERATION'|'KEY_COMPROMISE'|'PRIVILEGE_WITHDRAWN'|'REMOVE_FROM_CRL'|'SUPERCEDED'|'SUPERSEDED'|'UNSPECIFIED',
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result revokeMemberIssuedCertificate(array $args = [])
+ * @phpstan-method \Aws\Result revokeMemberIssuedCertificate(array{
+ *     CertificateAuthorityArn?: string,
+ *     CertificateSerial?: string,
+ *     RevocationReason?: 'AFFILIATION_CHANGED'|'A_A_COMPROMISE'|'CERTIFICATE_AUTHORITY_COMPROMISE'|'CESSATION_OF_OPERATION'|'KEY_COMPROMISE'|'PRIVILEGE_WITHDRAWN'|'SUPERSEDED'|'UNSPECIFIED',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise revokeMemberIssuedCertificateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise revokeMemberIssuedCertificateAsync(array{
+ *     CertificateAuthorityArn?: string,
+ *     CertificateSerial?: string,
+ *     RevocationReason?: 'AFFILIATION_CHANGED'|'A_A_COMPROMISE'|'CERTIFICATE_AUTHORITY_COMPROMISE'|'CESSATION_OF_OPERATION'|'KEY_COMPROMISE'|'PRIVILEGE_WITHDRAWN'|'SUPERSEDED'|'UNSPECIFIED',
  *     ...,
  * } $args = [])
  * @method \Aws\Result searchCertificates(array $args = [])
@@ -314,6 +456,74 @@ use Aws\AwsClient;
  *     NextToken?: string,
  *     SortBy?: 'ACME_ACCOUNT_ID'|'ACME_ENDPOINT_ARN'|'CERTIFICATE_ARN'|'CERTIFICATE_KEY_PAIR_ORIGIN'|'COMMON_NAME'|'CREATED_AT'|'EXPORTED'|'EXPORT_OPTION'|'IMPORTED_AT'|'IN_USE'|'ISSUED_AT'|'KEY_ALGORITHM'|'MANAGED_BY'|'NOT_AFTER'|'NOT_BEFORE'|'RENEWAL_ELIGIBILITY'|'RENEWAL_STATUS'|'REVOKED_AT'|'STATUS'|'TYPE'|'VALIDATION_METHOD',
  *     SortOrder?: 'ASCENDING'|'DESCENDING',
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result searchInventory(array $args = [])
+ * @phpstan-method \Aws\Result searchInventory(array{
+ *     Filter?: array{
+ *         And?: list<array>,
+ *         Or?: list<array>,
+ *         Not?: array,
+ *         Filter?: array{
+ *             Identifier?: string,
+ *             MaterialType?: 'X509_CERTIFICATE',
+ *             AccountId?: string,
+ *             Region?: string,
+ *             IssuanceType?: 'AMAZON_ISSUED'|'EXTERNAL'|'IMPORTED'|'PRIVATE_CA_DIRECT'|'PRIVATE_CA_ISSUED',
+ *             KeyAlgorithm?: 'EC_prime256v1'|'EC_secp384r1'|'EC_secp521r1'|'ED25519'|'ED448'|'OTHER'|'RSA_1024'|'RSA_2048'|'RSA_3072'|'RSA_4096',
+ *             UsageStatus?: 'IN_USE'|'NOT_IN_USE',
+ *             Issuer?: string,
+ *             Domain?: array,
+ *             NotAfter?: array,
+ *             RelatedResourceType?: 'ACM_CERTIFICATE'|'PCA_CERTIFICATE'|'PCA_CERTIFICATE_AUTHORITY',
+ *             HighestFindingSeverity?: 'CRITICAL'|'HEALTHY'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM'|'NOT_APPLICABLE'|'NOT_EVALUATED',
+ *             AcmCertificateArn?: array,
+ *             PcaCertificateArn?: string,
+ *             PcaCertificateAuthorityArn?: array,
+ *             IssuerWords?: string,
+ *             SignatureAlgorithm?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     SortBy?: 'HIGHEST_FINDING_SEVERITY'|'NOT_AFTER'|'NOT_BEFORE'|'SUBJECT'|'USAGE_COUNT',
+ *     SortOrder?: 'ASCENDING'|'DESCENDING',
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise searchInventoryAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise searchInventoryAsync(array{
+ *     Filter?: array{
+ *         And?: list<array>,
+ *         Or?: list<array>,
+ *         Not?: array,
+ *         Filter?: array{
+ *             Identifier?: string,
+ *             MaterialType?: 'X509_CERTIFICATE',
+ *             AccountId?: string,
+ *             Region?: string,
+ *             IssuanceType?: 'AMAZON_ISSUED'|'EXTERNAL'|'IMPORTED'|'PRIVATE_CA_DIRECT'|'PRIVATE_CA_ISSUED',
+ *             KeyAlgorithm?: 'EC_prime256v1'|'EC_secp384r1'|'EC_secp521r1'|'ED25519'|'ED448'|'OTHER'|'RSA_1024'|'RSA_2048'|'RSA_3072'|'RSA_4096',
+ *             UsageStatus?: 'IN_USE'|'NOT_IN_USE',
+ *             Issuer?: string,
+ *             Domain?: array,
+ *             NotAfter?: array,
+ *             RelatedResourceType?: 'ACM_CERTIFICATE'|'PCA_CERTIFICATE'|'PCA_CERTIFICATE_AUTHORITY',
+ *             HighestFindingSeverity?: 'CRITICAL'|'HEALTHY'|'HIGH'|'INFORMATIONAL'|'LOW'|'MEDIUM'|'NOT_APPLICABLE'|'NOT_EVALUATED',
+ *             AcmCertificateArn?: array,
+ *             PcaCertificateArn?: string,
+ *             PcaCertificateAuthorityArn?: array,
+ *             IssuerWords?: string,
+ *             SignatureAlgorithm?: string,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     SortBy?: 'HIGHEST_FINDING_SEVERITY'|'NOT_AFTER'|'NOT_BEFORE'|'SUBJECT'|'USAGE_COUNT',
+ *     SortOrder?: 'ASCENDING'|'DESCENDING',
+ *     MaxResults?: int,
+ *     NextToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result tagResource(array $args = [])
@@ -378,6 +588,58 @@ use Aws\AwsClient;
  *         ValidationMethod?: 'DNS'|'EMAIL'|'HTTP',
  *         ...,
  *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateMemberCertificateAuthority(array $args = [])
+ * @phpstan-method \Aws\Result updateMemberCertificateAuthority(array{
+ *     CertificateAuthorityArn?: string,
+ *     Status?: 'ACTIVE'|'CREATING'|'DELETED'|'DISABLED'|'EXPIRED'|'FAILED'|'PENDING_CERTIFICATE',
+ *     RevocationConfiguration?: array{
+ *         CrlConfiguration?: array{
+ *             Enabled?: bool,
+ *             ExpirationInDays?: int,
+ *             CustomCname?: string,
+ *             S3ObjectAcl?: 'BUCKET_OWNER_FULL_CONTROL'|'PUBLIC_READ',
+ *             CrlDistributionPointExtensionConfiguration?: array,
+ *             CrlType?: 'COMPLETE'|'PARTITIONED',
+ *             CustomPath?: string,
+ *             ...,
+ *         },
+ *         OcspConfiguration?: array{Enabled?: bool, OcspCustomCname?: string, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateMemberCertificateAuthorityAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateMemberCertificateAuthorityAsync(array{
+ *     CertificateAuthorityArn?: string,
+ *     Status?: 'ACTIVE'|'CREATING'|'DELETED'|'DISABLED'|'EXPIRED'|'FAILED'|'PENDING_CERTIFICATE',
+ *     RevocationConfiguration?: array{
+ *         CrlConfiguration?: array{
+ *             Enabled?: bool,
+ *             ExpirationInDays?: int,
+ *             CustomCname?: string,
+ *             S3ObjectAcl?: 'BUCKET_OWNER_FULL_CONTROL'|'PUBLIC_READ',
+ *             CrlDistributionPointExtensionConfiguration?: array,
+ *             CrlType?: 'COMPLETE'|'PARTITIONED',
+ *             CustomPath?: string,
+ *             ...,
+ *         },
+ *         OcspConfiguration?: array{Enabled?: bool, OcspCustomCname?: string, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateMemberCertificateOptions(array $args = [])
+ * @phpstan-method \Aws\Result updateMemberCertificateOptions(array{
+ *     CertificateArn?: string,
+ *     Options?: array{Export?: 'DISABLED'|'ENABLED', ValidationMethod?: 'DNS'|'EMAIL'|'HTTP', ...},
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateMemberCertificateOptionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateMemberCertificateOptionsAsync(array{
+ *     CertificateArn?: string,
+ *     Options?: array{Export?: 'DISABLED'|'ENABLED', ValidationMethod?: 'DNS'|'EMAIL'|'HTTP', ...},
  *     ...,
  * } $args = [])
  */

@@ -64,6 +64,23 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "BatchGetIntentForProfile":{
+      "name":"BatchGetIntentForProfile",
+      "http":{
+        "method":"POST",
+        "requestUri":"/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile",
+        "responseCode":200
+      },
+      "input":{"shape":"BatchGetIntentForProfileRequest"},
+      "output":{"shape":"BatchGetIntentForProfileResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"BadRequestException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ]
+    },
     "BatchGetProfile":{
       "name":"BatchGetProfile",
       "http":{
@@ -140,6 +157,23 @@
         {"shape":"BadRequestException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "CreateDomainReplicaDefinition":{
+      "name":"CreateDomainReplicaDefinition",
+      "http":{
+        "method":"POST",
+        "requestUri":"/domains/{DomainName}/replica-definitions"
+      },
+      "input":{"shape":"CreateDomainReplicaDefinitionRequest"},
+      "output":{"shape":"CreateDomainReplicaDefinitionResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ]
@@ -439,6 +473,24 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "DeleteIntentDefinition":{
+      "name":"DeleteIntentDefinition",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/domains/{DomainName}/intents/{IntentDomain}",
+        "responseCode":200
+      },
+      "input":{"shape":"DeleteIntentDefinitionRequest"},
+      "output":{"shape":"DeleteIntentDefinitionResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"BadRequestException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "idempotent":true
+    },
     "DeleteProfile":{
       "name":"DeleteProfile",
       "http":{
@@ -736,6 +788,22 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "GetDomainReplicaDefinition":{
+      "name":"GetDomainReplicaDefinition",
+      "http":{
+        "method":"GET",
+        "requestUri":"/domains/{DomainName}/replica-definitions/{Region}"
+      },
+      "input":{"shape":"GetDomainReplicaDefinitionRequest"},
+      "output":{"shape":"GetDomainReplicaDefinitionResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
     "GetEventStream":{
       "name":"GetEventStream",
       "http":{
@@ -799,6 +867,24 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ]
+    },
+    "GetIntentDefinition":{
+      "name":"GetIntentDefinition",
+      "http":{
+        "method":"GET",
+        "requestUri":"/domains/{DomainName}/intents/{IntentDomain}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetIntentDefinitionRequest"},
+      "output":{"shape":"GetIntentDefinitionResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"BadRequestException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "readonly":true
     },
     "GetMatches":{
       "name":"GetMatches",
@@ -1218,6 +1304,22 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "ListDomainReplicaDefinitions":{
+      "name":"ListDomainReplicaDefinitions",
+      "http":{
+        "method":"GET",
+        "requestUri":"/domains/{DomainName}/replica-definitions"
+      },
+      "input":{"shape":"ListDomainReplicaDefinitionsRequest"},
+      "output":{"shape":"ListDomainReplicaDefinitionsResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
     "ListDomains":{
       "name":"ListDomains",
       "http":{
@@ -1297,6 +1399,23 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ]
+    },
+    "ListIntentTypes":{
+      "name":"ListIntentTypes",
+      "http":{
+        "method":"GET",
+        "requestUri":"/intent-types",
+        "responseCode":200
+      },
+      "input":{"shape":"ListIntentTypesRequest"},
+      "output":{"shape":"ListIntentTypesResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"BadRequestException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "readonly":true
     },
     "ListObjectTypeAttributeValues":{
       "name":"ListObjectTypeAttributeValues",
@@ -1628,6 +1747,24 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "PutIntentDefinition":{
+      "name":"PutIntentDefinition",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/domains/{DomainName}/intents/{IntentDomain}",
+        "responseCode":200
+      },
+      "input":{"shape":"PutIntentDefinitionRequest"},
+      "output":{"shape":"PutIntentDefinitionResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"BadRequestException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
+      ],
+      "idempotent":true
+    },
     "PutProfileObject":{
       "name":"PutProfileObject",
       "http":{
@@ -1846,6 +1983,22 @@
       },
       "input":{"shape":"UpdateDomainLayoutRequest"},
       "output":{"shape":"UpdateDomainLayoutResponse"},
+      "errors":[
+        {"shape":"BadRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "UpdateDomainReplicaDefinition":{
+      "name":"UpdateDomainReplicaDefinition",
+      "http":{
+        "method":"POST",
+        "requestUri":"/domains/{DomainName}/replica-definitions/{Region}"
+      },
+      "input":{"shape":"UpdateDomainReplicaDefinitionRequest"},
+      "output":{"shape":"UpdateDomainReplicaDefinitionResponse"},
       "errors":[
         {"shape":"BadRequestException"},
         {"shape":"ResourceNotFoundException"},
@@ -2317,6 +2470,48 @@
         "ConditionOverrides":{"shape":"ConditionOverrides"}
       }
     },
+    "BatchGetIntentForProfileRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IntentDomain",
+        "Intents",
+        "KeyName",
+        "KeyValues"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IntentDomain":{
+          "shape":"IntentDomain",
+          "location":"uri",
+          "locationName":"IntentDomain"
+        },
+        "Intents":{"shape":"IntentTypeList"},
+        "KeyName":{"shape":"BatchGetIntentForProfileRequestKeyNameString"},
+        "KeyValues":{"shape":"KeyValues"}
+      }
+    },
+    "BatchGetIntentForProfileRequestKeyNameString":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-zA-Z0-9_-]+"
+    },
+    "BatchGetIntentForProfileResponse":{
+      "type":"structure",
+      "required":[
+        "Intents",
+        "Errors"
+      ],
+      "members":{
+        "Intents":{"shape":"IntentResultList"},
+        "Errors":{"shape":"IntentErrorList"}
+      }
+    },
     "BatchGetProfileError":{
       "type":"structure",
       "required":[
@@ -2564,6 +2759,17 @@
       },
       "sensitive":true
     },
+    "ConflictException":{
+      "type":"structure",
+      "required":["Message"],
+      "members":{
+        "Message":{"shape":"message"},
+        "ResourceId":{"shape":"string1To255"},
+        "ResourceType":{"shape":"string1To255"}
+      },
+      "error":{"httpStatusCode":409},
+      "exception":true
+    },
     "ConflictResolution":{
       "type":"structure",
       "required":["ConflictResolvingModel"],
@@ -2735,6 +2941,31 @@
         "LastUpdatedAt":{"shape":"timestamp"}
       }
     },
+    "CreateDomainReplicaDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "Region",
+        "KmsKey"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "Region":{"shape":"awsRegion"},
+        "KmsKey":{"shape":"encryptionKey"},
+        "DeadLetterQueueUrl":{"shape":"sqsQueueUrl"}
+      }
+    },
+    "CreateDomainReplicaDefinitionResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinition"],
+      "members":{
+        "DomainReplicaDefinition":{"shape":"DomainReplicaDefinition"}
+      }
+    },
     "CreateDomainRequest":{
       "type":"structure",
       "required":[
@@ -2830,6 +3061,7 @@
         "Description":{"shape":"sensitiveText"},
         "EventTriggerConditions":{"shape":"EventTriggerConditions"},
         "SegmentFilter":{"shape":"name"},
+        "IntentFilterDefinition":{"shape":"IntentFilterDefinition"},
         "EventTriggerLimits":{"shape":"EventTriggerLimits"},
         "Tags":{"shape":"TagMap"}
       }
@@ -2842,6 +3074,7 @@
         "Description":{"shape":"sensitiveText"},
         "EventTriggerConditions":{"shape":"EventTriggerConditions"},
         "SegmentFilter":{"shape":"name"},
+        "IntentFilterDefinition":{"shape":"IntentFilterDefinition"},
         "EventTriggerLimits":{"shape":"EventTriggerLimits"},
         "CreatedAt":{"shape":"timestamp"},
         "LastUpdatedAt":{"shape":"timestamp"},
@@ -3403,6 +3636,29 @@
         "Message":{"shape":"message"}
       }
     },
+    "DeleteIntentDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IntentDomain"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IntentDomain":{
+          "shape":"IntentDomain",
+          "location":"uri",
+          "locationName":"IntentDomain"
+        }
+      }
+    },
+    "DeleteIntentDefinitionResponse":{
+      "type":"structure",
+      "members":{}
+    },
     "DeleteProfileKeyRequest":{
       "type":"structure",
       "required":[
@@ -3797,7 +4053,7 @@
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"(\\d+|\\$[a-z_]+)"
+      "pattern":"(\\d+|\\$[A-Za-z0-9_]+)"
     },
     "DiversityValuesMap":{
       "type":"map",
@@ -3848,6 +4104,26 @@
         "LastUpdatedAt":{"shape":"timestamp"},
         "Tags":{"shape":"TagMap"}
       }
+    },
+    "DomainReplicaDefinition":{
+      "type":"structure",
+      "required":[
+        "Region",
+        "KmsKey",
+        "CreatedAt",
+        "LastUpdatedAt"
+      ],
+      "members":{
+        "Region":{"shape":"awsRegion"},
+        "KmsKey":{"shape":"encryptionKey"},
+        "DeadLetterQueueUrl":{"shape":"sqsQueueUrl"},
+        "CreatedAt":{"shape":"timestamp"},
+        "LastUpdatedAt":{"shape":"timestamp"}
+      }
+    },
+    "DomainReplicaDefinitionList":{
+      "type":"list",
+      "member":{"shape":"DomainReplicaDefinition"}
     },
     "DomainStats":{
       "type":"structure",
@@ -4446,6 +4722,32 @@
         "Tags":{"shape":"TagMap"}
       }
     },
+    "GetDomainReplicaDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "Region"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "Region":{
+          "shape":"awsRegion",
+          "location":"uri",
+          "locationName":"Region"
+        }
+      }
+    },
+    "GetDomainReplicaDefinitionResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinition"],
+      "members":{
+        "DomainReplicaDefinition":{"shape":"DomainReplicaDefinition"}
+      }
+    },
     "GetDomainRequest":{
       "type":"structure",
       "required":["DomainName"],
@@ -4543,6 +4845,7 @@
         "Description":{"shape":"sensitiveText"},
         "EventTriggerConditions":{"shape":"EventTriggerConditions"},
         "SegmentFilter":{"shape":"name"},
+        "IntentFilterDefinition":{"shape":"IntentFilterDefinition"},
         "EventTriggerLimits":{"shape":"EventTriggerLimits"},
         "CreatedAt":{"shape":"timestamp"},
         "LastUpdatedAt":{"shape":"timestamp"},
@@ -4620,6 +4923,42 @@
         "RoleArn":{"shape":"RoleArn"},
         "EventTriggerNames":{"shape":"EventTriggerNames"},
         "Scope":{"shape":"Scope"}
+      }
+    },
+    "GetIntentDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IntentDomain"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IntentDomain":{
+          "shape":"IntentDomain",
+          "location":"uri",
+          "locationName":"IntentDomain"
+        }
+      }
+    },
+    "GetIntentDefinitionResponse":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IntentDomain",
+        "Intents",
+        "CreatedAt",
+        "LastUpdatedAt"
+      ],
+      "members":{
+        "DomainName":{"shape":"name"},
+        "IntentDomain":{"shape":"IntentDomain"},
+        "Intents":{"shape":"IntentConfigList"},
+        "CreatedAt":{"shape":"timestamp"},
+        "LastUpdatedAt":{"shape":"timestamp"}
       }
     },
     "GetMatchesRequest":{
@@ -5598,6 +5937,198 @@
       "type":"list",
       "member":{"shape":"ListIntegrationItem"}
     },
+    "Intent":{
+      "type":"structure",
+      "required":[
+        "IntentDomain",
+        "Type"
+      ],
+      "members":{
+        "IntentDomain":{"shape":"IntentDomain"},
+        "Type":{"shape":"IntentType"}
+      }
+    },
+    "IntentConfig":{
+      "type":"structure",
+      "members":{
+        "PriceSensitivityConfig":{"shape":"PriceSensitivityConfig"},
+        "WebSessionSummaryConfig":{"shape":"WebSessionSummaryConfig"},
+        "UpgradeUpsellPropensityConfig":{"shape":"UpgradeUpsellPropensityConfig"},
+        "LastSearchIntentConfig":{"shape":"LastSearchIntentConfig"}
+      },
+      "union":true
+    },
+    "IntentConfigList":{
+      "type":"list",
+      "member":{"shape":"IntentConfig"},
+      "max":20,
+      "min":1
+    },
+    "IntentDomain":{
+      "type":"string",
+      "enum":["DEFAULT"]
+    },
+    "IntentError":{
+      "type":"structure",
+      "required":[
+        "IntentType",
+        "Code"
+      ],
+      "members":{
+        "IntentType":{"shape":"IntentType"},
+        "Code":{"shape":"IntentErrorCode"},
+        "Message":{"shape":"IntentErrorMessageString"}
+      }
+    },
+    "IntentErrorCode":{
+      "type":"string",
+      "enum":[
+        "INSUFFICIENT_DATA",
+        "INTENT_NOT_ENABLED",
+        "INTERNAL_SERVER_ERROR"
+      ]
+    },
+    "IntentErrorList":{
+      "type":"list",
+      "member":{"shape":"IntentError"},
+      "max":10,
+      "min":0
+    },
+    "IntentErrorMessageString":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
+    "IntentFilterComparisonOperator":{
+      "type":"string",
+      "enum":[
+        "INCLUSIVE",
+        "EXCLUSIVE",
+        "CONTAINS",
+        "GREATER_THAN",
+        "LESS_THAN",
+        "GREATER_THAN_OR_EQUAL",
+        "LESS_THAN_OR_EQUAL",
+        "EQUAL"
+      ]
+    },
+    "IntentFilterCondition":{
+      "type":"structure",
+      "required":[
+        "Intent",
+        "ComparisonOperator",
+        "Values"
+      ],
+      "members":{
+        "Intent":{"shape":"Intent"},
+        "ComparisonOperator":{"shape":"IntentFilterComparisonOperator"},
+        "Values":{"shape":"IntentFilterValues"}
+      }
+    },
+    "IntentFilterConditions":{
+      "type":"list",
+      "member":{"shape":"IntentFilterCondition"},
+      "max":5,
+      "min":1
+    },
+    "IntentFilterDefinition":{
+      "type":"structure",
+      "required":[
+        "Groups",
+        "LogicalOperator"
+      ],
+      "members":{
+        "Groups":{"shape":"IntentFilterGroups"},
+        "LogicalOperator":{"shape":"EventTriggerLogicalOperator"}
+      }
+    },
+    "IntentFilterGroup":{
+      "type":"structure",
+      "required":[
+        "Conditions",
+        "LogicalOperator"
+      ],
+      "members":{
+        "Conditions":{"shape":"IntentFilterConditions"},
+        "LogicalOperator":{"shape":"EventTriggerLogicalOperator"}
+      }
+    },
+    "IntentFilterGroups":{
+      "type":"list",
+      "member":{"shape":"IntentFilterGroup"},
+      "max":1,
+      "min":1
+    },
+    "IntentFilterValues":{
+      "type":"list",
+      "member":{"shape":"string1To255"},
+      "max":10,
+      "min":1
+    },
+    "IntentResult":{
+      "type":"structure",
+      "required":["IntentType"],
+      "members":{
+        "IntentType":{"shape":"IntentType"},
+        "Summary":{"shape":"sensitiveString1To4000"},
+        "Value":{"shape":"sensitiveString1To255"}
+      }
+    },
+    "IntentResultList":{
+      "type":"list",
+      "member":{"shape":"IntentResult"},
+      "max":10,
+      "min":0
+    },
+    "IntentType":{
+      "type":"string",
+      "enum":[
+        "PRICE_SENSITIVITY",
+        "WEB_SESSION_SUMMARY",
+        "UPGRADE_UPSELL_PROPENSITY",
+        "LAST_SEARCH_INTENT"
+      ]
+    },
+    "IntentTypeGroup":{
+      "type":"structure",
+      "required":[
+        "IntentDomain",
+        "Types"
+      ],
+      "members":{
+        "IntentDomain":{"shape":"IntentDomain"},
+        "Types":{"shape":"IntentTypeInfoList"}
+      }
+    },
+    "IntentTypeGroupList":{
+      "type":"list",
+      "member":{"shape":"IntentTypeGroup"},
+      "max":25,
+      "min":0
+    },
+    "IntentTypeInfo":{
+      "type":"structure",
+      "required":[
+        "IntentType",
+        "Description"
+      ],
+      "members":{
+        "IntentType":{"shape":"IntentType"},
+        "Description":{"shape":"text"}
+      }
+    },
+    "IntentTypeInfoList":{
+      "type":"list",
+      "member":{"shape":"IntentTypeInfo"},
+      "max":25,
+      "min":0
+    },
+    "IntentTypeList":{
+      "type":"list",
+      "member":{"shape":"IntentType"},
+      "max":10,
+      "min":1
+    },
     "InternalServerException":{
       "type":"structure",
       "members":{
@@ -5656,6 +6187,18 @@
       "value":{"shape":"ObjectTypeKeyList"},
       "sensitive":true
     },
+    "KeyValueMember":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "KeyValues":{
+      "type":"list",
+      "member":{"shape":"KeyValueMember"},
+      "max":10,
+      "min":1,
+      "sensitive":true
+    },
     "KeyValuesList":{
       "type":"list",
       "member":{"shape":"string1To255"},
@@ -5668,6 +6211,13 @@
       "max":2048,
       "min":20,
       "pattern":"arn:aws:kms:.*:[0-9]+:.*"
+    },
+    "LastSearchIntentConfig":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"optionalBoolean"}
+      }
     },
     "LayoutItem":{
       "type":"structure",
@@ -5884,6 +6434,35 @@
         "NextToken":{"shape":"token"}
       }
     },
+    "ListDomainReplicaDefinitionsRequest":{
+      "type":"structure",
+      "required":["DomainName"],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "MaxResults":{
+          "shape":"maxSize100",
+          "location":"querystring",
+          "locationName":"max-results"
+        },
+        "NextToken":{
+          "shape":"token",
+          "location":"querystring",
+          "locationName":"next-token"
+        }
+      }
+    },
+    "ListDomainReplicaDefinitionsResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinitions"],
+      "members":{
+        "DomainReplicaDefinitions":{"shape":"DomainReplicaDefinitionList"},
+        "NextToken":{"shape":"token"}
+      }
+    },
     "ListDomainsRequest":{
       "type":"structure",
       "members":{
@@ -6043,6 +6622,40 @@
       "type":"structure",
       "members":{
         "Items":{"shape":"IntegrationList"},
+        "NextToken":{"shape":"token"}
+      }
+    },
+    "ListIntentTypesRequest":{
+      "type":"structure",
+      "members":{
+        "IntentDomain":{
+          "shape":"IntentDomain",
+          "location":"querystring",
+          "locationName":"intent-domain"
+        },
+        "MaxResults":{
+          "shape":"ListIntentTypesRequestMaxResultsInteger",
+          "location":"querystring",
+          "locationName":"max-results"
+        },
+        "NextToken":{
+          "shape":"token",
+          "location":"querystring",
+          "locationName":"next-token"
+        }
+      }
+    },
+    "ListIntentTypesRequestMaxResultsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":10
+    },
+    "ListIntentTypesResponse":{
+      "type":"structure",
+      "required":["Items"],
+      "members":{
+        "Items":{"shape":"IntentTypeGroupList"},
         "NextToken":{"shape":"token"}
       }
     },
@@ -6946,6 +7559,13 @@
       "type":"list",
       "member":{"shape":"ContactPreference"}
     },
+    "PriceSensitivityConfig":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"optionalBoolean"}
+      }
+    },
     "Profile":{
       "type":"structure",
       "members":{
@@ -7343,6 +7963,48 @@
         "Scope":{"shape":"Scope"}
       }
     },
+    "PutIntentDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IntentDomain",
+        "Intents"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "IntentDomain":{
+          "shape":"IntentDomain",
+          "location":"uri",
+          "locationName":"IntentDomain"
+        },
+        "Intents":{"shape":"IntentConfigList"},
+        "Tags":{"shape":"TagMap"}
+      }
+    },
+    "PutIntentDefinitionResponse":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "IntentDomain",
+        "IntentDefinitionArn",
+        "Intents",
+        "CreatedAt",
+        "LastUpdatedAt"
+      ],
+      "members":{
+        "DomainName":{"shape":"name"},
+        "IntentDomain":{"shape":"IntentDomain"},
+        "IntentDefinitionArn":{"shape":"Arn"},
+        "Intents":{"shape":"IntentConfigList"},
+        "CreatedAt":{"shape":"timestamp"},
+        "LastUpdatedAt":{"shape":"timestamp"},
+        "Tags":{"shape":"TagMap"}
+      }
+    },
     "PutProfileObjectRequest":{
       "type":"structure",
       "required":[
@@ -7680,7 +8342,7 @@
     "RecommenderSchemaFieldList":{
       "type":"list",
       "member":{"shape":"RecommenderSchemaField"},
-      "max":9,
+      "max":100,
       "min":1
     },
     "RecommenderSchemaFields":{
@@ -8787,6 +9449,34 @@
         "Tags":{"shape":"TagMap"}
       }
     },
+    "UpdateDomainReplicaDefinitionRequest":{
+      "type":"structure",
+      "required":[
+        "DomainName",
+        "Region",
+        "DeadLetterQueueUrl"
+      ],
+      "members":{
+        "DomainName":{
+          "shape":"name",
+          "location":"uri",
+          "locationName":"DomainName"
+        },
+        "Region":{
+          "shape":"awsRegion",
+          "location":"uri",
+          "locationName":"Region"
+        },
+        "DeadLetterQueueUrl":{"shape":"sqsQueueUrl"}
+      }
+    },
+    "UpdateDomainReplicaDefinitionResponse":{
+      "type":"structure",
+      "required":["DomainReplicaDefinition"],
+      "members":{
+        "DomainReplicaDefinition":{"shape":"DomainReplicaDefinition"}
+      }
+    },
     "UpdateDomainRequest":{
       "type":"structure",
       "required":["DomainName"],
@@ -8846,6 +9536,7 @@
         "Description":{"shape":"sensitiveText"},
         "EventTriggerConditions":{"shape":"EventTriggerConditions"},
         "SegmentFilter":{"shape":"name"},
+        "IntentFilterDefinition":{"shape":"IntentFilterDefinition"},
         "EventTriggerLimits":{"shape":"EventTriggerLimits"}
       }
     },
@@ -8857,6 +9548,7 @@
         "Description":{"shape":"sensitiveText"},
         "EventTriggerConditions":{"shape":"EventTriggerConditions"},
         "SegmentFilter":{"shape":"name"},
+        "IntentFilterDefinition":{"shape":"IntentFilterDefinition"},
         "EventTriggerLimits":{"shape":"EventTriggerLimits"},
         "CreatedAt":{"shape":"timestamp"},
         "LastUpdatedAt":{"shape":"timestamp"},
@@ -8939,6 +9631,13 @@
         "RecommenderName":{"shape":"name"}
       }
     },
+    "UpgradeUpsellPropensityConfig":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"optionalBoolean"}
+      }
+    },
     "UploadJobItem":{
       "type":"structure",
       "members":{
@@ -9017,6 +9716,13 @@
       "max":50,
       "min":1
     },
+    "WebSessionSummaryConfig":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"optionalBoolean"}
+      }
+    },
     "WorkflowAttributes":{
       "type":"structure",
       "members":{
@@ -9084,6 +9790,12 @@
       "max":64,
       "min":1,
       "pattern":"^[a-zA-Z0-9_.-]+$"
+    },
+    "awsRegion":{
+      "type":"string",
+      "max":31,
+      "min":8,
+      "pattern":"^[a-z]{2,4}(-[a-z]+){1,3}(-[0-9]+)?$"
     },
     "boolean":{"type":"boolean"},
     "displayName":{

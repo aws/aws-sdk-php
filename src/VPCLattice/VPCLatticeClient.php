@@ -164,6 +164,7 @@ use Aws\AwsClient;
  *     certificateArn?: string,
  *     authType?: 'AWS_IAM'|'NONE',
  *     idleTimeoutSeconds?: int,
+ *     maxRequestDurationSeconds?: int,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createServiceAsync(array $args = [])
@@ -175,6 +176,7 @@ use Aws\AwsClient;
  *     certificateArn?: string,
  *     authType?: 'AWS_IAM'|'NONE',
  *     idleTimeoutSeconds?: int,
+ *     maxRequestDurationSeconds?: int,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createServiceNetwork(array $args = [])
@@ -693,6 +695,7 @@ use Aws\AwsClient;
  *     certificateArn?: string,
  *     authType?: 'AWS_IAM'|'NONE',
  *     idleTimeoutSeconds?: int,
+ *     maxRequestDurationSeconds?: int,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateServiceAsync(array $args = [])
@@ -701,6 +704,7 @@ use Aws\AwsClient;
  *     certificateArn?: string,
  *     authType?: 'AWS_IAM'|'NONE',
  *     idleTimeoutSeconds?: int,
+ *     maxRequestDurationSeconds?: int,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateServiceNetwork(array $args = [])

@@ -11,6 +11,7 @@
     "CreateEventSourceMapping": "<p>Creates a mapping between an event source and an Lambda Event Function. Lambda reads items from the event source and invokes the function.</p> <p>For details about how to configure different event sources, see the following topics. </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-dynamodb-eventsourcemapping\"> Amazon DynamoDB Streams</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-eventsourcemapping\"> Amazon Kinesis</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-eventsource\"> Amazon SQS</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-eventsourcemapping\"> Amazon MQ and RabbitMQ</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html\"> Amazon MSK</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/kafka-smaa.html\"> Apache Kafka</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html\"> Amazon DocumentDB</a> </p> </li> </ul> <p>The following error handling options are available for stream sources (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):</p> <ul> <li> <p> <code>BisectBatchOnFunctionError</code> – If the function returns an error, split the batch in two and retry.</p> </li> <li> <p> <code>MaximumRecordAgeInSeconds</code> – Discard records older than the specified age. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires</p> </li> <li> <p> <code>MaximumRetryAttempts</code> – Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.</p> </li> <li> <p> <code>OnFailure</code> – Send discarded records to an Amazon SQS queue, Amazon SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html#invocation-async-destinations\">Adding a destination</a>.</p> </li> </ul> <p>The following option is available only for DynamoDB and Kinesis event sources:</p> <ul> <li> <p> <code>ParallelizationFactor</code> – Process multiple batches from each shard concurrently.</p> </li> </ul> <p>For information about which configuration parameters apply to each event source, see the following topics.</p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html#services-ddb-params\"> Amazon DynamoDB Streams</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html#services-kinesis-params\"> Amazon Kinesis</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#services-sqs-params\"> Amazon SQS</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html#services-mq-params\"> Amazon MQ and RabbitMQ</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html#services-msk-parms\"> Amazon MSK</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html#services-kafka-parms\"> Apache Kafka</a> </p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/with-documentdb.html#docdb-configuration\"> Amazon DocumentDB</a> </p> </li> </ul>",
     "CreateFunction": "<p>Creates a Lambda Event Function. To create a function, you need a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html\">deployment package</a> and an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/intro-permission-model.html#lambda-intro-execution-role\">execution role</a>. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing.</p> <p>If the deployment package is a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/lambda-images.html\">container image</a>, then you set the package type to <code>Image</code>. For a container image, the code property must include the URI of a container image in the Amazon ECR registry. You do not need to specify the handler and runtime properties.</p> <p>If the deployment package is a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html#gettingstarted-package-zip\">.zip file archive</a>, then you set the package type to <code>Zip</code>. For a .zip file archive, the code property specifies the location of the .zip file. You must also specify the handler and runtime properties. The code in the deployment package must be compatible with the target instruction set architecture of the function (<code>x86-64</code> or <code>arm64</code>). If you do not specify the architecture, then the default value is <code>x86-64</code>.</p> <p>When you create a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute or so. During this time, you can't invoke or modify the function. The <code>State</code>, <code>StateReason</code>, and <code>StateReasonCode</code> fields in the response from <a>GetFunctionConfiguration</a> indicate when the function is ready to invoke. For more information, see <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html\">Lambda function states</a>.</p> <p>A function has an unpublished version, and can have published versions and aliases. The unpublished version changes when you update your function's code and configuration. A published version is a snapshot of your function code and configuration that can't be changed. An alias is a named resource that maps to a version, and can be changed to map to a different version. Use the <code>Publish</code> parameter to create version <code>1</code> of your function from its initial configuration.</p> <p>The other parameters let you configure version-specific and function-level settings. You can modify version-specific settings later with <a>UpdateFunctionConfiguration</a>. Function-level settings apply to both the unpublished and published versions of the function, and include tags (<a>TagResource</a>) and per-function concurrency limits (<a>PutFunctionConcurrency</a>).</p> <p>You can use code signing if your deployment package is a .zip file archive. To enable code signing for this function, specify the ARN of a code-signing configuration. When a user attempts to deploy a code package with <a>UpdateFunctionCode</a>, Lambda checks that the code package has a valid signature from a trusted publisher. The code-signing configuration includes set of signing profiles, which define the trusted publishers for this function.</p> <p>If another Amazon Web Services account or an Amazon Web Services service invokes your function, use <a>AddPermission</a> to grant permission by creating a resource-based Identity and Access Management (IAM) policy. You can grant permissions at the function level, on a version, or on an alias.</p> <p>To invoke your function directly, use <a>Invoke</a>. To invoke your function in response to events in other Amazon Web Services services, create an event source mapping (<a>CreateEventSourceMapping</a>), or configure a function trigger in the other service. For more information, see <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html\">Invoking Lambda functions</a>.</p>",
     "CreateFunctionUrlConfig": "<p>Creates a Lambda function URL with the specified configuration parameters. A function URL is a dedicated HTTP(S) endpoint that you can use to invoke your function.</p>",
+    "CreateLayer": "<p>Creates an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html\">Define permissions based on attributes with ABAC authorization</a>. To add a version to the layer, use <a>PublishLayerVersion</a>.</p> <p>The layer's <code>State</code> is <code>Pending</code> until the layer is ready. Use <a>GetLayer</a> to check when the <code>State</code> is <code>Active</code>.</p>",
     "DeleteAlias": "<p>Deletes a Lambda Event Function <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html\">alias</a>.</p>",
     "DeleteCapacityProvider": "<p>Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.</p>",
     "DeleteCodeSigningConfig": "<p>Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. </p>",
@@ -21,6 +22,7 @@
     "DeleteFunctionConcurrency": "<p>Removes a concurrent execution limit from a Lambda Event Function.</p>",
     "DeleteFunctionEventInvokeConfig": "<p>Deletes the configuration for asynchronous invocation for a function, version, or alias.</p> <p>To configure options for asynchronous invocation, use <a>PutFunctionEventInvokeConfig</a>.</p>",
     "DeleteFunctionUrlConfig": "<p>Deletes a Lambda function URL. When you delete a function URL, you can't recover it. Creating a new function URL results in a different URL address.</p>",
+    "DeleteLayer": "<p>Deletes an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.</p> <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>",
     "DeleteLayerVersion": "<p>Deletes a version of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.</p>",
     "DeleteProvisionedConcurrencyConfig": "<p>Deletes the provisioned concurrency configuration for a function.</p>",
     "DeleteResourcePolicy": "<p>Deletes a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html\">resource-based policy</a> from a Lambda resource.</p>",
@@ -40,6 +42,7 @@
     "GetFunctionRecursionConfig": "<p>Returns your function's <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html\">recursive loop detection</a> configuration. </p>",
     "GetFunctionScalingConfig": "<p>Retrieves the scaling configuration for a Lambda Managed Instances function.</p>",
     "GetFunctionUrlConfig": "<p>Returns details about a Lambda function URL.</p>",
+    "GetLayer": "<p>Gets information about an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource, including its state and description. To get information about a version of the layer, use <a>GetLayerVersion</a>.</p> <p>If the layer name has versions but no layer resource, GetLayer returns <code>ResourceNotFoundException</code>. To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.</p>",
     "GetLayerVersion": "<p>Returns information about a version of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>",
     "GetLayerVersionByArn": "<p>Returns information about a version of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>",
     "GetLayerVersionPolicy": "<p>Returns the permission policy for a version of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>",
@@ -63,7 +66,7 @@
     "ListLayerVersions": "<p>Lists the versions of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a>. Versions that have been deleted aren't listed. Specify a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html\">runtime identifier</a> to list only versions that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layer versions that are compatible with that architecture.</p>",
     "ListLayers": "<p>Lists <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/invocation-layers.html\">Lambda layers</a> and shows information about the latest version of each. Specify a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html\">runtime identifier</a> to list only layers that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layers that are compatible with that <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html\">instruction set architecture</a>.</p>",
     "ListProvisionedConcurrencyConfigs": "<p>Retrieves a list of provisioned concurrency configurations for a function.</p>",
-    "ListTags": "<p>Returns a function, event source mapping, or code signing configuration's <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a>. You can also view function tags with <a>GetFunction</a>.</p>",
+    "ListTags": "<p>Returns the <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with <a>GetFunction</a>.</p>",
     "ListVersionsByFunction": "<p>Returns a list of <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/versioning-aliases.html\">versions</a> of a Lambda Event Function, with the version-specific configuration of each. Lambda returns up to 50 versions per call.</p>",
     "PauseDurableExecution": "<p>Pauses a running <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html\">durable execution</a>. While an execution is paused, Lambda doesn't invoke your function, but pending operations such as waits and callbacks continue to complete.</p> <p>If an invocation is in progress, the execution status changes to <code>PAUSING</code> until the invocation reaches its next checkpoint, and then changes to <code>PAUSED</code>. This operation returns a successful response while the execution status is still <code>RUNNING</code>, and the status changes when Lambda processes the request. For more information about pausing executions, see <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/durable-pause-resume.html\">Pausing and resuming durable executions</a>.</p>",
     "PublishLayerVersion": "<p>Creates an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> from a ZIP archive. Each time you call <code>PublishLayerVersion</code> with the same layer name, a new version is created.</p> <p>Add layers to your function with <a>CreateFunction</a> or <a>UpdateFunctionConfiguration</a>.</p>",
@@ -83,8 +86,8 @@
     "SendDurableExecutionCallbackHeartbeat": "<p>Sends a heartbeat signal for a long-running callback operation to prevent timeout. Use this API to extend the callback timeout period while the external operation is still in progress.</p>",
     "SendDurableExecutionCallbackSuccess": "<p>Sends a successful completion response for a callback operation in a durable execution. Use this API when an external system has successfully completed a callback operation.</p>",
     "StopDurableExecution": "<p>Stops a running or paused <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html\">durable execution</a>. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated.</p>",
-    "TagResource": "<p>Adds <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> to a function, event source mapping, or code signing configuration.</p>",
-    "UntagResource": "<p>Removes <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> from a function, event source mapping, or code signing configuration.</p>",
+    "TagResource": "<p>Adds <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>",
+    "UntagResource": "<p>Removes <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>",
     "UpdateAlias": "<p>Updates the configuration of a Lambda Event Function <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html\">alias</a>.</p>",
     "UpdateCapacityProvider": "<p>Updates the configuration of an existing capacity provider.</p>",
     "UpdateCodeSigningConfig": "<p>Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. </p>",
@@ -92,7 +95,8 @@
     "UpdateFunctionCode": "<p>Updates a Lambda Event Function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-codesigning.html\">Configuring code signing for Lambda</a>.</p> <p>If the function's package type is <code>Image</code>, then you must specify the code package in <code>ImageUri</code> as the URI of a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/lambda-images.html\">container image</a> in the Amazon ECR registry.</p> <p>If the function's package type is <code>Zip</code>, then you must specify the deployment package as a <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html#gettingstarted-package-zip\">.zip file archive</a>. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the <code>ZipFile</code> field.</p> <p>The code in the deployment package must be compatible with the target instruction set architecture of the function (<code>x86-64</code> or <code>arm64</code>).</p> <p>The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version.</p> <note> <p>For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.</p> </note>",
     "UpdateFunctionConfiguration": "<p>Modifies the version-specific settings of a Lambda Event Function.</p> <p>When you update a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute. During this time, you can't modify the function, but you can still invoke it. The <code>LastUpdateStatus</code>, <code>LastUpdateStatusReason</code>, and <code>LastUpdateStatusReasonCode</code> fields in the response from <a>GetFunctionConfiguration</a> indicate when the update is complete and the function is processing events with the new configuration. For more information, see <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/functions-states.html\">Lambda function states</a>.</p> <p>These settings can vary between versions of a function and are locked when you publish a version. You can't modify the configuration of a published version, only the unpublished version.</p> <p>To configure function concurrency, use <a>PutFunctionConcurrency</a>. To grant invoke permissions to an Amazon Web Services account or Amazon Web Services service, use <a>AddPermission</a>.</p>",
     "UpdateFunctionEventInvokeConfig": "<p>Updates the configuration for asynchronous invocation for a function, version, or alias.</p> <p>To configure options for asynchronous invocation, use <a>PutFunctionEventInvokeConfig</a>.</p>",
-    "UpdateFunctionUrlConfig": "<p>Updates the configuration for a function URL of a Lambda Event Function.</p>"
+    "UpdateFunctionUrlConfig": "<p>Updates the configuration for a function URL of a Lambda Event Function.</p>",
+    "UpdateLayer": "<p>Updates the description of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a> resource. The layer must be in the <code>Active</code> state. To change the layer's tags, use <a>TagResource</a>.</p> <p>The layer's <code>LastUpdateStatus</code> is <code>InProgress</code> until the update finishes. Use <a>GetLayer</a> to check when the <code>LastUpdateStatus</code> is <code>Successful</code>.</p>"
   },
   "shapes": {
     "AcceleratorConfig": {
@@ -758,6 +762,14 @@
       "base": null,
       "refs": {}
     },
+    "CreateLayerRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateLayerResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DatabaseName": {
       "base": null,
       "refs": {
@@ -837,6 +849,14 @@
       "base": null,
       "refs": {}
     },
+    "DeleteLayerRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteLayerResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DeleteLayerVersionRequest": {
       "base": null,
       "refs": {}
@@ -857,15 +877,22 @@
         "CreateAliasRequest$Description": "<p>A description of the alias.</p>",
         "CreateCodeSigningConfigRequest$Description": "<p>Descriptive name for this code signing configuration.</p>",
         "CreateFunctionRequest$Description": "<p>A description of the function.</p>",
+        "CreateLayerRequest$Description": "<p>A description of the layer.</p>",
+        "CreateLayerResponse$Description": "<p>The description of the layer.</p>",
+        "DeleteLayerResponse$Description": "<p>The description of the layer.</p>",
         "FunctionConfiguration$Description": "<p>The function's description.</p>",
+        "GetLayerResponse$Description": "<p>The description of the layer.</p>",
         "GetLayerVersionResponse$Description": "<p>The description of the version.</p>",
         "LayerVersionsListItem$Description": "<p>The description of the version.</p>",
+        "LayersListItem$Description": "<p>The description of the layer. Not returned for layer versions that have no parent layer.</p>",
         "PublishLayerVersionRequest$Description": "<p>The description of the version.</p>",
         "PublishLayerVersionResponse$Description": "<p>The description of the version.</p>",
         "PublishVersionRequest$Description": "<p>A description for the version to override the description in the function configuration.</p>",
         "UpdateAliasRequest$Description": "<p>A description of the alias.</p>",
         "UpdateCodeSigningConfigRequest$Description": "<p>Descriptive name for this code signing configuration.</p>",
-        "UpdateFunctionConfigurationRequest$Description": "<p>A description of the function.</p>"
+        "UpdateFunctionConfigurationRequest$Description": "<p>A description of the function.</p>",
+        "UpdateLayerRequest$Description": "<p>A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string.</p>",
+        "UpdateLayerResponse$Description": "<p>The description of the layer.</p>"
       }
     },
     "DestinationArn": {
@@ -1758,6 +1785,14 @@
       "base": null,
       "refs": {}
     },
+    "GetLayerRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetLayerResponse": {
+      "base": null,
+      "refs": {}
+    },
     "GetLayerVersionByArnRequest": {
       "base": null,
       "refs": {}
@@ -2105,13 +2140,19 @@
     "LastUpdateStatus": {
       "base": null,
       "refs": {
-        "FunctionConfiguration$LastUpdateStatus": "<p>The status of the last update that was performed on the function. This is first set to <code>Successful</code> after function creation completes.</p>"
+        "CreateLayerResponse$LastUpdateStatus": "<p>The status of the last update to the layer. CreateLayer doesn't return this value.</p>",
+        "FunctionConfiguration$LastUpdateStatus": "<p>The status of the last update that was performed on the function. This is first set to <code>Successful</code> after function creation completes.</p>",
+        "GetLayerResponse$LastUpdateStatus": "<p>The status of the last update to the layer.</p>",
+        "UpdateLayerResponse$LastUpdateStatus": "<p>The status of the last update to the layer.</p>"
       }
     },
     "LastUpdateStatusReason": {
       "base": null,
       "refs": {
-        "FunctionConfiguration$LastUpdateStatusReason": "<p>The reason for the last update that was performed on the function.</p>"
+        "CreateLayerResponse$LastUpdateStatusReason": "<p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+        "FunctionConfiguration$LastUpdateStatusReason": "<p>The reason for the last update that was performed on the function.</p>",
+        "GetLayerResponse$LastUpdateStatusReason": "<p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+        "UpdateLayerResponse$LastUpdateStatusReason": "<p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>"
       }
     },
     "LastUpdateStatusReasonCode": {
@@ -2129,9 +2170,21 @@
     "LayerArn": {
       "base": null,
       "refs": {
+        "CreateLayerResponse$LayerArn": "<p>The ARN of the layer.</p>",
+        "DeleteLayerResponse$LayerArn": "<p>The ARN of the layer.</p>",
+        "GetLayerResponse$LayerArn": "<p>The ARN of the layer.</p>",
         "GetLayerVersionResponse$LayerArn": "<p>The ARN of the layer.</p>",
         "LayersListItem$LayerArn": "<p>The Amazon Resource Name (ARN) of the function layer.</p>",
-        "PublishLayerVersionResponse$LayerArn": "<p>The ARN of the layer.</p>"
+        "PublishLayerVersionResponse$LayerArn": "<p>The ARN of the layer.</p>",
+        "UpdateLayerResponse$LayerArn": "<p>The ARN of the layer.</p>"
+      }
+    },
+    "LayerLastUpdateStatusReasonCode": {
+      "base": null,
+      "refs": {
+        "CreateLayerResponse$LastUpdateStatusReasonCode": "<p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+        "GetLayerResponse$LastUpdateStatusReasonCode": "<p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>",
+        "UpdateLayerResponse$LastUpdateStatusReasonCode": "<p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>"
       }
     },
     "LayerList": {
@@ -2144,19 +2197,27 @@
     "LayerName": {
       "base": null,
       "refs": {
-        "LayersListItem$LayerName": "<p>The name of the layer.</p>"
+        "CreateLayerResponse$LayerName": "<p>The name of the layer.</p>",
+        "DeleteLayerResponse$LayerName": "<p>The name of the layer.</p>",
+        "GetLayerResponse$LayerName": "<p>The name of the layer.</p>",
+        "LayersListItem$LayerName": "<p>The name of the layer.</p>",
+        "UpdateLayerResponse$LayerName": "<p>The name of the layer.</p>"
       }
     },
     "LayerNameOrArn": {
       "base": null,
       "refs": {
-        "AddLayerVersionPermissionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
-        "DeleteLayerVersionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
-        "GetLayerVersionPolicyRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
-        "GetLayerVersionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
-        "ListLayerVersionsRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
-        "PublishLayerVersionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>",
-        "RemoveLayerVersionPermissionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer.</p>"
+        "AddLayerVersionPermissionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "CreateLayerRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "DeleteLayerRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "DeleteLayerVersionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "GetLayerRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "GetLayerVersionPolicyRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "GetLayerVersionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "ListLayerVersionsRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "PublishLayerVersionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "RemoveLayerVersionPermissionRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>",
+        "UpdateLayerRequest$LayerName": "<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>"
       }
     },
     "LayerPermissionAllowedAction": {
@@ -2169,6 +2230,36 @@
       "base": null,
       "refs": {
         "AddLayerVersionPermissionRequest$Principal": "<p>An account ID, or <code>*</code> to grant layer usage permission to all accounts in an organization, or all Amazon Web Services accounts (if <code>organizationId</code> is not specified). For the last case, make sure that you really do want all Amazon Web Services accounts to have usage permission to this layer. </p>"
+      }
+    },
+    "LayerState": {
+      "base": null,
+      "refs": {
+        "CreateLayerResponse$State": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>",
+        "DeleteLayerResponse$State": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>",
+        "GetLayerResponse$State": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>",
+        "LayersListItem$State": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>",
+        "UpdateLayerResponse$State": "<p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>"
+      }
+    },
+    "LayerStateFilter": {
+      "base": null,
+      "refs": {
+        "LayerStateFilters$member": null
+      }
+    },
+    "LayerStateFilters": {
+      "base": null,
+      "refs": {
+        "ListLayersRequest$States": "<p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>"
+      }
+    },
+    "LayerStateReasonCode": {
+      "base": null,
+      "refs": {
+        "CreateLayerResponse$StateReasonCode": "<p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+        "GetLayerResponse$StateReasonCode": "<p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+        "UpdateLayerResponse$StateReasonCode": "<p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>"
       }
     },
     "LayerVersionArn": {
@@ -2218,7 +2309,7 @@
       "base": "<p>Details about a version of an <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html\">Lambda layer</a>.</p>",
       "refs": {
         "LayerVersionsList$member": null,
-        "LayersListItem$LatestMatchingVersion": "<p>The newest version of the layer.</p>"
+        "LayersListItem$LatestMatchingVersion": "<p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>"
       }
     },
     "LayersList": {
@@ -3424,7 +3515,10 @@
     "StateReason": {
       "base": null,
       "refs": {
-        "FunctionConfiguration$StateReason": "<p>The reason for the function's current state.</p>"
+        "CreateLayerResponse$StateReason": "<p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+        "FunctionConfiguration$StateReason": "<p>The reason for the function's current state.</p>",
+        "GetLayerResponse$StateReason": "<p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>",
+        "UpdateLayerResponse$StateReason": "<p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>"
       }
     },
     "StateReasonCode": {
@@ -3747,9 +3841,9 @@
     "TaggableResource": {
       "base": null,
       "refs": {
-        "ListTagsRequest$Resource": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.</p>",
-        "TagResourceRequest$Resource": "<p>The resource's Amazon Resource Name (ARN).</p>",
-        "UntagResourceRequest$Resource": "<p>The resource's Amazon Resource Name (ARN).</p>"
+        "ListTagsRequest$Resource": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.</p>",
+        "TagResourceRequest$Resource": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.</p>",
+        "UntagResourceRequest$Resource": "<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.</p>"
       }
     },
     "Tags": {
@@ -3759,8 +3853,9 @@
         "CreateCodeSigningConfigRequest$Tags": "<p>A list of tags to add to the code signing configuration.</p>",
         "CreateEventSourceMappingRequest$Tags": "<p>A list of tags to apply to the event source mapping.</p>",
         "CreateFunctionRequest$Tags": "<p>A list of <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a> to apply to the function.</p>",
+        "CreateLayerRequest$Tags": "<p>A list of tags to apply to the layer.</p>",
         "GetFunctionResponse$Tags": "<p>The function's <a href=\"https://docs.aws.amazon.com/lambda/latest/dg/tagging.html\">tags</a>. Lambda returns tag data only if you have explicit allow permissions for <a href=\"https://docs.aws.amazon.com/lambda/latest/api/API_ListTags.html\">lambda:ListTags</a>.</p>",
-        "ListTagsResponse$Tags": "<p>The function's tags.</p>",
+        "ListTagsResponse$Tags": "<p>The resource's tags.</p>",
         "TagResourceRequest$Tags": "<p>A list of tags to apply to the resource.</p>"
       }
     },
@@ -3830,11 +3925,14 @@
         "CapacityProvider$LastModified": "<p>The date and time when the capacity provider was last modified.</p>",
         "CodeSigningConfig$LastModified": "<p>The date and time that the Code signing configuration was last modified, in ISO-8601 format (YYYY-MM-DDThh:mm:ss.sTZD). </p>",
         "CreateFunctionUrlConfigResponse$CreationTime": "<p>When the function URL was created, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
+        "CreateLayerResponse$LastModified": "<p>The date and time that the layer was last modified.</p>",
+        "DeleteLayerResponse$LastModified": "<p>The date and time that the layer was last modified.</p>",
         "FunctionConfiguration$LastModified": "<p>The date and time that the function was last updated, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
         "FunctionUrlConfig$CreationTime": "<p>When the function URL was created, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
         "FunctionUrlConfig$LastModifiedTime": "<p>When the function URL configuration was last updated, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
         "GetFunctionUrlConfigResponse$CreationTime": "<p>When the function URL was created, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
         "GetFunctionUrlConfigResponse$LastModifiedTime": "<p>When the function URL configuration was last updated, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
+        "GetLayerResponse$LastModified": "<p>The date and time that the layer was last modified.</p>",
         "GetLayerVersionResponse$CreatedDate": "<p>The date that the layer version was created, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
         "GetProvisionedConcurrencyConfigResponse$LastModified": "<p>The date and time that a user last updated the configuration, in <a href=\"https://www.iso.org/iso-8601-date-and-time-format.html\">ISO 8601 format</a>.</p>",
         "LayerVersionsListItem$CreatedDate": "<p>The date that the version was created, in ISO 8601 format. For example, <code>2018-11-27T15:10:45.123+0000</code>.</p>",
@@ -3842,7 +3940,8 @@
         "PublishLayerVersionResponse$CreatedDate": "<p>The date that the layer version was created, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
         "PutProvisionedConcurrencyConfigResponse$LastModified": "<p>The date and time that a user last updated the configuration, in <a href=\"https://www.iso.org/iso-8601-date-and-time-format.html\">ISO 8601 format</a>.</p>",
         "UpdateFunctionUrlConfigResponse$CreationTime": "<p>When the function URL was created, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
-        "UpdateFunctionUrlConfigResponse$LastModifiedTime": "<p>When the function URL configuration was last updated, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>"
+        "UpdateFunctionUrlConfigResponse$LastModifiedTime": "<p>When the function URL configuration was last updated, in <a href=\"https://www.w3.org/TR/NOTE-datetime\">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>",
+        "UpdateLayerResponse$LastModified": "<p>The date and time that the layer was last modified.</p>"
       }
     },
     "TooManyRequestsException": {
@@ -3987,6 +4086,14 @@
       "refs": {}
     },
     "UpdateFunctionUrlConfigResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateLayerRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateLayerResponse": {
       "base": null,
       "refs": {}
     },

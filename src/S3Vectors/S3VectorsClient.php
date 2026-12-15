@@ -69,6 +69,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getVectorBucket(array{vectorBucketName?: string, vectorBucketArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getVectorBucketAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getVectorBucketAsync(array{vectorBucketName?: string, vectorBucketArn?: string, ...} $args = [])
+ * @method \Aws\Result getVectorBucketLogging(array $args = [])
+ * @phpstan-method \Aws\Result getVectorBucketLogging(array{vectorBucketName?: string, vectorBucketArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getVectorBucketLoggingAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getVectorBucketLoggingAsync(array{vectorBucketName?: string, vectorBucketArn?: string, ...} $args = [])
  * @method \Aws\Result getVectorBucketPolicy(array $args = [])
  * @phpstan-method \Aws\Result getVectorBucketPolicy(array{vectorBucketName?: string, vectorBucketArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getVectorBucketPolicyAsync(array $args = [])
@@ -149,6 +153,26 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result putVectorBucketDefaultIndexMode(array{vectorBucketName?: string, vectorBucketArn?: string, defaultIndexMode?: 'CLASSIC'|'ENHANCED', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putVectorBucketDefaultIndexModeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise putVectorBucketDefaultIndexModeAsync(array{vectorBucketName?: string, vectorBucketArn?: string, defaultIndexMode?: 'CLASSIC'|'ENHANCED', ...} $args = [])
+ * @method \Aws\Result putVectorBucketLogging(array $args = [])
+ * @phpstan-method \Aws\Result putVectorBucketLogging(array{
+ *     vectorBucketName?: string,
+ *     vectorBucketArn?: string,
+ *     vectorBucketLoggingStatus?: array{
+ *         loggingEnabled?: array{targetBucket?: string, targetPrefix?: string, targetObjectKeyFormat?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putVectorBucketLoggingAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putVectorBucketLoggingAsync(array{
+ *     vectorBucketName?: string,
+ *     vectorBucketArn?: string,
+ *     vectorBucketLoggingStatus?: array{
+ *         loggingEnabled?: array{targetBucket?: string, targetPrefix?: string, targetObjectKeyFormat?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result putVectorBucketPolicy(array $args = [])
  * @phpstan-method \Aws\Result putVectorBucketPolicy(array{vectorBucketName?: string, vectorBucketArn?: string, policy?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putVectorBucketPolicyAsync(array $args = [])

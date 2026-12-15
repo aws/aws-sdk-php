@@ -469,6 +469,74 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('x-amz-meta-foo', $uri);
     }
 
+    public function testPresignKeepsSseCustomerKeyHeadersOutOfQuery()
+    {
+        $sig = new SignatureV4('s3', 'us-east-1');
+        $creds = new Credentials('a', 'b');
+        $key = base64_encode(str_repeat('k', 32));
+        $md5 = base64_encode(md5(str_repeat('k', 32), true));
+        $req = new Request('GET', 'http://foo.com/bar', [
+            'host' => 'foo.com',
+            'X-Amz-Server-Side-Encryption-Customer-Algorithm' => 'AES256',
+            'X-Amz-Server-Side-Encryption-Customer-Key' => $key,
+            'X-Amz-Server-Side-Encryption-Customer-Key-MD5' => $md5,
+            'x-amz-copy-source-server-side-encryption-customer-key' => $key,
+            'x-amz-meta-foo' => 'bar',
+        ]);
+        $presigned = $sig->presign($req, $creds, '+5 minutes');
+        $uri = (string) $presigned->getUri();
+        $query = array_change_key_case(
+            Psr7\Query::parse($presigned->getUri()->getQuery()),
+            CASE_LOWER
+        );
+
+        foreach ([
+            'x-amz-server-side-encryption-customer-algorithm',
+            'x-amz-server-side-encryption-customer-key',
+            'x-amz-server-side-encryption-customer-key-md5',
+            'x-amz-copy-source-server-side-encryption-customer-key',
+        ] as $name) {
+            $this->assertArrayNotHasKey($name, $query);
+        }
+        $this->assertStringNotContainsString($key, $uri);
+        $this->assertStringNotContainsString(rawurlencode($key), $uri);
+        $this->assertSame('bar', $query['x-amz-meta-foo']);
+        $this->assertStringContainsString(
+            'x-amz-server-side-encryption-customer-key',
+            $query['x-amz-signedheaders']
+        );
+        $this->assertSame(
+            $key,
+            $presigned->getHeaderLine('x-amz-server-side-encryption-customer-key')
+        );
+        $this->assertSame(
+            $md5,
+            $presigned->getHeaderLine('x-amz-server-side-encryption-customer-key-md5')
+        );
+    }
+
+    public function testPresignRemovesSseCustomerKeyAlreadyInQuery()
+    {
+        $sig = new SignatureV4('s3', 'us-east-1');
+        $creds = new Credentials('a', 'b');
+        $req = new Request(
+            'GET',
+            'http://foo.com/bar?X-Amz-Server-Side-Encryption-Customer-Key=abc&other=1',
+            ['host' => 'foo.com']
+        );
+        $presigned = $sig->presign($req, $creds, '+5 minutes');
+        $query = array_change_key_case(
+            Psr7\Query::parse($presigned->getUri()->getQuery()),
+            CASE_LOWER
+        );
+
+        $this->assertArrayNotHasKey(
+            'x-amz-server-side-encryption-customer-key',
+            $query
+        );
+        $this->assertSame('1', $query['other']);
+    }
+
 
     public function testCanonicalQuerySortingOccursAfterEncoding()
     {

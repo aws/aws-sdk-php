@@ -33,9 +33,10 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \Aws\Result createProcurementPortalPreference(array $args = [])
  * @phpstan-method \Aws\Result createProcurementPortalPreference(array{
- *     ProcurementPortalName?: 'COUPA'|'SAP_BUSINESS_NETWORK',
+ *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'SAP_BUSINESS_NETWORK'|'ZIP',
  *     BuyerDomain?: 'NetworkID',
  *     BuyerIdentifier?: string,
+ *     EinvoiceDeliveryEmail?: string,
  *     SupplierDomain?: 'NetworkID',
  *     SupplierIdentifier?: string,
  *     Selector?: array{InvoiceUnitArns?: list<string>, SellerOfRecords?: list<string>, ...},
@@ -48,13 +49,14 @@ use Aws\AwsClient;
  *         SupplierIdentifier?: string,
  *         ProcurementPortalSharedSecret?: string,
  *         ProcurementPortalInstanceEndpoint?: string,
+ *         EinvoiceDeliveryEmail?: string,
  *         ...,
  *     },
  *     EinvoiceDeliveryEnabled?: bool,
  *     EinvoiceDeliveryPreference?: array{
  *         EinvoiceDeliveryDocumentTypes?: list<'AWS_CLOUD_CREDIT_MEMO'|'AWS_CLOUD_INVOICE'|'AWS_MARKETPLACE_CREDIT_MEMO'|'AWS_MARKETPLACE_INVOICE'|'AWS_REQUEST_FOR_PAYMENT'>,
  *         EinvoiceDeliveryAttachmentTypes?: list<'INVOICE_PDF'|'RFP_PDF'>,
- *         Protocol?: 'CXML',
+ *         Protocol?: 'CXML'|'UBL',
  *         PurchaseOrderDataSources?: list<array>,
  *         ConnectionTestingMethod?: 'PROD_ENV_DOLLAR_TEST'|'TEST_ENV_REPLAY_TEST',
  *         EinvoiceDeliveryActivationDate?: int|string|\DateTimeInterface,
@@ -70,9 +72,10 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createProcurementPortalPreferenceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createProcurementPortalPreferenceAsync(array{
- *     ProcurementPortalName?: 'COUPA'|'SAP_BUSINESS_NETWORK',
+ *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'SAP_BUSINESS_NETWORK'|'ZIP',
  *     BuyerDomain?: 'NetworkID',
  *     BuyerIdentifier?: string,
+ *     EinvoiceDeliveryEmail?: string,
  *     SupplierDomain?: 'NetworkID',
  *     SupplierIdentifier?: string,
  *     Selector?: array{InvoiceUnitArns?: list<string>, SellerOfRecords?: list<string>, ...},
@@ -85,13 +88,14 @@ use Aws\AwsClient;
  *         SupplierIdentifier?: string,
  *         ProcurementPortalSharedSecret?: string,
  *         ProcurementPortalInstanceEndpoint?: string,
+ *         EinvoiceDeliveryEmail?: string,
  *         ...,
  *     },
  *     EinvoiceDeliveryEnabled?: bool,
  *     EinvoiceDeliveryPreference?: array{
  *         EinvoiceDeliveryDocumentTypes?: list<'AWS_CLOUD_CREDIT_MEMO'|'AWS_CLOUD_INVOICE'|'AWS_MARKETPLACE_CREDIT_MEMO'|'AWS_MARKETPLACE_INVOICE'|'AWS_REQUEST_FOR_PAYMENT'>,
  *         EinvoiceDeliveryAttachmentTypes?: list<'INVOICE_PDF'|'RFP_PDF'>,
- *         Protocol?: 'CXML',
+ *         Protocol?: 'CXML'|'UBL',
  *         PurchaseOrderDataSources?: list<array>,
  *         ConnectionTestingMethod?: 'PROD_ENV_DOLLAR_TEST'|'TEST_ENV_REPLAY_TEST',
  *         EinvoiceDeliveryActivationDate?: int|string|\DateTimeInterface,
@@ -113,6 +117,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteProcurementPortalPreference(array{ProcurementPortalPreferenceArn?: string, ClientToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteProcurementPortalPreferenceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteProcurementPortalPreferenceAsync(array{ProcurementPortalPreferenceArn?: string, ClientToken?: string, ...} $args = [])
+ * @method \Aws\Result getEinvoiceDocument(array $args = [])
+ * @phpstan-method \Aws\Result getEinvoiceDocument(array{EinvoiceId?: string, DocumentFormat?: 'CXML_1_2'|'UBL_2_1', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getEinvoiceDocumentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getEinvoiceDocumentAsync(array{EinvoiceId?: string, DocumentFormat?: 'CXML_1_2'|'UBL_2_1', ...} $args = [])
  * @method \Aws\Result getInvoicePDF(array $args = [])
  * @phpstan-method \Aws\Result getInvoicePDF(array{InvoiceId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getInvoicePDFAsync(array $args = [])
@@ -210,13 +218,14 @@ use Aws\AwsClient;
  *         SupplierIdentifier?: string,
  *         ProcurementPortalSharedSecret?: string,
  *         ProcurementPortalInstanceEndpoint?: string,
+ *         EinvoiceDeliveryEmail?: string,
  *         ...,
  *     },
  *     EinvoiceDeliveryEnabled?: bool,
  *     EinvoiceDeliveryPreference?: array{
  *         EinvoiceDeliveryDocumentTypes?: list<'AWS_CLOUD_CREDIT_MEMO'|'AWS_CLOUD_INVOICE'|'AWS_MARKETPLACE_CREDIT_MEMO'|'AWS_MARKETPLACE_INVOICE'|'AWS_REQUEST_FOR_PAYMENT'>,
  *         EinvoiceDeliveryAttachmentTypes?: list<'INVOICE_PDF'|'RFP_PDF'>,
- *         Protocol?: 'CXML',
+ *         Protocol?: 'CXML'|'UBL',
  *         PurchaseOrderDataSources?: list<array>,
  *         ConnectionTestingMethod?: 'PROD_ENV_DOLLAR_TEST'|'TEST_ENV_REPLAY_TEST',
  *         EinvoiceDeliveryActivationDate?: int|string|\DateTimeInterface,
@@ -242,13 +251,14 @@ use Aws\AwsClient;
  *         SupplierIdentifier?: string,
  *         ProcurementPortalSharedSecret?: string,
  *         ProcurementPortalInstanceEndpoint?: string,
+ *         EinvoiceDeliveryEmail?: string,
  *         ...,
  *     },
  *     EinvoiceDeliveryEnabled?: bool,
  *     EinvoiceDeliveryPreference?: array{
  *         EinvoiceDeliveryDocumentTypes?: list<'AWS_CLOUD_CREDIT_MEMO'|'AWS_CLOUD_INVOICE'|'AWS_MARKETPLACE_CREDIT_MEMO'|'AWS_MARKETPLACE_INVOICE'|'AWS_REQUEST_FOR_PAYMENT'>,
  *         EinvoiceDeliveryAttachmentTypes?: list<'INVOICE_PDF'|'RFP_PDF'>,
- *         Protocol?: 'CXML',
+ *         Protocol?: 'CXML'|'UBL',
  *         PurchaseOrderDataSources?: list<array>,
  *         ConnectionTestingMethod?: 'PROD_ENV_DOLLAR_TEST'|'TEST_ENV_REPLAY_TEST',
  *         EinvoiceDeliveryActivationDate?: int|string|\DateTimeInterface,

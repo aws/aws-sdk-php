@@ -5,6 +5,18 @@ use Aws\AwsClient;
 
 /**
  * This client is used to interact with the **AWS Certificate Manager Private Certificate Authority** service.
+ * @method \Aws\Result batchCreateCertificateAuthorityReplica(array $args = [])
+ * @phpstan-method \Aws\Result batchCreateCertificateAuthorityReplica(array{
+ *     CertificateAuthorityArn?: string,
+ *     Replicas?: list<array{ReplicaRegion?: string, Tags?: list<array>, IdempotencyToken?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchCreateCertificateAuthorityReplicaAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchCreateCertificateAuthorityReplicaAsync(array{
+ *     CertificateAuthorityArn?: string,
+ *     Replicas?: list<array{ReplicaRegion?: string, Tags?: list<array>, IdempotencyToken?: string, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createCertificateAuthority(array $args = [])
  * @phpstan-method \Aws\Result createCertificateAuthority(array{
  *     CertificateAuthorityConfiguration?: array{
@@ -50,7 +62,8 @@ use Aws\AwsClient;
  *     IdempotencyToken?: string,
  *     KeyStorageSecurityStandard?: 'CCPC_LEVEL_1_OR_HIGHER'|'FIPS_140_2_LEVEL_2_OR_HIGHER'|'FIPS_140_2_LEVEL_3_OR_HIGHER',
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
- *     UsageMode?: 'GENERAL_PURPOSE'|'SHORT_LIVED_CERTIFICATE',
+ *     UsageMode?: 'GENERAL_PURPOSE'|'SERVICE_AFFILIATED'|'SHORT_LIVED_CERTIFICATE',
+ *     ServiceAffiliation?: array{ServiceAffiliationCode?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createCertificateAuthorityAsync(array $args = [])
@@ -98,19 +111,40 @@ use Aws\AwsClient;
  *     IdempotencyToken?: string,
  *     KeyStorageSecurityStandard?: 'CCPC_LEVEL_1_OR_HIGHER'|'FIPS_140_2_LEVEL_2_OR_HIGHER'|'FIPS_140_2_LEVEL_3_OR_HIGHER',
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
- *     UsageMode?: 'GENERAL_PURPOSE'|'SHORT_LIVED_CERTIFICATE',
+ *     UsageMode?: 'GENERAL_PURPOSE'|'SERVICE_AFFILIATED'|'SHORT_LIVED_CERTIFICATE',
+ *     ServiceAffiliation?: array{ServiceAffiliationCode?: string, ...},
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createCertificateAuthorityAssociation(array $args = [])
+ * @phpstan-method \Aws\Result createCertificateAuthorityAssociation(array{CertificateAuthorityArn?: string, AssociatedResourceArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise createCertificateAuthorityAssociationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createCertificateAuthorityAssociationAsync(array{CertificateAuthorityArn?: string, AssociatedResourceArn?: string, ...} $args = [])
  * @method \Aws\Result createCertificateAuthorityAuditReport(array $args = [])
  * @phpstan-method \Aws\Result createCertificateAuthorityAuditReport(array{CertificateAuthorityArn?: string, S3BucketName?: string, AuditReportResponseFormat?: 'CSV'|'JSON', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createCertificateAuthorityAuditReportAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createCertificateAuthorityAuditReportAsync(array{CertificateAuthorityArn?: string, S3BucketName?: string, AuditReportResponseFormat?: 'CSV'|'JSON', ...} $args = [])
+ * @method \Aws\Result createCertificateAuthorityReplica(array $args = [])
+ * @phpstan-method \Aws\Result createCertificateAuthorityReplica(array{
+ *     CertificateAuthorityArn?: string,
+ *     ReplicaRegion?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     IdempotencyToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createCertificateAuthorityReplicaAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createCertificateAuthorityReplicaAsync(array{
+ *     CertificateAuthorityArn?: string,
+ *     ReplicaRegion?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     IdempotencyToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createPermission(array $args = [])
  * @phpstan-method \Aws\Result createPermission(array{
  *     CertificateAuthorityArn?: string,
  *     Principal?: string,
  *     SourceAccount?: string,
- *     Actions?: list<'GetCertificate'|'IssueCertificate'|'ListPermissions'>,
+ *     Actions?: list<'CreateCertificateAuthorityAssociation'|'DeleteCertificateAuthorityAssociation'|'DescribeCertificateAuthority'|'GetCertificate'|'GetCertificateAuthorityCertificate'|'IssueCertificate'|'ListPermissions'>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createPermissionAsync(array $args = [])
@@ -118,13 +152,17 @@ use Aws\AwsClient;
  *     CertificateAuthorityArn?: string,
  *     Principal?: string,
  *     SourceAccount?: string,
- *     Actions?: list<'GetCertificate'|'IssueCertificate'|'ListPermissions'>,
+ *     Actions?: list<'CreateCertificateAuthorityAssociation'|'DeleteCertificateAuthorityAssociation'|'DescribeCertificateAuthority'|'GetCertificate'|'GetCertificateAuthorityCertificate'|'IssueCertificate'|'ListPermissions'>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result deleteCertificateAuthority(array $args = [])
  * @phpstan-method \Aws\Result deleteCertificateAuthority(array{CertificateAuthorityArn?: string, PermanentDeletionTimeInDays?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteCertificateAuthorityAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteCertificateAuthorityAsync(array{CertificateAuthorityArn?: string, PermanentDeletionTimeInDays?: int, ...} $args = [])
+ * @method \Aws\Result deleteCertificateAuthorityAssociation(array $args = [])
+ * @phpstan-method \Aws\Result deleteCertificateAuthorityAssociation(array{CertificateAuthorityArn?: string, AssociatedResourceArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteCertificateAuthorityAssociationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteCertificateAuthorityAssociationAsync(array{CertificateAuthorityArn?: string, AssociatedResourceArn?: string, ...} $args = [])
  * @method \Aws\Result deletePermission(array $args = [])
  * @phpstan-method \Aws\Result deletePermission(array{CertificateAuthorityArn?: string, Principal?: string, SourceAccount?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deletePermissionAsync(array $args = [])
@@ -209,6 +247,7 @@ use Aws\AwsClient;
  *     Validity?: array{Value?: int, Type?: 'ABSOLUTE'|'DAYS'|'END_DATE'|'MONTHS'|'YEARS', ...},
  *     ValidityNotBefore?: array{Value?: int, Type?: 'ABSOLUTE'|'DAYS'|'END_DATE'|'MONTHS'|'YEARS', ...},
  *     IdempotencyToken?: string,
+ *     ReturnValues?: 'ARN'|'CERTIFICATE',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise issueCertificateAsync(array $args = [])
@@ -249,12 +288,21 @@ use Aws\AwsClient;
  *     Validity?: array{Value?: int, Type?: 'ABSOLUTE'|'DAYS'|'END_DATE'|'MONTHS'|'YEARS', ...},
  *     ValidityNotBefore?: array{Value?: int, Type?: 'ABSOLUTE'|'DAYS'|'END_DATE'|'MONTHS'|'YEARS', ...},
  *     IdempotencyToken?: string,
+ *     ReturnValues?: 'ARN'|'CERTIFICATE',
  *     ...,
  * } $args = [])
  * @method \Aws\Result listCertificateAuthorities(array $args = [])
  * @phpstan-method \Aws\Result listCertificateAuthorities(array{MaxResults?: int, NextToken?: string, ResourceOwner?: 'OTHER_ACCOUNTS'|'SELF', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listCertificateAuthoritiesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listCertificateAuthoritiesAsync(array{MaxResults?: int, NextToken?: string, ResourceOwner?: 'OTHER_ACCOUNTS'|'SELF', ...} $args = [])
+ * @method \Aws\Result listCertificateAuthorityAssociations(array $args = [])
+ * @phpstan-method \Aws\Result listCertificateAuthorityAssociations(array{MaxResults?: int, NextToken?: string, CertificateAuthorityArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listCertificateAuthorityAssociationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listCertificateAuthorityAssociationsAsync(array{MaxResults?: int, NextToken?: string, CertificateAuthorityArn?: string, ...} $args = [])
+ * @method \Aws\Result listCertificateAuthorityReplicas(array $args = [])
+ * @phpstan-method \Aws\Result listCertificateAuthorityReplicas(array{MaxResults?: int, NextToken?: string, CertificateAuthorityArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listCertificateAuthorityReplicasAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listCertificateAuthorityReplicasAsync(array{MaxResults?: int, NextToken?: string, CertificateAuthorityArn?: string, ...} $args = [])
  * @method \Aws\Result listPermissions(array $args = [])
  * @phpstan-method \Aws\Result listPermissions(array{MaxResults?: int, NextToken?: string, CertificateAuthorityArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listPermissionsAsync(array $args = [])

@@ -6,9 +6,9 @@ use Aws\AwsClient;
 /**
  * This client is used to interact with the **AWS Organizations** service.
  * @method \Aws\Result acceptHandshake(array $args = [])
- * @phpstan-method \Aws\Result acceptHandshake(array{HandshakeId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result acceptHandshake(array{HandshakeId?: string, OneTimePasscode?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise acceptHandshakeAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise acceptHandshakeAsync(array{HandshakeId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise acceptHandshakeAsync(array{HandshakeId?: string, OneTimePasscode?: string, ...} $args = [])
  * @method \Aws\Result attachPolicy(array $args = [])
  * @phpstan-method \Aws\Result attachPolicy(array{PolicyId?: string, TargetId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise attachPolicyAsync(array $args = [])
@@ -417,6 +417,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result removeAccountFromOrganization(array{AccountId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise removeAccountFromOrganizationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise removeAccountFromOrganizationAsync(array{AccountId?: string, ...} $args = [])
+ * @method \Aws\Result resendOneTimePasscode(array $args = [])
+ * @phpstan-method \Aws\Result resendOneTimePasscode(array{ResourceId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise resendOneTimePasscodeAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise resendOneTimePasscodeAsync(array{ResourceId?: string, ...} $args = [])
  * @method \Aws\Result tagResource(array $args = [])
  * @phpstan-method \Aws\Result tagResource(array{ResourceId?: string, Tags?: list<array{Key?: string, Value?: string, ...}>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])

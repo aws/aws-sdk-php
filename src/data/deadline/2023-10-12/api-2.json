@@ -2529,6 +2529,12 @@
       "type":"list",
       "member":{"shape":"AcquiredLimit"}
     },
+    "AdditionalFleetRegions":{
+      "type":"list",
+      "member":{"shape":"RegionConfiguration"},
+      "max":100,
+      "min":1
+    },
     "AggregationId":{
       "type":"string",
       "pattern":"[0-9a-f]{32}"
@@ -2980,6 +2986,11 @@
         "expiration":{"shape":"SyntheticTimestamp_date_time"}
       },
       "sensitive":true
+    },
+    "AwsRegion":{
+      "type":"string",
+      "max":64,
+      "min":1
     },
     "BatchGetJobEntityErrors":{
       "type":"list",
@@ -6522,7 +6533,8 @@
         "ipAddresses":{"shape":"IpAddresses"},
         "hostName":{"shape":"HostName"},
         "ec2InstanceArn":{"shape":"String"},
-        "ec2InstanceType":{"shape":"InstanceType"}
+        "ec2InstanceType":{"shape":"InstanceType"},
+        "region":{"shape":"AwsRegion"}
       }
     },
     "IamRoleArn":{
@@ -6657,7 +6669,8 @@
       ],
       "members":{
         "s3BucketName":{"shape":"S3BucketName"},
-        "rootPrefix":{"shape":"S3Prefix"}
+        "rootPrefix":{"shape":"S3Prefix"},
+        "multiRegionSettings":{"shape":"MultiRegionJobAttachmentSettings"}
       }
     },
     "JobAttachmentsFileSystem":{
@@ -8430,6 +8443,20 @@
       "max":255,
       "min":1
     },
+    "MultiRegionConfiguration":{
+      "type":"structure",
+      "members":{
+        "regionSelection":{"shape":"RegionSelectionConfiguration"}
+      },
+      "union":true
+    },
+    "MultiRegionJobAttachmentSettings":{
+      "type":"structure",
+      "required":["regions"],
+      "members":{
+        "regions":{"shape":"RegionalJobAttachmentSettings"}
+      }
+    },
     "NestedIntStringList":{
       "type":"list",
       "member":{"shape":"IntString"},
@@ -8851,6 +8878,39 @@
       "max":25,
       "min":1,
       "pattern":"[a-z0-9-]+"
+    },
+    "RegionConfiguration":{
+      "type":"structure",
+      "required":["region"],
+      "members":{
+        "region":{"shape":"AwsRegion"}
+      }
+    },
+    "RegionSelectionConfiguration":{
+      "type":"structure",
+      "required":["regions"],
+      "members":{
+        "regions":{"shape":"AdditionalFleetRegions"}
+      }
+    },
+    "RegionalJobAttachmentSetting":{
+      "type":"structure",
+      "required":[
+        "region",
+        "s3BucketName",
+        "rootPrefix"
+      ],
+      "members":{
+        "region":{"shape":"AwsRegion"},
+        "s3BucketName":{"shape":"S3BucketName"},
+        "rootPrefix":{"shape":"S3Prefix"}
+      }
+    },
+    "RegionalJobAttachmentSettings":{
+      "type":"list",
+      "member":{"shape":"RegionalJobAttachmentSetting"},
+      "max":100,
+      "min":1
     },
     "RequiredFileSystemLocationNames":{
       "type":"list",
@@ -9294,7 +9354,8 @@
         "vpcConfiguration":{"shape":"VpcConfiguration"},
         "storageProfileId":{"shape":"StorageProfileId"},
         "persistentVolumeConfiguration":{"shape":"PersistentVolumeConfiguration"},
-        "autoScalingConfiguration":{"shape":"ServiceManagedEc2AutoScalingConfiguration"}
+        "autoScalingConfiguration":{"shape":"ServiceManagedEc2AutoScalingConfiguration"},
+        "multiRegionConfiguration":{"shape":"MultiRegionConfiguration"}
       }
     },
     "ServiceManagedEc2InstanceCapabilities":{
@@ -9629,7 +9690,8 @@
         "costInUsd":{"shape":"Stats"},
         "runtimeInSeconds":{"shape":"Stats"},
         "aggregationStartTime":{"shape":"SyntheticTimestamp_date_time"},
-        "aggregationEndTime":{"shape":"SyntheticTimestamp_date_time"}
+        "aggregationEndTime":{"shape":"SyntheticTimestamp_date_time"},
+        "region":{"shape":"AwsRegion"}
       }
     },
     "StatisticsList":{
@@ -10923,7 +10985,8 @@
         "USER_ID",
         "USAGE_TYPE",
         "INSTANCE_TYPE",
-        "LICENSE_PRODUCT"
+        "LICENSE_PRODUCT",
+        "REGION"
       ]
     },
     "UsageStatistic":{

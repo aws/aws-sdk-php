@@ -379,9 +379,17 @@ class ClientAnnotator
     private function getFormatter(string $version): PhpstanShapeFormatter
     {
         if (!isset($this->formatters[$version])) {
-            $this->formatters[$version] = new PhpstanShapeFormatter(
-                $this->getApiDefinition($version)
-            );
+            $definition = $this->getApiDefinition($version);
+
+            // S3 models `Expires` as a string, but S3Client::processModel()
+            // sets it back to a timestamp at runtime. Match that here.
+            if ($this->getEndpoint() === 's3'
+                && isset($definition['shapes']['Expires'])
+            ) {
+                $definition['shapes']['Expires']['type'] = 'timestamp';
+            }
+
+            $this->formatters[$version] = new PhpstanShapeFormatter($definition);
         }
         return $this->formatters[$version];
     }

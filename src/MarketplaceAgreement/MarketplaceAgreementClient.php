@@ -383,6 +383,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     chargeAmount?: string,
  *     description?: string,
+ *     invoiceDescription?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise sendAgreementPaymentRequestAsync(array $args = [])
@@ -393,6 +394,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     chargeAmount?: string,
  *     description?: string,
+ *     invoiceDescription?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result startAgreementApprovals(array $args = [])

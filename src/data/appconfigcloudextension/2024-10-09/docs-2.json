@@ -1,0 +1,306 @@
+{
+  "version": "2.0",
+  "service": "<p>Serves AWS AppConfig configurations and feature flags from a local cache through the AWS Cloud Extensions runtime. By default, send requests to http://localhost:5333/appconfig.</p>",
+  "operations": {
+    "GetConfiguration": "<p>Returns the latest deployed configuration for an application, environment, and configuration profile, served from the Extension's local cache. The Extension keeps the cache current by polling AWS AppConfig in the background, so repeated calls don't call AWS AppConfig.</p>",
+    "GetFlag": "<p>Returns one flag of a feature flag configuration profile from the Extension's local cache. For a profile with variants, the flag's rules are evaluated locally against the request context.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>Access was denied. The reason says whether AWS Cloud Extensions couldn't authenticate the caller, or a service the Extension calls denied it.</p>",
+      "refs": {}
+    },
+    "AccessDeniedReason": {
+      "base": "<p>The reasons access is denied.</p>",
+      "refs": {
+        "AccessDeniedException$reason": "<p>Why access was denied.</p>"
+      }
+    },
+    "AllowedValues": {
+      "base": "<p>The values a member allows.</p>",
+      "refs": {
+        "EnumConstraint$allowed": "<p>The values allowed.</p>"
+      }
+    },
+    "BadGatewayException": {
+      "base": "<p>No usable answer came back: from the service AWS Cloud Extensions retrieves its profile from, from the Extension, or from a service the Extension calls. The reason says what to do, such as fixing the profile or role, checking the Extension's settings, or using an earlier version of the Extension.</p>",
+      "refs": {}
+    },
+    "BadGatewayReason": {
+      "base": "<p>The reasons no usable answer came back.</p>",
+      "refs": {
+        "BadGatewayException$reason": "<p>Why no usable answer came back, and so what to fix.</p>"
+      }
+    },
+    "Boolean": {
+      "base": null,
+      "refs": {
+        "Constraint$required": "<p>The member is @required and missing. Always true when set.</p>",
+        "Constraint$union": "<p>The union sets no member or more than one. Always true when set.</p>",
+        "FlagAttributeValue$boolean": "<p>A boolean attribute value.</p>",
+        "GetFlagResponse$enabled": "<p>Whether the flag is enabled.</p>"
+      }
+    },
+    "ConfigurationContent": {
+      "base": "<p>The content of a deployed AWS AppConfig configuration.</p>",
+      "refs": {
+        "GetConfigurationResponse$content": "<p>The deployed configuration's content. For a feature flag profile, the flags rendered as JSON without request context.</p>"
+      }
+    },
+    "ConfigurationIdentifier": {
+      "base": "<p>The name or ID of an AWS AppConfig configuration profile.</p>",
+      "refs": {
+        "GetConfigurationRequest$configuration": "<p>The name or ID of the AWS AppConfig configuration profile.</p>",
+        "GetFlagRequest$configuration": "<p>The name or ID of the feature flag configuration profile.</p>"
+      }
+    },
+    "Constraint": {
+      "base": "<p>The constraint a value failed, named for the Smithy trait or rule that declares it, with what it allows.</p>",
+      "refs": {
+        "FieldConstraint$constraint": "<p>The constraint the value failed.</p>"
+      }
+    },
+    "Double": {
+      "base": null,
+      "refs": {
+        "FlagAttributeNumberList$member": null,
+        "FlagAttributeValue$number": "<p>A number attribute value.</p>",
+        "RangeConstraint$min": "<p>The smallest value allowed.</p>",
+        "RangeConstraint$max": "<p>The largest value allowed.</p>"
+      }
+    },
+    "EnumConstraint": {
+      "base": "<p>The value is not one of the allowed values.</p>",
+      "refs": {
+        "Constraint$enum": "<p>The value is not one of the enum's values.</p>"
+      }
+    },
+    "FieldConstraint": {
+      "base": "<p>A member whose value failed one of its constraints.</p>",
+      "refs": {
+        "ValidationError$fieldConstraint": "<p>A member's value failed a constraint the model declares.</p>"
+      }
+    },
+    "FlagAttributeKey": {
+      "base": "<p>The key of a flag attribute.</p>",
+      "refs": {
+        "FlagAttributes$key": null
+      }
+    },
+    "FlagAttributeNumberList": {
+      "base": "<p>A list of number attribute values.</p>",
+      "refs": {
+        "FlagAttributeValue$numberList": "<p>A list of numbers attribute value.</p>"
+      }
+    },
+    "FlagAttributeStringList": {
+      "base": "<p>A list of string attribute values.</p>",
+      "refs": {
+        "FlagAttributeValue$stringList": "<p>A list of strings attribute value.</p>"
+      }
+    },
+    "FlagAttributeValue": {
+      "base": "<p>A flag attribute value. Exactly one member is set, according to the attribute's type.</p>",
+      "refs": {
+        "FlagAttributes$value": null
+      }
+    },
+    "FlagAttributes": {
+      "base": "<p>A flag's attribute values, by attribute key. Attributes whose keys don't match FlagAttributeKey are left out.</p>",
+      "refs": {
+        "GetFlagResponse$attributes": "<p>The flag's attribute values, by attribute key, absent when the flag has none.</p>"
+      }
+    },
+    "FlagKey": {
+      "base": "<p>The key of a flag in a feature flag configuration profile.</p>",
+      "refs": {
+        "GetFlagRequest$flag": "<p>The key of the flag to return.</p>"
+      }
+    },
+    "GetConfigurationRequest": {
+      "base": "<p>The input of GetConfiguration.</p>",
+      "refs": {}
+    },
+    "GetConfigurationResponse": {
+      "base": "<p>The output of GetConfiguration.</p>",
+      "refs": {}
+    },
+    "GetFlagRequest": {
+      "base": "<p>The input of GetFlag.</p>",
+      "refs": {}
+    },
+    "GetFlagResponse": {
+      "base": "<p>The output of GetFlag.</p>",
+      "refs": {}
+    },
+    "Identifier": {
+      "base": "<p>The name or ID of an AWS AppConfig application or environment.</p>",
+      "refs": {
+        "GetConfigurationRequest$application": "<p>The name or ID of the AWS AppConfig application.</p>",
+        "GetConfigurationRequest$environment": "<p>The name or ID of the AWS AppConfig environment the configuration is deployed to.</p>",
+        "GetFlagRequest$application": "<p>The name or ID of the AWS AppConfig application.</p>",
+        "GetFlagRequest$environment": "<p>The name or ID of the AWS AppConfig environment the configuration is deployed to.</p>"
+      }
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "ThrottlingException$retryAfterSeconds": "<p>Not set by AWS SDK clients: AWS Cloud Extensions sends the retry delay, in seconds, only in the Retry-After response header.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>An unexpected internal error occurred. Retry the request.</p>",
+      "refs": {}
+    },
+    "LengthConstraint": {
+      "base": "<p>The value's length is outside the allowed range.</p>",
+      "refs": {
+        "Constraint$length": "<p>The value's length is outside @length.</p>"
+      }
+    },
+    "Long": {
+      "base": null,
+      "refs": {
+        "LengthConstraint$min": "<p>The shortest length allowed.</p>",
+        "LengthConstraint$max": "<p>The longest length allowed.</p>",
+        "LengthConstraint$tested": "<p>The value's length.</p>"
+      }
+    },
+    "LoopDetectedException": {
+      "base": "<p>The request is part of a chain of calls that loops back through AWS Cloud Extensions.</p>",
+      "refs": {}
+    },
+    "PatternConstraint": {
+      "base": "<p>The value doesn't match the required pattern.</p>",
+      "refs": {
+        "Constraint$pattern": "<p>The value doesn't match @pattern.</p>"
+      }
+    },
+    "RangeConstraint": {
+      "base": "<p>The value is outside the allowed range.</p>",
+      "refs": {
+        "Constraint$range": "<p>The value is outside @range.</p>"
+      }
+    },
+    "RequestContext": {
+      "base": "<p>Request context values that variant rules read, by context key.</p>",
+      "refs": {
+        "GetFlagRequest$context": "<p>The request context that the flag's variant rules are evaluated against.</p>"
+      }
+    },
+    "RequestContextKey": {
+      "base": "<p>A request context key that variant rules can read.</p>",
+      "refs": {
+        "RequestContext$key": null
+      }
+    },
+    "RequestContextValue": {
+      "base": "<p>A request context value, used as sent. A value that a rule reads as a timestamp is invalid when it contains :: or null.</p>",
+      "refs": {
+        "RequestContext$value": null
+      }
+    },
+    "RequestEntityTooLargeException": {
+      "base": "<p>The request body is larger than AWS Cloud Extensions accepts.</p>",
+      "refs": {}
+    },
+    "SemanticError": {
+      "base": "<p>A request the Extension refused for a reason of its own, named by problem.</p>",
+      "refs": {
+        "ValidationError$semanticError": "<p>A request the Extension refused for a reason of its own.</p>"
+      }
+    },
+    "ServiceUnavailableException": {
+      "base": "<p>AWS Cloud Extensions can't serve the request now. Retry it.</p>",
+      "refs": {}
+    },
+    "ServiceUnavailableReason": {
+      "base": "<p>The reasons AWS Cloud Extensions can't serve a request now.</p>",
+      "refs": {
+        "ServiceUnavailableException$reason": "<p>Why the request can't be served now.</p>"
+      }
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$message": "<p>A description of the error.</p>",
+        "AllowedValues$member": null,
+        "BadGatewayException$message": "<p>A description of the error.</p>",
+        "BadGatewayException$extension": "<p>The Extension the request is for, when the reason concerns one.</p>",
+        "BadGatewayException$version": "<p>The Extension's version, when the reason concerns one.</p>",
+        "FieldConstraint$field": "<p>The member's path from the input: a.b for a nested member, a[0] for a list element, a[key] for a map value.</p>",
+        "FieldConstraint$value": "<p>The value as sent. It is omitted for a missing member, a length or union failure, and a @sensitive member.</p>",
+        "FlagAttributeStringList$member": null,
+        "FlagAttributeValue$string": "<p>A string attribute value.</p>",
+        "GetConfigurationResponse$contentType": "<p>The content type of the deployed configuration, such as application/json.</p>",
+        "GetConfigurationResponse$revision": "<p>A value that changes whenever the served content changes. Compare it with an earlier value to detect a change.</p>",
+        "GetConfigurationResponse$versionLabel": "<p>The label of the deployed configuration version, present only when the version has a label.</p>",
+        "GetFlagResponse$variant": "<p>The name of the variant the request context matched, absent when the flag has no variants.</p>",
+        "InternalServerException$message": "<p>A description of the error.</p>",
+        "LoopDetectedException$message": "<p>A description of the error.</p>",
+        "PatternConstraint$pattern": "<p>The pattern the value must match.</p>",
+        "RequestEntityTooLargeException$message": "<p>A description of the error.</p>",
+        "SemanticError$problem": "<p>An UPPER_SNAKE code for what was wrong.</p>",
+        "SemanticError$item": "<p>The member or item the problem concerns.</p>",
+        "SemanticError$value": "<p>The value the problem concerns.</p>",
+        "ServiceUnavailableException$message": "<p>A description of the error.</p>",
+        "ServiceUnavailableException$extension": "<p>The Extension the request is for, when the reason concerns one.</p>",
+        "ThrottlingException$message": "<p>A description of the error.</p>",
+        "ThrottlingException$extension": "<p>The Extension the call is for.</p>",
+        "TypeConstraint$expected": "<p>The Smithy type the value must have, such as integer or timestamp.</p>",
+        "UpgradeRequiredException$message": "<p>A description of the error.</p>",
+        "UpgradeRequiredException$extension": "<p>The Extension the request is for.</p>",
+        "UpgradeRequiredException$version": "<p>The Extension's version.</p>",
+        "ValidationException$message": "<p>A description of the error.</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The call was throttled. Retry after the time Retry-After gives, when it is set. The reason says what throttled it.</p>",
+      "refs": {}
+    },
+    "ThrottlingReason": {
+      "base": "<p>The sources of throttling.</p>",
+      "refs": {
+        "ThrottlingException$reason": "<p>What throttled the call.</p>"
+      }
+    },
+    "TypeConstraint": {
+      "base": "<p>The value is not of the member's type.</p>",
+      "refs": {
+        "Constraint$type": "<p>The value is not the member's type.</p>"
+      }
+    },
+    "UpgradeRequiredException": {
+      "base": "<p>The Extension needs a newer version of AWS Cloud Extensions. Upgrade it, or use an earlier version of the Extension.</p>",
+      "refs": {}
+    },
+    "UpgradeRequiredReason": {
+      "base": "<p>The reasons an Extension needs a newer version of AWS Cloud Extensions.</p>",
+      "refs": {
+        "UpgradeRequiredException$reason": "<p>What needs the newer version.</p>"
+      }
+    },
+    "ValidationError": {
+      "base": "<p>One validation failure: either a constraint a member failed, or a semantic error.</p>",
+      "refs": {
+        "ValidationErrors$member": null
+      }
+    },
+    "ValidationErrors": {
+      "base": "<p>The validation failures of a request.</p>",
+      "refs": {
+        "ValidationException$errors": "<p>The failures, when reason is FIELD_VALIDATION_FAILED. A configuration or flag that doesn't exist is a semanticError with problem RESOURCE_NOT_FOUND or FLAG_NOT_FOUND.</p>"
+      }
+    },
+    "ValidationException": {
+      "base": "<p>The request does not fit the operation's model. The message describes every failure and may change; read reason and errors to act on them.</p>",
+      "refs": {}
+    },
+    "ValidationExceptionReason": {
+      "base": "<p>The reasons a request is invalid.</p>",
+      "refs": {
+        "ValidationException$reason": "<p>Why the request is invalid.</p>"
+      }
+    }
+  }
+}

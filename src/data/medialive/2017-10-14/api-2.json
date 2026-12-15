@@ -9604,6 +9604,10 @@
         "Hlg2020Settings": {
           "shape": "Hlg2020Settings",
           "locationName": "hlg2020Settings"
+        },
+        "DolbyVision84Settings": {
+          "shape": "DolbyVision84Settings",
+          "locationName": "dolbyVision84Settings"
         }
       }
     },
@@ -12793,6 +12797,10 @@
         "Username": {
           "shape": "__string",
           "locationName": "username"
+        },
+        "Overlays": {
+          "shape": "__listOfMotionGraphicsOverlayActivateSettings",
+          "locationName": "overlays"
         }
       }
     },
@@ -12806,6 +12814,10 @@
         "MotionGraphicsSettings": {
           "shape": "MotionGraphicsSettings",
           "locationName": "motionGraphicsSettings"
+        },
+        "MotionGraphicsOverlays": {
+          "shape": "__listOfMotionGraphicsOverlay",
+          "locationName": "motionGraphicsOverlays"
         }
       },
       "required": [
@@ -26094,6 +26106,14 @@
         "TargetPsnr": {
           "shape": "__doubleMin32Max46",
           "locationName": "targetPsnr"
+        },
+        "FrequencyMode": {
+          "shape": "AbWatermarkingFrequencyMode",
+          "locationName": "frequencyMode"
+        },
+        "InitialOffset": {
+          "shape": "__integerMinNegative1",
+          "locationName": "initialOffset"
         }
       },
       "required": [
@@ -26110,7 +26130,8 @@
         "DEFAULT",
         "HQ",
         "MEZZANINE",
-        "ROBUST"
+        "ROBUST",
+        "VMASK"
       ]
     },
     "CmafIngestAbWatermarkerIrdetoSettings": {
@@ -26147,6 +26168,10 @@
         "WatermarkIdLength": {
           "shape": "AbWatermarkerIdLength",
           "locationName": "watermarkIdLength"
+        },
+        "VmaskProfile": {
+          "shape": "AbWatermarkingVmaskProfile",
+          "locationName": "vmaskProfile"
         }
       },
       "required": [
@@ -26198,6 +26223,10 @@
         "WatermarkIdLength": {
           "shape": "AbWatermarkerIdLength",
           "locationName": "watermarkIdLength"
+        },
+        "VmaskProfile": {
+          "shape": "AbWatermarkingVmaskProfile",
+          "locationName": "vmaskProfile"
         }
       },
       "required": [
@@ -26385,6 +26414,139 @@
     },
     "__integerMin1Max63": {
       "type": "integer"
+    },
+    "AbWatermarkingFrequencyMode": {
+      "type": "string",
+      "enum": [
+        "FRAMES",
+        "MILLISECONDS",
+        "NONE",
+        "PERIODICAL"
+      ]
+    },
+    "AbWatermarkingVmaskPreset": {
+      "type": "string",
+      "enum": [
+        "CUSTOM",
+        "LIGHT",
+        "MEDIUM",
+        "STRONG"
+      ]
+    },
+    "AbWatermarkingVmaskProfile": {
+      "type": "structure",
+      "members": {
+        "EmbeddingFrequency": {
+          "shape": "__double",
+          "locationName": "embeddingFrequency"
+        },
+        "FrequencyMode": {
+          "shape": "AbWatermarkingFrequencyMode",
+          "locationName": "frequencyMode"
+        },
+        "InitialOffset": {
+          "shape": "__integerMinNegative1",
+          "locationName": "initialOffset"
+        },
+        "Preset": {
+          "shape": "AbWatermarkingVmaskPreset",
+          "locationName": "preset"
+        },
+        "PsnrHf": {
+          "shape": "__doubleMin34Max40",
+          "locationName": "psnrHf"
+        },
+        "PsnrLf": {
+          "shape": "__doubleMin40Max48",
+          "locationName": "psnrLf"
+        },
+        "SceneCut": {
+          "shape": "__doubleMinNegative1Max5",
+          "locationName": "sceneCut"
+        },
+        "Strength": {
+          "shape": "__doubleMin1Max10",
+          "locationName": "strength"
+        }
+      },
+      "required": [
+        "Preset",
+        "SceneCut",
+        "EmbeddingFrequency"
+      ]
+    },
+    "DolbyVision84Settings": {
+      "type": "structure",
+      "members": {}
+    },
+    "__doubleMin1Max10": {
+      "type": "double"
+    },
+    "__doubleMin34Max40": {
+      "type": "double"
+    },
+    "__doubleMin40Max48": {
+      "type": "double"
+    },
+    "__integerMinNegative1": {
+      "type": "integer"
+    },
+    "MotionGraphicsOverlay": {
+      "type": "structure",
+      "members": {
+        "Name": {
+          "shape": "__stringMin1Max64",
+          "locationName": "name"
+        },
+        "VideoDescriptionNames": {
+          "shape": "__listOf__string",
+          "locationName": "videoDescriptionNames"
+        }
+      },
+      "required": [
+        "VideoDescriptionNames",
+        "Name"
+      ]
+    },
+    "MotionGraphicsOverlayActivateSettings": {
+      "type": "structure",
+      "members": {
+        "Name": {
+          "shape": "__stringMin1Max64",
+          "locationName": "name"
+        },
+        "PasswordParam": {
+          "shape": "__string",
+          "locationName": "passwordParam"
+        },
+        "Url": {
+          "shape": "__string",
+          "locationName": "url"
+        },
+        "Username": {
+          "shape": "__string",
+          "locationName": "username"
+        }
+      },
+      "required": [
+        "Url",
+        "Name"
+      ]
+    },
+    "__listOfMotionGraphicsOverlay": {
+      "type": "list",
+      "member": {
+        "shape": "MotionGraphicsOverlay"
+      }
+    },
+    "__listOfMotionGraphicsOverlayActivateSettings": {
+      "type": "list",
+      "member": {
+        "shape": "MotionGraphicsOverlayActivateSettings"
+      }
+    },
+    "__stringMin1Max64": {
+      "type": "string"
     }
   }
 }

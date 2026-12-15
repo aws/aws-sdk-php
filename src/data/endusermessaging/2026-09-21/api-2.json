@@ -13,6 +13,24 @@
     "uid":"endusermessaging-2026-09-21"
   },
   "operations":{
+    "CreateAgreementAcceptance":{
+      "name":"CreateAgreementAcceptance",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v1/agreement-acceptances",
+        "responseCode":200
+      },
+      "input":{"shape":"CreateAgreementAcceptanceInput"},
+      "output":{"shape":"CreateAgreementAcceptanceOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"}
+      ]
+    },
     "CreateBrandProfile":{
       "name":"CreateBrandProfile",
       "http":{
@@ -105,6 +123,24 @@
         {"shape":"ConflictException"}
       ]
     },
+    "DeleteAgreementAcceptance":{
+      "name":"DeleteAgreementAcceptance",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/v1/agreement-acceptances/{acceptanceId+}",
+        "responseCode":200
+      },
+      "input":{"shape":"DeleteAgreementAcceptanceInput"},
+      "output":{"shape":"DeleteAgreementAcceptanceOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"}
+      ],
+      "idempotent":true
+    },
     "DeleteBrandProfile":{
       "name":"DeleteBrandProfile",
       "http":{
@@ -161,6 +197,41 @@
         {"shape":"ConflictException"}
       ],
       "idempotent":true
+    },
+    "GetAgreement":{
+      "name":"GetAgreement",
+      "http":{
+        "method":"GET",
+        "requestUri":"/v1/agreements/{agreementName}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetAgreementInput"},
+      "output":{"shape":"GetAgreementOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "GetAgreementAcceptance":{
+      "name":"GetAgreementAcceptance",
+      "http":{
+        "method":"GET",
+        "requestUri":"/v1/agreement-acceptances/{acceptanceId+}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetAgreementAcceptanceInput"},
+      "output":{"shape":"GetAgreementAcceptanceOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
     },
     "GetBrandProfile":{
       "name":"GetBrandProfile",
@@ -230,6 +301,40 @@
         {"shape":"ThrottlingException"},
         {"shape":"AccessDeniedException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "ListAgreementAcceptances":{
+      "name":"ListAgreementAcceptances",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v1/agreement-acceptances/list",
+        "responseCode":200
+      },
+      "input":{"shape":"ListAgreementAcceptancesInput"},
+      "output":{"shape":"ListAgreementAcceptancesOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "ListAgreements":{
+      "name":"ListAgreements",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v1/agreements/list",
+        "responseCode":200
+      },
+      "input":{"shape":"ListAgreementsInput"},
+      "output":{"shape":"ListAgreementsOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"InternalServerException"}
       ],
       "readonly":true
@@ -394,6 +499,25 @@
       ],
       "idempotent":true
     },
+    "UpdateAgreementAcceptance":{
+      "name":"UpdateAgreementAcceptance",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/v1/agreement-acceptances/{acceptanceId+}",
+        "responseCode":200
+      },
+      "input":{"shape":"UpdateAgreementAcceptanceInput"},
+      "output":{"shape":"UpdateAgreementAcceptanceOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InternalServerException"},
+        {"shape":"ConflictException"}
+      ],
+      "idempotent":true
+    },
     "UpdateBrandProfile":{
       "name":"UpdateBrandProfile",
       "http":{
@@ -505,6 +629,20 @@
     }
   },
   "shapes":{
+    "AcceptanceIdOrArn":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "pattern":"[A-Za-z0-9_:/-]+"
+    },
+    "AcceptanceStatus":{
+      "type":"string",
+      "enum":[
+        "ACCEPTED",
+        "WITHDRAWN",
+        "REVOKED"
+      ]
+    },
     "AccessDeniedException":{
       "type":"structure",
       "required":["message"],
@@ -517,6 +655,86 @@
       },
       "exception":true
     },
+    "Agreement":{
+      "type":"structure",
+      "required":[
+        "agreementName",
+        "agreementVersion",
+        "agreementStatus"
+      ],
+      "members":{
+        "agreementName":{"shape":"AgreementName"},
+        "agreementVersion":{"shape":"AgreementVersion"},
+        "agreementUrl":{"shape":"AgreementUrl"},
+        "agreementStatus":{"shape":"AgreementStatus"},
+        "archivedAt":{"shape":"Timestamp"},
+        "effectiveAt":{"shape":"Timestamp"},
+        "expiresAt":{"shape":"Timestamp"}
+      }
+    },
+    "AgreementAcceptance":{
+      "type":"structure",
+      "required":[
+        "acceptanceId",
+        "acceptanceArn",
+        "accountId",
+        "acceptanceStatus",
+        "agreementName",
+        "acceptedAgreementVersion",
+        "createdAt"
+      ],
+      "members":{
+        "acceptanceId":{"shape":"AcceptanceIdOrArn"},
+        "acceptanceArn":{"shape":"AmazonResourceName"},
+        "accountId":{"shape":"AwsAccountId"},
+        "homeRegion":{"shape":"AwsRegion"},
+        "acceptanceStatus":{"shape":"AcceptanceStatus"},
+        "agreementName":{"shape":"AgreementName"},
+        "acceptedAgreementVersion":{"shape":"AgreementVersion"},
+        "agreement":{"shape":"Agreement"},
+        "createdAt":{"shape":"Timestamp"},
+        "updatedAt":{"shape":"Timestamp"},
+        "tags":{"shape":"TagList"}
+      }
+    },
+    "AgreementAcceptanceList":{
+      "type":"list",
+      "member":{"shape":"AgreementAcceptance"},
+      "max":100,
+      "min":0
+    },
+    "AgreementList":{
+      "type":"list",
+      "member":{"shape":"Agreement"},
+      "max":100,
+      "min":0
+    },
+    "AgreementName":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[A-Za-z0-9][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)*"
+    },
+    "AgreementStatus":{
+      "type":"string",
+      "enum":[
+        "ACTIVE",
+        "INACTIVE",
+        "ARCHIVED"
+      ]
+    },
+    "AgreementUrl":{
+      "type":"string",
+      "max":4096,
+      "min":1,
+      "sensitive":true
+    },
+    "AgreementVersion":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "pattern":"[A-Za-z0-9][A-Za-z0-9_-]*(\\.[A-Za-z0-9_-]+)*"
+    },
     "AmazonResourceName":{
       "type":"string",
       "max":256,
@@ -528,6 +746,18 @@
       "max":5242880,
       "min":1,
       "sensitive":true
+    },
+    "AwsAccountId":{
+      "type":"string",
+      "max":12,
+      "min":12,
+      "pattern":"[0-9]{12}"
+    },
+    "AwsRegion":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "pattern":"[a-z0-9-]+"
     },
     "Blob":{"type":"blob"},
     "Boolean":{
@@ -747,6 +977,21 @@
       "pattern":"\\S(?:[\\s\\S]*\\S)?",
       "sensitive":true
     },
+    "CreateAgreementAcceptanceInput":{
+      "type":"structure",
+      "required":["agreementName"],
+      "members":{
+        "agreementName":{"shape":"AgreementName"},
+        "tags":{"shape":"TagList"}
+      }
+    },
+    "CreateAgreementAcceptanceOutput":{
+      "type":"structure",
+      "required":["agreementAcceptance"],
+      "members":{
+        "agreementAcceptance":{"shape":"AgreementAcceptance"}
+      }
+    },
     "CreateBrandProfileAttributesInput":{
       "type":"structure",
       "required":[
@@ -882,6 +1127,21 @@
         "results":{"shape":"JobResults"}
       }
     },
+    "DeleteAgreementAcceptanceInput":{
+      "type":"structure",
+      "required":["acceptanceId"],
+      "members":{
+        "acceptanceId":{
+          "shape":"AcceptanceIdOrArn",
+          "location":"uri",
+          "locationName":"acceptanceId"
+        }
+      }
+    },
+    "DeleteAgreementAcceptanceOutput":{
+      "type":"structure",
+      "members":{}
+    },
     "DeleteBrandProfileAttributeInput":{
       "type":"structure",
       "required":[
@@ -975,6 +1235,86 @@
       "min":1,
       "pattern":"[\\x21-\\x22\\x24-\\x7E]+",
       "sensitive":true
+    },
+    "Filter":{
+      "type":"structure",
+      "required":[
+        "name",
+        "values"
+      ],
+      "members":{
+        "name":{"shape":"FilterName"},
+        "values":{"shape":"FilterValueList"}
+      }
+    },
+    "FilterList":{
+      "type":"list",
+      "member":{"shape":"Filter"},
+      "max":10,
+      "min":0
+    },
+    "FilterName":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[A-Za-z0-9._-]+"
+    },
+    "FilterValue":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "FilterValueList":{
+      "type":"list",
+      "member":{"shape":"FilterValue"},
+      "max":20,
+      "min":1
+    },
+    "GetAgreementAcceptanceInput":{
+      "type":"structure",
+      "required":["acceptanceId"],
+      "members":{
+        "acceptanceId":{
+          "shape":"AcceptanceIdOrArn",
+          "location":"uri",
+          "locationName":"acceptanceId"
+        },
+        "includeAgreement":{
+          "shape":"Boolean",
+          "location":"querystring",
+          "locationName":"includeAgreement"
+        }
+      }
+    },
+    "GetAgreementAcceptanceOutput":{
+      "type":"structure",
+      "required":["agreementAcceptance"],
+      "members":{
+        "agreementAcceptance":{"shape":"AgreementAcceptance"}
+      }
+    },
+    "GetAgreementInput":{
+      "type":"structure",
+      "required":["agreementName"],
+      "members":{
+        "agreementName":{
+          "shape":"AgreementName",
+          "location":"uri",
+          "locationName":"agreementName"
+        },
+        "agreementVersion":{
+          "shape":"AgreementVersion",
+          "location":"querystring",
+          "locationName":"agreementVersion"
+        }
+      }
+    },
+    "GetAgreementOutput":{
+      "type":"structure",
+      "required":["agreement"],
+      "members":{
+        "agreement":{"shape":"Agreement"}
+      }
     },
     "GetBrandProfileAttributeInput":{
       "type":"structure",
@@ -1236,6 +1576,38 @@
       "max":35,
       "min":2,
       "pattern":"\\S+"
+    },
+    "ListAgreementAcceptancesInput":{
+      "type":"structure",
+      "members":{
+        "maxResults":{"shape":"MaxResults"},
+        "nextToken":{"shape":"NextToken"},
+        "filters":{"shape":"FilterList"}
+      }
+    },
+    "ListAgreementAcceptancesOutput":{
+      "type":"structure",
+      "required":["agreementAcceptances"],
+      "members":{
+        "agreementAcceptances":{"shape":"AgreementAcceptanceList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListAgreementsInput":{
+      "type":"structure",
+      "members":{
+        "maxResults":{"shape":"MaxResults"},
+        "nextToken":{"shape":"NextToken"},
+        "filters":{"shape":"FilterList"}
+      }
+    },
+    "ListAgreementsOutput":{
+      "type":"structure",
+      "required":["agreements"],
+      "members":{
+        "agreements":{"shape":"AgreementList"},
+        "nextToken":{"shape":"NextToken"}
+      }
     },
     "ListBrandProfileAttributesInput":{
       "type":"structure",
@@ -1733,6 +2105,26 @@
     "UntagResourceOutput":{
       "type":"structure",
       "members":{}
+    },
+    "UpdateAgreementAcceptanceInput":{
+      "type":"structure",
+      "required":["acceptanceId"],
+      "members":{
+        "acceptanceId":{
+          "shape":"AcceptanceIdOrArn",
+          "location":"uri",
+          "locationName":"acceptanceId"
+        },
+        "acceptanceStatus":{"shape":"AcceptanceStatus"},
+        "acceptedAgreementVersion":{"shape":"AgreementVersion"}
+      }
+    },
+    "UpdateAgreementAcceptanceOutput":{
+      "type":"structure",
+      "required":["agreementAcceptance"],
+      "members":{
+        "agreementAcceptance":{"shape":"AgreementAcceptance"}
+      }
     },
     "UpdateBrandProfileAttributeInput":{
       "type":"structure",

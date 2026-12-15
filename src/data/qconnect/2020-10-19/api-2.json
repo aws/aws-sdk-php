@@ -2783,6 +2783,57 @@
       "type":"string",
       "pattern":"(text/(plain|html|csv))|(application/(pdf|vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document))|(application/x\\.wisdom-json;source=(salesforce|servicenow|zendesk))"
     },
+    "ContextConfiguration":{
+      "type":"structure",
+      "required":["entries"],
+      "members":{
+        "entries":{"shape":"ContextConfigurationList"},
+        "maxMergedContextCharacters":{"shape":"MaxMergedContextCharacters"}
+      }
+    },
+    "ContextConfigurationEntry":{
+      "type":"structure",
+      "required":[
+        "destinationConfiguration",
+        "dataConfiguration"
+      ],
+      "members":{
+        "destinationConfiguration":{"shape":"DestinationConfiguration"},
+        "dataConfiguration":{"shape":"DataConfiguration"}
+      }
+    },
+    "ContextConfigurationList":{
+      "type":"list",
+      "member":{"shape":"ContextConfigurationEntry"},
+      "max":20,
+      "min":1
+    },
+    "ContextDataDestinationConfiguration":{
+      "type":"structure",
+      "required":["key"],
+      "members":{
+        "key":{"shape":"ContextDataDestinationKey"}
+      }
+    },
+    "ContextDataDestinationKey":{
+      "type":"string",
+      "pattern":"[A-Za-z0-9_]{1,64}",
+      "sensitive":true
+    },
+    "ContextFulfillmentConfiguration":{
+      "type":"structure",
+      "members":{
+        "dataRequestFulfillmentConfiguration":{"shape":"DataRequestFulfillmentConfiguration"}
+      },
+      "union":true
+    },
+    "ContextFulfillmentTiming":{
+      "type":"string",
+      "enum":[
+        "SESSION_INITIALIZATION",
+        "BEFORE_EACH_TURN"
+      ]
+    },
     "ConversationContext":{
       "type":"structure",
       "required":["selfServiceConversationHistory"],
@@ -3399,6 +3450,17 @@
         "calculatedAttributes":{"shape":"CalculatedAttributes"}
       }
     },
+    "DataConfiguration":{
+      "type":"structure",
+      "required":[
+        "contextFulfillmentTiming",
+        "contextFulfillmentConfiguration"
+      ],
+      "members":{
+        "contextFulfillmentTiming":{"shape":"ContextFulfillmentTiming"},
+        "contextFulfillmentConfiguration":{"shape":"ContextFulfillmentConfiguration"}
+      }
+    },
     "DataDetails":{
       "type":"structure",
       "members":{
@@ -3426,6 +3488,23 @@
         "suggestedMessageReference":{"shape":"SuggestedMessageReference"}
       },
       "union":true
+    },
+    "DataRequestFulfillmentConfiguration":{
+      "type":"structure",
+      "required":["dataRequestType"],
+      "members":{
+        "dataRequestType":{"shape":"DataRequestType"},
+        "maxSingleContextCharacters":{"shape":"MaxSingleContextCharacters"}
+      }
+    },
+    "DataRequestType":{
+      "type":"string",
+      "enum":[
+        "CUSTOMER_PROFILE",
+        "CASES",
+        "EMAIL",
+        "TASK"
+      ]
     },
     "DataSummary":{
       "type":"structure",
@@ -3859,6 +3938,28 @@
       "max":255,
       "min":1,
       "pattern":"[a-zA-Z0-9\\s_.,-]+.*"
+    },
+    "DestinationConfiguration":{
+      "type":"structure",
+      "required":[
+        "destinationType",
+        "destination"
+      ],
+      "members":{
+        "destinationType":{"shape":"DestinationType"},
+        "destination":{"shape":"DestinationTypeConfiguration"}
+      }
+    },
+    "DestinationType":{
+      "type":"string",
+      "enum":["CONTEXT_DATA"]
+    },
+    "DestinationTypeConfiguration":{
+      "type":"structure",
+      "members":{
+        "contextData":{"shape":"ContextDataDestinationConfiguration"}
+      },
+      "union":true
     },
     "Document":{
       "type":"structure",
@@ -5790,10 +5891,22 @@
         "locale":{"shape":"NonEmptyString"}
       }
     },
+    "MaxMergedContextCharacters":{
+      "type":"integer",
+      "box":true,
+      "max":200000,
+      "min":1
+    },
     "MaxResults":{
       "type":"integer",
       "box":true,
       "max":100,
+      "min":1
+    },
+    "MaxSingleContextCharacters":{
+      "type":"integer",
+      "box":true,
+      "max":150000,
       "min":1
     },
     "MaxTokensToSample":{
@@ -6367,6 +6480,7 @@
         "orchestrationAIPromptId":{"shape":"UuidWithQualifier"},
         "orchestrationAIGuardrailId":{"shape":"UuidWithQualifier"},
         "toolConfigurations":{"shape":"ToolConfigurationList"},
+        "contextConfiguration":{"shape":"ContextConfiguration"},
         "multiAgentConfigurations":{"shape":"MultiAgentConfigurationList"},
         "connectInstanceArn":{"shape":"GenericArn"},
         "locale":{"shape":"NonEmptyString"},

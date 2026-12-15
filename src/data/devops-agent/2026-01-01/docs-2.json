@@ -113,6 +113,18 @@
         "UpdateAgentSpaceOutput$agentSpace": null
       }
     },
+    "AgentSpaceArn": {
+      "base": null,
+      "refs": {
+        "AgentSpaceConfiguration$targetAgentSpaceArn": "<p>The Amazon Resource Name (ARN) of the target AgentSpace resource to associate.</p>"
+      }
+    },
+    "AgentSpaceConfiguration": {
+      "base": "<p>Configuration for linking this AgentSpace to another AgentSpace. Specify the target AgentSpace and the type of relationship to establish.</p>",
+      "refs": {
+        "ServiceConfiguration$agentspace": "<p>The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.</p>"
+      }
+    },
     "AgentSpaceId": {
       "base": "<p>Unique identifier for an agent space (allows alphanumeric characters and hyphens; 1-64 characters)</p>",
       "refs": {
@@ -188,6 +200,7 @@
       "base": "<p>Agent space name field</p>",
       "refs": {
         "AgentSpace$name": "<p>The name of the AgentSpace.</p>",
+        "AgentSpaceConfiguration$targetAgentSpaceName": "<p>The name of the target AgentSpace resource.</p>",
         "CreateAgentSpaceInput$name": "<p>The name of the AgentSpace.</p>",
         "UpdateAgentSpaceInput$name": "<p>The updated name of the AgentSpace.</p>"
       }
@@ -204,6 +217,18 @@
         "AgentSpace$preferences": "<p>The preferences configured on the agent space. Preferences that are not set take their default values.</p>",
         "CreateAgentSpaceInput$preferences": "<p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>",
         "UpdateAgentSpaceInput$preferences": "<p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>"
+      }
+    },
+    "AgentSpaceRelationshipType": {
+      "base": null,
+      "refs": {
+        "AgentSpaceConfiguration$relationshipType": "<p>The type of relationship to establish with the target AgentSpace.</p>"
+      }
+    },
+    "AgentSpaceServiceDetails": {
+      "base": "<p>Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+      "refs": {
+        "ServiceDetails$agentspace": "<p>The service-specific configuration details to use when registering a service of type AgentSpace.</p>"
       }
     },
     "ApiKeyValue": {
@@ -854,6 +879,7 @@
       "base": "<p>Description field</p>",
       "refs": {
         "AgentSpace$description": "<p>The description of the AgentSpace.</p>",
+        "AgentSpaceConfiguration$targetAgentSpaceDescription": "<p>The description of the target AgentSpace resource.</p>",
         "CreateAgentSpaceInput$description": "<p>The description of the AgentSpace.</p>",
         "RegisteredMCPServerDetails$description": "<p>Optional description for the MCP server.</p>",
         "RegisteredNewRelicDetails$description": "<p>Optional user description.</p>",
@@ -2449,6 +2475,12 @@
       "base": "<p>Output containing the service ID and any additional steps required for registration.</p>",
       "refs": {}
     },
+    "RegisteredAgentSpaceServiceDetails": {
+      "base": "<p>Contains the configuration details for a service of type AgentSpace that has been registered.</p>",
+      "refs": {
+        "AdditionalServiceDetails$agentspace": "<p>The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.</p>"
+      }
+    },
     "RegisteredAzureDevOpsServiceDetails": {
       "base": "<p>Details specific to a registered Azure DevOps service.</p>",
       "refs": {
@@ -2809,12 +2841,14 @@
         "AWSConfiguration$assumableRoleArn": "<p>Role ARN to be assumed by AIDevOps to operate on behalf of customer.</p>",
         "AWSConfiguration$agentElevatedRoleArn": "<p>Optional IAM role ARN to be assumed by AIDevOps for elevated directed actions on behalf of the customer. Used for mutating operations gated by elevatedActionsEnabled on the AgentSpace. When not provided, only non-elevated directed actions are available for this AWS account.</p>",
         "AWSConfiguration$serviceManagementRoleArn": "<p>The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.</p>",
+        "AgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
         "EnableOperatorAppInput$operatorAppRoleArn": "<p>The IAM role end users assume to access AIDevOps APIs</p>",
         "GitHubConfiguration$runtimeRoleArn": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>",
         "GitLabConfiguration$runtimeRoleArn": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>",
         "MCPServerSigV4AuthorizationConfig$mcpRoleArn": "<p>IAM role ARN to assume for SigV4 signing. Optional — when omitted, credentials are resolved at runtime via a monitor account association.</p>",
         "MSTeamsBidirectionalConfiguration$roleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that the agent assumes to exchange messages with the Microsoft Teams team for this association.</p>",
         "PrivateNetworkAccess$runtimeRoleArn": "<p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>",
+        "RegisteredAgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
         "RegisteredAzureIdentityDetails$webIdentityRoleArn": "<p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>",
         "RegisteredMCPServerSigV4Details$mcpRoleArn": null,
         "RegisteredRemoteAgentSigV4Details$roleArn": null,

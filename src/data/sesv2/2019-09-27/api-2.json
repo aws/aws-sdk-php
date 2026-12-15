@@ -4515,6 +4515,12 @@
         "TEMPORARY_FAILURE"
       ]
     },
+    "MailManagerRuleSetArn":{
+      "type":"string",
+      "max":1011,
+      "min":20,
+      "pattern":"arn:(aws|aws-[a-z-]+):ses:[a-z]{2,4}-[a-z-]+-[0-9]:[0-9]{1,20}:mailmanager-rule-set/rs-[a-z0-9]{24,62}"
+    },
     "MailType":{
       "type":"string",
       "enum":[
@@ -4641,6 +4647,15 @@
     },
     "MessageTagName":{"type":"string"},
     "MessageTagValue":{"type":"string"},
+    "MessageThreading":{
+      "type":"structure",
+      "members":{
+        "Status":{"shape":"FeatureStatus"},
+        "ReplyToLocalPartPrefix":{"shape":"ReplyToLocalPartPrefix"},
+        "ReplyToDisplayName":{"shape":"ReplyToDisplayName"},
+        "ReplyRuleSetArn":{"shape":"MailManagerRuleSetArn"}
+      }
+    },
     "Metric":{
       "type":"string",
       "enum":[
@@ -5295,6 +5310,16 @@
         "ReplacementTemplateData":{"shape":"EmailTemplateData"}
       }
     },
+    "ReplyToDisplayName":{
+      "type":"string",
+      "max":64,
+      "pattern":"\\A[^\\r\\n\"\\\\]*\\z"
+    },
+    "ReplyToLocalPartPrefix":{
+      "type":"string",
+      "max":16,
+      "pattern":"\\A([A-Za-z0-9]([A-Za-z0-9_-]*[A-Za-z0-9])?)?\\z"
+    },
     "ReportId":{"type":"string"},
     "ReportName":{"type":"string"},
     "ReputationEntitiesList":{
@@ -5918,10 +5943,10 @@
     },
     "TrackingOptions":{
       "type":"structure",
-      "required":["CustomRedirectDomain"],
       "members":{
         "CustomRedirectDomain":{"shape":"CustomRedirectDomain"},
-        "HttpsPolicy":{"shape":"HttpsPolicy"}
+        "HttpsPolicy":{"shape":"HttpsPolicy"},
+        "MessageThreading":{"shape":"MessageThreading"}
       }
     },
     "UnsubscribeAll":{"type":"boolean"},
@@ -5978,7 +6003,8 @@
       "required":["ConfigurationSetName"],
       "members":{
         "ConfigurationSetName":{"shape":"ConfigurationSetName"},
-        "MessageSecurityOptions":{"shape":"MessageSecurityOptions"}
+        "MessageSecurityOptions":{"shape":"MessageSecurityOptions"},
+        "TrackingOptions":{"shape":"TrackingOptions"}
       }
     },
     "UpdateConfigurationSetResponse":{

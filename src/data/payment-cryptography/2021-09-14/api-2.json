@@ -719,13 +719,13 @@
       "type":"string",
       "max":128,
       "min":1,
-      "pattern":"[^\\[;\\]<>]+"
+      "pattern":"[^\\[;\\]<>\\u0080-\\uFFFF]+"
     },
     "CertificateSubjectTypeCommonNameString":{
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"[^\\[;\\]<>]+"
+      "pattern":"[^\\[;\\]<>\\u0080-\\uFFFF]+"
     },
     "CertificateSubjectTypeCountryString":{
       "type":"string",
@@ -737,25 +737,25 @@
       "type":"string",
       "max":128,
       "min":1,
-      "pattern":"[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*"
+      "pattern":"[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*"
     },
     "CertificateSubjectTypeOrganizationString":{
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"[^\\[;\\]<>]+"
+      "pattern":"[^\\[;\\]<>\\u0080-\\uFFFF]+"
     },
     "CertificateSubjectTypeOrganizationUnitString":{
       "type":"string",
       "max":64,
       "min":1,
-      "pattern":"[^\\[;\\]<>]+"
+      "pattern":"[^\\[;\\]<>\\u0080-\\uFFFF]+"
     },
     "CertificateSubjectTypeStateOrProvinceString":{
       "type":"string",
       "max":128,
       "min":1,
-      "pattern":"[^\\[;\\]<>]+"
+      "pattern":"[^\\[;\\]<>\\u0080-\\uFFFF]+"
     },
     "CertificateType":{
       "type":"string",
@@ -1598,7 +1598,8 @@
         "TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE",
         "TR31_V1_IBM3624_PIN_VERIFICATION_KEY",
         "TR31_V2_VISA_PIN_VERIFICATION_KEY",
-        "TR31_K2_TR34_ASYMMETRIC_KEY"
+        "TR31_K2_TR34_ASYMMETRIC_KEY",
+        "TR31_11_ZKA_MASTER_KEY"
       ]
     },
     "KeyVersion":{
@@ -2012,7 +2013,7 @@
     },
     "Tr34WrappedKeyBlock":{
       "type":"string",
-      "max":4096,
+      "max":9984,
       "min":2,
       "pattern":"[0-9A-F]+",
       "sensitive":true

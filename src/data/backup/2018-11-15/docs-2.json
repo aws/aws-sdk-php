@@ -10,6 +10,7 @@
     "CreateBackupVault": "<p>Creates a logical container where backups are stored. A <code>CreateBackupVault</code> request includes a name, optionally one or more resource tags, an encryption key, and a request ID.</p> <note> <p>Do not include sensitive data, such as passport numbers, in the name of a backup vault.</p> </note>",
     "CreateFramework": "<p>Creates a framework with one or more controls. A framework is a collection of controls that you can use to evaluate your backup practices. By using pre-built customizable controls to define your policies, you can evaluate whether your backup practices comply with your policies and which resources are not yet in compliance.</p>",
     "CreateLegalHold": "<p>Creates a legal hold on a recovery point (backup). A legal hold is a restraint on altering or deleting a backup until an authorized user cancels the legal hold. Any actions to delete or disassociate a recovery point will fail with an error if one or more active legal holds are on the recovery point.</p>",
+    "CreateLocalBackupVault": "<p>Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance.</p> <p>Resources that you register with a backup appliance always back up to the appliance's local backup vault. To store those recovery points in the Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped backup vault.</p> <p>Each backup appliance can have one local backup vault. A local backup vault must be encrypted with a customer managed KMS key, and you can't change the key after you create the vault.</p> <note> <p>Do not include sensitive data, such as passport numbers, in the name of a backup vault.</p> </note>",
     "CreateLogicallyAirGappedBackupVault": "<p>Creates a logical container to where backups may be copied.</p> <p>This request includes a name, the Region, the maximum number of retention days, the minimum number of retention days, and optionally can include tags and a creator request ID.</p> <note> <p>Do not include sensitive data, such as passport numbers, in the name of a backup vault.</p> </note>",
     "CreateReportPlan": "<p>Creates a report plan. A report plan is a document that contains information about the contents of the report and where Backup will deliver it.</p> <p>If you call <code>CreateReportPlan</code> with a plan that already exists, you receive an <code>AlreadyExistsException</code> exception.</p>",
     "CreateRestoreAccessBackupVault": "<p>Creates a restore access backup vault that provides temporary access to recovery points in a logically air-gapped backup vault, subject to MPA approval.</p>",
@@ -132,6 +133,7 @@
         "BackupRuleInput$TargetLogicallyAirGappedBackupVaultArn": "<p>The ARN of a logically air-gapped vault. ARN must be in the same account and Region. If provided, supported fully managed resources back up directly to logically air-gapped vault, while other supported resources create a temporary (billable) snapshot in backup vault, then copy it to logically air-gapped vault. Unsupported resources only back up to the specified backup vault.</p>",
         "BackupVaultListMember$BackupVaultArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>",
         "BackupVaultListMember$EncryptionKeyArn": "<p>A server-side encryption key you can specify to encrypt your backups from services that support full Backup management; for example, <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>. If you specify a key, you must specify its ARN, not its alias. If you do not specify a key, Backup creates a KMS key for you by default.</p> <p>To learn which Backup services support full Backup management and how Backup handles encryption for backups from services that do not yet support full Backup, see <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/encryption.html\"> Encryption for backups in Backup</a> </p>",
+        "BackupVaultListMember$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>",
         "CopyAction$DestinationBackupVaultArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies the destination backup vault for the copied backup. For example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>",
         "CopyJob$SourceBackupVaultArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies a source copy vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>. </p>",
         "CopyJob$SourceRecoveryPointArn": "<p>An ARN that uniquely identifies a source recovery point; for example, <code>arn:aws:backup:us-east-1:123456789012:recovery-point:1EB3B5E7-9EB0-435A-A80B-108B488B0D45</code>.</p>",
@@ -144,6 +146,8 @@
         "CreateBackupVaultOutput$BackupVaultArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>",
         "CreateFrameworkOutput$FrameworkArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies a resource. The format of the ARN depends on the resource type.</p>",
         "CreateLegalHoldOutput$LegalHoldArn": "<p>The Amazon Resource Name (ARN) of the legal hold.</p>",
+        "CreateLocalBackupVaultInput$EncryptionKeyArn": "<p>The ARN of the customer managed KMS key that is used to encrypt backups in the local backup vault; for example, <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p> <p>A local backup vault can't use an Amazon Web Services owned key. You can't change the key after the vault is created.</p>",
+        "CreateLocalBackupVaultOutput$BackupVaultArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies the local backup vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>",
         "CreateLogicallyAirGappedBackupVaultInput$EncryptionKeyArn": "<p>The ARN of the customer-managed KMS key to use for encrypting the logically air-gapped backup vault. If not specified, the vault will be encrypted with an Amazon Web Services-owned key managed by Amazon Web Services Backup.</p>",
         "CreateLogicallyAirGappedBackupVaultOutput$BackupVaultArn": "<p>The ARN (Amazon Resource Name) of the vault.</p>",
         "CreateReportPlanOutput$ReportPlanArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies a resource. The format of the ARN depends on the resource type.</p>",
@@ -161,6 +165,7 @@
         "DescribeBackupVaultOutput$SourceBackupVaultArn": "<p>The ARN of the source backup vault from which this restore access backup vault was created.</p>",
         "DescribeBackupVaultOutput$MpaApprovalTeamArn": "<p>The ARN of the MPA approval team associated with this backup vault.</p>",
         "DescribeBackupVaultOutput$MpaSessionArn": "<p>The ARN of the MPA session associated with this backup vault.</p>",
+        "DescribeBackupVaultOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>",
         "DescribeFrameworkOutput$FrameworkArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies a resource. The format of the ARN depends on the resource type.</p>",
         "DescribeProtectedResourceInput$ResourceArn": "<p>An Amazon Resource Name (ARN) that uniquely identifies a resource. The format of the ARN depends on the resource type.</p>",
         "DescribeProtectedResourceOutput$ResourceArn": "<p>An ARN that uniquely identifies a resource. The format of the ARN depends on the resource type.</p>",
@@ -327,6 +332,7 @@
         "ListRestoreJobSummariesInput$AccountId": "<p>Returns the job count for the specified account.</p> <p>If the request is sent from a member account or an account not part of Amazon Web Services Organizations, jobs within requestor's account will be returned.</p> <p>Root, admin, and delegated administrator accounts can use the value ANY to return job counts from every account in the organization.</p> <p> <code>AGGREGATE_ALL</code> aggregates job counts from all accounts within the authenticated organization, then returns the sum.</p>",
         "ListRestoreJobsInput$ByAccountId": "<p>The account ID to list the jobs from. Returns only restore jobs associated with the specified account ID.</p>",
         "ListScanJobSummariesInput$AccountId": "<p>Returns the job count for the specified account.</p> <p>If the request is sent from a member account or an account not part of Amazon Web Services Organizations, jobs within requestor's account will be returned.</p> <p>Root, admin, and delegated administrator accounts can use the value <code>ANY</code> to return job counts from every account in the organization.</p> <p> <code>AGGREGATE_ALL</code> aggregates job counts from all accounts within the authenticated organization, then returns the sum.</p>",
+        "ReportsInS3Configuration$ExpectedBucketOwner": "<p>The 12-digit account ID of the owner of the Amazon S3 bucket. The account must be your own account or an account in the same organization in Amazon Web Services Organizations. If the bucket is owned by a different account, Backup doesn't deliver the report.</p>",
         "RestoreJobSummary$AccountId": "<p>The account ID that owns the jobs within the summary.</p>",
         "RestoreJobsListMember$AccountId": "<p>The account ID that owns the restore job.</p>",
         "ScanJobSummary$AccountId": "<p>The account ID that owns the scan jobs included in this summary.</p>"
@@ -601,6 +607,8 @@
         "BackupVaultListMember$BackupVaultName": "<p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>",
         "CreateBackupVaultInput$BackupVaultName": "<p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created. They consist of letters, numbers, and hyphens.</p>",
         "CreateBackupVaultOutput$BackupVaultName": "<p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Region where they are created. They consist of lowercase letters, numbers, and hyphens.</p>",
+        "CreateLocalBackupVaultInput$BackupVaultName": "<p>The name of the local backup vault. The local backup vault represents, in the Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud. Backup vault names are unique to the account used to create them and the Amazon Web Services Region where they are created. They consist of letters, numbers, and hyphens.</p>",
+        "CreateLocalBackupVaultOutput$BackupVaultName": "<p>The name of the local backup vault. Backup vault names are unique to the account used to create them and the Region where they are created.</p>",
         "CreateLogicallyAirGappedBackupVaultInput$BackupVaultName": "<p>The name of a logical container where backups are stored. Logically air-gapped backup vaults are identified by names that are unique to the account used to create them and the Region where they are created.</p>",
         "CreateLogicallyAirGappedBackupVaultOutput$BackupVaultName": "<p>The name of a logical container where backups are stored. Logically air-gapped backup vaults are identified by names that are unique to the account used to create them and the Region where they are created.</p>",
         "CreateRestoreAccessBackupVaultInput$BackupVaultName": "<p>The name of the backup vault to associate with an MPA approval team.</p>",
@@ -659,7 +667,9 @@
         "BackupVaultListMember$Locked": "<p>A Boolean value that indicates whether Backup Vault Lock applies to the selected backup vault. If <code>true</code>, Vault Lock prevents delete and update operations on the recovery points in the selected vault.</p>",
         "DescribeBackupVaultOutput$Locked": "<p>A Boolean that indicates whether Backup Vault Lock is currently protecting the backup vault. <code>True</code> means that Vault Lock causes delete or update operations on the recovery points stored in the vault to fail.</p>",
         "Lifecycle$OptInToArchiveForSupportedResources": "<p>If the value is true, your backup plan transitions supported resources to archive (cold) storage tier in accordance with your lifecycle settings.</p>",
-        "ListBackupPlansInput$IncludeDeleted": "<p>A Boolean value with a default value of <code>FALSE</code> that returns deleted backup plans when set to <code>TRUE</code>.</p>"
+        "ListBackupPlansInput$IncludeDeleted": "<p>A Boolean value with a default value of <code>FALSE</code> that returns deleted backup plans when set to <code>TRUE</code>.</p>",
+        "LocalBackupConfiguration$BackupToLocalVaultOnly": "<p>If the value is true, Backup stores backups only in the local backup vault of the appliance and doesn't copy them to the target backup vault of the backup rule. The default is false.</p>",
+        "LocalBackupConfiguration$DeleteAfterNextBackup": "<p>If the value is true, Backup deletes a backup in the local backup vault only when both of the following are true: a newer backup of the same resource exists in the same local backup vault, and the scheduled copy of the backup to the target backup vault has completed successfully. If <code>BackupToLocalVaultOnly</code> is true, there is no copy, so only the first condition applies. The backup is also deleted when the <code>DeleteAfterDays</code> retention period ends, whichever happens first.</p> <p>This setting applies only to snapshot backups. Log backups follow the <code>DeleteAfterDays</code> retention period.</p>"
       }
     },
     "CalculatedLifecycle": {
@@ -863,6 +873,14 @@
       "refs": {}
     },
     "CreateLegalHoldOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateLocalBackupVaultInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateLocalBackupVaultOutput": {
       "base": null,
       "refs": {}
     },
@@ -1485,7 +1503,7 @@
     "LifecycleDeleteAfterEvent": {
       "base": null,
       "refs": {
-        "Lifecycle$DeleteAfterEvent": "<p>The event after which a recovery point is deleted. A recovery point with both <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after whichever condition is satisfied first. Not valid as an input.</p>"
+        "Lifecycle$DeleteAfterEvent": "<p>The event after which a recovery point is deleted. A recovery point with both <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after whichever condition is satisfied first. Not valid as an input.</p> <p>Valid values: <code>DELETE_AFTER_COPY</code> | <code>DELETE_AFTER_NEXT_BACKUP</code>.</p>"
       }
     },
     "LimitExceededException": {
@@ -1796,6 +1814,13 @@
       "base": null,
       "refs": {}
     },
+    "LocalBackupConfiguration": {
+      "base": "<p>Specifies how Backup handles backups of resources that you register with a backup appliance. Backups of these resources are stored in the local backup vault of the appliance. By default, Backup then copies each backup to the target backup vault of the backup rule.</p> <p>Retention that you set here applies only to the backup in the local backup vault. It doesn't apply to copies in other vaults. Local backup vaults don't support cold storage.</p>",
+      "refs": {
+        "BackupRule$LocalBackupConfiguration": "<p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p>",
+        "BackupRuleInput$LocalBackupConfiguration": "<p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p> <p>If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.</p>"
+      }
+    },
     "Long": {
       "base": null,
       "refs": {
@@ -1822,6 +1847,7 @@
         "GetRecoveryPointIndexDetailsOutput$TotalItemsIndexed": "<p>Count of items within the backup index associated with the recovery point.</p>",
         "Lifecycle$MoveToColdStorageAfterDays": "<p>The number of days after creation that a recovery point is moved to cold storage.</p>",
         "Lifecycle$DeleteAfterDays": "<p>The number of days after creation that a recovery point is deleted. This value must be at least 90 days after the number of days specified in <code>MoveToColdStorageAfterDays</code>.</p>",
+        "LocalBackupConfiguration$DeleteAfterDays": "<p>The number of days after creation that a backup in the local backup vault is deleted. This retention period applies only to the local backup, not to its copies in other backup vaults.</p>",
         "PutBackupVaultLockConfigurationInput$MinRetentionDays": "<p>The Backup Vault Lock configuration that specifies the minimum retention period that the vault retains its recovery points. This setting can be useful if, for example, your organization's policies require you to retain certain data for at least seven years (2555 days).</p> <p>This parameter is required when a vault lock is created through CloudFormation; otherwise, this parameter is optional. If this parameter is not specified, Vault Lock will not enforce a minimum retention period.</p> <p>If this parameter is specified, any backup or copy job to the vault must have a lifecycle policy with a retention period equal to or longer than the minimum retention period. If the job's retention period is shorter than that minimum retention period, then the vault fails that backup or copy job, and you should either modify your lifecycle settings or use a different vault. The shortest minimum retention period you can specify is 1 day. Recovery points already saved in the vault prior to Vault Lock are not affected.</p>",
         "PutBackupVaultLockConfigurationInput$MaxRetentionDays": "<p>The Backup Vault Lock configuration that specifies the maximum retention period that the vault retains its recovery points. This setting can be useful if, for example, your organization's policies require you to destroy certain data after retaining it for four years (1460 days).</p> <p>If this parameter is not included, Vault Lock does not enforce a maximum retention period on the recovery points in the vault. If this parameter is included without a value, Vault Lock will not enforce a maximum retention period.</p> <p>If this parameter is specified, any backup or copy job to the vault must have a lifecycle policy with a retention period equal to or shorter than the maximum retention period. If the job's retention period is longer than that maximum retention period, then the vault fails the backup or copy job, and you should either modify your lifecycle settings or use a different vault. The longest maximum retention period you can specify is 36500 days (approximately 100 years). Recovery points already saved in the vault prior to Vault Lock are not affected.</p>",
         "PutBackupVaultLockConfigurationInput$ChangeableForDays": "<p>The Backup Vault Lock configuration that specifies the number of days before the lock date. For example, setting <code>ChangeableForDays</code> to 30 on Jan. 1, 2022 at 8pm UTC will set the lock date to Jan. 31, 2022 at 8pm UTC.</p> <p>Backup enforces a 72-hour cooling-off period before Vault Lock takes effect and becomes immutable. Therefore, you must set <code>ChangeableForDays</code> to 3 or greater.</p> <p>The maximum value you can specify is 36,500 days (approximately 100 years).</p> <p>Before the lock date, you can delete Vault Lock from the vault using <code>DeleteBackupVaultLockConfiguration</code> or change the Vault Lock configuration using <code>PutBackupVaultLockConfiguration</code>. On and after the lock date, the Vault Lock becomes immutable and cannot be changed or deleted.</p> <p>If this parameter is not specified, you can delete Vault Lock from the vault using <code>DeleteBackupVaultLockConfiguration</code> or change the Vault Lock configuration using <code>PutBackupVaultLockConfiguration</code> at any time.</p>",
@@ -2140,6 +2166,13 @@
         "UpdateReportPlanInput$ReportSetting": "<p>The report template for the report. Reports are built using a report template. The report templates are:</p> <p> <code>RESOURCE_COMPLIANCE_REPORT | CONTROL_COMPLIANCE_REPORT | BACKUP_JOB_REPORT | COPY_JOB_REPORT | RESTORE_JOB_REPORT</code> </p> <p>If the report template is <code>RESOURCE_COMPLIANCE_REPORT</code> or <code>CONTROL_COMPLIANCE_REPORT</code>, this API resource also describes the report coverage by Amazon Web Services Regions and frameworks.</p>"
       }
     },
+    "ReportsInS3Configuration": {
+      "base": "<p>Contains information about where Backup delivers file-level error reports for jobs in a local backup vault, and which resource types the reports cover.</p>",
+      "refs": {
+        "GetBackupVaultNotificationsOutput$ReportsInS3": "<p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>",
+        "PutBackupVaultNotificationsInput$ReportsInS3": "<p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p> <p>This parameter is supported only for local backup vaults.</p>"
+      }
+    },
     "RequesterComment": {
       "base": null,
       "refs": {
@@ -2258,6 +2291,7 @@
       "refs": {
         "GetSupportedResourceTypesOutput$ResourceTypes": "<p>Contains a string with the supported Amazon Web Services resource types:</p> <ul> <li> <p> <code>Aurora</code> for Amazon Aurora</p> </li> <li> <p> <code>CloudFormation</code> for CloudFormation</p> </li> <li> <p> <code>DocumentDB</code> for Amazon DocumentDB (with MongoDB compatibility)</p> </li> <li> <p> <code>DynamoDB</code> for Amazon DynamoDB</p> </li> <li> <p> <code>EBS</code> for Amazon Elastic Block Store</p> </li> <li> <p> <code>EC2</code> for Amazon Elastic Compute Cloud</p> </li> <li> <p> <code>EFS</code> for Amazon Elastic File System</p> </li> <li> <p> <code>EKS</code> for Amazon Elastic Kubernetes Service</p> </li> <li> <p> <code>FSx</code> for Amazon FSx</p> </li> <li> <p> <code>Neptune</code> for Amazon Neptune</p> </li> <li> <p> <code>RDS</code> for Amazon Relational Database Service</p> </li> <li> <p> <code>Redshift</code> for Amazon Redshift</p> </li> <li> <p> <code>S3</code> for Amazon Simple Storage Service (Amazon S3)</p> </li> <li> <p> <code>SAP HANA on Amazon EC2</code> for SAP HANA databases on Amazon Elastic Compute Cloud instances</p> </li> <li> <p> <code>Storage Gateway</code> for Storage Gateway</p> </li> <li> <p> <code>Timestream</code> for Amazon Timestream</p> </li> <li> <p> <code>VirtualMachine</code> for VMware virtual machines</p> </li> </ul>",
         "IndexAction$ResourceTypes": "<p>0 or 1 index action will be accepted for each BackupRule.</p> <p>Valid values:</p> <ul> <li> <p> <code>EBS</code> for Amazon Elastic Block Store</p> </li> <li> <p> <code>S3</code> for Amazon Simple Storage Service (Amazon S3)</p> </li> </ul>",
+        "ReportsInS3Configuration$ResourceTypes": "<p>The resource types to deliver file-level error reports for. Specify at least one resource type, and specify each resource type only once. Each resource type must support file-level error reports.</p> <p>To get the resource types available in your account, use the <code>GetSupportedResourceTypes</code> API.</p>",
         "ScanSetting$ResourceTypes": "<p>An array of resource types to be scanned for malware.</p>"
       }
     },
@@ -2440,6 +2474,18 @@
       "base": null,
       "refs": {
         "ScheduledPlanExecutionMember$RuleExecutionType": "<p>The type of backup rule execution. Valid values are <code>CONTINUOUS</code> (point-in-time recovery), <code>SNAPSHOTS</code> (snapshot backups), or <code>CONTINUOUS_AND_SNAPSHOTS</code> (both types combined).</p>"
+      }
+    },
+    "S3BucketName": {
+      "base": null,
+      "refs": {
+        "ReportsInS3Configuration$BucketName": "<p>The name of the Amazon S3 bucket that receives the reports.</p> <p>The name must be between 3 and 63 characters and can contain only lowercase letters, numbers, periods (.), and hyphens (-).</p>"
+      }
+    },
+    "S3KeyPrefix": {
+      "base": null,
+      "refs": {
+        "ReportsInS3Configuration$KeyPrefix": "<p>The prefix that Backup adds to the object key of each report. If not specified, there is no prefix.</p> <p>The prefix can be up to 200 characters and can contain letters, numbers, and the characters ! - _ . * ' ( ) /.</p>"
       }
     },
     "ScanAction": {
@@ -2825,6 +2871,7 @@
         "CreateBackupPlanInput$BackupPlanTags": "<p>The tags to assign to the backup plan.</p>",
         "CreateBackupVaultInput$BackupVaultTags": "<p>The tags to assign to the backup vault.</p>",
         "CreateLegalHoldInput$Tags": "<p>Optional tags to include. A tag is a key-value pair you can use to manage, filter, and search for your resources. Allowed characters include UTF-8 letters, numbers, spaces, and the following characters: + - = . _ : /. </p>",
+        "CreateLocalBackupVaultInput$BackupVaultTags": "<p>The tags to assign to the local backup vault.</p>",
         "CreateLogicallyAirGappedBackupVaultInput$BackupVaultTags": "<p>The tags to assign to the vault.</p>",
         "CreateRestoreAccessBackupVaultInput$BackupVaultTags": "<p>Optional tags to assign to the restore access backup vault.</p>",
         "CreateTieringConfigurationInput$TieringConfigurationTags": "<p>The tags to assign to the tiering configuration.</p>",
@@ -3097,7 +3144,7 @@
         "AlreadyExistsException$Type": "<p/>",
         "AlreadyExistsException$Context": "<p/>",
         "BackupJob$BackupJobId": "<p>Uniquely identifies a request to Backup to back up a resource.</p>",
-        "BackupJob$VaultType": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>",
+        "BackupJob$VaultType": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>",
         "BackupJob$VaultLockState": "<p>The lock state of the backup vault. For logically air-gapped vaults, this indicates whether the vault is locked in compliance mode. Valid values include <code>LOCKED</code> and <code>UNLOCKED</code>.</p>",
         "BackupJob$StatusMessage": "<p>A detailed message explaining the status of the job to back up a resource.</p>",
         "BackupJob$PercentDone": "<p>Contains an estimated percentage complete of a job at the time the job status was queried.</p>",
@@ -3146,6 +3193,8 @@
         "CreateLegalHoldOutput$Title": "<p>The title of the legal hold.</p>",
         "CreateLegalHoldOutput$Description": "<p>The description of the legal hold.</p>",
         "CreateLegalHoldOutput$LegalHoldId": "<p>The ID of the legal hold.</p>",
+        "CreateLocalBackupVaultInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the backup appliance to associate with the local backup vault. The appliance must be activated and exist in the same account and Region. You cannot create a local backup vault for an appliance that is pending activation or being deleted.</p>",
+        "CreateLocalBackupVaultInput$CreatorRequestId": "<p>A unique string that identifies the request and allows failed requests to be retried without the risk of running the operation twice. This parameter is optional.</p> <p>If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.</p>",
         "CreateLogicallyAirGappedBackupVaultInput$CreatorRequestId": "<p>The ID of the creation request.</p> <p>This parameter is optional. If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.</p>",
         "CreateReportPlanInput$IdempotencyToken": "<p>A customer-chosen string that you can use to distinguish between otherwise identical calls to <code>CreateReportPlanInput</code>. Retrying a successful request with the same idempotency token results in a success message with no action taken.</p>",
         "CreateRestoreAccessBackupVaultInput$CreatorRequestId": "<p>A unique string that identifies the request and allows failed requests to be retried without the risk of executing the operation twice.</p>",
@@ -3162,7 +3211,7 @@
         "DependencyFailureException$Context": "<p/>",
         "DescribeBackupJobInput$BackupJobId": "<p>Uniquely identifies a request to Backup to back up a resource.</p>",
         "DescribeBackupJobOutput$BackupJobId": "<p>Uniquely identifies a request to Backup to back up a resource.</p>",
-        "DescribeBackupJobOutput$VaultType": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>",
+        "DescribeBackupJobOutput$VaultType": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>",
         "DescribeBackupJobOutput$VaultLockState": "<p>The lock state of the backup vault. For logically air-gapped vaults, this indicates whether the vault is locked in compliance mode. Valid values include <code>LOCKED</code> and <code>UNLOCKED</code>.</p>",
         "DescribeBackupJobOutput$StatusMessage": "<p>A detailed message explaining the status of the job to back up a resource.</p>",
         "DescribeBackupJobOutput$PercentDone": "<p>Contains an estimated percentage that is complete of a job at the time the job status was queried.</p>",
@@ -3170,6 +3219,7 @@
         "DescribeBackupJobOutput$ParentJobId": "<p>This returns the parent (composite) resource backup job ID.</p>",
         "DescribeBackupJobOutput$ResourceName": "<p>The non-unique name of the resource that belongs to the specified backup.</p>",
         "DescribeBackupJobOutput$MessageCategory": "<p>The job count for the specified message category.</p> <p>Example strings may include <code>AccessDenied</code>, <code>SUCCESS</code>, <code>AGGREGATE_ALL</code>, and <code>INVALIDPARAMETERS</code>. View <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/monitoring.html\">Monitoring</a> for a list of accepted MessageCategory strings.</p>",
+        "DescribeBackupJobOutput$JobStatusCode": "<p>A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.</p>",
         "DescribeBackupVaultInput$BackupVaultName": "<p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>",
         "DescribeBackupVaultInput$BackupVaultAccountId": "<p>The account ID of the specified backup vault.</p>",
         "DescribeBackupVaultOutput$BackupVaultName": "<p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Region where they are created.</p>",
@@ -3416,6 +3466,7 @@
         "CreateBackupSelectionOutput$CreationDate": "<p>The date and time a backup selection is created, in Unix format and Coordinated Universal Time (UTC). The value of <code>CreationDate</code> is accurate to milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.</p>",
         "CreateBackupVaultOutput$CreationDate": "<p>The date and time a backup vault is created, in Unix format and Coordinated Universal Time (UTC). The value of <code>CreationDate</code> is accurate to milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.</p>",
         "CreateLegalHoldOutput$CreationDate": "<p>The time when the legal hold was created.</p>",
+        "CreateLocalBackupVaultOutput$CreationDate": "<p>The date and time when the local backup vault was created.</p> <p>This value is in Unix format, Coordinated Universal Time (UTC), and accurate to milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.</p>",
         "CreateLogicallyAirGappedBackupVaultOutput$CreationDate": "<p>The date and time when the vault was created.</p> <p>This value is in Unix format, Coordinated Universal Time (UTC), and accurate to milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.</p>",
         "CreateReportPlanOutput$CreationTime": "<p>The date and time a backup vault is created, in Unix format and Coordinated Universal Time (UTC). The value of <code>CreationTime</code> is accurate to milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018 12:11:30.087 AM.</p>",
         "CreateRestoreAccessBackupVaultOutput$CreationDate": "<p>&gt;The date and time when the restore access backup vault was created, in Unix format and Coordinated Universal Time </p>",

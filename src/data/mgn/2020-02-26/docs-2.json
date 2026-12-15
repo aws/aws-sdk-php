@@ -1526,7 +1526,7 @@
       "base": null,
       "refs": {
         "LaunchTemplateDiskConf$iops": "<p>Launch template disk iops configuration.</p>",
-        "SourceServerVolumeConfiguration$iops": "<p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>"
+        "SourceServerVolumeConfiguration$iops": "<p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>"
       }
     },
     "IpAssignmentStrategy": {
@@ -4106,7 +4106,7 @@
       "base": null,
       "refs": {
         "LaunchTemplateDiskConf$throughput": "<p>Launch template disk throughput configuration.</p>",
-        "SourceServerVolumeConfiguration$throughput": "<p>Throughput in MiB/s, for gp3 volumes only.</p>"
+        "SourceServerVolumeConfiguration$throughput": "<p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>"
       }
     },
     "Timestamp": {

@@ -84,10 +84,12 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     capacityProviderConfiguration?: array{capacityProviderArn?: string, operatingSystemConfiguration?: array{linux?: array, ...}, ...},
+ *     cpuConfigurations?: list<array{architecture?: 'ARM64'|'X86_64', ...}>,
  *     tags?: array<string, string>,
  *     platformVersion?: string,
  *     allowedPorts?: list<array{port?: int, portRange?: array, ...}>,
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createAgentRuntimeAsync(array $args = [])
@@ -141,10 +143,12 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     capacityProviderConfiguration?: array{capacityProviderArn?: string, operatingSystemConfiguration?: array{linux?: array, ...}, ...},
+ *     cpuConfigurations?: list<array{architecture?: 'ARM64'|'X86_64', ...}>,
  *     tags?: array<string, string>,
  *     platformVersion?: string,
  *     allowedPorts?: list<array{port?: int, portRange?: array, ...}>,
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createAgentRuntimeEndpoint(array $args = [])
@@ -452,6 +456,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     tags?: array<string, string>,
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createGatewayAsync(array $args = [])
@@ -503,6 +508,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     tags?: array<string, string>,
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createGatewayRateLimit(array $args = [])
@@ -578,7 +584,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -625,7 +631,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -1168,8 +1174,16 @@ use Aws\AwsClient;
  *     paymentManagerId?: string,
  *     name?: string,
  *     description?: string,
- *     type?: 'AwsBilling'|'CoinbaseCDP'|'StripePrivy',
- *     credentialProviderConfigurations?: list<array{coinbaseCDP?: array, stripePrivy?: array, awsBilling?: array, ...}>,
+ *     type?: 'AmazonPay'|'AwsBilling'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
+ *     credentialProviderConfigurations?: list<array{
+ *         coinbaseCDP?: array,
+ *         stripePrivy?: array,
+ *         stripe?: array,
+ *         payPal?: array,
+ *         amazonPay?: array,
+ *         awsBilling?: array,
+ *         ...,
+ *     }>,
  *     provisionMode?: 'MANUAL'|'QUICK_CREATE',
  *     clientToken?: string,
  *     ...,
@@ -1179,8 +1193,16 @@ use Aws\AwsClient;
  *     paymentManagerId?: string,
  *     name?: string,
  *     description?: string,
- *     type?: 'AwsBilling'|'CoinbaseCDP'|'StripePrivy',
- *     credentialProviderConfigurations?: list<array{coinbaseCDP?: array, stripePrivy?: array, awsBilling?: array, ...}>,
+ *     type?: 'AmazonPay'|'AwsBilling'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
+ *     credentialProviderConfigurations?: list<array{
+ *         coinbaseCDP?: array,
+ *         stripePrivy?: array,
+ *         stripe?: array,
+ *         payPal?: array,
+ *         amazonPay?: array,
+ *         awsBilling?: array,
+ *         ...,
+ *     }>,
  *     provisionMode?: 'MANUAL'|'QUICK_CREATE',
  *     clientToken?: string,
  *     ...,
@@ -1188,7 +1210,7 @@ use Aws\AwsClient;
  * @method \Aws\Result createPaymentCredentialProvider(array $args = [])
  * @phpstan-method \Aws\Result createPaymentCredentialProvider(array{
  *     name?: string,
- *     credentialProviderVendor?: 'CoinbaseCDP'|'StripePrivy',
+ *     credentialProviderVendor?: 'AmazonPay'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
  *     providerConfigurationInput?: array{
  *         coinbaseCdpConfiguration?: array{
  *             apiKeyId?: string,
@@ -1209,6 +1231,31 @@ use Aws\AwsClient;
  *             authorizationPrivateKeySource?: 'EXTERNAL'|'MANAGED',
  *             authorizationPrivateKeyConfig?: array,
  *             authorizationId?: string,
+ *             ...,
+ *         },
+ *         stripeConfiguration?: array{
+ *             restrictedKey?: string,
+ *             restrictedKeySource?: 'EXTERNAL'|'MANAGED',
+ *             restrictedKeyConfig?: array,
+ *             publishableKey?: string,
+ *             ...,
+ *         },
+ *         payPalConfiguration?: array{
+ *             clientId?: string,
+ *             clientSecret?: string,
+ *             clientSecretSource?: 'EXTERNAL'|'MANAGED',
+ *             clientSecretConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             ...,
+ *         },
+ *         amazonPayConfiguration?: array{
+ *             merchantId?: string,
+ *             storeId?: string,
+ *             authorizationToken?: string,
+ *             authorizationTokenSource?: 'EXTERNAL'|'MANAGED',
+ *             authorizationTokenConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             amazonPayRegion?: 'EU'|'NA',
  *             ...,
  *         },
  *         ...,
@@ -1219,7 +1266,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise createPaymentCredentialProviderAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createPaymentCredentialProviderAsync(array{
  *     name?: string,
- *     credentialProviderVendor?: 'CoinbaseCDP'|'StripePrivy',
+ *     credentialProviderVendor?: 'AmazonPay'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
  *     providerConfigurationInput?: array{
  *         coinbaseCdpConfiguration?: array{
  *             apiKeyId?: string,
@@ -1240,6 +1287,31 @@ use Aws\AwsClient;
  *             authorizationPrivateKeySource?: 'EXTERNAL'|'MANAGED',
  *             authorizationPrivateKeyConfig?: array,
  *             authorizationId?: string,
+ *             ...,
+ *         },
+ *         stripeConfiguration?: array{
+ *             restrictedKey?: string,
+ *             restrictedKeySource?: 'EXTERNAL'|'MANAGED',
+ *             restrictedKeyConfig?: array,
+ *             publishableKey?: string,
+ *             ...,
+ *         },
+ *         payPalConfiguration?: array{
+ *             clientId?: string,
+ *             clientSecret?: string,
+ *             clientSecretSource?: 'EXTERNAL'|'MANAGED',
+ *             clientSecretConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             ...,
+ *         },
+ *         amazonPayConfiguration?: array{
+ *             merchantId?: string,
+ *             storeId?: string,
+ *             authorizationToken?: string,
+ *             authorizationTokenSource?: 'EXTERNAL'|'MANAGED',
+ *             authorizationTokenConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             amazonPayRegion?: 'EU'|'NA',
  *             ...,
  *         },
  *         ...,
@@ -1340,6 +1412,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     encryptionKeyArn?: string,
  *     tags?: array<string, string>,
+ *     policyInformationProviderConfiguration?: array<string, array{credentialProvider?: array, url?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createPolicyEngineAsync(array $args = [])
@@ -1349,6 +1422,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     encryptionKeyArn?: string,
  *     tags?: array<string, string>,
+ *     policyInformationProviderConfiguration?: array<string, array{credentialProvider?: array, url?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createRegistry(array $args = [])
@@ -2078,6 +2152,8 @@ use Aws\AwsClient;
  *     allowedPorts?: list<array{port?: int, portRange?: array, ...}>,
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
  *     clientToken?: string,
+ *     cpuConfigurations?: list<array{architecture?: 'ARM64'|'X86_64', ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateAgentRuntimeAsync(array $args = [])
@@ -2135,6 +2211,8 @@ use Aws\AwsClient;
  *     allowedPorts?: list<array{port?: int, portRange?: array, ...}>,
  *     resourceConfigurations?: list<array{minimumMemoryInMiB?: int, ...}>,
  *     clientToken?: string,
+ *     cpuConfigurations?: list<array{architecture?: 'ARM64'|'X86_64', ...}>,
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateAgentRuntimeEndpoint(array $args = [])
@@ -2317,6 +2395,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     wafConfiguration?: array{failureMode?: 'FAIL_CLOSE'|'FAIL_OPEN', ...},
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateGatewayAsync(array $args = [])
@@ -2369,6 +2448,7 @@ use Aws\AwsClient;
  *     exceptionLevel?: 'DEBUG',
  *     wafConfiguration?: array{failureMode?: 'FAIL_CLOSE'|'FAIL_OPEN', ...},
  *     domainOverride?: array{defaultDomain?: string, alternateDomains?: list<string>, ...},
+ *     workloadIdentityTemplateArn?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateGatewayRateLimit(array $args = [])
@@ -2440,7 +2520,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -2487,7 +2567,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     credentialProviderConfigurations?: list<array{
- *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'OAUTH',
+ *         credentialProviderType?: 'API_KEY'|'CALLER_IAM_CREDENTIALS'|'GATEWAY_IAM_ROLE'|'JWT_PASSTHROUGH'|'JWT_SVID'|'OAUTH',
  *         credentialProvider?: array,
  *         ...,
  *     }>,
@@ -2968,8 +3048,16 @@ use Aws\AwsClient;
  *     paymentManagerId?: string,
  *     paymentConnectorId?: string,
  *     description?: string,
- *     type?: 'AwsBilling'|'CoinbaseCDP'|'StripePrivy',
- *     credentialProviderConfigurations?: list<array{coinbaseCDP?: array, stripePrivy?: array, awsBilling?: array, ...}>,
+ *     type?: 'AmazonPay'|'AwsBilling'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
+ *     credentialProviderConfigurations?: list<array{
+ *         coinbaseCDP?: array,
+ *         stripePrivy?: array,
+ *         stripe?: array,
+ *         payPal?: array,
+ *         amazonPay?: array,
+ *         awsBilling?: array,
+ *         ...,
+ *     }>,
  *     clientToken?: string,
  *     ...,
  * } $args = [])
@@ -2978,15 +3066,23 @@ use Aws\AwsClient;
  *     paymentManagerId?: string,
  *     paymentConnectorId?: string,
  *     description?: string,
- *     type?: 'AwsBilling'|'CoinbaseCDP'|'StripePrivy',
- *     credentialProviderConfigurations?: list<array{coinbaseCDP?: array, stripePrivy?: array, awsBilling?: array, ...}>,
+ *     type?: 'AmazonPay'|'AwsBilling'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
+ *     credentialProviderConfigurations?: list<array{
+ *         coinbaseCDP?: array,
+ *         stripePrivy?: array,
+ *         stripe?: array,
+ *         payPal?: array,
+ *         amazonPay?: array,
+ *         awsBilling?: array,
+ *         ...,
+ *     }>,
  *     clientToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updatePaymentCredentialProvider(array $args = [])
  * @phpstan-method \Aws\Result updatePaymentCredentialProvider(array{
  *     name?: string,
- *     credentialProviderVendor?: 'CoinbaseCDP'|'StripePrivy',
+ *     credentialProviderVendor?: 'AmazonPay'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
  *     providerConfigurationInput?: array{
  *         coinbaseCdpConfiguration?: array{
  *             apiKeyId?: string,
@@ -3007,6 +3103,31 @@ use Aws\AwsClient;
  *             authorizationPrivateKeySource?: 'EXTERNAL'|'MANAGED',
  *             authorizationPrivateKeyConfig?: array,
  *             authorizationId?: string,
+ *             ...,
+ *         },
+ *         stripeConfiguration?: array{
+ *             restrictedKey?: string,
+ *             restrictedKeySource?: 'EXTERNAL'|'MANAGED',
+ *             restrictedKeyConfig?: array,
+ *             publishableKey?: string,
+ *             ...,
+ *         },
+ *         payPalConfiguration?: array{
+ *             clientId?: string,
+ *             clientSecret?: string,
+ *             clientSecretSource?: 'EXTERNAL'|'MANAGED',
+ *             clientSecretConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             ...,
+ *         },
+ *         amazonPayConfiguration?: array{
+ *             merchantId?: string,
+ *             storeId?: string,
+ *             authorizationToken?: string,
+ *             authorizationTokenSource?: 'EXTERNAL'|'MANAGED',
+ *             authorizationTokenConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             amazonPayRegion?: 'EU'|'NA',
  *             ...,
  *         },
  *         ...,
@@ -3016,7 +3137,7 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise updatePaymentCredentialProviderAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updatePaymentCredentialProviderAsync(array{
  *     name?: string,
- *     credentialProviderVendor?: 'CoinbaseCDP'|'StripePrivy',
+ *     credentialProviderVendor?: 'AmazonPay'|'CoinbaseCDP'|'PayPal'|'Stripe'|'StripePrivy',
  *     providerConfigurationInput?: array{
  *         coinbaseCdpConfiguration?: array{
  *             apiKeyId?: string,
@@ -3037,6 +3158,31 @@ use Aws\AwsClient;
  *             authorizationPrivateKeySource?: 'EXTERNAL'|'MANAGED',
  *             authorizationPrivateKeyConfig?: array,
  *             authorizationId?: string,
+ *             ...,
+ *         },
+ *         stripeConfiguration?: array{
+ *             restrictedKey?: string,
+ *             restrictedKeySource?: 'EXTERNAL'|'MANAGED',
+ *             restrictedKeyConfig?: array,
+ *             publishableKey?: string,
+ *             ...,
+ *         },
+ *         payPalConfiguration?: array{
+ *             clientId?: string,
+ *             clientSecret?: string,
+ *             clientSecretSource?: 'EXTERNAL'|'MANAGED',
+ *             clientSecretConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             ...,
+ *         },
+ *         amazonPayConfiguration?: array{
+ *             merchantId?: string,
+ *             storeId?: string,
+ *             authorizationToken?: string,
+ *             authorizationTokenSource?: 'EXTERNAL'|'MANAGED',
+ *             authorizationTokenConfig?: array,
+ *             environment?: 'LIVE'|'SANDBOX',
+ *             amazonPayRegion?: 'EU'|'NA',
  *             ...,
  *         },
  *         ...,
@@ -3126,9 +3272,19 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result updatePolicyEngine(array $args = [])
- * @phpstan-method \Aws\Result updatePolicyEngine(array{policyEngineId?: string, description?: array{optionalValue?: string, ...}, ...} $args = [])
+ * @phpstan-method \Aws\Result updatePolicyEngine(array{
+ *     policyEngineId?: string,
+ *     description?: array{optionalValue?: string, ...},
+ *     policyInformationProviderConfiguration?: array<string, array{providerConfiguration?: array, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updatePolicyEngineAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise updatePolicyEngineAsync(array{policyEngineId?: string, description?: array{optionalValue?: string, ...}, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updatePolicyEngineAsync(array{
+ *     policyEngineId?: string,
+ *     description?: array{optionalValue?: string, ...},
+ *     policyInformationProviderConfiguration?: array<string, array{providerConfiguration?: array, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateRegistry(array $args = [])
  * @phpstan-method \Aws\Result updateRegistry(array{
  *     registryId?: string,

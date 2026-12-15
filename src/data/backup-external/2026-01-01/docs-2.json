@@ -1,0 +1,1525 @@
+{
+  "version": "2.0",
+  "service": "<p>Provides operations to manage appliances, resource providers, and resource targets in AWS Backup External.</p>",
+  "operations": {
+    "AssociateDisk": "<p>Associates a disk with the specified appliance node for data or metadata storage.</p>",
+    "CreateAppliance": "<p>Creates an appliance with the specified network configuration and returns its activation information.</p>",
+    "CreateResourceProvider": "<p>Creates a resource provider on the specified appliance with configuration for the provider and its resource targets.</p>",
+    "DeleteAppliance": "<p>Deletes the specified appliance.</p>",
+    "DeleteNode": "<p>Deletes the specified node from an appliance.</p>",
+    "DeleteResourceProvider": "<p>Deletes the specified resource provider.</p>",
+    "DeleteResourceTarget": "<p>Deletes the specified resource target.</p>",
+    "GetActivationCredentials": "<p>Returns activation credentials and image information for the specified appliance.</p>",
+    "GetAgentDownload": "<p>Returns the agent installer download URL and version for the specified appliance and platform.</p>",
+    "GetAgentUpgradeSettings": "<p>Retrieves the current auto-upgrade settings for an appliance.</p>",
+    "GetAppliance": "<p>Returns the configuration and status of the specified appliance. To retrieve the nodes belonging to the appliance, use ListNodes.</p>",
+    "GetApplianceSizingRecommendation": "<p>Returns appliance sizing recommendations for the specified workloads and projection period.</p>",
+    "GetNode": "<p>Returns information about the specified appliance node.</p>",
+    "GetResourceProvider": "<p>Returns configuration, metadata, and status information for the specified resource provider.</p>",
+    "GetResourceTarget": "<p>Returns configuration, metadata, and status information for the specified resource target.</p>",
+    "ListAppliances": "<p>Returns a list of appliances. Use the pagination token to retrieve additional results.</p>",
+    "ListDisks": "<p>Returns a list of disks attached to the specified appliance node. Use the pagination token to retrieve additional results.</p>",
+    "ListNodes": "<p>Returns a list of nodes belonging to the specified appliance. Use the pagination token to retrieve additional results.</p>",
+    "ListResourceProviders": "<p>Returns a list of resource providers, optionally filtered by appliance or provider type. Use the pagination token to retrieve additional results.</p>",
+    "ListResourceTargets": "<p>Returns a list of resource targets, optionally filtered by resource provider or target type. Use the pagination token to retrieve additional results.</p>",
+    "ListTags": "<p>Returns the tags associated with the specified resource.</p>",
+    "PutAgentUpgradeSettings": "<p>Configures per-appliance daily auto-upgrade settings.</p> <p>When <code>EnableAutoUpgrade</code> is true, <code>StartHourUtc</code> and <code>EndHourUtc</code> are required and define the daily UTC window during which the appliance may be upgraded automatically. The upgrade fires once daily at a random time within the configured window.</p> <p>Validation rules:</p> <ul> <li>If EnableAutoUpgrade=true, StartHourUtc and EndHourUtc MUST both be provided.</li> <li>If EnableAutoUpgrade=false, StartHourUtc and EndHourUtc are ignored.</li> <li>Wrap-around is supported (e.g., StartHourUtc=22, EndHourUtc=4 means 10pm-4am UTC).</li> <li>Window must be ≥1 hour (StartHourUtc != EndHourUtc).</li> </ul>",
+    "StartResourceProviderAgentUpgrade": "<p>Starts an agent upgrade for the specified resource provider. Returns the date and time that the upgrade started.</p>",
+    "StartResourceProviderMigration": "<p>Starts migration of the specified resource provider to another appliance. Returns the date and time that migration started.</p>",
+    "StartResourceProviderSync": "<p>Starts synchronization of the resource targets for the specified resource provider. Returns the date and time that synchronization started.</p>",
+    "TagResource": "<p>Adds or updates tags on the specified resource.</p>",
+    "UntagResource": "<p>Removes the specified tags from a resource.</p>",
+    "UpdateAppliance": "<p>Updates the name, configuration, or operation mode of the specified appliance.</p>",
+    "UpdateResourceProvider": "<p>Updates the configuration of the specified resource provider.</p>",
+    "UpdateResourceTarget": "<p>Updates the name or backup configuration of the specified resource target.</p>",
+    "VerifyNodes": "<p>Verifies the specified nodes, which must have a status of <code>PENDING_VERIFICATION</code>, so that they can be added to the appliance. Returns the updated management status of each node.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>The request was denied because you do not have permission to perform the requested operation.</p>",
+      "refs": {}
+    },
+    "AgentPlatform": {
+      "base": null,
+      "refs": {
+        "GetAgentDownloadInput$Platform": "<p>The platform and installation format for the agent download.</p>"
+      }
+    },
+    "ApplianceArn": {
+      "base": null,
+      "refs": {
+        "ApplianceListMember$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "ApplianceNodeListMember$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "AssociateDiskInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "CreateApplianceOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "CreateResourceProviderInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "DeleteApplianceInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "DeleteApplianceOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "DeleteNodeInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "DeleteNodeOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetActivationCredentialsInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetAgentDownloadInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetAgentUpgradeSettingsInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetApplianceInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetApplianceOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetNodeInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetNodeOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "GetResourceProviderOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "ListDisksInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "ListNodesInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "ListResourceProvidersInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance by which to filter the results.</p>",
+        "PutAgentUpgradeSettingsInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "ResourceProviderListItem$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "StartResourceProviderMigrationInput$DestinationApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance to which the resource provider is migrated.</p>",
+        "UpdateApplianceInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "UpdateApplianceOutput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>",
+        "VerifyNodesInput$ApplianceArn": "<p>The Amazon Resource Name (ARN) of the appliance.</p>"
+      }
+    },
+    "ApplianceEnvironmentType": {
+      "base": null,
+      "refs": {
+        "ApplianceListMember$EnvironmentType": "<p>The environment in which the appliance runs.</p>",
+        "ApplianceNodeListMember$EnvironmentType": "<p>The environment in which the appliance runs.</p>",
+        "CreateApplianceInput$EnvironmentType": "<p>The environment in which the appliance runs.</p>",
+        "GetApplianceOutput$EnvironmentType": "<p>The environment in which the appliance runs.</p>",
+        "GetNodeOutput$EnvironmentType": "<p>The environment in which the appliance runs.</p>"
+      }
+    },
+    "ApplianceHealthStatus": {
+      "base": null,
+      "refs": {
+        "ApplianceListMember$HealthStatus": "<p>The health status of the appliance.</p>",
+        "GetApplianceOutput$HealthStatus": "<p>The health status of the appliance.</p>"
+      }
+    },
+    "ApplianceListMember": {
+      "base": "<p>Contains summary information about an appliance.</p>",
+      "refs": {
+        "ApplianceListMemberList$member": null
+      }
+    },
+    "ApplianceListMemberList": {
+      "base": null,
+      "refs": {
+        "ListAppliancesOutput$Appliances": "<p>The list of appliance summaries.</p>"
+      }
+    },
+    "ApplianceManagementStatus": {
+      "base": null,
+      "refs": {
+        "ApplianceListMember$ApplianceManagementStatus": "<p>The management status of the appliance.</p>",
+        "DeleteApplianceOutput$ApplianceManagementStatus": "<p>The management status of the appliance.</p>",
+        "GetApplianceOutput$ApplianceManagementStatus": "<p>The management status of the appliance.</p>"
+      }
+    },
+    "ApplianceNetworkConfigurationForCreate": {
+      "base": "<p>The network configuration for creating an appliance.</p>",
+      "refs": {
+        "CreateApplianceInput$NetworkConfiguration": "<p>The network configuration of the appliance.</p>"
+      }
+    },
+    "ApplianceNetworkConfigurationForGetAppliance": {
+      "base": "<p>The network configuration of an appliance.</p>",
+      "refs": {
+        "GetApplianceOutput$NetworkConfiguration": "<p>The network configuration of the appliance.</p>"
+      }
+    },
+    "ApplianceNetworkConfigurationForUpdate": {
+      "base": "<p>The network configuration to update for an appliance.</p>",
+      "refs": {
+        "UpdateApplianceInput$NetworkConfiguration": "<p>The network configuration of the appliance.</p>"
+      }
+    },
+    "ApplianceNodeListMember": {
+      "base": "<p>Contains summary information about an appliance node.</p>",
+      "refs": {
+        "ApplianceNodeListMemberList$member": null
+      }
+    },
+    "ApplianceNodeListMemberList": {
+      "base": null,
+      "refs": {
+        "ListNodesOutput$Nodes": "<p>The list of nodes belonging to the appliance.</p>"
+      }
+    },
+    "ApplianceOperationMode": {
+      "base": null,
+      "refs": {
+        "ApplianceListMember$ApplianceOperationMode": "<p>The operation mode of the appliance.</p>",
+        "GetApplianceOutput$ApplianceOperationMode": "<p>The operation mode of the appliance.</p>",
+        "UpdateApplianceOutput$ApplianceOperationMode": "<p>The operation mode of the appliance.</p>"
+      }
+    },
+    "ApplianceOperationModeForUpdate": {
+      "base": "<p>The operation mode an appliance can be set to. <code>PENDING</code> is absent because it is reached only while an appliance is being brought up, and cannot be requested.</p>",
+      "refs": {
+        "UpdateApplianceInput$ApplianceOperationMode": "<p>The operation mode of the appliance.</p>"
+      }
+    },
+    "AssociateDiskInput": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateDiskOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "AwsTagMap": {
+      "base": null,
+      "refs": {
+        "CreateApplianceInput$Tags": "<p>The tags to associate with the appliance.</p>",
+        "CreateResourceProviderInput$Tags": "<p>The tags to associate with the resource provider.</p>",
+        "GetApplianceOutput$Tags": "<p>The tags associated with the resource.</p>",
+        "GetNodeOutput$Tags": "<p>The tags associated with the resource.</p>",
+        "ListTagsOutput$Tags": "<p>The tags associated with the resource.</p>",
+        "TagResourceInput$Tags": "<p>The tags to add or update on the resource.</p>"
+      }
+    },
+    "Boolean": {
+      "base": null,
+      "refs": {
+        "DeleteApplianceInput$Force": "<p>Specifies whether to delete the appliance without waiting for the appliance to confirm the deletion. You can force deletion only when the appliance management status is <code>DISCONNECTED</code> or <code>DELETE_FAILED</code>.</p>",
+        "GetAgentUpgradeSettingsOutput$EnableAutoUpgrade": "<p>Specifies whether automatic agent upgrades are enabled for the appliance.</p>",
+        "PutAgentUpgradeSettingsInput$EnableAutoUpgrade": "<p>Specifies whether automatic agent upgrades are enabled for the appliance.</p>",
+        "ResourceTargetConfigurationForMssqlDatabase$IsCopyOnlyFull": "<p>Whether to take a copy-only backup, which does not disturb the normal backup sequence (it does not reset the differential base or truncate the transaction log). Used during migration from another backup solution.</p>",
+        "ResourceTargetConfigurationForNasFilesystem$AllowUnencryptedDataTransfer": "<p>Specifies whether unencrypted data transfer is allowed for the network-attached storage (NAS) filesystem.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$IsSystemDb": "<p>Specifies whether the database is a system database.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$TransparentDataEncryptionEnabled": "<p>Specifies whether transparent data encryption is enabled for the database.</p>",
+        "ResourceTargetMetadataForOracledbDatabase$TransparentDataEncryptionEnabled": "<p>Specifies whether transparent data encryption is enabled for the database.</p>",
+        "ServerFilesystemPreBackupScript$ContinueBackupOnScriptFailure": "<p>Specifies whether to continue the backup if the pre-backup script fails.</p>",
+        "SizingBackupRule$EnableContinuousBackup": "<p>Specifies whether continuous backup is included in the sizing calculation.</p>",
+        "SizingWorkload$EnableCopyToCloud": "<p>Specifies whether copying backups to the cloud is included in the sizing calculation.</p>"
+      }
+    },
+    "ClientToken": {
+      "base": null,
+      "refs": {
+        "CreateApplianceInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent.</p>",
+        "CreateResourceProviderInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure that the request is idempotent.</p>"
+      }
+    },
+    "ConflictException": {
+      "base": "<p>The request conflicts with the current state of the specified resource.</p>",
+      "refs": {}
+    },
+    "CreateApplianceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateApplianceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateResourceProviderInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateResourceProviderInputAutoDeleteNotFoundTargetsAfterDaysInteger": {
+      "base": null,
+      "refs": {
+        "CreateResourceProviderInput$AutoDeleteNotFoundTargetsAfterDays": "<p>The number of days after which resource targets with a status of <code>NOT_FOUND</code> are automatically deleted.</p>"
+      }
+    },
+    "CreateResourceProviderOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteApplianceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteApplianceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteNodeInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteNodeOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteResourceProviderInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteResourceProviderOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteResourceTargetInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteResourceTargetOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DiskStatus": {
+      "base": null,
+      "refs": {
+        "ListDisksDiskSummary$Status": "<p>The association status of the disk.</p>"
+      }
+    },
+    "DiskSummaryList": {
+      "base": null,
+      "refs": {
+        "ListDisksOutput$Disks": "<p>The list of disks attached to the appliance node.</p>"
+      }
+    },
+    "DiskType": {
+      "base": null,
+      "refs": {
+        "AssociateDiskInput$DiskType": "<p>The type of storage provided by the disk.</p>",
+        "ListDisksDiskSummary$DiskType": "<p>The type of storage provided by the disk.</p>"
+      }
+    },
+    "Double": {
+      "base": null,
+      "refs": {
+        "SizingProjection$DataStorageSizeTiBPerNode": "<p>The recommended data storage capacity per node, in tebibytes (TiB).</p>",
+        "SizingProjection$MetadataStorageSizeTiBPerNode": "<p>The recommended metadata storage capacity per node, in tebibytes (TiB).</p>"
+      }
+    },
+    "Endpoint": {
+      "base": "<p>A network endpoint used to connect to a resource — can be an IP address, hostname, or FQDN. IPv6 addresses are unbracketed. Ports are not allowed. Max length of 253 as per RFC 1035.</p>",
+      "refs": {
+        "ResourceProviderConfigurationForMssqlServer$Endpoint": null,
+        "ResourceProviderConfigurationForOracledbCluster$AlternativeEndpoint": "<p>Alternative endpoint used if the SCAN endpoint is not directly reachable.</p>",
+        "ResourceProviderConfigurationForOracledbCluster$Endpoint": "<p>SCAN endpoint used to connect to the cluster.</p>",
+        "ResourceProviderConfigurationForOracledbServer$Endpoint": null,
+        "ResourceProviderConfigurationForServerHost$Endpoint": null,
+        "ResourceProviderConfigurationForVmwareEsxi$Endpoint": null,
+        "ResourceProviderConfigurationForVmwareVcenter$Endpoint": null
+      }
+    },
+    "GetActivationCredentialsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetActivationCredentialsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgentDownloadInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgentDownloadOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgentUpgradeSettingsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAgentUpgradeSettingsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetApplianceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetApplianceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetApplianceSizingRecommendationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetApplianceSizingRecommendationInputNodeFaultToleranceInteger": {
+      "base": null,
+      "refs": {
+        "GetApplianceSizingRecommendationInput$NodeFaultTolerance": "<p>The number of node failures that the appliance can tolerate.</p>"
+      }
+    },
+    "GetApplianceSizingRecommendationInputProjectionYearsInteger": {
+      "base": null,
+      "refs": {
+        "GetApplianceSizingRecommendationInput$ProjectionYears": "<p>The number of years for which to calculate appliance sizing projections.</p>"
+      }
+    },
+    "GetApplianceSizingRecommendationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetNodeInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetNodeOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetResourceProviderInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetResourceProviderOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetResourceTargetInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetResourceTargetOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "HostName": {
+      "base": "<p>Hostname of a machine — either an unqualified short name (e.g., &quot;host-01&quot;) or a fully qualified domain name (FQDN, e.g., &quot;host-01.example.com&quot;). Max length of 253 as per RFC 1035.</p>",
+      "refs": {
+        "ResourceTargetConfigurationForOracledbDatabase$BackupNodeHostName": "<p>Hostname of the node to use as the backup leader.</p>"
+      }
+    },
+    "HourOfDayUtc": {
+      "base": "<p>Hour of day in UTC (0-23 inclusive).</p>",
+      "refs": {
+        "GetAgentUpgradeSettingsOutput$StartHourUtc": null,
+        "GetAgentUpgradeSettingsOutput$EndHourUtc": null,
+        "PutAgentUpgradeSettingsInput$StartHourUtc": null,
+        "PutAgentUpgradeSettingsInput$EndHourUtc": null
+      }
+    },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "CreateApplianceInput$NodeFaultTolerance": "<p>The number of node failures that the appliance can tolerate.</p>",
+        "GetApplianceOutput$NodeFaultTolerance": "<p>The number of node failures that the appliance can tolerate.</p>",
+        "GetResourceProviderOutput$AutoDeleteNotFoundTargetsAfterDays": "<p>The number of days after which resource targets with a status of <code>NOT_FOUND</code> are automatically deleted.</p>",
+        "ListDisksInput$MaxResults": "<p>The maximum number of results to return in a single response.</p>",
+        "ResourceProviderMetadataForMssqlServer$DatabaseCount": "<p>The number of databases on the resource provider.</p>",
+        "ResourceProviderMetadataForOracledbCluster$ClusterNodeCount": "<p>The number of nodes in the Oracle database cluster.</p>",
+        "ResourceProviderMetadataForOracledbCluster$DatabaseCount": "<p>The number of databases on the resource provider.</p>",
+        "ResourceProviderMetadataForOracledbServer$DatabaseCount": "<p>The number of databases on the resource provider.</p>",
+        "SizingProjection$Year": "<p>The year of the projection period that this projection describes, numbered from 1 to the value of <code>ProjectionYears</code>.</p>",
+        "UpdateApplianceInput$NodeFaultTolerance": "<p>The number of node failures that the appliance can tolerate.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>The request failed because of an internal server error.</p>",
+      "refs": {}
+    },
+    "ListAppliancesInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAppliancesInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListAppliancesInput$MaxResults": "<p>The maximum number of results to return in a single response.</p>"
+      }
+    },
+    "ListAppliancesOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDisksDiskSummary": {
+      "base": "<p>Contains information about a disk attached to an appliance node.</p>",
+      "refs": {
+        "DiskSummaryList$member": null
+      }
+    },
+    "ListDisksInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDisksOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListNodesInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListNodesInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListNodesInput$MaxResults": "<p>The maximum number of results to return in a single response.</p>"
+      }
+    },
+    "ListNodesOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListResourceProvidersInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListResourceProvidersInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListResourceProvidersInput$MaxResults": "<p>The maximum number of results to return in a single response.</p>"
+      }
+    },
+    "ListResourceProvidersOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListResourceTargetsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListResourceTargetsInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListResourceTargetsInput$MaxResults": "<p>The maximum number of results to return in a single response.</p>"
+      }
+    },
+    "ListResourceTargetsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "Long": {
+      "base": null,
+      "refs": {
+        "ListDisksDiskSummary$SizeInBytes": "<p>The size of the disk, in bytes.</p>",
+        "ResourceProviderMetadataForServerHost$LogicalSizeInBytes": "<p>The logical size of the server host, in bytes.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$LogicalSizeInBytes": "<p>The logical size of the database, in bytes.</p>",
+        "ResourceTargetMetadataForOracledbDatabase$LogicalSizeInBytes": "<p>The logical size of the database, in bytes.</p>",
+        "ResourceTargetMetadataForVmwareVm$LogicalSizeInBytes": "<p>The logical size of the virtual machine, in bytes.</p>",
+        "SizingProjection$RequiredNodeCount": "<p>The recommended number of appliance nodes for the projection year.</p>"
+      }
+    },
+    "MoId": {
+      "base": "<p>VMware managed object ID (e.g., <code>host-1</code>, <code>vm-1</code>, etc.)</p>",
+      "refs": {
+        "ResourceTargetMetadataForVmwareVm$VmMoId": null
+      }
+    },
+    "MssqlDatabaseRecoveryModel": {
+      "base": null,
+      "refs": {
+        "ResourceTargetMetadataForMssqlDatabase$RecoveryModel": "<p>The recovery model of the Microsoft SQL Server database.</p>"
+      }
+    },
+    "NasProtocol": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForNasShare$Protocol": "<p>The network protocol used to access the network-attached storage (NAS) share.</p>"
+      }
+    },
+    "NextToken": {
+      "base": null,
+      "refs": {
+        "ListAppliancesInput$NextToken": "<p>The token returned by a previous call to retrieve the next page of results.</p>",
+        "ListDisksInput$NextToken": "<p>The token returned by a previous call to retrieve the next page of results.</p>",
+        "ListNodesInput$NextToken": "<p>The token returned by a previous call to retrieve the next page of results.</p>",
+        "ListResourceProvidersInput$NextToken": "<p>The token returned by a previous call to retrieve the next page of results.</p>",
+        "ListResourceTargetsInput$NextToken": "<p>The token returned by a previous call to retrieve the next page of results.</p>"
+      }
+    },
+    "NodeArn": {
+      "base": null,
+      "refs": {
+        "ApplianceNodeListMember$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>",
+        "AssociateDiskInput$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>",
+        "DeleteNodeInput$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>",
+        "DeleteNodeOutput$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>",
+        "GetNodeInput$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>",
+        "GetNodeOutput$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>",
+        "ListDisksInput$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>",
+        "NodeArnList$member": null,
+        "VerifiedApplianceNodeListMember$NodeArn": "<p>The Amazon Resource Name (ARN) of the appliance node.</p>"
+      }
+    },
+    "NodeArnList": {
+      "base": null,
+      "refs": {
+        "VerifyNodesInput$NodeArns": "<p>The Amazon Resource Names (ARNs) of the appliance nodes to verify.</p>"
+      }
+    },
+    "NodeHealthStatus": {
+      "base": null,
+      "refs": {
+        "ApplianceNodeListMember$HealthStatus": "<p>The health status of the appliance node.</p>",
+        "GetNodeOutput$HealthStatus": "<p>The health status of the appliance node.</p>"
+      }
+    },
+    "NodeManagementStatus": {
+      "base": null,
+      "refs": {
+        "ApplianceNodeListMember$NodeManagementStatus": "<p>The management status of the appliance node.</p>",
+        "DeleteNodeOutput$NodeManagementStatus": "<p>The management status of the appliance node.</p>",
+        "GetNodeOutput$NodeManagementStatus": "<p>The management status of the appliance node.</p>",
+        "VerifiedApplianceNodeListMember$NodeManagementStatus": "<p>The management status of the appliance node.</p>"
+      }
+    },
+    "Notification": {
+      "base": "<p>Contains a notification about an appliance or node.</p>",
+      "refs": {
+        "NotificationList$member": null
+      }
+    },
+    "NotificationList": {
+      "base": null,
+      "refs": {
+        "ApplianceListMember$Notifications": "<p>The notifications for the appliance.</p>",
+        "ApplianceNodeListMember$Notifications": "<p>The notifications for the appliance node.</p>",
+        "GetApplianceOutput$Notifications": "<p>The notifications for the appliance.</p>",
+        "GetNodeOutput$Notifications": "<p>The notifications for the appliance node.</p>"
+      }
+    },
+    "NotificationMessageString": {
+      "base": null,
+      "refs": {
+        "Notification$Message": "<p>The notification message.</p>"
+      }
+    },
+    "PutAgentUpgradeSettingsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "PutAgentUpgradeSettingsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ResourceName": {
+      "base": null,
+      "refs": {
+        "CreateResourceProviderInput$Name": "<p>The name of the resource provider.</p>",
+        "GetResourceProviderOutput$Name": "<p>The name of the resource provider.</p>",
+        "ResourceProviderListItem$Name": "<p>The name of the resource provider.</p>",
+        "UpdateResourceProviderInput$Name": "<p>The name of the resource provider.</p>",
+        "UpdateResourceTargetInput$Name": "<p>The name of the resource target.</p>"
+      }
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>The specified resource was not found.</p>",
+      "refs": {}
+    },
+    "ResourceProviderAgentComplianceStatus": {
+      "base": null,
+      "refs": {
+        "GetResourceProviderOutput$AgentComplianceStatus": "<p>The compliance status of the resource provider's agent version.</p>",
+        "ResourceProviderListItem$AgentComplianceStatus": "<p>The compliance status of the resource provider's agent version.</p>"
+      }
+    },
+    "ResourceProviderAgentUpgradeStatus": {
+      "base": null,
+      "refs": {
+        "GetResourceProviderOutput$AgentUpgradeStatus": "<p>The status of the resource provider's agent upgrade.</p>",
+        "ResourceProviderListItem$AgentUpgradeStatus": "<p>The status of the resource provider's agent upgrade.</p>"
+      }
+    },
+    "ResourceProviderArn": {
+      "base": null,
+      "refs": {
+        "CreateResourceProviderOutput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "DeleteResourceProviderInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "GetResourceProviderInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "GetResourceProviderOutput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "GetResourceTargetOutput$ProviderArn": "<p>The Amazon Resource Name (ARN) of the resource target's provider.</p>",
+        "ListResourceTargetsInput$ResourceProviderArn": "<p>The Amazon Resource Name (ARN) of the resource provider by which to filter the results.</p>",
+        "ResourceProviderListItem$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "ResourceTargetListItem$ProviderArn": "<p>The Amazon Resource Name (ARN) of the resource target's provider.</p>",
+        "StartResourceProviderAgentUpgradeInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "StartResourceProviderMigrationInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "StartResourceProviderSyncInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>",
+        "UpdateResourceProviderInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource provider.</p>"
+      }
+    },
+    "ResourceProviderConfiguration": {
+      "base": "<p>The configuration for a resource provider, according to its type.</p>",
+      "refs": {
+        "CreateResourceProviderInput$ProviderConfiguration": "<p>The configuration of the resource provider.</p>",
+        "GetResourceProviderOutput$ProviderConfiguration": "<p>The configuration of the resource provider.</p>",
+        "UpdateResourceProviderInput$ProviderConfiguration": "<p>The configuration of the resource provider.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForMssqlServer": {
+      "base": "<p>The configuration for a Microsoft SQL Server.</p>",
+      "refs": {
+        "ResourceProviderConfiguration$MssqlServer": "<p>The configuration for a Microsoft SQL Server.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForNasShare": {
+      "base": "<p>The configuration for a network-attached storage (NAS) share.</p>",
+      "refs": {
+        "ResourceProviderConfiguration$NasShare": "<p>The configuration for a network-attached storage (NAS) share.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForNasShareSharePathString": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForNasShare$SharePath": "<p>NAS share path (e.g., &quot;10.0.0.1:/nfs_share&quot; or &quot;//10.0.0.1/smb_share&quot;).</p>"
+      }
+    },
+    "ResourceProviderConfigurationForOracledbCluster": {
+      "base": "<p>The configuration for an Oracle database cluster.</p>",
+      "refs": {
+        "ResourceProviderConfiguration$OracledbCluster": "<p>The configuration for an Oracle database cluster.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForOracledbServer": {
+      "base": "<p>The configuration for an Oracle database server.</p>",
+      "refs": {
+        "ResourceProviderConfiguration$OracledbServer": "<p>The configuration for an Oracle database server.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForServerHost": {
+      "base": "<p>The configuration for a server host.</p>",
+      "refs": {
+        "ResourceProviderConfiguration$ServerHost": "<p>The configuration for a server host.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareEsxi": {
+      "base": "<p>The configuration for a VMware ESXi host.</p>",
+      "refs": {
+        "ResourceProviderConfiguration$VmwareEsxi": "<p>The configuration for a VMware ESXi host.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareEsxiMaxConcurrentStreamsPerDatastoreInteger": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForVmwareEsxi$MaxConcurrentStreamsPerDatastore": "<p>Maximum number of concurrent backup streams per datastore.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareEsxiMinFreeDatastoreSpaceForBackupGBDouble": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForVmwareEsxi$MinFreeDatastoreSpaceForBackupGB": "<p>Minimum GB of free datastore space required for a backup to proceed. Only one of percentage or GB may be passed.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareEsxiMinFreeDatastoreSpaceForBackupPercentageDouble": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForVmwareEsxi$MinFreeDatastoreSpaceForBackupPercentage": "<p>Minimum percentage of free datastore space required for a backup to proceed. Only one of percentage or GB may be passed.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareVcenter": {
+      "base": "<p>The configuration for a VMware vCenter Server.</p>",
+      "refs": {
+        "ResourceProviderConfiguration$VmwareVcenter": "<p>The configuration for a VMware vCenter Server.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareVcenterMaxConcurrentStreamsPerDatastoreInteger": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForVmwareVcenter$MaxConcurrentStreamsPerDatastore": "<p>Maximum number of concurrent backup streams per datastore.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareVcenterMaxConcurrentVmBackupsInteger": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForVmwareVcenter$MaxConcurrentVmBackups": "<p>Maximum number of VMs that can be backed up concurrently from a vCenter.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareVcenterMinFreeDatastoreSpaceForBackupGBDouble": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForVmwareVcenter$MinFreeDatastoreSpaceForBackupGB": "<p>Minimum GB of free datastore space required for a backup to proceed. Only one of percentage or GB may be passed.</p>"
+      }
+    },
+    "ResourceProviderConfigurationForVmwareVcenterMinFreeDatastoreSpaceForBackupPercentageDouble": {
+      "base": null,
+      "refs": {
+        "ResourceProviderConfigurationForVmwareVcenter$MinFreeDatastoreSpaceForBackupPercentage": "<p>Minimum percentage of free datastore space required for a backup to proceed. Only one of percentage or GB may be passed.</p>"
+      }
+    },
+    "ResourceProviderList": {
+      "base": null,
+      "refs": {
+        "ListResourceProvidersOutput$Items": "<p>The list of resource provider summaries.</p>"
+      }
+    },
+    "ResourceProviderListItem": {
+      "base": "<p>Contains summary information about a resource provider.</p>",
+      "refs": {
+        "ResourceProviderList$member": null
+      }
+    },
+    "ResourceProviderMetadata": {
+      "base": "<p>Contains metadata about a resource provider, according to its type.</p>",
+      "refs": {
+        "GetResourceProviderOutput$ProviderMetadata": "<p>The metadata describing the resource provider.</p>"
+      }
+    },
+    "ResourceProviderMetadataForMssqlServer": {
+      "base": "<p>Contains metadata about a Microsoft SQL Server.</p>",
+      "refs": {
+        "ResourceProviderMetadata$MssqlServer": "<p>The metadata for a Microsoft SQL Server.</p>"
+      }
+    },
+    "ResourceProviderMetadataForMssqlServerInstanceCountInteger": {
+      "base": null,
+      "refs": {
+        "ResourceProviderMetadataForMssqlServer$InstanceCount": "<p>The number of Microsoft SQL Server instances on the resource provider.</p>"
+      }
+    },
+    "ResourceProviderMetadataForNasShare": {
+      "base": "<p>Contains metadata about a network-attached storage (NAS) share.</p>",
+      "refs": {
+        "ResourceProviderMetadata$NasShare": "<p>The metadata for a network-attached storage (NAS) share.</p>"
+      }
+    },
+    "ResourceProviderMetadataForOracledbCluster": {
+      "base": "<p>Contains metadata about an Oracle database cluster.</p>",
+      "refs": {
+        "ResourceProviderMetadata$OracledbCluster": "<p>The metadata for an Oracle database cluster.</p>"
+      }
+    },
+    "ResourceProviderMetadataForOracledbServer": {
+      "base": "<p>Contains metadata about an Oracle database server.</p>",
+      "refs": {
+        "ResourceProviderMetadata$OracledbServer": "<p>The metadata for an Oracle database server.</p>"
+      }
+    },
+    "ResourceProviderMetadataForServerHost": {
+      "base": "<p>Contains metadata about a server host.</p>",
+      "refs": {
+        "ResourceProviderMetadata$ServerHost": "<p>The metadata for a server host.</p>"
+      }
+    },
+    "ResourceProviderMetadataForVmwareEsxi": {
+      "base": "<p>Contains metadata about a VMware ESXi host.</p>",
+      "refs": {
+        "ResourceProviderMetadata$VmwareEsxi": "<p>The metadata for a VMware ESXi host.</p>"
+      }
+    },
+    "ResourceProviderMetadataForVmwareVcenter": {
+      "base": "<p>Contains metadata about a VMware vCenter Server.</p>",
+      "refs": {
+        "ResourceProviderMetadata$VmwareVcenter": "<p>The metadata for a VMware vCenter Server.</p>"
+      }
+    },
+    "ResourceProviderStatus": {
+      "base": null,
+      "refs": {
+        "GetResourceProviderOutput$Status": "<p>The status of the resource provider.</p>",
+        "ResourceProviderListItem$Status": "<p>The status of the resource provider.</p>"
+      }
+    },
+    "ResourceProviderType": {
+      "base": null,
+      "refs": {
+        "CreateResourceProviderInput$ProviderType": "<p>The type of resource provider.</p>",
+        "GetResourceProviderOutput$ProviderType": "<p>The type of resource provider.</p>",
+        "GetResourceTargetOutput$ProviderType": "<p>The type of resource provider.</p>",
+        "ListResourceProvidersInput$ResourceProviderType": "<p>The resource provider type by which to filter the results.</p>",
+        "ResourceProviderListItem$ProviderType": "<p>The type of resource provider.</p>",
+        "ResourceTargetListItem$ProviderType": "<p>The type of resource provider.</p>"
+      }
+    },
+    "ResourceTargetArn": {
+      "base": null,
+      "refs": {
+        "DeleteResourceTargetInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource target.</p>",
+        "GetResourceTargetInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource target.</p>",
+        "GetResourceTargetOutput$Arn": "<p>The Amazon Resource Name (ARN) of the resource target.</p>",
+        "ResourceTargetListItem$Arn": "<p>The Amazon Resource Name (ARN) of the resource target.</p>",
+        "UpdateResourceTargetInput$Arn": "<p>The Amazon Resource Name (ARN) of the resource target.</p>"
+      }
+    },
+    "ResourceTargetConfiguration": {
+      "base": "<p>The backup configuration for a resource target, according to its type.</p>",
+      "refs": {
+        "GetResourceTargetOutput$TargetConfiguration": "<p>The backup configuration for the resource target.</p>",
+        "UpdateResourceTargetInput$TargetConfiguration": "<p>The backup configuration for the resource target.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForMssqlDatabase": {
+      "base": "<p>The backup configuration for a Microsoft SQL Server database.</p>",
+      "refs": {
+        "ResourceTargetConfiguration$MssqlDatabase": "<p>The backup configuration for a Microsoft SQL Server database.</p>",
+        "ResourceTargetConfigurations$MssqlDatabase": "<p>The default backup configuration for a Microsoft SQL Server database.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForMssqlDatabaseBackupStreamCountInteger": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForMssqlDatabase$BackupStreamCount": "<p>Number of parallel streams to use for the backup.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForMssqlDatabaseFullBackupAfterDaysInteger": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForMssqlDatabase$FullBackupAfterDays": "<p>A required threshold, in days, that decides whether a backup job takes a full or an incremental backup. When an on-demand or scheduled backup job runs, the job takes a full backup if the target's most recent full backup is older than this many days; otherwise it takes an incremental backup, falling back to a full backup if an incremental is not possible.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForMssqlDatabaseFullBackupAfterScheduleExpressionString": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForMssqlDatabase$FullBackupAfterScheduleExpression": "<p>An optional schedule expression that decides whether a backup job takes a full or an incremental backup. When a backup job runs, the job takes a full backup if none has been taken since the most recent point this expression matched. It is evaluated alongside <code>FullBackupAfterDays</code>; if either matches, a full backup is taken. This is not a backup schedule and does not start backup jobs. Only cron expressions are supported. Example: <code>cron(0 3 ? * SUN *)</code> for every Sunday at 03:00 UTC.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForMssqlDatabaseLogBackupFrequencyInMinutesInteger": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForMssqlDatabase$LogBackupFrequencyInMinutes": "<p>If log backup is enabled, the frequency for log backup in minutes</p>"
+      }
+    },
+    "ResourceTargetConfigurationForNasFilesystem": {
+      "base": "<p>The backup configuration for a network-attached storage (NAS) filesystem.</p>",
+      "refs": {
+        "ResourceTargetConfiguration$NasFilesystem": "<p>The backup configuration for a network-attached storage (NAS) filesystem.</p>",
+        "ResourceTargetConfigurations$NasFilesystem": "<p>The default backup configuration for a network-attached storage (NAS) filesystem.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForOracledbDatabase": {
+      "base": "<p>The backup configuration for an Oracle database.</p>",
+      "refs": {
+        "ResourceTargetConfiguration$OracledbDatabase": "<p>The backup configuration for an Oracle database.</p>",
+        "ResourceTargetConfigurations$OracledbDatabase": "<p>The default backup configuration for an Oracle database.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForOracledbDatabaseBackupChannelCountInteger": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForOracledbDatabase$BackupChannelCount": "<p>The number of backup channels to use for the Oracle database.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForOracledbDatabaseFullBackupAfterDaysInteger": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForOracledbDatabase$FullBackupAfterDays": "<p>A required threshold, in days, that decides whether a backup job takes a full or an incremental backup. When an on-demand or scheduled backup job runs, the job takes a full backup if the target's most recent full backup is older than this many days; otherwise it takes an incremental backup, falling back to a full backup if an incremental is not possible.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForOracledbDatabaseFullBackupAfterScheduleExpressionString": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForOracledbDatabase$FullBackupAfterScheduleExpression": "<p>An optional schedule expression that decides whether a backup job takes a full or an incremental backup. When a backup job runs, the job takes a full backup if none has been taken since the most recent point this expression matched. It is evaluated alongside <code>FullBackupAfterDays</code>; if either matches, a full backup is taken. This is not a backup schedule and does not start backup jobs. Only cron expressions are supported. Example: <code>cron(0 3 ? * SUN *)</code> for every Sunday at 03:00 UTC.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForOracledbDatabaseLogBackupFrequencyInMinutesInteger": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForOracledbDatabase$LogBackupFrequencyInMinutes": "<p>If log backup is enabled, the frequency for log backup in minutes</p>"
+      }
+    },
+    "ResourceTargetConfigurationForOracledbDatabaseLogRetentionOnHostInHoursInteger": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForOracledbDatabase$LogRetentionOnHostInHours": "<p>The log retention period for the host in hours.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForServerFilesystem": {
+      "base": "<p>The backup configuration for a server filesystem.</p>",
+      "refs": {
+        "ResourceTargetConfiguration$ServerFilesystem": "<p>The backup configuration for a server filesystem.</p>",
+        "ResourceTargetConfigurations$ServerFilesystem": "<p>The default backup configuration for a server filesystem.</p>"
+      }
+    },
+    "ResourceTargetConfigurationForVmwareVm": {
+      "base": "<p>The backup configuration for a VMware virtual machine.</p>",
+      "refs": {
+        "ResourceTargetConfiguration$VmwareVm": "<p>The backup configuration for a VMware virtual machine.</p>",
+        "ResourceTargetConfigurations$VmwareVm": "<p>The default backup configuration for a VMware virtual machine.</p>"
+      }
+    },
+    "ResourceTargetConfigurationSource": {
+      "base": null,
+      "refs": {
+        "GetResourceTargetOutput$TargetConfigurationSource": "<p>The source of the resource target's backup configuration.</p>",
+        "UpdateResourceTargetInput$TargetConfigurationSource": "<p>The source of the resource target's backup configuration.</p>"
+      }
+    },
+    "ResourceTargetConfigurations": {
+      "base": "<p>The default backup configurations for resource targets associated with a resource provider, by target type.</p>",
+      "refs": {
+        "CreateResourceProviderInput$TargetConfiguration": "<p>The default backup configurations for the resource provider's resource targets, by target type.</p>",
+        "GetResourceProviderOutput$TargetConfiguration": "<p>The default backup configurations for the resource provider's resource targets, by target type.</p>",
+        "UpdateResourceProviderInput$TargetConfiguration": "<p>The default backup configurations for the resource provider's resource targets, by target type.</p>"
+      }
+    },
+    "ResourceTargetList": {
+      "base": null,
+      "refs": {
+        "ListResourceTargetsOutput$Items": "<p>The list of resource target summaries.</p>"
+      }
+    },
+    "ResourceTargetListItem": {
+      "base": "<p>Contains summary information about a resource target.</p>",
+      "refs": {
+        "ResourceTargetList$member": null
+      }
+    },
+    "ResourceTargetMetadata": {
+      "base": "<p>Contains metadata about a resource target, according to its type.</p>",
+      "refs": {
+        "GetResourceTargetOutput$TargetMetadata": "<p>The metadata describing the resource target.</p>"
+      }
+    },
+    "ResourceTargetMetadataForMssqlDatabase": {
+      "base": "<p>Contains metadata about a Microsoft SQL Server database.</p>",
+      "refs": {
+        "ResourceTargetMetadata$MssqlDatabase": "<p>The metadata for a Microsoft SQL Server database.</p>"
+      }
+    },
+    "ResourceTargetMetadataForNasFilesystem": {
+      "base": "<p>Contains metadata about a network-attached storage (NAS) filesystem.</p>",
+      "refs": {
+        "ResourceTargetMetadata$NasFilesystem": "<p>The metadata for a network-attached storage (NAS) filesystem.</p>"
+      }
+    },
+    "ResourceTargetMetadataForOracledbDatabase": {
+      "base": "<p>Contains metadata about an Oracle database.</p>",
+      "refs": {
+        "ResourceTargetMetadata$OracledbDatabase": "<p>The metadata for an Oracle database.</p>"
+      }
+    },
+    "ResourceTargetMetadataForServerFilesystem": {
+      "base": "<p>Contains metadata about a server filesystem.</p>",
+      "refs": {
+        "ResourceTargetMetadata$ServerFilesystem": "<p>The metadata for a server filesystem.</p>"
+      }
+    },
+    "ResourceTargetMetadataForVmwareVm": {
+      "base": "<p>Contains metadata about a VMware virtual machine.</p>",
+      "refs": {
+        "ResourceTargetMetadata$VmwareVm": "<p>The metadata for a VMware virtual machine.</p>"
+      }
+    },
+    "ResourceTargetStatus": {
+      "base": null,
+      "refs": {
+        "GetResourceTargetOutput$Status": "<p>The status of the resource target.</p>",
+        "ResourceTargetListItem$Status": "<p>The status of the resource target.</p>"
+      }
+    },
+    "ResourceTargetTagKeyToSync": {
+      "base": null,
+      "refs": {
+        "ResourceTargetTagKeyToSyncList$member": null
+      }
+    },
+    "ResourceTargetTagKeyToSyncList": {
+      "base": null,
+      "refs": {
+        "CreateResourceProviderInput$TargetTagKeysToSync": "<p>The tag keys whose values are synchronized from external resources to their resource targets.</p>",
+        "GetResourceProviderOutput$TargetTagKeysToSync": "<p>The tag keys whose values are synchronized from external resources to their resource targets.</p>",
+        "UpdateResourceProviderInput$TargetTagKeysToSync": "<p>The tag keys whose values are synchronized from external resources to their resource targets.</p>"
+      }
+    },
+    "ResourceTargetTagsOnCreate": {
+      "base": null,
+      "refs": {
+        "CreateResourceProviderInput$TargetTagsOnCreate": "<p>The tags to apply when the resource provider's resource targets are created.</p>",
+        "GetResourceProviderOutput$TargetTagsOnCreate": "<p>The tags to apply when the resource provider's resource targets are created.</p>",
+        "UpdateResourceProviderInput$TargetTagsOnCreate": "<p>The tags to apply when the resource provider's resource targets are created.</p>"
+      }
+    },
+    "ResourceTargetType": {
+      "base": null,
+      "refs": {
+        "GetResourceTargetOutput$TargetType": "<p>The type of resource target.</p>",
+        "ListResourceTargetsInput$ResourceTargetType": "<p>The resource target type by which to filter the results.</p>",
+        "ResourceTargetListItem$TargetType": "<p>The type of resource target.</p>"
+      }
+    },
+    "RoleArn": {
+      "base": null,
+      "refs": {
+        "CreateApplianceInput$ApplianceIamRoleArn": "<p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role used by the appliance.</p>",
+        "GetApplianceOutput$ApplianceIamRoleArn": "<p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role used by the appliance.</p>",
+        "UpdateApplianceInput$ApplianceIamRoleArn": "<p>The Amazon Resource Name (ARN) of the AWS Identity and Access Management (IAM) role used by the appliance.</p>"
+      }
+    },
+    "SecretConfigurationArn": {
+      "base": null,
+      "refs": {
+        "CreateResourceProviderInput$SecretConfigurationArn": "<p>The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.</p>",
+        "GetResourceProviderOutput$SecretConfigurationArn": "<p>The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.</p>",
+        "ResourceProviderListItem$SecretConfigurationArn": "<p>The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.</p>",
+        "UpdateResourceProviderInput$SecretConfigurationArn": "<p>The Amazon Resource Name (ARN) of the AWS Secrets Manager secret used to access the resource provider.</p>"
+      }
+    },
+    "SensitiveString": {
+      "base": null,
+      "refs": {
+        "CreateApplianceOutput$Image": "<p>The appliance image to deploy: the Amazon Machine Image (AMI) ID for an <code>EC2</code> appliance, or the URL to download the Open Virtual Appliance (OVA) image for a <code>VMWARE</code> appliance.</p>",
+        "CreateApplianceOutput$AwsOvaImageRootCertificateDownloadUrl": "<p>The URL to download the root certificate for the appliance's Open Virtual Appliance (OVA) image.</p>",
+        "CreateApplianceOutput$ActivationToken": "<p>The token used to activate the appliance.</p>",
+        "GetActivationCredentialsOutput$Image": "<p>The appliance image to deploy: the Amazon Machine Image (AMI) ID for an <code>EC2</code> appliance, or the URL to download the Open Virtual Appliance (OVA) image for a <code>VMWARE</code> appliance.</p>",
+        "GetActivationCredentialsOutput$AwsOvaImageRootCertificateDownloadUrl": "<p>The URL to download the root certificate for the appliance's Open Virtual Appliance (OVA) image.</p>",
+        "GetActivationCredentialsOutput$ActivationToken": "<p>The token used to activate the appliance.</p>",
+        "GetAgentDownloadOutput$AgentDownloadUrl": "<p>The URL to download the agent installer.</p>",
+        "GetAgentDownloadOutput$SigningCertificateDownloadUrl": "<p>Public URL of the certificate that signed the installer.</p>",
+        "GetAgentDownloadOutput$AgentCertificateBundleDownloadUrl": "<p>Presigned URL for this appliance's agent certificate bundle, passed to the agent installer. Valid for 15 minutes.</p>"
+      }
+    },
+    "ServerFilesystemBackupConsistency": {
+      "base": "<p>Backup consistency behavior for a server filesystem backup. CRASH_CONSISTENT_* is only applicable to Windows servers.</p>",
+      "refs": {
+        "ResourceTargetConfigurationForServerFilesystem$BackupConsistency": null
+      }
+    },
+    "ServerFilesystemBackupScriptPath": {
+      "base": "<p>A relative path to a script within the <code>user_scripts</code> folder in the agent installation directory on the server.</p>",
+      "refs": {
+        "ServerFilesystemPostBackupScript$ScriptPath": null,
+        "ServerFilesystemPreBackupScript$ScriptPath": null
+      }
+    },
+    "ServerFilesystemPostBackupScript": {
+      "base": "<p>Script to run after a backup.</p>",
+      "refs": {
+        "ResourceTargetConfigurationForServerFilesystem$PostBackupScript": null
+      }
+    },
+    "ServerFilesystemPostBackupScriptTimeoutInMinutesInteger": {
+      "base": null,
+      "refs": {
+        "ServerFilesystemPostBackupScript$TimeoutInMinutes": "<p>The timeout for the backup script, in minutes.</p>"
+      }
+    },
+    "ServerFilesystemPreBackupScript": {
+      "base": "<p>Script to run before a backup.</p>",
+      "refs": {
+        "ResourceTargetConfigurationForServerFilesystem$PreBackupScript": null
+      }
+    },
+    "ServerFilesystemPreBackupScriptTimeoutInMinutesInteger": {
+      "base": null,
+      "refs": {
+        "ServerFilesystemPreBackupScript$TimeoutInMinutes": "<p>The timeout for the backup script, in minutes.</p>"
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request would exceed a service quota.</p>",
+      "refs": {}
+    },
+    "ServiceQuotaResourceType": {
+      "base": "<p>Types of resource a ServiceQuotaExceededException's ResourceId can identify.</p>",
+      "refs": {
+        "ServiceQuotaExceededException$ResourceType": "<p>Type of the resource that ResourceId identifies.</p>"
+      }
+    },
+    "SizingBackupConfiguration": {
+      "base": "<p>The backup configuration for a workload used to calculate appliance sizing recommendations.</p>",
+      "refs": {
+        "SizingWorkload$BackupConfiguration": "<p>The backup configuration for the workload used in the sizing calculation.</p>"
+      }
+    },
+    "SizingBackupRule": {
+      "base": "<p>Describes a backup rule used to calculate appliance sizing recommendations.</p>",
+      "refs": {
+        "SizingDatabaseBackupConfigurationBackupRulesList$member": null,
+        "SizingNasBackupConfigurationBackupRulesList$member": null,
+        "SizingStandardBackupConfigurationBackupRulesList$member": null
+      }
+    },
+    "SizingBackupRuleDeleteAfterDaysLong": {
+      "base": null,
+      "refs": {
+        "SizingBackupRule$DeleteAfterDays": "<p>The backup retention period used in the sizing calculation, in days.</p>"
+      }
+    },
+    "SizingBackupRuleFrequencyInteger": {
+      "base": null,
+      "refs": {
+        "SizingBackupRule$Frequency": "<p>The interval between backups, in the units specified by <code>FrequencyUnit</code>. Specify <code>Frequency</code> and <code>FrequencyUnit</code> together.</p>"
+      }
+    },
+    "SizingBackupRuleLogBackupFrequencyInMinutesInteger": {
+      "base": null,
+      "refs": {
+        "SizingBackupRule$LogBackupFrequencyInMinutes": "<p>The interval between log backups used in the sizing calculation, in minutes.</p>"
+      }
+    },
+    "SizingDatabaseBackupConfiguration": {
+      "base": "<p>The database backup configuration used to calculate appliance sizing recommendations.</p>",
+      "refs": {
+        "SizingBackupConfiguration$MssqlDatabase": "<p>The backup configuration for a Microsoft SQL Server database workload.</p>",
+        "SizingBackupConfiguration$OracleDatabase": "<p>The backup configuration for an Oracle database workload.</p>"
+      }
+    },
+    "SizingDatabaseBackupConfigurationBackupRulesList": {
+      "base": null,
+      "refs": {
+        "SizingDatabaseBackupConfiguration$BackupRules": "<p>The backup rules used in the sizing calculation.</p>"
+      }
+    },
+    "SizingDatabaseBackupConfigurationFullBackupAfterDaysInteger": {
+      "base": null,
+      "refs": {
+        "SizingDatabaseBackupConfiguration$FullBackupAfterDays": "<p>The full backup threshold used in the sizing calculation, in days.</p>"
+      }
+    },
+    "SizingDatabaseBackupConfigurationLogChangeRatePercentDouble": {
+      "base": null,
+      "refs": {
+        "SizingDatabaseBackupConfiguration$LogChangeRatePercent": "<p>The amount of transaction log data that the database generates each day, as a percentage of the database size. Required when a backup rule has <code>EnableContinuousBackup</code> set to <code>true</code>, and not allowed otherwise.</p>"
+      }
+    },
+    "SizingIntervalUnit": {
+      "base": null,
+      "refs": {
+        "SizingBackupRule$FrequencyUnit": "<p>The unit of the backup frequency specified by <code>Frequency</code>.</p>"
+      }
+    },
+    "SizingNasBackupConfiguration": {
+      "base": "<p>The network-attached storage (NAS) backup configuration used to calculate appliance sizing recommendations.</p>",
+      "refs": {
+        "SizingBackupConfiguration$Nas": "<p>The backup configuration for a network-attached storage (NAS) workload.</p>"
+      }
+    },
+    "SizingNasBackupConfigurationBackupRulesList": {
+      "base": null,
+      "refs": {
+        "SizingNasBackupConfiguration$BackupRules": "<p>The backup rules used in the sizing calculation.</p>"
+      }
+    },
+    "SizingNasBackupConfigurationInitialFileCountInMillionsDouble": {
+      "base": null,
+      "refs": {
+        "SizingNasBackupConfiguration$InitialFileCountInMillions": "<p>The initial number of files in the network-attached storage (NAS) workload, in millions.</p>"
+      }
+    },
+    "SizingNasDataProfile": {
+      "base": null,
+      "refs": {
+        "SizingNasBackupConfiguration$DataProfile": "<p>The data profile of the network-attached storage (NAS) workload used in the sizing calculation.</p>"
+      }
+    },
+    "SizingNodeType": {
+      "base": null,
+      "refs": {
+        "GetApplianceSizingRecommendationInput$NodeType": "<p>The type of appliance node to use in the sizing calculation.</p>"
+      }
+    },
+    "SizingProjection": {
+      "base": "<p>Contains the recommended node count and storage capacity for one year of a sizing projection.</p>",
+      "refs": {
+        "SizingProjectionList$member": null
+      }
+    },
+    "SizingProjectionList": {
+      "base": null,
+      "refs": {
+        "GetApplianceSizingRecommendationOutput$Projections": "<p>The yearly appliance sizing projections for the specified workloads.</p>"
+      }
+    },
+    "SizingStandardBackupConfiguration": {
+      "base": "<p>The backup configuration for a virtual machine or physical server workload used for appliance sizing.</p>",
+      "refs": {
+        "SizingBackupConfiguration$VmwareVm": "<p>The backup configuration for a VMware virtual machine workload.</p>",
+        "SizingBackupConfiguration$PhysicalServer": "<p>The backup configuration for a physical server workload.</p>"
+      }
+    },
+    "SizingStandardBackupConfigurationBackupRulesList": {
+      "base": null,
+      "refs": {
+        "SizingStandardBackupConfiguration$BackupRules": "<p>The backup rules used in the sizing calculation.</p>"
+      }
+    },
+    "SizingWorkload": {
+      "base": "<p>Describes a workload used to calculate appliance sizing recommendations.</p>",
+      "refs": {
+        "SizingWorkloadList$member": null
+      }
+    },
+    "SizingWorkloadAnnualGrowthRatePercentDouble": {
+      "base": null,
+      "refs": {
+        "SizingWorkload$AnnualGrowthRatePercent": "<p>The annual growth rate of the workload, as a percentage.</p>"
+      }
+    },
+    "SizingWorkloadChangeRatePercentDouble": {
+      "base": null,
+      "refs": {
+        "SizingWorkload$ChangeRatePercent": "<p>The percentage of the workload's data that changes each day.</p>"
+      }
+    },
+    "SizingWorkloadCompletionWindowMinutesInteger": {
+      "base": null,
+      "refs": {
+        "SizingWorkload$CompletionWindowMinutes": "<p>The backup completion window for the workload, in minutes.</p>"
+      }
+    },
+    "SizingWorkloadInitialSizeTiBDouble": {
+      "base": null,
+      "refs": {
+        "SizingWorkload$InitialSizeTiB": "<p>The initial size of the workload, in tebibytes (TiB).</p>"
+      }
+    },
+    "SizingWorkloadList": {
+      "base": null,
+      "refs": {
+        "GetApplianceSizingRecommendationInput$Workloads": "<p>The workloads for which to calculate appliance sizing recommendations.</p>"
+      }
+    },
+    "StartResourceProviderAgentUpgradeInput": {
+      "base": null,
+      "refs": {}
+    },
+    "StartResourceProviderAgentUpgradeOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "StartResourceProviderMigrationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "StartResourceProviderMigrationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "StartResourceProviderSyncInput": {
+      "base": null,
+      "refs": {}
+    },
+    "StartResourceProviderSyncOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$Message": null,
+        "ApplianceListMember$ApplianceName": "<p>The name of the appliance.</p>",
+        "ApplianceNetworkConfigurationForCreate$SubnetGateway": "<p>The subnet gateway for the appliance.</p>",
+        "ApplianceNetworkConfigurationForCreate$SubnetMask": "<p>The subnet mask for the appliance.</p>",
+        "ApplianceNetworkConfigurationForCreate$DomainName": "<p>The domain name for the appliance.</p>",
+        "ApplianceNetworkConfigurationForGetAppliance$DomainName": "<p>The domain name for the appliance.</p>",
+        "ApplianceNetworkConfigurationForGetAppliance$SubnetGateway": "<p>The subnet gateway for the appliance.</p>",
+        "ApplianceNetworkConfigurationForGetAppliance$SubnetMask": "<p>The subnet mask for the appliance.</p>",
+        "ApplianceNetworkConfigurationForUpdate$DomainName": "<p>The domain name for the appliance.</p>",
+        "ApplianceNodeListMember$IpAddress": "<p>The IP address of the appliance node.</p>",
+        "ApplianceNodeListMember$SoftwareVersion": "<p>The software version of the appliance node.</p>",
+        "AssociateDiskInput$DiskIdentifier": "<p>The identifier of the disk attached to the appliance node.</p>",
+        "ConflictException$Message": null,
+        "CreateApplianceInput$ApplianceName": "<p>The name of the appliance.</p>",
+        "GetAgentDownloadOutput$AgentVersion": "<p>The version of the agent available for download.</p>",
+        "GetApplianceOutput$ApplianceName": "<p>The name of the appliance.</p>",
+        "GetApplianceOutput$SoftwareVersion": "<p>The software version of the appliance.</p>",
+        "GetNodeOutput$IpAddress": "<p>The IP address of the appliance node.</p>",
+        "GetNodeOutput$SoftwareVersion": "<p>The software version of the appliance node.</p>",
+        "GetResourceProviderOutput$AgentUpgradeStatusMessage": "<p>The message describing the status of the resource provider's agent upgrade.</p>",
+        "GetResourceProviderOutput$AgentVersionCurrent": "<p>The current version of the resource provider's agent.</p>",
+        "GetResourceProviderOutput$AgentVersionLatest": "<p>The latest version of the agent available for the resource provider.</p>",
+        "GetResourceProviderOutput$StatusMessage": "<p>The message describing the status of the resource provider.</p>",
+        "GetResourceTargetOutput$ExternalIdentifier": "<p>The identifier of the resource target in the external system.</p>",
+        "GetResourceTargetOutput$ExternalName": "<p>The name of the resource target in the external system.</p>",
+        "GetResourceTargetOutput$Name": "<p>The name of the resource target.</p>",
+        "GetResourceTargetOutput$StatusMessage": "<p>The message describing the status of the resource target.</p>",
+        "InternalServerException$Message": null,
+        "ListAppliancesOutput$NextToken": "<p>The token to use to retrieve the next page of results. If there are no additional results, this value is not returned.</p>",
+        "ListDisksDiskSummary$DiskIdentifier": "<p>The identifier of the disk attached to the appliance node.</p>",
+        "ListDisksDiskSummary$DevicePath": "<p>The device path of the disk on the appliance node.</p>",
+        "ListDisksOutput$NextToken": "<p>The token to use to retrieve the next page of results. If there are no additional results, this value is not returned.</p>",
+        "ListNodesOutput$NextToken": "<p>The token to use to retrieve the next page of results. If there are no additional results, this value is not returned.</p>",
+        "ListResourceProvidersOutput$NextToken": "<p>The token to use to retrieve the next page of results. If there are no additional results, this value is not returned.</p>",
+        "ListResourceTargetsOutput$NextToken": "<p>The token to use to retrieve the next page of results. If there are no additional results, this value is not returned.</p>",
+        "ResourceNotFoundException$Message": null,
+        "ResourceProviderListItem$AgentUpgradeStatusMessage": "<p>The message describing the status of the resource provider's agent upgrade.</p>",
+        "ResourceProviderListItem$AgentVersionCurrent": "<p>The current version of the resource provider's agent.</p>",
+        "ResourceProviderListItem$AgentVersionLatest": "<p>The latest version of the agent available for the resource provider.</p>",
+        "ResourceProviderListItem$StatusMessage": "<p>The message describing the status of the resource provider.</p>",
+        "ResourceProviderMetadataForMssqlServer$OsName": "<p>The name of the operating system on the resource provider.</p>",
+        "ResourceProviderMetadataForMssqlServer$OsType": "<p>The type of operating system on the resource provider.</p>",
+        "ResourceProviderMetadataForOracledbServer$OsName": "<p>The name of the operating system on the resource provider.</p>",
+        "ResourceProviderMetadataForOracledbServer$SoftwareVersion": "<p>The software version of the Oracle database.</p>",
+        "ResourceProviderMetadataForServerHost$OsName": "<p>The name of the operating system on the resource provider.</p>",
+        "ResourceProviderMetadataForServerHost$OsType": "<p>The type of operating system on the resource provider.</p>",
+        "ResourceTargetListItem$ExternalIdentifier": "<p>The identifier of the resource target in the external system.</p>",
+        "ResourceTargetListItem$ExternalName": "<p>The name of the resource target in the external system.</p>",
+        "ResourceTargetListItem$Name": "<p>The name of the resource target.</p>",
+        "ResourceTargetListItem$StatusMessage": "<p>The message describing the status of the resource target.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$CompatibilityLevel": "<p>The compatibility level of the Microsoft SQL Server database.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$DatabaseName": "<p>The name of the database.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$DatabaseIdentifier": "<p>The identifier of the database.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$FilestreamStatus": "<p>The FILESTREAM status of the Microsoft SQL Server database.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$InstanceName": "<p>The name of the Microsoft SQL Server instance that contains the database.</p>",
+        "ResourceTargetMetadataForMssqlDatabase$SoftwareVersion": "<p>The software version of Microsoft SQL Server.</p>",
+        "ResourceTargetMetadataForOracledbDatabase$DatabaseName": "<p>The name of the database.</p>",
+        "ResourceTargetMetadataForOracledbDatabase$DatabaseIdentifier": "<p>The identifier of the database.</p>",
+        "ResourceTargetMetadataForOracledbDatabase$SoftwareVersion": "<p>The software version of the Oracle database.</p>",
+        "ResourceTargetMetadataForVmwareVm$GuestOsType": "<p>The type of guest operating system on the virtual machine.</p>",
+        "ResourceTargetMetadataForVmwareVm$IpAddress": "<p>The IP address of the virtual machine.</p>",
+        "ResourceTargetMetadataForVmwareVm$ResourcePoolPath": "<p>The path of the resource pool that contains the virtual machine.</p>",
+        "ResourceTargetMetadataForVmwareVm$VirtualHardwareVersion": "<p>The virtual hardware version of the virtual machine.</p>",
+        "ResourceTargetMetadataForVmwareVm$VmFolderPath": "<p>The path of the folder that contains the virtual machine.</p>",
+        "ResourceTargetMetadataForVmwareVm$VmName": "<p>The name of the virtual machine.</p>",
+        "ResourceTargetMetadataForVmwareVm$VmwareToolsStatus": "<p>The status of VMware Tools on the virtual machine.</p>",
+        "ServiceQuotaExceededException$Message": null,
+        "ServiceQuotaExceededException$ResourceId": "<p>Identifier of the resource the quota is counted within. For a per-account quota, the account ID.</p>",
+        "ServiceQuotaExceededException$ServiceCode": "<p>Service code of the originating service.</p>",
+        "StringList$member": null,
+        "ThrottlingException$Message": null,
+        "UpdateApplianceInput$ApplianceName": "<p>The name of the appliance.</p>",
+        "UpdateApplianceOutput$ApplianceName": "<p>The name of the appliance.</p>",
+        "ValidationException$Message": null
+      }
+    },
+    "StringList": {
+      "base": null,
+      "refs": {
+        "ApplianceNetworkConfigurationForCreate$DnsServers": "<p>The Domain Name System (DNS) servers for the appliance.</p>",
+        "ApplianceNetworkConfigurationForCreate$NtpServers": "<p>The Network Time Protocol (NTP) servers for the appliance.</p>",
+        "ApplianceNetworkConfigurationForCreate$SearchDomains": "<p>The domain search list for the appliance.</p>",
+        "ApplianceNetworkConfigurationForGetAppliance$SearchDomains": "<p>The domain search list for the appliance.</p>",
+        "ApplianceNetworkConfigurationForGetAppliance$DnsServers": "<p>The Domain Name System (DNS) servers for the appliance.</p>",
+        "ApplianceNetworkConfigurationForGetAppliance$NtpServers": "<p>The Network Time Protocol (NTP) servers for the appliance.</p>",
+        "ApplianceNetworkConfigurationForUpdate$SearchDomains": "<p>The domain search list for the appliance.</p>",
+        "ApplianceNetworkConfigurationForUpdate$DnsServers": "<p>The Domain Name System (DNS) servers for the appliance.</p>",
+        "ApplianceNetworkConfigurationForUpdate$NtpServers": "<p>The Network Time Protocol (NTP) servers for the appliance.</p>"
+      }
+    },
+    "StringMax256": {
+      "base": null,
+      "refs": {
+        "ServerFilesystemPostBackupScript$ScriptParams": "<p>The parameters to pass to the backup script.</p>",
+        "ServerFilesystemPreBackupScript$ScriptParams": "<p>The parameters to pass to the backup script.</p>"
+      }
+    },
+    "TagKey": {
+      "base": null,
+      "refs": {
+        "AwsTagMap$key": null,
+        "ResourceTargetTagsOnCreate$key": null,
+        "TagKeyList$member": null
+      }
+    },
+    "TagKeyList": {
+      "base": null,
+      "refs": {
+        "UntagResourceInput$TagKeys": "<p>The keys of the tags to remove from the resource.</p>"
+      }
+    },
+    "TagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagValue": {
+      "base": null,
+      "refs": {
+        "AwsTagMap$value": null,
+        "ResourceTargetTagsOnCreate$value": null
+      }
+    },
+    "TaggableResourceArn": {
+      "base": null,
+      "refs": {
+        "ListTagsInput$ResourceArn": "<p>The Amazon Resource Name (ARN) of the resource.</p>",
+        "TagResourceInput$ResourceArn": "<p>The Amazon Resource Name (ARN) of the resource.</p>",
+        "UntagResourceInput$ResourceArn": "<p>The Amazon Resource Name (ARN) of the resource.</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was denied because the request rate is too high.</p>",
+      "refs": {}
+    },
+    "Timestamp": {
+      "base": null,
+      "refs": {
+        "ApplianceListMember$CreatedAt": "<p>The date and time that the appliance was created.</p>",
+        "ApplianceListMember$DeletedAt": "<p>The date and time that the appliance was deleted.</p>",
+        "ApplianceListMember$PatchedAt": "<p>The date and time that the appliance was last patched.</p>",
+        "ApplianceNodeListMember$CreatedAt": "<p>The date and time that the appliance node was created.</p>",
+        "ApplianceNodeListMember$DeletedAt": "<p>The date and time that the appliance node was deleted.</p>",
+        "CreateApplianceOutput$CreatedAt": "<p>The date and time that the appliance was created.</p>",
+        "CreateApplianceOutput$ActivationTokenExpiresAt": "<p>The date and time that the activation token expires.</p>",
+        "GetActivationCredentialsOutput$ActivationTokenExpiresAt": "<p>The date and time that the activation token expires.</p>",
+        "GetApplianceOutput$CreatedAt": "<p>The date and time that the appliance was created.</p>",
+        "GetApplianceOutput$DeletedAt": "<p>The date and time that the appliance was deleted.</p>",
+        "GetApplianceOutput$PatchedAt": "<p>The date and time that the appliance was last patched.</p>",
+        "GetNodeOutput$CreatedAt": "<p>The date and time that the appliance node was created.</p>",
+        "GetNodeOutput$DeletedAt": "<p>The date and time that the appliance node was deleted.</p>",
+        "GetResourceProviderOutput$CreatedAt": "<p>The date and time that the resource provider was created.</p>",
+        "GetResourceProviderOutput$LastSyncStartedAt": "<p>The date and time that the resource provider's most recent synchronization started.</p>",
+        "GetResourceProviderOutput$LastSyncCompletedAt": "<p>The date and time that the resource provider's most recent synchronization completed.</p>",
+        "GetResourceProviderOutput$UpdatedAt": "<p>The date and time that the resource provider was last updated.</p>",
+        "GetResourceTargetOutput$CreatedAt": "<p>The date and time that the resource target was created.</p>",
+        "GetResourceTargetOutput$LastSyncedAt": "<p>The date and time that the resource target was last synchronized with its resource provider.</p>",
+        "GetResourceTargetOutput$UpdatedAt": "<p>The date and time that the resource target was last updated.</p>",
+        "ListDisksDiskSummary$AssociatedAt": "<p>The date and time that the disk was associated with the appliance node.</p>",
+        "ResourceProviderListItem$CreatedAt": "<p>The date and time that the resource provider was created.</p>",
+        "ResourceProviderListItem$LastSyncStartedAt": "<p>The date and time that the resource provider's most recent synchronization started.</p>",
+        "ResourceProviderListItem$LastSyncCompletedAt": "<p>The date and time that the resource provider's most recent synchronization completed.</p>",
+        "ResourceProviderListItem$UpdatedAt": "<p>The date and time that the resource provider was last updated.</p>",
+        "ResourceTargetListItem$CreatedAt": "<p>The date and time that the resource target was created.</p>",
+        "ResourceTargetListItem$LastSyncedAt": "<p>The date and time that the resource target was last synchronized with its resource provider.</p>",
+        "ResourceTargetListItem$UpdatedAt": "<p>The date and time that the resource target was last updated.</p>",
+        "StartResourceProviderAgentUpgradeOutput$UpgradeStartedAt": "<p>The date and time that the resource provider's agent upgrade started.</p>",
+        "StartResourceProviderMigrationOutput$MigrationStartedAt": "<p>The date and time that migration of the resource provider started.</p>",
+        "StartResourceProviderSyncOutput$SyncStartedAt": "<p>The date and time that synchronization of the resource provider's resource targets started.</p>"
+      }
+    },
+    "UntagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UntagResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateApplianceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateApplianceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateResourceProviderInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateResourceProviderInputAutoDeleteNotFoundTargetsAfterDaysInteger": {
+      "base": null,
+      "refs": {
+        "UpdateResourceProviderInput$AutoDeleteNotFoundTargetsAfterDays": "<p>The number of days after which resource targets with a status of <code>NOT_FOUND</code> are automatically deleted. Specify <code>-1</code> to disable automatic deletion.</p>"
+      }
+    },
+    "UpdateResourceProviderOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateResourceTargetInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateResourceTargetOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ValidationException": {
+      "base": "<p>The request contains invalid parameters.</p>",
+      "refs": {}
+    },
+    "VerifiedApplianceNodeList": {
+      "base": null,
+      "refs": {
+        "VerifyNodesOutput$VerifiedNodes": "<p>The verification results for the specified appliance nodes.</p>"
+      }
+    },
+    "VerifiedApplianceNodeListMember": {
+      "base": "<p>Contains the management status of a verified appliance node.</p>",
+      "refs": {
+        "VerifiedApplianceNodeList$member": null
+      }
+    },
+    "VerifyNodesInput": {
+      "base": null,
+      "refs": {}
+    },
+    "VerifyNodesOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "VmwareVmBackupConsistency": {
+      "base": null,
+      "refs": {
+        "ResourceTargetConfigurationForVmwareVm$BackupConsistency": "<p>The consistency behavior for the VMware virtual machine backup.</p>"
+      }
+    }
+  }
+}

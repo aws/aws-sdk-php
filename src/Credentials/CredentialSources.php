@@ -22,4 +22,5 @@ final class CredentialSources
     const PROFILE_LOGIN = 'profile_login';
     const CREDENTIAL_DAEMON = 'credential_daemon';
     const STS_ASSUME_ROLE_CREDENTIAL_DAEMON = 'sts_assume_role_credential_daemon';
+    const COGNITO_IDENTITY = 'cognito_identity';
 }

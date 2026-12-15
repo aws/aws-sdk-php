@@ -1,12 +1,6 @@
 {
     "version": "1.1",
     "parameters": {
-        "Region": {
-            "builtIn": "AWS::Region",
-            "required": false,
-            "documentation": "The AWS region used to dispatch the request.",
-            "type": "string"
-        },
         "UseDualStack": {
             "builtIn": "AWS::UseDualStack",
             "required": true,
@@ -25,6 +19,12 @@
             "builtIn": "SDK::Endpoint",
             "required": false,
             "documentation": "Override the endpoint used to send this request",
+            "type": "string"
+        },
+        "Region": {
+            "builtIn": "AWS::Region",
+            "required": false,
+            "documentation": "The AWS region used to dispatch the request.",
             "type": "string"
         }
     },
@@ -73,6 +73,21 @@
             ]
         },
         {
+            "fn": "stringEquals",
+            "argv": [
+                {
+                    "fn": "getAttr",
+                    "argv": [
+                        {
+                            "ref": "PartitionResult"
+                        },
+                        "name"
+                    ]
+                },
+                "aws-us-gov"
+            ]
+        },
+        {
             "fn": "booleanEquals",
             "argv": [
                 {
@@ -81,7 +96,7 @@
                         {
                             "ref": "PartitionResult"
                         },
-                        "supportsDualStack"
+                        "supportsFIPS"
                     ]
                 },
                 true
@@ -96,7 +111,7 @@
                         {
                             "ref": "PartitionResult"
                         },
-                        "supportsFIPS"
+                        "supportsDualStack"
                     ]
                 },
                 true
@@ -120,6 +135,24 @@
                 "url": {
                     "ref": "Endpoint"
                 },
+                "properties": {},
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}",
+                "properties": {},
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
+                "url": "https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}",
                 "properties": {},
                 "headers": {}
             },
@@ -155,26 +188,8 @@
         },
         {
             "conditions": [],
-            "endpoint": {
-                "url": "https://pca-connector-ad.{Region}.{PartitionResult#dualStackDnsSuffix}",
-                "properties": {},
-                "headers": {}
-            },
-            "type": "endpoint"
-        },
-        {
-            "conditions": [],
             "error": "DualStack is enabled but this partition does not support DualStack",
             "type": "error"
-        },
-        {
-            "conditions": [],
-            "endpoint": {
-                "url": "https://pca-connector-ad.{Region}.{PartitionResult#dnsSuffix}",
-                "properties": {},
-                "headers": {}
-            },
-            "type": "endpoint"
         },
         {
             "conditions": [],
@@ -183,6 +198,6 @@
         }
     ],
     "root": 2,
-    "nodeCount": 13,
-    "nodes": "/////wAAAAH/////AAAAAAAAAAwAAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAgAAAAGAAAABAAAAAcF9eEKAAAABQX14QgF9eEJAAAABAAAAAoAAAAJAAAABgX14QYF9eEHAAAABQAAAAsF9eEFAAAABgX14QQF9eEFAAAAAwX14QEAAAANAAAABAX14QIF9eED"
+    "nodeCount": 15,
+    "nodes": "/////wAAAAH/////AAAAAAAAAA4AAAADAAAAAQAAAAQF9eELAAAAAgAAAAUF9eELAAAAAwAAAAgAAAAGAAAABAAAAAcF9eEEAAAABwX14QUF9eEKAAAABAAAAAsAAAAJAAAABQX14QQAAAAKAAAABgX14QgF9eEJAAAABQX14QUAAAAMAAAABgAAAA0F9eEHAAAABwX14QYF9eEHAAAAAwX14QEAAAAPAAAABAX14QIF9eED"
 }

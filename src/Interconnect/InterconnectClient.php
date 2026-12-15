@@ -61,6 +61,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getEnvironment(array{id?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getEnvironmentAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getEnvironmentAsync(array{id?: string, ...} $args = [])
+ * @method \Aws\Result getPartnerAvailabilitySearch(array $args = [])
+ * @phpstan-method \Aws\Result getPartnerAvailabilitySearch(array{searchIdentifier?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getPartnerAvailabilitySearchAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getPartnerAvailabilitySearchAsync(array{searchIdentifier?: string, ...} $args = [])
  * @method \Aws\Result listAttachPoints(array $args = [])
  * @phpstan-method \Aws\Result listAttachPoints(array{environmentId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAttachPointsAsync(array $args = [])
@@ -101,10 +105,44 @@ use Aws\AwsClient;
  *     location?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listPartnerAvailabilitySearches(array $args = [])
+ * @phpstan-method \Aws\Result listPartnerAvailabilitySearches(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listPartnerAvailabilitySearchesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listPartnerAvailabilitySearchesAsync(array{maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \Aws\Result listTagsForResource(array $args = [])
  * @phpstan-method \Aws\Result listTagsForResource(array{arn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array{arn?: string, ...} $args = [])
+ * @method \Aws\Result startPartnerAvailabilitySearch(array $args = [])
+ * @phpstan-method \Aws\Result startPartnerAvailabilitySearch(array{
+ *     address?: array{
+ *         street?: string,
+ *         addressNumber?: string,
+ *         locality?: string,
+ *         region?: string,
+ *         postalCode?: string,
+ *         country?: string,
+ *         ...,
+ *     },
+ *     bandwidth?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise startPartnerAvailabilitySearchAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startPartnerAvailabilitySearchAsync(array{
+ *     address?: array{
+ *         street?: string,
+ *         addressNumber?: string,
+ *         locality?: string,
+ *         region?: string,
+ *         postalCode?: string,
+ *         country?: string,
+ *         ...,
+ *     },
+ *     bandwidth?: string,
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result tagResource(array $args = [])
  * @phpstan-method \Aws\Result tagResource(array{arn?: string, tags?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])

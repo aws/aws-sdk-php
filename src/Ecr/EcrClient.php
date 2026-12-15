@@ -53,9 +53,10 @@ use Aws\AwsClient;
  *     ecrRepositoryPrefix?: string,
  *     upstreamRegistryUrl?: string,
  *     registryId?: string,
- *     upstreamRegistry?: 'azure-container-registry'|'chainguard'|'docker-hub'|'ecr'|'ecr-public'|'github-container-registry'|'gitlab-container-registry'|'k8s'|'quay',
+ *     upstreamRegistry?: 'azure-container-registry'|'chainguard'|'docker-hub'|'ecr'|'ecr-public'|'ecr-public-premium'|'github-container-registry'|'gitlab-container-registry'|'k8s'|'quay',
  *     credentialArn?: string,
  *     customRoleArn?: string,
+ *     upstreamRoleArn?: string,
  *     upstreamRepositoryPrefix?: string,
  *     ...,
  * } $args = [])
@@ -64,9 +65,10 @@ use Aws\AwsClient;
  *     ecrRepositoryPrefix?: string,
  *     upstreamRegistryUrl?: string,
  *     registryId?: string,
- *     upstreamRegistry?: 'azure-container-registry'|'chainguard'|'docker-hub'|'ecr'|'ecr-public'|'github-container-registry'|'gitlab-container-registry'|'k8s'|'quay',
+ *     upstreamRegistry?: 'azure-container-registry'|'chainguard'|'docker-hub'|'ecr'|'ecr-public'|'ecr-public-premium'|'github-container-registry'|'gitlab-container-registry'|'k8s'|'quay',
  *     credentialArn?: string,
  *     customRoleArn?: string,
+ *     upstreamRoleArn?: string,
  *     upstreamRepositoryPrefix?: string,
  *     ...,
  * } $args = [])
@@ -499,9 +501,23 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result updatePullThroughCacheRule(array $args = [])
- * @phpstan-method \Aws\Result updatePullThroughCacheRule(array{registryId?: string, ecrRepositoryPrefix?: string, credentialArn?: string, customRoleArn?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result updatePullThroughCacheRule(array{
+ *     registryId?: string,
+ *     ecrRepositoryPrefix?: string,
+ *     credentialArn?: string,
+ *     customRoleArn?: string,
+ *     upstreamRoleArn?: string,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updatePullThroughCacheRuleAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise updatePullThroughCacheRuleAsync(array{registryId?: string, ecrRepositoryPrefix?: string, credentialArn?: string, customRoleArn?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updatePullThroughCacheRuleAsync(array{
+ *     registryId?: string,
+ *     ecrRepositoryPrefix?: string,
+ *     credentialArn?: string,
+ *     customRoleArn?: string,
+ *     upstreamRoleArn?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateRepositoryCreationTemplate(array $args = [])
  * @phpstan-method \Aws\Result updateRepositoryCreationTemplate(array{
  *     prefix?: string,

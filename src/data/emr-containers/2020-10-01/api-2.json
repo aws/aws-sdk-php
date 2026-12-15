@@ -1883,7 +1883,9 @@
         "securityConfigurationId":{"shape":"ResourceIdString"},
         "sessionEnabled":{"shape":"Boolean"},
         "schedulerConfiguration":{"shape":"SchedulerConfiguration"},
-        "schedulerStatus":{"shape":"SchedulerStatus"}
+        "schedulerStatus":{"shape":"SchedulerStatus"},
+        "stateDetails":{"shape":"String256"},
+        "failureReason":{"shape":"FailureReason"}
       }
     },
     "VirtualClusterArn":{
@@ -1898,7 +1900,10 @@
         "RUNNING",
         "TERMINATING",
         "TERMINATED",
-        "ARRESTED"
+        "ARRESTED",
+        "SUBMITTED",
+        "BOOTSTRAPPING",
+        "TERMINATED_WITH_ERRORS"
       ]
     },
     "VirtualClusterStates":{

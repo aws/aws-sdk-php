@@ -1,0 +1,2120 @@
+{
+  "version": "1.0",
+  "examples": {
+    "AcceptCurationProposal": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "clientToken": "5e2b8d14-6c3a-4f7e-9b1d-0a4c6e8f2b3d",
+          "curationProposalId": "cp-dc0af01d4ca5847e27d63a3e30a0c9c6",
+          "revisionId": "7f3c2a1e-9b4d-4e6f-8a0c-2d5e7b9f1a3c"
+        },
+        "output": {
+          "accessControl": "NO_ACL",
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetId": "cs-8e1f3a5c7b9d4e2f6a0c1b3d5e7f9a2b",
+          "createdAt": "2026-11-18T14:05:13Z",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "id": "cp-dc0af01d4ca5847e27d63a3e30a0c9c6",
+          "revisionId": "a9d1f3b5-7c2e-4a6b-8d0f-3e5a7c9b1d4f",
+          "status": "APPROVED",
+          "title": "Update 'orders' and 2 more entities, and 3 relationships",
+          "triggeringPolicies": [
+            {
+              "policyId": "pol-6b8d0f2a4c1e4b7d9a3c5e7f1b3d5a8c"
+            }
+          ],
+          "updatedAt": "2026-11-19T09:30:41Z"
+        },
+        "description": "The following example accepts a curation proposal that is waiting for review, using the revisionId from GetCurationProposal, so AWS Context applies its change set to the agent context.",
+        "id": "example-1",
+        "title": "Accept a curation proposal"
+      },
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "curationProposalId": "cp-dc0af01d4ca5847e27d63a3e30a0c9c6",
+          "revisionId": "0b2d4f6a-8c1e-4b3d-a5f7-9c1e3a5b7d9f"
+        },
+        "description": "The following example fails with a ConflictException because the proposal changed after the caller read it, so the revisionId in the request is no longer current.",
+        "id": "example-2",
+        "title": "Accept a curation proposal with a stale revision, which fails with ConflictException"
+      }
+    ],
+    "AgenticRetrieve": [
+      {
+        "input": {
+          "agentContextId": "ac-0123456789abcdef0123456789abcdef",
+          "messages": [
+            {
+              "content": "Which table holds customer order data?",
+              "role": "USER"
+            }
+          ],
+          "retrievalConfiguration": {
+            "maxIterations": 10
+          },
+          "sessionId": "sales-analytics-chat-0001"
+        },
+        "output": {
+          "retrievedContext": [
+            {
+              "entityType": "NODE",
+              "nodeId": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders",
+              "properties": {
+                "name": {
+                  "stringValue": "orders"
+                },
+                "aws:context:connection-arns": {
+                  "stringValue": "[\"arn:aws:context:us-east-1:111122223333:connection/conn-0123456789abcdef0123456789abcdef\"]"
+                },
+                "createdAt": {
+                  "stringValue": "2026-10-14T09:12:41Z"
+                },
+                "databaseName": {
+                  "stringValue": "sales_analytics"
+                },
+                "nodeType": {
+                  "stringValue": "AWS::CONTEXT::TABLE"
+                },
+                "tableArn": {
+                  "stringValue": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                },
+                "updatedAt": {
+                  "stringValue": "2026-10-14T09:12:41Z"
+                }
+              },
+              "summary": "AWS Glue table orders in the sales_analytics database."
+            }
+          ]
+        },
+        "description": "The following example asks which table holds customer orders and returns the retrieved context in a single response.",
+        "id": "example-1",
+        "title": "Retrieve context for a question about an agent context"
+      }
+    ],
+    "AgenticRetrieveStream": [
+      {
+        "input": {
+          "agentContextId": "ac-0123456789abcdef0123456789abcdef",
+          "messages": [
+            {
+              "content": "Which table holds customer order data?",
+              "role": "USER"
+            }
+          ],
+          "retrievalConfiguration": {
+            "maxIterations": 10
+          },
+          "sessionId": "sales-analytics-chat-0001"
+        },
+        "output": {
+          "stream": {
+            "result": {
+              "answer": "Customer order data is in the orders table in the sales_analytics database. Each row records an order_id, a customer_id, an order_date, and an order_total.",
+              "citations": [
+                {
+                  "endIndex": 74,
+                  "references": [
+                    {
+                      "nodeId": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders"
+                    }
+                  ],
+                  "startIndex": 26
+                }
+              ],
+              "retrievedContext": [
+                {
+                  "entityType": "NODE",
+                  "nodeId": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders",
+                  "properties": {
+                    "name": {
+                      "stringValue": "orders"
+                    },
+                    "aws:context:connection-arns": {
+                      "stringValue": "[\"arn:aws:context:us-east-1:111122223333:connection/conn-0123456789abcdef0123456789abcdef\"]"
+                    },
+                    "createdAt": {
+                      "stringValue": "2026-10-14T09:12:41Z"
+                    },
+                    "databaseName": {
+                      "stringValue": "sales_analytics"
+                    },
+                    "nodeType": {
+                      "stringValue": "AWS::CONTEXT::TABLE"
+                    },
+                    "tableArn": {
+                      "stringValue": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                    },
+                    "updatedAt": {
+                      "stringValue": "2026-10-14T09:12:41Z"
+                    }
+                  },
+                  "summary": "AWS Glue table orders in the sales_analytics database."
+                }
+              ]
+            }
+          }
+        },
+        "description": "The following example asks which table holds customer orders. The response is an event stream; this example shows only its final result event, which carries the answer, the retrieved context, and a citation.",
+        "id": "example-1",
+        "title": "Ask a question about an agent context"
+      }
+    ],
+    "AssociateCurationPolicy": [
+      {
+        "input": {
+          "agentContextId": "ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d",
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e"
+        },
+        "output": {
+          "agentContextId": "ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d",
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e"
+        },
+        "description": "The following example associates a curation policy with an agent context, which then enforces the policy's latest published version.",
+        "id": "example-1",
+        "title": "Associate a curation policy with an agent context"
+      }
+    ],
+    "CancelOntologyInduction": [
+      {
+        "input": {
+          "ontologyInductionId": "oi-9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b"
+        },
+        "output": {
+          "arn": "arn:aws:context:us-east-1:111122223333:ontology-induction/oi-9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b",
+          "id": "oi-9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b",
+          "status": "CANCELLED"
+        },
+        "description": "The following example cancels an ontology induction that is still INDUCING, so no ontology is created.",
+        "id": "example-1",
+        "title": "Cancel an ontology induction"
+      }
+    ],
+    "CancelTask": [
+      {
+        "input": {
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "taskId": "task-2c7f5e9a1d3b4a68b4e2f0c9d8a7e153"
+        },
+        "output": {
+          "type": "IMPORT_VERIFIED_QUERIES",
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53/task/task-2c7f5e9a1d3b4a68b4e2f0c9d8a7e153",
+          "createdAt": "2026-11-22T14:03:11Z",
+          "description": "Import verified sales queries",
+          "id": "task-2c7f5e9a1d3b4a68b4e2f0c9d8a7e153",
+          "inputConfiguration": {
+            "importVerifiedQueries": {
+              "documents": [
+                {
+                  "name": "verified-sales-queries.sql",
+                  "contentType": "SQL",
+                  "sizeBytes": 18432
+                }
+              ]
+            }
+          },
+          "statistics": {
+            "numberOfChangeSetsAutoApproved": 0,
+            "numberOfChangeSetsCreated": 1
+          },
+          "status": "CANCELLING",
+          "updatedAt": "2026-11-22T14:05:47Z"
+        },
+        "description": "The following example cancels a verified queries import task that is in progress, which moves it to CANCELLING.",
+        "id": "example-1",
+        "title": "Cancel a running task"
+      },
+      {
+        "input": {
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "taskId": "task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364"
+        },
+        "description": "The following example tries to cancel a task that is COMPLETED, which fails with ConflictException.",
+        "id": "example-2",
+        "title": "Cancel a task that has already completed, which fails with ConflictException"
+      }
+    ],
+    "CreateAgentContext": [
+      {
+        "input": {
+          "name": "sales-analytics",
+          "clientToken": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "connectionMappings": [
+            {
+              "connectionId": "conn-7b1e4d9a2c6f4b08a3e5d1c9f2a6b4e7",
+              "ontologyMappings": [
+                {
+                  "ontologyId": "arn:aws:context:us-east-1::ontology/data"
+                }
+              ],
+              "pathSegments": [
+                {
+                  "id": "sales",
+                  "level": "glueDatabase"
+                }
+              ]
+            }
+          ],
+          "description": "Sales pipeline and revenue tables for the analytics agents.",
+          "tags": {
+            "team": "sales-analytics"
+          }
+        },
+        "output": {
+          "name": "sales-analytics",
+          "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "connectionMappings": [
+            {
+              "type": "GLUE_DATA_CATALOG",
+              "connectionId": "arn:aws:context:us-east-1:111122223333:connection/conn-7b1e4d9a2c6f4b08a3e5d1c9f2a6b4e7",
+              "ontologyMappings": [
+                {
+                  "ontologyId": "arn:aws:context:us-east-1::ontology/data"
+                }
+              ],
+              "pathSegments": [
+                {
+                  "id": "sales",
+                  "level": "glueDatabase"
+                }
+              ]
+            }
+          ],
+          "createdAt": "2026-11-02T17:30:00Z",
+          "description": "Sales pipeline and revenue tables for the analytics agents.",
+          "encryptionConfig": {
+            "encryptionMode": "AWS_OWNED"
+          },
+          "entityResolutionConfig": {
+            "status": "ENABLED"
+          },
+          "id": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "status": "CREATING",
+          "traceAnalysisConfig": {
+            "includeContextAgentTraces": "ENABLED",
+            "status": "DISABLED"
+          },
+          "updatedAt": "2026-11-02T17:30:00Z",
+          "workforceSignInConfig": {
+            "status": "DISABLED"
+          }
+        },
+        "description": "The following example creates an agent context over one AWS Glue Data Catalog connection, scoped to the sales database and mapped to the AWS managed Data ontology.",
+        "id": "example-1",
+        "title": "Create an agent context"
+      }
+    ],
+    "CreateChangeSet": [
+      {
+        "input": {
+          "operations": [
+            {
+              "update": {
+                "entity": {
+                  "nodeId": "https://ontology.context.aws.dev/retrievalInstruction:default"
+                },
+                "properties": {
+                  "nodeType": {
+                    "stringValue": "AWS::CONTEXT::RETRIEVAL_INSTRUCTION"
+                  },
+                  "retrievalInstructionId": {
+                    "stringValue": "default"
+                  },
+                  "retrievalInstructionText": {
+                    "stringValue": "# Rules for every query\n- If two sources disagree, use the most recent one."
+                  }
+                }
+              }
+            }
+          ],
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "clientToken": "3d5f7a9c-1e2b-4d6f-8a0c-4e6b8d0f2a5c"
+        },
+        "output": {
+          "accessControl": "NO_ACL",
+          "id": "cs-5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4b",
+          "status": "PUBLISHED"
+        },
+        "description": "The following example creates or replaces the retrieval instructions of an agent context with one update operation on the fixed instructions node. No curation policy holds direct changes, so AWS Context applies the change set right away.",
+        "id": "example-1",
+        "title": "Create or replace the retrieval instructions"
+      },
+      {
+        "input": {
+          "operations": [
+            {
+              "put": {
+                "entity": {
+                  "edgeId": {
+                    "from": "concept:forecast-margin",
+                    "to": "concept:gross-margin"
+                  }
+                },
+                "properties": {
+                  "edgeType": {
+                    "stringValue": "AWS::CONTEXT::RELATED_TO"
+                  }
+                }
+              }
+            }
+          ],
+          "accessControlConfig": {
+            "accessControlList": [
+              {
+                "access": "ALLOW",
+                "principalId": "94a8f4e8-60d1-70a4-b2c3-1f5e9d7c3a20",
+                "principalType": "GROUP"
+              }
+            ]
+          },
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "clientToken": "6f8b0d2a-4c6e-4a8b-9d1f-5b7d9f1a3c6e"
+        },
+        "output": {
+          "accessControl": "ACL_RESTRICTED",
+          "id": "cs-7b9d1f3a5c6e4a8b0d2f4a6c8e0b1d3f",
+          "status": "PUBLISHED"
+        },
+        "description": "The following example adds a relationship between two existing concepts. Because the request specifies accessControlConfig, only members of the group can read the change set's operations, and the change set is ACL_RESTRICTED. The relationship itself is visible to anyone who can read both concepts. AWS Context applies the change set right away because no curation policy holds it.",
+        "id": "example-2",
+        "title": "Create a relationship in a change set that only one group can read"
+      }
+    ],
+    "CreateConnection": [
+      {
+        "input": {
+          "name": "sales-analytics",
+          "accessConfig": {
+            "iamRole": {
+              "roleArn": "arn:aws:iam::111122223333:role/ContextGlueReadRole"
+            }
+          },
+          "dataSource": {
+            "type": "GLUE_DATA_CATALOG",
+            "location": {
+              "arn": "arn:aws:glue:us-east-1:111122223333:catalog"
+            }
+          },
+          "ingestionConfig": {
+            "roleArn": "arn:aws:iam::111122223333:role/ContextIngestionRole"
+          },
+          "scope": {
+            "selectors": [
+              {
+                "path": [
+                  {
+                    "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                    "level": "glueCatalog"
+                  },
+                  {
+                    "id": "sales_db",
+                    "level": "glueDatabase"
+                  }
+                ]
+              }
+            ]
+          },
+          "tags": {
+            "team": "sales-analytics"
+          }
+        },
+        "output": {
+          "name": "sales-analytics",
+          "accessConfig": {
+            "iamRole": {
+              "roleArn": "arn:aws:iam::111122223333:role/ContextGlueReadRole"
+            }
+          },
+          "arn": "arn:aws:context:us-east-1:111122223333:connection/conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "createdAt": "2026-11-02T17:30:00Z",
+          "dataSource": {
+            "type": "GLUE_DATA_CATALOG",
+            "location": {
+              "arn": "arn:aws:glue:us-east-1:111122223333:catalog"
+            }
+          },
+          "id": "conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "ingestionConfig": {
+            "roleArn": "arn:aws:iam::111122223333:role/ContextIngestionRole"
+          },
+          "scope": {
+            "selectors": [
+              {
+                "path": [
+                  {
+                    "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                    "level": "glueCatalog"
+                  },
+                  {
+                    "id": "sales_db",
+                    "level": "glueDatabase"
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ACTIVE",
+          "updatedAt": "2026-11-02T17:30:00Z"
+        },
+        "description": "The following example creates a connection to the sales_db database in the AWS Glue Data Catalog of account 111122223333, with a role that AWS Context assumes to read the catalog and a role that the data producer assumes to push data. An AWS Glue Data Catalog connection is ACTIVE as soon as CreateConnection returns.",
+        "id": "example-1",
+        "title": "Create a connection to an AWS Glue Data Catalog"
+      }
+    ],
+    "CreateCurationPolicy": [
+      {
+        "input": {
+          "name": "hold-trace-analysis-changes",
+          "autoRejectAfterSeconds": 604800,
+          "description": "Holds changes that trace analysis generates for review before they are applied.",
+          "policyDocument": "forbid (\n    principal,\n    action == AWS::Context::Action::\"PublishChangeSet\",\n    resource is AWS::Context::ChangeSet\n)\nwhen { resource has generatedBy && resource.generatedBy == AWS::Context::Activity::\"TRACE_ANALYSIS\" };",
+          "tags": {
+            "team": "sales-analytics"
+          }
+        },
+        "output": {
+          "name": "hold-trace-analysis-changes",
+          "arn": "arn:aws:context:us-east-1:111122223333:curation-policy/pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "autoRejectAfterSeconds": 604800,
+          "createdAt": "2026-03-10T16:20:00Z",
+          "description": "Holds changes that trace analysis generates for review before they are applied.",
+          "id": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "policyDocument": "forbid (\n    principal,\n    action == AWS::Context::Action::\"PublishChangeSet\",\n    resource is AWS::Context::ChangeSet\n)\nwhen { resource has generatedBy && resource.generatedBy == AWS::Context::Activity::\"TRACE_ANALYSIS\" };",
+          "revisionId": "8f14e45f-ceea-4e7a-9b1d-2c3a4b5c6d7e",
+          "status": "DRAFT",
+          "updatedAt": "2026-03-10T16:20:00Z"
+        },
+        "description": "The following example creates a curation policy that holds change sets that trace analysis generates for review, and rejects a held proposal after 7 days without a decision.",
+        "id": "example-1",
+        "title": "Create a curation policy"
+      }
+    ],
+    "CreateCurationPolicyVersion": [
+      {
+        "input": {
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "revisionId": "8f14e45f-ceea-4e7a-9b1d-2c3a4b5c6d7e"
+        },
+        "output": {
+          "name": "hold-trace-analysis-changes",
+          "arn": "arn:aws:context:us-east-1:111122223333:curation-policy/pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "autoRejectAfterSeconds": 604800,
+          "createdAt": "2026-03-10T16:20:00Z",
+          "description": "Holds changes that trace analysis generates for review before they are applied.",
+          "id": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "lastPublishedVersion": "1",
+          "policyDocument": "forbid (\n    principal,\n    action == AWS::Context::Action::\"PublishChangeSet\",\n    resource is AWS::Context::ChangeSet\n)\nwhen { resource has generatedBy && resource.generatedBy == AWS::Context::Activity::\"TRACE_ANALYSIS\" };",
+          "revisionId": "e3a5c7b9-1d4f-4b6a-8c2e-9f0b1d3a5c7e",
+          "status": "ACTIVE",
+          "updatedAt": "2026-03-10T16:45:00Z"
+        },
+        "description": "The following example publishes the working copy of a draft curation policy as version 1, so the agent contexts associated with the policy start enforcing it.",
+        "id": "example-1",
+        "title": "Publish a curation policy"
+      }
+    ],
+    "CreateOntology": [
+      {
+        "input": {
+          "name": "sales-analytics",
+          "clientToken": "3f1c9a2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+          "description": "Customers and the orders they place.",
+          "source": "@prefix ex: <http://example.com/sales#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<http://example.com/sales> a owl:Ontology .\n\nex:Customer a owl:Class ;\n  rdfs:label \"Customer\" ;\n  rdfs:comment \"A person or company that places orders.\" .\n\nex:Order a owl:Class ;\n  rdfs:label \"Order\" ;\n  rdfs:comment \"A purchase that a customer places.\" .\n\nex:customerId a owl:DatatypeProperty ;\n  rdfs:domain ex:Customer ;\n  rdfs:range xsd:string .\n\nex:orderId a owl:DatatypeProperty ;\n  rdfs:domain ex:Order ;\n  rdfs:range xsd:string .\n\nex:placedOrder a owl:ObjectProperty ;\n  rdfs:label \"placed order\" ;\n  rdfs:domain ex:Customer ;\n  rdfs:range ex:Order .\n",
+          "sourceFormat": "TURTLE",
+          "tags": {
+            "team": "analytics"
+          }
+        },
+        "output": {
+          "version": "1.0.0",
+          "name": "sales-analytics",
+          "arn": "arn:aws:context:us-east-1:111122223333:ontology/ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d",
+          "description": "Customers and the orders they place.",
+          "id": "ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d",
+          "updatedAt": "2026-11-02T17:45:10Z"
+        },
+        "description": "The following example creates an ontology from a Turtle (OWL) document that defines customers, orders, and the relationship between them.",
+        "id": "example-1",
+        "title": "Create an ontology"
+      }
+    ],
+    "DeleteAgentContext": [
+      {
+        "input": {
+          "agentContextId": "ac-8d2b6f1e4a9c4e37b5d0a2c8f6e1b394"
+        },
+        "output": {},
+        "description": "The following example deletes the agent context ac-8d2b6f1e4a9c4e37b5d0a2c8f6e1b394; deletion is asynchronous, and the agent context no longer appears in GetAgentContext or ListAgentContexts as soon as deletion starts.",
+        "id": "example-1",
+        "title": "Delete an agent context"
+      }
+    ],
+    "DeleteConnection": [
+      {
+        "input": {
+          "connectionId": "conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b"
+        },
+        "output": {},
+        "description": "The following example deletes the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b, which no agent context uses.",
+        "id": "example-1",
+        "title": "Delete a connection"
+      }
+    ],
+    "DeleteCurationPolicy": [
+      {
+        "input": {
+          "curationPolicyId": "pol-9b2d4f6a8c0e4b1d3f5a7c9e1b3d5f7a"
+        },
+        "output": {},
+        "description": "The following example deletes a curation policy that isn't associated with any agent context.",
+        "id": "example-1",
+        "title": "Delete a curation policy"
+      },
+      {
+        "input": {
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e"
+        },
+        "description": "The following example fails because the curation policy is still associated with an agent context; disassociate it with DisassociateCurationPolicy first.",
+        "id": "example-2",
+        "title": "Delete a curation policy that is still associated with an agent context, which fails with ConflictException"
+      }
+    ],
+    "DeleteOntology": [
+      {
+        "input": {
+          "ontologyId": "ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d"
+        },
+        "output": {},
+        "description": "The following example deletes an ontology and all of its versions.",
+        "id": "example-1",
+        "title": "Delete an ontology"
+      },
+      {
+        "input": {
+          "ontologyId": "ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d"
+        },
+        "description": "The following example fails with ConflictException because an agent context still maps the ontology; remove the ontology from the agent context's connection mappings with UpdateAgentContext, then retry.",
+        "id": "example-2",
+        "title": "Delete an ontology that an agent context maps, which fails with ConflictException"
+      }
+    ],
+    "DeleteOntologyInduction": [
+      {
+        "input": {
+          "ontologyInductionId": "oi-9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b"
+        },
+        "output": {},
+        "description": "The following example deletes a CANCELLED ontology induction.",
+        "id": "example-1",
+        "title": "Delete an ontology induction"
+      },
+      {
+        "input": {
+          "ontologyInductionId": "oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b"
+        },
+        "description": "The following example fails with ConflictException because the induction's ontology is still a DRAFT; to delete the draft ontology and its induction together, call DeleteOntology.",
+        "id": "example-2",
+        "title": "Delete an ontology induction whose ontology is a draft, which fails with ConflictException"
+      }
+    ],
+    "DeleteResourcePolicy": [
+      {
+        "input": {
+          "expectedRevisionId": "9a4f2c6e-1d8b-4b3a-a7e5-0c2d6f8b1e49",
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53"
+        },
+        "output": {},
+        "description": "The following example removes the resource-based policy from an agent context, only if the stored policy is still at the given revision.",
+        "id": "example-1",
+        "title": "Remove the resource-based policy from an agent context"
+      }
+    ],
+    "DisassociateCurationPolicy": [
+      {
+        "input": {
+          "agentContextId": "ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d",
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e"
+        },
+        "output": {},
+        "description": "The following example disassociates a curation policy from an agent context, so the agent context stops enforcing it.",
+        "id": "example-1",
+        "title": "Disassociate a curation policy from an agent context"
+      }
+    ],
+    "ExecuteSql": [
+      {
+        "input": {
+          "agentContextId": "ac-0123456789abcdef0123456789abcdef",
+          "connectionId": "conn-0123456789abcdef0123456789abcdef",
+          "query": {
+            "sql": {
+              "statement": "SELECT \"sales_region\", SUM(\"order_total\") AS \"total_sales\" FROM \"arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders\" GROUP BY \"sales_region\" ORDER BY \"total_sales\" DESC LIMIT 3",
+              "tables": [
+                {
+                  "glueTableArn": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                }
+              ]
+            }
+          }
+        },
+        "output": {
+          "columnMetadata": [
+            {
+              "name": "sales_region",
+              "type": "VARCHAR",
+              "nullable": true,
+              "typeName": "Utf8"
+            },
+            {
+              "name": "total_sales",
+              "type": "DECIMAL",
+              "nullable": true,
+              "precision": 22,
+              "scale": 2,
+              "typeName": "Decimal(22, 2, 128)"
+            }
+          ],
+          "rows": [
+            {
+              "values": [
+                {
+                  "stringValue": "West"
+                },
+                {
+                  "stringValue": "1284503.75"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "stringValue": "East"
+                },
+                {
+                  "stringValue": "1176220.40"
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "stringValue": "Central Europe"
+                },
+                {
+                  "stringValue": "843019.12"
+                }
+              ]
+            }
+          ]
+        },
+        "description": "The following example totals order value by sales region from an AWS Glue table that a connection in the agent context links, and returns the top three sales regions.",
+        "id": "example-1",
+        "title": "Run a SQL query"
+      },
+      {
+        "input": {
+          "agentContextId": "ac-0123456789abcdef0123456789abcdef",
+          "connectionId": "conn-fedcba9876543210fedcba9876543210",
+          "query": {
+            "sql": {
+              "statement": "SELECT \"order_id\" FROM \"arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders\" LIMIT 10",
+              "tables": [
+                {
+                  "glueTableArn": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                }
+              ]
+            }
+          }
+        },
+        "description": "The following example fails with ResourceNotFoundException because the connection isn't linked to the agent context.",
+        "id": "example-2",
+        "title": "Run a SQL query on a connection that isn't linked, which fails with ResourceNotFoundException"
+      }
+    ],
+    "GetAgentContext": [
+      {
+        "input": {
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53"
+        },
+        "output": {
+          "name": "sales-analytics",
+          "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "connectionMappings": [
+            {
+              "type": "GLUE_DATA_CATALOG",
+              "connectionId": "arn:aws:context:us-east-1:111122223333:connection/conn-7b1e4d9a2c6f4b08a3e5d1c9f2a6b4e7",
+              "ontologyMappings": [
+                {
+                  "ontologyId": "arn:aws:context:us-east-1::ontology/data"
+                }
+              ],
+              "pathSegments": [
+                {
+                  "id": "sales",
+                  "level": "glueDatabase"
+                }
+              ]
+            }
+          ],
+          "createdAt": "2026-11-02T17:30:00Z",
+          "description": "Sales pipeline and revenue tables for the analytics agents.",
+          "encryptionConfig": {
+            "encryptionMode": "AWS_OWNED"
+          },
+          "entityResolutionConfig": {
+            "status": "ENABLED"
+          },
+          "id": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "status": "ACTIVE",
+          "traceAnalysisConfig": {
+            "includeContextAgentTraces": "ENABLED",
+            "status": "DISABLED"
+          },
+          "updatedAt": "2026-11-02T17:42:15Z",
+          "workforceSignInConfig": {
+            "status": "DISABLED"
+          }
+        },
+        "description": "The following example returns the configuration and status of the agent context ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53.",
+        "id": "example-1",
+        "title": "Get an agent context"
+      }
+    ],
+    "GetChangeSet": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetId": "cs-6d8f0b2c4e1a4c7d9f3b5e7a9c1d3f5b"
+        },
+        "output": {
+          "accessControl": "NO_ACL",
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetVersion": 1,
+          "createdAt": "2026-11-18T14:05:12Z",
+          "generatedBy": "ONTOLOGY_GROUNDING",
+          "id": "cs-6d8f0b2c4e1a4c7d9f3b5e7a9c1d3f5b",
+          "status": "PENDING",
+          "updatedAt": "2026-11-18T14:05:12Z"
+        },
+        "description": "The following example returns the metadata of a change set that ontology grounding produced and that a curation policy holds for review, including the changeSetVersion to pass to UpdateChangeSet.",
+        "id": "example-1",
+        "title": "Get a change set"
+      }
+    ],
+    "GetConnection": [
+      {
+        "input": {
+          "connectionId": "conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b"
+        },
+        "output": {
+          "name": "sales-analytics",
+          "accessConfig": {
+            "iamRole": {
+              "roleArn": "arn:aws:iam::111122223333:role/ContextGlueReadRole"
+            }
+          },
+          "arn": "arn:aws:context:us-east-1:111122223333:connection/conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "createdAt": "2026-11-02T17:30:00Z",
+          "dataSource": {
+            "type": "GLUE_DATA_CATALOG",
+            "location": {
+              "arn": "arn:aws:glue:us-east-1:111122223333:catalog"
+            }
+          },
+          "id": "conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "ingestionConfig": {
+            "roleArn": "arn:aws:iam::111122223333:role/ContextIngestionRole"
+          },
+          "scope": {
+            "selectors": [
+              {
+                "path": [
+                  {
+                    "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                    "level": "glueCatalog"
+                  },
+                  {
+                    "id": "sales_db",
+                    "level": "glueDatabase"
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ACTIVE",
+          "updatedAt": "2026-11-02T17:30:00Z"
+        },
+        "description": "The following example returns the configuration and status of the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b.",
+        "id": "example-1",
+        "title": "Get a connection"
+      }
+    ],
+    "GetCurationPolicy": [
+      {
+        "input": {
+          "version": "1",
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e"
+        },
+        "output": {
+          "name": "hold-trace-analysis-changes",
+          "arn": "arn:aws:context:us-east-1:111122223333:curation-policy/pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "autoRejectAfterSeconds": 604800,
+          "createdAt": "2026-03-10T16:20:00Z",
+          "description": "Holds changes that trace analysis generates for review before they are applied.",
+          "id": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "lastPublishedVersion": "1",
+          "policyDocument": "forbid (\n    principal,\n    action == AWS::Context::Action::\"PublishChangeSet\",\n    resource is AWS::Context::ChangeSet\n)\nwhen { resource has generatedBy && resource.generatedBy == AWS::Context::Activity::\"TRACE_ANALYSIS\" };",
+          "revisionId": "e3a5c7b9-1d4f-4b6a-8c2e-9f0b1d3a5c7e",
+          "status": "ACTIVE",
+          "updatedAt": "2026-03-10T16:45:00Z"
+        },
+        "description": "The following example returns version 1 of a curation policy, including the Cedar policy document that the associated agent contexts enforce.",
+        "id": "example-1",
+        "title": "Get a published version of a curation policy"
+      }
+    ],
+    "GetCurationProposal": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "curationProposalId": "cp-dc0af01d4ca5847e27d63a3e30a0c9c6"
+        },
+        "output": {
+          "accessControl": "NO_ACL",
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetId": "cs-8e1f3a5c7b9d4e2f6a0c1b3d5e7f9a2b",
+          "createdAt": "2026-11-18T14:05:13Z",
+          "expiresAt": "2026-11-25T14:05:13Z",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "id": "cp-dc0af01d4ca5847e27d63a3e30a0c9c6",
+          "revisionId": "7f3c2a1e-9b4d-4e6f-8a0c-2d5e7b9f1a3c",
+          "status": "PENDING_REVIEW",
+          "title": "Update 'orders' and 2 more entities, and 3 relationships",
+          "triggeringPolicies": [
+            {
+              "policyId": "pol-6b8d0f2a4c1e4b7d9a3c5e7f1b3d5a8c"
+            }
+          ],
+          "updatedAt": "2026-11-18T14:05:13Z"
+        },
+        "description": "The following example returns a curation proposal that a curation policy held for review, including the revisionId to pass when you accept or reject it.",
+        "id": "example-1",
+        "title": "Get a curation proposal"
+      }
+    ],
+    "GetOntology": [
+      {
+        "input": {
+          "ontologyId": "ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d",
+          "sourceFormat": "TURTLE"
+        },
+        "output": {
+          "version": "1.0.0",
+          "name": "sales-analytics",
+          "arn": "arn:aws:context:us-east-1:111122223333:ontology/ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d",
+          "createdAt": "2026-11-02T17:45:10Z",
+          "derivationVersion": "owl-derivation-3",
+          "description": "Customers and the orders they place.",
+          "id": "ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d",
+          "publishedAt": "2026-11-02T17:45:10Z",
+          "source": "@prefix ex: <http://example.com/sales#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<http://example.com/sales> a owl:Ontology .\n\nex:Customer a owl:Class ;\n  rdfs:label \"Customer\" ;\n  rdfs:comment \"A person or company that places orders.\" .\n\nex:Order a owl:Class ;\n  rdfs:label \"Order\" ;\n  rdfs:comment \"A purchase that a customer places.\" .\n\nex:customerId a owl:DatatypeProperty ;\n  rdfs:domain ex:Customer ;\n  rdfs:range xsd:string .\n\nex:orderId a owl:DatatypeProperty ;\n  rdfs:domain ex:Order ;\n  rdfs:range xsd:string .\n\nex:placedOrder a owl:ObjectProperty ;\n  rdfs:label \"placed order\" ;\n  rdfs:domain ex:Customer ;\n  rdfs:range ex:Order .\n",
+          "sourceFormat": "TURTLE",
+          "status": "PUBLISHED",
+          "updatedAt": "2026-11-02T17:45:10Z"
+        },
+        "description": "The following example returns the current default version of an ontology, with its Turtle source document in place of the template.",
+        "id": "example-1",
+        "title": "Get an ontology and its source document"
+      }
+    ],
+    "GetOntologyInduction": [
+      {
+        "input": {
+          "ontologyInductionId": "oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b"
+        },
+        "output": {
+          "arn": "arn:aws:context:us-east-1:111122223333:ontology-induction/oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+          "createdAt": "2026-11-04T16:20:05Z",
+          "id": "oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+          "inputConfig": {
+            "documents": [
+              {
+                "name": "catalog-overview.md",
+                "contentType": "MARKDOWN",
+                "sizeBytes": 143
+              }
+            ]
+          },
+          "ontologyArn": "arn:aws:context:us-east-1:111122223333:ontology/ont-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+          "ontologyDescription": "Books, authors, members, and loans for a lending library.",
+          "ontologyId": "ont-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+          "ontologyName": "library-catalog",
+          "prompt": "Model books, authors, library members, and loans. Give every type a stable identifier.",
+          "status": "DRAFT",
+          "updatedAt": "2026-11-04T16:23:41Z"
+        },
+        "description": "The following example returns an ontology induction that has finished and created a DRAFT ontology.",
+        "id": "example-1",
+        "title": "Get an ontology induction"
+      }
+    ],
+    "GetResourcePolicy": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53"
+        },
+        "output": {
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowAnalyticsAccountRead\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::444455556666:root\"},\"Action\":[\"context:SearchAgentContext\",\"context:TraverseAgentContext\"],\"Resource\":\"arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53\"}]}",
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "revisionId": "3c7e1a9f-2b4d-4e6a-8f0c-5d9b1e3a7c2f"
+        },
+        "description": "The following example returns the resource-based policy attached to an agent context, with the revision ID to pass to PutResourcePolicy or DeleteResourcePolicy.",
+        "id": "example-1",
+        "title": "Get the resource-based policy of an agent context"
+      },
+      {
+        "input": {
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-8d2b6f1e4a9c4e37b5d0a2c8f6e1b394"
+        },
+        "description": "The following example shows the ResourceNotFoundException returned when no resource-based policy is attached to the agent context.",
+        "id": "example-2",
+        "title": "Get the policy of an agent context that has none, which fails with ResourceNotFoundException"
+      }
+    ],
+    "GetTask": [
+      {
+        "input": {
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "taskId": "task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364"
+        },
+        "output": {
+          "type": "IMPORT_DATA_DICTIONARY",
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53/task/task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364",
+          "createdAt": "2026-11-20T17:42:05Z",
+          "description": "Import the sales data dictionary",
+          "id": "task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364",
+          "inputConfiguration": {
+            "importDataDictionary": {
+              "documents": [
+                {
+                  "name": "sales-columns.csv",
+                  "contentType": "CSV",
+                  "sizeBytes": 140
+                }
+              ]
+            }
+          },
+          "outputs": [
+            {
+              "changeSet": {
+                "changeSetId": "cs-8a1f3d5c7e9b4f2a6c0d8e4b1a9f7c35"
+              }
+            },
+            {
+              "changeSet": {
+                "changeSetId": "cs-4d9e2b7a5c1f4e83a7b6d0c3f9e2a518"
+              }
+            }
+          ],
+          "statistics": {
+            "numberOfChangeSetsAutoApproved": 0,
+            "numberOfChangeSetsCreated": 2
+          },
+          "status": "COMPLETED",
+          "updatedAt": "2026-11-20T17:48:51Z"
+        },
+        "description": "The following example gets a data dictionary import task that has completed and lists the change sets that it created.",
+        "id": "example-1",
+        "title": "Get a completed task"
+      }
+    ],
+    "ListAgentContexts": [
+      {
+        "input": {
+          "maxResults": 10
+        },
+        "output": {
+          "items": [
+            {
+              "name": "sales-analytics",
+              "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+              "createdAt": "2026-11-02T17:30:00Z",
+              "description": "Sales pipeline and revenue tables for the analytics agents.",
+              "id": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+              "status": "ACTIVE",
+              "updatedAt": "2026-11-02T17:42:15Z",
+              "workforceSignInConfig": {
+                "status": "DISABLED"
+              }
+            },
+            {
+              "name": "support-knowledge",
+              "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-8d2b6f1e4a9c4e37b5d0a2c8f6e1b394",
+              "createdAt": "2026-10-20T09:15:00Z",
+              "id": "ac-8d2b6f1e4a9c4e37b5d0a2c8f6e1b394",
+              "status": "ACTIVE",
+              "updatedAt": "2026-10-28T14:05:30Z",
+              "workforceSignInConfig": {
+                "status": "DISABLED"
+              }
+            }
+          ]
+        },
+        "description": "The following example lists the agent contexts in the account.",
+        "id": "example-1",
+        "title": "List agent contexts"
+      }
+    ],
+    "ListChangeSetOperations": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetId": "cs-6d8f0b2c4e1a4c7d9f3b5e7a9c1d3f5b",
+          "maxResults": 25
+        },
+        "output": {
+          "items": [
+            {
+              "put": {
+                "entity": {
+                  "edgeId": {
+                    "from": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_db%2Forders",
+                    "to": "iri:https://example.com/ontology/sales%23Order"
+                  }
+                },
+                "properties": {
+                  "edgeType": {
+                    "stringValue": "MAPPED_TO"
+                  }
+                }
+              }
+            },
+            {
+              "put": {
+                "entity": {
+                  "edgeId": {
+                    "from": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_db%252Forders:order_total",
+                    "to": "iri:https://example.com/ontology/sales%23orderTotal"
+                  }
+                },
+                "properties": {
+                  "edgeType": {
+                    "stringValue": "MAPPED_TO"
+                  }
+                }
+              }
+            },
+            {
+              "put": {
+                "entity": {
+                  "edgeId": {
+                    "from": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_db%252Forders:region_code",
+                    "to": "iri:https://example.com/ontology/sales%23salesRegion"
+                  }
+                },
+                "properties": {
+                  "edgeType": {
+                    "stringValue": "MAPPED_TO"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "description": "The following example returns the operations in a change set that ontology grounding produced for one table: a link from the table to an ontology class, and a link from each of two columns to an ontology property.",
+        "id": "example-1",
+        "title": "List the operations in a change set"
+      }
+    ],
+    "ListChangeSets": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "maxResults": 2,
+          "status": "PUBLISHED"
+        },
+        "output": {
+          "items": [
+            {
+              "accessControl": "NO_ACL",
+              "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+              "createdAt": "2026-11-20T16:02:55Z",
+              "generatedBy": "DATA_SOURCE_INGESTION",
+              "id": "cs-9c1e3a5b7d0f4b2d6e8a0c2f4b6d8e1a",
+              "status": "PUBLISHED",
+              "updatedAt": "2026-11-20T16:02:56Z"
+            },
+            {
+              "accessControl": "ACL_RESTRICTED",
+              "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+              "createdAt": "2026-11-16T03:00:04Z",
+              "generatedBy": "DIRECT_MODIFICATION",
+              "id": "cs-7b9d1f3a5c6e4a8b0d2f4a6c8e0b1d3f",
+              "status": "PUBLISHED",
+              "updatedAt": "2026-11-16T03:00:06Z"
+            }
+          ],
+          "nextToken": "AgV4EXAMPLEnextTokenListChangeSets0001"
+        },
+        "description": "The following example lists an agent context's published change sets, newest first, two per page.",
+        "id": "example-1",
+        "title": "List published change sets"
+      }
+    ],
+    "ListConnections": [
+      {
+        "input": {
+          "maxResults": 10
+        },
+        "output": {
+          "items": [
+            {
+              "name": "sales-analytics",
+              "type": "GLUE_DATA_CATALOG",
+              "arn": "arn:aws:context:us-east-1:111122223333:connection/conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+              "createdAt": "2026-11-02T17:30:00Z",
+              "dataSource": {
+                "type": "GLUE_DATA_CATALOG",
+                "location": {
+                  "arn": "arn:aws:glue:us-east-1:111122223333:catalog"
+                }
+              },
+              "id": "conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+              "scope": {
+                "selectors": [
+                  {
+                    "path": [
+                      {
+                        "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                        "level": "glueCatalog"
+                      },
+                      {
+                        "id": "sales_db",
+                        "level": "glueDatabase"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "status": "ACTIVE",
+              "updatedAt": "2026-11-02T17:30:00Z"
+            },
+            {
+              "name": "support-knowledge-base",
+              "type": "BEDROCK_KNOWLEDGE_BASE",
+              "arn": "arn:aws:context:us-east-1:111122223333:connection/conn-c9d0e1f2a3b44c5d9e6f7a8b9c0d1e2f",
+              "createdAt": "2026-10-20T09:15:00Z",
+              "dataSource": {
+                "type": "BEDROCK_KNOWLEDGE_BASE",
+                "location": {
+                  "arn": "arn:aws:bedrock:us-east-1:111122223333:knowledge-base/KBEXAMPLE1"
+                }
+              },
+              "id": "conn-c9d0e1f2a3b44c5d9e6f7a8b9c0d1e2f",
+              "status": "ACTIVE",
+              "updatedAt": "2026-10-20T09:15:00Z"
+            }
+          ]
+        },
+        "description": "The following example lists the connections in the account, most recently updated first.",
+        "id": "example-1",
+        "title": "List connections"
+      }
+    ],
+    "ListCurationPolicies": [
+      {
+        "input": {
+          "maxResults": 10
+        },
+        "output": {
+          "items": [
+            {
+              "name": "hold-trace-analysis-changes",
+              "arn": "arn:aws:context:us-east-1:111122223333:curation-policy/pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+              "autoRejectAfterSeconds": 604800,
+              "createdAt": "2026-03-10T16:20:00Z",
+              "id": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+              "lastPublishedVersion": "1",
+              "revisionId": "e3a5c7b9-1d4f-4b6a-8c2e-9f0b1d3a5c7e",
+              "status": "ACTIVE",
+              "updatedAt": "2026-03-10T16:45:00Z"
+            },
+            {
+              "name": "hold-ontology-changes",
+              "arn": "arn:aws:context:us-east-1:111122223333:curation-policy/pol-9b2d4f6a8c0e4b1d3f5a7c9e1b3d5f7a",
+              "createdAt": "2026-02-02T11:05:00Z",
+              "id": "pol-9b2d4f6a8c0e4b1d3f5a7c9e1b3d5f7a",
+              "revisionId": "2c9b7e1a-4d3f-4a8b-b6c5-1e0f9d8c7b6a",
+              "status": "DRAFT",
+              "updatedAt": "2026-02-02T11:05:00Z"
+            }
+          ]
+        },
+        "description": "The following example lists the curation policies in the account, one published and one still a draft.",
+        "id": "example-1",
+        "title": "List the curation policies in your account"
+      }
+    ],
+    "ListCurationProposals": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "maxResults": 25,
+          "status": "PENDING_REVIEW"
+        },
+        "output": {
+          "items": [
+            {
+              "accessControl": "NO_ACL",
+              "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+              "changeSetId": "cs-8e1f3a5c7b9d4e2f6a0c1b3d5e7f9a2b",
+              "createdAt": "2026-11-18T14:05:13Z",
+              "expiresAt": "2026-11-25T14:05:13Z",
+              "generatedBy": "DATA_SOURCE_INGESTION",
+              "id": "cp-dc0af01d4ca5847e27d63a3e30a0c9c6",
+              "revisionId": "7f3c2a1e-9b4d-4e6f-8a0c-2d5e7b9f1a3c",
+              "status": "PENDING_REVIEW",
+              "title": "Update 'orders' and 2 more entities, and 3 relationships",
+              "updatedAt": "2026-11-18T14:05:13Z"
+            },
+            {
+              "accessControl": "NO_ACL",
+              "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+              "changeSetId": "cs-2d4f6a8c0e1b3d5f7a9c1e3b5d7f9a0c",
+              "createdAt": "2026-11-17T22:41:31Z",
+              "expiresAt": "2026-11-24T22:41:31Z",
+              "generatedBy": "DATA_SOURCE_INGESTION",
+              "id": "cp-1331654b3cbad6b265e09a4588a4e32f",
+              "revisionId": "c4e6a8b0-2d1f-4a3c-9e5b-7d9f1b3a5c7e",
+              "status": "PENDING_REVIEW",
+              "title": "Update 'customers' and 1 more entity, and 1 relationship",
+              "updatedAt": "2026-11-17T22:41:31Z"
+            }
+          ]
+        },
+        "description": "The following example lists the curation proposals of an agent context that are waiting for a curator's decision, newest first.",
+        "id": "example-1",
+        "title": "List the curation proposals waiting for review"
+      }
+    ],
+    "ListOntologies": [
+      {
+        "input": {
+          "maxResults": 50
+        },
+        "output": {
+          "items": [
+            {
+              "name": "product-catalog",
+              "arn": "arn:aws:context:us-east-1:111122223333:ontology/ont-2c4e6a8b0d1f4a3c5e7a9b1d3f5a7c9e",
+              "defaultVersion": "1.0.0",
+              "edgeTypeCount": 3,
+              "id": "ont-2c4e6a8b0d1f4a3c5e7a9b1d3f5a7c9e",
+              "nodeTypeCount": 4,
+              "ontologyInductionId": "oi-2c4e6a8b0d1f4a3c5e7a9b1d3f5a7c9e",
+              "publishedAt": "2026-11-01T08:30:00Z",
+              "status": "PUBLISHED",
+              "updatedAt": "2026-11-01T08:30:00Z"
+            },
+            {
+              "name": "sales-analytics",
+              "arn": "arn:aws:context:us-east-1:111122223333:ontology/ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d",
+              "defaultVersion": "1.0.0",
+              "description": "Customers and the orders they place.",
+              "edgeTypeCount": 1,
+              "id": "ont-7d3e9a1c5b2f4e8a9c0d1e2f3a4b5c6d",
+              "nodeTypeCount": 2,
+              "publishedAt": "2026-11-02T17:45:10Z",
+              "status": "PUBLISHED",
+              "updatedAt": "2026-11-02T17:45:10Z"
+            }
+          ]
+        },
+        "description": "The following example lists the ontologies in the account: one created with CreateOntology and one created by an ontology induction and then published.",
+        "id": "example-1",
+        "title": "List ontologies"
+      }
+    ],
+    "ListOntologyInductions": [
+      {
+        "input": {
+          "maxResults": 50
+        },
+        "output": {
+          "items": [
+            {
+              "arn": "arn:aws:context:us-east-1:111122223333:ontology-induction/oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+              "createdAt": "2026-11-04T16:20:05Z",
+              "id": "oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+              "ontologyArn": "arn:aws:context:us-east-1:111122223333:ontology/ont-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+              "ontologyDescription": "Books, authors, members, and loans for a lending library.",
+              "ontologyId": "ont-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+              "ontologyName": "library-catalog",
+              "status": "DRAFT",
+              "updatedAt": "2026-11-04T16:23:41Z"
+            },
+            {
+              "arn": "arn:aws:context:us-east-1:111122223333:ontology-induction/oi-9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b",
+              "createdAt": "2026-11-03T09:12:44Z",
+              "id": "oi-9e8d7c6b5a4f4e3d8c2b1a0f9e8d7c6b",
+              "ontologyName": "support-tickets",
+              "status": "CANCELLED",
+              "updatedAt": "2026-11-03T09:13:44Z"
+            }
+          ]
+        },
+        "description": "The following example lists the ontology inductions in the account: one that created a DRAFT ontology and one that was cancelled.",
+        "id": "example-1",
+        "title": "List ontology inductions"
+      }
+    ],
+    "ListTagsForResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d"
+        },
+        "output": {
+          "tags": {
+            "environment": "production",
+            "team": "sales-analytics"
+          }
+        },
+        "description": "The following example lists the tags on the agent context ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d.",
+        "id": "example-1",
+        "title": "List the tags on an agent context"
+      }
+    ],
+    "ListTasks": [
+      {
+        "input": {
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "maxResults": 10
+        },
+        "output": {
+          "items": [
+            {
+              "type": "IMPORT_ONTOLOGY",
+              "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+              "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53/task/task-91d4a7e2c3b84f6a9e1d5c7b2a8f0e46",
+              "createdAt": "2026-11-21T09:15:30Z",
+              "id": "task-91d4a7e2c3b84f6a9e1d5c7b2a8f0e46",
+              "statistics": {
+                "numberOfChangeSetsAutoApproved": 0,
+                "numberOfChangeSetsCreated": 0
+              },
+              "status": "FAILED",
+              "statusMessage": "Imported 0 of 1 ontologies. Failed: arn:aws:context:us-east-1:111122223333:ontology/ont-5b8e1f4a9c2d4e7fb3a6c0d9e8f1a274 (this ontology version is already imported into the graph)",
+              "statusReasonCode": "ONTOLOGY_ALREADY_IMPORTED",
+              "updatedAt": "2026-11-21T09:16:02Z"
+            },
+            {
+              "type": "IMPORT_DATA_DICTIONARY",
+              "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+              "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53/task/task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364",
+              "createdAt": "2026-11-20T17:42:05Z",
+              "description": "Import the sales data dictionary",
+              "id": "task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364",
+              "statistics": {
+                "numberOfChangeSetsAutoApproved": 0,
+                "numberOfChangeSetsCreated": 2
+              },
+              "status": "COMPLETED",
+              "updatedAt": "2026-11-20T17:48:51Z"
+            }
+          ]
+        },
+        "description": "The following example lists the tasks of an agent context, newest first.",
+        "id": "example-1",
+        "title": "List the tasks of an agent context"
+      }
+    ],
+    "PutResourcePolicy": [
+      {
+        "input": {
+          "expectedRevisionId": "3c7e1a9f-2b4d-4e6a-8f0c-5d9b1e3a7c2f",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowAnalyticsAccountRead\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::444455556666:root\"},\"Action\":[\"context:GetAgentContext\",\"context:SearchAgentContext\",\"context:TraverseAgentContext\"],\"Resource\":\"arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53\"}]}",
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53"
+        },
+        "output": {
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "revisionId": "9a4f2c6e-1d8b-4b3a-a7e5-0c2d6f8b1e49"
+        },
+        "description": "The following example lets account 444455556666 also get an agent context, in addition to searching and traversing it, replacing the policy at the revision that GetResourcePolicy returned.",
+        "id": "example-1",
+        "title": "Attach a resource-based policy to an agent context"
+      },
+      {
+        "input": {
+          "expectedRevisionId": "3c7e1a9f-2b4d-4e6a-8f0c-5d9b1e3a7c2f",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"AllowAnalyticsAccountRead\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::444455556666:root\"},\"Action\":[\"context:SearchAgentContext\",\"context:TraverseAgentContext\"],\"Resource\":\"arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53\"}]}",
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53"
+        },
+        "description": "The following example shows the ConflictException returned when expectedRevisionId doesn't match the stored revision because another writer changed the policy first.",
+        "id": "example-2",
+        "title": "Put a policy with a stale revision ID, which fails with ConflictException"
+      }
+    ],
+    "PutTrace": [
+      {
+        "input": {
+          "accessControlConfig": {
+            "accessControlList": [
+              {
+                "access": "ALLOW",
+                "principalId": "*"
+              }
+            ]
+          },
+          "agentContextArns": [
+            "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53"
+          ],
+          "clientToken": "9e4b2d7c-1a5f-4c38-b6e0-2f8d3a7c1b95",
+          "format": "BEDROCK_CONVERSE",
+          "sessionId": "sales-analytics-session-0142",
+          "traceDocuments": [
+            "eyJyb2xlIjoidXNlciIsImNvbnRlbnQiOlt7InRleHQiOiJXaGF0IHdlcmUgdG90YWwgc2FsZXMgaW4gdGhlIFdlc3QgcmVnaW9uIGxhc3QgcXVhcnRlcj8ifV19",
+            "eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidGV4dCI6IlRvdGFsIHNhbGVzIGluIHRoZSBXZXN0IHJlZ2lvbiBmb3IgUTMgMjAyNiB3ZXJlIDQuMiBtaWxsaW9uIFVTRCwgZnJvbSBzYWxlcy5vcmRlcnMgZmlsdGVyZWQgb24gcmVnaW9uX2NvZGUgV0UuIn1dfQ=="
+          ],
+          "traceMetadata": {
+            "agentName": "sales-analytics-agent",
+            "agentVersion": "1.4.0"
+          }
+        },
+        "output": {
+          "sessionId": "sales-analytics-session-0142"
+        },
+        "description": "The following example submits two Amazon Bedrock Converse messages from one agent session so that AWS Context can learn from them.",
+        "id": "example-1",
+        "title": "Submit agent traces for analysis"
+      }
+    ],
+    "RejectCurationProposal": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "clientToken": "8a1c3e5b-7d9f-4b2d-a6c8-0e2f4a6b8d1c",
+          "curationProposalId": "cp-1331654b3cbad6b265e09a4588a4e32f",
+          "revisionId": "c4e6a8b0-2d1f-4a3c-9e5b-7d9f1b3a5c7e"
+        },
+        "output": {
+          "accessControl": "NO_ACL",
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetId": "cs-2d4f6a8c0e1b3d5f7a9c1e3b5d7f9a0c",
+          "createdAt": "2026-11-17T22:41:31Z",
+          "generatedBy": "DATA_SOURCE_INGESTION",
+          "id": "cp-1331654b3cbad6b265e09a4588a4e32f",
+          "revisionId": "f2b4d6a8-0c1e-4f3a-b5d7-9e1a3c5f7b9d",
+          "status": "REJECTED",
+          "title": "Update 'customers' and 1 more entity, and 1 relationship",
+          "triggeringPolicies": [
+            {
+              "policyId": "pol-6b8d0f2a4c1e4b7d9a3c5e7f1b3d5a8c"
+            }
+          ],
+          "updatedAt": "2026-11-19T09:12:07Z"
+        },
+        "description": "The following example rejects a curation proposal that is waiting for review, so AWS Context doesn't apply its change set to the agent context.",
+        "id": "example-1",
+        "title": "Reject a curation proposal"
+      }
+    ],
+    "SearchAgentContext": [
+      {
+        "input": {
+          "agentContextId": "ac-0123456789abcdef0123456789abcdef",
+          "maxResults": 5,
+          "query": "customer orders",
+          "searchType": "SEMANTIC"
+        },
+        "output": {
+          "items": [
+            {
+              "entityType": "NODE",
+              "nodeId": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders",
+              "properties": {
+                "name": {
+                  "stringValue": "orders"
+                },
+                "aws:context:connection-arns": {
+                  "stringValue": "[\"arn:aws:context:us-east-1:111122223333:connection/conn-0123456789abcdef0123456789abcdef\"]"
+                },
+                "createdAt": {
+                  "stringValue": "2026-10-14T09:12:41Z"
+                },
+                "databaseName": {
+                  "stringValue": "sales_analytics"
+                },
+                "nodeType": {
+                  "stringValue": "AWS::CONTEXT::TABLE"
+                },
+                "tableArn": {
+                  "stringValue": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                },
+                "updatedAt": {
+                  "stringValue": "2026-10-14T09:12:41Z"
+                }
+              },
+              "score": 1.0412
+            },
+            {
+              "entityType": "NODE",
+              "nodeId": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_analytics%252Forders:customer_id",
+              "properties": {
+                "name": {
+                  "stringValue": "customer_id"
+                },
+                "aws:context:connection-arns": {
+                  "stringValue": "[\"arn:aws:context:us-east-1:111122223333:connection/conn-0123456789abcdef0123456789abcdef\"]"
+                },
+                "columnName": {
+                  "stringValue": "customer_id"
+                },
+                "dataType": {
+                  "stringValue": "string"
+                },
+                "isPartitionKey": {
+                  "boolValue": false
+                },
+                "nodeType": {
+                  "stringValue": "AWS::CONTEXT::COLUMN"
+                },
+                "tableArn": {
+                  "stringValue": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                },
+                "tableNodeId": {
+                  "stringValue": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders"
+                },
+                "vendor": {
+                  "stringValue": "GLUE"
+                }
+              },
+              "score": 0.9137
+            }
+          ]
+        },
+        "description": "The following example runs a semantic search for customer orders and returns the two best-matching nodes, an AWS Glue table and one of its columns.",
+        "id": "example-1",
+        "title": "Search an agent context"
+      }
+    ],
+    "StartOntologyInduction": [
+      {
+        "input": {
+          "clientToken": "8b0e6d4c-2a1f-4c3e-9d7b-5a6f7e8d9c0b",
+          "inputConfig": {
+            "documents": [
+              {
+                "name": "catalog-overview.md",
+                "content": "IyBMaWJyYXJ5IGNhdGFsb2cKCkVhY2ggYm9vayBoYXMgYW4gSVNCTiwgYSB0aXRsZSwgYW5kIG9uZSBvciBtb3JlIGF1dGhvcnMuIE1lbWJlcnMgYm9ycm93IGNvcGllcyBvZiBib29rcyB0aHJvdWdoIGxvYW5zIHRoYXQgaGF2ZSBhIGR1ZSBkYXRlLgo=",
+                "contentType": "MARKDOWN"
+              }
+            ]
+          },
+          "ontologyDescription": "Books, authors, members, and loans for a lending library.",
+          "ontologyName": "library-catalog",
+          "prompt": "Model books, authors, library members, and loans. Give every type a stable identifier."
+        },
+        "output": {
+          "arn": "arn:aws:context:us-east-1:111122223333:ontology-induction/oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+          "id": "oi-4f2a9c7e1b3d4e6f8a0b2c4d6e8f0a1b",
+          "status": "INDUCING"
+        },
+        "description": "The following example starts an ontology induction from one Markdown document; the induction runs asynchronously and creates a DRAFT ontology when it finishes.",
+        "id": "example-1",
+        "title": "Start an ontology induction"
+      }
+    ],
+    "StartTask": [
+      {
+        "input": {
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "clientToken": "3c8f1a2e-6b4d-4f9a-8e2c-1d7b5a9f0e64",
+          "description": "Import the sales data dictionary",
+          "inputConfiguration": {
+            "importDataDictionary": {
+              "documents": [
+                {
+                  "name": "sales-columns.csv",
+                  "content": "Y29sdW1uLHRhYmxlLGRlc2NyaXB0aW9uCm9yZGVyX3RvdGFsLHNhbGVzLm9yZGVycyxPcmRlciBhbW91bnQgaW4gVVNEIGFmdGVyIGRpc2NvdW50cwpyZWdpb25fY29kZSxzYWxlcy5vcmRlcnMsVHdvLWxldHRlciBzYWxlcyByZWdpb24gY29kZQo=",
+                  "contentType": "CSV"
+                }
+              ]
+            }
+          }
+        },
+        "output": {
+          "type": "IMPORT_DATA_DICTIONARY",
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53/task/task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364",
+          "createdAt": "2026-11-20T17:42:05Z",
+          "description": "Import the sales data dictionary",
+          "id": "task-6e2b9f1c4a7d4e38b5c0a9f2d7e1b364",
+          "inputConfiguration": {
+            "importDataDictionary": {
+              "documents": [
+                {
+                  "name": "sales-columns.csv",
+                  "contentType": "CSV",
+                  "sizeBytes": 140
+                }
+              ]
+            }
+          },
+          "status": "PENDING",
+          "updatedAt": "2026-11-20T17:42:05Z"
+        },
+        "description": "The following example starts a task that imports a CSV data dictionary that describes the columns of a sales table.",
+        "id": "example-1",
+        "title": "Import a data dictionary into an agent context"
+      },
+      {
+        "input": {
+          "accessControlConfig": {
+            "accessControlList": [
+              {
+                "access": "ALLOW",
+                "principalId": "*"
+              }
+            ]
+          },
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "inputConfiguration": {
+            "importOntology": {
+              "ontologies": [
+                {
+                  "ontologyId": "ont-5b8e1f4a9c2d4e7fb3a6c0d9e8f1a274",
+                  "ontologyVersion": "1.2.0"
+                }
+              ]
+            }
+          }
+        },
+        "output": {
+          "type": "IMPORT_ONTOLOGY",
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53/task/task-91d4a7e2c3b84f6a9e1d5c7b2a8f0e46",
+          "createdAt": "2026-11-21T09:15:30Z",
+          "id": "task-91d4a7e2c3b84f6a9e1d5c7b2a8f0e46",
+          "inputConfiguration": {
+            "importOntology": {
+              "ontologies": [
+                {
+                  "ontologyArn": "arn:aws:context:us-east-1:111122223333:ontology/ont-5b8e1f4a9c2d4e7fb3a6c0d9e8f1a274",
+                  "ontologyVersion": "1.2.0"
+                }
+              ]
+            }
+          },
+          "status": "PENDING",
+          "updatedAt": "2026-11-21T09:15:30Z"
+        },
+        "description": "The following example starts a task that imports version 1.2.0 of an ontology into an agent context.",
+        "id": "example-2",
+        "title": "Import an ontology into an agent context"
+      }
+    ],
+    "TagResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d",
+          "tags": {
+            "environment": "production",
+            "team": "sales-analytics"
+          }
+        },
+        "output": {},
+        "description": "The following example adds two tags to the agent context ac-a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d.",
+        "id": "example-1",
+        "title": "Add tags to an agent context"
+      }
+    ],
+    "TraverseAgentContext": [
+      {
+        "input": {
+          "agentContextId": "ac-0123456789abcdef0123456789abcdef",
+          "maxResults": 2,
+          "nodeId": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders",
+          "traversalStrategy": {
+            "direction": "OUTGOING",
+            "edgeTypes": [
+              "AWS::CONTEXT::HAS_COLUMN"
+            ],
+            "maxDepth": 1
+          }
+        },
+        "output": {
+          "items": [
+            {
+              "depth": 1,
+              "nodeId": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_analytics%252Forders:order_id",
+              "pathEdges": [
+                {
+                  "edgeId": {
+                    "from": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders",
+                    "to": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_analytics%252Forders:order_id"
+                  },
+                  "properties": {
+                    "edgeType": {
+                      "stringValue": "AWS::CONTEXT::HAS_COLUMN"
+                    },
+                    "vendor": {
+                      "stringValue": "GLUE"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "name": {
+                  "stringValue": "order_id"
+                },
+                "aws:context:connection-arns": {
+                  "stringValue": "[\"arn:aws:context:us-east-1:111122223333:connection/conn-0123456789abcdef0123456789abcdef\"]"
+                },
+                "columnName": {
+                  "stringValue": "order_id"
+                },
+                "dataType": {
+                  "stringValue": "string"
+                },
+                "isPartitionKey": {
+                  "boolValue": false
+                },
+                "nodeType": {
+                  "stringValue": "AWS::CONTEXT::COLUMN"
+                },
+                "tableArn": {
+                  "stringValue": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                },
+                "tableNodeId": {
+                  "stringValue": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders"
+                },
+                "vendor": {
+                  "stringValue": "GLUE"
+                }
+              }
+            },
+            {
+              "depth": 1,
+              "nodeId": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_analytics%252Forders:order_total",
+              "pathEdges": [
+                {
+                  "edgeId": {
+                    "from": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders",
+                    "to": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_analytics%252Forders:order_total"
+                  },
+                  "properties": {
+                    "edgeType": {
+                      "stringValue": "AWS::CONTEXT::HAS_COLUMN"
+                    },
+                    "vendor": {
+                      "stringValue": "GLUE"
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "name": {
+                  "stringValue": "order_total"
+                },
+                "aws:context:connection-arns": {
+                  "stringValue": "[\"arn:aws:context:us-east-1:111122223333:connection/conn-0123456789abcdef0123456789abcdef\"]"
+                },
+                "columnName": {
+                  "stringValue": "order_total"
+                },
+                "dataType": {
+                  "stringValue": "decimal(12,2)"
+                },
+                "isPartitionKey": {
+                  "boolValue": false
+                },
+                "nodeType": {
+                  "stringValue": "AWS::CONTEXT::COLUMN"
+                },
+                "tableArn": {
+                  "stringValue": "arn:aws:glue:us-east-1:111122223333:table/sales_analytics/orders"
+                },
+                "tableNodeId": {
+                  "stringValue": "glueTable:arn%3Aaws%3Aglue%3Aus-east-1%3A111122223333%3Atable%2Fsales_analytics%2Forders"
+                },
+                "vendor": {
+                  "stringValue": "GLUE"
+                }
+              }
+            }
+          ],
+          "nextToken": "e1.AQIDAHhEXAMPLEnextTokenTraverseOrders0001"
+        },
+        "description": "The following example follows outgoing HAS_COLUMN edges one hop from an AWS Glue table node, and returns two of the table's columns with the edge that connects each one to the table.",
+        "id": "example-1",
+        "title": "Traverse from a node"
+      }
+    ],
+    "UntagResource": [
+      {
+        "input": {
+          "resourceArn": "arn:aws:context:us-east-1:111122223333:connection/conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "tagKeys": [
+            "team"
+          ]
+        },
+        "output": {},
+        "description": "The following example removes the team tag from the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b.",
+        "id": "example-1",
+        "title": "Remove a tag from a connection"
+      }
+    ],
+    "UpdateAgentContext": [
+      {
+        "input": {
+          "agentContextId": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "description": "Sales pipeline, revenue, and forecast tables for the analytics agents.",
+          "traceAnalysisConfig": {
+            "status": "ENABLED",
+            "traceAnalysisRole": "arn:aws:iam::111122223333:role/ContextTraceAnalysisRole"
+          }
+        },
+        "output": {
+          "name": "sales-analytics",
+          "arn": "arn:aws:context:us-east-1:111122223333:agent-context/ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "connectionMappings": [
+            {
+              "type": "GLUE_DATA_CATALOG",
+              "connectionId": "arn:aws:context:us-east-1:111122223333:connection/conn-7b1e4d9a2c6f4b08a3e5d1c9f2a6b4e7",
+              "ontologyMappings": [
+                {
+                  "ontologyId": "arn:aws:context:us-east-1::ontology/data"
+                }
+              ],
+              "pathSegments": [
+                {
+                  "id": "sales",
+                  "level": "glueDatabase"
+                }
+              ]
+            }
+          ],
+          "createdAt": "2026-11-02T17:30:00Z",
+          "description": "Sales pipeline, revenue, and forecast tables for the analytics agents.",
+          "encryptionConfig": {
+            "encryptionMode": "AWS_OWNED"
+          },
+          "entityResolutionConfig": {
+            "status": "ENABLED"
+          },
+          "id": "ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53",
+          "status": "ACTIVE",
+          "traceAnalysisConfig": {
+            "includeContextAgentTraces": "ENABLED",
+            "status": "ENABLED",
+            "traceAnalysisRole": "arn:aws:iam::111122223333:role/ContextTraceAnalysisRole"
+          },
+          "updatedAt": "2026-11-05T10:12:48Z",
+          "workforceSignInConfig": {
+            "status": "DISABLED"
+          }
+        },
+        "description": "The following example turns on trace analysis for the agent context ac-3f9c2e7a1b8d4c56a0e4f7b29d1c8e53 with an IAM role in the same account, and updates its description.",
+        "id": "example-1",
+        "title": "Turn on trace analysis for an agent context"
+      }
+    ],
+    "UpdateChangeSet": [
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetId": "cs-6d8f0b2c4e1a4c7d9f3b5e7a9c1d3f5b",
+          "changeSetVersion": 1,
+          "clientToken": "2c4e6a8b-0d1f-4c3e-a5b7-9d1f3b5d7f0a",
+          "operationsToRemove": [
+            {
+              "put": {
+                "entity": {
+                  "edgeId": {
+                    "from": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_db%252Forders:region_code",
+                    "to": "iri:https://example.com/ontology/sales%23salesRegion"
+                  }
+                },
+                "properties": {
+                  "edgeType": {
+                    "stringValue": "MAPPED_TO"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "output": {
+          "accessControl": "NO_ACL",
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetVersion": 2,
+          "createdAt": "2026-11-18T14:05:12Z",
+          "generatedBy": "ONTOLOGY_GROUNDING",
+          "id": "cs-6d8f0b2c4e1a4c7d9f3b5e7a9c1d3f5b",
+          "status": "PENDING",
+          "updatedAt": "2026-11-19T08:58:20Z"
+        },
+        "description": "The following example drops one column link from a grounding change set that is held for review, copying the operation unchanged from ListChangeSetOperations, and returns the change set's new version.",
+        "id": "example-1",
+        "title": "Drop a link from a change set"
+      },
+      {
+        "input": {
+          "agentContextId": "ac-4f2a9c1e7b3d4a6f8e0c2b5d7a9f1e3c",
+          "changeSetId": "cs-6d8f0b2c4e1a4c7d9f3b5e7a9c1d3f5b",
+          "changeSetVersion": 1,
+          "operationsToRemove": [
+            {
+              "put": {
+                "entity": {
+                  "edgeId": {
+                    "from": "glueColumn:glueTable%3Aarn%253Aaws%253Aglue%253Aus-east-1%253A111122223333%253Atable%252Fsales_db%252Forders:order_total",
+                    "to": "iri:https://example.com/ontology/sales%23orderTotal"
+                  }
+                },
+                "properties": {
+                  "edgeType": {
+                    "stringValue": "MAPPED_TO"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "description": "The following example fails with a ConflictException because the change set was edited after the caller read version 1 with GetChangeSet.",
+        "id": "example-2",
+        "title": "Update a change set with a stale version, which fails with ConflictException"
+      }
+    ],
+    "UpdateConnection": [
+      {
+        "input": {
+          "connectionId": "conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "ingestionConfig": {
+            "roleArn": "arn:aws:iam::111122223333:role/ContextIngestionRole"
+          },
+          "scope": {
+            "selectors": [
+              {
+                "path": [
+                  {
+                    "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                    "level": "glueCatalog"
+                  },
+                  {
+                    "id": "sales_db",
+                    "level": "glueDatabase"
+                  }
+                ]
+              },
+              {
+                "path": [
+                  {
+                    "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                    "level": "glueCatalog"
+                  },
+                  {
+                    "id": "marketing_db",
+                    "level": "glueDatabase"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "output": {
+          "name": "sales-analytics",
+          "accessConfig": {
+            "iamRole": {
+              "roleArn": "arn:aws:iam::111122223333:role/ContextGlueReadRole"
+            }
+          },
+          "arn": "arn:aws:context:us-east-1:111122223333:connection/conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "createdAt": "2026-11-02T17:30:00Z",
+          "dataSource": {
+            "type": "GLUE_DATA_CATALOG",
+            "location": {
+              "arn": "arn:aws:glue:us-east-1:111122223333:catalog"
+            }
+          },
+          "id": "conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b",
+          "ingestionConfig": {
+            "roleArn": "arn:aws:iam::111122223333:role/ContextIngestionRole"
+          },
+          "scope": {
+            "selectors": [
+              {
+                "path": [
+                  {
+                    "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                    "level": "glueCatalog"
+                  },
+                  {
+                    "id": "sales_db",
+                    "level": "glueDatabase"
+                  }
+                ]
+              },
+              {
+                "path": [
+                  {
+                    "id": "arn:aws:glue:us-east-1:111122223333:catalog",
+                    "level": "glueCatalog"
+                  },
+                  {
+                    "id": "marketing_db",
+                    "level": "glueDatabase"
+                  }
+                ]
+              }
+            ]
+          },
+          "status": "ACTIVE",
+          "updatedAt": "2026-11-05T10:45:00Z"
+        },
+        "description": "The following example adds the marketing_db database to the scope of the connection conn-e5f6a7b8c9d04e1f8a2b3c4d5e6f7a8b and keeps its ingestion role, which every update must specify.",
+        "id": "example-1",
+        "title": "Update the scope of a connection"
+      }
+    ],
+    "UpdateCurationPolicy": [
+      {
+        "input": {
+          "autoRejectAfterSeconds": 1209600,
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "policyDocument": "forbid (\n    principal,\n    action == AWS::Context::Action::\"PublishChangeSet\",\n    resource is AWS::Context::ChangeSet\n)\nwhen { resource has generatedBy && (resource.generatedBy == AWS::Context::Activity::\"TRACE_ANALYSIS\" || resource.generatedBy == AWS::Context::Activity::\"ONTOLOGY_GROUNDING\") };",
+          "revisionId": "e3a5c7b9-1d4f-4b6a-8c2e-9f0b1d3a5c7e"
+        },
+        "output": {
+          "name": "hold-trace-analysis-changes",
+          "arn": "arn:aws:context:us-east-1:111122223333:curation-policy/pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "autoRejectAfterSeconds": 1209600,
+          "createdAt": "2026-03-10T16:20:00Z",
+          "description": "Holds changes that trace analysis generates for review before they are applied.",
+          "id": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "lastPublishedVersion": "1",
+          "policyDocument": "forbid (\n    principal,\n    action == AWS::Context::Action::\"PublishChangeSet\",\n    resource is AWS::Context::ChangeSet\n)\nwhen { resource has generatedBy && (resource.generatedBy == AWS::Context::Activity::\"TRACE_ANALYSIS\" || resource.generatedBy == AWS::Context::Activity::\"ONTOLOGY_GROUNDING\") };",
+          "revisionId": "d41d8cd9-8f00-4b20-9e98-0998ecf8427e",
+          "status": "ACTIVE",
+          "updatedAt": "2026-03-24T09:15:00Z"
+        },
+        "description": "The following example changes the working copy of a curation policy to also hold change sets that ontology grounding generates, and extends the auto-reject window to 14 days.",
+        "id": "example-1",
+        "title": "Update a curation policy"
+      },
+      {
+        "input": {
+          "curationPolicyId": "pol-3e7a9c1b5d2f4a6e8b0c2d4f6a8b1c3e",
+          "description": "Holds trace analysis and ontology grounding changes for review.",
+          "revisionId": "8f14e45f-ceea-4e7a-9b1d-2c3a4b5c6d7e"
+        },
+        "description": "The following example fails because another edit changed the policy's working copy after the caller last read it, so the revision ID no longer matches.",
+        "id": "example-2",
+        "title": "Update a curation policy with a stale revision ID, which fails with ConflictException"
+      }
+    ]
+  }
+}

@@ -154,6 +154,29 @@
         "title": "DeleteProcurementPortalPreference call"
       }
     ],
+    "GetEinvoiceDocument": [
+      {
+        "input": {
+          "DocumentFormat": "UBL_2_1",
+          "EinvoiceId": "1111111111"
+        },
+        "output": {
+          "Document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\"><cbc:ID xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">1111111111</cbc:ID></Invoice>",
+          "DocumentFormat": "UBL_2_1",
+          "EinvoiceId": "1111111111"
+        },
+        "id": "example-1",
+        "title": "GetEinvoiceDocument in UBL 2.1 format"
+      },
+      {
+        "input": {
+          "DocumentFormat": "UBL_2_1",
+          "EinvoiceId": "2222222222"
+        },
+        "id": "example-2",
+        "title": "GetEinvoiceDocument for an e-invoice that does not belong to the caller"
+      }
+    ],
     "GetInvoicePDF": [
       {
         "input": {

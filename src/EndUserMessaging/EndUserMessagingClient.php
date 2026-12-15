@@ -5,6 +5,10 @@ use Aws\AwsClient;
 
 /**
  * This client is used to interact with the **AWS End User Messaging** service.
+ * @method \Aws\Result createAgreementAcceptance(array $args = [])
+ * @phpstan-method \Aws\Result createAgreementAcceptance(array{agreementName?: string, tags?: list<array{key?: string, value?: string, ...}>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise createAgreementAcceptanceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createAgreementAcceptanceAsync(array{agreementName?: string, tags?: list<array{key?: string, value?: string, ...}>, ...} $args = [])
  * @method \Aws\Result createBrandProfile(array $args = [])
  * @phpstan-method \Aws\Result createBrandProfile(array{
  *     brandProfileName?: string,
@@ -129,6 +133,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createRegistrationsFromBrandProfile(array{brandProfileId?: string, registrationTypes?: list<string>, smartMatch?: bool, clientToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createRegistrationsFromBrandProfileAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createRegistrationsFromBrandProfileAsync(array{brandProfileId?: string, registrationTypes?: list<string>, smartMatch?: bool, clientToken?: string, ...} $args = [])
+ * @method \Aws\Result deleteAgreementAcceptance(array $args = [])
+ * @phpstan-method \Aws\Result deleteAgreementAcceptance(array{acceptanceId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteAgreementAcceptanceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteAgreementAcceptanceAsync(array{acceptanceId?: string, ...} $args = [])
  * @method \Aws\Result deleteBrandProfile(array $args = [])
  * @phpstan-method \Aws\Result deleteBrandProfile(array{brandProfileId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteBrandProfileAsync(array $args = [])
@@ -141,6 +149,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteNotifyCodeConfiguration(array{notifyCodeConfigurationId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteNotifyCodeConfigurationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteNotifyCodeConfigurationAsync(array{notifyCodeConfigurationId?: string, ...} $args = [])
+ * @method \Aws\Result getAgreement(array $args = [])
+ * @phpstan-method \Aws\Result getAgreement(array{agreementName?: string, agreementVersion?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getAgreementAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getAgreementAsync(array{agreementName?: string, agreementVersion?: string, ...} $args = [])
+ * @method \Aws\Result getAgreementAcceptance(array $args = [])
+ * @phpstan-method \Aws\Result getAgreementAcceptance(array{acceptanceId?: string, includeAgreement?: bool, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getAgreementAcceptanceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getAgreementAcceptanceAsync(array{acceptanceId?: string, includeAgreement?: bool, ...} $args = [])
  * @method \Aws\Result getBrandProfile(array $args = [])
  * @phpstan-method \Aws\Result getBrandProfile(array{brandProfileId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getBrandProfileAsync(array $args = [])
@@ -157,6 +173,34 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getNotifyCodeConfiguration(array{notifyCodeConfigurationId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getNotifyCodeConfigurationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getNotifyCodeConfigurationAsync(array{notifyCodeConfigurationId?: string, ...} $args = [])
+ * @method \Aws\Result listAgreementAcceptances(array $args = [])
+ * @phpstan-method \Aws\Result listAgreementAcceptances(array{
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     filters?: list<array{name?: string, values?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listAgreementAcceptancesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAgreementAcceptancesAsync(array{
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     filters?: list<array{name?: string, values?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listAgreements(array $args = [])
+ * @phpstan-method \Aws\Result listAgreements(array{
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     filters?: list<array{name?: string, values?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listAgreementsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAgreementsAsync(array{
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     filters?: list<array{name?: string, values?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listBrandProfileAttributes(array $args = [])
  * @phpstan-method \Aws\Result listBrandProfileAttributes(array{brandProfileId?: string, nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listBrandProfileAttributesAsync(array $args = [])
@@ -265,6 +309,20 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result untagResource(array{resourceArn?: string, tagKeys?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise untagResourceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise untagResourceAsync(array{resourceArn?: string, tagKeys?: list<string>, ...} $args = [])
+ * @method \Aws\Result updateAgreementAcceptance(array $args = [])
+ * @phpstan-method \Aws\Result updateAgreementAcceptance(array{
+ *     acceptanceId?: string,
+ *     acceptanceStatus?: 'ACCEPTED'|'REVOKED'|'WITHDRAWN',
+ *     acceptedAgreementVersion?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAgreementAcceptanceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAgreementAcceptanceAsync(array{
+ *     acceptanceId?: string,
+ *     acceptanceStatus?: 'ACCEPTED'|'REVOKED'|'WITHDRAWN',
+ *     acceptedAgreementVersion?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateBrandProfile(array $args = [])
  * @phpstan-method \Aws\Result updateBrandProfile(array{brandProfileId?: string, brandProfileName?: string, deletionProtectionEnabled?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateBrandProfileAsync(array $args = [])

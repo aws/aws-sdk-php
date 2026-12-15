@@ -365,6 +365,21 @@
       "type":"list",
       "member":{"shape":"AwsSupportedService"}
     },
+    "AwsVpcSseConnectFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
+      }
+    },
     "BillingPeriodType":{
       "type":"string",
       "enum":["Monthly"]
@@ -611,6 +626,12 @@
       "type":"list",
       "member":{"shape":"ContainerOperatingSystem"}
     },
+    "CountryCode":{
+      "type":"string",
+      "max":2,
+      "min":2,
+      "pattern":"[A-Z]{2}"
+    },
     "CurrencyCode":{
       "type":"string",
       "max":3,
@@ -633,6 +654,21 @@
     "DataArtifactList":{
       "type":"list",
       "member":{"shape":"DataArtifact"}
+    },
+    "DataAsAServiceFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
+      }
     },
     "DataExchangeFulfillmentOption":{
       "type":"structure",
@@ -713,6 +749,21 @@
         "awsSupportedServices":{"shape":"AwsSupportedServiceList"},
         "releaseNotes":{"shape":"String"},
         "usageInstructions":{"shape":"String"}
+      }
+    },
+    "EcrPublicFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
       }
     },
     "EksAddOnFulfillmentOption":{
@@ -818,7 +869,11 @@
         "professionalServicesFulfillmentOption":{"shape":"ProfessionalServicesFulfillmentOption"},
         "saasFulfillmentOption":{"shape":"SaasFulfillmentOption"},
         "sageMakerAlgorithmFulfillmentOption":{"shape":"SageMakerAlgorithmFulfillmentOption"},
-        "sageMakerModelFulfillmentOption":{"shape":"SageMakerModelFulfillmentOption"}
+        "sageMakerModelFulfillmentOption":{"shape":"SageMakerModelFulfillmentOption"},
+        "rtbModuleFulfillmentOption":{"shape":"RtbModuleFulfillmentOption"},
+        "ecrPublicFulfillmentOption":{"shape":"EcrPublicFulfillmentOption"},
+        "dataAsAServiceFulfillmentOption":{"shape":"DataAsAServiceFulfillmentOption"},
+        "awsVpcSseConnectFulfillmentOption":{"shape":"AwsVpcSseConnectFulfillmentOption"}
       },
       "union":true
     },
@@ -853,7 +908,11 @@
         "PROFESSIONAL_SERVICES",
         "SAAS",
         "SAGEMAKER_ALGORITHM",
-        "SAGEMAKER_MODEL"
+        "SAGEMAKER_MODEL",
+        "RTB_MODULE",
+        "ECR_PUBLIC",
+        "DATA_AS_A_SERVICE",
+        "AWS_VPC_SSE_CONNECT"
       ]
     },
     "FulfillmentOptionsList":{
@@ -952,8 +1011,10 @@
         "associatedEntities":{"shape":"OfferAssociatedEntityList"},
         "agreementProposalId":{"shape":"AgreementResourceId"},
         "replacementAgreementId":{"shape":"AgreementResourceId"},
+        "amendmentAgreementId":{"shape":"AgreementResourceId"},
         "pricingModel":{"shape":"PricingModel"},
-        "badges":{"shape":"PurchaseOptionBadgeList"}
+        "badges":{"shape":"PurchaseOptionBadgeList"},
+        "sellerComplianceDocuments":{"shape":"SellerComplianceDocumentMap"}
       }
     },
     "GetOfferSetInput":{
@@ -1781,7 +1842,8 @@
         "PRIVATE_PRICING",
         "FUTURE_DATED",
         "REPLACEMENT_OFFER",
-        "AUTO_RENEW"
+        "AUTO_RENEW",
+        "AMENDMENT"
       ]
     },
     "PurchaseOptionFilter":{
@@ -2032,6 +2094,21 @@
       "required":["reviewSourceSummaries"],
       "members":{
         "reviewSourceSummaries":{"shape":"ReviewSourceSummaryList"}
+      }
+    },
+    "RtbModuleFulfillmentOption":{
+      "type":"structure",
+      "required":[
+        "fulfillmentOptionId",
+        "fulfillmentOptionType",
+        "fulfillmentOptionDisplayName"
+      ],
+      "members":{
+        "fulfillmentOptionId":{"shape":"String"},
+        "fulfillmentOptionType":{"shape":"FulfillmentOptionType"},
+        "fulfillmentOptionDisplayName":{"shape":"String"},
+        "usageInstructions":{"shape":"String"},
+        "fulfillmentUrl":{"shape":"String"}
       }
     },
     "SaasCloudFormationDeploymentTemplate":{
@@ -2341,6 +2418,51 @@
     "SelectorType":{
       "type":"string",
       "enum":["Duration"]
+    },
+    "SellerComplianceDocument":{
+      "type":"structure",
+      "required":[
+        "contentType",
+        "value",
+        "documentType"
+      ],
+      "members":{
+        "contentType":{"shape":"ResourceContentType"},
+        "value":{"shape":"SellerComplianceDocumentValueString"},
+        "displayName":{"shape":"SellerComplianceDocumentDisplayNameString"},
+        "documentType":{"shape":"SellerComplianceDocumentType"}
+      }
+    },
+    "SellerComplianceDocumentDisplayNameString":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
+    "SellerComplianceDocumentList":{
+      "type":"list",
+      "member":{"shape":"SellerComplianceDocument"},
+      "max":10,
+      "min":1
+    },
+    "SellerComplianceDocumentMap":{
+      "type":"map",
+      "key":{"shape":"CountryCode"},
+      "value":{"shape":"SellerComplianceDocumentList"},
+      "max":10,
+      "min":0
+    },
+    "SellerComplianceDocumentType":{
+      "type":"string",
+      "enum":[
+        "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
+        "IN_TAX_RESIDENCY_CERTIFICATE",
+        "IN_FORM_41"
+      ]
+    },
+    "SellerComplianceDocumentValueString":{
+      "type":"string",
+      "max":8192,
+      "min":1
     },
     "SellerEngagement":{
       "type":"structure",
@@ -2856,19 +2978,35 @@
         "agreementStartDate":{"shape":"Timestamp"}
       }
     },
+    "VariablePaymentRequestApprovalStrategy":{
+      "type":"string",
+      "enum":[
+        "AUTO_APPROVE_ON_CREATION",
+        "AUTO_APPROVE_ON_EXPIRATION",
+        "WAIT_FOR_APPROVAL"
+      ]
+    },
+    "VariablePaymentRequestApprovalStrategyList":{
+      "type":"list",
+      "member":{"shape":"VariablePaymentRequestApprovalStrategy"},
+      "max":3,
+      "min":0
+    },
     "VariablePaymentTerm":{
       "type":"structure",
       "required":[
         "id",
         "type",
         "currencyCode",
-        "maxTotalChargeAmount"
+        "maxTotalChargeAmount",
+        "paymentRequestApprovalStrategies"
       ],
       "members":{
         "id":{"shape":"TermId"},
         "type":{"shape":"TermType"},
         "currencyCode":{"shape":"CurrencyCode"},
-        "maxTotalChargeAmount":{"shape":"BoundedString"}
+        "maxTotalChargeAmount":{"shape":"BoundedString"},
+        "paymentRequestApprovalStrategies":{"shape":"VariablePaymentRequestApprovalStrategyList"}
       }
     }
   }

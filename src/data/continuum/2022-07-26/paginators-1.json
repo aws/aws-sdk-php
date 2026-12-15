@@ -36,6 +36,12 @@
       "limit_key": "maxResults",
       "result_key": "scans"
     },
+    "ListDecisionEvidence": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "evidence"
+    },
     "ListEnvironments": {
       "input_token": "nextToken",
       "output_token": "nextToken",
@@ -47,6 +53,84 @@
       "output_token": "nextToken",
       "limit_key": "maxResults",
       "result_key": "items"
+    },
+    "ListPackageDecisions": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "decisions"
+    },
+    "ListPentestActorMessages": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "messages"
+    },
+    "ListPentestDiscoveredEndpoints": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "discoveredEndpoints"
+    },
+    "ListPentestFindings": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "findingsSummaries"
+    },
+    "ListPentestIntegratedResources": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "integratedResourceSummaries"
+    },
+    "ListPentestJobTasks": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "taskSummaries"
+    },
+    "ListPentestJobs": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "pentestJobSummaries"
+    },
+    "ListPentestThreatModelRuns": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "pentestThreatModelRunSummaries"
+    },
+    "ListPentestThreats": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "threats"
+    },
+    "ListPentests": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "pentestSummaries"
+    },
+    "ListSupplyChainPolicies": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "policies"
+    },
+    "ListSupplyChainPolicyExceptions": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "exceptions"
+    },
+    "ListTargetDomains": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "targetDomainSummaries"
     }
   }
 }

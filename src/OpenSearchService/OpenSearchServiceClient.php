@@ -129,6 +129,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result cancelDomainConfigChange(array{DomainName?: string, DryRun?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise cancelDomainConfigChangeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise cancelDomainConfigChangeAsync(array{DomainName?: string, DryRun?: bool, ...} $args = [])
+ * @method \Aws\Result cancelIngestionJob(array $args = [])
+ * @phpstan-method \Aws\Result cancelIngestionJob(array{DomainName?: string, IngestionJobId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise cancelIngestionJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise cancelIngestionJobAsync(array{DomainName?: string, IngestionJobId?: string, ...} $args = [])
  * @method \Aws\Result cancelServiceSoftwareUpdate(array $args = [])
  * @phpstan-method \Aws\Result cancelServiceSoftwareUpdate(array{DomainName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise cancelServiceSoftwareUpdateAsync(array $args = [])
@@ -214,6 +218,7 @@ use Aws\AwsClient;
  *     NodeToNodeEncryptionOptions?: array{Enabled?: bool, ...},
  *     AdvancedOptions?: array<string, string>,
  *     LogPublishingOptions?: array<string, array{CloudWatchLogsLogGroupArn?: string, Enabled?: bool, ...}>,
+ *     CatalogOptions?: array{Enabled?: bool, Catalog?: array{ServiceManagedS3Tables?: array, ...}, ...},
  *     DomainEndpointOptions?: array{
  *         EnforceHTTPS?: bool,
  *         TLSSecurityPolicy?: 'Policy-Min-TLS-1-0-2019-07'|'Policy-Min-TLS-1-2-2019-07'|'Policy-Min-TLS-1-2-FIPS-PQ-2026-10'|'Policy-Min-TLS-1-2-PFS-2023-10'|'Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08',
@@ -302,6 +307,7 @@ use Aws\AwsClient;
  *     NodeToNodeEncryptionOptions?: array{Enabled?: bool, ...},
  *     AdvancedOptions?: array<string, string>,
  *     LogPublishingOptions?: array<string, array{CloudWatchLogsLogGroupArn?: string, Enabled?: bool, ...}>,
+ *     CatalogOptions?: array{Enabled?: bool, Catalog?: array{ServiceManagedS3Tables?: array, ...}, ...},
  *     DomainEndpointOptions?: array{
  *         EnforceHTTPS?: bool,
  *         TLSSecurityPolicy?: 'Policy-Min-TLS-1-0-2019-07'|'Policy-Min-TLS-1-2-2019-07'|'Policy-Min-TLS-1-2-FIPS-PQ-2026-10'|'Policy-Min-TLS-1-2-PFS-2023-10'|'Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08',
@@ -357,6 +363,48 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createIndex(array{DomainName?: string, IndexName?: string, IndexSchema?: array, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createIndexAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createIndexAsync(array{DomainName?: string, IndexName?: string, IndexSchema?: array, ...} $args = [])
+ * @method \Aws\Result createIngestionJob(array $args = [])
+ * @phpstan-method \Aws\Result createIngestionJob(array{
+ *     DomainName?: string,
+ *     IngestionJobName?: string,
+ *     IndexName?: string,
+ *     FailureIndexName?: string,
+ *     Source?: array{S3?: array{Bucket?: string, BucketOwnerAccountId?: string, KeyPrefix?: string, ...}, ...},
+ *     TagList?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createIngestionJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createIngestionJobAsync(array{
+ *     DomainName?: string,
+ *     IngestionJobName?: string,
+ *     IndexName?: string,
+ *     FailureIndexName?: string,
+ *     Source?: array{S3?: array{Bucket?: string, BucketOwnerAccountId?: string, KeyPrefix?: string, ...}, ...},
+ *     TagList?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createIngestionStream(array $args = [])
+ * @phpstan-method \Aws\Result createIngestionStream(array{
+ *     DomainName?: string,
+ *     IngestionStreamName?: string,
+ *     IndexName?: string,
+ *     FailureIndexName?: string,
+ *     Source?: array{S3?: array{SqsArn?: string, Buckets?: list<array>, ...}, ...},
+ *     RoleArn?: string,
+ *     TagList?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createIngestionStreamAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createIngestionStreamAsync(array{
+ *     DomainName?: string,
+ *     IngestionStreamName?: string,
+ *     IndexName?: string,
+ *     FailureIndexName?: string,
+ *     Source?: array{S3?: array{SqsArn?: string, Buckets?: list<array>, ...}, ...},
+ *     RoleArn?: string,
+ *     TagList?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createOutboundConnection(array $args = [])
  * @phpstan-method \Aws\Result createOutboundConnection(array{
  *     LocalDomainInfo?: array{AWSDomainInformation?: array{OwnerId?: string, DomainName?: string, Region?: string, ...}, ...},
@@ -449,6 +497,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteIndex(array{DomainName?: string, IndexName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteIndexAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteIndexAsync(array{DomainName?: string, IndexName?: string, ...} $args = [])
+ * @method \Aws\Result deleteIngestionStream(array $args = [])
+ * @phpstan-method \Aws\Result deleteIngestionStream(array{DomainName?: string, IngestionStreamId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteIngestionStreamAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteIngestionStreamAsync(array{DomainName?: string, IngestionStreamId?: string, ...} $args = [])
  * @method \Aws\Result deleteOutboundConnection(array $args = [])
  * @phpstan-method \Aws\Result deleteOutboundConnection(array{ConnectionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteOutboundConnectionAsync(array $args = [])
@@ -643,6 +695,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getIndex(array{DomainName?: string, IndexName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getIndexAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getIndexAsync(array{DomainName?: string, IndexName?: string, ...} $args = [])
+ * @method \Aws\Result getIngestionJob(array $args = [])
+ * @phpstan-method \Aws\Result getIngestionJob(array{DomainName?: string, IngestionJobId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getIngestionJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getIngestionJobAsync(array{DomainName?: string, IngestionJobId?: string, ...} $args = [])
+ * @method \Aws\Result getIngestionStream(array $args = [])
+ * @phpstan-method \Aws\Result getIngestionStream(array{DomainName?: string, IngestionStreamId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getIngestionStreamAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getIngestionStreamAsync(array{DomainName?: string, IngestionStreamId?: string, ...} $args = [])
  * @method \Aws\Result getMigration(array $args = [])
  * @phpstan-method \Aws\Result getMigration(array{migrationId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getMigrationAsync(array $args = [])
@@ -727,6 +787,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listDomainsForPackage(array{PackageID?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listDomainsForPackageAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listDomainsForPackageAsync(array{PackageID?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listIngestionJobs(array $args = [])
+ * @phpstan-method \Aws\Result listIngestionJobs(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listIngestionJobsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listIngestionJobsAsync(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listIngestionStreams(array $args = [])
+ * @phpstan-method \Aws\Result listIngestionStreams(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listIngestionStreamsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listIngestionStreamsAsync(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listInsights(array $args = [])
  * @phpstan-method \Aws\Result listInsights(array{
  *     Entity?: array{Type?: 'Account'|'DomainName', Value?: string, ...},
@@ -1019,6 +1087,7 @@ use Aws\AwsClient;
  *     AccessPolicies?: string,
  *     IPAddressType?: 'dualstack'|'ipv4',
  *     LogPublishingOptions?: array<string, array{CloudWatchLogsLogGroupArn?: string, Enabled?: bool, ...}>,
+ *     CatalogOptions?: array{Enabled?: bool, Catalog?: array{ServiceManagedS3Tables?: array, ...}, ...},
  *     EncryptionAtRestOptions?: array{Enabled?: bool, KmsKeyId?: string, EncryptionMode?: 'DISK'|'NATIVE', ...},
  *     DomainEndpointOptions?: array{
  *         EnforceHTTPS?: bool,
@@ -1114,6 +1183,7 @@ use Aws\AwsClient;
  *     AccessPolicies?: string,
  *     IPAddressType?: 'dualstack'|'ipv4',
  *     LogPublishingOptions?: array<string, array{CloudWatchLogsLogGroupArn?: string, Enabled?: bool, ...}>,
+ *     CatalogOptions?: array{Enabled?: bool, Catalog?: array{ServiceManagedS3Tables?: array, ...}, ...},
  *     EncryptionAtRestOptions?: array{Enabled?: bool, KmsKeyId?: string, EncryptionMode?: 'DISK'|'NATIVE', ...},
  *     DomainEndpointOptions?: array{
  *         EnforceHTTPS?: bool,

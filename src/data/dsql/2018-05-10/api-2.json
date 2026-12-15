@@ -28,6 +28,7 @@
         {"shape":"ValidationException"},
         {"shape":"AccessDeniedException"},
         {"shape":"InternalServerException"},
+        {"shape":"ResourceNotFoundException"},
         {"shape":"ConflictException"}
       ]
     },
@@ -344,13 +345,33 @@
       "member":{"shape":"ClusterArn"}
     },
     "ClusterCreationTime":{"type":"timestamp"},
+    "ClusterDeletionTime":{"type":"timestamp"},
     "ClusterId":{
       "type":"string",
       "pattern":"[a-z0-9]{26}"
     },
+    "ClusterIdentifier":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
     "ClusterList":{
       "type":"list",
       "member":{"shape":"ClusterSummary"}
+    },
+    "ClusterSource":{
+      "type":"structure",
+      "members":{
+        "pointInTime":{"shape":"PointInTimeSource"}
+      },
+      "union":true
+    },
+    "ClusterSourceDetails":{
+      "type":"structure",
+      "members":{
+        "pointInTime":{"shape":"PointInTimeSourceDetails"}
+      },
+      "union":true
     },
     "ClusterStatus":{
       "type":"string",
@@ -365,6 +386,28 @@
         "FAILED",
         "PENDING_SETUP",
         "PENDING_DELETE"
+      ]
+    },
+    "ClusterStatusReason":{
+      "type":"structure",
+      "required":["error"],
+      "members":{
+        "error":{"shape":"ClusterStatusReasonCode"}
+      }
+    },
+    "ClusterStatusReasonCode":{
+      "type":"string",
+      "enum":[
+        "SOURCE_CMK_INACCESSIBLE",
+        "CLUSTER_CMK_INACCESSIBLE",
+        "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE",
+        "REMOTE_CLUSTER_CMK_INACCESSIBLE",
+        "SOURCE_TIME_OUT_OF_RANGE",
+        "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE",
+        "REMOTE_SOURCE_CLUSTER_ID_MISMATCH",
+        "REMOTE_SOURCE_TIME_MISMATCH",
+        "REMOTE_SOURCE_PRESENCE_MISMATCH",
+        "INTERNAL_ERROR"
       ]
     },
     "ClusterSummary":{
@@ -408,6 +451,8 @@
         },
         "multiRegionProperties":{"shape":"MultiRegionProperties"},
         "policy":{"shape":"PolicyDocument"},
+        "recoveryPeriodInDays":{"shape":"RecoveryPeriodInDays"},
+        "source":{"shape":"ClusterSource"},
         "metricGroups":{"shape":"MetricGroupRequestList"},
         "bypassPolicyLockoutSafetyCheck":{"shape":"BypassPolicyLockoutSafetyCheck"}
       }
@@ -430,6 +475,8 @@
         "encryptionDetails":{"shape":"EncryptionDetails"},
         "deletionProtectionEnabled":{"shape":"DeletionProtectionEnabled"},
         "endpoint":{"shape":"Endpoint"},
+        "recoveryDetails":{"shape":"RecoveryDetails"},
+        "source":{"shape":"ClusterSourceDetails"},
         "metricGroups":{"shape":"MetricGroupResponseList"}
       }
     },
@@ -477,6 +524,12 @@
         "ordering":{"shape":"StreamOrdering"},
         "format":{"shape":"StreamFormat"}
       }
+    },
+    "CreationProgressPercent":{
+      "type":"integer",
+      "box":true,
+      "max":100,
+      "min":0
     },
     "DeleteClusterInput":{
       "type":"structure",
@@ -625,6 +678,11 @@
           "shape":"ClusterId",
           "location":"uri",
           "locationName":"identifier"
+        },
+        "includeDeleted":{
+          "shape":"IncludeDeleted",
+          "location":"querystring",
+          "locationName":"include-deleted"
         }
       }
     },
@@ -643,10 +701,15 @@
         "status":{"shape":"ClusterStatus"},
         "creationTime":{"shape":"ClusterCreationTime"},
         "deletionProtectionEnabled":{"shape":"DeletionProtectionEnabled"},
+        "deletionTime":{"shape":"ClusterDeletionTime"},
         "multiRegionProperties":{"shape":"MultiRegionProperties"},
         "tags":{"shape":"TagMap"},
         "encryptionDetails":{"shape":"EncryptionDetails"},
         "endpoint":{"shape":"Endpoint"},
+        "recoveryDetails":{"shape":"RecoveryDetails"},
+        "source":{"shape":"ClusterSourceDetails"},
+        "creationProgressPercent":{"shape":"CreationProgressPercent"},
+        "statusReason":{"shape":"ClusterStatusReason"},
         "metricGroups":{"shape":"MetricGroupResponseList"}
       }
     },
@@ -734,6 +797,10 @@
         "clusterVpcEndpoint":{"shape":"ClusterVpcEndpoint"}
       }
     },
+    "IncludeDeleted":{
+      "type":"boolean",
+      "box":true
+    },
     "Integer":{
       "type":"integer",
       "box":true
@@ -790,6 +857,11 @@
           "shape":"NextToken",
           "location":"querystring",
           "locationName":"next-token"
+        },
+        "includeDeleted":{
+          "shape":"IncludeDeleted",
+          "location":"querystring",
+          "locationName":"include-deleted"
         }
       }
     },
@@ -891,6 +963,32 @@
       }
     },
     "NextToken":{"type":"string"},
+    "PointInTimeSource":{
+      "type":"structure",
+      "required":[
+        "sourceClusterIdentifier",
+        "target"
+      ],
+      "members":{
+        "sourceClusterIdentifier":{"shape":"ClusterIdentifier"},
+        "target":{"shape":"PointInTimeTarget"}
+      }
+    },
+    "PointInTimeSourceDetails":{
+      "type":"structure",
+      "required":["sourceClusterArn"],
+      "members":{
+        "sourceClusterArn":{"shape":"ClusterArn"}
+      }
+    },
+    "PointInTimeTarget":{
+      "type":"structure",
+      "members":{
+        "timestamp":{"shape":"Timestamp"},
+        "timespec":{"shape":"Timespec"}
+      },
+      "union":true
+    },
     "PolicyDocument":{
       "type":"string",
       "max":20480,
@@ -924,6 +1022,21 @@
       "members":{
         "policyVersion":{"shape":"PolicyVersion"}
       }
+    },
+    "RecoveryDetails":{
+      "type":"structure",
+      "required":["recoveryPeriodInDays"],
+      "members":{
+        "earliestRecoverableTime":{"shape":"Timestamp"},
+        "recoveryPeriodInDays":{"shape":"RecoveryPeriodInDays"},
+        "recoverableUntil":{"shape":"Timestamp"}
+      }
+    },
+    "RecoveryPeriodInDays":{
+      "type":"integer",
+      "box":true,
+      "max":35,
+      "min":0
     },
     "Region":{
       "type":"string",
@@ -1123,6 +1236,26 @@
       "exception":true,
       "retryable":{"throttling":true}
     },
+    "Timespec":{
+      "type":"structure",
+      "required":["seconds"],
+      "members":{
+        "seconds":{"shape":"TimespecSecondsLong"},
+        "nanoseconds":{"shape":"TimespecNanosecondsInteger"}
+      }
+    },
+    "TimespecNanosecondsInteger":{
+      "type":"integer",
+      "box":true,
+      "max":999999999,
+      "min":0
+    },
+    "TimespecSecondsLong":{
+      "type":"long",
+      "box":true,
+      "max":253402300799,
+      "min":0
+    },
     "Timestamp":{"type":"timestamp"},
     "UntagResourceInput":{
       "type":"structure",
@@ -1159,6 +1292,7 @@
           "idempotencyToken":true
         },
         "multiRegionProperties":{"shape":"MultiRegionProperties"},
+        "recoveryPeriodInDays":{"shape":"RecoveryPeriodInDays"},
         "metricGroups":{"shape":"MetricGroupRequestList"}
       }
     },

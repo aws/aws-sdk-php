@@ -29,6 +29,24 @@ use Aws\AwsClient;
  *     ConditionOverrides?: array{Range?: array{Start?: int, End?: int, Unit?: 'DAYS', ...}, ...},
  *     ...,
  * } $args = [])
+ * @method \Aws\Result batchGetIntentForProfile(array $args = [])
+ * @phpstan-method \Aws\Result batchGetIntentForProfile(array{
+ *     DomainName?: string,
+ *     IntentDomain?: 'DEFAULT',
+ *     Intents?: list<'LAST_SEARCH_INTENT'|'PRICE_SENSITIVITY'|'UPGRADE_UPSELL_PROPENSITY'|'WEB_SESSION_SUMMARY'>,
+ *     KeyName?: string,
+ *     KeyValues?: list<string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetIntentForProfileAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetIntentForProfileAsync(array{
+ *     DomainName?: string,
+ *     IntentDomain?: 'DEFAULT',
+ *     Intents?: list<'LAST_SEARCH_INTENT'|'PRICE_SENSITIVITY'|'UPGRADE_UPSELL_PROPENSITY'|'WEB_SESSION_SUMMARY'>,
+ *     KeyName?: string,
+ *     KeyValues?: list<string>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result batchGetProfile(array $args = [])
  * @phpstan-method \Aws\Result batchGetProfile(array{DomainName?: string, ProfileIds?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise batchGetProfileAsync(array $args = [])
@@ -195,6 +213,10 @@ use Aws\AwsClient;
  *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createDomainReplicaDefinition(array $args = [])
+ * @phpstan-method \Aws\Result createDomainReplicaDefinition(array{DomainName?: string, Region?: string, KmsKey?: string, DeadLetterQueueUrl?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise createDomainReplicaDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createDomainReplicaDefinitionAsync(array{DomainName?: string, Region?: string, KmsKey?: string, DeadLetterQueueUrl?: string, ...} $args = [])
  * @method \Aws\Result createEventStream(array $args = [])
  * @phpstan-method \Aws\Result createEventStream(array{DomainName?: string, Uri?: string, EventStreamName?: string, Tags?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createEventStreamAsync(array $args = [])
@@ -207,6 +229,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     EventTriggerConditions?: list<array{EventTriggerDimensions?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...}>,
  *     SegmentFilter?: string,
+ *     IntentFilterDefinition?: array{Groups?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...},
  *     EventTriggerLimits?: array{EventExpiration?: int, Periods?: list<array>, ...},
  *     Tags?: array<string, string>,
  *     ...,
@@ -219,6 +242,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     EventTriggerConditions?: list<array{EventTriggerDimensions?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...}>,
  *     SegmentFilter?: string,
+ *     IntentFilterDefinition?: array{Groups?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...},
  *     EventTriggerLimits?: array{EventExpiration?: int, Periods?: list<array>, ...},
  *     Tags?: array<string, string>,
  *     ...,
@@ -587,6 +611,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteIntegration(array{DomainName?: string, Uri?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteIntegrationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteIntegrationAsync(array{DomainName?: string, Uri?: string, ...} $args = [])
+ * @method \Aws\Result deleteIntentDefinition(array $args = [])
+ * @phpstan-method \Aws\Result deleteIntentDefinition(array{DomainName?: string, IntentDomain?: 'DEFAULT', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteIntentDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteIntentDefinitionAsync(array{DomainName?: string, IntentDomain?: 'DEFAULT', ...} $args = [])
  * @method \Aws\Result deleteProfile(array $args = [])
  * @phpstan-method \Aws\Result deleteProfile(array{ProfileId?: string, DomainName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteProfileAsync(array $args = [])
@@ -671,6 +699,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getDomainObjectType(array{DomainName?: string, ObjectTypeName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDomainObjectTypeAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getDomainObjectTypeAsync(array{DomainName?: string, ObjectTypeName?: string, ...} $args = [])
+ * @method \Aws\Result getDomainReplicaDefinition(array $args = [])
+ * @phpstan-method \Aws\Result getDomainReplicaDefinition(array{DomainName?: string, Region?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getDomainReplicaDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getDomainReplicaDefinitionAsync(array{DomainName?: string, Region?: string, ...} $args = [])
  * @method \Aws\Result getEventStream(array $args = [])
  * @phpstan-method \Aws\Result getEventStream(array{DomainName?: string, EventStreamName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getEventStreamAsync(array $args = [])
@@ -687,6 +719,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getIntegration(array{DomainName?: string, Uri?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getIntegrationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getIntegrationAsync(array{DomainName?: string, Uri?: string, ...} $args = [])
+ * @method \Aws\Result getIntentDefinition(array $args = [])
+ * @phpstan-method \Aws\Result getIntentDefinition(array{DomainName?: string, IntentDomain?: 'DEFAULT', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getIntentDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getIntentDefinitionAsync(array{DomainName?: string, IntentDomain?: 'DEFAULT', ...} $args = [])
  * @method \Aws\Result getMatches(array $args = [])
  * @phpstan-method \Aws\Result getMatches(array{NextToken?: string, MaxResults?: int, DomainName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getMatchesAsync(array $args = [])
@@ -827,6 +863,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listDomainObjectTypes(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listDomainObjectTypesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listDomainObjectTypesAsync(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listDomainReplicaDefinitions(array $args = [])
+ * @phpstan-method \Aws\Result listDomainReplicaDefinitions(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listDomainReplicaDefinitionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listDomainReplicaDefinitionsAsync(array{DomainName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listDomains(array $args = [])
  * @phpstan-method \Aws\Result listDomains(array{NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listDomainsAsync(array $args = [])
@@ -847,6 +887,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listIntegrations(array{DomainName?: string, NextToken?: string, MaxResults?: int, IncludeHidden?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listIntegrationsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listIntegrationsAsync(array{DomainName?: string, NextToken?: string, MaxResults?: int, IncludeHidden?: bool, ...} $args = [])
+ * @method \Aws\Result listIntentTypes(array $args = [])
+ * @phpstan-method \Aws\Result listIntentTypes(array{IntentDomain?: 'DEFAULT', MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listIntentTypesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listIntentTypesAsync(array{IntentDomain?: 'DEFAULT', MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listObjectTypeAttributeValues(array $args = [])
  * @phpstan-method \Aws\Result listObjectTypeAttributeValues(array{
  *     NextToken?: string,
@@ -1133,6 +1177,34 @@ use Aws\AwsClient;
  *     Scope?: 'DOMAIN'|'PROFILE',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result putIntentDefinition(array $args = [])
+ * @phpstan-method \Aws\Result putIntentDefinition(array{
+ *     DomainName?: string,
+ *     IntentDomain?: 'DEFAULT',
+ *     Intents?: list<array{
+ *         PriceSensitivityConfig?: array,
+ *         WebSessionSummaryConfig?: array,
+ *         UpgradeUpsellPropensityConfig?: array,
+ *         LastSearchIntentConfig?: array,
+ *         ...,
+ *     }>,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putIntentDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putIntentDefinitionAsync(array{
+ *     DomainName?: string,
+ *     IntentDomain?: 'DEFAULT',
+ *     Intents?: list<array{
+ *         PriceSensitivityConfig?: array,
+ *         WebSessionSummaryConfig?: array,
+ *         UpgradeUpsellPropensityConfig?: array,
+ *         LastSearchIntentConfig?: array,
+ *         ...,
+ *     }>,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result putProfileObject(array $args = [])
  * @phpstan-method \Aws\Result putProfileObject(array{ObjectTypeName?: string, Object?: string, DomainName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putProfileObjectAsync(array $args = [])
@@ -1403,6 +1475,10 @@ use Aws\AwsClient;
  *     Layout?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateDomainReplicaDefinition(array $args = [])
+ * @phpstan-method \Aws\Result updateDomainReplicaDefinition(array{DomainName?: string, Region?: string, DeadLetterQueueUrl?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateDomainReplicaDefinitionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateDomainReplicaDefinitionAsync(array{DomainName?: string, Region?: string, DeadLetterQueueUrl?: string, ...} $args = [])
  * @method \Aws\Result updateEventTrigger(array $args = [])
  * @phpstan-method \Aws\Result updateEventTrigger(array{
  *     DomainName?: string,
@@ -1411,6 +1487,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     EventTriggerConditions?: list<array{EventTriggerDimensions?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...}>,
  *     SegmentFilter?: string,
+ *     IntentFilterDefinition?: array{Groups?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...},
  *     EventTriggerLimits?: array{EventExpiration?: int, Periods?: list<array>, ...},
  *     ...,
  * } $args = [])
@@ -1422,6 +1499,7 @@ use Aws\AwsClient;
  *     Description?: string,
  *     EventTriggerConditions?: list<array{EventTriggerDimensions?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...}>,
  *     SegmentFilter?: string,
+ *     IntentFilterDefinition?: array{Groups?: list<array>, LogicalOperator?: 'ALL'|'ANY'|'NONE', ...},
  *     EventTriggerLimits?: array{EventExpiration?: int, Periods?: list<array>, ...},
  *     ...,
  * } $args = [])

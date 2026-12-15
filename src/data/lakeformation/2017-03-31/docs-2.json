@@ -3,6 +3,7 @@
   "service": "<fullname>Lake Formation</fullname> <p>Defines the public endpoint for the Lake Formation service.</p>",
   "operations": {
     "AddLFTagsToResource": "<p>Attaches one or more LF-tags to an existing resource.</p>",
+    "AnalyzeAccess": "<p>Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it.</p>",
     "AssumeDecoratedRoleWithSAML": "<p>Allows a caller to assume an IAM role decorated as the SAML user specified in the SAML assertion included in the request. This decoration allows Lake Formation to enforce access policies against the SAML users and groups. This API operation requires SAML federation setup in the caller’s account as it can only be called with valid SAML assertions. Lake Formation does not scope down the permission of the assumed role. All permissions attached to the role via the SAML federation setup will be included in the role session. </p> <p> This decorated role is expected to access data in Amazon S3 by getting temporary access from Lake Formation which is authorized via the virtual API <code>GetDataAccess</code>. Therefore, all SAML roles that can be assumed via <code>AssumeDecoratedRoleWithSAML</code> must at a minimum include <code>lakeformation:GetDataAccess</code> in their role policies. A typical IAM policy attached to such a role would include the following actions: </p> <ul> <li> <p>glue:*Database*</p> </li> <li> <p>glue:*Table*</p> </li> <li> <p>glue:*Partition*</p> </li> <li> <p>glue:*UserDefinedFunction*</p> </li> <li> <p>lakeformation:GetDataAccess</p> </li> </ul>",
     "AttachRLSPolicy": "<p>Attaches a row-level security policy to a resource for a principal. When the principal queries the resource, Lake Formation applies the policy's filter expression so that only the permitted rows are returned.</p>",
     "BatchGrantPermissions": "<p>Batch operation to grant permissions to the principal.</p>",
@@ -75,6 +76,24 @@
     "UpdateTableStorageOptimizer": "<p>Updates the configuration of the storage optimizers for a table.</p>"
   },
   "shapes": {
+    "AccessContribution": {
+      "base": "<p>A permission that contributed to a principal's access.</p>",
+      "refs": {
+        "AccessContributionList$member": null
+      }
+    },
+    "AccessContributionList": {
+      "base": "<p>A list of <code>AccessContribution</code> structures.</p>",
+      "refs": {
+        "AccessDecision$ContributingGrants": "<p>The permissions that contributed to the principal's access.</p>"
+      }
+    },
+    "AccessDecision": {
+      "base": "<p>A principal's effective access on a resource.</p>",
+      "refs": {
+        "AnalyzeAccessResponse$AccessDecision": "<p>The principal's access on the resource.</p>"
+      }
+    },
     "AccessDeniedException": {
       "base": "<p>Access to a resource was denied.</p>",
       "refs": {}
@@ -125,6 +144,20 @@
     },
     "AlreadyExistsException": {
       "base": "<p>A resource to be created or added already exists.</p>",
+      "refs": {}
+    },
+    "AnalyzeAccessGroupList": {
+      "base": "<p>A list that contains the ARN of one IAM role.</p>",
+      "refs": {
+        "AnalyzeAccessRequest$Groups": "<p>For an IAM Identity Center principal, the Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that its session uses. Only one role is supported.</p>"
+      }
+    },
+    "AnalyzeAccessRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "AnalyzeAccessResponse": {
+      "base": null,
       "refs": {}
     },
     "AnyResource": {
@@ -320,6 +353,18 @@
         "Resource$Catalog": "<p>The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment. </p>"
       }
     },
+    "CellFilter": {
+      "base": "<p>A row filter that applies to a column.</p>",
+      "refs": {
+        "CellFilters$member": null
+      }
+    },
+    "CellFilters": {
+      "base": "<p>A list of <code>CellFilter</code> structures.</p>",
+      "refs": {
+        "SelectActionDetails$CellFilters": "<p>The row filter that applies to each column. Present only when different row filters apply to different columns.</p>"
+      }
+    },
     "Column": {
       "base": "<p>A column in a table that a row-level security policy's filter expression can reference.</p>",
       "refs": {
@@ -351,6 +396,7 @@
       "refs": {
         "ColumnWildcard$ExcludedColumnNames": "<p>Excludes column names. Any column with this name will be excluded.</p>",
         "DataCellsFilter$ColumnNames": "<p>A list of column names and/or nested column attributes. When specifying nested attributes, use a qualified dot (.) delimited format such as \"address\".\"zip\". Nested attributes within this list may not exceed a depth of 5.</p>",
+        "SelectActionDetails$AuthorizedColumns": "<p>The columns the principal can access. Present only when access is limited to some columns.</p>",
         "TableWithColumnsResource$ColumnNames": "<p>The list of column names for the table. At least one of <code>ColumnNames</code> or <code>ColumnWildcard</code> is required.</p>"
       }
     },
@@ -388,6 +434,7 @@
     "Condition": {
       "base": "<p>A Lake Formation condition, which applies to permissions and opt-ins that contain an expression.</p>",
       "refs": {
+        "AccessContribution$Condition": "<p>The condition of the permission.</p>",
         "AttachRLSPolicyRequest$Condition": "<p>A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.</p>",
         "BatchPermissionsRequestEntry$Condition": null,
         "CreateLakeFormationOptInRequest$Condition": null,
@@ -396,6 +443,7 @@
         "GrantPermissionsRequest$Condition": null,
         "LakeFormationOptInsInfo$Condition": "<p>A Lake Formation condition, which applies to permissions and opt-ins that contain an expression.</p>",
         "PrincipalResourcePermissions$Condition": "<p>A Lake Formation condition, which applies to permissions and opt-ins that contain an expression.</p>",
+        "RLSContribution$Condition": "<p>The condition of the attachment.</p>",
         "RLSPolicyAttachment$Condition": "<p>A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.</p>",
         "RevokePermissionsRequest$Condition": null
       }
@@ -403,6 +451,36 @@
     "ConflictException": {
       "base": "<p>Multiple resources exist with the same Amazon S3 location</p>",
       "refs": {}
+    },
+    "ContextAttribute": {
+      "base": "<p>An attribute used to analyze a principal's access.</p>",
+      "refs": {
+        "ContextAttributesList$member": null
+      }
+    },
+    "ContextAttributeKey": {
+      "base": null,
+      "refs": {
+        "ContextAttribute$Key": "<p>The key of the attribute.</p>"
+      }
+    },
+    "ContextAttributeProviderType": {
+      "base": null,
+      "refs": {
+        "ContextAttribute$ProviderType": "<p>The source of the attribute: <code>IAM</code> for IAM principal tags or <code>IDP</code> for identity provider claims.</p>"
+      }
+    },
+    "ContextAttributeValue": {
+      "base": null,
+      "refs": {
+        "ContextAttribute$Value": "<p>The value of the attribute.</p>"
+      }
+    },
+    "ContextAttributesList": {
+      "base": "<p>A list of <code>ContextAttribute</code> structures.</p>",
+      "refs": {
+        "AnalyzeAccessRequest$ContextAttributes": "<p>Attributes that override the principal's attributes for the analysis. You can specify up to 50 attributes. If you don't specify any, the analysis uses the principal's existing attributes.</p>"
+      }
     },
     "ContextKey": {
       "base": null,
@@ -504,6 +582,9 @@
     "DataLakePrincipal": {
       "base": "<p>The Lake Formation principal. Supported principals are IAM users or IAM roles.</p>",
       "refs": {
+        "AccessContribution$Principal": "<p>The principal that the permission was granted to.</p>",
+        "AccessDecision$Principal": "<p>The principal.</p>",
+        "AnalyzeAccessRequest$Principal": "<p>The principal whose access to analyze.</p>",
         "AttachRLSPolicyRequest$Principal": "<p>The principal to which the row-level security policy applies.</p>",
         "BatchPermissionsRequestEntry$Principal": "<p>The principal to be granted a permission.</p>",
         "CreateLakeFormationOptInRequest$Principal": null,
@@ -511,12 +592,14 @@
         "DeleteLakeFormationOptInRequest$Principal": null,
         "DetachRLSPolicyRequest$Principal": "<p>The principal for which the row-level security policy is detached.</p>",
         "GrantPermissionsRequest$Principal": "<p>The principal to be granted the permissions on the resource. Supported principals are IAM users or IAM roles, and they are defined by their principal type and their ARN.</p> <p>Note that if you define a resource with a particular ARN, then later delete, and recreate a resource with that same ARN, the resource maintains the permissions already granted. </p>",
+        "IdpScopeList$member": null,
         "LakeFormationOptInsInfo$Principal": null,
         "ListLakeFormationOptInsRequest$Principal": null,
         "ListPermissionsRequest$Principal": "<p>Specifies a principal to filter the permissions returned.</p>",
         "ListRLSPolicyAttachmentsRequest$Principal": "<p>If specified, returns only the attachments for the given principal.</p>",
         "PrincipalPermissions$Principal": "<p>The principal who is granted permissions.</p>",
         "PrincipalResourcePermissions$Principal": "<p>The Data Lake principal to be granted or revoked permissions.</p>",
+        "RLSContribution$Principal": "<p>The principal that the policy is attached to.</p>",
         "RLSPolicyAttachment$Principal": "<p>The principal to which the attached policy applies.</p>",
         "RevokePermissionsRequest$Principal": "<p>The principal to be revoked permissions on the resource.</p>"
       }
@@ -781,6 +864,20 @@
         "UpdateLakeFormationIdentityCenterConfigurationRequest$ExternalFiltering": "<p>A list of the account IDs of Amazon Web Services accounts of third-party applications that are allowed to access data managed by Lake Formation.</p>"
       }
     },
+    "FederationSourceErrorCode": {
+      "base": null,
+      "refs": {
+        "FederationSourceException$FederationSourceErrorCode": "<p>The error code that the federation source returned, such as <code>AccessDeniedException</code> or <code>ThrottlingException</code>.</p>"
+      }
+    },
+    "FederationSourceException": {
+      "base": "<p>A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.</p>",
+      "refs": {}
+    },
+    "FederationSourceRetryableException": {
+      "base": "<p>The federation source failed. This failure might be temporary. Retry the request.</p>",
+      "refs": {}
+    },
     "FieldNameString": {
       "base": null,
       "refs": {
@@ -1026,6 +1123,18 @@
         "GetDataLakePrincipalResponse$Identity": "<p>A unique identifier of the invoking principal.</p>"
       }
     },
+    "IdpScopeList": {
+      "base": "<p>This list identifies the trusted external accounts for <code>IdpSettings.Scope</code>. See <code>Scope</code> for supported entry types and restrictions.</p>",
+      "refs": {
+        "IdpSettings$Scope": "<p>Use this list to identify trusted external accounts whose IAM roles carry a propagated identity. This trust applies when sessions use permissions that your account issues. Omit a scope entry for IAM roles in your own account.</p> <p>You can include up to 100 unique entries. Each <code>DataLakePrincipalIdentifier</code> must contain one of the following:</p> <ul> <li> <p>An Amazon Web Services account ID - Identifies a single account.</p> </li> <li> <p>An organization ARN - Identifies the accounts in an organization.</p> </li> <li> <p>An organizational unit (OU) ARN - Identifies the accounts in an OU.</p> </li> </ul> <p>For new organization or OU entries, specify your own organization or one of its OUs.</p> <p>To replace the stored scope, supply a list in <code>PutDataLakeSettings</code>. To preserve the stored scope, omit <code>Scope</code>. To clear the scope, supply an empty list.</p>"
+      }
+    },
+    "IdpSettings": {
+      "base": "<p>This structure contains settings for a session with a propagated identity from an external IdP. It includes <code>Scope</code> and <code>UseIAMRoleGrants</code>.</p> <p>You can update the fields independently with <code>PutDataLakeSettings</code>. If you omit a field, Lake Formation preserves its stored value.</p> <p>If you have not stored IdP settings, <code>GetDataLakeSettings</code> omits <code>IdpSettings</code>. Lake Formation uses an empty <code>Scope</code> and <code>true</code> for <code>UseIAMRoleGrants</code> as defaults.</p>",
+      "refs": {
+        "DataLakeSettings$IdpSettings": "<p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p> <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>"
+      }
+    },
     "Integer": {
       "base": null,
       "refs": {
@@ -1243,6 +1352,8 @@
         "ConflictException$Message": "<p>A message describing the problem.</p>",
         "EntityNotFoundException$Message": "<p>A message describing the problem.</p>",
         "ExpiredException$Message": "<p>A message describing the error.</p>",
+        "FederationSourceException$Message": "<p>A message describing the problem.</p>",
+        "FederationSourceRetryableException$Message": "<p>The error message that the federation source returned, which describes why the request failed.</p>",
         "GlueEncryptionException$Message": "<p>A message describing the problem.</p>",
         "InternalServiceException$Message": "<p>A message describing the problem.</p>",
         "InvalidInputException$Message": "<p>A message describing the problem.</p>",
@@ -1266,6 +1377,7 @@
       "refs": {
         "AttachRLSPolicyRequest$Name": "<p>The name of the row-level security policy to attach.</p>",
         "AuthorizedSessionTagValueList$member": null,
+        "CellFilter$ColumnName": "<p>The name of the column.</p>",
         "Column$Name": "<p>The name of the column.</p>",
         "ColumnLFTag$Name": "<p>The name of a column resource.</p>",
         "ColumnNames$member": null,
@@ -1328,6 +1440,7 @@
         "DataLakeSettings$AllowExternalDataFiltering": "<p>Whether to allow Amazon EMR clusters to access data managed by Lake Formation. </p> <p>If true, you allow Amazon EMR clusters to access data in Amazon S3 locations that are registered with Lake Formation.</p> <p>If false or null, no Amazon EMR clusters will be able to access data in Amazon S3 locations that are registered with Lake Formation.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/lake-formation/latest/dg/initial-LF-setup.html#external-data-filter\">(Optional) Allow external data filtering</a>.</p>",
         "DataLakeSettings$AllowFullTableExternalDataAccess": "<p>Whether to allow a third-party query engine to get data access credentials without session tags when a caller has full data access permissions.</p>",
         "DetachRLSPolicyRequest$RemoveDefault": "<p>Indicates whether to remove this policy as the default row-level security policy for the resource.</p>",
+        "IdpSettings$UseIAMRoleGrants": "<p>Specifies whether Lake Formation includes IAM role permissions when authorizing a session with a propagated identity. This setting applies to permissions that your account grants to the session's IAM role.</p> <p>You can specify the following values:</p> <ul> <li> <p> <code>true</code> (default) - Lake Formation combines applicable permissions for the session's IAM role with permissions applicable to the propagated identity.</p> </li> <li> <p> <code>false</code> - Lake Formation excludes the IAM role permissions and continues to evaluate permissions applicable to the propagated identity.</p> </li> </ul> <p>Lake Formation uses the setting of the account that issues each grant. If a producer account grants permissions directly to a consumer account's IAM role, Lake Formation uses the producer's setting. If the consumer account re-grants permissions to that IAM role, Lake Formation uses the consumer's setting.</p> <p>To keep the stored value, omit <code>UseIAMRoleGrants</code> from your <code>PutDataLakeSettings</code> request. Lake Formation preserves <code>Scope</code> unless you also supply that field.</p>",
         "RLSPolicyAttachment$DefaultRLSPolicy": "<p>Indicates whether this attachment is the default row-level security policy for the resource.</p>",
         "RegisterResourceRequest$UseServiceLinkedRole": "<p>Designates an Identity and Access Management (IAM) service-linked role by registering this role with the Data Catalog. A service-linked role is a unique type of IAM role that is linked directly to Lake Formation.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/lake-formation/latest/dg/service-linked-roles.html\">Using Service-Linked Roles for Lake Formation</a>.</p>",
         "RegisterResourceRequest$WithFederation": "<p>Whether or not the resource is a federated resource.</p>",
@@ -1471,6 +1584,8 @@
     "PermissionList": {
       "base": null,
       "refs": {
+        "AccessContribution$Actions": "<p>The permissions that contributed to the principal's access.</p>",
+        "AccessDecision$AuthorizedActions": "<p>The actions the principal is authorized to perform on the resource.</p>",
         "BatchPermissionsRequestEntry$Permissions": "<p>The permissions to be granted.</p>",
         "BatchPermissionsRequestEntry$PermissionsWithGrantOption": "<p>Indicates if the option to pass permissions is granted.</p>",
         "GetTemporaryGluePartitionCredentialsRequest$Permissions": "<p>Filters the request based on the user having been granted a list of specified permissions on the requested resource(s).</p>",
@@ -1510,6 +1625,7 @@
     "PredicateString": {
       "base": null,
       "refs": {
+        "CellFilter$RowFilterExpression": "<p>The filter expression for the column.</p>",
         "CreateRLSPolicyRequest$FilterExpression": "<p>A filter predicate, written in a SQL-like syntax, that Lake Formation evaluates against each row. Only the rows for which the expression evaluates to true are returned to the principal.</p>",
         "GetTableObjectsRequest$PartitionPredicate": "<p>A predicate to filter the objects returned based on the partition keys defined in the governed table.</p> <ul> <li> <p>The comparison operators supported are: =, &gt;, &lt;, &gt;=, &lt;=</p> </li> <li> <p>The logical operators supported are: AND</p> </li> <li> <p>The data types supported are integer, long, date(yyyy-MM-dd), timestamp(yyyy-MM-dd HH:mm:ssXXX or yyyy-MM-dd HH:mm:ss\"), string and decimal.</p> </li> </ul>",
         "RLSPolicy$FilterExpression": "<p>The filter predicate, written in a SQL-like syntax, that determines which rows are returned to the principal.</p>",
@@ -1595,6 +1711,18 @@
         "ResourceShareList$member": null
       }
     },
+    "RLSContribution": {
+      "base": "<p>A row-level security policy attached to a principal.</p>",
+      "refs": {
+        "RLSContributionList$member": null
+      }
+    },
+    "RLSContributionList": {
+      "base": "<p>A list of <code>RLSContribution</code> structures.</p>",
+      "refs": {
+        "AccessDecision$ContributingRLSPolicies": "<p>The row-level security policies that filter the principal's rows.</p>"
+      }
+    },
     "RLSPolicy": {
       "base": "<p>A structure that describes a row-level security policy, including the columns its filter expression references and the filter expression itself.</p>",
       "refs": {
@@ -1675,7 +1803,9 @@
     "Resource": {
       "base": "<p>A structure for the resource.</p>",
       "refs": {
+        "AccessContribution$Resource": "<p>The resource that the permission was granted on.</p>",
         "AddLFTagsToResourceRequest$Resource": "<p>The database, table, or column resource to which to attach an LF-tag.</p>",
+        "AnalyzeAccessRequest$Resource": "<p>The resource on which to analyze access.</p>",
         "AttachRLSPolicyRequest$Resource": "<p>The resource to which the row-level security policy is attached.</p>",
         "BatchPermissionsRequestEntry$Resource": "<p>The resource to which the principal is to be granted a permission.</p>",
         "CreateLakeFormationOptInRequest$Resource": null,
@@ -1688,6 +1818,7 @@
         "ListPermissionsRequest$Resource": "<p>A resource where you will get a list of the principal permissions.</p> <p>This operation does not support getting privileges on a table with columns. Instead, call this operation on the table, and the operation returns the table and the table w columns.</p>",
         "ListRLSPolicyAttachmentsRequest$Resource": "<p>If specified, returns only the attachments for the given resource.</p>",
         "PrincipalResourcePermissions$Resource": "<p>The resource where permissions are to be granted or revoked.</p>",
+        "RLSContribution$Resource": "<p>The resource that the policy is attached to.</p>",
         "RLSPolicyAttachment$Resource": "<p>The resource to which the policy is attached.</p>",
         "RemoveLFTagsFromResourceRequest$Resource": "<p>The database, table, or column resource where you want to remove an LF-tag.</p>",
         "RevokePermissionsRequest$Resource": "<p>The resource to which permissions are to be revoked.</p>"
@@ -1777,7 +1908,8 @@
     "RowFilter": {
       "base": "<p>A PartiQL predicate.</p>",
       "refs": {
-        "DataCellsFilter$RowFilter": "<p>A PartiQL predicate.</p>"
+        "DataCellsFilter$RowFilter": "<p>A PartiQL predicate.</p>",
+        "SelectActionDetails$RowFilter": "<p>The row filter that applies to the principal's access. Present only when access is limited to some rows.</p>"
       }
     },
     "SAMLAssertionString": {
@@ -1829,6 +1961,12 @@
         "GetTemporaryGluePartitionCredentialsResponse$SecretAccessKey": "<p>The secret key for the temporary credentials.</p>",
         "GetTemporaryGlueTableCredentialsResponse$SecretAccessKey": "<p>The secret key for the temporary credentials.</p>",
         "TemporaryCredentials$SecretAccessKey": "<p>The secret key for the temporary credentials.</p>"
+      }
+    },
+    "SelectActionDetails": {
+      "base": "<p>Details about a principal's <code>SELECT</code> access on a table.</p>",
+      "refs": {
+        "AccessDecision$SelectActionDetails": "<p>Details about the principal's <code>SELECT</code> access on the table.</p>"
       }
     },
     "ServiceAuthorization": {
@@ -2242,6 +2380,10 @@
     "ValueString": {
       "base": null,
       "refs": {
+        "AccessContribution$IssuingSource": "<p>How the permission applies to the principal, for example <code>Explicitly Granted</code> or <code>Data Lake Administrator</code>.</p>",
+        "AnalyzeAccessGroupList$member": null,
+        "RLSContribution$PolicyName": "<p>The name of the row-level security policy.</p>",
+        "RLSContribution$IssuingSource": "<p>How the policy applies to the principal, for example <code>Explicitly Attached</code>.</p>",
         "ValueStringList$member": null
       }
     },

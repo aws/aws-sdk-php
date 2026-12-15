@@ -293,7 +293,7 @@
       }
     },
     "AgentInsightStoreEncryptionMode": {
-      "base": "<p>Specifies the encryption mode used to protect new Agent Insights. Valid values:</p> <dl> <dt>AWS_OWNED_KMS_KEY</dt> <dd> <p>Uses an AWS owned key.</p> </dd> <dt>CUSTOMER_MANAGED_KMS</dt> <dd> <p>Uses a customer managed AWS Key Management Service (AWS KMS) key.</p> </dd> </dl>",
+      "base": "<p>Specifies the encryption mode used to protect new Agent Insights. Valid values:</p> <dl> <dt>AWS_OWNED_KMS_KEY</dt> <dd> <p>Uses an Amazon Web Services owned key.</p> </dd> <dt>CUSTOMER_MANAGED_KMS</dt> <dd> <p>Uses a customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key.</p> </dd> </dl>",
       "refs": {
         "AgentInsightStoreEncryptionConfiguration$mode": "<p>Specifies the encryption mode used to protect new Agent Insights.</p>"
       }
@@ -345,6 +345,12 @@
       "base": "<p>Contains information about an agent runtime. An agent runtime is the execution environment for a Amazon Bedrock AgentCore Agent.</p>",
       "refs": {
         "AgentRuntimes$member": null
+      }
+    },
+    "AgentRuntimeArchitecture": {
+      "base": "<p>The CPU architecture the AgentCore Runtime runs on. Immutable after creation. The X86_64 architecture is supported only with Runtime platform version V2.</p>",
+      "refs": {
+        "CpuConfiguration$architecture": "<p>The CPU architecture for the AgentCore Runtime.</p>"
       }
     },
     "AgentRuntimeArn": {
@@ -434,6 +440,13 @@
         "AgentRuntime$agentRuntimeName": "<p>The name of the agent runtime.</p>",
         "CreateAgentRuntimeRequest$agentRuntimeName": "<p>The name of the AgentCore Runtime.</p>",
         "GetAgentRuntimeResponse$agentRuntimeName": "<p>The name of the AgentCore Runtime.</p>"
+      }
+    },
+    "AgentRuntimeQuarantineStatus": {
+      "base": "<p>The quarantine status of an AgentCore Runtime or endpoint.</p>",
+      "refs": {
+        "GetAgentRuntimeEndpointResponse$quarantineStatus": "<p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>",
+        "GetAgentRuntimeResponse$quarantineStatus": "<p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>"
       }
     },
     "AgentRuntimeStatus": {
@@ -601,6 +614,46 @@
         "CustomJWTAuthorizerConfiguration$allowedWorkloadConfiguration": "<p>The configuration that restricts which workloads in the request's identity chain are allowed to invoke the target, identified by their hosting environments and workload identities. At launch, this is supported only for AgentCore Runtime targets, and the allowed workloads are AgentCore Gateways.</p>"
       }
     },
+    "AmazonPayConfigurationInput": {
+      "base": "<p>Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant grants SP access in Seller Central out of band, then shares merchantId, storeId, and authorizationToken: either the MWSAuthToken (amzn.mws.) from the grant, or the delegated token from the V2 authorization-token exchange. The vend exchanges an MWSAuthToken with the AgentCore Payments live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request, and sends the delegated token in the X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html</p>",
+      "refs": {
+        "PaymentProviderConfigurationInput$amazonPayConfiguration": "<p>Configuration for an Amazon Pay payment credential provider.</p>"
+      }
+    },
+    "AmazonPayConfigurationOutput": {
+      "base": "<p>Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and no raw token value.</p>",
+      "refs": {
+        "PaymentProviderConfigurationOutput$amazonPayConfiguration": "<p>Configuration of an Amazon Pay payment credential provider.</p>"
+      }
+    },
+    "AmazonPayEnvironmentType": {
+      "base": "<p>Amazon Pay API environment. LIVE for production (pay-api.amazon.com) and SANDBOX for test (pay-api.amazon.com/sandbox). The mode is not encoded in the delegated token, so the merchant declares it.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$environment": "<p>Amazon Pay environment: LIVE or SANDBOX.</p>",
+        "AmazonPayConfigurationOutput$environment": "<p>Amazon Pay environment: LIVE or SANDBOX.</p>"
+      }
+    },
+    "AmazonPayMerchantIdType": {
+      "base": "<p>Amazon Pay Seller ID (merchant id), e.g. A2CS37CHRBZC8W. Non-sensitive, stored as a plain attribute on the provider record.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$merchantId": "<p>Amazon Pay merchant ID (Seller ID) of the merchant account.</p>",
+        "AmazonPayConfigurationOutput$merchantId": "<p>Amazon Pay merchant ID (Seller ID) of the merchant account.</p>"
+      }
+    },
+    "AmazonPayRegionType": {
+      "base": "<p>Amazon Pay region. Picks the API host and the x-amz-pay-region value.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$amazonPayRegion": "<p>The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore uses it to pick the Amazon Pay API host and the x-amz-pay-region value.</p>",
+        "AmazonPayConfigurationOutput$amazonPayRegion": "<p>The Amazon Pay region the merchant's authorization token belongs to (NA or EU).</p>"
+      }
+    },
+    "AmazonPayStoreIdType": {
+      "base": "<p>Amazon Pay client store id, e.g. amzn1.application-oa2-client.<hex>. Non-sensitive, stored as a plain attribute. The merchant shares this as the &quot;client store Id&quot;; the model keeps a single storeId field for it.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$storeId": "<p>Amazon Pay client store ID of the merchant's store.</p>",
+        "AmazonPayConfigurationOutput$storeId": "<p>Amazon Pay client store ID of the merchant's store.</p>"
+      }
+    },
     "ApiGatewayTargetConfiguration": {
       "base": "<p>The configuration for an Amazon API Gateway target.</p>",
       "refs": {
@@ -673,7 +726,8 @@
     "ApiKeyCredentialProviderArn": {
       "base": null,
       "refs": {
-        "ApiKeyCredentialProvider$providerArn": "<p>The Amazon Resource Name (ARN) of the API key credential provider. This ARN identifies the provider in Amazon Web Services.</p>"
+        "ApiKeyCredentialProvider$providerArn": "<p>The Amazon Resource Name (ARN) of the API key credential provider. This ARN identifies the provider in Amazon Web Services.</p>",
+        "PolicyInformationProviderApiKeyCredentialProvider$arn": "<p>The Amazon Resource Name (ARN) of the API key credential provider in AgentCore Identity that stores your provider API key.</p>"
       }
     },
     "ApiKeyCredentialProviderArnType": {
@@ -806,9 +860,9 @@
       }
     },
     "AwsBillingConnectorConfiguration": {
-      "base": "<p>The configuration for an AWS Billing payment connector. Payments made through an AWS Billing payment connector are charged to the AWS account that owns the payment manager, and appear on that account's AWS bill as AWS Marketplace charges.</p>",
+      "base": "<p>The configuration for an Amazon Web Services Billing payment connector. Payments made through an Amazon Web Services Billing payment connector are charged to the Amazon Web Services account that owns the payment manager, and appear on that account's Amazon Web Services bill as Amazon Web Services Marketplace charges.</p>",
       "refs": {
-        "CredentialsProviderConfiguration$awsBilling": "<p>The configuration for an AWS Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an AWS Billing payment connector.</p>"
+        "CredentialsProviderConfiguration$awsBilling": "<p>The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector.</p>"
       }
     },
     "BatchPutGatewayRateLimitsRequest": {
@@ -1910,6 +1964,20 @@
         "ContentConfiguration$type": "<p>Type of content to stream.</p>"
       }
     },
+    "CpuConfiguration": {
+      "base": "<p>The CPU configuration for an AgentCore Runtime.</p>",
+      "refs": {
+        "CpuConfigurations$member": null
+      }
+    },
+    "CpuConfigurations": {
+      "base": "<p>A list of CPU configurations for the AgentCore Runtime. The list can contain at most one entry. Supported only with Runtime platform version V2.</p>",
+      "refs": {
+        "CreateAgentRuntimeRequest$cpuConfigurations": "<p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>",
+        "GetAgentRuntimeResponse$cpuConfigurations": "<p>The CPU configurations for the AgentCore Runtime.</p>",
+        "UpdateAgentRuntimeRequest$cpuConfigurations": "<p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>"
+      }
+    },
     "CpuOptions": {
       "base": "<p>The CPU configuration for capacity provider instances, including nested virtualization.</p>",
       "refs": {
@@ -2140,6 +2208,18 @@
       "base": null,
       "refs": {}
     },
+    "CreatePolicyInformationProviderConfiguration": {
+      "base": "<p>Specifies a third-party guardrail provider to register when you create a policy engine. It includes the API key credential provider that stores your provider API key and, optionally, the URL of your provider endpoint.</p>",
+      "refs": {
+        "CreatePolicyInformationProviderConfigurations$value": null
+      }
+    },
+    "CreatePolicyInformationProviderConfigurations": {
+      "base": null,
+      "refs": {
+        "CreatePolicyEngineRequest$policyInformationProviderConfiguration": "<p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers\">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>"
+      }
+    },
     "CreatePolicyRequest": {
       "base": null,
       "refs": {}
@@ -2262,7 +2342,7 @@
       }
     },
     "CredentialsProviderConfiguration": {
-      "base": "<p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an AWS Billing payment connector, its billing configuration.</p>",
+      "base": "<p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an Amazon Web Services Billing payment connector, its billing configuration.</p>",
       "refs": {
         "CredentialsProviderConfigurations$member": null
       }
@@ -2270,7 +2350,7 @@
     "CredentialsProviderConfigurations": {
       "base": null,
       "refs": {
-        "CreatePaymentConnectorRequest$credentialProviderConfigurations": "<p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the AWS Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>",
+        "CreatePaymentConnectorRequest$credentialProviderConfigurations": "<p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>",
         "CreatePaymentConnectorResponse$credentialProviderConfigurations": "<p>The credential provider configurations for the created payment connector.</p>",
         "GetPaymentConnectorResponse$credentialProviderConfigurations": "<p>The credential provider configurations for the payment connector.</p>",
         "UpdatePaymentConnectorRequest$credentialProviderConfigurations": "<p>The updated credential provider configurations for the payment connector.</p>",
@@ -2679,6 +2759,12 @@
       "base": "<p>Exception thrown when decryption of a secret fails.</p>",
       "refs": {}
     },
+    "DefaultAmazonPayAuthorizationTokenType": {
+      "base": "<p>Amazon Pay delegated authorization token, or empty when the token is stored in your own secret.</p>",
+      "refs": {
+        "AmazonPayConfigurationInput$authorizationToken": "<p>Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend.</p>"
+      }
+    },
     "DefaultApiKeyType": {
       "base": null,
       "refs": {
@@ -2718,6 +2804,12 @@
         "CoinbaseCdpConfigurationInput$walletSecret": "<p>The wallet secret provided by Coinbase Developer Platform.</p>"
       }
     },
+    "DefaultPayPalClientSecretType": {
+      "base": null,
+      "refs": {
+        "PayPalConfigurationInput$clientSecret": "<p>Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED). Mutually exclusive with clientSecretConfig.</p>"
+      }
+    },
     "DefaultStripePrivyAppSecretType": {
       "base": null,
       "refs": {
@@ -2728,6 +2820,12 @@
       "base": null,
       "refs": {
         "StripePrivyConfigurationInput$authorizationPrivateKey": "<p>The authorization private key for the Stripe Privy integration.</p>"
+      }
+    },
+    "DefaultStripeRestrictedKeyType": {
+      "base": null,
+      "refs": {
+        "StripeConfigurationInput$restrictedKey": "<p>The restricted key value, supplied inline. Use this when AgentCore should own the secret (MANAGED): the service stores the value in a service-linked Secrets Manager secret. Mutually exclusive with restrictedKeyConfig.</p>"
       }
     },
     "Definition": {
@@ -3132,7 +3230,8 @@
         "HarnessBedrockModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>",
         "HarnessGeminiModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the Gemini model provider unchanged.</p>",
         "HarnessLiteLlmModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>",
-        "HarnessOpenAiModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>"
+        "HarnessOpenAiModelConfig$additionalParams": "<p>Provider-specific parameters passed through to the model provider unchanged.</p>",
+        "PolicyInformationProviderSettings$value": null
       }
     },
     "DomainName": {
@@ -5505,6 +5604,18 @@
         "Oauth2AuthorizationServerMetadata$issuer": "<p>The issuer URL for the OAuth2 authorization server.</p>"
       }
     },
+    "JWTSvidAudience": {
+      "base": null,
+      "refs": {
+        "JWTSvidAudienceList$member": null
+      }
+    },
+    "JWTSvidAudienceList": {
+      "base": null,
+      "refs": {
+        "SvidCredentialProvider$audiences": "<p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. Currently, you can specify only one audience.</p>"
+      }
+    },
     "KeyType": {
       "base": null,
       "refs": {
@@ -5535,7 +5646,7 @@
     "KmsKeyArn": {
       "base": null,
       "refs": {
-        "AgentInsightStoreEncryptionConfiguration$kmsKeyArn": "<p>Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS key that you use to encrypt new Agent Insights. This field is required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>",
+        "AgentInsightStoreEncryptionConfiguration$kmsKeyArn": "<p>Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web Services KMS key that you use to encrypt new Agent Insights. This field is required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>",
         "CreateConfigurationBundleRequest$kmsKeyArn": "<p>Optional KMS key ARN for encrypting component configurations.</p>",
         "CreateDatasetRequest$kmsKeyArn": "<p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>",
         "CreateEvaluatorRequest$kmsKeyArn": "<p> The Amazon Resource Name (ARN) of a customer managed KMS key to use for encrypting sensitive evaluator data, including instructions and rating scale. If you don't specify a KMS key, the evaluator data is encrypted with an Amazon Web Services owned key. Only symmetric encryption KMS keys are supported. For more information, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html\">Encryption at rest for AgentCore Evaluations</a>. </p>",
@@ -7250,6 +7361,32 @@
         "HttpTargetConfiguration$passthrough": "<p>The passthrough configuration for the HTTP target. A passthrough target forwards requests directly to an external HTTP endpoint.</p>"
       }
     },
+    "PayPalClientIdType": {
+      "base": null,
+      "refs": {
+        "PayPalConfigurationInput$clientId": "<p>PayPal REST app client ID.</p>",
+        "PayPalConfigurationOutput$clientId": "<p>PayPal REST app client ID.</p>"
+      }
+    },
+    "PayPalConfigurationInput": {
+      "base": "<p>PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created in the PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token from these credentials when you request a token. https://developer.paypal.com/api/rest/</p>",
+      "refs": {
+        "PaymentProviderConfigurationInput$payPalConfiguration": "<p>Configuration for a PayPal payment credential provider.</p>"
+      }
+    },
+    "PayPalConfigurationOutput": {
+      "base": "<p>PayPal configuration output with secret ARNs</p>",
+      "refs": {
+        "PaymentProviderConfigurationOutput$payPalConfiguration": "<p>Configuration of a PayPal payment credential provider.</p>"
+      }
+    },
+    "PayPalEnvironmentType": {
+      "base": "<p>PayPal API environment. LIVE for production (api-m.paypal.com), SANDBOX for test (api-m.sandbox.paypal.com).</p>",
+      "refs": {
+        "PayPalConfigurationInput$environment": "<p>PayPal environment: LIVE or SANDBOX.</p>",
+        "PayPalConfigurationOutput$environment": "<p>PayPal environment: LIVE or SANDBOX.</p>"
+      }
+    },
     "PaymentConnectorAuthorizationUrl": {
       "base": null,
       "refs": {
@@ -7344,7 +7481,10 @@
       "base": "<p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>",
       "refs": {
         "CredentialsProviderConfiguration$coinbaseCDP": "<p>The credential provider configuration for a Coinbase CDP payment connector.</p>",
-        "CredentialsProviderConfiguration$stripePrivy": "<p>The credential provider configuration for a Stripe Privy payment connector.</p>"
+        "CredentialsProviderConfiguration$stripePrivy": "<p>The credential provider configuration for a Stripe Privy payment connector.</p>",
+        "CredentialsProviderConfiguration$stripe": null,
+        "CredentialsProviderConfiguration$payPal": null,
+        "CredentialsProviderConfiguration$amazonPay": null
       }
     },
     "PaymentCredentialProviderItem": {
@@ -7661,6 +7801,142 @@
       "base": null,
       "refs": {
         "ListPolicyGenerationsResponse$policyGenerations": "<p>An array of policy generation objects that match the specified criteria.</p>"
+      }
+    },
+    "PolicyInformationProviderApiKeyCredentialProvider": {
+      "base": "<p>Identifies the API key credential provider in AgentCore Identity that stores the API key for a third-party guardrail provider.</p>",
+      "refs": {
+        "PolicyInformationProviderCredentialProvider$apiKey": "<p>An API key credential provider in AgentCore Identity that stores your provider API key. Use it for every third-party provider.</p>"
+      }
+    },
+    "PolicyInformationProviderCapabilities": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderConfiguration$providerCapabilities": "<p>The checks that the provider offers, keyed by check name, such as <code>CheckPoint::PromptAttack</code>. Policies call these checks in a guardrails condition block.</p>"
+      }
+    },
+    "PolicyInformationProviderCapability": {
+      "base": "<p>Describes a check that a guardrail provider offers: the arguments that it takes, the type of its result, and the methods that you can call on the result.</p>",
+      "refs": {
+        "PolicyInformationProviderCapabilities$value": null
+      }
+    },
+    "PolicyInformationProviderCapabilityName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderCapabilities$key": null
+      }
+    },
+    "PolicyInformationProviderConfiguration": {
+      "base": "<p>Describes a guardrail provider registered on a policy engine. It includes the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>",
+      "refs": {
+        "PolicyInformationProviderConfigurations$value": null
+      }
+    },
+    "PolicyInformationProviderConfigurations": {
+      "base": null,
+      "refs": {
+        "CreatePolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers registered on the new policy engine, keyed by provider ID. They include the third-party providers from the request and the built-in <code>BedrockGuardrails</code> provider.</p>",
+        "DeletePolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>",
+        "GetPolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers registered on the policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider. For each provider, the entry shows the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>",
+        "PolicyEngine$policyInformationProviderConfiguration": "<p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>",
+        "UpdatePolicyEngineResponse$policyInformationProviderConfiguration": "<p>The guardrail providers registered on the policy engine after the update, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>"
+      }
+    },
+    "PolicyInformationProviderCredentialProvider": {
+      "base": "<p>Specifies the credential provider that a policy engine uses to call a guardrail provider.</p>",
+      "refs": {
+        "CreatePolicyInformationProviderConfiguration$credentialProvider": "<p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>",
+        "PolicyInformationProviderConfiguration$credentialProvider": "<p>The credential provider that the policy engine uses to call the provider. It is one of the following:</p> <ul> <li> <p>For a third-party provider, the API key credential provider that stores your provider API key.</p> </li> <li> <p>For the built-in <code>BedrockGuardrails</code> provider, IAM. The policy engine calls Amazon Bedrock Guardrails with Amazon Web Services credentials instead of a credential provider.</p> </li> </ul>",
+        "UpdatePolicyInformationProviderConfiguration$credentialProvider": "<p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>"
+      }
+    },
+    "PolicyInformationProviderFields": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderParameterType$fields": "<p>The fields and their types, keyed by field name, when <code>parameterType</code> is <code>record</code>.</p>"
+      }
+    },
+    "PolicyInformationProviderIamCredentials": {
+      "base": "<p>Represents the IAM credential type, which only the built-in <code>BedrockGuardrails</code> provider uses. The structure has no fields because the policy engine calls the provider with Amazon Web Services credentials instead of a credential provider.</p>",
+      "refs": {
+        "PolicyInformationProviderCredentialProvider$iam": "<p>The policy engine calls the provider with Amazon Web Services credentials instead of a credential provider. Only the built-in <code>BedrockGuardrails</code> provider reports this value, and you can't specify it in a request.</p>"
+      }
+    },
+    "PolicyInformationProviderMethod": {
+      "base": "<p>Describes a method that you can call on the result of a guardrail check. Methods include <code>allowed</code>, which reports whether a profile check allows the content, and the aggregations <code>maxConfidenceScore</code>, <code>minConfidenceScore</code>, <code>count</code>, and <code>categories</code>. For more information, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations\">Aggregations</a>.</p>",
+      "refs": {
+        "PolicyInformationProviderMethods$value": null
+      }
+    },
+    "PolicyInformationProviderMethodName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderMethods$key": null
+      }
+    },
+    "PolicyInformationProviderMethods": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderCapability$availableMethods": "<p>The methods that you can call on the result of the check, keyed by method name. For example, <code>CheckPoint::Custom</code> offers <code>allowed</code>, and checks with categories offer aggregations such as <code>maxConfidenceScore</code> and <code>count</code>.</p>"
+      }
+    },
+    "PolicyInformationProviderParameterType": {
+      "base": "<p>Describes the type of an argument or result of a guardrail check or method.</p>",
+      "refs": {
+        "PolicyInformationProviderCapability$outputType": "<p>The type of the result that the check returns.</p>",
+        "PolicyInformationProviderFields$value": null,
+        "PolicyInformationProviderMethod$inputType": "<p>The type of the value that the method is called on.</p>",
+        "PolicyInformationProviderMethod$outputType": "<p>The type of the value that the method returns.</p>",
+        "PolicyInformationProviderParameterType$items": "<p>The type of the elements, when <code>parameterType</code> is <code>set</code>.</p>",
+        "PolicyInformationProviderParameterTypes$member": null
+      }
+    },
+    "PolicyInformationProviderParameterTypeName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderParameterType$parameterType": "<p>The kind of value. Valid values:</p> <dl> <dt>string</dt> <dd> <p>A string.</p> </dd> <dt>integer</dt> <dd> <p>An integer.</p> </dd> <dt>long</dt> <dd> <p>A long integer.</p> </dd> <dt>bool</dt> <dd> <p>A Boolean value.</p> </dd> <dt>decimal</dt> <dd> <p>A decimal number.</p> </dd> <dt>set</dt> <dd> <p>A set of values of the type in <code>items</code>.</p> </dd> <dt>record</dt> <dd> <p>A record with the fields in <code>fields</code>.</p> </dd> </dl>"
+      }
+    },
+    "PolicyInformationProviderParameterTypes": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderCapability$argumentTypes": "<p>The types of the arguments that the check takes, in order. For example, <code>CheckPoint::Custom</code> takes a profile name as a string, followed by the content to assess as a set.</p>",
+        "PolicyInformationProviderMethod$argumentTypes": "<p>The types of the arguments that the method takes, in order. The list is empty when the method takes no arguments.</p>"
+      }
+    },
+    "PolicyInformationProviderRequiredFields": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderParameterType$required": "<p>The names of the fields that are always present, when <code>parameterType</code> is <code>record</code>.</p>"
+      }
+    },
+    "PolicyInformationProviderSettingName": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderSettings$key": null
+      }
+    },
+    "PolicyInformationProviderSettings": {
+      "base": null,
+      "refs": {
+        "PolicyInformationProviderConfiguration$settings": "<p>The provider settings, keyed by setting name, including <code>windowSize</code>. You can't change these settings.</p>"
+      }
+    },
+    "PolicyInformationProviderTemplateId": {
+      "base": null,
+      "refs": {
+        "CreatePolicyInformationProviderConfigurations$key": null,
+        "PolicyInformationProviderConfigurations$key": null,
+        "UpdatePolicyInformationProviderConfigurations$key": null
+      }
+    },
+    "PolicyInformationProviderUrl": {
+      "base": null,
+      "refs": {
+        "CreatePolicyInformationProviderConfiguration$url": "<p>The URL of your provider endpoint. If you omit it, <code>CheckPoint</code>, <code>PromptSecurity</code>, and <code>Zscaler</code> use their default URL. Netskope and Rubrik have no default URL, so you must specify it. The URL must use HTTPS and must not include a port. Its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>https://api.lakera.ai</code>, which is also the default.</p> </dd> <dt>Netskope</dt> <dd> <p>The API URL of your Netskope tenant, <code>https://<i>tenant</i>.goskope.com/api/v2</code>. Required.</p> </dd> <dt>PromptSecurity</dt> <dd> <p>The regional host name of your Prompt Security tenant, <code>https://<i>region</i>.prompt.security</code>. The default is <code>https://useast.prompt.security</code>.</p> </dd> <dt>Rubrik</dt> <dd> <p>The moderation webhook URL of your Rubrik Agent Cloud tenant, on a host name such as <code>webhooks.air-prod.predibase.com</code>. Required.</p> </dd> <dt>Zscaler</dt> <dd> <p> <code>https://api.zseclipse.net</code>, which is the default, or a regional host name such as <code>https://api.us1.zseclipse.net</code>.</p> </dd> </dl>",
+        "PolicyInformationProviderConfiguration$url": "<p>The URL through which the policy engine calls the provider. If you didn't specify a URL, the policy engine uses the provider's default URL.</p>",
+        "UpdatedPolicyInformationProviderUrl$optionalValue": "<p>The URL of your provider endpoint. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), omit this field to return to the default URL. The URL must use HTTPS and must not include a port, and its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>api.lakera.ai</code> </p> </dd> <dt>Netskope</dt> <dd> <p>A subdomain of <code>goskope.com</code> </p> </dd> <dt>PromptSecurity</dt> <dd> <p>A subdomain of <code>prompt.security</code> </p> </dd> <dt>Rubrik</dt> <dd> <p>A Rubrik Agent Cloud webhook host name, such as <code>webhooks.air-prod.predibase.com</code> </p> </dd> <dt>Zscaler</dt> <dd> <p> <code>api.zseclipse.net</code> or a regional host name such as <code>api.us1.zseclipse.net</code> </p> </dd> </dl>"
       }
     },
     "PolicyName": {
@@ -8394,7 +8670,7 @@
     "RoleArn": {
       "base": null,
       "refs": {
-        "AwsBillingConnectorConfiguration$iamRoleArn": "<p>The Amazon Resource Name (ARN) of the AWS Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>",
+        "AwsBillingConnectorConfiguration$iamRoleArn": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>",
         "CreateAgentRuntimeRequest$roleArn": "<p>The IAM role ARN that provides permissions for the AgentCore Runtime.</p>",
         "CreateBrowserRequest$executionRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the browser to access Amazon Web Services services.</p>",
         "CreateCodeInterpreterRequest$executionRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the code interpreter to access Amazon Web Services services.</p>",
@@ -8528,13 +8804,13 @@
     "S3BucketMountConfigurationS3BucketOwnerString": {
       "base": null,
       "refs": {
-        "S3BucketMountConfiguration$s3BucketOwner": "<p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>"
+        "S3BucketMountConfiguration$s3BucketOwner": "<p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>"
       }
     },
     "S3BucketMountConfigurationS3BucketRegionString": {
       "base": null,
       "refs": {
-        "S3BucketMountConfiguration$s3BucketRegion": "<p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>"
+        "S3BucketMountConfiguration$s3BucketRegion": "<p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>"
       }
     },
     "S3BucketUri": {
@@ -8718,12 +8994,15 @@
     "Secret": {
       "base": "<p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>",
       "refs": {
+        "AmazonPayConfigurationOutput$authorizationTokenArn": "<p>ARN of the secret that holds the authorization token.</p>",
         "CoinbaseCdpConfigurationOutput$apiKeySecretArn": null,
         "CoinbaseCdpConfigurationOutput$walletSecretArn": null,
         "CreateApiKeyCredentialProviderResponse$apiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the secret containing the API key.</p>",
         "CreateOauth2CredentialProviderResponse$clientSecretArn": "<p>The Amazon Resource Name (ARN) of the client secret in Amazon Web Services Secrets Manager.</p>",
         "GetApiKeyCredentialProviderResponse$apiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the API key secret in Amazon Web Services Secrets Manager.</p>",
         "GetOauth2CredentialProviderResponse$clientSecretArn": "<p>The Amazon Resource Name (ARN) of the client secret in Amazon Web Services Secrets Manager.</p>",
+        "PayPalConfigurationOutput$clientSecretArn": "<p>ARN of the secret that holds the client secret.</p>",
+        "StripeConfigurationOutput$restrictedKeyArn": "<p>Secrets Manager ARN of the restricted key. Always present: a MANUAL provider either points at the merchant's own secret (EXTERNAL) or at the service-linked secret AgentCore wrote (MANAGED).</p>",
         "StripePrivyConfigurationOutput$appSecretArn": null,
         "StripePrivyConfigurationOutput$authorizationPrivateKeyArn": null,
         "UpdateApiKeyCredentialProviderResponse$apiKeySecretArn": "<p>The Amazon Resource Name (ARN) of the API key secret in Amazon Web Services Secrets Manager.</p>",
@@ -8743,15 +9022,18 @@
       }
     },
     "SecretJsonKeyType": {
-      "base": null,
+      "base": "<p>JSON key inside a Secrets Manager secret value.</p>",
       "refs": {
+        "AmazonPayConfigurationOutput$authorizationTokenJsonKey": "<p>JSON key of the authorization token inside the secret value, for an EXTERNAL secret.</p>",
         "CoinbaseCdpConfigurationOutput$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "CoinbaseCdpConfigurationOutput$walletSecretJsonKey": "<p>The JSON key used to extract the wallet secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "CreateApiKeyCredentialProviderResponse$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key value from the Amazon Web Services Secrets Manager secret.</p>",
         "CreateOauth2CredentialProviderResponse$clientSecretJsonKey": "<p>The JSON key used to extract the client secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "GetApiKeyCredentialProviderResponse$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key value from the Amazon Web Services Secrets Manager secret.</p>",
         "GetOauth2CredentialProviderResponse$clientSecretJsonKey": "<p>The JSON key used to extract the client secret value from the Amazon Web Services Secrets Manager secret.</p>",
+        "PayPalConfigurationOutput$clientSecretJsonKey": "<p>The key within the Secrets Manager secret's JSON payload that holds the client secret. Present only when the secret stores the value under a named key rather than as the whole payload.</p>",
         "SecretReference$jsonKey": "<p>The JSON key used to extract the secret value from the Amazon Web Services Secrets Manager secret.</p>",
+        "StripeConfigurationOutput$restrictedKeyJsonKey": "<p>The key within the Secrets Manager secret's JSON payload that holds the restricted key. Present only when the secret stores the value under a named key rather than as the whole payload.</p>",
         "StripePrivyConfigurationOutput$appSecretJsonKey": "<p>The JSON key used to extract the app secret value from the Amazon Web Services Secrets Manager secret.</p>",
         "StripePrivyConfigurationOutput$authorizationPrivateKeyJsonKey": "<p>The JSON key used to extract the authorization private key value from the Amazon Web Services Secrets Manager secret.</p>",
         "UpdateApiKeyCredentialProviderResponse$apiKeySecretJsonKey": "<p>The JSON key used to extract the API key value from the Amazon Web Services Secrets Manager secret.</p>",
@@ -8761,6 +9043,7 @@
     "SecretReference": {
       "base": "<p>Contains a reference to a secret stored in Amazon Web Services Secrets Manager.</p>",
       "refs": {
+        "AmazonPayConfigurationInput$authorizationTokenConfig": "<p>Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually exclusive with authorizationToken.</p>",
         "AtlassianOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "CoinbaseCdpConfigurationInput$apiKeySecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key secret. This includes the secret ID and the JSON key used to extract the API key secret value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "CoinbaseCdpConfigurationInput$walletSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the wallet secret. This includes the secret ID and the JSON key used to extract the wallet secret value from the secret. Required when <code>walletSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
@@ -8771,8 +9054,10 @@
         "IncludedOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "LinkedinOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "MicrosoftOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
+        "PayPalConfigurationInput$clientSecretConfig": "<p>Reference to your Secrets Manager secret that holds the client secret (EXTERNAL). Mutually exclusive with clientSecret.</p>",
         "SalesforceOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "SlackOauth2ProviderConfigInput$clientSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the client secret. This includes the secret ID and the JSON key used to extract the client secret value from the secret. Required when <code>clientSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
+        "StripeConfigurationInput$restrictedKeyConfig": "<p>Secrets Manager reference to a restricted key the merchant owns (EXTERNAL). Preferred over restrictedKey: the value never travels through this API, so it stays out of the CloudTrail request body and out of shell history. Mutually exclusive with restrictedKey.</p>",
         "StripePrivyConfigurationInput$appSecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the app secret. This includes the secret ID and the JSON key used to extract the app secret value from the secret. Required when <code>appSecretSource</code> is set to <code>EXTERNAL</code>.</p>",
         "StripePrivyConfigurationInput$authorizationPrivateKeyConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the authorization private key. This includes the secret ID and the JSON key used to extract the authorization private key value from the secret. Required when <code>authorizationPrivateKeySource</code> is set to <code>EXTERNAL</code>.</p>",
         "UpdateApiKeyCredentialProviderRequest$apiKeySecretConfig": "<p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key. This includes the secret ID and the JSON key used to extract the API key value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>"
@@ -8781,6 +9066,8 @@
     "SecretSourceType": {
       "base": null,
       "refs": {
+        "AmazonPayConfigurationInput$authorizationTokenSource": "<p>Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.</p>",
+        "AmazonPayConfigurationOutput$authorizationTokenSource": "<p>Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.</p>",
         "AtlassianOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret for the Atlassian OAuth2 provider. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "CoinbaseCdpConfigurationInput$apiKeySecretSource": "<p>The source type of the API key secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "CoinbaseCdpConfigurationInput$walletSecretSource": "<p>The source type of the wallet secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
@@ -8797,8 +9084,12 @@
         "IncludedOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "LinkedinOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "MicrosoftOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
+        "PayPalConfigurationInput$clientSecretSource": "<p>Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).</p>",
+        "PayPalConfigurationOutput$clientSecretSource": "<p>Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).</p>",
         "SalesforceOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "SlackOauth2ProviderConfigInput$clientSecretSource": "<p>The source type of the client secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
+        "StripeConfigurationInput$restrictedKeySource": "<p>Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant. Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP and StripePrivy.</p>",
+        "StripeConfigurationOutput$restrictedKeySource": "<p>Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).</p>",
         "StripePrivyConfigurationInput$appSecretSource": "<p>The source type of the app secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "StripePrivyConfigurationInput$authorizationPrivateKeySource": "<p>The source type of the authorization private key. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>",
         "StripePrivyConfigurationOutput$appSecretSource": "<p>The source type of the app secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>",
@@ -9261,6 +9552,8 @@
         "OnlineEvaluationConfigSummary$failureReason": "<p> The reason for failure if the online evaluation configuration execution failed. </p>",
         "PolicyGeneration$findings": "<p>Findings and insights from this policy generation process.</p>",
         "PolicyGenerationSummary$findings": "<p>Findings and insights from this policy generation process.</p>",
+        "PolicyInformationProviderFields$key": null,
+        "PolicyInformationProviderRequiredFields$member": null,
         "PolicyStatusReasons$member": null,
         "RegistrySummary$statusReason": "<p>The reason for the current status, typically set when the status is a failure state.</p>",
         "RequiredProperties$member": null,
@@ -9319,6 +9612,24 @@
         "Validation$stringValidation": null
       }
     },
+    "StripeConfigurationInput": {
+      "base": "<p>Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard. Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys</p> <p>The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted key (<code>rk_live_*</code> or <code>rk_test_*</code>) and rejects a secret key (<code>sk_*</code>) or a publishable key (<code>pk_*</code>). Rotate by pointing restrictedKeyConfig at a new secret version.</p>",
+      "refs": {
+        "PaymentProviderConfigurationInput$stripeConfiguration": "<p>Configuration for a Stripe payment credential provider.</p>"
+      }
+    },
+    "StripeConfigurationOutput": {
+      "base": "<p>Stripe configuration output with secret ARNs Stripe configuration output for a MANUAL provider.</p> <p>Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and refresh token and no restricted key, so it needs its own output shape rather than reusing this one — sharing it would leave a caller unable to tell which credential members to expect, since neither shape carries a mode discriminator.</p>",
+      "refs": {
+        "PaymentProviderConfigurationOutput$stripeConfiguration": "<p>Configuration of a Stripe payment credential provider.</p>"
+      }
+    },
+    "StripeConnectedAccountIdType": {
+      "base": null,
+      "refs": {
+        "StripeConfigurationOutput$connectedAccountId": "<p>The Stripe account the restricted key belongs to.</p> <p>Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account call the service does not make. Treat it as server-written and immutable — no request member sets it, and an update carries the stored value forward untouched. The check that a rotated key still belongs to the same Stripe account is NOT implemented, so do not rely on this field as a control.</p>"
+      }
+    },
     "StripePrivyAppIdType": {
       "base": null,
       "refs": {
@@ -9343,6 +9654,13 @@
       "base": "<p>Stripe Privy configuration output with secret ARNs.</p>",
       "refs": {
         "PaymentProviderConfigurationOutput$stripePrivyConfiguration": "<p>The Stripe Privy configuration.</p>"
+      }
+    },
+    "StripePublishableKeyType": {
+      "base": "<p>Stripe publishable key (pk_live_* or pk_test_*). Not @sensitive: a publishable key is public by Stripe's design and is sent to browsers to initialize the Payment Element.</p>",
+      "refs": {
+        "StripeConfigurationInput$publishableKey": "<p>Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_).</p>",
+        "StripeConfigurationOutput$publishableKey": "<p>Stripe publishable key stored on the provider record. Present only when the merchant supplied one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN.</p>"
       }
     },
     "SubmitRegistryRecordForApprovalRequest": {
@@ -9400,6 +9718,18 @@
       "refs": {
         "CustomConsolidationConfigurationInput$summaryConsolidationOverride": "<p>The summary consolidation override configuration input.</p>",
         "SummaryOverrideConfigurationInput$consolidation": "<p>The consolidation configuration for a summary override.</p>"
+      }
+    },
+    "SvidCredentialProvider": {
+      "base": "<p>A JSON Web Token SVID (JWT-SVID) credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint using a JWT-SVID that represents the gateway's workload identity, scoped to the audience that you specify.</p>",
+      "refs": {
+        "CredentialProvider$svidCredentialProvider": "<p>The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.</p>"
+      }
+    },
+    "SvidSigningAlgorithm": {
+      "base": null,
+      "refs": {
+        "SvidCredentialProvider$signingAlgorithm": "<p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values:</p> <ul> <li> <p> <code>RS256</code> - RSA with SHA-256</p> </li> <li> <p> <code>ES384</code> - ECDSA using the P-384 curve with SHA-384</p> </li> </ul>"
       }
     },
     "SynchronizationConfiguration": {
@@ -10200,6 +10530,18 @@
       "base": null,
       "refs": {}
     },
+    "UpdatePolicyInformationProviderConfiguration": {
+      "base": "<p>Specifies the configuration fields to change for a third-party guardrail provider. Fields that you omit keep their current values. To register a provider that isn't on the policy engine yet, specify <code>credentialProvider</code> in this object.</p>",
+      "refs": {
+        "UpdatedPolicyInformationProviderConfiguration$providerConfiguration": "<p>The configuration fields to set for the provider. Omit this field to remove the provider from the policy engine.</p>"
+      }
+    },
+    "UpdatePolicyInformationProviderConfigurations": {
+      "base": null,
+      "refs": {
+        "UpdatePolicyEngineRequest$policyInformationProviderConfiguration": "<p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p> <ul> <li> <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p> </li> <li> <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p> </li> </ul> <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>"
+      }
+    },
     "UpdatePolicyRequest": {
       "base": null,
       "refs": {}
@@ -10327,6 +10669,18 @@
       "base": "<p>Individual MCP descriptor fields that can be updated independently.</p>",
       "refs": {
         "UpdatedMcpDescriptor$optionalValue": "<p>The updated MCP descriptor fields.</p>"
+      }
+    },
+    "UpdatedPolicyInformationProviderConfiguration": {
+      "base": "<p>An update to one third-party guardrail provider on a policy engine. To register the provider or change its configuration, set the <code>providerConfiguration</code> field of this object. To remove the provider from the policy engine, send an empty object.</p>",
+      "refs": {
+        "UpdatePolicyInformationProviderConfigurations$value": null
+      }
+    },
+    "UpdatedPolicyInformationProviderUrl": {
+      "base": "<p>A new URL for a third-party guardrail provider. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>",
+      "refs": {
+        "UpdatePolicyInformationProviderConfiguration$url": "<p>The provider URL to set. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>"
       }
     },
     "UpdatedServerDefinition": {
@@ -10623,6 +10977,22 @@
         "UpdateWorkloadIdentityResponse$name": "<p>The name of the workload identity.</p>",
         "WorkloadIdentityNameListType$member": null,
         "WorkloadIdentityType$name": "<p>The name of the workload identity.</p>"
+      }
+    },
+    "WorkloadIdentityTemplateArn": {
+      "base": null,
+      "refs": {
+        "CreateAgentRuntimeRequest$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>",
+        "CreateAgentRuntimeResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>",
+        "CreateGatewayRequest$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "CreateGatewayResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "GatewaySummary$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "GetAgentRuntimeResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>",
+        "GetGatewayResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "UpdateAgentRuntimeRequest$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>",
+        "UpdateAgentRuntimeResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses.</p>",
+        "UpdateGatewayRequest$workloadIdentityTemplateArn": "<p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>",
+        "UpdateGatewayResponse$workloadIdentityTemplateArn": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
       }
     },
     "WorkloadIdentityType": {

@@ -11,6 +11,8 @@ use Aws\AwsClient;
  *     Budget?: array{
  *         BudgetName?: string,
  *         BudgetLimit?: array{Amount?: string, Unit?: string, ...},
+ *         BudgetLimitDimensions?: list<array>,
+ *         SpendAttributions?: list<'IAM_PRINCIPAL'|'IDENTITY_CENTER_USER'>,
  *         PlannedBudgetLimits?: array<string, array>,
  *         CostFilters?: array<string, list<string>>,
  *         CostTypes?: array{
@@ -27,7 +29,7 @@ use Aws\AwsClient;
  *             UseAmortized?: bool,
  *             ...,
  *         },
- *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY',
+ *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY'|'WEEKLY',
  *         TimePeriod?: array{Start?: int|string|\DateTimeInterface, End?: int|string|\DateTimeInterface, ...},
  *         CalculatedSpend?: array{ActualSpend?: array, ForecastedSpend?: array, ...},
  *         BudgetType?: 'COST'|'RI_COVERAGE'|'RI_UTILIZATION'|'SAVINGS_PLANS_COVERAGE'|'SAVINGS_PLANS_UTILIZATION'|'USAGE',
@@ -43,16 +45,24 @@ use Aws\AwsClient;
  *             And?: list<array>,
  *             Not?: array,
  *             Dimensions?: array,
+ *             IdentityCenterAttributes?: array,
  *             Tags?: array,
  *             CostCategories?: array,
  *             ProductAttributes?: array,
  *             ...,
  *         },
- *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'UnblendedCost'|'UsageQuantity'>,
+ *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
  *         BillingViewArn?: string,
  *         HealthStatus?: array{
  *             Status?: 'HEALTHY'|'UNHEALTHY',
- *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'IDENTITY_CENTER_PREFERENCE_CHANGED'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             LastUpdatedTime?: int|string|\DateTimeInterface,
+ *             ...,
+ *         },
+ *         SpendSummary?: array{
+ *             PrincipalsWithSpend?: int,
+ *             LimitsReached?: int,
+ *             TotalSpend?: array,
  *             LastUpdatedTime?: int|string|\DateTimeInterface,
  *             ...,
  *         },
@@ -68,6 +78,8 @@ use Aws\AwsClient;
  *     Budget?: array{
  *         BudgetName?: string,
  *         BudgetLimit?: array{Amount?: string, Unit?: string, ...},
+ *         BudgetLimitDimensions?: list<array>,
+ *         SpendAttributions?: list<'IAM_PRINCIPAL'|'IDENTITY_CENTER_USER'>,
  *         PlannedBudgetLimits?: array<string, array>,
  *         CostFilters?: array<string, list<string>>,
  *         CostTypes?: array{
@@ -84,7 +96,7 @@ use Aws\AwsClient;
  *             UseAmortized?: bool,
  *             ...,
  *         },
- *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY',
+ *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY'|'WEEKLY',
  *         TimePeriod?: array{Start?: int|string|\DateTimeInterface, End?: int|string|\DateTimeInterface, ...},
  *         CalculatedSpend?: array{ActualSpend?: array, ForecastedSpend?: array, ...},
  *         BudgetType?: 'COST'|'RI_COVERAGE'|'RI_UTILIZATION'|'SAVINGS_PLANS_COVERAGE'|'SAVINGS_PLANS_UTILIZATION'|'USAGE',
@@ -100,16 +112,24 @@ use Aws\AwsClient;
  *             And?: list<array>,
  *             Not?: array,
  *             Dimensions?: array,
+ *             IdentityCenterAttributes?: array,
  *             Tags?: array,
  *             CostCategories?: array,
  *             ProductAttributes?: array,
  *             ...,
  *         },
- *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'UnblendedCost'|'UsageQuantity'>,
+ *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
  *         BillingViewArn?: string,
  *         HealthStatus?: array{
  *             Status?: 'HEALTHY'|'UNHEALTHY',
- *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'IDENTITY_CENTER_PREFERENCE_CHANGED'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             LastUpdatedTime?: int|string|\DateTimeInterface,
+ *             ...,
+ *         },
+ *         SpendSummary?: array{
+ *             PrincipalsWithSpend?: int,
+ *             LimitsReached?: int,
+ *             TotalSpend?: array,
  *             LastUpdatedTime?: int|string|\DateTimeInterface,
  *             ...,
  *         },
@@ -124,7 +144,7 @@ use Aws\AwsClient;
  *     AccountId?: string,
  *     BudgetName?: string,
  *     NotificationType?: 'ACTUAL'|'FORECASTED',
- *     ActionType?: 'APPLY_IAM_POLICY'|'APPLY_SCP_POLICY'|'RUN_SSM_DOCUMENTS',
+ *     ActionType?: 'APPLY_IAM_POLICY'|'APPLY_SCP_POLICY'|'BLOCK_SERVICE'|'RUN_SSM_DOCUMENTS',
  *     ActionThreshold?: array{ActionThresholdValue?: float, ActionThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE', ...},
  *     Definition?: array{
  *         IamActionDefinition?: array{PolicyArn?: string, Roles?: list<string>, Groups?: list<string>, Users?: list<string>, ...},
@@ -135,6 +155,7 @@ use Aws\AwsClient;
  *             InstanceIds?: list<string>,
  *             ...,
  *         },
+ *         BlockServiceActionDefinition?: array{Service?: 'BEDROCK', ...},
  *         ...,
  *     },
  *     ExecutionRoleArn?: string,
@@ -148,7 +169,7 @@ use Aws\AwsClient;
  *     AccountId?: string,
  *     BudgetName?: string,
  *     NotificationType?: 'ACTUAL'|'FORECASTED',
- *     ActionType?: 'APPLY_IAM_POLICY'|'APPLY_SCP_POLICY'|'RUN_SSM_DOCUMENTS',
+ *     ActionType?: 'APPLY_IAM_POLICY'|'APPLY_SCP_POLICY'|'BLOCK_SERVICE'|'RUN_SSM_DOCUMENTS',
  *     ActionThreshold?: array{ActionThresholdValue?: float, ActionThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE', ...},
  *     Definition?: array{
  *         IamActionDefinition?: array{PolicyArn?: string, Roles?: list<string>, Groups?: list<string>, Users?: list<string>, ...},
@@ -159,6 +180,7 @@ use Aws\AwsClient;
  *             InstanceIds?: list<string>,
  *             ...,
  *         },
+ *         BlockServiceActionDefinition?: array{Service?: 'BEDROCK', ...},
  *         ...,
  *     },
  *     ExecutionRoleArn?: string,
@@ -177,6 +199,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     Subscribers?: list<array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...}>,
@@ -192,6 +215,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     Subscribers?: list<array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...}>,
@@ -207,6 +231,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     Subscriber?: array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...},
@@ -222,6 +247,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     Subscriber?: array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...},
@@ -245,6 +271,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     ...,
@@ -259,6 +286,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     ...,
@@ -273,6 +301,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     Subscriber?: array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...},
@@ -288,6 +317,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     Subscriber?: array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...},
@@ -322,17 +352,41 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result describeBudgetActionsForAccount(array $args = [])
- * @phpstan-method \Aws\Result describeBudgetActionsForAccount(array{AccountId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result describeBudgetActionsForAccount(array{
+ *     AccountId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeBudgetActionsForAccountAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetActionsForAccountAsync(array{AccountId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetActionsForAccountAsync(array{
+ *     AccountId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result describeBudgetActionsForBudget(array $args = [])
  * @phpstan-method \Aws\Result describeBudgetActionsForBudget(array{AccountId?: string, BudgetName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeBudgetActionsForBudgetAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetActionsForBudgetAsync(array{AccountId?: string, BudgetName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result describeBudgetNotificationsForAccount(array $args = [])
- * @phpstan-method \Aws\Result describeBudgetNotificationsForAccount(array{AccountId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result describeBudgetNotificationsForAccount(array{
+ *     AccountId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeBudgetNotificationsForAccountAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetNotificationsForAccountAsync(array{AccountId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetNotificationsForAccountAsync(array{
+ *     AccountId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result describeBudgetPerformanceHistory(array $args = [])
  * @phpstan-method \Aws\Result describeBudgetPerformanceHistory(array{
  *     AccountId?: string,
@@ -351,10 +405,130 @@ use Aws\AwsClient;
  *     NextToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result describeBudgetSpend(array $args = [])
+ * @phpstan-method \Aws\Result describeBudgetSpend(array{
+ *     AccountId?: string,
+ *     BudgetName?: string,
+ *     GroupBy?: list<array{Type?: 'DIMENSION', Key?: string, ...}>,
+ *     FilterExpression?: array{
+ *         Or?: list<array>,
+ *         And?: list<array>,
+ *         Not?: array,
+ *         Dimensions?: array{
+ *             Key?: 'AZ'|'BILLING_ENTITY'|'CACHE_ENGINE'|'COST_CATEGORY_NAME'|'DATABASE_ENGINE'|'DEPLOYMENT_OPTION'|'IAM_PRINCIPAL'|'IDENTITY_CENTER_GROUP'|'IDENTITY_CENTER_USER'|'INSTANCE_TYPE'|'INSTANCE_TYPE_FAMILY'|'INVOICING_ENTITY'|'LEGAL_ENTITY_NAME'|'LINKED_ACCOUNT'|'LINKED_ACCOUNT_NAME'|'OPERATING_SYSTEM'|'OPERATION'|'PAYMENT_OPTION'|'PLATFORM'|'PURCHASE_TYPE'|'RECORD_TYPE'|'REGION'|'RESERVATION_ID'|'RESERVATION_MODIFIED'|'RESOURCE_ID'|'RIGHTSIZING_TYPE'|'SAVINGS_PLANS_TYPE'|'SAVINGS_PLAN_ARN'|'SCOPE'|'SERVICE'|'SERVICE_CODE'|'SUBSCRIPTION_ID'|'TAG_KEY'|'TENANCY'|'USAGE_TYPE'|'USAGE_TYPE_GROUP',
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         IdentityCenterAttributes?: array{
+ *             Key?: 'costCenter'|'department'|'division'|'organization',
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         Tags?: array{
+ *             Key?: string,
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         CostCategories?: array{
+ *             Key?: string,
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         ProductAttributes?: array{
+ *             Key?: string,
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeBudgetSpendAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetSpendAsync(array{
+ *     AccountId?: string,
+ *     BudgetName?: string,
+ *     GroupBy?: list<array{Type?: 'DIMENSION', Key?: string, ...}>,
+ *     FilterExpression?: array{
+ *         Or?: list<array>,
+ *         And?: list<array>,
+ *         Not?: array,
+ *         Dimensions?: array{
+ *             Key?: 'AZ'|'BILLING_ENTITY'|'CACHE_ENGINE'|'COST_CATEGORY_NAME'|'DATABASE_ENGINE'|'DEPLOYMENT_OPTION'|'IAM_PRINCIPAL'|'IDENTITY_CENTER_GROUP'|'IDENTITY_CENTER_USER'|'INSTANCE_TYPE'|'INSTANCE_TYPE_FAMILY'|'INVOICING_ENTITY'|'LEGAL_ENTITY_NAME'|'LINKED_ACCOUNT'|'LINKED_ACCOUNT_NAME'|'OPERATING_SYSTEM'|'OPERATION'|'PAYMENT_OPTION'|'PLATFORM'|'PURCHASE_TYPE'|'RECORD_TYPE'|'REGION'|'RESERVATION_ID'|'RESERVATION_MODIFIED'|'RESOURCE_ID'|'RIGHTSIZING_TYPE'|'SAVINGS_PLANS_TYPE'|'SAVINGS_PLAN_ARN'|'SCOPE'|'SERVICE'|'SERVICE_CODE'|'SUBSCRIPTION_ID'|'TAG_KEY'|'TENANCY'|'USAGE_TYPE'|'USAGE_TYPE_GROUP',
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         IdentityCenterAttributes?: array{
+ *             Key?: 'costCenter'|'department'|'division'|'organization',
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         Tags?: array{
+ *             Key?: string,
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         CostCategories?: array{
+ *             Key?: string,
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         ProductAttributes?: array{
+ *             Key?: string,
+ *             Values?: list<string>,
+ *             MatchOptions?: list<'ABSENT'|'CASE_INSENSITIVE'|'CASE_SENSITIVE'|'CONTAINS'|'ENDS_WITH'|'EQUALS'|'GREATER_THAN_OR_EQUAL'|'STARTS_WITH'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result describeBudgetSpendForPrincipal(array $args = [])
+ * @phpstan-method \Aws\Result describeBudgetSpendForPrincipal(array{
+ *     AccountId?: string,
+ *     Principal?: array{Type?: 'IAM_PRINCIPAL'|'IDENTITY_CENTER_USER', Id?: string, ...},
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeBudgetSpendForPrincipalAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetSpendForPrincipalAsync(array{
+ *     AccountId?: string,
+ *     Principal?: array{Type?: 'IAM_PRINCIPAL'|'IDENTITY_CENTER_USER', Id?: string, ...},
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result describeBudgets(array $args = [])
- * @phpstan-method \Aws\Result describeBudgets(array{AccountId?: string, MaxResults?: int, NextToken?: string, ShowFilterExpression?: bool, ...} $args = [])
+ * @phpstan-method \Aws\Result describeBudgets(array{
+ *     AccountId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ShowFilterExpression?: bool,
+ *     Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeBudgetsAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetsAsync(array{AccountId?: string, MaxResults?: int, NextToken?: string, ShowFilterExpression?: bool, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeBudgetsAsync(array{
+ *     AccountId?: string,
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ShowFilterExpression?: bool,
+ *     Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result describeNotificationsForBudget(array $args = [])
  * @phpstan-method \Aws\Result describeNotificationsForBudget(array{AccountId?: string, BudgetName?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeNotificationsForBudgetAsync(array $args = [])
@@ -369,6 +543,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     MaxResults?: int,
@@ -385,6 +560,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     MaxResults?: int,
@@ -425,6 +601,8 @@ use Aws\AwsClient;
  *     NewBudget?: array{
  *         BudgetName?: string,
  *         BudgetLimit?: array{Amount?: string, Unit?: string, ...},
+ *         BudgetLimitDimensions?: list<array>,
+ *         SpendAttributions?: list<'IAM_PRINCIPAL'|'IDENTITY_CENTER_USER'>,
  *         PlannedBudgetLimits?: array<string, array>,
  *         CostFilters?: array<string, list<string>>,
  *         CostTypes?: array{
@@ -441,7 +619,7 @@ use Aws\AwsClient;
  *             UseAmortized?: bool,
  *             ...,
  *         },
- *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY',
+ *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY'|'WEEKLY',
  *         TimePeriod?: array{Start?: int|string|\DateTimeInterface, End?: int|string|\DateTimeInterface, ...},
  *         CalculatedSpend?: array{ActualSpend?: array, ForecastedSpend?: array, ...},
  *         BudgetType?: 'COST'|'RI_COVERAGE'|'RI_UTILIZATION'|'SAVINGS_PLANS_COVERAGE'|'SAVINGS_PLANS_UTILIZATION'|'USAGE',
@@ -457,16 +635,24 @@ use Aws\AwsClient;
  *             And?: list<array>,
  *             Not?: array,
  *             Dimensions?: array,
+ *             IdentityCenterAttributes?: array,
  *             Tags?: array,
  *             CostCategories?: array,
  *             ProductAttributes?: array,
  *             ...,
  *         },
- *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'UnblendedCost'|'UsageQuantity'>,
+ *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
  *         BillingViewArn?: string,
  *         HealthStatus?: array{
  *             Status?: 'HEALTHY'|'UNHEALTHY',
- *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'IDENTITY_CENTER_PREFERENCE_CHANGED'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             LastUpdatedTime?: int|string|\DateTimeInterface,
+ *             ...,
+ *         },
+ *         SpendSummary?: array{
+ *             PrincipalsWithSpend?: int,
+ *             LimitsReached?: int,
+ *             TotalSpend?: array,
  *             LastUpdatedTime?: int|string|\DateTimeInterface,
  *             ...,
  *         },
@@ -480,6 +666,8 @@ use Aws\AwsClient;
  *     NewBudget?: array{
  *         BudgetName?: string,
  *         BudgetLimit?: array{Amount?: string, Unit?: string, ...},
+ *         BudgetLimitDimensions?: list<array>,
+ *         SpendAttributions?: list<'IAM_PRINCIPAL'|'IDENTITY_CENTER_USER'>,
  *         PlannedBudgetLimits?: array<string, array>,
  *         CostFilters?: array<string, list<string>>,
  *         CostTypes?: array{
@@ -496,7 +684,7 @@ use Aws\AwsClient;
  *             UseAmortized?: bool,
  *             ...,
  *         },
- *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY',
+ *         TimeUnit?: 'ANNUALLY'|'CUSTOM'|'DAILY'|'MONTHLY'|'QUARTERLY'|'WEEKLY',
  *         TimePeriod?: array{Start?: int|string|\DateTimeInterface, End?: int|string|\DateTimeInterface, ...},
  *         CalculatedSpend?: array{ActualSpend?: array, ForecastedSpend?: array, ...},
  *         BudgetType?: 'COST'|'RI_COVERAGE'|'RI_UTILIZATION'|'SAVINGS_PLANS_COVERAGE'|'SAVINGS_PLANS_UTILIZATION'|'USAGE',
@@ -512,16 +700,24 @@ use Aws\AwsClient;
  *             And?: list<array>,
  *             Not?: array,
  *             Dimensions?: array,
+ *             IdentityCenterAttributes?: array,
  *             Tags?: array,
  *             CostCategories?: array,
  *             ProductAttributes?: array,
  *             ...,
  *         },
- *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'UnblendedCost'|'UsageQuantity'>,
+ *         Metrics?: list<'AmortizedCost'|'BlendedCost'|'EstimatedContractedCost'|'Hours'|'NetAmortizedCost'|'NetUnblendedCost'|'NormalizedUsageAmount'|'PublicOnDemandCost'|'UnblendedCost'|'UsageQuantity'>,
  *         BillingViewArn?: string,
  *         HealthStatus?: array{
  *             Status?: 'HEALTHY'|'UNHEALTHY',
- *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             StatusReason?: 'BILLING_VIEW_NO_ACCESS'|'BILLING_VIEW_UNHEALTHY'|'FILTER_INVALID'|'IDENTITY_CENTER_PREFERENCE_CHANGED'|'MULTI_YEAR_HISTORICAL_DATA_DISABLED',
+ *             LastUpdatedTime?: int|string|\DateTimeInterface,
+ *             ...,
+ *         },
+ *         SpendSummary?: array{
+ *             PrincipalsWithSpend?: int,
+ *             LimitsReached?: int,
+ *             TotalSpend?: array,
  *             LastUpdatedTime?: int|string|\DateTimeInterface,
  *             ...,
  *         },
@@ -545,6 +741,7 @@ use Aws\AwsClient;
  *             InstanceIds?: list<string>,
  *             ...,
  *         },
+ *         BlockServiceActionDefinition?: array{Service?: 'BEDROCK', ...},
  *         ...,
  *     },
  *     ExecutionRoleArn?: string,
@@ -568,6 +765,7 @@ use Aws\AwsClient;
  *             InstanceIds?: list<string>,
  *             ...,
  *         },
+ *         BlockServiceActionDefinition?: array{Service?: 'BEDROCK', ...},
  *         ...,
  *     },
  *     ExecutionRoleArn?: string,
@@ -585,6 +783,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     NewNotification?: array{
@@ -593,6 +792,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     ...,
@@ -607,6 +807,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     NewNotification?: array{
@@ -615,6 +816,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     ...,
@@ -629,6 +831,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     OldSubscriber?: array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...},
@@ -645,6 +848,7 @@ use Aws\AwsClient;
  *         Threshold?: float,
  *         ThresholdType?: 'ABSOLUTE_VALUE'|'PERCENTAGE',
  *         NotificationState?: 'ALARM'|'OK',
+ *         InAlarmCount?: int,
  *         ...,
  *     },
  *     OldSubscriber?: array{SubscriptionType?: 'EMAIL'|'SNS', Address?: string, ...},

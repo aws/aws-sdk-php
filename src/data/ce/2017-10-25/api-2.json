@@ -1506,7 +1506,10 @@
         "INVOICING_ENTITY",
         "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
         "ANOMALY_TOTAL_IMPACT_PERCENTAGE",
-        "PRODUCT_ATTRIBUTE"
+        "PRODUCT_ATTRIBUTE",
+        "IDENTITY_CENTER_USER",
+        "IAM_PRINCIPAL",
+        "IDENTITY_CENTER_GROUP"
       ]
     },
     "DimensionKey":{
@@ -2553,7 +2556,8 @@
         "CONTRACTED_COST",
         "BILLED_COST",
         "PUBLIC_EQUIVALENT_BILLED_COST",
-        "PUBLIC_ON_DEMAND_COST"
+        "PUBLIC_ON_DEMAND_COST",
+        "ESTIMATED_CONTRACTED_COST"
       ]
     },
     "MetricAmount":{"type":"string"},

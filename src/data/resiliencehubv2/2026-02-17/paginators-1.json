@@ -72,6 +72,12 @@
       "limit_key": "maxResults",
       "result_key": "serviceFunctions"
     },
+    "ListServiceScoreEvents": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "events"
+    },
     "ListServiceTopologyEdges": {
       "input_token": "nextToken",
       "output_token": "nextToken",
@@ -131,6 +137,12 @@
       "output_token": "nextToken",
       "limit_key": "maxResults",
       "result_key": "testSources"
+    },
+    "ListTestTemplateVersions": {
+      "input_token": "nextToken",
+      "output_token": "nextToken",
+      "limit_key": "maxResults",
+      "result_key": "testTemplateVersions"
     },
     "ListTestTemplates": {
       "input_token": "nextToken",

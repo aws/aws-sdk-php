@@ -90,7 +90,7 @@ use Aws\AwsClient;
  *     bootMode?: 'LEGACY_BIOS'|'UEFI'|'USE_SOURCE',
  *     smallVolumeMaxSize?: int,
  *     smallVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -98,7 +98,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     largeVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -132,7 +132,7 @@ use Aws\AwsClient;
  *     bootMode?: 'LEGACY_BIOS'|'UEFI'|'USE_SOURCE',
  *     smallVolumeMaxSize?: int,
  *     smallVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -140,7 +140,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     largeVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1201,7 +1201,7 @@ use Aws\AwsClient;
  *     accountID?: string,
  *     smallVolumeMaxSize?: int,
  *     smallVolumeConfiguration?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1209,7 +1209,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     largeVolumeConfiguration?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1224,7 +1224,7 @@ use Aws\AwsClient;
  *     accountID?: string,
  *     smallVolumeMaxSize?: int,
  *     smallVolumeConfiguration?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1232,7 +1232,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     largeVolumeConfiguration?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1264,7 +1264,7 @@ use Aws\AwsClient;
  *     bootMode?: 'LEGACY_BIOS'|'UEFI'|'USE_SOURCE',
  *     smallVolumeMaxSize?: int,
  *     smallVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1272,7 +1272,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     largeVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1306,7 +1306,7 @@ use Aws\AwsClient;
  *     bootMode?: 'LEGACY_BIOS'|'UEFI'|'USE_SOURCE',
  *     smallVolumeMaxSize?: int,
  *     smallVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,
@@ -1314,7 +1314,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     largeVolumeConf?: array{
- *         volumeType?: 'gp2'|'gp3'|'io1'|'io2'|'sc1'|'st1'|'standard',
+ *         volumeType?: 'gp2'|'gp3'|'gp3a'|'io1'|'io2'|'io2a'|'sc1'|'st1'|'standard',
  *         iops?: int,
  *         throughput?: int,
  *         volumeInitializationRate?: int,

@@ -923,6 +923,20 @@
         "title": "Get security group - not found"
       }
     ],
+    "GetServerlessDataRetentionResources": [
+      {
+        "input": {
+          "networkId": "12345678"
+        },
+        "output": {
+          "kmsKeyArn": "arn:aws:kms:us-west-2:123456789012:key/abcdef01-2345-6789-abcd-ef0123456789",
+          "passwordRecoveryKmsKeyArn": "arn:aws:kms:us-west-2:123456789012:key/fedcba98-7654-3210-fedc-ba9876543210",
+          "s3BucketName": "wickr-dr-bucket-123456789012"
+        },
+        "id": "example-1",
+        "title": "Get serverless data retention resources successfully"
+      }
+    ],
     "GetUser": [
       {
         "input": {
@@ -1512,6 +1526,21 @@
         "title": "Empty user list for network with no users"
       }
     ],
+    "PutServerlessDataRetentionResources": [
+      {
+        "input": {
+          "kmsKeyArn": "arn:aws:kms:us-west-2:123456789012:key/abcdef01-2345-6789-abcd-ef0123456789",
+          "networkId": "12345678",
+          "passwordRecoveryKmsKeyArn": "arn:aws:kms:us-west-2:123456789012:key/fedcba98-7654-3210-fedc-ba9876543210",
+          "s3BucketName": "wickr-dr-bucket-123456789012"
+        },
+        "output": {
+          "message": "Serverless resources updated successfully"
+        },
+        "id": "example-1",
+        "title": "Put serverless resources successfully"
+      }
+    ],
     "RegisterOidcConfig": [
       {
         "input": {
@@ -1659,6 +1688,54 @@
         },
         "id": "example-5",
         "title": "Save OpenTDF config - network not found"
+      }
+    ],
+    "RegisterServerlessDataRetentionPortfolio": [
+      {
+        "input": {
+          "networkId": "12345678"
+        },
+        "output": {
+          "portfolioId": "portfolio-example123"
+        },
+        "id": "example-1",
+        "title": "Register customer AWS account to Service Catalog portfolio successfully"
+      }
+    ],
+    "StartServerlessDataRetentionBotDevice": [
+      {
+        "input": {
+          "networkId": "12345678"
+        },
+        "output": {
+          "message": "Serverless data retention bot started successfully"
+        },
+        "id": "example-1",
+        "title": "Start serverless data retention bot device successfully"
+      }
+    ],
+    "StopDataRetentionBotDevice": [
+      {
+        "input": {
+          "dataRetentionType": "serverless",
+          "networkId": "12345678"
+        },
+        "output": {
+          "message": "Serverless data retention bot device destarted successfully"
+        },
+        "id": "example-1",
+        "title": "Stop serverless data retention bot device successfully"
+      },
+      {
+        "input": {
+          "dataRetentionType": "dockerimage",
+          "networkId": "12345678"
+        },
+        "output": {
+          "message": "DockerImage data retention bot device destarted successfully"
+        },
+        "id": "example-2",
+        "title": "Stop docker data retention bot device successfully"
       }
     ],
     "UpdateBot": [

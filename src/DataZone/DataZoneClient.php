@@ -1065,6 +1065,14 @@ use Aws\AwsClient;
  *     grantedEntity?: array{listing?: array{identifier?: string, revision?: string, ...}, ...},
  *     assetTargetNames?: list<array{assetId?: string, targetName?: string, ...}>,
  *     clientToken?: string,
+ *     subscribedPrincipal?: array{
+ *         project?: array{identifier?: string, ...},
+ *         user?: array{identifier?: string, ...},
+ *         group?: array{identifier?: string, ...},
+ *         iam?: array{identifier?: string, ...},
+ *         ...,
+ *     },
+ *     subscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createSubscriptionGrantAsync(array $args = [])
@@ -1075,6 +1083,14 @@ use Aws\AwsClient;
  *     grantedEntity?: array{listing?: array{identifier?: string, revision?: string, ...}, ...},
  *     assetTargetNames?: list<array{assetId?: string, targetName?: string, ...}>,
  *     clientToken?: string,
+ *     subscribedPrincipal?: array{
+ *         project?: array{identifier?: string, ...},
+ *         user?: array{identifier?: string, ...},
+ *         group?: array{identifier?: string, ...},
+ *         iam?: array{identifier?: string, ...},
+ *         ...,
+ *     },
+ *     subscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createSubscriptionRequest(array $args = [])
@@ -1087,6 +1103,7 @@ use Aws\AwsClient;
  *     metadataForms?: list<array{formName?: string, typeIdentifier?: string, typeRevision?: string, content?: string, ...}>,
  *     assetPermissions?: list<array{assetId?: string, permissions?: array, ...}>,
  *     assetScopes?: list<array{assetId?: string, filterIds?: list<string>, ...}>,
+ *     defaultSubscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createSubscriptionRequestAsync(array $args = [])
@@ -1099,6 +1116,7 @@ use Aws\AwsClient;
  *     metadataForms?: list<array{formName?: string, typeIdentifier?: string, typeRevision?: string, content?: string, ...}>,
  *     assetPermissions?: list<array{assetId?: string, permissions?: array, ...}>,
  *     assetScopes?: list<array{assetId?: string, filterIds?: list<string>, ...}>,
+ *     defaultSubscribedLocation?: array{accountId?: string, region?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createSubscriptionTarget(array $args = [])
@@ -2048,6 +2066,7 @@ use Aws\AwsClient;
  *     owningIamPrincipalArn?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2065,6 +2084,7 @@ use Aws\AwsClient;
  *     owningIamPrincipalArn?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2081,6 +2101,7 @@ use Aws\AwsClient;
  *     approverProjectId?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2097,6 +2118,7 @@ use Aws\AwsClient;
  *     approverProjectId?: string,
  *     owningUserId?: string,
  *     owningGroupId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2134,6 +2156,7 @@ use Aws\AwsClient;
  *     owningUserId?: string,
  *     owningGroupId?: string,
  *     approverProjectId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,
@@ -2151,6 +2174,7 @@ use Aws\AwsClient;
  *     owningUserId?: string,
  *     owningGroupId?: string,
  *     approverProjectId?: string,
+ *     requesterId?: string,
  *     sortBy?: 'CREATED_AT'|'UPDATED_AT',
  *     sortOrder?: 'ASCENDING'|'DESCENDING',
  *     maxResults?: int,

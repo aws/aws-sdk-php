@@ -200,7 +200,8 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"InternalServerErrorException"},
         {"shape":"AccessDeniedException"},
-        {"shape":"TooManyRequestException"}
+        {"shape":"TooManyRequestException"},
+        {"shape":"ConflictException"}
       ],
       "idempotent":true
     },
@@ -1156,7 +1157,9 @@
       "type":"string",
       "enum":[
         "basketball",
-        "american-football"
+        "american-football",
+        "ice-hockey",
+        "soccer"
       ]
     },
     "DeleteDictionaryRequest":{

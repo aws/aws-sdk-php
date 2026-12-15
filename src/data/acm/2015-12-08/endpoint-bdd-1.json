@@ -29,7 +29,7 @@
         },
         "ServiceType": {
             "required": true,
-            "documentation": "The service type: ACM or ACM-ACME. Injected via @staticContextParams.",
+            "documentation": "The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.",
             "type": "string"
         }
     },
@@ -58,6 +58,15 @@
                     "ref": "ServiceType"
                 },
                 "ACM-ACME"
+            ]
+        },
+        {
+            "fn": "stringEquals",
+            "argv": [
+                {
+                    "ref": "ServiceType"
+                },
+                "ACM-INVENTORY"
             ]
         },
         {
@@ -143,6 +152,25 @@
         {
             "conditions": [],
             "endpoint": {
+                "url": "https://acm-inventory-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                "properties": {},
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "documentation": "Certificate inventory standard (always dual-stack)",
+            "conditions": [],
+            "endpoint": {
+                "url": "https://acm-inventory.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                "properties": {},
+                "headers": {}
+            },
+            "type": "endpoint"
+        },
+        {
+            "conditions": [],
+            "endpoint": {
                 "url": "https://acm-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
                 "properties": {},
                 "headers": {}
@@ -195,6 +223,6 @@
         }
     ],
     "root": 2,
-    "nodeCount": 13,
-    "nodes": "/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eEKAAAAAgAAAAkAAAAFAAAAAwAAAAcAAAAGAAAABQX14QgF9eEJAAAABQX14QUAAAAIAAAABgX14QYF9eEHAAAAAwAAAAwAAAAKAAAABAX14QMAAAALAAAABgX14QMF9eEEAAAABAX14QIAAAANAAAABgX14QIF9eEE"
+    "nodeCount": 15,
+    "nodes": "/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eEMAAAAAgAAAAsAAAAFAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABgX14QoF9eELAAAABgX14QcAAAAJAAAABwX14QgF9eEJAAAABAX14QUF9eEGAAAABAAAAA4AAAAMAAAABQX14QMAAAANAAAABwX14QMF9eEEAAAABQX14QIAAAAPAAAABwX14QIF9eEE"
 }

@@ -195,6 +195,26 @@
       ],
       "idempotent":true
     },
+    "DeleteWhatsAppUsername":{
+      "name":"DeleteWhatsAppUsername",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/v1/whatsapp/username",
+        "responseCode":200
+      },
+      "input":{"shape":"DeleteWhatsAppUsernameInput"},
+      "output":{"shape":"DeleteWhatsAppUsernameOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParametersException"},
+        {"shape":"ThrottledRequestException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"DependencyException"}
+      ],
+      "idempotent":true
+    },
     "DeprecateWhatsAppFlow":{
       "name":"DeprecateWhatsAppFlow",
       "http":{
@@ -519,6 +539,26 @@
       ],
       "readonly":true
     },
+    "ListWhatsAppUsernameSuggestions":{
+      "name":"ListWhatsAppUsernameSuggestions",
+      "http":{
+        "method":"GET",
+        "requestUri":"/v1/whatsapp/username/suggestions",
+        "responseCode":200
+      },
+      "input":{"shape":"ListWhatsAppUsernameSuggestionsInput"},
+      "output":{"shape":"ListWhatsAppUsernameSuggestionsOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParametersException"},
+        {"shape":"ThrottledRequestException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"DependencyException"}
+      ],
+      "readonly":true
+    },
     "PostWhatsAppMessageMedia":{
       "name":"PostWhatsAppMessageMedia",
       "http":{
@@ -768,6 +808,25 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"InvalidParametersException"},
         {"shape":"AccessDeniedByMetaException"},
+        {"shape":"ThrottledRequestException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"DependencyException"}
+      ]
+    },
+    "UpdateWhatsAppUsername":{
+      "name":"UpdateWhatsAppUsername",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v1/whatsapp/username",
+        "responseCode":200
+      },
+      "input":{"shape":"UpdateWhatsAppUsernameInput"},
+      "output":{"shape":"UpdateWhatsAppUsernameOutput"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParametersException"},
         {"shape":"ThrottledRequestException"},
         {"shape":"InternalServiceException"},
         {"shape":"DependencyException"}
@@ -1046,6 +1105,21 @@
       }
     },
     "DeleteWhatsAppMessageTemplateOutput":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteWhatsAppUsernameInput":{
+      "type":"structure",
+      "required":["originationPhoneNumberId"],
+      "members":{
+        "originationPhoneNumberId":{
+          "shape":"WhatsAppPhoneNumberId",
+          "location":"querystring",
+          "locationName":"originationPhoneNumberId"
+        }
+      }
+    },
+    "DeleteWhatsAppUsernameOutput":{
       "type":"structure",
       "members":{}
     },
@@ -1659,6 +1733,24 @@
         "nextToken":{"shape":"NextToken"}
       }
     },
+    "ListWhatsAppUsernameSuggestionsInput":{
+      "type":"structure",
+      "required":["originationPhoneNumberId"],
+      "members":{
+        "originationPhoneNumberId":{
+          "shape":"WhatsAppPhoneNumberId",
+          "location":"querystring",
+          "locationName":"originationPhoneNumberId"
+        }
+      }
+    },
+    "ListWhatsAppUsernameSuggestionsOutput":{
+      "type":"structure",
+      "required":["metaUsernameSuggestions"],
+      "members":{
+        "metaUsernameSuggestions":{"shape":"MetaWhatsAppUsernameSuggestionList"}
+      }
+    },
     "Long":{
       "type":"long",
       "box":true
@@ -2060,6 +2152,32 @@
       "max":400,
       "min":1
     },
+    "MetaWhatsAppUsername":{
+      "type":"string",
+      "max":35,
+      "min":3,
+      "pattern":"[a-zA-Z0-9._]+",
+      "sensitive":true
+    },
+    "MetaWhatsAppUsernameStatus":{
+      "type":"string",
+      "max":50,
+      "min":1
+    },
+    "MetaWhatsAppUsernameSuggestionList":{
+      "type":"list",
+      "member":{"shape":"MetaWhatsAppUsernameValue"}
+    },
+    "MetaWhatsAppUsernameTransferAction":{
+      "type":"string",
+      "max":50,
+      "min":1
+    },
+    "MetaWhatsAppUsernameValue":{
+      "type":"string",
+      "max":100,
+      "min":0
+    },
     "NextToken":{
       "type":"string",
       "max":600,
@@ -2451,6 +2569,24 @@
       "type":"structure",
       "members":{}
     },
+    "UpdateWhatsAppUsernameInput":{
+      "type":"structure",
+      "required":[
+        "originationPhoneNumberId",
+        "username"
+      ],
+      "members":{
+        "originationPhoneNumberId":{"shape":"WhatsAppPhoneNumberId"},
+        "username":{"shape":"MetaWhatsAppUsername"},
+        "transferAction":{"shape":"MetaWhatsAppUsernameTransferAction"}
+      }
+    },
+    "UpdateWhatsAppUsernameOutput":{
+      "type":"structure",
+      "members":{
+        "status":{"shape":"MetaWhatsAppUsernameStatus"}
+      }
+    },
     "ValidationErrorList":{
       "type":"list",
       "member":{"shape":"MetaFlowValidationError"}
@@ -2719,7 +2855,9 @@
         "displayPhoneNumberName":{"shape":"WhatsAppPhoneNumberName"},
         "displayPhoneNumber":{"shape":"WhatsAppDisplayPhoneNumber"},
         "qualityRating":{"shape":"WhatsAppPhoneNumberQualityRating"},
-        "dataLocalizationRegion":{"shape":"IsoCountryCode"}
+        "dataLocalizationRegion":{"shape":"IsoCountryCode"},
+        "username":{"shape":"MetaWhatsAppUsernameValue"},
+        "usernameStatus":{"shape":"MetaWhatsAppUsernameStatus"}
       }
     },
     "WhatsAppPhoneNumberDetailList":{

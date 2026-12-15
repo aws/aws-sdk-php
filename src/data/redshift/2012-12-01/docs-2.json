@@ -55,7 +55,7 @@
     "DeleteTags": "<p>Deletes tags from a resource. You must provide the ARN of the resource from which you want to delete the tag or tags.</p>",
     "DeleteUsageLimit": "<p>Deletes a usage limit from a cluster.</p>",
     "DeregisterNamespace": "<p>Deregisters a cluster or serverless namespace from the Amazon Web Services Glue Data Catalog.</p>",
-    "DescribeAccountAttributes": "<p>Returns a list of attributes attached to an account</p>",
+    "DescribeAccountAttributes": "<p>Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.</p>",
     "DescribeAuthenticationProfiles": "<p>Describes an authentication profile.</p>",
     "DescribeClusterDbRevisions": "<p>Returns an array of <code>ClusterDbRevision</code> objects.</p>",
     "DescribeClusterParameterGroups": "<p>Returns a list of Amazon Redshift parameter groups, including parameter groups you created and the default parameter group. For each parameter group, the response includes the parameter group name, description, and parameter group family name. You can optionally specify a name to retrieve the description of a specific parameter group.</p> <p> For more information about parameters and parameter groups, go to <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html\">Amazon Redshift Parameter Groups</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p> <p>If you specify both tag keys and tag values in the same request, Amazon Redshift returns all parameter groups that match any combination of the specified keys and values. For example, if you have <code>owner</code> and <code>environment</code> for tag keys, and <code>admin</code> and <code>test</code> for tag values, all parameter groups that have any combination of those values are returned.</p> <p>If both tag keys and values are omitted from the request, parameter groups are returned regardless of whether they have tag keys or values associated with them.</p>",
@@ -110,6 +110,7 @@
     "GetReservedNodeExchangeOfferings": "<p>Returns an array of DC2 ReservedNodeOfferings that matches the payment type, term, and usage price of the given DC1 reserved node.</p>",
     "GetResourcePolicy": "<p>Get the resource policy for a specified resource.</p>",
     "ListRecommendations": "<p>List the Amazon Redshift Advisor recommendations for one or multiple Amazon Redshift clusters in an Amazon Web Services account.</p>",
+    "ModifyAccountAttributes": "<p>Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>",
     "ModifyAquaConfiguration": "<p>This operation is retired. Calling this operation does not change AQUA configuration. Amazon Redshift automatically determines whether to use AQUA (Advanced Query Accelerator). </p>",
     "ModifyAuthenticationProfile": "<p>Modifies an authentication profile.</p>",
     "ModifyCluster": "<p>Modifies the settings for a cluster.</p> <p>You can also change node type and the number of nodes to scale up or down the cluster. When resizing a cluster, you must specify both the number of nodes and the node type even if one of the parameters does not change.</p> <p>You can add another security or parameter group, or change the admin user password. Resetting a cluster password or modifying the security groups associated with a cluster do not need a reboot. However, modifying a parameter group requires a reboot for parameters to take effect. For more information about managing clusters, go to <a href=\"https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html\">Amazon Redshift Clusters</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p> <p>VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a subnet group for a provisioned cluster is in an account with VPC BPA turned on, the following capabilities are blocked:</p> <ul> <li> <p>Creating a public cluster</p> </li> <li> <p>Restoring a public cluster</p> </li> <li> <p>Modifying a private cluster to be public</p> </li> <li> <p>Adding a subnet with VPC BPA turned on to the subnet group when there's at least one public cluster within the group</p> </li> </ul> <p>For more information about VPC BPA, see <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html\">Block public access to VPCs and subnets</a> in the <i>Amazon VPC User Guide</i>.</p>",
@@ -174,6 +175,26 @@
     "AccountAttributeList": {
       "base": null,
       "refs": {}
+    },
+    "AccountIdentityConfiguration": {
+      "base": "<p>The account-level identity configuration for Amazon Redshift in the current Amazon Web Services Region. These settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>",
+      "refs": {
+        "AccountAttributeList$IdentityConfiguration": "<p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>",
+        "ModifyAccountAttributesMessage$IdentityConfiguration": "<p>The identity configuration to apply to the account.</p>",
+        "ModifyAccountAttributesResult$IdentityConfiguration": "<p>The account's identity configuration after the change.</p>"
+      }
+    },
+    "AccountIdentityFederation": {
+      "base": "<p>The account-level identity federation setting for Amazon Redshift in the current Amazon Web Services Region, which controls how a TIP for IAM federated user's login is handled. This is the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>",
+      "refs": {
+        "AccountIdentityConfiguration$IdentityFederation": "<p>The account-level identity federation setting, which controls how a TIP for IAM federated user's login is handled.</p>"
+      }
+    },
+    "AccountSystemRolesFederation": {
+      "base": "<p>The account-level system roles federation setting for Amazon Redshift in the current Amazon Web Services Region, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups. This is the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>",
+      "refs": {
+        "AccountIdentityConfiguration$SystemRolesFederation": "<p>The account-level system roles federation setting, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>"
+      }
     },
     "AccountWithRestoreAccess": {
       "base": "<p>Describes an Amazon Web Services account authorized to restore a snapshot.</p>",
@@ -464,6 +485,7 @@
         "DescribeScheduledActionsMessage$Active": "<p>If true, retrieve only active scheduled actions. If false, retrieve only disabled scheduled actions. </p>",
         "DisassociateDataShareConsumerMessage$DisassociateEntireAccount": "<p>A value that specifies whether association for the datashare is removed from the entire account.</p>",
         "GetClusterCredentialsMessage$AutoCreate": "<p>Create a database user with the name specified for the user named in <code>DbUser</code> if one does not exist.</p>",
+        "IdentityFederationSetting$Inherited": "<p>Whether the identity federation mode is inherited from the account. If <code>false</code>, the account-level mode is overridden for this cluster.</p>",
         "ModifyClusterMaintenanceMessage$DeferMaintenance": "<p>A boolean indicating whether to enable the deferred maintenance window. </p>",
         "ModifyClusterMessage$AllowVersionUpgrade": "<p>If <code>true</code>, major version upgrades will be applied automatically to the cluster during the maintenance window. </p> <p>Default: <code>false</code> </p>",
         "ModifyClusterMessage$PubliclyAccessible": "<p>If <code>true</code>, the cluster can be accessed from a public network. Only clusters in VPCs can be set to be publicly available.</p> <p>Default: false</p>",
@@ -488,7 +510,8 @@
         "RestoreFromClusterSnapshotMessage$ManageMasterPassword": "<p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored cluster's admin credentials. If <code>ManageMasterPassword</code> is false or not set, Amazon Redshift uses the admin credentials the cluster had at the time the snapshot was taken.</p>",
         "RestoreFromClusterSnapshotMessage$MultiAZ": "<p>If true, the snapshot will be restored to a cluster deployed in two Availability Zones.</p>",
         "RestoreTableFromClusterSnapshotMessage$EnableCaseSensitiveIdentifier": "<p>Indicates whether name identifiers for database, schema, and table are case sensitive. If <code>true</code>, the names are case sensitive. If <code>false</code> (default), the names are not case sensitive.</p>",
-        "S3TablePublishStatus$EnabledAll": "<p> <code>true</code> if the cluster is enrolled in all current and future system tables rather than an explicit subset.</p>"
+        "S3TablePublishStatus$EnabledAll": "<p> <code>true</code> if the cluster is enrolled in all current and future system tables rather than an explicit subset.</p>",
+        "SystemRolesFederationSetting$Inherited": "<p>Whether the system roles federation setting is inherited from the account. If <code>false</code>, the account-level setting is overridden for this cluster.</p>"
       }
     },
     "BucketNotFoundFault": {
@@ -1805,6 +1828,28 @@
         "RedshiftIdcApplication$IdcDisplayName": "<p>The display name for the Amazon Redshift IAM Identity Center application. It appears on the console.</p>"
       }
     },
+    "IdentityConfiguration": {
+      "base": "<p>The identity configuration of a cluster.</p>",
+      "refs": {
+        "Cluster$IdentityConfiguration": "<p>The identity configuration of the cluster.</p>",
+        "CreateClusterMessage$IdentityConfiguration": "<p>The identity configuration for the cluster.</p>",
+        "ModifyClusterMessage$IdentityConfiguration": "<p>The identity configuration for the cluster.</p>",
+        "RestoreFromClusterSnapshotMessage$IdentityConfiguration": "<p>The identity configuration for the restored cluster.</p>"
+      }
+    },
+    "IdentityFederationSetting": {
+      "base": "<p>The identity federation setting for a cluster, which controls how a TIP for IAM federated user's login is handled, and whether it is inherited from the account.</p>",
+      "refs": {
+        "IdentityConfiguration$IdentityFederation": "<p>The identity federation setting for the cluster, which controls how a TIP for IAM federated user's login is handled.</p>"
+      }
+    },
+    "IdentityFederationValue": {
+      "base": null,
+      "refs": {
+        "AccountIdentityFederation$Mode": "<p>The identity federation mode for the account, which determines how a TIP for IAM federated user's login is handled. This is the default mode for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p> <p>Default: <code>DEFAULT</code> </p> <p>Valid values are:</p> <ul> <li> <p> <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html\">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p> </li> </ul>",
+        "IdentityFederationSetting$Mode": "<p>The identity federation mode for the cluster, which determines how a TIP for IAM federated user's login is handled.</p> <p>Valid values are:</p> <ul> <li> <p> <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html\">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p> </li> </ul>"
+      }
+    },
     "IdentityNamespaceString": {
       "base": null,
       "refs": {
@@ -2297,6 +2342,14 @@
       "refs": {
         "NodeConfigurationOption$Mode": "<p>The category of the node configuration recommendation.</p>"
       }
+    },
+    "ModifyAccountAttributesMessage": {
+      "base": "<p>The account-level settings to change.</p>",
+      "refs": {}
+    },
+    "ModifyAccountAttributesResult": {
+      "base": "<p>The account-level settings after the change.</p>",
+      "refs": {}
     },
     "ModifyAquaInputMessage": {
       "base": null,
@@ -3208,7 +3261,7 @@
         "ClusterExtendedCredentials$DbPassword": "<p>A temporary password that you provide when you connect to a database.</p>",
         "CreateClusterMessage$MasterUserPassword": "<p>The password associated with the admin user account for the cluster that is being created.</p> <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII character (ASCII code 33-126) except <code>'</code> (single quote), <code>\"</code> (double quote), <code>\\</code>, <code>/</code>, or <code>@</code>.</p> </li> </ul>",
         "GetIdentityCenterAuthTokenResponse$Token": "<p>The encrypted authentication token containing the caller's Amazon Web Services IAM Identity Center identity information. This token is encrypted using Key Management Service and can only be decrypted by the specified Amazon Redshift clusters. Use this token with Amazon Redshift drivers to authenticate using your Amazon Web Services IAM Identity Center identity.</p>",
-        "ModifyClusterMessage$MasterUserPassword": "<p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response. </p> <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p> <note> <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p> </note> <p>Default: Uses existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII character (ASCII code 33-126) except <code>'</code> (single quote), <code>\"</code> (double quote), <code>\\</code>, <code>/</code>, or <code>@</code>.</p> </li> </ul>",
+        "ModifyClusterMessage$MasterUserPassword": "<p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response. </p> <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p> <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p> <note> <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p> </note> <p>Default: Uses existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII character (ASCII code 33-126) except <code>'</code> (single quote), <code>\"</code> (double quote), <code>\\</code>, <code>/</code>, or <code>@</code>.</p> </li> </ul>",
         "PendingModifiedValues$MasterUserPassword": "<p>The pending or in-progress change of the admin user password for the cluster.</p>"
       }
     },
@@ -4132,6 +4185,25 @@
       "base": null,
       "refs": {
         "AvailabilityZone$SupportedPlatforms": "<p/>"
+      }
+    },
+    "SystemRoleName": {
+      "base": "<p>An Amazon Redshift system-defined role name.</p>",
+      "refs": {
+        "SystemRoleNameList$member": null
+      }
+    },
+    "SystemRoleNameList": {
+      "base": "<p>The Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups.</p>",
+      "refs": {
+        "AccountSystemRolesFederation$Roles": "<p>The Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html\">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p> <p>Default: no system-defined roles</p>",
+        "SystemRolesFederationSetting$Roles": "<p>The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href=\"https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html\">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>"
+      }
+    },
+    "SystemRolesFederationSetting": {
+      "base": "<p>The system roles federation setting for a cluster, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups, and whether it is inherited from the account.</p>",
+      "refs": {
+        "IdentityConfiguration$SystemRolesFederation": "<p>The system roles federation setting for the cluster, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>"
       }
     },
     "TStamp": {

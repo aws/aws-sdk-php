@@ -103,6 +103,27 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "AssociateNetworkScopePrincipal":{
+      "name":"AssociateNetworkScopePrincipal",
+      "http":{
+        "method":"POST",
+        "requestUri":"/network-scopes/{networkScopeId}/principals"
+      },
+      "input":{"shape":"AssociateNetworkScopePrincipalRequest"},
+      "output":{"shape":"AssociateNetworkScopePrincipalResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
+    },
     "AssociateTransitGatewayConnectPeer":{
       "name":"AssociateTransitGatewayConnectPeer",
       "http":{
@@ -296,6 +317,26 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "CreateNetworkScope":{
+      "name":"CreateNetworkScope",
+      "http":{
+        "method":"POST",
+        "requestUri":"/network-scopes"
+      },
+      "input":{"shape":"CreateNetworkScopeRequest"},
+      "output":{"shape":"CreateNetworkScopeResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
+    },
     "CreateSite":{
       "name":"CreateSite",
       "http":{
@@ -329,6 +370,60 @@
         {"shape":"ConflictException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
+      ]
+    },
+    "CreateSseConnect":{
+      "name":"CreateSseConnect",
+      "http":{
+        "method":"POST",
+        "requestUri":"/sse-connects"
+      },
+      "input":{"shape":"CreateSseConnectRequest"},
+      "output":{"shape":"CreateSseConnectResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
+        {"shape":"DryRunOperation"}
+      ]
+    },
+    "CreateSseConnectAttachment":{
+      "name":"CreateSseConnectAttachment",
+      "http":{
+        "method":"POST",
+        "requestUri":"/sse-connect-attachments"
+      },
+      "input":{"shape":"CreateSseConnectAttachmentRequest"},
+      "output":{"shape":"CreateSseConnectAttachmentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "CreateSseConnectTransitGatewayAttachment":{
+      "name":"CreateSseConnectTransitGatewayAttachment",
+      "http":{
+        "method":"POST",
+        "requestUri":"/sse-connect-tgw-attachments"
+      },
+      "input":{"shape":"CreateSseConnectTransitGatewayAttachmentRequest"},
+      "output":{"shape":"CreateSseConnectTransitGatewayAttachmentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
+        {"shape":"DryRunOperation"}
       ]
     },
     "CreateTransitGatewayPeering":{
@@ -553,6 +648,27 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "DeleteNetworkScope":{
+      "name":"DeleteNetworkScope",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/network-scopes/{networkScopeId}"
+      },
+      "input":{"shape":"DeleteNetworkScopeRequest"},
+      "output":{"shape":"DeleteNetworkScopeResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "idempotent":true,
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
+    },
     "DeletePeering":{
       "name":"DeletePeering",
       "http":{
@@ -601,6 +717,42 @@
         {"shape":"ConflictException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
+      ]
+    },
+    "DeleteSseConnect":{
+      "name":"DeleteSseConnect",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/sse-connects/{SseConnectId}"
+      },
+      "input":{"shape":"DeleteSseConnectRequest"},
+      "output":{"shape":"DeleteSseConnectResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
+        {"shape":"DryRunOperation"}
+      ]
+    },
+    "DeleteSseConnectTransitGatewayAttachment":{
+      "name":"DeleteSseConnectTransitGatewayAttachment",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"
+      },
+      "input":{"shape":"DeleteSseConnectTransitGatewayAttachmentRequest"},
+      "output":{"shape":"DeleteSseConnectTransitGatewayAttachmentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
+        {"shape":"DryRunOperation"}
       ]
     },
     "DeregisterTransitGateway":{
@@ -703,6 +855,27 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ]
+    },
+    "DisassociateNetworkScopePrincipal":{
+      "name":"DisassociateNetworkScopePrincipal",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/network-scopes/{networkScopeId}/principals/{principal}"
+      },
+      "input":{"shape":"DisassociateNetworkScopePrincipalRequest"},
+      "output":{"shape":"DisassociateNetworkScopePrincipalResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "idempotent":true,
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
     },
     "DisassociateTransitGatewayConnectPeer":{
       "name":"DisassociateTransitGatewayConnectPeer",
@@ -1059,6 +1232,26 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "GetNetworkScope":{
+      "name":"GetNetworkScope",
+      "http":{
+        "method":"GET",
+        "requestUri":"/network-scopes/{networkScopeId}"
+      },
+      "input":{"shape":"GetNetworkScopeRequest"},
+      "output":{"shape":"GetNetworkScopeResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
+    },
     "GetNetworkTelemetry":{
       "name":"GetNetworkTelemetry",
       "http":{
@@ -1134,6 +1327,70 @@
         {"shape":"ValidationException"},
         {"shape":"AccessDeniedException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "GetSseConnect":{
+      "name":"GetSseConnect",
+      "http":{
+        "method":"GET",
+        "requestUri":"/sse-connects/{SseConnectId}"
+      },
+      "input":{"shape":"GetSseConnectRequest"},
+      "output":{"shape":"GetSseConnectResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "GetSseConnectAttachment":{
+      "name":"GetSseConnectAttachment",
+      "http":{
+        "method":"GET",
+        "requestUri":"/sse-connect-attachments/{attachmentId}"
+      },
+      "input":{"shape":"GetSseConnectAttachmentRequest"},
+      "output":{"shape":"GetSseConnectAttachmentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "GetSseConnectRoutes":{
+      "name":"GetSseConnectRoutes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/sse-connects/{SseConnectId}/routes"
+      },
+      "input":{"shape":"GetSseConnectRoutesRequest"},
+      "output":{"shape":"GetSseConnectRoutesResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "GetSseConnectTransitGatewayAttachment":{
+      "name":"GetSseConnectTransitGatewayAttachment",
+      "http":{
+        "method":"GET",
+        "requestUri":"/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"
+      },
+      "input":{"shape":"GetSseConnectTransitGatewayAttachmentRequest"},
+      "output":{"shape":"GetSseConnectTransitGatewayAttachmentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ]
@@ -1345,6 +1602,23 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "ListCoreNetworkDryRunRoutes":{
+      "name":"ListCoreNetworkDryRunRoutes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/core-networks/{coreNetworkId}/core-network-dry-run-routes"
+      },
+      "input":{"shape":"ListCoreNetworkDryRunRoutesRequest"},
+      "output":{"shape":"ListCoreNetworkDryRunRoutesResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
     "ListCoreNetworkPolicyVersions":{
       "name":"ListCoreNetworkPolicyVersions",
       "http":{
@@ -1408,6 +1682,45 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "ListNetworkScopePrincipals":{
+      "name":"ListNetworkScopePrincipals",
+      "http":{
+        "method":"GET",
+        "requestUri":"/network-scopes/{networkScopeId}/principals"
+      },
+      "input":{"shape":"ListNetworkScopePrincipalsRequest"},
+      "output":{"shape":"ListNetworkScopePrincipalsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
+    },
+    "ListNetworkScopes":{
+      "name":"ListNetworkScopes",
+      "http":{
+        "method":"GET",
+        "requestUri":"/network-scopes"
+      },
+      "input":{"shape":"ListNetworkScopesRequest"},
+      "output":{"shape":"ListNetworkScopesResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true,
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
+    },
     "ListOrganizationServiceAccessStatus":{
       "name":"ListOrganizationServiceAccessStatus",
       "http":{
@@ -1432,6 +1745,52 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "ListSSERegions":{
+      "name":"ListSSERegions",
+      "http":{
+        "method":"GET",
+        "requestUri":"/sse-regions"
+      },
+      "input":{"shape":"ListSSERegionsRequest"},
+      "output":{"shape":"ListSSERegionsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "ListSseConnectTransitGatewayAttachments":{
+      "name":"ListSseConnectTransitGatewayAttachments",
+      "http":{
+        "method":"GET",
+        "requestUri":"/sse-connect-tgw-attachments"
+      },
+      "input":{"shape":"ListSseConnectTransitGatewayAttachmentsRequest"},
+      "output":{"shape":"ListSseConnectTransitGatewayAttachmentsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "ListSseConnects":{
+      "name":"ListSseConnects",
+      "http":{
+        "method":"GET",
+        "requestUri":"/sse-connects"
+      },
+      "input":{"shape":"ListSseConnectsRequest"},
+      "output":{"shape":"ListSseConnectsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
     "ListTagsForResource":{
       "name":"ListTagsForResource",
       "http":{
@@ -1446,7 +1805,10 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "staticContextParams":{
+        "OperationType":{"value":"TAGGING"}
+      }
     },
     "PutAttachmentRoutingPolicyLabel":{
       "name":"PutAttachmentRoutingPolicyLabel",
@@ -1570,6 +1932,23 @@
         {"shape":"ConflictException"}
       ]
     },
+    "StartCoreNetworkPolicyDryRun":{
+      "name":"StartCoreNetworkPolicyDryRun",
+      "http":{
+        "method":"POST",
+        "requestUri":"/core-networks/{coreNetworkId}/core-network-policy-versions/{policyVersionId}/dry-run"
+      },
+      "input":{"shape":"StartCoreNetworkPolicyDryRunRequest"},
+      "output":{"shape":"StartCoreNetworkPolicyDryRunResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
     "StartOrganizationServiceAccessUpdate":{
       "name":"StartOrganizationServiceAccessUpdate",
       "http":{
@@ -1620,7 +1999,10 @@
         {"shape":"ConflictException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "staticContextParams":{
+        "OperationType":{"value":"TAGGING"}
+      }
     },
     "UntagResource":{
       "name":"UntagResource",
@@ -1637,7 +2019,10 @@
         {"shape":"ConflictException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "staticContextParams":{
+        "OperationType":{"value":"TAGGING"}
+      }
     },
     "UpdateAttachmentNatConfiguration":{
       "name":"UpdateAttachmentNatConfiguration",
@@ -1794,6 +2179,26 @@
         {"shape":"InternalServerException"}
       ]
     },
+    "UpdateNetworkScope":{
+      "name":"UpdateNetworkScope",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/network-scopes/{networkScopeId}"
+      },
+      "input":{"shape":"UpdateNetworkScopeRequest"},
+      "output":{"shape":"UpdateNetworkScopeResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "staticContextParams":{
+        "NetworkAgentRegional":{"value":true}
+      }
+    },
     "UpdateSite":{
       "name":"UpdateSite",
       "http":{
@@ -1809,6 +2214,24 @@
         {"shape":"ConflictException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
+      ]
+    },
+    "UpdateSseConnect":{
+      "name":"UpdateSseConnect",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/sse-connects/{SseConnectId}"
+      },
+      "input":{"shape":"UpdateSseConnectRequest"},
+      "output":{"shape":"UpdateSseConnectResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"},
+        {"shape":"DryRunOperation"}
       ]
     },
     "UpdateVpcAttachment":{
@@ -1864,7 +2287,8 @@
       "type":"structure",
       "required":["Message"],
       "members":{
-        "Message":{"shape":"ServerSideString"}
+        "Message":{"shape":"ServerSideString"},
+        "ReasonCode":{"shape":"ErrorReasonCode"}
       },
       "error":{"httpStatusCode":403},
       "exception":true
@@ -1977,6 +2401,37 @@
       "type":"structure",
       "members":{
         "LinkAssociation":{"shape":"LinkAssociation"}
+      }
+    },
+    "AssociateNetworkScopePrincipalRequest":{
+      "type":"structure",
+      "required":[
+        "NetworkScopeId",
+        "Principal"
+      ],
+      "members":{
+        "NetworkScopeId":{
+          "shape":"NetworkScopeId",
+          "location":"uri",
+          "locationName":"networkScopeId"
+        },
+        "Principal":{"shape":"Principal"}
+      }
+    },
+    "AssociateNetworkScopePrincipalResponse":{
+      "type":"structure",
+      "required":[
+        "NetworkScopeId",
+        "Principal",
+        "PrincipalRegions",
+        "State"
+      ],
+      "members":{
+        "NetworkScopeId":{"shape":"NetworkScopeId"},
+        "Principal":{"shape":"Principal"},
+        "PrincipalRegions":{"shape":"NetworkScopeRegionList"},
+        "State":{"shape":"NetworkScopePrincipalState"},
+        "StateReason":{"shape":"NetworkScopePrincipalStateReason"}
       }
     },
     "AssociateTransitGatewayConnectPeerRequest":{
@@ -2687,7 +3142,10 @@
         "PolicyDocument":{
           "shape":"CoreNetworkPolicyDocument",
           "jsonvalue":true
-        }
+        },
+        "DryRunState":{"shape":"DryRunState"},
+        "DryRunUpdatedAt":{"shape":"DateTime"},
+        "DryRunFailureReason":{"shape":"ServerSideString"}
       }
     },
     "CoreNetworkPolicyAlias":{
@@ -3048,6 +3506,31 @@
         "Link":{"shape":"Link"}
       }
     },
+    "CreateNetworkScopeRequest":{
+      "type":"structure",
+      "required":[
+        "Name",
+        "AccessMode",
+        "NetworkScopeRegions"
+      ],
+      "members":{
+        "Name":{"shape":"ResourceName"},
+        "AccessMode":{"shape":"NetworkScopeAccessMode"},
+        "NetworkScopeRegions":{"shape":"NetworkScopeRegionList"},
+        "Tags":{"shape":"TagList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateNetworkScopeResponse":{
+      "type":"structure",
+      "required":["NetworkScope"],
+      "members":{
+        "NetworkScope":{"shape":"NetworkScope"}
+      }
+    },
     "CreateSiteRequest":{
       "type":"structure",
       "required":["GlobalNetworkId"],
@@ -3092,6 +3575,82 @@
       "type":"structure",
       "members":{
         "SiteToSiteVpnAttachment":{"shape":"SiteToSiteVpnAttachment"}
+      }
+    },
+    "CreateSseConnectAttachmentRequest":{
+      "type":"structure",
+      "required":[
+        "CoreNetworkId",
+        "SseConnectArn"
+      ],
+      "members":{
+        "CoreNetworkId":{"shape":"CoreNetworkId"},
+        "SseConnectArn":{"shape":"SseConnectArn"},
+        "Tags":{"shape":"TagList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateSseConnectAttachmentResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnectAttachment":{"shape":"SseConnectAttachment"}
+      }
+    },
+    "CreateSseConnectRequest":{
+      "type":"structure",
+      "required":[
+        "SseRegions",
+        "SseVendor"
+      ],
+      "members":{
+        "Description":{"shape":"ConstrainedString"},
+        "SseRegions":{"shape":"SseRegionNameList"},
+        "SseVendor":{"shape":"SseVendor"},
+        "SseLicenseModel":{"shape":"SseLicenseModel"},
+        "DryRun":{
+          "shape":"Boolean",
+          "box":true
+        },
+        "Tags":{"shape":"TagList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateSseConnectResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnect":{"shape":"SseConnect"}
+      }
+    },
+    "CreateSseConnectTransitGatewayAttachmentRequest":{
+      "type":"structure",
+      "required":[
+        "SseConnectId",
+        "TransitGatewayArn"
+      ],
+      "members":{
+        "SseConnectId":{"shape":"SseConnectId"},
+        "TransitGatewayArn":{"shape":"TransitGatewayArn"},
+        "DryRun":{
+          "shape":"Boolean",
+          "box":true
+        },
+        "Tags":{"shape":"TagList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateSseConnectTransitGatewayAttachmentResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnectTransitGatewayAttachment":{"shape":"SseConnectTransitGatewayAttachment"}
       }
     },
     "CreateTransitGatewayPeeringRequest":{
@@ -3412,6 +3971,24 @@
         "Link":{"shape":"Link"}
       }
     },
+    "DeleteNetworkScopeRequest":{
+      "type":"structure",
+      "required":["NetworkScopeId"],
+      "members":{
+        "NetworkScopeId":{
+          "shape":"NetworkScopeId",
+          "location":"uri",
+          "locationName":"networkScopeId"
+        }
+      }
+    },
+    "DeleteNetworkScopeResponse":{
+      "type":"structure",
+      "required":["NetworkScope"],
+      "members":{
+        "NetworkScope":{"shape":"NetworkScope"}
+      }
+    },
     "DeletePeeringRequest":{
       "type":"structure",
       "required":["PeeringId"],
@@ -3467,6 +4044,52 @@
       "type":"structure",
       "members":{
         "Site":{"shape":"Site"}
+      }
+    },
+    "DeleteSseConnectRequest":{
+      "type":"structure",
+      "required":["SseConnectId"],
+      "members":{
+        "SseConnectId":{
+          "shape":"SseConnectId",
+          "location":"uri",
+          "locationName":"SseConnectId"
+        },
+        "DryRun":{
+          "shape":"Boolean",
+          "box":true,
+          "location":"querystring",
+          "locationName":"dryRun"
+        }
+      }
+    },
+    "DeleteSseConnectResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnect":{"shape":"SseConnect"}
+      }
+    },
+    "DeleteSseConnectTransitGatewayAttachmentRequest":{
+      "type":"structure",
+      "required":["SseConnectTransitGatewayAttachmentId"],
+      "members":{
+        "SseConnectTransitGatewayAttachmentId":{
+          "shape":"SseConnectTransitGatewayAttachmentId",
+          "location":"uri",
+          "locationName":"SseConnectTransitGatewayAttachmentId"
+        },
+        "DryRun":{
+          "shape":"Boolean",
+          "box":true,
+          "location":"querystring",
+          "locationName":"dryRun"
+        }
+      }
+    },
+    "DeleteSseConnectTransitGatewayAttachmentResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnectTransitGatewayAttachment":{"shape":"SseConnectTransitGatewayAttachment"}
       }
     },
     "DeregisterTransitGatewayRequest":{
@@ -3688,6 +4311,39 @@
         "LinkAssociation":{"shape":"LinkAssociation"}
       }
     },
+    "DisassociateNetworkScopePrincipalRequest":{
+      "type":"structure",
+      "required":[
+        "NetworkScopeId",
+        "Principal"
+      ],
+      "members":{
+        "NetworkScopeId":{
+          "shape":"NetworkScopeId",
+          "location":"uri",
+          "locationName":"networkScopeId"
+        },
+        "Principal":{
+          "shape":"Principal",
+          "location":"uri",
+          "locationName":"principal"
+        }
+      }
+    },
+    "DisassociateNetworkScopePrincipalResponse":{
+      "type":"structure",
+      "required":[
+        "NetworkScopeId",
+        "Principal",
+        "State"
+      ],
+      "members":{
+        "NetworkScopeId":{"shape":"NetworkScopeId"},
+        "Principal":{"shape":"Principal"},
+        "State":{"shape":"NetworkScopePrincipalState"},
+        "StateReason":{"shape":"NetworkScopePrincipalStateReason"}
+      }
+    },
     "DisassociateTransitGatewayConnectPeerRequest":{
       "type":"structure",
       "required":[
@@ -3713,6 +4369,70 @@
         "TransitGatewayConnectPeerAssociation":{"shape":"TransitGatewayConnectPeerAssociation"}
       }
     },
+    "DryRunChangeState":{
+      "type":"string",
+      "enum":[
+        "ADDED",
+        "REMOVED",
+        "UPDATED",
+        "NO_CHANGES"
+      ]
+    },
+    "DryRunFilterMap":{
+      "type":"map",
+      "key":{"shape":"FilterName"},
+      "value":{"shape":"DryRunFilterValues"},
+      "max":20,
+      "min":0
+    },
+    "DryRunFilterValues":{
+      "type":"list",
+      "member":{"shape":"FilterValue"},
+      "max":20,
+      "min":0
+    },
+    "DryRunOperation":{
+      "type":"structure",
+      "required":["Message"],
+      "members":{
+        "Message":{"shape":"ServerSideString"}
+      },
+      "error":{"httpStatusCode":412},
+      "exception":true
+    },
+    "DryRunRouteChangeStateList":{
+      "type":"list",
+      "member":{"shape":"DryRunChangeState"},
+      "max":4,
+      "min":0
+    },
+    "DryRunRouteFilterList":{
+      "type":"list",
+      "member":{"shape":"ConstrainedString"},
+      "max":10,
+      "min":0
+    },
+    "DryRunRouteStateList":{
+      "type":"list",
+      "member":{"shape":"RouteState"},
+      "max":10,
+      "min":0
+    },
+    "DryRunRouteTypeList":{
+      "type":"list",
+      "member":{"shape":"RouteType"},
+      "max":10,
+      "min":0
+    },
+    "DryRunState":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "AVAILABLE",
+        "STALE",
+        "FAILED"
+      ]
+    },
     "EdgeOverride":{
       "type":"structure",
       "members":{
@@ -3727,6 +4447,19 @@
     "EdgeSetList":{
       "type":"list",
       "member":{"shape":"EdgeSet"}
+    },
+    "ErrorReasonCode":{
+      "type":"string",
+      "enum":[
+        "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+        "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+        "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+        "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+        "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+        "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+        "NOT_IN_OWNER_ORGANIZATION",
+        "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE"
+      ]
     },
     "ExceptionContextKey":{"type":"string"},
     "ExceptionContextMap":{
@@ -4427,6 +5160,24 @@
         "NextToken":{"shape":"NextToken"}
       }
     },
+    "GetNetworkScopeRequest":{
+      "type":"structure",
+      "required":["NetworkScopeId"],
+      "members":{
+        "NetworkScopeId":{
+          "shape":"NetworkScopeId",
+          "location":"uri",
+          "locationName":"networkScopeId"
+        }
+      }
+    },
+    "GetNetworkScopeResponse":{
+      "type":"structure",
+      "required":["NetworkScope"],
+      "members":{
+        "NetworkScope":{"shape":"NetworkScope"}
+      }
+    },
     "GetNetworkTelemetryRequest":{
       "type":"structure",
       "required":["GlobalNetworkId"],
@@ -4578,6 +5329,84 @@
       "members":{
         "Sites":{"shape":"SiteList"},
         "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "GetSseConnectAttachmentRequest":{
+      "type":"structure",
+      "required":["AttachmentId"],
+      "members":{
+        "AttachmentId":{
+          "shape":"AttachmentId",
+          "location":"uri",
+          "locationName":"attachmentId"
+        }
+      }
+    },
+    "GetSseConnectAttachmentResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnectAttachment":{"shape":"SseConnectAttachment"}
+      }
+    },
+    "GetSseConnectRequest":{
+      "type":"structure",
+      "required":["SseConnectId"],
+      "members":{
+        "SseConnectId":{
+          "shape":"SseConnectId",
+          "location":"uri",
+          "locationName":"SseConnectId"
+        }
+      }
+    },
+    "GetSseConnectResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnect":{"shape":"SseConnect"}
+      }
+    },
+    "GetSseConnectRoutesRequest":{
+      "type":"structure",
+      "required":[
+        "SseConnectId",
+        "RegionName"
+      ],
+      "members":{
+        "SseConnectId":{
+          "shape":"SseConnectId",
+          "location":"uri",
+          "locationName":"SseConnectId"
+        },
+        "RegionName":{"shape":"ExternalRegionCode"},
+        "MaxResults":{"shape":"MaxResults"},
+        "NextToken":{"shape":"NextToken"},
+        "DestinationFilters":{"shape":"SseConnectRouteDestinationFilterMap"},
+        "ExactCidrMatches":{"shape":"SseConnectRouteCidrMatchList"}
+      }
+    },
+    "GetSseConnectRoutesResponse":{
+      "type":"structure",
+      "required":["Routes"],
+      "members":{
+        "Routes":{"shape":"SseConnectRouteList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "GetSseConnectTransitGatewayAttachmentRequest":{
+      "type":"structure",
+      "required":["SseConnectTransitGatewayAttachmentId"],
+      "members":{
+        "SseConnectTransitGatewayAttachmentId":{
+          "shape":"SseConnectTransitGatewayAttachmentId",
+          "location":"uri",
+          "locationName":"SseConnectTransitGatewayAttachmentId"
+        }
+      }
+    },
+    "GetSseConnectTransitGatewayAttachmentResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnectTransitGatewayAttachment":{"shape":"SseConnectTransitGatewayAttachment"}
       }
     },
     "GetTransitGatewayConnectPeerAssociationsRequest":{
@@ -5073,6 +5902,52 @@
         "VersionId":{"shape":"ConstrainedString"}
       }
     },
+    "ListCoreNetworkDryRunRoutesRequest":{
+      "type":"structure",
+      "required":[
+        "CoreNetworkId",
+        "EdgeLocation",
+        "PolicyVersionId"
+      ],
+      "members":{
+        "CoreNetworkId":{
+          "shape":"CoreNetworkId",
+          "location":"uri",
+          "locationName":"coreNetworkId"
+        },
+        "EdgeLocation":{"shape":"ExternalRegionCode"},
+        "SegmentName":{"shape":"ConstrainedString"},
+        "NetworkFunctionGroupName":{"shape":"ConstrainedString"},
+        "PolicyVersionId":{"shape":"Integer"},
+        "ExactCidrMatches":{"shape":"DryRunRouteFilterList"},
+        "LongestPrefixMatches":{"shape":"DryRunRouteFilterList"},
+        "SubnetOfMatches":{"shape":"DryRunRouteFilterList"},
+        "SupernetOfMatches":{"shape":"DryRunRouteFilterList"},
+        "PrefixListIds":{"shape":"DryRunRouteFilterList"},
+        "States":{"shape":"DryRunRouteStateList"},
+        "Types":{"shape":"DryRunRouteTypeList"},
+        "DestinationFilters":{"shape":"DryRunFilterMap"},
+        "DryRunChangeStates":{"shape":"DryRunRouteChangeStateList"},
+        "IsOverlappingRoute":{"shape":"Boolean"},
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListCoreNetworkDryRunRoutesResponse":{
+      "type":"structure",
+      "members":{
+        "NetworkRoutes":{"shape":"NetworkRouteList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
     "ListCoreNetworkPolicyVersionsRequest":{
       "type":"structure",
       "required":["CoreNetworkId"],
@@ -5199,6 +6074,63 @@
         "NextToken":{"shape":"NextToken"}
       }
     },
+    "ListNetworkScopePrincipalsRequest":{
+      "type":"structure",
+      "required":["NetworkScopeId"],
+      "members":{
+        "NetworkScopeId":{
+          "shape":"NetworkScopeId",
+          "location":"uri",
+          "locationName":"networkScopeId"
+        },
+        "Principals":{
+          "shape":"PrincipalList",
+          "location":"querystring",
+          "locationName":"principals"
+        },
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListNetworkScopePrincipalsResponse":{
+      "type":"structure",
+      "required":["NetworkScopePrincipals"],
+      "members":{
+        "NetworkScopePrincipals":{"shape":"NetworkScopePrincipalList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListNetworkScopesRequest":{
+      "type":"structure",
+      "members":{
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListNetworkScopesResponse":{
+      "type":"structure",
+      "required":["NetworkScopes"],
+      "members":{
+        "NetworkScopes":{"shape":"NetworkScopeSummaryList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
     "ListOrganizationServiceAccessStatusRequest":{
       "type":"structure",
       "members":{
@@ -5263,12 +6195,93 @@
         "NextToken":{"shape":"NextToken"}
       }
     },
+    "ListSSERegionsRequest":{
+      "type":"structure",
+      "required":["SseVendor"],
+      "members":{
+        "SseVendor":{
+          "shape":"SseVendor",
+          "location":"querystring",
+          "locationName":"sseVendor"
+        },
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListSSERegionsResponse":{
+      "type":"structure",
+      "required":["Regions"],
+      "members":{
+        "Regions":{"shape":"ExternalRegionCodeList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListSseConnectTransitGatewayAttachmentsRequest":{
+      "type":"structure",
+      "members":{
+        "SseConnectId":{
+          "shape":"SseConnectId",
+          "location":"querystring",
+          "locationName":"sseConnectId"
+        },
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListSseConnectTransitGatewayAttachmentsResponse":{
+      "type":"structure",
+      "required":["SseConnectTransitGatewayAttachments"],
+      "members":{
+        "SseConnectTransitGatewayAttachments":{"shape":"SseConnectTransitGatewayAttachmentList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListSseConnectsRequest":{
+      "type":"structure",
+      "members":{
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListSseConnectsResponse":{
+      "type":"structure",
+      "required":["SseConnects"],
+      "members":{
+        "SseConnects":{"shape":"SseConnectList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
     "ListTagsForResourceRequest":{
       "type":"structure",
       "required":["ResourceArn"],
       "members":{
         "ResourceArn":{
           "shape":"ResourceArn",
+          "contextParam":{"name":"ResourceARN"},
           "location":"uri",
           "locationName":"resourceArn"
         }
@@ -5450,7 +6463,9 @@
         "Destinations":{"shape":"NetworkRouteDestinationList"},
         "PrefixListId":{"shape":"ConstrainedString"},
         "State":{"shape":"RouteState"},
-        "Type":{"shape":"RouteType"}
+        "Type":{"shape":"RouteType"},
+        "IsOverlappingRoute":{"shape":"Boolean"},
+        "DryRunChangeState":{"shape":"DryRunChangeState"}
       }
     },
     "NetworkRouteDestination":{
@@ -5472,6 +6487,160 @@
     "NetworkRouteList":{
       "type":"list",
       "member":{"shape":"NetworkRoute"}
+    },
+    "NetworkScope":{
+      "type":"structure",
+      "required":[
+        "NetworkScopeId",
+        "NetworkScopeArn",
+        "Name",
+        "AccessMode",
+        "NetworkScopeRegions",
+        "State",
+        "CreatedAt"
+      ],
+      "members":{
+        "NetworkScopeId":{"shape":"NetworkScopeId"},
+        "NetworkScopeArn":{"shape":"NetworkScopeArn"},
+        "Name":{"shape":"ResourceName"},
+        "AccessMode":{"shape":"NetworkScopeAccessMode"},
+        "NetworkScopeRegions":{"shape":"NetworkScopeRegionList"},
+        "State":{"shape":"NetworkScopeState"},
+        "StateReason":{"shape":"NetworkScopeStateReason"},
+        "CreatedAt":{"shape":"DateTime"}
+      }
+    },
+    "NetworkScopeAccessMode":{
+      "type":"string",
+      "enum":[
+        "ACCOUNTS",
+        "ORGANIZATIONS"
+      ]
+    },
+    "NetworkScopeArn":{
+      "type":"string",
+      "max":500,
+      "min":0,
+      "pattern":"[\\s\\S]*"
+    },
+    "NetworkScopeId":{
+      "type":"string",
+      "max":50,
+      "min":1,
+      "pattern":"[\\s\\S]*"
+    },
+    "NetworkScopePrincipal":{
+      "type":"structure",
+      "required":[
+        "NetworkScopeId",
+        "Principal",
+        "PrincipalRegions",
+        "State"
+      ],
+      "members":{
+        "NetworkScopeId":{"shape":"NetworkScopeId"},
+        "Principal":{"shape":"Principal"},
+        "PrincipalRegions":{"shape":"NetworkScopeRegionList"},
+        "State":{"shape":"NetworkScopePrincipalState"},
+        "StateReason":{"shape":"NetworkScopePrincipalStateReason"}
+      }
+    },
+    "NetworkScopePrincipalList":{
+      "type":"list",
+      "member":{"shape":"NetworkScopePrincipal"}
+    },
+    "NetworkScopePrincipalState":{
+      "type":"string",
+      "enum":[
+        "ASSOCIATING",
+        "ASSOCIATED",
+        "FAILED",
+        "DISASSOCIATING",
+        "DISASSOCIATED",
+        "INACTIVE"
+      ]
+    },
+    "NetworkScopePrincipalStateReason":{
+      "type":"structure",
+      "members":{
+        "Code":{"shape":"NetworkScopePrincipalStateReasonCode"},
+        "Message":{"shape":"ServerSideString"}
+      }
+    },
+    "NetworkScopePrincipalStateReasonCode":{
+      "type":"string",
+      "enum":[
+        "ORGANIZATION_ACCESS_LOST",
+        "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+        "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+        "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+        "NOT_IN_OWNER_ORGANIZATION",
+        "ORGANIZATIONAL_UNIT_DELETED",
+        "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE",
+        "REGION_NOT_ENABLED",
+        "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+        "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+      ]
+    },
+    "NetworkScopeRegionList":{
+      "type":"list",
+      "member":{"shape":"ExternalRegionCode"},
+      "max":50,
+      "min":1
+    },
+    "NetworkScopeState":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "AVAILABLE",
+        "UPDATING",
+        "DELETING",
+        "DELETED",
+        "FAILED"
+      ]
+    },
+    "NetworkScopeStateReason":{
+      "type":"structure",
+      "members":{
+        "Code":{"shape":"NetworkScopeStateReasonCode"},
+        "Message":{"shape":"ServerSideString"}
+      }
+    },
+    "NetworkScopeStateReasonCode":{
+      "type":"string",
+      "enum":[
+        "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+        "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+        "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+        "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+        "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+        "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+        "PRINCIPALS_NOT_FULLY_COVERED"
+      ]
+    },
+    "NetworkScopeSummary":{
+      "type":"structure",
+      "required":[
+        "NetworkScopeId",
+        "NetworkScopeArn",
+        "Name",
+        "AccessMode",
+        "State",
+        "CreatedAt"
+      ],
+      "members":{
+        "NetworkScopeId":{"shape":"NetworkScopeId"},
+        "NetworkScopeArn":{"shape":"NetworkScopeArn"},
+        "Name":{"shape":"ResourceName"},
+        "AccessMode":{"shape":"NetworkScopeAccessMode"},
+        "State":{"shape":"NetworkScopeState"},
+        "StateReason":{"shape":"NetworkScopeStateReason"},
+        "CreatedAt":{"shape":"DateTime"}
+      }
+    },
+    "NetworkScopeSummaryList":{
+      "type":"list",
+      "member":{"shape":"NetworkScopeSummary"}
     },
     "NetworkTelemetry":{
       "type":"structure",
@@ -5621,6 +6790,18 @@
     "PrefixListAssociationList":{
       "type":"list",
       "member":{"shape":"PrefixListAssociation"}
+    },
+    "Principal":{
+      "type":"string",
+      "max":68,
+      "min":1,
+      "pattern":"[\\s\\S]*"
+    },
+    "PrincipalList":{
+      "type":"list",
+      "member":{"shape":"Principal"},
+      "max":100,
+      "min":1
     },
     "ProposedNetworkFunctionGroupChange":{
       "type":"structure",
@@ -5814,6 +6995,12 @@
       "min":0,
       "pattern":"[\\s\\S]*"
     },
+    "ResourceName":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[\\s\\S]*"
+    },
     "ResourceNotFoundException":{
       "type":"structure",
       "required":[
@@ -5943,7 +7130,8 @@
       "type":"string",
       "enum":[
         "ACTIVE",
-        "BLACKHOLE"
+        "BLACKHOLE",
+        "PENDING_DEPLOYMENT"
       ]
     },
     "RouteStateList":{
@@ -6121,6 +7309,278 @@
         "VpnConnectionArn":{"shape":"VpnConnectionArn"}
       }
     },
+    "SseConnect":{
+      "type":"structure",
+      "members":{
+        "SseConnectId":{"shape":"SseConnectId"},
+        "SseConnectArn":{"shape":"SseConnectArn"},
+        "Description":{"shape":"ConstrainedString"},
+        "SseRegions":{"shape":"SseRegionList"},
+        "AttachmentRegions":{"shape":"SseConnectAttachmentRegionList"},
+        "SseVendor":{"shape":"SseVendor"},
+        "State":{"shape":"SseConnectState"},
+        "PartnerLinkStatus":{"shape":"SseConnectPartnerLinkStatus"},
+        "CreatedAt":{"shape":"DateTime"},
+        "UpdatedAt":{"shape":"DateTime"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "SseConnectArn":{
+      "type":"string",
+      "max":500,
+      "min":1,
+      "pattern":"^arn:aws[a-z-]*:networkmanager::[0-9]{12}:sse-connect/sse-connect-[0-9a-f]{8,17}$"
+    },
+    "SseConnectAttachment":{
+      "type":"structure",
+      "members":{
+        "Attachment":{"shape":"Attachment"},
+        "SseConnectArn":{"shape":"SseConnectArn"}
+      }
+    },
+    "SseConnectAttachmentRegion":{
+      "type":"structure",
+      "members":{
+        "RegionName":{"shape":"ExternalRegionCode"}
+      }
+    },
+    "SseConnectAttachmentRegionList":{
+      "type":"list",
+      "member":{"shape":"SseConnectAttachmentRegion"},
+      "max":30,
+      "min":0
+    },
+    "SseConnectId":{
+      "type":"string",
+      "max":50,
+      "min":1,
+      "pattern":"^sse-connect-[0-9a-f]{8,17}$"
+    },
+    "SseConnectList":{
+      "type":"list",
+      "member":{"shape":"SseConnect"}
+    },
+    "SseConnectPartnerLinkStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "LINKED",
+        "NOT_LINKED"
+      ]
+    },
+    "SseConnectPeerHealthStatus":{
+      "type":"string",
+      "enum":[
+        "HEALTHY",
+        "UNHEALTHY"
+      ]
+    },
+    "SseConnectRoute":{
+      "type":"structure",
+      "members":{
+        "DestinationCidrBlock":{"shape":"ConstrainedString"},
+        "Destinations":{"shape":"SseConnectRouteDestinationList"},
+        "Source":{"shape":"SseConnectRouteSource"}
+      }
+    },
+    "SseConnectRouteCidrMatchList":{
+      "type":"list",
+      "member":{"shape":"ConstrainedString"},
+      "max":10,
+      "min":0
+    },
+    "SseConnectRouteDestination":{
+      "type":"structure",
+      "members":{
+        "SseDestination":{"shape":"SseRouteSseDestination"},
+        "TransitGatewayDestination":{"shape":"SseRouteTransitGatewayDestination"},
+        "CoreNetworkDestination":{"shape":"SseRouteCoreNetworkDestination"}
+      }
+    },
+    "SseConnectRouteDestinationFilterMap":{
+      "type":"map",
+      "key":{"shape":"FilterName"},
+      "value":{"shape":"SseConnectRouteFilterValues"},
+      "max":20,
+      "min":0
+    },
+    "SseConnectRouteDestinationList":{
+      "type":"list",
+      "member":{"shape":"SseConnectRouteDestination"}
+    },
+    "SseConnectRouteFilterValues":{
+      "type":"list",
+      "member":{"shape":"FilterValue"},
+      "max":20,
+      "min":0
+    },
+    "SseConnectRouteList":{
+      "type":"list",
+      "member":{"shape":"SseConnectRoute"}
+    },
+    "SseConnectRouteSource":{
+      "type":"string",
+      "enum":[
+        "SSE",
+        "ATTACHED_NETWORK"
+      ]
+    },
+    "SseConnectSseRegion":{
+      "type":"structure",
+      "members":{
+        "RegionName":{"shape":"ExternalRegionCode"},
+        "PeerHealthStatus":{"shape":"SseConnectPeerHealthStatus"}
+      }
+    },
+    "SseConnectState":{
+      "type":"string",
+      "enum":[
+        "CREATING",
+        "AVAILABLE",
+        "UPDATING",
+        "FAILED",
+        "DELETING",
+        "DELETED"
+      ]
+    },
+    "SseConnectTransitGatewayAttachment":{
+      "type":"structure",
+      "members":{
+        "SseConnectTransitGatewayAttachmentId":{"shape":"SseConnectTransitGatewayAttachmentId"},
+        "SseConnectTransitGatewayAttachmentArn":{"shape":"SseConnectTransitGatewayAttachmentArn"},
+        "SseConnectId":{"shape":"SseConnectId"},
+        "OwnerAccountId":{"shape":"AWSAccountId"},
+        "TransitGatewayArn":{"shape":"TransitGatewayArn"},
+        "TransitGatewayAttachmentId":{"shape":"TransitGatewayAttachmentId"},
+        "State":{"shape":"SseConnectTransitGatewayAttachmentState"},
+        "StateReason":{"shape":"SseConnectTransitGatewayAttachmentStateReason"},
+        "CreatedAt":{"shape":"DateTime"},
+        "UpdatedAt":{"shape":"DateTime"},
+        "Tags":{"shape":"TagList"}
+      }
+    },
+    "SseConnectTransitGatewayAttachmentArn":{
+      "type":"string",
+      "max":500,
+      "min":1,
+      "pattern":"^arn:aws[a-z-]*:networkmanager::[0-9]{12}:sse-connect-tgw-attachment/sse-connect-tgw-attach-[0-9a-f]{17}$"
+    },
+    "SseConnectTransitGatewayAttachmentId":{
+      "type":"string",
+      "max":50,
+      "min":1,
+      "pattern":"^sse-connect-tgw-attach-[0-9a-f]{17}$"
+    },
+    "SseConnectTransitGatewayAttachmentList":{
+      "type":"list",
+      "member":{"shape":"SseConnectTransitGatewayAttachment"}
+    },
+    "SseConnectTransitGatewayAttachmentState":{
+      "type":"string",
+      "enum":[
+        "CREATING",
+        "PENDING_ATTACHMENT_ACCEPTANCE",
+        "AVAILABLE",
+        "UPDATING",
+        "FAILED",
+        "REJECTED",
+        "DELETING",
+        "DELETED"
+      ]
+    },
+    "SseConnectTransitGatewayAttachmentStateReason":{
+      "type":"structure",
+      "members":{
+        "Code":{"shape":"SseConnectTransitGatewayAttachmentStateReasonCode"},
+        "Message":{"shape":"ServerSideString"}
+      }
+    },
+    "SseConnectTransitGatewayAttachmentStateReasonCode":{
+      "type":"string",
+      "enum":["TRANSIT_GATEWAY_OWNER_REJECTED"]
+    },
+    "SseLicenseModel":{
+      "type":"string",
+      "enum":[
+        "BRING_YOUR_OWN_LICENSE",
+        "AWS_MARKETPLACE"
+      ]
+    },
+    "SseRegionList":{
+      "type":"list",
+      "member":{"shape":"SseConnectSseRegion"},
+      "max":30,
+      "min":2
+    },
+    "SseRegionNameList":{
+      "type":"list",
+      "member":{"shape":"ExternalRegionCode"},
+      "max":30,
+      "min":2
+    },
+    "SseRouteCoreNetworkDestination":{
+      "type":"structure",
+      "members":{
+        "SseConnectCoreNetworkAttachmentId":{"shape":"AttachmentId"}
+      }
+    },
+    "SseRouteSseDestination":{
+      "type":"structure",
+      "members":{
+        "SseRegion":{"shape":"ExternalRegionCode"},
+        "SseVendor":{"shape":"SseVendor"},
+        "SseRouteType":{"shape":"SseRouteType"}
+      }
+    },
+    "SseRouteTransitGatewayDestination":{
+      "type":"structure",
+      "members":{
+        "SseConnectTransitGatewayAttachmentId":{"shape":"SseConnectTransitGatewayAttachmentId"}
+      }
+    },
+    "SseRouteType":{
+      "type":"string",
+      "enum":[
+        "SNAT",
+        "DEFAULT"
+      ]
+    },
+    "SseVendor":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "StartCoreNetworkPolicyDryRunRequest":{
+      "type":"structure",
+      "required":[
+        "CoreNetworkId",
+        "PolicyVersionId"
+      ],
+      "members":{
+        "CoreNetworkId":{
+          "shape":"CoreNetworkId",
+          "location":"uri",
+          "locationName":"coreNetworkId"
+        },
+        "PolicyVersionId":{
+          "shape":"Integer",
+          "location":"uri",
+          "locationName":"policyVersionId"
+        },
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "StartCoreNetworkPolicyDryRunResponse":{
+      "type":"structure",
+      "members":{
+        "CoreNetworkId":{"shape":"CoreNetworkId"},
+        "PolicyVersionId":{"shape":"Integer"},
+        "DryRunState":{"shape":"DryRunState"}
+      }
+    },
     "StartOrganizationServiceAccessUpdateRequest":{
       "type":"structure",
       "required":["Action"],
@@ -6199,6 +7659,7 @@
       "members":{
         "ResourceArn":{
           "shape":"ResourceArn",
+          "contextParam":{"name":"ResourceARN"},
           "location":"uri",
           "locationName":"resourceArn"
         },
@@ -6357,6 +7818,7 @@
       "members":{
         "ResourceArn":{
           "shape":"ResourceArn",
+          "contextParam":{"name":"ResourceARN"},
           "location":"uri",
           "locationName":"resourceArn"
         },
@@ -6588,6 +8050,26 @@
         "Metadata":{"shape":"NetworkResourceMetadataMap"}
       }
     },
+    "UpdateNetworkScopeRequest":{
+      "type":"structure",
+      "required":["NetworkScopeId"],
+      "members":{
+        "NetworkScopeId":{
+          "shape":"NetworkScopeId",
+          "location":"uri",
+          "locationName":"networkScopeId"
+        },
+        "Name":{"shape":"ResourceName"},
+        "NetworkScopeRegions":{"shape":"NetworkScopeRegionList"}
+      }
+    },
+    "UpdateNetworkScopeResponse":{
+      "type":"structure",
+      "required":["NetworkScope"],
+      "members":{
+        "NetworkScope":{"shape":"NetworkScope"}
+      }
+    },
     "UpdateSiteRequest":{
       "type":"structure",
       "required":[
@@ -6613,6 +8095,29 @@
       "type":"structure",
       "members":{
         "Site":{"shape":"Site"}
+      }
+    },
+    "UpdateSseConnectRequest":{
+      "type":"structure",
+      "required":["SseConnectId"],
+      "members":{
+        "SseConnectId":{
+          "shape":"SseConnectId",
+          "location":"uri",
+          "locationName":"SseConnectId"
+        },
+        "SseRegions":{"shape":"SseRegionNameList"},
+        "Description":{"shape":"ConstrainedString"},
+        "DryRun":{
+          "shape":"Boolean",
+          "box":true
+        }
+      }
+    },
+    "UpdateSseConnectResponse":{
+      "type":"structure",
+      "members":{
+        "SseConnect":{"shape":"SseConnect"}
       }
     },
     "UpdateVpcAttachmentRequest":{
@@ -6641,7 +8146,8 @@
       "members":{
         "Message":{"shape":"ServerSideString"},
         "Reason":{"shape":"ValidationExceptionReason"},
-        "Fields":{"shape":"ValidationExceptionFieldList"}
+        "Fields":{"shape":"ValidationExceptionFieldList"},
+        "ReasonCode":{"shape":"ErrorReasonCode"}
       },
       "error":{"httpStatusCode":400},
       "exception":true

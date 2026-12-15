@@ -53,6 +53,20 @@ use Aws\AwsClient;
  *     acceptBucketWarning?: bool,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createMountSession(array $args = [])
+ * @phpstan-method \Aws\Result createMountSession(array{
+ *     fileSystemId?: string,
+ *     preferredAvailabilityZoneId?: string,
+ *     networkOrigin?: 'AWS_NETWORK'|'EXTERNAL_NETWORK',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createMountSessionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createMountSessionAsync(array{
+ *     fileSystemId?: string,
+ *     preferredAvailabilityZoneId?: string,
+ *     networkOrigin?: 'AWS_NETWORK'|'EXTERNAL_NETWORK',
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createMountTarget(array $args = [])
  * @phpstan-method \Aws\Result createMountTarget(array{
  *     fileSystemId?: string,

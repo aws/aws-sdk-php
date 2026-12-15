@@ -1825,6 +1825,22 @@
         {"shape":"UnsupportedOperationFault"}
       ]
     },
+    "ModifyAccountAttributes":{
+      "name":"ModifyAccountAttributes",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ModifyAccountAttributesMessage"},
+      "output":{
+        "shape":"ModifyAccountAttributesResult",
+        "resultWrapper":"ModifyAccountAttributesResult"
+      },
+      "errors":[
+        {"shape":"UnsupportedOperationFault"},
+        {"shape":"UnauthorizedOperation"}
+      ]
+    },
     "ModifyAquaConfiguration":{
       "name":"ModifyAquaConfiguration",
       "http":{
@@ -2597,7 +2613,28 @@
     "AccountAttributeList":{
       "type":"structure",
       "members":{
-        "AccountAttributes":{"shape":"AttributeList"}
+        "AccountAttributes":{"shape":"AttributeList"},
+        "IdentityConfiguration":{"shape":"AccountIdentityConfiguration"}
+      }
+    },
+    "AccountIdentityConfiguration":{
+      "type":"structure",
+      "members":{
+        "IdentityFederation":{"shape":"AccountIdentityFederation"},
+        "SystemRolesFederation":{"shape":"AccountSystemRolesFederation"}
+      }
+    },
+    "AccountIdentityFederation":{
+      "type":"structure",
+      "required":["Mode"],
+      "members":{
+        "Mode":{"shape":"IdentityFederationValue"}
+      }
+    },
+    "AccountSystemRolesFederation":{
+      "type":"structure",
+      "members":{
+        "Roles":{"shape":"SystemRoleNameList"}
       }
     },
     "AccountWithRestoreAccess":{
@@ -2986,6 +3023,7 @@
       "type":"structure",
       "members":{
         "ClusterIdentifier":{"shape":"String"},
+        "IdentityConfiguration":{"shape":"IdentityConfiguration"},
         "NodeType":{"shape":"String"},
         "ClusterStatus":{"shape":"String"},
         "ClusterAvailabilityStatus":{"shape":"String"},
@@ -3596,7 +3634,8 @@
         "MultiAZ":{"shape":"BooleanOptional"},
         "RedshiftIdcApplicationArn":{"shape":"String"},
         "CatalogName":{"shape":"CatalogNameString"},
-        "ExtraComputeForAutomaticOptimization":{"shape":"BooleanOptional"}
+        "ExtraComputeForAutomaticOptimization":{"shape":"BooleanOptional"},
+        "IdentityConfiguration":{"shape":"IdentityConfiguration"}
       }
     },
     "CreateClusterParameterGroupMessage":{
@@ -5391,6 +5430,28 @@
       "min":1,
       "pattern":"[\\w+=,.@-]+"
     },
+    "IdentityConfiguration":{
+      "type":"structure",
+      "members":{
+        "IdentityFederation":{"shape":"IdentityFederationSetting"},
+        "SystemRolesFederation":{"shape":"SystemRolesFederationSetting"}
+      }
+    },
+    "IdentityFederationSetting":{
+      "type":"structure",
+      "members":{
+        "Mode":{"shape":"IdentityFederationValue"},
+        "Inherited":{"shape":"BooleanOptional"}
+      }
+    },
+    "IdentityFederationValue":{
+      "type":"string",
+      "enum":[
+        "DEFAULT",
+        "FEDERATED",
+        "FEDERATED_WITH_GROUPS"
+      ]
+    },
     "IdentityNamespaceString":{
       "type":"string",
       "max":127,
@@ -6059,6 +6120,18 @@
         "high-performance"
       ]
     },
+    "ModifyAccountAttributesMessage":{
+      "type":"structure",
+      "members":{
+        "IdentityConfiguration":{"shape":"AccountIdentityConfiguration"}
+      }
+    },
+    "ModifyAccountAttributesResult":{
+      "type":"structure",
+      "members":{
+        "IdentityConfiguration":{"shape":"AccountIdentityConfiguration"}
+      }
+    },
     "ModifyAquaInputMessage":{
       "type":"structure",
       "required":["ClusterIdentifier"],
@@ -6175,7 +6248,8 @@
         "MasterPasswordSecretKmsKeyId":{"shape":"String"},
         "IpAddressType":{"shape":"String"},
         "MultiAZ":{"shape":"BooleanOptional"},
-        "ExtraComputeForAutomaticOptimization":{"shape":"BooleanOptional"}
+        "ExtraComputeForAutomaticOptimization":{"shape":"BooleanOptional"},
+        "IdentityConfiguration":{"shape":"IdentityConfiguration"}
       }
     },
     "ModifyClusterParameterGroupMessage":{
@@ -7280,7 +7354,8 @@
         "IpAddressType":{"shape":"String"},
         "MultiAZ":{"shape":"BooleanOptional"},
         "CatalogName":{"shape":"CatalogNameString"},
-        "RedshiftIdcApplicationArn":{"shape":"String"}
+        "RedshiftIdcApplicationArn":{"shape":"String"},
+        "IdentityConfiguration":{"shape":"IdentityConfiguration"}
       }
     },
     "RestoreFromClusterSnapshotResult":{
@@ -8056,6 +8131,26 @@
       "member":{
         "shape":"SupportedPlatform",
         "locationName":"SupportedPlatform"
+      }
+    },
+    "SystemRoleName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "SystemRoleNameList":{
+      "type":"list",
+      "member":{
+        "shape":"SystemRoleName",
+        "locationName":"SystemRoleName"
+      },
+      "max":20
+    },
+    "SystemRolesFederationSetting":{
+      "type":"structure",
+      "members":{
+        "Roles":{"shape":"SystemRoleNameList"},
+        "Inherited":{"shape":"BooleanOptional"}
       }
     },
     "TStamp":{"type":"timestamp"},

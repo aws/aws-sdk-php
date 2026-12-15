@@ -420,6 +420,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createPodIdentityAssociationAsync(array $args = [])
@@ -433,6 +434,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result deleteAccessEntry(array $args = [])
@@ -663,7 +665,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listInsights(array{
  *     clusterName?: string,
  *     filter?: array{
- *         categories?: list<'MISCONFIGURATION'|'ROLLBACK_READINESS'|'UPGRADE_READINESS'>,
+ *         categories?: list<'CA_ROTATION'|'MISCONFIGURATION'|'ROLLBACK_READINESS'|'UPGRADE_READINESS'>,
  *         kubernetesVersions?: list<string>,
  *         statuses?: list<'ERROR'|'PASSING'|'UNKNOWN'|'WARNING'>,
  *         ...,
@@ -676,7 +678,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listInsightsAsync(array{
  *     clusterName?: string,
  *     filter?: array{
- *         categories?: list<'MISCONFIGURATION'|'ROLLBACK_READINESS'|'UPGRADE_READINESS'>,
+ *         categories?: list<'CA_ROTATION'|'MISCONFIGURATION'|'ROLLBACK_READINESS'|'UPGRADE_READINESS'>,
  *         kubernetesVersions?: list<string>,
  *         statuses?: list<'ERROR'|'PASSING'|'UNKNOWN'|'WARNING'>,
  *         ...,
@@ -1020,6 +1022,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updatePodIdentityAssociationAsync(array $args = [])
@@ -1031,6 +1034,7 @@ use Aws\AwsClient;
  *     disableSessionTags?: bool,
  *     targetRoleArn?: string,
  *     policy?: string,
+ *     workloadIdentityConfig?: array{enabled?: bool, templateArn?: string, providerArn?: string, ...},
  *     ...,
  * } $args = [])
  */

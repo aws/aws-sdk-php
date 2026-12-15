@@ -90,6 +90,12 @@
       "output_token": "NextToken",
       "result_key": "Sites"
     },
+    "GetSseConnectRoutes": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "Routes"
+    },
     "GetTransitGatewayConnectPeerAssociations": {
       "input_token": "NextToken",
       "limit_key": "MaxResults",
@@ -157,6 +163,12 @@
       "output_token": "NextToken",
       "result_key": "Contexts"
     },
+    "ListCoreNetworkDryRunRoutes": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "NetworkRoutes"
+    },
     "ListCoreNetworkPolicyVersions": {
       "input_token": "NextToken",
       "limit_key": "MaxResults",
@@ -181,11 +193,41 @@
       "output_token": "NextToken",
       "result_key": "CoreNetworks"
     },
+    "ListNetworkScopePrincipals": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "NetworkScopePrincipals"
+    },
+    "ListNetworkScopes": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "NetworkScopes"
+    },
     "ListPeerings": {
       "input_token": "NextToken",
       "limit_key": "MaxResults",
       "output_token": "NextToken",
       "result_key": "Peerings"
+    },
+    "ListSSERegions": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "Regions"
+    },
+    "ListSseConnectTransitGatewayAttachments": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "SseConnectTransitGatewayAttachments"
+    },
+    "ListSseConnects": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "SseConnects"
     }
   }
 }

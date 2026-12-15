@@ -227,6 +227,7 @@ use Aws\AwsClient;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     IpAddressType?: 'ipv4'|'ipv6',
  *     TargetControlPort?: int,
+ *     QuicCidEncryptionEnabled?: bool,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createTargetGroupAsync(array $args = [])
@@ -249,6 +250,7 @@ use Aws\AwsClient;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     IpAddressType?: 'ipv4'|'ipv6',
  *     TargetControlPort?: int,
+ *     QuicCidEncryptionEnabled?: bool,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createTrustStore(array $args = [])

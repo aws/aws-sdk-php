@@ -56,6 +56,18 @@
       "output_token": "NextToken",
       "limit_key": "MaxResults"
     },
+    "ListIngestionJobs": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "IngestionJobSummaries"
+    },
+    "ListIngestionStreams": {
+      "input_token": "NextToken",
+      "output_token": "NextToken",
+      "limit_key": "MaxResults",
+      "result_key": "IngestionStreamSummaries"
+    },
     "ListInstanceTypeDetails": {
       "input_token": "NextToken",
       "output_token": "NextToken",

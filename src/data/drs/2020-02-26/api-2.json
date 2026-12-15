@@ -1345,7 +1345,7 @@
       "type":"string",
       "max":255,
       "min":0,
-      "pattern":"(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]"
+      "pattern":"(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]"
     },
     "AwsRegion":{
       "type":"string",
@@ -2039,8 +2039,8 @@
     },
     "EbsVolumeID":{
       "type":"string",
-      "max":19,
-      "min":10,
+      "max":21,
+      "min":12,
       "pattern":"vol-([0-9a-fA-F]{8}|[0-9a-fA-F]{17})"
     },
     "ErrorDetail":{
@@ -2841,6 +2841,10 @@
       "max":1000,
       "min":1
     },
+    "MultiAzEnabledType":{
+      "type":"string",
+      "enum":["MULTI_AZ_ENABLED_VOLUME"]
+    },
     "NetworkInterface":{
       "type":"structure",
       "members":{
@@ -3624,6 +3628,7 @@
         "GP2",
         "GP3",
         "IO1",
+        "IO2",
         "SC1",
         "ST1",
         "STANDARD"
@@ -3862,7 +3867,8 @@
         "replicationDirection":{"shape":"ReplicationDirection"},
         "reversedDirectionSourceServerArn":{"shape":"SourceServerARN"},
         "sourceNetworkID":{"shape":"SourceNetworkID"},
-        "agentVersion":{"shape":"AgentVersion"}
+        "agentVersion":{"shape":"AgentVersion"},
+        "multiAzEnabledType":{"shape":"MultiAzEnabledType"}
       }
     },
     "SourceServerARN":{

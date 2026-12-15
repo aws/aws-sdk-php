@@ -10,7 +10,7 @@ use Aws\S3\S3Transfer\Progress\AbstractTransferListener;
 final class FileDownloadHandler extends AbstractDownloadHandler
     implements ResumableDownloadHandlerInterface
 {
-    private const IDENTIFIER_LENGTH = 8;
+    private const IDENTIFIER_BYTES = 8;
     private const TEMP_INFIX = '.s3tmp.';
     private const RESUME_SUFFIX = '.resume';
     private const MAX_UNIQUE_ID_ATTEMPTS = 100;
@@ -36,6 +36,12 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     /** @var bool */
     private bool $transferFailed;
 
+    /** @var bool */
+    private bool $destinationInitialized;
+
+    /** @var bool */
+    private bool $temporaryFileCreated;
+
     /**
      * @param string $destination
      * @param bool $failsWhenDestinationExists
@@ -57,6 +63,8 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         $this->fixedPartSize = $fixedPartSize;
         $this->handle = null;
         $this->transferFailed = false;
+        $this->destinationInitialized = false;
+        $this->temporaryFileCreated = false;
     }
 
     /**
@@ -113,6 +121,8 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         }
 
         $this->handle = $handle;
+        // A resumed file is already sized and its part size is already known.
+        $this->destinationInitialized = true;
     }
 
     /**
@@ -129,7 +139,7 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         $snapshot = $context[AbstractTransferListener::PROGRESS_SNAPSHOT_KEY];
         $response = $snapshot->getResponse();
 
-        if ($this->handle === null) {
+        if (!$this->destinationInitialized) {
             $this->fixedPartSize = $response['ContentLength'];
             $this->initializeDestination($response);
         }
@@ -315,17 +325,59 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
+     * Picks a random temporary file name. No file is created here. The file
+     * is created exclusively when the first part arrives.
+     *
      * @return string
      */
     private function generateTemporaryFilePath(): string
     {
         for ($attempt = 0; $attempt < self::MAX_UNIQUE_ID_ATTEMPTS; $attempt++) {
-            $uniqueId = $this->generateUniqueIdentifier();
-            $temporaryPath = $this->destination . self::TEMP_INFIX . $uniqueId;
+            $temporaryPath = $this->destination . self::TEMP_INFIX
+                . $this->generateUniqueIdentifier();
 
-            if (!file_exists($temporaryPath)) {
+            if (!file_exists($temporaryPath) && !is_link($temporaryPath)) {
                 return $temporaryPath;
             }
+        }
+
+        throw new FileDownloadException(
+            "Unable to generate a unique temporary file name after " . self::MAX_UNIQUE_ID_ATTEMPTS . " attempts."
+        );
+    }
+
+    /**
+     * Creates the temporary file exclusively ('x+' maps to O_CREAT|O_EXCL),
+     * so an existing entry at the chosen path, a symlink included, is never
+     * opened. On a collision a new random name is chosen. The handle is kept
+     * and used for every write.
+     *
+     * @return void
+     */
+    private function createTemporaryFile(): void
+    {
+        for ($attempt = 0; $attempt < self::MAX_UNIQUE_ID_ATTEMPTS; $attempt++) {
+            $temporaryPath = $attempt === 0 && !empty($this->temporaryFilePath)
+                ? $this->temporaryFilePath
+                : $this->generateTemporaryFilePath();
+
+            $handle = @fopen($temporaryPath, 'x+');
+            if ($handle !== false) {
+                $this->temporaryFilePath = $temporaryPath;
+                $this->handle = $handle;
+                $this->temporaryFileCreated = true;
+
+                return;
+            }
+
+            if (file_exists($temporaryPath) || is_link($temporaryPath)) {
+                continue;
+            }
+
+            throw new FileDownloadException(
+                "Failed to create temporary file '{$temporaryPath}': "
+                . (error_get_last()['message'] ?? 'unknown error')
+            );
         }
 
         throw new FileDownloadException(
@@ -338,13 +390,7 @@ final class FileDownloadHandler extends AbstractDownloadHandler
      */
     private function generateUniqueIdentifier(): string
     {
-        $uniqueId = uniqid();
-
-        if (strlen($uniqueId) > self::IDENTIFIER_LENGTH) {
-            return substr($uniqueId, 0, self::IDENTIFIER_LENGTH);
-        }
-
-        return str_pad($uniqueId, self::IDENTIFIER_LENGTH, "0");
+        return bin2hex(random_bytes(self::IDENTIFIER_BYTES));
     }
 
     /**
@@ -354,21 +400,23 @@ final class FileDownloadHandler extends AbstractDownloadHandler
      */
     private function createTruncatedFile(int $size): void
     {
-        $handle = fopen($this->temporaryFilePath, 'w+');
-
-        if ($handle === false) {
+        if (empty($this->temporaryFilePath)) {
             throw new FileDownloadException(
-                "Failed to open temporary file '{$this->temporaryFilePath}' for writing."
+                "Failed to initialize destination for downloading."
             );
         }
 
-        $this->handle = $handle;
+        if (!is_resource($this->handle)) {
+            $this->createTemporaryFile();
+        }
 
         if (!ftruncate($this->handle, $size)) {
             throw new FileDownloadException(
                 "Failed to allocate {$size} bytes for temporary file."
             );
         }
+
+        $this->destinationInitialized = true;
     }
 
     /**
@@ -404,9 +452,23 @@ final class FileDownloadHandler extends AbstractDownloadHandler
      */
     private function cleanupAfterFailure(array $context): void
     {
-        if (!$this->resumeEnabled && file_exists($this->temporaryFilePath)) {
+        if (!$this->resumeEnabled
+            && $this->temporaryFileCreated
+            && file_exists($this->temporaryFilePath)
+        ) {
             unlink($this->temporaryFilePath);
             return;
+        }
+
+        // With resume enabled, a temporary file this handler created that
+        // never got sized for a part is not referenced by any resume file,
+        // so it is removed.
+        if ($this->resumeEnabled
+            && $this->temporaryFileCreated
+            && !$this->destinationInitialized
+            && file_exists($this->temporaryFilePath)
+        ) {
+            unlink($this->temporaryFilePath);
         }
 
         $reason = $context[self::REASON_KEY] ?? '';

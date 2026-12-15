@@ -1125,6 +1125,16 @@
         "HealthCheckConfig$matcher": "<p>The codes to use when checking for a successful response from a target.</p>"
       }
     },
+    "MaxRequestDurationSeconds": {
+      "base": null,
+      "refs": {
+        "CreateServiceRequest$maxRequestDurationSeconds": "<p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>",
+        "CreateServiceResponse$maxRequestDurationSeconds": "<p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>",
+        "GetServiceResponse$maxRequestDurationSeconds": "<p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>",
+        "UpdateServiceRequest$maxRequestDurationSeconds": "<p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>",
+        "UpdateServiceResponse$maxRequestDurationSeconds": "<p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>"
+      }
+    },
     "MaxResults": {
       "base": null,
       "refs": {

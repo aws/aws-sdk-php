@@ -3849,7 +3849,8 @@
       "enum":[
         "DIRECTORY_USER",
         "DIRECTORY_GROUP",
-        "IAM"
+        "IAM",
+        "ATTRIBUTE"
       ]
     },
     "IAMRoleArn":{

@@ -124,6 +124,69 @@ class S3ClientTest extends TestCase
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
+    public static function sseCustomerKeyPresignProvider(): array
+    {
+        $key = str_repeat('k', 32);
+        $sse = [
+            'SSECustomerAlgorithm' => 'AES256',
+            'SSECustomerKey' => $key,
+        ];
+
+        return [
+            'GetObject' => ['GetObject', $sse, $key],
+            'PutObject' => ['PutObject', $sse + ['Body' => 'data'], $key],
+            'CopyObject' => [
+                'CopyObject',
+                $sse + [
+                    'CopySource' => 'src-bucket/src-key',
+                    'CopySourceSSECustomerAlgorithm' => 'AES256',
+                    'CopySourceSSECustomerKey' => $key,
+                ],
+                $key,
+            ],
+        ];
+    }
+
+    #[DataProvider('sseCustomerKeyPresignProvider')]
+    public function testPresignedRequestDoesNotLeakSseCustomerKey(
+        string $operation,
+        array $args,
+        string $key
+    ) {
+        /** @var S3Client $client */
+        $client = $this->getTestClient('S3', [
+            'region'      => 'us-east-1',
+            'credentials' => ['key' => 'foo', 'secret' => 'bar']
+        ]);
+        $command = $client->getCommand(
+            $operation,
+            ['Bucket' => 'foo', 'Key' => 'bar'] + $args
+        );
+        $request = $client->createPresignedRequest($command, '+10 minutes');
+        $uri = (string) $request->getUri();
+
+        $query = array_change_key_case(
+            Psr7\Query::parse($request->getUri()->getQuery()),
+            CASE_LOWER
+        );
+        foreach (array_keys($query) as $name) {
+            $this->assertStringNotContainsString('customer-key', $name);
+        }
+        $this->assertStringNotContainsString(base64_encode($key), $uri);
+        $this->assertStringNotContainsString(
+            rawurlencode(base64_encode($key)),
+            $uri
+        );
+        $this->assertSame(
+            base64_encode($key),
+            $request->getHeaderLine('x-amz-server-side-encryption-customer-key')
+        );
+        $this->assertStringContainsString(
+            'x-amz-server-side-encryption-customer-key',
+            $query['x-amz-signedheaders']
+        );
+    }
+
     public function testCreatesPresignedRequestsWithStartTime()
     {
         /** @var S3Client $client */

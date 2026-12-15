@@ -74,7 +74,9 @@ use Aws\AwsClient;
  *     networkName?: string,
  *     accessLevel?: 'PREMIUM'|'STANDARD',
  *     enablePremiumFreeTrial?: bool,
+ *     clientToken?: string,
  *     encryptionKeyArn?: string,
+ *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createNetworkAsync(array $args = [])
@@ -82,7 +84,9 @@ use Aws\AwsClient;
  *     networkName?: string,
  *     accessLevel?: 'PREMIUM'|'STANDARD',
  *     enablePremiumFreeTrial?: bool,
+ *     clientToken?: string,
  *     encryptionKeyArn?: string,
+ *     tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createSecurityGroup(array $args = [])
@@ -195,6 +199,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getSecurityGroup(array{networkId?: string, groupId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getSecurityGroupAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getSecurityGroupAsync(array{networkId?: string, groupId?: string, ...} $args = [])
+ * @method \Aws\Result getServerlessDataRetentionResources(array $args = [])
+ * @phpstan-method \Aws\Result getServerlessDataRetentionResources(array{networkId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getServerlessDataRetentionResourcesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getServerlessDataRetentionResourcesAsync(array{networkId?: string, ...} $args = [])
  * @method \Aws\Result getUser(array $args = [])
  * @phpstan-method \Aws\Result getUser(array{
  *     networkId?: string,
@@ -347,6 +355,10 @@ use Aws\AwsClient;
  *     sortDirection?: 'ASC'|'DESC',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listTagsForResource(array $args = [])
+ * @phpstan-method \Aws\Result listTagsForResource(array{arn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array{arn?: string, ...} $args = [])
  * @method \Aws\Result listUsers(array $args = [])
  * @phpstan-method \Aws\Result listUsers(array{
  *     networkId?: string,
@@ -375,6 +387,10 @@ use Aws\AwsClient;
  *     groupId?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result putServerlessDataRetentionResources(array $args = [])
+ * @phpstan-method \Aws\Result putServerlessDataRetentionResources(array{networkId?: string, s3BucketName?: string, kmsKeyArn?: string, passwordRecoveryKmsKeyArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise putServerlessDataRetentionResourcesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putServerlessDataRetentionResourcesAsync(array{networkId?: string, s3BucketName?: string, kmsKeyArn?: string, passwordRecoveryKmsKeyArn?: string, ...} $args = [])
  * @method \Aws\Result registerOidcConfig(array $args = [])
  * @phpstan-method \Aws\Result registerOidcConfig(array{
  *     networkId?: string,
@@ -439,6 +455,26 @@ use Aws\AwsClient;
  *     dryRun?: bool,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result registerServerlessDataRetentionPortfolio(array $args = [])
+ * @phpstan-method \Aws\Result registerServerlessDataRetentionPortfolio(array{networkId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise registerServerlessDataRetentionPortfolioAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise registerServerlessDataRetentionPortfolioAsync(array{networkId?: string, ...} $args = [])
+ * @method \Aws\Result startServerlessDataRetentionBotDevice(array $args = [])
+ * @phpstan-method \Aws\Result startServerlessDataRetentionBotDevice(array{networkId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise startServerlessDataRetentionBotDeviceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startServerlessDataRetentionBotDeviceAsync(array{networkId?: string, ...} $args = [])
+ * @method \Aws\Result stopDataRetentionBotDevice(array $args = [])
+ * @phpstan-method \Aws\Result stopDataRetentionBotDevice(array{networkId?: string, dataRetentionType?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise stopDataRetentionBotDeviceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise stopDataRetentionBotDeviceAsync(array{networkId?: string, dataRetentionType?: string, ...} $args = [])
+ * @method \Aws\Result tagResource(array $args = [])
+ * @phpstan-method \Aws\Result tagResource(array{arn?: string, tags?: array<string, string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise tagResourceAsync(array{arn?: string, tags?: array<string, string>, ...} $args = [])
+ * @method \Aws\Result untagResource(array $args = [])
+ * @phpstan-method \Aws\Result untagResource(array{arn?: string, tagKeys?: list<string>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise untagResourceAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise untagResourceAsync(array{arn?: string, tagKeys?: list<string>, ...} $args = [])
  * @method \Aws\Result updateBot(array $args = [])
  * @phpstan-method \Aws\Result updateBot(array{
  *     networkId?: string,

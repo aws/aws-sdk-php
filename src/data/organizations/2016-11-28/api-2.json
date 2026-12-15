@@ -1083,6 +1083,26 @@
         {"shape":"TooManyRequestsException"}
       ]
     },
+    "ResendOneTimePasscode":{
+      "name":"ResendOneTimePasscode",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ResendOneTimePasscodeRequest"},
+      "output":{"shape":"ResendOneTimePasscodeResponse"},
+      "errors":[
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ConstraintViolationException"},
+        {"shape":"HandshakeNotFoundException"},
+        {"shape":"InvalidInputException"},
+        {"shape":"OneTimePasscodeResendCooldownException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"UnsupportedAPIEndpointException"}
+      ]
+    },
     "TagResource":{
       "name":"TagResource",
       "http":{
@@ -1215,7 +1235,8 @@
       "type":"structure",
       "required":["HandshakeId"],
       "members":{
-        "HandshakeId":{"shape":"HandshakeId"}
+        "HandshakeId":{"shape":"HandshakeId"},
+        "OneTimePasscode":{"shape":"OneTimePasscode"}
       }
     },
     "AcceptHandshakeResponse":{
@@ -1488,7 +1509,14 @@
         "UNSUPPORTED_PRICING",
         "UNMET_BILLING_PREREQUISITE",
         "ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY",
-        "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED"
+        "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED",
+        "ONE_TIME_PASSCODE_NOT_APPLICABLE",
+        "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED",
+        "INVALID_RESOURCE_STATE",
+        "ONE_TIME_PASSCODE_REQUIRED",
+        "ONE_TIME_PASSCODE_INVALID",
+        "ONE_TIME_PASSCODE_EXPIRED",
+        "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED"
       ]
     },
     "CreateAccountFailureReason":{
@@ -2145,7 +2173,8 @@
         "TRANSFER_TYPE",
         "MANAGEMENT_ACCOUNT",
         "MANAGEMENT_EMAIL",
-        "MANAGEMENT_NAME"
+        "MANAGEMENT_NAME",
+        "VERIFICATION_METHOD"
       ]
     },
     "HandshakeResourceValue":{
@@ -2649,6 +2678,25 @@
       "max":100000,
       "pattern":"[\\s\\S]*"
     },
+    "OneTimePasscode":{
+      "type":"string",
+      "max":20,
+      "pattern":"^[a-zA-Z0-9]*$",
+      "sensitive":true
+    },
+    "OneTimePasscodeResendCooldownException":{
+      "type":"structure",
+      "members":{
+        "Message":{"shape":"ExceptionMessage"},
+        "NextPasscodeAvailableAt":{"shape":"Timestamp"}
+      },
+      "exception":true
+    },
+    "OneTimePasscodeResourceId":{
+      "type":"string",
+      "max":34,
+      "pattern":"^(h-[0-9a-z]{8,32})$"
+    },
     "Organization":{
       "type":"structure",
       "members":{
@@ -2754,6 +2802,10 @@
     "Parents":{
       "type":"list",
       "member":{"shape":"Parent"}
+    },
+    "PasscodesRemaining":{
+      "type":"integer",
+      "box":true
     },
     "Path":{
       "type":"string",
@@ -2951,6 +3003,19 @@
       "required":["AccountId"],
       "members":{
         "AccountId":{"shape":"AccountId"}
+      }
+    },
+    "ResendOneTimePasscodeRequest":{
+      "type":"structure",
+      "required":["ResourceId"],
+      "members":{
+        "ResourceId":{"shape":"OneTimePasscodeResourceId"}
+      }
+    },
+    "ResendOneTimePasscodeResponse":{
+      "type":"structure",
+      "members":{
+        "PasscodesRemaining":{"shape":"PasscodesRemaining"}
       }
     },
     "ResourcePolicy":{

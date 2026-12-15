@@ -1336,6 +1336,12 @@
         "ListRecoveryPlansRequest$maxResults": "<p>Maximum number of results to return.</p>"
       }
     },
+    "MultiAzEnabledType": {
+      "base": null,
+      "refs": {
+        "SourceServer$multiAzEnabledType": "<p>Specifies whether Multi-AZ is enabled for the source server.</p>"
+      }
+    },
     "NetworkInterface": {
       "base": "<p>Network interface.</p>",
       "refs": {

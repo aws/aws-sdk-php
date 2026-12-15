@@ -23,9 +23,10 @@
     "GetGuestUserHistoryCount": "<p>Retrieves historical guest user count data for a Wickr network, showing the number of guest users per billing period over the past 90 days.</p>",
     "GetNetwork": "<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>",
     "GetNetworkSettings": "<p>Retrieves all network-level settings for a Wickr network, including client metrics, data retention, and other configuration options.</p>",
-    "GetOidcInfo": "<p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.</p>",
+    "GetOidcInfo": "<p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.</p>",
     "GetOpentdfConfig": "<p>Retrieves the OpenTDF integration configuration for a Wickr network.</p>",
     "GetSecurityGroup": "<p>Retrieves detailed information about a specific security group in a Wickr network, including its settings, member counts, and configuration.</p>",
+    "GetServerlessDataRetentionResources": "<p>Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.</p>",
     "GetUser": "<p>Retrieves detailed information about a specific user in a Wickr network, including their profile, status, and activity history.</p>",
     "GetUsersCount": "<p>Retrieves the count of users in a Wickr network, categorized by their status (pending, active, rejected) and showing how many users can still be added.</p>",
     "ListBlockedGuestUsers": "<p>Retrieves a paginated list of guest users who have been blocked from a Wickr network. You can filter and sort the results.</p>",
@@ -35,10 +36,17 @@
     "ListNetworks": "<p>Retrieves a paginated list of all Wickr networks associated with your Amazon Web Services account. You can sort the results by network ID or name.</p>",
     "ListSecurityGroupUsers": "<p>Retrieves a paginated list of users who belong to a specific security group in a Wickr network.</p>",
     "ListSecurityGroups": "<p>Retrieves a paginated list of security groups in a specified Wickr network. You can sort the results by various criteria.</p>",
+    "ListTagsForResource": "<p>Lists the tags associated with a specified Wickr network.</p>",
     "ListUsers": "<p>Retrieves a paginated list of users in a specified Wickr network. You can filter and sort the results based on various criteria such as name, status, or security group membership.</p>",
+    "PutServerlessDataRetentionResources": "<p>Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.</p>",
     "RegisterOidcConfig": "<p>Registers and saves an OpenID Connect (OIDC) configuration for a Wickr network, enabling Single Sign-On (SSO) authentication through an identity provider.</p>",
     "RegisterOidcConfigTest": "<p>Tests an OpenID Connect (OIDC) configuration for a Wickr network by validating the connection to the identity provider and retrieving its supported capabilities.</p>",
     "RegisterOpentdfConfig": "<p>Registers and saves OpenTDF configuration for a Wickr network, enabling attribute-based access control for Wickr through an OpenTDF provider.</p>",
+    "RegisterServerlessDataRetentionPortfolio": "<p>Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.</p>",
+    "StartServerlessDataRetentionBotDevice": "<p>Starts the serverless data retention bot device for a Wickr network.</p>",
+    "StopDataRetentionBotDevice": "<p>Stops the data retention bot device for a Wickr network.</p>",
+    "TagResource": "<p>Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.</p>",
+    "UntagResource": "<p>Removes the specified tag keys from a Wickr network.</p>",
     "UpdateBot": "<p>Updates the properties of an existing bot in a Wickr network. This operation allows you to modify the bot's display name, security group, password, or suspension status.</p>",
     "UpdateDataRetention": "<p>Updates the data retention bot settings, allowing you to enable or disable the data retention service, or acknowledge the public key message.</p>",
     "UpdateGuestUser": "<p>Updates the block status of a guest user in a Wickr network. This operation allows you to block or unblock a guest user from accessing the network.</p>",
@@ -330,6 +338,7 @@
         "BatchReinviteUserRequest$clientToken": "<p>A unique identifier for this request to ensure idempotency.</p>",
         "BatchResetDevicesForUserRequest$clientToken": "<p>A unique identifier for this request to ensure idempotency.</p>",
         "BatchToggleUserSuspendStatusRequest$clientToken": "<p>A unique identifier for this request to ensure idempotency.</p>",
+        "CreateNetworkRequest$clientToken": "<p>A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.</p>",
         "CreateSecurityGroupRequest$clientToken": "<p>A unique identifier for this request to ensure idempotency.</p>",
         "DeleteNetworkRequest$clientToken": "<p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>",
         "UpdateNetworkRequest$clientToken": "<p>A unique identifier for this request to ensure idempotency.</p>"
@@ -532,17 +541,20 @@
         "GetNetworkResponse$networkArn": "<p>The Amazon Resource Name (ARN) of the network.</p>",
         "GetNetworkResponse$freeTrialExpiration": "<p>The expiration date and time for the network's free trial period, if applicable.</p>",
         "GetNetworkResponse$encryptionKeyArn": "<p>The ARN of the Amazon Web Services KMS customer managed key used for encrypting sensitive data in the network.</p>",
-        "GetOidcInfoRequest$clientId": "<p>The OAuth client ID for retrieving access tokens (optional).</p>",
-        "GetOidcInfoRequest$code": "<p>The authorization code for retrieving access tokens (optional).</p>",
-        "GetOidcInfoRequest$grantType": "<p>The OAuth grant type for retrieving access tokens (optional).</p>",
-        "GetOidcInfoRequest$redirectUri": "<p>The redirect URI for the OAuth flow (optional).</p>",
-        "GetOidcInfoRequest$url": "<p>The URL for the OIDC provider (optional).</p>",
-        "GetOidcInfoRequest$codeVerifier": "<p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>",
-        "GetOidcInfoRequest$certificate": "<p>The CA certificate for secure communication with the OIDC provider (optional).</p>",
+        "GetOidcInfoRequest$clientId": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>",
+        "GetOidcInfoRequest$code": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>",
+        "GetOidcInfoRequest$grantType": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>",
+        "GetOidcInfoRequest$redirectUri": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>",
+        "GetOidcInfoRequest$url": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>",
+        "GetOidcInfoRequest$codeVerifier": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>",
+        "GetOidcInfoRequest$certificate": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>",
         "GetOpentdfConfigResponse$clientId": "<p>The OIDC client ID used for authenticating with the OpenTDF provider.</p>",
         "GetOpentdfConfigResponse$domain": "<p>The domain of the OpenTDF server.</p>",
         "GetOpentdfConfigResponse$provider": "<p>The provider of the OpenTDF platform.</p>",
         "GetSecurityGroupRequest$groupId": "<p>The unique identifier of the security group to retrieve.</p>",
+        "GetServerlessDataRetentionResourcesResponse$s3BucketName": "<p>The name of the Amazon S3 bucket where retained data is stored.</p>",
+        "GetServerlessDataRetentionResourcesResponse$kmsKeyArn": "<p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>",
+        "GetServerlessDataRetentionResourcesResponse$passwordRecoveryKmsKeyArn": "<p>The ARN of the Amazon Web Services KMS key used for password recovery.</p>",
         "GetUserResponse$username": "<p>The email address or username of the user.</p>",
         "GuestUser$billingPeriod": "<p>The billing period when this guest user accessed the network (e.g., '2024-01').</p>",
         "GuestUser$username": "<p>The username of the guest user.</p>",
@@ -599,13 +611,17 @@
         "OidcConfigInfo$customUsername": "<p>A custom field mapping to extract the username from the OIDC token when the standard username claim is insufficient.</p>",
         "OidcConfigInfo$caCertificate": "<p>The X.509 CA certificate for validating SSL/TLS connections to the identity provider when using self-signed or enterprise certificates.</p>",
         "OidcConfigInfo$extraAuthParams": "<p>Additional authentication parameters to include in the OIDC authorization request as a query string. Useful for provider-specific extensions.</p>",
-        "OidcTokenInfo$codeVerifier": "<p>The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>",
-        "OidcTokenInfo$codeChallenge": "<p>The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>",
-        "OidcTokenInfo$accessToken": "<p>The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>",
-        "OidcTokenInfo$idToken": "<p>The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>",
-        "OidcTokenInfo$refreshToken": "<p>The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>",
-        "OidcTokenInfo$tokenType": "<p>The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>",
+        "OidcTokenInfo$codeVerifier": "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>",
+        "OidcTokenInfo$codeChallenge": "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>",
+        "OidcTokenInfo$accessToken": "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>",
+        "OidcTokenInfo$idToken": "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>",
+        "OidcTokenInfo$refreshToken": "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>",
+        "OidcTokenInfo$tokenType": "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>",
         "PermittedWickrEnterpriseNetwork$domain": "<p>The domain identifier for the permitted Wickr enterprise network.</p>",
+        "PutServerlessDataRetentionResourcesRequest$s3BucketName": "<p>The name of the Amazon S3 bucket where retained data is stored.</p>",
+        "PutServerlessDataRetentionResourcesRequest$kmsKeyArn": "<p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>",
+        "PutServerlessDataRetentionResourcesRequest$passwordRecoveryKmsKeyArn": "<p>The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.</p>",
+        "PutServerlessDataRetentionResourcesResponse$message": "<p>A message indicating the result of the operation.</p>",
         "RateLimitError$message": "<p>A message indicating that the rate limit was exceeded and suggesting when to retry.</p>",
         "RegisterOidcConfigRequest$companyId": "<p>Custom identifier your end users will use to sign in with SSO.</p>",
         "RegisterOidcConfigRequest$customUsername": "<p>A custom field mapping to extract the username from the OIDC token (optional). </p> <note> <p>The customUsername is only required if you use something other than email as the username field.</p> </note>",
@@ -640,6 +656,7 @@
         "RegisterOpentdfConfigResponse$clientId": "<p>The OIDC client ID used for authenticating with the OpenTDF provider.</p>",
         "RegisterOpentdfConfigResponse$domain": "<p>The domain of the OpenTDF server.</p>",
         "RegisterOpentdfConfigResponse$provider": "<p>The provider of the OpenTDF platform.</p>",
+        "RegisterServerlessDataRetentionPortfolioResponse$portfolioId": "<p>The ID of the Service Catalog portfolio associated with the network.</p>",
         "ResourceNotFoundError$message": "<p>A message identifying which resource was not found.</p>",
         "SecurityGroup$activeDirectoryGuid": "<p>The GUID of the Active Directory group associated with this security group, if synchronized with LDAP.</p>",
         "SecurityGroup$id": "<p>The unique identifier of the security group.</p>",
@@ -648,6 +665,9 @@
         "Setting$optionName": "<p>The name of the network setting (e.g., 'enableClientMetrics', 'dataRetention').</p>",
         "Setting$value": "<p>The current value of the setting as a string. Boolean values are represented as 'true' or 'false'.</p>",
         "Setting$type": "<p>The data type of the setting value (e.g., 'boolean', 'string', 'number').</p>",
+        "StartServerlessDataRetentionBotDeviceResponse$message": "<p>A message indicating the result of the start operation.</p>",
+        "StopDataRetentionBotDeviceRequest$dataRetentionType": "<p>The type of data retention bot device to stop. Valid values are serverless or dockerimage.</p>",
+        "StopDataRetentionBotDeviceResponse$message": "<p>A message indicating the result of the stop operation.</p>",
         "StringList$member": null,
         "Unames$member": null,
         "UnauthorizedError$message": "<p>A message explaining why the authentication failed.</p>",
@@ -746,6 +766,14 @@
       "refs": {}
     },
     "GetSecurityGroupResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "GetServerlessDataRetentionResourcesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "GetServerlessDataRetentionResourcesResponse": {
       "base": null,
       "refs": {}
     },
@@ -903,6 +931,14 @@
       "base": null,
       "refs": {}
     },
+    "ListTagsForResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListUsersRequest": {
       "base": null,
       "refs": {}
@@ -914,7 +950,7 @@
     "Long": {
       "base": null,
       "refs": {
-        "OidcTokenInfo$expiresIn": "<p>The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>",
+        "OidcTokenInfo$expiresIn": "<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>",
         "SecurityGroupSettings$maxAutoDownloadSize": "<p>The maximum file size in bytes that will be automatically downloaded without user confirmation. Only allowed if fileDownload is enabled. Valid Values [512000 (low_quality), 7340032 (high_quality) ]</p>",
         "SecurityGroupSettings$maxTtl": "<p>The maximum time-to-live (TTL) in seconds for messages, after which they will be automatically deleted from all devices.</p>"
       }
@@ -955,6 +991,7 @@
         "GetOidcInfoRequest$networkId": "<p>The ID of the Wickr network whose OIDC configuration will be retrieved.</p>",
         "GetOpentdfConfigRequest$networkId": "<p>The ID of the Wickr network for which OpenTDF integration will be retrieved.</p>",
         "GetSecurityGroupRequest$networkId": "<p>The ID of the Wickr network containing the security group.</p>",
+        "GetServerlessDataRetentionResourcesRequest$networkId": "<p>The ID of the Wickr network for which to retrieve serverless data retention resources.</p>",
         "GetUserRequest$networkId": "<p>The ID of the Wickr network containing the user.</p>",
         "GetUsersCountRequest$networkId": "<p>The ID of the Wickr network for which to retrieve user counts.</p>",
         "ListBlockedGuestUsersRequest$networkId": "<p>The ID of the Wickr network from which to list blocked guest users.</p>",
@@ -967,9 +1004,13 @@
         "Network$networkId": "<p>The unique identifier of the network.</p>",
         "PermittedNetworksList$member": null,
         "PermittedWickrEnterpriseNetwork$networkId": "<p>The network ID of the permitted Wickr enterprise network.</p>",
+        "PutServerlessDataRetentionResourcesRequest$networkId": "<p>The ID of the Wickr network for which to configure serverless data retention resources.</p>",
         "RegisterOidcConfigRequest$networkId": "<p>The ID of the Wickr network for which OIDC will be configured.</p>",
         "RegisterOidcConfigTestRequest$networkId": "<p>The ID of the Wickr network for which the OIDC configuration will be tested.</p>",
         "RegisterOpentdfConfigRequest$networkId": "<p>The ID of the Wickr network for which OpenTDF integration will be configured.</p>",
+        "RegisterServerlessDataRetentionPortfolioRequest$networkId": "<p>The ID of the Wickr network to register for serverless data retention.</p>",
+        "StartServerlessDataRetentionBotDeviceRequest$networkId": "<p>The ID of the Wickr network for which to start the serverless data retention bot device.</p>",
+        "StopDataRetentionBotDeviceRequest$networkId": "<p>The ID of the Wickr network for which to stop the data retention bot device.</p>",
         "UpdateBotRequest$networkId": "<p>The ID of the Wickr network containing the bot to update.</p>",
         "UpdateDataRetentionRequest$networkId": "<p>The ID of the Wickr network containing the data retention bot.</p>",
         "UpdateGuestUserRequest$networkId": "<p>The ID of the Wickr network where the guest user's status will be updated.</p>",
@@ -987,10 +1028,28 @@
         "ListNetworksResponse$networks": "<p>A list of network objects for the Amazon Web Services account.</p>"
       }
     },
+    "NetworkResourceArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a Wickr network. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>",
+      "refs": {
+        "ListTagsForResourceRequest$arn": "<p>The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>",
+        "TagResourceRequest$arn": "<p>The Amazon Resource Name (ARN) of the network to tag. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>",
+        "UntagResourceRequest$arn": "<p>The Amazon Resource Name (ARN) of the network from which to remove tags. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>"
+      }
+    },
     "NetworkSettings": {
       "base": "<p>Contains network-level configuration settings that apply to all users and security groups within a Wickr network.</p>",
       "refs": {
         "UpdateNetworkSettingsRequest$settings": "<p>A map of setting names to their new values. Each setting should be provided with its appropriate type (boolean, string, number, etc.).</p>"
+      }
+    },
+    "NetworkTags": {
+      "base": "<p>A map of tag keys and values associated with a Wickr network.</p>",
+      "refs": {
+        "CreateNetworkRequest$tags": "<p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>",
+        "GetNetworkResponse$tags": "<p>The tag key-value pairs associated with the network.</p>",
+        "ListTagsForResourceResponse$tags": "<p>The tag key-value pairs associated with the network.</p>",
+        "Network$tags": "<p>The tag key-value pairs associated with the network.</p>",
+        "TagResourceRequest$tags": "<p>The tag key-value pairs to add or update.</p>"
       }
     },
     "OidcConfigInfo": {
@@ -1006,9 +1065,9 @@
       }
     },
     "OidcTokenInfo": {
-      "base": "<p>Contains OAuth token information returned from the identity provider, including access tokens, ID tokens, and PKCE parameters used for secure authentication.</p>",
+      "base": "<p>Deprecated. This shape is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. Contains OAuth token information returned from the identity provider, including access tokens, ID tokens, and PKCE parameters used for secure authentication.</p>",
       "refs": {
-        "GetOidcInfoResponse$tokenInfo": "<p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>"
+        "GetOidcInfoResponse$tokenInfo": "<p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>"
       }
     },
     "PasswordRequirements": {
@@ -1036,6 +1095,14 @@
         "SecurityGroupSettings$permittedWickrEnterpriseNetworks": "<p>A list of permitted Wickr Enterprise networks for global federation, restricting communication to specific approved networks.</p>",
         "SecurityGroupSettingsRequest$permittedWickrEnterpriseNetworks": "<p>A list of permitted Wickr Enterprise networks for restricted global federation.</p>"
       }
+    },
+    "PutServerlessDataRetentionResourcesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "PutServerlessDataRetentionResourcesResponse": {
+      "base": null,
+      "refs": {}
     },
     "RateLimitError": {
       "base": "<p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>",
@@ -1074,6 +1141,14 @@
       "refs": {}
     },
     "RegisterOpentdfConfigResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "RegisterServerlessDataRetentionPortfolioRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "RegisterServerlessDataRetentionPortfolioResponse": {
       "base": null,
       "refs": {}
     },
@@ -1145,7 +1220,7 @@
         "BatchCreateUserRequestItem$lastName": "<p>The last name of the user.</p>",
         "CreateBotRequest$challenge": "<p>The password for the bot account.</p>",
         "CreateDataRetentionBotChallengeResponse$challenge": "<p>The newly generated challenge password for the data retention bot.</p>",
-        "GetOidcInfoRequest$clientSecret": "<p>The OAuth client secret for retrieving access tokens (optional).</p>",
+        "GetOidcInfoRequest$clientSecret": "<p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>",
         "GetOpentdfConfigResponse$clientSecret": "<p>The OIDC client secret used for authenticating with the OpenTDF provider.</p>",
         "GetUserResponse$firstName": "<p>The first name of the user.</p>",
         "GetUserResponse$lastName": "<p>The last name of the user.</p>",
@@ -1199,11 +1274,27 @@
         "ListUsersRequest$sortDirection": "<p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>"
       }
     },
+    "StartServerlessDataRetentionBotDeviceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StartServerlessDataRetentionBotDeviceResponse": {
+      "base": null,
+      "refs": {}
+    },
     "Status": {
       "base": null,
       "refs": {
         "ReadReceiptConfig$status": "<p>The read receipt status mode for the network.</p>"
       }
+    },
+    "StopDataRetentionBotDeviceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "StopDataRetentionBotDeviceResponse": {
+      "base": null,
+      "refs": {}
     },
     "StringList": {
       "base": null,
@@ -1221,6 +1312,29 @@
         "GetUserRequest$endTime": "<p>The end time for filtering the user's last activity. Only activity before this timestamp will be considered. Time is specified in epoch seconds.</p>"
       }
     },
+    "TagKey": {
+      "base": "<p>The key of a tag associated with the network.</p>",
+      "refs": {
+        "NetworkTags$key": null,
+        "TagKeyList$member": null
+      }
+    },
+    "TagKeyList": {
+      "base": "<p>A list of tag keys associated with the network.</p>",
+      "refs": {
+        "UntagResourceRequest$tagKeys": "<p>The tag keys to remove from the network.</p>"
+      }
+    },
+    "TagResourceRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "TagValue": {
+      "base": "<p>The value of a tag associated with the network.</p>",
+      "refs": {
+        "NetworkTags$value": null
+      }
+    },
     "Uname": {
       "base": null,
       "refs": {
@@ -1236,6 +1350,10 @@
     },
     "UnauthorizedError": {
       "base": "<p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>",
+      "refs": {}
+    },
+    "UntagResourceRequest": {
+      "base": null,
       "refs": {}
     },
     "UpdateBotRequest": {

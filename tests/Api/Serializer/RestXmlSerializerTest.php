@@ -257,6 +257,53 @@ class RestXmlSerializerTest extends TestCase
         );
     }
 
+    #[DataProvider('restXmlNetworkPathReferenceProvider')]
+    public function testRestXmlUriMembersCannotChangeEndpointAuthority(
+        string $endpoint,
+        string $type,
+        string $expected
+    ): void
+    {
+        $service = $this->getRestXmlTestService('/{type+}');
+        $command = new Command('testOperation', ['type' => $type]);
+
+        $serializer = new RestXmlSerializer($service, $endpoint);
+        $request = $serializer($command);
+
+        $this->assertSame('service.amazonaws.com', $request->getUri()->getHost());
+        $this->assertSame($expected, (string) $request->getUri());
+    }
+
+    public static function restXmlNetworkPathReferenceProvider(): \Generator
+    {
+        yield 'no_base_path' => [
+            'endpoint' => 'https://service.amazonaws.com',
+            'type' => '/evil.example/x',
+            'expected' => 'https://service.amazonaws.com//evil.example/x',
+        ];
+
+        yield 'with_base_path' => [
+            'endpoint' => 'https://service.amazonaws.com/v1',
+            'type' => '//evil.example/x',
+            'expected' => 'https://service.amazonaws.com/v1///evil.example/x',
+        ];
+    }
+
+    public function testS3LeadingSlashKeyKeepsEndpointAuthority(): void
+    {
+        $service = $this->getS3TestService();
+        $command = new Command('GetObject', ['Key' => '/evil.example/x']);
+
+        $serializer = new RestXmlSerializer($service, 'https://foo.com/api');
+        $request = $serializer($command);
+
+        $this->assertSame('foo.com', $request->getUri()->getHost());
+        $this->assertSame(
+            'https://foo.com/api//evil.example/x',
+            (string) $request->getUri()
+        );
+    }
+
     public static function s3EndpointResolutionProvider(): \Generator
     {
         // Virtual-hosted-style (default)

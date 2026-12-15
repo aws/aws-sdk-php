@@ -796,6 +796,27 @@
       "endpoint":{"hostPrefix":"api."},
       "idempotent":true
     },
+    "DeletePipelineExecutionArtifacts":{
+      "name":"DeletePipelineExecutionArtifacts",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/artifacts",
+        "responseCode":202
+      },
+      "input":{"shape":"DeletePipelineExecutionArtifactsRequest"},
+      "output":{"shape":"DeletePipelineExecutionArtifactsResponse"},
+      "errors":[
+        {"shape":"InternalFailureException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ConflictingOperationException"}
+      ],
+      "endpoint":{"hostPrefix":"data."},
+      "idempotent":true
+    },
     "DeletePortal":{
       "name":"DeletePortal",
       "http":{
@@ -2293,6 +2314,27 @@
       ],
       "endpoint":{"hostPrefix":"api."}
     },
+    "RedrivePipelineExecution":{
+      "name":"RedrivePipelineExecution",
+      "http":{
+        "method":"POST",
+        "requestUri":"/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/redrive",
+        "responseCode":202
+      },
+      "input":{"shape":"RedrivePipelineExecutionRequest"},
+      "output":{"shape":"RedrivePipelineExecutionResponse"},
+      "errors":[
+        {"shape":"InternalFailureException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ConflictingOperationException"}
+      ],
+      "endpoint":{"hostPrefix":"data."},
+      "idempotent":true
+    },
     "StartPipelineExecution":{
       "name":"StartPipelineExecution",
       "http":{
@@ -2648,6 +2690,7 @@
       "errors":[
         {"shape":"InternalFailureException"},
         {"shape":"AccessDeniedException"},
+        {"shape":"LimitExceededException"},
         {"shape":"InvalidRequestException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
@@ -2863,6 +2906,21 @@
         "createdAt":{"shape":"Timestamp"},
         "workspaceName":{"shape":"WorkspaceName"}
       }
+    },
+    "ArtifactsPersistenceConfiguration":{
+      "type":"structure",
+      "required":["failedExecutionRetentionInHours"],
+      "members":{
+        "failedExecutionRetentionInHours":{"shape":"FailedExecutionRetentionInHours"}
+      }
+    },
+    "ArtifactsPersistenceStatus":{
+      "type":"string",
+      "enum":[
+        "AVAILABLE",
+        "DELETING",
+        "DELETED"
+      ]
     },
     "AssetBindingValueFilter":{
       "type":"structure",
@@ -4528,6 +4586,7 @@
         "taskName":{"shape":"ResourceName"},
         "taskArn":{"shape":"ARN"},
         "taskVersion":{"shape":"Version"},
+        "attemptNumber":{"shape":"ComputeNodeExecutionDetailsAttemptNumberInteger"},
         "dependsOn":{"shape":"ComputeNodeNameList"},
         "status":{"shape":"ComputeNodeExecutionStatus"},
         "startTime":{"shape":"Timestamp"},
@@ -4535,6 +4594,11 @@
         "executionEnvironmentVariables":{"shape":"ExecutionEnvironmentVariablesMap"},
         "executionMounts":{"shape":"MountList"}
       }
+    },
+    "ComputeNodeExecutionDetailsAttemptNumberInteger":{
+      "type":"integer",
+      "box":true,
+      "min":1
     },
     "ComputeNodeExecutionDetailsList":{
       "type":"list",
@@ -5100,6 +5164,7 @@
         "pipelineName":{"shape":"ResourceName"},
         "description":{"shape":"Description"},
         "environmentVariables":{"shape":"EnvironmentVariablesMap"},
+        "artifactsPersistenceConfiguration":{"shape":"ArtifactsPersistenceConfiguration"},
         "computations":{"shape":"ComputeNodeList"},
         "tags":{"shape":"TagMap"},
         "clientToken":{
@@ -5885,6 +5950,38 @@
           "location":"uri",
           "locationName":"gatewayId"
         }
+      }
+    },
+    "DeletePipelineExecutionArtifactsRequest":{
+      "type":"structure",
+      "required":[
+        "workspaceName",
+        "pipelineName",
+        "pipelineExecutionId"
+      ],
+      "members":{
+        "workspaceName":{
+          "shape":"WorkspaceName",
+          "location":"uri",
+          "locationName":"workspaceName"
+        },
+        "pipelineName":{
+          "shape":"ResourceName",
+          "location":"uri",
+          "locationName":"pipelineName"
+        },
+        "pipelineExecutionId":{
+          "shape":"ID",
+          "location":"uri",
+          "locationName":"pipelineExecutionId"
+        }
+      }
+    },
+    "DeletePipelineExecutionArtifactsResponse":{
+      "type":"structure",
+      "required":["artifactsPersistenceStatus"],
+      "members":{
+        "artifactsPersistenceStatus":{"shape":"ArtifactsPersistenceStatus"}
       }
     },
     "DeletePipelineRequest":{
@@ -6892,6 +6989,9 @@
         "requestEnvironmentVariables":{"shape":"ExecutionEnvironmentVariables"},
         "requestMountOverrides":{"shape":"MountOverrides"},
         "executionPriority":{"shape":"ExecutionPriority"},
+        "artifactsPersistenceConfiguration":{"shape":"ArtifactsPersistenceConfiguration"},
+        "artifactsPersistenceStatus":{"shape":"ArtifactsPersistenceStatus"},
+        "artifactsPersistenceExpiresAt":{"shape":"Timestamp"},
         "computeNodeExecutionDetails":{"shape":"ComputeNodeExecutionDetailsList"},
         "nextToken":{"shape":"PaginationToken"}
       }
@@ -6939,6 +7039,7 @@
         "pipelineArn":{"shape":"ARN"},
         "version":{"shape":"Version"},
         "environmentVariables":{"shape":"EnvironmentVariablesMap"},
+        "artifactsPersistenceConfiguration":{"shape":"ArtifactsPersistenceConfiguration"},
         "computations":{"shape":"ComputeNodeList"},
         "status":{"shape":"ResourceStatus"},
         "createdAt":{"shape":"Timestamp"},
@@ -7836,6 +7937,12 @@
     "FailedDataSegmentDisassociations":{
       "type":"list",
       "member":{"shape":"FailedDataSegmentDisassociation"}
+    },
+    "FailedExecutionRetentionInHours":{
+      "type":"integer",
+      "box":true,
+      "max":168,
+      "min":0
     },
     "File":{
       "type":"structure",
@@ -10773,6 +10880,53 @@
         "U"
       ]
     },
+    "RedriveComputeNodeNameList":{
+      "type":"list",
+      "member":{"shape":"ResourceName"},
+      "max":50,
+      "min":1
+    },
+    "RedrivePipelineExecutionRequest":{
+      "type":"structure",
+      "required":[
+        "workspaceName",
+        "pipelineName",
+        "pipelineExecutionId"
+      ],
+      "members":{
+        "workspaceName":{
+          "shape":"WorkspaceName",
+          "location":"uri",
+          "locationName":"workspaceName"
+        },
+        "pipelineName":{
+          "shape":"ResourceName",
+          "location":"uri",
+          "locationName":"pipelineName"
+        },
+        "pipelineExecutionId":{
+          "shape":"ID",
+          "location":"uri",
+          "locationName":"pipelineExecutionId"
+        },
+        "computeNodeNames":{"shape":"RedriveComputeNodeNameList"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "RedrivePipelineExecutionResponse":{
+      "type":"structure",
+      "required":[
+        "pipelineExecutionId",
+        "computeNodeNames"
+      ],
+      "members":{
+        "pipelineExecutionId":{"shape":"ID"},
+        "computeNodeNames":{"shape":"RedriveComputeNodeNameList"}
+      }
+    },
     "Reference":{
       "type":"structure",
       "members":{
@@ -11128,6 +11282,7 @@
         "executionEnvironmentVariableOverrides":{"shape":"ExecutionEnvironmentVariables"},
         "executionMountOverrides":{"shape":"MountOverrides"},
         "executionPriority":{"shape":"ExecutionPriority"},
+        "executionArtifactsPersistenceConfigurationOverrides":{"shape":"ArtifactsPersistenceConfiguration"},
         "clientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
@@ -11396,7 +11551,6 @@
     "TimeoutSeconds":{
       "type":"long",
       "box":true,
-      "max":86400,
       "min":60
     },
     "TimeseriesItem":{
@@ -11854,6 +12008,7 @@
         },
         "description":{"shape":"Description"},
         "environmentVariables":{"shape":"EnvironmentVariablesMap"},
+        "artifactsPersistenceConfiguration":{"shape":"ArtifactsPersistenceConfiguration"},
         "computations":{"shape":"ComputeNodeList"}
       }
     },

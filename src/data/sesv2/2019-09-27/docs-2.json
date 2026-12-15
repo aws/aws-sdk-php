@@ -723,7 +723,7 @@
       "base": "<p>The domain to use for tracking open and click events.</p>",
       "refs": {
         "PutConfigurationSetTrackingOptionsRequest$CustomRedirectDomain": "<p>The domain to use to track open and click events.</p>",
-        "TrackingOptions$CustomRedirectDomain": "<p>The domain to use for tracking open and click events.</p>"
+        "TrackingOptions$CustomRedirectDomain": "<p>The domain to use for tracking open and click events. This value is optional when you specify <code>MessageThreading</code>.</p>"
       }
     },
     "CustomVerificationEmailTemplateMetadata": {
@@ -1526,6 +1526,7 @@
         "DashboardOptions$EngagementMetrics": "<p>Specifies the status of your VDM engagement metrics collection. Can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Amazon SES enables engagement metrics for the configuration set.</p> </li> <li> <p> <code>DISABLED</code> – Amazon SES disables engagement metrics for the configuration set.</p> </li> </ul>",
         "GuardianAttributes$OptimizedSharedDelivery": "<p>Specifies the status of your VDM optimized shared delivery. Can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Amazon SES enables optimized shared delivery for your account.</p> </li> <li> <p> <code>DISABLED</code> – Amazon SES disables optimized shared delivery for your account.</p> </li> </ul>",
         "GuardianOptions$OptimizedSharedDelivery": "<p>Specifies the status of your VDM optimized shared delivery. Can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Amazon SES enables optimized shared delivery for the configuration set.</p> </li> <li> <p> <code>DISABLED</code> – Amazon SES disables optimized shared delivery for the configuration set.</p> </li> </ul>",
+        "MessageThreading$Status": "<p>Specifies whether message threading is enabled for the configuration set. If the value is <code>ENABLED</code>, Amazon SES API v2 applies message threading to the emails that you send using the configuration set. If the value is <code>DISABLED</code>, Amazon SES API v2 does not apply message threading, and removes any <code>X-SES-CONVERSATION-ID</code> header from your emails. You must specify this value when you create a configuration set that uses message threading.</p>",
         "SuppressionConditionThreshold$ConditionThresholdEnabled": "<p>Indicates whether Auto Validation is enabled for suppression. Set to <code>ENABLED</code> to enable the Auto Validation feature, or set to <code>DISABLED</code> to disable it.</p>",
         "TrackingConfigurationOverrides$OpenTrackingEnabled": "<p>Specifies whether Amazon SES tracks when the recipient opens this message. Can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Amazon SES tracks opens for this message, even when your account-level and configuration set settings don't enable open tracking.</p> </li> <li> <p> <code>DISABLED</code> – Amazon SES doesn't track opens for this message, even when your account-level or configuration set settings enable open tracking. Amazon SES doesn't add the tracking image to the message.</p> </li> </ul> <p>If you don't specify this value, Amazon SES uses the open tracking setting that would otherwise apply to the message.</p>",
         "TrackingConfigurationOverrides$ClickTrackingEnabled": "<p>Specifies whether Amazon SES tracks when the recipient clicks a link in this message. Can be one of the following:</p> <ul> <li> <p> <code>ENABLED</code> – Amazon SES tracks clicks for this message, even when your account-level and configuration set settings don't enable click tracking.</p> </li> <li> <p> <code>DISABLED</code> – Amazon SES doesn't track clicks for this message, even when your account-level or configuration set settings enable click tracking. Amazon SES doesn't rewrite the links in the message.</p> </li> </ul> <p>If you don't specify this value, Amazon SES uses the click tracking setting that would otherwise apply to the message.</p> <note> <p>Enabling open or click tracking with an override doesn't create an event destination. Amazon SES records the resulting open and click events in VDM, where you can review them using VDM metrics and Message Insights. To also receive these events at a destination that you own, the configuration set that the message uses must have an event destination that publishes open and click events.</p> </note>",
@@ -2297,6 +2298,12 @@
         "MailFromAttributes$MailFromDomainStatus": "<p>The status of the MAIL FROM domain. This status can have the following values:</p> <ul> <li> <p> <code>PENDING</code> – Amazon SES hasn't started searching for the MX record yet.</p> </li> <li> <p> <code>SUCCESS</code> – Amazon SES detected the required MX record for the MAIL FROM domain.</p> </li> <li> <p> <code>FAILED</code> – Amazon SES can't find the required MX record, or the record no longer exists.</p> </li> <li> <p> <code>TEMPORARY_FAILURE</code> – A temporary issue occurred, which prevented Amazon SES from determining the status of the MAIL FROM domain.</p> </li> </ul>"
       }
     },
+    "MailManagerRuleSetArn": {
+      "base": null,
+      "refs": {
+        "MessageThreading$ReplyRuleSetArn": "<p>The Amazon Resource Name (ARN) of the Mail Manager rule set that processes the replies to your emails. The rule set must exist in your account, in the same Amazon Web Services Region and partition as the configuration set. For example, <code>arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-wpdy6onuostm2jc5eluoqv61</code>.</p> <p>You must specify this value when you create a configuration set that uses message threading.</p>"
+      }
+    },
     "MailType": {
       "base": null,
       "refs": {
@@ -2453,6 +2460,12 @@
       "base": "<p>The value of the message tag. The message tag value has to meet the following criteria:</p> <ul> <li> <p>It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or dashes (-).</p> </li> <li> <p>It can contain no more than 256 characters.</p> </li> </ul>",
       "refs": {
         "MessageTag$Value": "<p>The value of the message tag. The message tag value has to meet the following criteria:</p> <ul> <li> <p>It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or dashes (-).</p> </li> <li> <p>It can contain no more than 256 characters.</p> </li> </ul>"
+      }
+    },
+    "MessageThreading": {
+      "base": "<p>An object that defines the message threading options for a configuration set. When message threading is enabled, Amazon SES API v2 does the following for each email that you send with the configuration set:</p> <ul> <li> <p>Replaces the <code>Reply-To</code> header of the email with a unique address. The local part of the address has the format <code>&lt;prefix&gt;-&lt;token&gt;</code>. The <code>&lt;token&gt;</code> is generated by Amazon SES API v2. If you do not specify a prefix, the local part is the token only. The domain of the address is the custom MAIL FROM domain of the email identity that sends the email.</p> </li> <li> <p>Adds an <code>X-SES-CONVERSATION-ID</code> header that identifies the conversation of the email. To add an email to an existing conversation, set this header to the conversation ID of that conversation.</p> </li> </ul> <p>Example: With <code>ReplyToLocalPartPrefix</code> set to <code>support</code> and the custom MAIL FROM domain <code>mail.example.com</code>, the <code>Reply-To</code> address is <code>support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com</code>.</p> <p>When a recipient replies to the email, Amazon SES API v2 processes the reply with the Mail Manager rule set that you specify in <code>ReplyRuleSetArn</code>.</p>",
+      "refs": {
+        "TrackingOptions$MessageThreading": "<p>An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a <code>Reply-To</code> header and an <code>X-SES-CONVERSATION-ID</code> header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.</p>"
       }
     },
     "Metric": {
@@ -3035,6 +3048,18 @@
       "base": "<p>An object which contains <code>ReplacementTemplateData</code> to be used for a specific <code>BulkEmailEntry</code>.</p>",
       "refs": {
         "ReplacementEmailContent$ReplacementTemplate": "<p>The <code>ReplacementTemplate</code> associated with <code>ReplacementEmailContent</code>.</p>"
+      }
+    },
+    "ReplyToDisplayName": {
+      "base": null,
+      "refs": {
+        "MessageThreading$ReplyToDisplayName": "<p>The display name that Amazon SES API v2 adds to the <code>Reply-To</code> header of your emails. Email clients show this name next to the reply address. For example, the display name <code>Example Support</code> results in the header <code>Reply-To: Example Support &lt;support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com&gt;</code>.</p> <p>The display name can have a maximum of 64 characters. It cannot contain carriage returns, line feeds, double quotes (\"), or backslashes (\\). An empty value, or no value, means that Amazon SES API v2 does not add a display name.</p>"
+      }
+    },
+    "ReplyToLocalPartPrefix": {
+      "base": null,
+      "refs": {
+        "MessageThreading$ReplyToLocalPartPrefix": "<p>The prefix of the local part of the <code>Reply-To</code> address that Amazon SES API v2 adds to your emails. Amazon SES API v2 adds a hyphen and a unique token after the prefix. For example, the prefix <code>support</code> results in a local part such as <code>support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK</code>.</p> <p>The prefix can have a maximum of 16 characters. It can contain letters (A-Z, a-z), digits (0-9), hyphens (-), and underscores (_). It must start and end with a letter or a digit. An empty value, or no value, means that the local part has the token only.</p>"
       }
     },
     "ReportId": {
@@ -3732,10 +3757,11 @@
       }
     },
     "TrackingOptions": {
-      "base": "<p>An object that defines the tracking options for a configuration set. When you use the Amazon SES API v2 to send an email, it contains an invisible image that's used to track when recipients open your email. If your email contains links, those links are changed slightly in order to track when recipients click them.</p> <p>These images and links include references to a domain operated by Amazon Web Services. You can optionally configure the Amazon SES to use a domain that you operate for these images and links.</p>",
+      "base": "<p>An object that defines the tracking options for a configuration set. When you use the Amazon SES API v2 to send an email, it contains an invisible image that's used to track when recipients open your email. If your email contains links, those links are changed slightly in order to track when recipients click them.</p> <p>These images and links include references to a domain operated by Amazon Web Services. You can optionally configure the Amazon SES to use a domain that you operate for these images and links.</p> <p>This object also holds the message threading options of the configuration set. You must specify <code>CustomRedirectDomain</code>, <code>MessageThreading</code>, or both.</p>",
       "refs": {
         "CreateConfigurationSetRequest$TrackingOptions": "<p>An object that defines the open and click tracking options for emails that you send using the configuration set.</p>",
-        "GetConfigurationSetResponse$TrackingOptions": "<p>An object that defines the open and click tracking options for emails that you send using the configuration set.</p>"
+        "GetConfigurationSetResponse$TrackingOptions": "<p>An object that defines the open and click tracking options for emails that you send using the configuration set.</p>",
+        "UpdateConfigurationSetRequest$TrackingOptions": "<p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p> <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>"
       }
     },
     "UnsubscribeAll": {

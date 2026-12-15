@@ -3724,8 +3724,45 @@
       "members":{
         "LogFormat":{"shape":"String"},
         "TrafficType":{"shape":"String"},
-        "MaxAggregationInterval":{"shape":"Integer"}
+        "MaxAggregationInterval":{"shape":"Integer"},
+        "TagFieldSpecifications":{"shape":"VPCFlowLogTagFieldSpecifications"}
       }
+    },
+    "VPCFlowLogTagFieldResourceType":{
+      "type":"string",
+      "enum":[
+        "network-interface",
+        "instance",
+        "auto-scaling-group"
+      ]
+    },
+    "VPCFlowLogTagFieldSpecification":{
+      "type":"structure",
+      "required":[
+        "ResourceType",
+        "TagKeys"
+      ],
+      "members":{
+        "ResourceType":{"shape":"VPCFlowLogTagFieldResourceType"},
+        "TagKeys":{"shape":"VPCFlowLogTagKeys"}
+      }
+    },
+    "VPCFlowLogTagFieldSpecifications":{
+      "type":"list",
+      "member":{"shape":"VPCFlowLogTagFieldSpecification"},
+      "max":3,
+      "min":1
+    },
+    "VPCFlowLogTagKey":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "VPCFlowLogTagKeys":{
+      "type":"list",
+      "member":{"shape":"VPCFlowLogTagKey"},
+      "max":2,
+      "min":1
     },
     "ValidateTelemetryPipelineConfigurationInput":{
       "type":"structure",

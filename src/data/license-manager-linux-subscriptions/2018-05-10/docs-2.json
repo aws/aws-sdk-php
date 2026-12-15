@@ -36,13 +36,11 @@
     },
     "DeregisterSubscriptionProviderRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "DeregisterSubscriptionProviderResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Filter": {
       "base": "<p>A filter object that is used to return more specific results from a describe operation. Filters can be used to match a set of resources by specific criteria.</p>",
@@ -59,23 +57,19 @@
     },
     "GetRegisteredSubscriptionProviderRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetRegisteredSubscriptionProviderResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetServiceSettingsRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "GetServiceSettingsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Instance": {
       "base": "<p>Details discovered information about a running instance using Linux subscriptions.</p>",
@@ -91,8 +85,7 @@
     },
     "InternalServerException": {
       "base": "<p>An exception occurred with the service.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "LinuxSubscriptionsDiscovery": {
       "base": null,
@@ -112,8 +105,7 @@
     },
     "ListLinuxSubscriptionInstancesRequest": {
       "base": "<p>NextToken length limit is half of ddb accepted limit. Increase this limit if parameters in request increases.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ListLinuxSubscriptionInstancesRequestNextTokenString": {
       "base": null,
@@ -123,13 +115,11 @@
     },
     "ListLinuxSubscriptionInstancesResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListLinuxSubscriptionsRequest": {
       "base": "<p>NextToken length limit is half of ddb accepted limit. Increase this limit if parameters in request increases.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "ListLinuxSubscriptionsRequestNextTokenString": {
       "base": null,
@@ -139,13 +129,11 @@
     },
     "ListLinuxSubscriptionsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListRegisteredSubscriptionProvidersRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListRegisteredSubscriptionProvidersRequestMaxResultsInteger": {
       "base": null,
@@ -155,18 +143,15 @@
     },
     "ListRegisteredSubscriptionProvidersResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTagsForResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ListTagsForResourceResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Operator": {
       "base": null,
@@ -183,18 +168,16 @@
     "ProductCodeList": {
       "base": null,
       "refs": {
-        "Instance$ProductCode": "<p>The product code for the instance. For more information, see <a href=\"https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html\">Usage operation values</a> in the <i>License Manager User Guide</i> .</p>"
+        "Instance$ProductCode": "<p>The product code for the instance. For more information, see <a href=\"https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html\">Usage operation values</a> in the <i> License Manager User Guide</i> .</p>"
       }
     },
     "RegisterSubscriptionProviderRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "RegisterSubscriptionProviderResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "RegisteredSubscriptionProvider": {
       "base": "<p>A third-party provider for operating system (OS) platform software and license subscriptions, such as Red Hat. When you register a third-party Linux subscription provider, License Manager can get subscription data from the registered provider.</p>",
@@ -210,8 +193,7 @@
     },
     "ResourceNotFoundException": {
       "base": "<p>Unable to find the requested Amazon Web Services resource.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "SecretArn": {
       "base": null,
@@ -247,7 +229,7 @@
         "Instance$SubscriptionName": "<p>The name of the license subscription that the instance uses.</p>",
         "Instance$SubscriptionProviderCreateTime": "<p>The timestamp when you registered the third-party Linux subscription provider for the subscription that the instance uses.</p>",
         "Instance$SubscriptionProviderUpdateTime": "<p>The timestamp from the last time that the instance synced with the registered third-party Linux subscription provider.</p>",
-        "Instance$UsageOperation": "<p>The usage operation of the instance. For more information, see For more information, see <a href=\"https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html\">Usage operation values</a> in the <i>License Manager User Guide</i>.</p>",
+        "Instance$UsageOperation": "<p>The usage operation of the instance. For more information, see For more information, see <a href=\"https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html\">Usage operation values</a> in the <i> License Manager User Guide</i>.</p>",
         "InternalServerException$message": null,
         "ListLinuxSubscriptionInstancesResponse$NextToken": "<p>The next token used for paginated responses. When this field isn't empty, there are additional elements that the service hasn't included in this request. Use this token with the next request to retrieve additional objects.</p>",
         "ListLinuxSubscriptionsResponse$NextToken": "<p>The next token used for paginated responses. When this field isn't empty, there are additional elements that the service hasn't included in this request. Use this token with the next request to retrieve additional objects.</p>",
@@ -347,13 +329,11 @@
     },
     "TagResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "TagResourceResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "Tags": {
       "base": null,
@@ -365,33 +345,27 @@
     },
     "ThrottlingException": {
       "base": "<p>The request was denied due to request throttling.</p>",
-      "refs": {
-      }
+      "refs": {}
     },
     "UntagResourceRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UntagResourceResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateServiceSettingsRequest": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "UpdateServiceSettingsResponse": {
       "base": null,
-      "refs": {
-      }
+      "refs": {}
     },
     "ValidationException": {
       "base": "<p>The provided input is not valid. Try your request again.</p>",
-      "refs": {
-      }
+      "refs": {}
     }
   }
 }

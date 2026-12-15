@@ -1028,7 +1028,7 @@
     "InputDescriptions": {
       "base": null,
       "refs": {
-        "AddApplicationInputResponse$InputDescriptions": "<p>Describes the application input configuration. </p>",
+        "AddApplicationInputResponse$InputDescriptions": "<p>Describes the application input configuration. <p></p></p>",
         "SqlApplicationConfigurationDescription$InputDescriptions": "<p>The array of <a>InputDescription</a> objects describing the input streams used by the application.</p>"
       }
     },
@@ -1537,7 +1537,7 @@
     "OutputDescriptions": {
       "base": null,
       "refs": {
-        "AddApplicationOutputResponse$OutputDescriptions": "<p>Describes the application output configuration. For more information, see <a href=\"https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-it-works-output.html\">Configuring Application Output</a>. </p>",
+        "AddApplicationOutputResponse$OutputDescriptions": "<p>Describes the application output configuration. For more information, see <a href=\"https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-it-works-output.html\">Configuring Application Output</a>. <p></p></p>",
         "SqlApplicationConfigurationDescription$OutputDescriptions": "<p>The array of <a>OutputDescription</a> objects describing the destination streams used by the application.</p>"
       }
     },
@@ -1756,7 +1756,7 @@
     "ReferenceDataSourceDescriptions": {
       "base": null,
       "refs": {
-        "AddApplicationReferenceDataSourceResponse$ReferenceDataSourceDescriptions": "<p>Describes reference data sources configured for the application. </p>",
+        "AddApplicationReferenceDataSourceResponse$ReferenceDataSourceDescriptions": "<p>Describes reference data sources configured for the application. <p></p></p>",
         "SqlApplicationConfigurationDescription$ReferenceDataSourceDescriptions": "<p>The array of <a>ReferenceDataSourceDescription</a> objects describing the reference data sources used by the application.</p>"
       }
     },
@@ -1939,7 +1939,7 @@
     "S3ReferenceDataSource": {
       "base": "<p>For a SQL-based Kinesis Data Analytics application, identifies the Amazon S3 bucket and object that contains the reference data.</p> <p>A SQL-based Kinesis Data Analytics application loads reference data only once. If the data changes, you call the <a>UpdateApplication</a> operation to trigger reloading of data into your application. </p>",
       "refs": {
-        "ReferenceDataSource$S3ReferenceDataSource": "<p>Identifies the S3 bucket and object that contains the reference data. A SQL-based Kinesis Data Analytics application loads reference data only once. If the data changes, you call the <a>UpdateApplication</a> operation to trigger reloading of data into your application. </p>"
+        "ReferenceDataSource$S3ReferenceDataSource": "<p>Identifies the S3 bucket and object that contains the reference data. <p>A SQL-based Kinesis Data Analytics application loads reference data only once. If the data changes, you call the <a>UpdateApplication</a> operation to trigger reloading of data into your application. </p></p>"
       }
     },
     "S3ReferenceDataSourceDescription": {
@@ -2068,7 +2068,7 @@
         "ApplicationRestoreConfiguration$SnapshotName": "<p>The identifier of an existing snapshot of application state to use to restart an application. The application uses this value if <code>RESTORE_FROM_CUSTOM_SNAPSHOT</code> is specified for the <code>ApplicationRestoreType</code>.</p>",
         "CreateApplicationSnapshotRequest$SnapshotName": "<p>An identifier for the application snapshot.</p>",
         "DeleteApplicationSnapshotRequest$SnapshotName": "<p>The identifier for the snapshot delete.</p>",
-        "DescribeApplicationSnapshotRequest$SnapshotName": "<p>The identifier of an application snapshot. You can retrieve this value using .</p>",
+        "DescribeApplicationSnapshotRequest$SnapshotName": "<p>The identifier of an application snapshot. You can retrieve this value using <a>ListApplicationSnapshots</a>.</p>",
         "SnapshotDetails$SnapshotName": "<p>The identifier for the application snapshot.</p>"
       }
     },
@@ -2346,7 +2346,7 @@
         "ApplicationOperationInfoDetails$StartTime": "<p>The timestamp that indicates when the operation was created.</p>",
         "ApplicationOperationInfoDetails$EndTime": "<p>The timestamp that indicates when the operation finished.</p>",
         "DeleteApplicationRequest$CreateTimestamp": "<p>Use the <code>DescribeApplication</code> operation to get this value.</p>",
-        "DeleteApplicationSnapshotRequest$SnapshotCreationTimestamp": "<p>The creation timestamp of the application snapshot to delete. You can retrieve this value using or .</p>",
+        "DeleteApplicationSnapshotRequest$SnapshotCreationTimestamp": "<p>The creation timestamp of the application snapshot to delete. You can retrieve this value using <a>DescribeApplicationSnapshot</a> or <a>ListApplicationSnapshots</a>.</p>",
         "DeleteSnapshotRequest$SnapshotCreationTimestamp": "<p>The creation timestamp of the enhanced snapshot to delete. Use the <code>DescribeSnapshot</code> operation to get this value.</p>",
         "SnapshotDetails$SnapshotCreationTimestamp": "<p>The timestamp of the application snapshot.</p>",
         "SnapshotInfo$SnapshotCreationTimestamp": "<p>The timestamp that indicates when the snapshot was created.</p>",

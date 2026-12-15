@@ -3,7 +3,7 @@
   "service": "<p>Welcome to the AWS Ground Station API Reference. AWS Ground Station is a fully managed service that enables you to control satellite communications, downlink and process satellite data, and scale your satellite operations efficiently and cost-effectively without having to build or manage your own ground station infrastructure.</p>",
   "operations": {
     "CancelContact": "<p>Cancels or stops a contact with a specified contact ID based on its position in the <a href=\"https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html\">contact lifecycle</a>.</p> <p>For contacts that:</p> <ul> <li> <p>Have yet to start, the contact will be cancelled.</p> </li> <li> <p>Have started but have yet to finish, the contact will be stopped.</p> </li> </ul>",
-    "CreateConfig": "<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>Only one type of <code>configData</code> can be specified.</p>",
+    "CreateConfig": "<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can be specified.</p>",
     "CreateDataflowEndpointGroup": "<p>Creates a <code>DataflowEndpoint</code> group containing the specified list of <code> DataflowEndpoint</code> objects.</p> <p>The <code>name</code> field in each endpoint is used in your mission profile <code> DataflowEndpointConfig</code> to specify which endpoints to use during a contact.</p> <p>When a contact uses multiple <code>DataflowEndpointConfig</code> objects, each <code> Config</code> must match a <code>DataflowEndpoint</code> in the same group.</p>",
     "CreateDataflowEndpointGroupV2": "<p>Creates a <code>DataflowEndpoint</code> group containing the specified list of Ground Station Agent based endpoints.</p> <p>The <code>name</code> field in each endpoint is used in your mission profile <code> DataflowEndpointConfig</code> to specify which endpoints to use during a contact.</p> <p>When a contact uses multiple <code>DataflowEndpointConfig</code> objects, each <code> Config</code> must match a <code>DataflowEndpoint</code> in the same group.</p>",
     "CreateEphemeris": "<p>Create an ephemeris with your specified <a>EphemerisData</a>.</p>",
@@ -199,7 +199,7 @@
     "BandwidthUnits": {
       "base": null,
       "refs": {
-        "FrequencyBandwidth$units": "<p>Frequency bandwidth units.</p>"
+        "FrequencyBandwidth$units": "<p>Signal bandwidth units.</p>"
       }
     },
     "Boolean": {
@@ -608,8 +608,7 @@
       "refs": {
         "Eirp$value": "<p>Value of an EIRP. Valid values are between 20.0 to 50.0 dBW.</p>",
         "Elevation$value": "<p>Elevation angle value.</p>",
-        "Frequency$value": "<p>Frequency value. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>",
-        "FrequencyBandwidth$value": "<p>Frequency bandwidth value. AWS Ground Station currently has the following bandwidth limitations:</p> <ul> <li> <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p> </li> <li> <p>For <code>AntennaDownlinkconfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> <li> <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> </ul>",
+        "Frequency$value": "<p>Specifies the frequency value. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href=\"https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html\">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>",
         "TimeAzEl$dt": "<p>Time offset in atomic seconds from the segment's reference epoch.</p> <p>All <code>dt</code> values within a segment must be in ascending order with no duplicates.</p> <p> <code>dt</code> values may be:</p> <ul> <li> <p>negative</p> </li> <li> <p>expressed as fractions of a second</p> </li> <li> <p>expressed in scientific notation</p> </li> </ul>",
         "TimeAzEl$az": "<p>Azimuth angle at the specified time.</p> <p>Valid ranges by unit:</p> <ul> <li> <p> <code>DEGREE_ANGLE</code>: -180 to 360 degrees, measured clockwise from true north</p> </li> <li> <p> <code>RADIAN</code>: -π to 2π radians, measured clockwise from true north</p> </li> </ul>",
         "TimeAzEl$el": "<p>Elevation angle at the specified time.</p> <p>Valid ranges by unit:</p> <ul> <li> <p> <code>DEGREE_ANGLE</code>: -90 to 90 degrees, where 0 is the horizon, 90 is zenith, and negative values are below the horizon </p> </li> <li> <p> <code>RADIAN</code>: -π/2 to π/2 radians, where 0 is the horizon, π/2 is zenith, and negative values are below the horizon </p> </li> </ul>"
@@ -630,7 +629,7 @@
     "DownlinkConnectionDetails": {
       "base": "<p>Connection details for Ground Station to Agent and Agent to customer</p>",
       "refs": {
-        "DownlinkDataflowDetails$agentConnectionDetails": "<p>Downlink connection details for customer to Agent and Agent to Ground Station</p>"
+        "DownlinkDataflowDetails$agentConnectionDetails": "<p>Downlink connection details for Ground Station to Agent and Agent to customer</p>"
       }
     },
     "DownlinkDataflowDetails": {
@@ -647,7 +646,7 @@
         "CreateMissionProfileRequest$contactPostPassDurationSeconds": "<p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>",
         "GetMissionProfileResponse$contactPrePassDurationSeconds": "<p>Amount of time prior to contact start you'd like to receive a CloudWatch event indicating an upcoming pass.</p>",
         "GetMissionProfileResponse$contactPostPassDurationSeconds": "<p>Amount of time after a contact ends that you'd like to receive a CloudWatch event indicating the pass has finished.</p>",
-        "UpdateMissionProfileRequest$contactPrePassDurationSeconds": "<p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>",
+        "UpdateMissionProfileRequest$contactPrePassDurationSeconds": "<p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>",
         "UpdateMissionProfileRequest$contactPostPassDurationSeconds": "<p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>"
       }
     },
@@ -815,16 +814,23 @@
       }
     },
     "Frequency": {
-      "base": "<p>Object that describes the frequency.</p>",
+      "base": "<p>Describes the frequency.</p>",
       "refs": {
-        "SpectrumConfig$centerFrequency": "<p>Center frequency of a spectral <code>Config</code>. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>",
-        "UplinkSpectrumConfig$centerFrequency": "<p>Center frequency of an uplink spectral <code>Config</code>. Valid values are between 2025 to 2120 MHz.</p>"
+        "SpectrumConfig$centerFrequency": "<p>Specifies the center frequency of a spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href=\"https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html\">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>",
+        "UplinkSpectrumConfig$centerFrequency": "<p>Specifies the center frequency of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href=\"https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html\">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>"
       }
     },
     "FrequencyBandwidth": {
-      "base": "<p>Object that describes the frequency bandwidth. </p>",
+      "base": "<p>Describes the signal bandwidth.</p>",
       "refs": {
-        "SpectrumConfig$bandwidth": "<p>Bandwidth of a spectral <code>Config</code>. AWS Ground Station currently has the following bandwidth limitations:</p> <ul> <li> <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p> </li> <li> <p>For <code>AntennaDownlinkconfig</code> valid values are between 10 kHz to 54 MHz.</p> </li> <li> <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> </ul>"
+        "SpectrumConfig$bandwidth": "<p>Specifies the signal bandwidth of a spectral <code>Config</code>. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href=\"https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html\">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p> <p>For the uplink bandwidth, use the <code>bandwidth</code> field of <code>UplinkSpectrumConfig</code>.</p>",
+        "UplinkSpectrumConfig$bandwidth": "<p>Specifies the signal bandwidth of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href=\"https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html\">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p> <p>If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Provide the <code>bandwidth</code> field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in <code>FAILED_TO_SCHEDULE</code> status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.</p>"
+      }
+    },
+    "FrequencyBandwidthValueDouble": {
+      "base": null,
+      "refs": {
+        "FrequencyBandwidth$value": "<p>Specifies the signal bandwidth value. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href=\"https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html\">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>"
       }
     },
     "FrequencyUnits": {
@@ -1495,9 +1501,7 @@
         "SocketAddress$name": "<p>Name of a socket address.</p>",
         "Source$configId": "<p>UUID of a <code>Config</code>.</p>",
         "Source$dataflowSourceRegion": "<p>Region of a dataflow source.</p>",
-        "SubnetList$member": null,
-        "TagsMap$key": null,
-        "TagsMap$value": null
+        "SubnetList$member": null
       }
     },
     "SubnetList": {
@@ -1539,6 +1543,13 @@
         "EphemerisData$tle": null
       }
     },
+    "TagKey": {
+      "base": null,
+      "refs": {
+        "TagKeys$member": null,
+        "TagsMap$key": null
+      }
+    },
     "TagKeys": {
       "base": null,
       "refs": {
@@ -1552,6 +1563,12 @@
     "TagResourceResponse": {
       "base": "<p>Output for the <code>TagResource</code> operation.</p>",
       "refs": {}
+    },
+    "TagValue": {
+      "base": null,
+      "refs": {
+        "TagsMap$value": null
+      }
     },
     "TagsMap": {
       "base": null,
@@ -1688,8 +1705,7 @@
       "base": null,
       "refs": {
         "EphemerisDescription$ephemerisData": "<p>Supplied ephemeris data.</p>",
-        "OEMEphemeris$oemData": "<p>OEM data that you provide directly instead of using an Amazon S3 object.</p>",
-        "TagKeys$member": null
+        "OEMEphemeris$oemData": "<p>OEM data that you provide directly instead of using an Amazon S3 object.</p>"
       }
     },
     "UntagResourceRequest": {
@@ -1777,6 +1793,7 @@
         "ContactReservationDetails$contactId": "<p>UUID of a contact.</p>",
         "CreateDataflowEndpointGroupV2Response$dataflowEndpointGroupId": "<p>Dataflow endpoint group ID</p>",
         "CreateEphemerisRequest$satelliteId": "<p>The satellite ID that associates this ephemeris with a satellite in AWS Ground Station.</p>",
+        "DataflowDetail$dataflowId": "<p>The UUID of the dataflow.</p>",
         "DataflowEndpointGroupIdResponse$dataflowEndpointGroupId": "<p>UUID of a dataflow endpoint group.</p>",
         "DataflowEndpointListItem$dataflowEndpointGroupId": "<p>UUID of a dataflow endpoint group.</p>",
         "DeleteConfigRequest$configId": "<p>UUID of a <code>Config</code>.</p>",

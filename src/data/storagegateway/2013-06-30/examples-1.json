@@ -1227,6 +1227,41 @@
         "title": "To update a gateway's maintenance start time"
       }
     ],
+    "UpdateSMBLdapsSettings": [
+      {
+        "input": {
+          "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+          "LdapsCaCertificateBundle": "<PEM-encoded root CA certificate><PEM-encoded intermediate CA certificate>",
+          "Transport": "LDAPS"
+        },
+        "output": {
+          "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "Sets an Amazon S3 File Gateway to use LDAPS to communicate with Active Directory. The gateway stores the root CA and intermediate CA certificates as its CA certificate bundle and replaces any stored bundle. Each placeholder in the bundle value stands for one whole PEM-encoded certificate.",
+        "id": "to-switch-a-gateway-to-ldaps-with-a-ca-certificate-bundle-1796317233008",
+        "title": "To switch a gateway to LDAPS with a CA certificate bundle"
+      },
+      {
+        "input": {
+          "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+          "Transport": "LDAP"
+        },
+        "output": {
+          "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "Sets an Amazon S3 File Gateway to use LDAP to communicate with Active Directory. The request omits LdapsCaCertificateBundle, so the gateway keeps its stored CA certificate bundle. You can switch the gateway back to LDAPS later without supplying the bundle again. When it switches back, the gateway reuses the stored bundle as it is and doesn't check whether its certificates have expired.",
+        "id": "to-switch-a-gateway-back-to-ldap-1796317234011",
+        "title": "To switch a gateway back to LDAP"
+      }
+    ],
     "UpdateSnapshotSchedule": [
       {
         "input": {

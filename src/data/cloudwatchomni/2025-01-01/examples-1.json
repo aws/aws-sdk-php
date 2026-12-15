@@ -1,6 +1,184 @@
 {
   "version": "1.0",
   "examples": {
+    "BatchGetOmniSloReport": [
+      {
+        "input": {
+          "burnRate": {
+            "windowMinutes": 60
+          },
+          "sloIds": [
+            "9f8e7d6c5b4a49382716051a2b3c4d5e",
+            "5e4d3c2b1a0f49e8d7c6b5a4f3e2d1c0",
+            "0123456789abcdef0123456789abcdef"
+          ],
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {
+          "errors": [
+            {
+              "errorCode": "NOT_FOUND",
+              "message": "The SLO does not exist in this space.",
+              "sloId": "0123456789abcdef0123456789abcdef"
+            }
+          ],
+          "reports": [
+            {
+              "attainment": 99.922,
+              "burnRate": {
+                "value": 2.4,
+                "estimatedExhaustionTime": "2026-11-19T04:00:00Z",
+                "windowMinutes": 60
+              },
+              "errorBudgetConsumedRatio": 0.78,
+              "measuredAt": "2026-11-16T10:00:00Z",
+              "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e",
+              "state": {
+                "value": "WARNING",
+                "transitionedAt": "2026-11-15T21:04:00Z"
+              }
+            },
+            {
+              "measuredAt": "2026-11-16T10:00:00Z",
+              "sloId": "5e4d3c2b1a0f49e8d7c6b5a4f3e2d1c0",
+              "state": {
+                "value": "NODATA",
+                "noDataReason": "NO_SLI_DATA",
+                "transitionedAt": "2026-11-16T00:12:00Z"
+              }
+            }
+          ]
+        },
+        "description": "The following example reports on three SLOs with a 60-minute burn-rate window. Every report carries the same measuredAt. The first SLO is spending its error budget 2.4 times faster than the pace that would use it up over its 30-day window, and estimatedExhaustionTime is when the remaining budget runs out at that rate. The second is in the NODATA state, so its report has the state and measuredAt but no figures. The third does not exist in the space, so it appears in errors instead of failing the request. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Report on several SLOs"
+      }
+    ],
+    "CompleteExperimentRun": [
+      {
+        "input": {
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "runId": "ci-build-4821"
+        },
+        "output": {
+          "run": {
+            "caseRecordsWritten": 50,
+            "checks": [
+              {
+                "bound": {
+                  "min": 0.9
+                },
+                "decisive": false,
+                "metric": {
+                  "passRate": {}
+                },
+                "observed": 0.94,
+                "passed": true
+              },
+              {
+                "bound": {
+                  "max": 0.05
+                },
+                "decisive": false,
+                "metric": {
+                  "notScoredRate": {}
+                },
+                "observed": 0.0,
+                "passed": true
+              }
+            ],
+            "completedAt": "2026-11-10T15:18:37Z",
+            "createdAt": "2026-11-10T15:02:10Z",
+            "dataset": {
+              "name": "support-faq.jsonl",
+              "caseCount": 50,
+              "source": "FILE"
+            },
+            "evaluators": [
+              {
+                "evaluatorId": "Builtin.Helpfulness",
+                "ratingScale": "NUMERIC"
+              }
+            ],
+            "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+            "metrics": [
+              {
+                "average": 0.86,
+                "evaluatorId": "Builtin.Helpfulness",
+                "max": 1.0,
+                "min": 0.52,
+                "passedCount": 47,
+                "scoredCount": 50
+              }
+            ],
+            "producer": {
+              "version": "1.4.0",
+              "name": "release-eval-harness",
+              "externalId": "4821",
+              "kind": "CUSTOM"
+            },
+            "producerPrincipal": "arn:aws:iam::123456789012:role/ReleaseAutomation",
+            "role": "TARGET",
+            "rule": {
+              "name": "release-gate",
+              "caseCriteria": [
+                {
+                  "evaluator": {
+                    "evaluatorId": "Builtin.Helpfulness",
+                    "threshold": {
+                      "minScore": 0.7
+                    }
+                  }
+                }
+              ],
+              "contentHash": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+              "gates": [
+                {
+                  "bound": {
+                    "min": 0.9
+                  },
+                  "metric": {
+                    "passRate": {}
+                  }
+                }
+              ],
+              "source": "FILE"
+            },
+            "runId": "ci-build-4821",
+            "source": "REPORTED",
+            "startedAt": "2026-11-10T15:02:10Z",
+            "status": "COMPLETED",
+            "summary": {
+              "casesDone": 50,
+              "casesReported": 50,
+              "casesTotal": 50,
+              "completed": 0,
+              "failed": 3,
+              "notRun": 0,
+              "notScored": 0,
+              "notScoredRate": 0.0,
+              "passRate": 0.94,
+              "passed": 47,
+              "targetError": 0,
+              "timedOut": 0
+            },
+            "target": {
+              "agentCoreRuntime": {
+                "version": "7",
+                "endpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production"
+              }
+            },
+            "updatedAt": "2026-11-10T15:18:37Z",
+            "verdict": "PASSED",
+            "verdictReason": "pass rate 94% (required 90%)",
+            "verdictReasonCode": "PASSED"
+          }
+        },
+        "description": "The following example completes a run reported from the caller's code whose 50 cases were all reported. The run has a rule, so it gets a verdict. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Complete a reported run"
+      }
+    ],
     "CreateAccessGrant": [
       {
         "input": {
@@ -510,6 +688,67 @@
         "title": "Create an organization domain"
       }
     ],
+    "CreateExperiment": [
+      {
+        "input": {
+          "name": "Travel agent regression suite",
+          "clientToken": "3f1b2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+          "description": "Checks booking accuracy before each release.",
+          "experimentConfig": {
+            "dataset": {
+              "executionRoleArn": "arn:aws:iam::123456789012:role/ExperimentExecutionRole",
+              "resultsLogGroup": "/experiments/travel-agent/results"
+            }
+          },
+          "experimentType": "DATASET",
+          "tags": {
+            "team": "travel"
+          },
+          "target": {
+            "name": "Travel agent",
+            "definition": {
+              "agentCoreRuntime": {
+                "runtimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5"
+              }
+            },
+            "environment": "staging",
+            "serviceName": "travel-agent"
+          }
+        },
+        "output": {
+          "experiment": {
+            "name": "Travel agent regression suite",
+            "createdAt": "2026-11-10T14:22:31Z",
+            "description": "Checks booking accuracy before each release.",
+            "experimentArn": "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+            "experimentConfig": {
+              "dataset": {
+                "executionRoleArn": "arn:aws:iam::123456789012:role/ExperimentExecutionRole",
+                "resultsLogGroup": "/experiments/travel-agent/results"
+              }
+            },
+            "experimentId": "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+            "experimentType": "DATASET",
+            "runCount": 0,
+            "target": {
+              "name": "Travel agent",
+              "definition": {
+                "agentCoreRuntime": {
+                  "runtimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5"
+                }
+              },
+              "environment": "staging",
+              "serviceName": "travel-agent"
+            },
+            "targetRunCount": 0,
+            "updatedAt": "2026-11-10T14:22:31Z"
+          }
+        },
+        "description": "The following example creates a DATASET experiment that tests an AgentCore Runtime agent. Its runs write their records to the results log group using the execution role. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Create a DATASET experiment for an AgentCore Runtime agent"
+      }
+    ],
     "CreateIntegration": [
       {
         "input": {
@@ -535,11 +774,31 @@
         "title": "Create an AWS integration"
       }
     ],
+    "CreateLookup": [
+      {
+        "input": {
+          "name": "service_owners",
+          "body": "service,team\ncheckout,payments\nsearch,discovery\n",
+          "clientToken": "3f2a9c1e-7b04-4d8a-9e15-6c2b8d0f4a73",
+          "description": "Owning team per service",
+          "tags": {
+            "Team": "observability"
+          }
+        },
+        "output": {
+          "arn": "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz",
+          "createdAt": "2026-10-20T14:22:31Z"
+        },
+        "description": "The following example creates a lookup table from CSV content. The first CSV record is the header and supplies the column names. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Create a lookup table"
+      }
+    ],
     "CreateOmniDashboard": [
       {
         "input": {
           "name": "service-health-overview",
-          "body": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors\"}}]}",
+          "body": "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"explore\",\"title\":\"Lambda errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}",
           "clientToken": "3f2a9c1e-7b04-4d8a-9e15-6c2b8d0f4a73",
           "description": "Overview of service health metrics.",
           "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
@@ -551,7 +810,7 @@
           "omniDashboard": {
             "name": "service-health-overview",
             "arn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-dashboard/c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
-            "body": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors\"}}]}",
+            "body": "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"explore\",\"title\":\"Lambda errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}",
             "createdAt": "2026-09-16T14:22:31Z",
             "createdBy": "arn:aws:iam::123456789012:role/ObservabilityAdmin",
             "dashboardId": "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
@@ -565,6 +824,166 @@
         "description": "The following example creates a dashboard in a space from a JSON dashboard definition. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Create a dashboard"
+      }
+    ],
+    "CreateOmniSlo": [
+      {
+        "input": {
+          "name": "checkout-api-availability",
+          "clientToken": "3f1c9a2e-7b4d-4e8a-9c6f-1d2e3f4a5b6c",
+          "description": "99.9 percent of checkout API requests succeed over a rolling 30 days.",
+          "objective": {
+            "target": 99.9,
+            "timeWindow": {
+              "rolling": {
+                "days": 30
+              }
+            },
+            "warningBudgetConsumedRatio": 0.75
+          },
+          "serviceAttributes": {
+            "cloudAccountId": "123456789012",
+            "cloudProvider": "aws",
+            "cloudRegion": "us-east-1",
+            "deploymentEnvironmentName": "prod",
+            "serviceName": "checkout-api",
+            "serviceNamespace": "retail"
+          },
+          "sli": {
+            "events": {
+              "good": {
+                "expression": "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\", \"http.response.status_code\"!~\"5..\"}[$__interval]))",
+                "language": "PROMQL"
+              },
+              "total": {
+                "expression": "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\"}[$__interval]))",
+                "language": "PROMQL"
+              }
+            }
+          },
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+          "tags": {
+            "team": "payments"
+          }
+        },
+        "output": {
+          "slo": {
+            "name": "checkout-api-availability",
+            "accountId": "123456789012",
+            "description": "99.9 percent of checkout API requests succeed over a rolling 30 days.",
+            "objective": {
+              "target": 99.9,
+              "timeWindow": {
+                "rolling": {
+                  "days": 30
+                }
+              },
+              "warningBudgetConsumedRatio": 0.75
+            },
+            "revision": 1,
+            "serviceAttributes": {
+              "cloudAccountId": "123456789012",
+              "cloudProvider": "aws",
+              "cloudRegion": "us-east-1",
+              "deploymentEnvironmentName": "prod",
+              "serviceName": "checkout-api",
+              "serviceNamespace": "retail"
+            },
+            "sli": {
+              "events": {
+                "good": {
+                  "expression": "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\", \"http.response.status_code\"!~\"5..\"}[$__interval]))",
+                  "language": "PROMQL"
+                },
+                "total": {
+                  "expression": "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\"}[$__interval]))",
+                  "language": "PROMQL"
+                }
+              }
+            },
+            "sloArn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/9f8e7d6c5b4a49382716051a2b3c4d5e",
+            "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e",
+            "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+            "updatedAt": "2026-11-02T09:15:42Z"
+          }
+        },
+        "description": "The following example creates an SLO that 99.9 percent of checkout API requests succeed over a rolling 30 days, and enters the WARNING state once 75 percent of the error budget is consumed. The good and total queries count events over the range the service substitutes for $__interval. The client token makes a retry return this SLO instead of creating a second one. A new SLO has not been evaluated yet, so the response has no state. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Create a request-based SLO"
+      },
+      {
+        "input": {
+          "name": "checkout-api-latency-p99",
+          "objective": {
+            "target": 99.9,
+            "timeWindow": {
+              "calendar": {
+                "timeZone": "America/New_York",
+                "unit": "WEEK",
+                "weekStartDay": "MONDAY"
+              }
+            }
+          },
+          "serviceAttributes": {
+            "deploymentEnvironmentName": "prod",
+            "serviceName": "checkout-api"
+          },
+          "sli": {
+            "periods": {
+              "good": {
+                "comparator": "LTE",
+                "threshold": 0.3
+              },
+              "periodMinutes": 1,
+              "query": {
+                "expression": "histogram_quantile(0.99, sum by (le) (rate({\"http.server.request.duration_bucket\", \"service.name\"=\"checkout-api\"}[$__interval])))",
+                "language": "PROMQL"
+              }
+            }
+          },
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {
+          "slo": {
+            "name": "checkout-api-latency-p99",
+            "accountId": "123456789012",
+            "objective": {
+              "target": 99.9,
+              "timeWindow": {
+                "calendar": {
+                  "timeZone": "America/New_York",
+                  "unit": "WEEK",
+                  "weekStartDay": "MONDAY"
+                }
+              }
+            },
+            "revision": 1,
+            "serviceAttributes": {
+              "deploymentEnvironmentName": "prod",
+              "serviceName": "checkout-api"
+            },
+            "sli": {
+              "periods": {
+                "good": {
+                  "comparator": "LTE",
+                  "threshold": 0.3
+                },
+                "periodMinutes": 1,
+                "query": {
+                  "expression": "histogram_quantile(0.99, sum by (le) (rate({\"http.server.request.duration_bucket\", \"service.name\"=\"checkout-api\"}[$__interval])))",
+                  "language": "PROMQL"
+                }
+              }
+            },
+            "sloArn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2",
+            "sloId": "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2",
+            "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+            "updatedAt": "2026-11-02T09:20:05Z"
+          }
+        },
+        "description": "The following example creates an SLO that judges each 1-minute period good when its p99 latency is at most 300 milliseconds, with a target of 99.9 percent of periods in each calendar week, starting on Monday in the America/New_York time zone. The error budget is counted in periods and restarts at each week boundary. No warning ratio is set, so the SLO is never in the WARNING state. A new SLO has not been evaluated yet, so the response has no state. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-2",
+        "title": "Create a time-slice SLO over a calendar week"
       }
     ],
     "CreateOneTimeDeepLinkCode": [
@@ -582,6 +1001,39 @@
         "description": "The following example creates a one-time deep-link code for a domain that remains valid for 300 seconds and, once used, redirects the browser to the domain's /auth/callback path. Direct the user's browser to the returned deepLinkUrl before it expires; the code can be used only once. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Create a one-time deep-link code"
+      }
+    ],
+    "CreateProvisioningRolesForOrganization": [
+      {
+        "input": {
+          "agentCoreEvaluationRoleConfiguration": {},
+          "domainId": "d-1a2b3c4d5e",
+          "spaceDataAccessRoleConfiguration": {
+            "includePolicies": [
+              "MODEL_INFERENCE",
+              "DEVOPS_AGENT",
+              "AWS_INTEGRATION"
+            ]
+          },
+          "targetAccountId": "123456789012"
+        },
+        "output": {
+          "agentCoreEvaluationRole": {
+            "arn": "arn:aws:iam::123456789012:role/service-role/AgentCoreEvaluationRole-Org-us-east-1-1767225600123"
+          },
+          "datasetIntegrationRole": {
+            "arn": "arn:aws:iam::123456789012:role/service-role/CloudWatchOmniDatasetIntegrationRole-Org-1767225600123"
+          },
+          "provisioningRole": {
+            "arn": "arn:aws:iam::123456789012:role/service-role/CloudWatchOmniProvisioningRole"
+          },
+          "spaceDataAccessRole": {
+            "arn": "arn:aws:iam::123456789012:role/service-role/CloudWatchOmniSpaceDataAccessRole-Org-1767225600123"
+          }
+        },
+        "description": "The following example creates the provisioning role, the space data access role, the dataset integration role, and an AgentCore evaluation role in an organization member account. CloudWatchOmniSpaceAccessPolicy is always attached to the space data access role and is not configurable; the example also attaches the optional model inference, DevOps agent, and AWS integration policies to it. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Create the default provisioning role and other roles required to set up an Omni space and enable dataset forwarding in a member account"
       }
     ],
     "CreateSpace": [
@@ -717,6 +1169,29 @@
         "title": "Delete an organization domain"
       }
     ],
+    "DeleteExperiment": [
+      {
+        "input": {
+          "experimentId": "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC"
+        },
+        "output": {},
+        "description": "The following example deletes an experiment that has no RUNNING or STOPPING runs. The response is empty. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Delete an experiment"
+      }
+    ],
+    "DeleteExperimentRun": [
+      {
+        "input": {
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "runId": "ci-build-4821"
+        },
+        "output": {},
+        "description": "The following example deletes a reported run that has ended. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Delete a run"
+      }
+    ],
     "DeleteIntegration": [
       {
         "input": {
@@ -730,6 +1205,17 @@
         "title": "Delete an integration by id"
       }
     ],
+    "DeleteLookup": [
+      {
+        "input": {
+          "identifier": "3k7f2m9qx4pd8w1n6v0b5j2tz"
+        },
+        "output": {},
+        "description": "The following example deletes one specific lookup table by its id. The response body is empty. Queries that join against it fail after it is deleted. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Delete a lookup table"
+      }
+    ],
     "DeleteOmniDashboard": [
       {
         "input": {
@@ -740,6 +1226,29 @@
         "description": "The following example removes a dashboard from a space. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Delete a dashboard"
+      }
+    ],
+    "DeleteOmniSlo": [
+      {
+        "input": {
+          "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e",
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {},
+        "description": "The following example deletes an SLO that no alert references. Deleting an SLO that has already been removed succeeds without error. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Delete an SLO"
+      },
+      {
+        "input": {
+          "force": true,
+          "sloId": "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2",
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {},
+        "description": "The following example deletes an SLO even though alerts reference it. Because force is true, the delete succeeds; without force, it would fail with a ConflictException. The referencing alerts are not changed: they report their noData state until they are deleted or pointed at another SLO. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-2",
+        "title": "Delete an SLO that alerts reference"
       }
     ],
     "DeleteSpace": [
@@ -1003,17 +1512,19 @@
               "metadata": {
                 "metrics": [
                   {
-                    "name": "traces.span.metrics.calls",
+                    "operations": [
+                      "POST /checkout"
+                    ],
+                    "name": "http.server.request.duration",
                     "aggregationTemporality": "cumulative",
                     "attributes": {
-                      "@instrumentation.@name": "otel.cloudwatch.spanmetrics",
+                      "@instrumentation.@name": "io.opentelemetry.tomcat-10.0",
                       "@resource.service.name": "checkout-service",
                       "@resource.service.namespace": "ecommerce"
                     },
-                    "metricType": "sum",
-                    "monotonicity": "monotonic",
+                    "metricType": "histogram",
                     "semantics": {
-                      "unit": "{request}"
+                      "unit": "s"
                     }
                   }
                 ]
@@ -1029,8 +1540,17 @@
                 "sourceAccountId": "123456789012"
               },
               "nodeType": "SERVICE",
+              "operationDetails": {
+                "POST /checkout": [
+                  {
+                    "http.request.method": "POST",
+                    "http.route": "/checkout"
+                  }
+                ]
+              },
               "signalTypes": [
-                "METRICS"
+                "METRICS",
+                "TRACES"
               ],
               "sources": [
                 "TELEMETRY"
@@ -1038,7 +1558,7 @@
             }
           ]
         },
-        "description": "The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "description": "The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. The metric lists the operations it measures, and the node's operationDetails gives the dimension sets that select each one. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-2",
         "title": "Return metric aggregation metadata"
       }
@@ -1141,6 +1661,189 @@
         "title": "Get an organization domain"
       }
     ],
+    "GetExperiment": [
+      {
+        "input": {
+          "experimentId": "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC"
+        },
+        "output": {
+          "experiment": {
+            "name": "Travel agent regression suite",
+            "baselineRunId": "ci-build-4790",
+            "createdAt": "2026-11-10T14:22:31Z",
+            "description": "Checks booking accuracy before each release.",
+            "experimentArn": "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+            "experimentConfig": {
+              "dataset": {
+                "executionRoleArn": "arn:aws:iam::123456789012:role/ExperimentExecutionRole",
+                "resultsLogGroup": "/experiments/travel-agent/results"
+              }
+            },
+            "experimentId": "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+            "experimentType": "DATASET",
+            "latestRun": {
+              "casesTotal": 50,
+              "completedAt": "2026-11-11T09:18:40Z",
+              "createdAt": "2026-11-11T09:05:12Z",
+              "datasetId": "travel-bookings-v2",
+              "datasetSource": "AGENTCORE",
+              "passed": 47,
+              "producerKind": "SDK",
+              "role": "TARGET",
+              "ruleName": "release-gate",
+              "runId": "ci-build-4821",
+              "source": "REPORTED",
+              "status": "COMPLETED",
+              "targetVersion": "7",
+              "verdict": "PASSED",
+              "verdictReasonCode": "PASSED"
+            },
+            "runCount": 3,
+            "target": {
+              "name": "Travel agent",
+              "definition": {
+                "agentCoreRuntime": {
+                  "runtimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5"
+                }
+              },
+              "environment": "staging",
+              "serviceName": "travel-agent"
+            },
+            "targetRunCount": 3,
+            "updatedAt": "2026-11-10T16:03:08Z"
+          }
+        },
+        "description": "The following example retrieves an experiment that has three runs. The latest run was reported from a CI build and passed its rule. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Get an experiment"
+      }
+    ],
+    "GetExperimentRun": [
+      {
+        "input": {
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "runId": "run-01JD8M2A4C6E8G0J2K4M6P8R0T"
+        },
+        "output": {
+          "run": {
+            "metadata": {
+              "modelId": "anthropic.claude-sonnet",
+              "promptVersion": "v3"
+            },
+            "caseRecordsWritten": 120,
+            "checks": [
+              {
+                "bound": {
+                  "min": 0.9
+                },
+                "decisive": false,
+                "metric": {
+                  "passRate": {}
+                },
+                "observed": 0.95,
+                "passed": true
+              },
+              {
+                "bound": {
+                  "max": 0.05
+                },
+                "decisive": false,
+                "metric": {
+                  "notScoredRate": {}
+                },
+                "observed": 0.0,
+                "passed": true
+              }
+            ],
+            "completedAt": "2026-11-10T14:41:05Z",
+            "createdAt": "2026-11-10T14:22:31Z",
+            "dataset": {
+              "version": "3",
+              "caseCount": 120,
+              "contentHash": "sha256:3b7e9f2a1c4d6e8f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f",
+              "id": "support-faq-dataset",
+              "source": "AGENTCORE"
+            },
+            "description": "Release candidate with the v3 support prompt",
+            "evaluators": [
+              {
+                "evaluatorId": "Builtin.Helpfulness",
+                "ratingScale": "NUMERIC"
+              }
+            ],
+            "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+            "metrics": [
+              {
+                "average": 0.84,
+                "evaluatorId": "Builtin.Helpfulness",
+                "max": 1.0,
+                "min": 0.41,
+                "passedCount": 114,
+                "scoredCount": 120
+              }
+            ],
+            "producerPrincipal": "arn:aws:iam::123456789012:role/ReleaseAutomation",
+            "role": "TARGET",
+            "rule": {
+              "name": "release-gate",
+              "caseCriteria": [
+                {
+                  "evaluator": {
+                    "evaluatorId": "Builtin.Helpfulness",
+                    "threshold": {
+                      "minScore": 0.7
+                    }
+                  }
+                }
+              ],
+              "contentHash": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+              "gates": [
+                {
+                  "bound": {
+                    "min": 0.9
+                  },
+                  "metric": {
+                    "passRate": {}
+                  }
+                }
+              ],
+              "source": "INLINE"
+            },
+            "runId": "run-01JD8M2A4C6E8G0J2K4M6P8R0T",
+            "source": "HOSTED",
+            "startedAt": "2026-11-10T14:22:34Z",
+            "status": "COMPLETED",
+            "summary": {
+              "casesDone": 120,
+              "casesReported": 120,
+              "casesTotal": 120,
+              "completed": 0,
+              "failed": 6,
+              "notRun": 0,
+              "notScored": 0,
+              "notScoredRate": 0.0,
+              "passRate": 0.95,
+              "passed": 114,
+              "targetError": 0,
+              "timedOut": 0
+            },
+            "target": {
+              "agentCoreRuntime": {
+                "version": "7",
+                "endpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production"
+              }
+            },
+            "updatedAt": "2026-11-10T14:41:05Z",
+            "verdict": "PASSED",
+            "verdictReason": "pass rate 95% (required 90%)",
+            "verdictReasonCode": "PASSED"
+          }
+        },
+        "description": "The following example returns a hosted run that has completed and passed its rule. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Get a completed hosted run"
+      }
+    ],
     "GetIntegration": [
       {
         "input": {
@@ -1170,13 +1873,82 @@
         "input": {},
         "output": {
           "accountId": "123456789012",
+          "autoInvestigations": [
+            {
+              "integrationArn": "arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110",
+              "minimumSeverity": "HIGH"
+            }
+          ],
           "createdAt": "2026-01-15T08:30:00Z",
+          "intelligenceEnabled": true,
           "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
-          "updatedAt": "2026-09-16T12:00:00Z"
+          "notificationTargets": [
+            {
+              "filter": {
+                "minimumSeverity": "HIGH",
+                "services": [
+                  "checkout-service"
+                ]
+              },
+              "target": {
+                "metadata": {
+                  "channel": "checkout-oncall",
+                  "channelId": "C0123456789"
+                },
+                "type": "slack",
+                "arn": "arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+              },
+              "targetId": "k3m9q2x7v1"
+            },
+            {
+              "target": {
+                "type": "sns",
+                "arn": "arn:aws:sns:us-east-1:123456789012:checkout-oncall"
+              },
+              "targetId": "p8w4t6z0n5"
+            }
+          ],
+          "updatedAt": "2026-09-16T12:05:00Z"
         },
         "description": "The following example retrieves the intelligence configuration for the calling account. The request carries no parameters; the account is taken from the caller identity. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Retrieve the intelligence configuration"
+      }
+    ],
+    "GetLookup": [
+      {
+        "input": {
+          "identifier": "3k7f2m9qx4pd8w1n6v0b5j2tz"
+        },
+        "output": {
+          "name": "service_owners",
+          "arn": "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz",
+          "columns": [
+            "service",
+            "team"
+          ],
+          "createdAt": "2026-10-18T09:05:12Z",
+          "description": "Owning team per service",
+          "rowCount": 2,
+          "sizeBytes": 48,
+          "updatedAt": "2026-10-20T14:22:31Z"
+        },
+        "description": "The following example returns a lookup table's metadata. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Get a lookup table"
+      }
+    ],
+    "GetLookupData": [
+      {
+        "input": {
+          "identifier": "3k7f2m9qx4pd8w1n6v0b5j2tz"
+        },
+        "output": {
+          "rows": "service,team\ncheckout,payments\nsearch,discovery\n"
+        },
+        "description": "The following example returns every row of a lookup table as CSV, led by a header record of the column names. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Read a lookup table's content"
       }
     ],
     "GetOmniDashboard": [
@@ -1189,7 +1961,7 @@
           "omniDashboard": {
             "name": "service-health-overview",
             "arn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-dashboard/c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
-            "body": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors\"}}]}",
+            "body": "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"explore\",\"title\":\"Lambda errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}",
             "createdAt": "2026-09-16T14:22:31Z",
             "createdBy": "arn:aws:iam::123456789012:role/ObservabilityAdmin",
             "dashboardId": "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
@@ -1203,6 +1975,71 @@
         "description": "The following example retrieves a dashboard by ID within a space, including its full body. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Get a dashboard"
+      }
+    ],
+    "GetOmniSlo": [
+      {
+        "input": {
+          "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e",
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {
+          "slo": {
+            "name": "checkout-api-availability",
+            "accountId": "123456789012",
+            "description": "99.9 percent of checkout API requests succeed over a rolling 30 days.",
+            "objective": {
+              "target": 99.9,
+              "timeWindow": {
+                "rolling": {
+                  "days": 30
+                }
+              },
+              "warningBudgetConsumedRatio": 0.75
+            },
+            "revision": 1,
+            "serviceAttributes": {
+              "cloudAccountId": "123456789012",
+              "cloudProvider": "aws",
+              "cloudRegion": "us-east-1",
+              "deploymentEnvironmentName": "prod",
+              "serviceName": "checkout-api",
+              "serviceNamespace": "retail"
+            },
+            "sli": {
+              "events": {
+                "good": {
+                  "expression": "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\", \"http.response.status_code\"!~\"5..\"}[$__interval]))",
+                  "language": "PROMQL"
+                },
+                "total": {
+                  "expression": "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\"}[$__interval]))",
+                  "language": "PROMQL"
+                }
+              }
+            },
+            "sloArn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/9f8e7d6c5b4a49382716051a2b3c4d5e",
+            "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e",
+            "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+            "state": {
+              "value": "WARNING",
+              "stateTransitionMeasurement": {
+                "attainment": 99.925,
+                "errorBudget": {
+                  "consumed": 931.0,
+                  "total": 1240.0,
+                  "unit": "EVENTS"
+                },
+                "errorBudgetConsumedRatio": 0.751
+              },
+              "transitionedAt": "2026-11-15T21:04:00Z"
+            },
+            "updatedAt": "2026-11-02T09:15:42Z"
+          }
+        },
+        "description": "The following example retrieves a request-based SLO by its identifier. The state reports the measurement taken when the state last changed: 75.1 percent of the error budget, counted in events, had been consumed, which reached the warning ratio of 0.75, so the SLO entered the WARNING state. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Retrieve an SLO"
       }
     ],
     "GetSpace": [
@@ -1475,6 +2312,242 @@
         "title": "List alerts in a space"
       }
     ],
+    "ListAnomalies": [
+      {
+        "input": {
+          "maxResults": 25,
+          "services": [
+            "checkout-service"
+          ],
+          "severity": "high",
+          "signalTypes": [
+            "logs"
+          ],
+          "timeRange": {
+            "end": "2026-09-16T01:00:00Z",
+            "start": "2026-09-16T00:00:00Z"
+          }
+        },
+        "output": {
+          "items": [
+            {
+              "anomalyId": "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f",
+              "cloudProvider": "aws",
+              "description": "The rate of payment authorization errors in the checkout-service logs rose well above its usual level.",
+              "evidenceSamples": [
+                {
+                  "endedAt": "2026-09-16T00:10:00Z",
+                  "measurement": {
+                    "currentValue": 142,
+                    "expectedValue": 4,
+                    "periodMinutes": 5,
+                    "quantity": "logEventCount",
+                    "statistic": "Sum",
+                    "unit": "Count"
+                  },
+                  "startedAt": "2026-09-16T00:05:00Z",
+                  "telemetrySamples": [
+                    {
+                      "message": "Payment authorization failed: upstream timeout"
+                    }
+                  ]
+                }
+              ],
+              "firstSeenAt": "2026-09-16T00:05:00Z",
+              "lastSeenAt": "2026-09-16T00:41:00Z",
+              "occurrenceCount": 14,
+              "service": "checkout-service",
+              "severity": "high",
+              "signalType": "logs",
+              "sourceAccountId": "123456789012",
+              "sourceRegion": "us-east-1",
+              "title": "Payment authorization errors increased"
+            }
+          ],
+          "nextToken": "eyJvZmZzZXQiOjI1fQ=="
+        },
+        "description": "The following example lists the high-severity anomalies detected in the logs of one service over a one-hour window. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "List high-severity log anomalies for a service"
+      },
+      {
+        "input": {
+          "anomalyIds": [
+            "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f",
+            "7b2e4d6f8a0c1e3a5c7e9b1d3f5a7c9e0b2d4f6a8c0e2a4c6e8b0d2f4a6c8e0b"
+          ]
+        },
+        "output": {
+          "items": [
+            {
+              "anomalyId": "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f",
+              "firstSeenAt": "2026-09-16T00:05:00Z",
+              "lastSeenAt": "2026-09-16T00:41:00Z",
+              "service": "checkout-service",
+              "severity": "high",
+              "signalType": "logs"
+            },
+            {
+              "anomalyId": "7b2e4d6f8a0c1e3a5c7e9b1d3f5a7c9e0b2d4f6a8c0e2a4c6e8b0d2f4a6c8e0b",
+              "firstSeenAt": "2026-09-16T00:03:00Z",
+              "lastSeenAt": "2026-09-16T00:39:00Z",
+              "service": "payments-service",
+              "severity": "medium",
+              "signalType": "metrics"
+            }
+          ]
+        },
+        "description": "The following example retrieves two anomalies by their IDs, for example the anomalies an observation correlates. An ID that does not exist or that the caller cannot read is left out of the response. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-2",
+        "title": "Retrieve anomalies by ID"
+      },
+      {
+        "input": {
+          "maxResults": 25,
+          "services": [
+            "payments-service"
+          ],
+          "signalTypes": [
+            "traces"
+          ],
+          "timeRange": {
+            "end": "2026-09-16T01:00:00Z",
+            "start": "2026-09-16T00:00:00Z"
+          }
+        },
+        "output": {
+          "items": [
+            {
+              "anomalyId": "9d4f2b6a8c0e1f3a5b7d9f1c3e5a7b9d0f2c4e6a8b0d2f4c6e8a0b2d4f6c8e0a",
+              "description": "The error rate of the Authorize operation rose well above its usual level, concentrated in one tool.",
+              "evidenceSamples": [
+                {
+                  "detector": "sequential",
+                  "endedAt": "2026-09-16T00:47:00Z",
+                  "measurement": {
+                    "currentValue": 0.42,
+                    "expectedValue": 0.01,
+                    "periodMinutes": 5,
+                    "quantity": "errorRate",
+                    "sampleCount": 200,
+                    "threshold": 0.25,
+                    "unit": "Ratio"
+                  },
+                  "omittedContributors": 2,
+                  "sampledFraction": 0.05,
+                  "signalDetails": {
+                    "trace": {
+                      "alarmedTools": [
+                        "chargeCard",
+                        "lookupPolicy"
+                      ],
+                      "alarmedToolsOmitted": 1,
+                      "errorCount": 84
+                    }
+                  },
+                  "source": "span_metrics_xray",
+                  "startedAt": "2026-09-16T00:42:00Z",
+                  "topContributors": [
+                    {
+                      "name": "chargeCard",
+                      "dimension": "tool",
+                      "share": 0.68
+                    },
+                    {
+                      "name": "PaymentTimeoutException",
+                      "dimension": "errorClass",
+                      "share": 0.42
+                    }
+                  ]
+                }
+              ],
+              "firstSeenAt": "2026-09-16T00:12:00Z",
+              "lastSeenAt": "2026-09-16T00:47:00Z",
+              "occurrenceCount": 8,
+              "service": "payments-service",
+              "severity": "high",
+              "signalType": "traces",
+              "title": "Authorize: error rate increased"
+            }
+          ]
+        },
+        "description": "The following example lists trace anomalies for a service. Each occurrence states what it measured and what accounted for the anomalous excess. The error rate carries no statistic because nothing aggregated it in CloudWatch's sense — it is a ratio the detector derived from counts. The shares have different bases and must not be summed across dimensions: a tool share is a share of the anomalous excess, while an error-class share is a share of the total failures. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-3",
+        "title": "Read what accounted for a trace anomaly"
+      },
+      {
+        "input": {
+          "maxResults": 25,
+          "signalTypes": [
+            "metrics"
+          ],
+          "timeRange": {
+            "end": "2026-09-16T01:00:00Z",
+            "start": "2026-09-16T00:00:00Z"
+          }
+        },
+        "output": {
+          "items": [
+            {
+              "anomalyId": "2c8e0a4f6b8d1e3a5c7f9b1d3e5a7c9f0b2d4e6a8c0f2b4d6e8a0c2f4b6d8e0a",
+              "evidenceSamples": [
+                {
+                  "detector": "mas_conformal_ks",
+                  "endedAt": "2026-09-16T00:31:00Z",
+                  "measurement": {
+                    "baselineIsNew": true,
+                    "currentValue": 1.44,
+                    "expectedLower": 1.45,
+                    "expectedUpper": 1.46,
+                    "periodMinutes": 5,
+                    "statistic": "Average",
+                    "transform": "stddev_30m",
+                    "unit": "Percent"
+                  },
+                  "startedAt": "2026-09-16T00:26:00Z"
+                }
+              ],
+              "firstSeenAt": "2026-09-16T00:09:00Z",
+              "lastSeenAt": "2026-09-16T00:31:00Z",
+              "occurrenceCount": 5,
+              "service": "checkout-service",
+              "severity": "medium",
+              "signalType": "metrics",
+              "title": "AllocatorFragmentationRatio moved outside its expected range"
+            },
+            {
+              "anomalyId": "4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c",
+              "evidenceSamples": [
+                {
+                  "detector": "presence",
+                  "endedAt": "2026-09-16T00:24:00Z",
+                  "signalDetails": {
+                    "metric": {
+                      "signalLoss": {
+                        "lastReportedAt": "2026-09-16T00:17:00Z",
+                        "lastValue": 5021,
+                        "missingMinutes": 7
+                      }
+                    }
+                  },
+                  "startedAt": "2026-09-16T00:23:00Z"
+                }
+              ],
+              "firstSeenAt": "2026-09-16T00:24:00Z",
+              "lastSeenAt": "2026-09-16T00:24:00Z",
+              "occurrenceCount": 1,
+              "service": "payments-service",
+              "severity": "high",
+              "signalType": "metrics",
+              "title": "SystemErrors stopped reporting"
+            }
+          ]
+        },
+        "description": "The following example lists metric anomalies. The first states the figure it compared, in the unit CloudWatch published the metric as; a metric occurrence carries no quantity, because the anomaly already names the metric. The second is a presence anomaly: it measures nothing, so it carries no measurement at all, and what it found is in signalDetails instead. Both still state the window their findings cover. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-4",
+        "title": "Read a metric anomaly, including one that measures no figure"
+      }
+    ],
     "ListDomainAccessGrantsForOrganization": [
       {
         "input": {
@@ -1551,6 +2624,107 @@
         "title": "List domains"
       }
     ],
+    "ListExperimentRuns": [
+      {
+        "input": {
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "maxResults": 10
+        },
+        "output": {
+          "items": [
+            {
+              "casesTotal": 50,
+              "completedAt": "2026-11-10T15:18:37Z",
+              "createdAt": "2026-11-10T15:02:10Z",
+              "datasetName": "support-faq.jsonl",
+              "datasetSource": "FILE",
+              "passRate": 0.94,
+              "passed": 47,
+              "producerKind": "CUSTOM",
+              "role": "TARGET",
+              "ruleContentHash": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+              "ruleName": "release-gate",
+              "runId": "ci-build-4821",
+              "source": "REPORTED",
+              "status": "COMPLETED",
+              "targetVersion": "7",
+              "verdict": "PASSED",
+              "verdictReason": "pass rate 94% (required 90%)",
+              "verdictReasonCode": "PASSED"
+            },
+            {
+              "metadata": {
+                "modelId": "anthropic.claude-sonnet",
+                "promptVersion": "v3"
+              },
+              "casesTotal": 120,
+              "completedAt": "2026-11-10T14:41:05Z",
+              "createdAt": "2026-11-10T14:22:31Z",
+              "datasetId": "support-faq-dataset",
+              "datasetSource": "AGENTCORE",
+              "datasetVersion": "3",
+              "description": "Release candidate with the v3 support prompt",
+              "passRate": 0.95,
+              "passed": 114,
+              "role": "TARGET",
+              "ruleContentHash": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+              "ruleName": "release-gate",
+              "runId": "run-01JD8M2A4C6E8G0J2K4M6P8R0T",
+              "source": "HOSTED",
+              "status": "COMPLETED",
+              "targetVersion": "7",
+              "verdict": "PASSED",
+              "verdictReason": "pass rate 95% (required 90%)",
+              "verdictReasonCode": "PASSED"
+            }
+          ]
+        },
+        "description": "The following example lists the runs of an experiment: a run reported from the caller's code and a hosted run, newest first. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "List an experiment's runs"
+      }
+    ],
+    "ListExperiments": [
+      {
+        "input": {
+          "experimentType": "DATASET",
+          "maxResults": 10
+        },
+        "output": {
+          "items": [
+            {
+              "name": "Travel agent regression suite",
+              "baselineRunId": "ci-build-4790",
+              "createdAt": "2026-11-10T14:22:31Z",
+              "experimentArn": "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+              "experimentConfig": {
+                "dataset": {
+                  "executionRoleArn": "arn:aws:iam::123456789012:role/ExperimentExecutionRole",
+                  "resultsLogGroup": "/experiments/travel-agent/results"
+                }
+              },
+              "experimentId": "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+              "experimentType": "DATASET",
+              "runCount": 3,
+              "target": {
+                "name": "Travel agent",
+                "definition": {
+                  "agentCoreRuntime": {
+                    "runtimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5"
+                  }
+                },
+                "environment": "staging",
+                "serviceName": "travel-agent"
+              },
+              "targetRunCount": 3
+            }
+          ]
+        },
+        "description": "The following example lists the DATASET experiments. One experiment matches, and there are no more pages. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "List DATASET experiments"
+      }
+    ],
     "ListIntegrations": [
       {
         "input": {
@@ -1574,6 +2748,89 @@
         "description": "The following example lists up to 20 AWS_INTEGRATION integrations in the account. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "List integrations of a type"
+      }
+    ],
+    "ListLookups": [
+      {
+        "input": {
+          "maxResults": 10
+        },
+        "output": {
+          "items": [
+            {
+              "name": "service_owners",
+              "arn": "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz",
+              "columns": [
+                "service",
+                "team",
+                "oncall"
+              ],
+              "createdAt": "2026-09-16T14:22:31Z",
+              "description": "Owning team per service",
+              "rowCount": 42,
+              "sizeBytes": 2048,
+              "updatedAt": "2026-10-20T14:22:31Z"
+            }
+          ],
+          "nextToken": "eyJvZmZzZXQiOjEwfQ=="
+        },
+        "description": "The following example returns a page of lookup table summaries. Content is not included. A nextToken is returned when more results are available. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "List the lookup tables in an account and Region"
+      }
+    ],
+    "ListObservations": [
+      {
+        "input": {
+          "filters": {
+            "severity": [
+              "HIGH"
+            ],
+            "status": [
+              "ACTIVE"
+            ]
+          },
+          "maxResults": 50
+        },
+        "output": {
+          "items": [
+            {
+              "accountId": "123456789012",
+              "affectedNodes": [
+                {
+                  "name": "checkout-service",
+                  "accountId": "123456789012",
+                  "cloudProvider": "aws",
+                  "nodeType": "SERVICE",
+                  "region": "us-east-1"
+                },
+                {
+                  "name": "payments-service",
+                  "accountId": "123456789012",
+                  "cloudProvider": "aws",
+                  "nodeType": "SERVICE",
+                  "region": "us-east-1"
+                }
+              ],
+              "anomalies": [
+                "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f",
+                "7b2e4d6f8a0c1e3a5c7e9b1d3f5a7c9e0b2d4f6a8c0e2a4c6e8b0d2f4a6c8e0b"
+              ],
+              "createdAt": "2026-09-16T00:05:00Z",
+              "observationId": "6f2c1a4b8e0d3f5a7c91",
+              "reasoning": "1. Checkout p99 latency increased sharply. 2. The rise aligns with slower responses from the payments dependency. 3. Both signals localize to the same Region.",
+              "severity": "HIGH",
+              "status": "ACTIVE",
+              "summary": "Checkout latency rose after its payments dependency began responding slowly. The slowdown is concentrated in one Region.",
+              "title": "Elevated checkout latency from a payments dependency",
+              "updatedAt": "2026-09-16T00:42:00Z"
+            }
+          ],
+          "nextToken": "eyJvZmZzZXQiOjUwfQ=="
+        },
+        "description": "The following example lists observations, filtered to the HIGH severity in the ACTIVE status, most recently updated first. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "List the most severe open observations"
       }
     ],
     "ListOmniDashboards": [
@@ -1608,6 +2865,101 @@
         "description": "The following example lists the first page of dashboards in a space and returns a nextToken to retrieve the next page. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "List dashboards in a space"
+      }
+    ],
+    "ListOmniSlos": [
+      {
+        "input": {
+          "filterCriteria": {
+            "stateValue": [
+              "WARNING",
+              "CRITICAL"
+            ]
+          },
+          "maxResults": 2,
+          "sortBy": "STATE",
+          "sortOrder": "DESC",
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {
+          "items": [
+            {
+              "name": "checkout-api-latency-p99",
+              "objective": {
+                "target": 99.9,
+                "timeWindow": {
+                  "calendar": {
+                    "timeZone": "America/New_York",
+                    "unit": "WEEK",
+                    "weekStartDay": "MONDAY"
+                  }
+                }
+              },
+              "serviceAttributes": {
+                "deploymentEnvironmentName": "prod",
+                "serviceName": "checkout-api"
+              },
+              "sloArn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2",
+              "sloId": "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2",
+              "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+              "state": {
+                "value": "CRITICAL",
+                "stateTransitionMeasurement": {
+                  "attainment": 99.89,
+                  "errorBudget": {
+                    "consumed": 11.0,
+                    "total": 10.001,
+                    "unit": "PERIODS"
+                  },
+                  "errorBudgetConsumedRatio": 1.1
+                },
+                "transitionedAt": "2026-11-16T03:41:00Z"
+              },
+              "updatedAt": "2026-11-02T09:20:05Z"
+            },
+            {
+              "name": "checkout-api-availability",
+              "objective": {
+                "target": 99.9,
+                "timeWindow": {
+                  "rolling": {
+                    "days": 30
+                  }
+                },
+                "warningBudgetConsumedRatio": 0.75
+              },
+              "serviceAttributes": {
+                "cloudAccountId": "123456789012",
+                "cloudProvider": "aws",
+                "cloudRegion": "us-east-1",
+                "deploymentEnvironmentName": "prod",
+                "serviceName": "checkout-api",
+                "serviceNamespace": "retail"
+              },
+              "sloArn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/9f8e7d6c5b4a49382716051a2b3c4d5e",
+              "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e",
+              "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+              "state": {
+                "value": "WARNING",
+                "stateTransitionMeasurement": {
+                  "attainment": 99.925,
+                  "errorBudget": {
+                    "consumed": 931.0,
+                    "total": 1240.0,
+                    "unit": "EVENTS"
+                  },
+                  "errorBudgetConsumedRatio": 0.751
+                },
+                "transitionedAt": "2026-11-15T21:04:00Z"
+              },
+              "updatedAt": "2026-11-02T09:15:42Z"
+            }
+          ],
+          "nextToken": "eyJwYWdlIjoyLCJzb3J0IjoiU1RBVEUifQ=="
+        },
+        "description": "The following example lists the SLOs in a space whose state is WARNING or CRITICAL, sorted by state with CRITICAL first, two to a page. The response holds a nextToken, so more SLOs match. Each item reports the measurement taken when its state last changed. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "List the SLOs that need attention"
       }
     ],
     "ListSpaces": [
@@ -1759,6 +3111,117 @@
         "title": "List the views in an account and Region"
       }
     ],
+    "PutExperimentRunResults": [
+      {
+        "input": {
+          "clientToken": "ci-build-4821-batch-1",
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "results": [
+            {
+              "caseId": "faq-001",
+              "evaluators": [
+                {
+                  "evaluatorId": "Builtin.Helpfulness",
+                  "score": 0.86
+                }
+              ],
+              "executionStatus": "COMPLETED",
+              "sessionId": "ci-build-4821-faq-001",
+              "turns": [
+                {
+                  "input": "How do I reset my password?",
+                  "output": "Choose Forgot password on the sign-in page and follow the link that we email you.",
+                  "traceId": "6f1c2a9e4b7d3f08a5c1e9b2d4f6a8c0"
+                }
+              ]
+            },
+            {
+              "caseId": "faq-002",
+              "executionStatus": "TARGET_ERROR",
+              "statusReason": "TARGET_INVOKE_ERROR",
+              "turns": [
+                {
+                  "input": "Can I change the email on my account?"
+                }
+              ]
+            }
+          ],
+          "run": {
+            "metadata": {
+              "gitCommit": "4f9c2e1"
+            },
+            "dataset": {
+              "name": "support-faq.jsonl",
+              "caseCount": 50,
+              "source": "FILE"
+            },
+            "evaluators": [
+              {
+                "evaluatorId": "Builtin.Helpfulness",
+                "ratingScale": "NUMERIC"
+              }
+            ],
+            "producer": {
+              "version": "1.4.0",
+              "name": "release-eval-harness",
+              "externalId": "4821",
+              "kind": "CUSTOM"
+            },
+            "rule": {
+              "name": "release-gate",
+              "caseCriteria": [
+                {
+                  "evaluator": {
+                    "evaluatorId": "Builtin.Helpfulness",
+                    "threshold": {
+                      "minScore": 0.7
+                    }
+                  }
+                }
+              ],
+              "gates": [
+                {
+                  "bound": {
+                    "min": 0.9
+                  },
+                  "metric": {
+                    "passRate": {}
+                  }
+                }
+              ],
+              "source": "FILE"
+            },
+            "startedAt": "2026-11-10T15:01:58Z",
+            "target": {
+              "agentCoreRuntime": {
+                "version": "7",
+                "endpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production"
+              }
+            }
+          },
+          "runId": "ci-build-4821"
+        },
+        "output": {
+          "caseWrites": [
+            {
+              "caseId": "faq-001",
+              "status": "PASSED"
+            },
+            {
+              "caseId": "faq-002",
+              "status": "TARGET_ERROR",
+              "statusReason": "TARGET_INVOKE_ERROR"
+            }
+          ],
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "runCreated": true,
+          "runId": "ci-build-4821"
+        },
+        "description": "The following example creates a run reported from the caller's code and reports two cases: one the agent answered, and one where the agent could not be invoked. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Create a reported run and report its first cases"
+      }
+    ],
     "PutIntelligenceConfiguration": [
       {
         "input": {
@@ -1768,12 +3231,89 @@
         "output": {
           "accountId": "123456789012",
           "createdAt": "2026-01-15T08:30:00Z",
+          "intelligenceEnabled": true,
           "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
           "updatedAt": "2026-09-16T12:00:00Z"
         },
         "description": "The following example sets the customer-managed KMS key used to encrypt the account's intelligence data. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Configure a customer-managed KMS key"
+      },
+      {
+        "input": {
+          "autoInvestigations": [
+            {
+              "integrationArn": "arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110",
+              "minimumSeverity": "HIGH"
+            }
+          ],
+          "clientToken": "c4a9d8e7-6c5b-4d4e-8f3a-2b1c0d9e8f7a",
+          "notificationTargets": [
+            {
+              "filter": {
+                "minimumSeverity": "HIGH",
+                "services": [
+                  "checkout-service"
+                ]
+              },
+              "target": {
+                "metadata": {
+                  "channel": "checkout-oncall"
+                },
+                "type": "slack",
+                "arn": "arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+              }
+            },
+            {
+              "target": {
+                "type": "sns",
+                "arn": "arn:aws:sns:us-east-1:123456789012:checkout-oncall"
+              }
+            }
+          ]
+        },
+        "output": {
+          "accountId": "123456789012",
+          "autoInvestigations": [
+            {
+              "integrationArn": "arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110",
+              "minimumSeverity": "HIGH"
+            }
+          ],
+          "createdAt": "2026-01-15T08:30:00Z",
+          "intelligenceEnabled": true,
+          "kmsKeyArn": "arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+          "notificationTargets": [
+            {
+              "filter": {
+                "minimumSeverity": "HIGH",
+                "services": [
+                  "checkout-service"
+                ]
+              },
+              "target": {
+                "metadata": {
+                  "channel": "checkout-oncall",
+                  "channelId": "C0123456789"
+                },
+                "type": "slack",
+                "arn": "arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+              },
+              "targetId": "k3m9q2x7v1"
+            },
+            {
+              "target": {
+                "type": "sns",
+                "arn": "arn:aws:sns:us-east-1:123456789012:checkout-oncall"
+              },
+              "targetId": "p8w4t6z0n5"
+            }
+          ],
+          "updatedAt": "2026-09-16T12:05:00Z"
+        },
+        "description": "The following example, for an account that already has Observations enabled, adds a Slack target for HIGH observations of one service and an Amazon SNS target for every observation, and starts automatic investigations for HIGH observations. The service assigns each new target its targetId. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-2",
+        "title": "Add notification targets and turn on automatic investigations"
       }
     ],
     "SearchPrincipals": [
@@ -1800,6 +3340,123 @@
         "description": "The following example searches a domain for principals whose name matches a text query. No nextToken is returned, so there are no more results. To grant access to a result, pass its principalId to CreateAccessGrant with a principalType of IDC_USER for a user or IDC_GROUP for a group. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Search principals by name"
+      }
+    ],
+    "StartExperimentRun": [
+      {
+        "input": {
+          "metadata": {
+            "modelId": "anthropic.claude-sonnet",
+            "promptVersion": "v3"
+          },
+          "clientToken": "release-2026-11-10-hosted",
+          "dataset": {
+            "version": "3",
+            "id": "support-faq-dataset",
+            "source": "AGENTCORE"
+          },
+          "description": "Release candidate with the v3 support prompt",
+          "evaluators": [
+            {
+              "evaluatorId": "Builtin.Helpfulness",
+              "ratingScale": "NUMERIC"
+            }
+          ],
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "rule": {
+            "name": "release-gate",
+            "caseCriteria": [
+              {
+                "evaluator": {
+                  "evaluatorId": "Builtin.Helpfulness",
+                  "threshold": {
+                    "minScore": 0.7
+                  }
+                }
+              }
+            ],
+            "gates": [
+              {
+                "bound": {
+                  "min": 0.9
+                },
+                "metric": {
+                  "passRate": {}
+                }
+              }
+            ],
+            "source": "INLINE"
+          },
+          "target": {
+            "agentCoreRuntime": {
+              "endpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production"
+            }
+          }
+        },
+        "output": {
+          "run": {
+            "metadata": {
+              "modelId": "anthropic.claude-sonnet",
+              "promptVersion": "v3"
+            },
+            "createdAt": "2026-11-10T14:22:31Z",
+            "dataset": {
+              "version": "3",
+              "caseCount": 120,
+              "contentHash": "sha256:3b7e9f2a1c4d6e8f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f",
+              "id": "support-faq-dataset",
+              "source": "AGENTCORE"
+            },
+            "description": "Release candidate with the v3 support prompt",
+            "evaluators": [
+              {
+                "evaluatorId": "Builtin.Helpfulness",
+                "ratingScale": "NUMERIC"
+              }
+            ],
+            "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+            "producerPrincipal": "arn:aws:iam::123456789012:role/ReleaseAutomation",
+            "role": "TARGET",
+            "rule": {
+              "name": "release-gate",
+              "caseCriteria": [
+                {
+                  "evaluator": {
+                    "evaluatorId": "Builtin.Helpfulness",
+                    "threshold": {
+                      "minScore": 0.7
+                    }
+                  }
+                }
+              ],
+              "contentHash": "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+              "gates": [
+                {
+                  "bound": {
+                    "min": 0.9
+                  },
+                  "metric": {
+                    "passRate": {}
+                  }
+                }
+              ],
+              "source": "INLINE"
+            },
+            "runId": "run-01JD8M2A4C6E8G0J2K4M6P8R0T",
+            "source": "HOSTED",
+            "status": "RUNNING",
+            "target": {
+              "agentCoreRuntime": {
+                "version": "7",
+                "endpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production"
+              }
+            },
+            "updatedAt": "2026-11-10T14:22:31Z"
+          }
+        },
+        "description": "The following example starts a hosted run of an experiment against version 3 of an AgentCore dataset, scored with one evaluator and gated on a 90% pass rate. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Start a hosted run"
       }
     ],
     "StartTelemetryQuery": [
@@ -1830,6 +3487,71 @@
         "title": "Start a telemetry query session"
       }
     ],
+    "StopExperimentRun": [
+      {
+        "input": {
+          "detail": "agent unreachable after 5 consecutive errors",
+          "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+          "runId": "ci-build-4821"
+        },
+        "output": {
+          "run": {
+            "caseRecordsWritten": 20,
+            "completedAt": "2026-11-10T15:09:44Z",
+            "createdAt": "2026-11-10T15:02:10Z",
+            "dataset": {
+              "name": "support-faq.jsonl",
+              "caseCount": 50,
+              "source": "FILE"
+            },
+            "evaluators": [
+              {
+                "evaluatorId": "Builtin.Helpfulness",
+                "ratingScale": "NUMERIC"
+              }
+            ],
+            "experimentId": "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X",
+            "producer": {
+              "version": "1.4.0",
+              "name": "release-eval-harness",
+              "externalId": "4821",
+              "kind": "CUSTOM"
+            },
+            "producerPrincipal": "arn:aws:iam::123456789012:role/ReleaseAutomation",
+            "role": "TARGET",
+            "runId": "ci-build-4821",
+            "source": "REPORTED",
+            "startedAt": "2026-11-10T15:02:10Z",
+            "status": "DID_NOT_FINISH",
+            "statusDetail": "agent unreachable after 5 consecutive errors",
+            "statusReason": "STOPPED",
+            "summary": {
+              "casesDone": 20,
+              "casesReported": 20,
+              "casesTotal": 50,
+              "completed": 20,
+              "failed": 0,
+              "notRun": 30,
+              "notScored": 0,
+              "notScoredRate": 0.0,
+              "passed": 0,
+              "targetError": 0,
+              "timedOut": 0
+            },
+            "target": {
+              "agentCoreRuntime": {
+                "version": "7",
+                "endpointArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production"
+              }
+            },
+            "updatedAt": "2026-11-10T15:09:44Z"
+          }
+        },
+        "description": "The following example stops a run reported from the caller's code after the agent under test became unreachable. The run ends as DID_NOT_FINISH, and cases that were never reported count as not run. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Stop a reported run"
+      }
+    ],
     "StopTelemetryQuery": [
       {
         "input": {
@@ -1850,6 +3572,17 @@
         "description": "The following example terminates the specified session. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Stop a telemetry query session"
+      }
+    ],
+    "SubmitFeedback": [
+      {
+        "input": {
+          "text": "The observation for the checkout service identified the wrong root cause."
+        },
+        "output": {},
+        "description": "The following example sends a free-text comment about an observability finding. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Send free-text feedback"
       }
     ],
     "UpdateAccessProfile": [
@@ -1972,6 +3705,48 @@
         "title": "Rename an organization domain"
       }
     ],
+    "UpdateExperiment": [
+      {
+        "input": {
+          "baselineRunId": "ci-build-4790",
+          "description": "Checks booking accuracy before each release. Baseline is the November release.",
+          "experimentId": "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC"
+        },
+        "output": {
+          "experiment": {
+            "name": "Travel agent regression suite",
+            "baselineRunId": "ci-build-4790",
+            "createdAt": "2026-11-10T14:22:31Z",
+            "description": "Checks booking accuracy before each release. Baseline is the November release.",
+            "experimentArn": "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+            "experimentConfig": {
+              "dataset": {
+                "executionRoleArn": "arn:aws:iam::123456789012:role/ExperimentExecutionRole",
+                "resultsLogGroup": "/experiments/travel-agent/results"
+              }
+            },
+            "experimentId": "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC",
+            "experimentType": "DATASET",
+            "runCount": 3,
+            "target": {
+              "name": "Travel agent",
+              "definition": {
+                "agentCoreRuntime": {
+                  "runtimeArn": "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5"
+                }
+              },
+              "environment": "staging",
+              "serviceName": "travel-agent"
+            },
+            "targetRunCount": 3,
+            "updatedAt": "2026-11-11T10:47:55Z"
+          }
+        },
+        "description": "The following example makes a completed run the experiment's baseline and changes its description; omitted fields, including the configuration, are left unchanged. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Set an experiment's baseline run and description"
+      }
+    ],
     "UpdateIntegration": [
       {
         "input": {
@@ -2001,10 +3776,25 @@
         "title": "Update an integration's attributes"
       }
     ],
+    "UpdateLookup": [
+      {
+        "input": {
+          "body": "service,team\ncheckout,payments\nsearch,discovery\ncatalog,retail\n",
+          "identifier": "3k7f2m9qx4pd8w1n6v0b5j2tz"
+        },
+        "output": {
+          "arn": "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz",
+          "updatedAt": "2026-10-20T16:04:09Z"
+        },
+        "description": "The following example replaces every row of a lookup table. The omitted description is left unchanged. Call GetLookup to read the table's metadata after the update. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Replace a lookup table's content"
+      }
+    ],
     "UpdateOmniDashboard": [
       {
         "input": {
-          "body": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":24,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"],[\"AWS/Lambda\",\"Throttles\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors and Throttles\"}}]}",
+          "body": "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"divider\",\"title\":\"Errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":40}},{\"type\":\"explore\",\"title\":\"Lambda errors (5-minute rate)\",\"layout\":{\"x\":0,\"y\":160,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}",
           "dashboardId": "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
           "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
         },
@@ -2012,7 +3802,7 @@
           "omniDashboard": {
             "name": "service-health-overview",
             "arn": "arn:aws:cloudwatch:us-east-1:123456789012:omni-dashboard/c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
-            "body": "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":24,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"],[\"AWS/Lambda\",\"Throttles\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors and Throttles\"}}]}",
+            "body": "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"divider\",\"title\":\"Errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":40}},{\"type\":\"explore\",\"title\":\"Lambda errors (5-minute rate)\",\"layout\":{\"x\":0,\"y\":160,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}",
             "createdAt": "2026-09-16T14:22:31Z",
             "createdBy": "arn:aws:iam::123456789012:role/ObservabilityAdmin",
             "dashboardId": "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
@@ -2026,6 +3816,50 @@
         "description": "The following example updates only the body of a dashboard; the name and description are left unchanged. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
         "id": "example-1",
         "title": "Update a dashboard body"
+      }
+    ],
+    "UpdateOmniSlo": [
+      {
+        "input": {
+          "objective": {
+            "target": 99.5,
+            "timeWindow": {
+              "rolling": {
+                "days": 30
+              }
+            },
+            "warningBudgetConsumedRatio": 0.75
+          },
+          "sloId": "9f8e7d6c5b4a49382716051a2b3c4d5e",
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {},
+        "description": "The following example lowers the target of an SLO from 99.9 to 99.5 percent. A supplied objective is replaced whole, so the warning ratio and the time window to keep are sent again. The SLI is not changed, so no new revision starts and the error budget is recomputed from the stored window totals. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-1",
+        "title": "Lower the target of an SLO"
+      },
+      {
+        "input": {
+          "sli": {
+            "periods": {
+              "good": {
+                "comparator": "LTE",
+                "threshold": 0.25
+              },
+              "periodMinutes": 1,
+              "query": {
+                "expression": "histogram_quantile(0.99, sum by (le) (rate({\"http.server.request.duration_bucket\", \"service.name\"=\"checkout-api\"}[$__interval])))",
+                "language": "PROMQL"
+              }
+            }
+          },
+          "sloId": "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2",
+          "spaceId": "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d"
+        },
+        "output": {},
+        "description": "The following example changes the good condition of a time-slice SLI to a p99 latency of at most 250 milliseconds. A supplied SLI is replaced whole, so the period length and the query are sent again. Changing the SLI starts a new revision, and the window totals restart. Payloads are shown as JSON; on the wire they are CBOR-encoded.",
+        "id": "example-2",
+        "title": "Change the SLI of an SLO"
       }
     ],
     "UpdateSpace": [

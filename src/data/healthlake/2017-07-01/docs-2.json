@@ -19,7 +19,7 @@
     "ListFHIRImportJobs": "<p>List all FHIR import jobs associated with an account and their statuses.</p>",
     "ListTagsForResource": "<p>Returns a list of all existing tags associated with a data store.</p>",
     "PublishDataTransformationProfile": "<p>Promotes the current DRAFT version of a data transformation profile to a new immutable published version. Also supports rollback by publishing from a previously published version.</p>",
-    "RestoreFHIRDatastore": "<p>Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.</p>",
+    "RestoreFHIRDatastore": "<p>Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.</p>",
     "StartDataTransformationJob": "<p>Starts an asynchronous data transformation job that converts source files from Amazon Simple Storage Service (Amazon S3) and writes the output to Amazon S3 or HealthLake.</p>",
     "StartFHIRExportJob": "<p>Start a FHIR export job.</p>",
     "StartFHIRImportJob": "<p>Start importing bulk FHIR data into an ACTIVE data store. The import job imports FHIR data found in the <code>InputDataConfig</code> object and stores processing results in the <code>JobOutputDataConfig</code> object.</p>",
@@ -98,11 +98,11 @@
       }
     },
     "BackupConfiguration": {
-      "base": "<p>The backup configuration for the data store.</p>",
+      "base": "<p>The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.</p>",
       "refs": {
-        "CreateFHIRDatastoreRequest$BackupConfiguration": "<p>The backup configuration for the data store.</p>",
+        "CreateFHIRDatastoreRequest$BackupConfiguration": "<p>The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.</p>",
         "DatastoreBackupStatus$Configuration": "<p>The backup configuration for the data store.</p>",
-        "UpdateFHIRDatastoreRequest$BackupConfiguration": "<p>The backup configuration for the data store.</p>"
+        "UpdateFHIRDatastoreRequest$BackupConfiguration": "<p>The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.</p>"
       }
     },
     "BackupRetentionPeriodInDays": {
@@ -190,7 +190,7 @@
       "refs": {}
     },
     "ContinuousBackupRestoreConfiguration": {
-      "base": "<p>Configuration for continuous backup (point-in-time) restore.</p>",
+      "base": "<p>Configuration for continuous backup (point-in-time) restore. Restore is in preview and is available only to allowlisted accounts.</p>",
       "refs": {
         "RestoreConfiguration$ContinuousBackupRestoreConfiguration": "<p>Configuration for restoring from continuous backup to a specific point in time.</p>"
       }
@@ -331,9 +331,9 @@
       }
     },
     "DatastoreBackupStatus": {
-      "base": "<p>The backup status information for the data store.</p>",
+      "base": "<p>The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.</p>",
       "refs": {
-        "DatastoreProperties$BackupStatusInfo": "<p>The backup status information for the data store.</p>"
+        "DatastoreProperties$BackupStatusInfo": "<p>The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.</p>"
       }
     },
     "DatastoreFilter": {
@@ -979,7 +979,7 @@
       "refs": {}
     },
     "RestoreConfiguration": {
-      "base": "<p>Specifies the type and parameters for the restore operation.</p>",
+      "base": "<p>Specifies the type and parameters for the restore operation. Restore is in preview and is available only to allowlisted accounts.</p>",
       "refs": {
         "RestoreFHIRDatastoreRequest$RestoreConfiguration": "<p>The restore configuration specifying the type and parameters for the restore.</p>"
       }

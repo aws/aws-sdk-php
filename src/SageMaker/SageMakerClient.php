@@ -19,6 +19,66 @@ use Aws\AwsClient;
  *     AssociationType?: 'AssociatedWith'|'ContributedTo'|'DerivedFrom'|'Produced'|'SameAs',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result addCandidate(array $args = [])
+ * @phpstan-method \Aws\Result addCandidate(array{
+ *     LeaderboardArn?: string,
+ *     DisplayName?: string,
+ *     Labels?: array<string, string>,
+ *     CandidateConfig?: array{
+ *         CustomerModelConfig?: array{
+ *             ModelRef?: string,
+ *             DatasetArn?: string,
+ *             EvalCriteriaArn?: string,
+ *             PromptTemplateArn?: string,
+ *             Dimensions?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     EvaluationResults?: list<array{
+ *         CriterionName?: string,
+ *         Metrics?: array<string, float>,
+ *         Producer?: 'EXTERNAL'|'MLFLOW',
+ *         SourceId?: string,
+ *         SourceUrl?: string,
+ *         References?: array<string, string>,
+ *         RecordedAt?: int|string|\DateTimeInterface,
+ *         IngestedAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     }>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise addCandidateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise addCandidateAsync(array{
+ *     LeaderboardArn?: string,
+ *     DisplayName?: string,
+ *     Labels?: array<string, string>,
+ *     CandidateConfig?: array{
+ *         CustomerModelConfig?: array{
+ *             ModelRef?: string,
+ *             DatasetArn?: string,
+ *             EvalCriteriaArn?: string,
+ *             PromptTemplateArn?: string,
+ *             Dimensions?: list<array>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     EvaluationResults?: list<array{
+ *         CriterionName?: string,
+ *         Metrics?: array<string, float>,
+ *         Producer?: 'EXTERNAL'|'MLFLOW',
+ *         SourceId?: string,
+ *         SourceUrl?: string,
+ *         References?: array<string, string>,
+ *         RecordedAt?: int|string|\DateTimeInterface,
+ *         IngestedAt?: int|string|\DateTimeInterface,
+ *         ...,
+ *     }>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result addInferenceGateway(array $args = [])
  * @phpstan-method \Aws\Result addInferenceGateway(array{Identifier?: string, ClusterArn?: string, Namespace?: string, Name?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise addInferenceGatewayAsync(array $args = [])
@@ -1099,11 +1159,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',
@@ -1220,11 +1281,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',
@@ -1483,6 +1545,13 @@ use Aws\AwsClient;
  *         MetricPublishFrequencyInSeconds?: int,
  *         ...,
  *     },
+ *     TracingConfig?: array{
+ *         EnableTracing?: bool,
+ *         InitialSamplingPercentage?: int,
+ *         LargePayloadDeliveryS3Uri?: string,
+ *         KmsKeyId?: string,
+ *         ...,
+ *     },
  *     CrossRegionTrafficConfig?: array{MaxInvocationsPerSecondPerInstance?: int, MaxCrossRegionPercentPerEndpoint?: int, ...},
  *     ...,
  * } $args = [])
@@ -1560,6 +1629,13 @@ use Aws\AwsClient;
  *         EnableEnhancedMetrics?: bool,
  *         EnableDetailedObservability?: bool,
  *         MetricPublishFrequencyInSeconds?: int,
+ *         ...,
+ *     },
+ *     TracingConfig?: array{
+ *         EnableTracing?: bool,
+ *         InitialSamplingPercentage?: int,
+ *         LargePayloadDeliveryS3Uri?: string,
+ *         KmsKeyId?: string,
  *         ...,
  *     },
  *     CrossRegionTrafficConfig?: array{MaxInvocationsPerSecondPerInstance?: int, MaxCrossRegionPercentPerEndpoint?: int, ...},
@@ -2293,7 +2369,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createJob(array{
  *     JobName?: string,
  *     RoleArn?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     JobConfigSchemaVersion?: string,
  *     JobConfigDocument?: string,
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
@@ -2303,7 +2379,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createJobAsync(array{
  *     JobName?: string,
  *     RoleArn?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     JobConfigSchemaVersion?: string,
  *     JobConfigDocument?: string,
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
@@ -2383,12 +2459,33 @@ use Aws\AwsClient;
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createLeaderboard(array $args = [])
+ * @phpstan-method \Aws\Result createLeaderboard(array{
+ *     Name?: string,
+ *     Type?: 'CUSTOMER_MODEL',
+ *     Description?: string,
+ *     RequiredMetrics?: list<array{CriterionName?: string, MetricNames?: list<string>, ...}>,
+ *     ClientToken?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createLeaderboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createLeaderboardAsync(array{
+ *     Name?: string,
+ *     Type?: 'CUSTOMER_MODEL',
+ *     Description?: string,
+ *     RequiredMetrics?: list<array{CriterionName?: string, MetricNames?: list<string>, ...}>,
+ *     ClientToken?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createMlflowApp(array $args = [])
  * @phpstan-method \Aws\Result createMlflowApp(array{
  *     Name?: string,
  *     ArtifactStoreUri?: string,
  *     RoleArn?: string,
  *     KmsKeyId?: string,
+ *     AccessControlConfiguration?: array{Status?: 'DISABLED'|'ENABLED', AdminPrincipalArn?: string, ...},
  *     ModelRegistrationMode?: 'AutoModelRegistrationDisabled'|'AutoModelRegistrationEnabled',
  *     WeeklyMaintenanceWindowStart?: string,
  *     AccountDefaultStatus?: 'DISABLED'|'ENABLED',
@@ -2402,6 +2499,7 @@ use Aws\AwsClient;
  *     ArtifactStoreUri?: string,
  *     RoleArn?: string,
  *     KmsKeyId?: string,
+ *     AccessControlConfiguration?: array{Status?: 'DISABLED'|'ENABLED', AdminPrincipalArn?: string, ...},
  *     ModelRegistrationMode?: 'AutoModelRegistrationDisabled'|'AutoModelRegistrationEnabled',
  *     WeeklyMaintenanceWindowStart?: string,
  *     AccountDefaultStatus?: 'DISABLED'|'ENABLED',
@@ -2787,6 +2885,44 @@ use Aws\AwsClient;
  *     RoleArn?: string,
  *     StoppingCondition?: array{MaxRuntimeInSeconds?: int, ...},
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createModelMonitorConfig(array $args = [])
+ * @phpstan-method \Aws\Result createModelMonitorConfig(array{
+ *     ModelMonitorConfigName?: string,
+ *     MonitoringSource?: array{
+ *         SageMakerEndpoint?: array{EndpointName?: string, VariantName?: string, ...},
+ *         BedrockModel?: array{ModelId?: string, RequestMetadata?: array<string, string>, ...},
+ *         ...,
+ *     },
+ *     EvaluationConfig?: array{
+ *         EvalCriteria?: array{EvalCriteriaArn?: string, EvalCriteriaVersion?: string, Sampling?: array, ...},
+ *         EvalCriteriaList?: list<array>,
+ *         ...,
+ *     },
+ *     ScheduleConfig?: array{ScheduleExpression?: string, ...},
+ *     RoleArn?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createModelMonitorConfigAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createModelMonitorConfigAsync(array{
+ *     ModelMonitorConfigName?: string,
+ *     MonitoringSource?: array{
+ *         SageMakerEndpoint?: array{EndpointName?: string, VariantName?: string, ...},
+ *         BedrockModel?: array{ModelId?: string, RequestMetadata?: array<string, string>, ...},
+ *         ...,
+ *     },
+ *     EvaluationConfig?: array{
+ *         EvalCriteria?: array{EvalCriteriaArn?: string, EvalCriteriaVersion?: string, Sampling?: array, ...},
+ *         EvalCriteriaList?: list<array>,
+ *         ...,
+ *     },
+ *     ScheduleConfig?: array{ScheduleExpression?: string, ...},
+ *     RoleArn?: string,
+ *     Tags?: list<array{Key?: string, Value?: string, ...}>,
+ *     ClientToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createModelPackage(array $args = [])
@@ -3402,6 +3538,7 @@ use Aws\AwsClient;
  *     },
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     TemplateProviders?: list<array{CfnTemplateProvider?: array, ...}>,
+ *     ProjectConfig?: array{RepositoryConfig?: array{CodeCommitConfig?: array, ...}, LeaderboardArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createProjectAsync(array $args = [])
@@ -3417,6 +3554,7 @@ use Aws\AwsClient;
  *     },
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     TemplateProviders?: list<array{CfnTemplateProvider?: array, ...}>,
+ *     ProjectConfig?: array{RepositoryConfig?: array{CodeCommitConfig?: array, ...}, LeaderboardArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createSpace(array $args = [])
@@ -3581,6 +3719,13 @@ use Aws\AwsClient;
  *     },
  *     MlflowConfig?: array{MlflowResourceArn?: string, MlflowExperimentName?: string, MlflowRunName?: string, ...},
  *     ModelPackageConfig?: array{ModelPackageGroupArn?: string, SourceModelPackageArn?: string, ...},
+ *     DetailedObservabilityConfig?: array{
+ *         DcgmMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         HostMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         NcclMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         NetworkMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createTrainingJobAsync(array $args = [])
@@ -3685,6 +3830,13 @@ use Aws\AwsClient;
  *     },
  *     MlflowConfig?: array{MlflowResourceArn?: string, MlflowExperimentName?: string, MlflowRunName?: string, ...},
  *     ModelPackageConfig?: array{ModelPackageGroupArn?: string, SourceModelPackageArn?: string, ...},
+ *     DetailedObservabilityConfig?: array{
+ *         DcgmMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         HostMetrics?: array{MetricLevel?: 'ADVANCED'|'BASIC'|'DISABLED', ...},
+ *         NcclMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         NetworkMetrics?: array{MetricLevel?: 'DISABLED'|'ENABLED', ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result createTrainingPlan(array $args = [])
@@ -3884,11 +4036,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',
@@ -3947,11 +4100,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',
@@ -4077,6 +4231,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteAssociation(array{SourceArn?: string, DestinationArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAssociationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteAssociationAsync(array{SourceArn?: string, DestinationArn?: string, ...} $args = [])
+ * @method \Aws\Result deleteCandidate(array $args = [])
+ * @phpstan-method \Aws\Result deleteCandidate(array{LeaderboardArn?: string, CandidateId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteCandidateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteCandidateAsync(array{LeaderboardArn?: string, CandidateId?: string, ...} $args = [])
  * @method \Aws\Result deleteCluster(array $args = [])
  * @phpstan-method \Aws\Result deleteCluster(array{ClusterName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteClusterAsync(array $args = [])
@@ -4218,15 +4376,19 @@ use Aws\AwsClient;
  * @method \Aws\Result deleteJob(array $args = [])
  * @phpstan-method \Aws\Result deleteJob(array{
  *     JobName?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteJobAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteJobAsync(array{
  *     JobName?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result deleteLeaderboard(array $args = [])
+ * @phpstan-method \Aws\Result deleteLeaderboard(array{Arn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteLeaderboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteLeaderboardAsync(array{Arn?: string, ...} $args = [])
  * @method \Aws\Result deleteMlflowApp(array $args = [])
  * @phpstan-method \Aws\Result deleteMlflowApp(array{Arn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteMlflowAppAsync(array $args = [])
@@ -4251,6 +4413,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteModelExplainabilityJobDefinition(array{JobDefinitionName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteModelExplainabilityJobDefinitionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteModelExplainabilityJobDefinitionAsync(array{JobDefinitionName?: string, ...} $args = [])
+ * @method \Aws\Result deleteModelMonitorConfig(array $args = [])
+ * @phpstan-method \Aws\Result deleteModelMonitorConfig(array{ModelMonitorConfigNameOrArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteModelMonitorConfigAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteModelMonitorConfigAsync(array{ModelMonitorConfigNameOrArn?: string, ...} $args = [])
  * @method \Aws\Result deleteModelPackage(array $args = [])
  * @phpstan-method \Aws\Result deleteModelPackage(array{ModelPackageName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteModelPackageAsync(array $args = [])
@@ -4397,6 +4563,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeAutoMLJobV2(array{AutoMLJobName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAutoMLJobV2Async(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeAutoMLJobV2Async(array{AutoMLJobName?: string, ...} $args = [])
+ * @method \Aws\Result describeCapacityReservation(array $args = [])
+ * @phpstan-method \Aws\Result describeCapacityReservation(array{SMCapacityReservationArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeCapacityReservationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeCapacityReservationAsync(array{SMCapacityReservationArn?: string, ...} $args = [])
  * @method \Aws\Result describeCluster(array $args = [])
  * @phpstan-method \Aws\Result describeCluster(array{ClusterName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeClusterAsync(array $args = [])
@@ -4544,24 +4714,24 @@ use Aws\AwsClient;
  * @method \Aws\Result describeJob(array $args = [])
  * @phpstan-method \Aws\Result describeJob(array{
  *     JobName?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeJobAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeJobAsync(array{
  *     JobName?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     ...,
  * } $args = [])
  * @method \Aws\Result describeJobSchemaVersion(array $args = [])
  * @phpstan-method \Aws\Result describeJobSchemaVersion(array{
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     JobConfigSchemaVersion?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeJobSchemaVersionAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeJobSchemaVersionAsync(array{
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     JobConfigSchemaVersion?: string,
  *     ...,
  * } $args = [])
@@ -4657,6 +4827,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeReservedCapacity(array{ReservedCapacityArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeReservedCapacityAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeReservedCapacityAsync(array{ReservedCapacityArn?: string, ...} $args = [])
+ * @method \Aws\Result describeResourceAssociations(array $args = [])
+ * @phpstan-method \Aws\Result describeResourceAssociations(array{SMCapacityReservationArn?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeResourceAssociationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeResourceAssociationsAsync(array{SMCapacityReservationArn?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result describeSpace(array $args = [])
  * @phpstan-method \Aws\Result describeSpace(array{DomainId?: string, SpaceName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeSpaceAsync(array $args = [])
@@ -4729,6 +4903,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result extendTrainingPlan(array{TrainingPlanExtensionOfferingId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise extendTrainingPlanAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise extendTrainingPlanAsync(array{TrainingPlanExtensionOfferingId?: string, ...} $args = [])
+ * @method \Aws\Result getCandidate(array $args = [])
+ * @phpstan-method \Aws\Result getCandidate(array{LeaderboardArn?: string, CandidateId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getCandidateAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getCandidateAsync(array{LeaderboardArn?: string, CandidateId?: string, ...} $args = [])
+ * @method \Aws\Result getCapacityReservationUsage(array $args = [])
+ * @phpstan-method \Aws\Result getCapacityReservationUsage(array{SMCapacityReservationArn?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getCapacityReservationUsageAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getCapacityReservationUsageAsync(array{SMCapacityReservationArn?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result getDeviceFleetReport(array $args = [])
  * @phpstan-method \Aws\Result getDeviceFleetReport(array{DeviceFleetName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDeviceFleetReportAsync(array $args = [])
@@ -4737,10 +4919,22 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getEndpointPolicy(array{EndpointName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getEndpointPolicyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getEndpointPolicyAsync(array{EndpointName?: string, ...} $args = [])
+ * @method \Aws\Result getLeaderboard(array $args = [])
+ * @phpstan-method \Aws\Result getLeaderboard(array{Arn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getLeaderboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getLeaderboardAsync(array{Arn?: string, ...} $args = [])
  * @method \Aws\Result getLineageGroupPolicy(array $args = [])
  * @phpstan-method \Aws\Result getLineageGroupPolicy(array{LineageGroupName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getLineageGroupPolicyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getLineageGroupPolicyAsync(array{LineageGroupName?: string, ...} $args = [])
+ * @method \Aws\Result getModelMonitorConfig(array $args = [])
+ * @phpstan-method \Aws\Result getModelMonitorConfig(array{ModelMonitorConfigNameOrArn?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getModelMonitorConfigAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getModelMonitorConfigAsync(array{ModelMonitorConfigNameOrArn?: string, ...} $args = [])
+ * @method \Aws\Result getModelMonitorExecution(array $args = [])
+ * @phpstan-method \Aws\Result getModelMonitorExecution(array{ModelMonitorConfigNameOrArn?: string, ScheduledAt?: int|string|\DateTimeInterface, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getModelMonitorExecutionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getModelMonitorExecutionAsync(array{ModelMonitorConfigNameOrArn?: string, ScheduledAt?: int|string|\DateTimeInterface, ...} $args = [])
  * @method \Aws\Result getModelPackageGroupPolicy(array $args = [])
  * @phpstan-method \Aws\Result getModelPackageGroupPolicy(array{ModelPackageGroupName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getModelPackageGroupPolicyAsync(array $args = [])
@@ -5061,6 +5255,28 @@ use Aws\AwsClient;
  *     NextToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listCandidates(array $args = [])
+ * @phpstan-method \Aws\Result listCandidates(array{
+ *     LeaderboardArn?: string,
+ *     Filters?: array{DatasetArn?: string, EvalCriteriaArn?: string, ...},
+ *     SortBy?: 'CREATION_TIME'|'METRIC',
+ *     SortMetric?: array{CriterionName?: string, MetricName?: string, ...},
+ *     SortOrder?: 'ASCENDING'|'DESCENDING',
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listCandidatesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listCandidatesAsync(array{
+ *     LeaderboardArn?: string,
+ *     Filters?: array{DatasetArn?: string, EvalCriteriaArn?: string, ...},
+ *     SortBy?: 'CREATION_TIME'|'METRIC',
+ *     SortMetric?: array{CriterionName?: string, MetricName?: string, ...},
+ *     SortOrder?: 'ASCENDING'|'DESCENDING',
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listCandidatesForAutoMLJob(array $args = [])
  * @phpstan-method \Aws\Result listCandidatesForAutoMLJob(array{
  *     AutoMLJobName?: string,
@@ -5081,6 +5297,20 @@ use Aws\AwsClient;
  *     SortBy?: 'CreationTime'|'FinalObjectiveMetricValue'|'Status',
  *     MaxResults?: int,
  *     NextToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listCapacityReservations(array $args = [])
+ * @phpstan-method \Aws\Result listCapacityReservations(array{
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Filters?: list<array{Name?: 'Status', Values?: list<string>, ...}>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listCapacityReservationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listCapacityReservationsAsync(array{
+ *     MaxResults?: int,
+ *     NextToken?: string,
+ *     Filters?: list<array{Name?: 'Status', Values?: list<string>, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result listClusterEvents(array $args = [])
@@ -5905,21 +6135,21 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise listInferenceRoutersAsync(array{MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listJobSchemaVersions(array $args = [])
  * @phpstan-method \Aws\Result listJobSchemaVersions(array{
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     NextToken?: string,
  *     MaxResults?: int,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listJobSchemaVersionsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listJobSchemaVersionsAsync(array{
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     NextToken?: string,
  *     MaxResults?: int,
  *     ...,
  * } $args = [])
  * @method \Aws\Result listJobs(array $args = [])
  * @phpstan-method \Aws\Result listJobs(array{
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     NextToken?: string,
  *     MaxResults?: int,
  *     CreationTimeAfter?: int|string|\DateTimeInterface,
@@ -5934,7 +6164,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listJobsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listJobsAsync(array{
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     NextToken?: string,
  *     MaxResults?: int,
  *     CreationTimeAfter?: int|string|\DateTimeInterface,
@@ -5999,6 +6229,10 @@ use Aws\AwsClient;
  *     SortOrder?: 'Ascending'|'Descending',
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listLeaderboards(array $args = [])
+ * @phpstan-method \Aws\Result listLeaderboards(array{MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listLeaderboardsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listLeaderboardsAsync(array{MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listLineageGroups(array $args = [])
  * @phpstan-method \Aws\Result listLineageGroups(array{
  *     CreatedAfter?: int|string|\DateTimeInterface,
@@ -6199,6 +6433,42 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listModelMetadata(array{SearchExpression?: array{Filters?: list<array>, ...}, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listModelMetadataAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listModelMetadataAsync(array{SearchExpression?: array{Filters?: list<array>, ...}, NextToken?: string, MaxResults?: int, ...} $args = [])
+ * @method \Aws\Result listModelMonitorConfigs(array $args = [])
+ * @phpstan-method \Aws\Result listModelMonitorConfigs(array{
+ *     TargetType?: 'BedrockModel'|'SageMakerEndpoint',
+ *     TargetName?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listModelMonitorConfigsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listModelMonitorConfigsAsync(array{
+ *     TargetType?: 'BedrockModel'|'SageMakerEndpoint',
+ *     TargetName?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result listModelMonitorExecutions(array $args = [])
+ * @phpstan-method \Aws\Result listModelMonitorExecutions(array{
+ *     ModelMonitorConfigNameOrArn?: string,
+ *     StatusEquals?: 'Completed'|'Failed'|'InProgress'|'Pending'|'Stopped'|'Stopping',
+ *     ScheduledAfter?: int|string|\DateTimeInterface,
+ *     ScheduledBefore?: int|string|\DateTimeInterface,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listModelMonitorExecutionsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listModelMonitorExecutionsAsync(array{
+ *     ModelMonitorConfigNameOrArn?: string,
+ *     StatusEquals?: 'Completed'|'Failed'|'InProgress'|'Pending'|'Stopped'|'Stopping',
+ *     ScheduledAfter?: int|string|\DateTimeInterface,
+ *     ScheduledBefore?: int|string|\DateTimeInterface,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listModelPackageGroups(array $args = [])
  * @phpstan-method \Aws\Result listModelPackageGroups(array{
  *     CreationTimeAfter?: int|string|\DateTimeInterface,
@@ -6618,6 +6888,7 @@ use Aws\AwsClient;
  *     NextToken?: string,
  *     SortBy?: 'CreationTime'|'Name',
  *     SortOrder?: 'Ascending'|'Descending',
+ *     ProjectType?: 'CLASSIC'|'STANDARD',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listProjectsAsync(array $args = [])
@@ -6629,6 +6900,7 @@ use Aws\AwsClient;
  *     NextToken?: string,
  *     SortBy?: 'CreationTime'|'Name',
  *     SortOrder?: 'Ascending'|'Descending',
+ *     ProjectType?: 'CLASSIC'|'STANDARD',
  *     ...,
  * } $args = [])
  * @method \Aws\Result listResourceCatalogs(array $args = [])
@@ -6996,6 +7268,7 @@ use Aws\AwsClient;
  *     StartArns?: list<string>,
  *     Direction?: 'Ascendants'|'Both'|'Descendants',
  *     IncludeEdges?: bool,
+ *     IncludeSource?: bool,
  *     Filters?: array{
  *         Types?: list<string>,
  *         LineageTypes?: list<'Action'|'Artifact'|'Context'|'TrialComponent'>,
@@ -7016,6 +7289,7 @@ use Aws\AwsClient;
  *     StartArns?: list<string>,
  *     Direction?: 'Ascendants'|'Both'|'Descendants',
  *     IncludeEdges?: bool,
+ *     IncludeSource?: bool,
  *     Filters?: array{
  *         Types?: list<string>,
  *         LineageTypes?: list<'Action'|'Artifact'|'Context'|'TrialComponent'>,
@@ -7288,13 +7562,13 @@ use Aws\AwsClient;
  * @method \Aws\Result stopJob(array $args = [])
  * @phpstan-method \Aws\Result stopJob(array{
  *     JobName?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise stopJobAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise stopJobAsync(array{
  *     JobName?: string,
- *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'SyntheticDataGeneration',
+ *     JobCategory?: 'AgentRFT'|'AgentRFTEvaluation'|'DataQualityEvaluation'|'DataTransformation'|'GapAnalysis'|'GenAIEvaluation'|'SyntheticDataGeneration',
  *     ...,
  * } $args = [])
  * @method \Aws\Result stopLabelingJob(array $args = [])
@@ -7764,11 +8038,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',
@@ -7881,11 +8156,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',
@@ -8392,6 +8668,7 @@ use Aws\AwsClient;
  *     WeeklyMaintenanceWindowStart?: string,
  *     DefaultDomainIdList?: list<string>,
  *     AccountDefaultStatus?: 'DISABLED'|'ENABLED',
+ *     AccessControlConfiguration?: array{Status?: 'DISABLED'|'ENABLED', AdminPrincipalArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateMlflowAppAsync(array $args = [])
@@ -8403,6 +8680,7 @@ use Aws\AwsClient;
  *     WeeklyMaintenanceWindowStart?: string,
  *     DefaultDomainIdList?: list<string>,
  *     AccountDefaultStatus?: 'DISABLED'|'ENABLED',
+ *     AccessControlConfiguration?: array{Status?: 'DISABLED'|'ENABLED', AdminPrincipalArn?: string, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateMlflowTrackingServer(array $args = [])
@@ -8439,6 +8717,34 @@ use Aws\AwsClient;
  *     ModelCardName?: string,
  *     Content?: string,
  *     ModelCardStatus?: 'Approved'|'Archived'|'Draft'|'PendingReview',
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateModelMonitorConfig(array $args = [])
+ * @phpstan-method \Aws\Result updateModelMonitorConfig(array{
+ *     ModelMonitorConfigNameOrArn?: string,
+ *     EvaluationConfig?: array{
+ *         EvalCriteria?: array{EvalCriteriaArn?: string, EvalCriteriaVersion?: string, Sampling?: array, ...},
+ *         EvalCriteriaList?: list<array>,
+ *         ...,
+ *     },
+ *     ScheduleConfig?: array{ScheduleExpression?: string, ...},
+ *     RoleArn?: string,
+ *     Enabled?: bool,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateModelMonitorConfigAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateModelMonitorConfigAsync(array{
+ *     ModelMonitorConfigNameOrArn?: string,
+ *     EvaluationConfig?: array{
+ *         EvalCriteria?: array{EvalCriteriaArn?: string, EvalCriteriaVersion?: string, Sampling?: array, ...},
+ *         EvalCriteriaList?: list<array>,
+ *         ...,
+ *     },
+ *     ScheduleConfig?: array{ScheduleExpression?: string, ...},
+ *     RoleArn?: string,
+ *     Enabled?: bool,
+ *     ClientToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateModelPackage(array $args = [])
@@ -8825,6 +9131,18 @@ use Aws\AwsClient;
  *     RemoteDebugConfig?: array{EnableRemoteDebug?: bool, ...},
  *     ...,
  * } $args = [])
+ * @method \Aws\Result updateTrainingPlan(array $args = [])
+ * @phpstan-method \Aws\Result updateTrainingPlan(array{
+ *     TrainingPlanArn?: string,
+ *     TargetResources?: list<'endpoint'|'hyperpod-cluster'|'studio-apps'|'training-job'>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateTrainingPlanAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateTrainingPlanAsync(array{
+ *     TrainingPlanArn?: string,
+ *     TargetResources?: list<'endpoint'|'hyperpod-cluster'|'studio-apps'|'training-job'>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result updateTrial(array $args = [])
  * @phpstan-method \Aws\Result updateTrial(array{TrialName?: string, DisplayName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise updateTrialAsync(array $args = [])
@@ -8907,11 +9225,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',
@@ -8967,11 +9286,12 @@ use Aws\AwsClient;
  *         CustomPosixUserConfig?: array{Uid?: int, Gid?: int, ...},
  *         CustomFileSystemConfigs?: list<array>,
  *         StudioWebPortalSettings?: array{
- *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
+ *             HiddenMlTools?: list<'AutoMl'|'Comet'|'DataWrangler'|'Datasets'|'DeepchecksLLMEvaluation'|'EmrClusters'|'Endpoints'|'Evaluators'|'Experiments'|'FeatureStore'|'Fiddler'|'HyperPodClusters'|'InferenceOptimization'|'InferenceRecommender'|'JumpStart'|'LakeraGuard'|'ModelEvaluation'|'Models'|'Optimizer'|'PerformanceEvaluation'|'Pipelines'|'Projects'|'RunningInstances'|'Training'>,
  *             HiddenAppTypes?: list<'Canvas'|'CodeEditor'|'DetailedProfiler'|'JupyterLab'|'JupyterServer'|'KernelGateway'|'RSessionGateway'|'RStudioServerPro'|'TensorBoard'>,
  *             HiddenInstanceTypes?: list<'ml.c5.12xlarge'|'ml.c5.18xlarge'|'ml.c5.24xlarge'|'ml.c5.2xlarge'|'ml.c5.4xlarge'|'ml.c5.9xlarge'|'ml.c5.large'|'ml.c5.xlarge'|'ml.c6i.12xlarge'|'ml.c6i.16xlarge'|'ml.c6i.24xlarge'|'ml.c6i.2xlarge'|'ml.c6i.32xlarge'|'ml.c6i.4xlarge'|'ml.c6i.8xlarge'|'ml.c6i.large'|'ml.c6i.xlarge'|'ml.c6id.12xlarge'|'ml.c6id.16xlarge'|'ml.c6id.24xlarge'|'ml.c6id.2xlarge'|'ml.c6id.32xlarge'|'ml.c6id.4xlarge'|'ml.c6id.8xlarge'|'ml.c6id.large'|'ml.c6id.xlarge'|'ml.c7i.12xlarge'|'ml.c7i.16xlarge'|'ml.c7i.24xlarge'|'ml.c7i.2xlarge'|'ml.c7i.48xlarge'|'ml.c7i.4xlarge'|'ml.c7i.8xlarge'|'ml.c7i.large'|'ml.c7i.xlarge'|'ml.g4dn.12xlarge'|'ml.g4dn.16xlarge'|'ml.g4dn.2xlarge'|'ml.g4dn.4xlarge'|'ml.g4dn.8xlarge'|'ml.g4dn.xlarge'|'ml.g5.12xlarge'|'ml.g5.16xlarge'|'ml.g5.24xlarge'|'ml.g5.2xlarge'|'ml.g5.48xlarge'|'ml.g5.4xlarge'|'ml.g5.8xlarge'|'ml.g5.xlarge'|'ml.g6.12xlarge'|'ml.g6.16xlarge'|'ml.g6.24xlarge'|'ml.g6.2xlarge'|'ml.g6.48xlarge'|'ml.g6.4xlarge'|'ml.g6.8xlarge'|'ml.g6.xlarge'|'ml.g6e.12xlarge'|'ml.g6e.16xlarge'|'ml.g6e.24xlarge'|'ml.g6e.2xlarge'|'ml.g6e.48xlarge'|'ml.g6e.4xlarge'|'ml.g6e.8xlarge'|'ml.g6e.xlarge'|'ml.g7.12xlarge'|'ml.g7.24xlarge'|'ml.g7.2xlarge'|'ml.g7.48xlarge'|'ml.g7.4xlarge'|'ml.g7.8xlarge'|'ml.g7e.12xlarge'|'ml.g7e.24xlarge'|'ml.g7e.2xlarge'|'ml.g7e.48xlarge'|'ml.g7e.4xlarge'|'ml.g7e.8xlarge'|'ml.geospatial.interactive'|'ml.m5.12xlarge'|'ml.m5.16xlarge'|'ml.m5.24xlarge'|'ml.m5.2xlarge'|'ml.m5.4xlarge'|'ml.m5.8xlarge'|'ml.m5.large'|'ml.m5.xlarge'|'ml.m5d.12xlarge'|'ml.m5d.16xlarge'|'ml.m5d.24xlarge'|'ml.m5d.2xlarge'|'ml.m5d.4xlarge'|'ml.m5d.8xlarge'|'ml.m5d.large'|'ml.m5d.xlarge'|'ml.m6i.12xlarge'|'ml.m6i.16xlarge'|'ml.m6i.24xlarge'|'ml.m6i.2xlarge'|'ml.m6i.32xlarge'|'ml.m6i.4xlarge'|'ml.m6i.8xlarge'|'ml.m6i.large'|'ml.m6i.xlarge'|'ml.m6id.12xlarge'|'ml.m6id.16xlarge'|'ml.m6id.24xlarge'|'ml.m6id.2xlarge'|'ml.m6id.32xlarge'|'ml.m6id.4xlarge'|'ml.m6id.8xlarge'|'ml.m6id.large'|'ml.m6id.xlarge'|'ml.m7i.12xlarge'|'ml.m7i.16xlarge'|'ml.m7i.24xlarge'|'ml.m7i.2xlarge'|'ml.m7i.48xlarge'|'ml.m7i.4xlarge'|'ml.m7i.8xlarge'|'ml.m7i.large'|'ml.m7i.xlarge'|'ml.p3.16xlarge'|'ml.p3.2xlarge'|'ml.p3.8xlarge'|'ml.p3dn.24xlarge'|'ml.p4d.24xlarge'|'ml.p4de.24xlarge'|'ml.p5.48xlarge'|'ml.p5.4xlarge'|'ml.p5en.48xlarge'|'ml.p6-b200.48xlarge'|'ml.r5.12xlarge'|'ml.r5.16xlarge'|'ml.r5.24xlarge'|'ml.r5.2xlarge'|'ml.r5.4xlarge'|'ml.r5.8xlarge'|'ml.r5.large'|'ml.r5.xlarge'|'ml.r6i.12xlarge'|'ml.r6i.16xlarge'|'ml.r6i.24xlarge'|'ml.r6i.2xlarge'|'ml.r6i.32xlarge'|'ml.r6i.4xlarge'|'ml.r6i.8xlarge'|'ml.r6i.large'|'ml.r6i.xlarge'|'ml.r6id.12xlarge'|'ml.r6id.16xlarge'|'ml.r6id.24xlarge'|'ml.r6id.2xlarge'|'ml.r6id.32xlarge'|'ml.r6id.4xlarge'|'ml.r6id.8xlarge'|'ml.r6id.large'|'ml.r6id.xlarge'|'ml.r7i.12xlarge'|'ml.r7i.16xlarge'|'ml.r7i.24xlarge'|'ml.r7i.2xlarge'|'ml.r7i.48xlarge'|'ml.r7i.4xlarge'|'ml.r7i.8xlarge'|'ml.r7i.large'|'ml.r7i.xlarge'|'ml.t3.2xlarge'|'ml.t3.large'|'ml.t3.medium'|'ml.t3.micro'|'ml.t3.small'|'ml.t3.xlarge'|'ml.trn1.2xlarge'|'ml.trn1.32xlarge'|'ml.trn1n.32xlarge'|'system'>,
  *             HiddenSageMakerImageVersionAliases?: list<array>,
  *             ExecutionRoleSessionNameMode?: 'STATIC'|'USER_IDENTITY',
+ *             HiddenSpaceFeatures?: list<'QuickStartTemplates'|'RemoteAccess'|'SharedSpaceCreation'>,
  *             ...,
  *         },
  *         AutoMountHomeEFS?: 'DefaultAsDomain'|'Disabled'|'Enabled',

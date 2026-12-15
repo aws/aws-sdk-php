@@ -19,6 +19,22 @@
     "uid":"acm-pca-2017-08-22"
   },
   "operations":{
+    "BatchCreateCertificateAuthorityReplica":{
+      "name":"BatchCreateCertificateAuthorityReplica",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"BatchCreateCertificateAuthorityReplicaRequest"},
+      "output":{"shape":"BatchCreateCertificateAuthorityReplicaResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidArgsException"},
+        {"shape":"InvalidArnException"},
+        {"shape":"InvalidStateException"}
+      ],
+      "idempotent":true
+    },
     "CreateCertificateAuthority":{
       "name":"CreateCertificateAuthority",
       "http":{
@@ -35,6 +51,22 @@
       ],
       "idempotent":true
     },
+    "CreateCertificateAuthorityAssociation":{
+      "name":"CreateCertificateAuthorityAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateCertificateAuthorityAssociationRequest"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidArgsException"},
+        {"shape":"InvalidArnException"},
+        {"shape":"InvalidStateException"},
+        {"shape":"ConflictException"}
+      ],
+      "idempotent":true
+    },
     "CreateCertificateAuthorityAuditReport":{
       "name":"CreateCertificateAuthorityAuditReport",
       "http":{
@@ -47,8 +79,29 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"InvalidArgsException"},
         {"shape":"InvalidArnException"},
+        {"shape":"InvalidRequestException"},
         {"shape":"InvalidStateException"},
         {"shape":"RequestFailedException"},
+        {"shape":"RequestInProgressException"}
+      ],
+      "idempotent":true
+    },
+    "CreateCertificateAuthorityReplica":{
+      "name":"CreateCertificateAuthorityReplica",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"CreateCertificateAuthorityReplicaRequest"},
+      "output":{"shape":"CreateCertificateAuthorityReplicaResponse"},
+      "errors":[
+        {"shape":"LimitExceededException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidArgsException"},
+        {"shape":"InvalidArnException"},
+        {"shape":"InvalidStateException"},
+        {"shape":"InvalidTagException"},
+        {"shape":"ConflictException"},
         {"shape":"RequestInProgressException"}
       ],
       "idempotent":true
@@ -65,6 +118,7 @@
         {"shape":"PermissionAlreadyExistsException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"InvalidArnException"},
+        {"shape":"InvalidRequestException"},
         {"shape":"InvalidStateException"},
         {"shape":"RequestFailedException"}
       ]
@@ -77,11 +131,26 @@
       },
       "input":{"shape":"DeleteCertificateAuthorityRequest"},
       "errors":[
+        {"shape":"ResourceInUseException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"InvalidArnException"},
         {"shape":"InvalidStateException"},
         {"shape":"ConcurrentModificationException"}
       ]
+    },
+    "DeleteCertificateAuthorityAssociation":{
+      "name":"DeleteCertificateAuthorityAssociation",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DeleteCertificateAuthorityAssociationRequest"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidArnException"},
+        {"shape":"InvalidStateException"}
+      ],
+      "idempotent":true
     },
     "DeletePermission":{
       "name":"DeletePermission",
@@ -108,6 +177,7 @@
         {"shape":"LockoutPreventedException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"InvalidArnException"},
+        {"shape":"InvalidRequestException"},
         {"shape":"InvalidStateException"},
         {"shape":"RequestFailedException"},
         {"shape":"ConcurrentModificationException"}
@@ -231,10 +301,13 @@
       "errors":[
         {"shape":"LimitExceededException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"InvalidArnException"},
         {"shape":"InvalidArgsException"},
+        {"shape":"InvalidArnException"},
         {"shape":"InvalidStateException"},
-        {"shape":"MalformedCSRException"}
+        {"shape":"RequestFailedException"},
+        {"shape":"ConflictException"},
+        {"shape":"MalformedCSRException"},
+        {"shape":"RequestInProgressException"}
       ],
       "idempotent":true
     },
@@ -249,6 +322,37 @@
       "errors":[
         {"shape":"InvalidNextTokenException"}
       ]
+    },
+    "ListCertificateAuthorityAssociations":{
+      "name":"ListCertificateAuthorityAssociations",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListCertificateAuthorityAssociationsRequest"},
+      "output":{"shape":"ListCertificateAuthorityAssociationsResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidArnException"},
+        {"shape":"InvalidNextTokenException"}
+      ],
+      "readonly":true
+    },
+    "ListCertificateAuthorityReplicas":{
+      "name":"ListCertificateAuthorityReplicas",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListCertificateAuthorityReplicasRequest"},
+      "output":{"shape":"ListCertificateAuthorityReplicasResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidArgsException"},
+        {"shape":"InvalidArnException"},
+        {"shape":"InvalidNextTokenException"}
+      ],
+      "readonly":true
     },
     "ListPermissions":{
       "name":"ListPermissions",
@@ -292,6 +396,7 @@
         {"shape":"LockoutPreventedException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"InvalidArnException"},
+        {"shape":"InvalidRequestException"},
         {"shape":"InvalidStateException"},
         {"shape":"RequestFailedException"},
         {"shape":"ConcurrentModificationException"},
@@ -448,7 +553,7 @@
     "ActionList":{
       "type":"list",
       "member":{"shape":"ActionType"},
-      "max":3,
+      "max":4,
       "min":1
     },
     "ActionType":{
@@ -456,7 +561,11 @@
       "enum":[
         "IssueCertificate",
         "GetCertificate",
-        "ListPermissions"
+        "ListPermissions",
+        "CreateCertificateAuthorityAssociation",
+        "DescribeCertificateAuthority",
+        "GetCertificateAuthorityCertificate",
+        "DeleteCertificateAuthorityAssociation"
       ]
     },
     "ApiPassthrough":{
@@ -471,6 +580,24 @@
       "max":200,
       "min":5,
       "pattern":"arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*"
+    },
+    "AssociatedResourceArn":{
+      "type":"string",
+      "max":256,
+      "min":5,
+      "pattern":"arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}|o-[a-z0-9]{10,32}):.+"
+    },
+    "Association":{
+      "type":"structure",
+      "members":{
+        "CertificateAuthorityArn":{"shape":"Arn"},
+        "AssociatedResourceArn":{"shape":"AssociatedResourceArn"},
+        "CreatedAt":{"shape":"TStamp"}
+      }
+    },
+    "AssociationList":{
+      "type":"list",
+      "member":{"shape":"Association"}
     },
     "AuditReportId":{
       "type":"string",
@@ -493,11 +620,53 @@
         "FAILED"
       ]
     },
+    "AwsRegion":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"([a-z]+-){2,3}\\d+"
+    },
     "Base64String1To4096":{
       "type":"string",
       "max":4096,
       "min":1,
       "pattern":"(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?"
+    },
+    "BatchCreateCertificateAuthorityReplicaRequest":{
+      "type":"structure",
+      "required":[
+        "CertificateAuthorityArn",
+        "Replicas"
+      ],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"Arn"},
+        "Replicas":{"shape":"BatchCreateCertificateAuthorityReplicaRequestEntryList"}
+      }
+    },
+    "BatchCreateCertificateAuthorityReplicaRequestEntry":{
+      "type":"structure",
+      "required":[
+        "ReplicaRegion",
+        "IdempotencyToken"
+      ],
+      "members":{
+        "ReplicaRegion":{"shape":"AwsRegion"},
+        "Tags":{"shape":"TagList"},
+        "IdempotencyToken":{"shape":"ClientToken"}
+      }
+    },
+    "BatchCreateCertificateAuthorityReplicaRequestEntryList":{
+      "type":"list",
+      "member":{"shape":"BatchCreateCertificateAuthorityReplicaRequestEntry"},
+      "max":20,
+      "min":1
+    },
+    "BatchCreateCertificateAuthorityReplicaResponse":{
+      "type":"structure",
+      "members":{
+        "Successful":{"shape":"Replicas"},
+        "Failed":{"shape":"FailedReplicas"}
+      }
     },
     "Boolean":{"type":"boolean"},
     "CertificateAuthorities":{
@@ -521,7 +690,9 @@
         "RevocationConfiguration":{"shape":"RevocationConfiguration"},
         "RestorableUntil":{"shape":"TStamp"},
         "KeyStorageSecurityStandard":{"shape":"KeyStorageSecurityStandard"},
-        "UsageMode":{"shape":"CertificateAuthorityUsageMode"}
+        "UsageMode":{"shape":"CertificateAuthorityUsageMode"},
+        "ServiceAffiliation":{"shape":"ServiceAffiliation"},
+        "MultiRegionConfiguration":{"shape":"MultiRegionConfiguration"}
       }
     },
     "CertificateAuthorityConfiguration":{
@@ -561,7 +732,8 @@
       "type":"string",
       "enum":[
         "GENERAL_PURPOSE",
-        "SHORT_LIVED_CERTIFICATE"
+        "SHORT_LIVED_CERTIFICATE",
+        "SERVICE_AFFILIATED"
       ]
     },
     "CertificateBody":{"type":"string"},
@@ -589,6 +761,12 @@
       "max":20,
       "min":1
     },
+    "ClientToken":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[!-~]+"
+    },
     "CnameString":{
       "type":"string",
       "max":253,
@@ -602,11 +780,34 @@
       },
       "exception":true
     },
+    "ConflictException":{
+      "type":"structure",
+      "required":[
+        "message",
+        "resourceId"
+      ],
+      "members":{
+        "message":{"shape":"String"},
+        "resourceId":{"shape":"String"}
+      },
+      "exception":true
+    },
     "CountryCodeString":{
       "type":"string",
       "max":2,
       "min":2,
       "pattern":"[A-Za-z]{2}"
+    },
+    "CreateCertificateAuthorityAssociationRequest":{
+      "type":"structure",
+      "required":[
+        "CertificateAuthorityArn",
+        "AssociatedResourceArn"
+      ],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"Arn"},
+        "AssociatedResourceArn":{"shape":"AssociatedResourceArn"}
+      }
     },
     "CreateCertificateAuthorityAuditReportRequest":{
       "type":"structure",
@@ -628,6 +829,28 @@
         "S3Key":{"shape":"S3Key"}
       }
     },
+    "CreateCertificateAuthorityReplicaRequest":{
+      "type":"structure",
+      "required":[
+        "CertificateAuthorityArn",
+        "ReplicaRegion"
+      ],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"Arn"},
+        "ReplicaRegion":{"shape":"AwsRegion"},
+        "Tags":{"shape":"TagList"},
+        "IdempotencyToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateCertificateAuthorityReplicaResponse":{
+      "type":"structure",
+      "members":{
+        "Replica":{"shape":"Replica"}
+      }
+    },
     "CreateCertificateAuthorityRequest":{
       "type":"structure",
       "required":[
@@ -641,7 +864,8 @@
         "IdempotencyToken":{"shape":"IdempotencyToken"},
         "KeyStorageSecurityStandard":{"shape":"KeyStorageSecurityStandard"},
         "Tags":{"shape":"TagList"},
-        "UsageMode":{"shape":"CertificateAuthorityUsageMode"}
+        "UsageMode":{"shape":"CertificateAuthorityUsageMode"},
+        "ServiceAffiliation":{"shape":"ServiceAffiliation"}
       }
     },
     "CreateCertificateAuthorityResponse":{
@@ -761,6 +985,17 @@
       "min":0,
       "pattern":"([0-2])\\.([0-9]|([0-3][0-9]))((\\.([0-9]+)){0,126})"
     },
+    "DeleteCertificateAuthorityAssociationRequest":{
+      "type":"structure",
+      "required":[
+        "CertificateAuthorityArn",
+        "AssociatedResourceArn"
+      ],
+      "members":{
+        "CertificateAuthorityArn":{"shape":"Arn"},
+        "AssociatedResourceArn":{"shape":"AssociatedResourceArn"}
+      }
+    },
     "DeleteCertificateAuthorityRequest":{
       "type":"structure",
       "required":["CertificateAuthorityArn"],
@@ -865,6 +1100,23 @@
         "SubjectAlternativeNames":{"shape":"GeneralNameList"},
         "CustomExtensions":{"shape":"CustomExtensionList"}
       }
+    },
+    "FailedReplica":{
+      "type":"structure",
+      "required":[
+        "Region",
+        "FailureReason",
+        "Message"
+      ],
+      "members":{
+        "Region":{"shape":"AwsRegion"},
+        "FailureReason":{"shape":"ReplicaFailureReason"},
+        "Message":{"shape":"String"}
+      }
+    },
+    "FailedReplicas":{
+      "type":"list",
+      "member":{"shape":"FailedReplica"}
     },
     "FailureReason":{
       "type":"string",
@@ -1040,14 +1292,24 @@
         "TemplateArn":{"shape":"Arn"},
         "Validity":{"shape":"Validity"},
         "ValidityNotBefore":{"shape":"Validity"},
-        "IdempotencyToken":{"shape":"IdempotencyToken"}
+        "IdempotencyToken":{"shape":"IdempotencyToken"},
+        "ReturnValues":{"shape":"IssueCertificateReturnValue"}
       }
     },
     "IssueCertificateResponse":{
       "type":"structure",
       "members":{
-        "CertificateArn":{"shape":"Arn"}
+        "CertificateArn":{"shape":"Arn"},
+        "Certificate":{"shape":"CertificateBody"},
+        "CertificateChain":{"shape":"CertificateChain"}
       }
+    },
+    "IssueCertificateReturnValue":{
+      "type":"string",
+      "enum":[
+        "ARN",
+        "CERTIFICATE"
+      ]
     },
     "KeyAlgorithm":{
       "type":"string",
@@ -1108,6 +1370,39 @@
         "CertificateAuthorities":{"shape":"CertificateAuthorities"}
       }
     },
+    "ListCertificateAuthorityAssociationsRequest":{
+      "type":"structure",
+      "required":["CertificateAuthorityArn"],
+      "members":{
+        "MaxResults":{"shape":"MaxResults"},
+        "NextToken":{"shape":"NextToken"},
+        "CertificateAuthorityArn":{"shape":"Arn"}
+      }
+    },
+    "ListCertificateAuthorityAssociationsResponse":{
+      "type":"structure",
+      "members":{
+        "NextToken":{"shape":"NextToken"},
+        "Associations":{"shape":"AssociationList"},
+        "ServiceAffiliation":{"shape":"ServiceAffiliation"}
+      }
+    },
+    "ListCertificateAuthorityReplicasRequest":{
+      "type":"structure",
+      "required":["CertificateAuthorityArn"],
+      "members":{
+        "MaxResults":{"shape":"MaxResults"},
+        "NextToken":{"shape":"NextToken"},
+        "CertificateAuthorityArn":{"shape":"Arn"}
+      }
+    },
+    "ListCertificateAuthorityReplicasResponse":{
+      "type":"structure",
+      "members":{
+        "NextToken":{"shape":"NextToken"},
+        "Replicas":{"shape":"Replicas"}
+      }
+    },
     "ListPermissionsRequest":{
       "type":"structure",
       "required":["CertificateAuthorityArn"],
@@ -1166,6 +1461,19 @@
       "box":true,
       "max":1000,
       "min":1
+    },
+    "MultiRegionConfiguration":{
+      "type":"structure",
+      "members":{
+        "MultiRegionType":{"shape":"MultiRegionType"}
+      }
+    },
+    "MultiRegionType":{
+      "type":"string",
+      "enum":[
+        "PRIMARY",
+        "REPLICA"
+      ]
     },
     "NextToken":{
       "type":"string",
@@ -1281,6 +1589,30 @@
         "CpsUri":{"shape":"String256"}
       }
     },
+    "Replica":{
+      "type":"structure",
+      "members":{
+        "Arn":{"shape":"Arn"},
+        "Region":{"shape":"AwsRegion"},
+        "Status":{"shape":"CertificateAuthorityStatus"},
+        "FailureReason":{"shape":"FailureReason"}
+      }
+    },
+    "ReplicaFailureReason":{
+      "type":"string",
+      "enum":[
+        "REQUEST_TIMED_OUT",
+        "LIMIT_EXCEEDED",
+        "INVALID_TAG",
+        "CONFLICT",
+        "REQUEST_IN_PROGRESS",
+        "OTHER"
+      ]
+    },
+    "Replicas":{
+      "type":"list",
+      "member":{"shape":"Replica"}
+    },
     "RequestAlreadyProcessedException":{
       "type":"structure",
       "members":{
@@ -1296,6 +1628,13 @@
       "exception":true
     },
     "RequestInProgressException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"String"}
+      },
+      "exception":true
+    },
+    "ResourceInUseException":{
       "type":"structure",
       "members":{
         "message":{"shape":"String"}
@@ -1378,6 +1717,19 @@
         "PUBLIC_READ",
         "BUCKET_OWNER_FULL_CONTROL"
       ]
+    },
+    "ServiceAffiliation":{
+      "type":"structure",
+      "required":["ServiceAffiliationCode"],
+      "members":{
+        "ServiceAffiliationCode":{"shape":"ServiceAffiliationCode"}
+      }
+    },
+    "ServiceAffiliationCode":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[A-Z][A-Z0-9_]*"
     },
     "SigningAlgorithm":{
       "type":"string",
