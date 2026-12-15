@@ -6139,6 +6139,7 @@ use Aws\AwsClient;
  *     TelephonyConfig?: array{Distributions?: list<array>, ...},
  *     SignInConfig?: array{Distributions?: list<array>, ...},
  *     AgentConfig?: array{Distributions?: list<array>, ...},
+ *     ChannelsConfig?: array{Distributions?: list<array>, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateTrafficDistributionAsync(array $args = [])
@@ -6147,6 +6148,7 @@ use Aws\AwsClient;
  *     TelephonyConfig?: array{Distributions?: list<array>, ...},
  *     SignInConfig?: array{Distributions?: list<array>, ...},
  *     AgentConfig?: array{Distributions?: list<array>, ...},
+ *     ChannelsConfig?: array{Distributions?: list<array>, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateUserConfig(array $args = [])

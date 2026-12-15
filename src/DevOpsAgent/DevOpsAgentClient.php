@@ -80,6 +80,16 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise associateServiceAsync(array $args = [])
@@ -157,6 +167,16 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result createAgentSpace(array $args = [])
@@ -926,6 +946,16 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateAssociationAsync(array $args = [])
@@ -1003,6 +1033,16 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
+ *     notificationPolicy?: array{
+ *         delivery?: 'DISABLED'|'ENABLED',
+ *         filter?: array{
+ *             priorities?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
+ *             sourceAssociationIds?: list<string>,
+ *             excludedTriageOutcomes?: list<'LINKED'|'SKIPPED'>,
+ *             ...,
+ *         },
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateBacklogTask(array $args = [])

@@ -110,6 +110,19 @@ use Aws\AwsClient;
  *             CreatedBySource?: array,
  *             ...,
  *         },
+ *         PrincipalOfferFilters?: array{
+ *             EntityId?: array,
+ *             Name?: array,
+ *             ReleaseDate?: array,
+ *             AvailabilityEndDate?: array,
+ *             BuyerAccounts?: array,
+ *             State?: array,
+ *             LastModifiedDate?: array,
+ *             TargetAgreementId?: array,
+ *             TargetAgreementIntent?: array,
+ *             AcceptanceStrategy?: array,
+ *             ...,
+ *         },
  *         ContainerProductFilters?: array{EntityId?: array, LastModifiedDate?: array, ProductTitle?: array, Visibility?: array, ...},
  *         ResaleAuthorizationFilters?: array{
  *             EntityId?: array,
@@ -173,6 +186,11 @@ use Aws\AwsClient;
  *         },
  *         OfferSort?: array{
  *             SortBy?: 'AvailabilityEndDate'|'BuyerAccounts'|'CreatedBySource'|'EntityId'|'LastModifiedDate'|'Name'|'OfferSetId'|'ProductId'|'ReleaseDate'|'ResaleAuthorizationId'|'State'|'SubsidiaryAuthorizationId'|'TargetAgreementId'|'TargetAgreementIntent'|'Targeting',
+ *             SortOrder?: 'ASCENDING'|'DESCENDING',
+ *             ...,
+ *         },
+ *         PrincipalOfferSort?: array{
+ *             SortBy?: 'AcceptanceStrategy'|'AvailabilityEndDate'|'BuyerAccounts'|'EntityId'|'LastModifiedDate'|'Name'|'ReleaseDate'|'State'|'TargetAgreementId'|'TargetAgreementIntent',
  *             SortOrder?: 'ASCENDING'|'DESCENDING',
  *             ...,
  *         },
@@ -237,6 +255,19 @@ use Aws\AwsClient;
  *             CreatedBySource?: array,
  *             ...,
  *         },
+ *         PrincipalOfferFilters?: array{
+ *             EntityId?: array,
+ *             Name?: array,
+ *             ReleaseDate?: array,
+ *             AvailabilityEndDate?: array,
+ *             BuyerAccounts?: array,
+ *             State?: array,
+ *             LastModifiedDate?: array,
+ *             TargetAgreementId?: array,
+ *             TargetAgreementIntent?: array,
+ *             AcceptanceStrategy?: array,
+ *             ...,
+ *         },
  *         ContainerProductFilters?: array{EntityId?: array, LastModifiedDate?: array, ProductTitle?: array, Visibility?: array, ...},
  *         ResaleAuthorizationFilters?: array{
  *             EntityId?: array,
@@ -300,6 +331,11 @@ use Aws\AwsClient;
  *         },
  *         OfferSort?: array{
  *             SortBy?: 'AvailabilityEndDate'|'BuyerAccounts'|'CreatedBySource'|'EntityId'|'LastModifiedDate'|'Name'|'OfferSetId'|'ProductId'|'ReleaseDate'|'ResaleAuthorizationId'|'State'|'SubsidiaryAuthorizationId'|'TargetAgreementId'|'TargetAgreementIntent'|'Targeting',
+ *             SortOrder?: 'ASCENDING'|'DESCENDING',
+ *             ...,
+ *         },
+ *         PrincipalOfferSort?: array{
+ *             SortBy?: 'AcceptanceStrategy'|'AvailabilityEndDate'|'BuyerAccounts'|'EntityId'|'LastModifiedDate'|'Name'|'ReleaseDate'|'State'|'TargetAgreementId'|'TargetAgreementIntent',
  *             SortOrder?: 'ASCENDING'|'DESCENDING',
  *             ...,
  *         },

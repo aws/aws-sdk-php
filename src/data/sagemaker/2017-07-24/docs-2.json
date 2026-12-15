@@ -8643,6 +8643,12 @@
         "ServerlessJobConfig$EvaluatorArn": "<p> The evaluator Amazon Resource Name (ARN) used as reward function or reward prompt. </p>"
       }
     },
+    "EventBusName": {
+      "base": null,
+      "refs": {
+        "PartnerAppEventBridgeConfiguration$EventBusName": "<p>The name of an event bus in the same Amazon Web Services account and Region as the SageMaker Partner AI App. Specify the name, not the ARN. SageMaker doesn't check that the event bus exists, so create the event bus and allow the app's execution role to call <code>events:PutEvents</code> on it before you specify it.</p>"
+      }
+    },
     "EventDetails": {
       "base": "<p>Detailed information about a specific event, including event metadata.</p>",
       "refs": {
@@ -17246,6 +17252,12 @@
         "CreatePartnerAppRequest$ApplicationConfig": "<p>Configuration settings for the SageMaker Partner AI App.</p>",
         "DescribePartnerAppResponse$ApplicationConfig": "<p>Configuration settings for the SageMaker Partner AI App.</p>",
         "UpdatePartnerAppRequest$ApplicationConfig": "<p>Configuration settings for the SageMaker Partner AI App.</p>"
+      }
+    },
+    "PartnerAppEventBridgeConfiguration": {
+      "base": "<p>Specifies the Amazon EventBridge event bus that a SageMaker Partner AI App publishes alert events to.</p>",
+      "refs": {
+        "PartnerAppConfig$EventBridgeConfiguration": "<p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>"
       }
     },
     "PartnerAppMaintenanceConfig": {

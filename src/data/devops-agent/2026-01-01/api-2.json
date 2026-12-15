@@ -1913,7 +1913,8 @@
         },
         "serviceId":{"shape":"ServiceId"},
         "configuration":{"shape":"ServiceConfiguration"},
-        "capabilities":{"shape":"AssociationCapabilities"}
+        "capabilities":{"shape":"AssociationCapabilities"},
+        "notificationPolicy":{"shape":"NotificationPolicy"}
       }
     },
     "AssociateServiceOutput":{
@@ -1942,7 +1943,8 @@
         "associationId":{"shape":"AssociationId"},
         "serviceId":{"shape":"ServiceId"},
         "configuration":{"shape":"ServiceConfiguration"},
-        "capabilities":{"shape":"AssociationCapabilities"}
+        "capabilities":{"shape":"AssociationCapabilities"},
+        "notificationPolicy":{"shape":"NotificationPolicy"}
       }
     },
     "AssociationCapabilities":{
@@ -4663,6 +4665,63 @@
       "max":2048,
       "min":1
     },
+    "NotificationDeliveryStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "NotificationFilter":{
+      "type":"structure",
+      "members":{
+        "priorities":{"shape":"NotificationFilterPriorityList"},
+        "sourceAssociationIds":{"shape":"NotificationFilterAssociationIdList"},
+        "excludedTriageOutcomes":{"shape":"NotificationFilterTriageOutcomeList"}
+      }
+    },
+    "NotificationFilterAssociationIdList":{
+      "type":"list",
+      "member":{"shape":"AssociationId"},
+      "max":25,
+      "min":1
+    },
+    "NotificationFilterPriority":{
+      "type":"string",
+      "enum":[
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "MINIMAL"
+      ]
+    },
+    "NotificationFilterPriorityList":{
+      "type":"list",
+      "member":{"shape":"NotificationFilterPriority"},
+      "max":5,
+      "min":1
+    },
+    "NotificationFilterTriageOutcome":{
+      "type":"string",
+      "enum":[
+        "LINKED",
+        "SKIPPED"
+      ]
+    },
+    "NotificationFilterTriageOutcomeList":{
+      "type":"list",
+      "member":{"shape":"NotificationFilterTriageOutcome"},
+      "max":2,
+      "min":1
+    },
+    "NotificationPolicy":{
+      "type":"structure",
+      "members":{
+        "delivery":{"shape":"NotificationDeliveryStatus"},
+        "filter":{"shape":"NotificationFilter"}
+      }
+    },
     "OAuthAdditionalStepDetails":{
       "type":"structure",
       "required":["authorizationUrl"],
@@ -6534,7 +6593,8 @@
           "locationName":"associationId"
         },
         "configuration":{"shape":"ServiceConfiguration"},
-        "capabilities":{"shape":"AssociationCapabilities"}
+        "capabilities":{"shape":"AssociationCapabilities"},
+        "notificationPolicy":{"shape":"NotificationPolicy"}
       }
     },
     "UpdateAssociationOutput":{

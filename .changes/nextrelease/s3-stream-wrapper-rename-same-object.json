@@ -1,7 +1,0 @@
-[
-    {
-        "type": "bugfix",
-        "category": "S3",
-        "description": "`StreamWrapper::rename()` now refuses to rename an object onto itself instead of copying it and then deleting the only copy."
-    }
-]

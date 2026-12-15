@@ -40,8 +40,8 @@
     "AppRegistryArn": {
       "base": null,
       "refs": {
-        "Application$AppRegistryArn": "<p>The Amazon Resource Name (ARN) of the Application Registry.</p>",
-        "GetApplicationInput$AppRegistryArn": "<p>The Amazon Resource Name (ARN) of the application registry.</p>"
+        "Application$AppRegistryArn": "<p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use Id or Arn instead.</p>",
+        "GetApplicationInput$AppRegistryArn": "<p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>"
       }
     },
     "Application": {

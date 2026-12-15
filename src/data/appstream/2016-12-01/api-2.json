@@ -62,8 +62,7 @@
         {"shape":"OperationNotPermittedException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"EntitlementNotFoundException"},
-        {"shape":"LimitExceededException"},
-        {"shape":"OperationNotPermittedException"}
+        {"shape":"LimitExceededException"}
       ]
     },
     "AssociateFleet":{
@@ -139,7 +138,10 @@
         {"shape":"ResourceNotAvailableException"},
         {"shape":"LimitExceededException"},
         {"shape":"InvalidAccountStatusException"},
-        {"shape":"IncompatibleImageException"}
+        {"shape":"IncompatibleImageException"},
+        {"shape":"InvalidParameterCombinationException"},
+        {"shape":"OperationNotPermittedException"},
+        {"shape":"RequestLimitExceededException"}
       ]
     },
     "CreateAppBlock":{
@@ -221,7 +223,8 @@
         {"shape":"LimitExceededException"},
         {"shape":"InvalidAccountStatusException"},
         {"shape":"OperationNotPermittedException"},
-        {"shape":"InvalidRoleException"}
+        {"shape":"InvalidRoleException"},
+        {"shape":"InvalidParameterCombinationException"}
       ]
     },
     "CreateEntitlement":{
@@ -254,7 +257,9 @@
         {"shape":"OperationNotPermittedException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"ConcurrentModificationException"},
-        {"shape":"ResourceNotAvailableException"}
+        {"shape":"ResourceNotAvailableException"},
+        {"shape":"InvalidParameterCombinationException"},
+        {"shape":"RequestLimitExceededException"}
       ]
     },
     "CreateFleet":{
@@ -311,6 +316,7 @@
       "output":{"shape":"CreateImageBuilderStreamingURLResult"},
       "errors":[
         {"shape":"OperationNotPermittedException"},
+        {"shape":"ResourceNotAvailableException"},
         {"shape":"ResourceNotFoundException"}
       ]
     },
@@ -331,7 +337,9 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"IncompatibleImageException"},
         {"shape":"DryRunOperationException"},
-        {"shape":"InvalidParameterCombinationException"}
+        {"shape":"InvalidParameterCombinationException"},
+        {"shape":"ResourceNotAvailableException"},
+        {"shape":"RequestLimitExceededException"}
       ]
     },
     "CreateStack":{
@@ -400,7 +408,10 @@
         {"shape":"ResourceAlreadyExistsException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"ConcurrentModificationException"},
-        {"shape":"IncompatibleImageException"}
+        {"shape":"IncompatibleImageException"},
+        {"shape":"InvalidParameterCombinationException"},
+        {"shape":"ResourceNotAvailableException"},
+        {"shape":"RequestLimitExceededException"}
       ]
     },
     "CreateUsageReportSubscription":{
@@ -502,7 +513,6 @@
         {"shape":"OperationNotPermittedException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"EntitlementNotFoundException"},
-        {"shape":"OperationNotPermittedException"},
         {"shape":"ConcurrentModificationException"}
       ]
     },
@@ -912,8 +922,7 @@
       "errors":[
         {"shape":"OperationNotPermittedException"},
         {"shape":"ResourceNotFoundException"},
-        {"shape":"EntitlementNotFoundException"},
-        {"shape":"OperationNotPermittedException"}
+        {"shape":"EntitlementNotFoundException"}
       ]
     },
     "DisassociateFleet":{
@@ -1101,7 +1110,10 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ConcurrentModificationException"},
         {"shape":"InvalidAccountStatusException"},
-        {"shape":"IncompatibleImageException"}
+        {"shape":"IncompatibleImageException"},
+        {"shape":"OperationNotPermittedException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"RequestLimitExceededException"}
       ]
     },
     "StartSoftwareDeploymentToImageBuilder":{
@@ -1234,6 +1246,7 @@
         {"shape":"ConcurrentModificationException"},
         {"shape":"OperationNotPermittedException"},
         {"shape":"InvalidRoleException"},
+        {"shape":"InvalidParameterCombinationException"},
         {"shape":"IncompatibleImageException"}
       ]
     },
@@ -1499,6 +1512,10 @@
         "AppBlockErrors":{"shape":"ErrorDetailsList"}
       }
     },
+    "AppBlockArn":{
+      "type":"string",
+      "pattern":"^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}"
+    },
     "AppBlockBuilder":{
       "type":"structure",
       "required":[
@@ -1534,7 +1551,7 @@
         "AppBlockBuilderName"
       ],
       "members":{
-        "AppBlockArn":{"shape":"Arn"},
+        "AppBlockArn":{"shape":"AppBlockArn"},
         "AppBlockBuilderName":{"shape":"Name"}
       }
     },
@@ -1632,7 +1649,7 @@
         "WorkingDirectory":{"shape":"String"},
         "Description":{"shape":"String"},
         "Arn":{"shape":"Arn"},
-        "AppBlockArn":{"shape":"Arn"},
+        "AppBlockArn":{"shape":"AppBlockArn"},
         "IconS3Location":{"shape":"S3Location"},
         "Platforms":{"shape":"Platforms"},
         "InstanceFamilies":{"shape":"StringList"},
@@ -1725,7 +1742,7 @@
         "AppBlockBuilderName"
       ],
       "members":{
-        "AppBlockArn":{"shape":"Arn"},
+        "AppBlockArn":{"shape":"AppBlockArn"},
         "AppBlockBuilderName":{"shape":"Name"}
       }
     },
@@ -2005,7 +2022,7 @@
         "LaunchParameters":{"shape":"String"},
         "Platforms":{"shape":"Platforms"},
         "InstanceFamilies":{"shape":"StringList"},
-        "AppBlockArn":{"shape":"Arn"},
+        "AppBlockArn":{"shape":"AppBlockArn"},
         "Tags":{"shape":"Tags"}
       }
     },
@@ -2106,8 +2123,8 @@
         "UsbDeviceFilterStrings":{"shape":"UsbDeviceFilterStrings"},
         "SessionScriptS3Location":{"shape":"S3Location"},
         "MaxSessionsPerInstance":{"shape":"Integer"},
-        "RootVolumeConfig":{"shape":"VolumeConfig"},
-        "DisableIMDSV1":{"shape":"BooleanObject"}
+        "DisableIMDSV1":{"shape":"BooleanObject"},
+        "RootVolumeConfig":{"shape":"VolumeConfig"}
       }
     },
     "CreateFleetResult":{
@@ -2137,9 +2154,9 @@
         "Tags":{"shape":"Tags"},
         "AccessEndpoints":{"shape":"AccessEndpointList"},
         "RootVolumeConfig":{"shape":"VolumeConfig"},
+        "DisableIMDSV1":{"shape":"BooleanObject"},
         "SoftwaresToInstall":{"shape":"StringList"},
         "SoftwaresToUninstall":{"shape":"StringList"},
-        "DisableIMDSV1":{"shape":"BooleanObject"},
         "AgentAccessConfig":{"shape":"ImageBuilderAgentAccessConfig"}
       }
     },
@@ -2206,7 +2223,8 @@
         "ContentRedirection":{"shape":"ContentRedirection"},
         "WebAuthnRedirection":{"shape":"WebAuthnRedirection"},
         "AgentAccessConfig":{"shape":"AgentAccessConfig"},
-        "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"}
+        "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"},
+        "NetworkOptimizerConfiguration":{"shape":"NetworkOptimizerConfiguration"}
       }
     },
     "CreateStackResult":{
@@ -2472,7 +2490,7 @@
     "DescribeAppBlockBuilderAppBlockAssociationsRequest":{
       "type":"structure",
       "members":{
-        "AppBlockArn":{"shape":"Arn"},
+        "AppBlockArn":{"shape":"AppBlockArn"},
         "AppBlockBuilderName":{"shape":"Name"},
         "MaxResults":{"shape":"Integer"},
         "NextToken":{"shape":"String"}
@@ -2824,7 +2842,7 @@
         "AppBlockBuilderName"
       ],
       "members":{
-        "AppBlockArn":{"shape":"Arn"},
+        "AppBlockArn":{"shape":"AppBlockArn"},
         "AppBlockBuilderName":{"shape":"Name"}
       }
     },
@@ -2949,7 +2967,7 @@
     "EmbedHostDomains":{
       "type":"list",
       "member":{"shape":"EmbedHostDomain"},
-      "max":20,
+      "max":3000,
       "min":1
     },
     "EnableUserRequest":{
@@ -3160,8 +3178,8 @@
         "UsbDeviceFilterStrings":{"shape":"UsbDeviceFilterStrings"},
         "SessionScriptS3Location":{"shape":"S3Location"},
         "MaxSessionsPerInstance":{"shape":"Integer"},
-        "RootVolumeConfig":{"shape":"VolumeConfig"},
-        "DisableIMDSV1":{"shape":"BooleanObject"}
+        "DisableIMDSV1":{"shape":"BooleanObject"},
+        "RootVolumeConfig":{"shape":"VolumeConfig"}
       }
     },
     "FleetAttribute":{
@@ -3207,6 +3225,8 @@
         "SECURITY_GROUPS_NOT_FOUND",
         "IGW_NOT_ATTACHED",
         "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION",
+        "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ",
+        "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR",
         "FLEET_STOPPED",
         "FLEET_INSTANCE_PROVISIONING_FAILURE",
         "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND",
@@ -3281,14 +3301,15 @@
         "PublicBaseImageReleasedDate":{"shape":"Timestamp"},
         "AppstreamAgentVersion":{"shape":"AppstreamAgentVersion"},
         "ImagePermissions":{"shape":"ImagePermissions"},
+        "RootVolumeConfig":{"shape":"VolumeConfig"},
         "ImageErrors":{"shape":"ResourceErrors"},
         "LatestAppstreamAgentVersion":{"shape":"LatestAppstreamAgentVersion"},
         "SupportedInstanceFamilies":{"shape":"StringList"},
         "DynamicAppProvidersEnabled":{"shape":"DynamicAppProvidersEnabled"},
         "ImageSharedWithOthers":{"shape":"ImageSharedWithOthers"},
-        "ManagedSoftwareIncluded":{"shape":"Boolean"},
         "ImageType":{"shape":"ImageType"},
-        "ImageSoftwareMetadata":{"shape":"ImageSoftwareMetadata"}
+        "ImageSoftwareMetadata":{"shape":"ImageSoftwareMetadata"},
+        "ManagedSoftwareIncluded":{"shape":"Boolean"}
       }
     },
     "ImageBuilder":{
@@ -3314,8 +3335,8 @@
         "AppstreamAgentVersion":{"shape":"AppstreamAgentVersion"},
         "AccessEndpoints":{"shape":"AccessEndpointList"},
         "RootVolumeConfig":{"shape":"VolumeConfig"},
-        "LatestAppstreamAgentVersion":{"shape":"LatestAppstreamAgentVersion"},
         "DisableIMDSV1":{"shape":"BooleanObject"},
+        "LatestAppstreamAgentVersion":{"shape":"LatestAppstreamAgentVersion"},
         "AgentAccessConfig":{"shape":"ImageBuilderAgentAccessConfig"}
       }
     },
@@ -3657,6 +3678,20 @@
         "EniId":{"shape":"String"}
       }
     },
+    "NetworkOptimizerConfiguration":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"NetworkOptimizerStatus"}
+      }
+    },
+    "NetworkOptimizerStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
     "NvidiaGridDriverVersion":{
       "type":"string",
       "max":32,
@@ -3979,7 +4014,8 @@
         "ContentRedirection":{"shape":"ContentRedirection"},
         "WebAuthnRedirection":{"shape":"WebAuthnRedirection"},
         "AgentAccessConfig":{"shape":"AgentAccessConfig"},
-        "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"}
+        "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"},
+        "NetworkOptimizerConfiguration":{"shape":"NetworkOptimizerConfiguration"}
       }
     },
     "StackAttribute":{
@@ -4000,8 +4036,9 @@
         "CONTENT_REDIRECTION",
         "WEB_AUTHN_REDIRECTION",
         "AGENT_ACCESS_CONFIG",
+        "AGENT_ACCESS_CONFIG_KMS_KEY_ARN",
         "STORAGE_CONNECTOR_AUTHENTICATION",
-        "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
+        "NETWORK_OPTIMIZER_CONFIGURATION"
       ]
     },
     "StackAttributes":{
@@ -4340,7 +4377,7 @@
         "LaunchPath":{"shape":"String"},
         "WorkingDirectory":{"shape":"String"},
         "LaunchParameters":{"shape":"String"},
-        "AppBlockArn":{"shape":"Arn"},
+        "AppBlockArn":{"shape":"AppBlockArn"},
         "AttributesToDelete":{"shape":"ApplicationAttributes"}
       }
     },
@@ -4414,8 +4451,8 @@
         "UsbDeviceFilterStrings":{"shape":"UsbDeviceFilterStrings"},
         "SessionScriptS3Location":{"shape":"S3Location"},
         "MaxSessionsPerInstance":{"shape":"Integer"},
-        "RootVolumeConfig":{"shape":"VolumeConfig"},
-        "DisableIMDSV1":{"shape":"BooleanObject"}
+        "DisableIMDSV1":{"shape":"BooleanObject"},
+        "RootVolumeConfig":{"shape":"VolumeConfig"}
       }
     },
     "UpdateFleetResult":{
@@ -4481,7 +4518,8 @@
         "ContentRedirection":{"shape":"ContentRedirection"},
         "WebAuthnRedirection":{"shape":"WebAuthnRedirection"},
         "AgentAccessConfig":{"shape":"AgentAccessConfigForUpdate"},
-        "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"}
+        "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"},
+        "NetworkOptimizerConfiguration":{"shape":"NetworkOptimizerConfiguration"}
       }
     },
     "UpdateStackResult":{

@@ -5819,7 +5819,8 @@
         "available",
         "deleting",
         "modifying",
-        "incompatible-restore"
+        "incompatible-restore",
+        "upgrading"
       ]
     },
     "DBClusterIdentifier":{
@@ -11618,6 +11619,7 @@
         "EngineLifecycleSupport":{"shape":"String"},
         "AdditionalStorageVolumes":{"shape":"AdditionalStorageVolumesList"},
         "TagSpecifications":{"shape":"TagSpecificationList"},
+        "KmsKeyId":{"shape":"String"},
         "ManageMasterUserPassword":{"shape":"BooleanOptional"},
         "MasterUserSecretKmsKeyId":{"shape":"String"}
       }
@@ -11758,6 +11760,7 @@
         "EngineLifecycleSupport":{"shape":"String"},
         "AdditionalStorageVolumes":{"shape":"AdditionalStorageVolumesList"},
         "TagSpecifications":{"shape":"TagSpecificationList"},
+        "KmsKeyId":{"shape":"String"},
         "ManageMasterUserPassword":{"shape":"BooleanOptional"},
         "MasterUserSecretKmsKeyId":{"shape":"String"}
       }

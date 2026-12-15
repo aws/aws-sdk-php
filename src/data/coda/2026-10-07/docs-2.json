@@ -1,0 +1,1238 @@
+{
+  "version": "2.0",
+  "service": "<p>Amazon Web Services IAM CODA lets a service provider obtain scoped access to a customer's Amazon Web Services accounts with the customer's approval. A service provider uses this API to define capabilities (permission templates, or entitlements that provision no IAM role), bundle them into packages, and offer a package as a delegation to a customer account, or to an organization or organizational units (OUs) in Organizations. The customer uses the same API to accept or reject the delegation. After acceptance, IAM CODA creates a capability grant for each capability in the package in each account that the delegation covers (a linked account), and associates the grants with an access group. An operator is a principal that the access group's resource policy allows to use the grants. To use a grant, an operator calls the IssueGrantContext operation of IAM CODA Access and presents the returned grant context to the STS AssumeRole operation. IAM CODA does not issue credentials.</p>",
+  "operations": {
+    "AcceptDelegation": "<p>Accepts a delegation that was offered to your account or organization. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>ACCEPTED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p> <p>You must have permission to create and view CloudFormation stacks and stack sets and to create the IAM CODA service-linked role in the target account. For an organization or OU target, you must call from the organization's management account and have permission to view the organization, list the accounts in each OU, and activate trusted access for CloudFormation StackSets, which this operation activates if it is not active. If provisioning cannot start, the operation fails with <code>ValidationException</code> or <code>ConflictException</code>. If acceptance would exceed the service provider's quota for active delegations, the operation fails with <code>ServiceQuotaExceededException</code>. In all cases, the delegation remains <code>REQUESTED</code>.</p> <p>After acceptance, IAM CODA creates a capability grant for each capability in the delegated package in each account that the delegation covers, and associates the grants with the delegation's default access group.</p>",
+    "AcceptDelegationRenewal": "<p>Accepts a pending renewal and changes the delegation's expiration to its <code>ProposedExpiresAt</code> value. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has a pending renewal. Otherwise, the operation fails with <code>ConflictException</code>.</p>",
+    "AssociateCapabilityGrant": "<p>Associates a capability grant with an access group. The capability grant must be <code>ACTIVE</code>.</p>",
+    "CancelDelegation": "<p>Cancels a delegation that you offered. Only the service provider that created the delegation can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>CANCELLED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>",
+    "CreateAccessGroup": "<p>Creates an access group. The default resource policy of the access group allows principals in your account to call the IssueGrantContext operation of IAM CODA Access if their identity-based policies also allow it.</p>",
+    "CreateCapability": "<p>Creates a capability: a permission template that you can bundle in a package and delegate. If the request would exceed your quota for capabilities, the operation fails with <code>ServiceQuotaExceededException</code>.</p>",
+    "CreateDelegation": "<p>Offers a package of capabilities to a customer account, or to an organization or organizational units (OUs) in Organizations. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with <code>AccessDeniedException</code>. The delegation starts in <code>REQUESTED</code> status. If the customer does not accept or reject it within 7 days, it moves to <code>REQUEST_EXPIRED</code>. If the request would exceed your quota for pending delegations, or for the rate of delegations offered to the same target account, the operation fails with <code>ServiceQuotaExceededException</code>.</p>",
+    "CreateDelegationRenewal": "<p>Proposes a new expiration date for a delegation. Only the service provider that created the delegation can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has no pending renewal. Otherwise, the operation fails with <code>ConflictException</code>. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with <code>AccessDeniedException</code>.</p> <p>The customer responds with AcceptDelegationRenewal or RejectDelegationRenewal. While the renewal is pending, the delegation's <code>RenewalStatus</code> is <code>PENDING_RENEWAL</code> and its <code>Status</code> does not change. You cannot replace a pending renewal; propose a new one after the customer accepts or rejects it.</p>",
+    "CreatePackage": "<p>Creates a package bundling one or more capabilities.</p>",
+    "DeleteAccessGroup": "<p>Deletes the specified access group. If capability grants are associated with the access group, or a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>.</p>",
+    "DeleteCapability": "<p>Deletes the specified capability. If a package includes the capability, or a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>. You cannot delete an Amazon Web Services managed capability.</p>",
+    "DeletePackage": "<p>Deletes the specified package. If a delegation in <code>REQUESTED</code>, <code>ACCEPTED</code>, or <code>SUSPENDED</code> status references it, the operation fails with <code>ConflictException</code>.</p>",
+    "DisassociateCapabilityGrant": "<p>Disassociates a capability grant from an access group. If the capability grant is not associated with the access group, the operation fails with <code>ResourceNotFoundException</code>.</p>",
+    "GetAccessGroup": "<p>Returns the specified access group.</p>",
+    "GetAccessGroupPolicy": "<p>Returns the resource policy of the specified access group.</p>",
+    "GetCapability": "<p>Returns the specified capability.</p>",
+    "GetCapabilityGrant": "<p>Returns the specified capability grant.</p>",
+    "GetDelegation": "<p>Returns the specified delegation, including the permissions that each capability provisions.</p>",
+    "GetLinkedAccount": "<p>Returns the specified linked account.</p>",
+    "GetPackage": "<p>Returns the specified package.</p>",
+    "GetSettings": "<p>Returns the settings of your service provider account, including the session context mapping.</p>",
+    "ListAccessGroups": "<p>Lists your access groups.</p>",
+    "ListCapabilities": "<p>Lists your capabilities or Amazon Web Services managed capabilities.</p>",
+    "ListCapabilityGrants": "<p>Lists your capability grants. The target account of a delegation can list that delegation's grants; see <code>CapabilityArn</code>.</p>",
+    "ListDelegations": "<p>Lists the delegations that you offered (<code>OUTGOING</code>) or that target your account (<code>INCOMING</code>).</p>",
+    "ListLinkedAccounts": "<p>Lists your linked accounts, which are the accounts that you have capability grants for.</p>",
+    "ListPackages": "<p>Lists your packages.</p>",
+    "ListTagsForResource": "<p>Lists the tags attached to the specified resource.</p>",
+    "PutAccessGroupPolicy": "<p>Sets the resource policy of the specified access group. The change can take a short time to apply to calls to the IssueGrantContext operation of IAM CODA Access.</p> <p>An empty policy document resets the access group to its default policy, which allows principals in the owning account to call that operation if their identity-based policies also allow it.</p>",
+    "RejectDelegation": "<p>Rejects a delegation that was offered to your account or organization. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>REQUESTED</code>. If the delegation is already <code>REJECTED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>",
+    "RejectDelegationRenewal": "<p>Rejects a pending renewal. The delegation keeps its current <code>ExpiresAt</code> value. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>ACCEPTED</code> and has a pending renewal. Otherwise, the operation fails with <code>ConflictException</code>.</p>",
+    "RevokeDelegation": "<p>Revokes a delegation. Only the service provider that created the delegation or the customer that it targets can call this operation, and only while the delegation is <code>ACCEPTED</code>. If the delegation is already <code>REVOKED</code>, the operation returns it unchanged. For any other status, the operation fails with <code>ConflictException</code>.</p>",
+    "TagResource": "<p>Adds or overwrites tags on the specified resource.</p>",
+    "UntagResource": "<p>Removes the specified tags from the specified resource.</p>",
+    "UpdateAccessGroup": "<p>Updates the name or description of the specified access group.</p>",
+    "UpdateLinkedAccount": "<p>Updates the display name of the specified linked account.</p>",
+    "UpdateSettings": "<p>Replaces the session context mapping of your service provider account. The operation replaces the entire mapping.</p>"
+  },
+  "shapes": {
+    "AcceptDelegationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "AcceptDelegationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "AcceptDelegationRenewalInput": {
+      "base": null,
+      "refs": {}
+    },
+    "AcceptDelegationRenewalOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "AccessDeniedException": {
+      "base": "<p>You don't have permission to perform this action.</p>",
+      "refs": {}
+    },
+    "AccessGroupArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an access group. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:access-group/exampleaccessgroup1</code> </p>",
+      "refs": {
+        "AccessGroupDetail$AccessGroupArn": "<p>The ARN of the access group.</p>",
+        "AccessGroupSummary$AccessGroupArn": "<p>The ARN of the access group.</p>",
+        "AssociateCapabilityGrantInput$AccessGroupArn": "<p>The ARN of the access group to associate the capability grant with.</p>",
+        "CreateDelegationInput$DefaultAccessGroupArn": "<p>The ARN of the access group that capability grants are associated with when the delegation is accepted. You must own the access group.</p>",
+        "DelegationDetail$DefaultAccessGroupArn": "<p>The ARN of the access group that capability grants are associated with when the delegation is accepted. This member is returned only to the service provider that created the delegation.</p>",
+        "DeleteAccessGroupInput$AccessGroupArn": "<p>The ARN of the access group to delete.</p>",
+        "DisassociateCapabilityGrantInput$AccessGroupArn": "<p>The ARN of the access group to disassociate the capability grant from.</p>",
+        "GetAccessGroupInput$AccessGroupArn": "<p>The ARN of the access group to return.</p>",
+        "GetAccessGroupPolicyInput$AccessGroupArn": "<p>The ARN of the access group whose resource policy to return.</p>",
+        "PutAccessGroupPolicyInput$AccessGroupArn": "<p>The ARN of the access group whose resource policy to set.</p>",
+        "UpdateAccessGroupInput$AccessGroupArn": "<p>The ARN of the access group to update.</p>"
+      }
+    },
+    "AccessGroupDetail": {
+      "base": "<p>An access group. The resource policy of an access group controls which principals can call the IssueGrantContext operation of IAM CODA Access for the capability grants associated with it. To get the resource policy, call GetAccessGroupPolicy.</p>",
+      "refs": {
+        "CreateAccessGroupOutput$AccessGroup": "<p>The created access group.</p>",
+        "GetAccessGroupOutput$AccessGroup": "<p>The access group.</p>",
+        "UpdateAccessGroupOutput$AccessGroup": "<p>The updated access group.</p>"
+      }
+    },
+    "AccessGroupName": {
+      "base": "<p>The name of an access group, with no control characters.</p>",
+      "refs": {
+        "AccessGroupDetail$Name": "<p>The name of the access group.</p>",
+        "AccessGroupSummary$Name": "<p>The name of the access group.</p>",
+        "CreateAccessGroupInput$Name": "<p>The name of the access group. Names do not have to be unique.</p>",
+        "UpdateAccessGroupInput$Name": "<p>The new name of the access group. If you do not specify this parameter, the name does not change.</p>"
+      }
+    },
+    "AccessGroupSummary": {
+      "base": "<p>An access group as returned by ListAccessGroups. For full detail, call GetAccessGroup.</p>",
+      "refs": {
+        "AccessGroupSummaryList$member": null
+      }
+    },
+    "AccessGroupSummaryList": {
+      "base": null,
+      "refs": {
+        "ListAccessGroupsOutput$AccessGroups": "<p>A list of access groups.</p>"
+      }
+    },
+    "AccountId": {
+      "base": "<p>A 12-digit Amazon Web Services account ID.</p>",
+      "refs": {
+        "DelegationDetail$TargetAccountId": "<p>The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's <code>Target</code>.</p>",
+        "DelegationSummary$TargetAccountId": "<p>The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's <code>Target</code>.</p>",
+        "DelegationTarget$Account": "<p>A single customer account.</p>",
+        "DelegationTransition$TargetAccountId": "<p>The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's <code>Target</code>.</p>",
+        "OrganizationTarget$ManagementAccountId": "<p>The account ID of the organization's management account. The delegation can be accepted only from this account.</p>",
+        "OrganizationalUnitsTarget$ManagementAccountId": "<p>The account ID of the organization's management account. The delegation can be accepted only from this account.</p>"
+      }
+    },
+    "Arn": {
+      "base": "<p>The ARN of an IAM CODA resource. The account segment of the ARN identifies the owner: <code>aws</code> for an Amazon Web Services managed resource, or a 12-digit account ID for a resource that a service provider owns. Tagging operations fail for an ARN whose account segment is not an account ID.</p>",
+      "refs": {
+        "ListTagsForResourceInput$ResourceArn": "<p>The ARN of the resource whose tags to return.</p>",
+        "TagResourceInput$ResourceArn": "<p>The ARN of the resource to tag.</p>",
+        "UntagResourceInput$ResourceArn": "<p>The ARN of the resource to untag.</p>"
+      }
+    },
+    "AssociateCapabilityGrantInput": {
+      "base": null,
+      "refs": {}
+    },
+    "AssociateCapabilityGrantOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "Boolean": {
+      "base": null,
+      "refs": {
+        "CapabilityParameterDefinition$IsRequired": "<p>Specifies whether a value for the parameter is required.</p>"
+      }
+    },
+    "CancelDelegationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CancelDelegationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "CapabilityArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a capability. The account segment of the ARN identifies the owner: <code>aws</code> for an Amazon Web Services managed capability, or a 12-digit account ID for a capability that a service provider owns. Examples: <code>arn:aws:coda::aws:capability/awsexamplecapability1</code> and <code>arn:aws:coda::111122223333:capability/examplecapability1</code> </p>",
+      "refs": {
+        "CapabilityArnList$member": null,
+        "CapabilityDetail$CapabilityArn": "<p>The ARN of the capability.</p>",
+        "CapabilityGrantDetail$CapabilityArn": "<p>The ARN of the capability that the grant was issued against.</p>",
+        "CapabilityGrantSummary$CapabilityArn": "<p>The ARN of the capability that the grant was issued against.</p>",
+        "CapabilitySummary$CapabilityArn": "<p>The ARN of the capability.</p>",
+        "DelegationCapability$CapabilityArn": "<p>The ARN of the capability.</p>",
+        "DelegationCapabilityParameter$CapabilityArn": "<p>The ARN of the capability that the entry applies to.</p>",
+        "DeleteCapabilityInput$CapabilityArn": "<p>The ARN of the capability to delete.</p>",
+        "GetCapabilityInput$CapabilityArn": "<p>The ARN of the capability to return.</p>"
+      }
+    },
+    "CapabilityArnList": {
+      "base": "<p>The ARNs of the capabilities bundled in a package.</p>",
+      "refs": {
+        "CreatePackageInput$CapabilityArns": "<p>The ARNs of the capabilities to bundle.</p>",
+        "PackageDetail$CapabilityArns": "<p>The ARNs of the capabilities bundled in the package.</p>",
+        "PackageSummary$CapabilityArns": "<p>The ARNs of the capabilities bundled in the package.</p>"
+      }
+    },
+    "CapabilityDetail": {
+      "base": "<p>A permission template that a service provider can delegate to a customer's accounts. A <code>DELEGATION_AND_ACCESS</code> capability provisions an IAM role; a <code>DELEGATION_ONLY</code> capability does not. A capability cannot be changed after creation.</p>",
+      "refs": {
+        "CreateCapabilityOutput$Capability": "<p>The created capability.</p>",
+        "GetCapabilityOutput$Capability": "<p>The capability.</p>"
+      }
+    },
+    "CapabilityGrantArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a capability grant. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:capability-grant/examplecapabilitygrant1</code> </p>",
+      "refs": {
+        "AssociateCapabilityGrantInput$CapabilityGrantArn": "<p>The ARN of the capability grant to associate.</p>",
+        "CapabilityGrantDetail$CapabilityGrantArn": "<p>The ARN of the grant.</p>",
+        "CapabilityGrantSummary$CapabilityGrantArn": "<p>The ARN of the grant.</p>",
+        "DisassociateCapabilityGrantInput$CapabilityGrantArn": "<p>The ARN of the capability grant to disassociate.</p>",
+        "GetCapabilityGrantInput$CapabilityGrantArn": "<p>The ARN of the capability grant to return.</p>"
+      }
+    },
+    "CapabilityGrantDetail": {
+      "base": "<p>A capability grant for one capability of an accepted delegation in one linked account. A <code>DELEGATION_AND_ACCESS</code> grant has an IAM role in the linked account; a <code>DELEGATION_ONLY</code> grant is an entitlement with no role.</p>",
+      "refs": {
+        "GetCapabilityGrantOutput$CapabilityGrant": "<p>The capability grant.</p>"
+      }
+    },
+    "CapabilityGrantSummary": {
+      "base": "<p>A capability grant as returned by ListCapabilityGrants. For full detail, call GetCapabilityGrant.</p>",
+      "refs": {
+        "CapabilityGrantSummaryList$member": null
+      }
+    },
+    "CapabilityGrantSummaryList": {
+      "base": null,
+      "refs": {
+        "ListCapabilityGrantsOutput$CapabilityGrants": "<p>A list of capability grants.</p>"
+      }
+    },
+    "CapabilityName": {
+      "base": "<p>The name of a capability, with no control characters.</p>",
+      "refs": {
+        "CapabilityDetail$Name": "<p>The name of the capability.</p>",
+        "CapabilitySummary$Name": "<p>The name of the capability.</p>",
+        "CreateCapabilityInput$Name": "<p>The name of the capability. Names do not have to be unique.</p>",
+        "DelegationCapability$CapabilityName": "<p>The name of the capability as it was when the delegation was created.</p>"
+      }
+    },
+    "CapabilityParameterDefinition": {
+      "base": "<p>A parameter that a capability accepts when it is delegated.</p>",
+      "refs": {
+        "CapabilityParameterDefinitionList$member": null
+      }
+    },
+    "CapabilityParameterDefinitionList": {
+      "base": null,
+      "refs": {
+        "CapabilityDetail$ParameterDefinitions": "<p>The parameters that the capability accepts.</p>",
+        "CreateCapabilityInput$ParameterDefinitions": "<p>The parameters that the capability accepts.</p>"
+      }
+    },
+    "CapabilityParameterValue": {
+      "base": "<p>A value supplied for a capability parameter. Letters, digits, spaces, and <code>_ . , @ / = + -</code> are allowed.</p>",
+      "refs": {
+        "ParameterValue$Value": "<p>The value of the parameter, which must match the parameter's declared type.</p>"
+      }
+    },
+    "CapabilitySummary": {
+      "base": "<p>A capability as returned by ListCapabilities. For full detail, call GetCapability.</p>",
+      "refs": {
+        "CapabilitySummaryList$member": null
+      }
+    },
+    "CapabilitySummaryList": {
+      "base": null,
+      "refs": {
+        "ListCapabilitiesOutput$Capabilities": "<p>A list of capabilities.</p>"
+      }
+    },
+    "CapabilityType": {
+      "base": "<p>The type of a capability: <code>DELEGATION_AND_ACCESS</code>, which provisions an IAM role, or <code>DELEGATION_ONLY</code>, which does not.</p>",
+      "refs": {
+        "CapabilityDetail$Type": "<p>The type of the capability.</p>",
+        "CapabilitySummary$Type": "<p>The type of the capability.</p>",
+        "CapabilityTypeFilter$Value": "<p>The type to compare with. If the condition has no value, the request fails.</p>",
+        "CreateCapabilityInput$Type": "<p>The type of the capability. A <code>DELEGATION_AND_ACCESS</code> capability must specify <code>ManagedPolicyArns</code>, <code>PolicyDocument</code>, or both. A <code>DELEGATION_ONLY</code> capability cannot specify <code>DefaultRoleName</code>, <code>ManagedPolicyArns</code>, or <code>PolicyDocument</code>.</p>"
+      }
+    },
+    "CapabilityTypeFilter": {
+      "base": "<p>A list filter condition on the type of a capability.</p>",
+      "refs": {
+        "CapabilityTypeFilterList$member": null
+      }
+    },
+    "CapabilityTypeFilterList": {
+      "base": "<p>The conditions of a list filter on the type of a capability.</p>",
+      "refs": {
+        "ListCapabilitiesInput$Type": "<p>A filter that returns only capabilities of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>"
+      }
+    },
+    "ClientToken": {
+      "base": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token and parameters, IAM CODA returns the original result. If you retry it with different parameters, the request fails with <code>ValidationException</code>. If the original request is still in progress, the request fails with <code>ConflictException</code>.</p>",
+      "refs": {
+        "AcceptDelegationInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "AcceptDelegationRenewalInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "AssociateCapabilityGrantInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CancelDelegationInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CreateAccessGroupInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CreateCapabilityInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CreateDelegationInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CreateDelegationRenewalInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "CreatePackageInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "DeleteAccessGroupInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "DeleteCapabilityInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "DeletePackageInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "DisassociateCapabilityGrantInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "PutAccessGroupPolicyInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "RejectDelegationInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "RejectDelegationRenewalInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "RevokeDelegationInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "TagResourceInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "UntagResourceInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "UpdateAccessGroupInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "UpdateLinkedAccountInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>",
+        "UpdateSettingsInput$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"
+      }
+    },
+    "ConflictException": {
+      "base": "<p>The request was rejected because it conflicts with the current state of the resource.</p>",
+      "refs": {}
+    },
+    "CreateAccessGroupInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAccessGroupOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateCapabilityInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateCapabilityOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDelegationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDelegationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDelegationRenewalInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateDelegationRenewalOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreatePackageInput": {
+      "base": null,
+      "refs": {}
+    },
+    "CreatePackageOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DelegationAcknowledgment": {
+      "base": "<p>An acknowledgment that the customer makes when accepting a delegation.</p>",
+      "refs": {
+        "DelegationAcknowledgmentList$member": null
+      }
+    },
+    "DelegationAcknowledgmentList": {
+      "base": "<p>The acknowledgments made when accepting a delegation.</p>",
+      "refs": {
+        "AcceptDelegationInput$Acknowledgments": "<p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>",
+        "DelegationDetail$AcceptanceAcknowledgments": "<p>The acknowledgments that the customer made when accepting the delegation.</p>",
+        "DelegationTransition$AcceptanceAcknowledgments": "<p>The acknowledgments that the customer made when accepting the delegation.</p>"
+      }
+    },
+    "DelegationArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a delegation. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:delegation/exampledelegation1</code> </p>",
+      "refs": {
+        "AcceptDelegationInput$DelegationArn": "<p>The ARN of the delegation to accept.</p>",
+        "AcceptDelegationRenewalInput$DelegationArn": "<p>The ARN of the delegation whose pending renewal to accept.</p>",
+        "CancelDelegationInput$DelegationArn": "<p>The ARN of the delegation to cancel.</p>",
+        "CapabilityGrantDetail$DelegationArn": "<p>The ARN of the delegation that the grant belongs to.</p>",
+        "CapabilityGrantSummary$DelegationArn": "<p>The ARN of the delegation that the grant belongs to.</p>",
+        "CreateDelegationRenewalInput$DelegationArn": "<p>The ARN of the delegation to renew.</p>",
+        "DelegationDetail$DelegationArn": "<p>The ARN of the delegation.</p>",
+        "DelegationSummary$DelegationArn": "<p>The ARN of the delegation.</p>",
+        "DelegationTransition$DelegationArn": "<p>The ARN of the delegation.</p>",
+        "GetDelegationInput$DelegationArn": "<p>The ARN of the delegation to return.</p>",
+        "RejectDelegationInput$DelegationArn": "<p>The ARN of the delegation to reject.</p>",
+        "RejectDelegationRenewalInput$DelegationArn": "<p>The ARN of the delegation whose pending renewal to reject.</p>",
+        "RevokeDelegationInput$DelegationArn": "<p>The ARN of the delegation to revoke.</p>"
+      }
+    },
+    "DelegationCapability": {
+      "base": "<p>The permissions that a delegation provisions for one capability, shown to the customer before acceptance.</p>",
+      "refs": {
+        "DelegationCapabilityList$member": null
+      }
+    },
+    "DelegationCapabilityList": {
+      "base": "<p>The permissions that a delegation provisions, one entry per capability in the delegation's package.</p>",
+      "refs": {
+        "GetDelegationOutput$Capabilities": "<p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>"
+      }
+    },
+    "DelegationCapabilityParameter": {
+      "base": "<p>Per-capability inputs for one capability in a delegation: parameter values and an IAM role name. On AcceptDelegation, an entry must set a member other than <code>CapabilityArn</code>. On CreateDelegation, an entry that sets no other member has no effect.</p>",
+      "refs": {
+        "DelegationCapabilityParameterList$member": null
+      }
+    },
+    "DelegationCapabilityParameterList": {
+      "base": "<p>The per-capability inputs of a delegation, one entry per capability of the delegated package.</p>",
+      "refs": {
+        "AcceptDelegationInput$CapabilityParameters": "<p>Per-capability inputs, keyed by capability ARN. You can set only <code>RoleName</code>, which replaces the role name set on CreateDelegation. <code>RoleName</code> is required for a capability that provisions an IAM role and has no role name set, and is not allowed for a capability that provisions no IAM role. If an entry sets <code>Parameters</code> or sets neither member, the request fails.</p>",
+        "CreateDelegationInput$CapabilityParameters": "<p>Per-capability inputs for the package's capabilities, one entry per capability, keyed by capability ARN. An entry can set parameter values and a <code>RoleName</code> to use for the capability in place of its <code>DefaultRoleName</code>. An entry that sets neither has no effect.</p>"
+      }
+    },
+    "DelegationDetail": {
+      "base": "<p>A service provider's offer to provision one or more capabilities in a customer account, or in an organization or organizational units (OUs) in Organizations.</p> <p>A delegation in <code>REJECTED</code>, <code>CANCELLED</code>, <code>REQUEST_EXPIRED</code>, <code>EXPIRED</code>, or <code>REVOKED</code> status continues to appear in ListDelegations results.</p>",
+      "refs": {
+        "CancelDelegationOutput$Delegation": "<p>The updated delegation.</p>",
+        "CreateDelegationOutput$Delegation": "<p>The created delegation.</p>",
+        "CreateDelegationRenewalOutput$Delegation": "<p>The updated delegation.</p>",
+        "GetDelegationOutput$Delegation": "<p>The delegation.</p>"
+      }
+    },
+    "DelegationDirection": {
+      "base": "<p>The direction of a delegation listing: delegations that you offered, or delegations that target your account.</p>",
+      "refs": {
+        "ListDelegationsInput$Direction": "<p>The direction of the listing. <code>OUTGOING</code> lists delegations that you offered. <code>INCOMING</code> lists delegations whose <code>TargetAccountId</code> is your account; member accounts of a targeted organization do not see the delegation. If you do not specify this parameter, the default is <code>OUTGOING</code>.</p>"
+      }
+    },
+    "DelegationMessage": {
+      "base": "<p>A message that the service provider delivers to the customer with a delegation. Tabs and line breaks are allowed; other control characters are not.</p>",
+      "refs": {
+        "CreateDelegationInput$Message": "<p>A message delivered to the customer with the offer.</p>",
+        "CreateDelegationRenewalInput$Message": "<p>A message delivered to the customer with the renewal proposal.</p>",
+        "DelegationDetail$Message": "<p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>"
+      }
+    },
+    "DelegationStatus": {
+      "base": "<p>The lifecycle status of a delegation.</p>",
+      "refs": {
+        "DelegationDetail$Status": "<p>The status of the delegation.</p>",
+        "DelegationStatusFilter$Value": "<p>The status to compare with. If the condition has no value, the request fails.</p>",
+        "DelegationSummary$Status": "<p>The status of the delegation.</p>",
+        "DelegationTransition$Status": "<p>The status of the delegation.</p>"
+      }
+    },
+    "DelegationStatusFilter": {
+      "base": "<p>A list filter condition on the status of a delegation.</p>",
+      "refs": {
+        "DelegationStatusFilterList$member": null
+      }
+    },
+    "DelegationStatusFilterList": {
+      "base": "<p>The conditions of a list filter on the status of a delegation.</p>",
+      "refs": {
+        "ListDelegationsInput$Status": "<p>A filter that returns only delegations with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>"
+      }
+    },
+    "DelegationStatusReason": {
+      "base": "<p>The reason that a party gives when it rejects or revokes a delegation or rejects a renewal. Tabs and line breaks are allowed; other control characters are not.</p>",
+      "refs": {
+        "DelegationDetail$StatusReason": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>",
+        "DelegationSummary$StatusReason": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>",
+        "DelegationTransition$StatusReason": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>",
+        "RejectDelegationInput$StatusReason": "<p>The reason for rejecting the delegation.</p>",
+        "RejectDelegationRenewalInput$StatusReason": "<p>The reason for rejecting the renewal.</p>",
+        "RevokeDelegationInput$StatusReason": "<p>The reason for revoking the delegation.</p>"
+      }
+    },
+    "DelegationSummary": {
+      "base": "<p>A delegation as returned by ListDelegations. For full detail, call GetDelegation.</p>",
+      "refs": {
+        "DelegationSummaryList$member": null
+      }
+    },
+    "DelegationSummaryList": {
+      "base": null,
+      "refs": {
+        "ListDelegationsOutput$Delegations": "<p>A list of delegations.</p>"
+      }
+    },
+    "DelegationTarget": {
+      "base": "<p>The customer target of a delegation: a single account, an entire organization in Organizations, or specific organizational units (OUs) within an organization.</p>",
+      "refs": {
+        "CreateDelegationInput$Target": "<p>The customer target: a single account, an entire organization, or specific organizational units (OUs). The target account, or the management account of the target organization, cannot be your account.</p>",
+        "DelegationDetail$Target": "<p>The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).</p>",
+        "DelegationTransition$Target": "<p>The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).</p>"
+      }
+    },
+    "DelegationTransition": {
+      "base": "<p>A delegation as returned by the operations that accept, reject, or revoke it, and by the operations that accept or reject its renewal. For full detail, call GetDelegation.</p>",
+      "refs": {
+        "AcceptDelegationOutput$Delegation": "<p>The updated delegation.</p>",
+        "AcceptDelegationRenewalOutput$Delegation": "<p>The updated delegation.</p>",
+        "RejectDelegationOutput$Delegation": "<p>The updated delegation.</p>",
+        "RejectDelegationRenewalOutput$Delegation": "<p>The updated delegation.</p>",
+        "RevokeDelegationOutput$Delegation": "<p>The updated delegation.</p>"
+      }
+    },
+    "DeleteAccessGroupInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAccessGroupOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteCapabilityInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteCapabilityOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeletePackageInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DeletePackageOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "Description": {
+      "base": "<p>A description of a resource. Tabs and line breaks are allowed; other control characters are not.</p>",
+      "refs": {
+        "AccessGroupDetail$Description": "<p>A description of the access group.</p>",
+        "CapabilityDetail$Description": "<p>A description of the capability.</p>",
+        "CapabilityParameterDefinition$Description": "<p>A description of the parameter.</p>",
+        "CapabilitySummary$Description": "<p>A description of the capability.</p>",
+        "CreateAccessGroupInput$Description": "<p>A description of the access group.</p>",
+        "CreateCapabilityInput$Description": "<p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>",
+        "CreateDelegationInput$Description": "<p>A description of the delegation, shown to the customer.</p>",
+        "CreatePackageInput$Description": "<p>A description of the package.</p>",
+        "DelegationCapability$Description": "<p>A description of the capability, shown to the customer before acceptance.</p>",
+        "DelegationDetail$Description": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>",
+        "DelegationSummary$Description": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>",
+        "DelegationTransition$Description": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>",
+        "PackageDetail$Description": "<p>A description of the package.</p>",
+        "PackageSummary$Description": "<p>A description of the package.</p>",
+        "UpdateAccessGroupInput$Description": "<p>The new description of the access group. If you do not specify this parameter, the description does not change. Specify an empty string to remove the description.</p>"
+      }
+    },
+    "DisassociateCapabilityGrantInput": {
+      "base": null,
+      "refs": {}
+    },
+    "DisassociateCapabilityGrantOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "DisplayName": {
+      "base": "<p>A display name, with no control characters.</p>",
+      "refs": {
+        "LinkedAccountDetail$DisplayName": "<p>The display name that the service provider set for the linked account.</p>",
+        "LinkedAccountSummary$DisplayName": "<p>The display name that the service provider set for the linked account.</p>",
+        "UpdateLinkedAccountInput$DisplayName": "<p>The new display name of the linked account. If you do not specify this parameter, the display name does not change. Specify an empty string to remove the display name.</p>"
+      }
+    },
+    "FilterComparison": {
+      "base": "<p>The comparison that a list filter applies between its value and the attribute that it filters on. Each filter states the comparisons that it accepts. If a condition uses any other comparison, the request fails.</p>",
+      "refs": {
+        "CapabilityTypeFilter$Comparison": "<p>The comparison applied to <code>Value</code>.</p>",
+        "DelegationStatusFilter$Comparison": "<p>The comparison applied to <code>Value</code>.</p>",
+        "GrantStatusFilter$Comparison": "<p>The comparison applied to <code>Value</code>.</p>",
+        "GrantTypeFilter$Comparison": "<p>The comparison applied to <code>Value</code>.</p>",
+        "RenewalStatusFilter$Comparison": "<p>The comparison applied to <code>Value</code>.</p>",
+        "StringFilter$Comparison": "<p>The comparison applied to <code>Value</code>.</p>"
+      }
+    },
+    "FilterValue": {
+      "base": "<p>The value of a list filter condition on a text attribute, with no control characters.</p>",
+      "refs": {
+        "StringFilter$Value": "<p>The value to compare with the attribute. If the condition has no value, the request fails.</p>"
+      }
+    },
+    "GetAccessGroupInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAccessGroupOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAccessGroupPolicyInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetAccessGroupPolicyOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCapabilityGrantInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCapabilityGrantOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCapabilityInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetCapabilityOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDelegationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetDelegationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetLinkedAccountInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetLinkedAccountOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetPackageInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetPackageOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSettingsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetSettingsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GrantStatus": {
+      "base": "<p>The lifecycle status of a capability grant. A capability grant is created in <code>ACTIVE</code> or <code>FAILED</code> status after provisioning for its linked account completes. Until then, the grant is not returned.</p>",
+      "refs": {
+        "CapabilityGrantDetail$Status": "<p>The status of the grant.</p>",
+        "CapabilityGrantSummary$Status": "<p>The status of the grant.</p>",
+        "GrantStatusFilter$Value": "<p>The status to compare with. If the condition has no value, the request fails.</p>"
+      }
+    },
+    "GrantStatusFilter": {
+      "base": "<p>A list filter condition on the status of a capability grant.</p>",
+      "refs": {
+        "GrantStatusFilterList$member": null
+      }
+    },
+    "GrantStatusFilterList": {
+      "base": "<p>The conditions of a list filter on the status of a capability grant.</p>",
+      "refs": {
+        "ListCapabilityGrantsInput$Status": "<p>A filter that returns only grants with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>"
+      }
+    },
+    "GrantType": {
+      "base": "<p>The type of a capability grant.</p>",
+      "refs": {
+        "CapabilityGrantDetail$Type": "<p>The type of the grant.</p>",
+        "CapabilityGrantSummary$Type": "<p>The type of the grant.</p>",
+        "DelegationCapability$GrantType": "<p>The type of capability grant that the capability provisions.</p>",
+        "GrantTypeFilter$Value": "<p>The type to compare with. If the condition has no value, the request fails.</p>"
+      }
+    },
+    "GrantTypeFilter": {
+      "base": "<p>A list filter condition on the type of a capability grant.</p>",
+      "refs": {
+        "GrantTypeFilterList$member": null
+      }
+    },
+    "GrantTypeFilterList": {
+      "base": "<p>The conditions of a list filter on the type of a capability grant.</p>",
+      "refs": {
+        "ListCapabilityGrantsInput$Type": "<p>A filter that returns only grants of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>The request failed because of an unexpected server-side error.</p>",
+      "refs": {}
+    },
+    "LinkedAccountArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a linked account. The account segment of the ARN identifies the service provider that the linked account belongs to, and the final segment is the ID of the customer account. Example: <code>arn:aws:coda::111122223333:linked-account/444455556666</code> </p>",
+      "refs": {
+        "CapabilityGrantDetail$LinkedAccountArn": "<p>The ARN of the linked account that the grant is for. For a <code>DELEGATION_AND_ACCESS</code> grant, the grant's IAM role is in this account.</p>",
+        "CapabilityGrantSummary$LinkedAccountArn": "<p>The ARN of the linked account that the grant is for. For a <code>DELEGATION_AND_ACCESS</code> grant, the grant's IAM role is in this account.</p>",
+        "GetLinkedAccountInput$LinkedAccountArn": "<p>The ARN of the linked account to return.</p>",
+        "LinkedAccountDetail$LinkedAccountArn": "<p>The ARN of the linked account.</p>",
+        "LinkedAccountSummary$LinkedAccountArn": "<p>The ARN of the linked account.</p>",
+        "UpdateLinkedAccountInput$LinkedAccountArn": "<p>The ARN of the linked account to update.</p>"
+      }
+    },
+    "LinkedAccountDetail": {
+      "base": "<p>A customer Amazon Web Services account for which the service provider has at least one capability grant. IAM CODA creates the linked account when it first creates a grant for the account and deletes it when the service provider's last grant for the account ends. The display name and tags are set by the service provider; a linked account that is created again later starts without them.</p>",
+      "refs": {
+        "GetLinkedAccountOutput$LinkedAccount": "<p>The linked account.</p>",
+        "UpdateLinkedAccountOutput$LinkedAccount": "<p>The updated linked account.</p>"
+      }
+    },
+    "LinkedAccountSummary": {
+      "base": "<p>A linked account as returned by ListLinkedAccounts. For full detail, call GetLinkedAccount.</p>",
+      "refs": {
+        "LinkedAccountSummaryList$member": null
+      }
+    },
+    "LinkedAccountSummaryList": {
+      "base": null,
+      "refs": {
+        "ListLinkedAccountsOutput$LinkedAccounts": "<p>A list of linked accounts.</p>"
+      }
+    },
+    "ListAccessGroupsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAccessGroupsInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListAccessGroupsInput$MaxResults": "<p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>"
+      }
+    },
+    "ListAccessGroupsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCapabilitiesInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCapabilitiesInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListCapabilitiesInput$MaxResults": "<p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>"
+      }
+    },
+    "ListCapabilitiesOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCapabilityGrantsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListCapabilityGrantsInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListCapabilityGrantsInput$MaxResults": "<p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>"
+      }
+    },
+    "ListCapabilityGrantsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDelegationsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListDelegationsInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListDelegationsInput$MaxResults": "<p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>"
+      }
+    },
+    "ListDelegationsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListLinkedAccountsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListLinkedAccountsInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListLinkedAccountsInput$MaxResults": "<p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>"
+      }
+    },
+    "ListLinkedAccountsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListPackagesInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListPackagesInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "ListPackagesInput$MaxResults": "<p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>"
+      }
+    },
+    "ListPackagesOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "ListTagsForResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ManagedPolicyArn": {
+      "base": "<p>The ARN of an Amazon Web Services managed policy.</p>",
+      "refs": {
+        "ManagedPolicyArnList$member": null
+      }
+    },
+    "ManagedPolicyArnList": {
+      "base": "<p>The ARNs of the Amazon Web Services managed policies attached to a role.</p>",
+      "refs": {
+        "CapabilityDetail$ManagedPolicyArns": "<p>The ARNs of the Amazon Web Services managed policies attached to the role.</p>",
+        "CreateCapabilityInput$ManagedPolicyArns": "<p>The ARNs of the Amazon Web Services managed policies to attach to the role. Each ARN must identify an existing Amazon Web Services managed policy.</p>",
+        "DelegationCapability$ManagedPolicyArns": "<p>The ARNs of the Amazon Web Services managed policies attached to the role.</p>"
+      }
+    },
+    "NextToken": {
+      "base": "<p>An opaque pagination token.</p>",
+      "refs": {
+        "ListAccessGroupsInput$NextToken": "<p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>",
+        "ListAccessGroupsOutput$NextToken": "<p>The pagination token to pass to the next request. This member is present only when more results are available.</p>",
+        "ListCapabilitiesInput$NextToken": "<p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>",
+        "ListCapabilitiesOutput$NextToken": "<p>The pagination token to pass to the next request. This member is present only when more results are available.</p>",
+        "ListCapabilityGrantsInput$NextToken": "<p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>",
+        "ListCapabilityGrantsOutput$NextToken": "<p>The pagination token to pass to the next request. This member is present only when more results are available.</p>",
+        "ListDelegationsInput$NextToken": "<p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>",
+        "ListDelegationsOutput$NextToken": "<p>The pagination token to pass to the next request. This member is present only when more results are available.</p>",
+        "ListLinkedAccountsInput$NextToken": "<p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>",
+        "ListLinkedAccountsOutput$NextToken": "<p>The pagination token to pass to the next request. This member is present only when more results are available.</p>",
+        "ListPackagesInput$NextToken": "<p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>",
+        "ListPackagesOutput$NextToken": "<p>The pagination token to pass to the next request. This member is present only when more results are available.</p>"
+      }
+    },
+    "OrganizationTarget": {
+      "base": "<p>An entire customer organization in Organizations, identified by its management account. The delegation covers every account in the organization, including the organization's management account. Accounts that join the organization later are covered, and accounts that leave it are no longer covered. IAM CODA does not create capability grants for accounts that are suspended or closed.</p>",
+      "refs": {
+        "DelegationTarget$Organization": "<p>An entire customer organization.</p>"
+      }
+    },
+    "OrganizationalUnitId": {
+      "base": "<p>The ID of an Organizations organizational unit (OU): <code>ou-</code>, the ID of the root that contains the OU, a hyphen, then lowercase letters and digits.</p>",
+      "refs": {
+        "OrganizationalUnitIdList$member": null
+      }
+    },
+    "OrganizationalUnitIdList": {
+      "base": "<p>The IDs of Organizations organizational units (OUs).</p>",
+      "refs": {
+        "OrganizationalUnitsTarget$OrganizationalUnitIds": "<p>The IDs of the organizational units (OUs) that the delegation targets. Specify at least one, each only once. Every OU must belong to the organization whose management account is <code>ManagementAccountId</code>; otherwise, the delegation cannot be accepted.</p>"
+      }
+    },
+    "OrganizationalUnitsTarget": {
+      "base": "<p>Specific organizational units (OUs) within a customer organization in Organizations. The delegation covers every account in the specified OUs and in any OUs nested beneath them. The organization's management account is not covered, even if it belongs to one of those OUs. Accounts that later move into or out of those OUs gain or lose coverage. IAM CODA does not create capability grants for accounts that are suspended or closed.</p>",
+      "refs": {
+        "DelegationTarget$OrganizationalUnits": "<p>Specific organizational units (OUs) within a customer organization.</p>"
+      }
+    },
+    "OwnerType": {
+      "base": "<p>The type of owner of a capability or package. A package is always owned by a service provider.</p>",
+      "refs": {
+        "CapabilityDetail$OwnerType": "<p>The type of owner of the capability.</p>",
+        "CapabilitySummary$OwnerType": "<p>The type of owner of the capability.</p>",
+        "ListCapabilitiesInput$OwnerType": "<p>The ownership scope to list. <code>SERVICE_PROVIDER</code> lists your capabilities, and <code>AWS_MANAGED</code> lists Amazon Web Services managed capabilities.</p>",
+        "PackageDetail$OwnerType": "<p>The type of owner of the package.</p>",
+        "PackageSummary$OwnerType": "<p>The type of owner of the package.</p>"
+      }
+    },
+    "PackageArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a package. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:package/examplepackage1</code> </p>",
+      "refs": {
+        "CreateDelegationInput$PackageArn": "<p>The ARN of the package to delegate. You must own the package.</p>",
+        "DelegationDetail$PackageArn": "<p>The ARN of the delegated package.</p>",
+        "DelegationSummary$PackageArn": "<p>The ARN of the delegated package.</p>",
+        "DelegationTransition$PackageArn": "<p>The ARN of the delegated package.</p>",
+        "DeletePackageInput$PackageArn": "<p>The ARN of the package to delete.</p>",
+        "GetPackageInput$PackageArn": "<p>The ARN of the package to return.</p>",
+        "PackageDetail$PackageArn": "<p>The ARN of the package.</p>",
+        "PackageSummary$PackageArn": "<p>The ARN of the package.</p>"
+      }
+    },
+    "PackageDetail": {
+      "base": "<p>A reusable bundle of capabilities that can be delegated together. A package cannot be changed after creation.</p>",
+      "refs": {
+        "CreatePackageOutput$Package": "<p>The created package.</p>",
+        "GetPackageOutput$Package": "<p>The package.</p>"
+      }
+    },
+    "PackageName": {
+      "base": "<p>The name of a package, with no control characters.</p>",
+      "refs": {
+        "CreatePackageInput$Name": "<p>The name of the package. Names do not have to be unique.</p>",
+        "PackageDetail$Name": "<p>The name of the package.</p>",
+        "PackageSummary$Name": "<p>The name of the package.</p>"
+      }
+    },
+    "PackageSummary": {
+      "base": "<p>A package as returned by ListPackages. For full detail, call GetPackage.</p>",
+      "refs": {
+        "PackageSummaryList$member": null
+      }
+    },
+    "PackageSummaryList": {
+      "base": null,
+      "refs": {
+        "ListPackagesOutput$Packages": "<p>A list of packages.</p>"
+      }
+    },
+    "ParameterName": {
+      "base": "<p>The name of a capability parameter, with no control characters.</p>",
+      "refs": {
+        "CapabilityParameterDefinition$Name": "<p>The name of the parameter.</p>",
+        "ParameterValue$Name": "<p>The name of the parameter, which must match one of the capability's parameter definitions.</p>"
+      }
+    },
+    "ParameterSource": {
+      "base": "<p>The source of a parameter's value.</p>",
+      "refs": {
+        "CapabilityParameterDefinition$Source": "<p>The source of the parameter's value.</p>"
+      }
+    },
+    "ParameterType": {
+      "base": "<p>The data type of a capability parameter value.</p>",
+      "refs": {
+        "CapabilityParameterDefinition$Type": "<p>The data type of the parameter's value.</p>"
+      }
+    },
+    "ParameterValue": {
+      "base": "<p>A value supplied for a capability parameter.</p>",
+      "refs": {
+        "ParameterValueList$member": null
+      }
+    },
+    "ParameterValueList": {
+      "base": null,
+      "refs": {
+        "CapabilityGrantDetail$Parameters": "<p>The parameter values of the grant, as supplied on its delegation.</p>",
+        "DelegationCapability$Parameters": "<p>The parameter values supplied for the capability on the delegation.</p>",
+        "DelegationCapabilityParameter$Parameters": "<p>Values for the capability's parameters, each naming one of its parameter definitions. You can set this member only on CreateDelegation, and the values cannot be changed after creation.</p>"
+      }
+    },
+    "PolicyDocument": {
+      "base": "<p>A policy document in IAM policy format.</p>",
+      "refs": {
+        "CapabilityDetail$PolicyDocument": "<p>The inline IAM policy template of a <code>DELEGATION_AND_ACCESS</code> capability. String values can use <code>{{AccountId}}</code>, which resolves to the account that each role is created in, and <code>{{params.&lt;name&gt;}}</code>, where <code>&lt;name&gt;</code> is a parameter declared in <code>ParameterDefinitions</code>.</p>",
+        "CreateCapabilityInput$PolicyDocument": "<p>The inline IAM policy template of the capability. String values can use <code>{{AccountId}}</code>, which resolves to the account that each role is created in, and <code>{{params.&lt;name&gt;}}</code>, where <code>&lt;name&gt;</code> is a parameter declared in <code>ParameterDefinitions</code>. If the template contains any other <code>{{...}}</code> text, the request fails. With its variables resolved, the document must be a valid IAM identity-based policy of at most 10,240 characters, not counting white space.</p>",
+        "DelegationCapability$PolicyDocument": "<p>The inline IAM policy template of the capability as it was when the delegation was created. Variables are not substituted.</p>",
+        "GetAccessGroupPolicyOutput$PolicyDocument": "<p>The resource policy of the access group.</p>",
+        "PutAccessGroupPolicyInput$PolicyDocument": "<p>The resource policy to set, in JSON format. Every principal that the policy names must exist. Specify an empty string to reset the access group to its default policy.</p>"
+      }
+    },
+    "PutAccessGroupPolicyInput": {
+      "base": null,
+      "refs": {}
+    },
+    "PutAccessGroupPolicyOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "RejectDelegationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "RejectDelegationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "RejectDelegationRenewalInput": {
+      "base": null,
+      "refs": {}
+    },
+    "RejectDelegationRenewalOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "RenewalStatus": {
+      "base": "<p>The renewal status of a delegation, which is independent of its lifecycle status.</p>",
+      "refs": {
+        "DelegationDetail$RenewalStatus": "<p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>",
+        "DelegationSummary$RenewalStatus": "<p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>",
+        "DelegationTransition$RenewalStatus": "<p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>",
+        "RenewalStatusFilter$Value": "<p>The renewal status to compare with. If the condition has no value, the request fails.</p>"
+      }
+    },
+    "RenewalStatusFilter": {
+      "base": "<p>A list filter condition on the renewal status of a delegation.</p>",
+      "refs": {
+        "RenewalStatusFilterList$member": null
+      }
+    },
+    "RenewalStatusFilterList": {
+      "base": "<p>The conditions of a list filter on the renewal status of a delegation.</p>",
+      "refs": {
+        "ListDelegationsInput$RenewalStatus": "<p>A filter that returns only delegations with the specified renewal status. You can combine this filter with <code>Status</code>, which remains <code>ACCEPTED</code> throughout a renewal. This filter accepts the <code>EQUALS</code> comparison.</p>"
+      }
+    },
+    "ResourceNotFoundException": {
+      "base": "<p>The request was rejected because it referenced a resource that does not exist.</p>",
+      "refs": {}
+    },
+    "ResourceType": {
+      "base": "<p>The type of a resource that an error refers to.</p>",
+      "refs": {
+        "ConflictException$ResourceType": "<p>The type of the resource that is in conflict. This member is present only when the error identifies a resource.</p>",
+        "ResourceNotFoundException$ResourceType": "<p>The type of the resource that was not found.</p>",
+        "ServiceQuotaExceededException$ResourceType": "<p>The type of the resource that the quota limits.</p>"
+      }
+    },
+    "RevokeDelegationInput": {
+      "base": null,
+      "refs": {}
+    },
+    "RevokeDelegationOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "RoleArn": {
+      "base": "<p>The ARN of an IAM role.</p>",
+      "refs": {
+        "CapabilityGrantDetail$RoleArn": "<p>The ARN of the IAM role provisioned for the grant. This member is present only for <code>DELEGATION_AND_ACCESS</code> grants.</p>"
+      }
+    },
+    "RoleName": {
+      "base": "<p>The name of an IAM role.</p>",
+      "refs": {
+        "CapabilityDetail$DefaultRoleName": "<p>The default name for the IAM role provisioned in linked accounts.</p>",
+        "CapabilitySummary$DefaultRoleName": "<p>The default name for the IAM role provisioned in linked accounts.</p>",
+        "CreateCapabilityInput$DefaultRoleName": "<p>The default name for the IAM role provisioned in linked accounts.</p>",
+        "DelegationCapability$RoleName": "<p>The name of the IAM role provisioned in each linked account for the capability. This member is present only when the capability provisions an IAM role and a role name is set.</p>",
+        "DelegationCapabilityParameter$RoleName": "<p>The name of the IAM role to provision in linked accounts for the capability. On CreateDelegation, the name replaces the capability's <code>DefaultRoleName</code>. On AcceptDelegation, it replaces the name set on CreateDelegation.</p>"
+      }
+    },
+    "RoleTagMap": {
+      "base": "<p>The tags applied to the IAM roles of a delegation.</p>",
+      "refs": {
+        "CreateDelegationInput$RoleTags": "<p>The tags to apply to the IAM roles provisioned in linked accounts. Tag keys cannot begin with <code>aws:</code> or <code>coda:</code>.</p>",
+        "DelegationDetail$RoleTags": "<p>The tags applied to the IAM roles provisioned in linked accounts.</p>"
+      }
+    },
+    "ServiceQuotaExceededException": {
+      "base": "<p>The request was rejected because it would exceed a service quota.</p>",
+      "refs": {}
+    },
+    "SessionContextMapping": {
+      "base": "<p>Maps operator attributes to value expressions. IAM CODA uses the mapping to set the operator context keys of each grant context that the IssueGrantContext operation of IAM CODA Access returns: <code>aws:CodaOperator</code>, <code>aws:CodaOperatorEntity</code>, <code>aws:CodaOperatorDepartment</code>, and <code>aws:CodaOperatorTeam</code>. You can use these keys in IAM policy conditions. They are not session tags, and they are not present in sessions that a capability provider obtains through IAM CODA Capability. If <code>Operator</code> or <code>OperatorEntity</code> cannot be resolved, that operation fails with <code>ValidationException</code>. If a resolved value is longer than 256 characters or contains characters that are not allowed, it fails with <code>AccessDeniedException</code>.</p>",
+      "refs": {
+        "SettingsDetail$SessionContextMapping": "<p>The session context mapping of the account.</p>",
+        "UpdateSettingsInput$SessionContextMapping": "<p>The new session context mapping.</p>"
+      }
+    },
+    "SessionContextValueExpression": {
+      "base": "<p>An IAM policy variable expression that combines literal text and references. IAM CODA resolves the references from the calling principal on each request. A reference is <code>${&lt;variable&gt;}</code> or <code>${&lt;variable&gt;, '&lt;default&gt;'}</code>; the default is used when the variable has no value. The variables are <code>aws:PrincipalTag/&lt;tag-key&gt;</code>, <code>aws:PrincipalArn</code>, <code>aws:userid</code>, <code>aws:PrincipalAccount</code>, and <code>aws:PrincipalOrgID</code>. Variable names are not case sensitive. Literal text and defaults use the STS tag-value character set.</p> <p>Examples: <code>${aws:PrincipalTag/team}</code>, <code>${aws:PrincipalTag/team, 'none'}</code>, <code>${aws:PrincipalAccount}/${aws:userid}</code>, and the literal <code>engineering</code> </p>",
+      "refs": {
+        "SessionContextMapping$OperatorEntity": "<p>The value expression for the operator entity, which sets <code>aws:CodaOperatorEntity</code>.</p>",
+        "SessionContextMapping$OperatorDepartment": "<p>The value expression for the operator department, which sets <code>aws:CodaOperatorDepartment</code>.</p>",
+        "SessionContextMapping$OperatorTeam": "<p>The value expression for the operator team, which sets <code>aws:CodaOperatorTeam</code>.</p>",
+        "SessionContextMapping$Operator": "<p>The value expression for the operator, which sets <code>aws:CodaOperator</code>.</p>"
+      }
+    },
+    "SettingsDetail": {
+      "base": "<p>The settings of a service provider account.</p>",
+      "refs": {
+        "GetSettingsOutput$Settings": "<p>The settings of the account. This member is present only when the account has settings.</p>",
+        "UpdateSettingsOutput$Settings": "<p>The updated settings.</p>"
+      }
+    },
+    "String": {
+      "base": null,
+      "refs": {
+        "ConflictException$ResourceId": "<p>The ARN of the resource that is in conflict. This member is present only when the error identifies a resource.</p>",
+        "ResourceNotFoundException$ResourceId": "<p>The ARN of the resource that was not found. This member is present only when the error identifies a resource.</p>",
+        "ServiceQuotaExceededException$QuotaCode": "<p>The Service Quotas quota code of the quota that was exceeded.</p>",
+        "ServiceQuotaExceededException$ServiceCode": "<p>The service code of the quota.</p>"
+      }
+    },
+    "StringFilter": {
+      "base": "<p>A list filter condition on a text attribute, such as a name, an ARN, or an account ID.</p>",
+      "refs": {
+        "StringFilterList$member": null
+      }
+    },
+    "StringFilterList": {
+      "base": "<p>The conditions of a list filter on a text attribute.</p>",
+      "refs": {
+        "ListAccessGroupsInput$Name": "<p>A filter that returns only access groups whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>",
+        "ListAccessGroupsInput$CapabilityGrantArn": "<p>A filter that returns only access groups that the specified capability grant is associated with. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>",
+        "ListAccessGroupsInput$LinkedAccountArn": "<p>A filter that returns only access groups that have associated grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>",
+        "ListCapabilitiesInput$Name": "<p>A filter that returns only capabilities whose name contains the specified value (case-sensitive). The value can have up to 128 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>",
+        "ListCapabilityGrantsInput$AccessGroupArn": "<p>A filter that returns only grants associated with the specified access group. This filter accepts the <code>EQUALS</code> comparison.</p>",
+        "ListCapabilityGrantsInput$CapabilityArn": "<p>A filter on the capability of the grants. If you own the grants, only grants for the specified capability are returned. If you are the delegation's target account, you must specify this filter with <code>DelegationArn</code>, the capability must be in the delegation, and the grants of all of the delegation's capabilities are returned. This filter accepts the <code>EQUALS</code> comparison.</p>",
+        "ListCapabilityGrantsInput$DelegationArn": "<p>A filter that returns only grants produced by the specified delegation. This filter accepts the <code>EQUALS</code> comparison.</p>",
+        "ListCapabilityGrantsInput$LinkedAccountArn": "<p>A filter that returns only grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison.</p>",
+        "ListDelegationsInput$TargetAccountId": "<p>A filter that returns only delegations that target the specified Amazon Web Services account. For a delegation that targets an organization or organizational units (OUs), this is the organization's management account, not a member account. If <code>Direction</code> is <code>INCOMING</code>, the request fails. This filter accepts the <code>EQUALS</code> comparison.</p>",
+        "ListLinkedAccountsInput$DisplayName": "<p>A filter that returns only linked accounts whose display name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>",
+        "ListPackagesInput$Name": "<p>A filter that returns only packages whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>"
+      }
+    },
+    "TagKey": {
+      "base": "<p>A tag key, in the Amazon Web Services tag character set: Unicode letters, digits, and white space, plus <code>_ . : / = + - @</code>. Keys that begin with <code>aws:</code> are reserved for Amazon Web Services use.</p>",
+      "refs": {
+        "RoleTagMap$key": null,
+        "TagKeyList$member": null,
+        "TagMap$key": null
+      }
+    },
+    "TagKeyList": {
+      "base": "<p>The keys of the tags to remove from a resource.</p>",
+      "refs": {
+        "UntagResourceInput$TagKeys": "<p>The keys of the tags to remove from the resource.</p>"
+      }
+    },
+    "TagMap": {
+      "base": "<p>A map of tag keys to tag values.</p>",
+      "refs": {
+        "AccessGroupDetail$Tags": "<p>The tags attached to the access group.</p>",
+        "CapabilityDetail$Tags": "<p>The tags attached to the capability.</p>",
+        "CapabilityGrantDetail$Tags": "<p>The tags attached to the grant.</p>",
+        "CreateAccessGroupInput$Tags": "<p>The tags to attach to the access group.</p>",
+        "CreateCapabilityInput$Tags": "<p>The tags to attach to the capability.</p>",
+        "CreateDelegationInput$Tags": "<p>The tags to attach to the delegation.</p>",
+        "CreatePackageInput$Tags": "<p>The tags to attach to the package.</p>",
+        "DelegationDetail$Tags": "<p>The tags attached to the delegation. This member is returned only to the service provider that created the delegation.</p>",
+        "DelegationSummary$Tags": "<p>The tags attached to the delegation. This member is returned only to the service provider that created the delegation.</p>",
+        "LinkedAccountDetail$Tags": "<p>The tags attached to the linked account.</p>",
+        "ListTagsForResourceOutput$Tags": "<p>The tags attached to the resource.</p>",
+        "PackageDetail$Tags": "<p>The tags attached to the package.</p>",
+        "TagResourceInput$Tags": "<p>The tags to add. A resource can have up to 50 tags.</p>"
+      }
+    },
+    "TagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "TagValue": {
+      "base": "<p>A tag value, in the Amazon Web Services tag character set: Unicode letters, digits, and white space, plus <code>_ . : / = + - @</code>.</p>",
+      "refs": {
+        "RoleTagMap$value": null,
+        "TagMap$value": null
+      }
+    },
+    "TargetName": {
+      "base": "<p>A label that the service provider assigns to the target of a delegation, with no control characters.</p>",
+      "refs": {
+        "CreateDelegationInput$TargetName": "<p>A label that you assign to the delegation's target, such as the customer's name. It cannot be changed after creation.</p>",
+        "DelegationDetail$TargetName": "<p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>",
+        "DelegationSummary$TargetName": "<p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was rejected because of throttling.</p>",
+      "refs": {}
+    },
+    "Timestamp": {
+      "base": "<p>A date and time.</p>",
+      "refs": {
+        "AccessGroupDetail$CreatedAt": "<p>The date and time when the access group was created.</p>",
+        "AccessGroupDetail$UpdatedAt": "<p>The date and time when the access group was last updated.</p>",
+        "AccessGroupSummary$CreatedAt": "<p>The date and time when the access group was created.</p>",
+        "AccessGroupSummary$UpdatedAt": "<p>The date and time when the access group was last updated.</p>",
+        "CapabilityDetail$CreatedAt": "<p>The date and time when the capability was created.</p>",
+        "CapabilityDetail$UpdatedAt": "<p>The date and time when the capability was last updated.</p>",
+        "CapabilityGrantDetail$ExpiresAt": "<p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>",
+        "CapabilityGrantDetail$CreatedAt": "<p>The date and time when the grant was created.</p>",
+        "CapabilityGrantDetail$UpdatedAt": "<p>The date and time when the grant was last updated.</p>",
+        "CapabilityGrantSummary$ExpiresAt": "<p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>",
+        "CapabilityGrantSummary$CreatedAt": "<p>The date and time when the grant was created.</p>",
+        "CapabilityGrantSummary$UpdatedAt": "<p>The date and time when the grant was last updated.</p>",
+        "CapabilitySummary$CreatedAt": "<p>The date and time when the capability was created.</p>",
+        "CapabilitySummary$UpdatedAt": "<p>The date and time when the capability was last updated.</p>",
+        "CreateDelegationInput$ExpiresAt": "<p>The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are inclusive.</p>",
+        "CreateDelegationRenewalInput$ProposedExpiresAt": "<p>The proposed expiration date and time. The value must be in the future, after the delegation's current <code>ExpiresAt</code>, and no later than 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).</p>",
+        "DelegationDetail$ExpiresAt": "<p>The date and time when the delegation and its grants expire.</p>",
+        "DelegationDetail$AcceptedAt": "<p>The date and time when the delegation was accepted.</p>",
+        "DelegationDetail$RevokedAt": "<p>The date and time when the delegation was revoked.</p>",
+        "DelegationDetail$CreatedAt": "<p>The date and time when the delegation was created.</p>",
+        "DelegationDetail$UpdatedAt": "<p>The date and time when the delegation was last updated.</p>",
+        "DelegationDetail$ProposedExpiresAt": "<p>The expiration date and time that the service provider most recently proposed in a renewal. The proposal is pending only while <code>RenewalStatus</code> is <code>PENDING_RENEWAL</code>. After a rejection, this member keeps the rejected value. After an acceptance, this member is removed and <code>ExpiresAt</code> has the accepted value.</p>",
+        "DelegationSummary$ExpiresAt": "<p>The date and time when the delegation and its grants expire.</p>",
+        "DelegationSummary$AcceptedAt": "<p>The date and time when the delegation was accepted.</p>",
+        "DelegationSummary$RevokedAt": "<p>The date and time when the delegation was revoked.</p>",
+        "DelegationSummary$CreatedAt": "<p>The date and time when the delegation was created.</p>",
+        "DelegationSummary$UpdatedAt": "<p>The date and time when the delegation was last updated.</p>",
+        "DelegationTransition$ExpiresAt": "<p>The date and time when the delegation and its grants expire.</p>",
+        "DelegationTransition$AcceptedAt": "<p>The date and time when the delegation was accepted.</p>",
+        "DelegationTransition$RevokedAt": "<p>The date and time when the delegation was revoked.</p>",
+        "DelegationTransition$CreatedAt": "<p>The date and time when the delegation was created.</p>",
+        "DelegationTransition$UpdatedAt": "<p>The date and time when the delegation was last updated.</p>",
+        "LinkedAccountDetail$CreatedAt": "<p>The date and time when the linked account was created.</p>",
+        "LinkedAccountDetail$UpdatedAt": "<p>The date and time when the linked account was last updated.</p>",
+        "LinkedAccountSummary$CreatedAt": "<p>The date and time when the linked account was created.</p>",
+        "LinkedAccountSummary$UpdatedAt": "<p>The date and time when the linked account was last updated.</p>",
+        "PackageDetail$CreatedAt": "<p>The date and time when the package was created.</p>",
+        "PackageDetail$UpdatedAt": "<p>The date and time when the package was last updated.</p>",
+        "PackageSummary$CreatedAt": "<p>The date and time when the package was created.</p>",
+        "PackageSummary$UpdatedAt": "<p>The date and time when the package was last updated.</p>",
+        "SettingsDetail$CreatedAt": "<p>The date and time when the settings were created.</p>",
+        "SettingsDetail$UpdatedAt": "<p>The date and time when the settings were last updated.</p>"
+      }
+    },
+    "UntagResourceInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UntagResourceOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAccessGroupInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAccessGroupOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateLinkedAccountInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateLinkedAccountOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateSettingsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateSettingsOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "ValidationException": {
+      "base": "<p>The request was rejected because the input is not valid.</p>",
+      "refs": {}
+    },
+    "errorMessage": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$Message": "<p>The error description.</p>",
+        "ConflictException$Message": "<p>The error description.</p>",
+        "InternalServerException$Message": "<p>The error description.</p>",
+        "ResourceNotFoundException$Message": "<p>The error description.</p>",
+        "ServiceQuotaExceededException$Message": "<p>The error description.</p>",
+        "ThrottlingException$Message": "<p>The error description.</p>",
+        "ValidationException$Message": "<p>The error description.</p>"
+      }
+    }
+  }
+}

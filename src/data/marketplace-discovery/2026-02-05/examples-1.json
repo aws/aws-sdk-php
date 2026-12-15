@@ -1,6 +1,141 @@
 {
   "version": "1.0",
   "examples": {
+    "BatchGetOffer": [
+      {
+        "input": {
+          "requests": [
+            {
+              "locale": "en-US",
+              "offerId": "offer-sampleContractId"
+            },
+            {
+              "locale": "en-US",
+              "offerId": "offer-doesNotExist"
+            }
+          ]
+        },
+        "output": {
+          "errors": [
+            {
+              "code": "RESOURCE_NOT_FOUND",
+              "identifier": "offer-doesNotExist",
+              "message": "No offer was found for the requested id."
+            }
+          ],
+          "offers": [
+            {
+              "agreementProposalId": "at-sampleToken",
+              "associatedEntities": [
+                {
+                  "product": {
+                    "manufacturer": {
+                      "displayName": "sample contract seller",
+                      "sellerProfileId": "seller-sampleContractId"
+                    },
+                    "productId": "prod-sampleContractId",
+                    "productName": "sample contract product"
+                  }
+                }
+              ],
+              "availableFromTime": "2027-01-01T00:00:00.000Z",
+              "badges": [],
+              "catalog": "AWSMarketplace",
+              "expirationTime": "2030-10-08T21:40:43.644Z",
+              "locale": "en-US",
+              "offerId": "offer-sampleContractId",
+              "offerName": "sample contract offer",
+              "pricingModel": {
+                "displayName": "Contract",
+                "pricingModelType": "CONTRACT"
+              },
+              "sellerOfRecord": {
+                "displayName": "sample contract seller",
+                "sellerProfileId": "seller-sampleContractId"
+              }
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "Retrieve multiple offers with partial success (one id not found)"
+      }
+    ],
+    "BatchGetProduct": [
+      {
+        "input": {
+          "requests": [
+            {
+              "locale": "en-US",
+              "productId": "prod-sampleSaasId"
+            },
+            {
+              "locale": "en-US",
+              "productId": "prod-doesNotExist"
+            }
+          ]
+        },
+        "output": {
+          "errors": [
+            {
+              "code": "RESOURCE_NOT_FOUND",
+              "identifier": "prod-doesNotExist",
+              "message": "No product was found for the requested id."
+            }
+          ],
+          "products": [
+            {
+              "catalog": "AWSMarketplace",
+              "categories": [
+                {
+                  "categoryId": "sample-category-id",
+                  "displayName": "Security"
+                }
+              ],
+              "deployedOnAws": "DEPLOYED",
+              "fulfillmentOptionSummaries": [
+                {
+                  "displayName": "SaaS",
+                  "fulfillmentOptionType": "SAAS"
+                }
+              ],
+              "highlights": [
+                "sample highlight"
+              ],
+              "listingId": "listing-sampleSaasId",
+              "locale": "en-US",
+              "logoThumbnailUrl": "https://example.com/logos/sample-logo.png",
+              "longDescription": "sample long description",
+              "manufacturer": {
+                "displayName": "sample SaaS seller",
+                "sellerProfileId": "seller-sampleSaasId"
+              },
+              "productId": "prod-sampleSaasId",
+              "productName": "sample SaaS product",
+              "promotionalMedia": [],
+              "purchaseIndicators": [],
+              "resources": [
+                {
+                  "value": "support@example.com",
+                  "contentType": "EMAIL",
+                  "displayName": "Email Support",
+                  "resourceType": "MANUFACTURER_SUPPORT"
+                }
+              ],
+              "sellerEngagements": [
+                {
+                  "value": "https://aws.amazon.com/marketplace/customer-connect/demo/prodview-sampleSaasId",
+                  "contentType": "LINK",
+                  "engagementType": "REQUEST_FOR_DEMO"
+                }
+              ],
+              "shortDescription": "sample short description"
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "Retrieve multiple products with partial success (one id not found)"
+      }
+    ],
     "GetListing": [
       {
         "input": {
@@ -1555,6 +1690,173 @@
         },
         "id": "example-14",
         "title": "GetOfferTerms for net payment term"
+      },
+      {
+        "input": {
+          "locale": "en-US",
+          "offerId": "offer-sampleCommitmentId"
+        },
+        "output": {
+          "locale": "en-US",
+          "offerTerms": [
+            {
+              "configurableUpfrontPricingTerm": {
+                "type": "ConfigurableUpfrontPricingTerm",
+                "currencyCode": "USD",
+                "id": "term-commitment-cupt-001",
+                "rateCards": [
+                  {
+                    "constraints": {
+                      "multipleDimensionSelection": "Allowed",
+                      "quantityConfiguration": "Allowed"
+                    },
+                    "rateCard": [
+                      {
+                        "dimensionKey": "api_calls",
+                        "dimensionLabels": [],
+                        "displayName": "API Calls",
+                        "price": "3.00000000",
+                        "regionalPrices": [],
+                        "unit": "Requests"
+                      }
+                    ],
+                    "selector": {
+                      "type": "Duration",
+                      "value": "P12M"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "usageBasedPricingTerm": {
+                "type": "UsageBasedPricingTerm",
+                "currencyCode": "USD",
+                "id": "term-commitment-ubpt-001",
+                "rateCards": [
+                  {
+                    "rateCard": [
+                      {
+                        "dimensionKey": "api_calls",
+                        "dimensionLabels": [],
+                        "displayName": "API Calls",
+                        "price": "4.00000000",
+                        "regionalPrices": [],
+                        "unit": "Requests"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "commitmentTerm": {
+                "type": "CommitmentTerm",
+                "currencyCode": "USD",
+                "id": "term-commitment-001",
+                "totalAmount": "1000000.00"
+              }
+            }
+          ]
+        },
+        "id": "example-15",
+        "title": "GetOfferTerms for commitment term with usage-based and configurable upfront pricing"
+      }
+    ],
+    "GetPrincipalOffer": [
+      {
+        "input": {
+          "locale": "en-US",
+          "principalOfferId": "po-samplePrincipalOfferId"
+        },
+        "output": {
+          "agreementProposalId": "at-sampleToken",
+          "availableFromTime": "2026-09-01T00:00:00.000Z",
+          "badges": [
+            {
+              "badgeType": "PRIVATE_PRICING",
+              "displayName": "Private Pricing"
+            }
+          ],
+          "catalog": "AWSMarketplace",
+          "expirationTime": "2027-08-31T23:59:59.000Z",
+          "locale": "en-US",
+          "principalOfferId": "po-samplePrincipalOfferId",
+          "principalOfferName": "sample principal offer",
+          "sellerOfRecord": {
+            "displayName": "sample seller",
+            "sellerProfileId": "seller-sampleSellerId"
+          }
+        },
+        "id": "example-1",
+        "title": "Invoke GetPrincipalOffer for a principal offer"
+      }
+    ],
+    "GetPrincipalOfferTerms": [
+      {
+        "input": {
+          "locale": "en-US",
+          "principalOfferId": "po-samplePrincipalOfferId"
+        },
+        "output": {
+          "locale": "en-US",
+          "terms": [
+            {
+              "discountPricingTerm": {
+                "type": "DiscountPricingTerm",
+                "discounts": [
+                  {
+                    "appliesTo": {
+                      "products": [
+                        {
+                          "id": "prod-sampleId",
+                          "productName": "sample product name"
+                        }
+                      ]
+                    },
+                    "dimensionDiscounts": [
+                      {
+                        "dimensionKey": "sample-dimension-1",
+                        "discountPercentage": "20.00",
+                        "displayName": "sample dimension 1"
+                      },
+                      {
+                        "dimensionKey": "sample-dimension-2",
+                        "discountPercentage": "15.00",
+                        "displayName": "sample dimension 2"
+                      }
+                    ],
+                    "priceProtection": "Enabled"
+                  }
+                ],
+                "id": "term-sampleDiscountPricingId"
+              }
+            },
+            {
+              "validityTerm": {
+                "type": "ValidityTerm",
+                "agreementDuration": "P1Y",
+                "agreementEndDate": "2027-08-31T23:59:59.000Z",
+                "agreementStartDate": "2026-09-01T00:00:00.000Z",
+                "id": "term-sampleValidityId"
+              }
+            },
+            {
+              "legalTerm": {
+                "type": "LegalTerm",
+                "documents": [
+                  {
+                    "type": "CustomEula",
+                    "url": "https://example.com/eula"
+                  }
+                ],
+                "id": "term-sampleLegalId"
+              }
+            }
+          ]
+        },
+        "id": "example-1",
+        "title": "GetPrincipalOfferTerms for a principal offer with discount, validity, and legal terms"
       }
     ],
     "GetProduct": [
@@ -1591,8 +1893,8 @@
           ],
           "listingId": "listing-sampleSaasId",
           "locale": "en-US",
-          "logoThumbnailUrl": "https://d7umqicpi7263.cloudfront.net/img/product/07afb7c8-32f1-4851-8289-7e200d817ab1.png",
-          "longDescription": "Gitpod is a developer platform that provides on-demand, pre-configured cloud development environments (CDEs) that automatically integrate into any tool, library, or dependency required for creating software.",
+          "logoThumbnailUrl": "https://example.com/logos/sample-logo.png",
+          "longDescription": "sample long description",
           "manufacturer": {
             "displayName": "sample SaaS seller",
             "sellerProfileId": "seller-sampleSaasId"
@@ -1611,13 +1913,13 @@
           "purchaseIndicators": [],
           "resources": [
             {
-              "value": "https://www.gitpod.io/blog",
+              "value": "https://example.com/blog",
               "contentType": "LINK",
               "displayName": "Blog",
               "resourceType": "MANUFACTURER_SUPPORT"
             },
             {
-              "value": "support@gitpod.io",
+              "value": "support@example.com",
               "contentType": "EMAIL",
               "displayName": "Email Support",
               "resourceType": "MANUFACTURER_SUPPORT"
@@ -1630,7 +1932,7 @@
               "engagementType": "REQUEST_FOR_DEMO"
             }
           ],
-          "shortDescription": "Gitpod provides on-demand, secure cloud development environments or CDEs."
+          "shortDescription": "sample short description"
         },
         "id": "example-1",
         "title": "GetProduct for SaaS product with DEPLOYED status"
@@ -1960,6 +2262,15 @@
           "fulfillmentOptions": [
             {
               "apiFulfillmentOption": {
+                "accessModels": [
+                  {
+                    "registrationWithSeller": {
+                      "fulfillmentUrl": "https://example.com/register"
+                    }
+                  }
+                ],
+                "apiType": "MCP_SERVER",
+                "availableFromTime": 1719792000,
                 "awsSupportedServices": [
                   {
                     "description": "A managed service that enables you to develop, deploy, and maintain AI agents seamlessly.",
@@ -1967,9 +2278,33 @@
                     "supportedServiceType": "BEDROCK_AGENTCORE"
                   }
                 ],
+                "endpoints": [
+                  {
+                    "name": "Primary MCP Endpoint",
+                    "authorizationTypes": [
+                      "API_KEY"
+                    ],
+                    "description": "Primary endpoint for MCP server interactions.",
+                    "endpointType": "STATIC",
+                    "endpointUrl": "https://api.example.com/mcp/v1",
+                    "integrationProtocols": [
+                      {
+                        "integrationProtocolType": "MCP",
+                        "usageInstructions": "Use an API key in the Authorization header."
+                      }
+                    ],
+                    "schemas": [
+                      {
+                        "endpointSchemaType": "OPEN_API",
+                        "schemaUrl": "https://api.example.com/schemas/mcp-v1.json"
+                      }
+                    ]
+                  }
+                ],
                 "fulfillmentOptionDisplayName": "API-Based Agents & Tools",
                 "fulfillmentOptionId": "fo-sampleApiId",
                 "fulfillmentOptionType": "API",
+                "quickLaunch": "ENABLED",
                 "usageInstructions": "Please refer to the MCP usage instructions."
               }
             }
@@ -1978,6 +2313,119 @@
         },
         "id": "example-2",
         "title": "List API Fulfillment Options"
+      },
+      {
+        "input": {
+          "locale": "en-US",
+          "productId": "prod-sampleApiAgenticCommerceId"
+        },
+        "output": {
+          "fulfillmentOptions": [
+            {
+              "apiFulfillmentOption": {
+                "accessModels": [
+                  {
+                    "agenticCommerce": {
+                      "paymentProtocols": [
+                        "X402"
+                      ],
+                      "publicKeySource": {
+                        "jwksKeySource": {
+                          "jwksUri": "https://example.com/.well-known/x402-jwks.json"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "apiType": "AGENT",
+                "awsSupportedServices": [],
+                "endpoints": [
+                  {
+                    "name": "Search Endpoint",
+                    "authorizationTypes": [
+                      "PAYMENT_TOKEN"
+                    ],
+                    "description": "Pay-per-request search endpoint for AI agents.",
+                    "endpointType": "STATIC",
+                    "endpointUrl": "https://api.example.com/v1/search",
+                    "estimatedCostDescription": "About $0.01 per search request",
+                    "integrationProtocols": [
+                      {
+                        "integrationProtocolType": "MCP",
+                        "usageInstructions": "Call the endpoint using the x402 protocol."
+                      }
+                    ]
+                  }
+                ],
+                "fulfillmentOptionDisplayName": "API-Based Agents & Tools",
+                "fulfillmentOptionId": "fo-sampleApiAgenticCommerceId",
+                "fulfillmentOptionType": "API",
+                "quickLaunch": "DISABLED",
+                "usageInstructions": "Call the endpoints using the x402 protocol."
+              }
+            }
+          ],
+          "locale": "en-US"
+        },
+        "id": "example-3",
+        "title": "List API Fulfillment Options with Agentic Commerce"
+      },
+      {
+        "input": {
+          "locale": "en-US",
+          "productId": "prod-sampleApiAgenticCommerceKmsId"
+        },
+        "output": {
+          "fulfillmentOptions": [
+            {
+              "apiFulfillmentOption": {
+                "accessModels": [
+                  {
+                    "agenticCommerce": {
+                      "paymentProtocols": [
+                        "X402"
+                      ],
+                      "publicKeySource": {
+                        "kmsKeySource": {
+                          "aliasArn": "arn:aws:kms:us-east-1:111122223333:alias/example-quote-signing-key",
+                          "roleArn": "arn:aws:iam::111122223333:role/ExampleAgentPayKeyAccessRole"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "apiType": "AGENT",
+                "awsSupportedServices": [],
+                "endpoints": [
+                  {
+                    "name": "Search Endpoint",
+                    "authorizationTypes": [
+                      "PAYMENT_TOKEN"
+                    ],
+                    "description": "Pay-per-request search endpoint for AI agents.",
+                    "endpointType": "STATIC",
+                    "endpointUrl": "https://api.example.com/v1/search",
+                    "estimatedCostDescription": "About $0.01 per search request",
+                    "integrationProtocols": [
+                      {
+                        "integrationProtocolType": "MCP",
+                        "usageInstructions": "Call the endpoint using the x402 protocol."
+                      }
+                    ]
+                  }
+                ],
+                "fulfillmentOptionDisplayName": "API-Based Agents & Tools",
+                "fulfillmentOptionId": "fo-sampleApiAgenticCommerceKmsId",
+                "fulfillmentOptionType": "API",
+                "quickLaunch": "DISABLED",
+                "usageInstructions": "Call the endpoints using the x402 protocol."
+              }
+            }
+          ],
+          "locale": "en-US"
+        },
+        "id": "example-4",
+        "title": "List API Fulfillment Options with Agentic Commerce using an AWS KMS key"
       },
       {
         "input": {
@@ -2005,7 +2453,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-3",
+        "id": "example-5",
         "title": "List CloudFormation Template Fulfillment Options"
       },
       {
@@ -2042,7 +2490,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-4",
+        "id": "example-6",
         "title": "List Container Fulfillment Options"
       },
       {
@@ -2079,7 +2527,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-5",
+        "id": "example-7",
         "title": "List Helm Fulfillment Options"
       },
       {
@@ -2116,7 +2564,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-6",
+        "id": "example-8",
         "title": "List EKS Add-On Fulfillment Options"
       },
       {
@@ -2153,7 +2601,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-7",
+        "id": "example-9",
         "title": "List EC2 Image Builder Component Fulfillment Options"
       },
       {
@@ -2181,7 +2629,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-8",
+        "id": "example-10",
         "title": "List Data Exchange Fulfillment Options"
       },
       {
@@ -2201,7 +2649,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-9",
+        "id": "example-11",
         "title": "List Professional Services Fulfillment Options"
       },
       {
@@ -2237,7 +2685,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-10",
+        "id": "example-12",
         "title": "List SaaS Fulfillment Options"
       },
       {
@@ -2265,7 +2713,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-11",
+        "id": "example-13",
         "title": "List SageMaker Algorithm Fulfillment Options"
       },
       {
@@ -2299,7 +2747,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-12",
+        "id": "example-14",
         "title": "List SageMaker Model Fulfillment Options"
       },
       {
@@ -2321,7 +2769,7 @@
           ],
           "locale": "en-US"
         },
-        "id": "example-13",
+        "id": "example-15",
         "title": "List ECR Public Fulfillment Options"
       }
     ],
@@ -2856,6 +3304,50 @@
         },
         "id": "example-2",
         "title": "Filter by Seller with Private Offerset"
+      },
+      {
+        "input": {
+          "filters": [
+            {
+              "filterType": "SELLER_OF_RECORD_PROFILE_ID",
+              "filterValues": [
+                "seller-sampleSellerId"
+              ]
+            },
+            {
+              "filterType": "PURCHASE_OPTION_TYPE",
+              "filterValues": [
+                "PRINCIPAL_OFFER"
+              ]
+            }
+          ],
+          "locale": "en-US"
+        },
+        "output": {
+          "purchaseOptions": [
+            {
+              "associatedEntities": [],
+              "availableFromTime": "2026-09-01T00:00:00.000Z",
+              "badges": [
+                {
+                  "badgeType": "PRIVATE_PRICING",
+                  "displayName": "Private Pricing"
+                }
+              ],
+              "catalog": "AWS_MARKETPLACE",
+              "expirationTime": "2027-08-31T23:59:59.000Z",
+              "purchaseOptionId": "po-samplePrincipalOfferId",
+              "purchaseOptionName": "sample principal offer",
+              "purchaseOptionType": "PRINCIPAL_OFFER",
+              "sellerOfRecord": {
+                "displayName": "sample seller",
+                "sellerProfileId": "seller-sampleSellerId"
+              }
+            }
+          ]
+        },
+        "id": "example-3",
+        "title": "Filter by Seller with Principal Offer"
       }
     ],
     "SearchFacets": [
@@ -3163,6 +3655,12 @@
               "listingId": "prodview-sampleSearchId",
               "listingName": "sample search listing",
               "logoThumbnailUrl": "https://awsmp-logos.s3.amazonaws.com/product-logos/ai-vision-pro.png",
+              "paymentProtocols": [
+                {
+                  "displayName": "x402",
+                  "paymentProtocolType": "X402"
+                }
+              ],
               "pricingModels": [
                 {
                   "displayName": "Usage",

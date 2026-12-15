@@ -2669,7 +2669,8 @@
         "ALB_HEALTH_CHECK_LOGS",
         "FLOW_LOGS",
         "ALERT_LOGS",
-        "TLS_LOGS"
+        "TLS_LOGS",
+        "AWS_CONFIG_CONFIGURATION_ITEM_LOGS"
       ]
     },
     "LogTypes":{
@@ -2922,7 +2923,8 @@
         "AWS::Bedrock::KnowledgeBase",
         "AWS::XRay::TransactionSearchConfig",
         "AWS::CloudWatchOmni",
-        "AWS::NetworkFirewall::Firewall"
+        "AWS::NetworkFirewall::Firewall",
+        "AWS::Config::ConfigurationRecorder"
       ]
     },
     "ResourceTypes":{

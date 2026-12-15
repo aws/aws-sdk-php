@@ -730,6 +730,22 @@
         },
         "serviceIdentifier": "cloudwatchomni"
     },
+    "coda-access": {
+        "namespace": "CODAAccess",
+        "versions": {
+            "latest": "2026-10-07",
+            "2026-10-07": "2026-10-07"
+        },
+        "serviceIdentifier": "coda_access"
+    },
+    "coda": {
+        "namespace": "CODA",
+        "versions": {
+            "latest": "2026-10-07",
+            "2026-10-07": "2026-10-07"
+        },
+        "serviceIdentifier": "coda"
+    },
     "codeartifact": {
         "namespace": "CodeArtifact",
         "versions": {

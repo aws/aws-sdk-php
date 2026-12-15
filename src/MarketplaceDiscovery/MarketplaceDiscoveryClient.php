@@ -5,6 +5,14 @@ use Aws\AwsClient;
 
 /**
  * This client is used to interact with the **AWS Marketplace Discovery** service.
+ * @method \Aws\Result batchGetOffer(array $args = [])
+ * @phpstan-method \Aws\Result batchGetOffer(array{requests?: list<array{locale?: string, offerId?: string, ...}>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetOfferAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetOfferAsync(array{requests?: list<array{locale?: string, offerId?: string, ...}>, ...} $args = [])
+ * @method \Aws\Result batchGetProduct(array $args = [])
+ * @phpstan-method \Aws\Result batchGetProduct(array{requests?: list<array{locale?: string, productId?: string, ...}>, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise batchGetProductAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetProductAsync(array{requests?: list<array{locale?: string, productId?: string, ...}>, ...} $args = [])
  * @method \Aws\Result getListing(array $args = [])
  * @phpstan-method \Aws\Result getListing(array{locale?: string, listingId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getListingAsync(array $args = [])
@@ -21,6 +29,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getOfferTerms(array{locale?: string, offerId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getOfferTermsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getOfferTermsAsync(array{locale?: string, offerId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \Aws\Result getPrincipalOffer(array $args = [])
+ * @phpstan-method \Aws\Result getPrincipalOffer(array{locale?: string, principalOfferId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getPrincipalOfferAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getPrincipalOfferAsync(array{locale?: string, principalOfferId?: string, ...} $args = [])
+ * @method \Aws\Result getPrincipalOfferTerms(array $args = [])
+ * @phpstan-method \Aws\Result getPrincipalOfferTerms(array{locale?: string, principalOfferId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getPrincipalOfferTermsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getPrincipalOfferTermsAsync(array{locale?: string, principalOfferId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \Aws\Result getProduct(array $args = [])
  * @phpstan-method \Aws\Result getProduct(array{locale?: string, productId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getProductAsync(array $args = [])
@@ -76,11 +92,11 @@ use Aws\AwsClient;
  *     locale?: string,
  *     searchText?: string,
  *     filters?: list<array{
- *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
+ *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PAYMENT_PROTOCOL'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
  *         filterValues?: list<string>,
  *         ...,
  *     }>,
- *     facetTypes?: list<'AVERAGE_CUSTOMER_RATING'|'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'NUMBER_OF_PRODUCTS'|'PRICING_MODEL'|'PRICING_UNIT'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER'>,
+ *     facetTypes?: list<'AVERAGE_CUSTOMER_RATING'|'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'NUMBER_OF_PRODUCTS'|'PAYMENT_PROTOCOL'|'PRICING_MODEL'|'PRICING_UNIT'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER'>,
  *     nextToken?: string,
  *     ...,
  * } $args = [])
@@ -89,11 +105,11 @@ use Aws\AwsClient;
  *     locale?: string,
  *     searchText?: string,
  *     filters?: list<array{
- *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
+ *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PAYMENT_PROTOCOL'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
  *         filterValues?: list<string>,
  *         ...,
  *     }>,
- *     facetTypes?: list<'AVERAGE_CUSTOMER_RATING'|'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'NUMBER_OF_PRODUCTS'|'PRICING_MODEL'|'PRICING_UNIT'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER'>,
+ *     facetTypes?: list<'AVERAGE_CUSTOMER_RATING'|'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'NUMBER_OF_PRODUCTS'|'PAYMENT_PROTOCOL'|'PRICING_MODEL'|'PRICING_UNIT'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER'>,
  *     nextToken?: string,
  *     ...,
  * } $args = [])
@@ -102,7 +118,7 @@ use Aws\AwsClient;
  *     locale?: string,
  *     searchText?: string,
  *     filters?: list<array{
- *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
+ *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PAYMENT_PROTOCOL'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
  *         filterValues?: list<string>,
  *         ...,
  *     }>,
@@ -117,7 +133,7 @@ use Aws\AwsClient;
  *     locale?: string,
  *     searchText?: string,
  *     filters?: list<array{
- *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
+ *         filterType?: 'CATEGORY'|'CERTIFICATES'|'DEPLOYED_ON_AWS'|'FULFILLMENT_OPTION_TYPE'|'MAX_AVERAGE_CUSTOMER_RATING'|'MIN_AVERAGE_CUSTOMER_RATING'|'NUMBER_OF_PRODUCTS'|'PAYMENT_PROTOCOL'|'PRICING_MODEL'|'PRICING_UNIT'|'PRODUCT_ID'|'PUBLISHER'|'SELLER_ENGAGEMENT'|'SPECIALIZATION'|'SPECIALIZATION_CATEGORY'|'TRUST_CENTER',
  *         filterValues?: list<string>,
  *         ...,
  *     }>,

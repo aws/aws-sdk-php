@@ -1,0 +1,96 @@
+{
+  "version": "2.0",
+  "service": "<p>Amazon Web Services IAM CODA Access provides access to the IAM role that a capability grant has in its linked account. An operator is a principal that an access group's resource policy allows to call IssueGrantContext. The operator specifies an access group and a capability grant. If the access group's resource policy allows the operator, the grant is associated with the access group, the grant is <code>ACTIVE</code>, and its delegation is <code>ACCEPTED</code>, IAM CODA returns a grant context, which the operator presents to the STS AssumeRole operation to obtain credentials. No grant context is issued for a <code>DELEGATION_ONLY</code> grant, which has no role. Capability providers call the IssueGrantContext operation of IAM CODA Capability instead. To manage capabilities, delegations, and access groups, use the IAM CODA API.</p>",
+  "operations": {
+    "IssueGrantContext": "<p>Returns a grant context for a capability grant. To assume the grant's role, call the STS AssumeRole operation with the grant context's <code>RoleArn</code> as the role to assume and its <code>ProvidedContext</code> as an entry in <code>ProvidedContexts</code>. You must have permission for <code>sts:AssumeRole</code> and <code>sts:SetContext</code> on the role.</p> <p>The access group's resource policy must allow you, and the grant must be associated with the access group. The grant must be <code>ACTIVE</code> and of type <code>DELEGATION_AND_ACCESS</code>, and its delegation must be <code>ACCEPTED</code> and not about to expire. Otherwise, or if the access group or the grant does not exist or is not in your account, the operation fails with <code>AccessDeniedException</code>. The session context mapping of your account must set <code>Operator</code> and <code>OperatorEntity</code>, and both must resolve for the calling principal; otherwise, the operation fails with <code>ValidationException</code>.</p> <p>The grant context is valid only for the calling principal and only for the role in its <code>RoleArn</code>. The session that you obtain lasts up to 1 hour and ends no later than the delegation's <code>ExpiresAt</code>. IAM CODA does not issue credentials, and a grant context does not guarantee that the role's trust policy allows you to assume the role. Each call returns a new grant context, and an unused grant context expires.</p>"
+  },
+  "shapes": {
+    "AccessDeniedException": {
+      "base": "<p>You don't have permission to perform this action.</p>",
+      "refs": {}
+    },
+    "AccessGroupArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of an access group. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:access-group/exampleaccessgroup1</code> </p>",
+      "refs": {
+        "IssueGrantContextInput$AccessGroupArn": "<p>The ARN of the access group to issue the grant context for.</p>"
+      }
+    },
+    "CapabilityGrantArn": {
+      "base": "<p>The Amazon Resource Name (ARN) of a capability grant. The account segment of the ARN identifies the owner. Example: <code>arn:aws:coda::111122223333:capability-grant/examplecapabilitygrant1</code> </p>",
+      "refs": {
+        "IssueGrantContextInput$CapabilityGrantArn": "<p>The ARN of the capability grant to issue the grant context for.</p>"
+      }
+    },
+    "ContextAssertion": {
+      "base": "<p>A signed, opaque context assertion. This value is sensitive; do not log it.</p>",
+      "refs": {
+        "ProvidedContext$ContextAssertion": "<p>The signed, opaque assertion. Pass it through unaltered; any change invalidates it.</p>"
+      }
+    },
+    "ContextProviderArn": {
+      "base": "<p>The ARN of an STS context provider.</p>",
+      "refs": {
+        "ProvidedContext$ProviderArn": "<p>The ARN of the IAM CODA context provider for STS.</p>"
+      }
+    },
+    "GrantContext": {
+      "base": "<p>The values that you present to the STS AssumeRole operation to assume a capability grant's role, with the role that they are bound to and their expiration time.</p>",
+      "refs": {
+        "IssueGrantContextOutput$GrantContext": "<p>The issued grant context.</p>"
+      }
+    },
+    "InternalServerException": {
+      "base": "<p>The request failed because of an unexpected server-side error.</p>",
+      "refs": {}
+    },
+    "IssueGrantContextInput": {
+      "base": null,
+      "refs": {}
+    },
+    "IssueGrantContextOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "IssueGrantContextRequestId": {
+      "base": "<p>The request ID of an IssueGrantContext call.</p>",
+      "refs": {
+        "GrantContext$RequestId": "<p>The request ID of the IssueGrantContext call, which is also the <code>x-amzn-RequestId</code> response header and the <code>requestID</code> of the call's CloudTrail event. Use this value to correlate the AssumeRole call with that event.</p>"
+      }
+    },
+    "ProvidedContext": {
+      "base": "<p>A context assertion and the context provider that issued it. Pass the two values together as an entry of <code>ProvidedContexts</code> on AssumeRole, under the same member names.</p>",
+      "refs": {
+        "GrantContext$ProvidedContext": "<p>The entry to pass in <code>ProvidedContexts</code> on AssumeRole.</p>"
+      }
+    },
+    "RoleArn": {
+      "base": "<p>The ARN of an IAM role.</p>",
+      "refs": {
+        "GrantContext$RoleArn": "<p>The ARN of the role to assume. The grant context is valid only for this role.</p>"
+      }
+    },
+    "ThrottlingException": {
+      "base": "<p>The request was rejected because of throttling.</p>",
+      "refs": {}
+    },
+    "Timestamp": {
+      "base": "<p>A date and time.</p>",
+      "refs": {
+        "GrantContext$ExpiresAt": "<p>The date and time when the grant context expires. Present the grant context to AssumeRole before this time.</p>"
+      }
+    },
+    "ValidationException": {
+      "base": "<p>The request was rejected because the input is not valid.</p>",
+      "refs": {}
+    },
+    "errorMessage": {
+      "base": null,
+      "refs": {
+        "AccessDeniedException$Message": "<p>The error description.</p>",
+        "InternalServerException$Message": "<p>The error description.</p>",
+        "ThrottlingException$Message": "<p>The error description.</p>",
+        "ValidationException$Message": "<p>The error description.</p>"
+      }
+    }
+  }
+}

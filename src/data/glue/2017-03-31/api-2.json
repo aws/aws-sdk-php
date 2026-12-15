@@ -10633,7 +10633,9 @@
       "members":{
         "BinEdges":{"shape":"BinEdges"},
         "Count":{"shape":"Count"},
-        "DataType":{"shape":"NameString"}
+        "DataType":{"shape":"NameString"},
+        "NullCount":{"shape":"NullableInteger"},
+        "TailCount":{"shape":"NullableInteger"}
       }
     },
     "DistributionResultsOptions":{

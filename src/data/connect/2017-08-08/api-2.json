@@ -8798,12 +8798,18 @@
       "type":"structure",
       "members":{
         "CaseId":{"shape":"CaseId"},
-        "CaseReferenceNumber":{"shape":"CaseReferenceNumber"}
+        "CaseReferenceNumber":{"shape":"CaseReferenceNumber"},
+        "CaseReferenceId":{"shape":"CaseReferenceId"}
       }
     },
     "CaseId":{
       "type":"string",
       "max":36,
+      "min":1
+    },
+    "CaseReferenceId":{
+      "type":"string",
+      "max":50,
       "min":1
     },
     "CaseReferenceNumber":{
@@ -8874,6 +8880,28 @@
       "type":"list",
       "member":{"shape":"Channel"},
       "max":4
+    },
+    "ChannelsConfig":{
+      "type":"structure",
+      "required":["Distributions"],
+      "members":{
+        "Distributions":{"shape":"ChannelsDistributionList"}
+      }
+    },
+    "ChannelsDistribution":{
+      "type":"structure",
+      "required":[
+        "Region",
+        "Enabled"
+      ],
+      "members":{
+        "Region":{"shape":"AwsRegion"},
+        "Enabled":{"shape":"Boolean"}
+      }
+    },
+    "ChannelsDistributionList":{
+      "type":"list",
+      "member":{"shape":"ChannelsDistribution"}
     },
     "ChatContactMetrics":{
       "type":"structure",
@@ -17248,6 +17276,7 @@
         "Arn":{"shape":"ACGRTrafficDistributionGroupArn"},
         "SignInConfig":{"shape":"SignInConfig"},
         "AgentConfig":{"shape":"AgentConfig"},
+        "ChannelsConfig":{"shape":"ChannelsConfig"},
         "LastFailoverTime":{"shape":"Timestamp"}
       }
     },
@@ -29115,7 +29144,8 @@
         },
         "TelephonyConfig":{"shape":"TelephonyConfig"},
         "SignInConfig":{"shape":"SignInConfig"},
-        "AgentConfig":{"shape":"AgentConfig"}
+        "AgentConfig":{"shape":"AgentConfig"},
+        "ChannelsConfig":{"shape":"ChannelsConfig"}
       }
     },
     "UpdateTrafficDistributionResponse":{

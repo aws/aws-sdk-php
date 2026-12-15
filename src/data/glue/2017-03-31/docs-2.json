@@ -9727,6 +9727,8 @@
         "DataQualityRulesetEvaluationRun$NumberOfWorkers": "<p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>",
         "DataQualityRulesetListDetails$RuleCount": "<p>The number of rules in the ruleset.</p>",
         "DevEndpoint$NumberOfWorkers": "<p>The number of workers of a defined <code>workerType</code> that are allocated to the development endpoint.</p> <p>The maximum number of workers you can define are 299 for <code>G.1X</code>, and 149 for <code>G.2X</code>. </p>",
+        "DistributionData$NullCount": "<p>The number of rows with a null value in the column. Null values are not included in any bin.</p>",
+        "DistributionData$TailCount": "<p>The number of rows in values that are not included in the bins because they are less frequent than the values returned. Applies only to value distributions.</p>",
         "GetDataQualityEvaluationConfigResponse$NumberOfWorkers": "<p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>",
         "GetDataQualityRuleRecommendationRunResponse$NumberOfWorkers": "<p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>",
         "GetDataQualityRulesetEvaluationRunResponse$NumberOfWorkers": "<p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>",

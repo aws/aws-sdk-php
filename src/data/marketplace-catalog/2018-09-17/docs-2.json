@@ -672,6 +672,14 @@
         "OfferSetSummary$ReleaseDate": "<p>The release date of the offer set.</p>",
         "OfferSummary$ReleaseDate": "<p>The release date of the offer.</p>",
         "OfferSummary$AvailabilityEndDate": "<p>The availability end date of the offer.</p>",
+        "PrincipalOfferAvailabilityEndDateFilterDateRange$AfterValue": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer after a date.</p>",
+        "PrincipalOfferAvailabilityEndDateFilterDateRange$BeforeValue": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer before a date.</p>",
+        "PrincipalOfferLastModifiedDateFilterDateRange$AfterValue": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer after a date.</p>",
+        "PrincipalOfferLastModifiedDateFilterDateRange$BeforeValue": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer before a date.</p>",
+        "PrincipalOfferReleaseDateFilterDateRange$AfterValue": "<p>Allows filtering on the <code>ReleaseDate</code> of principal offers after a date.</p>",
+        "PrincipalOfferReleaseDateFilterDateRange$BeforeValue": "<p>Allows filtering on the <code>ReleaseDate</code> of principal offers before a date.</p>",
+        "PrincipalOfferSummary$ReleaseDate": "<p>The release date of the principal offer.</p>",
+        "PrincipalOfferSummary$AvailabilityEndDate": "<p>The availability end date of the principal offer.</p>",
         "ResaleAuthorizationAvailabilityEndDateFilterDateRange$AfterValue": "<p>Allows filtering on <code>AvailabilityEndDate</code> of a ResaleAuthorization after a date.</p>",
         "ResaleAuthorizationAvailabilityEndDateFilterDateRange$BeforeValue": "<p>Allows filtering on <code>AvailabilityEndDate</code> of a ResaleAuthorization before a date.</p>",
         "ResaleAuthorizationAvailabilityEndDateFilterValueList$member": null,
@@ -1801,6 +1809,204 @@
         "ListEntitiesRequest$OwnershipType": "<p>Filters the returned set of entities based on their owner. The default is <code>SELF</code>. To list entities shared with you through AWS Resource Access Manager (AWS RAM), set to <code>SHARED</code>. Entities shared through the AWS Marketplace Catalog API <code>PutResourcePolicy</code> operation can't be discovered through the <code>SHARED</code> parameter.</p>"
       }
     },
+    "PrincipalOfferAcceptanceStrategyFilter": {
+      "base": "<p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$AcceptanceStrategy": "<p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferAcceptanceStrategyFilterValueList": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferAcceptanceStrategyFilter$ValueList": "<p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer with list input.</p>"
+      }
+    },
+    "PrincipalOfferAcceptanceStrategyString": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferAcceptanceStrategyFilterValueList$member": null,
+        "PrincipalOfferSummary$AcceptanceStrategy": "<p>The acceptance strategy of the principal offer.</p>"
+      }
+    },
+    "PrincipalOfferAvailabilityEndDateFilter": {
+      "base": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$AvailabilityEndDate": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferAvailabilityEndDateFilterDateRange": {
+      "base": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer with date range as input.</p>",
+      "refs": {
+        "PrincipalOfferAvailabilityEndDateFilter$DateRange": "<p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer with date range as input.</p>"
+      }
+    },
+    "PrincipalOfferBuyerAccountsFilter": {
+      "base": "<p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$BuyerAccounts": "<p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferBuyerAccountsFilterWildcard": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferBuyerAccountsFilter$WildCardValue": "<p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer with wild card input.</p>"
+      }
+    },
+    "PrincipalOfferBuyerAccountsList": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferSummary$BuyerAccounts": "<p>The buyer accounts in the principal offer.</p>"
+      }
+    },
+    "PrincipalOfferBuyerAccountsString": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferBuyerAccountsList$member": null
+      }
+    },
+    "PrincipalOfferEntityIdFilter": {
+      "base": "<p>Allows filtering on the entity id of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$EntityId": "<p>Allows filtering on <code>EntityId</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferEntityIdFilterValueList": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferEntityIdFilter$ValueList": "<p>Allows filtering on entity id of a principal offer with list input.</p>"
+      }
+    },
+    "PrincipalOfferEntityIdString": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferEntityIdFilterValueList$member": null
+      }
+    },
+    "PrincipalOfferFilters": {
+      "base": "<p>Object containing all the filter fields for principal offers entity. Client can add only one wildcard filter and a maximum of 8 filters in a single <code>ListEntities</code> request.</p>",
+      "refs": {
+        "EntityTypeFilters$PrincipalOfferFilters": "<p>A filter for principal offers.</p>"
+      }
+    },
+    "PrincipalOfferLastModifiedDateFilter": {
+      "base": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$LastModifiedDate": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferLastModifiedDateFilterDateRange": {
+      "base": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer with date range as input.</p>",
+      "refs": {
+        "PrincipalOfferLastModifiedDateFilter$DateRange": "<p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer with date range as input.</p>"
+      }
+    },
+    "PrincipalOfferNameFilter": {
+      "base": "<p>Allows filtering on the <code>Name</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$Name": "<p>Allows filtering on the <code>Name</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferNameFilterValueList": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferNameFilter$ValueList": "<p>Allows filtering on the <code>Name</code> of a principal offer with list input.</p>"
+      }
+    },
+    "PrincipalOfferNameString": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferNameFilter$WildCardValue": "<p>Allows filtering on the <code>Name</code> of a principal offer with wild card input.</p>",
+        "PrincipalOfferNameFilterValueList$member": null,
+        "PrincipalOfferSummary$Name": "<p>The name of the principal offer.</p>"
+      }
+    },
+    "PrincipalOfferReleaseDateFilter": {
+      "base": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$ReleaseDate": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferReleaseDateFilterDateRange": {
+      "base": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer with date range as input.</p>",
+      "refs": {
+        "PrincipalOfferReleaseDateFilter$DateRange": "<p>Allows filtering on the <code>ReleaseDate</code> of a principal offer with date range as input.</p>"
+      }
+    },
+    "PrincipalOfferSort": {
+      "base": "<p>Allows to sort principal offers.</p>",
+      "refs": {
+        "EntityTypeSort$PrincipalOfferSort": "<p>A sort for principal offers.</p>"
+      }
+    },
+    "PrincipalOfferSortBy": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferSort$SortBy": "<p>Allows to sort principal offers.</p>"
+      }
+    },
+    "PrincipalOfferStateFilter": {
+      "base": "<p>Allows filtering on the <code>State</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$State": "<p>Allows filtering on the <code>State</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferStateFilterValueList": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferStateFilter$ValueList": "<p>Allows filtering on the <code>State</code> of a principal offer with list input.</p>"
+      }
+    },
+    "PrincipalOfferStateString": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferStateFilterValueList$member": null,
+        "PrincipalOfferSummary$State": "<p>The status of the principal offer.</p>"
+      }
+    },
+    "PrincipalOfferSummary": {
+      "base": "<p>Summarized information about a principal offer.</p>",
+      "refs": {
+        "EntitySummary$PrincipalOfferSummary": "<p>An object that contains summary information about the principal offer.</p>"
+      }
+    },
+    "PrincipalOfferTargetAgreementIdFilter": {
+      "base": "<p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$TargetAgreementId": "<p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferTargetAgreementIdFilterValueList": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferTargetAgreementIdFilter$ValueList": "<p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer with list input.</p>"
+      }
+    },
+    "PrincipalOfferTargetAgreementIdString": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferSummary$TargetAgreementId": "<p>The target agreement ID of the principal offer.</p>",
+        "PrincipalOfferTargetAgreementIdFilterValueList$member": null
+      }
+    },
+    "PrincipalOfferTargetAgreementIntentFilter": {
+      "base": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer.</p>",
+      "refs": {
+        "PrincipalOfferFilters$TargetAgreementIntent": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer.</p>"
+      }
+    },
+    "PrincipalOfferTargetAgreementIntentFilterValueList": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferTargetAgreementIntentFilter$ValueList": "<p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer with list input.</p>"
+      }
+    },
+    "PrincipalOfferTargetAgreementIntentString": {
+      "base": null,
+      "refs": {
+        "PrincipalOfferSummary$TargetAgreementIntent": "<p>The target agreement intent of the principal offer.</p>",
+        "PrincipalOfferTargetAgreementIntentFilterValueList$member": null
+      }
+    },
     "ProductContentRecommendations": {
       "base": "<p>The content recommendations for a product listing, with one member for each listing field. A member is absent if nothing is recommended for that field.</p>",
       "refs": {
@@ -2447,6 +2653,7 @@
         "MachineLearningProductSort$SortOrder": "<p>The sort order. Valid values are <code>ASC</code> (ascending) and <code>DESC</code> (descending).</p>",
         "OfferSetSort$SortOrder": "<p>Allows to sort offer sets.</p>",
         "OfferSort$SortOrder": "<p>Allows to sort offers.</p>",
+        "PrincipalOfferSort$SortOrder": "<p>Allows to sort principal offers.</p>",
         "ResaleAuthorizationSort$SortOrder": "<p>Allows to sort ResaleAuthorization.</p>",
         "SaaSProductSort$SortOrder": "<p>The sorting order. Can be <code>ASCENDING</code> or <code>DESCENDING</code>. The default value is <code>DESCENDING</code>.</p>",
         "Sort$SortOrder": "<p>The sorting order. Can be <code>ASCENDING</code> or <code>DESCENDING</code>. The default value is <code>DESCENDING</code>.</p>",

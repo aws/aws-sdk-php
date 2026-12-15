@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\Retry` - Adaptive retry's rate limiter now measures elapsed time with a monotonic clock (`hrtime`), so a system clock set back no longer stalls requests or drops the sending rate.
+* `Aws\S3` - MultipartCopy now forwards the per-part checksum returned by UploadPartCopy to CompleteMultipartUpload when ChecksumAlgorithm is set. The checksum is read from CopyPartResult, where UploadPartCopy nests it, instead of from a non-existent UploadPartCopyResult member that left every part's checksum null.
+* `Aws\S3` - `StreamWrapper::rename()` now refuses to rename an object onto itself instead of copying it and then deleting the only copy.
+* `Aws\Connect` - This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact.
+* `Aws\PinpointSMSVoiceV2` - Added the PartiallyApproved value to RegistrationVersionStatus, which indicates that some, but not all, carriers approved the registration. Added the Archived value to RegistrationStatus, which is used to mark a registration which has not had any activity for a long period of time.
+* `Aws\MarketplaceAgreement` - Support for PrincipalPurchaseAgreement type and Commitment term
+* `Aws\BedrockAgentCoreControl` - Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires.
+* `Aws\BedrockAgentCore` - Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway.
+* `Aws\MarketplaceDiscovery` - Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models.
+* `Aws\CODA` - Introducing AWS IAM CODA, a multi-account access service that lets service providers operate across customer accounts and AWS Organizations through customer-approved delegations.
+* `Aws\SecurityHub` - This release adds the UpdateSecurityHubV2 operation to change a Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations.
+* `Aws\ObservabilityAdmin` - Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level.
+* `Aws\RDS` - Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key.
+* `Aws\Glue` - Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution.
+* `Aws\SsmSap` - Deprecated the AppRegistryArn field in the GetApplication request and in the Application object. Use ApplicationId or ApplicationArn in requests, and Id or Arn in responses.
+* `Aws\SageMaker` - Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to.
+* `Aws\AppStream` - Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+* `Aws\DevOpsAgent` - Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source.
+* `Aws\MarketplaceCatalog` - This release enhances the ListEntities API to support EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy filters for the Principal Offer entity type.
+* `Aws\CODAAccess` - Introducing AWS IAM CODA Access, which gives service providers scoped, short-term access to the customer accounts delegated to them, with CloudTrail audit visibility.
+
 ## 3.414.0 - 2026-12-14
 
 * `Aws\Credentials` - Added a refresh lifecycle to CredentialProvider::memoize() for STS, web identity, SSO, Login, ECS, IMDS and Cognito credentials. A failed refresh now keeps the cached credentials and retries after a backoff, and non-recoverable errors are raised immediately by memoize(). CredentialProvider::memoize(CredentialProvider::instanceProfile()) now uses this backoff instead of extending expired IMDS credentials. Credential source clients now use a 2-second connect timeout and a 30-second request timeout.

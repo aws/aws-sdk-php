@@ -951,7 +951,8 @@
         {"shape":"AccessDeniedException"},
         {"shape":"InternalServerException"},
         {"shape":"ThrottlingException"},
-        {"shape":"ValidationException"}
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
       ]
     },
     "GenerateRecommendedPolicyV2":{
@@ -2064,6 +2065,23 @@
         {"shape":"LimitExceededException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"AccessDeniedException"}
+      ]
+    },
+    "UpdateSecurityHubV2":{
+      "name":"UpdateSecurityHubV2",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/hubv2"
+      },
+      "input":{"shape":"UpdateSecurityHubV2Request"},
+      "output":{"shape":"UpdateSecurityHubV2Response"},
+      "errors":[
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServerException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"}
       ]
     },
     "UpdateStandardsControl":{
@@ -9539,7 +9557,8 @@
       "members":{
         "HubV2Arn":{"shape":"NonEmptyString"},
         "SubscribedAt":{"shape":"IsoString"},
-        "Features":{"shape":"Features"}
+        "Features":{"shape":"Features"},
+        "SecurityHubPlan":{"shape":"SecurityHubPlan"}
       }
     },
     "DescribeStandardsControlsRequest":{
@@ -9774,7 +9793,8 @@
     "EnableSecurityHubV2Request":{
       "type":"structure",
       "members":{
-        "Tags":{"shape":"TagMap"}
+        "Tags":{"shape":"TagMap"},
+        "SecurityHubPlan":{"shape":"SecurityHubPlan"}
       }
     },
     "EnableSecurityHubV2Response":{
@@ -14052,6 +14072,13 @@
         "SecurityHubV2"
       ]
     },
+    "SecurityHubPlan":{
+      "type":"string",
+      "enum":[
+        "SECURITYHUB",
+        "SECURITYHUB_ESSENTIALS"
+      ]
+    },
     "SecurityHubPolicy":{
       "type":"structure",
       "members":{
@@ -15253,6 +15280,19 @@
     "UpdateSecurityHubConfigurationResponse":{
       "type":"structure",
       "members":{}
+    },
+    "UpdateSecurityHubV2Request":{
+      "type":"structure",
+      "required":["SecurityHubPlan"],
+      "members":{
+        "SecurityHubPlan":{"shape":"SecurityHubPlan"}
+      }
+    },
+    "UpdateSecurityHubV2Response":{
+      "type":"structure",
+      "members":{
+        "HubV2Arn":{"shape":"NonEmptyString"}
+      }
     },
     "UpdateStandardsControlRequest":{
       "type":"structure",

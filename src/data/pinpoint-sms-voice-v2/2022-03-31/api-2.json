@@ -5989,6 +5989,7 @@
         "PROVISIONING",
         "COMPLETE",
         "REQUIRES_UPDATES",
+        "ARCHIVED",
         "CLOSED",
         "DELETED"
       ]
@@ -6121,7 +6122,8 @@
         "DENIED",
         "REVOKED",
         "ARCHIVED",
-        "REQUIRES_OFFLINE_REVIEW"
+        "REQUIRES_OFFLINE_REVIEW",
+        "PARTIALLY_APPROVED"
       ]
     },
     "RegistrationVersionStatusHistory":{

@@ -7973,7 +7973,8 @@
         "scopes":{"shape":"OAuthScopes"},
         "customParameters":{"shape":"OAuthCustomParameters"},
         "grantType":{"shape":"OAuthGrantType"},
-        "defaultReturnUrl":{"shape":"OAuthDefaultReturnUrl"}
+        "defaultReturnUrl":{"shape":"OAuthDefaultReturnUrl"},
+        "enableScopeDiscovery":{"shape":"OAuthEnableScopeDiscovery"}
       }
     },
     "OAuthCredentialProviderArn":{
@@ -8003,6 +8004,10 @@
       "max":2048,
       "min":1,
       "pattern":"\\w+:(\\/?\\/?)[^\\s]+"
+    },
+    "OAuthEnableScopeDiscovery":{
+      "type":"boolean",
+      "box":true
     },
     "OAuthGrantType":{
       "type":"string",

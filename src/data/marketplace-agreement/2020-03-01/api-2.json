@@ -718,7 +718,9 @@
         "freeTrialPricingTerm":{"shape":"FreeTrialPricingTerm"},
         "fixedUpfrontPricingTerm":{"shape":"FixedUpfrontPricingTerm"},
         "variablePaymentTerm":{"shape":"VariablePaymentTerm"},
-        "netPaymentTerm":{"shape":"NetPaymentTerm"}
+        "netPaymentTerm":{"shape":"NetPaymentTerm"},
+        "discountPricingTerm":{"shape":"DiscountPricingTerm"},
+        "commitmentTerm":{"shape":"CommitmentTerm"}
       },
       "union":true
     },
@@ -1090,7 +1092,8 @@
         "UNSUPPORTED_OPERATION",
         "AGREEMENT_INACTIVE",
         "AGREEMENT_ACTIVE",
-        "PRODUCT_RESTRICTED"
+        "PRODUCT_RESTRICTED",
+        "DEPROVISIONING_IN_PROGRESS"
       ]
     },
     "AgreementId":{
@@ -1167,7 +1170,9 @@
         "freeTrialPricingTerm":{"shape":"FreeTrialPricingTerm"},
         "fixedUpfrontPricingTerm":{"shape":"FixedUpfrontPricingTerm"},
         "variablePaymentTerm":{"shape":"VariablePaymentTerm"},
-        "netPaymentTerm":{"shape":"NetPaymentTerm"}
+        "netPaymentTerm":{"shape":"NetPaymentTerm"},
+        "discountPricingTerm":{"shape":"DiscountPricingTerm"},
+        "commitmentTerm":{"shape":"CommitmentTerm"}
       },
       "union":true
     },
@@ -1814,6 +1819,22 @@
       "min":1,
       "pattern":"[a-zA-Z0-9-]+"
     },
+    "CommitmentAmount":{
+      "type":"string",
+      "max":4096,
+      "min":1,
+      "pattern":"\\d+(\\.\\d{1,2})?"
+    },
+    "CommitmentTerm":{
+      "type":"structure",
+      "required":["type"],
+      "members":{
+        "type":{"shape":"UnversionedTermType"},
+        "id":{"shape":"TermId"},
+        "totalAmount":{"shape":"CommitmentAmount"},
+        "currencyCode":{"shape":"CurrencyCode"}
+      }
+    },
     "ConfigurableUpfrontPricingTerm":{
       "type":"structure",
       "members":{
@@ -1965,9 +1986,70 @@
         "dimensionValue":{"shape":"ZeroValueInteger"}
       }
     },
+    "DimensionDiscount":{
+      "type":"structure",
+      "members":{
+        "dimensionKey":{"shape":"BoundedString"},
+        "discountPercentage":{"shape":"DiscountPercentage"}
+      }
+    },
+    "DimensionDiscountList":{
+      "type":"list",
+      "member":{"shape":"DimensionDiscount"},
+      "min":1
+    },
     "DimensionList":{
       "type":"list",
       "member":{"shape":"Dimension"},
+      "min":1
+    },
+    "DiscountAppliesTo":{
+      "type":"structure",
+      "members":{
+        "products":{"shape":"ProductList"}
+      }
+    },
+    "DiscountPercentage":{
+      "type":"string",
+      "pattern":"(100(\\.0{1,2})?|\\d{1,2}(\\.\\d{1,2})?)"
+    },
+    "DiscountPricingTerm":{
+      "type":"structure",
+      "required":["type"],
+      "members":{
+        "type":{"shape":"UnversionedTermType"},
+        "id":{"shape":"TermId"},
+        "discounts":{"shape":"DiscountRuleList"}
+      }
+    },
+    "DiscountProduct":{
+      "type":"structure",
+      "members":{
+        "id":{"shape":"DiscountProductId"}
+      }
+    },
+    "DiscountProductId":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"(.)+"
+    },
+    "DiscountRule":{
+      "type":"structure",
+      "required":[
+        "appliesTo",
+        "dimensionDiscounts",
+        "priceProtection"
+      ],
+      "members":{
+        "appliesTo":{"shape":"DiscountAppliesTo"},
+        "dimensionDiscounts":{"shape":"DimensionDiscountList"},
+        "priceProtection":{"shape":"PriceProtection"}
+      }
+    },
+    "DiscountRuleList":{
+      "type":"list",
+      "member":{"shape":"DiscountRule"},
       "min":1
     },
     "DocumentItem":{
@@ -2809,6 +2891,13 @@
       "min":1,
       "pattern":"(100(\\.0{1,2})?|[1-9]\\d?(\\.\\d{1,2})?|0(\\.\\d{1,2})?)"
     },
+    "PriceProtection":{
+      "type":"string",
+      "enum":[
+        "Enabled",
+        "Disabled"
+      ]
+    },
     "PricingCurrencyAmount":{
       "type":"structure",
       "members":{
@@ -2822,6 +2911,12 @@
       "max":2048,
       "min":1,
       "pattern":"arn:[^:]+:[^:]+:[^:]*:[^:]*:.+"
+    },
+    "PrincipalOfferId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"\\S{1,64}"
     },
     "ProcurementToolApprover":{
       "type":"structure",
@@ -2847,12 +2942,18 @@
         "overriddenBy":{"shape":"CallerIdentity"}
       }
     },
+    "ProductList":{
+      "type":"list",
+      "member":{"shape":"DiscountProduct"},
+      "min":1
+    },
     "ProposalSummary":{
       "type":"structure",
       "members":{
         "resources":{"shape":"Resources"},
         "offerId":{"shape":"OfferId"},
-        "offerSetId":{"shape":"OfferSetId"}
+        "offerSetId":{"shape":"OfferSetId"},
+        "principalOfferId":{"shape":"PrincipalOfferId"}
       }
     },
     "Proposer":{

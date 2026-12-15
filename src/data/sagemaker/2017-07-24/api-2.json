@@ -18118,6 +18118,12 @@
       "type":"string",
       "pattern":".*"
     },
+    "EventBusName":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "pattern":"[/\\.\\-_A-Za-z0-9]+"
+    },
     "EventDetails":{
       "type":"structure",
       "members":{
@@ -28469,7 +28475,15 @@
         "AdminUsers":{"shape":"PartnerAppAdminUserList"},
         "Arguments":{"shape":"PartnerAppArguments"},
         "AssignedGroupPatterns":{"shape":"AssignedGroupPatternsList"},
-        "RoleGroupAssignments":{"shape":"RoleGroupAssignmentsList"}
+        "RoleGroupAssignments":{"shape":"RoleGroupAssignmentsList"},
+        "EventBridgeConfiguration":{"shape":"PartnerAppEventBridgeConfiguration"}
+      }
+    },
+    "PartnerAppEventBridgeConfiguration":{
+      "type":"structure",
+      "required":["EventBusName"],
+      "members":{
+        "EventBusName":{"shape":"EventBusName"}
       }
     },
     "PartnerAppMaintenanceConfig":{

@@ -491,6 +491,7 @@
         "GitHubConfiguration$releaseManagementAssociationId": "<p>The identifier of the release management association that this repository maps to for automatic verification testing.</p>",
         "GitLabConfiguration$releaseManagementAssociationId": "<p>The identifier of the release management association that this project maps to for automatic verification testing.</p>",
         "ListWebhooksInput$associationId": "<p>The unique identifier of the given association.</p>",
+        "NotificationFilterAssociationIdList$member": null,
         "UpdateAssociationInput$associationId": "<p>The unique identifier of the given association.</p>"
       }
     },
@@ -2155,6 +2156,56 @@
         "ListServicesOutput$nextToken": "<p>Token to retrieve the next page of results, if there are more results.</p>",
         "ListTriggersRequest$nextToken": "<p>Pagination token from a previous response to retrieve the next page of results</p>",
         "ListTriggersResponse$nextToken": "<p>Pagination token to retrieve the next page of results</p>"
+      }
+    },
+    "NotificationDeliveryStatus": {
+      "base": null,
+      "refs": {
+        "NotificationPolicy$delivery": "<p>Whether AWS DevOps Agent posts notifications to the integration. <code>DISABLED</code> stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.</p>"
+      }
+    },
+    "NotificationFilter": {
+      "base": "<p>Criteria that choose which investigations post to an integration, by priority, source integration and triage outcome. A field that you omit doesn't filter.</p>",
+      "refs": {
+        "NotificationPolicy$filter": "<p>Chooses which investigations post to the integration. A post goes to the integration only when it matches every field that you set. If you omit this field, every investigation posts. The filter doesn't apply to custom agent notifications.</p>"
+      }
+    },
+    "NotificationFilterAssociationIdList": {
+      "base": null,
+      "refs": {
+        "NotificationFilter$sourceAssociationIds": "<p>The IDs of the associations, in the same agent space, whose investigations post to the integration. An investigation's source is the integration that started it. An investigation without a source always matches. Valid only on Slack and Microsoft Teams associations.</p>"
+      }
+    },
+    "NotificationFilterPriority": {
+      "base": null,
+      "refs": {
+        "NotificationFilterPriorityList$member": null
+      }
+    },
+    "NotificationFilterPriorityList": {
+      "base": null,
+      "refs": {
+        "NotificationFilter$priorities": "<p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>"
+      }
+    },
+    "NotificationFilterTriageOutcome": {
+      "base": null,
+      "refs": {
+        "NotificationFilterTriageOutcomeList$member": null
+      }
+    },
+    "NotificationFilterTriageOutcomeList": {
+      "base": null,
+      "refs": {
+        "NotificationFilter$excludedTriageOutcomes": "<p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>"
+      }
+    },
+    "NotificationPolicy": {
+      "base": "<p>Controls the notifications that AWS DevOps Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.</p>",
+      "refs": {
+        "AssociateServiceInput$notificationPolicy": "<p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>",
+        "Association$notificationPolicy": "<p>The notification policy stored on the association, if it has one.</p>",
+        "UpdateAssociationInput$notificationPolicy": "<p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>"
       }
     },
     "OAuthAdditionalStepDetails": {

@@ -1401,6 +1401,53 @@
         "title": "To create a DB subnet group"
       }
     ],
+    "CreateDataGroup": [
+      {
+        "input": {
+          "AdditionalEncryptionContext": {
+            "team": "dev"
+          },
+          "DBClusterIdentifier": "my-cluster",
+          "DataGroupEndpointName": "tenantaep",
+          "DataGroupName": "tenanta",
+          "EnableEndpoint": true,
+          "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+          "Tags": [
+            {
+              "Key": "tenant",
+              "Value": "a"
+            }
+          ]
+        },
+        "output": {
+          "DataGroup": {
+            "AdditionalEncryptionContext": {
+              "team": "dev"
+            },
+            "DBClusterIdentifier": "my-cluster",
+            "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupName": "tenanta",
+            "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "HostedZoneId": "Z2R2ITUGPM61AM",
+            "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "Status": "creating",
+            "StorageEncryptionType": "sse-kms",
+            "TagList": [
+              {
+                "Key": "tenant",
+                "Value": "a"
+              }
+            ]
+          }
+        },
+        "description": "The following AWS CLI example creates a data group named tenanta in the Aurora PostgreSQL DB cluster my-cluster. The data group is encrypted with its own AWS KMS key and has an endpoint named tenantaep.",
+        "id": "example-1",
+        "title": "To create a data group in a DB cluster"
+      }
+    ],
     "CreateEventSubscription": [
       {
         "input": {
@@ -2074,6 +2121,40 @@
         "description": "The following example deletes the DB subnet group called mysubnetgroup.",
         "id": "example-1",
         "title": "To delete a DB subnet group"
+      }
+    ],
+    "DeleteDataGroup": [
+      {
+        "input": {
+          "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+        },
+        "output": {
+          "DataGroup": {
+            "AdditionalEncryptionContext": {
+              "team": "dev"
+            },
+            "DBClusterIdentifier": "my-cluster",
+            "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupName": "tenanta",
+            "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "HostedZoneId": "Z2R2ITUGPM61AM",
+            "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "Status": "deleting",
+            "StorageEncryptionType": "sse-kms",
+            "TagList": [
+              {
+                "Key": "tenant",
+                "Value": "a"
+              }
+            ]
+          }
+        },
+        "description": "The following AWS CLI example deletes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.",
+        "id": "example-1",
+        "title": "To delete a data group"
       }
     ],
     "DeleteEventSubscription": [
@@ -2982,6 +3063,32 @@
         "title": "To describe the attribute names and values for a DB cluster snapshot"
       }
     ],
+    "DescribeDBClusterSnapshotDataGroups": [
+      {
+        "input": {
+          "DBClusterSnapshotIdentifier": "my-cluster-snapshot"
+        },
+        "output": {
+          "DBClusterSnapshotDataGroups": [
+            {
+              "AdditionalEncryptionContext": {
+                "team": "dev"
+              },
+              "DBClusterIdentifier": "my-cluster",
+              "DBClusterSnapshotCreateTime": "2026-12-02T18:05:42.117Z",
+              "DBClusterSnapshotIdentifier": "my-cluster-snapshot",
+              "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+              "DataGroupName": "tenanta",
+              "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "StorageEncryptionType": "sse-kms"
+            }
+          ]
+        },
+        "description": "The following AWS CLI example describes the data groups in the DB cluster snapshot my-cluster-snapshot.",
+        "id": "example-1",
+        "title": "To describe the data groups in a DB cluster snapshot"
+      }
+    ],
     "DescribeDBClusterSnapshots": [
       {
         "input": {
@@ -3539,6 +3646,69 @@
         "description": "The following example retrieves the details of the specified DB subnet group.",
         "id": "example-1",
         "title": "To describe a DB subnet group"
+      }
+    ],
+    "DescribeDataGroupRestoreWindows": [
+      {
+        "input": {
+          "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+        },
+        "output": {
+          "DataGroupRestoreWindows": [
+            {
+              "AdditionalEncryptionContext": {
+                "team": "dev"
+              },
+              "DBClusterAutomatedBackupsArn": "arn:aws:rds:aa-example-1:111122223333:cluster-auto-backup:cluster-backup-EXAMPLEa1b2c3d4e5f6a7b8c9d0",
+              "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+              "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "RestoreWindow": {
+                "EarliestTime": "2026-12-02T17:20:20.629Z",
+                "LatestTime": "2026-12-03T09:45:00.000Z"
+              },
+              "StorageEncryptionType": "sse-kms"
+            }
+          ]
+        },
+        "description": "The following AWS CLI example describes the times that the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab can be restored to.",
+        "id": "example-1",
+        "title": "To describe the restore window of a data group"
+      }
+    ],
+    "DescribeDataGroups": [
+      {
+        "input": {
+          "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+        },
+        "output": {
+          "DataGroups": [
+            {
+              "AdditionalEncryptionContext": {
+                "team": "dev"
+              },
+              "DBClusterIdentifier": "my-cluster",
+              "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+              "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+              "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+              "DataGroupName": "tenanta",
+              "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+              "HostedZoneId": "Z2R2ITUGPM61AM",
+              "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+              "Status": "active",
+              "StorageEncryptionType": "sse-kms",
+              "TagList": [
+                {
+                  "Key": "tenant",
+                  "Value": "a"
+                }
+              ]
+            }
+          ]
+        },
+        "description": "The following AWS CLI example describes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.",
+        "id": "example-1",
+        "title": "To describe a data group"
       }
     ],
     "DescribeEngineDefaultClusterParameters": [
@@ -4979,6 +5149,42 @@
         "title": "To modify a DB subnet group"
       }
     ],
+    "ModifyDataGroup": [
+      {
+        "input": {
+          "DataGroupEndpointName": "tenantaep",
+          "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+          "EnableEndpoint": true
+        },
+        "output": {
+          "DataGroup": {
+            "AdditionalEncryptionContext": {
+              "team": "dev"
+            },
+            "DBClusterIdentifier": "my-cluster",
+            "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupName": "tenanta",
+            "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "HostedZoneId": "Z2R2ITUGPM61AM",
+            "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "Status": "modifying",
+            "StorageEncryptionType": "sse-kms",
+            "TagList": [
+              {
+                "Key": "tenant",
+                "Value": "a"
+              }
+            ]
+          }
+        },
+        "description": "The following AWS CLI example enables an endpoint named tenantaep for the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.",
+        "id": "example-1",
+        "title": "To enable the endpoint of a data group"
+      }
+    ],
     "ModifyEventSubscription": [
       {
         "input": {
@@ -5072,6 +5278,43 @@
         "description": "The following example adds an option to an option group.",
         "id": "example-1",
         "title": "To modify an option group"
+      }
+    ],
+    "MoveDataGroup": [
+      {
+        "input": {
+          "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+          "MoveOperation": "prepare-move",
+          "TargetDBClusterIdentifier": "my-target-cluster"
+        },
+        "output": {
+          "DataGroup": {
+            "AdditionalEncryptionContext": {
+              "team": "dev"
+            },
+            "DBClusterIdentifier": "my-cluster",
+            "DataGroupArn": "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupCreateTime": "2026-12-02T17:20:20.629Z",
+            "DataGroupIdentifier": "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+            "DataGroupName": "tenanta",
+            "Endpoint": "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "HostedZoneId": "Z2R2ITUGPM61AM",
+            "KmsKeyId": "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+            "ReaderEndpoint": "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+            "Status": "preparing-for-move",
+            "StorageEncryptionType": "sse-kms",
+            "TagList": [
+              {
+                "Key": "tenant",
+                "Value": "a"
+              }
+            ],
+            "TargetDBClusterIdentifier": "my-target-cluster"
+          }
+        },
+        "description": "The following AWS CLI example prepares to move the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab from the DB cluster my-cluster to the DB cluster my-target-cluster. Preparing the move typically takes a few minutes. When the data group status is ready-to-move, run the command again with the execute-move operation to complete the move.",
+        "id": "example-1",
+        "title": "To prepare to move a data group to another DB cluster"
       }
     ],
     "PromoteReadReplica": [

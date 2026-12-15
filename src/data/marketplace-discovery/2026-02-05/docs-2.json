@@ -2,14 +2,18 @@
   "version": "2.0",
   "service": "<p>With the AWS Marketplace Discovery API (Discovery API), you have programmatic access to the AWS Marketplace catalog. You can search and browse listings, retrieve product details and fulfillment options, and access public and private offer pricing and terms. For more information, see <a href=\"https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-apis.html\">Using the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>",
   "operations": {
+    "BatchGetOffer": "<p>Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in <code>offers</code>, and failures for individual offer IDs are in <code>errors</code>. An empty <code>errors</code> list means that every requested offer was returned.</p>",
+    "BatchGetProduct": "<p>Retrieves multiple products in one call. The operation returns partial results: the products that were found are in <code>products</code>, and failures for individual product IDs are in <code>errors</code>. An empty <code>errors</code> list means that every requested product was returned.</p>",
     "GetListing": "<p>Provides details about a listing, such as descriptions, badges, categories, pricing model summaries, reviews, and associated products and offers.</p>",
     "GetOffer": "<p>Provides details about an offer, such as the pricing model, seller of record, availability dates, badges, and associated products.</p>",
     "GetOfferSet": "<p>Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates, buyer notes, and associated product-offer pairs.</p>",
     "GetOfferTerms": "<p>Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>",
+    "GetPrincipalOffer": "<p>Provides details about a principal offer, such as the seller of record, availability dates, and badges.</p>",
+    "GetPrincipalOfferTerms": "<p>Retrieves the terms attached to a principal offer, such as discount pricing terms, validity terms, and legal terms. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>",
     "GetProduct": "<p>Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options.</p>",
     "ListFulfillmentOptions": "<p>Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>",
     "ListListingAttributes": "<p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <important> <p> <b>Do not depend on the order of attribute types in the response.</b> The order does not follow the order of the values in <code>attributeTypes</code>. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.</p> </important>",
-    "ListPurchaseOptions": "<p>Retrieves the purchase options (offers and offer sets) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>",
+    "ListPurchaseOptions": "<p>Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>",
     "SearchFacets": "<p>Retrieves the available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.</p>",
     "SearchListings": "<p>Searches for listings that match your search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>"
   },
@@ -23,7 +27,11 @@
       "refs": {
         "GetOfferOutput$agreementProposalId": "<p>An encoded string that you pass when you accept the terms and create an agreement.</p>",
         "GetOfferOutput$replacementAgreementId": "<p>The identifier of the existing agreement that this offer would replace.</p>",
-        "GetOfferOutput$amendmentAgreementId": "<p>The identifier of the existing agreement that this offer would amend.</p>"
+        "GetOfferOutput$amendmentAgreementId": "<p>The identifier of the existing agreement that this offer would amend.</p>",
+        "GetOfferResult$agreementProposalId": "<p>An encoded string that you pass when you accept the terms and create an agreement.</p>",
+        "GetOfferResult$replacementAgreementId": "<p>The identifier of the existing agreement that this offer would replace.</p>",
+        "GetOfferResult$amendmentAgreementId": "<p>The identifier of the existing agreement that this offer would amend.</p>",
+        "GetPrincipalOfferOutput$agreementProposalId": "<p>An encoded string that you pass when you accept the terms and create an agreement.</p>"
       }
     },
     "AmazonMachineImageCidrIpAddressList": {
@@ -116,10 +124,196 @@
         "AmazonMachineImageRecommendation$securityGroups": "<p>The recommended security group configurations for this AMI.</p>"
       }
     },
+    "ApiAccessConfiguration": {
+      "base": "<p>Describes one way that you can access the endpoints of an API fulfillment option: by registering with the seller, or by paying per request.</p>",
+      "refs": {
+        "ApiAccessConfigurationList$member": null
+      }
+    },
+    "ApiAccessConfigurationList": {
+      "base": null,
+      "refs": {
+        "ApiFulfillmentOption$accessModels": "<p>The ways that you can access this fulfillment option.</p>"
+      }
+    },
+    "ApiAgenticCommerceConfiguration": {
+      "base": "<p>Describes how your agent interacts with the endpoints of this fulfillment option.</p>",
+      "refs": {
+        "ApiAccessConfiguration$agenticCommerce": "<p>Your agent pays for each request through a supported payment protocol. You don't register with the seller or use credentials that the seller issues.</p>"
+      }
+    },
+    "ApiAuthorizationType": {
+      "base": "<p>The type of authorization supported by an API endpoint.</p> <dl> <dt>API_KEY</dt> <dd> <p>API key-based authorization.</p> </dd> <dt>OAUTH2</dt> <dd> <p>OAuth 2.0-based authorization.</p> </dd> <dt>PAYMENT_TOKEN</dt> <dd> <p>Payment token-based authorization for transactions that AI agents initiate.</p> </dd> </dl>",
+      "refs": {
+        "ApiAuthorizationTypeList$member": null
+      }
+    },
+    "ApiAuthorizationTypeList": {
+      "base": null,
+      "refs": {
+        "ApiEndpoint$authorizationTypes": "<p>The authorization types supported by this endpoint.</p>"
+      }
+    },
+    "ApiEndpoint": {
+      "base": "<p>Contains information about an endpoint through which you access an API fulfillment option, including its URL, authorization types, integration protocols, and schemas.</p>",
+      "refs": {
+        "ApiEndpointList$member": null
+      }
+    },
+    "ApiEndpointDescriptionString": {
+      "base": null,
+      "refs": {
+        "ApiEndpoint$description": "<p>A description of this endpoint.</p>"
+      }
+    },
+    "ApiEndpointEstimatedCostDescriptionString": {
+      "base": null,
+      "refs": {
+        "ApiEndpoint$estimatedCostDescription": "<p>A seller-provided, free-form description of the estimated cost of a request to this endpoint.</p>"
+      }
+    },
+    "ApiEndpointList": {
+      "base": null,
+      "refs": {
+        "ApiFulfillmentOption$endpoints": "<p>The endpoints for this API fulfillment option.</p>"
+      }
+    },
+    "ApiEndpointNameString": {
+      "base": null,
+      "refs": {
+        "ApiEndpoint$name": "<p>The name of this endpoint.</p>"
+      }
+    },
+    "ApiEndpointSchema": {
+      "base": "<p>Contains information about a schema, such as its type and URL, that describes the shape of data exchanged with an endpoint.</p>",
+      "refs": {
+        "ApiEndpointSchemaList$member": null
+      }
+    },
+    "ApiEndpointSchemaList": {
+      "base": null,
+      "refs": {
+        "ApiEndpoint$schemas": "<p>The schemas describing this endpoint.</p>"
+      }
+    },
+    "ApiEndpointSchemaType": {
+      "base": "<p>The type of endpoint schema.</p> <dl> <dt>OPEN_API</dt> <dd> <p>An OpenAPI specification.</p> </dd> <dt>SMITHY_AST</dt> <dd> <p>A Smithy AST specification.</p> </dd> </dl>",
+      "refs": {
+        "ApiEndpointSchema$endpointSchemaType": "<p>The schema type.</p>"
+      }
+    },
+    "ApiEndpointType": {
+      "base": "<p>Contains the type of behavior for an endpoint URL, indicating whether the URL is a static literal value or contains dynamic placeholder variables.</p> <dl> <dt>DYNAMIC</dt> <dd> <p>The endpoint URL contains RFC 6570 placeholders that the service resolves at fulfillment time.</p> </dd> <dt>STATIC</dt> <dd> <p>The endpoint URL is a literal URL used directly.</p> </dd> </dl>",
+      "refs": {
+        "ApiEndpoint$endpointType": "<p>The behavior of this endpoint, which determines whether the URL is static or contains placeholder variables.</p>"
+      }
+    },
+    "ApiEndpointUrlParameter": {
+      "base": "<p>A parameter that defines a placeholder variable in a dynamic endpoint URL.</p>",
+      "refs": {
+        "ApiEndpointUrlParameterList$member": null
+      }
+    },
+    "ApiEndpointUrlParameterDefaultValueString": {
+      "base": null,
+      "refs": {
+        "ApiEndpointUrlParameter$defaultValue": "<p>The default value for the parameter if you do not provide one.</p>"
+      }
+    },
+    "ApiEndpointUrlParameterDescriptionString": {
+      "base": null,
+      "refs": {
+        "ApiEndpointUrlParameter$description": "<p>A human-readable description of the parameter.</p>"
+      }
+    },
+    "ApiEndpointUrlParameterList": {
+      "base": null,
+      "refs": {
+        "ApiEndpoint$endpointUrlParameters": "<p>The parameters that define placeholder variables in a dynamic endpoint URL. Required when <code>endpointType</code> is <code>DYNAMIC</code>.</p>"
+      }
+    },
+    "ApiEndpointUrlParameterNameString": {
+      "base": null,
+      "refs": {
+        "ApiEndpointUrlParameter$name": "<p>The name of the parameter. Must match a placeholder in the endpoint URL.</p>"
+      }
+    },
     "ApiFulfillmentOption": {
       "base": "<p>Describes an API-based fulfillment option, where you access the product through an API integration.</p>",
       "refs": {
         "FulfillmentOption$apiFulfillmentOption": "<p>An API-based fulfillment option for programmatic integration.</p>"
+      }
+    },
+    "ApiIntegrationProtocol": {
+      "base": "<p>An integration protocol supported by an endpoint.</p>",
+      "refs": {
+        "ApiIntegrationProtocolList$member": null
+      }
+    },
+    "ApiIntegrationProtocolList": {
+      "base": null,
+      "refs": {
+        "ApiEndpoint$integrationProtocols": "<p>The integration protocols supported by this endpoint.</p>"
+      }
+    },
+    "ApiIntegrationProtocolType": {
+      "base": "<p>The type of integration protocol.</p> <dl> <dt>A2A</dt> <dd> <p>Agent-to-Agent protocol.</p> </dd> <dt>MCP</dt> <dd> <p>Model Context Protocol.</p> </dd> </dl>",
+      "refs": {
+        "ApiIntegrationProtocol$integrationProtocolType": "<p>The protocol type.</p>"
+      }
+    },
+    "ApiIntegrationProtocolUsageInstructionsString": {
+      "base": null,
+      "refs": {
+        "ApiIntegrationProtocol$usageInstructions": "<p>The instructions for using this protocol with the endpoint.</p>"
+      }
+    },
+    "ApiJwksKeySource": {
+      "base": "<p>Describes a JSON Web Key Set (JWKS) that the seller hosts to publish the public key for its signed payment quotes.</p>",
+      "refs": {
+        "ApiPublicKeySource$jwksKeySource": "<p>The public key is published in a JSON Web Key Set (JWKS) that the seller hosts.</p>"
+      }
+    },
+    "ApiKmsKeySource": {
+      "base": "<p>Describes an AWS KMS key in the seller's AWS account that signs the seller's payment quotes.</p>",
+      "refs": {
+        "ApiPublicKeySource$kmsKeySource": "<p>The key pair is held in AWS Key Management Service (AWS KMS) in the seller's AWS account.</p>"
+      }
+    },
+    "ApiPaymentProtocol": {
+      "base": "<p>A payment protocol that an agentic commerce fulfillment option accepts.</p> <dl> <dt>X402</dt> <dd> <p>The x402 protocol.</p> </dd> </dl>",
+      "refs": {
+        "ApiPaymentProtocolList$member": null
+      }
+    },
+    "ApiPaymentProtocolList": {
+      "base": null,
+      "refs": {
+        "ApiAgenticCommerceConfiguration$paymentProtocols": "<p>The payment protocols that the endpoints of this fulfillment option accept.</p>"
+      }
+    },
+    "ApiPublicKeySource": {
+      "base": "<p>Identifies the seller's public key that verifies the seller's signed payment quotes.</p>",
+      "refs": {
+        "ApiAgenticCommerceConfiguration$publicKeySource": "<p>The public key that verifies the seller's signed payment quotes.</p>"
+      }
+    },
+    "ApiQuickLaunchStatus": {
+      "base": "<p>Specifies whether an API fulfillment option supports Quick Launch.</p> <dl> <dt>DISABLED</dt> <dd> <p>The Quick Launch experience is disabled.</p> </dd> <dt>ENABLED</dt> <dd> <p>The Quick Launch experience is enabled.</p> </dd> </dl>",
+      "refs": {
+        "ApiFulfillmentOption$quickLaunch": "<p>Specifies whether the fulfillment option supports Quick Launch.</p>"
+      }
+    },
+    "ApiRegistrationWithSellerConfiguration": {
+      "base": "<p>Describes how you register with the seller to access the endpoints of an API fulfillment option.</p>",
+      "refs": {
+        "ApiAccessConfiguration$registrationWithSeller": "<p>You register with the seller and call the endpoints with credentials that the seller issues.</p>"
+      }
+    },
+    "ApiType": {
+      "base": "<p>The type of an API fulfillment option.</p> <dl> <dt>AGENT</dt> <dd> <p>An API-based agent.</p> </dd> <dt>GUARDRAIL</dt> <dd> <p>An API-based guardrail.</p> </dd> <dt>KNOWLEDGE_BASE</dt> <dd> <p>An API-based knowledge base.</p> </dd> <dt>MCP_SERVER</dt> <dd> <p>An API-based Model Context Protocol (MCP) server.</p> </dd> <dt>OTHER</dt> <dd> <p>An API type that is not one of the defined values.</p> </dd> </dl>",
+      "refs": {
+        "ApiFulfillmentOption$apiType": "<p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>"
       }
     },
     "AwsSupportedService": {
@@ -144,6 +338,77 @@
         "FulfillmentOption$awsVpcSseConnectFulfillmentOption": "<p>An AWS VPC SSE Connect fulfillment option.</p>"
       }
     },
+    "BatchGetError": {
+      "base": "<p>A failure for one ID requested in a batch operation. Match each error to its request entry by <code>identifier</code>, not by position in the list.</p>",
+      "refs": {
+        "BatchGetErrorList$member": null
+      }
+    },
+    "BatchGetErrorCode": {
+      "base": "<p>The category of a failure for one ID in a batch operation.</p> <dl> <dt>RESOURCE_NOT_FOUND</dt> <dd> <p>The requested resource was not found. Don't retry the request for this ID.</p> </dd> <dt>INTERNAL_SERVICE_ERROR</dt> <dd> <p>An internal error occurred for this ID while the rest of the request succeeded. You can retry the request for this ID.</p> </dd> </dl>",
+      "refs": {
+        "BatchGetError$code": "<p>The category of the failure.</p>"
+      }
+    },
+    "BatchGetErrorList": {
+      "base": null,
+      "refs": {
+        "BatchGetOfferOutput$errors": "<p>Failures for individual offer IDs. The list is empty when every requested offer was returned. Each requested offer ID appears either in <code>offers</code> or in <code>errors</code>, never both.</p>",
+        "BatchGetProductOutput$errors": "<p>Failures for individual product IDs. The list is empty when every requested product was returned. Each requested product ID appears either in <code>products</code> or in <code>errors</code>, never both.</p>"
+      }
+    },
+    "BatchGetOfferInput": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetOfferOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetOfferRequestEntry": {
+      "base": "<p>A request to retrieve one offer. It takes the same fields as the <code>GetOffer</code> input.</p>",
+      "refs": {
+        "BatchGetOfferRequestEntryList$member": null
+      }
+    },
+    "BatchGetOfferRequestEntryList": {
+      "base": null,
+      "refs": {
+        "BatchGetOfferInput$requests": "<p>The offers to retrieve. Each entry contains an offer ID and its own locale. Offer IDs must be unique within a request.</p>"
+      }
+    },
+    "BatchGetOfferResultList": {
+      "base": null,
+      "refs": {
+        "BatchGetOfferOutput$offers": "<p>The offers that were found. Each item matches the <code>GetOffer</code> output for that offer and includes its own locale.</p>"
+      }
+    },
+    "BatchGetProductInput": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetProductOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "BatchGetProductRequestEntry": {
+      "base": "<p>A request to retrieve one product. It takes the same fields as the <code>GetProduct</code> input.</p>",
+      "refs": {
+        "BatchGetProductRequestEntryList$member": null
+      }
+    },
+    "BatchGetProductRequestEntryList": {
+      "base": null,
+      "refs": {
+        "BatchGetProductInput$requests": "<p>The products to retrieve. Each entry contains a product ID and its own locale. Product IDs must be unique within a request.</p>"
+      }
+    },
+    "BatchGetProductResultList": {
+      "base": null,
+      "refs": {
+        "BatchGetProductOutput$products": "<p>The products that were found. Each item matches the <code>GetProduct</code> output for that product and includes its own locale.</p>"
+      }
+    },
     "BillingPeriodType": {
       "base": null,
       "refs": {
@@ -153,6 +418,9 @@
     "BoundedString": {
       "base": null,
       "refs": {
+        "CommitmentTerm$totalAmount": "<p>The total amount committed for the duration of the agreement, before tax, in the currency given by <code>currencyCode</code>.</p>",
+        "DimensionDiscount$dimensionKey": "<p>The key of the dimension that the discount applies to.</p>",
+        "DimensionDiscount$discountPercentage": "<p>The discount percentage, from <code>0.00</code> to <code>100.00</code>, with up to two decimal places.</p>",
         "DimensionLabel$labelValue": "<p>The value used to group dimensions together.</p>",
         "DimensionLabel$displayName": "<p>The human-readable display name of the label.</p>",
         "FixedPercentage$percentageValue": "<p>The percentage value applied at each renewal cycle.</p>",
@@ -276,8 +544,11 @@
       "refs": {
         "GetListingOutput$catalog": "<p>The name of the catalog that the listing belongs to.</p>",
         "GetOfferOutput$catalog": "<p>The name of the catalog that the offer belongs to.</p>",
+        "GetOfferResult$catalog": "<p>The name of the catalog that the offer belongs to.</p>",
         "GetOfferSetOutput$catalog": "<p>The name of the catalog that the offer set belongs to.</p>",
+        "GetPrincipalOfferOutput$catalog": "<p>The name of the catalog that the principal offer belongs to.</p>",
         "GetProductOutput$catalog": "<p>The name of the catalog that the product belongs to.</p>",
+        "GetProductResult$catalog": "<p>The name of the catalog that the product belongs to.</p>",
         "ListingSummary$catalog": "<p>The name of the catalog that the listing belongs to.</p>",
         "PurchaseOptionSummary$catalog": "<p>The name of the catalog that the purchase option belongs to.</p>"
       }
@@ -293,6 +564,7 @@
       "refs": {
         "GetListingOutput$categories": "<p>The categories that classify this listing into logical groups.</p>",
         "GetProductOutput$categories": "<p>The categories that classify this product into logical groups.</p>",
+        "GetProductResult$categories": "<p>The categories that classify this product into logical groups.</p>",
         "ListingSummary$categories": "<p>The categories that classify this listing into logical groups.</p>"
       }
     },
@@ -312,6 +584,12 @@
       "base": null,
       "refs": {
         "CloudFormationFulfillmentOption$shortDescription": "<p>A short description of the fulfillment option.</p>"
+      }
+    },
+    "CommitmentTerm": {
+      "base": "<p>Describes a commitment term that provides the total pre-tax amount that the buyer commits to spend over the duration of the agreement.</p>",
+      "refs": {
+        "OfferTerm$commitmentTerm": null
       }
     },
     "ConfigurableUpfrontPricingTerm": {
@@ -366,6 +644,7 @@
     "CurrencyCode": {
       "base": null,
       "refs": {
+        "CommitmentTerm$currencyCode": "<p>Defines the currency for the prices in this term.</p>",
         "ConfigurableUpfrontPricingTerm$currencyCode": "<p>Defines the currency for the prices in this term.</p>",
         "FixedUpfrontPricingTerm$currencyCode": "<p>Defines the currency for the prices in this term.</p>",
         "PaymentScheduleTerm$currencyCode": "<p>Defines the currency for the prices in this term.</p>",
@@ -401,7 +680,20 @@
     "DeployedOnAwsStatus": {
       "base": null,
       "refs": {
-        "GetProductOutput$deployedOnAws": "<p>Specifies whether the product is deployed on AWS infrastructure.</p>"
+        "GetProductOutput$deployedOnAws": "<p>Specifies whether the product is deployed on AWS infrastructure.</p>",
+        "GetProductResult$deployedOnAws": "<p>Specifies whether the product is deployed on AWS infrastructure.</p>"
+      }
+    },
+    "DimensionDiscount": {
+      "base": "<p>The discount for one dimension.</p>",
+      "refs": {
+        "DimensionDiscountList$member": null
+      }
+    },
+    "DimensionDiscountList": {
+      "base": null,
+      "refs": {
+        "DiscountRule$dimensionDiscounts": "<p>The discount percentage for each dimension that the rule covers.</p>"
       }
     },
     "DimensionLabel": {
@@ -421,6 +713,36 @@
       "base": null,
       "refs": {
         "DimensionLabel$labelType": "<p>The type of the dimension label. This field has one of the following values:</p> <dl> <dt>Region</dt> <dd> <p>The label groups dimensions by AWS Region.</p> </dd> <dt>SagemakerOption</dt> <dd> <p>The label groups dimensions by Amazon SageMaker option.</p> </dd> </dl>"
+      }
+    },
+    "DiscountAppliesTo": {
+      "base": "<p>The scope of a discount rule.</p>",
+      "refs": {
+        "DiscountRule$appliesTo": "<p>The products that the discount rule applies to.</p>"
+      }
+    },
+    "DiscountPricingTerm": {
+      "base": "<p>Defines a discount pricing term.</p>",
+      "refs": {
+        "PrincipalOfferTerm$discountPricingTerm": "<p>A discount pricing term defining per-product, per-dimension discount percentages.</p>"
+      }
+    },
+    "DiscountProduct": {
+      "base": "<p>A product that a discount rule applies to.</p>",
+      "refs": {
+        "ProductList$member": null
+      }
+    },
+    "DiscountRule": {
+      "base": "<p>A discount rule that applies per-dimension discounts to a set of products.</p>",
+      "refs": {
+        "DiscountRuleList$member": null
+      }
+    },
+    "DiscountRuleList": {
+      "base": null,
+      "refs": {
+        "DiscountPricingTerm$discounts": "<p>The discount rules for this term.</p>"
       }
     },
     "DocumentItem": {
@@ -484,7 +806,7 @@
     "FacetTypeList": {
       "base": null,
       "refs": {
-        "SearchFacetsInput$facetTypes": "<p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>"
+        "SearchFacetsInput$facetTypes": "<p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PAYMENT_PROTOCOL</dt> <dd> <p> <code>PaymentProtocolType</code> values, such as <code>X402</code>.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>"
       }
     },
     "FixedPercentage": {
@@ -522,6 +844,7 @@
       "refs": {
         "GetListingOutput$fulfillmentOptionSummaries": "<p>A summary of fulfillment options available for deploying or accessing the listing, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.</p>",
         "GetProductOutput$fulfillmentOptionSummaries": "<p>A summary of fulfillment options available for deploying or accessing the product, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.</p>",
+        "GetProductResult$fulfillmentOptionSummaries": "<p>A summary of fulfillment options available for deploying or accessing the product, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.</p>",
         "ListingSummary$fulfillmentOptionSummaries": "<p>A summary of fulfillment options available for the listing.</p>"
       }
     },
@@ -575,6 +898,12 @@
       "base": null,
       "refs": {}
     },
+    "GetOfferResult": {
+      "base": "<p>Information about an offer. It has the same fields as the <code>GetOffer</code> output.</p>",
+      "refs": {
+        "BatchGetOfferResultList$member": null
+      }
+    },
     "GetOfferSetInput": {
       "base": null,
       "refs": {}
@@ -597,6 +926,28 @@
       "base": null,
       "refs": {}
     },
+    "GetPrincipalOfferInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetPrincipalOfferOutput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetPrincipalOfferTermsInput": {
+      "base": null,
+      "refs": {}
+    },
+    "GetPrincipalOfferTermsInputMaxResultsInteger": {
+      "base": null,
+      "refs": {
+        "GetPrincipalOfferTermsInput$maxResults": "<p>The maximum number of terms to return in each call. If you omit this field, the default is 10. Use <code>nextToken</code> to retrieve the next page.</p>"
+      }
+    },
+    "GetPrincipalOfferTermsOutput": {
+      "base": null,
+      "refs": {}
+    },
     "GetProductInput": {
       "base": null,
       "refs": {}
@@ -609,6 +960,18 @@
       "base": null,
       "refs": {
         "GetProductOutput$longDescription": "<p>A detailed description of what the product does, in paragraph format.</p>"
+      }
+    },
+    "GetProductResult": {
+      "base": "<p>Information about a product. It has the same fields as the <code>GetProduct</code> output.</p>",
+      "refs": {
+        "BatchGetProductResultList$member": null
+      }
+    },
+    "GetProductResultLongDescriptionString": {
+      "base": null,
+      "refs": {
+        "GetProductResult$longDescription": "<p>A detailed description of what the product does, in paragraph format.</p>"
       }
     },
     "GrantItem": {
@@ -646,7 +1009,14 @@
       "base": null,
       "refs": {
         "GetListingOutput$highlights": "<p>A list of key features that the listing offers to customers.</p>",
-        "GetProductOutput$highlights": "<p>A list of key features that the product offers to customers.</p>"
+        "GetProductOutput$highlights": "<p>A list of key features that the product offers to customers.</p>",
+        "GetProductResult$highlights": "<p>A list of key features that the product offers to customers.</p>"
+      }
+    },
+    "IamRoleArn": {
+      "base": null,
+      "refs": {
+        "ApiKmsKeySource$roleArn": "<p>The ARN of the IAM role in the seller's AWS account.</p>"
       }
     },
     "Integer": {
@@ -661,6 +1031,12 @@
       "base": "<p>Unexpected error during processing of the request.</p>",
       "refs": {}
     },
+    "KmsAliasArn": {
+      "base": null,
+      "refs": {
+        "ApiKmsKeySource$aliasArn": "<p>The ARN of the AWS KMS alias that identifies the seller's signing key.</p>"
+      }
+    },
     "LegalDocumentType": {
       "base": null,
       "refs": {
@@ -670,7 +1046,8 @@
     "LegalTerm": {
       "base": "<p>Describes a legal term containing documents proposed to you, such as End User License Agreements (EULAs) and data subscription agreements.</p>",
       "refs": {
-        "OfferTerm$legalTerm": null
+        "OfferTerm$legalTerm": null,
+        "PrincipalOfferTerm$legalTerm": "<p>A legal term containing documents proposed to you.</p>"
       }
     },
     "ListFulfillmentOptionsInput": {
@@ -782,6 +1159,7 @@
         "GetListingInput$listingId": "<p>The unique identifier of the listing to retrieve.</p>",
         "GetListingOutput$listingId": "<p>The unique identifier of the listing.</p>",
         "GetProductOutput$listingId": "<p>The default listing identifier associated with the product.</p>",
+        "GetProductResult$listingId": "<p>The default listing identifier associated with the product.</p>",
         "ListListingAttributesInput$listingId": "<p>The unique identifier of the listing whose attributes are requested.</p>",
         "ListingSummary$listingId": "<p>The unique identifier of the listing.</p>"
       }
@@ -813,16 +1191,24 @@
     "Locale": {
       "base": "<p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>",
       "refs": {
+        "BatchGetOfferRequestEntry$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
+        "BatchGetProductRequestEntry$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "GetListingInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "GetListingOutput$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
         "GetOfferInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "GetOfferOutput$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
+        "GetOfferResult$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
         "GetOfferSetInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "GetOfferSetOutput$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
         "GetOfferTermsInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "GetOfferTermsOutput$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
+        "GetPrincipalOfferInput$locale": null,
+        "GetPrincipalOfferOutput$locale": null,
+        "GetPrincipalOfferTermsInput$locale": null,
+        "GetPrincipalOfferTermsOutput$locale": null,
         "GetProductInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "GetProductOutput$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
+        "GetProductResult$locale": "<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>",
         "ListFulfillmentOptionsInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
         "ListFulfillmentOptionsOutput$locale": null,
         "ListListingAttributesInput$locale": "<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>",
@@ -850,6 +1236,8 @@
       "refs": {
         "GetOfferTermsInput$nextToken": "<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>",
         "GetOfferTermsOutput$nextToken": "<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>",
+        "GetPrincipalOfferTermsInput$nextToken": "<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>",
+        "GetPrincipalOfferTermsOutput$nextToken": "<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>",
         "ListFulfillmentOptionsInput$nextToken": "<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>",
         "ListFulfillmentOptionsOutput$nextToken": "<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>",
         "ListListingAttributesInput$nextToken": "<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>",
@@ -869,18 +1257,23 @@
         "CaseStudy$shortDescription": "<p>A brief value proposition for the case study.</p>",
         "Category$categoryId": "<p>The machine-readable identifier of the category.</p>",
         "Category$displayName": "<p>The human-readable name of the category.</p>",
+        "DimensionDiscount$displayName": "<p>The human-readable name of the dimension.</p>",
+        "DiscountProduct$productName": "<p>The display name of the product.</p>",
         "FulfillmentOptionSummary$displayName": "<p>The human-readable name of the fulfillment option type.</p>",
         "GetListingOutput$listingName": "<p>The human-readable display name of the listing.</p>",
         "GetListingOutput$shortDescription": "<p>A 1–3 sentence summary describing the key aspects of the listing.</p>",
         "GetOfferSetOutput$offerSetName": "<p>The display name of the offer set.</p>",
         "GetProductOutput$productName": "<p>The human-readable display name of the product.</p>",
         "GetProductOutput$shortDescription": "<p>A 1–3 sentence summary describing the key aspects of the product.</p>",
+        "GetProductResult$productName": "<p>The human-readable display name of the product.</p>",
+        "GetProductResult$shortDescription": "<p>A 1–3 sentence summary describing the key aspects of the product.</p>",
         "HighlightList$member": null,
         "ListingBadge$displayName": "<p>The human-readable name of the badge.</p>",
         "ListingFacet$value": "<p>The internal value used for filtering when passed back in a search filter.</p>",
         "ListingFacet$displayName": "<p>The human-readable name of the facet value, suitable for display in a user interface.</p>",
         "ListingSummary$listingName": "<p>The human-readable display name of the listing.</p>",
         "ListingSummary$shortDescription": "<p>A 1–3 sentence summary describing the key aspects of the listing.</p>",
+        "PaymentProtocol$displayName": "<p>The human-readable name of the payment protocol.</p>",
         "PricingModel$displayName": "<p>The human-readable name of the pricing model.</p>",
         "PricingUnit$displayName": "<p>The human-readable name of the pricing unit.</p>",
         "ProductInformation$productName": "<p>The human-readable display name of the product.</p>",
@@ -930,7 +1323,9 @@
       "refs": {
         "GetListingOutput$integrationGuide": "<p>Optional guidance explaining how to use data in this listing. Primarily defines how to integrate with a multi-product listing.</p>",
         "GetOfferOutput$offerName": "<p>The display name of the offer. The seller provides this free-form text.</p>",
+        "GetOfferResult$offerName": "<p>The display name of the offer. The seller provides this free-form text.</p>",
         "GetOfferSetOutput$buyerNotes": "<p>Detailed information about the offer set that helps you understand its purpose and contents.</p>",
+        "GetPrincipalOfferOutput$principalOfferName": "<p>The display name of the principal offer. The seller provides this free-form text.</p>",
         "ListingFacet$parent": "<p>The parent facet value for hierarchical facets, such as subcategories.</p>",
         "OfferInformation$offerName": "<p>The display name of the offer.</p>",
         "PromotionalEmbeddedImage$description": "<p>An optional description of the image.</p>",
@@ -947,14 +1342,17 @@
     "OfferAssociatedEntityList": {
       "base": null,
       "refs": {
-        "GetOfferOutput$associatedEntities": "<p>The products and offer sets associated with this offer.</p>"
+        "GetOfferOutput$associatedEntities": "<p>The products and offer sets associated with this offer.</p>",
+        "GetOfferResult$associatedEntities": "<p>The products and offer sets associated with this offer.</p>"
       }
     },
     "OfferId": {
       "base": null,
       "refs": {
+        "BatchGetOfferRequestEntry$offerId": "<p>The unique identifier of the offer to retrieve.</p>",
         "GetOfferInput$offerId": "<p>The unique identifier of the offer to retrieve.</p>",
         "GetOfferOutput$offerId": "<p>The unique identifier of the offer.</p>",
+        "GetOfferResult$offerId": "<p>The unique identifier of the offer.</p>",
         "GetOfferTermsInput$offerId": "<p>The unique identifier of the offer whose terms to retrieve.</p>",
         "OfferInformation$offerId": "<p>The unique identifier of the offer.</p>"
       }
@@ -1006,6 +1404,24 @@
         "GetOfferTermsOutput$offerTerms": "<p>The terms attached to the offer. Each element contains exactly one term type.</p>"
       }
     },
+    "PaymentProtocol": {
+      "base": "<p>A payment protocol that a listing supports.</p>",
+      "refs": {
+        "PaymentProtocolList$member": null
+      }
+    },
+    "PaymentProtocolList": {
+      "base": null,
+      "refs": {
+        "ListingSummary$paymentProtocols": "<p>The payment protocols that the listing supports.</p>"
+      }
+    },
+    "PaymentProtocolType": {
+      "base": "<p>The type of payment protocol.</p> <dl> <dt>X402</dt> <dd> <p>The x402 payment protocol.</p> </dd> </dl>",
+      "refs": {
+        "PaymentProtocol$paymentProtocolType": "<p>The machine-readable value of the payment protocol.</p>"
+      }
+    },
     "PaymentScheduleEntry": {
       "base": "<p>A single installment entry in the renewal payment schedule.</p>",
       "refs": {
@@ -1048,10 +1464,17 @@
         "RenewalTerm$priceIncrease": "<p>The price increase applied at each renewal cycle. Absent means identical pricing on renewal.</p>"
       }
     },
+    "PriceProtection": {
+      "base": "<p>Indicates whether price protection is enabled for a discount rule.</p> <dl> <dt>Enabled</dt> <dd> <p>Price protection is enabled.</p> </dd> <dt>Disabled</dt> <dd> <p>Price protection is disabled.</p> </dd> </dl>",
+      "refs": {
+        "DiscountRule$priceProtection": "<p>Indicates whether price protection is enabled for this discount rule.</p>"
+      }
+    },
     "PricingModel": {
       "base": "<p>A pricing model that determines how you are charged for a listing, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>",
       "refs": {
         "GetOfferOutput$pricingModel": "<p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>",
+        "GetOfferResult$pricingModel": "<p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>",
         "PricingModelList$member": null
       }
     },
@@ -1087,11 +1510,34 @@
         "PricingUnit$pricingUnitType": "<p>The machine-readable type of the pricing unit.</p>"
       }
     },
+    "PrincipalOfferId": {
+      "base": null,
+      "refs": {
+        "GetPrincipalOfferInput$principalOfferId": "<p>The unique identifier of the principal offer to retrieve.</p>",
+        "GetPrincipalOfferOutput$principalOfferId": "<p>The unique identifier of the principal offer.</p>",
+        "GetPrincipalOfferTermsInput$principalOfferId": "<p>The unique identifier of the principal offer whose terms to retrieve.</p>"
+      }
+    },
+    "PrincipalOfferTerm": {
+      "base": "<p>A term attached to a principal offer. Each element contains exactly one term type, such as a discount pricing term, validity term, or legal term.</p>",
+      "refs": {
+        "PrincipalOfferTermsList$member": null
+      }
+    },
+    "PrincipalOfferTermsList": {
+      "base": null,
+      "refs": {
+        "GetPrincipalOfferTermsOutput$terms": "<p>The terms attached to the principal offer. Each element contains exactly one term type.</p>"
+      }
+    },
     "ProductId": {
       "base": null,
       "refs": {
+        "BatchGetProductRequestEntry$productId": "<p>The unique identifier of the product to retrieve.</p>",
+        "DiscountProduct$id": "<p>The unique identifier of the product.</p>",
         "GetProductInput$productId": "<p>The unique identifier of the product to retrieve.</p>",
         "GetProductOutput$productId": "<p>The unique identifier of the product.</p>",
+        "GetProductResult$productId": "<p>The unique identifier of the product.</p>",
         "ListFulfillmentOptionsInput$productId": "<p>The unique identifier of the product for which to list fulfillment options.</p>",
         "ProductInformation$productId": "<p>The unique identifier of the product.</p>"
       }
@@ -1104,6 +1550,12 @@
         "OfferAssociatedEntity$product": "<p>Information about the product associated with the offer.</p>",
         "OfferSetAssociatedEntity$product": "<p>Information about the product associated with the offer set.</p>",
         "PurchaseOptionAssociatedEntity$product": "<p>Information about the product associated with the purchase option.</p>"
+      }
+    },
+    "ProductList": {
+      "base": null,
+      "refs": {
+        "DiscountAppliesTo$products": "<p>The products that the discount rule applies to.</p>"
       }
     },
     "ProfessionalServicesFulfillmentOption": {
@@ -1134,7 +1586,8 @@
       "base": null,
       "refs": {
         "GetListingOutput$promotionalMedia": "<p>Embedded promotional media provided by the creator of the product, such as images and videos.</p>",
-        "GetProductOutput$promotionalMedia": "<p>Embedded promotional media provided by the creator of the product, such as images and videos.</p>"
+        "GetProductOutput$promotionalMedia": "<p>Embedded promotional media provided by the creator of the product, such as images and videos.</p>",
+        "GetProductResult$promotionalMedia": "<p>Embedded promotional media provided by the creator of the product, such as images and videos.</p>"
       }
     },
     "PurchaseIndicator": {
@@ -1147,7 +1600,8 @@
       "base": "<p>A collection of indicators describing the purchase characteristics of a product or listing.</p>",
       "refs": {
         "GetListingOutput$purchaseIndicators": "<p>Indicators describing purchase characteristics of this listing, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.</p>",
-        "GetProductOutput$purchaseIndicators": "<p>Indicators describing purchase characteristics of this product, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.</p>"
+        "GetProductOutput$purchaseIndicators": "<p>Indicators describing purchase characteristics of this product, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.</p>",
+        "GetProductResult$purchaseIndicators": "<p>Indicators describing purchase characteristics of this product, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.</p>"
       }
     },
     "PurchaseIndicatorType": {
@@ -1165,7 +1619,7 @@
     "PurchaseOptionAssociatedEntityList": {
       "base": null,
       "refs": {
-        "PurchaseOptionSummary$associatedEntities": "<p>The products, offers, and offer sets associated with this purchase option.</p>"
+        "PurchaseOptionSummary$associatedEntities": "<p>The products, offers, and offer sets associated with this purchase option. For <code>PRINCIPAL_OFFER</code> purchase options, this list is empty.</p>"
       }
     },
     "PurchaseOptionBadge": {
@@ -1178,7 +1632,9 @@
       "base": null,
       "refs": {
         "GetOfferOutput$badges": "<p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>",
+        "GetOfferResult$badges": "<p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>",
         "GetOfferSetOutput$badges": "<p>Badges indicating special attributes of the offer set, such as private pricing or future-dated.</p>",
+        "GetPrincipalOfferOutput$badges": "<p>Badges indicating special attributes of the principal offer, such as private pricing.</p>",
         "PurchaseOptionSummary$badges": "<p>Badges indicating special attributes of the purchase option, such as private pricing or future-dated.</p>"
       }
     },
@@ -1203,7 +1659,7 @@
     "PurchaseOptionFilterType": {
       "base": null,
       "refs": {
-        "PurchaseOptionFilter$filterType": "<p>The type of filter to apply. This field has one of the following values:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>Filters by whether the purchase option is available or expired.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>Filters by product.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>Filters by offer or offer set.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>Filters by seller.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>Filters by visibility.</p> </dd> </dl> <p>See <code>filterValues</code> for the values that each type accepts.</p>"
+        "PurchaseOptionFilter$filterType": "<p>The type of filter to apply. This field has one of the following values:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>Filters by whether the purchase option is available or expired.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>Filters by product.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>Filters by offer, offer set, or principal offer.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>Filters by seller.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>Filters by visibility.</p> </dd> </dl> <p>See <code>filterValues</code> for the values that each type accepts.</p>"
       }
     },
     "PurchaseOptionFilterValue": {
@@ -1215,11 +1671,11 @@
     "PurchaseOptionFilterValueList": {
       "base": null,
       "refs": {
-        "PurchaseOptionFilter$filterValues": "<p>The values to filter by. Supported values depend on <code>filterType</code>:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>One or more availability statuses to filter by: <code>AVAILABLE</code> or <code>EXPIRED</code>.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers to filter by.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>One or more purchase option types to filter by: <code>OFFER</code> or <code>OFFERSET</code>.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>One or more seller profile identifiers to filter by.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>The visibility scope to filter by: <code>PRIVATE</code>.</p> </dd> </dl> <p>To retrieve private offers and offer sets visible to you, use <code>VISIBILITY_SCOPE</code> with <code>PRIVATE</code>. Within one filter, a result matches if it has any of the values.</p>"
+        "PurchaseOptionFilter$filterValues": "<p>The values to filter by. Supported values depend on <code>filterType</code>:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>One or more availability statuses to filter by: <code>AVAILABLE</code> or <code>EXPIRED</code>.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers to filter by.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>One or more purchase option types to filter by: <code>OFFER</code>, <code>OFFERSET</code>, or <code>PRINCIPAL_OFFER</code>.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>One or more seller profile identifiers to filter by.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>The visibility scope to filter by: <code>PRIVATE</code>.</p> </dd> </dl> <p>To retrieve private offers and offer sets visible to you, use <code>VISIBILITY_SCOPE</code> with <code>PRIVATE</code>. Within one filter, a result matches if it has any of the values.</p>"
       }
     },
     "PurchaseOptionSummary": {
-      "base": "<p>Summary information about a purchase option (offer or offer set) available to you, including the seller, badges, and associated products.</p>",
+      "base": "<p>Summary information about a purchase option (offer, offer set, or principal offer) available to you, including the seller and badges.</p>",
       "refs": {
         "PurchaseOptionSummaryList$member": null
       }
@@ -1227,13 +1683,13 @@
     "PurchaseOptionSummaryList": {
       "base": null,
       "refs": {
-        "ListPurchaseOptionsOutput$purchaseOptions": "<p>The purchase options available to you. Each option is either an offer for a single product or an offer set spanning multiple products.</p>"
+        "ListPurchaseOptionsOutput$purchaseOptions": "<p>The purchase options available to you. Each option is an offer for a single product, an offer set spanning multiple products, or a principal offer whose terms apply across multiple products.</p>"
       }
     },
     "PurchaseOptionType": {
       "base": null,
       "refs": {
-        "PurchaseOptionSummary$purchaseOptionType": "<p>The type of purchase option. This field has one of the following values:</p> <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd> <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several products.</p> </dd> </dl>"
+        "PurchaseOptionSummary$purchaseOptionType": "<p>The type of purchase option. This field has one of the following values:</p> <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd> <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several products.</p> </dd> <dt>PRINCIPAL_OFFER</dt> <dd> <p>An offer whose terms apply across multiple products.</p> </dd> </dl>"
       }
     },
     "RateCardConstraintType": {
@@ -1313,7 +1769,8 @@
       "base": null,
       "refs": {
         "GetListingOutput$resources": "<p>Resources that provide further information about using the product or requesting support, such as documentation links, support contacts, and usage instructions.</p>",
-        "GetProductOutput$resources": "<p>Resources that provide further information about using the product or requesting support, such as documentation links, support contacts, and usage instructions.</p>"
+        "GetProductOutput$resources": "<p>Resources that provide further information about using the product or requesting support, such as documentation links, support contacts, and usage instructions.</p>",
+        "GetProductResult$resources": "<p>Resources that provide further information about using the product or requesting support, such as documentation links, support contacts, and usage instructions.</p>"
       }
     },
     "ResourceNotFoundException": {
@@ -1483,7 +1940,7 @@
     "SearchFilterFilterValuesList": {
       "base": null,
       "refs": {
-        "SearchFilter$filterValues": "<p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl>"
+        "SearchFilter$filterValues": "<p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PAYMENT_PROTOCOL</dt> <dd> <p>One or more <code>PaymentProtocolType</code> values, such as <code>X402</code>. Matches listings that support those payment protocols.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl>"
       }
     },
     "SearchFilterList": {
@@ -1565,7 +2022,8 @@
     "SellerComplianceDocumentMap": {
       "base": "<p>Seller compliance documents, keyed by country code.</p>",
       "refs": {
-        "GetOfferOutput$sellerComplianceDocuments": "<p>Compliance documents provided by the seller.</p>"
+        "GetOfferOutput$sellerComplianceDocuments": "<p>Compliance documents provided by the seller.</p>",
+        "GetOfferResult$sellerComplianceDocuments": "<p>Compliance documents provided by the seller.</p>"
       }
     },
     "SellerComplianceDocumentType": {
@@ -1597,6 +2055,7 @@
       "refs": {
         "GetListingOutput$sellerEngagements": "<p>The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.</p>",
         "GetProductOutput$sellerEngagements": "<p>The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.</p>",
+        "GetProductResult$sellerEngagements": "<p>The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.</p>",
         "ListingSummary$sellerEngagements": "<p>The seller engagement options available for this listing, such as buying now, requesting a private offer, or requesting a demo.</p>"
       }
     },
@@ -1611,8 +2070,11 @@
       "refs": {
         "GetListingOutput$publisher": "<p>The entity who created and published the listing.</p>",
         "GetOfferOutput$sellerOfRecord": "<p>The entity responsible for selling the product under this offer.</p>",
+        "GetOfferResult$sellerOfRecord": "<p>The entity responsible for selling the product under this offer.</p>",
         "GetOfferSetOutput$sellerOfRecord": "<p>The entity responsible for selling the products under this offer set.</p>",
+        "GetPrincipalOfferOutput$sellerOfRecord": "<p>The entity responsible for selling this principal offer.</p>",
         "GetProductOutput$manufacturer": "<p>The entity who manufactured the product.</p>",
+        "GetProductResult$manufacturer": "<p>The entity who manufactured the product.</p>",
         "ListingSummary$publisher": "<p>The entity who created and published the listing.</p>",
         "OfferInformation$sellerOfRecord": "<p>The entity responsible for selling the product under this offer.</p>",
         "OfferSetInformation$sellerOfRecord": "<p>The entity responsible for selling the products under this offer set.</p>",
@@ -1695,6 +2157,8 @@
         "AwsVpcSseConnectFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
         "AwsVpcSseConnectFulfillmentOption$usageInstructions": "<p>Instructions on how to access and use this fulfillment option.</p>",
         "AwsVpcSseConnectFulfillmentOption$fulfillmentUrl": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>",
+        "BatchGetError$identifier": "<p>The ID from the request entry that failed.</p>",
+        "BatchGetError$message": "<p>A human-readable description of the failure.</p>",
         "CloudFormationFulfillmentOption$fulfillmentOptionId": "<p>The unique identifier of the fulfillment option.</p>",
         "CloudFormationFulfillmentOption$fulfillmentOptionName": "<p>The display name of the fulfillment option version.</p>",
         "CloudFormationFulfillmentOption$fulfillmentOptionDisplayName": "<p>A human-readable name for the fulfillment option type.</p>",
@@ -1787,7 +2251,9 @@
       "base": null,
       "refs": {
         "ByolPricingTerm$id": "<p>The unique identifier of the term.</p>",
+        "CommitmentTerm$id": "<p>The unique identifier of the term.</p>",
         "ConfigurableUpfrontPricingTerm$id": "<p>The unique identifier of the term.</p>",
+        "DiscountPricingTerm$id": "<p>The unique identifier of the term.</p>",
         "FixedUpfrontPricingTerm$id": "<p>The unique identifier of the term.</p>",
         "FreeTrialPricingTerm$id": "<p>The unique identifier of the term.</p>",
         "LegalTerm$id": "<p>The unique identifier of the term.</p>",
@@ -1817,7 +2283,9 @@
       "base": null,
       "refs": {
         "ByolPricingTerm$type": "<p>The category of the term.</p>",
+        "CommitmentTerm$type": "<p>The category of the term.</p>",
         "ConfigurableUpfrontPricingTerm$type": "<p>The category of the term.</p>",
+        "DiscountPricingTerm$type": "<p>The category of the term.</p>",
         "FixedUpfrontPricingTerm$type": "<p>The category of the term.</p>",
         "FreeTrialPricingTerm$type": "<p>The category of the term.</p>",
         "LegalTerm$type": "<p>The category of the term.</p>",
@@ -1839,13 +2307,18 @@
       "base": null,
       "refs": {
         "AmazonMachineImageFulfillmentOption$availableFromTime": "<p>The date and time when the AMI became available for fulfillment.</p>",
+        "ApiFulfillmentOption$availableFromTime": "<p>The date and time when the fulfillment option became available.</p>",
         "CloudFormationFulfillmentOption$availableFromTime": "<p>The date and time when the CloudFormation fulfillment option became available for fulfillment.</p>",
         "EngagementDates$startDate": "<p>The implementation start date.</p>",
         "EngagementDates$completionDate": "<p>The implementation completion date. The service omits this field for an engagement in progress.</p>",
         "GetOfferOutput$expirationTime": "<p>The date and time until which you can procure the offer. This value is null for offers that never expire.</p>",
         "GetOfferOutput$availableFromTime": "<p>The date and time when the offer became available to you.</p>",
+        "GetOfferResult$expirationTime": "<p>The date and time until which you can procure the offer. This value is null for offers that never expire.</p>",
+        "GetOfferResult$availableFromTime": "<p>The date and time when the offer became available to you.</p>",
         "GetOfferSetOutput$availableFromTime": "<p>The date and time when the offer set became available to you.</p>",
         "GetOfferSetOutput$expirationTime": "<p>The date and time when the offer set expires and is no longer available for procurement.</p>",
+        "GetPrincipalOfferOutput$availableFromTime": "<p>The date and time when the principal offer became available to you.</p>",
+        "GetPrincipalOfferOutput$expirationTime": "<p>The date and time until which you can accept the principal offer. This value is null for principal offers that never expire.</p>",
         "PurchaseOptionSummary$availableFromTime": "<p>The date and time when the purchase option became available to you.</p>",
         "PurchaseOptionSummary$expirationTime": "<p>The date and time when the purchase option expires and is no longer available for procurement.</p>",
         "SaasFulfillmentOption$availableFromTime": "<p>The date and time when the SaaS product became available for fulfillment.</p>",
@@ -2009,9 +2482,14 @@
     "URL": {
       "base": null,
       "refs": {
+        "ApiEndpoint$endpointUrl": "<p>The URL of this endpoint. It can include Request for Comments (RFC) 6570 Level 1 placeholders when <code>endpointType</code> is <code>DYNAMIC</code>.</p>",
+        "ApiEndpointSchema$schemaUrl": "<p>The URL of the schema.</p>",
+        "ApiJwksKeySource$jwksUri": "<p>The HTTPS URL of the seller's JSON Web Key Set.</p>",
+        "ApiRegistrationWithSellerConfiguration$fulfillmentUrl": "<p>The URL of the seller's software registration landing page.</p>",
         "DocumentItem$url": "<p>The URL where the legal document can be accessed.</p>",
         "GetListingOutput$logoThumbnailUrl": "<p>The URL of the logo thumbnail image for the listing.</p>",
         "GetProductOutput$logoThumbnailUrl": "<p>The URL of the logo thumbnail image for the product.</p>",
+        "GetProductResult$logoThumbnailUrl": "<p>The URL of the logo thumbnail image for the product.</p>",
         "ListingSummary$logoThumbnailUrl": "<p>The URL of the logo thumbnail image for the listing.</p>",
         "PromotionalEmbeddedImage$url": "<p>The URL of the image file.</p>",
         "PromotionalEmbeddedVideo$url": "<p>The URL of the video file.</p>",
@@ -2097,7 +2575,8 @@
     "ValidityTerm": {
       "base": "<p>Describes a validity term that specifies the duration or date range of an agreement.</p>",
       "refs": {
-        "OfferTerm$validityTerm": null
+        "OfferTerm$validityTerm": null,
+        "PrincipalOfferTerm$validityTerm": "<p>A validity term specifying the duration or date range of the agreement.</p>"
       }
     },
     "VariablePaymentRequestApprovalStrategy": {
