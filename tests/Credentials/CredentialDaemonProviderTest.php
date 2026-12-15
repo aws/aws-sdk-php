@@ -1227,6 +1227,35 @@ class CredentialDaemonProviderTest extends TestCase
         $this->assertFalse(CredentialDaemonProvider::profileUsesDaemon('dev'));
     }
 
+    public static function oldKeyFileProvider(): array
+    {
+        return [
+            'config file' => ['config'],
+            'credentials file' => ['credentials'],
+        ];
+    }
+
+    #[DataProvider('oldKeyFileProvider')]
+    public function testOldKeyNextToStaticKeysUsesStaticKeys(string $file): void
+    {
+        $keys = "daemon_credential = dev\naws_access_key_id = AKIDSTATIC\n"
+            . "aws_secret_access_key = s\n";
+        if ($file === 'config') {
+            $this->writeConfig("[profile dev]\n" . $keys);
+        } else {
+            $this->writeConfig("[profile dev]\nregion = us-east-1\n");
+            file_put_contents($this->dir . '/credentials', "[dev]\n" . $keys);
+        }
+        $this->setEnv('AWS_PROFILE', 'dev');
+        $this->startDaemon([['reply' => self::successReply()]]);
+
+        $creds = CredentialProvider::defaultProvider()()->wait();
+
+        $this->assertSame('AKIDSTATIC', $creds->getAccessKeyId());
+        $this->assertFalse(CredentialDaemonProvider::profileUsesDaemon('dev'));
+        $this->assertSame([], $this->requests());
+    }
+
     public function testNonStringSocketOptionIsRejected(): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -1577,6 +1606,56 @@ class CredentialDaemonProviderTest extends TestCase
         $this->assertStringContainsString('call timeout (0.3s)', $e->getMessage());
         $this->assertLessThan(2, $elapsed);
         $this->assertGreaterThanOrEqual(0.29, $elapsed);
+    }
+
+    public function testFullListenQueueIsNotRunningAtOnce(): void
+    {
+        if (PHP_OS_FAMILY !== 'Linux') {
+            $this->markTestSkipped('Only Linux fails a Unix socket connect with EAGAIN when the listen queue is full.');
+        }
+        $this->writeConfig(self::DEV);
+        $socket = $this->dir . '/full.sock';
+        $server = stream_socket_server(
+            'unix://' . $socket,
+            $errno,
+            $errstr,
+            STREAM_SERVER_BIND | STREAM_SERVER_LISTEN,
+            stream_context_create(['socket' => ['backlog' => 0]])
+        );
+        $this->assertIsResource($server, $errstr);
+        $this->servers[] = $server;
+        // Fill the listen queue; nothing accepts.
+        $full = false;
+        for ($i = 0; $i < 16 && !$full; $i++) {
+            $client = @stream_socket_client('unix://' . $socket, $errno, $errstr, 0.2);
+            if (is_resource($client)) {
+                $this->servers[] = $client;
+            } else {
+                $full = true;
+            }
+        }
+        $this->assertTrue($full, 'the listen queue did not fill');
+        $this->assertSame(11, $errno, $errstr);
+
+        $provider = new class(['profile' => 'dev', 'socket' => $socket])
+            extends CredentialDaemonProvider {
+            public $connects = 0;
+            protected function connect(string $path, float $timeout, &$errno, &$errstr)
+            {
+                $this->connects++;
+                return parent::connect($path, $timeout, $errno, $errstr);
+            }
+        };
+
+        $start = microtime(true);
+        $e = $this->fetchError($provider);
+        $elapsed = microtime(true) - $start;
+
+        $this->assertSame(CredentialDaemonException::NOT_RUNNING, $e->getErrorCode());
+        $this->assertSame(1, $provider->connects);
+        $this->assertLessThan(2, $elapsed);
+        $this->assertStringContainsString('connect failed: Resource temporarily unavailable', $e->getMessage());
+        $this->assertStringContainsString($socket, $e->getMessage());
     }
 
     public static function connectTimeoutProvider(): array
