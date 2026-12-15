@@ -84,6 +84,8 @@ class CredentialProvider
         CredentialSources::PROFILE_SSO,
         CredentialSources::PROFILE_SSO_LEGACY,
         CredentialSources::PROFILE_LOGIN,
+        CredentialSources::CREDENTIAL_DAEMON,
+        CredentialSources::STS_ASSUME_ROLE_CREDENTIAL_DAEMON,
         CredentialSources::ECS,
         CredentialSources::IMDS,
         CredentialSources::COGNITO_IDENTITY,
@@ -281,11 +283,15 @@ class CredentialProvider
 
             // When every provider fails, raise the first non-recoverable error,
             // then the first source failure (for example an STS timeout),
-            // rather than the last provider's "not configured" error.
+            // rather than the last provider's "not configured" error. A
+            // credential daemon error, which ended the chain, is raised as is.
             return $promise->otherwise(function ($reason) use (
                 &$nonRecoverableError,
                 &$sourceError
             ) {
+                if ($reason instanceof CredentialDaemonException) {
+                    return Promise\Create::rejectionFor($reason);
+                }
                 if ($nonRecoverableError === null
                     && $reason instanceof NonRecoverableCredentialsExceptionInterface
                 ) {
@@ -793,15 +799,21 @@ class CredentialProvider
      * @param callable $provider Credentials provider function to wrap
      * @param CacheInterface $cache Cache to store credentials
      * @param string $cacheKey Cache key to use
+     * @param bool $rejectExpiredRefresh Whether a refresh that returns
+     *                                   expired credentials is rejected. When
+     *                                   false, they are returned, not stored,
+     *                                   and memoize() handles them as a
+     *                                   failed refresh.
      *
      * @return callable
      */
     private static function cacheCredentials(
         callable $provider,
         CacheInterface $cache,
-        $cacheKey
+        $cacheKey,
+        bool $rejectExpiredRefresh = true
     ) {
-        return function () use ($provider, $cache, $cacheKey) {
+        return function () use ($provider, $cache, $cacheKey, $rejectExpiredRefresh) {
             static $initialized = false;
 
             if (!$initialized) {
@@ -822,11 +834,12 @@ class CredentialProvider
                     &$initialized,
                     $cache,
                     $cacheKey,
-                    $isInitial
+                    $isInitial,
+                    $rejectExpiredRefresh
                 ) {
                     $initialized = true;
 
-                    if (!$isInitial && $creds->isExpired()) {
+                    if ($rejectExpiredRefresh && !$isInitial && $creds->isExpired()) {
                         return new Promise\RejectedPromise(
                             new CredentialsException(
                                 'Credential source returned expired credentials'
@@ -1647,7 +1660,9 @@ class CredentialProvider
     }
 
     /**
-     * Wraps the default chain's credential daemon provider in a cache.
+     * Wraps the default chain's credential daemon provider in a cache, as
+     * cacheCredentials() does for the other sources that memoize() refreshes:
+     * a stored entry is used once, and later calls reach the daemon.
      */
     private static function cacheCredentialDaemon(
         callable $provider,
@@ -1655,7 +1670,9 @@ class CredentialProvider
         string $profileName
     ): callable
     {
-        return function () use ($provider, $cache, $profileName) {
+        $cached = [];
+
+        return function () use ($provider, $cache, $profileName, &$cached) {
             // The cache is read before the provider reads the profile, so its
             // credentials must apply only to this profile and these shared
             // files, and only while the profile still uses a credential daemon.
@@ -1665,8 +1682,13 @@ class CredentialProvider
             }
             $cacheKey = 'aws_cached_credential_daemon_credentials_'
                 . sha1($file . "\0" . self::getCredentialsFileName(null) . "\0" . $profileName);
+            if (!isset($cached[$cacheKey])) {
+                // A rejection would move the chain on to the profile's other
+                // providers, so expired credentials are returned instead.
+                $cached[$cacheKey] = self::cacheCredentials($provider, $cache, $cacheKey, false);
+            }
 
-            return self::cache($provider, $cache, $cacheKey)();
+            return $cached[$cacheKey]();
         };
     }
 

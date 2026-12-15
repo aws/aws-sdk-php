@@ -20,6 +20,14 @@ use GuzzleHttp\Promise\PromiseInterface;
  *    a link whose target is missing.
  *
  * A {@see CredentialDaemonException} stops {@see CredentialProvider::chain()}.
+ * An error that needs customer action (REAUTH_REQUIRED, CREDENTIAL_NOT_FOUND,
+ * UNSUPPORTED_MATERIAL, INVALID_CONFIG, UNSUPPORTED_PLATFORM) is a
+ * {@see \Aws\Exception\NonRecoverableCredentialDaemonException}, so
+ * {@see CredentialProvider::memoize()} raises it without retrying. Other
+ * errors are recoverable: memoize() keeps cached credentials and retries
+ * after a backoff. When nothing is cached yet, memoize() raises a
+ * recoverable error as an {@see \Aws\Exception\NoCredentialsException}
+ * whose getPrevious() is the CredentialDaemonException.
  * A profile that does not use a credential daemon is rejected with a
  * {@see CredentialsException}, so the chain moves on.
  *
@@ -339,7 +347,7 @@ class CredentialDaemonProvider
     {
         $name = $section['credential_daemon'];
         if (!is_string($name) || !preg_match(self::NAME_PATTERN, $name)) {
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 "Profile {$sectionName} in {$file} has an invalid `credential_daemon`."
                 . " A credential name is 1 to 64 letters, digits, '.', '_' or '-',"
                 . " and does not start with '.'.",
@@ -347,7 +355,7 @@ class CredentialDaemonProvider
             );
         }
         if (array_key_exists('web_identity_token_file', $section)) {
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 "Profile {$sectionName} in {$file} has two credential sources,"
                 . " `credential_daemon` and `web_identity_token_file`. Remove one"
                 . " of them.",
@@ -358,7 +366,7 @@ class CredentialDaemonProvider
             $bareName = strpos($sectionName, 'profile ') === 0
                 ? substr($sectionName, strlen('profile '))
                 : $sectionName;
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 "Profile {$sectionName} in {$file} sets both `credential_daemon`"
                 . " and `role_arn`, but a profile that uses a credential daemon"
                 . " cannot assume a role. Move the role to its own profile with"
@@ -384,7 +392,7 @@ class CredentialDaemonProvider
 
         $os = $this->getOsFamily();
         if (!in_array($os, ['Linux', 'Darwin'], true) || !$this->hasUnixTransport()) {
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 "Profile {$sectionName} in {$file} uses a credential daemon,"
                 . " which is not supported on this platform ({$os}). It needs"
                 . " Linux or macOS and PHP's unix socket transport. See "
@@ -404,7 +412,7 @@ class CredentialDaemonProvider
                 JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
             ) . "\n";
         } catch (\JsonException $e) {
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 "Profile {$sectionName} in {$file} has settings that cannot be"
                 . " sent to the credential daemon (sso_account_id, sso_role_name).",
                 CredentialDaemonException::INVALID_CONFIG,
@@ -414,7 +422,7 @@ class CredentialDaemonProvider
 
         $path = $this->resolveSocketPath();
         if ($path === null) {
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 'No credential daemon socket was found. Install the credential'
                 . ' daemon or link its socket to $HOME/.aws/credential-daemon.sock,'
                 . ' or set ' . self::ENV_SOCKET . ' to the socket path. See '
@@ -476,7 +484,7 @@ class CredentialDaemonProvider
             }
             $target = $this->danglingLinkTarget($path);
             if ($target !== null) {
-                throw new CredentialDaemonException(
+                throw CredentialDaemonException::fromCode(
                     "The credential daemon socket link {$path} points to"
                     . " {$target}, which does not exist ({$reason}). Start the"
                     . ' credential daemon or link its socket again; see '
@@ -484,7 +492,7 @@ class CredentialDaemonProvider
                     CredentialDaemonException::NOT_RUNNING
                 );
             }
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 "Cannot reach the credential daemon at {$path} ({$reason})."
                 . ' Start the credential daemon; see ' . self::DOC_LINK,
                 CredentialDaemonException::NOT_RUNNING
@@ -499,7 +507,7 @@ class CredentialDaemonProvider
                 error_clear_last();
                 $written = @fwrite($socket, $request);
                 if ($written === false || $written === 0) {
-                    throw new CredentialDaemonException(
+                    throw CredentialDaemonException::fromCode(
                         "The connection to the credential daemon at {$path}"
                         . ' closed while sending the request'
                         . self::lastErrorDetail() . '.',
@@ -516,7 +524,7 @@ class CredentialDaemonProvider
                     return substr($buffer, 0, $pos);
                 }
                 if (strlen($buffer) > self::MAX_REPLY_BYTES) {
-                    throw new CredentialDaemonException(
+                    throw CredentialDaemonException::fromCode(
                         "The reply from the credential daemon at {$path} exceeds "
                         . self::MAX_REPLY_BYTES . ' bytes.',
                         CredentialDaemonException::PROTOCOL_ERROR
@@ -534,7 +542,7 @@ class CredentialDaemonProvider
                         $detail = ' (read failed)';
                     }
                     if (feof($socket)) {
-                        throw new CredentialDaemonException(
+                        throw CredentialDaemonException::fromCode(
                             "The connection to the credential daemon at {$path}"
                             . ' closed before a full reply line was received'
                             . $detail . '.',
@@ -583,7 +591,7 @@ class CredentialDaemonProvider
         $micro = (int) (($remaining - floor($remaining)) * 1e6);
         $ready = @stream_select($readSet, $writeSet, $exceptSet, $seconds, $micro);
         if ($ready === false) {
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 "I/O error while waiting for the credential daemon at {$path}."
                 . ' Check that the credential daemon is running; see ' . self::DOC_LINK,
                 CredentialDaemonException::NOT_RUNNING
@@ -596,7 +604,7 @@ class CredentialDaemonProvider
 
     private function callTimeoutError(string $path): CredentialDaemonException
     {
-        return new CredentialDaemonException(
+        return CredentialDaemonException::fromCode(
             "The credential daemon at {$path} did not reply within the call"
             . ' timeout (' . self::formatSeconds($this->timeout) . 's).'
             . ' Check that the credential daemon is running; see ' . self::DOC_LINK,
@@ -639,7 +647,7 @@ class CredentialDaemonProvider
         }
         $material = $result->material;
         if ($material->type !== 'session_credentials') {
-            throw new CredentialDaemonException(
+            throw CredentialDaemonException::fromCode(
                 'The credential daemon returned credential material of type `'
                 . self::sanitize($material->type, 64) . "` for credential {$name},"
                 . ' which this version of the SDK does not support. Update the SDK.',
@@ -697,13 +705,13 @@ class CredentialDaemonProvider
 
         switch ($daemonCode) {
             case CredentialDaemonException::REAUTH_REQUIRED:
-                return new CredentialDaemonException(
+                return CredentialDaemonException::fromCode(
                     "The credential daemon needs you to sign in again for credential {$name}."
                     . $suffix,
                     CredentialDaemonException::REAUTH_REQUIRED
                 );
             case CredentialDaemonException::CREDENTIAL_NOT_FOUND:
-                return new CredentialDaemonException(
+                return CredentialDaemonException::fromCode(
                     "The credential daemon has no credential named {$name} for this user."
                     . ' Sign in again.' . $suffix,
                     CredentialDaemonException::CREDENTIAL_NOT_FOUND
@@ -712,7 +720,7 @@ class CredentialDaemonProvider
                 $codeText = $daemonCode !== null
                     ? ' (code ' . self::sanitize($daemonCode, 64) . ')'
                     : '';
-                return new CredentialDaemonException(
+                return CredentialDaemonException::fromCode(
                     "The credential daemon rejected the request for credential {$name}"
                     . $codeText . '.' . $suffix,
                     CredentialDaemonException::REQUEST_REJECTED
@@ -746,7 +754,7 @@ class CredentialDaemonProvider
 
     private static function protocolError(string $what): CredentialDaemonException
     {
-        return new CredentialDaemonException(
+        return CredentialDaemonException::fromCode(
             "Invalid reply from the credential daemon: {$what}.",
             CredentialDaemonException::PROTOCOL_ERROR
         );

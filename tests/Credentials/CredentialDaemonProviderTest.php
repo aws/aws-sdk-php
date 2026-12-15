@@ -8,6 +8,9 @@ use Aws\Credentials\CredentialSources;
 use Aws\Exception\AwsException;
 use Aws\Exception\CredentialDaemonException;
 use Aws\Exception\CredentialsException;
+use Aws\Exception\NoCredentialsException;
+use Aws\Exception\NonRecoverableCredentialDaemonException;
+use Aws\Exception\NonRecoverableCredentialsExceptionInterface;
 use Aws\LruArrayCache;
 use Aws\MetricsBuilder;
 use Aws\MockHandler;
@@ -21,8 +24,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
+require_once __DIR__ . '/Utils/CredentialsClockOverride.php';
+
 #[CoversClass(CredentialDaemonProvider::class)]
 #[CoversClass(CredentialDaemonException::class)]
+#[CoversClass(NonRecoverableCredentialDaemonException::class)]
 class CredentialDaemonProviderTest extends TestCase
 {
     private const ENV_VARS = [
@@ -108,6 +114,7 @@ class CredentialDaemonProviderTest extends TestCase
 
     protected function tearDown(): void
     {
+        unset($_SERVER['aws_time']);
         foreach ($this->processes as $process) {
             @proc_terminate($process);
             @proc_close($process);
@@ -292,6 +299,28 @@ class CredentialDaemonProviderTest extends TestCase
             return $e;
         }
         $this->fail('Expected a CredentialDaemonException');
+    }
+
+    /**
+     * The daemon's error from a memoized provider's first fetch, which
+     * memoize() raises as a NoCredentialsException, unless the error is
+     * non-recoverable.
+     */
+    private function firstFetchDaemonError(callable $fn): CredentialDaemonException
+    {
+        try {
+            $fn();
+        } catch (NonRecoverableCredentialDaemonException $e) {
+            return $e;
+        } catch (NoCredentialsException $e) {
+            $this->assertInstanceOf(CredentialDaemonException::class, $e->getPrevious());
+            $this->assertStringContainsString(
+                $e->getPrevious()->getMessage(),
+                $e->getMessage()
+            );
+            return $e->getPrevious();
+        }
+        $this->fail('Expected a credential daemon error');
     }
 
     private function fetchError(
@@ -549,7 +578,7 @@ class CredentialDaemonProviderTest extends TestCase
         );
         $this->setEnv('AWS_PROFILE', 'dev');
 
-        $e = $this->daemonError(function () {
+        $e = $this->firstFetchDaemonError(function () {
             CredentialProvider::defaultProvider()()->wait();
         });
 
@@ -699,7 +728,7 @@ class CredentialDaemonProviderTest extends TestCase
         $this->writeConfig(self::ROLE);
         $this->setEnv('AWS_PROFILE', 'role');
 
-        $e = $this->daemonError(function () {
+        $e = $this->firstFetchDaemonError(function () {
             CredentialProvider::defaultProvider()()->wait();
         });
 
@@ -732,7 +761,7 @@ class CredentialDaemonProviderTest extends TestCase
         $this->writeConfig(self::DEV);
         $this->setEnv('AWS_PROFILE', 'role');
 
-        $e = $this->daemonError(function () {
+        $e = $this->firstFetchDaemonError(function () {
             CredentialProvider::defaultProvider()()->wait();
         });
 
@@ -1316,7 +1345,7 @@ class CredentialDaemonProviderTest extends TestCase
         $this->setEnv('AWS_CREDENTIAL_DAEMON_SOCKET', null);
         symlink($this->makeDir() . '/missing-daemon.sock', $this->prepareHomeSocket());
 
-        $e = $this->daemonError(function () {
+        $e = $this->firstFetchDaemonError(function () {
             CredentialProvider::defaultProvider()()->wait();
         });
 
@@ -1612,7 +1641,7 @@ class CredentialDaemonProviderTest extends TestCase
         $this->startDaemon([['reply' => self::successReply(), 'delay' => 3]]);
 
         $start = microtime(true);
-        $e = $this->daemonError(function () {
+        $e = $this->firstFetchDaemonError(function () {
             CredentialProvider::defaultProvider(['credential_daemon_timeout' => 0.25])()->wait();
         });
 
@@ -1957,7 +1986,7 @@ class CredentialDaemonProviderTest extends TestCase
         $this->assertTrue($creds->isExpired());
     }
 
-    public function testMemoizedDefaultProviderRefreshesThroughDaemon(): void
+    public function testMemoizedDefaultProviderKeepsCredentialsWhenRefreshFails(): void
     {
         $this->writeConfig(self::DEV);
         $this->setEnv('AWS_PROFILE', 'dev');
@@ -1965,32 +1994,120 @@ class CredentialDaemonProviderTest extends TestCase
         $this->startDaemon([
             ['reply' => $soon],
             ['reply' => self::errorReply('ACCESS_DENIED')],
-            ['reply' => self::successReply()],
         ]);
         $provider = CredentialProvider::defaultProvider();
+        $first = $provider()->wait();
 
-        // The first reply expires within memoize()'s 60 second window, so
-        // memoize() refreshes at once and the refresh error is returned.
-        $e = $this->daemonError(function () use ($provider) {
-            $provider()->wait();
-        });
-        $this->assertSame(CredentialDaemonException::REQUEST_REJECTED, $e->getErrorCode());
+        // The credentials expire within the 60 second mandatory window, so
+        // the next call refreshes. The daemon's error is recoverable, so the
+        // cached credentials come back and the refresh backs off.
+        $warnings = [];
+        set_error_handler(function ($no, $message) use (&$warnings) {
+            $warnings[] = $message;
+            return true;
+        }, E_USER_WARNING);
+        try {
+            $second = $provider()->wait();
+            $third = $provider()->wait();
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame($first, $second);
+        $this->assertSame($first, $third);
         $this->assertCount(2, $this->requests());
-
-        // memoize() dropped the rejection, so the next call fetches anew.
-        $creds = $provider()->wait();
-
-        $this->assertSame('ASIADAEMON', $creds->getAccessKeyId());
-        $this->assertGreaterThan(time() + 60, $creds->getExpiration());
-        $this->assertCount(3, $this->requests());
+        $this->assertCount(1, $warnings);
+        $this->assertStringContainsString('Credential refresh failed', $warnings[0]);
+        $this->assertStringContainsString('code ACCESS_DENIED', $warnings[0]);
     }
 
-    // ---------------------------------------------------------------------
-    // Cases that need credential refresh support, expected to fail until
-    // it is released in this SDK. PHPUnit 10 has no expected-failure
-    // marker, so each test asserts what the existing refresh code does
-    // today and that the case's expected outcome does not hold.
-    // ---------------------------------------------------------------------
+    #[DataProvider('nonRecoverableReplyProvider')]
+    public function testMemoizedDefaultProviderRaisesNonRecoverableRefreshError(
+        string $reply,
+        string $code
+    ): void {
+        $this->writeConfig(self::DEV);
+        $this->setEnv('AWS_PROFILE', 'dev');
+        $soon = self::successReply([], ['expires_at' => self::expiresAt(30)]);
+        $this->startDaemon([['reply' => $soon], ['reply' => $reply]]);
+        $provider = CredentialProvider::defaultProvider();
+        $provider()->wait();
+        // Pin memoize()'s clock so the cached error cannot expire between
+        // the two calls.
+        $_SERVER['aws_time'] = time();
+
+        $errors = [];
+        foreach ([1, 2] as $call) {
+            try {
+                $provider()->wait();
+                $this->fail('Expected a non-recoverable error');
+            } catch (NonRecoverableCredentialDaemonException $e) {
+                $errors[] = $e;
+            }
+        }
+
+        // The second call gets the cached error without calling the daemon.
+        $this->assertSame($code, $errors[0]->getErrorCode());
+        $this->assertInstanceOf(NonRecoverableCredentialsExceptionInterface::class, $errors[0]);
+        $this->assertSame($errors[0], $errors[1]);
+        $this->assertCount(2, $this->requests());
+    }
+
+    public static function nonRecoverableReplyProvider(): array
+    {
+        return [
+            'REAUTH_REQUIRED' => [
+                self::errorReply('REAUTH_REQUIRED'),
+                CredentialDaemonException::REAUTH_REQUIRED,
+            ],
+            'CREDENTIAL_NOT_FOUND' => [
+                self::errorReply('CREDENTIAL_NOT_FOUND'),
+                CredentialDaemonException::CREDENTIAL_NOT_FOUND,
+            ],
+            'UNSUPPORTED_MATERIAL' => [
+                self::successReply(['type' => 'bearer']),
+                CredentialDaemonException::UNSUPPORTED_MATERIAL,
+            ],
+        ];
+    }
+
+    public function testErrorCodesAreRecoverableOrNot(): void
+    {
+        $nonRecoverable = [
+            CredentialDaemonException::REAUTH_REQUIRED,
+            CredentialDaemonException::CREDENTIAL_NOT_FOUND,
+            CredentialDaemonException::UNSUPPORTED_MATERIAL,
+            CredentialDaemonException::INVALID_CONFIG,
+            CredentialDaemonException::UNSUPPORTED_PLATFORM,
+        ];
+        foreach (array_keys(self::ERROR_KINDS) as $code) {
+            $e = CredentialDaemonException::fromCode('m', $code);
+            $this->assertSame($code, $e->getErrorCode());
+            $this->assertSame(
+                in_array($code, $nonRecoverable, true),
+                $e instanceof NonRecoverableCredentialsExceptionInterface,
+                $code
+            );
+        }
+    }
+
+    public function testExpiredReplyThroughDefaultProviderIsReturnedAsReceived(): void
+    {
+        $this->writeConfig(self::DEV);
+        $this->setEnv('AWS_PROFILE', 'dev');
+        $expiresAt = time() - 100;
+        $this->startDaemon([[
+            'reply' => self::successReply([], [
+                'expires_at' => gmdate('Y-m-d\TH:i:s\Z', $expiresAt),
+            ]),
+        ]]);
+
+        $creds = CredentialProvider::defaultProvider()()->wait();
+
+        $this->assertSame('ASIADAEMON', $creds->getAccessKeyId());
+        $this->assertSame($expiresAt, $creds->getExpiration());
+        $this->assertCount(1, $this->requests());
+    }
 
     private function rejectedByService(callable $provider): void
     {
@@ -2016,7 +2133,7 @@ class CredentialDaemonProviderTest extends TestCase
         }
     }
 
-    public function testInvalidatedRefreshesExpectedFailureUntilCredentialRefresh(): void
+    public function testServiceRejectionKeepsCachedCredentials(): void
     {
         $this->writeConfig(self::DEV);
         $this->setEnv('AWS_PROFILE', 'dev');
@@ -2029,63 +2146,276 @@ class CredentialDaemonProviderTest extends TestCase
         $this->rejectedByService($provider);
         $creds = $provider()->wait();
 
-        // invalidated-refreshes expects a new daemon call that returns
-        // ASIANEW. PHP has no Invalidate(), and a service rejection does not
-        // touch memoize(), so the cached credentials come back.
-        $this->assertNotSame('ASIANEW', $creds->getAccessKeyId());
+        // This SDK has no Invalidate(), so a service rejection leaves
+        // memoize()'s cache as it is, as for every other source.
         $this->assertSame('ASIAREJECTED', $creds->getAccessKeyId());
         $this->assertCount(1, $this->requests());
     }
 
-    public function testInvalidatedSameKeyExpectedFailureUntilCredentialRefresh(): void
+    // ---------------------------------------------------------------------
+    // Credential refresh test cases, with the daemon as the source
+    // ---------------------------------------------------------------------
+
+    private const REFRESH_CASES_FILE = __DIR__ . '/fixtures/credential-refresh-tests.json';
+
+    private const REFRESH_BASE_TIME = 1792065600;
+
+    /**
+     * Daemon replies for the `nonRecoverableError` response: each
+     * non-recoverable error a daemon reply can cause.
+     */
+    private const REFRESH_NON_RECOVERABLE = [
+        CredentialDaemonException::REAUTH_REQUIRED,
+        CredentialDaemonException::CREDENTIAL_NOT_FOUND,
+        CredentialDaemonException::UNSUPPORTED_MATERIAL,
+    ];
+
+    /**
+     * Each case once, and a case with a `nonRecoverableError` response once
+     * for each non-recoverable error.
+     */
+    public static function daemonRefreshCaseProvider(): \Generator
     {
-        $this->writeConfig(self::DEV);
-        $this->setEnv('AWS_PROFILE', 'dev');
-        $reply = ['reply' => self::successReply(['access_key_id' => 'ASIAREJECTED'])];
-        $this->startDaemon([$reply, $reply]);
-        $provider = CredentialProvider::defaultProvider();
-
-        $this->rejectedByService($provider);
-        $creds = $provider()->wait();
-
-        // invalidated-same-key expects a second daemon call, which returns
-        // the same key. Today memoize() returns its cached credentials with
-        // no daemon call.
-        $this->assertSame('ASIAREJECTED', $creds->getAccessKeyId());
-        $this->assertNotCount(2, $this->requests());
-        $this->assertCount(1, $this->requests());
+        $cases = json_decode(
+            file_get_contents(self::REFRESH_CASES_FILE),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+        foreach ($cases as $case) {
+            $responses = array_column($case['steps'], 'response');
+            if (in_array('nonRecoverableError', $responses, true)) {
+                foreach (self::REFRESH_NON_RECOVERABLE as $code) {
+                    yield "{$case['id']} {$code}" => [$case, $code];
+                }
+            } else {
+                yield $case['id'] => [$case, null];
+            }
+        }
     }
 
-    public function testExpiryPastExpectedFailureUntilCredentialRefresh(): void
+    /**
+     * Runs the credential refresh test cases against memoize() with a
+     * CredentialDaemonProvider and the fake daemon as the source. A
+     * recoverable `error` is NOT_RUNNING (nothing listens on the socket),
+     * `staleCredentials` is a reply whose `expires_at` is in the past, and
+     * `nonRecoverableError` is $nonRecoverableCode. As in
+     * CredentialProviderTest, the cases with a configured advisory window or
+     * an invalidation are skipped, since this SDK supports neither.
+     */
+    #[DataProvider('daemonRefreshCaseProvider')]
+    public function testDaemonCredentialRefreshCase(array $case, ?string $nonRecoverableCode): void
     {
-        $this->writeConfig(self::DEV);
-        $this->setEnv('AWS_PROFILE', 'dev');
-        $expiresAt = time() - 100;
-        $this->startDaemon([[
-            'reply' => self::successReply([], [
-                'expires_at' => gmdate('Y-m-d\TH:i:s\Z', $expiresAt),
-            ]),
-        ]]);
-
-        // expiry-past expects the expired reply as received, from one daemon
-        // call. Today memoize() sees the expired credentials and refreshes at
-        // once. The daemon has no second reply, so the refresh fails.
-        $creds = null;
-        $e = null;
-        try {
-            $creds = CredentialProvider::defaultProvider()()->wait();
-        } catch (CredentialDaemonException $e) {
+        if (isset($case['given']['configuredAdvisoryWindowSeconds'])) {
+            $this->markTestSkipped(
+                'Customer-configured advisory refresh windows are not supported.'
+            );
+        }
+        foreach ($case['steps'] as $step) {
+            if ($step['type'] === 'invalidate') {
+                $this->markTestSkipped(
+                    'Invalidation on authentication failure is not implemented '
+                    . 'in the closure-based design.'
+                );
+            }
         }
 
-        $this->assertFalse(
-            $creds !== null
-            && $creds->getAccessKeyId() === 'ASIADAEMON'
-            && $creds->getExpiration() === $expiresAt,
-            'expiry-past now passes. Remove the expected failure.'
+        $this->writeConfig(self::DEV);
+        $missing = $this->dir . '/missing.sock';
+
+        // The daemon's replies, in order, and the access key ID each
+        // getCredentials step's reply carries.
+        $now = self::REFRESH_BASE_TIME;
+        $replies = [];
+        $seedAkid = null;
+        $seedLifetime = 3600;
+        if ($case['given']['cachedCredentials'] !== 'none') {
+            $seedAkid = $case['given']['accessKeyId'] ?? 'ASIASEED';
+            $replies[] = ['reply' => self::refreshReply($seedAkid, $now + $seedLifetime)];
+            $now += [
+                'valid' => 0,
+                'advisory' => $seedLifetime - 800,
+                'mandatory' => $seedLifetime - 30,
+                'expired' => $seedLifetime + 10,
+            ][$case['given']['cachedCredentials']];
+        }
+        $stepAkids = [];
+        foreach ($case['steps'] as $i => $step) {
+            if ($step['type'] === 'advanceTime') {
+                $now += $step['seconds'];
+                continue;
+            }
+            switch ($step['response'] ?? null) {
+                case 'freshCredentials':
+                    $stepAkids[$i] = "ASIAFRESH{$i}";
+                    $replies[] = ['reply' => self::refreshReply(
+                        $stepAkids[$i],
+                        $now + ($step['lifetimeSeconds'] ?? 3600)
+                    )];
+                    break;
+                case 'staleCredentials':
+                    $stepAkids[$i] = "ASIASTALE{$i}";
+                    $replies[] = ['reply' => self::refreshReply($stepAkids[$i], $now - 1)];
+                    break;
+                case 'nonRecoverableError':
+                    $replies[] = ['reply' => $nonRecoverableCode
+                        === CredentialDaemonException::UNSUPPORTED_MATERIAL
+                        ? self::successReply(['type' => 'bearer'])
+                        : self::errorReply($nonRecoverableCode)];
+                    break;
+                case 'error':
+                case null:
+                    break;
+                default:
+                    $this->fail("Unknown response {$step['response']}");
+            }
+        }
+        $socket = $replies === []
+            ? $missing
+            : $this->startDaemon($replies, false);
+
+        $calls = 0;
+        $daemon = $this->provider();
+        $provider = CredentialProvider::memoize(function () use ($daemon, &$calls) {
+            $calls++;
+            return $daemon();
+        });
+
+        set_error_handler(static function () {
+            return true;
+        }, E_USER_WARNING);
+        try {
+            $_SERVER['aws_time'] = self::REFRESH_BASE_TIME;
+            $cachedAkid = null;
+            if ($seedAkid !== null) {
+                $this->setEnv('AWS_CREDENTIAL_DAEMON_SOCKET', $socket);
+                $cachedAkid = $provider()->wait()->getAccessKeyId();
+                $this->assertSame($seedAkid, $cachedAkid);
+                $_SERVER['aws_time'] = self::REFRESH_BASE_TIME + [
+                    'valid' => 0,
+                    'advisory' => $seedLifetime - 800,
+                    'mandatory' => $seedLifetime - 30,
+                    'expired' => $seedLifetime + 10,
+                ][$case['given']['cachedCredentials']];
+            }
+
+            foreach ($case['steps'] as $i => $step) {
+                if ($step['type'] === 'advanceTime') {
+                    $_SERVER['aws_time'] += $step['seconds'];
+                    continue;
+                }
+                $label = "{$case['id']} step {$i}";
+                $expected = $step['expected'];
+                $this->setEnv(
+                    'AWS_CREDENTIAL_DAEMON_SOCKET',
+                    ($step['response'] ?? null) === 'error' ? $missing : $socket
+                );
+                $callsBefore = $calls;
+                $requestsBefore = $replies === [] ? 0 : count($this->requests());
+                $result = null;
+                $error = null;
+                try {
+                    $result = $provider()->wait();
+                } catch (\Throwable $e) {
+                    $error = $e;
+                }
+
+                $this->assertSame(
+                    $expected['sourceContacted'],
+                    $calls > $callsBefore,
+                    "{$label}: sourceContacted"
+                );
+                if ($replies !== []) {
+                    $reachedDaemon = isset($step['response'])
+                        && $step['response'] !== 'error';
+                    $this->assertCount(
+                        $requestsBefore + ($reachedDaemon && $expected['sourceContacted'] ? 1 : 0),
+                        $this->requests(),
+                        "{$label}: daemon requests"
+                    );
+                }
+
+                switch ($expected['result']) {
+                    case 'newCredentials':
+                        $this->assertNull($error, "{$label}: " . ($error ? $error->getMessage() : ''));
+                        $this->assertSame($stepAkids[$i] ?? null, $result->getAccessKeyId(), $label);
+                        $this->assertSame(CredentialSources::CREDENTIAL_DAEMON, $result->getSource());
+                        $cachedAkid = $result->getAccessKeyId();
+                        break;
+                    case 'cachedCredentials':
+                        $this->assertNull($error, "{$label}: " . ($error ? $error->getMessage() : ''));
+                        $this->assertNotNull($cachedAkid, $label);
+                        $this->assertSame($cachedAkid, $result->getAccessKeyId(), $label);
+                        break;
+                    case 'noCredentialsError':
+                        $this->assertInstanceOf(NoCredentialsException::class, $error, $label);
+                        $this->assertInstanceOf(CredentialDaemonException::class, $error->getPrevious());
+                        $this->assertSame(
+                            CredentialDaemonException::NOT_RUNNING,
+                            $error->getPrevious()->getErrorCode(),
+                            $label
+                        );
+                        break;
+                    case 'nonRecoverableError':
+                        $this->assertInstanceOf(NonRecoverableCredentialDaemonException::class, $error, $label);
+                        $this->assertSame($nonRecoverableCode, $error->getErrorCode(), $label);
+                        break;
+                    default:
+                        $this->fail("Unknown expected result {$expected['result']}");
+                }
+
+                if (isset($expected['advisoryWindowSeconds'])) {
+                    $this->assertDaemonAdvisoryWindow($expected['advisoryWindowSeconds'], $result);
+                }
+            }
+        } finally {
+            restore_error_handler();
+            unset($_SERVER['aws_time']);
+        }
+    }
+
+    private static function refreshReply(string $accessKeyId, int $expiresAt): string
+    {
+        return self::successReply(
+            ['access_key_id' => $accessKeyId],
+            ['expires_at' => gmdate('Y-m-d\TH:i:s\Z', $expiresAt)]
         );
-        $this->assertNull($creds);
-        $this->assertInstanceOf(CredentialDaemonException::class, $e);
-        $this->assertCount(1, $this->requests());
+    }
+
+    /**
+     * Checks the advisory window memoize() uses for daemon credentials with
+     * the lifetime of $creds, on a separate provider: no refresh 1 second
+     * before the window, a refresh 1 second after.
+     */
+    private function assertDaemonAdvisoryWindow(int $window, Credentials $creds): void
+    {
+        $savedNow = $_SERVER['aws_time'];
+        $lifetime = $creds->getExpiration() - $savedNow;
+        $base = self::REFRESH_BASE_TIME;
+        $expiration = $base + $lifetime;
+        $calls = 0;
+        $probe = CredentialProvider::memoize(function () use (&$calls, $expiration) {
+            $calls++;
+            return Promise\Create::promiseFor(new Credentials(
+                "ASIAPROBE{$calls}",
+                'secret',
+                'token',
+                $calls === 1 ? $expiration : $expiration + 3600,
+                null,
+                CredentialSources::CREDENTIAL_DAEMON
+            ));
+        });
+
+        $_SERVER['aws_time'] = $base;
+        $probe()->wait();
+        $_SERVER['aws_time'] = $expiration - $window - 1;
+        $probe()->wait();
+        $this->assertSame(1, $calls, "no refresh just before the {$window}s advisory window");
+        $_SERVER['aws_time'] = $expiration - $window + 1;
+        $probe()->wait();
+        $this->assertSame(2, $calls, "a refresh just inside the {$window}s advisory window");
+
+        $_SERVER['aws_time'] = $savedNow;
     }
 
     // ---------------------------------------------------------------------
@@ -2170,7 +2500,7 @@ class CredentialDaemonProviderTest extends TestCase
     public function testDaemonCasesAreAllRun(): void
     {
         $this->assertSame(
-            '3a795b181f28178fe92d81ec1bf1c0c588fe621e802631fc7e1b9b368bc63539',
+            '8ebbff2a2f2fef9eb31241d9f656715a042de0820439212b112ba4d025637aa6',
             hash_file('sha256', self::CASES_FILE)
         );
         $this->assertCount(60, self::daemonCases());
@@ -2212,35 +2542,34 @@ class CredentialDaemonProviderTest extends TestCase
      * is read from defaultProvider(), and `dialed` from the first run when
      * defaultProvider() contacts the daemon.
      *
-     * A case marked `requiresCredentialRefresh` is an expected failure
-     * until credential refresh support is released in this SDK.
+     * A case with `invalidatedAccessKeyId` is skipped: this SDK has no
+     * Invalidate(), and its credential refresh test runner skips the
+     * invalidate cases for every source.
      */
     #[DataProvider('daemonCaseProvider')]
     public function testDaemonCase(string $id): void
     {
-        $outcome = $this->daemonCaseOutcome($id);
-
-        if ($outcome['requiresCredentialRefresh']) {
-            $this->assertNotEquals(
-                $outcome['expected'],
-                $outcome['actual'],
-                "{$id} now passes. Run it as a normal case."
-            );
-        } else {
-            $this->assertEquals(
-                $outcome['expected'],
-                $outcome['actual'],
-                $outcome['documentation']
+        $cases = array_column(self::daemonCases(), null, 'id');
+        if (isset($cases[$id]->invalidatedAccessKeyId)) {
+            $this->markTestSkipped(
+                'Invalidation on authentication failure is not implemented '
+                . 'in the closure-based design.'
             );
         }
+        $outcome = $this->daemonCaseOutcome($id);
+
+        $this->assertEquals(
+            $outcome['expected'],
+            $outcome['actual'],
+            $outcome['documentation']
+        );
     }
 
     /**
      * @return array{
      *     expected: array,
      *     actual: array,
-     *     documentation: string,
-     *     requiresCredentialRefresh: bool
+     *     documentation: string
      * }
      */
     private function daemonCaseOutcome(string $id): array
@@ -2253,12 +2582,10 @@ class CredentialDaemonProviderTest extends TestCase
         if (isset($expected['expiresAt'])) {
             $expected['expiresAt'] = self::shiftExpiry($expected['expiresAt'], $clockShift);
         }
-        $refresh = !empty($case->requiresCredentialRefresh);
-
         $cwd = getcwd();
         chdir($this->dir);
         try {
-            $actual = $this->runDaemonCase($case, $expected, $clockShift, $refresh);
+            $actual = $this->runDaemonCase($case, $expected, $clockShift);
         } finally {
             chdir($cwd);
         }
@@ -2267,15 +2594,13 @@ class CredentialDaemonProviderTest extends TestCase
             'expected' => $expected,
             'actual' => $actual,
             'documentation' => $case->documentation,
-            'requiresCredentialRefresh' => $refresh,
         ];
     }
 
     private function runDaemonCase(
         \stdClass $case,
         array $expected,
-        int $clockShift,
-        bool $refresh
+        int $clockShift
     ): array {
         $this->setEnv('AWS_PROFILE', $case->profile);
         $this->setEnv('AWS_REGION', 'us-east-1');
@@ -2308,16 +2633,8 @@ class CredentialDaemonProviderTest extends TestCase
         }
 
         // Sockets, each with the exchange once for each run.
-        $exchange = $this->exchangeStep($case, $clockShift, null);
+        $exchange = $this->exchangeStep($case, $clockShift);
         $steps = [$exchange, $exchange];
-        if (isset($case->invalidatedAccessKeyId)) {
-            array_splice(
-                $steps,
-                1,
-                0,
-                [$this->exchangeStep($case, $clockShift, $case->invalidatedAccessKeyId)]
-            );
-        }
         $logs = [];
         foreach ($case->daemon->sockets as $role) {
             if (!is_dir(dirname($homeSocket))) {
@@ -2408,17 +2725,13 @@ class CredentialDaemonProviderTest extends TestCase
                 ])));
             },
         ]);
-        if (isset($case->invalidatedAccessKeyId)) {
-            $this->assertSame(
-                $case->invalidatedAccessKeyId,
-                $chain()->wait()->getAccessKeyId()
-            );
-            $this->rejectedByService($chain);
-        }
         $before = $requestCount();
         $chainOutcome = @$this->outcomeOf(function () use ($chain) {
             return $chain()->wait();
         });
+        // memoize() raises a recoverable error on the first fetch as a
+        // NoCredentialsException, with the daemon's error as its previous.
+        $chainOutcome['error'] = self::unwrapDaemonError($chainOutcome['error']);
         // The socket does not depend on the profile, so a profile that
         // only names a daemon profile as source_profile dials it too.
         if ($requestCount() > $before) {
@@ -2510,10 +2823,9 @@ class CredentialDaemonProviderTest extends TestCase
     }
 
     /**
-     * The fake daemon step for a case's exchange. With $accessKeyId, the
-     * reply's access key ID is replaced.
+     * The fake daemon step for a case's exchange.
      */
-    private function exchangeStep(\stdClass $case, int $clockShift, ?string $accessKeyId): array
+    private function exchangeStep(\stdClass $case, int $clockShift): array
     {
         $exchange = $case->daemon->exchanges[0] ?? null;
         if ($exchange === null) {
@@ -2537,9 +2849,6 @@ class CredentialDaemonProviderTest extends TestCase
                     'Y-m-d\TH:i:s\Z',
                     self::shiftExpiry($line->result->expires_at, $clockShift)
                 );
-            }
-            if ($accessKeyId !== null && isset($line->result->material)) {
-                $line->result->material->access_key_id = $accessKeyId;
             }
             $padTo = null;
             if (isset($line->{'$padTo'})) {
@@ -2570,6 +2879,21 @@ class CredentialDaemonProviderTest extends TestCase
         }
 
         return $value;
+    }
+
+    /**
+     * Returns the daemon's error for an error memoize() raised as a
+     * NoCredentialsException, or $error itself.
+     */
+    private static function unwrapDaemonError(?\Throwable $error): ?\Throwable
+    {
+        if ($error instanceof NoCredentialsException
+            && $error->getPrevious() instanceof CredentialDaemonException
+        ) {
+            return $error->getPrevious();
+        }
+
+        return $error;
     }
 
     /**
@@ -2664,6 +2988,30 @@ class CredentialDaemonProviderTest extends TestCase
         $this->assertFalse($called);
     }
 
+    public function testDaemonErrorWinsOverEarlierProviderErrors(): void
+    {
+        $daemonError = CredentialDaemonException::fromCode(
+            'down',
+            CredentialDaemonException::NOT_RUNNING
+        );
+        $chain = CredentialProvider::chain(
+            function () {
+                return new Promise\RejectedPromise(
+                    new \Aws\Exception\NonRecoverableCredentialsException('web identity')
+                );
+            },
+            function () use ($daemonError) {
+                return new Promise\RejectedPromise($daemonError);
+            }
+        );
+
+        $e = $this->daemonError(function () use ($chain) {
+            $chain()->wait();
+        });
+
+        $this->assertSame($daemonError, $e);
+    }
+
     public function testChainStillPassesReasonToNextProvider(): void
     {
         $reason = new CredentialsException('plain');
@@ -2696,6 +3044,55 @@ class CredentialDaemonProviderTest extends TestCase
             . sha1($this->dir . "/config\0" . $this->dir . "/credentials\0dev"));
         $this->assertInstanceOf(Credentials::class, $cached);
         $this->assertSame('ASIADAEMON', $cached->getAccessKeyId());
+    }
+
+    public function testStoredDaemonCredentialsAreUsedOnceThenRefreshed(): void
+    {
+        $this->writeConfig(self::DEV);
+        $this->setEnv('AWS_PROFILE', 'dev');
+        $this->startDaemon([['reply' => self::successReply(['access_key_id' => 'ASIANEW'])]]);
+        $cache = new LruArrayCache();
+        $cache->set(
+            'aws_cached_credential_daemon_credentials_'
+                . sha1($this->dir . "/config\0" . $this->dir . "/credentials\0dev"),
+            new Credentials('ASIASTORED', 's', 't', time() + 30, null, CredentialSources::CREDENTIAL_DAEMON)
+        );
+        $provider = CredentialProvider::defaultProvider(['credentials' => $cache]);
+
+        $this->assertSame('ASIASTORED', $provider()->wait()->getAccessKeyId());
+        // Within the mandatory window, so memoize() refreshes from the daemon.
+        $this->assertSame('ASIANEW', $provider()->wait()->getAccessKeyId());
+        $this->assertCount(1, $this->requests());
+    }
+
+    public function testStaleRefreshWithStoredCredentialsCallsDaemonOnce(): void
+    {
+        $this->writeConfig(self::DEV);
+        $this->setEnv('AWS_PROFILE', 'dev');
+        $this->startDaemon([
+            ['reply' => self::successReply([], ['expires_at' => self::expiresAt(30)])],
+            ['reply' => self::successReply(['access_key_id' => 'ASIASTALE'], [
+                'expires_at' => self::expiresAt(-10),
+            ])],
+            ['reply' => self::successReply(['access_key_id' => 'ASIAEXTRA'])],
+        ]);
+        $provider = CredentialProvider::defaultProvider(['credentials' => new LruArrayCache()]);
+        $first = $provider()->wait();
+
+        set_error_handler(static function () {
+            return true;
+        }, E_USER_WARNING);
+        try {
+            $second = $provider()->wait();
+        } finally {
+            restore_error_handler();
+        }
+
+        // The stale reply is a failed refresh: the cached credentials come
+        // back, and the chain doesn't move on to the profile's other links,
+        // which would call the daemon again.
+        $this->assertSame($first, $second);
+        $this->assertCount(2, $this->requests());
     }
 
     public function testCachedDaemonCredentialsAreNotUsedForAnotherConfigFile(): void
@@ -2758,12 +3155,11 @@ class CredentialDaemonProviderTest extends TestCase
             },
         ]);
 
-        try {
+        $e = $this->firstFetchDaemonError(function () use ($client) {
             $client->getCallerIdentity();
-            $this->fail('Expected a CredentialDaemonException');
-        } catch (CredentialDaemonException $e) {
-            $this->assertSame(CredentialDaemonException::NOT_RUNNING, $e->getErrorCode());
-        }
+        });
+
+        $this->assertSame(CredentialDaemonException::NOT_RUNNING, $e->getErrorCode());
         $this->assertFalse($sent);
     }
 

@@ -19,10 +19,25 @@ class CredentialDaemonException extends CredentialsException
     const INVALID_CONFIG = 'INVALID_CONFIG';
     const UNSUPPORTED_PLATFORM = 'UNSUPPORTED_PLATFORM';
 
+    /**
+     * Codes that need customer action, such as signing in again or updating
+     * the SDK, so a later refresh would fail the same way.
+     */
+    const NON_RECOVERABLE_CODES = [
+        self::REAUTH_REQUIRED,
+        self::CREDENTIAL_NOT_FOUND,
+        self::UNSUPPORTED_MATERIAL,
+        self::INVALID_CONFIG,
+        self::UNSUPPORTED_PLATFORM,
+    ];
+
     /** @var string */
     private $errorCode;
 
     /**
+     * Use {@see fromCode()} instead, which gives the non-recoverable class
+     * for a code in NON_RECOVERABLE_CODES.
+     *
      * @param string          $message
      * @param string          $errorCode One of the constants of this class.
      * @param \Throwable|null $previous
@@ -34,6 +49,30 @@ class CredentialDaemonException extends CredentialsException
     ) {
         parent::__construct($message, 0, $previous);
         $this->errorCode = $errorCode;
+    }
+
+    /**
+     * Creates the error for a code. A code in NON_RECOVERABLE_CODES gives a
+     * {@see NonRecoverableCredentialDaemonException}, which
+     * {@see \Aws\Credentials\CredentialProvider::memoize()} raises without
+     * retrying. Other codes are recoverable: memoize() keeps any cached
+     * credentials and retries after a backoff.
+     *
+     * @param string          $message
+     * @param string          $errorCode One of the constants of this class.
+     * @param \Throwable|null $previous
+     *
+     * @return CredentialDaemonException
+     */
+    public static function fromCode(
+        string $message,
+        string $errorCode,
+        ?\Throwable $previous = null
+    ): CredentialDaemonException
+    {
+        return in_array($errorCode, self::NON_RECOVERABLE_CODES, true)
+            ? new NonRecoverableCredentialDaemonException($message, $errorCode, $previous)
+            : new self($message, $errorCode, $previous);
     }
 
     /**
