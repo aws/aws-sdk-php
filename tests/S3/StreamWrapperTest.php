@@ -618,6 +618,78 @@ class StreamWrapperTest extends TestCase
         }
     }
 
+    #[DataProvider('sameObjectRenameProvider')]
+    public function testRenameRefusesWhenSourceAndDestinationAreTheSameObject(
+        array $contextOptions
+    ): void {
+        $history = new History();
+        $this->client->getHandlerList()->appendSign(Middleware::history($history));
+        $this->addMockResults($this->client, [
+            new Result(),
+            new Result(),
+            new Result(),
+        ]);
+
+        $warnings = [];
+        set_error_handler(function ($err, $message) use (&$warnings) {
+            $warnings[] = $message;
+            return true;
+        }, E_USER_WARNING);
+        try {
+            $result = rename(
+                's3://bucket/key',
+                's3://bucket/key',
+                stream_context_create(['s3' => $contextOptions])
+            );
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertFalse($result);
+        $this->assertSame(
+            ['The source and destination of a rename must be different objects'],
+            $warnings
+        );
+        $this->assertCount(0, $history);
+    }
+
+    public static function sameObjectRenameProvider(): array
+    {
+        return [
+            'no context options' => [[]],
+            'storage class change' => [['StorageClass' => 'STANDARD_IA']],
+            'metadata replace' => [[
+                'MetadataDirective' => 'REPLACE',
+                'Metadata' => ['foo' => 'bar'],
+            ]],
+            'encryption change' => [['ServerSideEncryption' => 'AES256']],
+        ];
+    }
+
+    public function testRenameComparesKeysStrictly(): void
+    {
+        $history = new History();
+        $this->client->getHandlerList()->appendSign(Middleware::history($history));
+        $this->addMockResults($this->client, [
+            new Result(),
+            new Result(),
+            new Result(),
+        ]);
+
+        // '1' == '01' in PHP, but they are different S3 keys
+        $this->assertTrue(rename('s3://bucket/1', 's3://bucket/01'));
+        $entries = $history->toArray();
+        $this->assertCount(3, $entries);
+        $this->assertSame('PUT', $entries[1]['request']->getMethod());
+        $this->assertSame('/01', $entries[1]['request']->getUri()->getPath());
+        $this->assertSame(
+            '/bucket/1',
+            $entries[1]['request']->getHeaderLine('x-amz-copy-source')
+        );
+        $this->assertSame('DELETE', $entries[2]['request']->getMethod());
+        $this->assertSame('/1', $entries[2]['request']->getUri()->getPath());
+    }
+
     public function testRenameWithExceptionThrowsError()
     {
         $this->expectExceptionMessage("Forbidden");
