@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.415.0 - 2026-12-15
 
 * `Aws\Retry` - Adaptive retry's rate limiter now measures elapsed time with a monotonic clock (`hrtime`), so a system clock set back no longer stalls requests or drops the sending rate.
 * `Aws\S3` - MultipartCopy now forwards the per-part checksum returned by UploadPartCopy to CompleteMultipartUpload when ChecksumAlgorithm is set. The checksum is read from CopyPartResult, where UploadPartCopy nests it, instead of from a non-existent UploadPartCopyResult member that left every part's checksum null.
