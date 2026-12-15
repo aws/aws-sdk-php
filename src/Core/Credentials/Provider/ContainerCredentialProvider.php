@@ -22,6 +22,7 @@ use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResult;
 use Smithy\Auth\NonRecoverableIdentityException;
 use Smithy\Auth\OrderingConstraint;
+use Smithy\Core\Shape\SensitiveDataRedactor;
 use Smithy\Http\Client\Configuration\ConnectConfiguration;
 use Smithy\Http\Client\CurlClient;
 use Smithy\Http\Client\HttpClientInterface;
@@ -90,6 +91,22 @@ final class ContainerCredentialProvider implements
     public function featureIds(): array
     {
         return ['z'];
+    }
+
+    /**
+     * Return a representation for PHP debugging functions with the authorization
+     * token masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        $properties = \get_object_vars($this);
+        if ($properties['authorizationToken'] !== null) {
+            $properties['authorizationToken'] = SensitiveDataRedactor::REDACTED;
+        }
+
+        return $properties;
     }
 
     /**

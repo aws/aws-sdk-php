@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Aws\Core\Credentials;
 
+use Smithy\Core\Shape\SensitiveDataRedactor;
+
 /**
  * Model one shared-config profile.
  *
@@ -18,6 +20,14 @@ namespace Aws\Core\Credentials;
  */
 final class AwsProfile
 {
+    /**
+     * Property keys whose values are masked in debug output.
+     */
+    private const SECRET_PROPERTIES = [
+        'aws_secret_access_key',
+        'aws_session_token'
+    ];
+
     /**
      * Create a profile view.
      *
@@ -37,6 +47,23 @@ final class AwsProfile
         public readonly array $subProperties = [],
         public readonly array $credentialsFileProperties = []
     ) {}
+
+    /**
+     * Return a representation for PHP debugging functions with the secret
+     * access key and session token values masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return [
+            'name' => $this->name,
+            'properties' => self::maskSecrets($this->properties),
+            'subProperties' => $this->subProperties,
+            'credentialsFileProperties'
+                => self::maskSecrets($this->credentialsFileProperties)
+        ];
+    }
 
     /**
      * Check whether a property exists. Keys match case-insensitively.
@@ -136,5 +163,21 @@ final class AwsProfile
     {
         return $this->get('sso_account_id') !== null
             || $this->get('sso_role_name') !== null;
+    }
+
+    /**
+     * @param array<string, string> $properties
+     *
+     * @return array<string, string>
+     */
+    private static function maskSecrets(array $properties): array
+    {
+        foreach (self::SECRET_PROPERTIES as $key) {
+            if (isset($properties[$key])) {
+                $properties[$key] = SensitiveDataRedactor::REDACTED;
+            }
+        }
+
+        return $properties;
     }
 }

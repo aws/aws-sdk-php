@@ -11,6 +11,7 @@ namespace Aws\Core\Client;
 
 use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsProfile;
+use Smithy\Core\Shape\SensitiveDataRedactor;
 
 /**
  * Snapshot AWS client config inputs at construction time.
@@ -28,6 +29,28 @@ final class AwsClientConfigContext
         public readonly AwsConfigFile $profileFile,
         public readonly ?AwsProfile $profile
     ) {}
+
+    /**
+     * Return a representation for PHP debugging functions that lists the
+     * environment variable names and masks their values.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return [
+            'env' => \array_map(
+                static fn(string $_value): string
+                    => SensitiveDataRedactor::REDACTED,
+                $this->env
+            ),
+            'profileName' => $this->profileName,
+            'credentialsFilePath' => $this->credentialsFilePath,
+            'configFilePath' => $this->configFilePath,
+            'profileFile' => $this->profileFile,
+            'profile' => $this->profile
+        ];
+    }
 
     /**
      * Return one snapshotted env var.

@@ -36,6 +36,22 @@ final class InstanceProfileClientTest extends TestCase
         $this->assertSame('token-1', $httpClient->sentRequests[1]->getHeaderLine('X-aws-ec2-metadata-token'));
     }
 
+    public function testDebugOutputMasksCachedToken(): void
+    {
+        $httpClient = (new MockHttpClient())
+            ->queueResponse(new Response(200, ['x-aws-ec2-metadata-token-ttl-seconds' => '60'], 'imds-token'))
+            ->queueResponse('payload');
+        $client = new InstanceProfileClient(httpClient: $httpClient);
+        $client->get('/latest/meta-data/iam/security-credentials');
+
+        // The recording mock client keeps the request header, so it is left out.
+        $info = $client->__debugInfo();
+        unset($info['httpClient']);
+
+        $this->assertSame('***REDACTED***', $info['cachedToken']);
+        $this->assertStringNotContainsString('imds-token', \print_r($info, true));
+    }
+
     public function testGetReusesCachedTokenUntilExpiry(): void
     {
         $tokenCalls = 0;
