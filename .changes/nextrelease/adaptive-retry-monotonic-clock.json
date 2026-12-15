@@ -1,7 +1,7 @@
 [
     {
         "type": "bugfix",
-        "category": "",
+        "category": "Retry",
         "description": "Adaptive retry's rate limiter now measures elapsed time with a monotonic clock (`hrtime`), so a system clock set back no longer stalls requests or drops the sending rate."
     }
 ]
