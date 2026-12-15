@@ -120,6 +120,31 @@ final class ConfigFileParserTest extends TestCase
         $this->assertSame(['s' => ['s3' => ['endpoint_url' => 'new']]], $parsed['services']);
     }
 
+    public function testDroppedSectionsRaiseNoDeprecation(): void
+    {
+        $deprecations = [];
+        \set_error_handler(
+            static function (int $no, string $message) use (&$deprecations): bool {
+                $deprecations[] = $message;
+
+                return true;
+            },
+            \E_DEPRECATED
+        );
+        try {
+            $parsed = ConfigFileParser::parse(
+                "[profile default]\nregion = a\n[default]\nregion = b\n  more\n[profile bad name!]\nk = v\n",
+                'config',
+                true
+            );
+        } finally {
+            \restore_error_handler();
+        }
+
+        $this->assertSame([], $deprecations);
+        $this->assertSame(['default' => ['region' => 'a']], $parsed['profiles']);
+    }
+
     /**
      * Merge both files like AwsConfigFile: credentials file properties win.
      *

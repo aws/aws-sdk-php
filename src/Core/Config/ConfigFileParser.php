@@ -98,7 +98,7 @@ final class ConfigFileParser
                         $kind = null;
                     }
                 }
-                $propertyKey = self::PROPERTIES[$kind] ?? null;
+                $propertyKey = $kind === null ? null : self::PROPERTIES[$kind] ?? null;
                 if ($kind === self::SERVICES) {
                     $result['services'][$name] ??= [];
                 } elseif ($propertyKey !== null) {
