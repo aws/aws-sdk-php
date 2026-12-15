@@ -69,9 +69,11 @@ trait MultipartUploadingTrait
         $partData['PartNumber'] = $command['PartNumber'];
         $partData['ETag'] = $this->extractETag($result);
         $commandName = $command->getName();
-        $checksumResult = $commandName === 'UploadPart'
-            ? $result
-            : $result[$commandName . 'Result'];
+        // UploadPart returns the part checksum as a top-level member, while
+        // UploadPartCopy nests it (like the ETag) under CopyPartResult.
+        $checksumResult = $commandName === 'UploadPartCopy'
+            ? $result['CopyPartResult']
+            : $result;
 
         if (isset($command['ChecksumAlgorithm'])) {
             $checksumMemberName = 'Checksum' . strtoupper($command['ChecksumAlgorithm']);
