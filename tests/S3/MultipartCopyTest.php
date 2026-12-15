@@ -191,6 +191,91 @@ class MultipartCopyTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
+    #[DataProvider('flexibleChecksumAlgorithms')]
+    public function testCopierAddsFlexibleChecksumsFromCopyPartResult(
+        $algorithm,
+        $checksumMember
+    ) {
+        /** @var \Aws\S3\S3Client $client */
+        $client = $this->getTestClient('s3');
+        $this->addMockResults($client, [
+            new Result(['UploadId' => 'baz']),
+            new Result(['CopyPartResult' => [
+                'ETag' => 'A',
+                $checksumMember => 'checksum-a',
+            ]]),
+            new Result(['CopyPartResult' => [
+                'ETag' => 'B',
+                $checksumMember => 'checksum-b',
+            ]]),
+            new Result(['CopyPartResult' => [
+                'ETag' => 'C',
+                $checksumMember => 'checksum-c',
+            ]]),
+            new Result(['Location' => 'http://foo.s3.amazonaws.com/bar']),
+        ]);
+
+        $completeParts = null;
+        $uploader = new MultipartCopy($client, '/bucket/key', [
+            'bucket'          => 'foo',
+            'key'             => 'bar',
+            'source_metadata' => new Result(['ContentLength' => 11 * self::MB]),
+            'params'          => ['ChecksumAlgorithm' => $algorithm],
+            'before_upload'   => function ($command) use ($algorithm) {
+                $this->assertSame($algorithm, $command['ChecksumAlgorithm']);
+            },
+            'before_complete' => function ($command) use (&$completeParts) {
+                $completeParts = $command['MultipartUpload']['Parts'];
+            },
+        ]);
+        $uploader->upload();
+
+        // UploadPartCopy nests the part checksum under CopyPartResult, next
+        // to the ETag. It must be forwarded to CompleteMultipartUpload.
+        $this->assertSame([
+            1 => ['PartNumber' => 1, 'ETag' => 'A', $checksumMember => 'checksum-a'],
+            2 => ['PartNumber' => 2, 'ETag' => 'B', $checksumMember => 'checksum-b'],
+            3 => ['PartNumber' => 3, 'ETag' => 'C', $checksumMember => 'checksum-c'],
+        ], $completeParts);
+    }
+
+    public static function flexibleChecksumAlgorithms(): array
+    {
+        return [
+            'SHA256'   => ['SHA256', 'ChecksumSHA256'],
+            'CRC32C'   => ['CRC32C', 'ChecksumCRC32C'],
+            'crc32'    => ['crc32', 'ChecksumCRC32'],
+            'CRC64NVME' => ['CRC64NVME', 'ChecksumCRC64NVME'],
+        ];
+    }
+
+    public function testCopierRecordsNullChecksumWhenCopyPartResultOmitsIt()
+    {
+        /** @var \Aws\S3\S3Client $client */
+        $client = $this->getTestClient('s3');
+        $this->addMockResults($client, [
+            new Result(['UploadId' => 'baz']),
+            new Result(['CopyPartResult' => ['ETag' => 'A']]),
+            new Result(['Location' => 'http://foo.s3.amazonaws.com/bar']),
+        ]);
+
+        $completeParts = null;
+        $uploader = new MultipartCopy($client, '/bucket/key', [
+            'bucket'          => 'foo',
+            'key'             => 'bar',
+            'source_metadata' => new Result(['ContentLength' => 5 * self::MB]),
+            'params'          => ['ChecksumAlgorithm' => 'SHA256'],
+            'before_complete' => function ($command) use (&$completeParts) {
+                $completeParts = $command['MultipartUpload']['Parts'];
+            },
+        ]);
+        $uploader->upload();
+
+        $this->assertSame([
+            1 => ['PartNumber' => 1, 'ETag' => 'A', 'ChecksumSHA256' => null],
+        ], $completeParts);
+    }
+
     public function testCopyPrintsProgress()
     {
         $progressBar = [
