@@ -331,10 +331,14 @@ class CredentialProvider
             // refresh promise before the source answers. Guzzle then skips
             // the handlers that clear it, so drop it here. Otherwise every
             // later call would get the same rejected promise.
-            if ($fetchPromise !== null && !Promise\Is::pending($fetchPromise)) {
+            if ($fetchPromise !== null
+                && $fetchPromise->getState() !== PromiseInterface::PENDING
+            ) {
                 $fetchPromise = null;
             }
-            if ($refreshPromise !== null && !Promise\Is::pending($refreshPromise)) {
+            if ($refreshPromise !== null
+                && $refreshPromise->getState() !== PromiseInterface::PENDING
+            ) {
                 $refreshPromise = null;
             }
 
