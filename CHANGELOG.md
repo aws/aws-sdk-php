@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.415.1 - 2026-12-16
 
 * `Aws\Credentials` - CredentialProvider::memoize() no longer triggers a PHP 8.6 deprecation warning for the GuzzleHttp\Promise\Is class.
 * `Aws\CloudWatchLogs` - Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints
