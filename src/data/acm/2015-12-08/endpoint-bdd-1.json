@@ -79,21 +79,6 @@
             ]
         },
         {
-            "fn": "stringEquals",
-            "argv": [
-                {
-                    "fn": "getAttr",
-                    "argv": [
-                        {
-                            "ref": "PartitionResult"
-                        },
-                        "name"
-                    ]
-                },
-                "aws"
-            ]
-        },
-        {
             "fn": "booleanEquals",
             "argv": [
                 {
@@ -142,12 +127,6 @@
                 "headers": {}
             },
             "type": "endpoint"
-        },
-        {
-            "documentation": "ACME operations are only available in the aws and aws-us-gov partitions",
-            "conditions": [],
-            "error": "ACME operations are only available in the aws and aws-us-gov partitions",
-            "type": "error"
         },
         {
             "conditions": [],
@@ -223,6 +202,6 @@
         }
     ],
     "root": 2,
-    "nodeCount": 15,
-    "nodes": "/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eEMAAAAAgAAAAsAAAAFAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABgX14QoF9eELAAAABgX14QcAAAAJAAAABwX14QgF9eEJAAAABAX14QUF9eEGAAAABAAAAA4AAAAMAAAABQX14QMAAAANAAAABwX14QMF9eEEAAAABQX14QIAAAAPAAAABwX14QIF9eEE"
+    "nodeCount": 11,
+    "nodes": "/////wAAAAH/////AAAAAAX14QEAAAADAAAAAQAAAAQF9eELAAAAAgAAAAsAAAAFAAAAAwAAAAoAAAAGAAAABAAAAAgAAAAHAAAABQX14QkF9eEKAAAABQX14QYAAAAJAAAABgX14QcF9eEIAAAABAX14QQF9eEFAAAABAX14QIF9eED"
 }

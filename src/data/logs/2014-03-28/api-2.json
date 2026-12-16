@@ -1986,6 +1986,17 @@
       "max":90,
       "min":7
     },
+    "ApiKeyAuthentication":{
+      "type":"structure",
+      "required":[
+        "headerName",
+        "secretArn"
+      ],
+      "members":{
+        "headerName":{"shape":"HttpHeaderName"},
+        "secretArn":{"shape":"SecretArn"}
+      }
+    },
     "ApplyOnTransformedLogs":{"type":"boolean"},
     "Arn":{"type":"string"},
     "AssociateKmsKeyRequest":{
@@ -2019,6 +2030,13 @@
       "type":"string",
       "max":256,
       "min":1
+    },
+    "BearerTokenAuthentication":{
+      "type":"structure",
+      "required":["secretArn"],
+      "members":{
+        "secretArn":{"shape":"SecretArn"}
+      }
     },
     "BearerTokenAuthenticationEnabled":{"type":"boolean"},
     "Boolean":{"type":"boolean"},
@@ -3893,6 +3911,62 @@
       "key":{"shape":"Time"},
       "value":{"shape":"Count"}
     },
+    "HttpAuthentication":{
+      "type":"structure",
+      "members":{
+        "apiKey":{"shape":"ApiKeyAuthentication"},
+        "bearerToken":{"shape":"BearerTokenAuthentication"},
+        "httpBasic":{"shape":"HttpBasicAuthentication"}
+      },
+      "union":true
+    },
+    "HttpBasicAuthentication":{
+      "type":"structure",
+      "required":[
+        "username",
+        "secretArn"
+      ],
+      "members":{
+        "username":{"shape":"HttpBasicUsername"},
+        "secretArn":{"shape":"SecretArn"}
+      }
+    },
+    "HttpBasicUsername":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "pattern":"^[^:\\x00-\\x1F\\x7F\\x80-\\x9F\\u2028\\u2029]+$"
+    },
+    "HttpEndpointUrl":{
+      "type":"string",
+      "max":2048,
+      "min":9,
+      "pattern":"^https://[^\\x00-\\x20\\x7F\\x80-\\x9F\\xA0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+$"
+    },
+    "HttpHeaderName":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"^[!#$%&'*+.^_`|~0-9A-Za-z\\-]+$"
+    },
+    "HttpHeaderValue":{
+      "type":"string",
+      "max":1024,
+      "min":1,
+      "pattern":"^[\\t\\x20-\\x7E]+$"
+    },
+    "HttpHeaders":{
+      "type":"map",
+      "key":{"shape":"HttpHeaderName"},
+      "value":{"shape":"HttpHeaderValue"},
+      "max":20,
+      "min":0
+    },
+    "HttpMaxPayloadSizeInBytes":{
+      "type":"integer",
+      "max":4194304,
+      "min":65536
+    },
     "Import":{
       "type":"structure",
       "members":{
@@ -4961,6 +5035,18 @@
         "LastEventTime"
       ]
     },
+    "OtlpDestinationConfiguration":{
+      "type":"structure",
+      "required":["authentication"],
+      "members":{
+        "endpoint":{"shape":"HttpEndpointUrl"},
+        "logsEndpoint":{"shape":"HttpEndpointUrl"},
+        "tracesEndpoint":{"shape":"HttpEndpointUrl"},
+        "maxPayloadSizeInBytes":{"shape":"HttpMaxPayloadSizeInBytes"},
+        "headers":{"shape":"HttpHeaders"},
+        "authentication":{"shape":"HttpAuthentication"}
+      }
+    },
     "OutputFormat":{
       "type":"string",
       "enum":[
@@ -5456,8 +5542,7 @@
       "required":[
         "logGroupName",
         "filterName",
-        "filterPattern",
-        "destinationArn"
+        "filterPattern"
       ],
       "members":{
         "logGroupName":{"shape":"LogGroupName"},
@@ -5468,7 +5553,8 @@
         "distribution":{"shape":"Distribution"},
         "applyOnTransformedLogs":{"shape":"ApplyOnTransformedLogs"},
         "fieldSelectionCriteria":{"shape":"FieldSelectionCriteria"},
-        "emitSystemFields":{"shape":"EmitSystemFields"}
+        "emitSystemFields":{"shape":"EmitSystemFields"},
+        "otlpDestination":{"shape":"OtlpDestinationConfiguration"}
       }
     },
     "PutSyslogConfigurationRequest":{
@@ -5951,6 +6037,12 @@
       "type":"list",
       "member":{"shape":"SearchedLogStream"}
     },
+    "SecretArn":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"^arn:aws[a-z\\-]*:secretsmanager:[a-z0-9\\-]+:[0-9]{12}:secret:.+$"
+    },
     "SelectionCriteria":{"type":"string"},
     "SequenceToken":{
       "type":"string",
@@ -6166,7 +6258,8 @@
         "applyOnTransformedLogs":{"shape":"ApplyOnTransformedLogs"},
         "creationTime":{"shape":"Timestamp"},
         "fieldSelectionCriteria":{"shape":"FieldSelectionCriteria"},
-        "emitSystemFields":{"shape":"EmitSystemFields"}
+        "emitSystemFields":{"shape":"EmitSystemFields"},
+        "otlpDestination":{"shape":"OtlpDestinationConfiguration"}
       }
     },
     "SubscriptionFilters":{

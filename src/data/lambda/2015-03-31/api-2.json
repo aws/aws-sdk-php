@@ -52,6 +52,23 @@
         {"shape":"PreconditionFailedException"}
       ]
     },
+    "CancelDurableExecutionJob":{
+      "name":"CancelDurableExecutionJob",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2025-12-01/functions/{FunctionName}/durable-execution-jobs/cancel",
+        "responseCode":200
+      },
+      "input":{"shape":"CancelDurableExecutionJobRequest"},
+      "output":{"shape":"CancelDurableExecutionJobResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ResourceConflictException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ResourceNotFoundException"}
+      ]
+    },
     "CheckpointDurableExecution":{
       "name":"CheckpointDurableExecution",
       "http":{
@@ -543,6 +560,23 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"KMSAccessDeniedException"},
         {"shape":"KMSDisabledException"}
+      ],
+      "readonly":true
+    },
+    "GetDurableExecutionJob":{
+      "name":"GetDurableExecutionJob",
+      "http":{
+        "method":"GET",
+        "requestUri":"/2025-12-01/functions/{FunctionName}/durable-execution-jobs/job",
+        "responseCode":200
+      },
+      "input":{"shape":"GetDurableExecutionJobRequest"},
+      "output":{"shape":"GetDurableExecutionJobResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ResourceNotFoundException"}
       ],
       "readonly":true
     },
@@ -1058,6 +1092,23 @@
       ],
       "readonly":true
     },
+    "ListDurableExecutionJobs":{
+      "name":"ListDurableExecutionJobs",
+      "http":{
+        "method":"GET",
+        "requestUri":"/2025-12-01/functions/{FunctionName}/durable-execution-jobs",
+        "responseCode":200
+      },
+      "input":{"shape":"ListDurableExecutionJobsRequest"},
+      "output":{"shape":"ListDurableExecutionJobsResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ResourceNotFoundException"}
+      ],
+      "readonly":true
+    },
     "ListDurableExecutionsByFunction":{
       "name":"ListDurableExecutionsByFunction",
       "http":{
@@ -1271,6 +1322,7 @@
       "errors":[
         {"shape":"InvalidParameterValueException"},
         {"shape":"KMSInvalidStateException"},
+        {"shape":"ServiceQuotaExceededException"},
         {"shape":"ResourceConflictException"},
         {"shape":"ServiceException"},
         {"shape":"TooManyRequestsException"},
@@ -1594,6 +1646,23 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"KMSAccessDeniedException"},
         {"shape":"KMSDisabledException"}
+      ]
+    },
+    "StopDurableExecutionsByFunction":{
+      "name":"StopDurableExecutionsByFunction",
+      "http":{
+        "method":"POST",
+        "requestUri":"/2025-12-01/functions/{FunctionName}/durable-executions/stop",
+        "responseCode":200
+      },
+      "input":{"shape":"StopDurableExecutionsByFunctionRequest"},
+      "output":{"shape":"StopDurableExecutionsByFunctionResponse"},
+      "errors":[
+        {"shape":"InvalidParameterValueException"},
+        {"shape":"ResourceConflictException"},
+        {"shape":"ServiceException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"ResourceNotFoundException"}
       ]
     },
     "TagResource":{
@@ -2116,6 +2185,38 @@
       },
       "exception":true
     },
+    "CancelDurableExecutionJobRequest":{
+      "type":"structure",
+      "required":[
+        "FunctionName",
+        "JobId"
+      ],
+      "members":{
+        "FunctionName":{
+          "shape":"NamespacedFunctionName",
+          "location":"uri",
+          "locationName":"FunctionName"
+        },
+        "JobId":{
+          "shape":"DurableExecutionJobId",
+          "location":"querystring",
+          "locationName":"JobId"
+        }
+      }
+    },
+    "CancelDurableExecutionJobResponse":{
+      "type":"structure",
+      "required":[
+        "JobId",
+        "JobStatus",
+        "JobType"
+      ],
+      "members":{
+        "JobId":{"shape":"DurableExecutionJobId"},
+        "JobStatus":{"shape":"DurableExecutionJobStatus"},
+        "JobType":{"shape":"DurableExecutionJobType"}
+      }
+    },
     "CapacityProvider":{
       "type":"structure",
       "required":[
@@ -2280,6 +2381,7 @@
       "members":{
         "FunctionName":{"shape":"NamespacedFunctionName"},
         "TenantId":{"shape":"TenantId"},
+        "ClientContext":{"shape":"ClientContext"},
         "XAmznTraceId":{"shape":"XAmznTraceId"}
       }
     },
@@ -2355,6 +2457,11 @@
         "Operations":{"shape":"Operations"},
         "NextMarker":{"shape":"String"}
       }
+    },
+    "ClientContext":{
+      "type":"string",
+      "max":3583,
+      "min":0
     },
     "ClientToken":{
       "type":"string",
@@ -3053,6 +3160,55 @@
       "min":1,
       "pattern":"arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\\d{12}):function:([a-zA-Z0-9_-]+):(\\$LATEST(?:\\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)"
     },
+    "DurableExecutionJob":{
+      "type":"structure",
+      "required":[
+        "JobId",
+        "JobStatus",
+        "JobType",
+        "StartTimestamp"
+      ],
+      "members":{
+        "JobId":{"shape":"DurableExecutionJobId"},
+        "JobStatus":{"shape":"DurableExecutionJobStatus"},
+        "JobType":{"shape":"DurableExecutionJobType"},
+        "StartTimestamp":{"shape":"JobTimestamp"},
+        "EndTimestamp":{"shape":"JobTimestamp"},
+        "Qualifier":{"shape":"NumericLatestPublishedOrAliasQualifier"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "DurableExecutionJobId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-zA-Z0-9-_]+"
+    },
+    "DurableExecutionJobList":{
+      "type":"list",
+      "member":{"shape":"DurableExecutionJob"}
+    },
+    "DurableExecutionJobStatus":{
+      "type":"string",
+      "enum":[
+        "IN_PROGRESS",
+        "CANCELLING",
+        "CANCELLED",
+        "COMPLETED",
+        "FAILED",
+        "TIMED_OUT"
+      ]
+    },
+    "DurableExecutionJobStatusList":{
+      "type":"list",
+      "member":{"shape":"DurableExecutionJobStatus"},
+      "max":6,
+      "min":1
+    },
+    "DurableExecutionJobType":{
+      "type":"string",
+      "enum":["StopDurableExecutionsByFunction"]
+    },
     "DurableExecutionName":{
       "type":"string",
       "max":64,
@@ -3595,6 +3751,11 @@
       "box":true
     },
     "ExecutionTimestamp":{"type":"timestamp"},
+    "FailureReason":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
     "FileSystemArn":{
       "type":"string",
       "max":256,
@@ -4005,6 +4166,43 @@
       "members":{
         "Events":{"shape":"Events"},
         "NextMarker":{"shape":"String"}
+      }
+    },
+    "GetDurableExecutionJobRequest":{
+      "type":"structure",
+      "required":[
+        "FunctionName",
+        "JobId"
+      ],
+      "members":{
+        "FunctionName":{
+          "shape":"NamespacedFunctionName",
+          "location":"uri",
+          "locationName":"FunctionName"
+        },
+        "JobId":{
+          "shape":"DurableExecutionJobId",
+          "location":"querystring",
+          "locationName":"JobId"
+        }
+      }
+    },
+    "GetDurableExecutionJobResponse":{
+      "type":"structure",
+      "required":[
+        "JobId",
+        "JobStatus",
+        "JobType",
+        "StartTimestamp"
+      ],
+      "members":{
+        "JobId":{"shape":"DurableExecutionJobId"},
+        "JobStatus":{"shape":"DurableExecutionJobStatus"},
+        "JobType":{"shape":"DurableExecutionJobType"},
+        "StartTimestamp":{"shape":"JobTimestamp"},
+        "EndTimestamp":{"shape":"JobTimestamp"},
+        "FailureReason":{"shape":"FailureReason"},
+        "StopDurableExecutionsByFunctionDetails":{"shape":"StopDurableExecutionsByFunctionDetails"}
       }
     },
     "GetDurableExecutionRequest":{
@@ -4838,6 +5036,13 @@
       "max":1000,
       "min":0
     },
+    "JobListMaxItems":{
+      "type":"integer",
+      "box":true,
+      "max":1000,
+      "min":1
+    },
+    "JobTimestamp":{"type":"timestamp"},
     "KMSAccessDeniedException":{
       "type":"structure",
       "members":{
@@ -5228,6 +5433,56 @@
       "members":{
         "NextMarker":{"shape":"String"},
         "CodeSigningConfigs":{"shape":"CodeSigningConfigList"}
+      }
+    },
+    "ListDurableExecutionJobsRequest":{
+      "type":"structure",
+      "required":["FunctionName"],
+      "members":{
+        "FunctionName":{
+          "shape":"NamespacedFunctionName",
+          "location":"uri",
+          "locationName":"FunctionName"
+        },
+        "Qualifier":{
+          "shape":"NumericLatestPublishedOrAliasQualifier",
+          "location":"querystring",
+          "locationName":"Qualifier"
+        },
+        "JobStatuses":{
+          "shape":"DurableExecutionJobStatusList",
+          "location":"querystring",
+          "locationName":"JobStatuses"
+        },
+        "JobType":{
+          "shape":"DurableExecutionJobType",
+          "location":"querystring",
+          "locationName":"JobType"
+        },
+        "DryRun":{
+          "shape":"Boolean",
+          "box":true,
+          "location":"querystring",
+          "locationName":"DryRun"
+        },
+        "Marker":{
+          "shape":"String",
+          "location":"querystring",
+          "locationName":"Marker"
+        },
+        "MaxItems":{
+          "shape":"JobListMaxItems",
+          "location":"querystring",
+          "locationName":"MaxItems"
+        }
+      }
+    },
+    "ListDurableExecutionJobsResponse":{
+      "type":"structure",
+      "required":["Jobs"],
+      "members":{
+        "Jobs":{"shape":"DurableExecutionJobList"},
+        "NextMarker":{"shape":"String"}
       }
     },
     "ListDurableExecutionsByFunctionRequest":{
@@ -7223,6 +7478,74 @@
         "StopTimestamp":{"shape":"ExecutionTimestamp"}
       }
     },
+    "StopDurableExecutionsByFunctionDetails":{
+      "type":"structure",
+      "members":{
+        "Qualifier":{"shape":"NumericLatestPublishedOrAliasQualifier"},
+        "ExecutionStatuses":{"shape":"StopDurableExecutionsByFunctionStatusFilterList"},
+        "StartedBefore":{"shape":"ExecutionTimestamp"},
+        "DryRun":{"shape":"Boolean"},
+        "ApproximateExecutionsToStopCount":{"shape":"Long"},
+        "StoppedExecutionCount":{"shape":"Long"},
+        "StopReason":{"shape":"StopReason"}
+      }
+    },
+    "StopDurableExecutionsByFunctionRequest":{
+      "type":"structure",
+      "required":[
+        "FunctionName",
+        "ExecutionStatuses"
+      ],
+      "members":{
+        "FunctionName":{
+          "shape":"NamespacedFunctionName",
+          "location":"uri",
+          "locationName":"FunctionName"
+        },
+        "ExecutionStatuses":{"shape":"StopDurableExecutionsByFunctionStatusFilterList"},
+        "Qualifier":{
+          "shape":"NumericLatestPublishedOrAliasQualifier",
+          "location":"querystring",
+          "locationName":"Qualifier"
+        },
+        "StartedBefore":{"shape":"ExecutionTimestamp"},
+        "StopReason":{"shape":"StopReason"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "StopDurableExecutionsByFunctionResponse":{
+      "type":"structure",
+      "required":[
+        "JobId",
+        "JobStatus",
+        "JobType",
+        "StartTimestamp"
+      ],
+      "members":{
+        "JobId":{"shape":"DurableExecutionJobId"},
+        "JobStatus":{"shape":"DurableExecutionJobStatus"},
+        "JobType":{"shape":"DurableExecutionJobType"},
+        "StartTimestamp":{"shape":"JobTimestamp"}
+      }
+    },
+    "StopDurableExecutionsByFunctionStatusFilter":{
+      "type":"string",
+      "enum":[
+        "RUNNING",
+        "PAUSED"
+      ]
+    },
+    "StopDurableExecutionsByFunctionStatusFilterList":{
+      "type":"list",
+      "member":{"shape":"StopDurableExecutionsByFunctionStatusFilter"},
+      "max":2,
+      "min":1
+    },
+    "StopReason":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
     "String":{"type":"string"},
     "StringList":{
       "type":"list",
@@ -7361,7 +7684,8 @@
         "ReservedFunctionConcurrentInvocationLimitExceeded",
         "ReservedFunctionInvocationRateLimitExceeded",
         "CallerRateLimitExceeded",
-        "ConcurrentSnapshotCreateLimitExceeded"
+        "ConcurrentSnapshotCreateLimitExceeded",
+        "ConcurrentJobLimitExceeded"
       ]
     },
     "Timeout":{

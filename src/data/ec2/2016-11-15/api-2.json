@@ -6663,6 +6663,15 @@
       "input":{"shape":"ModifyRouteServerRequest"},
       "output":{"shape":"ModifyRouteServerResult"}
     },
+    "ModifySecurityGroupAttribute":{
+      "name":"ModifySecurityGroupAttribute",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ModifySecurityGroupAttributeRequest"},
+      "output":{"shape":"ModifySecurityGroupAttributeResult"}
+    },
     "ModifySecurityGroupRules":{
       "name":"ModifySecurityGroupRules",
       "http":{
@@ -7442,6 +7451,15 @@
         "requestUri":"/"
       },
       "input":{"shape":"ResetNetworkInterfaceAttributeRequest"}
+    },
+    "ResetSecurityGroupAttribute":{
+      "name":"ResetSecurityGroupAttribute",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ResetSecurityGroupAttributeRequest"},
+      "output":{"shape":"ResetSecurityGroupAttributeResult"}
     },
     "ResetSnapshotAttribute":{
       "name":"ResetSnapshotAttribute",
@@ -17471,6 +17489,7 @@
           "shape":"TagSpecificationList",
           "locationName":"TagSpecification"
         },
+        "MaxRules":{"shape":"BoxedInteger"},
         "DryRun":{
           "shape":"Boolean",
           "locationName":"dryRun"
@@ -17491,6 +17510,10 @@
         "SecurityGroupArn":{
           "shape":"String",
           "locationName":"securityGroupArn"
+        },
+        "MaxRules":{
+          "shape":"BoxedInteger",
+          "locationName":"maxRules"
         }
       }
     },
@@ -47248,6 +47271,31 @@
       "max":100,
       "min":0
     },
+    "MaxRulesUpdate":{
+      "type":"structure",
+      "members":{
+        "Value":{
+          "shape":"Integer",
+          "locationName":"value"
+        },
+        "Status":{
+          "shape":"MaxRulesUpdateStatusCode",
+          "locationName":"status"
+        },
+        "Message":{
+          "shape":"String",
+          "locationName":"message"
+        }
+      }
+    },
+    "MaxRulesUpdateStatusCode":{
+      "type":"string",
+      "enum":[
+        "modify-in-progress",
+        "modify-complete",
+        "modify-failed"
+      ]
+    },
     "MaximumBandwidthInMbps":{"type":"integer"},
     "MaximumDaysSinceCreatedValue":{
       "type":"integer",
@@ -48958,6 +49006,28 @@
         "RouteServer":{
           "shape":"RouteServer",
           "locationName":"routeServer"
+        }
+      }
+    },
+    "ModifySecurityGroupAttributeRequest":{
+      "type":"structure",
+      "required":["GroupId"],
+      "members":{
+        "GroupId":{"shape":"SecurityGroupId"},
+        "MaxRules":{"shape":"Integer"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "ModifySecurityGroupAttributeResult":{
+      "type":"structure",
+      "members":{
+        "GroupId":{
+          "shape":"SecurityGroupId",
+          "locationName":"groupId"
+        },
+        "MaxRulesUpdate":{
+          "shape":"MaxRulesUpdate",
+          "locationName":"maxRulesUpdate"
         }
       }
     },
@@ -55927,6 +55997,31 @@
         }
       }
     },
+    "ResetSecurityGroupAttributeRequest":{
+      "type":"structure",
+      "required":[
+        "GroupId",
+        "Attribute"
+      ],
+      "members":{
+        "GroupId":{"shape":"SecurityGroupId"},
+        "Attribute":{"shape":"SecurityGroupAttributeName"},
+        "DryRun":{"shape":"Boolean"}
+      }
+    },
+    "ResetSecurityGroupAttributeResult":{
+      "type":"structure",
+      "members":{
+        "GroupId":{
+          "shape":"SecurityGroupId",
+          "locationName":"groupId"
+        },
+        "MaxRulesUpdate":{
+          "shape":"MaxRulesUpdate",
+          "locationName":"maxRulesUpdate"
+        }
+      }
+    },
     "ResetSnapshotAttributeRequest":{
       "type":"structure",
       "required":[
@@ -58945,6 +59040,14 @@
           "shape":"String",
           "locationName":"securityGroupArn"
         },
+        "MaxRules":{
+          "shape":"Integer",
+          "locationName":"maxRules"
+        },
+        "MaxRulesUpdate":{
+          "shape":"MaxRulesUpdate",
+          "locationName":"maxRulesUpdate"
+        },
         "OwnerId":{
           "shape":"String",
           "locationName":"ownerId"
@@ -58962,6 +59065,10 @@
           "locationName":"ipPermissions"
         }
       }
+    },
+    "SecurityGroupAttributeName":{
+      "type":"string",
+      "enum":["maxRules"]
     },
     "SecurityGroupForVpc":{
       "type":"structure",
@@ -58989,6 +59096,10 @@
         "PrimaryVpcId":{
           "shape":"String",
           "locationName":"primaryVpcId"
+        },
+        "MaxRules":{
+          "shape":"Integer",
+          "locationName":"maxRules"
         }
       }
     },

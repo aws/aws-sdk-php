@@ -174,6 +174,22 @@
         {"shape":"ConcurrentModificationException"}
       ]
     },
+    "CreateDnsSetupUrl":{
+      "name":"CreateDnsSetupUrl",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v2/email/identities/{EmailIdentity}/dns-setup-url"
+      },
+      "input":{"shape":"CreateDnsSetupUrlRequest"},
+      "output":{"shape":"CreateDnsSetupUrlResponse"},
+      "errors":[
+        {"shape":"NotFoundException"},
+        {"shape":"DnsSetupNotSupportedException"},
+        {"shape":"BadRequestException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"InternalServiceErrorException"}
+      ]
+    },
     "CreateEmailIdentity":{
       "name":"CreateEmailIdentity",
       "http":{
@@ -761,6 +777,21 @@
         {"shape":"TooManyRequestsException"}
       ]
     },
+    "GetHealth":{
+      "name":"GetHealth",
+      "http":{
+        "method":"GET",
+        "requestUri":"/v2/email/vdm/health"
+      },
+      "input":{"shape":"GetHealthRequest"},
+      "output":{"shape":"GetHealthResponse"},
+      "errors":[
+        {"shape":"NotFoundException"},
+        {"shape":"BadRequestException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"InternalServiceErrorException"}
+      ]
+    },
     "GetImportJob":{
       "name":"GetImportJob",
       "http":{
@@ -801,6 +832,21 @@
         {"shape":"NotFoundException"},
         {"shape":"TooManyRequestsException"},
         {"shape":"BadRequestException"}
+      ]
+    },
+    "GetRecommendation":{
+      "name":"GetRecommendation",
+      "http":{
+        "method":"GET",
+        "requestUri":"/v2/email/vdm/recommendations/{RecommendationId}"
+      },
+      "input":{"shape":"GetRecommendationRequest"},
+      "output":{"shape":"GetRecommendationResponse"},
+      "errors":[
+        {"shape":"NotFoundException"},
+        {"shape":"BadRequestException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"InternalServiceErrorException"}
       ]
     },
     "GetReputationEntity":{
@@ -1016,6 +1062,21 @@
       "errors":[
         {"shape":"TooManyRequestsException"},
         {"shape":"BadRequestException"}
+      ]
+    },
+    "ListRecommendationEvents":{
+      "name":"ListRecommendationEvents",
+      "http":{
+        "method":"POST",
+        "requestUri":"/v2/email/vdm/recommendations/{RecommendationId}/events/list"
+      },
+      "input":{"shape":"ListRecommendationEventsRequest"},
+      "output":{"shape":"ListRecommendationEventsResponse"},
+      "errors":[
+        {"shape":"NotFoundException"},
+        {"shape":"BadRequestException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"InternalServiceErrorException"}
       ]
     },
     "ListRecommendations":{
@@ -1665,6 +1726,22 @@
         {"shape":"BadRequestException"}
       ]
     },
+    "UpdateRecommendation":{
+      "name":"UpdateRecommendation",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/v2/email/vdm/recommendations/{RecommendationId}"
+      },
+      "input":{"shape":"UpdateRecommendationRequest"},
+      "output":{"shape":"UpdateRecommendationResponse"},
+      "errors":[
+        {"shape":"NotFoundException"},
+        {"shape":"BadRequestException"},
+        {"shape":"ConflictException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"InternalServiceErrorException"}
+      ]
+    },
     "UpdateReputationEntityCustomerManagedStatus":{
       "name":"UpdateReputationEntityCustomerManagedStatus",
       "http":{
@@ -1825,7 +1902,11 @@
       "type":"list",
       "member":{"shape":"Attachment"}
     },
-    "AttributesData":{"type":"string"},
+    "AttributesData":{
+      "type":"string",
+      "max":1000,
+      "sensitive":true
+    },
     "BadRequestException":{
       "type":"structure",
       "members":{},
@@ -2058,6 +2139,14 @@
       "type":"string",
       "min":1
     },
+    "ConfigurationSetListManagementOptions":{
+      "type":"structure",
+      "required":["ContactListName"],
+      "members":{
+        "ContactListName":{"shape":"ContactListName"},
+        "TopicName":{"shape":"TopicName"}
+      }
+    },
     "ConfigurationSetName":{"type":"string"},
     "ConfigurationSetNameList":{
       "type":"list",
@@ -2076,8 +2165,241 @@
         "TopicPreferences":{"shape":"TopicPreferenceList"},
         "TopicDefaultPreferences":{"shape":"TopicPreferenceList"},
         "UnsubscribeAll":{"shape":"UnsubscribeAll"},
-        "LastUpdatedTimestamp":{"shape":"Timestamp"}
+        "AttributesData":{"shape":"AttributesData"},
+        "LastUpdatedTimestamp":{"shape":"Timestamp"},
+        "ContactExpiryTime":{"shape":"Timestamp"},
+        "DefaultSubscriptionStatus":{"shape":"DefaultContactSubscriptionStatus"}
       }
+    },
+    "ContactAttributeBooleanExpression":{
+      "type":"structure",
+      "required":[
+        "AttributeName",
+        "Operator"
+      ],
+      "members":{
+        "AttributeName":{"shape":"ContactAttributeName"},
+        "Operator":{"shape":"ContactAttributeBooleanOperator"}
+      }
+    },
+    "ContactAttributeBooleanOperator":{
+      "type":"string",
+      "enum":[
+        "IS_TRUE",
+        "IS_FALSE"
+      ]
+    },
+    "ContactAttributeDateExpression":{
+      "type":"structure",
+      "required":[
+        "AttributeName",
+        "Operator",
+        "Value"
+      ],
+      "members":{
+        "AttributeName":{"shape":"ContactAttributeName"},
+        "Operator":{"shape":"ContactAttributeDateOperator"},
+        "Value":{"shape":"ContactAttributeDateValue"}
+      }
+    },
+    "ContactAttributeDateOperator":{
+      "type":"string",
+      "enum":[
+        "BEFORE",
+        "AFTER"
+      ]
+    },
+    "ContactAttributeDateValue":{
+      "type":"timestamp",
+      "sensitive":true
+    },
+    "ContactAttributeExistenceExpression":{
+      "type":"structure",
+      "required":[
+        "AttributeName",
+        "Operator"
+      ],
+      "members":{
+        "AttributeName":{"shape":"ContactAttributeName"},
+        "Operator":{"shape":"ContactAttributeExistenceOperator"}
+      }
+    },
+    "ContactAttributeExistenceOperator":{
+      "type":"string",
+      "enum":[
+        "EXISTS",
+        "NOT_EXISTS"
+      ]
+    },
+    "ContactAttributeExpression":{
+      "type":"structure",
+      "members":{
+        "StringExpression":{"shape":"ContactAttributeStringExpression"},
+        "NumberExpression":{"shape":"ContactAttributeNumberExpression"},
+        "BooleanExpression":{"shape":"ContactAttributeBooleanExpression"},
+        "DateExpression":{"shape":"ContactAttributeDateExpression"},
+        "ExistenceExpression":{"shape":"ContactAttributeExistenceExpression"}
+      },
+      "union":true
+    },
+    "ContactAttributeExpressions":{
+      "type":"list",
+      "member":{"shape":"ContactAttributeExpression"},
+      "max":30,
+      "min":1
+    },
+    "ContactAttributeFilter":{
+      "type":"structure",
+      "required":[
+        "LogicalOperator",
+        "FilterGroups"
+      ],
+      "members":{
+        "LogicalOperator":{"shape":"ContactAttributeLogicalOperator"},
+        "FilterGroups":{"shape":"ContactAttributeFilterGroups"}
+      }
+    },
+    "ContactAttributeFilterGroup":{
+      "type":"structure",
+      "required":[
+        "LogicalOperator",
+        "Expressions"
+      ],
+      "members":{
+        "LogicalOperator":{"shape":"ContactAttributeLogicalOperator"},
+        "Expressions":{"shape":"ContactAttributeExpressions"}
+      }
+    },
+    "ContactAttributeFilterGroups":{
+      "type":"list",
+      "member":{"shape":"ContactAttributeFilterGroup"},
+      "max":5,
+      "min":1
+    },
+    "ContactAttributeLogicalOperator":{
+      "type":"string",
+      "enum":[
+        "AND",
+        "OR"
+      ]
+    },
+    "ContactAttributeName":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"\\A[^\\p{C}\\p{Z}$]+\\z"
+    },
+    "ContactAttributeNumberExpression":{
+      "type":"structure",
+      "required":[
+        "AttributeName",
+        "Operator"
+      ],
+      "members":{
+        "AttributeName":{"shape":"ContactAttributeName"},
+        "Operator":{"shape":"ContactAttributeNumberOperator"},
+        "Values":{"shape":"ContactAttributeNumberValues"},
+        "Value":{"shape":"ContactAttributeNumberValue"}
+      }
+    },
+    "ContactAttributeNumberOperator":{
+      "type":"string",
+      "enum":[
+        "EQUALS",
+        "NOT_EQUALS",
+        "GREATER_THAN",
+        "GREATER_THAN_OR_EQUAL",
+        "LESS_THAN",
+        "LESS_THAN_OR_EQUAL"
+      ]
+    },
+    "ContactAttributeNumberValue":{
+      "type":"double",
+      "sensitive":true
+    },
+    "ContactAttributeNumberValues":{
+      "type":"list",
+      "member":{"shape":"ContactAttributeNumberValue"},
+      "max":10,
+      "min":1
+    },
+    "ContactAttributeStringExpression":{
+      "type":"structure",
+      "required":[
+        "AttributeName",
+        "Operator",
+        "Values"
+      ],
+      "members":{
+        "AttributeName":{"shape":"ContactAttributeName"},
+        "Operator":{"shape":"ContactAttributeStringOperator"},
+        "Values":{"shape":"ContactAttributeStringValues"}
+      }
+    },
+    "ContactAttributeStringOperator":{
+      "type":"string",
+      "enum":[
+        "EQUALS",
+        "NOT_EQUALS",
+        "CONTAINS",
+        "NOT_CONTAINS"
+      ]
+    },
+    "ContactAttributeStringValue":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "sensitive":true
+    },
+    "ContactAttributeStringValues":{
+      "type":"list",
+      "member":{"shape":"ContactAttributeStringValue"},
+      "max":10,
+      "min":1
+    },
+    "ContactAttributeType":{
+      "type":"string",
+      "enum":[
+        "STRING",
+        "NUMBER",
+        "BOOLEAN",
+        "DATE"
+      ]
+    },
+    "ContactAttributesSchema":{
+      "type":"map",
+      "key":{"shape":"ContactAttributeName"},
+      "value":{"shape":"ContactAttributeType"},
+      "max":20
+    },
+    "ContactAttributesSchemaDetail":{
+      "type":"structure",
+      "required":[
+        "Type",
+        "Status"
+      ],
+      "members":{
+        "Type":{"shape":"ContactAttributeType"},
+        "Status":{"shape":"ContactAttributesSchemaStatus"}
+      }
+    },
+    "ContactAttributesSchemaDetailsMap":{
+      "type":"map",
+      "key":{"shape":"ContactAttributeName"},
+      "value":{"shape":"ContactAttributesSchemaDetail"},
+      "max":20
+    },
+    "ContactAttributesSchemaStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "ACTIVE"
+      ]
+    },
+    "ContactAttributesToGet":{
+      "type":"list",
+      "member":{"shape":"ContactAttributeName"},
+      "max":20
     },
     "ContactLanguage":{
       "type":"string",
@@ -2101,7 +2423,8 @@
       ],
       "members":{
         "ContactListName":{"shape":"ContactListName"},
-        "ContactListImportAction":{"shape":"ContactListImportAction"}
+        "ContactListImportAction":{"shape":"ContactListImportAction"},
+        "EmailAddressValidation":{"shape":"EmailAddressValidation"}
       }
     },
     "ContactListImportAction":{
@@ -2112,6 +2435,14 @@
       ]
     },
     "ContactListName":{"type":"string"},
+    "ContactListOptions":{
+      "type":"structure",
+      "members":{
+        "NoContactListOptions":{"shape":"NoContactListOptions"},
+        "ListManagementOptions":{"shape":"ConfigurationSetListManagementOptions"}
+      },
+      "union":true
+    },
     "Content":{
       "type":"structure",
       "required":["Data"],
@@ -2155,7 +2486,8 @@
         "SuppressionOptions":{"shape":"SuppressionOptions"},
         "VdmOptions":{"shape":"VdmOptions"},
         "ArchivingOptions":{"shape":"ArchivingOptions"},
-        "MessageSecurityOptions":{"shape":"MessageSecurityOptions"}
+        "MessageSecurityOptions":{"shape":"MessageSecurityOptions"},
+        "ContactListOptions":{"shape":"ContactListOptions"}
       }
     },
     "CreateConfigurationSetResponse":{
@@ -2169,7 +2501,8 @@
         "ContactListName":{"shape":"ContactListName"},
         "Topics":{"shape":"Topics"},
         "Description":{"shape":"Description"},
-        "Tags":{"shape":"TagList"}
+        "Tags":{"shape":"TagList"},
+        "AttributesSchema":{"shape":"ContactAttributesSchema"}
       }
     },
     "CreateContactListResponse":{
@@ -2191,7 +2524,8 @@
         "EmailAddress":{"shape":"EmailAddress"},
         "TopicPreferences":{"shape":"TopicPreferenceList"},
         "UnsubscribeAll":{"shape":"UnsubscribeAll"},
-        "AttributesData":{"shape":"AttributesData"}
+        "AttributesData":{"shape":"AttributesData"},
+        "DefaultSubscriptionStatus":{"shape":"DefaultContactSubscriptionStatus"}
       }
     },
     "CreateContactResponse":{
@@ -2257,6 +2591,31 @@
       "members":{
         "ReportId":{"shape":"ReportId"},
         "DeliverabilityTestStatus":{"shape":"DeliverabilityTestStatus"}
+      }
+    },
+    "CreateDnsSetupUrlRequest":{
+      "type":"structure",
+      "required":["EmailIdentity"],
+      "members":{
+        "EmailIdentity":{
+          "shape":"Identity",
+          "location":"uri",
+          "locationName":"EmailIdentity"
+        },
+        "Dkim":{"shape":"DnsSetupDkim"},
+        "MailFrom":{"shape":"DnsSetupMailFrom"},
+        "Dmarc":{"shape":"DnsSetupDmarc"},
+        "Tracking":{"shape":"DnsSetupTracking"},
+        "Bimi":{"shape":"DnsSetupBimi"}
+      }
+    },
+    "CreateDnsSetupUrlResponse":{
+      "type":"structure",
+      "required":["SetupRecords"],
+      "members":{
+        "SetupUrl":{"shape":"DnsSetupUrl"},
+        "SetupRecords":{"shape":"DnsSetupRecords"},
+        "DnsProvider":{"shape":"DnsSetupProvider"}
       }
     },
     "CreateEmailIdentityPolicyRequest":{
@@ -2481,6 +2840,13 @@
         "PoolName":{"shape":"PoolName"},
         "ScalingMode":{"shape":"ScalingMode"}
       }
+    },
+    "DefaultContactSubscriptionStatus":{
+      "type":"string",
+      "enum":[
+        "INHERIT",
+        "OPT_OUT"
+      ]
     },
     "DefaultDimensionValue":{"type":"string"},
     "DefaultSigningScheme":{
@@ -2887,6 +3253,91 @@
         "NOT_STARTED"
       ]
     },
+    "DnsSetupBimi":{
+      "type":"structure",
+      "required":["LogoUrl"],
+      "members":{
+        "LogoUrl":{"shape":"DnsSetupBimiUrl"},
+        "CertificateUrl":{"shape":"DnsSetupBimiUrl"}
+      }
+    },
+    "DnsSetupBimiUrl":{
+      "type":"string",
+      "max":512,
+      "min":1
+    },
+    "DnsSetupDkim":{
+      "type":"structure",
+      "members":{}
+    },
+    "DnsSetupDmarc":{
+      "type":"structure",
+      "members":{}
+    },
+    "DnsSetupMailFrom":{
+      "type":"structure",
+      "members":{}
+    },
+    "DnsSetupNotSupportedException":{
+      "type":"structure",
+      "members":{},
+      "error":{"httpStatusCode":400},
+      "exception":true
+    },
+    "DnsSetupProvider":{"type":"string"},
+    "DnsSetupRecords":{
+      "type":"structure",
+      "members":{
+        "Dkim":{"shape":"DnsSetupRecordsResult"},
+        "MailFrom":{"shape":"DnsSetupRecordsResult"},
+        "Dmarc":{"shape":"DnsSetupRecordsResult"},
+        "Tracking":{"shape":"DnsSetupRecordsResult"},
+        "Bimi":{"shape":"DnsSetupRecordsResult"}
+      }
+    },
+    "DnsSetupRecordsOutcome":{
+      "type":"string",
+      "enum":[
+        "INCLUDED",
+        "SKIPPED"
+      ]
+    },
+    "DnsSetupRecordsResult":{
+      "type":"structure",
+      "required":["Outcome"],
+      "members":{
+        "Outcome":{"shape":"DnsSetupRecordsOutcome"},
+        "Reason":{"shape":"DnsSetupSkipReason"}
+      }
+    },
+    "DnsSetupSkipReason":{
+      "type":"string",
+      "enum":[
+        "EXISTING_RECORD",
+        "CONFLICT",
+        "NOT_CONFIGURED",
+        "EXTERNAL_KEY"
+      ]
+    },
+    "DnsSetupSubdomainPrefix":{
+      "type":"string",
+      "max":253,
+      "min":1,
+      "pattern":"\\A[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\\z"
+    },
+    "DnsSetupTracking":{
+      "type":"structure",
+      "required":["SubdomainPrefix"],
+      "members":{
+        "SubdomainPrefix":{"shape":"DnsSetupSubdomainPrefix"}
+      }
+    },
+    "DnsSetupUrl":{
+      "type":"string",
+      "max":8000,
+      "min":1,
+      "sensitive":true
+    },
     "DnsToken":{"type":"string"},
     "DnsTokenList":{
       "type":"list",
@@ -2976,6 +3427,22 @@
     "EmailAddressList":{
       "type":"list",
       "member":{"shape":"EmailAddress"}
+    },
+    "EmailAddressValidation":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"FeatureStatus"},
+        "ConfidenceVerdictThreshold":{"shape":"EmailAddressValidationConfidenceVerdictThreshold"}
+      }
+    },
+    "EmailAddressValidationConfidenceVerdictThreshold":{
+      "type":"string",
+      "enum":[
+        "MEDIUM",
+        "HIGH",
+        "MANAGED"
+      ]
     },
     "EmailContent":{
       "type":"structure",
@@ -3293,7 +3760,8 @@
         "SuppressionOptions":{"shape":"SuppressionOptions"},
         "VdmOptions":{"shape":"VdmOptions"},
         "ArchivingOptions":{"shape":"ArchivingOptions"},
-        "MessageSecurityOptions":{"shape":"MessageSecurityOptions"}
+        "MessageSecurityOptions":{"shape":"MessageSecurityOptions"},
+        "ContactListOptions":{"shape":"ContactListOptions"}
       }
     },
     "GetContactListRequest":{
@@ -3315,7 +3783,8 @@
         "Description":{"shape":"Description"},
         "CreatedTimestamp":{"shape":"Timestamp"},
         "LastUpdatedTimestamp":{"shape":"Timestamp"},
-        "Tags":{"shape":"TagList"}
+        "Tags":{"shape":"TagList"},
+        "AttributesSchemaDetails":{"shape":"ContactAttributesSchemaDetailsMap"}
       }
     },
     "GetContactRequest":{
@@ -3347,7 +3816,9 @@
         "UnsubscribeAll":{"shape":"UnsubscribeAll"},
         "AttributesData":{"shape":"AttributesData"},
         "CreatedTimestamp":{"shape":"Timestamp"},
-        "LastUpdatedTimestamp":{"shape":"Timestamp"}
+        "LastUpdatedTimestamp":{"shape":"Timestamp"},
+        "ContactExpiryTime":{"shape":"Timestamp"},
+        "DefaultSubscriptionStatus":{"shape":"DefaultContactSubscriptionStatus"}
       }
     },
     "GetCustomVerificationEmailTemplateRequest":{
@@ -3633,6 +4104,23 @@
         "Statistics":{"shape":"ExportStatistics"}
       }
     },
+    "GetHealthRequest":{
+      "type":"structure",
+      "members":{}
+    },
+    "GetHealthResponse":{
+      "type":"structure",
+      "required":[
+        "Status",
+        "Vitals"
+      ],
+      "members":{
+        "Score":{"shape":"HealthScore"},
+        "Status":{"shape":"HealthStatus"},
+        "LastUpdatedTimestamp":{"shape":"Timestamp"},
+        "Vitals":{"shape":"HealthVitalList"}
+      }
+    },
     "GetImportJobRequest":{
       "type":"structure",
       "required":["JobId"],
@@ -3701,6 +4189,24 @@
         "LastUpdatedTimestamp":{"shape":"Timestamp"}
       }
     },
+    "GetRecommendationRequest":{
+      "type":"structure",
+      "required":["RecommendationId"],
+      "members":{
+        "RecommendationId":{
+          "shape":"RecommendationId",
+          "location":"uri",
+          "locationName":"RecommendationId"
+        }
+      }
+    },
+    "GetRecommendationResponse":{
+      "type":"structure",
+      "required":["Recommendation"],
+      "members":{
+        "Recommendation":{"shape":"RecommendationDetails"}
+      }
+    },
     "GetReputationEntityRequest":{
       "type":"structure",
       "required":[
@@ -3765,7 +4271,8 @@
     "GuardianAttributes":{
       "type":"structure",
       "members":{
-        "OptimizedSharedDelivery":{"shape":"FeatureStatus"}
+        "OptimizedSharedDelivery":{"shape":"FeatureStatus"},
+        "ActionMode":{"shape":"RecommendationActionMode"}
       }
     },
     "GuardianOptions":{
@@ -3773,6 +4280,78 @@
       "members":{
         "OptimizedSharedDelivery":{"shape":"FeatureStatus"}
       }
+    },
+    "HealthIssue":{
+      "type":"structure",
+      "required":[
+        "Title",
+        "Points",
+        "RecommendationIds"
+      ],
+      "members":{
+        "Title":{"shape":"RecommendationTitle"},
+        "Points":{"shape":"HealthScore"},
+        "RecommendationIds":{"shape":"RecommendationIdList"}
+      }
+    },
+    "HealthIssueList":{
+      "type":"list",
+      "member":{"shape":"HealthIssue"},
+      "max":50
+    },
+    "HealthScore":{
+      "type":"integer",
+      "max":100,
+      "min":0
+    },
+    "HealthStatus":{
+      "type":"string",
+      "enum":[
+        "HEALTHY",
+        "INFO",
+        "WARNING",
+        "INSUFFICIENT_DATA",
+        "DISABLED"
+      ]
+    },
+    "HealthStatusReason":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "STALE",
+        "NOT_APPLICABLE",
+        "PROBATION",
+        "SHUTDOWN"
+      ]
+    },
+    "HealthVital":{
+      "type":"structure",
+      "required":[
+        "VitalName",
+        "Status",
+        "Issues"
+      ],
+      "members":{
+        "VitalName":{"shape":"HealthVitalName"},
+        "Status":{"shape":"HealthStatus"},
+        "Reason":{"shape":"HealthStatusReason"},
+        "Score":{"shape":"HealthScore"},
+        "MaxScore":{"shape":"HealthScore"},
+        "Issues":{"shape":"HealthIssueList"}
+      }
+    },
+    "HealthVitalList":{
+      "type":"list",
+      "member":{"shape":"HealthVital"},
+      "max":3
+    },
+    "HealthVitalName":{
+      "type":"string",
+      "enum":[
+        "READINESS",
+        "DELIVERY",
+        "ENGAGEMENT"
+      ]
     },
     "HostedZone":{"type":"string"},
     "HttpsPolicy":{
@@ -4037,7 +4616,8 @@
       "type":"structure",
       "members":{
         "FilteredStatus":{"shape":"SubscriptionStatus"},
-        "TopicFilter":{"shape":"TopicFilter"}
+        "TopicFilter":{"shape":"TopicFilter"},
+        "AttributeFilter":{"shape":"ContactAttributeFilter"}
       }
     },
     "ListContactsRequest":{
@@ -4051,7 +4631,8 @@
         },
         "Filter":{"shape":"ListContactsFilter"},
         "PageSize":{"shape":"MaxItems"},
-        "NextToken":{"shape":"NextToken"}
+        "NextToken":{"shape":"NextToken"},
+        "AttributesToGet":{"shape":"ContactAttributesToGet"}
       }
     },
     "ListContactsResponse":{
@@ -4297,6 +4878,29 @@
       "type":"list",
       "member":{"shape":"PoolName"}
     },
+    "ListRecommendationEventsRequest":{
+      "type":"structure",
+      "required":["RecommendationId"],
+      "members":{
+        "RecommendationId":{
+          "shape":"RecommendationId",
+          "location":"uri",
+          "locationName":"RecommendationId"
+        },
+        "Type":{"shape":"RecommendationEventType"},
+        "SortOrder":{"shape":"SortOrder"},
+        "NextToken":{"shape":"NextToken"},
+        "PageSize":{"shape":"MaxItems"}
+      }
+    },
+    "ListRecommendationEventsResponse":{
+      "type":"structure",
+      "required":["Events"],
+      "members":{
+        "Events":{"shape":"RecommendationEventList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
     "ListRecommendationFilterValue":{
       "type":"string",
       "max":512,
@@ -4315,7 +4919,8 @@
         "TYPE",
         "IMPACT",
         "STATUS",
-        "RESOURCE_ARN"
+        "RESOURCE_ARN",
+        "VITAL"
       ]
     },
     "ListRecommendationsRequest":{
@@ -4758,6 +5363,10 @@
       "max":5000,
       "min":1,
       "pattern":"^^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+    },
+    "NoContactListOptions":{
+      "type":"structure",
+      "members":{}
     },
     "NotFoundException":{
       "type":"structure",
@@ -5257,23 +5866,174 @@
         "Status":{"shape":"RecommendationStatus"},
         "CreatedTimestamp":{"shape":"Timestamp"},
         "LastUpdatedTimestamp":{"shape":"Timestamp"},
-        "Impact":{"shape":"RecommendationImpact"}
+        "Impact":{"shape":"RecommendationImpact"},
+        "RecommendationId":{"shape":"RecommendationId"},
+        "Title":{"shape":"RecommendationTitle"},
+        "Vital":{"shape":"HealthVitalName"}
       }
     },
+    "RecommendationAction":{
+      "type":"structure",
+      "required":[
+        "Description",
+        "ActionType",
+        "Status"
+      ],
+      "members":{
+        "Description":{"shape":"RecommendationActionDescription"},
+        "ActionType":{"shape":"RecommendationActionType"},
+        "Status":{"shape":"RecommendationActionStatus"},
+        "Reversibility":{"shape":"RecommendationActionReversibility"}
+      }
+    },
+    "RecommendationActionDescription":{"type":"string"},
+    "RecommendationActionMode":{
+      "type":"string",
+      "enum":[
+        "MANUAL",
+        "AUTO"
+      ]
+    },
+    "RecommendationActionReversibility":{
+      "type":"string",
+      "enum":[
+        "REVERSIBLE",
+        "NOT_REVERSIBLE"
+      ]
+    },
+    "RecommendationActionStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING",
+        "IN_PROGRESS",
+        "SUCCESS",
+        "FAILED"
+      ]
+    },
+    "RecommendationActionType":{
+      "type":"string",
+      "enum":[
+        "SES_MANAGED",
+        "CUSTOMER_MANAGED"
+      ]
+    },
+    "RecommendationDecision":{
+      "type":"string",
+      "enum":[
+        "ACCEPTED",
+        "REJECTED",
+        "REVERTED"
+      ]
+    },
     "RecommendationDescription":{"type":"string"},
+    "RecommendationDetails":{
+      "type":"structure",
+      "required":[
+        "RecommendationId",
+        "Status"
+      ],
+      "members":{
+        "RecommendationId":{"shape":"RecommendationId"},
+        "Title":{"shape":"RecommendationTitle"},
+        "ResourceArn":{"shape":"AmazonResourceName"},
+        "Type":{"shape":"RecommendationType"},
+        "Description":{"shape":"RecommendationDescription"},
+        "Status":{"shape":"RecommendationStatus"},
+        "Impact":{"shape":"RecommendationImpact"},
+        "Vital":{"shape":"HealthVitalName"},
+        "SuccessCondition":{"shape":"RecommendationSuccessCondition"},
+        "CreatedTimestamp":{"shape":"Timestamp"},
+        "LastUpdatedTimestamp":{"shape":"Timestamp"},
+        "Action":{"shape":"RecommendationAction"}
+      }
+    },
+    "RecommendationEvent":{
+      "type":"structure",
+      "required":[
+        "EventId",
+        "Type",
+        "Timestamp",
+        "Description"
+      ],
+      "members":{
+        "EventId":{"shape":"RecommendationEventId"},
+        "Type":{"shape":"RecommendationEventType"},
+        "Timestamp":{"shape":"Timestamp"},
+        "Description":{"shape":"RecommendationEventDescription"},
+        "Metadata":{"shape":"RecommendationEventMetadata"}
+      }
+    },
+    "RecommendationEventDescription":{"type":"string"},
+    "RecommendationEventId":{"type":"string"},
+    "RecommendationEventList":{
+      "type":"list",
+      "member":{"shape":"RecommendationEvent"}
+    },
+    "RecommendationEventMetadata":{
+      "type":"map",
+      "key":{"shape":"RecommendationEventMetadataName"},
+      "value":{"shape":"RecommendationEventMetadataValues"},
+      "max":20
+    },
+    "RecommendationEventMetadataName":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "RecommendationEventMetadataValue":{
+      "type":"string",
+      "sensitive":true
+    },
+    "RecommendationEventMetadataValues":{
+      "type":"list",
+      "member":{"shape":"RecommendationEventMetadataValue"},
+      "max":100
+    },
+    "RecommendationEventType":{
+      "type":"string",
+      "enum":[
+        "EVIDENCE",
+        "ACTION",
+        "OUTCOME"
+      ]
+    },
+    "RecommendationId":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "RecommendationIdList":{
+      "type":"list",
+      "member":{"shape":"RecommendationId"},
+      "max":100
+    },
     "RecommendationImpact":{
       "type":"string",
       "enum":[
         "LOW",
-        "HIGH"
+        "HIGH",
+        "NONE",
+        "MEDIUM",
+        "CRITICAL"
       ]
     },
     "RecommendationStatus":{
       "type":"string",
       "enum":[
         "OPEN",
-        "FIXED"
+        "FIXED",
+        "PENDING_REVIEW",
+        "ACCEPTED",
+        "REJECTED",
+        "MONITORING",
+        "REVERTED"
       ]
+    },
+    "RecommendationSuccessCondition":{"type":"string"},
+    "RecommendationTitle":{
+      "type":"string",
+      "max":128,
+      "min":1
     },
     "RecommendationType":{
       "type":"string",
@@ -5597,6 +6357,13 @@
         "TopicArn":{"shape":"AmazonResourceName"}
       }
     },
+    "SortOrder":{
+      "type":"string",
+      "enum":[
+        "ASCENDING",
+        "DESCENDING"
+      ]
+    },
     "Status":{
       "type":"string",
       "enum":[
@@ -5904,7 +6671,8 @@
         "TopicName":{"shape":"TopicName"},
         "DisplayName":{"shape":"DisplayName"},
         "Description":{"shape":"Description"},
-        "DefaultSubscriptionStatus":{"shape":"SubscriptionStatus"}
+        "DefaultSubscriptionStatus":{"shape":"SubscriptionStatus"},
+        "SubscriptionManagement":{"shape":"FeatureStatus"}
       }
     },
     "TopicFilter":{
@@ -6004,7 +6772,8 @@
       "members":{
         "ConfigurationSetName":{"shape":"ConfigurationSetName"},
         "MessageSecurityOptions":{"shape":"MessageSecurityOptions"},
-        "TrackingOptions":{"shape":"TrackingOptions"}
+        "TrackingOptions":{"shape":"TrackingOptions"},
+        "ContactListOptions":{"shape":"ContactListOptions"}
       }
     },
     "UpdateConfigurationSetResponse":{
@@ -6021,7 +6790,8 @@
           "locationName":"ContactListName"
         },
         "Topics":{"shape":"Topics"},
-        "Description":{"shape":"Description"}
+        "Description":{"shape":"Description"},
+        "AttributesSchema":{"shape":"ContactAttributesSchema"}
       }
     },
     "UpdateContactListResponse":{
@@ -6047,7 +6817,8 @@
         },
         "TopicPreferences":{"shape":"TopicPreferenceList"},
         "UnsubscribeAll":{"shape":"UnsubscribeAll"},
-        "AttributesData":{"shape":"AttributesData"}
+        "AttributesData":{"shape":"AttributesData"},
+        "DefaultSubscriptionStatus":{"shape":"DefaultContactSubscriptionStatus"}
       }
     },
     "UpdateContactResponse":{
@@ -6122,6 +6893,22 @@
       }
     },
     "UpdateEmailTemplateResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "UpdateRecommendationRequest":{
+      "type":"structure",
+      "required":["RecommendationId"],
+      "members":{
+        "RecommendationId":{
+          "shape":"RecommendationId",
+          "location":"uri",
+          "locationName":"RecommendationId"
+        },
+        "Status":{"shape":"RecommendationDecision"}
+      }
+    },
+    "UpdateRecommendationResponse":{
       "type":"structure",
       "members":{}
     },

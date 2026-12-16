@@ -30,6 +30,12 @@
       "limit_key": "MaxItems",
       "result_key": "CodeSigningConfigs"
     },
+    "ListDurableExecutionJobs": {
+      "input_token": "Marker",
+      "output_token": "NextMarker",
+      "limit_key": "MaxItems",
+      "result_key": "Jobs"
+    },
     "ListDurableExecutionsByFunction": {
       "input_token": "Marker",
       "output_token": "NextMarker",

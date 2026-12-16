@@ -11016,7 +11016,8 @@
       "enum":[
         "COMPUTE",
         "LICENSE",
-        "PERSISTENT_VOLUME"
+        "PERSISTENT_VOLUME",
+        "COMPUTE_IDLE"
       ]
     },
     "UserId":{"type":"string"},

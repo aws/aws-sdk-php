@@ -1021,6 +1021,15 @@ use Generator;
  *     applyOnTransformedLogs?: bool,
  *     fieldSelectionCriteria?: string,
  *     emitSystemFields?: list<string>,
+ *     otlpDestination?: array{
+ *         endpoint?: string,
+ *         logsEndpoint?: string,
+ *         tracesEndpoint?: string,
+ *         maxPayloadSizeInBytes?: int,
+ *         headers?: array<string, string>,
+ *         authentication?: array{apiKey?: array, bearerToken?: array, httpBasic?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise putSubscriptionFilterAsync(array $args = [])
@@ -1034,6 +1043,15 @@ use Generator;
  *     applyOnTransformedLogs?: bool,
  *     fieldSelectionCriteria?: string,
  *     emitSystemFields?: list<string>,
+ *     otlpDestination?: array{
+ *         endpoint?: string,
+ *         logsEndpoint?: string,
+ *         tracesEndpoint?: string,
+ *         maxPayloadSizeInBytes?: int,
+ *         headers?: array<string, string>,
+ *         authentication?: array{apiKey?: array, bearerToken?: array, httpBasic?: array, ...},
+ *         ...,
+ *     },
  *     ...,
  * } $args = [])
  * @method \Aws\Result putSyslogConfiguration(array $args = [])

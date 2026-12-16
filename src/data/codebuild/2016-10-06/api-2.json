@@ -1317,7 +1317,12 @@
         "BUILD_LAMBDA_8GB",
         "BUILD_LAMBDA_10GB",
         "ATTRIBUTE_BASED_COMPUTE",
-        "CUSTOM_INSTANCE_TYPE"
+        "CUSTOM_INSTANCE_TYPE",
+        "BUILD_MICROVM_BASE_512MB",
+        "BUILD_MICROVM_BASE_1GB",
+        "BUILD_MICROVM_BASE_2GB",
+        "BUILD_MICROVM_BASE_4GB",
+        "BUILD_MICROVM_BASE_8GB"
       ]
     },
     "ComputeTypesAllowed":{
@@ -1639,7 +1644,8 @@
         "LINUX_EC2",
         "ARM_EC2",
         "WINDOWS_EC2",
-        "MAC_ARM"
+        "MAC_ARM",
+        "ARM_LAMBDA_MICROVM"
       ]
     },
     "EnvironmentVariable":{
@@ -2289,7 +2295,8 @@
         "DEBIAN",
         "AMAZON_LINUX",
         "UBUNTU",
-        "WINDOWS_SERVER"
+        "WINDOWS_SERVER",
+        "ARM_LAMBDA_MICROVM"
       ]
     },
     "Project":{

@@ -6455,6 +6455,7 @@
         "clientSecretConfig":{"shape":"SecretReference"},
         "clientSecretSource":{"shape":"SecretSourceType"},
         "onBehalfOfTokenExchangeConfig":{"shape":"OnBehalfOfTokenExchangeConfigType"},
+        "tokenRefreshConfig":{"shape":"TokenRefreshConfigType"},
         "clientAuthenticationMethod":{"shape":"ClientAuthenticationMethodType"},
         "privateKeyJwtConfig":{"shape":"PrivateKeyJwtConfig"},
         "privateEndpoint":{"shape":"PrivateEndpoint"},
@@ -6469,6 +6470,7 @@
         "oauthDiscovery":{"shape":"Oauth2Discovery"},
         "clientId":{"shape":"ClientIdType"},
         "onBehalfOfTokenExchangeConfig":{"shape":"OnBehalfOfTokenExchangeConfigType"},
+        "tokenRefreshConfig":{"shape":"TokenRefreshConfigType"},
         "clientAuthenticationMethod":{"shape":"ClientAuthenticationMethodType"},
         "privateEndpoint":{"shape":"PrivateEndpoint"},
         "privateEndpointOverrides":{"shape":"PrivateEndpointOverrides"},
@@ -14727,6 +14729,12 @@
       },
       "union":true
     },
+    "RefreshBeforeExpirySeconds":{
+      "type":"integer",
+      "box":true,
+      "max":3600,
+      "min":0
+    },
     "RegistryArn":{
       "type":"string",
       "pattern":"arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}"
@@ -16514,6 +16522,13 @@
       "members":{
         "actorTokenContent":{"shape":"ActorTokenContentType"},
         "actorTokenScopes":{"shape":"ScopesListType"}
+      }
+    },
+    "TokenRefreshConfigType":{
+      "type":"structure",
+      "required":["refreshBeforeExpirySeconds"],
+      "members":{
+        "refreshBeforeExpirySeconds":{"shape":"RefreshBeforeExpirySeconds"}
       }
     },
     "TokenVaultIdType":{

@@ -5321,8 +5321,21 @@
     "ManagedInstancesStorageConfiguration":{
       "type":"structure",
       "members":{
-        "storageSizeGiB":{"shape":"TaskVolumeStorageGiB"}
+        "storageSizeGiB":{"shape":"TaskVolumeStorageGiB"},
+        "volumeType":{"shape":"String"},
+        "iops":{"shape":"ManagedInstancesStorageConfigurationIopsInteger"},
+        "throughputMiBps":{"shape":"ManagedInstancesStorageConfigurationThroughputMiBpsInteger"}
       }
+    },
+    "ManagedInstancesStorageConfigurationIopsInteger":{
+      "type":"integer",
+      "box":true,
+      "min":1
+    },
+    "ManagedInstancesStorageConfigurationThroughputMiBpsInteger":{
+      "type":"integer",
+      "box":true,
+      "min":1
     },
     "ManagedListener":{
       "type":"structure",
@@ -7192,7 +7205,7 @@
     "TaskVolumeStorageGiB":{
       "type":"integer",
       "box":true,
-      "min":1
+      "min":10
     },
     "Tasks":{
       "type":"list",

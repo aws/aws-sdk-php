@@ -62,6 +62,10 @@ use Aws\Middleware;
  *     PrincipalOrgID?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result cancelDurableExecutionJob(array $args = [])
+ * @phpstan-method \Aws\Result cancelDurableExecutionJob(array{FunctionName?: string, JobId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise cancelDurableExecutionJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise cancelDurableExecutionJobAsync(array{FunctionName?: string, JobId?: string, ...} $args = [])
  * @method \Aws\Result checkpointDurableExecution(array $args = [])
  * @phpstan-method \Aws\Result checkpointDurableExecution(array{
  *     DurableExecutionArn?: string,
@@ -538,6 +542,10 @@ use Aws\Middleware;
  *     ReverseOrder?: bool,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result getDurableExecutionJob(array $args = [])
+ * @phpstan-method \Aws\Result getDurableExecutionJob(array{FunctionName?: string, JobId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getDurableExecutionJobAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getDurableExecutionJobAsync(array{FunctionName?: string, JobId?: string, ...} $args = [])
  * @method \Aws\Result getDurableExecutionState(array $args = [])
  * @phpstan-method \Aws\Result getDurableExecutionState(array{DurableExecutionArn?: string, CheckpointToken?: string, Marker?: string, MaxItems?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getDurableExecutionStateAsync(array $args = [])
@@ -672,6 +680,28 @@ use Aws\Middleware;
  * @phpstan-method \Aws\Result listCodeSigningConfigs(array{Marker?: string, MaxItems?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listCodeSigningConfigsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listCodeSigningConfigsAsync(array{Marker?: string, MaxItems?: int, ...} $args = [])
+ * @method \Aws\Result listDurableExecutionJobs(array $args = [])
+ * @phpstan-method \Aws\Result listDurableExecutionJobs(array{
+ *     FunctionName?: string,
+ *     Qualifier?: string,
+ *     JobStatuses?: list<'CANCELLED'|'CANCELLING'|'COMPLETED'|'FAILED'|'IN_PROGRESS'|'TIMED_OUT'>,
+ *     JobType?: 'StopDurableExecutionsByFunction',
+ *     DryRun?: bool,
+ *     Marker?: string,
+ *     MaxItems?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise listDurableExecutionJobsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listDurableExecutionJobsAsync(array{
+ *     FunctionName?: string,
+ *     Qualifier?: string,
+ *     JobStatuses?: list<'CANCELLED'|'CANCELLING'|'COMPLETED'|'FAILED'|'IN_PROGRESS'|'TIMED_OUT'>,
+ *     JobType?: 'StopDurableExecutionsByFunction',
+ *     DryRun?: bool,
+ *     Marker?: string,
+ *     MaxItems?: int,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listDurableExecutionsByFunction(array $args = [])
  * @phpstan-method \Aws\Result listDurableExecutionsByFunction(array{
  *     FunctionName?: string,
@@ -936,6 +966,26 @@ use Aws\Middleware;
  * @phpstan-method \GuzzleHttp\Promise\Promise stopDurableExecutionAsync(array{
  *     DurableExecutionArn?: string,
  *     Error?: array{ErrorMessage?: string, ErrorType?: string, ErrorData?: string, StackTrace?: list<string>, ...},
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result stopDurableExecutionsByFunction(array $args = [])
+ * @phpstan-method \Aws\Result stopDurableExecutionsByFunction(array{
+ *     FunctionName?: string,
+ *     ExecutionStatuses?: list<'PAUSED'|'RUNNING'>,
+ *     Qualifier?: string,
+ *     StartedBefore?: int|string|\DateTimeInterface,
+ *     StopReason?: string,
+ *     DryRun?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise stopDurableExecutionsByFunctionAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise stopDurableExecutionsByFunctionAsync(array{
+ *     FunctionName?: string,
+ *     ExecutionStatuses?: list<'PAUSED'|'RUNNING'>,
+ *     Qualifier?: string,
+ *     StartedBefore?: int|string|\DateTimeInterface,
+ *     StopReason?: string,
+ *     DryRun?: bool,
  *     ...,
  * } $args = [])
  * @method \Aws\Result tagResource(array $args = [])

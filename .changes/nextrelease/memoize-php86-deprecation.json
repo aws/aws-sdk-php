@@ -1,7 +1,0 @@
-[
-    {
-        "type": "bugfix",
-        "category": "Credentials",
-        "description": "CredentialProvider::memoize() no longer triggers a PHP 8.6 deprecation warning for the GuzzleHttp\\Promise\\Is class."
-    }
-]

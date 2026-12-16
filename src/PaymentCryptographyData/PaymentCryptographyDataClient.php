@@ -1006,6 +1006,11 @@ use Aws\AwsClient;
  *             PinOffset?: string,
  *             ...,
  *         },
+ *         StoredPinBlock?: array{
+ *             EncryptedPinBlock?: string,
+ *             PinBlockFormat?: 'ISO_FORMAT_0'|'ISO_FORMAT_1'|'ISO_FORMAT_3'|'ISO_FORMAT_4',
+ *             ...,
+ *         },
  *         ...,
  *     },
  *     EncryptedPinBlock?: string,
@@ -1035,6 +1040,11 @@ use Aws\AwsClient;
  *             PinValidationDataPadCharacter?: string,
  *             PinValidationData?: string,
  *             PinOffset?: string,
+ *             ...,
+ *         },
+ *         StoredPinBlock?: array{
+ *             EncryptedPinBlock?: string,
+ *             PinBlockFormat?: 'ISO_FORMAT_0'|'ISO_FORMAT_1'|'ISO_FORMAT_3'|'ISO_FORMAT_4',
  *             ...,
  *         },
  *         ...,

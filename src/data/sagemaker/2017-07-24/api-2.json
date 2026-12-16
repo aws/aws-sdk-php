@@ -5481,8 +5481,27 @@
         "DeploymentConfiguration":{"shape":"AIRecommendationDeploymentConfiguration"},
         "AIBenchmarkJobArn":{"shape":"AIBenchmarkJobArn"},
         "ExpectedPerformance":{"shape":"ExpectedPerformanceList"},
-        "AdapterDetails":{"shape":"AIRecommendationAdapterDetails"}
+        "AdapterDetails":{"shape":"AIRecommendationAdapterDetails"},
+        "TargetEvaluations":{"shape":"AIRecommendationTargetEvaluationList"},
+        "EstimatedCost":{"shape":"AIRecommendationEstimatedCost"}
       }
+    },
+    "AIRecommendationAcceleratorLimit":{
+      "type":"structure",
+      "required":[
+        "Selector",
+        "MaxAcceleratorDevices"
+      ],
+      "members":{
+        "Selector":{"shape":"AIRecommendationNodeSelector"},
+        "MaxAcceleratorDevices":{"shape":"AIRecommendationGpuCount"}
+      }
+    },
+    "AIRecommendationAcceleratorLimitList":{
+      "type":"list",
+      "member":{"shape":"AIRecommendationAcceleratorLimit"},
+      "max":3,
+      "min":1
     },
     "AIRecommendationAdapterDetails":{
       "type":"structure",
@@ -5503,14 +5522,17 @@
       "type":"structure",
       "members":{
         "InstanceTypes":{"shape":"AIRecommendationInstanceTypeList"},
-        "CapacityReservationConfig":{"shape":"AICapacityReservationConfig"}
+        "CapacityReservationConfig":{"shape":"AICapacityReservationConfig"},
+        "ResourceLimits":{"shape":"AIRecommendationResourceLimits"}
       }
     },
     "AIRecommendationConstraint":{
       "type":"structure",
       "required":["Metric"],
       "members":{
-        "Metric":{"shape":"AIRecommendationMetric"}
+        "Metric":{"shape":"AIRecommendationMetric"},
+        "Stat":{"shape":"AIRecommendationStat"},
+        "Target":{"shape":"AIRecommendationTargetValue"}
       }
     },
     "AIRecommendationConstraintList":{
@@ -5521,6 +5543,15 @@
       "type":"integer",
       "box":true
     },
+    "AIRecommendationCostValue":{
+      "type":"double",
+      "box":true,
+      "min":0
+    },
+    "AIRecommendationCurrency":{
+      "type":"string",
+      "enum":["USD"]
+    },
     "AIRecommendationDeploymentConfiguration":{
       "type":"structure",
       "members":{
@@ -5530,7 +5561,8 @@
         "InstanceCount":{"shape":"AIRecommendationInstanceCount"},
         "CopyCountPerInstance":{"shape":"AIRecommendationCopyCountPerInstance"},
         "EnvironmentVariables":{"shape":"EnvironmentMap"},
-        "MinCpuMemoryRequiredInMb":{"shape":"AIRecommendationMinCpuMemoryRequiredInMb"}
+        "MinCpuMemoryRequiredInMb":{"shape":"AIRecommendationMinCpuMemoryRequiredInMb"},
+        "RoutingConfig":{"shape":"AIRecommendationRoutingConfig"}
       }
     },
     "AIRecommendationDeploymentS3Channel":{
@@ -5543,6 +5575,27 @@
     "AIRecommendationDeploymentS3ChannelList":{
       "type":"list",
       "member":{"shape":"AIRecommendationDeploymentS3Channel"}
+    },
+    "AIRecommendationEstimatedCost":{
+      "type":"structure",
+      "required":[
+        "HourlyPrice",
+        "CostPerMillionTokens",
+        "Currency",
+        "PriceSource"
+      ],
+      "members":{
+        "HourlyPrice":{"shape":"AIRecommendationCostValue"},
+        "CostPerMillionTokens":{"shape":"AIRecommendationCostValue"},
+        "Currency":{"shape":"AIRecommendationCurrency"},
+        "PriceSource":{"shape":"AIRecommendationPriceSource"}
+      }
+    },
+    "AIRecommendationGpuCount":{
+      "type":"integer",
+      "box":true,
+      "max":8000,
+      "min":1
     },
     "AIRecommendationInferenceFramework":{
       "type":"string",
@@ -5670,12 +5723,19 @@
       "type":"list",
       "member":{"shape":"AIRecommendation"}
     },
+    "AIRecommendationMeasuredValue":{
+      "type":"double",
+      "box":true
+    },
     "AIRecommendationMetric":{
       "type":"string",
       "enum":[
         "ttft-ms",
         "throughput",
-        "cost"
+        "cost",
+        "request-latency-ms",
+        "requests-per-second",
+        "cost-per-million-tokens"
       ]
     },
     "AIRecommendationMinCpuMemoryRequiredInMb":{
@@ -5689,6 +5749,13 @@
         "ModelPackageArn":{"shape":"ModelPackageArn"},
         "InferenceSpecificationName":{"shape":"AIInferenceSpecificationName"},
         "InstanceDetails":{"shape":"AIRecommendationInstanceDetailList"}
+      }
+    },
+    "AIRecommendationNodeSelector":{
+      "type":"structure",
+      "required":["InstanceType"],
+      "members":{
+        "InstanceType":{"shape":"AIRecommendationInstanceType"}
       }
     },
     "AIRecommendationOptimizationConfigMap":{
@@ -5751,6 +5818,128 @@
       "members":{
         "Constraints":{"shape":"AIRecommendationConstraintList"}
       }
+    },
+    "AIRecommendationPriceFilter":{
+      "type":"structure",
+      "required":[
+        "Field",
+        "Value"
+      ],
+      "members":{
+        "Field":{"shape":"AIRecommendationPriceFilterField"},
+        "Value":{"shape":"AIRecommendationPriceFilterValue"}
+      }
+    },
+    "AIRecommendationPriceFilterField":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "AIRecommendationPriceFilterList":{
+      "type":"list",
+      "member":{"shape":"AIRecommendationPriceFilter"},
+      "max":10,
+      "min":1
+    },
+    "AIRecommendationPriceFilterValue":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "AIRecommendationPriceServiceCode":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "AIRecommendationPriceSource":{
+      "type":"structure",
+      "required":[
+        "ServiceCode",
+        "Filters"
+      ],
+      "members":{
+        "ServiceCode":{"shape":"AIRecommendationPriceServiceCode"},
+        "Filters":{"shape":"AIRecommendationPriceFilterList"}
+      }
+    },
+    "AIRecommendationResourceLimits":{
+      "type":"structure",
+      "members":{
+        "AcceleratorLimits":{"shape":"AIRecommendationAcceleratorLimitList"}
+      }
+    },
+    "AIRecommendationRoutingConfig":{
+      "type":"structure",
+      "required":["RoutingStrategy"],
+      "members":{
+        "RoutingStrategy":{"shape":"AIRecommendationRoutingStrategy"}
+      }
+    },
+    "AIRecommendationRoutingStrategy":{
+      "type":"string",
+      "enum":[
+        "LEAST_OUTSTANDING_REQUESTS",
+        "RANDOM"
+      ]
+    },
+    "AIRecommendationStat":{
+      "type":"string",
+      "enum":[
+        "average",
+        "p50",
+        "p90",
+        "p95",
+        "p99",
+        "max",
+        "min"
+      ]
+    },
+    "AIRecommendationTargetEvaluation":{
+      "type":"structure",
+      "required":[
+        "Metric",
+        "Target",
+        "Value",
+        "Result"
+      ],
+      "members":{
+        "Metric":{"shape":"AIRecommendationTargetEvaluationMetric"},
+        "Stat":{"shape":"AIRecommendationStat"},
+        "Target":{"shape":"AIRecommendationTargetValue"},
+        "Value":{"shape":"AIRecommendationMeasuredValue"},
+        "Result":{"shape":"AIRecommendationTargetResult"}
+      }
+    },
+    "AIRecommendationTargetEvaluationList":{
+      "type":"list",
+      "member":{"shape":"AIRecommendationTargetEvaluation"},
+      "max":3,
+      "min":0
+    },
+    "AIRecommendationTargetEvaluationMetric":{
+      "type":"string",
+      "enum":[
+        "ttft-ms",
+        "throughput",
+        "cost",
+        "request-latency-ms",
+        "requests-per-second",
+        "cost-per-million-tokens",
+        "concurrency"
+      ]
+    },
+    "AIRecommendationTargetResult":{
+      "type":"string",
+      "enum":[
+        "MET",
+        "NOT_MET"
+      ]
+    },
+    "AIRecommendationTargetValue":{
+      "type":"float",
+      "box":true,
+      "max":1000000000,
+      "min":0
     },
     "AIResourceIdentifier":{
       "type":"string",

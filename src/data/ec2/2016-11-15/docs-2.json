@@ -745,6 +745,7 @@
     "ModifyPublicIpDnsNameOptions": "<p>Modify public hostname options for a network interface. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html\">EC2 instance hostnames, DNS names, and domains</a> in the <i>Amazon EC2 User Guide</i>.</p>",
     "ModifyReservedInstances": "<p>Modifies the configuration of your Reserved Instances, such as the Availability Zone, instance count, or instance type. The Reserved Instances to be modified must be identical, except for Availability Zone, network platform, and instance type.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ri-modifying.html\">Modify Reserved Instances</a> in the <i>Amazon EC2 User Guide</i>.</p>",
     "ModifyRouteServer": "<p>Modifies the configuration of an existing route server.</p> <p>Amazon VPC Route Server simplifies routing for traffic between workloads that are deployed within a VPC and its internet gateways. With this feature, VPC Route Server dynamically updates VPC and internet gateway route tables with your preferred IPv4 or IPv6 routes to achieve routing fault tolerance for those workloads. This enables you to automatically reroute traffic within a VPC, which increases the manageability of VPC routing and interoperability with third-party workloads.</p> <p>Route server supports the follow route table types:</p> <ul> <li> <p>VPC route tables not associated with subnets</p> </li> <li> <p>Subnet route tables</p> </li> <li> <p>Internet gateway route tables</p> </li> </ul> <p>Route server does not support route tables associated with virtual private gateways. To propagate routes into a transit gateway route table, use <a href=\"https://docs.aws.amazon.com/vpc/latest/tgw/tgw-connect.html\">Transit Gateway Connect</a>.</p> <p>For more information see <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/dynamic-routing-route-server.html\">Dynamic routing in your VPC with VPC Route Server</a> in the <i>Amazon VPC User Guide</i>.</p>",
+    "ModifySecurityGroupAttribute": "<p>Modifies an attribute of the specified security group. To modify the maximum number of inbound or outbound rules, specify <code>MaxRules</code>. If you don't specify an attribute, the request fails. Use <code>MaxRules</code> to set a limit for one security group that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules.</p> <p>The update is asynchronous. The operation returns <code>maxRulesUpdate</code> with a status of <code>modify-in-progress</code>. To check the result, use <a>DescribeSecurityGroups</a>. The update fails if the security group has more rules than the new value, or if a network interface that uses the security group would exceed its quota for security group rules per network interface. If another update is in progress, the request fails with an <code>IncorrectState</code> error. To remove <code>MaxRules</code>, use <a>ResetSecurityGroupAttribute</a>.</p> <p>For more information about <code>MaxRules</code> and security group quotas, see <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups\">Amazon VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p>",
     "ModifySecurityGroupRules": "<p>Modifies the rules of a security group.</p>",
     "ModifySnapshotAttribute": "<p>Adds or removes permission settings for the specified snapshot. You may add or remove specified Amazon Web Services account IDs from a snapshot's list of create volume permissions, but you cannot do both in a single operation. If you need to both add and remove account IDs for a snapshot, you must use multiple operations. You can make up to 500 modifications to a snapshot in a single operation.</p> <p>Encrypted snapshots and snapshots with Amazon Web Services Marketplace product codes cannot be made public. Snapshots encrypted with your default KMS key cannot be shared with other accounts.</p> <p>For more information about modifying snapshot permissions, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html\">Share a snapshot</a> in the <i>Amazon EBS User Guide</i>.</p>",
     "ModifySnapshotTier": "<p>Archives an Amazon EBS snapshot. When you archive a snapshot, it is converted to a full snapshot that includes all of the blocks of data that were written to the volume at the time the snapshot was created, and moved from the standard tier to the archive tier. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html\">Archive Amazon EBS snapshots</a> in the <i>Amazon EBS User Guide</i>.</p>",
@@ -833,6 +834,7 @@
     "ResetImageAttribute": "<p>Resets an attribute of an AMI to its default value.</p>",
     "ResetInstanceAttribute": "<p>Resets an attribute of an instance to its default value. To reset the <code>kernel</code> or <code>ramdisk</code>, the instance must be in a stopped state. To reset the <code>sourceDestCheck</code>, the instance can be either running or stopped.</p> <p>The <code>sourceDestCheck</code> attribute controls whether source/destination checking is enabled. The default value is <code>true</code>, which means checking is enabled. This value must be <code>false</code> for a NAT instance to perform NAT. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_NAT_Instance.html\">NAT instances</a> in the <i>Amazon VPC User Guide</i>.</p>",
     "ResetNetworkInterfaceAttribute": "<p>Resets a network interface attribute. You can specify only one attribute at a time.</p>",
+    "ResetSecurityGroupAttribute": "<p>Resets an attribute of the specified security group to its default value. To reset <code>MaxRules</code> and use your account-level quota for inbound or outbound rules per security group, specify <code>maxRules</code> for <code>Attribute</code>.</p> <p>The reset is asynchronous. To check the result, use <a>DescribeSecurityGroups</a>. The reset fails if the security group has more rules than that quota, or if a network interface that uses the security group would exceed one of its security group quotas. If another update is in progress, the request fails with an <code>IncorrectState</code> error.</p> <p>For more information about <code>MaxRules</code> and security group quotas, see <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups\">Amazon VPC quotas</a> in the <i>Amazon VPC User Guide</i>.</p>",
     "ResetSnapshotAttribute": "<p>Resets permission settings for the specified snapshot.</p> <p>For more information about modifying snapshot permissions, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html\">Share a snapshot</a> in the <i>Amazon EBS User Guide</i>.</p>",
     "RestoreAddressToClassic": "<note> <p>This action is deprecated.</p> </note> <p>Restores an Elastic IP address that was previously moved to the EC2-VPC platform back to the EC2-Classic platform. You cannot move an Elastic IP address that was originally allocated for use in EC2-VPC. The Elastic IP address must not be associated with an instance or network interface.</p>",
     "RestoreImageFromRecycleBin": "<p>Restores an AMI from the Recycle Bin. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recycle-bin.html\">Recover deleted Amazon EBS snapshots and EBS-back AMIs with Recycle Bin</a> in the <i>Amazon EC2 User Guide</i>.</p>",
@@ -3838,6 +3840,7 @@
         "ModifyPublicIpDnsNameOptionsResult$Successful": "<p>Whether or not the request was successful.</p>",
         "ModifyRouteServerRequest$SnsNotificationsEnabled": "<p>Specifies whether to enable SNS notifications for route server events. Enabling SNS notifications persists BGP status changes to an SNS topic provisioned by Amazon Web Services.</p>",
         "ModifyRouteServerRequest$DryRun": "<p>A check for whether you have the required permissions for the action without actually making the request and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
+        "ModifySecurityGroupAttributeRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
         "ModifySecurityGroupRulesRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
         "ModifySecurityGroupRulesResult$Return": "<p>Returns <code>true</code> if the request succeeds; otherwise, returns an error.</p>",
         "ModifySnapshotAttributeRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
@@ -4000,6 +4003,7 @@
         "ResetImageAttributeRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
         "ResetInstanceAttributeRequest$DryRun": "<p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
         "ResetNetworkInterfaceAttributeRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
+        "ResetSecurityGroupAttributeRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
         "ResetSnapshotAttributeRequest$DryRun": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>",
         "ResponseLaunchTemplateData$EbsOptimized": "<p>Indicates whether the instance is optimized for Amazon EBS I/O. </p>",
         "ResponseLaunchTemplateData$DisableApiTermination": "<p>If set to <code>true</code>, indicates that the instance cannot be terminated using the Amazon EC2 console, command line tool, or API.</p>",
@@ -4203,6 +4207,8 @@
         "CancellationTerms$CommittedInstanceCount": "<p>The number of instances under commitment after cancellation.</p>",
         "CapacityBlockOffering$UltraserverCount": "<p>The number of EC2 UltraServers in the offering.</p>",
         "CreateSecondaryNetworkRequest$DefaultNativeVlan": "<p>The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for <code>virtual-edge</code> secondary networks.</p>",
+        "CreateSecurityGroupRequest$MaxRules": "<p>The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.</p>",
+        "CreateSecurityGroupResult$MaxRules": "<p>The maximum number of inbound or outbound rules for the security group.</p>",
         "CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv4NetmaskLength": "<p>The netmask length of the IPv4 CIDR block for Amazon to allocate. Valid values are from 28 to 30. You can't specify <code>Ipv4NetmaskLength</code> with <code>IpamPoolId</code> or a CIDR block. When you specify a netmask length, the only supported type is <code>internet</code>.</p>",
         "CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv6NetmaskLength": "<p>The netmask length of the IPv6 CIDR block for Amazon to allocate. Valid values are from 52 to 64. You can't specify <code>Ipv6NetmaskLength</code> with <code>IpamPoolId</code> or a CIDR block. When you specify a netmask length, the only supported type is <code>internet</code>.</p>",
         "EnableApplicationStatusCheckSuppressionRequest$DurationSeconds": "<p>The duration, in seconds, for which to suppress application status checks. If omitted, the application status check is suppressed indefinitely until you call <code>DisableApplicationStatusCheckSuppression</code>.</p>",
@@ -17957,6 +17963,7 @@
         "LocalGatewayVirtualInterface$PeerBgpAsn": "<p>The peer BGP ASN.</p>",
         "LocalGatewayVirtualInterfaceGroup$LocalBgpAsn": "<p>The Autonomous System Number(ASN) for the local Border Gateway Protocol (BGP).</p>",
         "ManagedPrefixList$MaxEntries": "<p>The maximum number of entries for the prefix list.</p>",
+        "MaxRulesUpdate$Value": "<p>The requested <code>MaxRules</code> value. This value isn't present if the update removes <code>MaxRules</code> from the security group, or if you set <code>MaxRules</code> when you created the security group.</p>",
         "MemoryMiB$Min": "<p>The minimum amount of memory, in MiB. If this parameter is not specified, there is no minimum limit.</p>",
         "MemoryMiB$Max": "<p>The maximum amount of memory, in MiB. If this parameter is not specified, there is no maximum limit.</p>",
         "MemoryMiBRequest$Min": "<p>The minimum amount of memory, in MiB. To specify no minimum limit, specify <code>0</code>.</p>",
@@ -17978,6 +17985,7 @@
         "ModifyInstanceMetadataOptionsRequest$HttpPutResponseHopLimit": "<p>The desired HTTP PUT response hop limit for instance metadata requests. The larger the number, the further instance metadata requests can travel. If no parameter is specified, the existing state is maintained.</p> <p>Possible values: Integers from 1 to 64</p>",
         "ModifyInstancePlacementRequest$PartitionNumber": "<p>The number of the partition in which to place the instance. Valid only if the placement group strategy is set to <code>partition</code>.</p>",
         "ModifyManagedPrefixListRequest$MaxEntries": "<p>The maximum number of entries for the prefix list. You cannot modify the entries of a prefix list and modify the size of a prefix list at the same time.</p> <p>If any of the resources that reference the prefix list cannot support the new maximum size, the modify operation fails. Check the state message for the IDs of the first ten resources that do not support the new maximum size.</p>",
+        "ModifySecurityGroupAttributeRequest$MaxRules": "<p>The maximum number of inbound or outbound rules for the security group. The value must be at least 1 and can't exceed your quota for security group rules per network interface. If the security group has a <code>MaxRules</code> value, the new value must differ from it.</p>",
         "ModifySpotFleetRequestRequest$OnDemandTargetCapacity": "<p>The number of On-Demand Instances in the fleet.</p>",
         "ModifySpotFleetRequestRequest$TargetCapacity": "<p>The size of the fleet.</p>",
         "ModifySubnetAttributeRequest$EnableLniAtDeviceIndex": "<p> Indicates the device position for local network interfaces in this subnet. For example, <code>1</code> indicates local network interfaces in this subnet are the secondary network interface (eth1). A local network interface cannot be the primary network interface (eth0). </p>",
@@ -18069,6 +18077,8 @@
         "SecondaryInterfaceAttachment$DeviceIndex": "<p>The device index of the secondary interface.</p>",
         "SecondaryInterfaceAttachment$EnaQueueCount": "<p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>",
         "SecondaryInterfaceAttachment$NetworkCardIndex": "<p>The index of the network card.</p>",
+        "SecurityGroup$MaxRules": "<p>The maximum number of inbound or outbound rules for the security group.</p>",
+        "SecurityGroupForVpc$MaxRules": "<p>The maximum number of inbound or outbound rules for the security group.</p>",
         "SecurityGroupRule$FromPort": "<p>If the protocol is TCP or UDP, this is the start of the port range. If the protocol is ICMP or ICMPv6, this is the ICMP type or -1 (all ICMP types).</p>",
         "SecurityGroupRule$ToPort": "<p>If the protocol is TCP or UDP, this is the end of the port range. If the protocol is ICMP or ICMPv6, this is the ICMP code or -1 (all ICMP codes). If the start port is -1 (all ICMP types), then the end port must be -1 (all ICMP codes).</p>",
         "SecurityGroupRuleRequest$FromPort": "<p>If the protocol is TCP or UDP, this is the start of the port range. If the protocol is ICMP or ICMPv6, this is the ICMP type or -1 (all ICMP types).</p>",
@@ -21096,6 +21106,20 @@
         "DescribeAwsNetworkPerformanceMetricSubscriptionsRequest$MaxResults": "<p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>"
       }
     },
+    "MaxRulesUpdate": {
+      "base": "<p>Describes the status and requested value of an update to the maximum number of inbound or outbound rules (<code>MaxRules</code>) for a security group.</p>",
+      "refs": {
+        "ModifySecurityGroupAttributeResult$MaxRulesUpdate": "<p>The status and requested value of the update.</p>",
+        "ResetSecurityGroupAttributeResult$MaxRulesUpdate": "<p>The status of the update.</p>",
+        "SecurityGroup$MaxRulesUpdate": "<p>The status of the most recent update to <code>MaxRules</code> for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting <code>MaxRules</code> when you create a security group also counts as an update. To find the current value, check <code>maxRules</code>.</p>"
+      }
+    },
+    "MaxRulesUpdateStatusCode": {
+      "base": null,
+      "refs": {
+        "MaxRulesUpdate$Status": "<p>The status of the update can be one of the following:</p> <ul> <li> <p> <code>modify-in-progress</code>: The update is in progress.</p> </li> <li> <p> <code>modify-complete</code>: The update succeeded.</p> </li> <li> <p> <code>modify-failed</code>: The update failed. For the reason, see <code>message</code>.</p> </li> </ul>"
+      }
+    },
     "MaximumBandwidthInMbps": {
       "base": null,
       "refs": {
@@ -22085,6 +22109,16 @@
       }
     },
     "ModifyRouteServerResult": {
+      "base": null,
+      "refs": {
+      }
+    },
+    "ModifySecurityGroupAttributeRequest": {
+      "base": null,
+      "refs": {
+      }
+    },
+    "ModifySecurityGroupAttributeResult": {
       "base": null,
       "refs": {
       }
@@ -25771,6 +25805,16 @@
       "refs": {
       }
     },
+    "ResetSecurityGroupAttributeRequest": {
+      "base": null,
+      "refs": {
+      }
+    },
+    "ResetSecurityGroupAttributeResult": {
+      "base": null,
+      "refs": {
+      }
+    },
     "ResetSnapshotAttributeRequest": {
       "base": null,
       "refs": {
@@ -27221,6 +27265,12 @@
         "SecurityGroupList$member": null
       }
     },
+    "SecurityGroupAttributeName": {
+      "base": null,
+      "refs": {
+        "ResetSecurityGroupAttributeRequest$Attribute": "<p>The name of the attribute to reset. Specify <code>maxRules</code>.</p>"
+      }
+    },
     "SecurityGroupForVpc": {
       "base": "<p>A security group that can be used by interfaces in the VPC.</p>",
       "refs": {
@@ -27246,8 +27296,12 @@
         "GroupIds$member": null,
         "HealthCheckPathDestinationRequestObject$SecurityGroupId": "<p>The ID of the security group for the destination.</p>",
         "HealthCheckPathSourceRequestObject$SecurityGroupId": "<p>The ID of the security group for the source.</p>",
+        "ModifySecurityGroupAttributeRequest$GroupId": "<p>The ID of the security group.</p>",
+        "ModifySecurityGroupAttributeResult$GroupId": "<p>The ID of the security group.</p>",
         "ModifySecurityGroupRulesRequest$GroupId": "<p>The ID of the security group.</p>",
         "RequestSpotLaunchSpecificationSecurityGroupIdList$member": null,
+        "ResetSecurityGroupAttributeRequest$GroupId": "<p>The ID of the security group.</p>",
+        "ResetSecurityGroupAttributeResult$GroupId": "<p>The ID of the security group.</p>",
         "RevokeSecurityGroupEgressRequest$GroupId": "<p>The ID of the security group.</p>",
         "RevokeSecurityGroupIngressRequest$GroupId": "<p>The ID of the security group.</p>",
         "RevokedSecurityGroupRule$GroupId": "<p>A security group ID.</p>",
@@ -29998,6 +30052,7 @@
         "ManagedPrefixList$PrefixListName": "<p>The name of the prefix list.</p>",
         "ManagedPrefixList$OwnerId": "<p>The ID of the owner of the prefix list.</p>",
         "ManagedPrefixList$IpamPrefixListResolverTargetId": "<p>The ID of the IPAM prefix list resolver target associated with this managed prefix list. When set, this prefix list becomes an IPAM managed prefix list.</p> <p>An IPAM-managed prefix list is a customer-managed prefix list that has been associated with an IPAM prefix list resolver target. When a prefix list becomes IPAM managed, its CIDRs are automatically synchronized based on the IPAM prefix list resolver's CIDR selection rules, and direct CIDR modifications are restricted.</p>",
+        "MaxRulesUpdate$Message": "<p>The reason that the update failed. This value is present only if the status is <code>modify-failed</code>.</p>",
         "MetricPoint$Status": "<p>The status of the metric point.</p>",
         "ModificationQuoteCurrentConfiguration$ReservationState": "<p>The current state of the Capacity Reservation.</p>",
         "ModifyAddressAttributeRequest$DomainName": "<p>The domain name to modify for the IP address.</p>",

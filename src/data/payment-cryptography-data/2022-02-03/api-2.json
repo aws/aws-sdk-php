@@ -1480,7 +1480,8 @@
       "type":"structure",
       "members":{
         "VisaPin":{"shape":"VisaPinVerification"},
-        "Ibm3624Pin":{"shape":"Ibm3624PinVerification"}
+        "Ibm3624Pin":{"shape":"Ibm3624PinVerification"},
+        "StoredPinBlock":{"shape":"StoredPinBlockVerification"}
       },
       "union":true
     },
@@ -1709,6 +1710,17 @@
       "max":2048,
       "min":2,
       "pattern":"(?:[0-9a-fA-F][0-9a-fA-F])+"
+    },
+    "StoredPinBlockVerification":{
+      "type":"structure",
+      "required":[
+        "EncryptedPinBlock",
+        "PinBlockFormat"
+      ],
+      "members":{
+        "EncryptedPinBlock":{"shape":"EncryptedPinBlockType"},
+        "PinBlockFormat":{"shape":"PinBlockFormatForPinData"}
+      }
     },
     "String":{"type":"string"},
     "SymmetricEncryptionAttributes":{
