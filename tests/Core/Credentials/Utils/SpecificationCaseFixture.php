@@ -12,7 +12,7 @@ namespace Aws\Tests\Core\Credentials\Utils;
 use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialSource;
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
 use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
@@ -240,7 +240,7 @@ final class SpecificationCaseFixture
                         $this->assumeRoleCalls
                     )
                 ),
-                AwsCredentialSource::ECS_CONTAINER => new ContainerCredentialProvider($this->ecsClient()),
+                AwsCredentialSource::ECS_CONTAINER => new HttpCredentialProvider($this->ecsClient()),
                 AwsCredentialSource::EC2_INSTANCE_METADATA => new InstanceProfileProvider(
                     fn (): RecordingInstanceProfileClient => $this->imdsClient()
                 ),

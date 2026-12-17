@@ -13,7 +13,7 @@ use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
 use Aws\Core\Credentials\AwsCredentialSource;
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
 use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
@@ -96,7 +96,7 @@ final class AwsCredentialProviderRegistryTest extends TestCase
         $this->assertInstanceOf(ProfileKeysProvider::class, $registry->providers()[4]);
         $this->assertInstanceOf(SsoSessionProvider::class, $registry->providers()[7]);
         $this->assertInstanceOf(ProfileCredentialProcessProvider::class, $registry->providers()[8]);
-        $this->assertInstanceOf(ContainerCredentialProvider::class, $registry->providers()[9]);
+        $this->assertInstanceOf(HttpCredentialProvider::class, $registry->providers()[9]);
         $this->assertInstanceOf(InstanceProfileProvider::class, $registry->providers()[10]);
     }
 
@@ -119,7 +119,7 @@ final class AwsCredentialProviderRegistryTest extends TestCase
             new SharedConfigProvider(),
             new ProfileKeysProvider(),
             new ProfileCredentialProcessProvider(),
-            new ContainerCredentialProvider(),
+            new HttpCredentialProvider(),
             new InstanceProfileProvider(),
         ]);
 

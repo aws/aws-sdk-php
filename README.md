@@ -42,8 +42,8 @@ composer require aws-sdk/s3
 | AWS STS | `aws-sdk/sts` |
 | AWS Lambda | `aws-sdk/lambda` |
 | Amazon EC2 | `aws-sdk/ec2` |
-| AWS IAM Identity Center (SSO) | `aws-sdk/sso` |
-| AWS IAM Identity Center (SSO OIDC) | `aws-sdk/sso-oidc` |
+| AWS IAM Identity Center | `aws-sdk/sso` |
+| AWS IAM Identity Center OpenID Connect (OIDC) | `aws-sdk/sso-oidc` |
 | Amazon SES (SESv2) | `aws-sdk/sesv2` |
 | Amazon SQS | `aws-sdk/sqs` |
 | AWS IAM | `aws-sdk/iam` |

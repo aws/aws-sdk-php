@@ -13,7 +13,7 @@ use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
 use Aws\Core\Credentials\AwsCredentialSource;
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Services\Sts\StsClientConfig;
 use Aws\Tests\Core\Credentials\Utils\MissingChainProvider;
@@ -405,7 +405,7 @@ PHP);
             '{"AccessKeyId":"second","SecretAccessKey":"secret-2"}'
         ));
         $chain = new AwsCredentialChain(new AwsCredentialProviderRegistry([
-            new ContainerCredentialProvider($httpClient),
+            new HttpCredentialProvider($httpClient),
         ]));
 
         $first = $chain->resolveIdentity()->unwrap();
@@ -432,7 +432,7 @@ PHP);
         ));
         $httpClient->queueResponse(new Response(500, [], ''));
         $chain = new AwsCredentialChain(new AwsCredentialProviderRegistry([
-            new ContainerCredentialProvider($httpClient),
+            new HttpCredentialProvider($httpClient),
         ]));
 
         $first = $chain->resolveIdentity()->unwrap();

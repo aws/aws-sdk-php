@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Core\Credentials;
 
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
 use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
@@ -117,7 +117,7 @@ final class AwsCredentialProviderRegistry
             ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER, AwsCredentialSource::PROFILE_WEB_IDENTITY),
             ...self::installedProvider(self::SSO_SESSION_PROVIDER),
             new ProfileCredentialProcessProvider(),
-            new ContainerCredentialProvider(),
+            new HttpCredentialProvider(),
             new InstanceProfileProvider()
         ];
     }
