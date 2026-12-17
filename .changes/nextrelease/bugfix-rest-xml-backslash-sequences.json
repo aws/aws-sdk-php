@@ -1,0 +1,7 @@
+[
+    {
+        "type": "bugfix",
+        "category": "Aws\\Api",
+        "description": "RestXmlSerializer no longer turns literal \"\\r\" and \"\\n\" sequences in request values into carriage return and line feed characters. Line break characters in values (CR, LF, NEL and U+2028) are now written as numeric character references."
+    }
+]
