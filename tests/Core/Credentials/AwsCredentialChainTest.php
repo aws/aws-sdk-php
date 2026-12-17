@@ -12,7 +12,7 @@ namespace Aws\Tests\Core\Credentials;
 use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Tests\Core\Credentials\Utils\MissingChainProvider;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
@@ -357,7 +357,7 @@ PHP);
             '{"AccessKeyId":"second","SecretAccessKey":"secret-2"}'
         ));
         $chain = new AwsCredentialChain(new AwsCredentialProviderRegistry([
-            new ContainerCredentialProvider($httpClient),
+            new HttpCredentialProvider($httpClient),
         ]));
 
         $first = $chain->resolveIdentity()->unwrap();
@@ -384,7 +384,7 @@ PHP);
         ));
         $httpClient->queueResponse(new Response(500, [], ''));
         $chain = new AwsCredentialChain(new AwsCredentialProviderRegistry([
-            new ContainerCredentialProvider($httpClient),
+            new HttpCredentialProvider($httpClient),
         ]));
 
         $first = $chain->resolveIdentity()->unwrap();

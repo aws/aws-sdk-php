@@ -14,7 +14,7 @@ use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialSource;
 use Aws\Core\Credentials\AwsProfile;
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
 use Aws\Core\Credentials\Provider\ProfileCredentialProvider;
@@ -62,7 +62,7 @@ final class StsAssumeRoleProvider implements
     private ?string $credentialsFilePath = null;
     private ?string $configFilePath = null;
     private ?ProfileCredentialProvider $profileCredentialProvider = null;
-    private ?ContainerCredentialProvider $containerCredentialProvider = null;
+    private ?HttpCredentialProvider $httpCredentialProvider = null;
     private ?SsoSessionProvider $ssoSessionProvider = null;
 
     /**
@@ -74,11 +74,11 @@ final class StsAssumeRoleProvider implements
     public function __construct(
         ?callable $clientFactory = null,
         private readonly ?int $refreshWindowSeconds = null,
-        ?ContainerCredentialProvider $containerCredentialProvider = null,
+        ?HttpCredentialProvider $httpCredentialProvider = null,
         ?SsoSessionProvider $ssoSessionProvider = null,
     ) {
         $this->clientFactory = $clientFactory;
-        $this->containerCredentialProvider = $containerCredentialProvider;
+        $this->httpCredentialProvider = $httpCredentialProvider;
         $this->ssoSessionProvider = $ssoSessionProvider;
     }
 
@@ -391,7 +391,7 @@ final class StsAssumeRoleProvider implements
     private function resolveEcsContainerSource(): AwsCredentialsIdentityInterface
     {
         return (
-            $this->containerCredentialProvider ?? new ContainerCredentialProvider()
+            $this->httpCredentialProvider ?? new HttpCredentialProvider()
         )->resolveIdentity()->unwrap();
     }
 
