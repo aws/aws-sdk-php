@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.415.2 - 2026-12-17
 
 * `Aws\CloudWatchLogs` - Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints.
 * `Aws\SSOAdmin` - AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance.
