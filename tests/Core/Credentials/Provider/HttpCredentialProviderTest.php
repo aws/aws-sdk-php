@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Core\Credentials\Provider;
 
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Tests\Utils\Http\MockHttpClient;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
@@ -20,7 +20,7 @@ use Smithy\Auth\NonRecoverableIdentityException;
 use Smithy\Http\Client\HttpRequestOptions;
 use Smithy\Http\Message\Response;
 
-final class ContainerCredentialProviderTest extends TestCase
+final class HttpCredentialProviderTest extends TestCase
 {
     /** @var array<string, string|false> */
     private array $priorEnv = [];
@@ -62,7 +62,7 @@ final class ContainerCredentialProviderTest extends TestCase
         putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=http://127.0.0.1/ignored');
 
         $httpClient = $this->successfulClient();
-        $provider = new ContainerCredentialProvider($httpClient);
+        $provider = new HttpCredentialProvider($httpClient);
 
         $identity = $provider->resolveIdentity()->unwrap();
 
@@ -75,7 +75,7 @@ final class ContainerCredentialProviderTest extends TestCase
         putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=https://awscredentials.amazonaws.com/credentials');
 
         $httpClient = $this->successfulClient();
-        $provider = new ContainerCredentialProvider($httpClient);
+        $provider = new HttpCredentialProvider($httpClient);
         $provider->resolveIdentity()->unwrap();
 
         $this->assertSame(
@@ -98,7 +98,7 @@ final class ContainerCredentialProviderTest extends TestCase
             putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=' . $uri);
 
             $httpClient = $this->successfulClient();
-            $provider = new ContainerCredentialProvider($httpClient);
+            $provider = new HttpCredentialProvider($httpClient);
             $identity = $provider->resolveIdentity()->unwrap();
 
             $this->assertSame($uri, (string) $httpClient->getLastRequest()?->getUri());
@@ -109,7 +109,7 @@ final class ContainerCredentialProviderTest extends TestCase
     {
         putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=http://192.168.1.1/endpoint');
 
-        $provider = new ContainerCredentialProvider($this->successfulClient());
+        $provider = new HttpCredentialProvider($this->successfulClient());
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("'192.168.1.1' is not an allowed host");
@@ -128,7 +128,7 @@ final class ContainerCredentialProviderTest extends TestCase
 
         try {
             $httpClient = $this->successfulClient();
-            $provider = new ContainerCredentialProvider($httpClient);
+            $provider = new HttpCredentialProvider($httpClient);
             $identity = $provider->resolveIdentity()->unwrap();
 
             $this->assertSame(
@@ -162,7 +162,7 @@ final class ContainerCredentialProviderTest extends TestCase
         ));
 
         try {
-            $provider = new ContainerCredentialProvider($httpClient);
+            $provider = new HttpCredentialProvider($httpClient);
 
             $identity = $provider->resolveIdentity()->unwrap();
             $this->assertSame(
@@ -188,7 +188,7 @@ final class ContainerCredentialProviderTest extends TestCase
         putenv('AWS_CONTAINER_CREDENTIALS_RELATIVE_URI=/credentials-relative');
         putenv('AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE=/definitely/missing/token');
 
-        $provider = new ContainerCredentialProvider($this->successfulClient());
+        $provider = new HttpCredentialProvider($this->successfulClient());
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("failed to read authorization token from '/definitely/missing/token'");
@@ -200,7 +200,7 @@ final class ContainerCredentialProviderTest extends TestCase
         putenv('AWS_CONTAINER_CREDENTIALS_RELATIVE_URI=/credentials-relative');
         putenv("AWS_CONTAINER_AUTHORIZATION_TOKEN=Basic bad\nvalue");
 
-        $provider = new ContainerCredentialProvider($this->successfulClient());
+        $provider = new HttpCredentialProvider($this->successfulClient());
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('authorization token must not contain CR or LF characters');
@@ -218,7 +218,7 @@ final class ContainerCredentialProviderTest extends TestCase
             '{"AccessKeyId":"foo","SecretAccessKey":"bar","Token":"baz","AccountId":"qux","Expiration":"2023-06-30T00:00:00.000Z","Foo":"Bar"}',
         ));
 
-        $provider = new ContainerCredentialProvider($httpClient);
+        $provider = new HttpCredentialProvider($httpClient);
         $identity = $provider->resolveIdentity()->unwrap();
 
         $this->assertSame('foo', $identity->getAccessKeyId());
@@ -244,7 +244,7 @@ final class ContainerCredentialProviderTest extends TestCase
             '{"AccessKeyId":"second","SecretAccessKey":"secret-2"}',
         ));
 
-        $resolver = $this->setupResolver(new ContainerCredentialProvider($httpClient));
+        $resolver = $this->setupResolver(new HttpCredentialProvider($httpClient));
 
         $first = $resolver->resolveIdentity()->unwrap();
         $second = $resolver->resolveIdentity()->unwrap();
@@ -274,7 +274,7 @@ final class ContainerCredentialProviderTest extends TestCase
         ));
         $httpClient->queueResponse(new Response(500, [], ''));
 
-        $resolver = $this->setupResolver(new ContainerCredentialProvider($httpClient));
+        $resolver = $this->setupResolver(new HttpCredentialProvider($httpClient));
 
         $first = $resolver->resolveIdentity()->unwrap();
         $second = $resolver->resolveIdentity()->unwrap();
@@ -299,8 +299,8 @@ final class ContainerCredentialProviderTest extends TestCase
             $client->queueResponse(new Response(500, [], ''));
         }
 
-        $resolverA = $this->setupResolver(new ContainerCredentialProvider($clientA));
-        $resolverB = $this->setupResolver(new ContainerCredentialProvider($clientB));
+        $resolverA = $this->setupResolver(new HttpCredentialProvider($clientA));
+        $resolverB = $this->setupResolver(new HttpCredentialProvider($clientB));
 
         $resolverA->resolveIdentity()->unwrap();
         $resolverB->resolveIdentity()->unwrap();
@@ -319,7 +319,7 @@ final class ContainerCredentialProviderTest extends TestCase
     {
         putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=http://example.com/credentials');
 
-        $resolver = $this->setupResolver(new ContainerCredentialProvider(new MockHttpClient()));
+        $resolver = $this->setupResolver(new HttpCredentialProvider(new MockHttpClient()));
 
         $this->expectException(NonRecoverableIdentityException::class);
         $resolver->resolveIdentity();
@@ -330,7 +330,7 @@ final class ContainerCredentialProviderTest extends TestCase
         putenv('AWS_CONTAINER_CREDENTIALS_FULL_URI=http://127.0.0.1/credentials');
         putenv('AWS_CONTAINER_AUTHORIZATION_TOKEN=container-token');
 
-        $resolver = $this->setupResolver(new ContainerCredentialProvider(new MockHttpClient()));
+        $resolver = $this->setupResolver(new HttpCredentialProvider(new MockHttpClient()));
 
         \ob_start();
         \var_dump($resolver);
@@ -344,7 +344,7 @@ final class ContainerCredentialProviderTest extends TestCase
     /**
      * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
      */
-    private function setupResolver(ContainerCredentialProvider $provider): IdentityResolverInterface
+    private function setupResolver(HttpCredentialProvider $provider): IdentityResolverInterface
     {
         /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
@@ -374,7 +374,7 @@ final class ContainerCredentialProviderTest extends TestCase
             sprintf('{"AccessKeyId":"second","SecretAccessKey":"secret-2","Expiration":"%s"}', $farExpiry),
         ));
 
-        $provider = $this->setupResolver(new ContainerCredentialProvider($httpClient, 300));
+        $provider = $this->setupResolver(new HttpCredentialProvider($httpClient, 300));
 
         $first = $provider->resolveIdentity()->unwrap();
         $second = $provider->resolveIdentity()->unwrap();
@@ -395,7 +395,7 @@ final class ContainerCredentialProviderTest extends TestCase
             '{"Code":"TokenNotFound"}',
         ));
 
-        $provider = new ContainerCredentialProvider($httpClient);
+        $provider = new HttpCredentialProvider($httpClient);
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionCode(401);
@@ -410,7 +410,7 @@ final class ContainerCredentialProviderTest extends TestCase
         $httpClient = new MockHttpClient();
         $httpClient->queueResponse(new Response(429, [], 'rate limited'));
 
-        $provider = new ContainerCredentialProvider($httpClient);
+        $provider = new HttpCredentialProvider($httpClient);
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionCode(429);

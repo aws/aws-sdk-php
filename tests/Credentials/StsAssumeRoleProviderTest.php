@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Credentials;
 
-use Aws\Core\Credentials\Provider\ContainerCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Core\Credentials\Provider\SsoSessionProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Services\Sts\Input\AssumeRoleRequest;
@@ -354,7 +354,7 @@ region = us-east-1
 credential_source = EcsContainer
 CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
-        }, new ContainerCredentialProvider($httpClient));
+        }, new HttpCredentialProvider($httpClient));
 
         $identity = $provider->resolveIdentity()->unwrap();
 
@@ -606,7 +606,7 @@ CFG;
     private function providerForConfig(
         string $config,
         ?callable $factory = null,
-        ?ContainerCredentialProvider $containerCredentialProvider = null,
+        ?HttpCredentialProvider $httpCredentialProvider = null,
         ?SsoSessionProvider $ssoSessionProvider = null,
     ): IdentityResolverInterface
     {
@@ -615,7 +615,7 @@ CFG;
 
         $provider = new StsAssumeRoleProvider(
             $factory,
-            containerCredentialProvider: $containerCredentialProvider,
+            httpCredentialProvider: $httpCredentialProvider,
             ssoSessionProvider: $ssoSessionProvider,
         );
         /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
