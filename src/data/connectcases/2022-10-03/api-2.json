@@ -1461,9 +1461,9 @@
     },
     "CaseRuleIdentifier":{
       "type":"structure",
-      "required":["id"],
       "members":{
-        "id":{"shape":"CaseRuleId"}
+        "id":{"shape":"CaseRuleId"},
+        "name":{"shape":"CaseRuleName"}
       }
     },
     "CaseRuleIdentifierList":{
@@ -1641,11 +1641,7 @@
     },
     "CreateCaseRequest":{
       "type":"structure",
-      "required":[
-        "domainId",
-        "templateId",
-        "fields"
-      ],
+      "required":["domainId"],
       "members":{
         "domainId":{
           "shape":"DomainId",
@@ -1659,7 +1655,11 @@
           "idempotencyToken":true
         },
         "performedBy":{"shape":"UserUnion"},
-        "tags":{"shape":"MutableTags"}
+        "tags":{"shape":"MutableTags"},
+        "customerId":{"shape":"CustomerProfileArn"},
+        "title":{"shape":"CaseTitle"},
+        "status":{"shape":"CaseStatus"},
+        "templateName":{"shape":"TemplateName"}
       }
     },
     "CreateCaseRequestClientTokenString":{
@@ -1812,7 +1812,12 @@
         },
         "type":{"shape":"RelatedItemType"},
         "content":{"shape":"RelatedItemInputContent"},
-        "performedBy":{"shape":"UserUnion"}
+        "performedBy":{"shape":"UserUnion"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "CreateRelatedItemResponse":{
@@ -1952,6 +1957,11 @@
           "shape":"CaseId",
           "location":"uri",
           "locationName":"caseId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -1975,6 +1985,11 @@
           "shape":"CaseRuleId",
           "location":"uri",
           "locationName":"caseRuleId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -2013,6 +2028,11 @@
           "shape":"FieldId",
           "location":"uri",
           "locationName":"fieldId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -2036,6 +2056,11 @@
           "shape":"LayoutId",
           "location":"uri",
           "locationName":"layoutId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -2065,6 +2090,11 @@
           "shape":"RelatedItemId",
           "location":"uri",
           "locationName":"relatedItemId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -2088,6 +2118,11 @@
           "shape":"TemplateId",
           "location":"uri",
           "locationName":"templateId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -2231,9 +2266,9 @@
     },
     "FieldIdentifier":{
       "type":"structure",
-      "required":["id"],
       "members":{
-        "id":{"shape":"FieldId"}
+        "id":{"shape":"FieldId"},
+        "name":{"shape":"FieldName"}
       }
     },
     "FieldIdentifierList":{
@@ -2250,9 +2285,9 @@
     },
     "FieldItem":{
       "type":"structure",
-      "required":["id"],
       "members":{
-        "id":{"shape":"FieldId"}
+        "id":{"shape":"FieldId"},
+        "name":{"shape":"FieldName"}
       }
     },
     "FieldName":{
@@ -2351,13 +2386,11 @@
     },
     "FieldValue":{
       "type":"structure",
-      "required":[
-        "id",
-        "value"
-      ],
+      "required":["value"],
       "members":{
         "id":{"shape":"FieldId"},
-        "value":{"shape":"FieldValueUnion"}
+        "value":{"shape":"FieldValueUnion"},
+        "name":{"shape":"FieldName"}
       }
     },
     "FieldValueInput":{
@@ -2488,8 +2521,7 @@
       "type":"structure",
       "required":[
         "caseId",
-        "domainId",
-        "fields"
+        "domainId"
       ],
       "members":{
         "caseId":{
@@ -2503,14 +2535,19 @@
           "locationName":"domainId"
         },
         "fields":{"shape":"GetCaseRequestFieldsList"},
-        "nextToken":{"shape":"NextToken"}
+        "nextToken":{"shape":"NextToken"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "GetCaseRequestFieldsList":{
       "type":"list",
       "member":{"shape":"FieldIdentifier"},
       "max":220,
-      "min":1
+      "min":0
     },
     "GetCaseResponse":{
       "type":"structure",
@@ -2519,17 +2556,11 @@
         "templateId"
       ],
       "members":{
-        "fields":{"shape":"GetCaseResponseFieldsList"},
+        "fields":{"shape":"FieldValueList"},
         "templateId":{"shape":"TemplateId"},
         "nextToken":{"shape":"NextToken"},
         "tags":{"shape":"Tags"}
       }
-    },
-    "GetCaseResponseFieldsList":{
-      "type":"list",
-      "member":{"shape":"FieldValue"},
-      "max":220,
-      "min":0
     },
     "GetCaseRuleResponse":{
       "type":"structure",
@@ -2619,6 +2650,11 @@
           "shape":"LayoutId",
           "location":"uri",
           "locationName":"layoutId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -2685,6 +2721,11 @@
           "shape":"TemplateId",
           "location":"uri",
           "locationName":"templateId"
+        },
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
         }
       }
     },
@@ -2728,6 +2769,13 @@
       "max":500,
       "min":1
     },
+    "IdentifierType":{
+      "type":"string",
+      "enum":[
+        "ID",
+        "NAME"
+      ]
+    },
     "Integer":{
       "type":"integer",
       "box":true
@@ -2760,7 +2808,8 @@
     "LayoutConfiguration":{
       "type":"structure",
       "members":{
-        "defaultLayout":{"shape":"LayoutId"}
+        "defaultLayout":{"shape":"LayoutId"},
+        "defaultLayoutName":{"shape":"LayoutName"}
       }
     },
     "LayoutContent":{
@@ -3283,9 +3332,9 @@
     },
     "RequiredField":{
       "type":"structure",
-      "required":["fieldId"],
       "members":{
-        "fieldId":{"shape":"FieldId"}
+        "fieldId":{"shape":"FieldId"},
+        "name":{"shape":"FieldName"}
       }
     },
     "RequiredFieldList":{
@@ -3500,7 +3549,12 @@
         },
         "maxResults":{"shape":"SearchRelatedItemsRequestMaxResultsInteger"},
         "nextToken":{"shape":"NextToken"},
-        "filters":{"shape":"SearchRelatedItemsRequestFiltersList"}
+        "filters":{"shape":"SearchRelatedItemsRequestFiltersList"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "SearchRelatedItemsRequestFiltersList":{
@@ -3610,7 +3664,7 @@
     "SlaFieldValueUnionList":{
       "type":"list",
       "member":{"shape":"FieldValueUnion"},
-      "max":1,
+      "max":50,
       "min":1
     },
     "SlaFilter":{
@@ -3631,6 +3685,7 @@
         "name":{"shape":"SlaName"},
         "type":{"shape":"SlaType"},
         "fieldId":{"shape":"FieldId"},
+        "fieldName":{"shape":"FieldName"},
         "targetFieldValues":{"shape":"SlaFieldValueUnionList"},
         "targetSlaMinutes":{"shape":"TargetSlaMinutes"}
       }
@@ -3924,8 +3979,7 @@
       "type":"structure",
       "required":[
         "domainId",
-        "caseId",
-        "fields"
+        "caseId"
       ],
       "members":{
         "domainId":{
@@ -3939,7 +3993,15 @@
           "locationName":"caseId"
         },
         "fields":{"shape":"UpdateCaseRequestFieldsList"},
-        "performedBy":{"shape":"UserUnion"}
+        "performedBy":{"shape":"UserUnion"},
+        "customerId":{"shape":"CustomerProfileArn"},
+        "title":{"shape":"CaseTitle"},
+        "status":{"shape":"CaseStatus"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "UpdateCaseRequestFieldsList":{
@@ -3971,7 +4033,12 @@
         },
         "name":{"shape":"CaseRuleName"},
         "description":{"shape":"CaseRuleDescription"},
-        "rule":{"shape":"CaseRuleDetails"}
+        "rule":{"shape":"CaseRuleDetails"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "UpdateCaseRuleResponse":{
@@ -3997,7 +4064,12 @@
         },
         "name":{"shape":"FieldName"},
         "description":{"shape":"FieldDescription"},
-        "attributes":{"shape":"FieldAttributes"}
+        "attributes":{"shape":"FieldAttributes"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "UpdateFieldResponse":{
@@ -4022,7 +4094,12 @@
           "locationName":"layoutId"
         },
         "name":{"shape":"LayoutName"},
-        "content":{"shape":"LayoutContent"}
+        "content":{"shape":"LayoutContent"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "UpdateLayoutResponse":{
@@ -4054,7 +4131,12 @@
           "locationName":"relatedItemId"
         },
         "content":{"shape":"RelatedItemUpdateContent"},
-        "performedBy":{"shape":"UserUnion"}
+        "performedBy":{"shape":"UserUnion"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "UpdateRelatedItemResponse":{
@@ -4100,7 +4182,12 @@
         "requiredFields":{"shape":"RequiredFieldList"},
         "status":{"shape":"TemplateStatus"},
         "rules":{"shape":"TemplateCaseRuleList"},
-        "tagPropagationConfigurations":{"shape":"TagPropagationConfigurationList"}
+        "tagPropagationConfigurations":{"shape":"TagPropagationConfigurationList"},
+        "identifierType":{
+          "shape":"IdentifierType",
+          "location":"querystring",
+          "locationName":"identifierType"
+        }
       }
     },
     "UpdateTemplateResponse":{

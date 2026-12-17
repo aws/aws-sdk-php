@@ -326,6 +326,10 @@
       "min":1,
       "pattern":"arn:.+"
     },
+    "Boolean":{
+      "type":"boolean",
+      "box":true
+    },
     "BypassPolicyLockoutSafetyCheck":{
       "type":"boolean",
       "box":true
@@ -959,7 +963,8 @@
       "type":"structure",
       "members":{
         "witnessRegion":{"shape":"Region"},
-        "clusters":{"shape":"ClusterArnList"}
+        "clusters":{"shape":"ClusterArnList"},
+        "multiRegionEnabled":{"shape":"Boolean"}
       }
     },
     "NextToken":{"type":"string"},

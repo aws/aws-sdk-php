@@ -188,6 +188,7 @@
         "AccountAssignmentForPrincipal$AccountId": "<p>The account ID number of the Amazon Web Services account.</p>",
         "AccountList$member": null,
         "Application$ApplicationAccount": "<p>The Amazon Web Services account ID number of the application.</p>",
+        "DelegatedAdministratorList$member": null,
         "DescribeApplicationResponse$ApplicationAccount": "<p>The account ID.</p>",
         "DescribeInstanceResponse$OwnerAccountId": "<p>The identifier of the Amazon Web Services account for which the instance was created.</p>",
         "InstanceMetadata$OwnerAccountId": "<p>The Amazon Web Services account ID number of the owner of the Identity Center instance.</p>",
@@ -548,6 +549,12 @@
         "PermissionSetProvisioningStatus$CreatedDate": "<p>The date that the permission set was created.</p>",
         "PermissionSetProvisioningStatusMetadata$CreatedDate": "<p>The date that the permission set was created.</p>",
         "RegionMetadata$AddedDate": "<p>The timestamp when the Region was added to the IAM Identity Center instance. For the primary Region, this is the instance creation time.</p>"
+      }
+    },
+    "DelegatedAdministratorList": {
+      "base": null,
+      "refs": {
+        "DescribeInstanceResponse$DelegatedAdministrators": "<p>The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.</p>"
       }
     },
     "DeleteAccountAssignmentRequest": {

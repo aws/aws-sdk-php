@@ -119,6 +119,7 @@ use Aws\AwsClient;
  *         autoScalingGroupProcessesToSuspend?: list<'AZRebalance'|'InstanceRefresh'|'ScheduledActions'|'Terminate'>,
  *         ...,
  *     },
+ *     priority?: 'EXPEDITED'|'NORMAL',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createDeploymentAsync(array $args = [])
@@ -162,6 +163,7 @@ use Aws\AwsClient;
  *         autoScalingGroupProcessesToSuspend?: list<'AZRebalance'|'InstanceRefresh'|'ScheduledActions'|'Terminate'>,
  *         ...,
  *     },
+ *     priority?: 'EXPEDITED'|'NORMAL',
  *     ...,
  * } $args = [])
  * @method \Aws\Result createDeploymentConfig(array $args = [])
@@ -249,6 +251,7 @@ use Aws\AwsClient;
  *         autoScalingGroupProcessesToSuspend?: list<'AZRebalance'|'InstanceRefresh'|'ScheduledActions'|'Terminate'>,
  *         ...,
  *     },
+ *     deploymentQueue?: array{status?: 'DISABLED'|'ENABLED', ...},
  *     terminationHookEnabled?: bool,
  *     ...,
  * } $args = [])
@@ -299,6 +302,7 @@ use Aws\AwsClient;
  *         autoScalingGroupProcessesToSuspend?: list<'AZRebalance'|'InstanceRefresh'|'ScheduledActions'|'Terminate'>,
  *         ...,
  *     },
+ *     deploymentQueue?: array{status?: 'DISABLED'|'ENABLED', ...},
  *     terminationHookEnabled?: bool,
  *     ...,
  * } $args = [])
@@ -621,6 +625,7 @@ use Aws\AwsClient;
  *         autoScalingGroupProcessesToSuspend?: list<'AZRebalance'|'InstanceRefresh'|'ScheduledActions'|'Terminate'>,
  *         ...,
  *     },
+ *     deploymentQueue?: array{status?: 'DISABLED'|'ENABLED', ...},
  *     terminationHookEnabled?: bool,
  *     ...,
  * } $args = [])
@@ -671,6 +676,7 @@ use Aws\AwsClient;
  *         autoScalingGroupProcessesToSuspend?: list<'AZRebalance'|'InstanceRefresh'|'ScheduledActions'|'Terminate'>,
  *         ...,
  *     },
+ *     deploymentQueue?: array{status?: 'DISABLED'|'ENABLED', ...},
  *     terminationHookEnabled?: bool,
  *     ...,
  * } $args = [])

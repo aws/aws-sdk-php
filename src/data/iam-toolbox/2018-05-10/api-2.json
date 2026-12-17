@@ -6,7 +6,7 @@
     "endpointPrefix":"iam-toolbox",
     "protocol":"rest-json",
     "protocols":["rest-json"],
-    "serviceFullName":"IAM Toolbox (Preview)",
+    "serviceFullName":"IAM Toolbox",
     "serviceId":"IAM Toolbox",
     "signatureVersion":"v4",
     "signingName":"iam",
@@ -46,6 +46,22 @@
         {"shape":"InternalServerException"}
       ],
       "readonly":true
+    },
+    "TestRequestAuthorizationPolicies":{
+      "name":"TestRequestAuthorizationPolicies",
+      "http":{
+        "method":"POST",
+        "requestUri":"/authorization-details/{authorizationId}/test",
+        "responseCode":200
+      },
+      "input":{"shape":"TestRequestAuthorizationPoliciesInput"},
+      "output":{"shape":"TestRequestAuthorizationPoliciesOutput"},
+      "errors":[
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ValidationException"},
+        {"shape":"InternalServerException"}
+      ]
     }
   },
   "shapes":{
@@ -269,6 +285,23 @@
       "type":"list",
       "member":{"shape":"PolicyInfo"}
     },
+    "PolicyOverride":{
+      "type":"structure",
+      "required":[
+        "policyUri",
+        "policyDocument"
+      ],
+      "members":{
+        "policyUri":{"shape":"PolicyUri"},
+        "policyDocument":{"shape":"Document"}
+      }
+    },
+    "PolicyOverrideList":{
+      "type":"list",
+      "member":{"shape":"PolicyOverride"},
+      "max":10,
+      "min":1
+    },
     "PolicySource":{
       "type":"map",
       "key":{"shape":"String"},
@@ -315,6 +348,32 @@
       ]
     },
     "String":{"type":"string"},
+    "TestRequestAuthorizationPoliciesInput":{
+      "type":"structure",
+      "required":[
+        "authorizationId",
+        "policyOverrides"
+      ],
+      "members":{
+        "authorizationId":{
+          "shape":"AuthorizationId",
+          "location":"uri",
+          "locationName":"authorizationId"
+        },
+        "policyOverrides":{"shape":"PolicyOverrideList"}
+      }
+    },
+    "TestRequestAuthorizationPoliciesOutput":{
+      "type":"structure",
+      "required":[
+        "requestContext",
+        "evaluations"
+      ],
+      "members":{
+        "requestContext":{"shape":"AuthorizationContext"},
+        "evaluations":{"shape":"Evaluations"}
+      }
+    },
     "ValidationException":{
       "type":"structure",
       "required":["message"],

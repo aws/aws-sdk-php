@@ -44,7 +44,7 @@
     "RegisterOnPremisesInstance": "<p>Registers an on-premises instance.</p> <note> <p>Only one IAM ARN (an IAM session ARN or IAM user ARN) is supported in the request. You cannot use both.</p> </note>",
     "RemoveTagsFromOnPremisesInstances": "<p>Removes one or more tags from one or more on-premises instances.</p>",
     "SkipWaitTimeForInstanceTermination": "<p>In a blue/green deployment, overrides any specified wait time and starts terminating instances immediately after the traffic routing is complete.</p>",
-    "StopDeployment": "<p>Attempts to stop an ongoing deployment.</p>",
+    "StopDeployment": "<p>Attempts to stop an ongoing deployment, or a deployment that is waiting to start.</p>",
     "TagResource": "<p> Associates the list of tags in the input <code>Tags</code> parameter with the resource identified by the <code>ResourceArn</code> input parameter. </p>",
     "UntagResource": "<p> Disassociates a resource from a list of tags. The resource is identified by the <code>ResourceArn</code> input parameter. The tags are identified by the list of keys in the <code>TagKeys</code> input parameter. </p>",
     "UpdateApplication": "<p>Changes the name of an application.</p>",
@@ -596,6 +596,7 @@
         "ContinueDeploymentInput$deploymentId": "<p> The unique ID of a blue/green deployment for which you want to start rerouting traffic to the replacement environment. </p>",
         "CreateDeploymentOutput$deploymentId": "<p> The unique ID of a deployment. </p>",
         "DeploymentInfo$deploymentId": "<p> The unique ID of a deployment. </p>",
+        "DeploymentWaitInfo$waitingBehindDeploymentId": "<p>The ID of the deployment that this deployment is waiting behind. It can be a deployment that CodeDeploy created in your account, such as a rollback or an update of outdated instances. Deployments that Amazon EC2 Auto Scaling starts never block a waiting deployment, so they never appear here. Absent when no deployment is running in the deployment group.</p>",
         "DeploymentsList$member": null,
         "ECSTarget$deploymentId": "<p> The unique ID of a deployment. </p>",
         "GetDeploymentInput$deploymentId": "<p> The unique ID of a deployment associated with the user or Amazon Web Services account. </p>",
@@ -631,7 +632,7 @@
       "refs": {}
     },
     "DeploymentLimitExceededException": {
-      "base": "<p>The number of allowed deployments was exceeded.</p>",
+      "base": "<p>The number of allowed deployments was exceeded.</p> <p>On a deployment group that uses deployment queuing, only one deployment that you create can wait at a time. Rollbacks and updates of outdated instances wait separately and start first. A new deployment is rejected with this exception if another deployment is already waiting, unless its <code>priority</code> is <code>EXPEDITED</code>. The error message names the waiting deployment.</p>",
       "refs": {}
     },
     "DeploymentMode": {
@@ -655,6 +656,27 @@
       "base": "<p>Information about the deployment status of the instances in the deployment.</p>",
       "refs": {
         "DeploymentInfo$deploymentOverview": "<p>A summary of the deployment status of the instances in the deployment.</p>"
+      }
+    },
+    "DeploymentPriority": {
+      "base": "<p>The priority of a deployment. Valid values are <code>NORMAL</code> (the default) and <code>EXPEDITED</code>.</p>",
+      "refs": {
+        "CreateDeploymentInput$priority": "<p>The priority of the deployment. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. Values are case-sensitive. If you don't specify a priority, <code>NORMAL</code> is used. Any other value is rejected with an <code>InvalidInputException</code>.</p> <p>To create an <code>EXPEDITED</code> deployment on any deployment group, you need permission for <code>codedeploy:StopDeployment</code> on that deployment group, because an expedited deployment can stop a waiting deployment. Without it, the request fails with an <code>AccessDeniedException</code>.</p> <p>On a deployment group that uses deployment queuing, an <code>EXPEDITED</code> deployment replaces the deployment that is waiting, regardless of who created it. The replaced deployment ends with status <code>Stopped</code> and error code <code>DEPLOYMENT_PREEMPTED</code>. Rollbacks are never replaced. On other deployment groups, the priority has no effect.</p>",
+        "DeploymentInfo$priority": "<p>The priority from the <code>CreateDeployment</code> request. Valid values are <code>NORMAL</code> and <code>EXPEDITED</code>. If the request didn't specify a priority, the value is <code>NORMAL</code>. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.</p>"
+      }
+    },
+    "DeploymentQueue": {
+      "base": "<p>Information about deployment queuing for the deployment group.</p>",
+      "refs": {
+        "CreateDeploymentGroupInput$deploymentQueue": "<p>Information about deployment queuing for the deployment group.</p>",
+        "DeploymentGroupInfo$deploymentQueue": "<p>Information about deployment queuing for the deployment group.</p>",
+        "UpdateDeploymentGroupInput$deploymentQueue": "<p>Information about deployment queuing for the deployment group.</p>"
+      }
+    },
+    "DeploymentQueueStatus": {
+      "base": "<p>Indicates whether deployment queuing is turned on for a deployment group. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>",
+      "refs": {
+        "DeploymentQueue$status": "<p>Indicates whether deployment queuing is turned on for the deployment group. If this option is set to <code>ENABLED</code>, a deployment created while another deployment is in progress waits with status <code>Queued</code> and starts when the deployment group is free. Only one such deployment can wait at a time. If this option is set to <code>DISABLED</code> or is unspecified, a deployment created while another deployment is in progress fails with <code>DeploymentLimitExceededException</code>.</p>"
       }
     },
     "DeploymentReadyAction": {
@@ -733,6 +755,18 @@
       "base": null,
       "refs": {
         "DeploymentStyle$deploymentType": "<p>Indicates whether to run an in-place deployment or a blue/green deployment.</p>"
+      }
+    },
+    "DeploymentWaitInfo": {
+      "base": "<p>Information about a deployment that is waiting to start.</p>",
+      "refs": {
+        "DeploymentInfo$waitInfo": "<p>Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is <code>Queued</code> and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.</p>"
+      }
+    },
+    "DeploymentWaitReason": {
+      "base": "<p>Why a waiting deployment has not started yet. The valid value is <code>TARGET_BUSY</code>. New values might be added. Treat a value you don't recognize as waiting for an unknown reason.</p>",
+      "refs": {
+        "DeploymentWaitInfo$reason": "<p>Why the deployment is waiting. The valid value is:</p> <ul> <li> <p> <code>TARGET_BUSY</code>: Another deployment is running in the deployment group, or the group is reserved for a rollback. The deployment starts when the group is free. Rollbacks start before deployments that you create.</p> </li> </ul> <p>A waiting deployment fails with error code <code>TIMEOUT</code> if it waits longer than the maximum wait time, measured from when it was created. The default is 48 hours. Your account can have a different limit, from 1 hour to 7 days. Rollbacks can wait up to 7 days.</p>"
       }
     },
     "DeploymentWaitType": {
@@ -928,7 +962,7 @@
     "ErrorCode": {
       "base": null,
       "refs": {
-        "ErrorInformation$code": "<p>For more information, see <a href=\"https://docs.aws.amazon.com/codedeploy/latest/userguide/error-codes.html\">Error Codes for CodeDeploy</a> in the <a href=\"https://docs.aws.amazon.com/codedeploy/latest/userguide\">CodeDeploy User Guide</a>.</p> <p>The error code:</p> <ul> <li> <p>APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.</p> </li> <li> <p>DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.</p> </li> <li> <p>HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.</p> </li> <li> <p>HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.</p> </li> <li> <p>IAM_ROLE_MISSING: The service role cannot be accessed.</p> </li> <li> <p>IAM_ROLE_PERMISSIONS: The service role does not have the correct permissions.</p> </li> <li> <p>INTERNAL_ERROR: There was an internal error.</p> </li> <li> <p>NO_EC2_SUBSCRIPTION: The calling account is not subscribed to Amazon EC2.</p> </li> <li> <p>NO_INSTANCES: No instances were specified, or no instances can be found.</p> </li> <li> <p>OVER_MAX_INSTANCES: The maximum number of instances was exceeded.</p> </li> <li> <p>THROTTLED: The operation was throttled because the calling account exceeded the throttling limits of one or more Amazon Web Services services.</p> </li> <li> <p>TIMEOUT: The deployment has timed out.</p> </li> <li> <p>REVISION_MISSING: The revision ID was missing. This error code is most likely raised if the revision is deleted after the deployment is created, but before it is started.</p> </li> </ul>"
+        "ErrorInformation$code": "<p>For more information, see <a href=\"https://docs.aws.amazon.com/codedeploy/latest/userguide/error-codes.html\">Error Codes for CodeDeploy</a> in the <a href=\"https://docs.aws.amazon.com/codedeploy/latest/userguide\">CodeDeploy User Guide</a>.</p> <p>The error code:</p> <ul> <li> <p>APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.</p> </li> <li> <p>DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.</p> </li> <li> <p>DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status <code>Stopped</code>. It didn't change any targets, so no rollback is needed.</p> </li> <li> <p>HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.</p> </li> <li> <p>HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.</p> </li> <li> <p>IAM_ROLE_MISSING: The service role cannot be accessed.</p> </li> <li> <p>IAM_ROLE_PERMISSIONS: The service role does not have the correct permissions.</p> </li> <li> <p>INTERNAL_ERROR: There was an internal error.</p> </li> <li> <p>NO_EC2_SUBSCRIPTION: The calling account is not subscribed to Amazon EC2.</p> </li> <li> <p>NO_INSTANCES: No instances were specified, or no instances can be found.</p> </li> <li> <p>OVER_MAX_INSTANCES: The maximum number of instances was exceeded.</p> </li> <li> <p>THROTTLED: The operation was throttled because the calling account exceeded the throttling limits of one or more Amazon Web Services services.</p> </li> <li> <p>TIMEOUT: The deployment has timed out.</p> </li> <li> <p>REVISION_MISSING: The revision ID was missing. This error code is most likely raised if the revision is deleted after the deployment is created, but before it is started.</p> </li> </ul>"
       }
     },
     "ErrorInformation": {

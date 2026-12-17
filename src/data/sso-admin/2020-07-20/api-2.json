@@ -1861,6 +1861,12 @@
       "member":{"shape":"CustomerManagedPolicyReference"}
     },
     "Date":{"type":"timestamp"},
+    "DelegatedAdministratorList":{
+      "type":"list",
+      "member":{"shape":"AccountId"},
+      "max":1,
+      "min":0
+    },
     "DeleteAccountAssignmentRequest":{
       "type":"structure",
       "required":[
@@ -2157,7 +2163,8 @@
         "Regions":{"shape":"RegionMetadataList"},
         "EncryptionConfigurationDetails":{"shape":"EncryptionConfigurationDetails"},
         "NetworkConfigurationDetails":{"shape":"NetworkConfigurationInfo"},
-        "PermissionSetsEnabled":{"shape":"Boolean"}
+        "PermissionSetsEnabled":{"shape":"Boolean"},
+        "DelegatedAdministrators":{"shape":"DelegatedAdministratorList"}
       }
     },
     "DescribePermissionSetProvisioningStatusRequest":{

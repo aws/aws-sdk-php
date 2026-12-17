@@ -5948,6 +5948,8 @@
       "members":{
         "Domain":{"shape":"string"},
         "Status":{"shape":"DomainStatus"},
+        "StatusReasonCode":{"shape":"StatusReasonCode"},
+        "StatusReason":{"shape":"string"},
         "ServeOn":{"shape":"ServeOn"}
       }
     },
@@ -10661,6 +10663,18 @@
         "Quantity":{"shape":"integer"},
         "Items":{"shape":"StatusCodeList"}
       }
+    },
+    "StatusReasonCode":{
+      "type":"string",
+      "enum":[
+        "domain-control-not-established",
+        "http-only-no-covering-certificate",
+        "http-only-expired-tenant-certificate",
+        "http-only-expired-distribution-certificate",
+        "https-distribution-certificate",
+        "https-tenant-certificate",
+        "not-evaluated"
+      ]
     },
     "StreamingDistribution":{
       "type":"structure",

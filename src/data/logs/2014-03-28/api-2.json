@@ -1286,7 +1286,9 @@
         {"shape":"InvalidParameterException"},
         {"shape":"OperationAbortedException"},
         {"shape":"ServiceUnavailableException"},
-        {"shape":"LimitExceededException"}
+        {"shape":"LimitExceededException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
       ]
     },
     "PutBearerTokenAuthentication":{
@@ -1551,7 +1553,9 @@
         {"shape":"OperationAbortedException"},
         {"shape":"LimitExceededException"},
         {"shape":"ServiceUnavailableException"},
-        {"shape":"InvalidOperationException"}
+        {"shape":"InvalidOperationException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"}
       ]
     },
     "PutSyslogConfiguration":{

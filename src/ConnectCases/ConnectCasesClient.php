@@ -40,13 +40,13 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result batchGetCaseRule(array $args = [])
- * @phpstan-method \Aws\Result batchGetCaseRule(array{domainId?: string, caseRules?: list<array{id?: string, ...}>, ...} $args = [])
+ * @phpstan-method \Aws\Result batchGetCaseRule(array{domainId?: string, caseRules?: list<array{id?: string, name?: string, ...}>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise batchGetCaseRuleAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise batchGetCaseRuleAsync(array{domainId?: string, caseRules?: list<array{id?: string, ...}>, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetCaseRuleAsync(array{domainId?: string, caseRules?: list<array{id?: string, name?: string, ...}>, ...} $args = [])
  * @method \Aws\Result batchGetField(array $args = [])
- * @phpstan-method \Aws\Result batchGetField(array{domainId?: string, fields?: list<array{id?: string, ...}>, ...} $args = [])
+ * @phpstan-method \Aws\Result batchGetField(array{domainId?: string, fields?: list<array{id?: string, name?: string, ...}>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise batchGetFieldAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise batchGetFieldAsync(array{domainId?: string, fields?: list<array{id?: string, ...}>, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise batchGetFieldAsync(array{domainId?: string, fields?: list<array{id?: string, name?: string, ...}>, ...} $args = [])
  * @method \Aws\Result batchPutFieldOptions(array $args = [])
  * @phpstan-method \Aws\Result batchPutFieldOptions(array{
  *     domainId?: string,
@@ -89,20 +89,28 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createCase(array{
  *     domainId?: string,
  *     templateId?: string,
- *     fields?: list<array{id?: string, value?: array, ...}>,
+ *     fields?: list<array{id?: string, value?: array, name?: string, ...}>,
  *     clientToken?: string,
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
  *     tags?: array<string, string>,
+ *     customerId?: string,
+ *     title?: string,
+ *     status?: string,
+ *     templateName?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createCaseAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createCaseAsync(array{
  *     domainId?: string,
  *     templateId?: string,
- *     fields?: list<array{id?: string, value?: array, ...}>,
+ *     fields?: list<array{id?: string, value?: array, name?: string, ...}>,
  *     clientToken?: string,
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
  *     tags?: array<string, string>,
+ *     customerId?: string,
+ *     title?: string,
+ *     status?: string,
+ *     templateName?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createCaseRule(array $args = [])
@@ -182,6 +190,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createRelatedItemAsync(array $args = [])
@@ -199,6 +208,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \Aws\Result createTemplate(array $args = [])
@@ -206,8 +216,8 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     name?: string,
  *     description?: string,
- *     layoutConfiguration?: array{defaultLayout?: string, ...},
- *     requiredFields?: list<array{fieldId?: string, ...}>,
+ *     layoutConfiguration?: array{defaultLayout?: string, defaultLayoutName?: string, ...},
+ *     requiredFields?: list<array{fieldId?: string, name?: string, ...}>,
  *     status?: 'Active'|'Inactive',
  *     rules?: list<array{caseRuleId?: string, fieldId?: string, ...}>,
  *     tagPropagationConfigurations?: list<array{resourceType?: 'Cases', tagMap?: array<string, string>, ...}>,
@@ -218,45 +228,59 @@ use Aws\AwsClient;
  *     domainId?: string,
  *     name?: string,
  *     description?: string,
- *     layoutConfiguration?: array{defaultLayout?: string, ...},
- *     requiredFields?: list<array{fieldId?: string, ...}>,
+ *     layoutConfiguration?: array{defaultLayout?: string, defaultLayoutName?: string, ...},
+ *     requiredFields?: list<array{fieldId?: string, name?: string, ...}>,
  *     status?: 'Active'|'Inactive',
  *     rules?: list<array{caseRuleId?: string, fieldId?: string, ...}>,
  *     tagPropagationConfigurations?: list<array{resourceType?: 'Cases', tagMap?: array<string, string>, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result deleteCase(array $args = [])
- * @phpstan-method \Aws\Result deleteCase(array{domainId?: string, caseId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result deleteCase(array{domainId?: string, caseId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteCaseAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise deleteCaseAsync(array{domainId?: string, caseId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteCaseAsync(array{domainId?: string, caseId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result deleteCaseRule(array $args = [])
- * @phpstan-method \Aws\Result deleteCaseRule(array{domainId?: string, caseRuleId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result deleteCaseRule(array{domainId?: string, caseRuleId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteCaseRuleAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise deleteCaseRuleAsync(array{domainId?: string, caseRuleId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteCaseRuleAsync(array{domainId?: string, caseRuleId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result deleteDomain(array $args = [])
  * @phpstan-method \Aws\Result deleteDomain(array{domainId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteDomainAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteDomainAsync(array{domainId?: string, ...} $args = [])
  * @method \Aws\Result deleteField(array $args = [])
- * @phpstan-method \Aws\Result deleteField(array{domainId?: string, fieldId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result deleteField(array{domainId?: string, fieldId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteFieldAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise deleteFieldAsync(array{domainId?: string, fieldId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteFieldAsync(array{domainId?: string, fieldId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result deleteLayout(array $args = [])
- * @phpstan-method \Aws\Result deleteLayout(array{domainId?: string, layoutId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result deleteLayout(array{domainId?: string, layoutId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteLayoutAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise deleteLayoutAsync(array{domainId?: string, layoutId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteLayoutAsync(array{domainId?: string, layoutId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result deleteRelatedItem(array $args = [])
- * @phpstan-method \Aws\Result deleteRelatedItem(array{domainId?: string, caseId?: string, relatedItemId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result deleteRelatedItem(array{domainId?: string, caseId?: string, relatedItemId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteRelatedItemAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise deleteRelatedItemAsync(array{domainId?: string, caseId?: string, relatedItemId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteRelatedItemAsync(array{domainId?: string, caseId?: string, relatedItemId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result deleteTemplate(array $args = [])
- * @phpstan-method \Aws\Result deleteTemplate(array{domainId?: string, templateId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result deleteTemplate(array{domainId?: string, templateId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteTemplateAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise deleteTemplateAsync(array{domainId?: string, templateId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteTemplateAsync(array{domainId?: string, templateId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result getCase(array $args = [])
- * @phpstan-method \Aws\Result getCase(array{caseId?: string, domainId?: string, fields?: list<array{id?: string, ...}>, nextToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result getCase(array{
+ *     caseId?: string,
+ *     domainId?: string,
+ *     fields?: list<array{id?: string, name?: string, ...}>,
+ *     nextToken?: string,
+ *     identifierType?: 'ID'|'NAME',
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise getCaseAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise getCaseAsync(array{caseId?: string, domainId?: string, fields?: list<array{id?: string, ...}>, nextToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getCaseAsync(array{
+ *     caseId?: string,
+ *     domainId?: string,
+ *     fields?: list<array{id?: string, name?: string, ...}>,
+ *     nextToken?: string,
+ *     identifierType?: 'ID'|'NAME',
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result getCaseAuditEvents(array $args = [])
  * @phpstan-method \Aws\Result getCaseAuditEvents(array{caseId?: string, domainId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getCaseAuditEventsAsync(array $args = [])
@@ -270,17 +294,17 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise getDomainAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getDomainAsync(array{domainId?: string, ...} $args = [])
  * @method \Aws\Result getLayout(array $args = [])
- * @phpstan-method \Aws\Result getLayout(array{domainId?: string, layoutId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result getLayout(array{domainId?: string, layoutId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getLayoutAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise getLayoutAsync(array{domainId?: string, layoutId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getLayoutAsync(array{domainId?: string, layoutId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result getMergeCasesStatus(array $args = [])
  * @phpstan-method \Aws\Result getMergeCasesStatus(array{domainId?: string, caseId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getMergeCasesStatusAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getMergeCasesStatusAsync(array{domainId?: string, caseId?: string, ...} $args = [])
  * @method \Aws\Result getTemplate(array $args = [])
- * @phpstan-method \Aws\Result getTemplate(array{domainId?: string, templateId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result getTemplate(array{domainId?: string, templateId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getTemplateAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise getTemplateAsync(array{domainId?: string, templateId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getTemplateAsync(array{domainId?: string, templateId?: string, identifierType?: 'ID'|'NAME', ...} $args = [])
  * @method \Aws\Result listCaseRules(array $args = [])
  * @phpstan-method \Aws\Result listCaseRules(array{domainId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listCaseRulesAsync(array $args = [])
@@ -366,7 +390,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     sorts?: list<array{fieldId?: string, sortOrder?: 'Asc'|'Desc', ...}>,
- *     fields?: list<array{id?: string, ...}>,
+ *     fields?: list<array{id?: string, name?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise searchCasesAsync(array $args = [])
@@ -392,7 +416,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     sorts?: list<array{fieldId?: string, sortOrder?: 'Asc'|'Desc', ...}>,
- *     fields?: list<array{id?: string, ...}>,
+ *     fields?: list<array{id?: string, name?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result searchRelatedItems(array $args = [])
@@ -402,6 +426,7 @@ use Aws\AwsClient;
  *     maxResults?: int,
  *     nextToken?: string,
  *     filters?: list<array{contact?: array, comment?: array, file?: array, sla?: array, connectCase?: array, custom?: array, ...}>,
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise searchRelatedItemsAsync(array $args = [])
@@ -411,6 +436,7 @@ use Aws\AwsClient;
  *     maxResults?: int,
  *     nextToken?: string,
  *     filters?: list<array{contact?: array, comment?: array, file?: array, sla?: array, connectCase?: array, custom?: array, ...}>,
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \Aws\Result startMergeCases(array $args = [])
@@ -445,16 +471,24 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateCase(array{
  *     domainId?: string,
  *     caseId?: string,
- *     fields?: list<array{id?: string, value?: array, ...}>,
+ *     fields?: list<array{id?: string, value?: array, name?: string, ...}>,
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
+ *     customerId?: string,
+ *     title?: string,
+ *     status?: string,
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateCaseAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise updateCaseAsync(array{
  *     domainId?: string,
  *     caseId?: string,
- *     fields?: list<array{id?: string, value?: array, ...}>,
+ *     fields?: list<array{id?: string, value?: array, name?: string, ...}>,
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
+ *     customerId?: string,
+ *     title?: string,
+ *     status?: string,
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateCaseRule(array $args = [])
@@ -469,6 +503,7 @@ use Aws\AwsClient;
  *         hidden?: array{defaultValue?: bool, conditions?: list<array>, ...},
  *         ...,
  *     },
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateCaseRuleAsync(array $args = [])
@@ -483,6 +518,7 @@ use Aws\AwsClient;
  *         hidden?: array{defaultValue?: bool, conditions?: list<array>, ...},
  *         ...,
  *     },
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateField(array $args = [])
@@ -492,6 +528,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     description?: string,
  *     attributes?: array{text?: array{isMultiline?: bool, ...}, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateFieldAsync(array $args = [])
@@ -501,6 +538,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     description?: string,
  *     attributes?: array{text?: array{isMultiline?: bool, ...}, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateLayout(array $args = [])
@@ -509,6 +547,7 @@ use Aws\AwsClient;
  *     layoutId?: string,
  *     name?: string,
  *     content?: array{basic?: array{topPanel?: array, moreInfo?: array, ...}, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateLayoutAsync(array $args = [])
@@ -517,6 +556,7 @@ use Aws\AwsClient;
  *     layoutId?: string,
  *     name?: string,
  *     content?: array{basic?: array{topPanel?: array, moreInfo?: array, ...}, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateRelatedItem(array $args = [])
@@ -531,6 +571,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateRelatedItemAsync(array $args = [])
@@ -545,6 +586,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     performedBy?: array{userArn?: string, customEntity?: string, ...},
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateTemplate(array $args = [])
@@ -553,11 +595,12 @@ use Aws\AwsClient;
  *     templateId?: string,
  *     name?: string,
  *     description?: string,
- *     layoutConfiguration?: array{defaultLayout?: string, ...},
- *     requiredFields?: list<array{fieldId?: string, ...}>,
+ *     layoutConfiguration?: array{defaultLayout?: string, defaultLayoutName?: string, ...},
+ *     requiredFields?: list<array{fieldId?: string, name?: string, ...}>,
  *     status?: 'Active'|'Inactive',
  *     rules?: list<array{caseRuleId?: string, fieldId?: string, ...}>,
  *     tagPropagationConfigurations?: list<array{resourceType?: 'Cases', tagMap?: array<string, string>, ...}>,
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateTemplateAsync(array $args = [])
@@ -566,11 +609,12 @@ use Aws\AwsClient;
  *     templateId?: string,
  *     name?: string,
  *     description?: string,
- *     layoutConfiguration?: array{defaultLayout?: string, ...},
- *     requiredFields?: list<array{fieldId?: string, ...}>,
+ *     layoutConfiguration?: array{defaultLayout?: string, defaultLayoutName?: string, ...},
+ *     requiredFields?: list<array{fieldId?: string, name?: string, ...}>,
  *     status?: 'Active'|'Inactive',
  *     rules?: list<array{caseRuleId?: string, fieldId?: string, ...}>,
  *     tagPropagationConfigurations?: list<array{resourceType?: 'Cases', tagMap?: array<string, string>, ...}>,
+ *     identifierType?: 'ID'|'NAME',
  *     ...,
  * } $args = [])
  */

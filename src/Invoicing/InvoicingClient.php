@@ -33,7 +33,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \Aws\Result createProcurementPortalPreference(array $args = [])
  * @phpstan-method \Aws\Result createProcurementPortalPreference(array{
- *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'SAP_BUSINESS_NETWORK'|'ZIP',
+ *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'JAGGAER'|'SAP_BUSINESS_NETWORK'|'ZIP',
  *     BuyerDomain?: 'NetworkID',
  *     BuyerIdentifier?: string,
  *     EinvoiceDeliveryEmail?: string,
@@ -72,7 +72,7 @@ use Aws\AwsClient;
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createProcurementPortalPreferenceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createProcurementPortalPreferenceAsync(array{
- *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'SAP_BUSINESS_NETWORK'|'ZIP',
+ *     ProcurementPortalName?: 'COUPA'|'CUSTOM'|'JAGGAER'|'SAP_BUSINESS_NETWORK'|'ZIP',
  *     BuyerDomain?: 'NetworkID',
  *     BuyerIdentifier?: string,
  *     EinvoiceDeliveryEmail?: string,

@@ -1,6 +1,93 @@
 {
   "version": "1.0",
   "examples": {
+    "CreateDistribution": [
+      {
+        "input": {
+          "DistributionConfig": {
+            "CacheTagConfig": {
+              "HeaderName": "x-amz-meta-cache-tag"
+            },
+            "CallerReference": "my-distribution-2025",
+            "Comment": "Distribution with tag invalidation enabled",
+            "DefaultCacheBehavior": {
+              "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+              "TargetOriginId": "myOrigin",
+              "ViewerProtocolPolicy": "redirect-to-https"
+            },
+            "Enabled": true,
+            "Origins": {
+              "Items": [
+                {
+                  "CustomOriginConfig": {
+                    "HTTPPort": 80,
+                    "HTTPSPort": 443,
+                    "OriginProtocolPolicy": "https-only",
+                    "OriginSslProtocols": {
+                      "Items": [
+                        "TLSv1.2"
+                      ],
+                      "Quantity": 1
+                    }
+                  },
+                  "DomainName": "example.com",
+                  "Id": "myOrigin"
+                }
+              ],
+              "Quantity": 1
+            }
+          }
+        },
+        "output": {
+          "Distribution": {
+            "ARN": "arn:aws:cloudfront::123456789012:distribution/E1A2SI6ABUP8J5",
+            "DistributionConfig": {
+              "CacheTagConfig": {
+                "HeaderName": "x-amz-meta-cache-tag"
+              },
+              "CallerReference": "my-distribution-2025",
+              "Comment": "Distribution with tag invalidation enabled",
+              "DefaultCacheBehavior": {
+                "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+                "TargetOriginId": "myOrigin",
+                "ViewerProtocolPolicy": "redirect-to-https"
+              },
+              "Enabled": true,
+              "Origins": {
+                "Items": [
+                  {
+                    "CustomOriginConfig": {
+                      "HTTPPort": 80,
+                      "HTTPSPort": 443,
+                      "OriginProtocolPolicy": "https-only",
+                      "OriginSslProtocols": {
+                        "Items": [
+                          "TLSv1.2"
+                        ],
+                        "Quantity": 1
+                      }
+                    },
+                    "DomainName": "example.com",
+                    "Id": "myOrigin"
+                  }
+                ],
+                "Quantity": 1
+              }
+            },
+            "DomainName": "d111111abcdef8.cloudfront.net",
+            "Id": "E1A2SI6ABUP8J5",
+            "InProgressInvalidationBatches": 0,
+            "LastModifiedTime": "2025-06-15T10:30:00.000Z",
+            "Status": "InProgress"
+          },
+          "ETag": "E2QWRUHEXAMPLE",
+          "Location": "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5"
+        },
+        "description": "The following command creates a CloudFront distribution with CacheTagConfig, which enables cache tag extraction from origin responses for tag-based invalidation.",
+        "id": "example-1",
+        "title": "To create a distribution with cache tag invalidation support"
+      }
+    ],
     "CreateFunction": [
       {
         "input": {
@@ -48,6 +135,86 @@
         "description": "Use the following command to create a function.",
         "id": "example-1",
         "title": "To create a function"
+      }
+    ],
+    "CreateInvalidation": [
+      {
+        "input": {
+          "DistributionId": "E1A2SI6ABUP8J5",
+          "InvalidationBatch": {
+            "CallerReference": "my-mixed-invalidation-2025",
+            "Paths": {
+              "Items": [
+                "/index.html",
+                "#user1",
+                "/images/*",
+                "#product-category:electronics"
+              ],
+              "Quantity": 4
+            }
+          }
+        },
+        "output": {
+          "Invalidation": {
+            "CreateTime": "2025-06-15T12:05:00.000Z",
+            "Id": "I3K1J32QDVZPJL",
+            "InvalidationBatch": {
+              "CallerReference": "my-mixed-invalidation-2025",
+              "Paths": {
+                "Items": [
+                  "/index.html",
+                  "#user1",
+                  "/images/*",
+                  "#product-category:electronics"
+                ],
+                "Quantity": 4
+              }
+            },
+            "Status": "InProgress"
+          },
+          "Location": "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5/invalidation/I3K1J32QDVZPJL"
+        },
+        "description": "The following command creates an invalidation that includes both path items and tag items in the same batch. Path items start with / and tag items start with #.",
+        "id": "example-1",
+        "title": "To create a mixed path and tag invalidation"
+      },
+      {
+        "input": {
+          "DistributionId": "E1A2SI6ABUP8J5",
+          "InvalidationBatch": {
+            "CallerReference": "my-tag-invalidation-2025",
+            "Paths": {
+              "Items": [
+                "#user1",
+                "#product-category:electronics",
+                "#image-version:v2"
+              ],
+              "Quantity": 3
+            }
+          }
+        },
+        "output": {
+          "Invalidation": {
+            "CreateTime": "2025-06-15T12:00:00.000Z",
+            "Id": "I2J0I21PCUYOIK",
+            "InvalidationBatch": {
+              "CallerReference": "my-tag-invalidation-2025",
+              "Paths": {
+                "Items": [
+                  "#user1",
+                  "#product-category:electronics",
+                  "#image-version:v2"
+                ],
+                "Quantity": 3
+              }
+            },
+            "Status": "InProgress"
+          },
+          "Location": "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5/invalidation/I2J0I21PCUYOIK"
+        },
+        "description": "The following command creates an invalidation using cache tags. Tag items are prefixed with # to distinguish them from path items.",
+        "id": "example-2",
+        "title": "To create a tag invalidation"
       }
     ],
     "CreateKeyValueStore": [

@@ -1281,6 +1281,7 @@
         "onPremisesTagSet":{"shape":"OnPremisesTagSet"},
         "tags":{"shape":"TagList"},
         "ec2DeploymentOptions":{"shape":"EC2DeploymentOptions"},
+        "deploymentQueue":{"shape":"DeploymentQueue"},
         "terminationHookEnabled":{"shape":"NullableBoolean"}
       }
     },
@@ -1306,7 +1307,8 @@
         "fileExistsBehavior":{"shape":"FileExistsBehavior"},
         "deploymentMode":{"shape":"DeploymentMode"},
         "overrideAlarmConfiguration":{"shape":"AlarmConfiguration"},
-        "ec2DeploymentOptions":{"shape":"EC2DeploymentOptions"}
+        "ec2DeploymentOptions":{"shape":"EC2DeploymentOptions"},
+        "priority":{"shape":"DeploymentPriority"}
       }
     },
     "CreateDeploymentOutput":{
@@ -1481,6 +1483,7 @@
         "computePlatform":{"shape":"ComputePlatform"},
         "ecsServices":{"shape":"ECSServiceList"},
         "ec2DeploymentOptions":{"shape":"EC2DeploymentOptions"},
+        "deploymentQueue":{"shape":"DeploymentQueue"},
         "terminationHookEnabled":{"shape":"Boolean"}
       }
     },
@@ -1548,7 +1551,9 @@
         "externalId":{"shape":"ExternalId"},
         "relatedDeployments":{"shape":"RelatedDeployments"},
         "overrideAlarmConfiguration":{"shape":"AlarmConfiguration"},
-        "ec2DeploymentOptions":{"shape":"EC2DeploymentOptions"}
+        "ec2DeploymentOptions":{"shape":"EC2DeploymentOptions"},
+        "waitInfo":{"shape":"DeploymentWaitInfo"},
+        "priority":{"shape":"DeploymentPriority"}
       }
     },
     "DeploymentIsNotInReadyStateException":{
@@ -1590,6 +1595,26 @@
         "Skipped":{"shape":"InstanceCount"},
         "Ready":{"shape":"InstanceCount"}
       }
+    },
+    "DeploymentPriority":{
+      "type":"string",
+      "enum":[
+        "NORMAL",
+        "EXPEDITED"
+      ]
+    },
+    "DeploymentQueue":{
+      "type":"structure",
+      "members":{
+        "status":{"shape":"DeploymentQueueStatus"}
+      }
+    },
+    "DeploymentQueueStatus":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
     },
     "DeploymentReadyAction":{
       "type":"string",
@@ -1677,6 +1702,18 @@
         "IN_PLACE",
         "BLUE_GREEN"
       ]
+    },
+    "DeploymentWaitInfo":{
+      "type":"structure",
+      "required":["reason"],
+      "members":{
+        "reason":{"shape":"DeploymentWaitReason"},
+        "waitingBehindDeploymentId":{"shape":"DeploymentId"}
+      }
+    },
+    "DeploymentWaitReason":{
+      "type":"string",
+      "enum":["TARGET_BUSY"]
     },
     "DeploymentWaitType":{
       "type":"string",
@@ -1850,7 +1887,8 @@
         "REVISION_MISSING",
         "THROTTLED",
         "TIMEOUT",
-        "CLOUDFORMATION_STACK_FAILURE"
+        "CLOUDFORMATION_STACK_FAILURE",
+        "DEPLOYMENT_PREEMPTED"
       ]
     },
     "ErrorInformation":{
@@ -3266,6 +3304,7 @@
         "ecsServices":{"shape":"ECSServiceList"},
         "onPremisesTagSet":{"shape":"OnPremisesTagSet"},
         "ec2DeploymentOptions":{"shape":"EC2DeploymentOptions"},
+        "deploymentQueue":{"shape":"DeploymentQueue"},
         "terminationHookEnabled":{"shape":"NullableBoolean"}
       }
     },

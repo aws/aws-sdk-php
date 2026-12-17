@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\CloudWatchLogs` - Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints.
+* `Aws\SSOAdmin` - AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance.
+* `Aws\DevOpsAgent` - AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged.
+* `Aws\GameLift` - Amazon GameLift Servers now adds support for server SDK 5 and managed container fleets in the Amazon Web Services China Regions.
+* `Aws\ConnectCases` - This release lets you use names in place of IDs for fields, templates, layouts, and case rules, and reference IDs in place of case IDs. CreateCase and UpdateCase now accept top-level title, status, and customerId, GetCase can return all fields, and SLAs can have up to 50 target values.
+* `Aws\Continuum` - Minor model reformatting, no functional change
+* `Aws\Invoicing` - Add Jaggaer as an AWS-supported 3rd party procurement portal.
+* `Aws\CloudFront` - CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS.
+* `Aws\DSQL` - Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster.
+* `Aws\CodeDeploy` - Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress.
+* `Aws\IAMToolbox` - AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter.
+* `Aws\IAM` - Documentation update - AcquireRole returns an existing role created from the same template, or creates one if none exists.
+
 ## 3.415.1 - 2026-12-16
 
 * `Aws\Credentials` - CredentialProvider::memoize() no longer triggers a PHP 8.6 deprecation warning for the GuzzleHttp\Promise\Is class.

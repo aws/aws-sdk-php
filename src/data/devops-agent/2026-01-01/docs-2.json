@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "service": "<p>AWS DevOps Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS DevOps Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.</p>",
+  "service": "<p>AWS Ops Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS Ops Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.</p>",
   "operations": {
     "AssociateService": "<p>Adds a specific service association to an AgentSpace. It overwrites the existing association of the same service. Returns 201 Created on success.</p>",
     "CreateAgentSpace": "<p>Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.</p>",
@@ -47,13 +47,13 @@
     "ListPrivateConnections": "<p>Lists all Private Connections in the caller's account.</p>",
     "ListRecommendations": "<p>Lists recommendations for the specified agent space</p>",
     "ListServices": "<p>List a list of registered service on the account level.</p>",
-    "ListTagsForResource": "<p>Lists tags for the specified AWS DevOps Agent resource.</p>",
+    "ListTagsForResource": "<p>Lists tags for the specified AWS Ops Agent resource.</p>",
     "ListTriggers": "<p>Lists Triggers in the specified agent space</p>",
     "ListWebhooks": "<p>List all webhooks for given Association</p>",
     "RegisterService": "<p>This operation registers the specified service</p>",
     "SendMessage": "<p>Sends a chat message and streams the response for the specified agent space execution</p>",
-    "TagResource": "<p>Adds or overwrites tags for the specified AWS DevOps Agent resource.</p>",
-    "UntagResource": "<p>Removes tags from the specified AWS DevOps Agent resource.</p>",
+    "TagResource": "<p>Adds or overwrites tags for the specified AWS Ops Agent resource.</p>",
+    "UntagResource": "<p>Removes tags from the specified AWS Ops Agent resource.</p>",
     "UpdateAgentSpace": "<p>Updates the information of an existing AgentSpace.</p>",
     "UpdateApprovalAction": "<p>Updates an approval request with the terminal decision (APPROVED or REJECTED). A single operation handles both verbs via the action enum.</p>",
     "UpdateAsset": "<p>Updates an asset in the specified agent space</p>",
@@ -226,7 +226,7 @@
       }
     },
     "AgentSpaceServiceDetails": {
-      "base": "<p>Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+      "base": "<p>Contains the service details for an AgentSpace integration, including the role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
       "refs": {
         "ServiceDetails$agentspace": "<p>The service-specific configuration details to use when registering a service of type AgentSpace.</p>"
       }
@@ -475,7 +475,7 @@
       }
     },
     "AssociationCapabilities": {
-      "base": "<p>Per-capability enablement for the AWS DevOps Agent. Absent capability = disabled.</p>",
+      "base": "<p>Per-capability enablement for the AWS Ops Agent. Absent capability = disabled.</p>",
       "refs": {
         "AssociateServiceInput$capabilities": "<p>Enabled capabilities for this association.</p>",
         "Association$capabilities": "<p>Enabled capabilities for this association.</p>",
@@ -581,13 +581,13 @@
       }
     },
     "CapabilityConfiguration": {
-      "base": "<p>Capability configuration for the AWS DevOps Agent.</p>",
+      "base": "<p>Capability configuration for the AWS Ops Agent.</p>",
       "refs": {
         "AssociationCapabilities$value": null
       }
     },
     "CapabilityType": {
-      "base": "<p>AWS DevOps Agent capability types representing the set of automated capabilities that can be enabled per association.</p>",
+      "base": "<p>AWS Ops Agent capability types representing the set of automated capabilities that can be enabled per association.</p>",
       "refs": {
         "AssociationCapabilities$key": null
       }
@@ -2054,9 +2054,9 @@
       }
     },
     "NetworkAccessConfiguration": {
-      "base": "<p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>",
+      "base": "<p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>",
       "refs": {
-        "ReleaseManagementConfiguration$networkAccess": "<p>Specifies how AWS DevOps Agent reaches your application using a Release Management Environment</p>"
+        "ReleaseManagementConfiguration$networkAccess": "<p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>"
       }
     },
     "NewRelicAlertPolicyIds": {
@@ -2161,7 +2161,7 @@
     "NotificationDeliveryStatus": {
       "base": null,
       "refs": {
-        "NotificationPolicy$delivery": "<p>Whether AWS DevOps Agent posts notifications to the integration. <code>DISABLED</code> stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.</p>"
+        "NotificationPolicy$delivery": "<p>Whether AWS Ops Agent posts notifications to the integration. <code>DISABLED</code> stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.</p>"
       }
     },
     "NotificationFilter": {
@@ -2185,7 +2185,7 @@
     "NotificationFilterPriorityList": {
       "base": null,
       "refs": {
-        "NotificationFilter$priorities": "<p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>"
+        "NotificationFilter$priorities": "<p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>"
       }
     },
     "NotificationFilterTriageOutcome": {
@@ -2197,11 +2197,11 @@
     "NotificationFilterTriageOutcomeList": {
       "base": null,
       "refs": {
-        "NotificationFilter$excludedTriageOutcomes": "<p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>"
+        "NotificationFilter$excludedTriageOutcomes": "<p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>"
       }
     },
     "NotificationPolicy": {
-      "base": "<p>Controls the notifications that AWS DevOps Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.</p>",
+      "base": "<p>Controls the notifications that AWS Ops Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.</p>",
       "refs": {
         "AssociateServiceInput$notificationPolicy": "<p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>",
         "Association$notificationPolicy": "<p>The notification policy stored on the association, if it has one.</p>",
@@ -2892,19 +2892,19 @@
         "AWSConfiguration$assumableRoleArn": "<p>Role ARN to be assumed by AIDevOps to operate on behalf of customer.</p>",
         "AWSConfiguration$agentElevatedRoleArn": "<p>Optional IAM role ARN to be assumed by AIDevOps for elevated directed actions on behalf of the customer. Used for mutating operations gated by elevatedActionsEnabled on the AgentSpace. When not provided, only non-elevated directed actions are available for this AWS account.</p>",
         "AWSConfiguration$serviceManagementRoleArn": "<p>The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.</p>",
-        "AgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+        "AgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
         "EnableOperatorAppInput$operatorAppRoleArn": "<p>The IAM role end users assume to access AIDevOps APIs</p>",
         "GitHubConfiguration$runtimeRoleArn": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>",
         "GitLabConfiguration$runtimeRoleArn": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>",
         "MCPServerSigV4AuthorizationConfig$mcpRoleArn": "<p>IAM role ARN to assume for SigV4 signing. Optional — when omitted, credentials are resolved at runtime via a monitor account association.</p>",
         "MSTeamsBidirectionalConfiguration$roleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that the agent assumes to exchange messages with the Microsoft Teams team for this association.</p>",
-        "PrivateNetworkAccess$runtimeRoleArn": "<p>Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.</p>",
-        "RegisteredAgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
-        "RegisteredAzureIdentityDetails$webIdentityRoleArn": "<p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>",
+        "PrivateNetworkAccess$runtimeRoleArn": "<p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>",
+        "RegisteredAgentSpaceServiceDetails$assumableRoleArn": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+        "RegisteredAzureIdentityDetails$webIdentityRoleArn": "<p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>",
         "RegisteredMCPServerSigV4Details$mcpRoleArn": null,
         "RegisteredRemoteAgentSigV4Details$roleArn": null,
         "RemoteAgentSigV4AuthorizationConfig$roleArn": null,
-        "SlackBidirectionalConfiguration$roleArn": "<p>IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>",
+        "SlackBidirectionalConfiguration$roleArn": "<p>IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>",
         "SourceAwsConfiguration$assumableRoleArn": "<p>Role ARN to be assumed by AIDevOps to operate on behalf of customer. To set this role ARN on AssociateService or UpdateAssociation, the caller must have at least the iam:PassRole permission on arn:aws:iam::&lt;account-id&gt;:role/* in the caller's own account, with the condition iam:PassedToService set to aidevops.amazonaws.com. A broader iam:PassRole grant also satisfies this requirement.</p>",
         "SourceAwsConfiguration$agentElevatedRoleArn": "<p>Optional IAM role ARN to be assumed by AIDevOps for elevated directed actions on behalf of the customer. Used for mutating operations gated by elevatedActionsEnabled on the AgentSpace. When not provided, only non-elevated directed actions are available for this AWS account. Setting this role is subject to the same minimum iam:PassRole requirement described on assumableRoleArn.</p>"
       }
