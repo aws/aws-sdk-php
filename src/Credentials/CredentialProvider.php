@@ -5,6 +5,7 @@ use Aws;
 use Aws\Api\DateTimeResult;
 use Aws\CacheInterface;
 use Aws\Exception\AwsException;
+use Aws\Exception\CredentialDaemonException;
 use Aws\Exception\CredentialsException;
 use Aws\Exception\NoCredentialsException;
 use Aws\Exception\NonRecoverableCredentialsException;
@@ -83,6 +84,8 @@ class CredentialProvider
         CredentialSources::PROFILE_SSO,
         CredentialSources::PROFILE_SSO_LEGACY,
         CredentialSources::PROFILE_LOGIN,
+        CredentialSources::CREDENTIAL_DAEMON,
+        CredentialSources::STS_ASSUME_ROLE_CREDENTIAL_DAEMON,
         CredentialSources::ECS,
         CredentialSources::IMDS,
         CredentialSources::COGNITO_IDENTITY,
@@ -92,6 +95,9 @@ class CredentialProvider
      * Create a default credential provider that
      * first checks for environment variables,
      * then checks for assumed role via web identity,
+     * then checks for a credential daemon when the profile sets
+     * `credential_daemon` in ~/.aws/config or ~/.aws/credentials (a
+     * credential daemon error ends the chain),
      * then checks for cached SSO credentials from the CLI,
      * then check for credential_process in the "default" profile in ~/.aws/credentials,
      * then checks for the "default" profile in ~/.aws/credentials,
@@ -105,7 +111,12 @@ class CredentialProvider
      * previously provided credentials.
      *
      * @param array $config Optional array of ecs/instance profile credentials
-     *                      provider options.
+     *                      provider options. Also takes
+     *                      `credential_daemon_connect_timeout` and
+     *                      `credential_daemon_timeout`, in seconds, for the
+     *                      credential daemon provider (defaults 1 and 5),
+     *                      and `credential_daemon_socket`, the path of the
+     *                      credential daemon's socket.
      *
      * @return callable
      */
@@ -130,6 +141,20 @@ class CredentialProvider
         if (!isset($config['use_aws_shared_config_files'])
             || $config['use_aws_shared_config_files'] !== false
         ) {
+            $daemonSettings = self::credentialDaemonSettings($config);
+            $defaultChain['credential_daemon'] = self::credentialDaemon(
+                ['profile' => $profileName]
+                + self::credentialDaemonProviderOptions($daemonSettings)
+            );
+            if (isset($config['credentials'])
+                && $config['credentials'] instanceof CacheInterface
+            ) {
+                $defaultChain['credential_daemon'] = self::cacheCredentialDaemon(
+                    $defaultChain['credential_daemon'],
+                    $config['credentials'],
+                    $profileName
+                );
+            }
             $defaultChain['sso'] = self::sso(
                 $profileName,
                 self::getConfigFileName(),
@@ -144,7 +169,8 @@ class CredentialProvider
             );
             $defaultChain['ini_config'] = self::ini(
                 'profile ' . $profileName,
-                self::getConfigFileName()
+                self::getConfigFileName(),
+                $daemonSettings
             );
         }
 
@@ -234,6 +260,10 @@ class CredentialProvider
                     &$nonRecoverableError,
                     &$sourceError
                 ) {
+                    // A credential daemon error ends the chain.
+                    if ($reason instanceof CredentialDaemonException) {
+                        return Promise\Create::rejectionFor($reason);
+                    }
                     if ($nonRecoverableError === null
                         && $reason instanceof NonRecoverableCredentialsExceptionInterface
                     ) {
@@ -253,11 +283,15 @@ class CredentialProvider
 
             // When every provider fails, raise the first non-recoverable error,
             // then the first source failure (for example an STS timeout),
-            // rather than the last provider's "not configured" error.
+            // rather than the last provider's "not configured" error. A
+            // credential daemon error, which ended the chain, is raised as is.
             return $promise->otherwise(function ($reason) use (
                 &$nonRecoverableError,
                 &$sourceError
             ) {
+                if ($reason instanceof CredentialDaemonException) {
+                    return Promise\Create::rejectionFor($reason);
+                }
                 if ($nonRecoverableError === null
                     && $reason instanceof NonRecoverableCredentialsExceptionInterface
                 ) {
@@ -769,15 +803,21 @@ class CredentialProvider
      * @param callable $provider Credentials provider function to wrap
      * @param CacheInterface $cache Cache to store credentials
      * @param string $cacheKey Cache key to use
+     * @param bool $rejectExpiredRefresh Whether a refresh that returns
+     *                                   expired credentials is rejected. When
+     *                                   false, they are returned, not stored,
+     *                                   and memoize() handles them as a
+     *                                   failed refresh.
      *
      * @return callable
      */
     private static function cacheCredentials(
         callable $provider,
         CacheInterface $cache,
-        $cacheKey
+        $cacheKey,
+        bool $rejectExpiredRefresh = true
     ) {
-        return function () use ($provider, $cache, $cacheKey) {
+        return function () use ($provider, $cache, $cacheKey, $rejectExpiredRefresh) {
             static $initialized = false;
 
             if (!$initialized) {
@@ -798,11 +838,12 @@ class CredentialProvider
                     &$initialized,
                     $cache,
                     $cacheKey,
-                    $isInitial
+                    $isInitial,
+                    $rejectExpiredRefresh
                 ) {
                     $initialized = true;
 
-                    if (!$isInitial && $creds->isExpired()) {
+                    if ($rejectExpiredRefresh && !$isInitial && $creds->isExpired()) {
                         return new Promise\RejectedPromise(
                             new CredentialsException(
                                 'Credential source returned expired credentials'
@@ -910,6 +951,21 @@ class CredentialProvider
     public static function instanceProfile(array $config = [])
     {
         return new InstanceProfileProvider($config);
+    }
+
+    /**
+     * Credential provider that gets credentials from a local credential
+     * daemon for a profile that sets `credential_daemon` in the shared config
+     * or credentials file.
+     *
+     * @param array $config Array of configuration data.
+     *
+     * @return CredentialDaemonProvider
+     * @see Aws\Credentials\CredentialDaemonProvider for $config details.
+     */
+    public static function credentialDaemon(array $config = [])
+    {
+        return new CredentialDaemonProvider($config);
     }
 
     /**
@@ -1029,6 +1085,13 @@ class CredentialProvider
                 if (isset($profile['web_identity_token_file'])
                     && isset($profile['role_arn'])
                 ) {
+                    // A credential daemon profile is left to the credential
+                    // daemon provider, which reports the conflicting settings.
+                    if (CredentialDaemonProvider::profileUsesDaemon($profileName)) {
+                        return self::reject(
+                            "Profile {$profileName} uses a credential daemon"
+                        );
+                    }
                     $sessionName = isset($profile['role_session_name'])
                         ? $profile['role_session_name']
                         : null;
@@ -1101,6 +1164,27 @@ class CredentialProvider
             );
             if (!isset($data[$profile])) {
                 return self::reject("'$profile' not found in credentials file");
+            }
+
+            // A profile that uses a credential daemon gets its credentials
+            // only from the credential daemon, here for the config file and
+            // its profile as read with the credentials file. A custom
+            // credentials file is the one checked, for example
+            // ini('dev', '/custom/credentials') reads `credential_daemon` from
+            // /custom/credentials and not from ~/.aws/credentials.
+            if (self::usesCredentialDaemon(
+                $profile,
+                $useProfileFallback ? null : $filename
+            )) {
+                if (!$useProfileFallback) {
+                    return self::reject("Profile '$profile' uses a credential daemon");
+                }
+                $daemon = new CredentialDaemonProvider(
+                    ['profile' => self::stripProfilePrefix($profile)]
+                    + self::credentialDaemonProviderOptions($config)
+                );
+
+                return $daemon();
             }
 
             /*
@@ -1194,6 +1278,12 @@ class CredentialProvider
             );
             if (!isset($data[$profile])) {
                 return self::reject("'$profile' not found in credentials file");
+            }
+            if (self::usesCredentialDaemon(
+                $profile,
+                $useProfileFallback ? null : $filename
+            )) {
+                return self::reject("Profile '$profile' uses a credential daemon");
             }
             if (!isset($data[$profile]['credential_process'])) {
                 return self::reject("No credential_process present in INI profile "
@@ -1303,6 +1393,9 @@ class CredentialProvider
         $resolvedProfile = $profileName ?? getenv(self::ENV_PROFILE) ?: 'default';
 
         return static function () use ($resolvedProfile, $config) {
+            if (self::usesCredentialDaemon($resolvedProfile)) {
+                return self::reject("Profile '$resolvedProfile' uses a credential daemon");
+            }
             try {
                 $provider = new LoginCredentialProvider(
                     $resolvedProfile,
@@ -1348,6 +1441,11 @@ class CredentialProvider
         }
 
         $sourceProfileName = "";
+        // `credential_daemon` is read from the shared config and credentials
+        // files, so a daemon source profile need not be in the file the role
+        // is in.
+        $daemonSource = !empty($roleProfile['source_profile'])
+            && CredentialDaemonProvider::profileUsesDaemon($roleProfile['source_profile']);
         if (!empty($roleProfile['source_profile'])) {
             $sourceProfileName = $roleProfile['source_profile'];
             if (!isset($profiles[$sourceProfileName])
@@ -1355,7 +1453,7 @@ class CredentialProvider
             ) {
                 $sourceProfileName = 'profile ' . $sourceProfileName;
             }
-            if (!isset($profiles[$sourceProfileName])) {
+            if (!$daemonSource && !isset($profiles[$sourceProfileName])) {
                 return self::reject("source_profile " . $sourceProfileName
                     . " using profile " . $profileName . " does not exist"
                 );
@@ -1375,12 +1473,17 @@ class CredentialProvider
             }
         }
 
+        $sourceCredentials = null;
         if (empty($stsClient)) {
             $config['preferStaticCredentials'] = true;
-            $sourceCredentials = null;
             if (!empty($roleProfile['source_profile'])){
-                $source = $profiles[$sourceProfileName];
+                $source = $profiles[$sourceProfileName] ?? [];
                 $sourceProvider = match (true) {
+                    // A daemon profile can also set SSO keys, so check it first.
+                    $daemonSource => self::credentialDaemon(
+                        ['profile' => $roleProfile['source_profile']]
+                        + self::credentialDaemonProviderOptions($config)
+                    ),
                     isset($source['aws_access_key_id']),
                     isset($source['role_arn']) => self::ini($sourceProfileName, $filename, $config),
                     isset($source['credential_process']) => self::process($sourceProfileName, $filename),
@@ -1430,9 +1533,18 @@ class CredentialProvider
             throw $e;
         }
 
+        // Requests signed with the assumed role still report that the
+        // credentials came from a credential daemon.
+        $fromDaemon = $sourceCredentials instanceof CredentialsInterface
+            && in_array($sourceCredentials->getSource(), [
+                CredentialSources::CREDENTIAL_DAEMON,
+                CredentialSources::STS_ASSUME_ROLE_CREDENTIAL_DAEMON,
+            ], true);
         $credentials = $stsClient->createCredentials(
             $result,
-            CredentialSources::STS_ASSUME_ROLE
+            $fromDaemon
+                ? CredentialSources::STS_ASSUME_ROLE_CREDENTIAL_DAEMON
+                : CredentialSources::STS_ASSUME_ROLE
         );
 
         return Promise\Create::promiseFor($credentials);
@@ -1549,6 +1661,98 @@ class CredentialProvider
         return function () use ($credentialsResult) {
             return Promise\Create::promiseFor($credentialsResult);
         };
+    }
+
+    /**
+     * Wraps the default chain's credential daemon provider in a cache, as
+     * cacheCredentials() does for the other sources that memoize() refreshes:
+     * a stored entry is used once, and later calls reach the daemon.
+     */
+    private static function cacheCredentialDaemon(
+        callable $provider,
+        CacheInterface $cache,
+        string $profileName
+    ): callable
+    {
+        $cached = [];
+
+        return function () use ($provider, $cache, $profileName, &$cached) {
+            // The cache is read before the provider reads the profile, so its
+            // credentials must apply only to this profile and these shared
+            // files, and only while the profile still uses a credential daemon.
+            $file = self::getConfigFileName();
+            if (!CredentialDaemonProvider::profileUsesDaemon($profileName, $file)) {
+                return self::reject("Profile {$profileName} does not use a credential daemon");
+            }
+            $cacheKey = 'aws_cached_credential_daemon_credentials_'
+                . sha1($file . "\0" . self::getCredentialsFileName(null) . "\0" . $profileName);
+            if (!isset($cached[$cacheKey])) {
+                // A rejection would move the chain on to the profile's other
+                // providers, so expired credentials are returned instead.
+                $cached[$cacheKey] = self::cacheCredentials($provider, $cache, $cacheKey, false);
+            }
+
+            return $cached[$cacheKey]();
+        };
+    }
+
+    /**
+     * Returns true when the shared config or credentials file gives the
+     * profile a credential daemon. Then the profile's other credential
+     * settings, in either file, must not be used.
+     *
+     * @param string      $profile
+     * @param string|null $credentialsFile Credentials file to read instead of
+     *                                     the shared credentials file.
+     */
+    private static function usesCredentialDaemon(
+        string $profile,
+        ?string $credentialsFile = null
+    ): bool
+    {
+        return CredentialDaemonProvider::profileUsesDaemon(
+            self::stripProfilePrefix($profile),
+            null,
+            $credentialsFile
+        );
+    }
+
+    private static function stripProfilePrefix(string $profile): string
+    {
+        return strpos($profile, 'profile ') === 0
+            ? substr($profile, strlen('profile '))
+            : $profile;
+    }
+
+    /**
+     * Returns the credential daemon settings of a defaultProvider config.
+     */
+    private static function credentialDaemonSettings(array $config): array
+    {
+        return array_intersect_key($config, [
+            'credential_daemon_connect_timeout' => true,
+            'credential_daemon_timeout' => true,
+            'credential_daemon_socket' => true,
+        ]);
+    }
+
+    /**
+     * Maps credential daemon settings to CredentialDaemonProvider options.
+     */
+    private static function credentialDaemonProviderOptions(array $config): array
+    {
+        $options = [];
+        if (isset($config['credential_daemon_connect_timeout'])) {
+            $options['connect_timeout'] = $config['credential_daemon_connect_timeout'];
+        }
+        if (isset($config['credential_daemon_timeout'])) {
+            $options['timeout'] = $config['credential_daemon_timeout'];
+        }
+        if (isset($config['credential_daemon_socket'])) {
+            $options['socket'] = $config['credential_daemon_socket'];
+        }
+
+        return $options;
     }
 
     private static function reject($msg)

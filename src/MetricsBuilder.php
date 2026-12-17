@@ -48,6 +48,7 @@ final class MetricsBuilder
     const CREDENTIALS_STS_ASSUME_ROLE = "i";
     const CREDENTIALS_STS_ASSUME_ROLE_WEB_ID = "k";
     const CREDENTIALS_PROFILE = "n";
+    const CREDENTIALS_PROFILE_SOURCE_PROFILE = "o";
     const CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN = "q";
     const CREDENTIALS_HTTP = "z";
     const CREDENTIALS_IMDS = "0";
@@ -57,6 +58,7 @@ final class MetricsBuilder
     const S3_TRANSFER_UPLOAD_DIRECTORY = "9";
     const S3_TRANSFER_DOWNLOAD_DIRECTORY = "+";
     const CREDENTIALS_PROFILE_LOGIN = "AC";
+    const CREDENTIAL_DAEMON = "Aq";
     const CREDENTIALS_COGNITO = "8";
 
     /** @var int */
@@ -256,11 +258,22 @@ final class MetricsBuilder
                 self::CREDENTIALS_PROFILE_SSO_LEGACY,
             CredentialSources::PROFILE_LOGIN =>
                 self::CREDENTIALS_PROFILE_LOGIN,
+            CredentialSources::CREDENTIAL_DAEMON =>
+                self::CREDENTIAL_DAEMON,
+            // A role whose source_profile chain ends at a credential
+            // daemon profile.
+            CredentialSources::STS_ASSUME_ROLE_CREDENTIAL_DAEMON => [
+                self::CREDENTIALS_PROFILE_SOURCE_PROFILE,
+                self::CREDENTIAL_DAEMON,
+                self::CREDENTIALS_STS_ASSUME_ROLE,
+            ],
             CredentialSources::COGNITO_IDENTITY =>
-                self::CREDENTIALS_COGNITO
+                self::CREDENTIALS_COGNITO,
         ];
         if (isset($credentialsMetricMapping[$source])) {
-            $this->append($credentialsMetricMapping[$source]);
+            foreach ((array) $credentialsMetricMapping[$source] as $metric) {
+                $this->append($metric);
+            }
         }
     }
 
