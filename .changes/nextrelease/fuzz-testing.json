@@ -1,0 +1,7 @@
+{
+    "type": "misc",
+    "packages": [
+        "core"
+    ],
+    "description": "Add continuous fuzz testing of the shared config and credentials file parser with php-fuzzer."
+}

@@ -9,7 +9,7 @@ SERVICE_KEEP_FILES ?= composer.json LICENSE NOTICE
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install autoload test integ lint static-analysis codegen generate-services license-check changelog-add changelog-check changelog-compile check clean
+.PHONY: help install autoload test integ fuzz lint static-analysis codegen generate-services license-check changelog-add changelog-check changelog-compile check clean
 .NOTPARALLEL: check
 
 help: ## List available targets
@@ -27,10 +27,13 @@ test: ## Run the test suite
 integ: ## Run integration tests against real AWS (needs credentials; not run in CI)
 	$(PHP) vendor/bin/phpunit --testsuite integ $(ARGS)
 
+fuzz: ## Run fuzz targets; pass targets and --max-duration with ARGS
+	$(COMPOSER) fuzz $(if $(ARGS),-- $(ARGS))
+
 lint: ## Check PHP syntax
 	@set -e; \
 	dirs=""; \
-	for d in src tests tools codegen examples; do \
+	for d in src tests tools codegen examples fuzz; do \
 		[ -d "$$d" ] && dirs="$$dirs $$d"; \
 	done; \
 	if [ -z "$$dirs" ]; then printf 'No PHP source directories yet.\n'; exit 0; fi; \

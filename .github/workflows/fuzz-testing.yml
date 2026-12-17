@@ -1,0 +1,76 @@
+name: Fuzz Testing
+
+on:
+  # Run daily at 2 AM UTC.
+  schedule:
+    - cron: '0 2 * * *'
+
+  # Allow manual trigger with a custom time budget per target.
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: 'Time budget per target, such as 30m or 1h'
+        required: false
+        default: '30m'
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    name: Fuzz ${{ matrix.target }}
+    if: github.repository_owner == 'aws'
+    runs-on: ubuntu-latest
+    # The fuzz budget plus time to install and save the corpus.
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - config-file-parser
+    env:
+      # Scheduled runs use 20 minutes per target.
+      FUZZ_DURATION: ${{ github.event.inputs.duration || '20m' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer:v2
+          extensions: curl, dom, mbstring, openssl, pcntl, simplexml, xmlwriter, zlib
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Restore fuzz corpus cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: |
+            fuzz-corpus-${{ matrix.target }}-
+          path: build/fuzz/${{ matrix.target }}/corpus
+
+      - name: Run ${{ matrix.target }}
+        run: composer fuzz -- ${{ matrix.target }} --max-duration=${{ env.FUZZ_DURATION }}
+
+      - name: Save fuzz corpus cache
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: always()
+        with:
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+          path: build/fuzz/${{ matrix.target }}/corpus
+
+      - name: Upload crash artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: fuzz-crashes-${{ matrix.target }}
+          path: |
+            build/fuzz/${{ matrix.target }}/crashes
+            build/fuzz/${{ matrix.target }}/output.log
