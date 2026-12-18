@@ -82,10 +82,6 @@ final class ProfileKeysProvider implements ChainIdentityProviderInterface
      */
     public function setup(string $identityType, ChainSetup $setup): void
     {
-        if (!\is_a(AwsCredentials::class, $identityType, true)) {
-            return;
-        }
-
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
         if (!$profile instanceof AwsProfile || $profile->get('role_arn') !== null) {
             return;

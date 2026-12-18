@@ -354,7 +354,6 @@ final class HttpCredentialProviderTest extends TestCase
         $this->assertTrue($setup->isTerminal());
 
         $resolver = $provider->createResolver(AwsCredentialsIdentityInterface::class, $setup);
-        $this->assertNotNull($resolver);
 
         return $resolver;
     }

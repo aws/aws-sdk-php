@@ -122,27 +122,20 @@ final class HttpCredentialProvider implements
             return;
         }
 
-        $resolver = $this->createResolver($identityType, $setup);
-        if ($resolver !== null) {
-            $setup->addTerminalResolver($resolver);
-        }
+        $setup->addTerminalResolver($this->createResolver($identityType, $setup));
     }
 
     /**
      * Create a caching resolver over the endpoint settings in the chain
      * environment.
      *
-     * @return CachingIdentityResolver<AwsCredentialsIdentityInterface>|null
+     * @return CachingIdentityResolver<AwsCredentialsIdentityInterface>
      */
     public function createResolver(
         string $identityType,
         ChainSetup $setup
-    ): ?CachingIdentityResolver
+    ): CachingIdentityResolver
     {
-        if (!\is_a(AwsCredentials::class, $identityType, true)) {
-            return null;
-        }
-
         $resolver = clone $this;
         $resolver->fullUri = $setup->getenv(self::FULL_URI_ENV);
         $resolver->relativeUri = $setup->getenv(self::RELATIVE_URI_ENV);

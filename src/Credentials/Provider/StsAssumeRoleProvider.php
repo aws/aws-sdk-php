@@ -135,8 +135,7 @@ final class StsAssumeRoleProvider implements
     public function setup(string $identityType, ChainSetup $setup): void
     {
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
-        if (!\is_a(AwsCredentials::class, $identityType, true)
-            || !$profile instanceof AwsProfile
+        if (!$profile instanceof AwsProfile
             || !self::isAssumeRoleProfile($profile)
         ) {
             return;

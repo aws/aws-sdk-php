@@ -90,7 +90,7 @@ final class EnvCredentialProvider implements
         }
 
         $resolver = $this->createResolver($identityType, $setup);
-        if ($resolver === null || $resolver->credentials === null) {
+        if ($resolver->credentials === null) {
             return;
         }
 
@@ -103,12 +103,8 @@ final class EnvCredentialProvider implements
      * The resolver reports a miss when the environment holds no complete
      * credentials.
      */
-    public function createResolver(string $identityType, ChainSetup $setup): ?self
+    public function createResolver(string $identityType, ChainSetup $setup): self
     {
-        if (!\is_a(AwsCredentials::class, $identityType, true)) {
-            return null;
-        }
-
         $resolver = clone $this;
         $resolver->snapshot = true;
         $resolver->credentials = self::readCredentials($setup->getenv(...));

@@ -14,7 +14,6 @@ use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
-use Smithy\Auth\BearerToken;
 use Smithy\Auth\ChainSetup;
 
 /**
@@ -175,7 +174,6 @@ final class EnvCredentialProviderTest extends TestCase
 
         $this->assertSame([], $setup->registrations());
         $source = $provider->createResolver(AwsCredentialsIdentityInterface::class, $setup);
-        $this->assertNotNull($source);
         $this->assertSame('AKID', $source->resolveIdentity()->unwrap()->getAccessKeyId());
     }
 
@@ -184,8 +182,6 @@ final class EnvCredentialProviderTest extends TestCase
         $setup = new ChainSetup();
         $source = (new EnvCredentialProvider())->createResolver(AwsCredentialsIdentityInterface::class, $setup);
 
-        $this->assertNotNull($source);
         $this->assertNull($source->resolveIdentity()->identity);
-        $this->assertNull((new EnvCredentialProvider())->createResolver(BearerToken::class, $setup));
     }
 }

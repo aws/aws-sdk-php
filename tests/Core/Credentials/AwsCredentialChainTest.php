@@ -364,7 +364,7 @@ PHP);
         );
 
         $this->assertSame('INJECTED', $chain->resolveIdentity()->unwrap()->getAccessKeyId());
-        $this->assertSame(['Environment'], $chain->getLastProvidersTried());
+        $this->assertSame(['Environment'], $chain->getInner()->getLastProvidersTried());
     }
 
     public function testUnclaimedDetectedSlotsNameTheMissingModule(): void
@@ -378,10 +378,6 @@ PHP);
             getenv: static fn(string $name): ?string => $env[$name] ?? null
         );
 
-        $this->assertSame(
-            [AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV],
-            $chain->getUnclaimedDetectedSlots()
-        );
         $this->assertSame(
             'No AWS credentials were found. No credential sources were available.'
                 . " Detected WEB_IDENTITY_TOKEN_ENV credentials; add 'aws-sdk/credentials' to your dependencies.",
@@ -516,14 +512,14 @@ PHP);
             $result = $chain->resolveIdentity(['region' => 'us-east-1']);
         } catch (\RuntimeException $error) {
             $this->assertArrayHasKey('resolutionError', $expected, $error->getMessage());
-            $this->assertResolutionError($expected['resolutionError'], $chain);
+            $this->assertResolutionError($expected['resolutionError'], $chain, $error->getMessage());
 
             return;
         }
 
         if (isset($expected['resolutionError'])) {
             $this->assertNull($result->identity);
-            $this->assertResolutionError($expected['resolutionError'], $chain);
+            $this->assertResolutionError($expected['resolutionError'], $chain, (string) $result->error);
 
             return;
         }
@@ -590,15 +586,34 @@ PHP);
      * @param array{providersTried: list<string>, moduleSuggestions: list<string>} $expected
      * @param IdentityChainInterface<IdentityInterface> $chain
      */
-    private function assertResolutionError(array $expected, IdentityChainInterface $chain): void
+    private function assertResolutionError(
+        array $expected,
+        IdentityChainInterface $chain,
+        string $message
+    ): void
     {
         $this->assertInstanceOf(AwsCredentialChain::class, $chain);
-        $this->assertSame($expected['providersTried'], $chain->getLastProvidersTried());
-        $tokens = [];
-        foreach ($chain->getUnclaimedDetectedSlots() as $slot) {
-            $tokens[SpecificationCaseFixture::moduleToken($slot)] = true;
+        $this->assertSame($expected['providersTried'], $chain->getInner()->getLastProvidersTried());
+        if ($expected['moduleSuggestions'] === []) {
+            $this->assertStringNotContainsString('Detected ', $message);
+
+            return;
         }
-        $this->assertSame($expected['moduleSuggestions'], \array_keys($tokens));
+
+        foreach ($expected['moduleSuggestions'] as $token) {
+            $this->assertStringContainsString(
+                "add '" . self::packageFor($token) . "' to your dependencies",
+                $message
+            );
+        }
+    }
+
+    private static function packageFor(string $moduleToken): string
+    {
+        return match ($moduleToken) {
+            'sts', 'sso' => 'aws-sdk/credentials',
+            default => 'aws-sdk/core',
+        };
     }
 
     /**

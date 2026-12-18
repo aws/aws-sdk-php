@@ -15,7 +15,6 @@ use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
-use Smithy\Auth\BearerToken;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityResolverInterface;
 
@@ -48,13 +47,6 @@ final class ProfileCredentialProcessProviderTest extends TestCase
         $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertSame([], $setup->registrations());
-    }
-
-    public function testCreatesNoResolverForOtherIdentityTypes(): void
-    {
-        $setup = $this->setupFor(['credential_process' => $this->processCommand('PROC')]);
-
-        $this->assertNull((new ProfileCredentialProcessProvider())->createResolver(BearerToken::class, $setup));
     }
 
     public function testUnassembledProviderReportsAMiss(): void

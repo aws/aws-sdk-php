@@ -102,9 +102,7 @@ final class ProfileCredentialProcessProvider implements
     ): ?CachingIdentityResolver
     {
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
-        if (!\is_a(AwsCredentials::class, $identityType, true)
-            || !$profile instanceof AwsProfile
-        ) {
+        if (!$profile instanceof AwsProfile) {
             return null;
         }
 

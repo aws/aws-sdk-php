@@ -115,10 +115,6 @@ final class InstanceProfileProvider implements
         ChainSetup $setup
     ): ?CachingIdentityResolver
     {
-        if (!\is_a(AwsCredentials::class, $identityType, true)) {
-            return null;
-        }
-
         $resolver = clone $this;
         $resolver->profile = $this->resolveProfileFromSetup($setup);
 

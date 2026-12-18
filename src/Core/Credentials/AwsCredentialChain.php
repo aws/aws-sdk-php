@@ -32,8 +32,10 @@ final class AwsCredentialChain implements IdentityChainInterface
     /** @var IdentityChain<AwsCredentialsIdentityInterface> */
     private readonly IdentityChain $inner;
 
-    /** @var list<AwsCredentialSource> */
-    private readonly array $unclaimedDetectedSlots;
+    /** @var null|callable(string): (string|false|null) */
+    private readonly mixed $getenv;
+
+    private readonly AwsCredentialProviderRegistry $registry;
 
     /**
      * Create a credential chain.
@@ -50,17 +52,14 @@ final class AwsCredentialChain implements IdentityChainInterface
         ?callable $getenv = null
     ) {
         $registry ??= AwsCredentialProviderRegistry::standard();
+        $this->registry = $registry;
+        $this->getenv = $getenv;
         $this->inner = new IdentityChain(
             identityType: AwsCredentialsIdentityInterface::class,
             providers: $registry->providers(),
             slotOrder: AwsCredentialSource::slotOrder(),
             properties: $properties,
             getenv: $getenv
-        );
-        $this->unclaimedDetectedSlots = self::unclaimedDetectedSlots(
-            $registry->claimedSlotNames(),
-            $this->inner->getDetectedSlots(),
-            $getenv
         );
     }
 
@@ -125,29 +124,6 @@ final class AwsCredentialChain implements IdentityChainInterface
     }
 
     /**
-     * Return the providers the most recent resolution called, in order.
-     *
-     * @return list<string>
-     */
-    public function getLastProvidersTried(): array
-    {
-        return $this->inner->getLastProvidersTried();
-    }
-
-    /**
-     * Return the slots that were detected during assembly but that no
-     * registered provider claims, in slot order. Each slot's
-     * {@see AwsCredentialSource::moduleSuggestion()} names the package to
-     * install.
-     *
-     * @return list<AwsCredentialSource>
-     */
-    public function getUnclaimedDetectedSlots(): array
-    {
-        return $this->unclaimedDetectedSlots;
-    }
-
-    /**
      * Return the assembled Smithy identity chain.
      *
      * @return IdentityChain<AwsCredentialsIdentityInterface>
@@ -155,41 +131,6 @@ final class AwsCredentialChain implements IdentityChainInterface
     public function getInner(): IdentityChain
     {
         return $this->inner;
-    }
-
-    /**
-     * @param array<string, true> $claimed
-     * @param list<string> $detectedSlots
-     * @param null|callable(string): (string|false|null) $getenv
-     * @return list<AwsCredentialSource>
-     */
-    private static function unclaimedDetectedSlots(
-        array $claimed,
-        array $detectedSlots,
-        ?callable $getenv
-    ): array
-    {
-        $detected = \array_fill_keys($detectedSlots, true);
-        $lookup = $getenv === null
-            ? null
-            : static function (string $name) use ($getenv): ?string {
-                $value = $getenv($name);
-
-                return \is_string($value) ? $value : null;
-            };
-        $slots = [];
-
-        foreach (AwsCredentialSource::cases() as $slot) {
-            if (isset($claimed[$slot->value])) {
-                continue;
-            }
-
-            if (isset($detected[$slot->value]) || $slot->isDetected($lookup)) {
-                $slots[] = $slot;
-            }
-        }
-
-        return $slots;
     }
 
     /**
@@ -209,9 +150,25 @@ final class AwsCredentialChain implements IdentityChainInterface
 
     private function detectedButMissingHints(): string
     {
+        $claimed = $this->registry->claimedSlotNames();
+        $detected = \array_fill_keys($this->inner->getDetectedSlots(), true);
+        $getenv = $this->getenv;
+        $lookup = $getenv === null
+            ? null
+            : static function (string $name) use ($getenv): ?string {
+                $value = $getenv($name);
+
+                return \is_string($value) ? $value : null;
+            };
         $hints = [];
 
-        foreach ($this->unclaimedDetectedSlots as $slot) {
+        foreach (AwsCredentialSource::cases() as $slot) {
+            if (isset($claimed[$slot->value])
+                || (!isset($detected[$slot->value]) && !$slot->isDetected($lookup))
+            ) {
+                continue;
+            }
+
             $package = $slot->moduleSuggestion();
             $hints[] = $package === ''
                 ? sprintf(

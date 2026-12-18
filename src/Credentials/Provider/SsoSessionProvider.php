@@ -140,8 +140,7 @@ final class SsoSessionProvider implements
     ): ?CachingIdentityResolver
     {
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
-        if (!\is_a(AwsCredentials::class, $identityType, true)
-            || !$profile instanceof AwsProfile
+        if (!$profile instanceof AwsProfile
             || !$this->supportsProfile($profile)
         ) {
             return null;

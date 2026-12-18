@@ -15,7 +15,6 @@ use Aws\Core\Credentials\AwsProfile;
 use Aws\Core\Credentials\Provider\ProfileKeysProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
-use Smithy\Auth\BearerToken;
 use Smithy\Auth\ChainSetup;
 
 final class ProfileKeysProviderTest extends TestCase
@@ -83,22 +82,11 @@ final class ProfileKeysProviderTest extends TestCase
         $this->assertSame([], $setup->registrations());
     }
 
-    public function testPartialKeysAndOtherIdentityTypesRegisterNothing(): void
+    public function testPartialKeysRegisterNothing(): void
     {
         $partial = $this->setupWith(new ProfileKeysProvider(), ['aws_access_key_id' => 'AKID']);
 
-        $provider = new ProfileKeysProvider();
-        $token = new ChainSetup([
-            AwsCredentialChainContext::PROFILE => new AwsProfile('p', [
-                'aws_access_key_id' => 'AKID',
-                'aws_secret_access_key' => 'SECRET',
-            ]),
-        ]);
-        $token->setCurrentProvider($provider);
-        $provider->setup(BearerToken::class, $token);
-
         $this->assertSame([], $partial->registrations());
-        $this->assertSame([], $token->registrations());
     }
 
     public function testRejectsANonKeysSlot(): void

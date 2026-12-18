@@ -161,10 +161,6 @@ final class StsWebIdentityProvider implements
         ChainSetup $setup
     ): ?CachingIdentityResolver
     {
-        if (!\is_a(AwsCredentials::class, $identityType, true)) {
-            return null;
-        }
-
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
         $profile = $profile instanceof AwsProfile ? $profile : null;
         $source = $this->source === AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV

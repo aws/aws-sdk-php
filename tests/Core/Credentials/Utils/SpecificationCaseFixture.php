@@ -90,20 +90,6 @@ final class SpecificationCaseFixture
     }
 
     /**
-     * Return the module token that owns a slot.
-     */
-    public static function moduleToken(AwsCredentialSource $slot): string
-    {
-        foreach (self::MODULE_SLOTS as $token => $slots) {
-            if (\in_array($slot, $slots, true)) {
-                return $token;
-            }
-        }
-
-        return 'core';
-    }
-
-    /**
      * Return the installed providers for an AWS credentials chain.
      *
      * @return list<ChainIdentityProviderInterface>
@@ -133,14 +119,15 @@ final class SpecificationCaseFixture
     }
 
     /**
-     * Return the installed providers for a bearer token chain: the same
-     * providers, with the stand-ins and custom providers resolving tokens.
+     * Return the installed providers for a bearer token chain: the stand-ins
+     * and custom providers, resolving tokens, plus the shared config provider
+     * that loads the profile. Credential providers stay out of a token chain.
      *
      * @return list<ChainIdentityProviderInterface>
      */
     public function tokenProviders(): array
     {
-        $providers = $this->realProviders();
+        $providers = [new SharedConfigProvider()];
         foreach ($this->standIns() as $slot => $mirrored) {
             $response = $this->response(self::STAND_IN_RESPONSES[$slot]);
             $providers[] = new SimulatedSourceProvider(
