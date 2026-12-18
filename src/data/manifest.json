@@ -2049,14 +2049,6 @@
         },
         "serviceIdentifier": "cloudwatch_logs"
     },
-    "lookoutequipment": {
-        "namespace": "LookoutEquipment",
-        "versions": {
-            "latest": "2020-12-15",
-            "2020-12-15": "2020-12-15"
-        },
-        "serviceIdentifier": "lookoutequipment"
-    },
     "m2": {
         "namespace": "MainframeModernization",
         "versions": {

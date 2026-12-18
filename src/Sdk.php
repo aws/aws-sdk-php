@@ -512,8 +512,6 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionLightsail(array $args = [])
  * @method \Aws\LocationService\LocationServiceClient createLocationService(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionLocationService(array $args = [])
- * @method \Aws\LookoutEquipment\LookoutEquipmentClient createLookoutEquipment(array $args = [])
- * @method \Aws\MultiRegionClient createMultiRegionLookoutEquipment(array $args = [])
  * @method \Aws\MPA\MPAClient createMPA(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionMPA(array $args = [])
  * @method \Aws\MQ\MQClient createMQ(array $args = [])
