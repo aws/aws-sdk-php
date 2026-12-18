@@ -342,16 +342,20 @@ final class HttpCredentialProviderTest extends TestCase
     }
 
     /**
+     * Assemble the provider and return the resolver it creates.
+     *
      * @return IdentityResolverInterface<AwsCredentialsIdentityInterface>
      */
     private function setupResolver(HttpCredentialProvider $provider): IdentityResolverInterface
     {
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
+        $this->assertTrue($setup->isTerminal());
 
-        return $setup->registrations()[0]['resolver'];
+        $resolver = $provider->createResolver(AwsCredentialsIdentityInterface::class, $setup);
+
+        return $resolver;
     }
 
     public function testRefreshesCredentialsInsideRefreshWindow(): void

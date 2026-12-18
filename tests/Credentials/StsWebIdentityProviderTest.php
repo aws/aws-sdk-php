@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Credentials;
 
+use Aws\Core\Credentials\AwsConfigFile;
+use Aws\Core\Credentials\AwsCredentialSource;
+use Aws\Core\Credentials\AwsProfile;
 use Aws\Core\Credentials\DefaultCredentialChain;
 use Aws\Core\Credentials\Provider\StsWebIdentityProvider;
 use Aws\Services\Sts\Input\AssumeRoleWithWebIdentityRequest;
@@ -74,13 +77,45 @@ final class StsWebIdentityProviderTest extends TestCase
         $_ENV['AWS_ROLE_ARN'] = 'arn:aws:iam::123456789012:role/demo';
 
         $provider = new StsWebIdentityProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertCount(1, $setup->registrations());
         $this->assertTrue($setup->registrations()[0]['terminal']);
+        $this->assertSame('WebIdentityTokenEnv', $setup->registrations()[0]['metadata']->providerName);
+        $this->assertSame(['h', 'k'], $setup->registrations()[0]['metadata']->featureIds);
+        $this->assertTrue($setup->registrations()[0]['resolver']->isInvalidationSupported());
+    }
+
+    public function testProfileSlotReadsOnlyTheSetupProfile(): void
+    {
+        $env = [
+            'AWS_WEB_IDENTITY_TOKEN_FILE' => '/token',
+            'AWS_ROLE_ARN' => 'arn:aws:iam::123456789012:role/env',
+        ];
+        $provider = new StsWebIdentityProvider(source: AwsCredentialSource::PROFILE_WEB_IDENTITY);
+        $envOnly = new ChainSetup(getenv: static fn (string $name): ?string => $env[$name] ?? null);
+        $profile = new ChainSetup([
+            'aws.profile' => new AwsProfile('p', [
+                'role_arn' => 'arn:aws:iam::123456789012:role/profile',
+                'web_identity_token_file' => '/token',
+            ]),
+        ]);
+        $profile->setCurrentProvider($provider);
+
+        $provider->setup(AwsCredentialsIdentityInterface::class, $profile);
+
+        $this->assertNull($provider->createResolver(AwsCredentialsIdentityInterface::class, $envOnly));
+        $this->assertSame('ProfileWebIdentity', $profile->registrations()[0]['metadata']->providerName);
+        $this->assertSame(['q', 'k'], $profile->registrations()[0]['metadata']->featureIds);
+    }
+
+    public function testRejectsASlotOtherThanWebIdentity(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new StsWebIdentityProvider(source: AwsCredentialSource::ENVIRONMENT);
     }
 
     public function testResolveIdentityUsesEnvironmentSourceAndPassesResolvedEndpoint(): void
@@ -202,10 +237,9 @@ final class StsWebIdentityProviderTest extends TestCase
             },
         );
 
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
         $provider = $setup->registrations()[0]['resolver'];
 
         $first = $provider->resolveIdentity(['region' => 'us-east-1'])->unwrap();
@@ -213,6 +247,9 @@ final class StsWebIdentityProviderTest extends TestCase
         $second = $provider->resolveIdentity(['region' => 'us-east-1'])->unwrap();
         file_put_contents($tokenFile, 'TOKEN-THREE');
         $third = $provider->resolveIdentity(['region' => 'us-east-1'])->unwrap();
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $first);
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $second);
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $third);
 
         $this->assertSame('FIRST', $first->getAccessKeyId());
         $this->assertSame('SECOND', $second->getAccessKeyId());
@@ -344,7 +381,7 @@ final class StsWebIdentityProviderTest extends TestCase
         $this->assertMatchesRegularExpression('/^[\w+=,.@-]+$/', (string) $requests[0]->roleSessionName);
     }
 
-    public function testProviderCanLoadProfileWithoutSharedConfigSetup(): void
+    public function testProfileProviderResolvesTheSetupProfile(): void
     {
         $dir = $this->makeTempDir();
         $tokenFile = $dir . '/profile-token';
@@ -376,19 +413,19 @@ CFG);
                         )
                 );
             },
+            source: AwsCredentialSource::PROFILE_WEB_IDENTITY,
         );
 
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
-            'aws.configFilePath' => $dir . '/config',
-            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+            'aws.profile' => AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config')->getProfile('default'),
         ]);
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $resolver = $setup->registrations()[0]['resolver'];
         $identity = $resolver->resolveIdentity()->unwrap();
 
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $identity);
         $this->assertSame('PROFILEKEY', $identity->getAccessKeyId());
         $this->assertSame([['eu-west-1']], $factoryCalls);
         $this->assertSame('profile-session', $requests[0]->roleSessionName);
@@ -410,15 +447,14 @@ CFG);
                 $factoryCalls[] = $region;
                 return new FakeWebIdentityStsClient($requests, static fn (): never => throw new \LogicException());
             },
+            source: AwsCredentialSource::PROFILE_WEB_IDENTITY,
         );
 
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
-            'aws.configFilePath' => $dir . '/config',
-            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+            'aws.profile' => AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config')->getProfile('default'),
         ]);
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         try {
             $setup->registrations()[0]['resolver']->resolveIdentity()->unwrap();
@@ -479,15 +515,14 @@ CFG);
                         )
                 );
             },
+            source: AwsCredentialSource::PROFILE_WEB_IDENTITY,
         );
 
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
-            'aws.configFilePath' => $dir . '/config',
-            'aws.sharedCredentialsFilePath' => $dir . '/credentials',
+            'aws.profile' => AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config')->getProfile('default'),
         ]);
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
         $setup->registrations()[0]['resolver']->resolveIdentity()->unwrap();
 
         $this->assertSame([[$expectedRegion]], $factoryCalls);

@@ -54,6 +54,18 @@ final class DefaultCredentialChain implements IdentityChainInterface
     }
 
     /** @inheritDoc */
+    public function identityType(): string
+    {
+        return AwsCredentialsIdentityInterface::class;
+    }
+
+    /** @inheritDoc */
+    public function isInvalidationSupported(): bool
+    {
+        return $this->chain()->isInvalidationSupported();
+    }
+
+    /** @inheritDoc */
     public function getLastResolvedMetadata(): ?ResolvedIdentityMetadata
     {
         return $this->chain?->getLastResolvedMetadata();

@@ -17,12 +17,12 @@ use Aws\Core\Credentials\AwsProfile;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\CachingIdentityResolver;
-use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResult;
 use Smithy\Auth\OrderingConstraint;
+use Smithy\Auth\SourceIdentityProviderInterface;
 
 /**
  * Resolve credentials from the EC2 Instance Metadata Service.
@@ -32,18 +32,17 @@ use Smithy\Auth\OrderingConstraint;
  * extended-to-legacy fallback, and cached rediscovery when IMDS rotates the
  * instance profile name.
  *
- * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
  */
 final class InstanceProfileProvider implements
-    ChainIdentityProviderInterface,
+    SourceIdentityProviderInterface,
     IdentityResolverInterface
 {
     /** @var \Closure(array<string, mixed>, ?AwsProfile): InstanceProfileClientInterface */
     private readonly \Closure $clientFactory;
     private ?AwsProfile $profile = null;
     private ?AwsConfigFile $profileFile = null;
-    private ?string $profileNameOverride = null;
+    private ?string $profileName = null;
     private ?string $credentialsFilePath = null;
     private ?string $configFilePath = null;
     private ?string $resolvedProfile = null;
@@ -97,7 +96,24 @@ final class InstanceProfileProvider implements
      *
      * @return void
      */
-    public function setup(ChainSetup $setup): void
+    public function setup(string $identityType, ChainSetup $setup): void
+    {
+        $resolver = $this->createResolver($identityType, $setup);
+        if ($resolver !== null) {
+            $setup->addResolver($resolver);
+        }
+    }
+
+    /**
+     * Create a caching resolver for IMDS, or null when IMDS access is
+     * disabled.
+     *
+     * @return CachingIdentityResolver<AwsCredentialsIdentityInterface>|null
+     */
+    public function createResolver(
+        string $identityType,
+        ChainSetup $setup
+    ): ?CachingIdentityResolver
     {
         $resolver = clone $this;
         $resolver->profile = $this->resolveProfileFromSetup($setup);
@@ -105,9 +121,7 @@ final class InstanceProfileProvider implements
         $profileFile = $setup->getProperty(AwsCredentialChainContext::PROFILE_FILE);
         $resolver->profileFile = $profileFile instanceof AwsConfigFile ? $profileFile : null;
 
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-        $resolver->profileNameOverride =
-            \is_string($profileName) && $profileName !== '' ? $profileName : null;
+        $resolver->profileName = SharedConfigProvider::resolveProfileName($setup);
 
         $credentialsFilePath = $setup->getProperty(
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH
@@ -123,17 +137,18 @@ final class InstanceProfileProvider implements
             : null;
 
         if ($resolver->isDisabled(
-            $setup->getProperty(AwsCredentialChainContext::DISABLE_EC2_METADATA),
+            $setup->getProperty(AwsCredentialChainContext::DISABLE_EC2_METADATA)
+                ?? $setup->getenv('AWS_EC2_METADATA_DISABLED'),
             $resolver->profile,
         )) {
-            return;
+            return null;
         }
 
-        $setup->addResolver(new CachingIdentityResolver(
+        return new CachingIdentityResolver(
             $resolver,
             $this->refreshWindowSeconds,
             AwsCredentialChain::sameCredential(...)
-        ));
+        );
     }
 
     /**
@@ -215,6 +230,14 @@ final class InstanceProfileProvider implements
     public function invalidate(IdentityInterface $rejectedIdentity): void
     {
         $this->client = null;
+    }
+
+    /**
+     * Return true: each IMDS request can return new credentials.
+     */
+    public function isInvalidationSupported(): bool
+    {
+        return true;
     }
 
     private function parseCredentials(string $json): AwsCredentials
@@ -348,7 +371,7 @@ final class InstanceProfileProvider implements
     }
 
     /**
-     * @param ChainSetup<AwsCredentialsIdentityInterface> $setup
+     * @param ChainSetup $setup
      */
     private function resolveProfileFromSetup(ChainSetup $setup): ?AwsProfile
     {
@@ -362,18 +385,13 @@ final class InstanceProfileProvider implements
             return null;
         }
 
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-        $resolvedProfileName = \is_string($profileName) && $profileName !== ''
-            ? $profileName
-            : (self::readEnv(SharedConfigProvider::ENV_PROFILE) ?? 'default');
-
-        return $profileFile->getProfile($resolvedProfileName);
+        return $profileFile->getProfile(SharedConfigProvider::resolveProfileName($setup));
     }
 
     private function loadProfile(): ?AwsProfile
     {
         $profileFile = $this->loadProfileFile();
-        $resolvedProfileName = $this->profileNameOverride
+        $resolvedProfileName = $this->profileName
             ?? self::readEnv(SharedConfigProvider::ENV_PROFILE)
             ?? 'default';
 

@@ -14,27 +14,27 @@ use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 /**
  * Define the canonical credential-chain slots.
  *
- * The enum case order is the AWS credential precedence order, the same as the
- * AWS SDK for PHP v3 default chain: environment keys, web identity, then the
- * selected shared-config profile (SSO, login, `credential_process`, assume
- * role, static and session keys), then ECS, then EC2 instance metadata. Each
- * slot also carries its canonical provider name and, when applicable, the
- * install hint for a missing provider module.
+ * The enum case order is the credential precedence order of the modular
+ * credential chains specification: environment keys, web identity from the
+ * environment, the shared config, the selected profile's assume role,
+ * session keys, static keys, web identity, SSO session, legacy SSO, login and
+ * `credential_process`, then ECS, then EC2 instance metadata. Each slot also
+ * carries its canonical provider name and, when applicable, the install hint
+ * for a missing provider module.
  */
 enum AwsCredentialSource: string
 {
-    case SYSTEM_PROPERTIES = 'SYSTEM_PROPERTIES';
     case ENVIRONMENT = 'ENVIRONMENT';
     case WEB_IDENTITY_TOKEN_ENV = 'WEB_IDENTITY_TOKEN_ENV';
-    case PROFILE_WEB_IDENTITY = 'PROFILE_WEB_IDENTITY';
     case SHARED_CONFIG = 'SHARED_CONFIG';
+    case PROFILE_ASSUME_ROLE = 'PROFILE_ASSUME_ROLE';
+    case PROFILE_SESSION_KEYS = 'PROFILE_SESSION_KEYS';
+    case PROFILE_STATIC_KEYS = 'PROFILE_STATIC_KEYS';
+    case PROFILE_WEB_IDENTITY = 'PROFILE_WEB_IDENTITY';
     case PROFILE_SSO_SESSION = 'PROFILE_SSO_SESSION';
     case PROFILE_LEGACY_SSO = 'PROFILE_LEGACY_SSO';
     case PROFILE_LOGIN = 'PROFILE_LOGIN';
     case PROFILE_CREDENTIAL_PROCESS = 'PROFILE_CREDENTIAL_PROCESS';
-    case PROFILE_ASSUME_ROLE = 'PROFILE_ASSUME_ROLE';
-    case PROFILE_STATIC_KEYS = 'PROFILE_STATIC_KEYS';
-    case PROFILE_SESSION_KEYS = 'PROFILE_SESSION_KEYS';
     case ECS_CONTAINER = 'ECS_CONTAINER';
     case EC2_INSTANCE_METADATA = 'EC2_INSTANCE_METADATA';
 
@@ -57,7 +57,6 @@ enum AwsCredentialSource: string
     public function canonicalName(): string
     {
         return match ($this) {
-            self::SYSTEM_PROPERTIES => 'JavaSystemProperties',
             self::ENVIRONMENT => 'Environment',
             self::WEB_IDENTITY_TOKEN_ENV => 'WebIdentityTokenEnv',
             self::SHARED_CONFIG => 'SharedConfig',
@@ -82,7 +81,6 @@ enum AwsCredentialSource: string
     public function moduleSuggestion(): string
     {
         return match ($this) {
-            self::SYSTEM_PROPERTIES,
             self::ENVIRONMENT,
             self::SHARED_CONFIG,
             self::PROFILE_STATIC_KEYS,
@@ -102,18 +100,18 @@ enum AwsCredentialSource: string
     /**
      * Detect a cheap environment-backed source.
      *
-     * @param null|callable(string):(?string) $getEnv Optional test seam for
-     *        environment lookup.
+     * Profile slots return false; the shared config provider marks them.
+     *
+     * @param null|callable(string):(?string) $getEnv Environment lookup.
+     *     Null reads the process environment.
      */
     public function isDetected(?callable $getEnv = null): bool
     {
         return match ($this) {
-            self::SYSTEM_PROPERTIES => false,
             self::ENVIRONMENT => self::readEnv(
                 EnvCredentialProvider::ACCESS_KEY_ENV,
                 $getEnv
-            ) !== null
-                && self::readEnv(EnvCredentialProvider::SECRET_KEY_ENV, $getEnv) !== null,
+            ) !== null,
             self::WEB_IDENTITY_TOKEN_ENV => self::readEnv(
                 'AWS_WEB_IDENTITY_TOKEN_FILE',
                 $getEnv

@@ -20,6 +20,10 @@ final class AwsClientConfigContext
 {
     /**
      * @param array<string, string> $env
+     * @param string $profileName The selected profile, from the explicit
+     *     profile option, `AWS_PROFILE`, or `default`.
+     * @param string|null $profileNameOverride The profile selected through
+     *     the explicit profile option, or null.
      */
     public function __construct(
         public readonly array $env,
@@ -27,7 +31,8 @@ final class AwsClientConfigContext
         public readonly ?string $credentialsFilePath,
         public readonly ?string $configFilePath,
         public readonly AwsConfigFile $profileFile,
-        public readonly ?AwsProfile $profile
+        public readonly ?AwsProfile $profile,
+        public readonly ?string $profileNameOverride = null
     ) {}
 
     /**
@@ -45,6 +50,7 @@ final class AwsClientConfigContext
                 $this->env
             ),
             'profileName' => $this->profileName,
+            'profileNameOverride' => $this->profileNameOverride,
             'credentialsFilePath' => $this->credentialsFilePath,
             'configFilePath' => $this->configFilePath,
             'profileFile' => $this->profileFile,

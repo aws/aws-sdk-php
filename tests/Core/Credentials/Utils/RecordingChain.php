@@ -50,6 +50,18 @@ final class RecordingChain implements IdentityChainInterface
     }
 
     /** @inheritDoc */
+    public function identityType(): string
+    {
+        return AwsCredentialsIdentityInterface::class;
+    }
+
+    /** @inheritDoc */
+    public function isInvalidationSupported(): bool
+    {
+        return true;
+    }
+
+    /** @inheritDoc */
     public function getLastResolvedMetadata(): ?ResolvedIdentityMetadata
     {
         return $this->resolveCalls > 0 ? $this->metadata : null;

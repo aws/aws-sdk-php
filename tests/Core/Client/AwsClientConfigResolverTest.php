@@ -387,6 +387,31 @@ final class AwsClientConfigResolverTest extends TestCase
         }
     }
 
+    public function testOnlyAnExplicitProfileIsAProfileNameOverride(): void
+    {
+        $paths = $this->createSharedConfigFiles(
+            profileName: 'preview',
+            configContents: "[profile preview]\nregion = us-west-2\n"
+        );
+        $resolver = new AwsClientConfigResolver();
+
+        try {
+            $this->withAwsEnv(['AWS_PROFILE' => 'preview'], function () use ($resolver, $paths): void {
+                $fromEnv = $resolver->buildContext([
+                    AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $paths['credentials'],
+                    AwsCredentialChainContext::CONFIG_FILE_PATH => $paths['config']
+                ]);
+                $explicit = $resolver->buildContext($this->sharedConfigContext('preview', $paths));
+
+                $this->assertSame('preview', $fromEnv->profileName);
+                $this->assertNull($fromEnv->profileNameOverride);
+                $this->assertSame('preview', $explicit->profileNameOverride);
+            });
+        } finally {
+            $this->deleteSharedConfigFiles($paths);
+        }
+    }
+
     public function testProfileAuthPreferenceIsUsedWhenEnvIsAbsent(): void
     {
         $paths = $this->createSharedConfigFiles(

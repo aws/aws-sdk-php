@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Core\Credentials\Provider;
 
+use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
@@ -126,10 +127,9 @@ final class EnvCredentialProviderTest extends TestCase
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
 
         $provider = new EnvCredentialProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         putenv('AWS_ACCESS_KEY_ID=SECOND');
 
@@ -137,6 +137,51 @@ final class EnvCredentialProviderTest extends TestCase
             ->resolveIdentity()
             ->unwrap();
 
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $identity);
         $this->assertSame('FIRST', $identity->getAccessKeyId());
+        $this->assertFalse($setup->registrations()[0]['resolver']->isInvalidationSupported());
+    }
+
+    public function testSetupReadsTheChainEnvironmentIncludingAccountId(): void
+    {
+        $env = [
+            'AWS_ACCESS_KEY_ID' => 'AKID',
+            'AWS_SECRET_ACCESS_KEY' => 'SECRET',
+            'AWS_ACCOUNT_ID' => '123456789012',
+        ];
+        $provider = new EnvCredentialProvider();
+        $setup = new ChainSetup(getenv: static fn (string $name): ?string => $env[$name] ?? null);
+        $setup->setCurrentProvider($provider);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
+
+        $identity = $setup->registrations()[0]['resolver']->resolveIdentity()->unwrap();
+
+        $this->assertInstanceOf(AwsCredentialsIdentityInterface::class, $identity);
+        $this->assertTrue($setup->isTerminal());
+        $this->assertSame('AKID', $identity->getAccessKeyId());
+        $this->assertSame('123456789012', $identity->getAccountId());
+    }
+
+    public function testExplicitProfileKeepsEnvironmentOutOfTheChain(): void
+    {
+        putenv('AWS_ACCESS_KEY_ID=AKID');
+        putenv('AWS_SECRET_ACCESS_KEY=SECRET');
+        $provider = new EnvCredentialProvider();
+        $setup = new ChainSetup([AwsCredentialChainContext::PROFILE_NAME_OVERRIDE => 'work']);
+        $setup->setCurrentProvider($provider);
+
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
+
+        $this->assertSame([], $setup->registrations());
+        $source = $provider->createResolver(AwsCredentialsIdentityInterface::class, $setup);
+        $this->assertSame('AKID', $source->resolveIdentity()->unwrap()->getAccessKeyId());
+    }
+
+    public function testNamedSourceWithoutEnvironmentKeysReportsAMiss(): void
+    {
+        $setup = new ChainSetup();
+        $source = (new EnvCredentialProvider())->createResolver(AwsCredentialsIdentityInterface::class, $setup);
+
+        $this->assertNull($source->resolveIdentity()->identity);
     }
 }

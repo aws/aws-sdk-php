@@ -11,6 +11,7 @@ namespace Aws\Tests\Integ\Credentials;
 
 use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChainContext;
+use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Services\Sts\StsClient;
 use Aws\Services\Sts\StsClientConfig;
@@ -47,21 +48,24 @@ final class StsAssumeRoleProviderTest extends TestCase
             . IntegEnvironment::region() . "\n");
 
         $provider = new StsAssumeRoleProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
-        $setup = new ChainSetup([
-            AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
-            AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
-        ]);
+        $setup = new ChainSetup(
+            [
+                AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
+                AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
+            ],
+            sourceProviders: [new EnvCredentialProvider()]
+        );
         $setup->setCurrentProvider($provider);
         $file = AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config');
         $setup->setProperty(AwsCredentialChainContext::PROFILE_FILE, $file);
         $setup->setProperty(AwsCredentialChainContext::PROFILE, $file->getProfile('default'));
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         try {
             $registrations = $setup->registrations();
             self::assertCount(1, $registrations);
             $assumed = $registrations[0]['resolver']->resolveIdentity()->unwrap();
+            self::assertInstanceOf(AwsCredentialsIdentityInterface::class, $assumed);
         } finally {
             @\unlink($dir . '/config');
             @\rmdir($dir);

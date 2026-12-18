@@ -33,6 +33,18 @@ final class FixedMetadataChain implements IdentityChainInterface
     }
 
     /** @inheritDoc */
+    public function identityType(): string
+    {
+        return IdentityInterface::class;
+    }
+
+    /** @inheritDoc */
+    public function isInvalidationSupported(): bool
+    {
+        return false;
+    }
+
+    /** @inheritDoc */
     public function getLastResolvedMetadata(): ?ResolvedIdentityMetadata
     {
         return $this->metadata;

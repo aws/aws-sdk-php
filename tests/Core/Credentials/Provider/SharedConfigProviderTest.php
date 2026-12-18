@@ -64,14 +64,13 @@ aws_secret_access_key = SECRET
 CFG);
 
         $provider = new SharedConfigProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials'
         ]);
         $setup->setCurrentProvider($provider);
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertInstanceOf(
             AwsConfigFile::class,
@@ -89,6 +88,57 @@ CFG);
         );
     }
 
+    public function testSetupMarksTheSourcesOfAPreloadedProfile(): void
+    {
+        $profile = new AwsProfile('default', [
+            'role_arn' => 'arn:aws:iam::123456789012:role/demo',
+            'source_profile' => 'default',
+        ]);
+        $provider = new SharedConfigProvider();
+        $setup = new ChainSetup([AwsCredentialChainContext::PROFILE => $profile]);
+        $setup->setCurrentProvider($provider);
+
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
+
+        $this->assertSame($profile, $setup->getProperty(AwsCredentialChainContext::PROFILE));
+        $this->assertSame(['PROFILE_ASSUME_ROLE'], $setup->detectedSlots());
+    }
+
+    public function testSetupReadsTheProfileNameFromTheChainEnvironment(): void
+    {
+        $dir = $this->makeTempDir();
+        file_put_contents($dir . '/config', "[profile work]\nregion = us-west-2\n");
+        $provider = new SharedConfigProvider();
+        $setup = new ChainSetup(
+            [
+                AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
+                AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials'
+            ],
+            static fn (string $name): ?string => $name === 'AWS_PROFILE' ? 'work' : null
+        );
+        $setup->setCurrentProvider($provider);
+
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
+
+        $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
+        $this->assertInstanceOf(AwsProfile::class, $profile);
+        $this->assertSame('work', $profile->name);
+        $this->assertSame('work', $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME));
+    }
+
+    public function testResolveProfileNamePrefersOverrideThenEnvironmentThenDefault(): void
+    {
+        $env = static fn (string $name): ?string => $name === 'AWS_PROFILE' ? 'home' : null;
+        $override = new ChainSetup([AwsCredentialChainContext::PROFILE_NAME_OVERRIDE => 'work'], $env);
+        $fromEnv = new ChainSetup([], $env);
+        $default = new ChainSetup([], static fn (string $name): ?string => null);
+
+        $this->assertSame('work', SharedConfigProvider::resolveProfileName($override));
+        $this->assertSame('home', SharedConfigProvider::resolveProfileName($fromEnv));
+        $this->assertSame('default', SharedConfigProvider::resolveProfileName($default));
+        $this->assertSame('home', $fromEnv->getProperty(AwsCredentialChainContext::PROFILE_NAME));
+    }
+
     public function testSetupHonorsExplicitProfileNameOverride(): void
     {
         $dir = $this->makeTempDir();
@@ -103,7 +153,6 @@ aws_secret_access_key = SECRET
 CFG);
 
         $provider = new SharedConfigProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
@@ -111,7 +160,7 @@ CFG);
         ]);
         $setup->setCurrentProvider($provider);
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertSame(
             'TESTING',
@@ -131,14 +180,13 @@ web_identity_token_file = /tmp/token
 CFG);
 
         $provider = new SharedConfigProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials'
         ]);
         $setup->setCurrentProvider($provider);
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertSame(
             ['PROFILE_WEB_IDENTITY'],
@@ -151,13 +199,12 @@ CFG);
         $profile = new AwsProfile('manual', ['aws_access_key_id' => 'MANUAL']);
 
         $provider = new SharedConfigProvider();
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
         $setup = new ChainSetup([
             AwsCredentialChainContext::PROFILE => $profile
         ]);
         $setup->setCurrentProvider($provider);
 
-        $provider->setup($setup);
+        $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertSame($profile, $setup->getProperty(AwsCredentialChainContext::PROFILE));
         $this->assertNull($setup->getProperty(AwsCredentialChainContext::PROFILE_FILE));

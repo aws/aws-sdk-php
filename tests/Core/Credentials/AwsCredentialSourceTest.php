@@ -22,22 +22,21 @@ final class AwsCredentialSourceTest extends TestCase
         );
     }
 
-    public function testSlotOrderFollowsTheV3DefaultChain(): void
+    public function testSlotOrderFollowsTheSpecification(): void
     {
         $this->assertSame(
             [
-                'SYSTEM_PROPERTIES',
                 'ENVIRONMENT',
                 'WEB_IDENTITY_TOKEN_ENV',
-                'PROFILE_WEB_IDENTITY',
                 'SHARED_CONFIG',
+                'PROFILE_ASSUME_ROLE',
+                'PROFILE_SESSION_KEYS',
+                'PROFILE_STATIC_KEYS',
+                'PROFILE_WEB_IDENTITY',
                 'PROFILE_SSO_SESSION',
                 'PROFILE_LEGACY_SSO',
                 'PROFILE_LOGIN',
                 'PROFILE_CREDENTIAL_PROCESS',
-                'PROFILE_ASSUME_ROLE',
-                'PROFILE_STATIC_KEYS',
-                'PROFILE_SESSION_KEYS',
                 'ECS_CONTAINER',
                 'EC2_INSTANCE_METADATA',
             ],
@@ -45,16 +44,10 @@ final class AwsCredentialSourceTest extends TestCase
         );
     }
 
-    public function testEnvironmentDetectionRequiresAccessAndSecret(): void
+    public function testEnvironmentDetectionUsesTheAccessKey(): void
     {
-        $lookup = static fn (string $name): ?string => match ($name) {
-            'AWS_ACCESS_KEY_ID' => 'AKID',
-            'AWS_SECRET_ACCESS_KEY' => 'SECRET',
-            default => null,
-        };
-
-        $this->assertTrue(AwsCredentialSource::ENVIRONMENT->isDetected($lookup));
-        $this->assertFalse(AwsCredentialSource::ENVIRONMENT->isDetected(static fn (string $name): ?string => 'AWS_ACCESS_KEY_ID' === $name ? 'AKID' : null));
+        $this->assertTrue(AwsCredentialSource::ENVIRONMENT->isDetected(static fn (string $name): ?string => 'AWS_ACCESS_KEY_ID' === $name ? 'AKID' : null));
+        $this->assertFalse(AwsCredentialSource::ENVIRONMENT->isDetected(static fn (string $name): ?string => 'AWS_SECRET_ACCESS_KEY' === $name ? 'SECRET' : null));
     }
 
     public function testWebIdentityDetectionRequiresTokenFileAndRoleArn(): void
