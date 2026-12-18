@@ -30,7 +30,7 @@ use Smithy\Auth\IdentityResult;
  * @template TIdentity of IdentityInterface
  * @implements IdentityResolverInterface<TIdentity>
  */
-final class BoundContextCredentialProvider implements IdentityResolverInterface
+final class BoundContextProvider implements IdentityResolverInterface
 {
     /**
      * @param IdentityResolverInterface<TIdentity> $inner

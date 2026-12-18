@@ -38,7 +38,7 @@ use Smithy\Http\Message\Request;
  *
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
  */
-final class HttpCredentialProvider implements
+final class HttpProvider implements
     SourceIdentityProviderInterface,
     IdentityResolverInterface
 {

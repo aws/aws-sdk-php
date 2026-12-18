@@ -25,7 +25,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 use Aws\Services\Lambda\LambdaClient;
 use Aws\Services\Lambda\LambdaClientConfig;
 
@@ -33,7 +33,7 @@ $region = $argv[1] ?? getenv('AWS_REGION') ?: 'us-east-1';
 
 $client = new LambdaClient(new LambdaClientConfig(
     region: $region,
-    credentials: new EnvCredentialProvider(),
+    credentials: new EnvProvider(),
 ));
 
 echo "Calling Lambda GetAccountSettings in region: {$region}\n";

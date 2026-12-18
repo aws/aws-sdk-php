@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace Aws\Core\Credentials;
 
-use Aws\Core\Credentials\Provider\HttpCredentialProvider;
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
 use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
 use Aws\Core\Credentials\Provider\ProfileKeysProvider;
@@ -108,7 +108,7 @@ final class AwsCredentialProviderRegistry
     private static function standardProviders(): array
     {
         return [
-            new EnvCredentialProvider(),
+            new EnvProvider(),
             ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER, AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV),
             new SharedConfigProvider(),
             ...self::installedProvider(self::STS_ASSUME_ROLE_PROVIDER),
@@ -117,7 +117,7 @@ final class AwsCredentialProviderRegistry
             ...self::installedProvider(self::STS_WEB_IDENTITY_PROVIDER, AwsCredentialSource::PROFILE_WEB_IDENTITY),
             ...self::installedProvider(self::SSO_SESSION_PROVIDER),
             new ProfileCredentialProcessProvider(),
-            new HttpCredentialProvider(),
+            new HttpProvider(),
             new InstanceProfileProvider()
         ];
     }

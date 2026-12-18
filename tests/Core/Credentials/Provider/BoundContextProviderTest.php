@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Core\Credentials\Provider;
 
-use Aws\Core\Credentials\Provider\BoundContextCredentialProvider;
+use Aws\Core\Credentials\Provider\BoundContextProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\IdentityInterface;
@@ -17,11 +17,11 @@ use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResult;
 
 /**
- * Tests for {@see BoundContextCredentialProvider}: verifies that the
+ * Tests for {@see BoundContextProvider}: verifies that the
  * decorator merges the bound context into the caller-supplied
  * properties, with caller-supplied taking precedence.
  */
-final class BoundContextCredentialProviderTest extends TestCase
+final class BoundContextProviderTest extends TestCase
 {
     public function testBoundContextIsPassedToInner(): void
     {
@@ -50,7 +50,7 @@ final class BoundContextCredentialProviderTest extends TestCase
             }
         };
 
-        $provider = new BoundContextCredentialProvider(
+        $provider = new BoundContextProvider(
             $capture,
             ['region' => 'us-east-1', 'useFips' => true],
         );
@@ -89,7 +89,7 @@ final class BoundContextCredentialProviderTest extends TestCase
             }
         };
 
-        $provider = new BoundContextCredentialProvider(
+        $provider = new BoundContextProvider(
             $capture,
             ['region' => 'us-east-1', 'useFips' => false],
         );
@@ -123,7 +123,7 @@ final class BoundContextCredentialProviderTest extends TestCase
             }
         };
 
-        $provider = new BoundContextCredentialProvider($inner, []);
+        $provider = new BoundContextProvider($inner, []);
         $this->assertSame($creds, $provider->resolveIdentity()->unwrap());
     }
 
@@ -158,7 +158,7 @@ final class BoundContextCredentialProviderTest extends TestCase
                 return true;
             }
         };
-        $provider = new BoundContextCredentialProvider($inner, []);
+        $provider = new BoundContextProvider($inner, []);
 
         $provider->invalidate($creds);
 

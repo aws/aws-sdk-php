@@ -10,25 +10,25 @@ declare(strict_types=1);
 namespace Aws\Tests\Core\Credentials\Provider;
 
 use Aws\Core\Credentials\AwsCredentialChainContext;
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainSetup;
 
 /**
- * Tests for {@see EnvCredentialProvider}.
+ * Tests for {@see EnvProvider}.
  *
  * Snapshots the three env vars before each test and restores them after.
  * These tests mutate the real process env in-process, so each test restores
  * it afterwards.
  */
-final class EnvCredentialProviderTest extends TestCase
+final class EnvProviderTest extends TestCase
 {
     private const VARS = [
-        EnvCredentialProvider::ACCESS_KEY_ENV,
-        EnvCredentialProvider::SECRET_KEY_ENV,
-        EnvCredentialProvider::SESSION_TOKEN_ENV,
+        EnvProvider::ACCESS_KEY_ENV,
+        EnvProvider::SECRET_KEY_ENV,
+        EnvProvider::SESSION_TOKEN_ENV,
     ];
 
     /** @var array<string, string|false> */
@@ -62,7 +62,7 @@ final class EnvCredentialProviderTest extends TestCase
         putenv('AWS_ACCESS_KEY_ID=AKID_FROM_ENV');
         putenv('AWS_SECRET_ACCESS_KEY=SECRET_FROM_ENV');
 
-        $identity = (new EnvCredentialProvider())->resolveIdentity()->unwrap();
+        $identity = (new EnvProvider())->resolveIdentity()->unwrap();
 
         $this->assertInstanceOf(AwsCredentials::class, $identity);
         $this->assertSame('AKID_FROM_ENV', $identity->getAccessKeyId());
@@ -76,7 +76,7 @@ final class EnvCredentialProviderTest extends TestCase
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
         putenv('AWS_SESSION_TOKEN=TOKEN_XYZ');
 
-        $identity = (new EnvCredentialProvider())->resolveIdentity()->unwrap();
+        $identity = (new EnvProvider())->resolveIdentity()->unwrap();
 
         $this->assertSame('TOKEN_XYZ', $identity->getSessionToken());
     }
@@ -87,7 +87,7 @@ final class EnvCredentialProviderTest extends TestCase
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('AWS credentials not found in environment');
-        (new EnvCredentialProvider())->resolveIdentity()->unwrap();
+        (new EnvProvider())->resolveIdentity()->unwrap();
     }
 
     public function testThrowsWhenSecretKeyMissing(): void
@@ -95,7 +95,7 @@ final class EnvCredentialProviderTest extends TestCase
         putenv('AWS_ACCESS_KEY_ID=AKID');
 
         $this->expectException(\RuntimeException::class);
-        (new EnvCredentialProvider())->resolveIdentity()->unwrap();
+        (new EnvProvider())->resolveIdentity()->unwrap();
     }
 
     public function testTreatsEmptyStringAsMissing(): void
@@ -104,12 +104,12 @@ final class EnvCredentialProviderTest extends TestCase
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
 
         $this->expectException(\RuntimeException::class);
-        (new EnvCredentialProvider())->resolveIdentity()->unwrap();
+        (new EnvProvider())->resolveIdentity()->unwrap();
     }
 
     public function testReReadsEnvOnEachCall(): void
     {
-        $provider = new EnvCredentialProvider();
+        $provider = new EnvProvider();
 
         putenv('AWS_ACCESS_KEY_ID=FIRST');
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
@@ -126,7 +126,7 @@ final class EnvCredentialProviderTest extends TestCase
         putenv('AWS_ACCESS_KEY_ID=FIRST');
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
 
-        $provider = new EnvCredentialProvider();
+        $provider = new EnvProvider();
         $setup = new ChainSetup();
         $setup->setCurrentProvider($provider);
         $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
@@ -149,7 +149,7 @@ final class EnvCredentialProviderTest extends TestCase
             'AWS_SECRET_ACCESS_KEY' => 'SECRET',
             'AWS_ACCOUNT_ID' => '123456789012',
         ];
-        $provider = new EnvCredentialProvider();
+        $provider = new EnvProvider();
         $setup = new ChainSetup(getenv: static fn (string $name): ?string => $env[$name] ?? null);
         $setup->setCurrentProvider($provider);
         $provider->setup(AwsCredentialsIdentityInterface::class, $setup);
@@ -166,7 +166,7 @@ final class EnvCredentialProviderTest extends TestCase
     {
         putenv('AWS_ACCESS_KEY_ID=AKID');
         putenv('AWS_SECRET_ACCESS_KEY=SECRET');
-        $provider = new EnvCredentialProvider();
+        $provider = new EnvProvider();
         $setup = new ChainSetup([AwsCredentialChainContext::PROFILE_NAME_OVERRIDE => 'work']);
         $setup->setCurrentProvider($provider);
 
@@ -180,7 +180,7 @@ final class EnvCredentialProviderTest extends TestCase
     public function testNamedSourceWithoutEnvironmentKeysReportsAMiss(): void
     {
         $setup = new ChainSetup();
-        $source = (new EnvCredentialProvider())->createResolver(AwsCredentialsIdentityInterface::class, $setup);
+        $source = (new EnvProvider())->createResolver(AwsCredentialsIdentityInterface::class, $setup);
 
         $this->assertNull($source->resolveIdentity()->identity);
     }

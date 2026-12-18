@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace Aws\Tests\Credentials;
 
 use Aws\Core\Credentials\AwsCredentialSource;
-use Aws\Core\Credentials\Provider\HttpCredentialProvider;
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 use Aws\Core\Credentials\Provider\SsoSessionProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Core\Credentials\Provider\StsWebIdentityProvider;
@@ -128,7 +128,7 @@ CFG);
                 'aws.configFilePath' => $dir . '/config',
                 'aws.sharedCredentialsFilePath' => $dir . '/credentials',
             ],
-            sourceProviders: [new EnvCredentialProvider()]
+            sourceProviders: [new EnvProvider()]
         );
         $setup->setCurrentProvider($provider);
         $setup->setProperty('aws.profileFile', \Aws\Core\Credentials\AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config'));
@@ -538,7 +538,7 @@ region = us-east-1
 credential_source = EcsContainer
 CFG, static function ($sourceCredentials, string $region) use (&$requests): object {
             return new FakeSourceAwareAssumeRoleStsClient($requests, $sourceCredentials);
-        }, [new HttpCredentialProvider($httpClient)]);
+        }, [new HttpProvider($httpClient)]);
 
         $identity = $provider->resolveIdentity()->unwrap();
 
@@ -797,7 +797,7 @@ CFG;
         ?array $sourceProviders = null,
     ): IdentityResolverInterface
     {
-        $sourceProviders ??= [new EnvCredentialProvider()];
+        $sourceProviders ??= [new EnvProvider()];
         $dir = $this->makeTempDir();
         file_put_contents($dir . '/config', $config);
 
