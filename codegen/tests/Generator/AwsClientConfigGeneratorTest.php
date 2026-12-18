@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Aws\Codegen\Tests\Generator;
 
 use Aws\Codegen\Generator\AwsClientConfigGenerator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smithy\Codegen\CodegenSettings;
 use Smithy\Codegen\Model\SmithyModel;
@@ -292,6 +293,101 @@ final class AwsClientConfigGeneratorTest extends TestCase
             'preservePath: true',
             $file->content
         );
+    }
+
+    public function testS3ControlDisablesHostPrefixInjectionByDefault(): void
+    {
+        $content = $this->generateForSdkId('S3 Control');
+
+        $line = "        \$context += ['DisableHostPrefixInjection' => true];\n";
+        self::assertSame(1, \substr_count($content, $line));
+        // The parent constructor must get the context with the key.
+        self::assertLessThan(
+            \strpos($content, 'parent::__construct('),
+            \strpos($content, $line)
+        );
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function serviceWithHostPrefixInjectionProvider(): iterable
+    {
+        yield 'S3' => ['S3'];
+        yield 'other service' => ['Example'];
+        yield 'service id without the space' => ['S3Control'];
+    }
+
+    #[DataProvider('serviceWithHostPrefixInjectionProvider')]
+    public function testOtherServicesKeepHostPrefixInjection(
+        string $sdkId
+    ): void
+    {
+        self::assertStringNotContainsString(
+            'DisableHostPrefixInjection',
+            $this->generateForSdkId($sdkId)
+        );
+    }
+
+    /**
+     * @return iterable<string, array{array<string, mixed>, mixed}>
+     */
+    public static function hostPrefixContextProvider(): iterable
+    {
+        yield 'no user value' => [[], true];
+        yield 'user false' => [['DisableHostPrefixInjection' => false], false];
+        yield 'user string false' => [
+            ['DisableHostPrefixInjection' => 'false'],
+            'false'
+        ];
+        yield 'user true' => [['DisableHostPrefixInjection' => true], true];
+    }
+
+    /**
+     * @param array<string, mixed> $context
+     */
+    #[DataProvider('hostPrefixContextProvider')]
+    public function testUserValueForHostPrefixInjectionWins(
+        array $context,
+        mixed $expected
+    ): void
+    {
+        $content = $this->generateForSdkId('S3 Control');
+        self::assertSame(
+            1,
+            \preg_match(
+                '/^\s*(\$context [^\n]*DisableHostPrefixInjection[^\n]*;)$/m',
+                $content,
+                $match
+            )
+        );
+        $statement = $match[1] ?? null;
+        self::assertIsString($statement);
+
+        // Run the generated statement on a user context.
+        $other = ['Other' => 'kept'];
+        $context += $other;
+        eval($statement);
+
+        self::assertSame($expected, $context['DisableHostPrefixInjection']);
+        self::assertSame('kept', $context['Other']);
+    }
+
+    private function generateForSdkId(string $sdkId): string
+    {
+        $model = $this->modelWithEndpointParameters()->toArray();
+        $model['shapes']['example.aws#ExampleService']['traits'][
+            'aws.api#service'
+        ]['sdkId'] = $sdkId;
+
+        return (new AwsClientConfigGenerator(
+            SmithyModel::fromArray($model),
+            new CodegenSettings(
+                namespace: 'Aws\\Generated\\Example',
+                outputDir: '/tmp/aws-codegen-test',
+                generateEndpointKeyBuilder: true
+            )
+        ))->generate('example.aws#ExampleService')->content;
     }
 
     private function modelWithEndpointParameters(): SmithyModel
