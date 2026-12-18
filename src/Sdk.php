@@ -678,8 +678,6 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionPricingPlanManager(array $args = [])
  * @method \Aws\PrometheusService\PrometheusServiceClient createPrometheusService(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionPrometheusService(array $args = [])
- * @method \Aws\Proton\ProtonClient createProton(array $args = [])
- * @method \Aws\MultiRegionClient createMultiRegionProton(array $args = [])
  * @method \Aws\QApps\QAppsClient createQApps(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionQApps(array $args = [])
  * @method \Aws\QBusiness\QBusinessClient createQBusiness(array $args = [])
