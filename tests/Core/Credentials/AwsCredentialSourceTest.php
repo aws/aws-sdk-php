@@ -26,7 +26,6 @@ final class AwsCredentialSourceTest extends TestCase
     {
         $this->assertSame(
             [
-                'JAVA_SYSTEM_PROPERTIES',
                 'ENVIRONMENT',
                 'WEB_IDENTITY_TOKEN_ENV',
                 'SHARED_CONFIG',

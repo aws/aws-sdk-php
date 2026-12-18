@@ -20,12 +20,10 @@ use Aws\Core\Credentials\Provider\EnvCredentialProvider;
  * session keys, static keys, web identity, SSO session, legacy SSO, login and
  * `credential_process`, then ECS, then EC2 instance metadata. Each slot also
  * carries its canonical provider name and, when applicable, the install hint
- * for a missing provider module. `JAVA_SYSTEM_PROPERTIES` holds its place in
- * the order; PHP has no provider for it.
+ * for a missing provider module.
  */
 enum AwsCredentialSource: string
 {
-    case JAVA_SYSTEM_PROPERTIES = 'JAVA_SYSTEM_PROPERTIES';
     case ENVIRONMENT = 'ENVIRONMENT';
     case WEB_IDENTITY_TOKEN_ENV = 'WEB_IDENTITY_TOKEN_ENV';
     case SHARED_CONFIG = 'SHARED_CONFIG';
@@ -59,7 +57,6 @@ enum AwsCredentialSource: string
     public function canonicalName(): string
     {
         return match ($this) {
-            self::JAVA_SYSTEM_PROPERTIES => 'JavaSystemProperties',
             self::ENVIRONMENT => 'Environment',
             self::WEB_IDENTITY_TOKEN_ENV => 'WebIdentityTokenEnv',
             self::SHARED_CONFIG => 'SharedConfig',
@@ -95,7 +92,6 @@ enum AwsCredentialSource: string
             self::PROFILE_ASSUME_ROLE,
             self::PROFILE_WEB_IDENTITY => 'aws-sdk/credentials',
             self::PROFILE_SSO_SESSION => 'aws-sdk/credentials',
-            self::JAVA_SYSTEM_PROPERTIES,
             self::PROFILE_LEGACY_SSO,
             self::PROFILE_LOGIN => '',
         };
@@ -129,7 +125,6 @@ enum AwsCredentialSource: string
                     'AWS_CONTAINER_CREDENTIALS_RELATIVE_URI',
                     $getEnv
                 ) !== null,
-            self::JAVA_SYSTEM_PROPERTIES,
             self::SHARED_CONFIG,
             self::PROFILE_STATIC_KEYS,
             self::PROFILE_SESSION_KEYS,
