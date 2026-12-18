@@ -5722,7 +5722,8 @@
         "ParentId":{"shape":"StackId"},
         "RootId":{"shape":"StackId"},
         "DriftInformation":{"shape":"StackDriftInformationSummary"},
-        "LastOperations":{"shape":"LastOperations"}
+        "LastOperations":{"shape":"LastOperations"},
+        "AliasName":{"shape":"AliasName"}
       }
     },
     "Stacks":{

@@ -90,7 +90,6 @@ use Aws\AwsClient;
  *     },
  *     TargetName?: string,
  *     ExpiresAt?: int|string|\DateTimeInterface,
- *     Message?: string,
  *     Description?: string,
  *     CapabilityParameters?: list<array{CapabilityArn?: string, Parameters?: list<array>, RoleName?: string, ...}>,
  *     RoleTags?: array<string, string>,
@@ -110,7 +109,6 @@ use Aws\AwsClient;
  *     },
  *     TargetName?: string,
  *     ExpiresAt?: int|string|\DateTimeInterface,
- *     Message?: string,
  *     Description?: string,
  *     CapabilityParameters?: list<array{CapabilityArn?: string, Parameters?: list<array>, RoleName?: string, ...}>,
  *     RoleTags?: array<string, string>,
@@ -118,21 +116,9 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result createDelegationRenewal(array $args = [])
- * @phpstan-method \Aws\Result createDelegationRenewal(array{
- *     ClientToken?: string,
- *     DelegationArn?: string,
- *     ProposedExpiresAt?: int|string|\DateTimeInterface,
- *     Message?: string,
- *     ...,
- * } $args = [])
+ * @phpstan-method \Aws\Result createDelegationRenewal(array{ClientToken?: string, DelegationArn?: string, ProposedExpiresAt?: int|string|\DateTimeInterface, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createDelegationRenewalAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise createDelegationRenewalAsync(array{
- *     ClientToken?: string,
- *     DelegationArn?: string,
- *     ProposedExpiresAt?: int|string|\DateTimeInterface,
- *     Message?: string,
- *     ...,
- * } $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createDelegationRenewalAsync(array{ClientToken?: string, DelegationArn?: string, ProposedExpiresAt?: int|string|\DateTimeInterface, ...} $args = [])
  * @method \Aws\Result createPackage(array $args = [])
  * @phpstan-method \Aws\Result createPackage(array{
  *     ClientToken?: string,
@@ -332,17 +318,17 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise putAccessGroupPolicyAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise putAccessGroupPolicyAsync(array{ClientToken?: string, AccessGroupArn?: string, PolicyDocument?: string, ...} $args = [])
  * @method \Aws\Result rejectDelegation(array $args = [])
- * @phpstan-method \Aws\Result rejectDelegation(array{ClientToken?: string, DelegationArn?: string, StatusReason?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result rejectDelegation(array{ClientToken?: string, DelegationArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise rejectDelegationAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise rejectDelegationAsync(array{ClientToken?: string, DelegationArn?: string, StatusReason?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise rejectDelegationAsync(array{ClientToken?: string, DelegationArn?: string, ...} $args = [])
  * @method \Aws\Result rejectDelegationRenewal(array $args = [])
- * @phpstan-method \Aws\Result rejectDelegationRenewal(array{ClientToken?: string, DelegationArn?: string, StatusReason?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result rejectDelegationRenewal(array{ClientToken?: string, DelegationArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise rejectDelegationRenewalAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise rejectDelegationRenewalAsync(array{ClientToken?: string, DelegationArn?: string, StatusReason?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise rejectDelegationRenewalAsync(array{ClientToken?: string, DelegationArn?: string, ...} $args = [])
  * @method \Aws\Result revokeDelegation(array $args = [])
- * @phpstan-method \Aws\Result revokeDelegation(array{ClientToken?: string, DelegationArn?: string, StatusReason?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result revokeDelegation(array{ClientToken?: string, DelegationArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise revokeDelegationAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise revokeDelegationAsync(array{ClientToken?: string, DelegationArn?: string, StatusReason?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise revokeDelegationAsync(array{ClientToken?: string, DelegationArn?: string, ...} $args = [])
  * @method \Aws\Result tagResource(array $args = [])
  * @phpstan-method \Aws\Result tagResource(array{ClientToken?: string, ResourceArn?: string, Tags?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])

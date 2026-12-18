@@ -863,7 +863,6 @@
         "LinkedAccountArn",
         "Type",
         "Status",
-        "ExpiresAt",
         "CreatedAt",
         "UpdatedAt"
       ],
@@ -874,7 +873,6 @@
         "LinkedAccountArn":{"shape":"LinkedAccountArn"},
         "Type":{"shape":"GrantType"},
         "Status":{"shape":"GrantStatus"},
-        "ExpiresAt":{"shape":"Timestamp"},
         "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"},
         "RoleArn":{"shape":"RoleArn"},
@@ -891,7 +889,6 @@
         "LinkedAccountArn",
         "Type",
         "Status",
-        "ExpiresAt",
         "CreatedAt",
         "UpdatedAt"
       ],
@@ -902,7 +899,6 @@
         "LinkedAccountArn":{"shape":"LinkedAccountArn"},
         "Type":{"shape":"GrantType"},
         "Status":{"shape":"GrantStatus"},
-        "ExpiresAt":{"shape":"Timestamp"},
         "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"}
       }
@@ -1079,7 +1075,6 @@
         "Target":{"shape":"DelegationTarget"},
         "TargetName":{"shape":"TargetName"},
         "ExpiresAt":{"shape":"Timestamp"},
-        "Message":{"shape":"DelegationMessage"},
         "Description":{"shape":"Description"},
         "CapabilityParameters":{"shape":"DelegationCapabilityParameterList"},
         "RoleTags":{"shape":"RoleTagMap"},
@@ -1105,8 +1100,7 @@
           "idempotencyToken":true
         },
         "DelegationArn":{"shape":"DelegationArn"},
-        "ProposedExpiresAt":{"shape":"Timestamp"},
-        "Message":{"shape":"DelegationMessage"}
+        "ProposedExpiresAt":{"shape":"Timestamp"}
       }
     },
     "CreateDelegationRenewalOutput":{
@@ -1208,8 +1202,6 @@
         "PackageArn":{"shape":"PackageArn"},
         "TargetAccountId":{"shape":"AccountId"},
         "Status":{"shape":"DelegationStatus"},
-        "StatusReason":{"shape":"DelegationStatusReason"},
-        "Description":{"shape":"Description"},
         "ExpiresAt":{"shape":"Timestamp"},
         "AcceptedAt":{"shape":"Timestamp"},
         "RevokedAt":{"shape":"Timestamp"},
@@ -1219,8 +1211,8 @@
         "ProposedExpiresAt":{"shape":"Timestamp"},
         "DefaultAccessGroupArn":{"shape":"AccessGroupArn"},
         "Target":{"shape":"DelegationTarget"},
+        "Description":{"shape":"Description"},
         "TargetName":{"shape":"TargetName"},
-        "Message":{"shape":"DelegationMessage"},
         "Tags":{"shape":"TagMap"},
         "RoleTags":{"shape":"RoleTagMap"},
         "AcceptanceAcknowledgments":{"shape":"DelegationAcknowledgmentList"}
@@ -1232,13 +1224,6 @@
         "INCOMING",
         "OUTGOING"
       ]
-    },
-    "DelegationMessage":{
-      "type":"string",
-      "max":4096,
-      "min":0,
-      "pattern":"[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]*",
-      "sensitive":true
     },
     "DelegationStatus":{
       "type":"string",
@@ -1267,13 +1252,6 @@
       "max":1,
       "min":1
     },
-    "DelegationStatusReason":{
-      "type":"string",
-      "max":1024,
-      "min":0,
-      "pattern":"[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]*",
-      "sensitive":true
-    },
     "DelegationSummary":{
       "type":"structure",
       "required":[
@@ -1290,14 +1268,13 @@
         "PackageArn":{"shape":"PackageArn"},
         "TargetAccountId":{"shape":"AccountId"},
         "Status":{"shape":"DelegationStatus"},
-        "StatusReason":{"shape":"DelegationStatusReason"},
-        "Description":{"shape":"Description"},
         "ExpiresAt":{"shape":"Timestamp"},
         "AcceptedAt":{"shape":"Timestamp"},
         "RevokedAt":{"shape":"Timestamp"},
         "CreatedAt":{"shape":"Timestamp"},
         "UpdatedAt":{"shape":"Timestamp"},
         "RenewalStatus":{"shape":"RenewalStatus"},
+        "Description":{"shape":"Description"},
         "TargetName":{"shape":"TargetName"},
         "Tags":{"shape":"TagMap"}
       }
@@ -1334,8 +1311,6 @@
         "PackageArn":{"shape":"PackageArn"},
         "TargetAccountId":{"shape":"AccountId"},
         "Status":{"shape":"DelegationStatus"},
-        "StatusReason":{"shape":"DelegationStatusReason"},
-        "Description":{"shape":"Description"},
         "ExpiresAt":{"shape":"Timestamp"},
         "AcceptedAt":{"shape":"Timestamp"},
         "RevokedAt":{"shape":"Timestamp"},
@@ -1979,8 +1954,7 @@
           "shape":"ClientToken",
           "idempotencyToken":true
         },
-        "DelegationArn":{"shape":"DelegationArn"},
-        "StatusReason":{"shape":"DelegationStatusReason"}
+        "DelegationArn":{"shape":"DelegationArn"}
       }
     },
     "RejectDelegationOutput":{
@@ -1998,8 +1972,7 @@
           "shape":"ClientToken",
           "idempotencyToken":true
         },
-        "DelegationArn":{"shape":"DelegationArn"},
-        "StatusReason":{"shape":"DelegationStatusReason"}
+        "DelegationArn":{"shape":"DelegationArn"}
       }
     },
     "RejectDelegationRenewalOutput":{
@@ -2062,8 +2035,7 @@
           "shape":"ClientToken",
           "idempotencyToken":true
         },
-        "DelegationArn":{"shape":"DelegationArn"},
-        "StatusReason":{"shape":"DelegationStatusReason"}
+        "DelegationArn":{"shape":"DelegationArn"}
       }
     },
     "RevokeDelegationOutput":{

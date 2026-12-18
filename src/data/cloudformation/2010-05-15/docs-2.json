@@ -214,7 +214,8 @@
       "refs": {
         "RemoveAliasInput$AliasName": "<p>The alias name to remove.</p>",
         "SetAliasInput$AliasName": "<p>The alias to assign to the stack. The alias can then be used in place of the stack name in any API call that accepts <code>StackName</code>.</p> <p>The name must be unique within the same account and Region. It cannot match an existing stack name or another active alias.</p> <note> <p>An alias name can contain only alphanumeric characters (case-sensitive) and hyphens. It must start with an alphabetic character and can't be longer than 128 characters.</p> </note>",
-        "Stack$AliasName": "<p>The alias assigned to the stack, if one has been set. An alias is an alternative name that can be used in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>"
+        "Stack$AliasName": "<p>The alias assigned to the stack, if one has been set. An alias is an alternative name that can be used in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>",
+        "StackSummary$AliasName": "<p>The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that accepts the <code>StackName</code> parameter.</p>"
       }
     },
     "AllowedValue": {

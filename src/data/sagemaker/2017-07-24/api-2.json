@@ -5518,11 +5518,40 @@
       "type":"boolean",
       "box":true
     },
+    "AIRecommendationClusterArn":{
+      "type":"string",
+      "max":256,
+      "min":0,
+      "pattern":"arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}"
+    },
+    "AIRecommendationClusterConfig":{
+      "type":"structure",
+      "required":[
+        "ClusterArn",
+        "Namespace",
+        "ComputeAllowance"
+      ],
+      "members":{
+        "ClusterArn":{"shape":"AIRecommendationClusterArn"},
+        "Namespace":{"shape":"AIRecommendationNamespace"},
+        "QueueName":{"shape":"AIRecommendationQueueName"},
+        "PriorityClassName":{"shape":"AIRecommendationPriorityName"},
+        "ComputeAllowance":{"shape":"AIRecommendationComputeAllowance"}
+      }
+    },
+    "AIRecommendationComputeAllowance":{
+      "type":"structure",
+      "required":["NodeLimits"],
+      "members":{
+        "NodeLimits":{"shape":"AIRecommendationNodeLimitList"}
+      }
+    },
     "AIRecommendationComputeSpec":{
       "type":"structure",
       "members":{
         "InstanceTypes":{"shape":"AIRecommendationInstanceTypeList"},
         "CapacityReservationConfig":{"shape":"AICapacityReservationConfig"},
+        "ClusterConfig":{"shape":"AIRecommendationClusterConfig"},
         "ResourceLimits":{"shape":"AIRecommendationResourceLimits"}
       }
     },
@@ -5751,6 +5780,34 @@
         "InstanceDetails":{"shape":"AIRecommendationInstanceDetailList"}
       }
     },
+    "AIRecommendationNamespace":{
+      "type":"string",
+      "max":63,
+      "min":1,
+      "pattern":"[a-z0-9]([-a-z0-9]*[a-z0-9])?"
+    },
+    "AIRecommendationNodeCount":{
+      "type":"integer",
+      "box":true,
+      "min":1
+    },
+    "AIRecommendationNodeLimit":{
+      "type":"structure",
+      "required":[
+        "Selector",
+        "MaxNodes"
+      ],
+      "members":{
+        "Selector":{"shape":"AIRecommendationNodeSelector"},
+        "MaxNodes":{"shape":"AIRecommendationNodeCount"}
+      }
+    },
+    "AIRecommendationNodeLimitList":{
+      "type":"list",
+      "member":{"shape":"AIRecommendationNodeLimit"},
+      "max":1,
+      "min":1
+    },
     "AIRecommendationNodeSelector":{
       "type":"structure",
       "required":["InstanceType"],
@@ -5861,6 +5918,18 @@
         "ServiceCode":{"shape":"AIRecommendationPriceServiceCode"},
         "Filters":{"shape":"AIRecommendationPriceFilterList"}
       }
+    },
+    "AIRecommendationPriorityName":{
+      "type":"string",
+      "max":63,
+      "min":1,
+      "pattern":"[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*"
+    },
+    "AIRecommendationQueueName":{
+      "type":"string",
+      "max":63,
+      "min":1,
+      "pattern":"[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*"
     },
     "AIRecommendationResourceLimits":{
       "type":"structure",

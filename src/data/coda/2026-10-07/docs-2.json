@@ -345,7 +345,7 @@
     "DelegationAcknowledgmentList": {
       "base": "<p>The acknowledgments made when accepting a delegation.</p>",
       "refs": {
-        "AcceptDelegationInput$Acknowledgments": "<p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>",
+        "AcceptDelegationInput$Acknowledgments": "<p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>",
         "DelegationDetail$AcceptanceAcknowledgments": "<p>The acknowledgments that the customer made when accepting the delegation.</p>",
         "DelegationTransition$AcceptanceAcknowledgments": "<p>The acknowledgments that the customer made when accepting the delegation.</p>"
       }
@@ -369,7 +369,7 @@
       }
     },
     "DelegationCapability": {
-      "base": "<p>The permissions that a delegation provisions for one capability, shown to the customer before acceptance.</p>",
+      "base": "<p>The permissions that a delegation provisions for one capability.</p>",
       "refs": {
         "DelegationCapabilityList$member": null
       }
@@ -377,7 +377,7 @@
     "DelegationCapabilityList": {
       "base": "<p>The permissions that a delegation provisions, one entry per capability in the delegation's package.</p>",
       "refs": {
-        "GetDelegationOutput$Capabilities": "<p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>"
+        "GetDelegationOutput$Capabilities": "<p>The permissions that each capability of the delegation provisions.</p>"
       }
     },
     "DelegationCapabilityParameter": {
@@ -408,14 +408,6 @@
         "ListDelegationsInput$Direction": "<p>The direction of the listing. <code>OUTGOING</code> lists delegations that you offered. <code>INCOMING</code> lists delegations whose <code>TargetAccountId</code> is your account; member accounts of a targeted organization do not see the delegation. If you do not specify this parameter, the default is <code>OUTGOING</code>.</p>"
       }
     },
-    "DelegationMessage": {
-      "base": "<p>A message that the service provider delivers to the customer with a delegation. Tabs and line breaks are allowed; other control characters are not.</p>",
-      "refs": {
-        "CreateDelegationInput$Message": "<p>A message delivered to the customer with the offer.</p>",
-        "CreateDelegationRenewalInput$Message": "<p>A message delivered to the customer with the renewal proposal.</p>",
-        "DelegationDetail$Message": "<p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>"
-      }
-    },
     "DelegationStatus": {
       "base": "<p>The lifecycle status of a delegation.</p>",
       "refs": {
@@ -435,17 +427,6 @@
       "base": "<p>The conditions of a list filter on the status of a delegation.</p>",
       "refs": {
         "ListDelegationsInput$Status": "<p>A filter that returns only delegations with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>"
-      }
-    },
-    "DelegationStatusReason": {
-      "base": "<p>The reason that a party gives when it rejects or revokes a delegation or rejects a renewal. Tabs and line breaks are allowed; other control characters are not.</p>",
-      "refs": {
-        "DelegationDetail$StatusReason": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>",
-        "DelegationSummary$StatusReason": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>",
-        "DelegationTransition$StatusReason": "<p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>",
-        "RejectDelegationInput$StatusReason": "<p>The reason for rejecting the delegation.</p>",
-        "RejectDelegationRenewalInput$StatusReason": "<p>The reason for rejecting the renewal.</p>",
-        "RevokeDelegationInput$StatusReason": "<p>The reason for revoking the delegation.</p>"
       }
     },
     "DelegationSummary": {
@@ -510,13 +491,12 @@
         "CapabilityParameterDefinition$Description": "<p>A description of the parameter.</p>",
         "CapabilitySummary$Description": "<p>A description of the capability.</p>",
         "CreateAccessGroupInput$Description": "<p>A description of the access group.</p>",
-        "CreateCapabilityInput$Description": "<p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>",
-        "CreateDelegationInput$Description": "<p>A description of the delegation, shown to the customer.</p>",
+        "CreateCapabilityInput$Description": "<p>A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.</p>",
+        "CreateDelegationInput$Description": "<p>A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.</p>",
         "CreatePackageInput$Description": "<p>A description of the package.</p>",
-        "DelegationCapability$Description": "<p>A description of the capability, shown to the customer before acceptance.</p>",
-        "DelegationDetail$Description": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>",
-        "DelegationSummary$Description": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>",
-        "DelegationTransition$Description": "<p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>",
+        "DelegationCapability$Description": "<p>A description of the capability as it was when the delegation was created. It is returned only to the service provider that created the delegation.</p>",
+        "DelegationDetail$Description": "<p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>",
+        "DelegationSummary$Description": "<p>A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>",
         "PackageDetail$Description": "<p>A description of the package.</p>",
         "PackageSummary$Description": "<p>A description of the package.</p>",
         "UpdateAccessGroupInput$Description": "<p>The new description of the access group. If you do not specify this parameter, the description does not change. Specify an empty string to remove the description.</p>"
@@ -1148,10 +1128,8 @@
         "AccessGroupSummary$UpdatedAt": "<p>The date and time when the access group was last updated.</p>",
         "CapabilityDetail$CreatedAt": "<p>The date and time when the capability was created.</p>",
         "CapabilityDetail$UpdatedAt": "<p>The date and time when the capability was last updated.</p>",
-        "CapabilityGrantDetail$ExpiresAt": "<p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>",
         "CapabilityGrantDetail$CreatedAt": "<p>The date and time when the grant was created.</p>",
         "CapabilityGrantDetail$UpdatedAt": "<p>The date and time when the grant was last updated.</p>",
-        "CapabilityGrantSummary$ExpiresAt": "<p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>",
         "CapabilityGrantSummary$CreatedAt": "<p>The date and time when the grant was created.</p>",
         "CapabilityGrantSummary$UpdatedAt": "<p>The date and time when the grant was last updated.</p>",
         "CapabilitySummary$CreatedAt": "<p>The date and time when the capability was created.</p>",
