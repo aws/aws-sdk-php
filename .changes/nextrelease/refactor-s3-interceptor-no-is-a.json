@@ -1,0 +1,7 @@
+{
+    "type": "enhancement",
+    "packages": [
+        "core"
+    ],
+    "description": "Drop is_a() class-string checks from the S3 error interceptors; they check the built error with instanceof instead."
+}

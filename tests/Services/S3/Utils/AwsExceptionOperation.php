@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Services\S3\Utils;
 
+use Smithy\Core\Exception\ApiException;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Shape\OperationInterface;
@@ -20,9 +21,15 @@ use Smithy\Protocol\Aws\AwsProtocolException;
  */
 final class AwsExceptionOperation implements OperationInterface
 {
+    /**
+     * @param class-string<ApiException> $exceptionClass
+     */
     public function __construct(
-        private readonly OperationInterface $operation
-    ) {}
+        private readonly OperationInterface $operation,
+        private readonly string $exceptionClass = AwsProtocolException::class
+    )
+    {
+    }
 
     public function getName(): string
     {
@@ -41,7 +48,7 @@ final class AwsExceptionOperation implements OperationInterface
 
     public function getServiceExceptionClass(): string
     {
-        return AwsProtocolException::class;
+        return $this->exceptionClass;
     }
 
     public function getRuntimeIdentity(): string

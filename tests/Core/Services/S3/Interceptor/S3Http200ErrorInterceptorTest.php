@@ -12,6 +12,7 @@ namespace Aws\Tests\Core\Services\S3\Interceptor;
 use Aws\Core\Services\S3\Interceptor\S3ErrorInterceptor;
 use Aws\Core\Services\S3\Interceptor\S3Http200ErrorInterceptor;
 use Aws\Tests\Services\S3\Utils\AwsExceptionOperation;
+use Aws\Tests\Services\S3\Utils\PlainServiceException;
 use Aws\Tests\Services\S3\Utils\S3TestClient;
 use Aws\Tests\Services\S3\Utils\StreamedResponseBody;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -152,6 +153,28 @@ final class S3Http200ErrorInterceptorTest extends TestCase
             );
             $this->assertSame(RetrySafety::Yes, $error->getRetrySafety());
             $this->assertTrue($error->isThrottle());
+        }
+    }
+
+    public function testServiceClassWithoutAwsFactoryRaisesApiException(): void
+    {
+        $operation = new AwsExceptionOperation(
+            $this->client->operation('ListObjectsV2'),
+            PlainServiceException::class
+        );
+
+        try {
+            $this->runHooks($this->responseContext(
+                $operation,
+                new Response(200, [], self::SLOW_DOWN_BODY)
+            ));
+            $this->fail('Expected a 200-with-error to raise an error.');
+        } catch (ApiException $error) {
+            $this->assertNotInstanceOf(AwsProtocolException::class, $error);
+            $this->assertSame(
+                'Please reduce your request rate.',
+                $error->getMessage()
+            );
         }
     }
 

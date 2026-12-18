@@ -89,23 +89,27 @@ final class S3ErrorInterceptor extends AbstractInterceptor
         $modeledClass = $operation->resolveErrorSchema(self::NOT_FOUND_CODE)
             ?->resolveTarget()
             ->targetClass;
+        $inferred = null;
         if ($modeledClass !== null
-            && \is_a($modeledClass, $error::class, true)
             && \method_exists($modeledClass, 'fromMembers')
         ) {
-            $inferred = $modeledClass::fromMembers([]);
-            $inferred->setAwsErrorMetadata(
-                $message,
-                self::NOT_FOUND_CODE,
-                $error->getAwsRequestId(),
-                404
-            );
-        } else {
+            $modeled = $modeledClass::fromMembers([]);
+            if ($modeled instanceof $error) {
+                $modeled->setAwsErrorMetadata(
+                    $message,
+                    self::NOT_FOUND_CODE,
+                    $error->getAwsRequestId(),
+                    404
+                );
+                $inferred = $modeled;
+            }
+        }
+        if ($inferred === null) {
             $serviceClass = $operation->getServiceExceptionClass();
             if ($serviceClass === ApiException::class) {
                 $serviceClass = AwsProtocolException::class;
             }
-            $inferred = \is_a($serviceClass, AwsErrorInterface::class, true)
+            $built = \method_exists($serviceClass, 'fromAwsError')
                 ? $serviceClass::fromAwsError(
                     $message,
                     $error->fault,
@@ -115,11 +119,13 @@ final class S3ErrorInterceptor extends AbstractInterceptor
                     404
                 )
                 : null;
-            if (!$inferred instanceof AwsExtendedRequestIdInterface
-                || !$inferred instanceof ApiException
+            if (!$built instanceof AwsErrorInterface
+                || !$built instanceof AwsExtendedRequestIdInterface
+                || !$built instanceof ApiException
             ) {
                 return $error;
             }
+            $inferred = $built;
         }
         $inferred->setRetryAfter($error->getRetryAfter());
 

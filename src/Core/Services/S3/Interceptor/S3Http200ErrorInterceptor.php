@@ -234,26 +234,28 @@ final class S3Http200ErrorInterceptor extends AbstractInterceptor
                 ->targetClass
             : null;
         if ($modeledClass !== null
-            && \is_a($modeledClass, AwsErrorInterface::class, true)
             && \method_exists($modeledClass, 'fromMembers')
         ) {
-            /** @var AwsErrorInterface&ApiException $modeled */
             $modeled = $modeledClass::fromMembers([]);
-            $modeled->setAwsErrorMetadata(
-                $defaultMessage,
-                $code,
-                $requestId,
-                self::HTTP_OK
-            );
+            if ($modeled instanceof AwsErrorInterface
+                && $modeled instanceof ApiException
+            ) {
+                $modeled->setAwsErrorMetadata(
+                    $defaultMessage,
+                    $code,
+                    $requestId,
+                    self::HTTP_OK
+                );
 
-            return $modeled;
+                return $modeled;
+            }
         }
 
         $errorClass = $operation->getServiceExceptionClass();
         if ($errorClass === ApiException::class) {
             $errorClass = AwsProtocolException::class;
         }
-        if (!\is_a($errorClass, AwsErrorInterface::class, true)) {
+        if (!\method_exists($errorClass, 'fromAwsError')) {
             return new ApiException($defaultMessage, ErrorFault::Client);
         }
 
