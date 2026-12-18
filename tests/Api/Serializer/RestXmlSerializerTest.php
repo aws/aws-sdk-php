@@ -43,7 +43,7 @@ class RestXmlSerializerTest extends TestCase
             'Bucket' => 'foo',
             'Delete' => ['Objects' =>
                 [
-                    ['Key' => '/@/#/=/;/:/ /,/?/\'/"/</>/&/\r/\n/']
+                    ['Key' => "/@/#/=/;/:/ /,/?/'/\"/</>/&/\r/\n/"]
                 ]
             ],
         ]);
@@ -52,6 +52,105 @@ class RestXmlSerializerTest extends TestCase
             "<Key>/@/#/=/;/:/ /,/?/&apos;/&quot;/&lt;/&gt;/&amp;/&#13;/&#10;/",
             $contents
         );
+    }
+
+    public function testPreservesLiteralBackslashSequencesInKeys()
+    {
+        $key = 'literal\backslash\r\and\n\tsequences';
+        $request = $this->getRequest('DeleteObjects', [
+            'Bucket' => 'foo',
+            'Delete' => ['Objects' => [['Key' => $key]]],
+        ]);
+        $contents = (string) $request->getBody();
+
+        $this->assertStringContainsString("<Key>{$key}</Key>", $contents);
+        $this->assertStringNotContainsString('&#13;', $contents);
+        $this->assertStringNotContainsString('&#10;', $contents);
+        $this->assertSame(
+            $key,
+            $this->parseXml($contents)->getElementsByTagName('Key')->item(0)->textContent
+        );
+    }
+
+    #[DataProvider('lineBreakProvider')]
+    public function testEncodesLineBreakCharactersAsCharacterReferences(
+        string $character,
+        string $reference
+    ): void {
+        $key = 'before' . $character . 'after';
+        $request = $this->getRequest('DeleteObjects', [
+            'Bucket' => 'foo',
+            'Delete' => ['Objects' => [['Key' => $key]]],
+        ]);
+        $contents = (string) $request->getBody();
+
+        $this->assertStringContainsString("<Key>before{$reference}after</Key>", $contents);
+        $this->assertSame(
+            $key,
+            $this->parseXml($contents)->getElementsByTagName('Key')->item(0)->textContent
+        );
+    }
+
+    public static function lineBreakProvider(): array
+    {
+        return [
+            'carriage return' => ["\r", '&#13;'],
+            'line feed' => ["\n", '&#10;'],
+            'next line (U+0085)' => ["\xC2\x85", '&#133;'],
+            'line separator (U+2028)' => ["\xE2\x80\xA8", '&#8232;'],
+        ];
+    }
+
+    public function testKeysRoundTripThroughXmlParser()
+    {
+        $keys = [
+            "/@/#/=/;/:/ /,/?/'/\"/</>/&/",
+            'literal\backslash\r\and\n\tsequences',
+            'mixed\r' . "\r" . '\n' . "\n",
+            "line\r\nbreaks\nand\u{0085}next\u{2028}line",
+            "\n",
+            'trailing\\',
+            'файл/😹.txt',
+        ];
+        $request = $this->getRequest('DeleteObjects', [
+            'Bucket' => 'foo',
+            'Delete' => ['Objects' => array_map(
+                function ($key) { return ['Key' => $key]; },
+                $keys
+            )],
+        ]);
+        $contents = (string) $request->getBody();
+
+        $parsed = [];
+        foreach ($this->parseXml($contents)->getElementsByTagName('Key') as $key) {
+            $parsed[] = $key->textContent;
+        }
+
+        $this->assertSame($keys, $parsed);
+    }
+
+    /**
+     * Parses a serialized body, failing the test if it is not well-formed XML.
+     */
+    private function parseXml(string $body): \DOMDocument
+    {
+        $previous = libxml_use_internal_errors(true);
+        libxml_clear_errors();
+        $document = new \DOMDocument();
+        $loaded = $document->loadXML($body);
+        $errors = array_map(
+            function ($error) { return trim($error->message); },
+            libxml_get_errors()
+        );
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        $this->assertTrue(
+            $loaded,
+            'Serialized body is not well-formed XML: ' . implode('; ', $errors)
+        );
+
+        return $document;
     }
 
     public function testPreparesRequestsWithNoContentType()
