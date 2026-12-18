@@ -9,19 +9,20 @@ declare(strict_types=1);
 
 namespace Aws\Tests\Core\Credentials;
 
+use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
 use Aws\Core\Credentials\AwsCredentialSource;
 use Aws\Core\Credentials\Provider\HttpCredentialProvider;
 use Aws\Core\Credentials\Provider\EnvCredentialProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
-use Aws\Core\Credentials\Provider\ProfileCredentialProvider;
+use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
+use Aws\Core\Credentials\Provider\ProfileKeysProvider;
 use Aws\Core\Credentials\Provider\SharedConfigProvider;
 use Aws\Core\Credentials\Provider\SsoSessionProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Core\Credentials\Provider\StsWebIdentityProvider;
 use PHPUnit\Framework\TestCase;
-use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\OrderingConstraint;
@@ -69,15 +70,34 @@ final class AwsCredentialProviderRegistryTest extends TestCase
 
         // The STS providers come from the aws-sdk/credentials package,
         // which the monorepo autoloads, so the standard registry carries them.
-        $this->assertCount(8, $registry->providers());
+        $this->assertSame(
+            [
+                'Environment',
+                'WebIdentityTokenEnv',
+                'SharedConfig',
+                'ProfileAssumeRole',
+                'ProfileSessionKeys',
+                'ProfileStaticKeys',
+                'ProfileWebIdentity',
+                'ProfileSsoSession',
+                'ProfileCredentialProcess',
+                'EcsContainer',
+                'Ec2InstanceMetadata',
+            ],
+            \array_map(
+                static fn (ChainIdentityProviderInterface $provider): string => $provider->name(),
+                $registry->providers()
+            )
+        );
         $this->assertInstanceOf(EnvCredentialProvider::class, $registry->providers()[0]);
-        $this->assertInstanceOf(SharedConfigProvider::class, $registry->providers()[1]);
-        $this->assertInstanceOf(StsWebIdentityProvider::class, $registry->providers()[2]);
-        $this->assertInstanceOf(SsoSessionProvider::class, $registry->providers()[3]);
-        $this->assertInstanceOf(StsAssumeRoleProvider::class, $registry->providers()[4]);
-        $this->assertInstanceOf(ProfileCredentialProvider::class, $registry->providers()[5]);
-        $this->assertInstanceOf(HttpCredentialProvider::class, $registry->providers()[6]);
-        $this->assertInstanceOf(InstanceProfileProvider::class, $registry->providers()[7]);
+        $this->assertInstanceOf(StsWebIdentityProvider::class, $registry->providers()[1]);
+        $this->assertInstanceOf(SharedConfigProvider::class, $registry->providers()[2]);
+        $this->assertInstanceOf(StsAssumeRoleProvider::class, $registry->providers()[3]);
+        $this->assertInstanceOf(ProfileKeysProvider::class, $registry->providers()[4]);
+        $this->assertInstanceOf(SsoSessionProvider::class, $registry->providers()[7]);
+        $this->assertInstanceOf(ProfileCredentialProcessProvider::class, $registry->providers()[8]);
+        $this->assertInstanceOf(HttpCredentialProvider::class, $registry->providers()[9]);
+        $this->assertInstanceOf(InstanceProfileProvider::class, $registry->providers()[10]);
     }
 
     public function testStandardRegistryClaimsTheStsSlots(): void
@@ -97,19 +117,20 @@ final class AwsCredentialProviderRegistryTest extends TestCase
         $registry = new AwsCredentialProviderRegistry([
             new EnvCredentialProvider(),
             new SharedConfigProvider(),
-            new ProfileCredentialProvider(),
+            new ProfileKeysProvider(),
+            new ProfileCredentialProcessProvider(),
             new HttpCredentialProvider(),
             new InstanceProfileProvider(),
         ]);
 
-        $this->assertCount(5, $registry->providers());
+        $this->assertCount(6, $registry->providers());
         $this->assertArrayNotHasKey(AwsCredentialSource::WEB_IDENTITY_TOKEN_ENV->value, $registry->claimedSlotNames());
         $this->assertArrayNotHasKey(AwsCredentialSource::PROFILE_WEB_IDENTITY->value, $registry->claimedSlotNames());
         $this->assertArrayNotHasKey(AwsCredentialSource::PROFILE_SSO_SESSION->value, $registry->claimedSlotNames());
         $this->assertArrayNotHasKey(AwsCredentialSource::PROFILE_ASSUME_ROLE->value, $registry->claimedSlotNames());
     }
 
-    public function testSsoSessionComesBeforeStaticKeysAndCredentialProcess(): void
+    public function testStaticKeysComeBeforeSsoSession(): void
     {
         $order = $this->registeredOrder('', <<<CFG
 [default]
@@ -124,7 +145,7 @@ sso_region = us-east-1
 sso_start_url = https://example.awsapps.com/start
 CFG);
 
-        $this->assertSame(['ProfileSsoSession', 'Profile', 'Ec2InstanceMetadata'], $order);
+        $this->assertSame(['ProfileStaticKeys'], $order);
     }
 
     public function testStandardRegistrySkipsAProviderClassThatIsNotInstalled(): void
@@ -152,7 +173,7 @@ CFG);
 
         $order = $this->registeredOrder("[default]\naws_access_key_id = K\naws_secret_access_key = S\n");
 
-        $this->assertSame(['StsWebIdentity'], $order);
+        $this->assertSame(['WebIdentityTokenEnv'], $order);
     }
 
     public function testProfileWebIdentityComesBeforeKeys(): void
@@ -166,7 +187,7 @@ aws_access_key_id = K
 aws_secret_access_key = S
 CFG);
 
-        $this->assertSame(['StsWebIdentity'], $order);
+        $this->assertSame(['ProfileWebIdentity'], $order);
     }
 
     public function testAssumeRoleComesBeforeStaticKeys(): void
@@ -178,7 +199,7 @@ source_profile = other
 aws_access_key_id = K
 aws_secret_access_key = S
 
-[other]
+[profile other]
 aws_access_key_id = O
 aws_secret_access_key = S
 CFG);
@@ -189,18 +210,18 @@ CFG);
     public function testWithProviderReturnsExtendedRegistry(): void
     {
         $registry = AwsCredentialProviderRegistry::standard();
-        $extra = new /** @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface> */ class implements ChainIdentityProviderInterface {
+        $extra = new class implements ChainIdentityProviderInterface {
             public function name(): string { return 'custom'; }
             public function ordering(): OrderingConstraint { return OrderingConstraint::after('ENVIRONMENT'); }
             public function featureIds(): array { return []; }
-            public function setup(ChainSetup $setup): void {}
+            public function setup(string $identityType, ChainSetup $setup): void {}
         };
 
         $updated = $registry->withProvider($extra);
 
-        $this->assertCount(8, $registry->providers());
-        $this->assertCount(9, $updated->providers());
-        $this->assertSame($extra, $updated->providers()[8]);
+        $this->assertCount(11, $registry->providers());
+        $this->assertCount(12, $updated->providers());
+        $this->assertSame($extra, $updated->providers()[11]);
     }
 
     /**
@@ -216,26 +237,12 @@ CFG);
         file_put_contents($dir . '/credentials', $credentials);
         file_put_contents($dir . '/config', $config);
 
-        /** @var ChainSetup<AwsCredentialsIdentityInterface> $setup */
-        $setup = new ChainSetup([
+        $chain = new AwsCredentialChain(properties: [
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
             AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
         ]);
-        foreach (AwsCredentialProviderRegistry::standard()->providers() as $provider) {
-            if ($setup->isTerminal()) {
-                break;
-            }
 
-            $setup->setCurrentProvider($provider);
-            $provider->setup($setup);
-        }
-
-        $names = [];
-        foreach ($setup->registrations() as $registration) {
-            $names[] = $registration['metadata']->providerName;
-        }
-
-        return $names;
+        return $chain->getInner()->getAssembledProviders();
     }
 
     private function tempFile(string $contents): string

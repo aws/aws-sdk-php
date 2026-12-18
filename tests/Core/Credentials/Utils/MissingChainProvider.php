@@ -19,8 +19,6 @@ use Smithy\Auth\OrderingConstraint;
 
 /**
  * Chain provider whose resolver never finds credentials.
- *
- * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  */
 final class MissingChainProvider implements ChainIdentityProviderInterface
 {
@@ -46,7 +44,7 @@ final class MissingChainProvider implements ChainIdentityProviderInterface
         return [];
     }
 
-    public function setup(ChainSetup $setup): void
+    public function setup(string $identityType, ChainSetup $setup): void
     {
         if ($this->detectedSlot !== null) {
             $setup->markDetected($this->detectedSlot);
@@ -61,6 +59,11 @@ final class MissingChainProvider implements ChainIdentityProviderInterface
             }
 
             public function invalidate(IdentityInterface $rejectedIdentity): void {}
+
+            public function isInvalidationSupported(): bool
+            {
+                return false;
+            }
         });
     }
 }

@@ -244,12 +244,12 @@ final class UserAgentPluginTest extends TestCase
         );
 
         $this->assertMatchesRegularExpression(
-            '# m/E,v$#',
+            '# m/E,v,w$#',
             $this->callWith(['credentials' => null])
         );
     }
 
-    public function testCredentialProcessWinsOverStaticKeys(): void
+    public function testStaticKeysWinOverCredentialProcess(): void
     {
         $script = $this->dir . '/process.php';
         \file_put_contents(
@@ -267,7 +267,7 @@ final class UserAgentPluginTest extends TestCase
         );
 
         $this->assertMatchesRegularExpression(
-            '# m/E,v$#',
+            '# m/E,n$#',
             $this->callWith(['credentials' => null])
         );
     }

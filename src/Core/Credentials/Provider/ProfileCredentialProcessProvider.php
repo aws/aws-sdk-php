@@ -16,32 +16,32 @@ use Aws\Core\Credentials\AwsProfile;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\CachingIdentityResolver;
-use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
 use Smithy\Auth\IdentityResult;
 use Smithy\Auth\OrderingConstraint;
+use Smithy\Auth\SourceIdentityProviderInterface;
 
 /**
- * Resolve credentials from the selected shared-config profile.
+ * Resolve credentials from the `credential_process` of a shared-config
+ * profile.
  *
- * This provider handles the profile-backed sources that resolve locally, in
- * the order the AWS SDK for PHP v3 uses: `credential_process` from the
- * credentials file, static or session keys from the credentials file,
- * `credential_process` from the config file, then keys from the config file.
+ * The command is captured during assembly and runs when the credential
+ * cache is populated or refreshed. As a named source, the provider resolves
+ * the profile in the setup's {@see AwsCredentialChainContext::PROFILE}
+ * property.
  *
- * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
  */
-final class ProfileCredentialProvider implements
-    ChainIdentityProviderInterface,
+final class ProfileCredentialProcessProvider implements
+    SourceIdentityProviderInterface,
     IdentityResolverInterface
 {
-    private ?AwsProfile $profile = null;
+    private ?string $command = null;
 
     /**
-     * Create a profile credential provider.
+     * Create a profile credential process provider.
      *
      * @param int|null $refreshWindowSeconds Advisory refresh window passed to
      *     the caching resolver. Null derives it from the credential lifetime.
@@ -55,7 +55,7 @@ final class ProfileCredentialProvider implements
      */
     public function name(): string
     {
-        return 'Profile';
+        return AwsCredentialSource::PROFILE_CREDENTIAL_PROCESS->canonicalName();
     }
 
     /**
@@ -63,7 +63,7 @@ final class ProfileCredentialProvider implements
      */
     public function ordering(): OrderingConstraint
     {
-        return OrderingConstraint::after(AwsCredentialSource::SHARED_CONFIG->value);
+        return OrderingConstraint::standard(AwsCredentialSource::PROFILE_CREDENTIAL_PROCESS->value);
     }
 
     /**
@@ -73,136 +73,84 @@ final class ProfileCredentialProvider implements
      */
     public function featureIds(): array
     {
-        return [];
+        return ['v', 'w'];
     }
 
     /**
-     * Register the provider for supported profile sources.
+     * Register a terminal resolver when the selected profile sets
+     * `credential_process`.
      *
      * @return void
      */
-    public function setup(ChainSetup $setup): void
+    public function setup(string $identityType, ChainSetup $setup): void
+    {
+        $resolver = $this->createResolver($identityType, $setup);
+        if ($resolver !== null) {
+            $setup->addTerminalResolver($resolver);
+        }
+    }
+
+    /**
+     * Create a caching resolver for the setup profile's
+     * `credential_process`, or null when it sets none.
+     *
+     * @return CachingIdentityResolver<AwsCredentialsIdentityInterface>|null
+     */
+    public function createResolver(
+        string $identityType,
+        ChainSetup $setup
+    ): ?CachingIdentityResolver
     {
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
         if (!$profile instanceof AwsProfile) {
-            return;
-        }
-
-        if (!$this->supportsProfile($profile)) {
-            return;
-        }
-
-        $resolver = clone $this;
-        $resolver->profile = $profile;
-
-        $setup->addResolver(
-            new CachingIdentityResolver(
-                $resolver,
-                $this->refreshWindowSeconds,
-                AwsCredentialChain::sameCredential(...)
-            ),
-            self::profileFeatureIds($profile)
-        );
-    }
-
-    /**
-     * Resolve credentials from the bound profile.
-     */
-    public function resolveIdentity(array $properties = []): IdentityResult
-    {
-        $profile = $this->profile;
-        if (!$profile instanceof AwsProfile) {
-            return IdentityResult::notFound(
-                self::class,
-                'No shared-config profile is available'
-            );
-        }
-
-        foreach (self::sources($profile) as $source) {
-            $command = $source->get('credential_process');
-            if ($command !== null) {
-                return IdentityResult::success(
-                    $this->resolveCredentialProcessCommand($command)
-                );
-            }
-
-            $staticCredentials = $this->resolveStaticCredentials($source);
-            if ($staticCredentials instanceof AwsCredentials) {
-                return IdentityResult::success($staticCredentials);
-            }
-        }
-
-        return IdentityResult::notFound(
-            self::class,
-            'No supported profile credentials are configured'
-        );
-    }
-
-    /**
-     * Resolve credentials from a `credential_process` command.
-     */
-    public function resolveCredentialProcessCommand(string $command): AwsCredentials
-    {
-        $output = $this->runCommand($command);
-
-        return $this->parseCredentialProcessCredentials($output);
-    }
-
-    /**
-     * Return the profile views to read, in precedence order.
-     *
-     * The credentials file comes first, then the merged view that adds the
-     * config file. Each view is checked for `credential_process`, then keys.
-     *
-     * @return list<AwsProfile>
-     */
-    private static function sources(AwsProfile $profile): array
-    {
-        return [
-            new AwsProfile($profile->name, $profile->credentialsFileProperties),
-            $profile
-        ];
-    }
-
-    /**
-     * Return the feature IDs for the credential kind the profile resolves.
-     *
-     * The first view with `credential_process` (`v`) or static keys (`n`)
-     * wins, matching {@see resolveIdentity()}. A profile with neither kind
-     * returns an empty list.
-     *
-     * @return list<string>
-     */
-    private static function profileFeatureIds(AwsProfile $profile): array
-    {
-        foreach (self::sources($profile) as $source) {
-            if ($source->get('credential_process') !== null) {
-                return ['v'];
-            }
-
-            if ($source->get('aws_access_key_id') !== null
-                && $source->get('aws_secret_access_key') !== null
-            ) {
-                return ['n'];
-            }
-        }
-
-        return [];
-    }
-
-    private function resolveStaticCredentials(AwsProfile $profile): ?AwsCredentials
-    {
-        $accessKey = $profile->get('aws_access_key_id');
-        $secretKey = $profile->get('aws_secret_access_key');
-        if ($accessKey === null || $secretKey === null) {
             return null;
         }
 
-        return new AwsCredentials(
-            $accessKey,
-            $secretKey,
-            $profile->get('aws_session_token')
+        $command = $profile->get('credential_process');
+        if ($command === null) {
+            return null;
+        }
+
+        $resolver = clone $this;
+        $resolver->command = $command;
+
+        return new CachingIdentityResolver(
+            $resolver,
+            $this->refreshWindowSeconds,
+            AwsCredentialChain::sameCredential(...)
         );
+    }
+
+    /**
+     * Run the captured command and parse its credentials.
+     */
+    public function resolveIdentity(array $properties = []): IdentityResult
+    {
+        if ($this->command === null) {
+            return IdentityResult::notFound(
+                self::class,
+                'No credential_process is configured'
+            );
+        }
+
+        return IdentityResult::success(
+            $this->parseCredentialProcessCredentials($this->runCommand($this->command))
+        );
+    }
+
+    /**
+     * Leave invalidation to the wrapping cache, which holds the identity state.
+     */
+    public function invalidate(IdentityInterface $rejectedIdentity): void
+    {
+    }
+
+    /**
+     * Return true: each run of the command can return new credentials.
+     */
+    public function isInvalidationSupported(): bool
+    {
+        return true;
     }
 
     private function parseCredentialProcessCredentials(string $output): AwsCredentials
@@ -263,13 +211,6 @@ final class ProfileCredentialProvider implements
         return $timestamp;
     }
 
-    /**
-     * Leave invalidation to the wrapping cache, which holds the identity state.
-     */
-    public function invalidate(IdentityInterface $rejectedIdentity): void
-    {
-    }
-
     private function runCommand(string $command): string
     {
         $descriptorSpec = [
@@ -300,16 +241,5 @@ final class ProfileCredentialProvider implements
         }
 
         return (string) $stdout;
-    }
-
-    private function supportsProfile(AwsProfile $profile): bool
-    {
-        $accessKey = $profile->get('aws_access_key_id');
-        $secretKey = $profile->get('aws_secret_access_key');
-        if ($accessKey !== null && $secretKey !== null) {
-            return true;
-        }
-
-        return $profile->get('credential_process') !== null;
     }
 }

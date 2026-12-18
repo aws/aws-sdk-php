@@ -13,7 +13,6 @@ use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialSource;
 use Aws\Core\Credentials\AwsProfile;
-use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\OrderingConstraint;
@@ -23,11 +22,10 @@ use Smithy\Auth\OrderingConstraint;
  *
  * This provider is responsible for parsing the AWS shared credentials and
  * config files, selecting the active profile, and exposing that profile to
- * later providers through the chain setup property bag. It also records the
+ * later providers through the chain setup property bag. A profile or parsed
+ * file already in the setup is used as is. It also records the
  * profile's detected credential sources so the chain can emit missing-module
  * hints when a configured source is missing its provider.
- *
- * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
  */
 final class SharedConfigProvider implements ChainIdentityProviderInterface
 {
@@ -66,21 +64,20 @@ final class SharedConfigProvider implements ChainIdentityProviderInterface
      *
      * @return void
      */
-    public function setup(ChainSetup $setup): void
+    public function setup(string $identityType, ChainSetup $setup): void
     {
+        $profileName = self::resolveProfileName($setup);
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
-        if ($profile instanceof AwsProfile) {
-            return;
-        }
-
-        $profileFile = $this->resolveProfileFile($setup);
-        $profileName = $this->resolveProfileName($setup);
-        $profile = $profileFile->getProfile($profileName);
         if (!$profile instanceof AwsProfile) {
-            return;
+            $profileFile = $this->resolveProfileFile($setup);
+            $profile = $profileFile->getProfile($profileName);
+            if (!$profile instanceof AwsProfile) {
+                return;
+            }
+
+            $setup->setProperty(AwsCredentialChainContext::PROFILE, $profile);
         }
 
-        $setup->setProperty(AwsCredentialChainContext::PROFILE, $profile);
         $this->markDetectedSources($setup, $profile);
     }
 
@@ -89,11 +86,11 @@ final class SharedConfigProvider implements ChainIdentityProviderInterface
      */
     public static function loadConfigFile(?string $credentialsFile = null, ?string $configFile = null): AwsConfigFile
     {
-        return AwsConfigFile::fromEnvironment(self::locationEnv(), $credentialsFile, $configFile);
+        return AwsConfigFile::fromEnvironment(self::locationEnv(self::readEnv(...)), $credentialsFile, $configFile);
     }
 
     /**
-     * @param ChainSetup<AwsCredentialsIdentityInterface> $setup
+     * @param ChainSetup $setup
      */
     private function resolveProfileFile(ChainSetup $setup): AwsConfigFile
     {
@@ -104,7 +101,8 @@ final class SharedConfigProvider implements ChainIdentityProviderInterface
 
         $credentialsFile = $setup->getProperty(AwsCredentialChainContext::CREDENTIALS_FILE_PATH);
         $configFile = $setup->getProperty(AwsCredentialChainContext::CONFIG_FILE_PATH);
-        $resolved = self::loadConfigFile(
+        $resolved = AwsConfigFile::fromEnvironment(
+            self::locationEnv($setup->getenv(...)),
             \is_string($credentialsFile) ? $credentialsFile : null,
             \is_string($configFile) ? $configFile : null
         );
@@ -114,22 +112,29 @@ final class SharedConfigProvider implements ChainIdentityProviderInterface
     }
 
     /**
-     * @param ChainSetup<AwsCredentialsIdentityInterface> $setup
+     * Return the profile name for the chain, resolving it once and storing it
+     * in the setup: the profile override, else `AWS_PROFILE`, else `default`.
      */
-    private function resolveProfileName(ChainSetup $setup): string
+    public static function resolveProfileName(ChainSetup $setup): string
     {
-        $profileName = $setup->getProperty(
-            AwsCredentialChainContext::PROFILE_NAME_OVERRIDE
-        );
-        if (\is_string($profileName) && $profileName !== '') {
-            return $profileName;
+        $stored = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME);
+        if (\is_string($stored) && $stored !== '') {
+            return $stored;
         }
 
-        return self::readEnv(self::ENV_PROFILE) ?? 'default';
+        $override = $setup->getProperty(
+            AwsCredentialChainContext::PROFILE_NAME_OVERRIDE
+        );
+        $name = \is_string($override) && $override !== ''
+            ? $override
+            : ($setup->getenv(self::ENV_PROFILE) ?? 'default');
+        $setup->setProperty(AwsCredentialChainContext::PROFILE_NAME, $name);
+
+        return $name;
     }
 
     /**
-     * @param ChainSetup<AwsCredentialsIdentityInterface> $setup
+     * @param ChainSetup $setup
      */
     private function markDetectedSources(
         ChainSetup $setup,
@@ -144,13 +149,14 @@ final class SharedConfigProvider implements ChainIdentityProviderInterface
     /**
      * Return the env values used to locate the shared files.
      *
+     * @param callable(string): ?string $getenv
      * @return array<string, ?string>
      */
-    private static function locationEnv(): array
+    private static function locationEnv(callable $getenv): array
     {
         $env = [];
         foreach (AwsConfigFile::ENV_NAMES as $name) {
-            $env[$name] = self::readEnv($name);
+            $env[$name] = $getenv($name);
         }
 
         return $env;

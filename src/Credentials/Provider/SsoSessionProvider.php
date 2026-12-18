@@ -26,7 +26,6 @@ use Aws\Services\SsoOidc\SsoOidcClientConfig;
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 use Smithy\Auth\CachingIdentityResolver;
-use Smithy\Auth\ChainIdentityProviderInterface;
 use Smithy\Auth\ChainSetup;
 use Smithy\Auth\IdentityInterface;
 use Smithy\Auth\IdentityResolverInterface;
@@ -34,6 +33,7 @@ use Smithy\Auth\IdentityResult;
 use Smithy\Auth\NoAuthScheme;
 use Smithy\Auth\NonRecoverableIdentityException;
 use Smithy\Auth\OrderingConstraint;
+use Smithy\Auth\SourceIdentityProviderInterface;
 use Smithy\Client\Auth\StaticAuthSchemeResolver;
 
 /**
@@ -46,11 +46,14 @@ use Smithy\Client\Auth\StaticAuthSchemeResolver;
  * `GetRoleCredentials`. The cached token's `region` remains authoritative for
  * both token refresh and the credentials exchange when it is present.
  *
- * @implements ChainIdentityProviderInterface<AwsCredentialsIdentityInterface>
+ * In a chain the provider resolves the profile in the setup's
+ * {@see AwsCredentialChainContext::PROFILE} property: the selected profile,
+ * or a source profile when an assume-role provider requests it by name.
+ *
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
  */
 final class SsoSessionProvider implements
-    ChainIdentityProviderInterface,
+    SourceIdentityProviderInterface,
     IdentityResolverInterface
 {
     private const DEFAULT_REFRESH_WINDOW_SECONDS = 300;
@@ -63,7 +66,6 @@ final class SsoSessionProvider implements
     private readonly mixed $oidcClientFactory;
     private ?AwsProfile $profile = null;
     private ?AwsConfigFile $profileFile = null;
-    private ?string $profileNameOverride = null;
     private ?string $credentialsFilePath = null;
     private ?string $configFilePath = null;
     /** @var array<string, float> */
@@ -100,7 +102,7 @@ final class SsoSessionProvider implements
      */
     public function ordering(): OrderingConstraint
     {
-        return OrderingConstraint::after(AwsCredentialSource::SHARED_CONFIG->value);
+        return OrderingConstraint::standard(AwsCredentialSource::PROFILE_SSO_SESSION->value);
     }
 
     /**
@@ -118,15 +120,36 @@ final class SsoSessionProvider implements
      *
      * @return void
      */
-    public function setup(ChainSetup $setup): void
+    public function setup(string $identityType, ChainSetup $setup): void
     {
+        $resolver = $this->createResolver($identityType, $setup);
+        if ($resolver !== null) {
+            $setup->addTerminalResolver($resolver);
+        }
+    }
+
+    /**
+     * Create a caching resolver for the setup profile's `sso_session`
+     * settings, or null when the profile has none.
+     *
+     * @return CachingIdentityResolver<AwsCredentialsIdentityInterface>|null
+     */
+    public function createResolver(
+        string $identityType,
+        ChainSetup $setup
+    ): ?CachingIdentityResolver
+    {
+        $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
+        if (!$profile instanceof AwsProfile
+            || !$this->supportsProfile($profile)
+        ) {
+            return null;
+        }
+
         $resolver = clone $this;
         $profileFile = $setup->getProperty(AwsCredentialChainContext::PROFILE_FILE);
         $resolver->profileFile = $profileFile instanceof AwsConfigFile ? $profileFile : null;
-        $resolver->profile = $resolver->resolveProfileFromSetup($setup);
-
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-        $resolver->profileNameOverride = \is_string($profileName) && $profileName !== '' ? $profileName : null;
+        $resolver->profile = $profile;
 
         $credentialsFilePath = $setup->getProperty(AwsCredentialChainContext::CREDENTIALS_FILE_PATH);
         $resolver->credentialsFilePath = \is_string($credentialsFilePath) && $credentialsFilePath !== ''
@@ -138,14 +161,10 @@ final class SsoSessionProvider implements
             ? $configFilePath
             : null;
 
-        if (!$resolver->supportsProfile($resolver->profile)) {
-            return;
-        }
-
-        $setup->addResolver(new CachingIdentityResolver(
+        return new CachingIdentityResolver(
             $resolver,
             identityMatcher: AwsCredentialChain::sameCredential(...)
-        ));
+        );
     }
 
     /**
@@ -206,6 +225,14 @@ final class SsoSessionProvider implements
      */
     public function invalidate(IdentityInterface $rejectedIdentity): void
     {
+    }
+
+    /**
+     * Return true: each GetRoleCredentials call returns new credentials.
+     */
+    public function isInvalidationSupported(): bool
+    {
+        return true;
     }
 
     /**
@@ -599,44 +626,11 @@ final class SsoSessionProvider implements
         return $this->oidcClients[$region] = $client;
     }
 
-    /**
-     * @param ChainSetup<AwsCredentialsIdentityInterface> $setup
-     */
-    private function resolveProfileFromSetup(ChainSetup $setup): ?AwsProfile
+    private function loadProfile(): ?AwsProfile
     {
-        $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
-        if ($profile instanceof AwsProfile) {
-            return $profile;
-        }
-
-        $credentialsFilePath = $setup->getProperty(AwsCredentialChainContext::CREDENTIALS_FILE_PATH);
-        $configFilePath = $setup->getProperty(AwsCredentialChainContext::CONFIG_FILE_PATH);
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-
-        return $this->loadProfile(
-            credentialsFilePath: \is_string($credentialsFilePath) && $credentialsFilePath !== '' ? $credentialsFilePath : null,
-            configFilePath: \is_string($configFilePath) && $configFilePath !== '' ? $configFilePath : null,
-            profileName: \is_string($profileName) && $profileName !== '' ? $profileName : null,
+        return $this->loadProfileFile()->getProfile(
+            self::readEnv(SharedConfigProvider::ENV_PROFILE) ?? 'default'
         );
-    }
-
-    private function loadProfile(
-        ?string $credentialsFilePath = null,
-        ?string $configFilePath = null,
-        ?string $profileName = null,
-    ): ?AwsProfile
-    {
-        $profileFile = $this->profileFile ?? SharedConfigProvider::loadConfigFile(
-            $credentialsFilePath ?? $this->credentialsFilePath,
-            $configFilePath ?? $this->configFilePath
-        );
-
-        $resolvedProfileName = $profileName
-            ?? $this->profileNameOverride
-            ?? self::readEnv(SharedConfigProvider::ENV_PROFILE)
-            ?? 'default';
-
-        return $profileFile->getProfile($resolvedProfileName);
     }
 
     private function loadProfileFile(): AwsConfigFile

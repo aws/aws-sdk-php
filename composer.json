@@ -7,18 +7,18 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.2",
-        "smithy/auth": "^0.1.0-RC.9",
-        "smithy/client": "^0.1.0-RC.9",
-        "smithy/core": "^0.1.0-RC.9",
-        "smithy/http": "^0.1.0-RC.9",
-        "smithy/protocol": "^0.1.0-RC.9",
-        "smithy/protocol-aws": "^0.1.0-RC.9"
+        "smithy/auth": "^0.1.0-RC.10",
+        "smithy/client": "^0.1.0-RC.10",
+        "smithy/core": "^0.1.0-RC.10",
+        "smithy/http": "^0.1.0-RC.10",
+        "smithy/protocol": "^0.1.0-RC.10",
+        "smithy/protocol-aws": "^0.1.0-RC.10"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.3",
         "phpunit/phpunit": "^11.0",
-        "smithy/async": "^0.1.0-RC.9",
-        "smithy/codegen": "^0.1.0-RC.9"
+        "smithy/async": "^0.1.0-RC.10",
+        "smithy/codegen": "^0.1.0-RC.10"
     },
     "replace": {
         "aws-sdk/core": "self.version",

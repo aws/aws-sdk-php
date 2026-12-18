@@ -14,6 +14,7 @@ use Aws\Tests\Core\Credentials\Utils\RecordingChain;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smithy\Auth\Aws\AwsCredentials;
+use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
 
 #[CoversClass(DefaultCredentialChain::class)]
 final class DefaultCredentialChainTest extends TestCase
@@ -82,5 +83,15 @@ final class DefaultCredentialChainTest extends TestCase
 
         $this->assertSame([$credentials], $chain->invalidated);
         $this->assertSame($chain->metadata, $lazy->getLastResolvedMetadata());
+    }
+
+    public function testIdentityTypeAndInvalidationSupportComeFromTheChain(): void
+    {
+        $lazy = new DefaultCredentialChain(
+            static fn(): RecordingChain => new RecordingChain(new AwsCredentials('AKIA', 'secret'))
+        );
+
+        $this->assertSame(AwsCredentialsIdentityInterface::class, $lazy->identityType());
+        $this->assertTrue($lazy->isInvalidationSupported());
     }
 }

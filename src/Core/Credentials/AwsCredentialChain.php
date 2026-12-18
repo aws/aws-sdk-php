@@ -17,11 +17,13 @@ use Smithy\Auth\IdentityResult;
 use Smithy\Auth\ResolvedIdentityMetadata;
 
 /**
- * Resolve identities through the AWS credential chain.
+ * Resolve AWS credentials through the AWS credential chain.
  *
  * This wraps Smithy's generic {@see IdentityChain} with AWS-specific slot
- * ordering and error handling. When resolution fails because a detected slot
- * is missing its provider, it appends the matching module suggestion.
+ * ordering and error handling. Assembly records each slot that is detected,
+ * through its environment signal or the selected profile, but that no
+ * provider claims. When resolution fails, the error names those slots and the
+ * module to install for each.
  *
  * @implements IdentityChainInterface<AwsCredentialsIdentityInterface>
  */
@@ -29,23 +31,35 @@ final class AwsCredentialChain implements IdentityChainInterface
 {
     /** @var IdentityChain<AwsCredentialsIdentityInterface> */
     private readonly IdentityChain $inner;
+
+    /** @var null|callable(string): (string|false|null) */
+    private readonly mixed $getenv;
+
     private readonly AwsCredentialProviderRegistry $registry;
 
     /**
      * Create a credential chain.
      *
      * @param array<string, mixed> $properties Shared assembly-time state.
+     * @param null|callable(string): (string|false|null) $getenv Environment
+     *     lookup used during assembly. Null reads the process environment.
+     * @throws \InvalidArgumentException When providers collide or a
+     *     profile's credential source configuration is invalid.
      */
     public function __construct(
         ?AwsCredentialProviderRegistry $registry = null,
-        array $properties = []
+        array $properties = [],
+        ?callable $getenv = null
     ) {
-        $this->registry = $registry ?? AwsCredentialProviderRegistry::standard();
+        $registry ??= AwsCredentialProviderRegistry::standard();
+        $this->registry = $registry;
+        $this->getenv = $getenv;
         $this->inner = new IdentityChain(
-            providers: $this->registry->providers(),
+            identityType: AwsCredentialsIdentityInterface::class,
+            providers: $registry->providers(),
             slotOrder: AwsCredentialSource::slotOrder(),
             properties: $properties,
-            identityMatcher: self::sameCredential(...)
+            getenv: $getenv
         );
     }
 
@@ -60,6 +74,12 @@ final class AwsCredentialChain implements IdentityChainInterface
         return $cached instanceof AwsCredentialsIdentityInterface
             && $rejected instanceof AwsCredentialsIdentityInterface
             && $cached->getAccessKeyId() === $rejected->getAccessKeyId();
+    }
+
+    /** @inheritDoc */
+    public function identityType(): string
+    {
+        return AwsCredentialsIdentityInterface::class;
     }
 
     /**
@@ -89,6 +109,12 @@ final class AwsCredentialChain implements IdentityChainInterface
         $this->inner->invalidate($rejectedIdentity);
     }
 
+    /** @inheritDoc */
+    public function isInvalidationSupported(): bool
+    {
+        return $this->inner->isInvalidationSupported();
+    }
+
     /**
      * Return the metadata for the last resolved identity.
      */
@@ -100,9 +126,9 @@ final class AwsCredentialChain implements IdentityChainInterface
     /**
      * Return the assembled Smithy identity chain.
      *
-     * @return IdentityChainInterface<AwsCredentialsIdentityInterface>
+     * @return IdentityChain<AwsCredentialsIdentityInterface>
      */
-    public function getInner(): IdentityChainInterface
+    public function getInner(): IdentityChain
     {
         return $this->inner;
     }
@@ -126,14 +152,20 @@ final class AwsCredentialChain implements IdentityChainInterface
     {
         $claimed = $this->registry->claimedSlotNames();
         $detected = \array_fill_keys($this->inner->getDetectedSlots(), true);
+        $getenv = $this->getenv;
+        $lookup = $getenv === null
+            ? null
+            : static function (string $name) use ($getenv): ?string {
+                $value = $getenv($name);
+
+                return \is_string($value) ? $value : null;
+            };
         $hints = [];
 
         foreach (AwsCredentialSource::cases() as $slot) {
-            if (isset($claimed[$slot->value])) {
-                continue;
-            }
-
-            if (!isset($detected[$slot->value]) && !$slot->isDetected()) {
+            if (isset($claimed[$slot->value])
+                || (!isset($detected[$slot->value]) && !$slot->isDetected($lookup))
+            ) {
                 continue;
             }
 

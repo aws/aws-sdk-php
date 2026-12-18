@@ -13,7 +13,6 @@ use Aws\Core\Checksum\RequestChecksumCalculation;
 use Aws\Core\Checksum\ResponseChecksumValidation;
 use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
-use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\DefaultCredentialChain;
 use Aws\Core\Endpoint\Bytecode\AwsOpcodeHandler;
 use Smithy\Auth\Aws\AwsCredentialsIdentityInterface;
@@ -240,7 +239,6 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
         $configSources = self::recordConfigSources(
             $configSources,
             $awsContext,
-            $context,
             [
                 'credentials' => $credentials !== null,
                 'userAgentAppId' => $userAgentAppId !== null
@@ -710,7 +708,6 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
      * Add the source of each setting the map does not hold yet.
      *
      * @param array<string, ConfigSources> $sources
-     * @param array<string, mixed> $context
      * @param array<string, bool> $setInCode Setting name to whether the
      *     caller passed it in code.
      *
@@ -719,7 +716,6 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
     private static function recordConfigSources(
         array $sources,
         AwsClientConfigContext $awsContext,
-        array $context,
         array $setInCode
     ): array
     {
@@ -729,9 +725,7 @@ abstract class AbstractAwsClientConfig extends AbstractClientConfig
                 ? ConfigSources::Code
                 : $resolver->resolveConfigSource($awsContext, $key);
         }
-        $profile = $context[AwsCredentialChainContext::PROFILE_NAME_OVERRIDE]
-            ?? null;
-        $sources['profile'] ??= \is_string($profile) && $profile !== ''
+        $sources['profile'] ??= $awsContext->profileNameOverride !== null
             ? ConfigSources::Code
             : $resolver->resolveConfigSource($awsContext, 'profile');
 
