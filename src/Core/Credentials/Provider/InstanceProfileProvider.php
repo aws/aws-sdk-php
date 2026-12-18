@@ -42,7 +42,7 @@ final class InstanceProfileProvider implements
     private readonly \Closure $clientFactory;
     private ?AwsProfile $profile = null;
     private ?AwsConfigFile $profileFile = null;
-    private ?string $profileNameOverride = null;
+    private ?string $profileName = null;
     private ?string $credentialsFilePath = null;
     private ?string $configFilePath = null;
     private ?string $resolvedProfile = null;
@@ -121,9 +121,7 @@ final class InstanceProfileProvider implements
         $profileFile = $setup->getProperty(AwsCredentialChainContext::PROFILE_FILE);
         $resolver->profileFile = $profileFile instanceof AwsConfigFile ? $profileFile : null;
 
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-        $resolver->profileNameOverride =
-            \is_string($profileName) && $profileName !== '' ? $profileName : null;
+        $resolver->profileName = SharedConfigProvider::resolveProfileName($setup);
 
         $credentialsFilePath = $setup->getProperty(
             AwsCredentialChainContext::CREDENTIALS_FILE_PATH
@@ -387,18 +385,13 @@ final class InstanceProfileProvider implements
             return null;
         }
 
-        $profileName = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME_OVERRIDE);
-        $resolvedProfileName = \is_string($profileName) && $profileName !== ''
-            ? $profileName
-            : ($setup->getenv(SharedConfigProvider::ENV_PROFILE) ?? 'default');
-
-        return $profileFile->getProfile($resolvedProfileName);
+        return $profileFile->getProfile(SharedConfigProvider::resolveProfileName($setup));
     }
 
     private function loadProfile(): ?AwsProfile
     {
         $profileFile = $this->loadProfileFile();
-        $resolvedProfileName = $this->profileNameOverride
+        $resolvedProfileName = $this->profileName
             ?? self::readEnv(SharedConfigProvider::ENV_PROFILE)
             ?? 'default';
 

@@ -123,6 +123,20 @@ CFG);
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
         $this->assertInstanceOf(AwsProfile::class, $profile);
         $this->assertSame('work', $profile->name);
+        $this->assertSame('work', $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME));
+    }
+
+    public function testResolveProfileNamePrefersOverrideThenEnvironmentThenDefault(): void
+    {
+        $env = static fn (string $name): ?string => $name === 'AWS_PROFILE' ? 'home' : null;
+        $override = new ChainSetup([AwsCredentialChainContext::PROFILE_NAME_OVERRIDE => 'work'], $env);
+        $fromEnv = new ChainSetup([], $env);
+        $default = new ChainSetup([], static fn (string $name): ?string => null);
+
+        $this->assertSame('work', SharedConfigProvider::resolveProfileName($override));
+        $this->assertSame('home', SharedConfigProvider::resolveProfileName($fromEnv));
+        $this->assertSame('default', SharedConfigProvider::resolveProfileName($default));
+        $this->assertSame('home', $fromEnv->getProperty(AwsCredentialChainContext::PROFILE_NAME));
     }
 
     public function testSetupHonorsExplicitProfileNameOverride(): void

@@ -66,10 +66,11 @@ final class SharedConfigProvider implements ChainIdentityProviderInterface
      */
     public function setup(string $identityType, ChainSetup $setup): void
     {
+        $profileName = self::resolveProfileName($setup);
         $profile = $setup->getProperty(AwsCredentialChainContext::PROFILE);
         if (!$profile instanceof AwsProfile) {
             $profileFile = $this->resolveProfileFile($setup);
-            $profile = $profileFile->getProfile($this->resolveProfileName($setup));
+            $profile = $profileFile->getProfile($profileName);
             if (!$profile instanceof AwsProfile) {
                 return;
             }
@@ -111,18 +112,25 @@ final class SharedConfigProvider implements ChainIdentityProviderInterface
     }
 
     /**
-     * @param ChainSetup $setup
+     * Return the profile name for the chain, resolving it once and storing it
+     * in the setup: the profile override, else `AWS_PROFILE`, else `default`.
      */
-    private function resolveProfileName(ChainSetup $setup): string
+    public static function resolveProfileName(ChainSetup $setup): string
     {
-        $profileName = $setup->getProperty(
-            AwsCredentialChainContext::PROFILE_NAME_OVERRIDE
-        );
-        if (\is_string($profileName) && $profileName !== '') {
-            return $profileName;
+        $stored = $setup->getProperty(AwsCredentialChainContext::PROFILE_NAME);
+        if (\is_string($stored) && $stored !== '') {
+            return $stored;
         }
 
-        return $setup->getenv(self::ENV_PROFILE) ?? 'default';
+        $override = $setup->getProperty(
+            AwsCredentialChainContext::PROFILE_NAME_OVERRIDE
+        );
+        $name = \is_string($override) && $override !== ''
+            ? $override
+            : ($setup->getenv(self::ENV_PROFILE) ?? 'default');
+        $setup->setProperty(AwsCredentialChainContext::PROFILE_NAME, $name);
+
+        return $name;
     }
 
     /**

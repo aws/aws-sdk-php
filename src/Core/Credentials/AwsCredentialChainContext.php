@@ -20,6 +20,10 @@ final class AwsCredentialChainContext
      * profile and keeps environment credentials first.
      */
     public const PROFILE_NAME_OVERRIDE = 'aws.profileNameOverride';
+    /**
+     * Resolved profile name: the override, else `AWS_PROFILE`, else `default`.
+     */
+    public const PROFILE_NAME = 'aws.profileName';
     public const PROFILE_FILE = 'aws.profileFile';
     public const PROFILE = 'aws.profile';
     public const CREDENTIALS_FILE_PATH = 'aws.sharedCredentialsFilePath';
