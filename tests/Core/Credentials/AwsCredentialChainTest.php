@@ -13,8 +13,8 @@ use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
 use Aws\Core\Credentials\AwsCredentialSource;
-use Aws\Core\Credentials\Provider\HttpCredentialProvider;
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 use Aws\Services\Sts\StsClientConfig;
 use Aws\Tests\Core\Credentials\Utils\MissingChainProvider;
 use Aws\Tests\Core\Credentials\Utils\SimulatedResolver;
@@ -359,7 +359,7 @@ PHP);
         $env = ['AWS_ACCESS_KEY_ID' => 'INJECTED', 'AWS_SECRET_ACCESS_KEY' => 'SECRET'];
 
         $chain = new AwsCredentialChain(
-            new AwsCredentialProviderRegistry([new EnvCredentialProvider()]),
+            new AwsCredentialProviderRegistry([new EnvProvider()]),
             getenv: static fn(string $name): ?string => $env[$name] ?? null
         );
 
@@ -374,7 +374,7 @@ PHP);
             'AWS_ROLE_ARN' => 'arn:aws:iam::123456789012:role/demo',
         ];
         $chain = new AwsCredentialChain(
-            new AwsCredentialProviderRegistry([new EnvCredentialProvider()]),
+            new AwsCredentialProviderRegistry([new EnvProvider()]),
             getenv: static fn(string $name): ?string => $env[$name] ?? null
         );
 
@@ -401,7 +401,7 @@ PHP);
             '{"AccessKeyId":"second","SecretAccessKey":"secret-2"}'
         ));
         $chain = new AwsCredentialChain(new AwsCredentialProviderRegistry([
-            new HttpCredentialProvider($httpClient),
+            new HttpProvider($httpClient),
         ]));
 
         $first = $chain->resolveIdentity()->unwrap();
@@ -428,7 +428,7 @@ PHP);
         ));
         $httpClient->queueResponse(new Response(500, [], ''));
         $chain = new AwsCredentialChain(new AwsCredentialProviderRegistry([
-            new HttpCredentialProvider($httpClient),
+            new HttpProvider($httpClient),
         ]));
 
         $first = $chain->resolveIdentity()->unwrap();

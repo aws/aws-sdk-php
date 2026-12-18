@@ -37,7 +37,7 @@ use Smithy\Auth\SourceIdentityProviderInterface;
  *
  * @implements IdentityResolverInterface<AwsCredentialsIdentityInterface>
  */
-final class EnvCredentialProvider implements
+final class EnvProvider implements
     SourceIdentityProviderInterface,
     IdentityResolverInterface
 {

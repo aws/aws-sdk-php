@@ -13,8 +13,8 @@ use Aws\Core\Credentials\AwsCredentialChain;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsCredentialProviderRegistry;
 use Aws\Core\Credentials\AwsCredentialSource;
-use Aws\Core\Credentials\Provider\HttpCredentialProvider;
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\HttpProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 use Aws\Core\Credentials\Provider\InstanceProfileProvider;
 use Aws\Core\Credentials\Provider\ProfileCredentialProcessProvider;
 use Aws\Core\Credentials\Provider\ProfileKeysProvider;
@@ -89,14 +89,14 @@ final class AwsCredentialProviderRegistryTest extends TestCase
                 $registry->providers()
             )
         );
-        $this->assertInstanceOf(EnvCredentialProvider::class, $registry->providers()[0]);
+        $this->assertInstanceOf(EnvProvider::class, $registry->providers()[0]);
         $this->assertInstanceOf(StsWebIdentityProvider::class, $registry->providers()[1]);
         $this->assertInstanceOf(SharedConfigProvider::class, $registry->providers()[2]);
         $this->assertInstanceOf(StsAssumeRoleProvider::class, $registry->providers()[3]);
         $this->assertInstanceOf(ProfileKeysProvider::class, $registry->providers()[4]);
         $this->assertInstanceOf(SsoSessionProvider::class, $registry->providers()[7]);
         $this->assertInstanceOf(ProfileCredentialProcessProvider::class, $registry->providers()[8]);
-        $this->assertInstanceOf(HttpCredentialProvider::class, $registry->providers()[9]);
+        $this->assertInstanceOf(HttpProvider::class, $registry->providers()[9]);
         $this->assertInstanceOf(InstanceProfileProvider::class, $registry->providers()[10]);
     }
 
@@ -115,11 +115,11 @@ final class AwsCredentialProviderRegistryTest extends TestCase
     public function testRegistryWithoutTheStsProvidersLeavesTheirSlotsUnclaimed(): void
     {
         $registry = new AwsCredentialProviderRegistry([
-            new EnvCredentialProvider(),
+            new EnvProvider(),
             new SharedConfigProvider(),
             new ProfileKeysProvider(),
             new ProfileCredentialProcessProvider(),
-            new HttpCredentialProvider(),
+            new HttpProvider(),
             new InstanceProfileProvider(),
         ]);
 

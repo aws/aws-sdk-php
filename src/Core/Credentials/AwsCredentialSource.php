@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Core\Credentials;
 
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 
 /**
  * Define the canonical credential-chain slots.
@@ -109,7 +109,7 @@ enum AwsCredentialSource: string
     {
         return match ($this) {
             self::ENVIRONMENT => self::readEnv(
-                EnvCredentialProvider::ACCESS_KEY_ENV,
+                EnvProvider::ACCESS_KEY_ENV,
                 $getEnv
             ) !== null,
             self::WEB_IDENTITY_TOKEN_ENV => self::readEnv(

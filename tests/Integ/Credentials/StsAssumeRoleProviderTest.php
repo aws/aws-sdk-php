@@ -11,7 +11,7 @@ namespace Aws\Tests\Integ\Credentials;
 
 use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChainContext;
-use Aws\Core\Credentials\Provider\EnvCredentialProvider;
+use Aws\Core\Credentials\Provider\EnvProvider;
 use Aws\Core\Credentials\Provider\StsAssumeRoleProvider;
 use Aws\Services\Sts\StsClient;
 use Aws\Services\Sts\StsClientConfig;
@@ -53,7 +53,7 @@ final class StsAssumeRoleProviderTest extends TestCase
                 AwsCredentialChainContext::CONFIG_FILE_PATH => $dir . '/config',
                 AwsCredentialChainContext::CREDENTIALS_FILE_PATH => $dir . '/credentials',
             ],
-            sourceProviders: [new EnvCredentialProvider()]
+            sourceProviders: [new EnvProvider()]
         );
         $setup->setCurrentProvider($provider);
         $file = AwsConfigFile::fromFiles($dir . '/credentials', $dir . '/config');
