@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.415.3 - 2026-12-18
 
 * `Aws\` - Removes `LookoutEquipment` client, which is no longer in service.
 * `Aws\` - Removes `Proton` client, which is no longer in service.
