@@ -27,6 +27,46 @@ class CodeSnippetGeneratorTest extends TestCase
         $this->assertSame($expected, $builder($operation, $input, [], $isInput));
     }
 
+    public function testCommentsKeyedByListIndex()
+    {
+        if (PHP_OS_FAMILY === 'Windows') {
+            $this->markTestSkipped();
+        }
+
+        $provider = ApiProvider::defaultProvider();
+        $service = new Service($provider->resolve($provider, 'api', 's3', 'latest'), $provider);
+        $builder = new CodeSnippetGenerator($service);
+
+        $output = [
+            'Parts' => [
+                ['PartNumber' => 1, 'Size' => 1024],
+                ['PartNumber' => 2, 'Size' => 2048],
+            ],
+        ];
+        $comments = [
+            'Parts' => 'the uploaded parts',
+            'Parts[0]' => 'first part',
+            'Parts[1].Size' => 'size of the second part',
+        ];
+
+        $expected = <<<'EOCS'
+[
+    'Parts' => [
+        [
+            'PartNumber' => 1,
+            'Size' => 1024,
+        ], // first part
+        [
+            'PartNumber' => 2,
+            'Size' => 2048, // size of the second part
+        ],
+    ], // the uploaded parts
+]
+EOCS;
+
+        $this->assertSame($expected, $builder->generateOutput('ListParts', $output, $comments));
+    }
+
     public static function exampleProvider(): array
     {
         $provider = ApiProvider::defaultProvider();

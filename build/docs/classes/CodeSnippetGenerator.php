@@ -118,7 +118,7 @@ class CodeSnippetGenerator
 
         $lines = ['['];
         foreach ($value as $ind => $val) {
-            $path[] = "[{ind}]";
+            $path[] = "[{$ind}]";
             $comment = $this->getCommentFor($path, $comments);
             $shapeVal = $this->visit($shape->getMember(), $val, "{$indent}    ", $path, $comments);
             $lines[] = rtrim("{$indent}    {$shapeVal}, {$comment}");
