@@ -9,12 +9,11 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(ShapeMap::class)]
 class ShapeMapTest extends TestCase
 {
-    private $shapeDefinitions;
     private $shapeMap;
 
     protected function setUp(): void
     {
-        $this->shapeDefinitions = [
+        $shapeDefinitions = [
             'StringShape' => [
                 'type' => 'string'
             ],
@@ -38,7 +37,7 @@ class ShapeMapTest extends TestCase
             ]
         ];
 
-        $this->shapeMap = new ShapeMap($this->shapeDefinitions);
+        $this->shapeMap = new ShapeMap($shapeDefinitions);
     }
 
     public function testOffsetExists(): void
