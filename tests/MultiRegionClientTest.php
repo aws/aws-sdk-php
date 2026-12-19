@@ -28,7 +28,7 @@ class MultiRegionClientTest extends TestCase
     public function set_up()
     {
         $this->mockRegionalClient = $this->createMock(AwsClient::class);
-        $this->mockRegionalClient->expects($this->any())
+        $this->mockRegionalClient
             ->method('getApi')
             ->with()
             ->willReturn($this->getMockApi());
@@ -47,7 +47,7 @@ class MultiRegionClientTest extends TestCase
     private function getMockApi()
     {
         $api = $this->createMock(Service::class);
-        $api->expects($this->any())
+        $api
             ->method('getWaiterConfig')
             ->withAnyParameters()
             ->willReturn([]);

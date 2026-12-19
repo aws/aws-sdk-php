@@ -119,7 +119,7 @@ class ComposerTest extends TestCase
         $filesystem = $this->createMock(Filesystem::class);
 
         $calls = 0;
-        $filesystem->expects($this->any())
+        $filesystem
             ->method('remove')
             ->willReturnCallback(function () use ($success, &$writeCalls, &$calls) {
                 if ($success && $calls >= ($writeCalls - 1)) {
@@ -130,7 +130,7 @@ class ComposerTest extends TestCase
 
                 throw new IOException('Simulated Exception');
             });
-        $filesystem->expects($this->any())
+        $filesystem
             ->method('exists')
             ->willReturn(true);
 
@@ -176,25 +176,25 @@ class ComposerTest extends TestCase
         $writeCalls = 0
     ) {
         $mockPackage = $this->createMock('Composer\Package\RootPackage');
-        $mockPackage->expects($this->any())
+        $mockPackage
             ->method('getExtra')
             ->willReturn(['aws/aws-sdk-php' => $servicesToKeep]);
 
         $mockConfig = $this->createMock('Composer\Config');
-        $mockConfig->expects($this->any())
+        $mockConfig
             ->method('get')
             ->willReturn($vendorDir);
 
         $mockComposer = $this->createMock('Composer\Composer');
-        $mockComposer->expects($this->any())
+        $mockComposer
             ->method('getPackage')
             ->willReturn($mockPackage);
-        $mockComposer->expects($this->any())
+        $mockComposer
             ->method('getConfig')
             ->willReturn($mockConfig);
 
         $mockEvent = $this->createMock('Composer\Script\Event');
-        $mockEvent->expects($this->any())
+        $mockEvent
             ->method('getComposer')
             ->willReturn($mockComposer);
 
@@ -208,7 +208,7 @@ class ComposerTest extends TestCase
                     ->method('write')
                     ->with($message);
             }
-            $mockEvent->expects($this->any())
+            $mockEvent
                 ->method('getIO')
                 ->willReturn($mockIO);
         }

@@ -1243,7 +1243,7 @@ class StreamWrapperTest extends TestCase
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         $stream = $this->createMock(Psr7\Stream::class);
-        $stream->expects($this->any())
+        $stream
             ->method('getSize')
             ->willReturn(null);
 

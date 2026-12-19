@@ -122,14 +122,14 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         $streamMock = $this->getMockBuilder(Psr7\Stream::class)
             ->setConstructorArgs([$filestream])
             ->getMock();
-        $streamMock->expects($this->any())
+        $streamMock
             ->method('getSize')
             ->willReturn(null);
         $requestMock = $this->getMockBuilder(Request::class)
             ->setConstructorArgs(['POST', 'https://foo.com'])
             ->onlyMethods(['getBody'])
             ->getMock();
-        $requestMock->expects($this->any())
+        $requestMock
             ->method('getBody')
             ->willReturn($streamMock);
 
