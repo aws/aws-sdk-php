@@ -270,7 +270,7 @@ class ClientSideMonitoringContext
 
     private function compareMonitoringEvents($expected, $actual)
     {
-        Assert::assertSame(count($expected), count($actual));
+        Assert::assertCount(count($expected), $actual);
         foreach ($expected as $index => $expectedEvent) {
             $actualEvent = $actual[$index];
             foreach ($expectedEvent as $key => $value) {
