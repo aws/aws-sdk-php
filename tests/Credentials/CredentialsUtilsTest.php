@@ -13,6 +13,7 @@ use GuzzleHttp\Promise\Create;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(CredentialsUtils::class)]
 class CredentialsUtilsTest extends TestCase
@@ -109,7 +110,7 @@ class CredentialsUtilsTest extends TestCase
     public function testCognitoProviderAddsTimeoutsAndKeepsCallerValues(): void
     {
         $captured = [];
-        $handler = static function ($command) use (&$captured) {
+        $handler = static function ($command) use (&$captured): PromiseInterface {
             $captured[] = $command['@http'];
             return Create::promiseFor(new Result(['IdentityId' => 'id']));
         };

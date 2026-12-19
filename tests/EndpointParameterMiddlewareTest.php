@@ -20,7 +20,7 @@ class EndpointParameterMiddlewareTest extends TestCase
         $command = $client->getCommand('MemberRefOp', []);
 
         $list = new HandlerList();
-        $list->setHandler(function ($command, $request) {
+        $list->setHandler(function ($command, $request): void {
             return;
         });
         $list->appendBuild(EndpointParameterMiddleware::wrap($service));
@@ -48,7 +48,7 @@ class EndpointParameterMiddlewareTest extends TestCase
         );
 
         $list = new HandlerList();
-        $list->setHandler(function ($command, $request) {
+        $list->setHandler(function ($command, $request): void {
             return;
         });
         $list->appendBuild(EndpointParameterMiddleware::wrap($service));
@@ -82,7 +82,7 @@ class EndpointParameterMiddlewareTest extends TestCase
         $command = $client->getCommand($cmdName, $params);
 
         $list = $client->getHandlerList();
-        $list->setHandler(function ($command, $request) use ($expectedHost) {
+        $list->setHandler(function ($command, $request) use ($expectedHost): void {
             $this->assertEquals(
                 $expectedHost,
                 $request->getUri()->getHost()
@@ -261,7 +261,7 @@ class EndpointParameterMiddlewareTest extends TestCase
                     ],
                 ],
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

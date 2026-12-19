@@ -229,7 +229,7 @@ function recursive_dir_iterator($path, $context = null)
                 $queue[] = $iterator;
                 $iterator = map(
                     dir_iterator($fullPath, $context),
-                    function ($file) use ($fullPath, $pathLen) {
+                    function ($file) use ($fullPath, $pathLen): string {
                         return substr("{$fullPath}/{$file}", $pathLen);
                     }
                 );
@@ -310,7 +310,7 @@ function serialize(CommandInterface $command)
 
     // Return a mock result.
     $handlerList->setHandler(
-        function (CommandInterface $_, RequestInterface $r) use (&$request) {
+        function (CommandInterface $_, RequestInterface $r) use (&$request): FulfilledPromise {
             $request = $r;
             return new FulfilledPromise(new Result([]));
         }
@@ -758,7 +758,7 @@ function is_associative(array $array): bool
 function detach_on_close_stream(StreamInterface $stream): StreamInterface
 {
     return FnStream::decorate($stream, [
-        'close' => static function () use ($stream) {
+        'close' => static function () use ($stream): void {
             $stream->detach();
         },
     ]);

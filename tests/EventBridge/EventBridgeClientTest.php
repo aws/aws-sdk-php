@@ -96,7 +96,7 @@ class EventBridgeClientTest extends TestCase
             'region' => $clientRegion,
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedEndpoint, $additionalHeaders) {
+            use ($expectedEndpoint, $additionalHeaders): Result {
                 $this->assertSame(
                     $expectedEndpoint,
                     (string) $req->getUri()
@@ -152,7 +152,7 @@ class EventBridgeClientTest extends TestCase
         $clientConfig = [
             'region' => $clientRegion,
             'version' => 'latest',
-            'handler' => function (CommandInterface $cmd, RequestInterface $req) {
+            'handler' => function (CommandInterface $cmd, RequestInterface $req): Result {
                 return new Result([]);
             },
         ];

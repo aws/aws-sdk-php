@@ -22,7 +22,7 @@ class SSECMiddlewareTest extends TestCase
         $this->addMockResults($s3, [[]]);
         $cmd = $s3->getCommand($operation, $params);
         $cmd->getHandlerList()->appendInit(
-            Middleware::tap(function ($cmd, $req) use ($expectedResults) {
+            Middleware::tap(function ($cmd, $req) use ($expectedResults): void {
                 foreach ($expectedResults as $key => $value) {
                     $this->assertEquals($value, $cmd[$key]);
                 }

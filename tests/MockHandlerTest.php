@@ -76,10 +76,10 @@ class MockHandlerTest extends TestCase
         $thens = [];
         $h = new MockHandler(
             [],
-            function ($value) use (&$thens) {
+            function ($value) use (&$thens): void {
                 $thens[] = $value;
             },
-            function ($reason) use (&$thens) {
+            function ($reason) use (&$thens): void {
                 $thens[] = $reason;
             });
         $r1 = new Result([]);

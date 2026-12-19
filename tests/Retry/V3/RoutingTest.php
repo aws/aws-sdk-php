@@ -10,6 +10,7 @@ use Aws\S3\S3Client;
 use Aws\Sns\SnsClient;
 use Aws\Sts\StsClient;
 use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -40,7 +41,7 @@ class RoutingTest extends TestCase
         // No retry configuration anywhere: the client must use standard mode
         // with 3 attempts and the 50 ms transient base delay.
         $delays = [];
-        $handler = function ($request, array $options) use (&$delays) {
+        $handler = function ($request, array $options) use (&$delays): PromiseInterface {
             // Full jitter can legitimately pick 0, so test presence, not truthiness.
             if (isset($options['delay'])) {
                 $delays[] = $options['delay'];
@@ -305,7 +306,7 @@ class RoutingTest extends TestCase
     /** Handler that always returns HTTP 500 and counts invocations. */
     private function failingHandler(int &$attempts): callable
     {
-        return function ($request, array $options) use (&$attempts) {
+        return function ($request, array $options) use (&$attempts): PromiseInterface {
             $attempts++;
             return Create::promiseFor(new Response(500, [], ''));
         };
@@ -343,7 +344,7 @@ class RoutingTest extends TestCase
         $steps = $stepsProp->getValue($list);
 
         $entries = [];
-        $noop = static fn ($cmd, $req) => null;
+        $noop = static fn ($cmd, $req): null => null;
         foreach ($steps as $stepEntries) {
             foreach ($stepEntries as $tuple) {
                 [$middlewareFn, $name] = $tuple;

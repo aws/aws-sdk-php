@@ -64,7 +64,7 @@ class ObjectUploaderTest extends TestCase
             'region' => 'us-west-2'
         ]);
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function(CommandInterface $cmd, RequestInterface $req) {
+            function(CommandInterface $cmd, RequestInterface $req): void {
                 $this->assertSame(
                     'mydest-123456789012.s3-accesspoint.us-west-2.amazonaws.com',
                     $req->getUri()->getHost()
@@ -133,7 +133,7 @@ class ObjectUploaderTest extends TestCase
                 // 3 MB, known-size stream (put)
                 self::generateStream(1024 * 1024 * 3),
                 [$putObject],
-                ['before_upload' => function () {}]
+                ['before_upload' => function (): void {}]
             ],
             [
                 // 3 MB, unknown-size stream (put)
@@ -180,7 +180,7 @@ class ObjectUploaderTest extends TestCase
                 // 3 MB, known-size stream (put)
                 self::generateStream(1024 * 1024 * 3),
                 [$putObject],
-                ['before_upload' => function () {}]
+                ['before_upload' => function (): void {}]
             ],
             [
                 // 3 MB, unknown-size stream (put)
@@ -225,7 +225,7 @@ class ObjectUploaderTest extends TestCase
             'getSize' => function () use ($sizeKnown, $size) {
                 return $sizeKnown ? $size : null;
             },
-            'isSeekable' => function () use ($seekable) {
+            'isSeekable' => function () use ($seekable): bool {
                 return (bool) $seekable;
             }
         ]);
@@ -236,7 +236,7 @@ class ObjectUploaderTest extends TestCase
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
         $client->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $name = $cmd->getName();
                 if ($name === 'UploadPart') {
                     $this->assertTrue(
@@ -247,7 +247,7 @@ class ObjectUploaderTest extends TestCase
         );
         $uploadOptions = [
             'params'          => ['RequestPayer' => 'test'],
-            'before_upload'   => function($command) {
+            'before_upload'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
         ];
@@ -282,13 +282,13 @@ class ObjectUploaderTest extends TestCase
         $uploadOptions = [
             'mup_threshold'   => self::MB * 4,
             'params'          => ['RequestPayer' => 'test'],
-            'before_initiate' => function($command) {
+            'before_initiate' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_upload'   => function($command) {
+            'before_upload'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_complete' => function($command) {
+            'before_complete' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             }
         ];
@@ -332,7 +332,7 @@ class ObjectUploaderTest extends TestCase
         $client = $this->getTestClient('S3');
         $handlerList = $client->getHandlerList();
         $handlerList->appendBuild(Middleware::tap(
-            function ($cmd, $req) use ($checksumAlgorithm, $value) {
+            function ($cmd, $req) use ($checksumAlgorithm, $value): void {
                 $headerName = 'x-amz-checksum-' . $checksumAlgorithm;
                 $this->assertTrue($req->hasHeader($headerName));
                 $this->assertEquals($value, $req->getHeaderLine($headerName));
@@ -361,7 +361,7 @@ class ObjectUploaderTest extends TestCase
 
     public function testAddContentMd5EmitsDeprecationNotice()
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);

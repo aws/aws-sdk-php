@@ -424,7 +424,7 @@ class HandlerList implements \Countable
         $this->steps[$step] = array_values(
             array_filter(
                 $this->steps[$step],
-                function ($tuple) use ($name) {
+                function ($tuple) use ($name): bool {
                     return $tuple[1] !== $name;
                 }
             )

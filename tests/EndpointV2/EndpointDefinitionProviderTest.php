@@ -183,7 +183,7 @@ class EndpointDefinitionProviderTest extends TestCase
             }
 
             $calls = [
-                fn () => EndpointDefinitionProvider::getParsedRuleset(
+                fn (): BddRuleset|Ruleset => EndpointDefinitionProvider::getParsedRuleset(
                     'widget',
                     $apiVersion,
                     EndpointDefinitionProvider::getPartitions(),

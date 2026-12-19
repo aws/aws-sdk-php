@@ -829,7 +829,7 @@ class Route53Client extends AwsClient
 
     private function cleanIdFn()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return static function (CommandInterface $c, ?RequestInterface $r = null) use ($handler) {
                 foreach (['Id', 'HostedZoneId', 'DelegationSetId'] as $clean) {
                     if ($c->hasParam($clean)) {

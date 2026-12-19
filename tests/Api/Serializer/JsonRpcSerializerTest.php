@@ -36,7 +36,7 @@ class JsonRpcSerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
 
         $j = new JsonRpcSerializer($service, 'http://foo.com');
@@ -78,7 +78,7 @@ class JsonRpcSerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
 
         $q = new JsonRpcSerializer($service, 'http://foo.com');

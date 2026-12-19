@@ -50,7 +50,7 @@ class PresignUrlMiddleware
         $endpointProvider,
         array $options = []
     ) {
-        return static function (callable $handler) use ($endpointProvider, $client, $options) {
+        return static function (callable $handler) use ($endpointProvider, $client, $options): PresignUrlMiddleware {
             return new PresignUrlMiddleware($options, $endpointProvider, $client, $handler);
         };
     }

@@ -76,7 +76,7 @@ class MultiRegionClientTest extends TestCase
             'service' => 'sns',
             'version' => 'latest',
             'region' => 'us-east-1',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): FulfilledPromise {
                 $this->assertSame('sns.us-west-2.amazonaws.com', $request->getUri()->getHost());
                 return new FulfilledPromise(new Response(200, [], '<node></node>'));
             },
@@ -95,7 +95,7 @@ class MultiRegionClientTest extends TestCase
             ->getMock();
         $mockHandler->expects($this->atLeastOnce())
             ->method('resolve')
-            ->willReturn(function (CommandInterface $c) {
+            ->willReturn(function (CommandInterface $c): FulfilledPromise {
                 return new FulfilledPromise(new Result);
             });
         $this->mockRegionalClient->expects($this->once())
@@ -154,7 +154,7 @@ class MultiRegionClientTest extends TestCase
     {
         $mockHandler = new MockHandler();
         $mockHandler->append(new Result(["foo" => "bar"]));
-        $mockHandler->append(function (CommandInterface $cmd, RequestInterface $req) {
+        $mockHandler->append(function (CommandInterface $cmd, RequestInterface $req): AwsException {
             return new AwsException('Mock exception', $cmd);
         });
         $s3 = new MultiRegionClient([

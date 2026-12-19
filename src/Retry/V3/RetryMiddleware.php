@@ -86,7 +86,7 @@ class RetryMiddleware
             $options['rate_limiter'] = new RateLimiter();
         }
 
-        return function (callable $handler) use ($config, $options) {
+        return function (callable $handler) use ($config, $options): static {
             return new static($config, $handler, $options);
         };
     }

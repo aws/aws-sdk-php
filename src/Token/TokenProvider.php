@@ -5,6 +5,7 @@ use Aws;
 use Aws\CacheInterface;
 use Aws\Exception\TokenException;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * Token providers are functions that accept no arguments and return a
@@ -94,7 +95,7 @@ class TokenProvider
     {
         $promise = Promise\Create::promiseFor($token);
 
-        return static function () use ($promise) {
+        return static function () use ($promise): PromiseInterface {
             return $promise;
         };
     }
@@ -111,7 +112,7 @@ class TokenProvider
         $links = func_get_args();
         //Common use case for when aws_shared_config_files is false
         if (empty($links)) {
-            return static function () {
+            return static function (): PromiseInterface {
                 return Promise\Create::promiseFor(false);
             };
         }
@@ -165,7 +166,7 @@ class TokenProvider
                     }
                     return $result = $provider();
                 })
-                ->otherwise(function($reason) use (&$result) {
+                ->otherwise(function ($reason) use (&$result): PromiseInterface {
                     // Cleanup rejected promise.
                     $result = null;
                     return Promise\Create::promiseFor(null);
@@ -209,7 +210,7 @@ class TokenProvider
                 ->then(function (TokenInterface $token) use (
                     $cache,
                     $cacheKey
-                ) {
+                ): TokenInterface {
                     $cache->set(
                         $cacheKey,
                         ['token' => $token],

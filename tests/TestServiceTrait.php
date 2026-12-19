@@ -108,7 +108,7 @@ trait TestServiceTrait
                     ],
                 ],
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

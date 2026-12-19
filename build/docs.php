@@ -19,7 +19,7 @@ $ele->nodeValue = '{{ contents }}';
 //$template = str_replace('class="phpdocumentor"', 'class="generated-page"', $xml->saveHTML());
 $template = $xml->saveHTML();
 
-$sourceDirs = array_map(function ($dirRelativeToProjectRoot) {
+$sourceDirs = array_map(function ($dirRelativeToProjectRoot): string {
     return __DIR__ . '/../' . $dirRelativeToProjectRoot;
 }, is_array($config['version']['api']['source']['path'])
     ? $config['version']['api']['source']['path']
@@ -31,7 +31,7 @@ foreach ($sourceDirs as $dir) {
         $sourceFiles,
         array_filter(
             array_map('realpath', iterator_to_array(\Aws\recursive_dir_iterator($dir))),
-            function ($path) {
+            function ($path): int|false {
                 return preg_match('/(?<!\.json)\.php/', $path);
             }
         )

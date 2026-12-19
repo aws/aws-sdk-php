@@ -110,7 +110,7 @@ EOF;
         $partialReadStream->method('isSeekable')->willReturn(false);
         $partialReadStream->method('isReadable')->willReturn(true);
         $partialReadStream->method('read')
-            ->willReturnCallback(function ($length) use ($eventStream) {
+            ->willReturnCallback(function ($length) use ($eventStream): string {
                 if ($eventStream->eof()) {
                     return '';
                 }
@@ -153,7 +153,7 @@ EOF;
         $partialReadStream->method('isSeekable')->willReturn(false);
         $partialReadStream->method('isReadable')->willReturn(true);
         $partialReadStream->method('read')
-            ->willReturnCallback(function ($length) use ($eventStream) {
+            ->willReturnCallback(function ($length) use ($eventStream): string {
                 return $eventStream->read(min($length, 1));
             });
         $iterator = new NonSeekableStreamDecodingEventStreamIterator(
@@ -195,10 +195,10 @@ EOF;
         $firstRead = true;
         $stream = $this->createMock(StreamInterface::class);
         $stream->method('isSeekable')->willReturn(false);
-        $stream->method('eof')->willReturnCallback(function () use ($eventStream) {
+        $stream->method('eof')->willReturnCallback(function () use ($eventStream): bool {
             return $eventStream->eof();
         });
-        $stream->method('read')->willReturnCallback(function ($length) use ($eventStream, &$firstRead) {
+        $stream->method('read')->willReturnCallback(function ($length) use ($eventStream, &$firstRead): string {
             if ($firstRead) {
                 // The first read gives no data, but the stream is not at its end.
                 $firstRead = false;

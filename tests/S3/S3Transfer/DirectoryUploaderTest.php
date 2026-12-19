@@ -50,7 +50,7 @@ final class DirectoryUploaderTest extends TestCase
         new DirectoryUploader(
             $this->createS3ClientMock(),
             [],
-            fn() => Create::promiseFor(new UploadResult([])),
+            fn(): PromiseInterface => Create::promiseFor(new UploadResult([])),
             new UploadDirectoryRequest(
                 '/non/existent/directory',
                 'bucket'
@@ -176,7 +176,7 @@ final class DirectoryUploaderTest extends TestCase
                 'my-bucket',
                 [],
                 [
-                    'filter' => fn($file) => str_ends_with($file, '.txt'),
+                    'filter' => fn($file): bool => str_ends_with($file, '.txt'),
                 ]
             ),
             $this->successUploadClosure($uploadedKeys)
@@ -204,7 +204,7 @@ final class DirectoryUploaderTest extends TestCase
                 'my-bucket',
                 [],
                 [
-                    'upload_object_request_modifier' => function (&$args) {
+                    'upload_object_request_modifier' => function (&$args): void {
                         $args['StorageClass'] = 'GLACIER';
                     },
                 ]
@@ -231,7 +231,7 @@ final class DirectoryUploaderTest extends TestCase
                 'my-bucket',
                 [],
                 [
-                    'failure_policy' => function ($requestArgs, $context, $reason, $result) use (&$failurePolicyCalled) {
+                    'failure_policy' => function ($requestArgs, $context, $reason, $result) use (&$failurePolicyCalled): void {
                         $failurePolicyCalled = true;
                         $this->assertInstanceOf(RuntimeException::class, $reason);
                         $this->assertInstanceOf(UploadDirectoryResult::class, $result);
@@ -515,7 +515,7 @@ final class DirectoryUploaderTest extends TestCase
                 'my-bucket',
                 [],
                 [
-                    'failure_policy' => function () use (&$failurePolicyCalls) {
+                    'failure_policy' => function () use (&$failurePolicyCalls): void {
                         $failurePolicyCalls++;
                     },
                 ]

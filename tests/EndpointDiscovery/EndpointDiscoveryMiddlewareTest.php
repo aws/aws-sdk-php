@@ -23,6 +23,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(EndpointDiscoveryMiddleware::class)]
 class EndpointDiscoveryMiddlewareTest extends TestCase
@@ -85,7 +86,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         $list->setHandler(function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($expected, $describeResult) {
+        ) use ($expected, $describeResult): PromiseInterface {
             // Simulate the DescribeEndpoints API with the supplied result
             if ($cmd->getName() === 'DescribeEndpoints') {
                 return Promise\Create::promiseFor($describeResult);
@@ -1063,7 +1064,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
                     ]
                 ]
             ],
-            function () {
+            function (): array {
                 return [];
             }
         );
@@ -1138,7 +1139,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
                     ]
                 ]
             ],
-            function () {
+            function (): array {
                 return [];
             }
         );
@@ -1164,7 +1165,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
             'TableName' => 'someTable'
         ]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertEquals(
                     'https://ingest-cell1.timestream.eu-west-1.amazonaws.com',
                     (string) $req->getUri()

@@ -11,6 +11,7 @@ use Aws\Command;
 use GuzzleHttp\Psr7\Request;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(IdempotencyTokenMiddleware::class)]
 class IdempotencyTokenMiddlewareTest extends TestCase
@@ -18,7 +19,7 @@ class IdempotencyTokenMiddlewareTest extends TestCase
     public function testAutoFillsMemberWithIdempotencyTrait()
     {
         $list = new HandlerList();
-        $list->setHandler(function ($command, $request) use (&$called) {
+        $list->setHandler(function ($command, $request) use (&$called): PromiseInterface {
             $called = true;
             $this->assertNotNull($command['ClientToken']);
             $regex = '/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})/';
@@ -44,11 +45,11 @@ class IdempotencyTokenMiddlewareTest extends TestCase
 
     public function testAllowsCustomRandomSourceToBeProvided()
     {
-        $fakeRandomSource = function ($byteLength) {
+        $fakeRandomSource = function ($byteLength): string {
             return str_repeat(chr(0x00), $byteLength);
         };
         $list = new HandlerList();
-        $list->setHandler(function ($command, $request) use (&$called) {
+        $list->setHandler(function ($command, $request) use (&$called): PromiseInterface {
             $called = true;
             $this->assertNotNull($command['ClientToken']);
             $this->assertSame(

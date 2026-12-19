@@ -105,7 +105,7 @@ final class DirectoryDownloader implements PromisorInterface
             ->search('Contents[]');
 
         $filter = $config['filter'] ?? null;
-        $objects = filter($objects, function (array $object) use ($filter) {
+        $objects = filter($objects, function (array $object) use ($filter): bool {
             $key = $object['Key'] ?? '';
             if ($filter !== null) {
                 return call_user_func($filter, $key) && !str_ends_with($key, "/");
@@ -113,7 +113,7 @@ final class DirectoryDownloader implements PromisorInterface
 
             return !str_ends_with($key, "/");
         });
-        $objects = map($objects, function (array $object) use ($sourceBucket) {
+        $objects = map($objects, function (array $object) use ($sourceBucket): array {
             return  [
                 'uri' => self::formatAsS3URI($sourceBucket, $object['Key']),
                 'size' => $object['Size'] ?? 0,
@@ -160,7 +160,7 @@ final class DirectoryDownloader implements PromisorInterface
                 $singleObjectListeners
             ),
             $maxConcurrency
-        )->then(function () use ($aggregator) {
+        )->then(function () use ($aggregator): DownloadDirectoryResult {
             $aggregator->notifyDirectoryComplete([
                 'objects_downloaded' => $this->objectsDownloaded,
                 'objects_failed' => $this->objectsFailed,
@@ -169,7 +169,7 @@ final class DirectoryDownloader implements PromisorInterface
                 $this->objectsDownloaded,
                 $this->objectsFailed
             );
-        })->otherwise(function (Throwable $reason) use ($aggregator) {
+        })->otherwise(function (Throwable $reason) use ($aggregator): DownloadDirectoryResult {
             $aggregator->notifyDirectoryFail($reason);
             return new DownloadDirectoryResult(
                 $this->objectsDownloaded,
@@ -270,14 +270,14 @@ final class DirectoryDownloader implements PromisorInterface
                         progressTracker: null
                     )
                 ),
-            )->then(function () {
+            )->then(function (): void {
                 $this->objectsDownloaded++;
             })->otherwise(function (Throwable $reason) use (
                 $sourceBucket,
                 $destinationDirectory,
                 $failurePolicyCallback,
                 $requestArgs
-            ) {
+            ): void {
                 $this->objectsFailed++;
                 if ($failurePolicyCallback !== null) {
                     call_user_func(

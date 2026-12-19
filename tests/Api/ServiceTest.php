@@ -23,14 +23,14 @@ class ServiceTest extends TestCase
 
     public function testSetsDefaultValues()
     {
-        $s = new Service([], function () { return []; });
+        $s = new Service([], function (): array { return []; });
         $this->assertSame([], $s['operations']);
         $this->assertSame([], $s['shapes']);
     }
 
     public function testImplementsArrayAccess()
     {
-        $s = new Service(['metadata' => ['foo' => 'bar']], function () { return []; });
+        $s = new Service(['metadata' => ['foo' => 'bar']], function (): array { return []; });
         $this->assertSame('bar', $s['metadata']['foo']);
         $this->assertNull($s['missing']);
         $s['abc'] = '123';
@@ -53,7 +53,7 @@ class ServiceTest extends TestCase
                     'uid'             => 'foo-2016-12-09'
                 ]
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
         $this->assertSame('Foo Service', $s->getServiceFullName());
         $this->assertSame('foo', $s->getServiceName());
@@ -67,7 +67,7 @@ class ServiceTest extends TestCase
 
     public function testReturnsMetadata()
     {
-        $s = new Service([], function () { return []; });
+        $s = new Service([], function (): array { return []; });
         $this->assertIsArray($s->getMetadata());
         $s['metadata'] = [
             'serviceFullName' => 'foo',
@@ -92,7 +92,7 @@ class ServiceTest extends TestCase
     {
         $s = new Service(
             ['operations' => ['foo' => ['input' => []]]],
-            function () { return []; }
+            function (): array { return []; }
         );
         $this->assertTrue($s->hasOperation('foo'));
         $this->assertInstanceOf(Operation::class, $s->getOperation('foo'));
@@ -102,7 +102,7 @@ class ServiceTest extends TestCase
     public function testEnsuresOperationExists()
     {
         $this->expectException(\InvalidArgumentException::class);
-        $s = new Service([], function () { return []; });
+        $s = new Service([], function (): array { return []; });
         $s->getOperation('foo');
     }
 
@@ -117,7 +117,7 @@ class ServiceTest extends TestCase
         ];
 
         // Stub out the API provider
-        $service = new Service([], function () use ($expected) {
+        $service = new Service([], function () use ($expected): array {
             return ['pagination' => ['foo' => $expected]];
         });
         $this->assertTrue($service->hasPaginator('foo'));
@@ -127,7 +127,7 @@ class ServiceTest extends TestCase
 
     public function testLoadWaiterConfigs()
     {
-        $api = new Service([], function () {
+        $api = new Service([], function (): array {
             return ['waiters' => ['Foo' => ['bar' => 'baz']]];
         });
 
@@ -186,7 +186,7 @@ class ServiceTest extends TestCase
         }
         $service = new Service(
             $data,
-            function () { return []; }
+            function (): array { return []; }
         );
         $serializer = Service::createSerializer($service, $type);
         $this->assertInstanceOf($cl, $serializer);
@@ -208,7 +208,7 @@ class ServiceTest extends TestCase
     {
         $service = new Service(
             ['metadata' => ['protocol' => $type]],
-            function () { return []; }
+            function (): array { return []; }
         );
         $parser = Service::createParser($service);
         $this->assertInstanceOf($cl, $parser);
@@ -243,7 +243,7 @@ class ServiceTest extends TestCase
                 ],
                 'clientContextParams' => $params
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
 
         $clientContextParams = $s->getClientContextParams();
@@ -286,7 +286,7 @@ class ServiceTest extends TestCase
                     ]
                 ]
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
         $definition = $s->getDefinition();
         $definition['metadata']['serviceId'] = 'bar';
@@ -338,7 +338,7 @@ class ServiceTest extends TestCase
                     ]
                 ]
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
         $protocol = $s->getProtocol();
         $this->assertEquals($expected, $protocol);

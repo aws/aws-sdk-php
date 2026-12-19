@@ -62,7 +62,7 @@ class S3EndpointMiddleware
      */
     public static function wrap($region, $endpointProvider, array $options)
     {
-        return function (callable $handler) use ($region, $endpointProvider, $options) {
+        return function (callable $handler) use ($region, $endpointProvider, $options): self {
             return new self($handler, $region, $options, $endpointProvider);
         };
     }

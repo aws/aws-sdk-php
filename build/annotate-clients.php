@@ -15,7 +15,7 @@ require __DIR__ . '/../vendor/autoload.php';
 $options = getopt('', ['class:', 'tag:', 'all']) + ['class' => [], 'tag' => []];
 
 // make sure all options are arrays
-array_walk($options, function (&$value) {
+array_walk($options, function (&$value): void {
     if (!is_array($value)) {
         $value = [$value];
     }
@@ -46,7 +46,7 @@ foreach ($options['tag'] as $tag) {
     // Find all api-2.json files changed since a given tag. These are service
     // API definitions; changes here can mean changes to client annotations.
     exec("git diff-index --name-only --cached $tag", $files);
-    $alteredApiFiles = array_filter($files, function ($file) {
+    $alteredApiFiles = array_filter($files, function ($file): int|false {
         return preg_match('/api-2.json$/', $file);
     });
 

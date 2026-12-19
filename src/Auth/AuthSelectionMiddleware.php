@@ -50,7 +50,7 @@ class AuthSelectionMiddleware
             $authResolver,
             $api,
             $configuredAuthSchemes
-        ) {
+        ): self {
             return new self($handler, $authResolver, $api, $configuredAuthSchemes);
         };
     }

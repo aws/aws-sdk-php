@@ -23,7 +23,7 @@ class HashingStreamTest extends TestCase
         $source = Psr7\Utils::streamFor('foobar');
         $hash = new PhpHash('md5');
         $called = false;
-        $stream = new HashingStream($source, $hash, function () use (&$called) {
+        $stream = new HashingStream($source, $hash, function () use (&$called): void {
             $called = true;
         });
         $stream->getContents();
@@ -39,7 +39,7 @@ class HashingStreamTest extends TestCase
         $stream = new HashingStream(
             $source,
             $hash,
-            function ($result) use (&$callCount, &$calculatedHash) {
+            function ($result) use (&$callCount, &$calculatedHash): void {
                 $callCount++;
                 $calculatedHash = $result;
             }
@@ -61,7 +61,7 @@ class HashingStreamTest extends TestCase
         $stream = new HashingStream(
             $source,
             $hash,
-            function () use (&$callCount) {
+            function () use (&$callCount): void {
                 $callCount++;
             }
         );
@@ -81,7 +81,7 @@ class HashingStreamTest extends TestCase
         $stream = new HashingStream(
             $source,
             $hash,
-            function () use ($expectedException) {
+            function () use ($expectedException): void {
                 throw $expectedException;
             }
         );

@@ -31,7 +31,7 @@ class PartitionEndpointProvider
         $defaultPartition = 'aws',
         $options = []
     ) {
-        $this->partitions = array_map(function (array $definition) {
+        $this->partitions = array_map(function (array $definition): Partition {
             return new Partition($definition);
         }, array_values($partitions));
         $this->defaultPartition = $defaultPartition;

@@ -205,7 +205,7 @@ class EventParsingIteratorTest extends TestCase
             $stream,
             $shape,
             new RestXmlParser(
-                new Service([], function () { return []; })
+                new Service([], function (): array { return []; })
             )
         );
 
@@ -239,7 +239,7 @@ class EventParsingIteratorTest extends TestCase
             $stream,
             $shape,
             new RestXmlParser(
-                new Service([], function () { return []; })
+                new Service([], function (): array { return []; })
             )
         );
 
@@ -264,7 +264,7 @@ class EventParsingIteratorTest extends TestCase
             $stream,
             $shape,
             new RestXmlParser(
-                new Service([], function () {
+                new Service([], function (): array {
                     return [];
                 })
             )
@@ -303,10 +303,10 @@ class EventParsingIteratorTest extends TestCase
     private static function createRestParser($protocol): AbstractRestParser
     {
         return match ($protocol) {
-            self::PROTOCOL_XML => new RestXmlParser(new Service([], function () {
+            self::PROTOCOL_XML => new RestXmlParser(new Service([], function (): array {
                 return [];
             })),
-            self::PROTOCOL_JSON => new RestJsonParser(new Service([], function () {
+            self::PROTOCOL_JSON => new RestJsonParser(new Service([], function (): array {
                 return [];
             })),
             default => throw new ParserException('Unknown parser protocol "' . $protocol . '"'),
@@ -457,7 +457,7 @@ EOF],
     {
         return [
             'json' => [self::createRestParser(self::PROTOCOL_JSON)],
-            'cbor' => [new RpcV2CborParser(new Service([], function () {
+            'cbor' => [new RpcV2CborParser(new Service([], function (): array {
                 return [];
             }))],
         ];
@@ -718,7 +718,7 @@ EOF],
                 'Blob' => ['type' => 'blob'],
                 'Timestamp' => ['type' => 'timestamp'],
             ],
-        ], function () {
+        ], function (): array {
             return [];
         });
     }

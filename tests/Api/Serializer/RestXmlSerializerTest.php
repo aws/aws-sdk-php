@@ -548,7 +548,7 @@ class RestXmlSerializerTest extends TestCase
         $this->addMockResults($client, [new Result([])]);
 
         $client->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expected, $description) {
+            Middleware::tap(function ($cmd, $req) use ($expected, $description): void {
                 $this->assertEquals(
                     $expected,
                     (string) $req->getUri(),
@@ -583,7 +583,7 @@ class RestXmlSerializerTest extends TestCase
         $this->addMockResults($client, [new Result([])]);
 
         $client->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expected, $description) {
+            Middleware::tap(function ($cmd, $req) use ($expected, $description): void {
                 $this->assertEquals(
                     $expected,
                     (string) $req->getUri(),
@@ -862,7 +862,7 @@ class RestXmlSerializerTest extends TestCase
                     'String' => ['type' => 'string']
                 ]
             ],
-            function () {}
+            function (): void {}
         );
     }
 
@@ -911,7 +911,7 @@ class RestXmlSerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
     }
 

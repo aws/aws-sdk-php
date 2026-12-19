@@ -236,7 +236,7 @@ class ShapePlanCacheTest extends TestCase
                     'FooOutput' => ['type' => 'structure', 'members' => []],
                 ],
             ],
-            function () {
+            function (): array {
                 return [];
             }
         );

@@ -5,6 +5,7 @@ namespace Aws\Token;
 use Aws\Configuration\ConfigurationResolver;
 use Aws\Exception\TokenException;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * Token provider for Bedrock that sources bearer tokens from environment variables.
@@ -48,7 +49,7 @@ class BedrockTokenProvider extends TokenProvider
      */
     public static function env(string $configKey): callable
     {
-        return static function () use ($configKey) {
+        return static function () use ($configKey): PromiseInterface {
             $tokenValue = ConfigurationResolver::env($configKey);
             if (empty($tokenValue)) {
                 return Promise\Create::rejectionFor(

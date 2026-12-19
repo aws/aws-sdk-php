@@ -44,7 +44,7 @@ class AwsClientTest extends TestCase
 
     private function getApiProvider()
     {
-        return function () {
+        return function (): array {
             return [
                 'metadata' => [
                     'protocol'       => 'query',
@@ -58,14 +58,14 @@ class AwsClientTest extends TestCase
     public function testHasGetters()
     {
         $config = [
-            'handler'      => function () {},
+            'handler'      => function (): void {},
             'credentials'  => new Credentials('foo', 'bar'),
             'region'       => 'foo',
             'endpoint'     => 'http://us-east-1.foo.amazonaws.com',
-            'serializer'   => function () {},
+            'serializer'   => function (): void {},
             'api_provider' => $this->getApiProvider(),
             'service'      => 'foo',
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest'
         ];
 
@@ -106,10 +106,10 @@ class AwsClientTest extends TestCase
     {
         $this->expectExceptionMessage("Error executing \"foo\" on \"http://us-east-1.foo.amazonaws.com/\"; AWS HTTP error:\nBaz Bar!");
         $this->expectException(S3Exception::class);
-        $parser = function () {};
+        $parser = function (): void {};
         $errorParser = new JsonRpcErrorParser();
         $h = new WrappedHttpHandler(
-            function () {
+            function (): RejectedPromise {
                 return new RejectedPromise([
                     'exception'        => new Exception('Baz Bar!'),
                     'connection_error' => true,
@@ -340,7 +340,7 @@ class AwsClientTest extends TestCase
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) {
+                ): Result {
                     foreach (['Authorization', 'X-Amz-Date'] as $signatureHeader) {
                         if ('Bar' === $command->getName()) {
                             $this->assertFalse($request->hasHeader($signatureHeader));
@@ -369,7 +369,7 @@ class AwsClientTest extends TestCase
         $clientArguments += [
             'handler' => function(CommandInterface $command,
                                   RequestInterface $request)
-            use ($expectedHeaders, $expectedHeaderValues) {
+            use ($expectedHeaders, $expectedHeaderValues): Result {
                 foreach ($expectedHeaders as $header) {
                     $this->assertTrue($request->hasHeader($header));
                 }
@@ -450,7 +450,7 @@ class AwsClientTest extends TestCase
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) {
+                ): Result {
                     $this->assertStringContainsString(
                         'ap-southeast-1/custom-service',
                         $request->getHeader('Authorization')[0]
@@ -460,7 +460,7 @@ class AwsClientTest extends TestCase
             ]
         );
         $list = $client->getHandlerList();
-        $list->appendBuild(function ($handler) {
+        $list->appendBuild(function ($handler): \Closure {
             return function (CommandInterface $cmd, RequestInterface $req)
                 use ($handler)
             {
@@ -741,7 +741,7 @@ EOT
         $this->assertTrue($client->getConfig('configured_signature_version'));
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             foreach (['Authorization', 'X-Amz-Date'] as $signatureHeader) {
                 $this->assertFalse($req->hasHeader($signatureHeader));
             }
@@ -771,7 +771,7 @@ EOT
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) {
+                ): Result {
                     foreach (['Authorization', 'X-Amz-Date'] as $signatureHeader) {
                         $this->assertTrue($request->hasHeader($signatureHeader));
                     }
@@ -826,7 +826,7 @@ EOT
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) use ($expected) {
+                ) use ($expected): Result {
                     $this->assertEquals($expected, $request->getHeaderLine('x-amz-region-set'));
                     return new Result;
                 },
@@ -914,7 +914,7 @@ EOT
 
     private function createHttpsEndpointClient(array $service = [], array $config = [])
     {
-        $apiProvider = function () use ($service) {
+        $apiProvider = function () use ($service): array {
             $service['metadata']['protocol'] = 'query';
             return $service;
         };
@@ -927,14 +927,14 @@ EOT
             'region'       => 'foo',
             'service'      => 'foo',
             'api_provider' => $apiProvider,
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest'
         ]);
     }
 
     private function createClient(array $service = [], array $config = [])
     {
-        $apiProvider = function ($type) use ($service, $config) {
+        $apiProvider = function ($type) use ($service, $config): array {
             if ($type == 'paginator') {
                 return isset($service['pagination'])
                     ? ['pagination' => $service['pagination']]
@@ -960,7 +960,7 @@ EOT
             'region'       => 'foo',
             'service'      => 'foo',
             'api_provider' => $apiProvider,
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest'
         ]);
     }
@@ -993,7 +993,7 @@ EOT
         $client = $this->generateTestClient($service);
         $list = $client->getHandlerList();
         $list->setHandler(new MockHandler([new Result()]));
-        $list->appendSign(Middleware::tap(function ($cmd, $req) {
+        $list->appendSign(Middleware::tap(function ($cmd, $req): void {
             $this->assertTrue($req->hasHeader('x-amzn-query-mode'));
             $this->assertEquals("true", $req->getHeaderLine('x-amzn-query-mode'));
         }));
@@ -1004,7 +1004,7 @@ EOT
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $userAgentValue = $request->getHeaderLine('User-Agent');
 
                 $this->assertNotEmpty($userAgentValue);
@@ -1030,7 +1030,7 @@ EOT
     ): void
     {
 
-        $service = new Service($definition, function () {});
+        $service = new Service($definition, function (): void {});
         $client = new AwsClient([
             'service'      => 'TestService',
             'api_provider' => function () use ($service) {
@@ -1151,7 +1151,7 @@ EOT
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'handler' => function (CommandInterface $command, RequestInterface $request) {
+            'handler' => function (CommandInterface $command, RequestInterface $request): Result {
                 $this->assertEquals('foo', $command['Bucket']);
 
                 return new Result();
@@ -1202,7 +1202,7 @@ EOT
     {
         $captured = [];
         $list = $client->getHandlerList();
-        $list->setHandler(function ($command, $request) use (&$captured) {
+        $list->setHandler(function ($command, $request) use (&$captured): PromiseInterface {
             $captured = $command['@http']['curl'] ?? [];
             return Promise\Create::promiseFor(new Result([]));
         });
@@ -1380,7 +1380,7 @@ EOT
      */
     private function socketTimeoutBareClientWithoutServiceId(): AwsClient
     {
-        $apiProvider = function ($type) {
+        $apiProvider = function ($type): array {
             if ($type === 'paginator') {
                 return ['pagination' => []];
             }
@@ -1406,7 +1406,7 @@ EOT
             'region'       => 'foo',
             'service'      => 'foo',
             'api_provider' => $apiProvider,
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest',
         ]);
     }

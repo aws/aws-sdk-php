@@ -45,7 +45,7 @@ class MetricsBuilderTest extends TestCase
 
     public function testConstraintsAppendToMetricsSize()
     {
-        set_error_handler(static function ( $errno, $errstr ) {});
+        set_error_handler(static function ( $errno, $errstr ): void {});
         try {
             $metricsBuilder = new MetricsBuilder();
             $firstMetric = str_repeat("*", 1024);
@@ -68,7 +68,7 @@ class MetricsBuilderTest extends TestCase
 
     public function testAppendMetricsCaptureMiddleware()
     {
-        $handlerList = new HandlerList(function (){});
+        $handlerList = new HandlerList(function (): void{});
         $metric = "Foo";
         // It should be appended into the build step
         MetricsBuilder::appendMetricsCaptureMiddleware(
@@ -81,7 +81,7 @@ class MetricsBuilderTest extends TestCase
         $handlerList->appendSign(Middleware::tap(
             function (
                 CommandInterface $command
-            ) use ($metric) {
+            ) use ($metric): void {
                 $metricsBuilder = MetricsBuilder::fromCommand($command);
 
                 $this->assertEquals(
@@ -174,7 +174,7 @@ class MetricsBuilderTest extends TestCase
      */
     public function testAppendMetricsCaptureMiddlewareJustOnce(): void
     {
-        $handlerList = new HandlerList(function (){});
+        $handlerList = new HandlerList(function (): void{});
         MetricsBuilder::appendMetricsCaptureMiddleware(
             $handlerList,
             'test'

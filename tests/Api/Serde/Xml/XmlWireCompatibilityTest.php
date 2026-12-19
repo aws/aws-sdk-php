@@ -25,7 +25,7 @@ class XmlWireCompatibilityTest extends TestCase
     {
         return new Service(
             ['metadata' => ['protocol' => 'rest-xml'], 'shapes' => []],
-            function () {
+            function (): array {
                 return [];
             }
         );
@@ -54,7 +54,7 @@ class XmlWireCompatibilityTest extends TestCase
      */
     private function withoutWarnings(callable $fn)
     {
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             $this->fail("Unexpected PHP error: {$errstr}");
         });
         try {
@@ -222,7 +222,7 @@ class XmlWireCompatibilityTest extends TestCase
             'C' => ['type' => 'structure', 'members' => ['X' => ['type' => 'string']]],
         ]);
 
-        $xml = $this->withoutWarnings(function () use ($shape) {
+        $xml = $this->withoutWarnings(function () use ($shape): string {
             return self::encode($shape, [
                 'T' => 0,
                 'L' => [1],

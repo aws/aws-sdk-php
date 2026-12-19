@@ -361,7 +361,7 @@ class S3EncryptionMultipartUploaderTest extends TestCase
                 '@CipherOptions' => [
                     'Cipher' => 'cbc',
                 ],
-                'before_initiate' => function($command) {
+                'before_initiate' => function($command): void {
                     $this->assertSame('foo', $command['Bucket']);
                     $this->assertSame('bar', $command['Key']);
                     $this->assertSame(
@@ -434,7 +434,7 @@ class S3EncryptionMultipartUploaderTest extends TestCase
             new Result(['Location' => self::TEST_URL]),
         ]);
         $list = $s3->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $this->assertStringContainsString(
                 'feat/s3-encrypt/' . S3EncryptionMultipartUploader::CRYPTO_VERSION,
                 $req->getHeaderLine('User-Agent')

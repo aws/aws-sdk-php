@@ -18,6 +18,7 @@ use GuzzleHttp\Promise;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(AuthSelectionMiddleware::class)]
 class AuthSelectionMiddlewareTest extends TestCase
@@ -34,10 +35,10 @@ class AuthSelectionMiddlewareTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals($expected, $command['@context']['signature_version']);
         };
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -102,11 +103,11 @@ class AuthSelectionMiddlewareTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals($expected, $command['@context']['signature_version']);
         };
         $service = $this->generateTestService($serviceAuth, $operationAuth, $unsignedPayload);
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -162,15 +163,15 @@ class AuthSelectionMiddlewareTest extends TestCase
         // Normalize token provider
         $tokenProvider = $identity === null
             ? null
-            : function () use ($identity) {
+            : function () use ($identity): PromiseInterface {
                 return Promise\Create::promiseFor(
                     $this->createMock($identity)
                 );
         };
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals($expected, $command['@context']['signature_version']);
         };
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -218,11 +219,11 @@ class AuthSelectionMiddlewareTest extends TestCase
 
     public function testCommandOverrideResolver()
     {
-        $nextHandler = function (CommandInterface $command) {
+        $nextHandler = function (CommandInterface $command): void {
             $this->assertEquals('v4', $command['@context']['signature_version']);
         };
         $service = $this->generateTestService(['v4'], []);
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -292,7 +293,7 @@ class AuthSelectionMiddlewareTest extends TestCase
                     ],
                 ]
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 
@@ -314,13 +315,13 @@ class AuthSelectionMiddlewareTest extends TestCase
             );
         }
 
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals(
                 $expected,
                 $command['@context']['signature_version']
             );
         };
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -459,7 +460,7 @@ class AuthSelectionMiddlewareTest extends TestCase
 
     public function testAuthSchemePreferenceClientConfig(): void
     {
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Credentials('foo', 'bar', 'baz')
             );
@@ -472,7 +473,7 @@ class AuthSelectionMiddlewareTest extends TestCase
             'credentials' => $credentialProvider,
             'auth_scheme_preference' => 'aws.auth#sigv4, aws.auth#sigv4a'
         ]);
-        $middleware = Middleware::tap(function ($cmd, $req) {
+        $middleware = Middleware::tap(function ($cmd, $req): void {
             $this->assertSame('v4', $cmd['@context']['signature_version']);
         });
         $client->getHandlerList()->prependSign($middleware, 'assert-order');
@@ -508,11 +509,11 @@ class AuthSelectionMiddlewareTest extends TestCase
         $error = new \Aws\Exception\CredentialsException('no creds');
         $client = new $clientClass([
             'region' => 'us-east-1',
-            'credentials' => function () use (&$calls, $error) {
+            'credentials' => function () use (&$calls, $error): PromiseInterface {
                 $calls++;
                 return Promise\Create::rejectionFor($error);
             },
-            'http_handler' => function () {
+            'http_handler' => function (): void {
                 $this->fail('No request should be sent.');
             },
         ]);
@@ -541,7 +542,7 @@ class AuthSelectionMiddlewareTest extends TestCase
                     )
                     : Promise\Create::promiseFor(new Credentials('foo', 'bar'));
             },
-            'http_handler' => function ($request) {
+            'http_handler' => function ($request): PromiseInterface {
                 $this->assertStringContainsString(
                     'Credential=foo/',
                     $request->getHeaderLine('Authorization')

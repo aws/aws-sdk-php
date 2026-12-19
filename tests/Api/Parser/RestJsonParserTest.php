@@ -140,7 +140,7 @@ class RestJsonParserTest extends TestCase
                 ]
             ],
             'shapes' => $shapes
-        ], function () {});
+        ], function (): void {});
 
         $parser = new RestJsonParser($api);
 
@@ -203,7 +203,7 @@ class RestJsonParserTest extends TestCase
                 ]
             ],
             'shapes' => []
-        ], function () {});
+        ], function (): void {});
 
         $parser = new RestJsonParser($api);
         $response = new Response(

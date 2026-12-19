@@ -10,7 +10,7 @@ class HandlerTest extends TestCase
 {
     public function testV6ClassExists(): void
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);

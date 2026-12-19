@@ -174,7 +174,7 @@ class MultipartUploader extends AbstractUploader
     {
         // Decorate source with a hashing stream
         $hash = new PhpHash('sha256');
-        return new HashingStream($stream, $hash, function ($result) use (&$data) {
+        return new HashingStream($stream, $hash, function ($result) use (&$data): void {
             $data['ContentSHA256'] = bin2hex($result);
         });
     }

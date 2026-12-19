@@ -18,6 +18,7 @@ use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(AbstractMultipartDownloader::class)]
 #[CoversClass(PartGetMultipartDownloader::class)]
@@ -92,7 +93,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'GetObject') {
                     return Create::promiseFor(new Result([
                         'Body' => Utils::streamFor('test data'),
@@ -105,7 +106,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -151,14 +152,14 @@ final class AbstractMultipartDownloaderTest extends TestCase
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'GetObject') {
                     return Create::rejectionFor(new \Exception('Download failed'));
                 }
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -196,7 +197,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'GetObject') {
                     return Create::promiseFor(new Result([
                         'Body' => Utils::streamFor('test'),
@@ -209,7 +210,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 

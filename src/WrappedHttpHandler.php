@@ -4,6 +4,7 @@ namespace Aws;
 use Aws\Api\Parser\Exception\ParserException;
 use Aws\Exception\AwsException;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\RejectedPromise;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
@@ -77,7 +78,7 @@ class WrappedHttpHandler
         if ($this->collectStats || !empty($options['collect_stats'])) {
             $options['http_stats_receiver'] = static function (
                 array $transferStats
-            ) use (&$stats) {
+            ) use (&$stats): void {
                 $stats = $transferStats;
             };
         } elseif (isset($options['http_stats_receiver'])) {
@@ -92,7 +93,7 @@ class WrappedHttpHandler
                 ) use ($command, $request, &$stats) {
                     return $this->parseResponse($command, $request, $res, $stats);
                 },
-                function ($err) use ($request, $command, &$stats) {
+                function ($err) use ($request, $command, &$stats): RejectedPromise {
                     if (is_array($err)) {
                         $err = $this->parseError(
                             $err,

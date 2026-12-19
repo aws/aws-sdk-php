@@ -16,6 +16,7 @@ use Aws\S3\S3Transfer\Progress\TransferListenerNotifier;
 use Aws\Test\TestsUtility;
 use Generator;
 use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Promise\RejectedPromise;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
@@ -38,7 +39,7 @@ final class MultipartUploaderTest extends TestCase
             mkdir($this->tempDir, 0777, true);
         }
 
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             // Ignore trigger_error logging
         });
     }
@@ -69,7 +70,7 @@ final class MultipartUploaderTest extends TestCase
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            -> willReturnCallback(function ($command) use ($expected)
+            -> willReturnCallback(function ($command) use ($expected): PromiseInterface
             {
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result([
@@ -92,7 +93,7 @@ final class MultipartUploaderTest extends TestCase
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            -> willReturnCallback(function ($commandName, $args) {
+            -> willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
         $requestArgs = [
@@ -258,7 +259,7 @@ final class MultipartUploaderTest extends TestCase
     {
         return new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $uri = $request->getUri();
                 // Create multipart upload
                 if ($uri->getQuery() === 'uploads') {
@@ -443,7 +444,7 @@ EOF;
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result([
                         'UploadId' => 'TestUploadId'
@@ -456,7 +457,7 @@ EOF;
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -500,7 +501,7 @@ EOF;
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            ->willReturnCallback(function ($command) use (&$operationsCalled) {
+            ->willReturnCallback(function ($command) use (&$operationsCalled): PromiseInterface {
                 $operationsCalled[$command->getName()] = true;
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result([
@@ -514,7 +515,7 @@ EOF;
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -691,7 +692,7 @@ EOF;
             ->getMock();
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command)
-            use (&$abortMultipartCalled, &$abortMultipartCalledTimes) {
+            use (&$abortMultipartCalled, &$abortMultipartCalledTimes): PromiseInterface {
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result([
                         'UploadId' => 'TestUploadId'
@@ -710,7 +711,7 @@ EOF;
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
         $requestArgs = [
@@ -760,7 +761,7 @@ EOF;
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result([
                         'UploadId' => 'TestUploadId'
@@ -771,7 +772,7 @@ EOF;
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -808,7 +809,7 @@ EOF;
             ->disableOriginalConstructor()
             ->getMock();
         $s3Client->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result([
                         'UploadId' => 'TestUploadId'
@@ -821,7 +822,7 @@ EOF;
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -944,7 +945,7 @@ EOF;
     ): void
     {
         try {
-            $calledCommands = array_map(function () {
+            $calledCommands = array_map(function (): int {
                 return 1;
             }, $expectedInputArgs);
             $this->assertNotEmpty(
@@ -958,7 +959,7 @@ EOF;
                 'getCommand'
             )->willReturnCallback(
                 function ($commandName, $args)
-                use (&$calledCommands, $expectedInputArgs) {
+                use (&$calledCommands, $expectedInputArgs): Command {
                     if (isset($expectedInputArgs[$commandName])) {
                         $calledCommands[$commandName] = 0;
                         $expected = $expectedInputArgs[$commandName];
@@ -975,7 +976,7 @@ EOF;
                 });
             $s3Client->method('executeAsync')
                 ->willReturnCallback(function ($command)
-                use ($errorOnPartNumber, $expectsError) {
+                use ($errorOnPartNumber, $expectsError): ?PromiseInterface {
                     if ($command->getName() === 'UploadPart') {
                         if ($expectsError && $command['PartNumber'] === $errorOnPartNumber) {
                             return Create::rejectionFor(
@@ -1362,7 +1363,7 @@ EOF;
             });
 
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -1410,7 +1411,7 @@ EOF;
             });
 
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -1447,7 +1448,7 @@ EOF;
             ->getMock();
 
         $mockClient->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result(['UploadId' => 'test-upload-id']));
                 }
@@ -1461,7 +1462,7 @@ EOF;
             });
 
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -1485,7 +1486,7 @@ EOF;
         // Convert the warning to an exception
         $this->expectException(S3TransferException::class);
         $this->expectExceptionMessage("Upload failed");
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             $this->assertStringContainsString(
                 "Multipart Upload with id: ",
                 $errstr,
@@ -1499,7 +1500,7 @@ EOF;
             ->getMock();
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command)
-            use (&$abortMultipartCalled, &$abortMultipartCalledTimes) {
+            use (&$abortMultipartCalled, &$abortMultipartCalledTimes): PromiseInterface {
                 if ($command->getName() === 'CreateMultipartUpload') {
                     return Create::promiseFor(new Result([
                         'UploadId' => 'TestUploadId'
@@ -1518,7 +1519,7 @@ EOF;
                 return Create::promiseFor(new Result([]));
             });
         $s3Client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
         $requestArgs = [

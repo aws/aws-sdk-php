@@ -10,6 +10,7 @@ use Aws\S3\UseArnRegion\Exception\ConfigurationException;
 use GuzzleHttp\Promise;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
@@ -81,10 +82,10 @@ EOT;
         $this->clearEnv();
         putenv(ConfigurationProvider::ENV_USE_ARN_REGION);
         $promise = call_user_func(ConfigurationProvider::env())->then(
-            function () {
+            function (): void {
                 $this->fail('Should have received a rejection.');
             },
-            function (ConfigurationException $e) {
+            function (ConfigurationException $e): void {
                 $this->assertStringStartsWith(
                     'Could not find environment variable config',
                     $e->getMessage()
@@ -253,7 +254,7 @@ EOT;
     {
         $called = 0;
         $expected = new Configuration(true);
-        $f = function () use (&$called, $expected) {
+        $f = function () use (&$called, $expected): PromiseInterface {
             $called++;
             return Promise\Create::promiseFor($expected);
         };
@@ -272,7 +273,7 @@ EOT;
         putenv('HOME=' . dirname($dir));
         $a = ConfigurationProvider::ini('custom', null);
         $b = ConfigurationProvider::ini();
-        $c = function () {
+        $c = function (): void {
             $this->fail('Should not have called');
         };
         $provider = ConfigurationProvider::chain($a, $b, $c);
@@ -310,7 +311,7 @@ EOT;
         $expected = new Configuration(true);
 
         $timesCalled = 0;
-        $volatileProvider = function () use ($expected, &$timesCalled) {
+        $volatileProvider = function () use ($expected, &$timesCalled): PromiseInterface {
             if (0 === $timesCalled) {
                 ++$timesCalled;
                 return Promise\Create::promiseFor($expected);

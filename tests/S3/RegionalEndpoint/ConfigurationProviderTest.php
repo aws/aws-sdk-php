@@ -85,10 +85,10 @@ EOT;
         $this->clearEnv();
         putenv(ConfigurationProvider::ENV_ENDPOINTS_TYPE);
         $promise = call_user_func(ConfigurationProvider::env())->then(
-            function () {
+            function (): void {
                 $this->fail('Should have received a rejection.');
             },
-            function (ConfigurationException $e) {
+            function (ConfigurationException $e): void {
                 $this->assertStringStartsWith(
                     'Could not find environment variable config',
                     $e->getMessage()
@@ -267,7 +267,7 @@ EOT;
         $expected = new Configuration('regional');
         return [
             [
-                function () use ($expected) {
+                function () use ($expected): Configuration {
                     return $expected;
                 },
                 $expected

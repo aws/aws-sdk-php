@@ -249,7 +249,7 @@ class EndpointProviderV2Test extends TestCase
         $list = $client->getHandlerList();
 
         if (!$errorCase) {
-            $list->appendSign(Middleware::tap(function($cmd, $req) use ($service, $expected) {
+            $list->appendSign(Middleware::tap(function($cmd, $req) use ($service, $expected): void {
                 $expectedEndpoint = $expected['endpoint'];
                 $expectedUri = new Uri($expected['endpoint']['url']);
                 $expectedPath = $expectedUri->getPath();
@@ -388,7 +388,7 @@ class EndpointProviderV2Test extends TestCase
         $serviceDefinition = json_decode(file_get_contents(
             __DIR__ . '/service-models/string-array.json'
         ), true);
-        $service = new Service($serviceDefinition, function () {
+        $service = new Service($serviceDefinition, function (): array {
             return [];
         });
         $client = new AwsClient([
@@ -409,7 +409,7 @@ class EndpointProviderV2Test extends TestCase
 
         $list = $client->getHandlerList();
         if (!isset($expected['error'])) {
-            $list->appendSign(Middleware::tap(function($cmd, $req) use ($service, $expected) {
+            $list->appendSign(Middleware::tap(function($cmd, $req) use ($service, $expected): void {
                 $this->assertStringStartsWith(
                     $expected['endpoint']['url'],
                     (string) $req->getUri()
