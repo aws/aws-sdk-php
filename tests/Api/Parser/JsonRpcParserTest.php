@@ -57,7 +57,7 @@ class JsonRpcParserTest extends TestCase
 
         $instance = new JsonRpcParser($service, $parser);
         $result = $instance(
-            $this->getMockBuilder(CommandInterface::class)->getMock(),
+            $this->createMock(CommandInterface::class),
             new Response(200, [], json_encode(null))
         );
     }
@@ -91,7 +91,7 @@ class JsonRpcParserTest extends TestCase
 
         $instance = new JsonRpcParser($service, $parser);
         $result = $instance(
-            $this->getMockBuilder(CommandInterface::class)->getMock(),
+            $this->createMock(CommandInterface::class),
             new Response(200, [])
         );
     }

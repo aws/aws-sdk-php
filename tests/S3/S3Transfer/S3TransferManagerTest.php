@@ -1500,9 +1500,7 @@ EOF
         $manager = new S3TransferManager(
             $client
         );
-        $transferListener = $this->getMockBuilder(AbstractTransferListener::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $transferListener = $this->createMock(AbstractTransferListener::class);
         $transferListener->expects($this->exactly(count($files)))
             ->method('transferInitiated');
         $transferListener->expects($this->exactly(count($files)))

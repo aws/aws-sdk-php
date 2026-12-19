@@ -53,9 +53,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         int $targetPartSize
     ): void {
         $partsCount = (int) ceil($objectSizeInBytes / $targetPartSize);
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
         $remainingToTransfer = $objectSizeInBytes;
         $mockClient->method('executeAsync')
             -> willReturnCallback(function ($command)
@@ -152,9 +150,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
      */
     public function testNextCommandGeneratesCorrectRangeHeaders(): void
     {
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $mockClient->method('getCommand')
             ->willReturnCallback(function ($commandName, $args) {
@@ -192,9 +188,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
      */
     public function testComputeObjectDimensionsForSinglePart(): void
     {
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $partSize = 2048;
         $downloader = new RangeGetMultipartDownloader(
@@ -245,9 +239,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $ifMatchCalledTimes = 0;
         $partsCount = ceil($objectSizeInBytes / $targetPartSize);
         $remainingToTransfer = $objectSizeInBytes;
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('getCommand')
             ->willReturnCallback(function ($commandName, $args)
             use ($eTag, &$ifMatchCalledTimes) {
@@ -338,9 +330,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $objectSize = 1000;
         $partSize = 500;
 
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $callCount = 0;
         $mockClient->method('executeAsync')
@@ -396,9 +386,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $objectSize = 1000;
         $partSize = 500;
 
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $callCount = 0;
         $mockClient->method('executeAsync')
@@ -456,9 +444,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $objectSize = 1000;
         $partSize = 500;
 
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $mockClient->method('executeAsync')
             ->willReturnCallback(function () use ($objectSize, $partSize) {

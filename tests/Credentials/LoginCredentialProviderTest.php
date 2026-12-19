@@ -703,7 +703,7 @@ EOT;
             'Signin',
             ['credentials' => false, 'signature_version' => 'dpop']
         );
-        $mockCommand = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $mockCommand = $this->createMock(CommandInterface::class);
         $this->addMockResults($mockClient, [
             new AwsException('Network error', $mockCommand)
         ]);
@@ -762,7 +762,7 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
         
-        $mockCommand = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Token expired',
             $mockCommand,
@@ -808,7 +808,7 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
         
-        $mockCommand = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'User credentials changed',
             $mockCommand,
@@ -856,7 +856,7 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
 
-        $mockCommand = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Insufficient permissions',
             $mockCommand,
@@ -904,7 +904,7 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
 
-        $mockCommand = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Validation error',
             $mockCommand,
@@ -946,7 +946,7 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
         
-        $mockCommand = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Some other error',
             $mockCommand,
@@ -1395,7 +1395,7 @@ EOT;
             foreach ($mockApiCalls as $call) {
                 if (isset($call['responseCode']) && $call['responseCode'] >= 400) {
                     // Create an error response
-                    $mockCommand = $this->getMockBuilder(CommandInterface::class)->getMock();
+                    $mockCommand = $this->createMock(CommandInterface::class);
                     $exception = new SigninException(
                         'API Error',
                         $mockCommand,
@@ -1416,9 +1416,7 @@ EOT;
                     $clientProperty->setValue($provider, $mockClient);
                 } else {
                     // The refresh must not use the fallback client
-                    $fallbackClient = $this->getMockBuilder(SigninClient::class)
-                        ->disableOriginalConstructor()
-                        ->getMock();
+                    $fallbackClient = $this->createMock(SigninClient::class);
                     $fallbackClient->expects($this->never())->method('__call');
                     $clientProperty->setValue($provider, $fallbackClient);
                     $reflection->getProperty('regionalClients')
@@ -1949,9 +1947,7 @@ EOT;
             'handler' => $capture
         ]);
 
-        $defaultClient = $this->getMockBuilder(SigninClient::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $defaultClient = $this->createMock(SigninClient::class);
         $defaultClient->expects($this->never())->method('__call');
 
         $provider = new LoginCredentialProvider('default', 'us-west-2');
@@ -2052,9 +2048,7 @@ EOT;
             ]
         ]);
 
-        $defaultClient = $this->getMockBuilder(SigninClient::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $defaultClient = $this->createMock(SigninClient::class);
         $defaultClient->expects($this->never())->method('__call');
 
         $loginProvider = new LoginCredentialProvider('default', 'us-west-2');

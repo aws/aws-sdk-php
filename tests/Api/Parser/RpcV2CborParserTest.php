@@ -198,7 +198,7 @@ class RpcV2CborParserTest extends TestCase
 
     private function createCommand(string $name): CommandInterface
     {
-        $command = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $command = $this->createMock(CommandInterface::class);
         $command->method('getName')->willReturn($name);
 
         return $command;

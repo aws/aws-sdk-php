@@ -70,9 +70,9 @@ final class AbstractMultipartDownloaderTest extends TestCase
      */
     public function testTransferListenerNotifierNotifiesListenersOnSuccess(): void
     {
-        $listener1 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
-        $listener2 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
-        $listener3 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
+        $listener1 = $this->createMock(AbstractTransferListener::class);
+        $listener2 = $this->createMock(AbstractTransferListener::class);
+        $listener3 = $this->createMock(AbstractTransferListener::class);
 
         $listener1->expects($this->once())->method('transferInitiated');
         $listener1->expects($this->atLeastOnce())->method('bytesTransferred');
@@ -88,9 +88,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
 
         $listenerNotifier = new TransferListenerNotifier([$listener1, $listener2, $listener3]);
 
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command) {
                 if ($command->getName() === 'GetObject') {
@@ -136,8 +134,8 @@ final class AbstractMultipartDownloaderTest extends TestCase
      */
     public function testTransferListenerNotifierNotifiesListenersOnFailure(): void
     {
-        $listener1 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
-        $listener2 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
+        $listener1 = $this->createMock(AbstractTransferListener::class);
+        $listener2 = $this->createMock(AbstractTransferListener::class);
 
         $listener1->expects($this->once())->method('transferInitiated');
         $listener1->expects($this->once())->method('transferFail');
@@ -147,9 +145,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
 
         $listenerNotifier = new TransferListenerNotifier([$listener1, $listener2]);
 
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command) {
                 if ($command->getName() === 'GetObject') {
@@ -192,9 +188,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
     {
         $listenerNotifier = new TransferListenerNotifier([]);
 
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command) {
                 if ($command->getName() === 'GetObject') {
@@ -239,9 +233,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
      * @return void
      */
     public function testConfigIsSetToDefaultValues(): void {
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
         $multipartDownloader = new PartGetMultipartDownloader(
             $mockClient,
             [],
@@ -263,9 +255,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
      * @return void
      */
     public function testCustomConfigIsSet(): void {
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
         $multipartDownloader = new PartGetMultipartDownloader(
             $mockClient,
             [],
