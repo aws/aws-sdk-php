@@ -10,6 +10,7 @@ use Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException;
 use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
@@ -255,7 +256,7 @@ EOT;
     {
         $called = 0;
         $expected = new Configuration(true, "us-east-1");
-        $f = function () use (&$called, $expected) {
+        $f = function () use (&$called, $expected): PromiseInterface {
             $called++;
             return Promise\Create::promiseFor($expected);
         };
@@ -312,7 +313,7 @@ EOT;
         $expected = new Configuration(true, "us-east-1");
 
         $timesCalled = 0;
-        $volatileProvider = function () use ($expected, &$timesCalled) {
+        $volatileProvider = function () use ($expected, &$timesCalled): PromiseInterface {
             if (0 === $timesCalled) {
                 ++$timesCalled;
                 return Promise\Create::promiseFor($expected);

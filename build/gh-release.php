@@ -28,7 +28,7 @@ $message = `chag contents -t "$tag"` or die('Chag could not find or parse the ta
 // Add retry middleware
 $stack = \GuzzleHttp\HandlerStack::create();
 $stack->push(\GuzzleHttp\Middleware::retry(
-    function ($retries, $request, $response) {
+    function ($retries, $request, $response): bool {
         $statusCode = $response->getStatusCode();
         if ($retries < MAX_ATTEMPTS && !in_array($statusCode, [200, 201, 202])) {
             echo "Attempt failed with status code {$statusCode}: "
@@ -37,7 +37,7 @@ $stack->push(\GuzzleHttp\Middleware::retry(
         }
         return false;
     },
-    function ($retries) {
+    function ($retries): float|int {
         return 1000 * (1 + $retries);
     }
 ));

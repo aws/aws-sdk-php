@@ -22,7 +22,7 @@ class AmbiguousSuccessParserTest extends TestCase
     public function set_up()
     {
         $parser = function () {};
-        $errorParser = function () {
+        $errorParser = function (): array {
             return ['code' => 'InternalError', 'message' => 'Sorry!'];
         };
 
@@ -100,7 +100,7 @@ class AmbiguousSuccessParserTest extends TestCase
     {
         $provider = ApiProvider::defaultProvider();
         return array_map(
-            function ($op) { return [$op]; },
+            function ($op): array { return [$op]; },
             array_diff(
                 array_keys($provider('api', 's3', 'latest')['operations']),
                 array_map(

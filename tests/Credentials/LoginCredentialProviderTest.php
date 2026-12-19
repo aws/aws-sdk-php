@@ -17,6 +17,7 @@ use Aws\Test\UsesServiceTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 // Allows Login and memoize tests to use a fixed clock.
 require_once __DIR__ . '/Utils/CredentialsClockOverride.php';
@@ -715,7 +716,7 @@ EOT;
         $credentials = $provider()->wait();
 
         $warnings = [];
-        set_error_handler(static function ($errno, $message) use (&$warnings) {
+        set_error_handler(static function ($errno, $message) use (&$warnings): bool {
             if ($errno === E_USER_WARNING) {
                 $warnings[] = $message;
             }
@@ -1929,7 +1930,7 @@ EOT;
         $this->createConfigFile($awsDir, 'default', $loginSession);
 
         $seen = null;
-        $capture = function (CommandInterface $c, RequestInterface $r) use (&$seen) {
+        $capture = function (CommandInterface $c, RequestInterface $r) use (&$seen): PromiseInterface {
             $seen = $r;
             return Promise\Create::promiseFor(new Result(self::refreshTokenOutput()));
         };
@@ -2051,7 +2052,7 @@ EOT;
         $provider()->wait();
 
         $warnings = [];
-        set_error_handler(static function ($errno, $message) use (&$warnings) {
+        set_error_handler(static function ($errno, $message) use (&$warnings): bool {
             if ($errno === E_USER_WARNING) {
                 $warnings[] = $message;
             }
@@ -2096,7 +2097,7 @@ EOT;
         $reflection = new \ReflectionClass($provider);
 
         $seen = null;
-        $capture = function (CommandInterface $c, RequestInterface $r) use (&$seen) {
+        $capture = function (CommandInterface $c, RequestInterface $r) use (&$seen): PromiseInterface {
             $seen = $r;
             return Promise\Create::promiseFor(new Result(self::refreshTokenOutput()));
         };
@@ -2173,7 +2174,7 @@ EOT;
         $provider = new LoginCredentialProvider('default');
 
         $notices = [];
-        set_error_handler(function ($no, $str) use (&$notices) {
+        set_error_handler(function ($no, $str) use (&$notices): bool {
             $notices[] = $str;
             return true;
         }, E_USER_NOTICE);

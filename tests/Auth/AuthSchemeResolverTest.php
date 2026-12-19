@@ -11,13 +11,14 @@ use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(AuthSchemeResolver::class)]
 class AuthSchemeResolverTest extends TestCase
 {
     public function testUsesDefaultSchemeMapWhenNoneProvided()
     {
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -28,7 +29,7 @@ class AuthSchemeResolverTest extends TestCase
 
     public function testAcceptsCustomSchemeMap()
     {
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -50,12 +51,12 @@ class AuthSchemeResolverTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
         };
-        $tokenProvider = function () {
+        $tokenProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(BearerTokenIdentity::class)
             );
@@ -94,7 +95,7 @@ class AuthSchemeResolverTest extends TestCase
     public function testSelectAuthSchemeThrowsExceptionWhenNoCompatibleScheme()
     {
         $this->expectException(UnresolvedAuthSchemeException::class);
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -105,7 +106,7 @@ class AuthSchemeResolverTest extends TestCase
 
     public function testSelectAuthSchemePrioritizesFirstCompatibleScheme()
     {
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -116,7 +117,7 @@ class AuthSchemeResolverTest extends TestCase
 
     public function testSelectAuthSchemeSkipsIncompatible()
     {
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -130,7 +131,7 @@ class AuthSchemeResolverTest extends TestCase
 
     public function testIsCompatibleAuthSchemeReturnsTrueForValidScheme()
     {
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -143,7 +144,7 @@ class AuthSchemeResolverTest extends TestCase
 
     public function testIsCompatibleAuthSchemeReturnsFalseForInvalidScheme()
     {
-        $credentialProvider = function () {
+        $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock(AwsCredentialIdentity::class)
             );
@@ -163,7 +164,7 @@ class AuthSchemeResolverTest extends TestCase
             . 'signing; Bearer token credentials must be provided to use Bearer authentication'
         );
 
-        $credentialProvider = function () {
+        $credentialProvider = function (): null {
             return null;
         };
         $tokenProvider = $credentialProvider;
@@ -179,7 +180,7 @@ class AuthSchemeResolverTest extends TestCase
            'The aws-crt-php extension and AWS credentials are required to use Signature V4A'
         );
 
-        $credentialProvider = function () {
+        $credentialProvider = function (): ?PromiseInterface {
             if (!extension_loaded('awscrt')) {
                 return Promise\Create::promiseFor(
                     $this->createMock(AwsCredentialIdentity::class)
@@ -199,12 +200,12 @@ class AuthSchemeResolverTest extends TestCase
         string $expected
     )
     {
-        $credentialProvider = function () use ($credentialIdentityClass) {
+        $credentialProvider = function () use ($credentialIdentityClass): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock($credentialIdentityClass)
             );
         };
-        $tokenProvider = function () use ($tokenIdentityClass) {
+        $tokenProvider = function () use ($tokenIdentityClass): PromiseInterface {
             return Promise\Create::promiseFor(
                 $this->createMock($tokenIdentityClass)
             );
@@ -258,7 +259,7 @@ class AuthSchemeResolverTest extends TestCase
     public function testChecksCredentialsOncePerSelection()
     {
         $calls = 0;
-        $resolver = new AuthSchemeResolver(function () use (&$calls) {
+        $resolver = new AuthSchemeResolver(function () use (&$calls): PromiseInterface {
             $calls++;
             return Promise\Create::rejectionFor(new CredentialsException('no creds'));
         });
@@ -281,7 +282,7 @@ class AuthSchemeResolverTest extends TestCase
     public function testChainsCredentialsErrorWhenNoSchemeResolves()
     {
         $error = new CredentialsException('no creds');
-        $resolver = new AuthSchemeResolver(function () use ($error) {
+        $resolver = new AuthSchemeResolver(function () use ($error): PromiseInterface {
             return Promise\Create::rejectionFor($error);
         });
 

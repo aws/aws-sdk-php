@@ -103,7 +103,7 @@ class SessionHandlerNativeTest extends TestCase
     public function testStandardConnectionValidatesBeforeReading()
     {
         $out = $this->runScenario('new_and_resume', 'standard', '1');
-        $gets = array_values(array_filter($out['commands'], function ($command) {
+        $gets = array_values(array_filter($out['commands'], function ($command): bool {
             return $command[0] === 'GetItem';
         }));
 

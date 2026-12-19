@@ -191,7 +191,7 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
             yield Each::ofLimitAll(
                 $partsDownloadPromises,
                 $concurrency,
-            )->then(function () {
+            )->then(function (): PromiseInterface {
                 // Transfer completed
                 $this->downloadComplete();
 

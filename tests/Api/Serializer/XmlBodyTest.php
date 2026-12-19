@@ -135,7 +135,7 @@ class XmlBodyTest extends TestCase
         );
         $service = new Service(
             ['metadata' => ['protocol' => 'rest-xml'], 'shapes' => []],
-            function () {
+            function (): array {
                 return [];
             }
         );

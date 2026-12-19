@@ -297,7 +297,7 @@ class InstanceProfileProvider
         }
 
         return $fn($request, ['timeout' => $this->timeout])
-            ->then(function (ResponseInterface $response) {
+            ->then(function (ResponseInterface $response): string {
                 return (string) $response->getBody();
             })->otherwise(function (array $reason) {
                 $reason = $reason['exception'];

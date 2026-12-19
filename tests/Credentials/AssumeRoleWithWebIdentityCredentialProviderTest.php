@@ -16,6 +16,7 @@ use Aws\Test\UsesServiceTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(AssumeRoleWithWebIdentityCredentialProvider::class)]
 class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
@@ -88,7 +89,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
 
         $sts = $this->getTestClient('Sts', ['credentials' => false]);
         $sts->getHandlerList()->setHandler(
-            function ($c, $r) use ($result) {
+            function ($c, $r) use ($result): PromiseInterface {
                 $this->assertSame('fooSession', $c->toArray()['RoleSessionName']);
                 return Promise\Create::promiseFor(new Result($result));
             }
@@ -133,7 +134,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
 
         $sts = $this->getTestClient('Sts', ['credentials' => false]);
         $sts->getHandlerList()->setHandler(
-            function ($c, $r) use ($result) {
+            function ($c, $r) use ($result): PromiseInterface {
                 $this->assertStringContainsString('aws-sdk-php-', $c->toArray()['RoleSessionName']);
                 return Promise\Create::promiseFor(new Result($result));
             }
@@ -188,7 +189,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'region' => 'us-west-2',
             'version' => 'latest',
             'credentials' => false,
-            'http_handler' => function () {
+            'http_handler' => function (): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
                     'exception' => $this->createMock(AwsException::class),
@@ -222,7 +223,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'region' => 'us-west-2',
             'version' => 'latest',
             'credentials' => false,
-            'http_handler' => function () {
+            'http_handler' => function (): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
                     'exception' => new \Exception("", 0),
@@ -256,7 +257,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => function () use ($code) {
+            'handler' => function () use ($code): StsException {
                 return new StsException(
                     'sts failure',
                     new Command('AssumeRoleWithWebIdentity'),
@@ -308,7 +309,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'region' => 'us-west-2',
             'version' => 'latest',
             'credentials' => false,
-            'handler' => function () use (&$calls) {
+            'handler' => function () use (&$calls): StsException {
                 $calls++;
 
                 return new StsException(
@@ -363,7 +364,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'region' => 'us-west-2',
             'version' => 'latest',
             'credentials' => false,
-            'handler' => function ($command) use (&$calls, &$tokensSent, $code, $tokenPath) {
+            'handler' => function ($command) use (&$calls, &$tokensSent, $code, $tokenPath): StsException|PromiseInterface {
                 $calls++;
                 $tokensSent[] = $command['WebIdentityToken'];
                 if ($calls === 1) {
@@ -414,7 +415,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'version' => 'latest',
             'credentials' => false,
             'retries' => 2,
-            'handler' => function () use (&$calls) {
+            'handler' => function () use (&$calls): StsException {
                 $calls++;
                 return new StsException(
                     'foo',
@@ -456,7 +457,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'region' => 'us-west-2',
             'version' => 'latest',
             'credentials' => false,
-            'handler' => function () use (&$calls) {
+            'handler' => function () use (&$calls): StsException {
                 $calls++;
                 return new StsException(
                     'foo',
@@ -595,7 +596,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
 
         // Mock the STS response
         $stsClient->getHandlerList()->setHandler(
-            function ($c, $r) {
+            function ($c, $r): PromiseInterface {
                 $result = [
                     'Credentials' => [
                         'AccessKeyId'     => 'foo',

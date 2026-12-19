@@ -14,7 +14,7 @@ foreach ($metaFiles as $file) {
 $sdkFiles = new \RecursiveIteratorIterator(
     new \RecursiveDirectoryIterator(realpath('src'))
 );
-$sdkFiles = new CallbackFilterIterator($sdkFiles, function (SplFileInfo $file) {
+$sdkFiles = new CallbackFilterIterator($sdkFiles, function (SplFileInfo $file): bool {
     return !in_array($file->getBasename('.php'), [
         'docs-2.json',
         'examples-1.json',

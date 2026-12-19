@@ -23,6 +23,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(InstanceProfileProvider::class)]
 class InstanceProfileProviderTest extends TestCase
@@ -902,7 +903,7 @@ class InstanceProfileProviderTest extends TestCase
     public function testAddsUserAgentToRequest()
     {
         $response = new Response(200, [], Psr7\Utils::streamFor('test'));
-        $client = function (RequestInterface $request) use ($response) {
+        $client = function (RequestInterface $request) use ($response): PromiseInterface {
             $this->assertSame(
                 'aws-sdk-php/' . Sdk::VERSION . ' ' . \Aws\default_user_agent(),
                 $request->getHeader('User-Agent')[0]
@@ -947,7 +948,7 @@ class InstanceProfileProviderTest extends TestCase
     {
         $provider = new InstanceProfileProvider([
             'client' => new GuzzleHandler(new Client([
-                'handler' => function () {
+                'handler' => function (): PromiseInterface {
                     $promise = new Promise\Promise();
                     $promise->cancel();
                     return $promise;
@@ -970,7 +971,7 @@ class InstanceProfileProviderTest extends TestCase
     public function testChainsCauseAfterRetriesAreExhausted()
     {
         $provider = new InstanceProfileProvider([
-            'client' => function (RequestInterface $request) {
+            'client' => function (RequestInterface $request): PromiseInterface {
                 return Promise\Create::rejectionFor([
                     'exception' => new ConnectException('down', $request),
                 ]);
@@ -1054,7 +1055,7 @@ class InstanceProfileProviderTest extends TestCase
         $result = json_encode(self::getCredentialArray('foo', 'baz', null, "@{$t}"));
         $responses = [new Response(200, [], Psr7\Utils::streamFor($result))];
 
-        $client = function () use (&$retries, $responses) {
+        $client = function () use (&$retries, $responses): PromiseInterface {
             if (0 === $retries--) {
                 return Promise\Create::promiseFor(array_shift($responses));
             }
@@ -1106,7 +1107,7 @@ class InstanceProfileProviderTest extends TestCase
     public function testDirectCallExtendsExpiredCredentials($client)
     {
         $warnings = [];
-        set_error_handler(function ($errno, $errstr) use (&$warnings) {
+        set_error_handler(function ($errno, $errstr) use (&$warnings): bool {
             $warnings[] = $errstr;
             return true;
         }, E_USER_WARNING);
@@ -1210,7 +1211,7 @@ class InstanceProfileProviderTest extends TestCase
     {
         $previous = new Credentials('foo', 'baz', null, time() - 1000);
         $warnings = [];
-        set_error_handler(function ($errno, $errstr) use (&$warnings) {
+        set_error_handler(function ($errno, $errstr) use (&$warnings): bool {
             $warnings[] = $errstr;
             return true;
         }, E_USER_WARNING);
@@ -1457,7 +1458,7 @@ class InstanceProfileProviderTest extends TestCase
         $firstTokenTry = true;
         $mockToken = 'MockToken';
         $mockHandler = function (RequestInterface $request) use (&$firstTokenTry, $mockToken, $TOKEN_HEADER_KEY) {
-            $fnRejectionTokenNotProvided = function () use ($mockToken, $TOKEN_HEADER_KEY, $request) {
+            $fnRejectionTokenNotProvided = function () use ($mockToken, $TOKEN_HEADER_KEY, $request): PromiseInterface {
                 return Promise\Create::rejectionFor(
                     ['exception' => self::createRequestException("Token with value $mockToken is expected as header $TOKEN_HEADER_KEY", $request, new Response(400))]
                 );
@@ -1742,7 +1743,7 @@ class InstanceProfileProviderTest extends TestCase
     {
         $testAccountId = 'foo';
         $expiration = time() + 1000;
-        $testHandler = function (RequestInterface $request) use ($expiration, $testAccountId) {
+        $testHandler = function (RequestInterface $request) use ($expiration, $testAccountId): PromiseInterface {
             if ($request->getMethod() === 'PUT' && $request->getUri()->getPath() === '/latest/api/token') {
                 return Promise\Create::promiseFor(new Response(200, [], Psr7\Utils::streamFor('')));
             } elseif ($request->getMethod() === 'GET') {
@@ -1788,7 +1789,7 @@ EOF;
 
     private function createMockHandlerWithUriCapture(): callable
     {
-        return function (RequestInterface $request) {
+        return function (RequestInterface $request): PromiseInterface {
             if ($request->getMethod() === 'PUT' && $request->getUri()->getPath() === '/latest/api/token') {
                 $this->capturedUri = $request->getUri();
                 return Promise\Create::promiseFor(new Response(200, [], Psr7\Utils::streamFor('')));

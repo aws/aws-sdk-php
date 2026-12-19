@@ -44,7 +44,7 @@ class UserAgentMiddleware
         array $args
     ) : Closure
     {
-        return function (callable $handler) use ($args) {
+        return function (callable $handler) use ($args): self {
             return new self($handler, $args);
         };
     }

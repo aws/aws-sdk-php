@@ -667,7 +667,7 @@ class AwsClient implements AwsClientInterface
         $api = $this->getApi();
         $this->getHandlerList()
             -> appendInit(
-                static function (callable $handler) use ($api) {
+                static function (callable $handler) use ($api): \Closure {
                     return static function (CommandInterface $command, $request = null) use ($handler, $api) {
                         $operation = $api->getOperation($command->getName());
                         $output = $operation->getOutput();
@@ -730,7 +730,7 @@ class AwsClient implements AwsClientInterface
         // libcurl watches both directions.
         $this->handlerList->appendInit(
             Middleware::mapCommand(
-                static function (CommandInterface $cmd) use ($timeoutSeconds) {
+                static function (CommandInterface $cmd) use ($timeoutSeconds): CommandInterface {
                     $curl = $cmd['@http']['curl'] ?? [];
 
                     $callerOwnsLowSpeed =

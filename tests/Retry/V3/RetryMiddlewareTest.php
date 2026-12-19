@@ -24,6 +24,7 @@ use Aws\Test\UsesServiceTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(RetryMiddleware::class)]
 class RetryMiddlewareTest extends TestCase
@@ -172,7 +173,7 @@ class RetryMiddlewareTest extends TestCase
             ],
         );
         $awsException500WithRetryAfterHeader =
-            function (string|int $value) use ($command) {
+            function (string|int $value) use ($command): AwsException {
             return new AwsException(
                 'Internal server error',
                 $command,
@@ -189,7 +190,7 @@ class RetryMiddlewareTest extends TestCase
         // it reaches the retry middleware as an AwsException flagged as a
         // connection error.
         $s3AmbiguousSuccess200Error =
-            function (?string $retryAfter = null) use ($command) {
+            function (?string $retryAfter = null) use ($command): AwsException {
                 $response = new Response(200);
                 if ($retryAfter !== null) {
                     $response = $response->withHeader(
@@ -731,7 +732,7 @@ class RetryMiddlewareTest extends TestCase
     public function testAddRetryHeader()
     {
         $observedHeaders = [];
-        $nextHandler = function (CommandInterface $command, RequestInterface $request) use (&$observedHeaders) {
+        $nextHandler = function (CommandInterface $command, RequestInterface $request) use (&$observedHeaders): RejectedPromise {
             $this->assertTrue($request->hasHeader('amz-sdk-request'));
             $observedHeaders[] = $request->getHeaderLine('amz-sdk-request');
             return new RejectedPromise(
@@ -945,7 +946,7 @@ class RetryMiddlewareTest extends TestCase
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
         $attempts = 0;
-        $handler = function ($command, $request) use (&$attempts) {
+        $handler = function ($command, $request) use (&$attempts): PromiseInterface {
             if ($attempts > 0) {
                 $this->assertSame(9999, $command['@http']['delay']);
             }
@@ -965,7 +966,7 @@ class RetryMiddlewareTest extends TestCase
             new Configuration('standard', 3),
             $handler,
             [
-                'delayer' => function () {
+                'delayer' => function (): int {
                     return 9999;
                 }
             ]
@@ -995,7 +996,7 @@ class RetryMiddlewareTest extends TestCase
         $retryMiddleware = new RetryMiddleware(new Configuration('standard', 3), function () {});
         // With 50ms base: max at attempt 4 = 0.05 * 2^3 * 1000 = 400ms
         $maxDelay = 0.05 * pow(2, 3) * 1000;
-        $values = array_map(function () use ($retryMiddleware) {
+        $values = array_map(function () use ($retryMiddleware): int {
             return $retryMiddleware->exponentialDelayWithJitter(4);
         }, range(1, 200));
 
@@ -1014,7 +1015,7 @@ class RetryMiddlewareTest extends TestCase
         $res2 = new Result(['@metadata' => ['statusCode' => '200']]);
         $mock = new MockHandler(
             [
-                function ($command, $request) use ($res1) {
+                function ($command, $request) use ($res1): Result {
                     $this->assertArrayNotHasKey('delay', $command['@http']);
                     return $res1;
                 },
@@ -1044,13 +1045,13 @@ class RetryMiddlewareTest extends TestCase
         $request = new Request('GET', 'http://www.example.com');
         $mock = new MockHandler(
             [
-                function ($command, $request) {
+                function ($command, $request): AwsException {
                     $this->assertArrayNotHasKey('delay', $command['@http']);
                     return new AwsException('foo', $command, [
                         'connection_error' => true
                     ]);
                 },
-                function ($command, $request) {
+                function ($command, $request): Result {
                     $this->assertLessThanOrEqual(100, $command['@http']['delay']);
                     return new Result();
                 },
@@ -1077,7 +1078,7 @@ class RetryMiddlewareTest extends TestCase
         $request = new Request('GET', 'http://www.example.com');
         $mock = new MockHandler(
             [
-                function ($command, $request) {
+                function ($command, $request): AwsException {
                     $this->assertArrayNotHasKey('delay', $command['@http']);
                     return new AwsException('foo', $command);
                 }
@@ -1126,7 +1127,7 @@ class RetryMiddlewareTest extends TestCase
         $command = new Command('foo', ['@retries' => 0]);
         $request = new Request('GET', 'http://www.example.com');
 
-        $handler = function ($command, $request) {
+        $handler = function ($command, $request): PromiseInterface {
             return \GuzzleHttp\Promise\Create::rejectionFor(
                 new AwsException('e', $command, ['connection_error' => true])
             );
@@ -1170,7 +1171,7 @@ class RetryMiddlewareTest extends TestCase
 
     public function testExceptionReportsTheNumberOfRetries()
     {
-        $nextHandler = function (CommandInterface $command) {
+        $nextHandler = function (CommandInterface $command): RejectedPromise {
             return new RejectedPromise(
                 new AwsException('e', $command, ['connection_error' => true])
             );
@@ -1214,7 +1215,7 @@ class RetryMiddlewareTest extends TestCase
 
     public function testExceptionReportsTotalRetryDelay()
     {
-        $nextHandler = function (CommandInterface $command) {
+        $nextHandler = function (CommandInterface $command): RejectedPromise {
             return new RejectedPromise(
                 new AwsException('e', $command, ['connection_error' => true])
             );
@@ -1532,7 +1533,7 @@ class RetryMiddlewareTest extends TestCase
             new Configuration('standard', 3),
             $mock,
             [
-                'decider' => function ($attempts, $cmd, $result) {
+                'decider' => function ($attempts, $cmd, $result): bool {
                     if ($result instanceof AwsException
                         && $result->getResponse()
                         && $result->getResponse()->getStatusCode() === 403
@@ -1634,7 +1635,7 @@ class RetryMiddlewareTest extends TestCase
         $request = new Request('GET', 'http://www.example.com');
         $delays = [];
 
-        $handler = function ($cmd, $req) use (&$delays, $command) {
+        $handler = function ($cmd, $req) use (&$delays, $command): PromiseInterface {
             if (isset($cmd['@http']['delay'])) {
                 $delays[] = $cmd['@http']['delay'];
             }
@@ -1670,7 +1671,7 @@ class RetryMiddlewareTest extends TestCase
         $request = new Request('GET', 'http://www.example.com');
         $delays = [];
 
-        $handler = function ($cmd, $req) use (&$delays, $command) {
+        $handler = function ($cmd, $req) use (&$delays, $command): PromiseInterface {
             if (isset($cmd['@http']['delay'])) {
                 $delays[] = $cmd['@http']['delay'];
             }
@@ -1706,7 +1707,7 @@ class RetryMiddlewareTest extends TestCase
         $request = new Request('GET', 'http://www.example.com');
         $delays = [];
 
-        $handler = function ($cmd, $req) use (&$delays, $command) {
+        $handler = function ($cmd, $req) use (&$delays, $command): PromiseInterface {
             if (isset($cmd['@http']['delay'])) {
                 $delays[] = $cmd['@http']['delay'];
             }

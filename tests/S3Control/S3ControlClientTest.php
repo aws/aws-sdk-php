@@ -8,6 +8,7 @@ use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(S3ControlClient::class)]
 class S3ControlClientTest extends TestCase
@@ -17,7 +18,7 @@ class S3ControlClientTest extends TestCase
     public function testAppliesS3ControlEndpointMiddleware()
     {
         // test applies the hostprefix trait for account id
-        $handler = function (RequestInterface $req) {
+        $handler = function (RequestInterface $req): PromiseInterface {
             $this->assertSame(
                 '111222333444.s3-control.us-west-2.amazonaws.com',
                 $req->getUri()->getHost()

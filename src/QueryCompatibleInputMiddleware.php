@@ -31,7 +31,7 @@ class QueryCompatibleInputMiddleware
      */
     public static function wrap(Service $service) : Closure
     {
-        return static function (callable $handler) use ($service) {
+        return static function (callable $handler) use ($service): self {
             return new self($handler, $service);
         };
     }

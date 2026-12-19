@@ -127,7 +127,7 @@ final class MultiProgressTrackerTest extends TestCase
     {
         return [
             'multi_progress_tracker_1_single_tracking_object' => [
-                'progress_bar_factory' => function() {
+                'progress_bar_factory' => function(): ConsoleProgressBar {
                     return new ConsoleProgressBar(
                         progressBarWidth: 20,
                         progressBarFormat: new PlainProgressBarFormat(),
@@ -169,7 +169,7 @@ final class MultiProgressTrackerTest extends TestCase
                 ],
             ],
             'multi_progress_tracker_2' => [
-                'progress_bar_factory' => function() {
+                'progress_bar_factory' => function(): ConsoleProgressBar {
                     return new ConsoleProgressBar(
                         progressBarWidth: 20,
                         progressBarFormat: new PlainProgressBarFormat(),
@@ -379,7 +379,7 @@ final class MultiProgressTrackerTest extends TestCase
                 ],
             ],
             'multi_progress_tracker_3' => [
-                'progress_bar_factory' => function() {
+                'progress_bar_factory' => function(): ConsoleProgressBar {
                     return new ConsoleProgressBar(
                         progressBarWidth: 20,
                         progressBarFormat: new PlainProgressBarFormat(),

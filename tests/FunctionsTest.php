@@ -48,9 +48,9 @@ class FunctionsTest extends TestCase
 
     public function testComposesOrFunctions()
     {
-        $a = function ($a, $b) { return null;};
-        $b = function ($a, $b) { return $a . $b; };
-        $c = function ($a, $b) { return 'C'; };
+        $a = function ($a, $b): null { return null;};
+        $b = function ($a, $b): string { return $a . $b; };
+        $c = function ($a, $b): string { return 'C'; };
         $comp = Aws\or_chain($a, $b, $c);
         $this->assertSame('+-', $comp('+', '-'));
     }
@@ -126,7 +126,7 @@ class FunctionsTest extends TestCase
     public function testFilter()
     {
         $data = [0, 1, 2, 3, 4];
-        $func = function ($v) { return $v % 2; };
+        $func = function ($v): int { return $v % 2; };
         $result = \Aws\filter($data, $func);
         $this->assertEquals([1, 3], iterator_to_array($result));
     }
@@ -134,14 +134,14 @@ class FunctionsTest extends TestCase
     public function testMap()
     {
         $data = [0, 1, 2, 3, 4];
-        $result = \Aws\map($data, function ($v) { return $v + 1; });
+        $result = \Aws\map($data, function ($v): int|float { return $v + 1; });
         $this->assertEquals([1, 2, 3, 4, 5], iterator_to_array($result));
     }
 
     public function testFlatMap()
     {
         $data = ['Hello', 'World'];
-        $xf = function ($value) { return str_split($value); };
+        $xf = function ($value): array { return str_split($value); };
         $result = \Aws\flatmap($data, $xf);
         $this->assertEquals(
             ['H', 'e', 'l', 'l', 'o', 'W', 'o', 'r', 'l', 'd'],

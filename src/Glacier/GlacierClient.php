@@ -361,7 +361,7 @@ class GlacierClient extends AwsClient
     private function getApiVersionMiddleware()
     {
         $apiVersion = $this->getApi()->getMetadata('apiVersion');
-        return static function (callable $handler) use ($apiVersion)  {
+        return static function (callable $handler) use ($apiVersion): \Closure {
             return static function (
                 CommandInterface $command,
                 ?RequestInterface $request = null

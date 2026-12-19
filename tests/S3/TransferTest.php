@@ -16,6 +16,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use SplFileInfo;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(Transfer::class)]
 class TransferTest extends TestCase
@@ -122,7 +123,7 @@ class TransferTest extends TestCase
     {
         $s3 = $this->getTestClient('s3');
         $s3->getHandlerList()->appendSign(
-            $this->mockResult(function() {
+            $this->mockResult(function(): Result {
                 return new Result();
             }),
             's3.test'
@@ -170,7 +171,7 @@ class TransferTest extends TestCase
     {
         $s3 = $this->getTestClient('s3');
         $s3->getHandlerList()->appendInit(
-            $this->mockResult(function() {
+            $this->mockResult(function(): Result {
                 return new Result(['ObjectURL' => 'file_url']);
             }),
             's3.test'
@@ -534,7 +535,7 @@ class TransferTest extends TestCase
         $s3 = $this->getMockS3Client();
         $filesInDirectory = array_filter(
             iterator_to_array(\Aws\recursive_dir_iterator(__DIR__)),
-            function ($path) { return !is_dir($path); }
+            function ($path): bool { return !is_dir($path); }
         );
 
         // Normalize all paths to use forward slashes for comparison
@@ -546,7 +547,7 @@ class TransferTest extends TestCase
             ->method('getCommand')
             ->with(
                 'PutObject',
-                new Callback(function (array $args) use ($normalizedFiles) {
+                new Callback(function (array $args) use ($normalizedFiles): bool {
                     $baseDir = str_replace('\\', '/', realpath(__DIR__));
                     $sourceFile = str_replace('\\', '/', $args['SourceFile']);
 
@@ -573,7 +574,7 @@ class TransferTest extends TestCase
         $s3 = $this->getMockS3Client();
         $justThisFile = array_filter(
             iterator_to_array(\Aws\recursive_dir_iterator(__DIR__)),
-            static function ($path) {
+            static function ($path): bool {
                 return realpath($path) === realpath(__FILE__);
             }
         );
@@ -582,7 +583,7 @@ class TransferTest extends TestCase
             ->method('getCommand')
             ->with(
                 'PutObject',
-                new Callback(function (array $args) {
+                new Callback(function (array $args): bool {
                     return 'bucket' === $args['Bucket']
                         && realpath($args['SourceFile']) === realpath(__FILE__)
                         && realpath(__DIR__ . '/' . $args['Key']) === realpath($args['SourceFile']);
@@ -606,7 +607,7 @@ class TransferTest extends TestCase
             ->method('getCommand')
             ->with(
                 'GetObject',
-                new Callback(function (array $args) {
+                new Callback(function (array $args): bool {
                     return 'bucket' === $args['Bucket']
                         && $args['Key'] === 'path/to/key';
                 })
@@ -731,11 +732,11 @@ class TransferTest extends TestCase
 
     private function mockResult(callable $fn)
     {
-        return function (callable $handler) use ($fn) {
+        return function (callable $handler) use ($fn): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
-            ) use ($handler, $fn) {
+            ) use ($handler, $fn): PromiseInterface {
                 return Promise\Create::promiseFor($fn($command, $request));
             };
         };

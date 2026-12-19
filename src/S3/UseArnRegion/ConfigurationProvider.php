@@ -6,6 +6,7 @@ use Aws\CacheInterface;
 use Aws\ConfigurationProviderInterface;
 use Aws\S3\UseArnRegion\Exception\ConfigurationException;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * A configuration provider is a function that returns a promise that is
@@ -164,7 +165,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function fallback()
     {
-        return function () {
+        return function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(self::DEFAULT_USE_ARN_REGION)
             );

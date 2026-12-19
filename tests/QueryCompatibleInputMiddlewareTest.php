@@ -233,7 +233,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
                     ],
                 ]
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

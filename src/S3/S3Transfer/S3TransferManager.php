@@ -496,7 +496,7 @@ final class S3TransferManager
         $command = $client->getCommand('PutObject', $requestArgs);
 
         return $client->executeAsync($command)
-            ->then(function (ResultInterface $result) {
+            ->then(function (ResultInterface $result): UploadResult {
                 return new UploadResult($result->toArray());
             });
     }

@@ -2893,7 +2893,7 @@ class S3Client extends AwsClient implements S3ClientInterface
     private function getLocationConstraintMiddleware()
     {
         $region = $this->getRegion();
-        return static function (callable $handler) use ($region) {
+        return static function (callable $handler) use ($region): \Closure {
             return function (Command $command, $request = null) use ($handler, $region) {
                 if ($command->getName() === 'CreateBucket'
                     && !self::isDirectoryBucket($command['Bucket'])
@@ -2924,7 +2924,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      */
     private function getSaveAsParameter()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return function (Command $command, $request = null) use ($handler) {
                 if ($command->getName() === 'GetObject' && isset($command['SaveAs'])) {
                     $command['@http']['sink'] = $command['SaveAs'];
@@ -2944,7 +2944,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      */
     private function getHeadObjectMiddleware()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -2968,7 +2968,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      */
     private function getEncodingTypeMiddleware()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return function (Command $command, $request = null) use ($handler) {
                 $autoSet = false;
                 if ($command->getName() === 'ListObjects'
@@ -2979,7 +2979,7 @@ class S3Client extends AwsClient implements S3ClientInterface
                 }
 
                 return $handler($command, $request)
-                    ->then(function (ResultInterface $result) use ($autoSet) {
+                    ->then(function (ResultInterface $result) use ($autoSet): ResultInterface {
                         if ($result['EncodingType'] === 'url' && $autoSet) {
                             static $topLevel = [
                                 'Delimiter',
@@ -3024,7 +3024,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      */
     private function getEmptyPathWithQuery()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return function (Command $command, RequestInterface $request) use ($handler) {
                 $uri = $request->getUri();
                 if (empty($uri->getPath()) && !empty($uri->getQuery())) {
@@ -3045,7 +3045,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      */
     private function getDisableExpressSessionAuthMiddleware()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return static function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -3205,7 +3205,7 @@ class S3Client extends AwsClient implements S3ClientInterface
         $maxRetries = $config->getMaxAttempts() - 1;
         $baseDecider = RetryMiddleware::createDefaultDecider($maxRetries);
 
-        $decider = function ($retries, $command, $request, $result, $error) use ($baseDecider, $maxRetries) {
+        $decider = function ($retries, $command, $request, $result, $error) use ($baseDecider, $maxRetries): bool {
             $effectiveMax = $command['@retries'] ?? $maxRetries;
 
             if ($baseDecider($retries, $command, $request, $result, $error)) {
@@ -3243,7 +3243,7 @@ class S3Client extends AwsClient implements S3ClientInterface
                         $attempts,
                         CommandInterface $cmd,
                         $result
-                    ) {
+                    ): bool {
                         return $result instanceof AwsException
                             && self::isS3SocketIssue($result, $cmd->getName());
                     },

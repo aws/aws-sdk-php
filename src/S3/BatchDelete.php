@@ -6,6 +6,7 @@ use Aws\S3\Exception\DeleteMultipleObjectsException;
 use GuzzleHttp\Promise;
 use GuzzleHttp\Promise\PromisorInterface;
 use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\Coroutine;
 
 /**
  * Efficiently deletes many objects from a single Amazon S3 bucket using an
@@ -67,7 +68,7 @@ class BatchDelete implements PromisorInterface
         $iter = $client->getPaginator('ListObjects', $listObjectsParams);
         $bucket = $listObjectsParams['Bucket'];
         $fn = function (BatchDelete $that) use ($iter) {
-            return $iter->each(function ($result) use ($that) {
+            return $iter->each(function ($result) use ($that): ?PromiseInterface {
                 $promises = [];
                 if (is_array($result['Contents'])) {
                     foreach ($result['Contents'] as $object) {
@@ -99,7 +100,7 @@ class BatchDelete implements PromisorInterface
         \Iterator $iter,
         array $options = []
     ) {
-        $fn = function (BatchDelete $that) use ($iter) {
+        $fn = function (BatchDelete $that) use ($iter): Coroutine {
             return Promise\Coroutine::of(function () use ($that, $iter) {
                 foreach ($iter as $obj) {
                     if ($promise = $that->enqueue($obj)) {
@@ -224,11 +225,11 @@ class BatchDelete implements PromisorInterface
 
         // When done, ensure cleanup and that any remaining are processed.
         return $promise->then(
-            function () use ($cleanup)  {
+            function () use ($cleanup): PromiseInterface {
                 return Promise\Create::promiseFor($this->flushQueue())
                     ->then($cleanup);
             },
-            function ($reason) use ($cleanup)  {
+            function ($reason) use ($cleanup): PromiseInterface {
                 $cleanup();
                 return Promise\Create::rejectionFor($reason);
             }

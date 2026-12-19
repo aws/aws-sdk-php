@@ -96,7 +96,7 @@ class CognitoIdentityProviderTest extends TestCase
         $provider = CredentialProvider::memoize(
             new CognitoIdentityProvider('poolId', $options)
         );
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             $first = $provider()->wait();

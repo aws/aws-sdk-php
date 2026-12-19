@@ -49,7 +49,7 @@ class HandlerListTest extends TestCase
     {
         $handler = function () {};
         $list = new HandlerList($handler);
-        $middleware = function () { return function () {}; };
+        $middleware = function (): \Closure { return function () {}; };
         $list->appendInit($middleware);
         $this->assertCount(1, $list);
         $this->assertNotSame($handler, $list->resolve());
@@ -69,7 +69,7 @@ class HandlerListTest extends TestCase
     {
         $handler = function () {};
         $list = new HandlerList($handler);
-        $middleware = function () { return function () {}; };
+        $middleware = function (): \Closure { return function () {}; };
         $list->appendInit($middleware, 'foo');
         $this->assertCount(1, $list);
         $this->assertNotSame($handler, $list->resolve());
@@ -90,7 +90,7 @@ class HandlerListTest extends TestCase
 
     public function testWrapsInStepOrderWithAppend()
     {
-        $handler = function (CommandInterface $cmd, $request = null) {
+        $handler = function (CommandInterface $cmd, $request = null): string {
             return 'baz';
         };
         $list = new HandlerList($handler);
@@ -108,7 +108,7 @@ class HandlerListTest extends TestCase
 
     public function testWrapsInStepOrderWithPrepend()
     {
-        $handler = function (CommandInterface $cmd, $request = null) {
+        $handler = function (CommandInterface $cmd, $request = null): string {
             return 'baz';
         };
         $list = new HandlerList($handler);

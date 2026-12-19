@@ -56,7 +56,7 @@ class EndpointV2Middleware
         callable $credentialProvider
     ) : Closure
     {
-        return function (callable $handler) use ($endpointProvider, $api, $args, $credentialProvider) {
+        return function (callable $handler) use ($endpointProvider, $api, $args, $credentialProvider): self {
             return new self($handler, $endpointProvider, $api, $args, $credentialProvider);
         };
     }

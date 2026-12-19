@@ -388,7 +388,7 @@ class EndpointProviderV2Test extends TestCase
         $serviceDefinition = json_decode(file_get_contents(
             __DIR__ . '/service-models/string-array.json'
         ), true);
-        $service = new Service($serviceDefinition, function () {
+        $service = new Service($serviceDefinition, function (): array {
             return [];
         });
         $client = new AwsClient([

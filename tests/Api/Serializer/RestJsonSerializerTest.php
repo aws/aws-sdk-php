@@ -14,6 +14,7 @@ use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(RestJsonSerializer::class)]
 class RestJsonSerializerTest extends TestCase
@@ -988,7 +989,7 @@ class RestJsonSerializerTest extends TestCase
             'version' => 'latest',
             'endpoint' => 'https://abcd1234.data.mediastore.us-east-1.amazonaws.com',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) use (&$captured) {
+            'http_handler' => function (RequestInterface $request) use (&$captured): PromiseInterface {
                 $captured = $request;
                 return \GuzzleHttp\Promise\Create::promiseFor(
                     new \GuzzleHttp\Psr7\Response(200)

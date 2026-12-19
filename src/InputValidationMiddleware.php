@@ -32,7 +32,7 @@ class InputValidationMiddleware
                 "The mandatory attribute list must be an array of strings"
             );
         }
-        return function (callable $handler) use ($service, $mandatoryAttributeList) {
+        return function (callable $handler) use ($service, $mandatoryAttributeList): self {
             return new self($handler, $service, $mandatoryAttributeList);
         };
     }

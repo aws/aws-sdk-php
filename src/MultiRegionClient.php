@@ -53,7 +53,7 @@ class MultiRegionClient implements AwsClientInterface
                         . ' client.',
                     'required' => true,
                     'internal' => true,
-                    'default' => function (array $args) {
+                    'default' => function (array $args): \Closure {
                         $namespace = manifest($args['service'])['namespace'];
                         $klass = "Aws\\{$namespace}\\{$namespace}Client";
                         $region = isset($args['region']) ? $args['region'] : null;

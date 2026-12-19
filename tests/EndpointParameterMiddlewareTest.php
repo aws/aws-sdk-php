@@ -261,7 +261,7 @@ class EndpointParameterMiddlewareTest extends TestCase
                     ],
                 ],
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

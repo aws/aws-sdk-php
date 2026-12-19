@@ -97,7 +97,7 @@ class EcsCredentialProvider
                             'proxy' => '',
                             'headers' => $headers,
                         ]
-                    )->then(function (ResponseInterface $response) {
+                    )->then(function (ResponseInterface $response): Credentials {
                         $result = $this->decodeResult((string)$response->getBody());
                         if (!isset($result['AccountId']) && isset($result['RoleArn'])) {
                             try {

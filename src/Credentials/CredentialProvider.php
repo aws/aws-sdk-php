@@ -14,6 +14,7 @@ use Aws\Exception\TokenException;
 use Aws\Sts\StsClient;
 use GuzzleHttp\Promise;
 use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Promise\RejectedPromise;
 /**
  * Credential providers are functions that accept no arguments and return a
  * promise that is fulfilled with an {@see \Aws\Credentials\CredentialsInterface}
@@ -197,7 +198,7 @@ class CredentialProvider
     {
         $promise = Promise\Create::promiseFor($creds);
 
-        return function () use ($promise) {
+        return function () use ($promise): PromiseInterface {
             return $promise;
         };
     }
@@ -392,7 +393,7 @@ class CredentialProvider
                             $cachedErrorExpiresAt = null;
                             return $creds;
                         },
-                        function ($reason) use (&$refreshPromise, &$cached, &$isLegacy) {
+                        function ($reason) use (&$refreshPromise, &$cached, &$isLegacy): RejectedPromise {
                             $refreshPromise = null;
                             $cached = null;
                             $isLegacy = false;
@@ -546,7 +547,7 @@ class CredentialProvider
                             &$fetchPromise,
                             &$cachedError,
                             &$cachedErrorExpiresAt
-                        ) {
+                        ): RejectedPromise {
                             $fetchPromise = null;
                             if ($reason instanceof NonRecoverableCredentialsExceptionInterface) {
                                 $cachedError = $reason;
@@ -797,7 +798,7 @@ class CredentialProvider
                     $cache,
                     $cacheKey,
                     $isInitial
-                ) {
+                ): RejectedPromise|CredentialsInterface {
                     $initialized = true;
 
                     if (!$isInitial && $creds->isExpired()) {
@@ -850,7 +851,7 @@ class CredentialProvider
                 ->then(function (CredentialsInterface $creds) use (
                     $cache,
                     $cacheKey
-                ) {
+                ): CredentialsInterface {
                     $cache->set(
                         $cacheKey,
                         $creds,
@@ -1536,7 +1537,7 @@ class CredentialProvider
                 . $reason->getMessage()
             );
         }
-        return function () use ($credentialsResult) {
+        return function () use ($credentialsResult): PromiseInterface {
             return Promise\Create::promiseFor($credentialsResult);
         };
     }

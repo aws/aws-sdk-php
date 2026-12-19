@@ -22,6 +22,7 @@ use GuzzleHttp\Promise\RejectedPromise;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Aws\Command;
 
 #[CoversClass(DirectoryDownloader::class)]
 final class DirectoryDownloaderTest extends TestCase
@@ -519,12 +520,12 @@ final class DirectoryDownloaderTest extends TestCase
             ->willReturn(new HandlerList());
 
         $client->method('getCommand')
-            ->willReturnCallback(function ($name, $args) {
+            ->willReturnCallback(function ($name, $args): Command {
                 return new \Aws\Command($name, $args);
             });
 
         $client->method('executeAsync')
-            ->willReturnCallback(function (CommandInterface $command) use ($listObjects) {
+            ->willReturnCallback(function (CommandInterface $command) use ($listObjects): PromiseInterface {
                 if ($command->getName() === 'ListObjectsV2') {
                     return Create::promiseFor(new Result([
                         'Contents' => $listObjects,

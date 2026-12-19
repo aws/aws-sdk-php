@@ -7,6 +7,7 @@ use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 require_once __DIR__ . '/../Signature/sig_hack.php';
 
@@ -59,7 +60,7 @@ class AuthTokenGeneratorTest extends TestCase
     {
         $accessKeyId = 'AKID';
         $secretKeyId = 'SECRET';
-        $provider = function () use ($accessKeyId, $secretKeyId) {
+        $provider = function () use ($accessKeyId, $secretKeyId): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Credentials($accessKeyId, $secretKeyId)
             );

@@ -118,7 +118,7 @@ trait UsesServiceTrait
                             'apiVersion' => 'version'
                         ]
                     ],
-                    function () { return []; }
+                    function (): array { return []; }
                 )));
 
         return new $type(

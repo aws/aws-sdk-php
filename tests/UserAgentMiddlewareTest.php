@@ -44,6 +44,7 @@ use GuzzleHttp\Psr7\Request;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(\Aws\UserAgentMiddleware::class)]
 #[RunClassInSeparateProcess]
@@ -279,7 +280,7 @@ class UserAgentMiddlewareTest extends TestCase
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::WAITER, $metrics);
@@ -300,7 +301,7 @@ class UserAgentMiddlewareTest extends TestCase
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::PAGINATOR, $metrics);
@@ -330,7 +331,7 @@ class UserAgentMiddlewareTest extends TestCase
             ],
             'http_handler' => function (
                 RequestInterface $request
-            ) use($expectedMetric) {
+            ) use($expectedMetric): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals($expectedMetric, $metrics);
@@ -375,7 +376,7 @@ class UserAgentMiddlewareTest extends TestCase
             'region' => 'us-east-2',
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER, $metrics);
@@ -398,7 +399,7 @@ class UserAgentMiddlewareTest extends TestCase
         try {
             $kms = $this->getTestKmsClient();
             $list = $kms->getHandlerList();
-            $list->setHandler(function ($cmd, $req) {
+            $list->setHandler(function ($cmd, $req): PromiseInterface {
                 // Verify decryption command has correct parameters
                 $this->assertSame('cek', $cmd['CiphertextBlob']);
                 $this->assertEquals(
@@ -419,7 +420,7 @@ class UserAgentMiddlewareTest extends TestCase
                 'handler' => function (
                     CommandInterface $_,
                     RequestInterface $request
-                ) {
+                ): Result {
 
                     $metrics = $this->getMetricsAsArray($request);
 
@@ -429,7 +430,7 @@ class UserAgentMiddlewareTest extends TestCase
                         'Body' => 'This is a test body'
                     ]);
                 },
-                'http_handler' => function () use ($provider, &$responded) {
+                'http_handler' => function () use ($provider, &$responded): FulfilledPromise {
                     if ($responded) {
                         return new FulfilledPromise(new Response(
                             200,
@@ -474,7 +475,7 @@ class UserAgentMiddlewareTest extends TestCase
         try {
             $kms = $this->getTestKmsClient();
             $list = $kms->getHandlerList();
-            $list->setHandler(function ($cmd, $req) {
+            $list->setHandler(function ($cmd, $req): PromiseInterface {
                 // Verify decryption command has correct parameters
                 $this->assertSame('cek', $cmd['CiphertextBlob']);
                 $this->assertEquals(
@@ -495,7 +496,7 @@ class UserAgentMiddlewareTest extends TestCase
                 'handler' => function (
                     CommandInterface $_,
                     RequestInterface $request
-                ) {
+                ): Result {
 
                     $metrics = $this->getMetricsAsArray($request);
 
@@ -505,7 +506,7 @@ class UserAgentMiddlewareTest extends TestCase
                         'Body' => 'This is a test body'
                     ]);
                 },
-                'http_handler' => function () use ($provider, &$responded) {
+                'http_handler' => function () use ($provider, &$responded): FulfilledPromise {
                     if ($responded) {
                         return new FulfilledPromise(new Response(
                             200,
@@ -551,7 +552,7 @@ class UserAgentMiddlewareTest extends TestCase
         $s3Client = new S3Client([
             'region' => 'us-east-2',
             'signature_version' => 'v4-s3express',
-            's3_express_identity_provider' => function ($_) {
+            's3_express_identity_provider' => function ($_): PromiseInterface {
                 return Create::promiseFor(
                     new Credentials(
                         'foo',
@@ -564,7 +565,7 @@ class UserAgentMiddlewareTest extends TestCase
             },
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::S3_EXPRESS_BUCKET, $metrics);
@@ -591,7 +592,7 @@ class UserAgentMiddlewareTest extends TestCase
             'signature_version' => 'v4a',
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::SIGV4A_SIGNING, $metrics);
@@ -613,7 +614,7 @@ class UserAgentMiddlewareTest extends TestCase
             'region' => 'us-east-2',
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::GZIP_REQUEST_COMPRESSION, $metrics);
@@ -650,7 +651,7 @@ class UserAgentMiddlewareTest extends TestCase
                 ),
                 'http_handler' => function (
                     RequestInterface $request
-                ) {
+                ): Response {
                     $metrics = $this->getMetricsAsArray($request);
 
                     $this->assertContainsEquals(MetricsBuilder::RESOLVED_ACCOUNT_ID, $metrics);
@@ -690,7 +691,7 @@ class UserAgentMiddlewareTest extends TestCase
                     ),
                     'http_handler' => function (
                         RequestInterface $request
-                    ) use ($metric) {
+                    ) use ($metric): Response {
                         $metrics = $this->getMetricsAsArray($request);
 
                         $this->assertContainsEquals($metric, $metrics);
@@ -725,7 +726,7 @@ class UserAgentMiddlewareTest extends TestCase
                 ),
                 'http_handler' => function (
                     RequestInterface $request
-                ) {
+                ): Response {
                     $metrics = $this->getMetricsAsArray($request);
 
                     $this->assertContainsEquals(MetricsBuilder::ACCOUNT_ID_ENDPOINT, $metrics);
@@ -821,7 +822,7 @@ class UserAgentMiddlewareTest extends TestCase
             'region' => 'us-west-2',
             'api_provider' => ApiProvider::filesystem(__DIR__ . '/S3/fixtures'),
             'http_handler' => function (RequestInterface $request)
-                use ($checksumMetric) {
+                use ($checksumMetric): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals($checksumMetric, $metrics);
@@ -890,7 +891,7 @@ class UserAgentMiddlewareTest extends TestCase
             ],
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_CODE, $metrics);
@@ -929,7 +930,7 @@ class UserAgentMiddlewareTest extends TestCase
             'credentials' => CredentialProvider::memoize($cognito),
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_COGNITO, $metrics);
@@ -956,7 +957,7 @@ class UserAgentMiddlewareTest extends TestCase
             'region' => 'us-east-2',
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_ENV_VARS, $metrics);
@@ -1004,7 +1005,7 @@ class UserAgentMiddlewareTest extends TestCase
         $stsClient = new StsClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
                 return Create::promiseFor(new Result($result));
             }
         ]);
@@ -1016,7 +1017,7 @@ class UserAgentMiddlewareTest extends TestCase
             'credentials' => $credentials,
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN, $metrics);
@@ -1038,7 +1039,7 @@ class UserAgentMiddlewareTest extends TestCase
     {
         $stsClient = new StsClient([
             'region' => 'us-east-2',
-            'handler' => function ($command, $request) {
+            'handler' => function ($command, $request): PromiseInterface {
                 return Create::promiseFor(
                     new Result([
                         'Credentials' => [
@@ -1060,7 +1061,7 @@ class UserAgentMiddlewareTest extends TestCase
             ]),
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_STS_ASSUME_ROLE, $metrics);
@@ -1085,7 +1086,7 @@ class UserAgentMiddlewareTest extends TestCase
         file_put_contents($tokenPath, 'token');
         $stsClient = new StsClient([
             'region' => 'us-east-2',
-            'handler' => function ($command, $request) {
+            'handler' => function ($command, $request): PromiseInterface {
                 return Create::promiseFor(
                     new Result([
                         'Credentials' => [
@@ -1106,7 +1107,7 @@ class UserAgentMiddlewareTest extends TestCase
             ]),
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_STS_ASSUME_ROLE_WEB_ID, $metrics);
@@ -1159,7 +1160,7 @@ EOF;
         $stsClient = new StsClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
                 return Create::promiseFor(new Result($result));
             }
         ]);
@@ -1172,7 +1173,7 @@ EOF;
             'credentials' => $credentials,
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN, $metrics);
@@ -1210,7 +1211,7 @@ EOF;
             'region' => 'us-east-2',
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE, $metrics);
@@ -1238,7 +1239,7 @@ EOF;
             'credentials' => $imdsCredentials,
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_IMDS, $metrics);
@@ -1256,7 +1257,7 @@ EOF;
      */
     private function imdsTestHandler(): callable
     {
-        return function (RequestInterface $request) {
+        return function (RequestInterface $request): PromiseInterface {
             $expiration = time() + 1000;
             if ($request->getMethod() === 'PUT' && $request->getUri()->getPath() === '/latest/api/token') {
                 return Create::promiseFor(new Response(200, [], Utils::streamFor('')));
@@ -1308,7 +1309,7 @@ EOF;
             'credentials' => $ecsCredentials,
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_HTTP, $metrics);
@@ -1326,7 +1327,7 @@ EOF;
      */
     private function ecsTestHandler(): callable
     {
-        return function (RequestInterface $_) {
+        return function (RequestInterface $_): PromiseInterface {
             $expiration = time() + 1000;
             $jsonResponse = <<<EOF
 {
@@ -1369,7 +1370,7 @@ EOF;
             'credentials' => CredentialProvider::process($profile, $configPath),
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_PROCESS, $metrics);
@@ -1436,7 +1437,7 @@ EOF;
         $ssoClient = new SSOClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
 
                 return Create::promiseFor(new Result($result));
             }
@@ -1452,7 +1453,7 @@ EOF;
             ),
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_SSO, $metrics);
@@ -1514,7 +1515,7 @@ EOF;
         $ssoClient = new SSOClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
 
                 return Create::promiseFor(new Result($result));
             }
@@ -1530,7 +1531,7 @@ EOF;
             ),
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_SSO_LEGACY, $metrics);
@@ -1560,7 +1561,7 @@ EOF;
                 'api_provider' => ApiProvider::filesystem(__DIR__ . '/S3/fixtures'),
                 'request_checksum_calculation' => $config,
                 'http_handler' => function (RequestInterface $request)
-                use ($checksumCalculationMetric) {
+                use ($checksumCalculationMetric): Response {
                     $metrics = $this->getMetricsAsArray($request);
 
                     $this->assertContainsEquals($checksumCalculationMetric, $metrics);
@@ -1598,7 +1599,7 @@ EOF;
                 'api_provider' => ApiProvider::filesystem(__DIR__ . '/S3/fixtures'),
                 'response_checksum_validation' => $config,
                 'http_handler' => function (RequestInterface $request)
-                use ($checksumCalculationMetric) {
+                use ($checksumCalculationMetric): Response {
                     $metrics = $this->getMetricsAsArray($request);
 
                     $this->assertContainsEquals($checksumCalculationMetric, $metrics);
@@ -1630,7 +1631,7 @@ EOF;
             'region' => 'us-east-2',
             'http_handler' => function (
                 RequestInterface $request
-            ) {
+            ): Response {
                 $metrics = $this->getMetricsAsArray($request);
 
                 $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER, $metrics);
@@ -1675,7 +1676,7 @@ EOF;
             'region' => 'us-east-2',
             'http_handler' => function (
                 RequestInterface $request
-            ) use (&$called) {
+            ) use (&$called): Response {
                 $called = true;
                 $metrics = $this->getMetricsAsArray($request);
 
@@ -1718,7 +1719,7 @@ EOF;
             'region' => 'us-east-2',
             'http_handler' => function (
                 RequestInterface $request
-            ) use (&$called) {
+            ) use (&$called): Response {
                 // ListObjectsV2 response
                 $uri = $request->getUri();
                 if ($uri->getQuery() === "list-type=2") {

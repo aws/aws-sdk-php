@@ -42,7 +42,7 @@ class PresignUrlMiddlewareTest extends TestCase
         $ec2 = new Ec2Client([
             'region'  => 'us-east-2',
             'version' => 'latest',
-            'handler' => function (CommandInterface $cmd, RequestInterface $r) {
+            'handler' => function (CommandInterface $cmd, RequestInterface $r): Result {
                 $url = $cmd['PresignedUrl'];
                 $this->assertNotNull($url);
                 $this->assertStringContainsString('https://ec2.eu-west-1.amazonaws.com', $url);
@@ -62,7 +62,7 @@ class PresignUrlMiddlewareTest extends TestCase
         $rds = new RdsClient([
             'region'  => 'us-east-2',
             'version' => 'latest',
-            'handler' => function (CommandInterface $cmd, RequestInterface $r) {
+            'handler' => function (CommandInterface $cmd, RequestInterface $r): Result {
                 $url = $cmd['PreSignedUrl'];
                 $this->assertNotNull($url);
                 $this->assertStringContainsString('https://rds.eu-west-1.amazonaws.com', $url);
@@ -89,7 +89,7 @@ class PresignUrlMiddlewareTest extends TestCase
         $rds = new RdsClient([
             'region'  => 'us-east-2',
             'version' => 'latest',
-            'handler' => function (CommandInterface $cmd, RequestInterface $r) {
+            'handler' => function (CommandInterface $cmd, RequestInterface $r): Result {
                 $this->assertNull($cmd['PreSignedUrl']);
                 $this->assertSame('us-east-2', $cmd['DestinationRegion']);
 
@@ -113,7 +113,7 @@ class PresignUrlMiddlewareTest extends TestCase
             'region'  => 'us-east-2',
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $r)
-            use ($expected) {
+            use ($expected): Result {
                 $url = $cmd['PresignedUrl'];
 
                 $this->assertStringContainsString(

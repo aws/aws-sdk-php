@@ -65,7 +65,7 @@ class ChangelogBuilder
         }
         closedir($dh);
 
-        $this->newServiceFlag = count(array_filter($changelogEntries, function ($change) {
+        $this->newServiceFlag = count(array_filter($changelogEntries, function ($change): bool {
                 return $change->type === self::CHANGELOG_FEATURE;
             })) > 0;
 
@@ -137,7 +137,7 @@ class ChangelogBuilder
 
     private function generateChangelogString($changelog)
     {
-        usort($changelog, function ($a, $b) {
+        usort($changelog, function ($a, $b): int {
             return strcmp($a->category, $b->category);
         });
         $str = "";

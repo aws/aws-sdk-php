@@ -22,6 +22,7 @@ use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(TraceMiddleware::class)]
 class TraceMiddlewareTest extends TestCase
@@ -31,19 +32,19 @@ class TraceMiddlewareTest extends TestCase
         $str = '';
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
-        $list->setHandler(function ($cmd, $req) {
+        $list->setHandler(function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result([
                 'baz' => 'bar',
                 'bam' => 'qux'
             ]));
         });
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req = null) use ($handler) {
                 $req = $req->withHeader('foo', 'bar');
                 return $handler($cmd, $req);
             };
         });
-        $list->appendValidate(function ($handler) {
+        $list->appendValidate(function ($handler): \Closure {
             return function ($cmd, $req = null) use ($handler) {
                 unset($cmd['b']);
                 return $handler($cmd, $req);
@@ -71,17 +72,17 @@ class TraceMiddlewareTest extends TestCase
         $str = '';
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
-        $list->setHandler(function ($cmd, $req) {
+        $list->setHandler(function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result());
         });
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req = null) use ($handler) {
                 $req = $req->withHeader('foo', 'bar');
                 return $handler($cmd, $req);
             };
         });
-        $list->appendValidate(function ($handler) {
-            return function ($cmd, $req = null) use ($handler) {
+        $list->appendValidate(function ($handler): \Closure {
+            return function ($cmd, $req = null) use ($handler): RejectedPromise {
                 return new RejectedPromise(new \Exception('Oh no!'));
             };
         });
@@ -103,17 +104,17 @@ class TraceMiddlewareTest extends TestCase
         $str = '';
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
-        $list->setHandler(function ($cmd, $req) {
+        $list->setHandler(function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result());
         });
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req = null) use ($handler) {
                 $req = $req->withHeader('foo', 'bar');
                 return $handler($cmd, $req);
             };
         });
-        $list->appendValidate(function ($handler) {
-            return function ($cmd, $req = null) use ($handler) {
+        $list->appendValidate(function ($handler): \Closure {
+            return function ($cmd, $req = null) use ($handler): RejectedPromise {
                 return new RejectedPromise(new AwsException('error', $cmd, [
                     'request'  => $req,
                     'response' => new Response(200)
@@ -140,13 +141,13 @@ class TraceMiddlewareTest extends TestCase
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
 
-        $list->setHandler(function ($cmd, $req) use ($key) {
+        $list->setHandler(function ($cmd, $req) use ($key): PromiseInterface {
             // ensure that http level debug information is filtered as well.
             fwrite($cmd['@http']['debug'], "Credential=$key/...\n");
             return Promise\Create::promiseFor(new Result());
         });
 
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req) use ($handler) {
                 return $handler($cmd, $req);
             };
@@ -303,7 +304,7 @@ class TraceMiddlewareTest extends TestCase
         $str = '';
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
-        $list->setHandler(function ($cmd, $req) {
+        $list->setHandler(function ($cmd, $req): RejectedPromise {
             return new RejectedPromise(new AwsException('error', $cmd, [
                 'request'  => $req,
                 'response' => new Response(
@@ -313,7 +314,7 @@ class TraceMiddlewareTest extends TestCase
                 ),
             ]));
         });
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req) use ($handler) {
                 return $handler($cmd, $req);
             };
@@ -342,10 +343,10 @@ class TraceMiddlewareTest extends TestCase
         $str = '';
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
-        $list->setHandler(function () use ($data) {
+        $list->setHandler(function () use ($data): PromiseInterface {
             return Promise\Create::promiseFor(new Result($data));
         });
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req) use ($handler) {
                 return $handler($cmd, $req);
             };
@@ -468,7 +469,7 @@ class TraceMiddlewareTest extends TestCase
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'AKIAEXAMPLE', 'secret' => 'example'],
-            'http_handler' => function ($request, array $options) {
+            'http_handler' => function ($request, array $options): PromiseInterface {
                 if (is_resource($options['debug'] ?? null)) {
                     $lines = '> ' . $request->getMethod() . ' '
                         . $request->getRequestTarget() . " HTTP/1.1\n";
@@ -495,10 +496,10 @@ class TraceMiddlewareTest extends TestCase
         $str = '';
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
-        $list->setHandler(function () use ($result) {
+        $list->setHandler(function () use ($result): PromiseInterface {
             return Promise\Create::promiseFor($result);
         });
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req) use ($handler) {
                 return $handler($cmd, $req);
             };
@@ -573,11 +574,11 @@ class TraceMiddlewareTest extends TestCase
         $logfn = function ($value) use (&$str) { $str .= $value; };
         $list = new HandlerList();
 
-        $list->setHandler(function ($cmd, $req) {
+        $list->setHandler(function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result());
         });
 
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req) use ($handler) {
                 return $handler($cmd, $req);
             };
@@ -604,7 +605,7 @@ class TraceMiddlewareTest extends TestCase
     public function testDefersDebugResourceCloseForStreamedResponse()
     {
         $list = new HandlerList();
-        $list->setHandler(function ($cmd) {
+        $list->setHandler(function ($cmd): PromiseInterface {
             $source = Utils::streamFor('payload');
             $debug = $cmd['@http']['debug'];
             $body = FnStream::decorate($source, [
@@ -615,7 +616,7 @@ class TraceMiddlewareTest extends TestCase
             ]);
             return Promise\Create::promiseFor(new Result(['Body' => $body]));
         });
-        $list->appendInit(function ($handler) {
+        $list->appendInit(function ($handler): \Closure {
             return function ($cmd, $req = null) use ($handler) {
                 return $handler($cmd, $req);
             };
@@ -714,7 +715,7 @@ class TraceMiddlewareTest extends TestCase
                     ],
                 ],
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

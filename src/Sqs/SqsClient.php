@@ -320,7 +320,7 @@ class SqsClient extends AwsClient
      */
     private function validateMd5()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return function (
                 CommandInterface $c,
                 ?RequestInterface $r = null

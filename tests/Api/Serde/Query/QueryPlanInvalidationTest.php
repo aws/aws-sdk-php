@@ -189,11 +189,11 @@ class QueryPlanInvalidationTest extends TestCase
             'shapes' => self::SHAPES + ['Other' => ['type' => 'structure', 'members' => [
                 'Str' => ['shape' => 'S', 'locationName' => 'other'],
             ]]],
-        ], function () {
+        ], function (): array {
             return [];
         });
         $serializer = new QuerySerializer($api, 'http://foo.com', new $class());
-        $body = function () use ($serializer) {
+        $body = function () use ($serializer): string {
             return (string) $serializer(new Command('Op', ['Str' => 'x']))->getBody();
         };
 

@@ -9,6 +9,7 @@ use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ExpiresParsingMiddleware::class)]
 class ExpiresParsingMiddlewareTest extends TestCase
@@ -29,7 +30,7 @@ class ExpiresParsingMiddlewareTest extends TestCase
         try {
             $command = $this->createMock(CommandInterface::class);
             $request = $this->createMock(RequestInterface::class);
-            $nextHandler = function ($cmd, $request) {
+            $nextHandler = function ($cmd, $request): PromiseInterface {
                 return Promise\Create::promiseFor(new Result([
                     'ExpiresString' => 'not-a-timestamp'
                 ]));
@@ -46,7 +47,7 @@ class ExpiresParsingMiddlewareTest extends TestCase
     {
         $command = $this->createMock(CommandInterface::class);
         $request = $this->createMock(RequestInterface::class);
-        $nextHandler = function ($cmd, $request) {
+        $nextHandler = function ($cmd, $request): PromiseInterface {
             return Promise\Create::promiseFor(new Result([
                 'ExpiresString' => 'test',
                 'Expires' => 'test'

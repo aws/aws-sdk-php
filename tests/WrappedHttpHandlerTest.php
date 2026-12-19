@@ -34,7 +34,7 @@ class WrappedHttpHandlerTest extends TestCase
         $res = new Response(200, ['Foo' => 'Bar']);
         $result = new Result();
 
-        $handler = function (RequestInterface $request, array $options) use (&$called, $res, $req) {
+        $handler = function (RequestInterface $request, array $options) use (&$called, $res, $req): Response {
             $this->assertSame($request, $req);
             $called = true;
             return $res;
@@ -66,7 +66,7 @@ class WrappedHttpHandlerTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $cmd = new Command('foo');
         $req = new Request('GET', 'http://foo.com');
-        $handler = function () { return new RejectedPromise([]); };
+        $handler = function (): RejectedPromise { return new RejectedPromise([]); };
         $parser = $errorParser = [$this, 'fail'];
         $wrapped = new WrappedHttpHandler($handler, $parser, $errorParser);
         $wrapped($cmd, $req)->wait();
@@ -77,7 +77,7 @@ class WrappedHttpHandlerTest extends TestCase
         $e = new \Exception('a');
         $cmd = new Command('foo');
         $req = new Request('GET', 'http://foo.com');
-        $handler = function () use ($e) {
+        $handler = function () use ($e): RejectedPromise {
             return new RejectedPromise(['exception' => $e]);
         };
         $parser = $errorParser = [$this, 'fail'];
@@ -99,7 +99,7 @@ class WrappedHttpHandlerTest extends TestCase
         $cmd = new Command('foo');
         $req = new Request('GET', 'http://foo.com');
         $res = new Response(200, [], 'partial body');
-        $handler = function () use ($e, $res) {
+        $handler = function () use ($e, $res): RejectedPromise {
             return new RejectedPromise(['exception' => $e, 'response' => $res]);
         };
         $parser = $errorParser = [$this, 'fail'];
@@ -132,7 +132,7 @@ class WrappedHttpHandlerTest extends TestCase
         $cmd = $client->getCommand('TestOperation', []);
         $e = new \Exception('a');
         $req = new Request('GET', 'http://foo.com');
-        $handler = function () use ($e, $req, $res) {
+        $handler = function () use ($e, $req, $res): RejectedPromise {
             return new RejectedPromise(['exception' => $e, 'response' => $res]);
         };
         $parser = [$this, 'fail'];
@@ -358,11 +358,11 @@ class WrappedHttpHandlerTest extends TestCase
 
     public function testDoesNotPassOnTransferStatsCallbackToHandlerByDefault()
     {
-        $handler = function ($request, array $options) {
+        $handler = function ($request, array $options): Response {
             $this->assertArrayNotHasKey('http_stats_receiver', $options);
             return new Response;
         };
-        $parser = function () { return new Result; };
+        $parser = function (): Result { return new Result; };
         $wrapped = new WrappedHttpHandler($handler, $parser, [$this, 'fail']);
 
         $wrapped(new Command('a'), new Request('GET', 'http://foo.com'))
@@ -371,13 +371,13 @@ class WrappedHttpHandlerTest extends TestCase
 
     public function testPassesOnTransferStatsCallbackToHandlerWhenRequested()
     {
-        $handler = function ($request, array $options) {
+        $handler = function ($request, array $options): Response {
             $this->assertArrayHasKey('http_stats_receiver', $options);
             $this->assertIsCallable($options['http_stats_receiver']);
             return new Response;
         };
 
-        $parser = function () { return new Result; };
+        $parser = function (): Result { return new Result; };
         $wrapped = new WrappedHttpHandler(
             $handler,
             $parser,
@@ -420,7 +420,7 @@ class WrappedHttpHandlerTest extends TestCase
                 Utils::streamFor($body)
             )
         );
-        $handler = function () use ($exception, $response) {
+        $handler = function () use ($exception, $response): RejectedPromise {
             return new RejectedPromise([
                 'exception' => $exception,
                 'response' => $response,

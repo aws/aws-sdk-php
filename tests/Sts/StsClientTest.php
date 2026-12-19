@@ -17,6 +17,7 @@ use GuzzleHttp\Psr7\Uri;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(StsClient::class)]
 class StsClientTest extends TestCase
@@ -423,7 +424,7 @@ class StsClientTest extends TestCase
             -> onlyMethods(['__call'])
             -> getMock();
         $stsClient->method('__call')
-            -> willReturnCallback(function ($callOperation) use ($operation, $response) {
+            -> willReturnCallback(function ($callOperation) use ($operation, $response): PromiseInterface|Result|null {
                 if (($callOperation === $operation . 'Async')) {
                     return Create::promiseFor(
                         new Result(

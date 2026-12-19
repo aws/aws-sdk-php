@@ -16,6 +16,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(BucketEndpointMiddleware::class)]
 class BucketEndpointArnMiddlewareTest extends TestCase
@@ -544,7 +545,7 @@ class BucketEndpointArnMiddlewareTest extends TestCase
             'version' => 'latest',
             'region' => 'us-west-2',
             's3_use_arn_region' => true,
-            'handler' => function(CommandInterface $cmd, RequestInterface $req) {
+            'handler' => function(CommandInterface $cmd, RequestInterface $req): PromiseInterface {
                 $this->assertSame(
                     'myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com',
                     $req->getUri()->getHost()

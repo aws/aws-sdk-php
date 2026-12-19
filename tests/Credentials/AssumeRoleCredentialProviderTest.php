@@ -17,6 +17,7 @@ use Aws\Test\UsesServiceTrait;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(AssumeRoleCredentialProvider::class)]
 class AssumeRoleCredentialProviderTest extends TestCase
@@ -72,7 +73,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
 
         $sts = $this->getTestClient('Sts');
         $sts->getHandlerList()->setHandler(
-            function ($c, $r) use ($result) {
+            function ($c, $r) use ($result): PromiseInterface {
                 return Promise\Create::promiseFor(new Result($result));
             }
         );
@@ -101,7 +102,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
             'region' => 'us-west-2',
             'version' => 'latest',
             'credentials' => new Credentials('foo', 'bar'),
-            'http_handler' => function () {
+            'http_handler' => function (): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
                     'exception' => $this->createMock(AwsException::class),
@@ -130,7 +131,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () use ($stsException) {
+            'handler' => static function () use ($stsException): PromiseInterface {
                 return Promise\Create::rejectionFor($stsException);
             },
         ]);
@@ -158,7 +159,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () use ($code) {
+            'handler' => static function () use ($code): PromiseInterface {
                 return Promise\Create::rejectionFor(new StsException(
                     'sts failure',
                     new Command('AssumeRole'),

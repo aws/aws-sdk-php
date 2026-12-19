@@ -23,6 +23,8 @@ use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Psr7\Response;
 
 #[CoversClass(Middleware::class)]
 class MiddlewareTest extends TestCase
@@ -78,7 +80,7 @@ class MiddlewareTest extends TestCase
     public function testAddInvocationId()
     {
         $list = new HandlerList();
-        $mock = function ($command, $request) {
+        $mock = function ($command, $request): PromiseInterface {
             $this->assertTrue($request->hasHeader('amz-sdk-invocation-id'));
             return Promise\Create::promiseFor(
                 new Result(['@metadata' => ['statusCode' => 200]])
@@ -93,7 +95,7 @@ class MiddlewareTest extends TestCase
     public function testAddsSigner()
     {
         $list = new HandlerList();
-        $mock = function ($command, $request) use (&$req) {
+        $mock = function ($command, $request) use (&$req): PromiseInterface {
             $req = $request;
             return Promise\Create::promiseFor(
                 new Result(['@metadata' => ['statusCode' => 200]])
@@ -116,7 +118,7 @@ class MiddlewareTest extends TestCase
             'A valid DPoP key must be present for DPoP signatures'
         );
         $list = new HandlerList();
-        $mock = function ($command, $request) use (&$req) {
+        $mock = function ($command, $request) use (&$req): PromiseInterface {
             $req = $request;
             return Promise\Create::promiseFor(
                 new Result(['@metadata' => ['statusCode' => 200]])
@@ -135,7 +137,7 @@ class MiddlewareTest extends TestCase
     public function testBuildsRequests()
     {
         $r = new Request('GET', 'http://www.foo.com');
-        $serializer = function (CommandInterface $command) use ($r, &$called) {
+        $serializer = function (CommandInterface $command) use ($r, &$called): Request {
             $called = true;
             return $r;
         };
@@ -175,7 +177,7 @@ class MiddlewareTest extends TestCase
                     'a' => ['type' => 'string']
                 ]
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
         $list->appendValidate(Middleware::validation($api));
         $handler = $list->resolve();
@@ -215,7 +217,7 @@ class MiddlewareTest extends TestCase
                     'a' => ['type' => 'string']
                 ]
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
         $list->appendValidate(Middleware::validation($api));
         $api->setDefinition(
@@ -307,7 +309,7 @@ class MiddlewareTest extends TestCase
         $list = new HandlerList();
         $mock = new MockHandler([new Result()]);
         $list->setHandler($mock);
-        $list->appendInit(Middleware::mapCommand(function (CommandInterface $c) {
+        $list->appendInit(Middleware::mapCommand(function (CommandInterface $c): CommandInterface {
             $c['Hi'] = 'test';
             return $c;
         }));
@@ -336,7 +338,7 @@ class MiddlewareTest extends TestCase
         $list = new HandlerList();
         $mock = new MockHandler([new Result()]);
         $list->setHandler($mock);
-        $list->appendSign(Middleware::mapResult(function (ResultInterface $r) {
+        $list->appendSign(Middleware::mapResult(function (ResultInterface $r): ResultInterface {
             $r['Test'] = 'hi';
             return $r;
         }));
@@ -349,7 +351,7 @@ class MiddlewareTest extends TestCase
     public function testCanTimeSuccessfulHandlers()
     {
         $list = new HandlerList();
-        $list->setHandler(function () {
+        $list->setHandler(function (): PromiseInterface {
             usleep(1000);
             return Promise\Create::promiseFor(new Result);
         });
@@ -370,7 +372,7 @@ class MiddlewareTest extends TestCase
     {
         $command = new Command('Foo');
         $list = new HandlerList();
-        $list->setHandler(function () use ($command) {
+        $list->setHandler(function () use ($command): PromiseInterface {
             usleep(1000); // wait for a millisecond
             return Promise\Create::rejectionFor(new AwsException('foo', $command));
         });
@@ -381,7 +383,7 @@ class MiddlewareTest extends TestCase
             function () {
                 $this->fail('Success handler should not have been invoked');
             },
-            function (AwsException $e) {
+            function (AwsException $e): bool {
                 $this->assertNotNull($e->getTransferInfo('total_time'));
                 // Windows with JIT may report timing differently for rejected promises
                 $minTime = PHP_OS_FAMILY === 'Windows' ? 0.0001 : 0.001;
@@ -403,7 +405,7 @@ class MiddlewareTest extends TestCase
     )
     {
         $mockHandler = function (CommandInterface $command, RequestInterface $request)
-            use ($traceHeaderExpected, $traceHeaderExpectedValue) {
+            use ($traceHeaderExpected, $traceHeaderExpectedValue): PromiseInterface {
             static $traceHeaderName = 'X-Amzn-Trace-Id';
             if ($traceHeaderExpected) {
                 $this->assertTrue($request->hasHeader($traceHeaderName));
@@ -502,7 +504,7 @@ class MiddlewareTest extends TestCase
 
     public function testRecursionDetectionNotOverrideTraceHeaderIfExists()
     {
-        $mockHandler = function (CommandInterface $command, RequestInterface $request) {
+        $mockHandler = function (CommandInterface $command, RequestInterface $request): PromiseInterface {
             static $traceHeaderName = 'X-Amzn-Trace-Id';
             $this->assertTrue($request->hasHeader($traceHeaderName));
             $this->assertEquals(
@@ -520,7 +522,7 @@ class MiddlewareTest extends TestCase
 
         $list = new HandlerList();
         $list->setHandler($mockHandler);
-        $list->appendBuild(function (callable $handler) {
+        $list->appendBuild(function (callable $handler): \Closure {
             return function (CommandInterface $command, RequestInterface $request)
             use ($handler) {
                 $request = $request->withHeader('X-Amzn-Trace-Id', 'already_exists');
@@ -551,7 +553,7 @@ class MiddlewareTest extends TestCase
         try {
             $client = new Aws\S3\S3Client([
                 'region' => 'us-west-2',
-                'http_handler' => function ($command, $request) {
+                'http_handler' => function ($command, $request): Response {
                     return new Psr7\Response(200);
                 }
             ]);

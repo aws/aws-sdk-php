@@ -142,7 +142,7 @@ abstract class AbstractMultipartUploader implements PromisorInterface
 
     protected function sortParts(): void
     {
-        usort($this->partsCompleted, function ($partOne, $partTwo) {
+        usort($this->partsCompleted, function ($partOne, $partTwo): int {
             return $partOne['PartNumber']
                 <=> $partTwo['PartNumber'];
         });

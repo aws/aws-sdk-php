@@ -207,7 +207,7 @@ final class MultipartUploader extends AbstractMultipartUploader
         );
 
         return $this->s3Client->executeAsync($command)
-            ->then(function (ResultInterface $result) {
+            ->then(function (ResultInterface $result): ResultInterface {
                 $this->operationCompleted($result);
 
                 // Clean resume file on completion

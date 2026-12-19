@@ -45,7 +45,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
             $options,
             $region,
             $service
-        ) {
+        ): static {
             return new static(
                 $handler,
                 $credentialProvider,
