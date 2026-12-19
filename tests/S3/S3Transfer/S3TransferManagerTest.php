@@ -2391,8 +2391,9 @@ EOF
                 $file
             );
 
-            $this->assertTrue(
-                isset($expectedObjectList[$file]),
+            $this->assertArrayHasKey(
+                $file,
+                $expectedObjectList,
                 "The file $file should have been downloaded!"
             );
         }
@@ -2591,7 +2592,7 @@ EOF
         );
         $getObjectRequestCallback = function($requestArgs) use (&$called) {
             $called = true;
-            $this->assertTrue(isset($requestArgs['CustomParameter']));
+            $this->assertArrayHasKey('CustomParameter', $requestArgs);
             $this->assertEquals(
                 'CustomParameterValue',
                 $requestArgs['CustomParameter']

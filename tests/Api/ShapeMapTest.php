@@ -44,12 +44,12 @@ class ShapeMapTest extends TestCase
     public function testOffsetExists(): void
     {
         // Test existing shapes
-        $this->assertTrue(isset($this->shapeMap['StringShape']));
-        $this->assertTrue(isset($this->shapeMap['PayloadWithXmlName']));
-        $this->assertTrue(isset($this->shapeMap['BodyWithXmlNameInputOutput']));
+        $this->assertArrayHasKey('StringShape', $this->shapeMap);
+        $this->assertArrayHasKey('PayloadWithXmlName', $this->shapeMap);
+        $this->assertArrayHasKey('BodyWithXmlNameInputOutput', $this->shapeMap);
 
         // Test non-existing shape
-        $this->assertFalse(isset($this->shapeMap['NonExistentShape']));
+        $this->assertArrayNotHasKey('NonExistentShape', $this->shapeMap);
     }
 
     public function testOffsetGet(): void
