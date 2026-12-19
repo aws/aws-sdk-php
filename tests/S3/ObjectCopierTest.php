@@ -268,20 +268,20 @@ class ObjectCopierTest extends TestCase
 
         $client->expects($this->exactly(2))
             ->method('getCommand')
-            ->will($this->returnValueMap([
+            ->willReturnMap([
                 ['HeadObject', $headCommandParams, $headObjectCommand],
                 ['CopyObject', $copyCommandParams, $copyObjectCommand],
-            ]));
+            ]);
 
         $client->expects($this->exactly(2))
             ->method('executeAsync')
-            ->will($this->returnValueMap([
+            ->willReturnMap([
                 [
                     $headObjectCommand,
                     Promise\Create::promiseFor(new Result(['ContentLength' => 1024 * 1024 * 6]))
                 ],
                 [$copyObjectCommand, Promise\Create::promiseFor(new Result)],
-            ]));
+            ]);
 
         (new ObjectCopier(
             $client,
