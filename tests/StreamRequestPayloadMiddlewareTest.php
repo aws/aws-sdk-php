@@ -115,7 +115,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
             ]
         );
         $middleware = StreamRequestPayloadMiddleware::wrap($service);
-        $invokable = $middleware(function($cmd, $req) {});
+        $invokable = $middleware(function($cmd, $req): void {});
 
         // Mock a request with a body whose size returns null
         $filestream = tmpfile();

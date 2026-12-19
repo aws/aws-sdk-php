@@ -38,7 +38,7 @@ class StreamWrapperPathStyleTest extends TestCase
             'use_path_style_endpoint' => true
         ]);
         $this->client->registerStreamWrapper();
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
     }
@@ -629,7 +629,7 @@ class StreamWrapperPathStyleTest extends TestCase
         clearstatcache();
         if ($result == 'error') {
             $err = false;
-            set_error_handler(function ($e) use (&$err) { $err = true; });
+            set_error_handler(function ($e) use (&$err): void { $err = true; });
             $actual = filetype($uri);
             restore_error_handler();
             $this->assertFalse($actual);
@@ -658,7 +658,7 @@ class StreamWrapperPathStyleTest extends TestCase
 
     public function testEnsuresClientIsSet()
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectExceptionMessage("No client in stream context");
@@ -742,7 +742,7 @@ class StreamWrapperPathStyleTest extends TestCase
         $this->addMockResults($this->client, array_merge($results, $results));
 
         $this->client->getHandlerList()->appendBuild(
-            Middleware::tap(function (CommandInterface $c, $req) {
+            Middleware::tap(function (CommandInterface $c, $req): void {
                 $this->assertSame('bucket', $c['Bucket']);
                 $this->assertSame('/', $c['Delimiter']);
                 $this->assertSame('key/', $c['Prefix']);
@@ -785,7 +785,7 @@ class StreamWrapperPathStyleTest extends TestCase
         ]);
 
         $this->client->getHandlerList()->appendBuild(
-            Middleware::tap(function (CommandInterface $c, $req) {
+            Middleware::tap(function (CommandInterface $c, $req): void {
                 $this->assertSame('bucket', $c['Bucket']);
                 $this->assertSame('', $c['Delimiter']);
                 $this->assertSame('', $c['Prefix']);

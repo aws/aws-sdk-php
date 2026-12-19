@@ -75,7 +75,7 @@ class RestXmlParserTest extends TestCase
                 ]
             ],
             'shapes' => $shapes
-        ], function () {});
+        ], function (): void {});
 
         $parser = new RestXmlParser($api);
 
@@ -135,7 +135,7 @@ class RestXmlParserTest extends TestCase
                 ]
             ],
             'shapes' => []
-        ], function () {});
+        ], function (): void {});
 
         $parser = new RestXmlParser($api);
         $response = new Response(

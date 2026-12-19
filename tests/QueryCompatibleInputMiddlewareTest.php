@@ -23,7 +23,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
             . (gettype($inputValue) === 'double' ? 'float' : gettype($inputValue))
             . "`. The modeled type is `{$type}`."
         );
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {
@@ -49,7 +49,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
             [$inputParam => $inputValue]
         );
         $command->getHandlerList()->appendValidate(Middleware::tap(
-                function (Command $command) use ($inputParam, $expected) {
+                function (Command $command) use ($inputParam, $expected): void {
                     $this->assertSame($expected, $command[$inputParam]);
                 }
             )
@@ -100,7 +100,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
             $input
         );
 
-        $command->getHandlerList()->prependBuild(Middleware::tap(function (Command $command) {
+        $command->getHandlerList()->prependBuild(Middleware::tap(function (Command $command): void {
             $this->assertIsString($command['MapParam']['Key1']['DataType']);
             $this->assertEquals('123', $command['MapParam']['Key1']['DataType']);
 

@@ -130,12 +130,12 @@ class CommandPool implements PromisorInterface
     private static function cmpCallback(array &$config, $name, array &$results)
     {
         if (!isset($config[$name])) {
-            $config[$name] = function ($v, $k) use (&$results) {
+            $config[$name] = function ($v, $k) use (&$results): void {
                 $results[$k] = $v;
             };
         } else {
             $currentFn = $config[$name];
-            $config[$name] = function ($v, $k) use (&$results, $currentFn) {
+            $config[$name] = function ($v, $k) use (&$results, $currentFn): void {
                 $currentFn($v, $k);
                 $results[$k] = $v;
             };

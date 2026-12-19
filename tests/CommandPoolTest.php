@@ -40,7 +40,7 @@ class CommandPoolTest extends TestCase
             $client->getCommand('HeadBucket', ['Bucket' => 'Foo'])
         ];
         $pool = new CommandPool($client, $iter, [
-            'before' => function ($command, $key) use (&$called) {
+            'before' => function ($command, $key) use (&$called): void {
                 $called[$key] = $command;
             }
         ]);
@@ -58,7 +58,7 @@ class CommandPoolTest extends TestCase
             $client->getCommand('HeadBucket', ['Bucket' => 'Foo'])
         ];
         $pool = new CommandPool($client, $iter, [
-            'fulfilled' => function ($result) use (&$called) {
+            'fulfilled' => function ($result) use (&$called): void {
                 $called[] = $result;
             }
         ]);
@@ -76,7 +76,7 @@ class CommandPoolTest extends TestCase
             'B' => $client->getCommand('HeadBucket', ['Bucket' => 'Foo'])
         ];
         $pool = new CommandPool($client, $iter, [
-            'fulfilled' => function ($result, $key) use (&$called) {
+            'fulfilled' => function ($result, $key) use (&$called): void {
                 $called[$key] = $result;
             },
             'preserve_iterator_keys' => false,
@@ -95,7 +95,7 @@ class CommandPoolTest extends TestCase
             'B' => $client->getCommand('HeadBucket', ['Bucket' => 'Foo'])
         ];
         $pool = new CommandPool($client, $iter, [
-            'fulfilled' => function ($result, $key) use (&$called) {
+            'fulfilled' => function ($result, $key) use (&$called): void {
                 $called[$key] = $result;
             },
             'preserve_iterator_keys' => true,
@@ -118,10 +118,10 @@ class CommandPoolTest extends TestCase
         ];
         $fulfilled = $rejected = [];
         $pool = new CommandPool($client, $commands, [
-            'fulfilled' => function ($result) use (&$fulfilled) {
+            'fulfilled' => function ($result) use (&$fulfilled): void {
                 $fulfilled[] = $result;
             },
-            'rejected' => function ($result) use (&$rejected) {
+            'rejected' => function ($result) use (&$rejected): void {
                 $rejected[] = $result;
             }
         ]);
@@ -156,7 +156,7 @@ class CommandPoolTest extends TestCase
             $client->getCommand('HeadBucket', ['Bucket' => 'Foo'])
         ];
         $results = CommandPool::batch($client, $iter, [
-            'fulfilled' => function ($result) use (&$fulfilled) {
+            'fulfilled' => function ($result) use (&$fulfilled): void {
                 $fulfilled[] = $result;
             }
         ]);

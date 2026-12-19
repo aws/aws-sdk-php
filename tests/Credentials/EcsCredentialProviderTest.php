@@ -223,7 +223,7 @@ class EcsCredentialProviderTest extends TestCase
         $args['client'] = $guzzle;
 
         $provider = new EcsCredentialProvider($args);
-        $provider()->otherwise(function(\Exception $e) {
+        $provider()->otherwise(function(\Exception $e): void {
             $this->fail('Did not override ECS request proxy settings.');
         })->wait();
 

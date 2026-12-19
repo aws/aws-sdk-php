@@ -613,7 +613,7 @@ class SignatureV4Test extends TestCase
         $this->expectException(\Aws\Exception\CouldNotCreateChecksumException::class);
         list($request, $credentials, $signature) = $this->getFixtures();
         $stream = Psr7\FnStream::decorate(Psr7\Utils::streamFor('foo'), [
-            'seek' => function () {
+            'seek' => function (): void {
                 throw new \Exception('Could not seek');
             }
         ]);

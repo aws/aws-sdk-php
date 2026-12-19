@@ -51,7 +51,7 @@ class InputValidationMiddlewareTest extends TestCase
         $mandatoryInputList = ['InputParameter'];
 
         $list = new HandlerList();
-        $list->setHandler(function ($command) {
+        $list->setHandler(function ($command): void {
             return;
         });
         $list->appendValidate(

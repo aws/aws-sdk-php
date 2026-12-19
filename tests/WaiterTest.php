@@ -174,7 +174,7 @@ class WaiterTest extends TestCase
                 'TableName' => 'WhoCares',
                 '@waiter'    => [
                     'before' => function (CommandInterface $cmd, $attempt)
-                    use (&$actualAttempt) {
+                    use (&$actualAttempt): void {
                         $actualAttempt = $attempt;
                     }
                 ]
@@ -501,7 +501,7 @@ EOXML;
             $client
         );
         $waiter->promise()
-            ->then(function (CommandInterface $_) {
+            ->then(function (CommandInterface $_): void {
                 $this->assertTrue(true); // Waiter succeeded
             })->wait();
     }
@@ -547,7 +547,7 @@ EOXML;
             $client
         );
         $waiter->promise()
-            ->then(function (CommandInterface $_) {
+            ->then(function (CommandInterface $_): void {
                 $this->assertTrue(true); // Waiter succeeded
             })->wait();
     }

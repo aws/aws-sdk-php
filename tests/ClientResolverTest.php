@@ -772,7 +772,7 @@ EOT;
             'service' => 'sqs',
             'region' => 'x',
             'version' => 'latest',
-            'http_handler' => function () {},
+            'http_handler' => function (): void {},
             'transport_sharing' => 'handler_require',
         ], new HandlerList());
     }
@@ -785,7 +785,7 @@ EOT;
             'service' => 'sqs',
             'region' => 'x',
             'version' => 'latest',
-            'http_handler' => function () {},
+            'http_handler' => function (): void {},
             'transport_sharing' => 'persistent_prefer',
         ], new HandlerList());
     }
@@ -891,7 +891,7 @@ EOT;
             'region' => 'x',
             'credentials' => ['key' => 'a', 'secret' => 'b'],
             'version' => 'latest',
-            'debug' => ['logfn' => function ($value) use (&$str) {
+            'debug' => ['logfn' => function ($value) use (&$str): void {
                 $str .= $value;
             }]
         ], $list);
@@ -1403,7 +1403,7 @@ EOT;
     public function testResolvesAppIdSourcedFromEnv()
     {
         $currentAppIdFromEnv = getenv('AWS_SDK_UA_APP_ID');
-        $deferTask = function () use ($currentAppIdFromEnv) {
+        $deferTask = function () use ($currentAppIdFromEnv): void {
             if (!empty($currentAppIdFromEnv)) {
                 putenv("AWS_SDK_UA_APP_ID=$currentAppIdFromEnv");
             }
@@ -1434,7 +1434,7 @@ EOT;
     {
         $tempIniConfigFile = sys_get_temp_dir() . '/.aws/config';
         $currentAwsConfigFileFromEnv = getenv('AWS_CONFIG_FILE');
-        $deferTask = function () use ($tempIniConfigFile, $currentAwsConfigFileFromEnv) {
+        $deferTask = function () use ($tempIniConfigFile, $currentAwsConfigFileFromEnv): void {
             unlink($tempIniConfigFile);
             if (!empty($currentAwsConfigFileFromEnv)) {
                 putenv("AWS_CONFIG_FILE=$currentAwsConfigFileFromEnv");
@@ -1554,7 +1554,7 @@ EOF;
                 $configKey => [
                     'type' => 'value',
                     'valid' => ['string'],
-                    'fn' => function ($value, array &$args) use ($configKey) {
+                    'fn' => function ($value, array &$args) use ($configKey): void {
                         if (empty($value)) {
                             $args[$configKey] = null;
 

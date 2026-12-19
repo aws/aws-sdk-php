@@ -57,7 +57,7 @@ class StreamWrapperTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Cannot open a bucket");
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -72,7 +72,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("Mode not supported");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -87,7 +87,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("s3://bucket/key already exists on Amazon S3");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -106,7 +106,7 @@ class StreamWrapperTest extends TestCase
             " arn:aws:s3:us-east-1:123456789012:foo:myaccess (type: foo)"
         );
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -189,7 +189,7 @@ class StreamWrapperTest extends TestCase
 
         $this->client->getHandlerList()->appendSign(
             Middleware::tap(
-                function (CommandInterface $cmd, RequestInterface $req) {
+                function (CommandInterface $cmd, RequestInterface $req): void {
                     $this->assertSame(
                         'myaccess-123456789012.s3-accesspoint.us-east-1.amazonaws.com',
                         $req->getUri()->getHost()
@@ -228,7 +228,7 @@ class StreamWrapperTest extends TestCase
 
         $this->client->getHandlerList()->appendSign(
             Middleware::tap(
-                function (CommandInterface $cmd, RequestInterface $req) {
+                function (CommandInterface $cmd, RequestInterface $req): void {
                     $this->assertSame(
                         'myaccess-123456789012.s3-accesspoint.us-east-1.amazonaws.com',
                         $req->getUri()->getHost()
@@ -321,7 +321,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("403 Forbidden");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -398,7 +398,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("403 Forbidden");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -421,7 +421,7 @@ class StreamWrapperTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Bucket already exists: s3://already-existing-bucket");
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -437,7 +437,7 @@ class StreamWrapperTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Subfolder already exists: s3://already-existing-bucket/key");
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -503,7 +503,7 @@ class StreamWrapperTest extends TestCase
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("specify a bucket");
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -518,7 +518,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("403 Forbidden");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -593,7 +593,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("rename(): Cannot rename a file across wrapper types");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_WARNING);
         try {
@@ -609,7 +609,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("The Amazon S3 stream wrapper only supports copying objects");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -696,7 +696,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("Forbidden");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -805,7 +805,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("Forbidden");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -826,7 +826,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("File or directory not found: s3://bucket");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -902,7 +902,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("File or directory not found: s3://bucket/prefix");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -963,7 +963,7 @@ class StreamWrapperTest extends TestCase
         clearstatcache();
         if ($result == 'error') {
             $err = false;
-            set_error_handler(function ($e) use (&$err) { $err = true; });
+            set_error_handler(function ($e) use (&$err): void { $err = true; });
             $actual = filetype($uri);
             restore_error_handler();
             $this->assertFalse($actual);
@@ -995,7 +995,7 @@ class StreamWrapperTest extends TestCase
         $this->expectExceptionMessage("No client in stream context");
         $this->expectException(\RuntimeException::class);
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -1078,7 +1078,7 @@ class StreamWrapperTest extends TestCase
         $this->addMockResults($this->client, array_merge($results, $results));
 
         $this->client->getHandlerList()->appendBuild(
-            Middleware::tap(function (CommandInterface $c, $req) {
+            Middleware::tap(function (CommandInterface $c, $req): void {
                 $this->assertSame('bucket', $c['Bucket']);
                 $this->assertSame('/', $c['Delimiter']);
                 $this->assertSame('key/', $c['Prefix']);
@@ -1121,7 +1121,7 @@ class StreamWrapperTest extends TestCase
         ]);
 
         $this->client->getHandlerList()->appendBuild(
-            Middleware::tap(function (CommandInterface $c, $req) {
+            Middleware::tap(function (CommandInterface $c, $req): void {
                 $this->assertSame('bucket', $c['Bucket']);
                 $this->assertSame('', $c['Delimiter']);
                 $this->assertSame('', $c['Prefix']);
@@ -1240,7 +1240,7 @@ class StreamWrapperTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Unable to determine stream size. Did you forget to close or flush the stream?");
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         $stream = $this->createMock(Psr7\Stream::class);
@@ -1290,7 +1290,7 @@ class StreamWrapperTest extends TestCase
             'stream_lock() is not supported by the Amazon S3 stream wrapper'
         );
 
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {

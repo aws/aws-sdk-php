@@ -704,7 +704,7 @@ EOXML;
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("'Aad' has been supplied for content encryption with AES/GCM/NoPadding");
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         }, E_USER_WARNING);
         $s3 = new S3Client([

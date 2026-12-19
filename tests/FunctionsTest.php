@@ -58,9 +58,9 @@ class FunctionsTest extends TestCase
     public function testReturnsNullWhenNonResolve()
     {
         $called = [];
-        $a = function () use (&$called) { $called[] = 'a'; };
-        $b = function () use (&$called) { $called[] = 'b'; };
-        $c = function () use (&$called) { $called[] = 'c'; };
+        $a = function () use (&$called): void { $called[] = 'a'; };
+        $b = function () use (&$called): void { $called[] = 'b'; };
+        $c = function () use (&$called): void { $called[] = 'c'; };
         $comp = Aws\or_chain($a, $b, $c);
         $this->assertNull($comp());
         $this->assertEquals(['a', 'b', 'c'], $called);

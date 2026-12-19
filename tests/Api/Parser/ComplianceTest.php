@@ -155,7 +155,7 @@ class ComplianceTest extends TestCase
             //Handles INF and -INF conversion
             $this->convertSpecialFloats($expectedResult);
             // normalizes NAN for comparison
-            array_walk_recursive($result, function (&$value) {
+            array_walk_recursive($result, function (&$value): void {
                 if (is_float($value) && is_nan($value)) {
                     $value = 'NaN';  // Convert to string for comparison
                 }
@@ -312,7 +312,7 @@ class ComplianceTest extends TestCase
 
     private function convertSpecialFloats(&$data): void
     {
-        array_walk_recursive($data, function(&$value) {
+        array_walk_recursive($data, function(&$value): void {
             if (is_string($value)) {
                 switch ($value) {
                     case 'Infinity':

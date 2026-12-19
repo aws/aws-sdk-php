@@ -131,7 +131,7 @@ class AbstractUploaderTest extends TestCase
     public function testAsyncUpload()
     {
         $called = 0;
-        $fn = function () use (&$called) {
+        $fn = function () use (&$called): void {
             $called++;
         };
 

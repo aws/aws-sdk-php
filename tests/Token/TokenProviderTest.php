@@ -116,7 +116,7 @@ EOT;
         $saved = ['token' => $token];
         $cache->set($key, $saved, $token->getExpiration() - time());
 
-        $explodingProvider = function () {
+        $explodingProvider = function (): void {
             throw new \BadFunctionCallException('This should never be called');
         };
 
@@ -412,7 +412,7 @@ EOT;
         $saved = ['token' => $token];
         $cache->set($key, $saved, $token->getExpiration() - time());
 
-        $explodingProvider = function () {
+        $explodingProvider = function (): void {
             throw new \BadFunctionCallException('This should never be called');
         };
 

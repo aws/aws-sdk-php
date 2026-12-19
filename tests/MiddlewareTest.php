@@ -38,7 +38,7 @@ class MiddlewareTest extends TestCase
     {
         $list = new HandlerList();
         $list->setHandler(new MockHandler([new Result()]));
-        $list->appendSign(Middleware::tap(function () use (&$called) {
+        $list->appendSign(Middleware::tap(function () use (&$called): void {
             $called = func_get_args();
         }));
         $handler = $list->resolve();
@@ -53,7 +53,7 @@ class MiddlewareTest extends TestCase
     {
         $list = new HandlerList();
         $list->setHandler(new MockHandler([new Result()]));
-        $list->appendSign(Middleware::retry(function () use (&$called) {
+        $list->appendSign(Middleware::retry(function () use (&$called): void {
             $called = true;
         }));
         $handler = $list->resolve();
@@ -253,7 +253,7 @@ class MiddlewareTest extends TestCase
     public function testExtractsSourceFileIntoBody()
     {
         $list = new HandlerList();
-        $list->setHandler(function ($command, $request) use (&$called) {
+        $list->setHandler(function ($command, $request) use (&$called): void {
             $called = true;
             $this->assertNotNull($command['Body']);
             $this->assertNull($command['SourceFile']);
@@ -380,7 +380,7 @@ class MiddlewareTest extends TestCase
         $handler = $list->resolve();
         $request = new Request('GET', 'http://exmaple.com');
         $promise = $handler($command, $request)->then(
-            function () {
+            function (): void {
                 $this->fail('Success handler should not have been invoked');
             },
             function (AwsException $e): bool {

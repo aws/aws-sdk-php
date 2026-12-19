@@ -219,7 +219,7 @@ class BatchDelete implements PromisorInterface
         $this->promiseCreator = null;
 
         // Cleans up the promise state and references.
-        $cleanup = function () {
+        $cleanup = function (): void {
             $this->before = $this->client = $this->queue = null;
         };
 

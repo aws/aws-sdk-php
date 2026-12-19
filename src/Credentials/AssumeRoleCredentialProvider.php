@@ -58,7 +58,7 @@ class AssumeRoleCredentialProvider
                     $result,
                     CredentialSources::STS_ASSUME_ROLE
                 );
-            })->otherwise(function (\Throwable $exception) {
+            })->otherwise(function (\Throwable $exception): void {
                 if ($exception instanceof AwsException
                     && in_array(
                         $exception->getAwsErrorCode(),

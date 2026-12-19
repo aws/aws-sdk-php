@@ -16,7 +16,7 @@ class RetryableMalformedResponseParserTest extends TestCase
     {
         $this->expectExceptionMessage("Sorry!");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
-        $parser = function () { throw new ParserException('Sorry!'); };
+        $parser = function (): void { throw new ParserException('Sorry!'); };
 
         $instance = new RetryableMalformedResponseParser(
             $parser,

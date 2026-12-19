@@ -189,7 +189,7 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
                 $checksumHeaderValue,
                 $command,
                 $result
-            ) {
+            ): void {
                 $checksumMatches = hash_equals(
                     $checksumHeaderValue,
                     $calculatedChecksumValue

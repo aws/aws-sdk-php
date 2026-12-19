@@ -32,7 +32,7 @@ class KmsMaterialsProviderV3Test extends TestCase
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function ($cmd, $req) use ($keyId) {
+        $list->appendSign(Middleware::tap(function ($cmd, $req) use ($keyId): void {
             // Test that command is populated correctly
             $this->assertEquals(
                 [
@@ -249,7 +249,7 @@ class KmsMaterialsProviderV3Test extends TestCase
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function ($cmd, $req) {
+        $list->appendSign(Middleware::tap(function ($cmd, $req): void {
             // Test that command is populated correctly
             $this->assertEquals(
                 [
@@ -308,7 +308,7 @@ class KmsMaterialsProviderV3Test extends TestCase
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function ($cmd, $req) {
+        $list->appendSign(Middleware::tap(function ($cmd, $req): void {
             // Test that command is populated correctly
             $this->assertEquals(
                 [

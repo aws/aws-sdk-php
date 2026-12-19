@@ -46,7 +46,7 @@ class BucketEndpointArnMiddlewareTest extends TestCase
             Middleware::tap(function (
                 CommandInterface $cmd,
                 RequestInterface $req
-            ) use ($endpoint, $key, $signingRegion, $signingService) {
+            ) use ($endpoint, $key, $signingRegion, $signingService): void {
                 $this->assertEquals(
                     $endpoint,
                     $req->getUri()->getHost()

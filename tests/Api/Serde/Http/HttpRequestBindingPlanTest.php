@@ -118,7 +118,7 @@ class HttpRequestBindingPlanTest extends TestCase
      */
     private function withoutWarnings(callable $fn)
     {
-        set_error_handler(function ($no, $str) {
+        set_error_handler(function ($no, $str): void {
             $this->fail("Unexpected PHP error: $str");
         });
         try {

@@ -131,10 +131,10 @@ EOT;
         putenv(ConfigurationProvider::ENV_PORT);
         putenv(ConfigurationProvider::ENV_CLIENT_ID);
         $promise = call_user_func(ConfigurationProvider::env())->then(
-            function() {
+            function(): void {
                 $this->fail('Should have received a rejection.');
             },
-            function(ConfigurationException $e) {
+            function(ConfigurationException $e): void {
                 $this->assertStringStartsWith(
                     'Could not find environment variable CSM config',
                     $e->getMessage()
@@ -349,7 +349,7 @@ EOT;
         putenv('HOME=' . dirname($dir));
         $a = ConfigurationProvider::ini('custom');
         $b = ConfigurationProvider::ini();
-        $c = function () { $this->fail('Should not have called'); };
+        $c = function (): void { $this->fail('Should not have called'); };
         $provider = ConfigurationProvider::chain($a, $b, $c);
         /** @var ConfigurationInterface $result */
         $result = $provider()->wait();

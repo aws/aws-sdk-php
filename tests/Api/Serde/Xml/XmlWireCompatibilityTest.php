@@ -54,7 +54,7 @@ class XmlWireCompatibilityTest extends TestCase
      */
     private function withoutWarnings(callable $fn)
     {
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             $this->fail("Unexpected PHP error: {$errstr}");
         });
         try {

@@ -111,7 +111,7 @@ class DynamoDbClientTest extends TestCase
             new Result(),
         ];
         $attemptCount = 0;
-        $callback = function() use (&$attemptCount) {
+        $callback = function() use (&$attemptCount): void {
             $attemptCount++;
         };
         $handler = new MockHandler($queue, $callback, $callback);

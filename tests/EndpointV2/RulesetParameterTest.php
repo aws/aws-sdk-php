@@ -42,7 +42,7 @@ class RulesetParameterTest extends TestCase
             'Region has been deprecated since then. There is a new parameter.'
         );
 
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {

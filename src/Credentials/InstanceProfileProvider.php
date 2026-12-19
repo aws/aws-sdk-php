@@ -299,7 +299,7 @@ class InstanceProfileProvider
         return $fn($request, ['timeout' => $this->timeout])
             ->then(function (ResponseInterface $response): string {
                 return (string) $response->getBody();
-            })->otherwise(function (array $reason) {
+            })->otherwise(function (array $reason): void {
                 $reason = $reason['exception'];
                 if ($reason instanceof TransferException) {
                     throw $reason;

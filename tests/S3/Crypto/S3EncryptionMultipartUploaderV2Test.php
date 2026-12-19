@@ -395,7 +395,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
                     'Cipher' => 'gcm',
                 ],
                 '@KmsEncryptionContext' => [],
-                'before_initiate' => function($command) {
+                'before_initiate' => function($command): void {
                     $this->assertSame('foo', $command['Bucket']);
                     $this->assertSame('bar', $command['Key']);
                     $this->assertSame(
@@ -472,7 +472,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
             new Result(['Location' => self::TEST_URL]),
         ]);
         $list = $s3->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $this->assertStringContainsString(
                 'feat/s3-encrypt/' . S3EncryptionMultipartUploaderV2::CRYPTO_VERSION,
                 $req->getHeaderLine('User-Agent')
@@ -519,7 +519,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
         $list->appendSign(Middleware::tap(function(
                 CommandInterface $cmd,
                 RequestInterface $req
-            ) {
+            ): void {
                 if ($cmd->getName() === 'CreateMultipartUpload') {
                     $this->assertEquals(
                         [

@@ -84,10 +84,10 @@ EOT;
         $this->clearEnv();
         putenv(ConfigurationProvider::ENV_ENDPOINTS_TYPE);
         $promise = call_user_func(ConfigurationProvider::env())->then(
-            function () {
+            function (): void {
                 $this->fail('Should have received a rejection.');
             },
-            function (ConfigurationException $e) {
+            function (ConfigurationException $e): void {
                 $this->assertStringStartsWith(
                     'Could not find environment variable config',
                     $e->getMessage()
@@ -274,7 +274,7 @@ EOT;
         putenv('HOME=' . dirname($dir));
         $a = ConfigurationProvider::ini('custom', null);
         $b = ConfigurationProvider::ini();
-        $c = function () {
+        $c = function (): void {
             $this->fail('Should not have called');
         };
         $provider = ConfigurationProvider::chain($a, $b, $c);

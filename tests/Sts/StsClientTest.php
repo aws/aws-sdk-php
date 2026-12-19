@@ -247,7 +247,7 @@ class StsClientTest extends TestCase
             return $stsClient->assumeRoleWithSAMLAsync($params)
                 -> then(function (Result $result) use ($stsClient) {
                     return $stsClient->createCredentials($result);
-                }) -> otherwise(function (\RuntimeException $exception) {
+                }) -> otherwise(function (\RuntimeException $exception): void {
                     throw new CredentialsException(
                         "Error in retrieving assume role credentials.",
                         0,
@@ -356,7 +356,7 @@ class StsClientTest extends TestCase
             return $stsClient->getFederationTokenAsync($params)
                 -> then(function (Result $result) use ($stsClient) {
                     return $stsClient->createCredentials($result);
-                }) -> otherwise(function (\RuntimeException $exception) {
+                }) -> otherwise(function (\RuntimeException $exception): void {
                     throw new CredentialsException(
                         "Error in retrieving assume role credentials.",
                         0,

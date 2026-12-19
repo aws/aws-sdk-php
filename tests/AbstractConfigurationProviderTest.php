@@ -59,7 +59,7 @@ class AbstractConfigurationProviderTest extends TestCase
         $b = function () use ($expected): PromiseInterface {
             return Promise\Create::promiseFor($expected);
         };
-        $c = function () {
+        $c = function (): void {
             $this->fail('Should not have called');
         };
         $chained = call_user_func([$this->provider, 'chain'], $a, $b, $c);

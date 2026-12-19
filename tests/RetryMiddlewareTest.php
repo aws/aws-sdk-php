@@ -216,7 +216,7 @@ class RetryMiddlewareTest extends TestCase
                     return $res2;
                 },
             ],
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(
@@ -249,8 +249,8 @@ class RetryMiddlewareTest extends TestCase
                     return new Result();
                 },
             ],
-            function () use (&$called) { $called[] = func_get_args(); },
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); },
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(
@@ -277,8 +277,8 @@ class RetryMiddlewareTest extends TestCase
                     return new AwsException('foo', $command);
                 }
             ],
-            function () use (&$called) { $called[] = func_get_args(); },
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); },
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(
@@ -303,8 +303,8 @@ class RetryMiddlewareTest extends TestCase
         $res1 = new Result();
         $mock = new MockHandler(
             [$res1],
-            function () use (&$called) { $called[] = func_get_args(); },
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); },
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(

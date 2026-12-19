@@ -236,7 +236,7 @@ class RestJsonSerializerTest extends TestCase
                     'PathSegmentShape'  => ['type' => 'string'],
                 ]
             ],
-            function () {}
+            function (): void {}
         );
     }
 
@@ -1074,7 +1074,7 @@ class RestJsonSerializerTest extends TestCase
         $this->addMockResults($client, [new Result([])]);
 
         $client->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expected, $description) {
+            Middleware::tap(function ($cmd, $req) use ($expected, $description): void {
                 $this->assertEquals(
                     $expected,
                     $req->getRequestTarget(),
@@ -1207,7 +1207,7 @@ class RestJsonSerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
     }
 
@@ -1277,7 +1277,7 @@ class RestJsonSerializerTest extends TestCase
                     'String' => ['type' => 'string']
                 ]
             ],
-            function () {
+            function (): void {
             }
         );
     }
@@ -1329,7 +1329,7 @@ class RestJsonSerializerTest extends TestCase
                     'Timestamp' => ['type' => 'timestamp'],
                 ]
             ],
-            function () {}
+            function (): void {}
         );
 
         $serializer = new RestJsonSerializer($service, 'https://foo.com');

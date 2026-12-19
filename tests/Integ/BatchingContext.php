@@ -115,10 +115,10 @@ class BatchingContext implements
             'table' => self::$resource,
             'batch_size' => $batchSize,
             'pool_size' => $poolSize,
-            'before' => function () {
+            'before' => function (): void {
                 $this->flushCount++;
             },
-            'error' => function (AwsException $e) {
+            'error' => function (AwsException $e): void {
                 trigger_error($e->getMessage(), E_USER_WARNING);
             }
         ]);

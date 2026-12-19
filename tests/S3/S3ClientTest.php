@@ -528,7 +528,7 @@ class S3ClientTest extends TestCase
 
         $agg = [];
         $client->deleteMatchingObjects('bucket', 'foo/bar/', '/^foo\/bar\/[a-z]+$/', [
-            'before' => function ($cmd) use (&$agg) {
+            'before' => function ($cmd) use (&$agg): void {
                 foreach ($cmd['Delete']['Objects'] as $k) {
                     $agg[] = $k['Key'];
                 }
@@ -1004,7 +1004,7 @@ EOXML;
         $client->getObjectAsync([
             'Bucket' => 'bucket',
             'Key' => 'key'
-        ])->otherwise(function () {})->wait();
+        ])->otherwise(function (): void {})->wait();
 
         $this->assertSame(1, $retryCount);
     }
@@ -1321,7 +1321,7 @@ EOXML;
             'region' => 'us-east-1',
             'credentials' => ['key' => 'ALICE', 'secret' => 's'],
             'retries' => ['mode' => 'standard', 'max_attempts' => 3],
-            's3_express_identity_provider' => function ($command) use (&$calls) {
+            's3_express_identity_provider' => function ($command) use (&$calls): void {
                 $calls++;
                 throw new S3Exception(
                     'slow',
@@ -1329,7 +1329,7 @@ EOXML;
                     ['code' => 'SlowDown', 'response' => new Response(503)]
                 );
             },
-            'http_handler' => function (RequestInterface $r) {
+            'http_handler' => function (RequestInterface $r): void {
                 $this->fail('No request should be sent');
             }
         ]);
@@ -1656,7 +1656,7 @@ EOXML;
     {
         $client = new S3Client($options);
         $client->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($host) {
+            Middleware::tap(function ($cmd, $req) use ($host): void {
                 $this->assertEquals($host, $req->getUri()->getHost());
             })
         );
@@ -2303,7 +2303,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('listObjects', ['Bucket' => 'foo', 'Prefix' => '/']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('foo.s3.amazonaws.com', $req->getUri()->getHost());
                 $this->assertSame('/?prefix=%2F&encoding-type=url', $req->getRequestTarget());
             })
@@ -2317,7 +2317,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('listObjects', ['Bucket' => 'foo', 'Prefix' => '/']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('foo.test.com', $req->getUri()->getHost());
                 $this->assertSame('/?prefix=%2F&encoding-type=url', $req->getRequestTarget());
             })
@@ -2331,7 +2331,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('listObjectsV2', ['Bucket' => 'foo']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('/', $req->getUri()->getPath());
                 $this->assertSame('list-type=2', $req->getUri()->getQuery());
             })
@@ -2361,7 +2361,7 @@ EOXML;
     #[DataProvider('addMD5Provider')]
     public function testAddContentMd5EmitsDeprecationNotice($options, $operation)
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);
@@ -2384,7 +2384,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('getObject', ['Bucket' => 'foo', 'Key' => $key]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expectedUri) {
+            Middleware::tap(function ($cmd, $req) use ($expectedUri): void {
                 $this->assertSame($expectedUri, (string) $req->getUri());
             })
         );
@@ -2409,7 +2409,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('getObject', ['Bucket' => 'bucket', 'Key' => $key]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expectedUri) {
+            Middleware::tap(function ($cmd, $req) use ($expectedUri): void {
                 $this->assertSame($expectedUri, (string) $req->getUri());
             })
         );
@@ -2467,7 +2467,7 @@ EOXML;
 
     public function testEmitsWarningWhenExpiresUnparseable()
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);
@@ -2604,7 +2604,7 @@ EOXML;
             'Policy' => 'policy'
         ]);
         $command->getHandlerList()->appendBuild(
-            Middleware::tap(function ($cmd, RequestInterface $request) {
+            Middleware::tap(function ($cmd, RequestInterface $request): void {
                 $this->assertFalse($request->hasHeader('Content-MD5'));
                 $this->assertSame('8H0FFg==', $request->getHeaderLine('x-amz-checksum-crc32'));
             })
@@ -2619,7 +2619,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand($operation, $args);
         $command->getHandlerList()->appendBuild(
-            Middleware::tap(function ($cmd, RequestInterface $request) use ($hashAdded, $hashValue) {
+            Middleware::tap(function ($cmd, RequestInterface $request) use ($hashAdded, $hashValue): void {
                 $this->assertSame($hashAdded, $request->hasHeader('x-amz-content-sha256'));
                 $this->assertEquals($hashValue, $request->getHeaderLine('x-amz-content-sha256'));
             })
@@ -2669,7 +2669,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand($operation, $operationArgs);
         $command->getHandlerList()->appendBuild(
-            Middleware::tap(function ($cmd, RequestInterface $request) use ($headerAdded, $headerValue, $operationArgs) {
+            Middleware::tap(function ($cmd, RequestInterface $request) use ($headerAdded, $headerValue, $operationArgs): void {
                 $checksumName = $operationArgs['ChecksumAlgorithm'] ?? "crc32";
                 if ($headerAdded) {
                     $this->assertTrue($request->hasHeader("x-amz-checksum-{$checksumName}"));
@@ -3044,7 +3044,7 @@ EOXML;
                 &$checksumMiddlewareCalls,
                 $checksumHeader,
                 $checksumValue
-            ) {
+            ): void {
                 $this->assertTrue($req->hasHeader($checksumHeader));
                 $this->assertEquals($checksumValue, $req->getHeaderLine($checksumHeader));
                 $checksumMiddlewareCalls++;

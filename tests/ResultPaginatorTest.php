@@ -55,7 +55,7 @@ class ResultPaginatorTest extends TestCase
         $this->addMockResults(
             $client,
             $results,
-            function () use (&$requestCount) {
+            function () use (&$requestCount): void {
                 $requestCount++;
             }
         );
@@ -89,7 +89,7 @@ class ResultPaginatorTest extends TestCase
         $paginator = $client->getPaginator('ListTables', []);
 
         $tables = [];
-        $lastResult = $paginator->each(function (Result $result) use (&$tables) {
+        $lastResult = $paginator->each(function (Result $result) use (&$tables): void {
             $tables = array_merge($tables, $result['TableNames']);
         })->wait();
 
@@ -203,7 +203,7 @@ class ResultPaginatorTest extends TestCase
             new Result(['LastToken' => 'b2', 'TableNames' => []]),
             new Result(['LastToken' => 'b2', 'TableNames' => ['c3']]),
             new Result(['TableNames' => ['d4']]),
-        ], function () use (&$requestCount) {
+        ], function () use (&$requestCount): void {
             $requestCount++;
         });
 
@@ -446,7 +446,7 @@ class ResultPaginatorTest extends TestCase
         $this->addMockResults(
             $client,
             $results,
-            function () use (&$requestCount) {
+            function () use (&$requestCount): void {
                 $requestCount++;
             }
         );
@@ -483,7 +483,7 @@ class ResultPaginatorTest extends TestCase
         ]);
 
         $events = [];
-        $lastResult = $paginator->each(function (Result $page) use (&$events) {
+        $lastResult = $paginator->each(function (Result $page) use (&$events): void {
             $events[] = $page['events'];
         })->wait();
 

@@ -58,14 +58,14 @@ class AwsClientTest extends TestCase
     public function testHasGetters()
     {
         $config = [
-            'handler'      => function () {},
+            'handler'      => function (): void {},
             'credentials'  => new Credentials('foo', 'bar'),
             'region'       => 'foo',
             'endpoint'     => 'http://us-east-1.foo.amazonaws.com',
-            'serializer'   => function () {},
+            'serializer'   => function (): void {},
             'api_provider' => $this->getApiProvider(),
             'service'      => 'foo',
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest'
         ];
 
@@ -106,7 +106,7 @@ class AwsClientTest extends TestCase
     {
         $this->expectExceptionMessage("Error executing \"foo\" on \"http://us-east-1.foo.amazonaws.com/\"; AWS HTTP error:\nBaz Bar!");
         $this->expectException(S3Exception::class);
-        $parser = function () {};
+        $parser = function (): void {};
         $errorParser = new JsonRpcErrorParser();
         $h = new WrappedHttpHandler(
             function (): RejectedPromise {
@@ -741,7 +741,7 @@ EOT
         $this->assertTrue($client->getConfig('configured_signature_version'));
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             foreach (['Authorization', 'X-Amz-Date'] as $signatureHeader) {
                 $this->assertFalse($req->hasHeader($signatureHeader));
             }
@@ -927,7 +927,7 @@ EOT
             'region'       => 'foo',
             'service'      => 'foo',
             'api_provider' => $apiProvider,
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest'
         ]);
     }
@@ -960,7 +960,7 @@ EOT
             'region'       => 'foo',
             'service'      => 'foo',
             'api_provider' => $apiProvider,
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest'
         ]);
     }
@@ -993,7 +993,7 @@ EOT
         $client = $this->generateTestClient($service);
         $list = $client->getHandlerList();
         $list->setHandler(new MockHandler([new Result()]));
-        $list->appendSign(Middleware::tap(function ($cmd, $req) {
+        $list->appendSign(Middleware::tap(function ($cmd, $req): void {
             $this->assertTrue($req->hasHeader('x-amzn-query-mode'));
             $this->assertEquals("true", $req->getHeaderLine('x-amzn-query-mode'));
         }));
@@ -1025,7 +1025,7 @@ EOT
     ): void
     {
 
-        $service = new Service($definition, function () {});
+        $service = new Service($definition, function (): void {});
         $client = new AwsClient([
             'service'      => 'TestService',
             'api_provider' => function () use ($service) {
@@ -1402,7 +1402,7 @@ EOT
             'region'       => 'foo',
             'service'      => 'foo',
             'api_provider' => $apiProvider,
-            'error_parser' => function () {},
+            'error_parser' => function (): void {},
             'version'      => 'latest',
         ]);
     }

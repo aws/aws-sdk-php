@@ -93,7 +93,7 @@ class QueryParamBuilderTest extends TestCase
 
     private function build(callable $builder, array $args): array
     {
-        set_error_handler(function ($no, $str) {
+        set_error_handler(function ($no, $str): void {
             throw new \ErrorException($str, 0, $no);
         });
         try {

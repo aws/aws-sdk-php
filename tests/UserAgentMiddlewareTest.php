@@ -122,7 +122,7 @@ class UserAgentMiddlewareTest extends TestCase
         $middleware = $handler(function (
             CommandInterface $command,
             RequestInterface $request
-        ) {
+        ): void {
             $userAgent = $request->getHeaderLine('User-Agent');
 
             $this->assertNotEmpty($userAgent);
@@ -144,7 +144,7 @@ class UserAgentMiddlewareTest extends TestCase
         $middleware = $handler(function (
             CommandInterface $command,
             RequestInterface $request
-        ) use ($expected) {
+        ) use ($expected): void {
             if (empty($expected)) {
                 $this->markTestSkipped('Expected value is empty');
             }
@@ -259,7 +259,7 @@ class UserAgentMiddlewareTest extends TestCase
         $middleware = $handler(function (
             CommandInterface $command,
             RequestInterface $request
-        ) {
+        ): void {
             $userAgent = $request->getHeaderLine('User-Agent');
             $pattern = "aws-sdk-php/" . Sdk::VERSION;
 
@@ -395,7 +395,7 @@ class UserAgentMiddlewareTest extends TestCase
      */
     public function testUserAgentCaptureS3CryptoV1Metric()
     {
-        set_error_handler(function ($errno, $errstr) {}, E_USER_WARNING);
+        set_error_handler(function ($errno, $errstr): void {}, E_USER_WARNING);
         try {
             $kms = $this->getTestKmsClient();
             $list = $kms->getHandlerList();
@@ -471,7 +471,7 @@ class UserAgentMiddlewareTest extends TestCase
      */
     public function testUserAgentCaptureS3CryptoV2Metric()
     {
-        set_error_handler(function ($errno, $errstr) {}, E_USER_WARNING);
+        set_error_handler(function ($errno, $errstr): void {}, E_USER_WARNING);
         try {
             $kms = $this->getTestKmsClient();
             $list = $kms->getHandlerList();

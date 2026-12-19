@@ -22,7 +22,7 @@ class MachineLearningClientTest extends TestCase
             'version' => 'latest'
         ]);
         $this->addMockResults($client, [[]]);
-        $client->getHandlerList()->appendSign(Middleware::tap(function ($c, $r) use (&$command, &$request) {
+        $client->getHandlerList()->appendSign(Middleware::tap(function ($c, $r) use (&$command, &$request): void {
             $command = $c; $request = $r;
         }));
         $client->predict([
