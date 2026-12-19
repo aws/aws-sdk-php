@@ -997,9 +997,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
         $resumeFileRegex = $destinationFilePath . "*.resume";
         $matchResumeFile = glob($resumeFileRegex);
 
-        Assert::assertFalse(
-            empty($matchResumeFile),
-        );
+        Assert::assertNotEmpty($matchResumeFile);
     }
 
     /**

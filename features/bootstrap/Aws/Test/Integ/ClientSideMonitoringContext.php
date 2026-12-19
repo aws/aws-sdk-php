@@ -282,7 +282,7 @@ class ClientSideMonitoringContext
                 array_keys($this->testData['defaults']['optionalEventFields'][$actualEvent['Type']])
             );
             foreach ($actualEvent as $key => $value) {
-                Assert::assertTrue(in_array($key, $allowedFields));
+                Assert::assertContainsEquals($key, $allowedFields);
                 if (in_array($key, $this->testData['defaults']['optionalEventFields'][$actualEvent['Type']])) {
                     $this->validateEventValue(
                         $this->testData['defaults']['optionalEventFields'][$actualEvent['Type']],
