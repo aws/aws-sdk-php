@@ -42,13 +42,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     /** @var bool */
     private bool $temporaryFileCreated;
 
-    /**
-     * @param string $destination
-     * @param bool $failsWhenDestinationExists
-     * @param bool $resumeEnabled
-     * @param string|null $temporaryFilePath
-     * @param int|null $fixedPartSize
-     */
     public function __construct(
         string $destination,
         bool $failsWhenDestinationExists,
@@ -84,8 +77,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $context
-     *
      * @return void
      */
     public function transferInitiated(array $context): void
@@ -126,8 +117,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $context
-     *
      * @return bool
      */
     public function bytesTransferred(array $context): bool
@@ -154,8 +143,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $context
-     *
      * @return void
      */
     public function transferComplete(array $context): void
@@ -165,8 +152,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $context
-     *
      * @return void
      */
     public function transferFail(array $context): void
@@ -177,8 +162,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $response
-     *
      * @return void
      */
     public function initializeDestination(array $response): void
@@ -191,8 +174,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $response
-     *
      * @return bool
      */
     private function writePartToDestinationHandle(array $response): bool
@@ -394,8 +375,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param int $size
-     *
      * @return void
      */
     private function createTruncatedFile(int $size): void
@@ -446,8 +425,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $context
-     *
      * @return void
      */
     private function cleanupAfterFailure(array $context): void

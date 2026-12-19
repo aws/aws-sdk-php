@@ -29,10 +29,6 @@ final class TransferProgressSnapshotTest extends TestCase
     }
 
     /**
-     * @param int $transferredBytes
-     * @param int $totalBytes
-     * @param float $expectedRatio
-     *
      * @return void
      */
     #[DataProvider('ratioTransferredProvider')]

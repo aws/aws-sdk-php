@@ -179,8 +179,6 @@ final class ResumableDownload extends AbstractResumableTransfer
     }
 
     /**
-     * @param string $filePath
-     *
      * @return self
      */
     public static function fromFile(string $filePath): self
@@ -255,8 +253,6 @@ final class ResumableDownload extends AbstractResumableTransfer
     }
 
     /**
-     * @param string|null $filePath
-     *
      * @return void
      */
     public function toFile(?string $filePath = null): void

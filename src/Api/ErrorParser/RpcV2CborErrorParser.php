@@ -22,9 +22,6 @@ final class RpcV2CborErrorParser extends AbstractRpcV2ErrorParser
 
     use RpcV2ParserTrait;
 
-    /**
-     * @param Service|null $api
-     */
     public function __construct(?Service $api = null)
     {
         $this->decoder = new CborDecoder();
@@ -32,9 +29,6 @@ final class RpcV2CborErrorParser extends AbstractRpcV2ErrorParser
     }
 
     /**
-     * @param ResponseInterface $response
-     * @param StructureShape $member
-     *
      * @return array
      * @throws \Exception
      */
@@ -50,9 +44,6 @@ final class RpcV2CborErrorParser extends AbstractRpcV2ErrorParser
     }
 
     /**
-     * @param StreamInterface $body
-     * @param ResponseInterface $response
-     *
      * @return mixed
      */
     protected function parseBody(

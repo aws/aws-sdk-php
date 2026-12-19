@@ -35,7 +35,6 @@ class ApiCallAttemptMonitoringMiddlewareTest extends TestCase
     /**
      * Used to get non-public methods for testing
      *
-     * @param $name
      * @return \ReflectionMethod
      * @throws \ReflectionException
      */

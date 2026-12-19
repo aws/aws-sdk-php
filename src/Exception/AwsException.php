@@ -41,7 +41,6 @@ class AwsException extends \RuntimeException implements
 
     /**
      * @param string $message Exception message
-     * @param CommandInterface $command
      * @param array $context Exception context
      * @param Throwable|null $previous Previous exception (if any)
      */
@@ -220,8 +219,6 @@ class AwsException extends \RuntimeException implements
 
     /**
      * Replace the transfer information associated with an exception.
-     *
-     * @param array $info
      */
     public function setTransferInfo(array $info)
     {

@@ -15,11 +15,6 @@ final class ResumeUploadRequest
     /** @var AbstractTransferListener|null */
     private ?AbstractTransferListener $progressTracker;
 
-    /**
-     * @param ResumableUpload|string $resumableUpload
-     * @param array $listeners
-     * @param AbstractTransferListener|null $progressTracker
-     */
     public function __construct(
         string|ResumableUpload $resumableUpload,
         array $listeners = [],

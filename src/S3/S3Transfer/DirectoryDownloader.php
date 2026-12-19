@@ -40,10 +40,7 @@ final class DirectoryDownloader implements PromisorInterface
     private DownloadDirectoryRequest $downloadDirectoryRequest;
 
     /**
-     * @param S3ClientInterface $s3Client
-     * @param array $config
      * @param Closure $downloadFile A closure that receives (S3ClientInterface, DownloadFileRequest) and returns PromiseInterface
-     * @param DownloadDirectoryRequest $downloadDirectoryRequest
      */
     public function __construct(
         S3ClientInterface $s3Client,
@@ -180,16 +177,6 @@ final class DirectoryDownloader implements PromisorInterface
     }
 
     /**
-     * @param iterable $objects
-     * @param array $config
-     * @param string $destinationDirectory
-     * @param string $sourceBucket
-     * @param string|null $s3Prefix
-     * @param callable|null $downloadObjectRequestModifier
-     * @param callable|null $failurePolicyCallback
-     * @param DirectoryTransferProgressAggregator $aggregator
-     * @param array $singleObjectListeners
-     *
      * @return \Generator
      * @throws Throwable
      */
@@ -303,9 +290,6 @@ final class DirectoryDownloader implements PromisorInterface
     }
 
     /**
-     * @param string $bucket
-     * @param string $key
-     *
      * @return string
      */
     private static function formatAsS3URI(string $bucket, string $key): string
@@ -314,9 +298,6 @@ final class DirectoryDownloader implements PromisorInterface
     }
 
     /**
-     * @param string $sink
-     * @param string $objectKey
-     *
      * @return bool
      */
     private function resolvesOutsideTargetDirectory(
@@ -348,10 +329,6 @@ final class DirectoryDownloader implements PromisorInterface
     }
 
     /**
-     * @param string $bucket
-     * @param string $destinationDirectory
-     * @param string|null $s3Prefix
-     *
      * @return string
      */
     private function buildDirectoryIdentifier(

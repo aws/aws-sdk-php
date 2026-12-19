@@ -40,10 +40,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
     /**
      * Tests range get multipart downloader.
      *
-     * @param string $objectKey
-     * @param int $objectSizeInBytes
-     * @param int $targetPartSize
-     *
      * @return void
      */
     #[DataProvider('rangeGetMultipartDownloaderProvider')]
@@ -227,10 +223,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
 
     /**
      * Test IfMatch is properly called in each part get operation.
-     *
-     * @param int $objectSizeInBytes
-     * @param int $targetPartSize
-     * @param string $eTag
      *
      * @return void
      */

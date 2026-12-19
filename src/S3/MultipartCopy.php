@@ -134,9 +134,7 @@ class MultipartCopy extends AbstractUploadManager
      * - display_progress: (boolean) Set true to track status in 1/8th increments
      *   for upload.
      *
-     * @param S3ClientInterface $client
      * @param string|array      $source
-     * @param array             $config
      */
     public function __construct(
         S3ClientInterface $client,
@@ -304,7 +302,6 @@ class MultipartCopy extends AbstractUploadManager
     /**
      * Yields UploadPartCopy commands for parts not yet uploaded.
      *
-     * @param callable $resultHandler
      * @return \Generator
      */
     protected function getUploadCommands(callable $resultHandler)
@@ -377,7 +374,6 @@ class MultipartCopy extends AbstractUploadManager
     }
 
     /**
-     * @param ResultInterface $result
      * @return string
      */
     protected function extractETag(ResultInterface $result)
@@ -487,7 +483,6 @@ class MultipartCopy extends AbstractUploadManager
      * (tags/annotations). Only user-provided versionId is attached to
      * UploadPartCopy requests.
      *
-     * @param ResultInterface $r
      * @return void
      */
     private function captureSourceIdentifiers(ResultInterface $r): void
@@ -677,8 +672,6 @@ class MultipartCopy extends AbstractUploadManager
      * tags_directive is COPY (use $this->sourceTags) or REPLACE (use caller-
      * supplied params['Tagging']).
      *
-     * @param string      $tagsDirective
-     * @param string|null $destVersionId
      * @return \Generator
      */
     private function writeDestinationTags(
@@ -732,8 +725,6 @@ class MultipartCopy extends AbstractUploadManager
      * Promise\Each::ofLimitAll over a generator: each step is invoked only
      * when a concurrency slot opens, bounding in-flight requests.
      *
-     * @param string|null $destETag
-     * @param string|null $destVersionId
      * @return \Generator
      * @throws MultipartCopyAnnotationException
      */
@@ -800,7 +791,6 @@ class MultipartCopy extends AbstractUploadManager
      * Single-annotation PutObjectAnnotation with exponential
      * backoff + jitter. Delay is set on the command via `@http.delay`.
      *
-     * @param array $baseParams
      * @return PromiseInterface
      */
     private function putAnnotationWithRetries(array $baseParams): PromiseInterface

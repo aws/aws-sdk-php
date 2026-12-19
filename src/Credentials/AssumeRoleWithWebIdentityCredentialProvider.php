@@ -198,8 +198,6 @@ class AssumeRoleWithWebIdentityCredentialProvider
     /**
      * @internal
      *
-     * @param string|null $region
-     *
      * @return StsClient
      */
     public static function createDefaultStsClient(

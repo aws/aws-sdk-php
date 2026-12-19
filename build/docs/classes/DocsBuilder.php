@@ -379,9 +379,6 @@ EOT;
     }
 
     /**
-     * @param string $name
-     * @param string $html
-     *
      * @return void
      */
     private function updateMetadata(string $name, string &$html): void
@@ -419,8 +416,6 @@ EOT;
     }
 
     /**
-     * @param string $outputDir
-     *
      * @return void
      */
     public function updateMetadataInFiles(string $outputDir): void

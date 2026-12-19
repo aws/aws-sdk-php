@@ -8,10 +8,6 @@ final class DownloadResult extends Result
 {
     private readonly mixed $downloadDataResult;
 
-    /**
-     * @param mixed $downloadDataResult
-     * @param array $data
-     */
     public function __construct(
         mixed $downloadDataResult,
         array $data = []

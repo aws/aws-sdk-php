@@ -29,11 +29,6 @@ final class SingleProgressTrackerTest extends TestCase
     }
 
     /**
-     * @param ProgressBarInterface $progressBar
-     * @param mixed $output
-     * @param bool $clear
-     * @param TransferProgressSnapshot $snapshot
-     *
      * @return void
      */
     #[DataProvider('customInitializationProvider')]
@@ -86,10 +81,6 @@ final class SingleProgressTrackerTest extends TestCase
     }
 
     /**
-     * @param ProgressBarInterface $progressBar
-     * @param callable $eventInvoker
-     * @param array $expectedOutputs
-     *
      * @return void
      */
     #[DataProvider('singleProgressTrackingProvider')]

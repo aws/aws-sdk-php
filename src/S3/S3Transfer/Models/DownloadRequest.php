@@ -34,7 +34,6 @@ final class DownloadRequest extends AbstractTransferRequest
      * @param string|array|null $source The object to be downloaded from S3.
      * It can be either a string with a S3 URI or an array with a Bucket and Key
      * properties set.
-     * @param array $downloadRequestArgs
      * @param array $config The configuration to be used for this operation:
      *  - multipart_download_type: (string, optional)
      *    Overrides the resolved value from the transfer manager config.
@@ -55,9 +54,7 @@ final class DownloadRequest extends AbstractTransferRequest
      *    location to be generated. If specified the file name must end in `.resume`
      *    otherwise it will be added automatically. The destination and temporary
      *    download files must be contained by this file's directory.
-     * @param AbstractDownloadHandler|null $downloadHandler
      * @param AbstractTransferListener[]|null $listeners
-     * @param AbstractTransferListener|null $progressTracker
      */
     public function __construct(
         string|array|null $source,
@@ -78,9 +75,6 @@ final class DownloadRequest extends AbstractTransferRequest
     }
 
     /**
-     * @param DownloadRequest $downloadRequest
-     * @param FileDownloadHandler $downloadHandler
-     *
      * @return self
      */
     public static function fromDownloadRequestAndDownloadHandler(

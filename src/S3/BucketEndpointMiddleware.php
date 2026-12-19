@@ -23,9 +23,6 @@ class BucketEndpointMiddleware
     /**
      * Create a middleware wrapper function.
      *
-     * @param bool $useEndpointV2
-     * @param string|null $endpoint
-     *
      * @return callable
      */
     public static function wrap(
@@ -62,9 +59,6 @@ class BucketEndpointMiddleware
     }
 
     /**
-     * @param string $path
-     * @param string $bucket
-     *
      * @return string
      */
     private function removeBucketFromPath(string $path, string $bucket): string
@@ -78,9 +72,6 @@ class BucketEndpointMiddleware
     }
 
     /**
-     * @param RequestInterface $request
-     * @param CommandInterface $command
-     *
      * @return RequestInterface
      */
     private function modifyRequest(

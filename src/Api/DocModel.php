@@ -12,8 +12,6 @@ class DocModel
     private $docs;
 
     /**
-     * @param array $docs
-     *
      * @throws \RuntimeException
      */
     public function __construct(array $docs)

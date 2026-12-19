@@ -22,7 +22,6 @@ abstract class AbstractResumableTransfer
     protected array $currentSnapshot;
 
     /**
-     * @param string $resumeFilePath
      * @param array $requestArgs The request arguments used for the transfer
      * @param array $config The config used in the request
      * @param array $currentSnapshot The current progress snapshot
@@ -105,8 +104,6 @@ abstract class AbstractResumableTransfer
     }
 
     /**
-     * @param string|null $filePath
-     *
      * @return void
      */
     public function deleteResumeFile(?string $filePath = null): void
@@ -178,7 +175,6 @@ abstract class AbstractResumableTransfer
     /**
      * Check if a file path is a valid resume file.
      *
-     * @param string $filePath
      * @return bool
      */
     public static function isResumeFile(string $filePath): bool

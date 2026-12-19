@@ -16,7 +16,6 @@ class StreamRequestPayloadMiddleware
     /**
      * Create a middleware wrapper function
      *
-     * @param Service $service
      * @return \Closure
      */
     public static function wrap(Service $service)

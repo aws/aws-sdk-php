@@ -51,8 +51,6 @@ trait CipherBuilderTrait
      * Performs a reverse lookup to get the openssl_* cipher name from the
      * AESName passed in from the MetadataEnvelope.
      *
-     * @param $aesName
-     *
      * @return string
      *
      * @internal

@@ -35,8 +35,6 @@ class PerformanceContext implements Context, SnippetAcceptingContext
 
     /**
      * @BeforeScenario @streaming
-     *
-     * @param BeforeScenarioScope $scope
      */
     public function setUp(BeforeScenarioScope $scope)
     {
@@ -45,8 +43,6 @@ class PerformanceContext implements Context, SnippetAcceptingContext
 
     /**
      * @AfterScenario @streaming
-     *
-     * @param AfterScenarioScope $scope
      */
     public function cleanUpFile(AfterScenarioScope $scope)
     {

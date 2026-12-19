@@ -120,8 +120,6 @@ class HandlerList implements \Countable
      * should have been added with a name in order to
      * use this method.
      *
-     * @param string $name
-     *
      * @return bool
      */
     public function hasMiddleware(string $name): bool
@@ -334,11 +332,6 @@ class HandlerList implements \Countable
 
     /**
      * Splices a function into the middleware list at a specific position.
-     *
-     * @param          $findName
-     * @param          $withName
-     * @param callable $middleware
-     * @param          $before
      */
     private function splice($findName, $withName, callable $middleware, $before)
     {

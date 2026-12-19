@@ -29,8 +29,6 @@ class S3EncryptionContext implements Context, SnippetAcceptingContext
 
     /**
      * @BeforeScenario
-     *
-     * @param BeforeScenarioScope $scope
      */
     public function setUp(BeforeScenarioScope $scope)
     {

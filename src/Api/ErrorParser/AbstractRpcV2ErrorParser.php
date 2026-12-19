@@ -19,9 +19,6 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
     private const HEADER_REQUEST_ID = 'x-amzn-requestid';
 
     /**
-     * @param ResponseInterface $response
-     * @param CommandInterface|null $command
-     *
      * @return array
      */
     public function __invoke(
@@ -41,9 +38,6 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
     }
 
     /**
-     * @param ResponseInterface $response
-     * @param StructureShape $member
-     *
      * @return array
      */
     abstract protected function payload(
@@ -52,9 +46,6 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
     ): array;
 
     /**
-     * @param StreamInterface $body
-     * @param ResponseInterface $response
-     *
      * @return mixed
      */
     abstract protected function parseBody(
@@ -63,8 +54,6 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
     ): mixed;
 
     /**
-     * @param ResponseInterface $response
-     *
      * @return array
      */
     private function parseError(ResponseInterface $response): array
@@ -116,8 +105,6 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
     /**
      * Parse AWS Query Compatible error from header
      *
-     * @param ResponseInterface $response
-     *
      * @return array|null Returns ['code' => string, 'type' => string] or null
      */
     private function parseQueryCompatibleHeader(ResponseInterface $response): ?array
@@ -136,7 +123,6 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
     /**
      * Extract error code from raw error string containing # and/or : delimiters
      *
-     * @param string $rawErrorCode
      * @return string
      */
     private function extractErrorCode(string $rawErrorCode): string

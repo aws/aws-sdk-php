@@ -103,7 +103,6 @@ class ShapeMap implements \ArrayAccess
     }
 
     /**
-     * @param mixed $offset
      * @return bool
      */
     public function offsetExists(mixed $offset): bool
@@ -112,7 +111,6 @@ class ShapeMap implements \ArrayAccess
     }
 
     /**
-     * @param mixed $offset
      * @return mixed
      */
     public function offsetGet(mixed $offset): mixed
@@ -121,8 +119,6 @@ class ShapeMap implements \ArrayAccess
     }
 
     /**
-     * @param mixed $offset
-     * @param mixed $value
      * @throws \BadMethodCallException
      */
     public function offsetSet(mixed $offset, mixed $value): void
@@ -133,7 +129,6 @@ class ShapeMap implements \ArrayAccess
     }
 
     /**
-     * @param mixed $offset
      * @throws \BadMethodCallException
      */
     public function offsetUnset(mixed $offset): void

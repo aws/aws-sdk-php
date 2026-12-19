@@ -129,10 +129,6 @@ class CommandPool implements PromisorInterface
      * Adds an onFulfilled or onRejected callback that aggregates results into
      * an array. If a callback is already present, it is replaced with the
      * composed function.
-     *
-     * @param array $config
-     * @param       $name
-     * @param array $results
      */
     private static function cmpCallback(array &$config, $name, array &$results)
     {

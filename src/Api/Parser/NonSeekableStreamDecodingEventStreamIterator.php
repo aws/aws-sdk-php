@@ -16,8 +16,6 @@ class NonSeekableStreamDecodingEventStreamIterator extends DecodingEventStreamIt
 
     /**
      * NonSeekableStreamDecodingEventStreamIterator constructor.
-     *
-     * @param StreamInterface $stream
      */
     public function __construct(StreamInterface $stream)
     {

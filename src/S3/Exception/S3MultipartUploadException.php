@@ -66,8 +66,6 @@ class S3MultipartUploadException extends \Aws\Exception\MultipartUploadException
 
     /**
      * Collect file path information when accessible. (Bucket, Key)
-     *
-     * @param CommandInterface $cmd
      */
     private function collectPathInfo(CommandInterface $cmd)
     {

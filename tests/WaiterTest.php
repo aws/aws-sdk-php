@@ -595,11 +595,6 @@ EOXML;
     /**
      * Creates a test waiter.
      *
-     * @param array $acceptors
-     * @param string $operation
-     * @param array $commandArgs
-     * @param AwsClientInterface $client
-     *
      * @return Waiter
      */
     private function getTestWaiter(

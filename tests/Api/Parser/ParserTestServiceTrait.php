@@ -15,9 +15,6 @@ trait ParserTestServiceTrait
     /**
      * Creates a service for the test
      *
-     * @param Service $service
-     * @param mixed $content
-     *
      * @return AwsClient
      */
     private function generateTestClient(
@@ -48,8 +45,6 @@ trait ParserTestServiceTrait
 
     /**
      * Creates a service for the test
-     *
-     * @param string $protocol
      *
      * @return Service
      */

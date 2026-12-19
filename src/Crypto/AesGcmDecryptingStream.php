@@ -33,7 +33,6 @@ class AesGcmDecryptingStream implements AesStreamInterface
     private $stream;
 
     /**
-     * @param StreamInterface $cipherText
      * @param string $key
      * @param string $initializationVector
      * @param string $tag

@@ -53,8 +53,6 @@ final class Partition implements ArrayAccess, PartitionInterface
      * - `services`: (array, required) A map of service endpoint prefix name
      *   (the value found in a hostname) to information about the service.
      *
-     * @param array $definition
-     *
      * @throws Iae if any required options are missing
      */
     public function __construct(array $definition)
@@ -270,7 +268,6 @@ final class Partition implements ArrayAccess, PartitionInterface
     }
 
     /**
-     * @param $region
      * @return bool
      */
     private function isFipsEndpointUsed($region)
@@ -279,8 +276,6 @@ final class Partition implements ArrayAccess, PartitionInterface
     }
 
     /**
-     * @param array $options
-     * @param array $data
      * @return array
      */
     private function getVariant(array $options, array $data)

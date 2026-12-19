@@ -660,10 +660,6 @@ EOT
         ];
     }
 
-    /**
-     * @param $array
-     * @param $expected
-     */
     #[DataProvider('isAssociativeProvider')]
     public function testIsAssociative($array, $expected)
     {

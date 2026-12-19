@@ -12,7 +12,6 @@ trait EventStreamMessageTrait
     /**
      * Encodes one header.
      *
-     * @param string $name
      * @param int $type the header value type byte
      * @param string $value the encoded value
      *
@@ -25,9 +24,6 @@ trait EventStreamMessageTrait
 
     /**
      * Frames one message from encoded headers and a payload.
-     *
-     * @param string $headers
-     * @param string $payload
      *
      * @return string
      */
@@ -43,7 +39,6 @@ trait EventStreamMessageTrait
      * Frames one message whose headers are all strings.
      *
      * @param array $headers header name => string value
-     * @param string $payload
      *
      * @return string
      */

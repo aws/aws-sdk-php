@@ -65,15 +65,10 @@ final class MultipartUploader extends AbstractMultipartUploader
     private ?ResumableUpload $resumableUpload;
 
     /**
-     * @param S3ClientInterface $s3Client
-     * @param array $requestArgs
-     * @param string|StreamInterface $source
      * @param array $config
      *  - target_part_size_bytes: (int, optional)
      *  - request_checksum_calculation: (string, optional)
      *  - concurrency: (int, optional)
-     * @param TransferListenerNotifier|null $listenerNotifier
-     * @param ResumableUpload|null $resumableUpload
      */
     public function __construct(
         S3ClientInterface $s3Client,
@@ -274,8 +269,6 @@ final class MultipartUploader extends AbstractMultipartUploader
      * Parses the source into an instance of
      * StreamInterface to be read.
      *
-     * @param string|StreamInterface $source
-     *
      * @return StreamInterface
      */
     private function parseBody(
@@ -336,10 +329,6 @@ final class MultipartUploader extends AbstractMultipartUploader
     }
 
     /**
-     * @param array $uploadPartCommandArgs
-     * @param int $partSize
-     * @param int $partsCount
-     *
      * @return \Generator
      */
     private function createUploadPartPromises(
@@ -456,10 +445,6 @@ final class MultipartUploader extends AbstractMultipartUploader
     }
 
     /**
-     * @param int $partSize
-     * @param array $requestArgs
-     * @param array $partData
-     *
      * @return void
      */
     protected function partCompleted(
@@ -502,8 +487,6 @@ final class MultipartUploader extends AbstractMultipartUploader
 
     /**
      * Persist the current upload state to a resume file.
-     *
-     * @param array $partData
      */
     private function persistResumeState(array $partData): void
     {
@@ -556,8 +539,6 @@ final class MultipartUploader extends AbstractMultipartUploader
     }
 
     /**
-     * @param ResultInterface $result
-     *
      * @return UploadResult
      */
     protected function createResponse(ResultInterface $result): UploadResult
@@ -568,9 +549,6 @@ final class MultipartUploader extends AbstractMultipartUploader
     }
 
     /**
-     * @param StreamInterface $stream
-     * @param array $data
-     *
      * @return StreamInterface
      */
     private function decorateWithHashes(

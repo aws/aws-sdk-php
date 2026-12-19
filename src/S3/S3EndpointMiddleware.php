@@ -56,7 +56,6 @@ class S3EndpointMiddleware
      *
      * @param string $region
      * @param EndpointProvider $endpointProvider
-     * @param array  $options
      *
      * @return callable
      */

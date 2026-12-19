@@ -168,8 +168,6 @@ final class FileDownloadHandlerTest extends TestCase
     }
 
     /**
-     * @param string $checksumAlgorithm
-     *
      * @return void
      */
     #[DataProvider('validatePartChecksumWhenWritingToDiskProvider')]
@@ -320,9 +318,6 @@ final class FileDownloadHandlerTest extends TestCase
     }
 
     /**
-     * @param FileDownloadHandler $handler
-     * @param string $content
-     *
      * @return bool
      */
     private function sendSinglePart(FileDownloadHandler $handler, string $content): bool

@@ -68,19 +68,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     /** @var array|null Initial request response for resume state */
     private ?array $initialRequestResult = null;
 
-    /**
-     * @param S3ClientInterface $s3Client
-     * @param array $downloadRequestArgs
-     * @param array $config
-     * @param ?AbstractDownloadHandler $downloadHandler
-     * @param array $partsCompleted
-     * @param int $objectPartsCount
-     * @param int $objectSizeInBytes
-     * @param string|null $eTag
-     * @param TransferProgressSnapshot|null $currentSnapshot
-     * @param TransferListenerNotifier|null $listenerNotifier
-     * @param ResumableDownload|null $resumableDownload
-     */
     public function __construct(
         protected readonly S3ClientInterface $s3Client,
         array $downloadRequestArgs,
@@ -139,8 +126,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Compute the object dimensions, such as size and parts count.
-     *
-     * @param ResultInterface $result
      *
      * @return void
      */
@@ -370,8 +355,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
      * also it does some computation regarding internal states
      * that need to be maintained.
      *
-     * @param array $commandArgs
-     *
      * @return void
      */
     private function downloadInitiated(array $commandArgs): void
@@ -407,8 +390,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     /**
      * Propagates download-failed event to listeners.
      *
-     * @param \Throwable $reason
-     *
      * @return void
      */
     private function downloadFailed(\Throwable $reason): void
@@ -443,10 +424,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     /**
      * Propagates part-download-completed to listeners.
      * It also does some computation in order to maintain internal states.
-     *
-     * @param int $partNumber
-     * @param array $result
-     * @param array $requestArgs
      *
      * @return void
      */
@@ -500,8 +477,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Propagates part-download-failed event to listeners.
-     *
-     * @param \Throwable $reason
      *
      * @return void
      */
@@ -594,7 +569,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     /**
      * Calculates the object size from content range.
      *
-     * @param string $contentRange
      * @return int
      */
     public static function computeObjectSizeFromContentRange(
@@ -616,8 +590,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     }
 
     /**
-     * @param string $range
-     *
      * @return int
      */
     public static function getRangeTo(string $range): int

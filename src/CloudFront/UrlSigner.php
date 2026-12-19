@@ -94,9 +94,6 @@ class UrlSigner
     }
 
     /**
-     * @param $scheme
-     * @param $url
-     *
      * @return string
      */
     private function createResource($scheme, $url)

@@ -124,8 +124,6 @@ class Arn implements ArnInterface
 
     /**
      * Minimally restrictive generic ARN validation
-     *
-     * @param array $data
      */
     protected static function validate(array $data)
     {
@@ -172,7 +170,6 @@ class Arn implements ArnInterface
     /**
      * Validates whether a string component is a valid host label
      *
-     * @param $string
      * @return bool
      */
     protected static function isValidHostLabel($string)

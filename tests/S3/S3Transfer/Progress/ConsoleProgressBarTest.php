@@ -88,13 +88,6 @@ final class ConsoleProgressBarTest extends TestCase
     }
 
     /**
-     * @param string $progressBarChar
-     * @param int $progressBarWidth
-     * @param int $percentCompleted
-     * @param AbstractProgressBarFormat $progressBarFormat
-     * @param array $progressBarFormatArgs
-     * @param string $expectedOutput
-     *
      * @return void
      */
     #[DataProvider('progressBarRenderingProvider')]

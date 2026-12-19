@@ -19,7 +19,6 @@ class ApiCallAttemptMonitoringMiddleware extends AbstractMonitoringMiddleware
     /**
      * Standard middleware wrapper function with CSM options passed in.
      *
-     * @param callable $credentialProvider
      * @param mixed  $options
      * @param string $region
      * @param string $service

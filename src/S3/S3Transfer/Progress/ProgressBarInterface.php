@@ -13,8 +13,6 @@ interface ProgressBarInterface
     public function render(): string;
 
     /**
-     * @param int $percent
-     *
      * @return void
      */
     public function setPercentCompleted(int $percent): void;

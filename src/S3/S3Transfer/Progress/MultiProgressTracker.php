@@ -27,12 +27,7 @@ final class MultiProgressTracker extends AbstractTransferListener implements Pro
     private readonly ProgressBarFactoryInterface|Closure|null $progressBarFactory;
 
     /**
-     * @param array $singleProgressTrackers
      * @param mixed|false|resource $output
-     * @param int $transferCount
-     * @param int $completed
-     * @param int $failed
-     * @param ProgressBarFactoryInterface|Closure|null $progressBarFactory
      */
     public function __construct(
         array $singleProgressTrackers = [],

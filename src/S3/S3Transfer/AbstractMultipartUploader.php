@@ -50,15 +50,9 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     protected ?TransferProgressSnapshot $currentSnapshot;
 
     /**
-     * @param S3ClientInterface $s3Client
-     * @param array $requestArgs
      * @param array $config
      * - target_part_size_bytes: (int, optional)
      * - concurrency: (int, optional)
-     * @param string|null $uploadId
-     * @param array $partsCompleted
-     * @param TransferProgressSnapshot|null $currentSnapshot
-     * @param TransferListenerNotifier|null $listenerNotifier
      */
     public function __construct(
         S3ClientInterface $s3Client,
@@ -95,10 +89,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     abstract protected function processMultipartOperation(): PromiseInterface;
 
     /**
-     * @param int $partSize
-     * @param array $requestArgs
-     * @param array $partData
-     *
      * @return void
      */
     abstract protected function partCompleted(
@@ -118,15 +108,11 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     abstract protected function getTotalSize(): int;
 
     /**
-     * @param ResultInterface $result
-     *
      * @return mixed
      */
     abstract protected function createResponse(ResultInterface $result): mixed;
 
     /**
-     * @param array $config
-     *
      * @return void
      */
     protected function validateConfig(array &$config): void
@@ -208,9 +194,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     }
 
     /**
-     * @param ResultInterface $result
-     * @param CommandInterface $command
-     *
      * @return array
      */
     protected function collectPart(
@@ -241,9 +224,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     }
 
     /**
-     * @param \Iterator $commands
-     * @param callable $fulfilledCallback
-     * @param callable $rejectedCallback
      * @return PromiseInterface
      */
     protected function createCommandPool(
@@ -264,7 +244,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     }
 
     /**
-     * @param array $requestArgs
      * @return void
      */
     protected function operationInitiated(array $requestArgs): void
@@ -284,7 +263,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     }
 
     /**
-     * @param ResultInterface $result
      * @return void
      */
     protected function operationCompleted(ResultInterface $result): void
@@ -307,7 +285,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     }
 
     /**
-     * @param Throwable $reason
      * @return void
      *
      */
@@ -364,7 +341,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     }
 
     /**
-     * @param Throwable $reason
      * @return void
      */
     protected function partFailed(Throwable $reason): void

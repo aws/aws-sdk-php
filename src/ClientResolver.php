@@ -1355,10 +1355,6 @@ EOT;
     /**
      * Resolves a value from env or config.
      *
-     * @param $key
-     * @param $expectedType
-     * @param $args
-     *
      * @return mixed|string
      */
     private static function _resolve_from_env_ini(
@@ -1384,7 +1380,6 @@ EOT;
     /**
      * Extracts client options for the endpoint provider to its own array
      *
-     * @param array $args
      * @return array
      */
     private static function getEndpointProviderOptions(array $args)
@@ -1414,7 +1409,6 @@ EOT;
     /**
      * Validates a region to be used for endpoint construction
      *
-     * @param $region
      * @return bool
      */
     private static function isValidRegion($region)

@@ -41,10 +41,6 @@ final class PartGetMultipartDownloaderTest extends TestCase
     /**
      * Tests part get multipart downloader.
      *
-     * @param string $objectKey
-     * @param int $objectSizeInBytes
-     * @param int $targetPartSize
-     *
      * @return void
      */
     #[DataProvider('partGetMultipartDownloaderProvider')]
@@ -183,10 +179,6 @@ final class PartGetMultipartDownloaderTest extends TestCase
 
     /**
      * Test IfMatch is properly called in each part get operation.
-     *
-     * @param int $objectSizeInBytes
-     * @param int $targetPartSize
-     * @param string $eTag
      *
      * @return void
      */

@@ -212,12 +212,6 @@ class PartitionEndpointProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param PartitionEndpointProvider $provider
-     * @param $region
-     * @param $service
-     * @param $endpoint
-     */
     #[DataProvider('knownEndpointProvider')]
     public function testCanGenerateKnownEndpointsKnownToPatternProvider(
         PartitionEndpointProvider $provider,

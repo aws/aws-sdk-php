@@ -376,7 +376,6 @@ class EndpointDiscoveryMiddleware
      * Parses an endpoint returned from the discovery API into an array with
      * 'host' and 'path' keys.
      *
-     * @param $endpoint
      * @return array
      */
     private function parseEndpoint($endpoint)

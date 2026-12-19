@@ -61,9 +61,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
      * signature version.  For example, based on the default auth scheme mapping,
      * if `aws.auth#sigv4` is selected, `v4` will be returned.
      *
-     * @param array $authSchemes
-     * @param $identity
-     *
      * @return string
      * @throws UnresolvedAuthSchemeException
      */
@@ -102,8 +99,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
      * Determines compatibility based on either Identity or the availability
      * of the CRT extension.
      *
-     * @param $authScheme
-     *
      * @return bool
      */
     private function isCompatibleAuthScheme($authScheme): bool
@@ -124,8 +119,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     /**
      * Provides incompatibility messages in the event an incompatible auth scheme
      * is encountered.
-     *
-     * @param $authScheme
      *
      * @return string
      */

@@ -481,7 +481,6 @@ final class LoginCredentialProvider
      * Resolves the fallback region for the Signin client from the region
      * passed to the constructor, `AWS_REGION`, then the profile's `region`
      *
-     * @param string $profile
      * @param string|null $region The region passed to the constructor, if any
      *
      * @return string|null The resolved region, or null if none is configured

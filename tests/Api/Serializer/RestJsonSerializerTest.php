@@ -368,10 +368,6 @@ class RestJsonSerializerTest extends TestCase
         fclose($fp);
     }
 
-    /**
-     * @param $input
-     * @param $expectedOutput
-     */
     #[DataProvider('doctypeTestProvider')]
     public function testHandlesDoctype($input, $expectedOutput): void
     {
@@ -419,10 +415,6 @@ class RestJsonSerializerTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $operation
-     * @param array $input
-     */
     #[DataProvider('restJsonContentTypeProvider')]
     public function testRestJsonContentTypeNoPayload(
         string $operation,
@@ -451,10 +443,6 @@ class RestJsonSerializerTest extends TestCase
         ];
     }
 
-    /**
-     * @param bool $arg
-     * @param string $expected
-     */
     #[DataProvider('boolProvider')]
     public function testSerializesHeaderValueToBoolString(
         bool $arg,
@@ -514,10 +502,6 @@ class RestJsonSerializerTest extends TestCase
         $this->assertSame('http://foo.com/', (string) $request->getUri());
     }
 
-    /**
-     * @param string|array $input
-     * @param string $expectedOutput
-     */
     #[DataProvider('handlesDocTypeAsPayloadProvider')]
     public function testHandlesDocTypeAsPayload(
         string|array $input,
@@ -575,9 +559,6 @@ class RestJsonSerializerTest extends TestCase
         ];
     }
 
-    /**
-     * @param array|string $input
-     */
     #[DataProvider('rejectsInvalidJsonAsPayloadProvider')]
     public function testRejectsInvalidJsonAsPayload(array|string $input): void
     {
@@ -603,14 +584,6 @@ class RestJsonSerializerTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $endpoint
-     * @param string $requestUri
-     * @param array $pathParams
-     * @param array $queryParams
-     * @param string $expected
-     * @param string $description
-     */
     #[DataProvider('endpointResolutionProvider')]
     public function testEndpointResolution(
         string $endpoint,

@@ -26,11 +26,7 @@ final class SingleProgressTracker extends AbstractTransferListener
     private bool $showProgressOnUpdate;
 
     /**
-     * @param ProgressBarInterface $progressBar
      * @param mixed|false|resource $output
-     * @param bool $clear
-     * @param TransferProgressSnapshot|null $currentSnapshot
-     * @param bool $showProgressOnUpdate
      */
     public function __construct(
         ProgressBarInterface $progressBar = new ConsoleProgressBar(),

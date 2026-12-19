@@ -40,8 +40,6 @@ class BatchingContext implements
 
     /**
      * @BeforeFeature @dynamodb
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpDynamoTable(BeforeFeatureScope $scope)
     {
@@ -68,8 +66,6 @@ class BatchingContext implements
 
     /**
      * @AfterFeature @dynamodb
-     *
-     * @param AfterFeatureScope $scope
      */
     public static function tearDownDynamoTable(AfterFeatureScope $scope)
     {
@@ -82,8 +78,6 @@ class BatchingContext implements
 
     /**
      * @BeforeFeature @sqs
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpQueue(BeforeFeatureScope $scope)
     {
@@ -97,8 +91,6 @@ class BatchingContext implements
 
     /**
      * @AfterFeature @sqs
-     *
-     * @param AfterFeatureScope $scope
      */
     public static function tearDownQueue(AfterFeatureScope $scope)
     {

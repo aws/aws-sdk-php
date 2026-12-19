@@ -55,7 +55,6 @@ class ApplyChecksumMiddleware
     /**
      * Create a middleware wrapper function.
      *
-     * @param Service $api
      * @return callable
      */
     public static function wrap(Service $api, array $config = [])
@@ -152,11 +151,6 @@ class ApplyChecksumMiddleware
      * This middleware runs after request serialization, so both the command
      * member and its modeled HTTP header must be updated.
      *
-     * @param CommandInterface $command
-     * @param RequestInterface $request
-     * @param Operation $operation
-     * @param array $checksumInfo
-     *
      * @return RequestInterface
      */
     private function applyResponseChecksumValidationMode(
@@ -233,8 +227,6 @@ class ApplyChecksumMiddleware
     }
 
     /**
-     * @param CommandInterface $command
-     *
      * @return void
      */
     private function handleDeprecatedAddContentMD5(CommandInterface $command): void
@@ -250,11 +242,7 @@ class ApplyChecksumMiddleware
     }
 
     /**
-     * @param string $mode
-     * @param Shape|null $checksumMember
      * @param string $name
-     * @param bool $checksumRequired
-     * @param string|null $requestedAlgorithm
      *
      * @return bool
      */
@@ -272,8 +260,6 @@ class ApplyChecksumMiddleware
 
     /**
      * @param Shape|null $checksumMember
-     * @param string|null $requestedAlgorithm
-     * @param string|null $checksumMemberName
      *
      * @return string
      */
@@ -301,10 +287,6 @@ class ApplyChecksumMiddleware
     }
 
     /**
-     * @param string $requestedAlgorithm
-     * @param RequestInterface $request
-     * @param StreamInterface $body
-     *
      * @return RequestInterface
      */
     private function addAlgorithmHeader(
@@ -323,8 +305,6 @@ class ApplyChecksumMiddleware
     }
 
     /**
-     * @param RequestInterface $request
-     *
      * @return bool
      */
     private function hasAlgorithmHeader(RequestInterface $request): bool
