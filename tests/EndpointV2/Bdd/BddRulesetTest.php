@@ -101,7 +101,7 @@ class BddRulesetTest extends TestCase
         $params = ['Region' => 'us-east-1'];
         $ruleset->applyParameterDefaults($params);
 
-        $this->assertSame(false, $params['UseFIPS']);
+        $this->assertFalse($params['UseFIPS']);
         $this->assertSame('us-east-1', $params['Region']);
     }
 
@@ -121,7 +121,7 @@ class BddRulesetTest extends TestCase
         $params = ['UseFIPS' => true];
         $ruleset->applyParameterDefaults($params);
 
-        $this->assertSame(true, $params['UseFIPS']);
+        $this->assertTrue($params['UseFIPS']);
     }
 
     public function testApplyParameterDefaultsValidatesProvidedType()
