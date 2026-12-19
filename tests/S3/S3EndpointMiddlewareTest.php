@@ -34,7 +34,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName): Command {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -90,7 +90,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName): Command {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -120,7 +120,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName): Command {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -176,7 +176,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName): Command {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -226,7 +226,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName): Command {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -248,7 +248,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName): Command {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -271,7 +271,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName): Command {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
