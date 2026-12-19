@@ -32,36 +32,26 @@ final class MultipartUploader extends AbstractMultipartUploader
     public const DEFAULT_CHECKSUM_CALCULATION_ALGORITHM = 'crc32';
     private const CHECKSUM_TYPE_FULL_OBJECT = 'FULL_OBJECT';
 
-    /** @var int */
     protected int $calculatedObjectSize;
 
-    /** @var StreamInterface */
     private StreamInterface $body;
 
-    /** @var StreamInterface|string */
     private StreamInterface|string $source;
 
     /**
      * For custom or default checksum.
-     *
-     * @var string|null
      */
     protected ?string $requestChecksum;
 
     /**
      * This will be used for custom or default checksum.
-     *
-     * @var string|null
      */
     protected ?string $requestChecksumAlgorithm;
 
-    /** @var bool */
     private bool $isFullObjectChecksum;
 
-    /** @var bool */
     private bool $isResuming;
 
-    /** @var ResumableUpload|null */
     private ?ResumableUpload $resumableUpload;
 
     /**

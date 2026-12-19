@@ -86,7 +86,6 @@ EOF,
 EOF
     ];
 
-    /** @var string */
     private string $tempDir;
 
     protected function setUp(): void

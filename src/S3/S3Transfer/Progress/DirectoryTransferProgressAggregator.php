@@ -13,19 +13,14 @@ use Throwable;
  */
 final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 {
-    /** @var string */
     private string $identifier;
 
-    /** @var int */
     private int $totalBytes;
 
-    /** @var int */
     private int $totalFiles;
 
-    /** @var int */
     private int $transferredBytes = 0;
 
-    /** @var int */
     private int $transferredFiles = 0;
 
     /** @var array<string, int> */
@@ -34,7 +29,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
     /** @var array<string, bool> */
     private array $objectTerminal = [];
 
-    /** @var TransferListenerNotifier */
     private TransferListenerNotifier $directoryNotifier;
 
     public function __construct(

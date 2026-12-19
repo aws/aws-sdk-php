@@ -8,7 +8,6 @@ use Psr\Http\Message\StreamInterface;
 
 final class StreamDownloadHandler extends AbstractDownloadHandler
 {
-    /** @var StreamInterface|null */
     private ?StreamInterface $stream;
 
     public function __construct(?StreamInterface $stream = null)

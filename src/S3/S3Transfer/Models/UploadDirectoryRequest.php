@@ -22,13 +22,10 @@ final class UploadDirectoryRequest extends AbstractTransferRequest
     ];
     public const DEFAULT_MAX_CONCURRENCY = 100;
 
-    /** @var string */
     private string $sourceDirectory;
 
-    /** @var string */
     private string $targetBucket;
 
-    /** @var array */
     private readonly array $uploadRequestArgs;
 
     /**

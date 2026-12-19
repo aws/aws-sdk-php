@@ -28,7 +28,6 @@ class AuthSelectionMiddleware
     /** @var Service */
     private $api;
 
-    /** @var array|null */
     private ?array $configuredAuthSchemes;
 
     /**

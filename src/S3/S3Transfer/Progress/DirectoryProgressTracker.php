@@ -12,19 +12,14 @@ use Aws\S3\S3Transfer\Progress\ProgressBarInterface;
  */
 final class DirectoryProgressTracker extends AbstractTransferListener implements ProgressTrackerInterface
 {
-    /** @var ProgressBarInterface */
     private ProgressBarInterface $progressBar;
 
-    /** @var mixed */
     private mixed $output;
 
-    /** @var bool */
     private bool $clear;
 
-    /** @var DirectoryTransferProgressSnapshot|null */
     private ?DirectoryTransferProgressSnapshot $currentSnapshot;
 
-    /** @var bool */
     private bool $showProgressOnUpdate;
 
     public function __construct(

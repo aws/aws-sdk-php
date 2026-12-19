@@ -24,29 +24,21 @@ abstract class AbstractMultipartUploader implements PromisorInterface
     public const PART_MAX_SIZE = 5 * 1024 * 1024 * 1024; // 5 GiB
     public const PART_MAX_NUM = 10000;
 
-    /** @var S3ClientInterface */
     protected readonly S3ClientInterface $s3Client;
 
-    /** @var array */
     protected readonly array $requestArgs;
 
-    /** @var array */
     protected readonly array $config;
 
-    /** @var string|null */
     protected string|null $uploadId;
 
-    /** @var array */
     protected array $partsCompleted;
 
-    /** @var array */
     protected array $onCompletionCallbacks = [];
 
-    /** @var TransferListenerNotifier|null */
     protected ?TransferListenerNotifier $listenerNotifier;
 
     /** Tracking Members */
-    /** @var TransferProgressSnapshot|null */
     protected ?TransferProgressSnapshot $currentSnapshot;
 
     /**

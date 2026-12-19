@@ -25,7 +25,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
         self::HEADER_ACCEPT => 'application/cbor',
     ];
 
-    /** @var CborEncoder  */
     private CborEncoder $encoder;
 
     /**

@@ -12,28 +12,20 @@ final class S3TransferManagerConfig
     public const DEFAULT_CONCURRENCY = 5;
     private const DEFAULT_TRACK_PROGRESS = false;
 
-    /** @var int  */
     private int $targetPartSizeBytes;
 
-    /** @var int  */
     private int $multipartUploadThresholdBytes;
 
-    /** @var string */
     private string $requestChecksumCalculation;
 
-    /** @var string */
     private string $responseChecksumValidation;
 
-    /** @var string */
     private string $multipartDownloadType;
 
-    /** @var int */
     private int $concurrency;
 
-    /** @var bool */
     private bool $trackProgress;
 
-    /** @var string|null */
     private ?string $defaultRegion;
 
     public function __construct(

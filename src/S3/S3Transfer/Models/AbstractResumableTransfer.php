@@ -9,16 +9,12 @@ abstract class AbstractResumableTransfer
     protected const VERSION = '1.0';
     protected const SIGNATURE_CHECKSUM_ALGORITHM = 'sha256';
 
-    /** @var string */
     protected string $resumeFilePath;
 
-    /** @var array */
     protected array $requestArgs;
 
-    /** @var array */
     protected array $config;
 
-    /** @var array */
     protected array $currentSnapshot;
 
     /**

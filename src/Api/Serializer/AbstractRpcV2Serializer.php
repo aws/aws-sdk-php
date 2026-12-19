@@ -36,16 +36,12 @@ abstract class AbstractRpcV2Serializer
     protected const HEADER_ACCEPT = 'Accept';
     private const EVENT_STREAM_CONTENT_TYPE = 'application/vnd.amazon.eventstream';
 
-    /** @var array  */
     protected static array $defaultHeaders;
 
-    /** @var Service */
     private Service $api;
 
-    /** @var string|Uri */
     private string|Uri $endpoint;
 
-    /** @var bool */
     private bool $isUseEndpointV2;
 
     use EndpointV2SerializerTrait;

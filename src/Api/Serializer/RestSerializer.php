@@ -28,7 +28,6 @@ abstract class RestSerializer
 {
     use EndpointV2SerializerTrait;
 
-    /** @var Service */
     private Service $api;
 
     /** @var Uri */

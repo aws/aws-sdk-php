@@ -8,22 +8,17 @@ final class MultiProgressTracker extends AbstractTransferListener implements Pro
 {
     private const CLEAR_ASCII_CODE = "\033[2J\033[H";
 
-    /** @var array */
     private array $singleProgressTrackers;
 
     /** @var resource */
     private mixed $output;
 
-    /** @var int */
     private int $transferCount;
 
-    /** @var int */
     private int $completed;
 
-    /** @var int */
     private int $failed;
 
-    /** @var ProgressBarFactoryInterface|Closure|null */
     private readonly ProgressBarFactoryInterface|Closure|null $progressBarFactory;
 
     /**

@@ -5,22 +5,16 @@ use Aws\S3\S3Transfer\Exception\S3TransferException;
 
 final class ResumableUpload extends AbstractResumableTransfer
 {
-    /** @var string */
     private string $uploadId;
 
-    /** @var array */
     private array $partsCompleted;
 
-    /** @var string */
     private string $source;
 
-    /** @var int */
     private int $objectSize;
 
-    /** @var int */
     private int $partSize;
 
-    /** @var bool */
     private bool $isFullObjectChecksum;
 
     public function __construct(

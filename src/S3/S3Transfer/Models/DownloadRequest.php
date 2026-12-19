@@ -21,13 +21,10 @@ final class DownloadRequest extends AbstractTransferRequest
         'target_part_size_bytes' => 'int',
     ];
 
-    /** @var string|array|null */
     private string|array|null $source;
 
-    /** @var array */
     private array $downloadRequestArgs;
 
-    /** @var AbstractDownloadHandler|null */
     private ?AbstractDownloadHandler $downloadHandler;
 
     /**

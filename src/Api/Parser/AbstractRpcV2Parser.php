@@ -20,7 +20,6 @@ abstract class AbstractRpcV2Parser extends AbstractParser
 {
     private const HEADER_SMITHY_PROTOCOL = 'Smithy-Protocol';
 
-    /** @var string  */
     protected static string $smithyProtocol;
 
     public function __invoke(
