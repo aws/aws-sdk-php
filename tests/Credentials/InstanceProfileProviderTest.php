@@ -1582,15 +1582,15 @@ class InstanceProfileProviderTest extends TestCase
 
         switch ($expectedEndpointMode) {
             case InstanceProfileProvider::ENDPOINT_MODE_IPv4:
-                $this->assertTrue(
-                    filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false,
+                $this->assertNotSame(
+                    false, filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4),
                     "Expected IPv4 address but got: {$host}"
                 );
                 break;
             case InstanceProfileProvider::ENDPOINT_MODE_IPv6:
                 $hostWithoutBrackets = trim($host, '[]');
-                $this->assertTrue(
-                    filter_var($hostWithoutBrackets, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false,
+                $this->assertNotSame(
+                    false, filter_var($hostWithoutBrackets, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6),
                     "Expected IPv6 address but got: {$host}"
                 );
                 break;

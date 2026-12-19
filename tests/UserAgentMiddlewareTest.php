@@ -267,8 +267,8 @@ class UserAgentMiddlewareTest extends TestCase
             $userAgent = $request->getHeaderLine('User-Agent');
             $pattern = "aws-sdk-php/" . Sdk::VERSION;
 
-            $this->assertTrue(
-                substr($userAgent, 0, strlen($pattern)) === $pattern
+            $this->assertSame(
+                $pattern, substr($userAgent, 0, strlen($pattern))
             );
         });
         $request = new Request('post', 'foo', [], 'buzz');
