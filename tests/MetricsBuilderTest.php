@@ -37,7 +37,7 @@ class MetricsBuilderTest extends TestCase
         $metricsBuilder->append("B");
         $metricsBuilder->append("C");
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedMetrics,
             $metricsBuilder->build()
         );
@@ -111,7 +111,7 @@ class MetricsBuilderTest extends TestCase
         $builder = new MetricsBuilder();
         $builder->resolveAndAppendFromArgs($args);
 
-        $this->assertEquals($expectedMetrics, $builder->build());
+        $this->assertSame($expectedMetrics, $builder->build());
     }
 
     /**

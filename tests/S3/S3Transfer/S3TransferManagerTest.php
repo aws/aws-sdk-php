@@ -1375,11 +1375,11 @@ EOF
                             "Failed uploading second file",
                             $reason->getMessage()
                         );
-                        $this->assertEquals(
+                        $this->assertSame(
                             1,
                             $uploadDirectoryResponse->getObjectsUploaded()
                         );
-                        $this->assertEquals(
+                        $this->assertSame(
                             1,
                             $uploadDirectoryResponse->getObjectsFailed()
                         );
@@ -2279,11 +2279,11 @@ EOF
                         "Failed downloading file",
                         $reason->getMessage()
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         1,
                         $downloadDirectoryResponse->getObjectsDownloaded()
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         1,
                         $downloadDirectoryResponse->getObjectsFailed()
                     );

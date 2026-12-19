@@ -75,11 +75,11 @@ class ObjectCopierTest extends TestCase
                 switch($cmd->getName()) {
                     case 'UploadPartCopy':
                     case 'CopyObject':
-                        $this->assertEquals(
+                        $this->assertSame(
                             'mydest-123456789012.s3-accesspoint.us-west-2.amazonaws.com',
                             $req->getUri()->getHost()
                         );
-                        $this->assertEquals('/destKey', $req->getUri()->getPath());
+                        $this->assertSame('/destKey', $req->getUri()->getPath());
                         $this->assertEquals(
                             'arn:aws:s3:us-west-2:123456789012:accesspoint:mydest',
                             $cmd['Bucket']
@@ -96,11 +96,11 @@ class ObjectCopierTest extends TestCase
 
                     case 'CreateMultipartUpload':
                     case 'CompleteMultipartUpload':
-                        $this->assertEquals(
+                        $this->assertSame(
                             'mydest-123456789012.s3-accesspoint.us-west-2.amazonaws.com',
                             $req->getUri()->getHost()
                         );
-                        $this->assertEquals('/destKey', $req->getUri()->getPath());
+                        $this->assertSame('/destKey', $req->getUri()->getPath());
                         $this->assertEquals(
                             'arn:aws:s3:us-west-2:123456789012:accesspoint:mydest',
                             $cmd['Bucket']
@@ -108,11 +108,11 @@ class ObjectCopierTest extends TestCase
                         break;
 
                     case 'HeadObject':
-                        $this->assertEquals(
+                        $this->assertSame(
                             'mysource-123456789012.s3-accesspoint.us-west-2.amazonaws.com',
                             $req->getUri()->getHost()
                         );
-                        $this->assertEquals('/sourceKey', $req->getUri()->getPath());
+                        $this->assertSame('/sourceKey', $req->getUri()->getPath());
                         break;
 
                     default:

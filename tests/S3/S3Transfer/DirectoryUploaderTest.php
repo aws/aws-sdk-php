@@ -73,8 +73,8 @@ final class DirectoryUploaderTest extends TestCase
 
         $result = $uploader->promise()->wait();
         $this->assertInstanceOf(UploadDirectoryResult::class, $result);
-        $this->assertEquals(3, $result->getObjectsUploaded());
-        $this->assertEquals(0, $result->getObjectsFailed());
+        $this->assertSame(3, $result->getObjectsUploaded());
+        $this->assertSame(0, $result->getObjectsFailed());
         sort($uploadedKeys);
         $this->assertEquals(['file1.txt', 'file2.txt', 'file3.txt'], $uploadedKeys);
     }
@@ -266,7 +266,7 @@ final class DirectoryUploaderTest extends TestCase
         $result = $uploader->promise()->wait();
         $this->assertInstanceOf(UploadDirectoryResult::class, $result);
         $this->assertNotNull($result->getReason());
-        $this->assertEquals(1, $result->getObjectsFailed());
+        $this->assertSame(1, $result->getObjectsFailed());
     }
 
     public function testNotifiesDirectoryListeners(): void
