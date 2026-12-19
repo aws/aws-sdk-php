@@ -188,11 +188,9 @@ final class RangeGetMultipartDownloaderTest extends TestCase
      */
     public function testComputeObjectDimensionsForSinglePart(): void
     {
-        $mockClient = $this->createMock(S3Client::class);
-
         $partSize = 2048;
         $downloader = new RangeGetMultipartDownloader(
-            $mockClient,
+            $this->createMock(S3Client::class),
             [
                 'Bucket' => 'TestBucket',
                 'Key' => 'TestKey',

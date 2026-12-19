@@ -233,9 +233,8 @@ final class AbstractMultipartDownloaderTest extends TestCase
      * @return void
      */
     public function testConfigIsSetToDefaultValues(): void {
-        $mockClient = $this->createMock(S3Client::class);
         $multipartDownloader = new PartGetMultipartDownloader(
-            $mockClient,
+            $this->createMock(S3Client::class),
             [],
             [],
             new StreamDownloadHandler(),
@@ -255,9 +254,8 @@ final class AbstractMultipartDownloaderTest extends TestCase
      * @return void
      */
     public function testCustomConfigIsSet(): void {
-        $mockClient = $this->createMock(S3Client::class);
         $multipartDownloader = new PartGetMultipartDownloader(
-            $mockClient,
+            $this->createMock(S3Client::class),
             [],
             [
                 'target_part_size_bytes' => 1024 * 1024 * 10,

@@ -35,8 +35,7 @@ class DoctrineCacheAdapterTest extends TestCase
 
     public function testAdaptsCacheToAwsAndDoctrine()
     {
-        $wrappedCache = $this->createMock(Cache::class);
-        $cache = new DoctrineCacheAdapter($wrappedCache);
+        $cache = new DoctrineCacheAdapter($this->createMock(Cache::class));
 
         $this->assertInstanceOf(Cache::class, $cache);
         $this->assertInstanceOf(CacheInterface::class, $cache);
