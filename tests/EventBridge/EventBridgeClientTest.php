@@ -180,7 +180,7 @@ class EventBridgeClientTest extends TestCase
             $client->execute($command);
             self::fail("this test should have thrown an exception");
         } catch (\Exception $exception) {
-            self::assertSame("Aws\Exception\UnresolvedEndpointException", get_class($exception));
+            self::assertInstanceOf("Aws\Exception\UnresolvedEndpointException", $exception);
             self::assertStringContainsString($expectedException, $exception->getMessage());
         }
     }

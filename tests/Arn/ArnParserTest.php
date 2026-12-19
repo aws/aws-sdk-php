@@ -55,7 +55,7 @@ class ArnParserTest extends TestCase
     #[DataProvider('parsedArnCases')]
     public function testCorrectlyChoosesArnClass($string, $expected)
     {
-        $this->assertTrue(ArnParser::parse($string) instanceof $expected);
+        $this->assertInstanceOf($expected, ArnParser::parse($string));
     }
 
     public static function parsedArnCases(): array

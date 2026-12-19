@@ -2049,7 +2049,7 @@ EOXML;
             $client->createPresignedRequest($command, time() + 10000);
             self::fail("exception should have been thrown");
         } catch (\Exception $e) {
-            self::assertTrue($e instanceof  UnresolvedEndpointException);
+            self::assertInstanceOf(UnresolvedEndpointException::class, $e);
             self::assertStringContainsString($expectedException, $e->getMessage());
         }
     }
