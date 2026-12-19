@@ -449,8 +449,6 @@ class StsClientTest extends TestCase
      * into a valid credentials object.
      *
      * @param array $expectedResponse the expected response to normalize.
-     *
-     * @return Credentials
      */
     private function normalizeExpectedResponse(array $expectedResponse): Credentials
     {

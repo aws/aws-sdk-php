@@ -85,8 +85,6 @@ trait JsonParserTrait
 
     /**
      * Parse error code from response body
-     *
-     * @return string|null
      */
     private function parseErrorFromBody(?array $parsedBody): ?string
     {
@@ -102,8 +100,6 @@ trait JsonParserTrait
 
     /**
      * Extract error code from raw error string containing # and/or : delimiters
-     *
-     * @return string
      */
     private function extractErrorCode(string $rawErrorCode): string
     {

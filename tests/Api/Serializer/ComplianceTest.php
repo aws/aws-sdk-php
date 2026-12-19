@@ -301,8 +301,6 @@ class ComplianceTest extends TestCase
     /**
      * Normalizes DateTime objects to unix timestamp values and
      * converts NAN to 'NaN' because NAN cannot be compared
-     *
-     * @return void
      */
     private function normalizeCborForComparison(mixed &$value): void
     {

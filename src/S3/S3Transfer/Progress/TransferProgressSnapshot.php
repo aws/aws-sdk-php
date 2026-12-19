@@ -40,33 +40,21 @@ final class TransferProgressSnapshot
         return $this->identifier;
     }
 
-    /**
-     * @return int
-     */
     public function getTransferredBytes(): int
     {
         return $this->transferredBytes;
     }
 
-    /**
-     * @return int
-     */
     public function getTotalBytes(): int
     {
         return $this->totalBytes;
     }
 
-    /**
-     * @return array|null
-     */
     public function getResponse(): array|null
     {
         return $this->response;
     }
 
-    /**
-     * @return float
-     */
     public function ratioTransferred(): float
     {
         if ($this->totalBytes === 0) {
@@ -77,17 +65,11 @@ final class TransferProgressSnapshot
         return $this->transferredBytes / $this->totalBytes;
     }
 
-    /**
-     * @return Throwable|string|null
-     */
     public function getReason(): Throwable|string|null
     {
         return $this->reason;
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [
@@ -99,9 +81,6 @@ final class TransferProgressSnapshot
         ];
     }
 
-    /**
-     * @return TransferProgressSnapshot
-     */
     public function withResponse(array $response): TransferProgressSnapshot
     {
         return new self(
@@ -112,9 +91,6 @@ final class TransferProgressSnapshot
         );
     }
 
-    /**
-     * @return TransferProgressSnapshot
-     */
     public static function fromArray(array $data): TransferProgressSnapshot
     {
         return new self(

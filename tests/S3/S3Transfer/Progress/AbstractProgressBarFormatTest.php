@@ -17,8 +17,6 @@ final class AbstractProgressBarFormatTest extends TestCase
      * Tests the different implementations of
      * ProgressBarFormat. Each template and parameter
      * can be seen in each of the implementations.
-     *
-     * @return void
      */
     #[DataProvider('progressBarFormatProvider')]
     public function testProgressBarFormat(

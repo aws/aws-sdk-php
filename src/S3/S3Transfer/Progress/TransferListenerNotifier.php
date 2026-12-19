@@ -21,9 +21,6 @@ final class TransferListenerNotifier extends AbstractTransferListener
         $this->listeners = $listeners;
     }
 
-    /**
-     * @return void
-     */
     public function addListener(AbstractTransferListener $listener): void
     {
         $this->listeners[] = $listener;
@@ -31,8 +28,6 @@ final class TransferListenerNotifier extends AbstractTransferListener
 
     /**
      * @inheritDoc
-     *
-     * @return void
      */
     public function transferInitiated(array $context): void
     {
@@ -55,8 +50,6 @@ final class TransferListenerNotifier extends AbstractTransferListener
 
     /**
      * @inheritDoc
-     *
-     * @return void
      */
     public function transferComplete(array $context): void
     {
@@ -67,8 +60,6 @@ final class TransferListenerNotifier extends AbstractTransferListener
 
     /**
      * @inheritDoc
-     *
-     * @return void
      */
     public function transferFail(array $context): void
     {

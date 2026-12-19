@@ -65,9 +65,6 @@ class ObjectUploader implements PromisorInterface
             && $options['add_content_md5'] === true;
     }
 
-    /**
-     * @return PromiseInterface
-     */
     public function promise(): PromiseInterface
     {
         /** @var int $mup_threshold */
@@ -104,8 +101,6 @@ class ObjectUploader implements PromisorInterface
      * Creates a stream from the provided body.
      *
      * @param mixed $body
-     *
-     * @return StreamInterface
      */
     private function createStream($body): StreamInterface
     {

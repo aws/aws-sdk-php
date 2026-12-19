@@ -20,8 +20,6 @@ class QueryEncodePlanProvider
 
     /**
      * Returns the cached plan for a shape, compiling it on first use.
-     *
-     * @return QueryEncodePlan
      */
     public function get(Shape $shape): QueryEncodePlan
     {

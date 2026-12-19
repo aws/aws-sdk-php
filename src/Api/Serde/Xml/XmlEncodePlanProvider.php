@@ -24,8 +24,6 @@ final class XmlEncodePlanProvider
 {
     /**
      * Returns the cached plan for a shape, compiling it on first use.
-     *
-     * @return XmlEncodePlan
      */
     public function get(Shape $shape): XmlEncodePlan
     {

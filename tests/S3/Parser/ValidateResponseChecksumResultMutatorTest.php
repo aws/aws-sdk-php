@@ -553,8 +553,6 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
     /**
      * Returns an instance of ValidateResponseChecksumResultMutator
      * for testing purposes.
-     *
-     * @return ValidateResponseChecksumResultMutator
      */
     private function getValidateResponseChecksumMutator(
         array $config = []
@@ -569,8 +567,6 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
      * Returns an instance of S3 client for testing purposes.
      *
      * @see \Aws\Test\UsesServiceTrait::getTestClient() for more information.
-     *
-     * @return AwsClientInterface
      */
     private function getTestS3Client(): AwsClientInterface
     {
@@ -586,8 +582,6 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
      * command specified.
      *
      * @see \Aws\Test\UsesServiceTrait::getTestClient() for more information.
-     *
-     * @return AwsClientInterface
      */
     private function getTestS3ClientWithResponseAlgorithms(
         string $commandName,

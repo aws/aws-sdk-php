@@ -1527,8 +1527,6 @@ EOF;
     /**
      * Tests the flag `use_aws_shared_config_files` is applied to the method
      * for resolving a default value for a config.
-     *
-     * @return void
      */
     public function testResolveFromEnvIniUseAwsSharedFiles(): void
     {
@@ -1609,9 +1607,6 @@ EOF;
         }
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('resolvesAuthSchemePreferenceProvider')]
     public function testResolvesAuthSchemePreference(
         bool $isExpected,
@@ -1673,9 +1668,6 @@ EOF;
         }
     }
 
-    /**
-     * @return Generator
-     */
     public static function resolvesAuthSchemePreferenceProvider(): Generator
     {
         $cases = [

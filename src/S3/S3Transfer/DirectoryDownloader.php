@@ -67,8 +67,6 @@ final class DirectoryDownloader implements PromisorInterface
     }
 
     /**
-     * @return PromiseInterface
-     *
      * @throws Throwable
      */
     public function promise(): PromiseInterface
@@ -177,7 +175,6 @@ final class DirectoryDownloader implements PromisorInterface
     }
 
     /**
-     * @return \Generator
      * @throws Throwable
      */
     private function createDownloadPromises(
@@ -289,17 +286,11 @@ final class DirectoryDownloader implements PromisorInterface
         }
     }
 
-    /**
-     * @return string
-     */
     private static function formatAsS3URI(string $bucket, string $key): string
     {
         return "s3://$bucket/$key";
     }
 
-    /**
-     * @return bool
-     */
     private function resolvesOutsideTargetDirectory(
         string $sink,
         string $objectKey
@@ -328,9 +319,6 @@ final class DirectoryDownloader implements PromisorInterface
         return false;
     }
 
-    /**
-     * @return string
-     */
     private function buildDirectoryIdentifier(
         string $bucket,
         string $destinationDirectory,

@@ -177,9 +177,6 @@ class RestJsonParserTest extends TestCase
         $this->assertArrayNotHasKey('Empty', $result);
     }
 
-    /**
-     * @return void
-     */
     #[DoesNotPerformAssertions]
     public function testParsesEmptyResponseOnNonSeekableStream(): void
     {

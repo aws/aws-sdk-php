@@ -150,8 +150,6 @@ class ApplyChecksumMiddleware
      *
      * This middleware runs after request serialization, so both the command
      * member and its modeled HTTP header must be updated.
-     *
-     * @return RequestInterface
      */
     private function applyResponseChecksumValidationMode(
         CommandInterface $command,
@@ -205,8 +203,6 @@ class ApplyChecksumMiddleware
 
     /**
      * @param string[] $responseAlgorithms
-     *
-     * @return bool
      */
     private function hasSupportedResponseAlgorithm(
         array $responseAlgorithms
@@ -226,9 +222,6 @@ class ApplyChecksumMiddleware
         return false;
     }
 
-    /**
-     * @return void
-     */
     private function handleDeprecatedAddContentMD5(CommandInterface $command): void
     {
         if (!empty($command['AddContentMD5'])) {
@@ -243,8 +236,6 @@ class ApplyChecksumMiddleware
 
     /**
      * @param string $name
-     *
-     * @return bool
      */
     private function shouldAddChecksum(
         string $mode,
@@ -260,8 +251,6 @@ class ApplyChecksumMiddleware
 
     /**
      * @param Shape|null $checksumMember
-     *
-     * @return string
      */
     private function determineChecksumAlgorithm(
         array $supportedAlgorithms,
@@ -286,9 +275,6 @@ class ApplyChecksumMiddleware
         return $algorithm;
     }
 
-    /**
-     * @return RequestInterface
-     */
     private function addAlgorithmHeader(
         string $requestedAlgorithm,
         RequestInterface $request,
@@ -304,9 +290,6 @@ class ApplyChecksumMiddleware
         return $request;
     }
 
-    /**
-     * @return bool
-     */
     private function hasAlgorithmHeader(RequestInterface $request): bool
     {
         $headers = $request->getHeaders();

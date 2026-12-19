@@ -17,9 +17,6 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(MultiProgressTracker::class)]
 final class MultiProgressTrackerTest extends TestCase
 {
-    /**
-     * @return void
-     */
     public function testDefaultInitialization(): void
     {
         $progressTracker = new MultiProgressTracker();
@@ -30,9 +27,6 @@ final class MultiProgressTrackerTest extends TestCase
         $this->assertEquals(0, $progressTracker->getFailed());
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('customInitializationProvider')]
     public function testCustomInitialization(
         array $progressTrackers,
@@ -55,9 +49,6 @@ final class MultiProgressTrackerTest extends TestCase
         $this->assertSame($failed, $progressTracker->getFailed());
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('multiProgressTrackerProvider')]
     public function testMultiProgressTracker(
         Closure $progressBarFactory,
@@ -95,9 +86,6 @@ final class MultiProgressTrackerTest extends TestCase
         );
     }
 
-    /**
-     * @return array
-     */
     public static function customInitializationProvider(): array
     {
         return [
@@ -135,9 +123,6 @@ final class MultiProgressTrackerTest extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function multiProgressTrackerProvider(): array
     {
         return [

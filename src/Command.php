@@ -135,8 +135,6 @@ class Command implements CommandInterface
      * Returns the metrics builder instance tied up to this command.
      *
      * @internal
-     *
-     * @return MetricsBuilder
      */
     public function getMetricsBuilder(): MetricsBuilder
     {

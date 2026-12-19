@@ -16,8 +16,6 @@ class InputValidationMiddlewareTest extends TestCase
 {
     /**
      * Data provider for exceptions treated as invalid argument exceptions
-     *
-     * @return array
      */
     public static function getInvalidEndpointExceptions(): array
     {
@@ -31,8 +29,6 @@ class InputValidationMiddlewareTest extends TestCase
 
     /**
      * Data provider for exceptions treated as invalid argument exceptions
-     *
-     * @return array
      */
     public static function getValidInputs(): array
     {

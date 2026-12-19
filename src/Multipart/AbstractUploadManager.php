@@ -90,8 +90,6 @@ abstract class AbstractUploadManager implements Promise\PromisorInterface
 
     /**
      * Upload the source asynchronously using multipart upload operations.
-     *
-     * @return PromiseInterface
      */
     public function promise(): PromiseInterface
     {

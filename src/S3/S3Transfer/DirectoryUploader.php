@@ -70,8 +70,6 @@ final class DirectoryUploader implements PromisorInterface
     }
 
     /**
-     * @return PromiseInterface
-     *
      * @throws Throwable
      */
     public function promise(): PromiseInterface
@@ -167,7 +165,6 @@ final class DirectoryUploader implements PromisorInterface
     }
 
     /**
-     * @return \Generator
      * @throws Throwable
      */
     private function createUploadPromises(
@@ -265,8 +262,6 @@ final class DirectoryUploader implements PromisorInterface
 
     /**
      * Iterate source files applying traversal config and filter.
-     *
-     * @return \Generator
      */
     private function iterateSourceFiles(
         string $sourceDirectory,
@@ -323,9 +318,6 @@ final class DirectoryUploader implements PromisorInterface
         }
     }
 
-    /**
-     * @return string
-     */
     private function buildDirectoryIdentifier(
         string $sourceDirectory,
         string $bucket,

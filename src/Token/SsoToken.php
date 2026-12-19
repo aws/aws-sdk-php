@@ -108,8 +108,6 @@ class SsoToken extends Token
 
     /**
      * Creates an instance of SsoToken from a token data.
-     *
-     * @return SsoToken
      */
     public static function fromTokenData($tokenData): SsoToken
     {

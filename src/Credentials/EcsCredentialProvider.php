@@ -145,8 +145,6 @@ class EcsCredentialProvider
 
     /**
      * Returns the number of attempts that have been done.
-     *
-     * @return int
      */
     public function getAttempts(): int
     {

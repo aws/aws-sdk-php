@@ -93,73 +93,46 @@ final class S3TransferManagerConfig
         );
     }
 
-    /**
-     * @return int
-     */
     public function getTargetPartSizeBytes(): int
     {
         return $this->targetPartSizeBytes;
     }
 
-    /**
-     * @return int
-     */
     public function getMultipartUploadThresholdBytes(): int
     {
         return $this->multipartUploadThresholdBytes;
     }
 
-    /**
-     * @return string
-     */
     public function getRequestChecksumCalculation(): string
     {
         return $this->requestChecksumCalculation;
     }
 
-    /**
-     * @return string
-     */
     public function getResponseChecksumValidation(): string
     {
         return $this->responseChecksumValidation;
     }
 
-    /**
-     * @return string
-     */
     public function getMultipartDownloadType(): string
     {
         return $this->multipartDownloadType;
     }
 
-    /**
-     * @return int
-     */
     public function getConcurrency(): int
     {
         return $this->concurrency;
     }
 
-    /**
-     * @return bool
-     */
     public function isTrackProgress(): bool
     {
         return $this->trackProgress;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDefaultRegion(): ?string
     {
         return $this->defaultRegion;
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

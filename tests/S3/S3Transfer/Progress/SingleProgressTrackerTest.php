@@ -16,9 +16,6 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(SingleProgressTracker::class)]
 final class SingleProgressTrackerTest extends TestCase
 {
-    /**
-     * @return void
-     */
     public function testDefaultInitialization(): void
     {
         $progressTracker = new SingleProgressTracker();
@@ -28,9 +25,6 @@ final class SingleProgressTrackerTest extends TestCase
         $this->assertNull($progressTracker->getCurrentSnapshot());
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('customInitializationProvider')]
     public function testCustomInitialization(
         ProgressBarInterface $progressBar,
@@ -80,9 +74,6 @@ final class SingleProgressTrackerTest extends TestCase
         ];
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('singleProgressTrackingProvider')]
     public function testSingleProgressTracking(
         ProgressBarInterface $progressBar,

@@ -73,48 +73,24 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         $this->listenerNotifier = $listenerNotifier;
     }
 
-    /**
-     * @return PromiseInterface
-     */
     abstract protected function createMultipartOperation(): PromiseInterface;
 
-    /**
-     * @return PromiseInterface
-     */
     abstract protected function completeMultipartOperation(): PromiseInterface;
 
-    /**
-     * @return PromiseInterface
-     */
     abstract protected function processMultipartOperation(): PromiseInterface;
 
-    /**
-     * @return void
-     */
     abstract protected function partCompleted(
         int $partSize,
         array $requestArgs,
         array $partData
     ): void;
 
-    /**
-     * @return PromiseInterface
-     */
     abstract protected function abortMultipartOperation(): PromiseInterface;
 
-    /**
-     * @return int
-     */
     abstract protected function getTotalSize(): int;
 
-    /**
-     * @return mixed
-     */
     abstract protected function createResponse(ResultInterface $result): mixed;
 
-    /**
-     * @return void
-     */
     protected function validateConfig(array &$config): void
     {
         if (!isset($config['target_part_size_bytes'])) {
@@ -135,17 +111,11 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         }
     }
 
-    /**
-     * @return string|null
-     */
     public function getUploadId(): ?string
     {
         return $this->uploadId;
     }
 
-    /**
-     * @return array
-     */
     public function getPartsCompleted(): array
     {
         return $this->partsCompleted;
@@ -153,16 +123,12 @@ abstract class AbstractMultipartUploader implements PromisorInterface
 
     /**
      * Get the current progress snapshot.
-     * @return TransferProgressSnapshot|null
      */
     public function getCurrentSnapshot(): ?TransferProgressSnapshot
     {
         return $this->currentSnapshot;
     }
 
-    /**
-     * @return PromiseInterface
-     */
     public function promise(): PromiseInterface
     {
         return Coroutine::of(function () {
@@ -182,9 +148,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         });
     }
 
-    /**
-     * @return void
-     */
     protected function sortParts(): void
     {
         usort($this->partsCompleted, function ($partOne, $partTwo) {
@@ -193,9 +156,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         });
     }
 
-    /**
-     * @return array
-     */
     protected function collectPart(
         ResultInterface $result,
         CommandInterface $command
@@ -223,9 +183,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         return $partData;
     }
 
-    /**
-     * @return PromiseInterface
-     */
     protected function createCommandPool(
         \Iterator $commands,
         callable $fulfilledCallback,
@@ -243,9 +200,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         ))->promise();
     }
 
-    /**
-     * @return void
-     */
     protected function operationInitiated(array $requestArgs): void
     {
         if ($this->currentSnapshot === null) {
@@ -262,9 +216,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         ]);
     }
 
-    /**
-     * @return void
-     */
     protected function operationCompleted(ResultInterface $result): void
     {
         $newSnapshot = new TransferProgressSnapshot(
@@ -284,10 +235,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         ]);
     }
 
-    /**
-     * @return void
-     *
-     */
     protected function operationFailed(Throwable $reason): void
     {
         // Event already propagated
@@ -326,9 +273,6 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         ]);
     }
 
-    /**
-     * @return void
-     */
     protected function callOnCompletionCallbacks(): void
     {
         foreach ($this->onCompletionCallbacks as $fn) {
@@ -340,17 +284,11 @@ abstract class AbstractMultipartUploader implements PromisorInterface
         $this->onCompletionCallbacks = [];
     }
 
-    /**
-     * @return void
-     */
     protected function partFailed(Throwable $reason): void
     {
         $this->operationFailed($reason);
     }
 
-    /**
-     * @return int
-     */
     protected function calculatePartSize(): int
     {
         return max(

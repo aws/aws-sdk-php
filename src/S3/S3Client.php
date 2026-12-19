@@ -3084,7 +3084,6 @@ class S3Client extends AwsClient implements S3ClientInterface
      * `Expires` type to ensure it remains set to `timestamp`.
      *
      * @param array $args
-     * @return void
      *
      * @internal
      */
@@ -3175,8 +3174,6 @@ class S3Client extends AwsClient implements S3ClientInterface
     /**
      * Determines whether a bucket is a directory bucket.
      * Only considers the availability zone/suffix format
-     *
-     * @return bool
      */
     public static function isDirectoryBucket(string $bucket): bool
     {

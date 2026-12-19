@@ -36,9 +36,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         $this->config = $config;
     }
 
-    /**
-     * @return ResultInterface
-     */
     public function __invoke(
         ResultInterface $result,
         ?CommandInterface $command = null,
@@ -171,9 +168,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         return $result;
     }
 
-    /**
-     * @return StreamInterface
-     */
     private function createChecksumValidatingStream(
         StreamInterface $stream,
         string $checksum,
@@ -230,9 +224,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         return null;
     }
 
-    /**
-     * @return bool
-     */
     private function shouldSkipValidation(
         string $mode,
         string $checksumModeEnabled,
@@ -253,9 +244,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
             : array_slice(self::$supportedAlgorithms, 1);
     }
 
-    /**
-     * @return bool
-     */
     private function isMultipartGetObject(
         CommandInterface $command,
         array $checksumValidationInfo
@@ -276,9 +264,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
             && (int) $endOfChecksum <= 10000;
     }
 
-    /**
-     * @return bool
-     */
     private function isDecodedResponse(
         CommandInterface $command,
         ResponseInterface $response

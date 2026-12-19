@@ -48,8 +48,6 @@ class EndpointV2Middleware
 
     /**
      * Create a middleware wrapper function
-     *
-     * @return Closure
      */
     public static function wrap(
         EndpointProviderV2 $endpointProvider,
@@ -105,8 +103,6 @@ class EndpointV2Middleware
     /**
      * Resolves client, context params, static context params and endpoint provider
      * arguments provided at the command level.
-     *
-     * @return array
      */
     private function resolveArgs(array $commandArgs, Operation $operation): array
     {
@@ -145,8 +141,6 @@ class EndpointV2Middleware
      * Compares Ruleset parameters against Command arguments
      * to create a mapping of arguments to pass into the
      * endpoint provider for endpoint resolution.
-     *
-     * @return array
      */
     private function filterEndpointCommandArgs(
         array $rulesetParams,
@@ -183,8 +177,6 @@ class EndpointV2Middleware
 
     /**
      * Binds static context params to their corresponding values.
-     *
-     * @return array
      */
     private function bindStaticContextParams($staticContextParams): array
     {
@@ -200,8 +192,6 @@ class EndpointV2Middleware
     /**
      * Binds context params to their corresponding values found in
      * command arguments.
-     *
-     * @return array
      */
     private function bindContextParams(
         array $commandArgs,
@@ -224,8 +214,6 @@ class EndpointV2Middleware
      * command arguments.
      *
      * @param array $contextParams
-     *
-     * @return array
      */
     private function bindOperationContextParams(
         array $commandArgs,
@@ -247,8 +235,6 @@ class EndpointV2Middleware
 
     /**
      * Applies resolved auth schemes to the command object.
-     *
-     * @return void
      */
     private function applyAuthScheme(
         array $authSchemes,
@@ -273,8 +259,6 @@ class EndpointV2Middleware
     /**
      * Returns the first compatible auth scheme in an endpoint object's
      * auth schemes.
-     *
-     * @return array
      */
     private function resolveAuthScheme(array $authSchemes): array
     {
@@ -305,8 +289,6 @@ class EndpointV2Middleware
     /**
      * Normalizes an auth scheme's name, signing region or signing region set
      * to the auth keys recognized by the SDK.
-     *
-     * @return array
      */
     private function normalizeAuthScheme(array $authScheme): array
     {
@@ -350,8 +332,6 @@ class EndpointV2Middleware
      * This method tries to resolve an `AccountId` parameter from a resolved identity.
      * We will just perform this operation if the parameter `AccountId` is part of the ruleset parameters and
      * `AccountIdEndpointMode` is not disabled, otherwise, we will ignore it.
-     *
-     * @return null|string
      */
     private function resolveAccountId(): ?string
     {

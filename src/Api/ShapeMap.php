@@ -102,17 +102,11 @@ class ShapeMap implements \ArrayAccess
         return $result;
     }
 
-    /**
-     * @return bool
-     */
     public function offsetExists(mixed $offset): bool
     {
         return isset($this->definitions[$offset]);
     }
 
-    /**
-     * @return mixed
-     */
     public function offsetGet(mixed $offset): mixed
     {
         return $this->definitions[$offset] ?? null;

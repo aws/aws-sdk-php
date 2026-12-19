@@ -18,8 +18,6 @@ final class CredentialsUtils
      * @internal
      *
      * @param array $http Existing `http` client options.
-     *
-     * @return array
      */
     public static function withSourceClientTimeouts(array $http = []): array
     {
@@ -32,8 +30,6 @@ final class CredentialsUtils
     /**
      * Determines whether a given host
      * is a loopback address.
-     *
-     * @return bool
      */
     public static function isLoopBackAddress($host): bool
     {

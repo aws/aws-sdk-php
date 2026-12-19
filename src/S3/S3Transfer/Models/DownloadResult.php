@@ -16,9 +16,6 @@ final class DownloadResult extends Result
         $this->downloadDataResult = $downloadDataResult;
     }
 
-    /**
-     * @return mixed
-     */
     public function getDownloadDataResult(): mixed
     {
         return $this->downloadDataResult;

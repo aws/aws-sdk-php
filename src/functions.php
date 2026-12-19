@@ -725,8 +725,6 @@ function strip_fips_pseudo_regions($region)
 
 /**
  * Checks if an array is associative
- *
- * @return bool
  */
 function is_associative(array $array): bool
 {
@@ -741,8 +739,6 @@ function is_associative(array $array): bool
  * Decorates a PSR-7 stream so close() detaches the underlying resource
  * instead of fclose()-ing it. Use at sites where the SDK wraps a
  * user-owned PHP resource.
- *
- * @return StreamInterface
  */
 function detach_on_close_stream(StreamInterface $stream): StreamInterface
 {

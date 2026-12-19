@@ -76,8 +76,6 @@ class S3ExpressIdentityProvider
     /**
      * Creates the client that calls CreateSession with the given
      * credentials.
-     *
-     * @return S3Client
      */
     protected function createSessionClient(
         CredentialsInterface $credentials

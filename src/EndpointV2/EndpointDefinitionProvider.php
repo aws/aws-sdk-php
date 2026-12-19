@@ -18,8 +18,6 @@ class EndpointDefinitionProvider
      * rather than having to inspect the raw array.
      *
      * @param null $baseDir
-     *
-     * @return Ruleset|BddRuleset
      */
     public static function getParsedRuleset(
         $service,

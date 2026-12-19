@@ -82,25 +82,16 @@ final class UploadDirectoryRequest extends AbstractTransferRequest
         $this->config = $config;
     }
 
-    /**
-     * @return string
-     */
     public function getSourceDirectory(): string
     {
         return $this->sourceDirectory;
     }
 
-    /**
-     * @return string
-     */
     public function getTargetBucket(): string
     {
         return $this->targetBucket;
     }
 
-    /**
-     * @return array
-     */
     public function getUploadRequestArgs(): array
     {
         return $this->uploadRequestArgs;
@@ -108,7 +99,6 @@ final class UploadDirectoryRequest extends AbstractTransferRequest
 
     /**
      * Helper method to validate source directory
-     * @return void
      */
     public function validateSourceDirectory(): void
     {

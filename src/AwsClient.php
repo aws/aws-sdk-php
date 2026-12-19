@@ -661,8 +661,6 @@ class AwsClient implements AwsClientInterface
 
     /**
      * Enables streaming the response by using the stream flag.
-     *
-     * @return void
      */
     private function addEventStreamHttpFlagMiddleware(): void
     {
@@ -695,8 +693,6 @@ class AwsClient implements AwsClientInterface
      * the stream-wrapper transport (an environment without ext-curl) there is
      * no equivalent rolling-inactivity primitive, so nothing is attached and
      * that path remains uncovered.
-     *
-     * @return void
      */
     private function addDefaultSocketTimeoutMiddleware(): void
     {

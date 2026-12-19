@@ -39,8 +39,6 @@ class UserAgentMiddleware
 
     /**
      * Returns a middleware wrapper function.
-     *
-     * @return Closure
      */
     public static function wrap(
         array $args
@@ -75,8 +73,6 @@ class UserAgentMiddleware
     /**
      * Builds the user agent header value, and injects it into the request
      * headers. Then, it returns the mutated request.
-     *
-     * @return RequestInterface
      */
     private function requestWithUserAgentHeader(RequestInterface $request): RequestInterface
     {
@@ -99,8 +95,6 @@ class UserAgentMiddleware
 
     /**
      * Builds the different user agent values.
-     *
-     * @return array
      */
     private function buildUserAgentValue(): array
     {
@@ -117,8 +111,6 @@ class UserAgentMiddleware
 
     /**
      * Returns the user agent value for SDK version.
-     *
-     * @return string
      */
     private function getSdkVersion(): string
     {
@@ -127,8 +119,6 @@ class UserAgentMiddleware
 
     /**
      * Returns the user agent value for the agent version.
-     *
-     * @return string
      */
     private function getUserAgentVersion(): string
     {
@@ -138,8 +128,6 @@ class UserAgentMiddleware
     /**
      * Returns the user agent value for the hhvm version, but just
      * when it is defined.
-     *
-     * @return string
      */
     private function getHhvmVersion(): string
     {
@@ -152,8 +140,6 @@ class UserAgentMiddleware
 
     /**
      * Returns the user agent value for the os version.
-     *
-     * @return string
      */
     private function getOsName(): string
     {
@@ -176,8 +162,6 @@ class UserAgentMiddleware
 
     /**
      * Returns the user agent value for the php language used.
-     *
-     * @return string
      */
     private function getLangVersion(): string
     {
@@ -186,8 +170,6 @@ class UserAgentMiddleware
 
     /**
      * Returns the user agent value for the execution env.
-     *
-     * @return string
      */
     private function getExecEnv(): string
     {
@@ -201,8 +183,6 @@ class UserAgentMiddleware
     /**
      * Returns the user agent value for endpoint discovery as cfg.
      * This feature is deprecated.
-     *
-     * @return string
      */
     private function getEndpointDiscovery(): string
     {
@@ -226,8 +206,6 @@ class UserAgentMiddleware
     /**
      * Returns the user agent value for app id, but just when an
      * app id was provided as a client argument.
-     *
-     * @return string
      */
     private function getAppId(): string
     {
@@ -240,8 +218,6 @@ class UserAgentMiddleware
 
     /**
      * Returns the user agent value for metrics.
-     *
-     * @return string
      */
     private function getMetrics(): string
     {

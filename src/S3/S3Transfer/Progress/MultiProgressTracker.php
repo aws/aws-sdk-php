@@ -46,49 +46,31 @@ final class MultiProgressTracker extends AbstractTransferListener implements Pro
         $this->progressBarFactory = $progressBarFactory;
     }
 
-    /**
-     * @return array
-     */
     public function getSingleProgressTrackers(): array
     {
         return $this->singleProgressTrackers;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOutput(): mixed
     {
         return $this->output;
     }
 
-    /**
-     * @return int
-     */
     public function getTransferCount(): int
     {
         return $this->transferCount;
     }
 
-    /**
-     * @return int
-     */
     public function getCompleted(): int
     {
         return $this->completed;
     }
 
-    /**
-     * @return int
-     */
     public function getFailed(): int
     {
         return $this->failed;
     }
 
-    /**
-     * @return ProgressBarFactoryInterface|Closure|null
-     */
     public function getProgressBarFactory(): ProgressBarFactoryInterface|Closure|null
     {
         return $this->progressBarFactory;

@@ -37,25 +37,16 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
         return $data;
     }
 
-    /**
-     * @return array
-     */
     abstract protected function payload(
         ResponseInterface $response,
         StructureShape $member
     ): array;
 
-    /**
-     * @return mixed
-     */
     abstract protected function parseBody(
         StreamInterface $body,
         ResponseInterface $response
     ): mixed;
 
-    /**
-     * @return array
-     */
     private function parseError(ResponseInterface $response): array
     {
         $statusCode = (string) $response->getStatusCode();
@@ -122,8 +113,6 @@ abstract class AbstractRpcV2ErrorParser extends AbstractErrorParser
 
     /**
      * Extract error code from raw error string containing # and/or : delimiters
-     *
-     * @return string
      */
     private function extractErrorCode(string $rawErrorCode): string
     {

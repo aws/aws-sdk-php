@@ -38,9 +38,6 @@ class AuthTokenGenerator
         }
     }
 
-    /**
-     * @return string
-     */
     public function generateDbConnectAuthToken(
         string $endpoint,
         string $region,
@@ -50,9 +47,6 @@ class AuthTokenGenerator
         return $this->createToken($endpoint, $region, self::DB_CONNECT, $expiration);
     }
 
-    /**
-     * @return string
-     */
     public function generateDbConnectAdminAuthToken(
         string $endpoint,
         string $region,

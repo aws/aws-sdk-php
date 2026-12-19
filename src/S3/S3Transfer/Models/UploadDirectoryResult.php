@@ -26,33 +26,21 @@ final class UploadDirectoryResult
         $this->reason = $exception;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectsUploaded(): int
     {
         return $this->objectsUploaded;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectsFailed(): int
     {
         return $this->objectsFailed;
     }
 
-    /**
-     * @return Throwable|null
-     */
     public function getReason(): ?Throwable
     {
         return $this->reason;
     }
 
-    /**
-     * @return string
-     */
     public function __toString(): string
     {
         return sprintf(

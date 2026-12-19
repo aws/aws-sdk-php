@@ -1257,8 +1257,6 @@ class CredentialProvider
 
     /**
      * Resolves the alternate config-file form of a profile section.
-     *
-     * @return string
      */
     private static function resolveProfileName(
         array $data,
@@ -1286,8 +1284,6 @@ class CredentialProvider
      *                      pass `'region' => <your_region>` to configure a region,
      *                      otherwise, provider construction falls back to AWS_REGION,
      *                      then the profile specified for `login`
-     *
-     * @return callable
      */
     public static function login(
         ?string $profileName = null,
@@ -1571,8 +1567,6 @@ class CredentialProvider
      * Locates shared configuration file by first checking for AWS_CONFIG,
      * then falling back to the default location.  Returns the path of the
      * resolved configuration file.
-     *
-     * @return string
      */
     public static function getConfigFileName(): string
     {
@@ -1583,8 +1577,6 @@ class CredentialProvider
      *  Locates credentials file by first checking for AWS_SHARED_CREDENTIALS_FILE,
      *  then falling back to the default location.  Returns the path of the
      *  resolved credentials file.
-     *
-     * @return string
      */
     public static function getCredentialsFileName($filename): string
     {
@@ -1791,8 +1783,6 @@ class CredentialProvider
      * Reuses one default STS client per region across credential refreshes.
      *
      * @param StsClient[] $clients
-     *
-     * @return StsClient
      */
     private static function reusableWebIdentityStsClient(
         ?string $region,
@@ -1807,8 +1797,6 @@ class CredentialProvider
 
     /**
      * @param CredentialsInterface $credentials
-     *
-     * @return StsClient
      */
     private static function createDefaultStsClient(
         CredentialsInterface|callable $credentials,

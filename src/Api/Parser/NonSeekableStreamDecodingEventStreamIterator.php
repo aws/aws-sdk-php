@@ -29,8 +29,6 @@ class NonSeekableStreamDecodingEventStreamIterator extends DecodingEventStreamIt
 
     /**
      * @inheritDoc
-     *
-     * @return array
      */
     protected function parseEvent(): array
     {

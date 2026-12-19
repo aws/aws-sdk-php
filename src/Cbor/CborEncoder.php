@@ -54,8 +54,6 @@ final class CborEncoder
      * Encode a PHP value to CBOR binary string
      *
      * @param mixed $value The value to encode
-     *
-     * @return string
      */
     public function encode(mixed $value): string
     {
@@ -179,8 +177,6 @@ final class CborEncoder
 
     /**
      * Encode an integer (major type 0 or 1)
-     *
-     * @return string
      */
     private function encodeInteger(int $value): string
     {
@@ -236,8 +232,6 @@ final class CborEncoder
 
     /**
      * Encode a text string (major type 3)
-     *
-     * @return string
      */
     private function encodeTextString(string $value): string
     {
@@ -264,8 +258,6 @@ final class CborEncoder
 
     /**
      * Encode an array (major type 4)
-     *
-     * @return string
      */
     private function encodeArray(array $value): string
     {
@@ -292,8 +284,6 @@ final class CborEncoder
 
     /**
      * Encode a map (major type 5)
-     *
-     * @return string
      */
     private function encodeMap(array $value): string
     {
@@ -333,8 +323,6 @@ final class CborEncoder
 
     /**
      * Create an empty map (major type 5 with 0 elements)
-     *
-     * @return string
      */
     public function encodeEmptyMap(): string
     {
@@ -343,8 +331,6 @@ final class CborEncoder
 
     /**
      * Create an empty indefinite map (major type 5 indefinite length)
-     *
-     * @return string
      */
     public function encodeEmptyIndefiniteMap(): string
     {
