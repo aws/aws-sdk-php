@@ -25,33 +25,21 @@ final class DownloadDirectoryResult
         $this->reason = $reason;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectsDownloaded(): int
     {
         return $this->objectsDownloaded;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectsFailed(): int
     {
         return $this->objectsFailed;
     }
 
-    /**
-     * @return Throwable|null
-     */
     public function getReason(): ?Throwable
     {
         return $this->reason;
     }
 
-    /**
-     * @return string
-     */
     public function __toString(): string
     {
         return sprintf(

@@ -49,9 +49,6 @@ final class MultipartUploaderTest extends TestCase
         restore_error_handler();
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('multipartUploadProvider')]
     public function testMultipartUpload(
         array $sourceConfig,
@@ -246,9 +243,6 @@ final class MultipartUploaderTest extends TestCase
         ];
     }
 
-    /**
-     * @return S3ClientInterface
-     */
     private function getMultipartUploadS3Client(): S3ClientInterface
     {
         return new S3Client([
@@ -280,9 +274,6 @@ EOF;
     }
 
 
-    /**
-     * @return void
-     */
     #[DataProvider('validatePartSizeProvider')]
     public function testValidatePartSize(
         int $partSize,
@@ -311,9 +302,6 @@ EOF;
         );
     }
 
-    /**
-     * @return array
-     */
     public static function validatePartSizeProvider(): array
     {
         return [
@@ -336,9 +324,6 @@ EOF;
         ];
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('invalidSourceStringProvider')]
     public function testInvalidSourceStringThrowsException(
         string|int $source,
@@ -408,9 +393,6 @@ EOF;
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testTransferListenerNotifierNotifiesListenersOnSuccess(): void
     {
         $noOfListeners = 3;
@@ -475,8 +457,6 @@ EOF;
     /**
      * Test to make sure createMultipart, uploadPart, and completeMultipart
      * operations are called.
-     *
-     * @return void
      */
     public function testMultipartOperationsAreCalled(): void
     {
@@ -530,9 +510,6 @@ EOF;
         }
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('multipartUploadWithCustomChecksumProvider')]
     public function testMultipartUploadWithCustomChecksum(
         array $sourceConfig,
@@ -623,9 +600,6 @@ EOF;
         }
     }
 
-    /**
-     * @return array
-     */
     public static function multipartUploadWithCustomChecksumProvider(): array {
         return [
             'custom_checksum_crc32_1' => [
@@ -722,9 +696,6 @@ EOF;
         }
     }
 
-    /**
-     * @return void
-     */
     public function testTransferListenerNotifierNotifiesListenersOnFailure(): void
     {
         $this->expectException(\Exception::class);
@@ -782,9 +753,6 @@ EOF;
         $multipartUploader->promise()->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testTransferListenerNotifierWithEmptyListeners(): void
     {
         $listenerNotifier = new TransferListenerNotifier([]);
@@ -835,8 +803,6 @@ EOF;
     /**
      * This test makes sure that when full object checksum type is resolved
      * then, if a custom algorithm provide is not CRC family then it should fail.
-     *
-     * @return void
      */
     #[DataProvider('fullObjectChecksumWorksJustWithCRCProvider')]
     public function testFullObjectChecksumWorksJustWithCRC(
@@ -880,9 +846,6 @@ EOF;
         }
     }
 
-    /**
-     * @return Generator
-     */
     public static function fullObjectChecksumWorksJustWithCRCProvider(): Generator
     {
         yield 'sha_256_should_fail' => [
@@ -907,9 +870,6 @@ EOF;
         ];
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('inputArgumentsPerOperationProvider')]
     public function testInputArgumentsPerOperation(
         array $sourceConfig,
@@ -1003,9 +963,6 @@ EOF;
         }
     }
 
-    /**
-     * @return Generator
-     */
     public static function inputArgumentsPerOperationProvider(): Generator
     {
         yield 'test_input_fields_are_copied_without_custom_checksums' => [
@@ -1312,9 +1269,6 @@ EOF;
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testGeneratesResumeFileWhenUploadFailsAndResumeIsEnabled(): void
     {
         $sourceFile = $this->tempDir . 'upload.txt';
@@ -1359,9 +1313,6 @@ EOF;
         $this->assertFileExists($resumeFile);
     }
 
-    /**
-     * @return void
-     */
     public function testGeneratesResumeFileWithCustomPath(): void
     {
         $sourceFile = $this->tempDir . 'upload.txt';
@@ -1410,9 +1361,6 @@ EOF;
         $this->assertFileExists($customResumePath);
     }
 
-    /**
-     * @return void
-     */
     public function testRemovesResumeFileAfterSuccessfulCompletion(): void
     {
         $sourceFile = $this->tempDir . 'upload.txt';

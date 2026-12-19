@@ -56,8 +56,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
     * Notify directory listeners that the directory transfer has been initiated.
-    *
-    * @return void
     */
     public function notifyDirectoryInitiated(array $requestArgs): void
     {
@@ -69,8 +67,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
      * Notify directory listeners that the directory transfer completed.
-     *
-     * @return void
      */
     public function notifyDirectoryComplete(?array $response = null): void
     {
@@ -87,8 +83,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
      * Notify directory listeners that the directory transfer failed.
-     *
-     * @return void
      */
     public function notifyDirectoryFail(Throwable|string $reason): void
     {
@@ -102,8 +96,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
      * Update totals, useful when object list is streamed.
-     *
-     * @return void
      */
     public function incrementTotals(int $bytes, int $files = 1): void
     {
@@ -156,9 +148,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
         ]);
     }
 
-    /**
-     * @return DirectoryTransferProgressSnapshot
-     */
     public function getSnapshot(): DirectoryTransferProgressSnapshot
     {
         return new DirectoryTransferProgressSnapshot(
@@ -170,9 +159,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
         );
     }
 
-    /**
-     * @return void
-     */
     private function updateObjectProgress(TransferProgressSnapshot $snapshot): void
     {
         $identifier = $snapshot->getIdentifier();
@@ -188,9 +174,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
         $this->transferredBytes += $delta;
     }
 
-    /**
-     * @return void
-     */
     private function markObjectTerminal(TransferProgressSnapshot $snapshot): void
     {
         $this->updateObjectProgress($snapshot);

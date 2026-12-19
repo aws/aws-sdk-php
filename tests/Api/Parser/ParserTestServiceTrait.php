@@ -45,8 +45,6 @@ trait ParserTestServiceTrait
 
     /**
      * Creates a service for the test
-     *
-     * @return Service
      */
     private function generateTestService(string $protocol): Service
     {

@@ -142,8 +142,6 @@ class Operation extends AbstractModel
     /**
      * Gets definition of modeled dynamic values used
      * for endpoint resolution
-     *
-     * @return array
      */
     public function getOperationContextParams(): array
     {

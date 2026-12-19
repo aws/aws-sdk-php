@@ -34,9 +34,6 @@ class RandomByteStream implements StreamInterface
         });
     }
 
-    /**
-     * @return int|null
-     */
     public function getSize(): ?int
     {
         return $this->maxLength;

@@ -1026,7 +1026,6 @@ class MultipartContext implements Context, SnippetAcceptingContext
      * Sorts a TagSet by Key for stable comparisons.
      *
      * @param array $tagSet List of ['Key' => ..., 'Value' => ...] pairs.
-     * @return array
      */
     private function normalizeTagSet(array $tagSet): array
     {

@@ -160,8 +160,6 @@ class UserAgentMiddlewareTest extends TestCase
      * It returns a generator that yields an argument and an expected value
      * per iteration.
      * Example: yield [$arguments, 'ExpectedValue']
-     *
-     * @return \Generator
      */
     public static function userAgentCasesDataProvider(): \Generator
     {
@@ -769,8 +767,6 @@ class UserAgentMiddlewareTest extends TestCase
      * Returns a test dynamodb client,
      * where rules for resolving account endpoints
      * are present.
-     *
-     * @return DynamoDbClient
      */
     private function getTestDynamoDBClient(
         array $args
@@ -1307,8 +1303,6 @@ EOF;
 
     /**
      * Creates a test IMDS http handler to mock request/response to/from IMDS.
-     *
-     * @return callable
      */
     private function imdsTestHandler(): callable
     {
@@ -1381,8 +1375,6 @@ EOF;
 
     /**
      * Creates a test ECS http handler to mock request/response to/from ECS.
-     *
-     * @return callable
      */
     private function ecsTestHandler(): callable
     {

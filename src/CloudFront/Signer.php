@@ -236,8 +236,6 @@ class Signer
 
     /**
      * Validates a customer provided json document.
-     *
-     * @return void
      */
     private static function validatePolicy(string $jsonPolicy): void
     {
@@ -249,9 +247,6 @@ class Signer
         }
     }
 
-    /**
-     * @return void
-     */
     private static function validateResourceUrl(string $url): void
     {
         if (preg_match('/["\\\\\x00-\x1F]/', $url)) {

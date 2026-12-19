@@ -463,8 +463,6 @@ abstract class RestSerializer
 
     /**
      * Expands `requestUri` members from the precompiled template parts.
-     *
-     * @return string
      */
     private function expandUriTemplate(Plan $plan, array $args): string
     {
@@ -499,8 +497,6 @@ abstract class RestSerializer
     /**
      * Checks for path-like key names. If detected, traditional
      * URI resolution is bypassed.
-     *
-     * @return bool
      */
     private function shouldPreservePath(string $key): bool
     {
@@ -522,9 +518,6 @@ abstract class RestSerializer
         return false;
     }
 
-    /**
-     * @return UriInterface
-     */
     private function resolveUri(string $relativeUri, array $opts): UriInterface
     {
         $basePath = $this->endpoint->getPath();
@@ -571,8 +564,6 @@ abstract class RestSerializer
     /**
      * Builds a URI on the endpoint's authority, using the given reference
      * as a literal path and query rather than resolving it.
-     *
-     * @return UriInterface
      */
     private function buildLiteralPathUri(string $relativeUri): UriInterface
     {
@@ -591,9 +582,6 @@ abstract class RestSerializer
             ->withFragment('');
     }
 
-    /**
-     * @return string
-     */
     private function appendQuery($query, $relativeUri): string
     {
         $append = Psr7\Query::build($query);
@@ -601,9 +589,6 @@ abstract class RestSerializer
             . (str_contains($relativeUri, '?') ? "&{$append}" : "?{$append}");
     }
 
-    /**
-     * @return string
-     */
     private function formatTimestamp(
         DateTimeInterface|string|int|float $value,
         string $timestampFormat
@@ -612,9 +597,6 @@ abstract class RestSerializer
         return TimestampShape::formatAsString($value, $timestampFormat);
     }
 
-    /**
-     * @return string
-     */
     private function formatBoolean($value): string
     {
         return $value ? 'true' : 'false';

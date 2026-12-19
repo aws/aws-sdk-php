@@ -25,9 +25,6 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
         $this->stream = $stream;
     }
 
-    /**
-     * @return int
-     */
     public function priority(): int
     {
         return -1;
@@ -54,17 +51,11 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
         return true;
     }
 
-    /**
-     * @return void
-     */
     public function transferComplete(array $context): void
     {
         $this->stream->rewind();
     }
 
-    /**
-     * @return void
-     */
     public function transferFail(array $context): void
     {
         $this->stream->close();
@@ -73,8 +64,6 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
 
     /**
      * @inheritDoc
-     *
-     * @return StreamInterface
      */
     public function getHandlerResult(): StreamInterface
     {

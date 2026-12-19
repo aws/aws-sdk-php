@@ -33,8 +33,6 @@ class AuthSelectionMiddleware
 
     /**
      * Create a middleware wrapper function
-     *
-     * @return Closure
      */
     public static function wrap(
         AuthSchemeResolverInterface $authResolver,

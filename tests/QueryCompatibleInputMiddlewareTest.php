@@ -59,8 +59,6 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
 
     /**
      * Data provider for providing top-level command arguments
-     *
-     * @return array
      */
     public static function getInputsDataProvider(): array
     {

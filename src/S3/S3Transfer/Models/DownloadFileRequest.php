@@ -37,25 +37,16 @@ final class DownloadFileRequest
         );
     }
 
-    /**
-     * @return string
-     */
     public function getDestination(): string
     {
         return $this->destination;
     }
 
-    /**
-     * @return bool
-     */
     public function isFailsWhenDestinationExists(): bool
     {
         return $this->failsWhenDestinationExists;
     }
 
-    /**
-     * @return DownloadRequest
-     */
     public function getDownloadRequest(): DownloadRequest
     {
         return $this->downloadRequest;

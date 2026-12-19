@@ -504,7 +504,6 @@ final class LoginCredentialProvider
      * the cached token's `signInRegion` when present, and the fallback client
      * otherwise.
      *
-     * @return SigninClient
      * @throws CredentialsException If the token has no `signInRegion` and the
      *                              fallback region is missing or invalid
      */
@@ -521,7 +520,6 @@ final class LoginCredentialProvider
     /**
      * Returns the SigninClient for the fallback region, building it on first use
      *
-     * @return SigninClient
      * @throws CredentialsException If the fallback region is missing or invalid
      */
     private function getFallbackClient(): SigninClient
@@ -550,8 +548,6 @@ final class LoginCredentialProvider
      * Returns the token's `signInRegion` when it is a non-empty string
      *
      * @param array|null $token The loaded token data
-     *
-     * @return string|null
      */
     private static function getSignInRegion(?array $token): ?string
     {
@@ -563,8 +559,6 @@ final class LoginCredentialProvider
 
     /**
      * Builds the error for when no Sign-In region can be determined
-     *
-     * @return CredentialsException
      */
     private static function missingRegionException(): CredentialsException
     {
@@ -580,8 +574,6 @@ final class LoginCredentialProvider
      * Builds a SigninClient configured for DPoP authentication
      *
      * @param string $region The AWS region for the Signin service
-     *
-     * @return SigninClient
      */
     private static function buildSigninClient(string $region): SigninClient
     {

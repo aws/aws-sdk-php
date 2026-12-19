@@ -119,8 +119,6 @@ class HandlerList implements \Countable
      * Checks if a middleware exists. The middleware
      * should have been added with a name in order to
      * use this method.
-     *
-     * @return bool
      */
     public function hasMiddleware(string $name): bool
     {

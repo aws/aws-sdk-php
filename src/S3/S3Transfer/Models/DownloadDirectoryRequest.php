@@ -95,25 +95,16 @@ final class DownloadDirectoryRequest extends AbstractTransferRequest
         $this->downloadRequestArgs = $downloadRequestArgs;
     }
 
-    /**
-     * @return string
-     */
     public function getSourceBucket(): string
     {
         return $this->sourceBucket;
     }
 
-    /**
-     * @return string
-     */
     public function getDestinationDirectory(): string
     {
         return $this->destinationDirectory;
     }
 
-    /**
-     * @return array
-     */
     public function getDownloadRequestArgs(): array
     {
         return $this->downloadRequestArgs;
@@ -121,8 +112,6 @@ final class DownloadDirectoryRequest extends AbstractTransferRequest
 
     /**
      * Helper method to validate the destination directory exists.
-     *
-     * @return void
      */
     public function validateDestinationDirectory(): void
     {

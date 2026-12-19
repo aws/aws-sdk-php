@@ -10,9 +10,6 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(TransferProgressSnapshot::class)]
 final class TransferProgressSnapshotTest extends TestCase
 {
-    /**
-     * @return void
-     */
     public function testInitialization(): void
     {
         $snapshot = new TransferProgressSnapshot(
@@ -28,9 +25,6 @@ final class TransferProgressSnapshotTest extends TestCase
         $this->assertEquals($snapshot->getResponse(), ['Foo' => 'Bar']);
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('ratioTransferredProvider')]
     public function testRatioTransferred(
         int $transferredBytes,
@@ -46,9 +40,6 @@ final class TransferProgressSnapshotTest extends TestCase
         $this->assertEquals($expectedRatio, $snapshot->ratioTransferred());
     }
 
-    /**
-     * @return array
-     */
     public static function ratioTransferredProvider(): array
     {
         return [

@@ -26,8 +26,6 @@ abstract class AbstractProgressBarFormat
      * It does not override all the values, instead
      * it adds the arguments individually and if a value
      * already exists then that value will be overridden.
-     *
-     * @return void
      */
     public function setArgs(array $args): void
     {
@@ -36,17 +34,11 @@ abstract class AbstractProgressBarFormat
         }
     }
 
-    /**
-     * @return void
-     */
     public function setArg(string $key, mixed $value): void
     {
         $this->args[$key] = $value;
     }
 
-    /**
-     * @return string
-     */
     public function format(): string
     {
         $parameters = $this->getFormatParameters();
@@ -65,18 +57,9 @@ abstract class AbstractProgressBarFormat
         return strtr($this->getFormatTemplate(), $replacements);
     }
 
-    /**
-     * @return string
-     */
     abstract public function getFormatTemplate(): string;
 
-    /**
-     * @return array
-     */
     abstract public function getFormatParameters(): array;
 
-    /**
-     * @return array
-     */
     abstract protected function getFormatDefaultParameterValues(): array;
 }

@@ -1016,8 +1016,6 @@ EOT
     }
 
     /**
-     * @return void
-     *
      * @throws Exception
      */
     #[DataProvider('appendEventStreamFlagMiddlewareProvider')]

@@ -109,8 +109,6 @@ class EventParsingIterator implements Iterator
      * event, returns its members; otherwise returns an empty array and leaves
      * the message as the first item of the iteration.
      *
-     * @return array
-     *
      * @throws ParserException when the first message cannot be read or decoded
      */
     public function readInitialResponse(): array
@@ -178,9 +176,6 @@ class EventParsingIterator implements Iterator
         ];
     }
 
-    /**
-     * @return array
-     */
     private function parseEventHeaders($headers, $eventShape): array
     {
         $parsedHeaders = [];
@@ -193,9 +188,6 @@ class EventParsingIterator implements Iterator
         return $parsedHeaders;
     }
 
-    /**
-     * @return array
-     */
     private function parseEventPayload($payload, $eventShape): array
     {
         $parsedPayload = [];

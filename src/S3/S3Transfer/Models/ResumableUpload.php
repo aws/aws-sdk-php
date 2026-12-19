@@ -49,9 +49,6 @@ final class ResumableUpload extends AbstractResumableTransfer
         $this->isFullObjectChecksum = $isFullObjectChecksum;
     }
 
-    /**
-     * @return string
-     */
     public function toJson(): string
     {
         return json_encode([
@@ -69,9 +66,6 @@ final class ResumableUpload extends AbstractResumableTransfer
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
     }
 
-    /**
-     * @return self
-     */
     public static function fromJson(string $json): self
     {
         $data = json_decode($json, true);
@@ -114,9 +108,6 @@ final class ResumableUpload extends AbstractResumableTransfer
         );
     }
 
-    /**
-     * @return self
-     */
     public static function fromFile(string $filePath): self
     {
         if (!file_exists($filePath)) {
@@ -163,49 +154,31 @@ final class ResumableUpload extends AbstractResumableTransfer
         return self::fromJson($json);
     }
 
-    /**
-     * @return string
-     */
     public function getUploadId(): string
     {
         return $this->uploadId;
     }
 
-    /**
-     * @return array
-     */
     public function getPartsCompleted(): array
     {
         return $this->partsCompleted;
     }
 
-    /**
-     * @return string
-     */
     public function getSource(): string
     {
         return $this->source;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectSize(): int
     {
         return $this->objectSize;
     }
 
-    /**
-     * @return int
-     */
     public function getPartSize(): int
     {
         return $this->partSize;
     }
 
-    /**
-     * @return bool
-     */
     public function isFullObjectChecksum(): bool
     {
         return $this->isFullObjectChecksum;

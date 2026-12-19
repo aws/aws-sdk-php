@@ -45,41 +45,26 @@ final class SingleProgressTracker extends AbstractTransferListener
         $this->showProgressOnUpdate = $showProgressOnUpdate;
     }
 
-    /**
-     * @return ProgressBarInterface
-     */
     public function getProgressBar(): ProgressBarInterface
     {
         return $this->progressBar;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOutput(): mixed
     {
         return $this->output;
     }
 
-    /**
-     * @return bool
-     */
     public function isClear(): bool
     {
         return $this->clear;
     }
 
-    /**
-     * @return TransferProgressSnapshot|null
-     */
     public function getCurrentSnapshot(): ?TransferProgressSnapshot
     {
         return $this->currentSnapshot;
     }
 
-    /**
-     * @return bool
-     */
     public function isShowProgressOnUpdate(): bool
     {
         return $this->showProgressOnUpdate;
@@ -87,8 +72,6 @@ final class SingleProgressTracker extends AbstractTransferListener
 
     /**
      * @inheritDoc
-     *
-     * @return void
      */
     public function transferInitiated(array $context): void
     {
@@ -124,8 +107,6 @@ final class SingleProgressTracker extends AbstractTransferListener
 
     /**
      * @inheritDoc
-     *
-     * @return void
      */
     public function transferComplete(array $context): void
     {
@@ -145,8 +126,6 @@ final class SingleProgressTracker extends AbstractTransferListener
 
     /**
      * @inheritDoc
-     *
-     * @return void
      */
     public function transferFail(array $context): void
     {
@@ -174,8 +153,6 @@ final class SingleProgressTracker extends AbstractTransferListener
      * completed. This is useful for files where its size is zero,
      * for which a ratio will return zero, and hence the percent
      * will be zero.
-     *
-     * @return void
      */
     private function updateProgressBar(
         bool $forceCompletion = false
@@ -205,8 +182,6 @@ final class SingleProgressTracker extends AbstractTransferListener
 
     /**
      * @inheritDoc
-     *
-     * @return void
      */
     public function showProgress(): void
     {

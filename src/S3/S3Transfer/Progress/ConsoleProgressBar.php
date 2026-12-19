@@ -35,33 +35,21 @@ final class ConsoleProgressBar implements ProgressBarInterface
         $this->progressBarFormat = $progressBarFormat;
     }
 
-    /**
-     * @return string
-     */
     public function getProgressBarChar(): string
     {
         return $this->progressBarChar;
     }
 
-    /**
-     * @return int
-     */
     public function getProgressBarWidth(): int
     {
         return $this->progressBarWidth;
     }
 
-    /**
-     * @return int
-     */
     public function getPercentCompleted(): int
     {
         return $this->percentCompleted;
     }
 
-    /**
-     * @return AbstractProgressBarFormat
-     */
     public function getProgressBarFormat(): AbstractProgressBarFormat
     {
         return $this->progressBarFormat;
@@ -69,8 +57,6 @@ final class ConsoleProgressBar implements ProgressBarInterface
 
     /**
      * Set current progress percent.
-     *
-     * @return void
      */
     public function setPercentCompleted(int $percent): void
     {

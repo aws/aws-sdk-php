@@ -25,25 +25,16 @@ final class ResumeUploadRequest
         $this->progressTracker = $progressTracker;
     }
 
-    /**
-     * @return string|ResumableUpload
-     */
     public function getResumableUpload(): string|ResumableUpload
     {
         return $this->resumableUpload;
     }
 
-    /**
-     * @return array
-     */
     public function getListeners(): array
     {
         return $this->listeners;
     }
 
-    /**
-     * @return AbstractTransferListener|null
-     */
     public function getProgressTracker(): ?AbstractTransferListener
     {
         return $this->progressTracker;

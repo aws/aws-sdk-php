@@ -29,7 +29,6 @@ final class RpcV2CborErrorParser extends AbstractRpcV2ErrorParser
     }
 
     /**
-     * @return array
      * @throws \Exception
      */
     protected function payload(
@@ -43,9 +42,6 @@ final class RpcV2CborErrorParser extends AbstractRpcV2ErrorParser
         return $this->resolveOutputShape($member, $cborBody);
     }
 
-    /**
-     * @return mixed
-     */
     protected function parseBody(
         StreamInterface $body,
         ResponseInterface $response

@@ -39,7 +39,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
     }
 
     /**
-     * @return string
      * @throws RpcV2CborException
      */
     public function serialize(
@@ -88,7 +87,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
      *
      * @param mixed $value
      *
-     * @return array
      * @throws RpcV2CborException
      */
     protected function resolveTimestamp(

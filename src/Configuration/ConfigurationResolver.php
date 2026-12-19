@@ -288,8 +288,6 @@ class ConfigurationResolver
      * Coerces a value to the expected type. The value may be a raw string
      * (from env()) or already typed by INI_SCANNER_TYPED (from ini()).
      * Unrecognized values are returned unchanged.
-     *
-     * @return mixed
      */
     private static function convertType(mixed $value, string $type): mixed
     {
@@ -309,8 +307,6 @@ class ConfigurationResolver
     /**
      * Coerces a non-bool value (typically a string from env()) to bool.
      * \Aws\boolean_value() returns null when it can't interpret the value.
-     *
-     * @return mixed
      */
     private static function toBool(mixed $value): mixed
     {
@@ -324,8 +320,6 @@ class ConfigurationResolver
      * Coerces a non-int value (typically a string from env()) to int. Uses
      * !== false on filter_var() so a valid "0" is not dropped; if the value
      * is not a valid int, the original is returned unchanged.
-     *
-     * @return mixed
      */
     private static function toInt(mixed $value): mixed
     {

@@ -547,8 +547,6 @@ class Service extends AbstractModel
      * Accepts a list of protocols derived from the service model.
      * Returns the highest priority compatible auth scheme if the `protocols` trait is present.
      * Otherwise, returns the value of the `protocol` field, if set, or null.
-     *
-     * @return string|null
      */
     private function selectProtocol(array $definition): string | null
     {

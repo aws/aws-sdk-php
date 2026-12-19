@@ -39,8 +39,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
 
     /**
      * Tests range get multipart downloader.
-     *
-     * @return void
      */
     #[DataProvider('rangeGetMultipartDownloaderProvider')]
     public function testRangeGetMultipartDownloader(
@@ -143,7 +141,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
     /**
      * Tests nextCommand method generates correct range headers.
      *
-     * @return void
      * @throws \ReflectionException
      */
     public function testNextCommandGeneratesCorrectRangeHeaders(): void
@@ -183,7 +180,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
     /**
      * Tests computeObjectDimensions method for single part download.
      *
-     * @return void
      * @throws \ReflectionException
      */
     public function testComputeObjectDimensionsForSinglePart(): void
@@ -223,8 +219,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
 
     /**
      * Test IfMatch is properly called in each part get operation.
-     *
-     * @return void
      */
     #[DataProvider('ifMatchIsPresentInEachRangeRequestAfterFirstProvider')]
     public function testIfMatchIsPresentInEachRangeRequestAfterFirst(
@@ -297,9 +291,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         );
     }
 
-    /**
-     * @return Generator
-     */
     public static function ifMatchIsPresentInEachRangeRequestAfterFirstProvider(): Generator
     {
         yield 'multipart_download_with_3_parts_1' => [
@@ -321,9 +312,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testGeneratesResumeFileWhenDownloadFailsAndResumeIsEnabled(): void
     {
         $destination = $this->tempDir . 'download.txt';
@@ -378,9 +366,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $this->assertFileExists($handler->getResumeFilePath());
     }
 
-    /**
-     * @return void
-     */
     public function testGeneratesResumeFileWithCustomPath(): void
     {
         $destination = $this->tempDir . 'download.txt';
@@ -439,9 +424,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $this->assertFileExists($customResumePath);
     }
 
-    /**
-     * @return void
-     */
     public function testRemovesResumeFileAfterSuccessfulCompletion(): void
     {
         $destination = $this->tempDir . 'download.txt';

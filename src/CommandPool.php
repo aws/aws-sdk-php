@@ -72,9 +72,6 @@ class CommandPool implements PromisorInterface
         $this->each = new EachPromise($mapFn($commands), $config);
     }
 
-    /**
-     * @return PromiseInterface
-     */
     public function promise(): PromiseInterface
     {
         return $this->each->promise();

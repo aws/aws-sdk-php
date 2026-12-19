@@ -7,8 +7,6 @@ final class TestsUtility
 {
     /**
      * Helper method to clean up temporary dirs.
-     *
-     * @return void
      */
     public static function cleanUpDir($dirPath): void
     {

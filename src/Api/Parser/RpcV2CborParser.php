@@ -32,9 +32,6 @@ final class RpcV2CborParser extends AbstractRpcV2Parser
         parent::__construct($api);
     }
 
-    /**
-     * @return mixed
-     */
     public function parseMemberFromStream(
         StreamInterface $stream,
         StructureShape $member,

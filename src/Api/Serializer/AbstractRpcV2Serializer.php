@@ -108,9 +108,6 @@ abstract class AbstractRpcV2Serializer
         );
     }
 
-    /**
-     * @return string
-     */
     abstract public function serialize(
         StructureShape $inputShape,
         array $commandArgs
@@ -119,8 +116,6 @@ abstract class AbstractRpcV2Serializer
     /**
      * Resolves arguments for blob shapes present in the request arguments
      * into a protocol-specific format.
-     *
-     * @return array
      */
     abstract protected function resolveBlob(mixed $value): array;
 
@@ -129,8 +124,6 @@ abstract class AbstractRpcV2Serializer
      * into a protocol-specific format.
      *
      * @param mixed $value
-     *
-     * @return array
      */
     abstract protected function resolveTimestamp(
         int|float|string|DateTimeInterface $value
@@ -138,8 +131,6 @@ abstract class AbstractRpcV2Serializer
 
     /**
      * Resolves input shape fields that are present in the request arguments
-     *
-     * @return mixed
      */
     protected function resolveInputShape(Shape $shape, mixed $value): mixed
     {
@@ -197,8 +188,6 @@ abstract class AbstractRpcV2Serializer
     /**
      * Requests with an event stream response send the event stream media
      * type as Accept (Smithy RPC v2 CBOR specification, "Requests").
-     *
-     * @return bool
      */
     private function hasEventStreamOutput(Operation $operation): bool
     {
@@ -213,8 +202,6 @@ abstract class AbstractRpcV2Serializer
 
     /**
      * Builds request URI absolute path
-     *
-     * @return string
      */
     private function buildRequestTarget(
         string $commandName,

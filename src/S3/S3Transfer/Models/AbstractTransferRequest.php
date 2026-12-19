@@ -37,8 +37,6 @@ abstract class AbstractTransferRequest
 
     /**
      * Get current listeners.
-     *
-     * @return array
      */
     public function getListeners(): array
     {
@@ -47,8 +45,6 @@ abstract class AbstractTransferRequest
 
     /**
      * Get the progress tracker.
-     *
-     * @return AbstractTransferListener|null
      */
     public function getProgressTracker(): ?AbstractTransferListener
     {
@@ -57,25 +53,17 @@ abstract class AbstractTransferRequest
 
     /**
      * Get listeners that should receive single-object events.
-     *
-     * @return array
      */
     public function getSingleObjectListeners(): array
     {
         return $this->singleObjectListeners;
     }
 
-    /**
-     * @return array
-     */
     public function getConfig(): array
     {
         return $this->config;
     }
 
-    /**
-     * @return void
-     */
     public function updateConfigWithDefaults(array $defaultConfig): void
     {
         foreach (static::$configKeys as $key => $_) {
@@ -88,7 +76,6 @@ abstract class AbstractTransferRequest
     /**
      * For validating config. By default, it provides an empty
      * implementation.
-     * @return void
      */
     public function validateConfig(): void {
         foreach (static::$configKeys as $key => $type) {

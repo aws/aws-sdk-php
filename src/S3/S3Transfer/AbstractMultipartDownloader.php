@@ -119,15 +119,11 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Returns the next command args for fetching the next object part.
-     *
-     * @return array
      */
     abstract protected function getFetchCommandArgs(): array;
 
     /**
      * Compute the object dimensions, such as size and parts count.
-     *
-     * @return void
      */
     abstract protected function computeObjectDimensions(ResultInterface $result): void;
 
@@ -150,49 +146,31 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
         }
     }
 
-    /**
-     * @return array
-     */
     public function getConfig(): array
     {
         return $this->config;
     }
 
-    /**
-     * @return int
-     */
     public function getCurrentPartNo(): int
     {
         return $this->currentPartNo;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectPartsCount(): int
     {
         return $this->objectPartsCount;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectSizeInBytes(): int
     {
         return $this->objectSizeInBytes;
     }
 
-    /**
-     * @return TransferProgressSnapshot
-     */
     public function getCurrentSnapshot(): TransferProgressSnapshot
     {
         return $this->currentSnapshot;
     }
 
-    /**
-     * @return DownloadResult
-     */
     public function download(): DownloadResult
     {
         return $this->promise()->wait();
@@ -201,8 +179,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     /**
      * Returns that resolves a multipart download operation,
      * or to a rejection in case of any failures.
-     *
-     * @return PromiseInterface
      */
     public function promise(): PromiseInterface
     {
@@ -243,8 +219,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Perform the initial download request.
-     *
-     * @return PromiseInterface
      */
     protected function initialRequest(): PromiseInterface
     {
@@ -291,9 +265,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
             });
     }
 
-    /**
-     * @return \Generator
-     */
     private function partDownloadRequests(): \Generator
     {
         while ($this->currentPartNo < $this->objectPartsCount) {
@@ -329,9 +300,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
         }
     }
 
-    /**
-     * @return CommandInterface
-     */
     private function getNextGetObjectCommand(): CommandInterface
     {
         $nextCommandArgs = $this->getFetchCommandArgs();
@@ -354,8 +322,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
      * the download-initiated event to listeners, but
      * also it does some computation regarding internal states
      * that need to be maintained.
-     *
-     * @return void
      */
     private function downloadInitiated(array $commandArgs): void
     {
@@ -389,8 +355,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Propagates download-failed event to listeners.
-     *
-     * @return void
      */
     private function downloadFailed(\Throwable $reason): void
     {
@@ -424,8 +388,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     /**
      * Propagates part-download-completed to listeners.
      * It also does some computation in order to maintain internal states.
-     *
-     * @return void
      */
     private function partDownloadCompleted(
         int $partNumber,
@@ -477,8 +439,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Propagates part-download-failed event to listeners.
-     *
-     * @return void
      */
     private function partDownloadFailed(
         \Throwable $reason,
@@ -489,8 +449,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Propagates object-download-completed event to listeners.
-     *
-     * @return void
      */
     private function downloadComplete(): void
     {
@@ -522,8 +480,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     /**
      * Persist the current download state to the resume file.
      * This method is called after each part is downloaded.
-     *
-     * @return void
      */
     private function persistResumeState(): void
     {
@@ -568,8 +524,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * Calculates the object size from content range.
-     *
-     * @return int
      */
     public static function computeObjectSizeFromContentRange(
         string $contentRange
@@ -589,9 +543,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
         );
     }
 
-    /**
-     * @return int
-     */
     public static function getRangeTo(string $range): int
     {
         preg_match(self::RANGE_TO_REGEX, $range, $match);
@@ -604,8 +555,6 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     /**
      * @param mixed $multipartDownloadType
-     *
-     * @return string
      */
     public static function chooseDownloaderClass(
         string $multipartDownloadType

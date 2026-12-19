@@ -174,8 +174,6 @@ class Transfer implements PromisorInterface
 
     /**
      * Transfers the files.
-     *
-     * @return PromiseInterface
      */
     public function promise(): PromiseInterface
     {

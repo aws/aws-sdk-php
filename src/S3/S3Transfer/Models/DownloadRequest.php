@@ -74,9 +74,6 @@ final class DownloadRequest extends AbstractTransferRequest
         $this->downloadHandler = $downloadHandler;
     }
 
-    /**
-     * @return self
-     */
     public static function fromDownloadRequestAndDownloadHandler(
         DownloadRequest $downloadRequest,
         FileDownloadHandler $downloadHandler
@@ -92,25 +89,16 @@ final class DownloadRequest extends AbstractTransferRequest
         );
     }
 
-    /**
-     * @return array|string|null
-     */
     public function getSource(): array|string|null
     {
         return $this->source;
     }
 
-    /**
-     * @return array
-     */
     public function getObjectRequestArgs(): array
     {
         return $this->downloadRequestArgs;
     }
 
-    /**
-     * @return AbstractDownloadHandler
-     */
     public function getDownloadHandler(): AbstractDownloadHandler
     {
         return $this->downloadHandler;
@@ -120,8 +108,6 @@ final class DownloadRequest extends AbstractTransferRequest
      * Helper method to normalize the source as an array with:
      *  - Bucket
      *  - Key
-     *
-     * @return array
      */
     public function normalizeSourceAsArray(): array
     {

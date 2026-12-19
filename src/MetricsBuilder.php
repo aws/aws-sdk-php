@@ -81,8 +81,6 @@ final class MetricsBuilder
 
     /**
      * Build the metrics string value.
-     *
-     * @return string
      */
     public function build(): string
     {
@@ -97,8 +95,6 @@ final class MetricsBuilder
      * Encodes the metrics by separating each metric
      * with a comma. Example: for the metrics[A,B,C] then
      * the output would be "A,B,C".
-     *
-     * @return string
      */
     private function encode(): string
     {
@@ -112,8 +108,6 @@ final class MetricsBuilder
      * Example: $currentSize = $currentSize + len($newMetric) + len($separator)
      *
      * @param string $metric The metric to append.
-     *
-     * @return void
      */
     public function append(string $metric): void
     {
@@ -132,8 +126,6 @@ final class MetricsBuilder
      *
      * @param string $featureGroup the feature group such as `signature`.
      * @param mixed $value the value for identifying the metric.
-     *
-     * @return void
      */
     public function identifyMetricByValueAndAppend(
         string $featureGroup,
@@ -161,8 +153,6 @@ final class MetricsBuilder
 
     /**
      * Appends the signature metric based on the signature value.
-     *
-     * @return void
      */
     private function appendSignatureMetric(string $signature): void
     {
@@ -175,8 +165,6 @@ final class MetricsBuilder
 
     /**
      * Appends the request compression metric based on the format resolved.
-     *
-     * @return void
      */
     private function appendRequestCompressionMetric(string $format): void
     {
@@ -187,8 +175,6 @@ final class MetricsBuilder
 
     /**
      * Appends the request checksum metric based on the algorithm.
-     *
-     * @return void
      */
     private function appendRequestChecksumMetric(string $algorithm): void
     {
@@ -209,8 +195,6 @@ final class MetricsBuilder
     /**
      * Appends the credentials metric based on the type of credentials
      * resolved.
-     *
-     * @return void
      */
     private function appendCredentialsMetric(
         CredentialsInterface $credentials
@@ -289,8 +273,6 @@ final class MetricsBuilder
     /**
      * Appends the account_id_endpoint_mode metrics based on
      * the value resolved.
-     *
-     * @return void
      */
     private function appendAccountIdEndpointMode(
         string $accountIdEndpointMode
@@ -312,8 +294,6 @@ final class MetricsBuilder
     /**
      * Appends the account_id_endpoint metric whenever a resolved endpoint
      * matches an account_id endpoint pattern which also defined here.
-     *
-     * @return void
      */
     private function appendAccountIdEndpoint(string $endpoint): void
     {
@@ -325,8 +305,6 @@ final class MetricsBuilder
 
     /**
      * Resolves metrics from client arguments.
-     *
-     * @return void
      */
     public function resolveAndAppendFromArgs(array $args = []): void
     {
@@ -343,8 +321,6 @@ final class MetricsBuilder
     /**
      * Appends the endpoint metric into the metrics builder,
      * just if a custom endpoint was provided at client construction.
-     *
-     * @return void
      */
     private function appendEndpointMetric(array $args): void
     {
@@ -356,8 +332,6 @@ final class MetricsBuilder
     /**
      * Appends the retry mode metric into the metrics builder,
      * based on the resolved retry config mode.
-     *
-     * @return void
      */
     private function appendRetryConfigMetric(array $args): void
     {
@@ -392,8 +366,6 @@ final class MetricsBuilder
 
     /**
      * Appends the provided/resolved response checksum validation mode.
-     *
-     * @return void
      */
     private function appendResponseChecksumValidationMetric(array $args): void
     {
@@ -449,8 +421,6 @@ final class MetricsBuilder
      * Returns the metrics builder from the property @context of a command.
      *
      * @param Command $command
-     *
-     * @return MetricsBuilder
      */
     public static function fromCommand(CommandInterface $command): MetricsBuilder
     {
@@ -461,8 +431,6 @@ final class MetricsBuilder
      * Helper method for appending a metrics capture middleware into a
      * handler stack given. The middleware appended here is on top of the
      * build step.
-     *
-     * @return void
      */
     public static function appendMetricsCaptureMiddleware(
         HandlerList $handlerList,

@@ -121,8 +121,6 @@ final class MultipartUploader extends AbstractMultipartUploader
 
     /**
      * @inheritDoc
-     *
-     * @return PromiseInterface
      */
     protected function createMultipartOperation(): PromiseInterface
     {
@@ -167,8 +165,6 @@ final class MultipartUploader extends AbstractMultipartUploader
 
     /**
      * Process a multipart upload operation.
-     *
-     * @return PromiseInterface
      */
     protected function processMultipartOperation(): PromiseInterface
     {
@@ -197,8 +193,6 @@ final class MultipartUploader extends AbstractMultipartUploader
 
     /**
      * @inheritDoc
-     *
-     * @return PromiseInterface
      */
     protected function completeMultipartOperation(): PromiseInterface
     {
@@ -235,9 +229,6 @@ final class MultipartUploader extends AbstractMultipartUploader
             });
     }
 
-    /**
-     * @return PromiseInterface
-     */
     protected function abortMultipartOperation(): PromiseInterface
     {
         // When resume is enabled then we skip aborting.
@@ -257,8 +248,6 @@ final class MultipartUploader extends AbstractMultipartUploader
 
     /**
      * Sync upload method.
-     *
-     * @return UploadResult
      */
     public function upload(): UploadResult
     {
@@ -268,8 +257,6 @@ final class MultipartUploader extends AbstractMultipartUploader
     /**
      * Parses the source into an instance of
      * StreamInterface to be read.
-     *
-     * @return StreamInterface
      */
     private function parseBody(
         string|StreamInterface $source
@@ -303,8 +290,6 @@ final class MultipartUploader extends AbstractMultipartUploader
      * Evaluates if custom checksum has been provided,
      * and if so then, the values are placed in the
      * respective properties.
-     *
-     * @return void
      */
     private function evaluateCustomChecksum(): void
     {
@@ -328,9 +313,6 @@ final class MultipartUploader extends AbstractMultipartUploader
         }
     }
 
-    /**
-     * @return \Generator
-     */
     private function createUploadPartPromises(
         array $uploadPartCommandArgs,
         int $partSize,
@@ -444,9 +426,6 @@ final class MultipartUploader extends AbstractMultipartUploader
         }
     }
 
-    /**
-     * @return void
-     */
     protected function partCompleted(
         int $partSize,
         array $requestArgs,
@@ -476,8 +455,6 @@ final class MultipartUploader extends AbstractMultipartUploader
 
     /**
      * Resume works just when the source is a file path and is enabled.
-     *
-     * @return bool
      */
     private function allowResume(): bool
     {
@@ -526,9 +503,6 @@ final class MultipartUploader extends AbstractMultipartUploader
         $this->resumableUpload->toFile();
     }
 
-    /**
-     * @return int
-     */
     protected function getTotalSize(): int
     {
         if ($this->calculatedObjectSize > 0) {
@@ -538,9 +512,6 @@ final class MultipartUploader extends AbstractMultipartUploader
         return $this->body->getSize();
     }
 
-    /**
-     * @return UploadResult
-     */
     protected function createResponse(ResultInterface $result): UploadResult
     {
         return new UploadResult(
@@ -548,9 +519,6 @@ final class MultipartUploader extends AbstractMultipartUploader
         );
     }
 
-    /**
-     * @return StreamInterface
-     */
     private function decorateWithHashes(
         StreamInterface $stream,
         array &$data

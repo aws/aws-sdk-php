@@ -31,33 +31,21 @@ final class ResumeDownloadRequest
         $this->progressTracker = $progressTracker;
     }
 
-    /**
-     * @return string|ResumableDownload
-     */
     public function getResumableDownload(): string|ResumableDownload
     {
         return $this->resumableDownload;
     }
 
-    /**
-     * @return string
-     */
     public function getDownloadHandlerClass(): string
     {
         return $this->downloadHandlerClass;
     }
 
-    /**
-     * @return array
-     */
     public function getListeners(): array
     {
         return $this->listeners;
     }
 
-    /**
-     * @return AbstractTransferListener|null
-     */
     public function getProgressTracker(): ?AbstractTransferListener
     {
         return $this->progressTracker;

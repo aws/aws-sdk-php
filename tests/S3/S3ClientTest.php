@@ -765,8 +765,6 @@ class S3ClientTest extends TestCase
     /**
      * This provider returns a set of s3 operations along with
      * the required params, and a retry configuration.
-     *
-     * @return \Generator
      */
     public static function s3OperationsProvider(): \Generator
     {
@@ -2581,9 +2579,6 @@ EOXML;
         $this->assertEquals(0, $retries);
     }
   
-  /**
-     * @return void
-     */
     #[DataProvider('directoryBucketProvider')]
     public function testIsDirectoryBucket(string $bucketName, bool $expected): void
     {
@@ -2798,9 +2793,6 @@ EOXML;
         ];
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('responseChecksumValidationProvider')]
     public function testResponseChecksumValidation(
         array $clientConfig,
@@ -2901,9 +2893,6 @@ EOXML;
         ];
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('checksumConfigProvider')]
     public function testChecksumConfigThrowsForInvalidInput(
         string $option,

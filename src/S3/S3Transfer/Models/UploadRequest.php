@@ -63,8 +63,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Get the source.
-     *
-     * @return StreamInterface|string
      */
     public function getSource(): StreamInterface|string
     {
@@ -73,8 +71,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Get the put object request.
-     *
-     * @return array
      */
     public function getUploadRequestArgs(): array
     {
@@ -83,8 +79,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Helper method for validating the given source.
-     *
-     * @return void
      */
     public function validateSource(): void
     {
@@ -98,8 +92,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Helper method for validating required parameters.
-     *
-     * @return void
      */
     public function validateRequiredParameters(
         ?string $customMessage = null

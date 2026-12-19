@@ -193,8 +193,6 @@ class MultipartCopy extends AbstractUploadManager
      *     opted in). PutObjectTagging (atomic, fail-fast), then per-name
      *     PutObjectAnnotation in parallel with retries (partial failure is
      *     surfaced via {@see MultipartCopyAnnotationException}).
-     *
-     * @return PromiseInterface
      */
     public function promise(): PromiseInterface
     {
@@ -452,8 +450,6 @@ class MultipartCopy extends AbstractUploadManager
 
     /**
      * Resolves the source HeadObject result and caches it.
-     *
-     * @return PromiseInterface
      */
     private function fetchSourceMetadata(): PromiseInterface
     {
@@ -482,8 +478,6 @@ class MultipartCopy extends AbstractUploadManager
      * HeadObject-derived VersionId is used only for Phase 1 source reads
      * (tags/annotations). Only user-provided versionId is attached to
      * UploadPartCopy requests.
-     *
-     * @return void
      */
     private function captureSourceIdentifiers(ResultInterface $r): void
     {
@@ -498,8 +492,6 @@ class MultipartCopy extends AbstractUploadManager
 
     /**
      * Builds HeadObject params for the source, parsing `?versionId=` if present.
-     *
-     * @return array
      */
     private function buildHeadParams(): array
     {
@@ -539,8 +531,6 @@ class MultipartCopy extends AbstractUploadManager
      *
      * Uses the user-provided sourceVersionId if available, otherwise falls
      * back to the HeadObject-derived versionId for Phase 1 consistency.
-     *
-     * @return array
      */
     private function buildSourceObjectParams(): array
     {
@@ -572,8 +562,6 @@ class MultipartCopy extends AbstractUploadManager
     /**
      * GetObjectTagging on the source. Caches `TagSet` on the instance.
      * Requires fetchSourceMetadata() to have resolved (uses pinned VersionId).
-     *
-     * @return PromiseInterface
      */
     private function fetchSourceTags(): PromiseInterface
     {
@@ -589,8 +577,6 @@ class MultipartCopy extends AbstractUploadManager
      * Drains source annotation names, then fans out per-name
      * GetObjectAnnotation calls bounded by `concurrency`. Caches payloads
      * on the instance. Requires fetchSourceMetadata() to have resolved.
-     *
-     * @return PromiseInterface
      */
     private function fetchSourceAnnotations(): PromiseInterface
     {
@@ -671,8 +657,6 @@ class MultipartCopy extends AbstractUploadManager
      * Phase 3 step 1: PutObjectTagging on the destination, when the resolved
      * tags_directive is COPY (use $this->sourceTags) or REPLACE (use caller-
      * supplied params['Tagging']).
-     *
-     * @return \Generator
      */
     private function writeDestinationTags(
         string $tagsDirective,
@@ -725,7 +709,6 @@ class MultipartCopy extends AbstractUploadManager
      * Promise\Each::ofLimitAll over a generator: each step is invoked only
      * when a concurrency slot opens, bounding in-flight requests.
      *
-     * @return \Generator
      * @throws MultipartCopyAnnotationException
      */
     private function writeDestinationAnnotations(
@@ -790,8 +773,6 @@ class MultipartCopy extends AbstractUploadManager
     /**
      * Single-annotation PutObjectAnnotation with exponential
      * backoff + jitter. Delay is set on the command via `@http.delay`.
-     *
-     * @return PromiseInterface
      */
     private function putAnnotationWithRetries(array $baseParams): PromiseInterface
     {
@@ -824,9 +805,6 @@ class MultipartCopy extends AbstractUploadManager
         });
     }
 
-    /**
-     * @return string
-     */
     private function resolveMetadataDirective(): string
     {
         $explicit = $this->config['metadata_directive'] ?? null;
@@ -838,7 +816,6 @@ class MultipartCopy extends AbstractUploadManager
     }
 
     /**
-     * @return string
      * @throws \InvalidArgumentException
      */
     private function resolveTagsDirective(): string
@@ -860,7 +837,6 @@ class MultipartCopy extends AbstractUploadManager
     }
 
     /**
-     * @return string
      * @throws \InvalidArgumentException
      */
     private function resolveAnnotationsDirective(): string
