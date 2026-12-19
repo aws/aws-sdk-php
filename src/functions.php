@@ -631,7 +631,7 @@ function boolean_value($input)
  * Parses ini sections with subsections (i.e. the service section)
  *
  * @param $filename
- * @param $filename
+ * @param $section_name
  * @return array
  */
 function parse_ini_section_with_subsections($filename, $section_name) {
@@ -655,7 +655,8 @@ function parse_ini_section_with_subsections($filename, $section_name) {
             && trim($line, '[]') === $section_name)
         {
             while (!feof($stream)) {
-                $line = trim(fgets($stream));
+                $raw_line = fgets($stream);
+                $line = trim($raw_line);
 
                 if (empty($line) || in_array($line[0], [';', '#'])) {
                     continue;
@@ -669,12 +670,16 @@ function parse_ini_section_with_subsections($filename, $section_name) {
                     break;
                 }
 
-                // Whitespace around "=" is optional. A line with no value
-                // after "=" starts a new subsection.
+                // Whitespace around "=" is optional. The shared config format
+                // writes each service identifier at the start of its line and
+                // indents that service's settings beneath it, so only an
+                // unindented line with no value after "=" starts a new
+                // subsection. An indented line with no value is a setting of
+                // the current subsection and is kept with an empty value.
                 $parts = explode('=', $line, 2);
                 $key = trim($parts[0]);
                 $value = isset($parts[1]) ? trim($parts[1]) : '';
-                if ($value !== '') {
+                if ($value !== '' || ltrim($raw_line) !== $raw_line) {
                     if (empty($current_subsection)) {
                         $config[$key] = $value;
                     } else {
