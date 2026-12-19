@@ -426,7 +426,7 @@ EOT;
     public function updateMetadataInFiles(string $outputDir): void
     {
         $dirIterator = new \DirectoryIterator($outputDir);
-        $filter = function ($iterable, callable $pred) {
+        $filter = function (\DirectoryIterator $iterable, callable $pred) {
             foreach ($iterable as $value) {
                 if ($pred($value)) {
                     yield $value;
