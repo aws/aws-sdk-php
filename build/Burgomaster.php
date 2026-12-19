@@ -314,7 +314,6 @@ EOT
      * without the extension, with "_PHAR" appended, then converted to all
      * caps (e.g., "/foo/guzzle.phar" gets a contant defined as GUZZLE_PHAR.
      *
-     * @param $dest
      * @param string $autoloaderFilename Name of the autoloader file.
      * @param string $alias The phar alias to use
      *

@@ -68,8 +68,6 @@ class DecodingEventStreamIterator implements Iterator
 
     /**
      * DecodingEventStreamIterator constructor.
-     *
-     * @param StreamInterface $stream
      */
     public function __construct(StreamInterface $stream)
     {

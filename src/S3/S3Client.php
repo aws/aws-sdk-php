@@ -2588,8 +2588,6 @@ class S3Client extends AwsClient implements S3ClientInterface
      *   Can be enabled or disabled on individual operations by setting
      *   '@disable_multiregion_access_points\' to true or false. Note:
      *   you cannot use it together with an accelerate or dualstack endpoint.
-     *
-     * @param array $args
      */
     public function __construct(array $args)
     {
@@ -3086,7 +3084,6 @@ class S3Client extends AwsClient implements S3ClientInterface
      * `Expires` type to ensure it remains set to `timestamp`.
      *
      * @param array $args
-     * @return void
      *
      * @internal
      */
@@ -3177,9 +3174,6 @@ class S3Client extends AwsClient implements S3ClientInterface
     /**
      * Determines whether a bucket is a directory bucket.
      * Only considers the availability zone/suffix format
-     *
-     * @param string $bucket
-     * @return bool
      */
     public static function isDirectoryBucket(string $bucket): bool
     {
@@ -3482,7 +3476,6 @@ class S3Client extends AwsClient implements S3ClientInterface
     }
 
     /**
-     * @param CommandInterface $command
      * @return array|mixed|null
      */
     private function getSignatureVersionFromCommand(CommandInterface $command)

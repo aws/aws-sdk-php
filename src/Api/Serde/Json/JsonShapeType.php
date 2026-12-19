@@ -24,8 +24,6 @@ final class JsonShapeType
     /**
      * Categorizes a shape once, at plan-compile time.
      *
-     * @param Shape $shape
-     *
      * @return int One of the class constants.
      */
     public static function fromShape(Shape $shape): int

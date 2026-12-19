@@ -43,7 +43,6 @@ class AesGcmEncryptingStream implements AesStreamInterface, AesStreamInterfaceV2
     }
 
     /**
-     * @param StreamInterface $plaintext
      * @param string $key
      * @param string $initializationVector
      * @param string $aad

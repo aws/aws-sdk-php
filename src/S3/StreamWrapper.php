@@ -278,8 +278,6 @@ class StreamWrapper
 
     /**
      * Parse the protocol out of the given path.
-     *
-     * @param $path
      */
     private function initProtocol($path)
     {
@@ -963,7 +961,6 @@ class StreamWrapper
      * Invokes a callable and triggers an error if an exception occurs while
      * calling the function.
      *
-     * @param callable $fn
      * @param int      $flags
      *
      * @return bool

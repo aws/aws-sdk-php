@@ -24,8 +24,6 @@ class SupportedProtocolsTest extends TestCase
 
     /**
      * Data provider for valid protocols.
-     *
-     * @return array
      */
     public static function validProtocolsProvider(): array
     {
@@ -40,8 +38,6 @@ class SupportedProtocolsTest extends TestCase
 
     /**
      * Data provider for invalid protocols.
-     *
-     * @return array
      */
     public static function invalidProtocolsProvider(): array
     {

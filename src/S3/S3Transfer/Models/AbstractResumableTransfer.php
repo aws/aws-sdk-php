@@ -9,20 +9,15 @@ abstract class AbstractResumableTransfer
     protected const VERSION = '1.0';
     protected const SIGNATURE_CHECKSUM_ALGORITHM = 'sha256';
 
-    /** @var string */
     protected string $resumeFilePath;
 
-    /** @var array */
     protected array $requestArgs;
 
-    /** @var array */
     protected array $config;
 
-    /** @var array */
     protected array $currentSnapshot;
 
     /**
-     * @param string $resumeFilePath
      * @param array $requestArgs The request arguments used for the transfer
      * @param array $config The config used in the request
      * @param array $currentSnapshot The current progress snapshot
@@ -55,7 +50,6 @@ abstract class AbstractResumableTransfer
      * Deserialize a resumable state from JSON format.
      *
      * @param string $json JSON-encoded state
-     * @return self
      * @throws S3TransferException If the JSON is invalid or missing required fields
      */
     public static abstract function fromJson(string $json): self;
@@ -64,7 +58,6 @@ abstract class AbstractResumableTransfer
      * Load a resumable state from a file.
      *
      * @param string $filePath Path to the resume file
-     * @return self
      * @throws S3TransferException If the file cannot be read or is invalid
      */
     public static abstract function fromFile(string $filePath): self;
@@ -104,11 +97,6 @@ abstract class AbstractResumableTransfer
         }
     }
 
-    /**
-     * @param string|null $filePath
-     *
-     * @return void
-     */
     public function deleteResumeFile(?string $filePath = null): void
     {
         $resumeFilePath = $filePath ?? $this->resumeFilePath;
@@ -117,49 +105,31 @@ abstract class AbstractResumableTransfer
         }
     }
 
-    /**
-     * @return string
-     */
     public function getResumeFilePath(): string
     {
         return $this->resumeFilePath;
     }
 
-    /**
-     * @return array
-     */
     public function getRequestArgs(): array
     {
         return $this->requestArgs;
     }
 
-    /**
-     * @return array
-     */
     public function getConfig(): array
     {
         return $this->config;
     }
 
-    /**
-     * @return string
-     */
     public function getBucket(): string
     {
         return $this->requestArgs['Bucket'];
     }
 
-    /**
-     * @return string
-     */
     public function getKey(): string
     {
         return $this->requestArgs['Key'];
     }
 
-    /**
-     * @return array
-     */
     public function getCurrentSnapshot(): array
     {
         return $this->currentSnapshot;
@@ -177,9 +147,6 @@ abstract class AbstractResumableTransfer
 
     /**
      * Check if a file path is a valid resume file.
-     *
-     * @param string $filePath
-     * @return bool
      */
     public static function isResumeFile(string $filePath): bool
     {

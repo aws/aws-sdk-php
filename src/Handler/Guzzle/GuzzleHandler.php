@@ -17,10 +17,6 @@ class GuzzleHandler
     /** @var ClientInterface */
     private $client;
 
-    /**
-     * @param ClientInterface|null $client
-     * @param string|null          $transportSharing
-     */
     public function __construct(
         ?ClientInterface $client = null,
         ?string $transportSharing = null
@@ -38,9 +34,6 @@ class GuzzleHandler
     }
 
     /**
-     * @param Psr7Request $request
-     * @param array       $options
-     *
      * @return Promise\PromiseInterface
      */
     public function __invoke(Psr7Request $request, array $options = [])

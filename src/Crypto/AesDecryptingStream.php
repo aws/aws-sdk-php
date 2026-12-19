@@ -36,9 +36,7 @@ class AesDecryptingStream implements AesStreamInterface
     private $stream;
 
     /**
-     * @param StreamInterface $cipherText
      * @param string $key
-     * @param CipherMethod $cipherMethod
      */
     public function __construct(
         StreamInterface $cipherText,

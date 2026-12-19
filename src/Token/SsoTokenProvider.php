@@ -52,8 +52,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
      * used.
      *
      * @param string|null $argProfileName The profile provided as argument.
-     *
-     * @return string
      */
     private function resolveProfileName($argProfileName): string
     {
@@ -70,8 +68,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
      * it takes precedence over the default config file location.
      *
      * @param string|null $argConfigFilePath The config path provided as argument.
-     *
-     * @return string
      */
     private function resolveConfigFile($argConfigFilePath): string
     {
@@ -224,8 +220,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
      * It will return true just if more than 30 seconds has happened
      * since last refresh, and if the expiration is within a 5-minutes
      * window from the current time.
-     *
-     * @return bool
      */
     public function shouldAttemptRefresh(): bool
     {
@@ -247,10 +241,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
             && ($tokenExpiresAt - $now) < self::REFRESH_WINDOW_IN_SECS;
     }
 
-    /**
-     * @param $sso_session
-     * @return string
-     */
     public static function getTokenLocation($sso_session): string
     {
         return self::getHomeDir()
@@ -259,10 +249,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
             . ".json";
     }
 
-    /**
-     * @param $tokenLocation
-     * @return array
-     */
     function getTokenData($tokenLocation): array
     {
         if (empty($tokenLocation) || !is_readable($tokenLocation)) {
@@ -282,8 +268,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
     }
 
     /**
-     * @param $tokenData
-     * @param $tokenLocation
      * @return mixed
      */
     private function validateTokenData($tokenLocation, $tokenData)
@@ -307,10 +291,7 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
     }
 
     /**
-     * @param array $tokenData
      * @param string $tokenLocation
-     *
-     * @return array
      */
     private function writeNewTokenDataToDisk(array $tokenData, $tokenLocation): array
     {

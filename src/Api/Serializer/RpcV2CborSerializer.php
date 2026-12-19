@@ -25,7 +25,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
         self::HEADER_ACCEPT => 'application/cbor',
     ];
 
-    /** @var CborEncoder  */
     private CborEncoder $encoder;
 
     /**
@@ -39,10 +38,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
     }
 
     /**
-     * @param StructureShape $inputShape
-     * @param array $commandArgs
-     *
-     * @return string
      * @throws RpcV2CborException
      */
     public function serialize(
@@ -66,8 +61,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
     /**
      * Wraps blob values in order to be encoded properly into
      * byte strings.
-     *
-     * @param mixed $value
      *
      * @return string[]
      * @throws RpcV2CborException
@@ -93,7 +86,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
      *
      * @param mixed $value
      *
-     * @return array
      * @throws RpcV2CborException
      */
     protected function resolveTimestamp(

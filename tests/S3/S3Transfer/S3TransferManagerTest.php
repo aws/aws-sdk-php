@@ -86,7 +86,6 @@ EOF,
 EOF
     ];
 
-    /** @var string */
     private string $tempDir;
 
     protected function setUp(): void
@@ -109,9 +108,6 @@ EOF
         }
     }
 
-    /**
-     * @return void
-     */
     public function testDefaultConfigIsSet(): void
     {
         $manager = new S3TransferManager(null, [
@@ -155,9 +151,6 @@ EOF
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCustomConfigIsSet(): void
     {
         $manager = new S3TransferManager(
@@ -185,9 +178,6 @@ EOF
         $this->assertEquals('us-west-1', $config['default_region']);
     }
 
-    /**
-     * @return void
-     */
     public function testUploadExpectsAReadableSource(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -203,12 +193,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @param array $bucketKeyArgs
-     * @param string $missingProperty
-     *
-     * @return void
-     */
     #[DataProvider('uploadBucketAndKeyProvider')]
     public function testUploadFailsWhenBucketAndKeyAreNotProvided(
         array  $bucketKeyArgs,
@@ -249,9 +233,6 @@ EOF
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testUploadFailsWhenMultipartThresholdIsLessThanMinSize(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -278,8 +259,6 @@ EOF
      * This tests takes advantage of the transfer listeners to validate
      * if a multipart upload was done. How?, it will check if bytesTransfer
      * event happens more than once, which only will occur in a multipart upload.
-     *
-     * @return void
      */
     public function testDoesMultipartUploadWhenApplicable(): void
     {
@@ -311,9 +290,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testDoesSingleUploadWhenApplicable(): void
     {
         $client = $this->getS3ClientMock();
@@ -342,9 +318,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testUploadUsesTransferManagerConfigDefaultMupThreshold(): void
     {
         $client = $this->getS3ClientMock();
@@ -376,15 +349,6 @@ EOF
         )->wait();
     }
 
-    /**
-     *
-     * @param int $mupThreshold
-     * @param int $expectedPartCount
-     * @param int $expectedPartSize
-     * @param bool $isMultipartUpload
-     *
-     * @return void
-     */
     #[DataProvider('uploadUsesCustomMupThresholdProvider')]
     public function testUploadUsesCustomMupThreshold(
         int $mupThreshold,
@@ -431,9 +395,6 @@ EOF
         }
     }
 
-    /**
-     * @return array
-     */
     public static function uploadUsesCustomMupThresholdProvider(): array
     {
         return [
@@ -452,9 +413,6 @@ EOF
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testUploadUsesTransferManagerConfigDefaultTargetPartSize(): void
     {
         $client = $this->getS3ClientMock();
@@ -484,9 +442,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testUploadUsesCustomPartSize(): void
     {
         $client = $this->getS3ClientMock();
@@ -534,9 +489,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testUploadUsesDefaultChecksumAlgorithm(): void
     {
         $manager = new S3TransferManager(null, [
@@ -548,11 +500,6 @@ EOF
         );
     }
 
-    /**
-     * @param string $checksumAlgorithm
-     *
-     * @return void
-     */
     #[DataProvider('uploadUsesCustomChecksumAlgorithmProvider')]
     public function testUploadUsesCustomChecksumAlgorithm(
         string $checksumAlgorithm,
@@ -579,12 +526,6 @@ EOF
         ];
     }
 
-    /**
-     * @param string|null $checksumAlgorithm
-     * @param string $expectedChecksum
-     *
-     * @return void
-     */
     private function testUploadResolvedChecksum(
         ?string $checksumAlgorithm,
         string $expectedChecksum
@@ -631,12 +572,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @param string $directory
-     * @param bool $isDirectoryValid
-     *
-     * @return void
-     */
     #[DataProvider('uploadDirectoryValidatesProvidedDirectoryProvider')]
     public function testUploadDirectoryValidatesProvidedDirectory(
         string $directory,
@@ -693,9 +628,6 @@ EOF
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryFailsOnInvalidFilter(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -728,9 +660,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryFileFilter(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -792,9 +721,6 @@ EOF
         }
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryRecursive(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -862,9 +788,6 @@ EOF
         }
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryNonRecursive(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -947,9 +870,6 @@ EOF
         }
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryFollowsSymbolicLink(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -1090,9 +1010,6 @@ EOF
             );
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryUsesProvidedPrefix(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -1162,9 +1079,6 @@ EOF
         }
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryUsesProvidedDelimiter(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -1234,9 +1148,6 @@ EOF
         }
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryFailsOnInvalidPutObjectRequestCallback(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -1261,9 +1172,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryPutObjectRequestCallbackWorks(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -1315,9 +1223,6 @@ EOF
         $this->assertEquals(count($files), $called);
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryUsesFailurePolicy(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -1390,9 +1295,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryFailsOnInvalidFailurePolicy(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -1417,9 +1319,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryFailsWhenFileContainsProvidedDelimiter(): void
     {
         $s3Delimiter = "!";
@@ -1462,9 +1361,6 @@ EOF
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUploadDirectoryTracksMultipleFiles(): void
     {
         $directory = $this->tempDir . DIRECTORY_SEPARATOR . "upload-directory-test";
@@ -1534,9 +1430,6 @@ EOF
         }
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadFailsOnInvalidS3UriSource(): void
     {
         $invalidS3Uri = "invalid-s3-uri";
@@ -1554,12 +1447,6 @@ EOF
         );
     }
 
-    /**
-     * @param array $sourceAsArray
-     * @param string $expectedExceptionMessage
-     *
-     * @return void
-     */
     #[DataProvider('downloadFailsWhenSourceAsArrayMissesBucketOrKeyPropertyProvider')]
     public function testDownloadFailsWhenSourceAsArrayMissesBucketOrKeyProperty(
         array $sourceAsArray,
@@ -1577,9 +1464,6 @@ EOF
         );
     }
 
-    /**
-     * @return array
-     */
     public static function downloadFailsWhenSourceAsArrayMissesBucketOrKeyPropertyProvider(): array
     {
         return [
@@ -1598,9 +1482,6 @@ EOF
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadWorksWithS3UriAsSource(): void
     {
         $sourceAsArray = [
@@ -1635,9 +1516,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadWorksWithBucketAndKeyAsSource(): void
     {
         $bucket = 'bucket';
@@ -1673,15 +1551,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     *
-     * @param array $transferManagerConfig
-     * @param array $downloadConfig
-     * @param array $downloadArgs
-     * @param bool $expectedChecksumMode
-     *
-     * @return void
-     */
     #[DataProvider('downloadAppliesChecksumProvider')]
     public function testDownloadAppliesChecksumMode(
         array $transferManagerConfig,
@@ -1732,9 +1601,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     * @return array
-     */
     public static function downloadAppliesChecksumProvider(): array
     {
         return [
@@ -1801,12 +1667,6 @@ EOF
         ];
     }
 
-    /**
-     * @param string $multipartDownloadType
-     * @param string $expectedParameter
-     *
-     * @return void
-     */
     #[DataProvider('downloadChoosesMultipartDownloadTypeProvider')]
     public function testDownloadChoosesMultipartDownloadType(
         string $multipartDownloadType,
@@ -1845,9 +1705,6 @@ EOF
         $this->assertTrue($calledOnce);
     }
 
-    /**
-     * @return array
-     */
     public static function downloadChoosesMultipartDownloadTypeProvider(): array
     {
         return [
@@ -1862,13 +1719,6 @@ EOF
         ];
     }
 
-    /**
-     * @param int $minimumPartSize
-     * @param int $objectSize
-     * @param array $expectedRangeSizes
-     *
-     * @return void
-     */
     #[DataProvider('rangeGetMultipartDownloadMinimumPartSizeProvider')]
     public function testRangeGetMultipartDownloadMinimumPartSize(
         int $minimumPartSize,
@@ -1917,9 +1767,6 @@ EOF
         $this->assertEquals(count($expectedRangeSizes), $calledTimes);
     }
 
-    /**
-     * @return array
-     */
     public static function rangeGetMultipartDownloadMinimumPartSizeProvider(): array
     {
         return [
@@ -1962,9 +1809,6 @@ EOF
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadDirectoryCreatesDestinationDirectory(): void
     {
         $destinationDirectory = $this->tempDir . DIRECTORY_SEPARATOR . uniqid();
@@ -2008,12 +1852,6 @@ EOF
         $this->assertFileExists($destinationDirectory);
     }
 
-    /**
-     * @param array $config
-     * @param string $expectedS3Prefix
-     *
-     * @return void
-     */
     #[DataProvider('downloadDirectoryAppliesS3PrefixProvider')]
     public function testDownloadDirectoryAppliesS3Prefix(
         array $config,
@@ -2080,9 +1918,6 @@ EOF
         $this->assertTrue($listObjectsCalled);
     }
 
-    /**
-     * @return array
-     */
     public static function downloadDirectoryAppliesS3PrefixProvider(): array
     {
         return [
@@ -2112,9 +1947,6 @@ EOF
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadDirectoryFailsOnInvalidFilter(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -2165,9 +1997,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadDirectoryFailsOnInvalidFailurePolicy(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -2219,9 +2048,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadDirectoryUsesFailurePolicy(): void
     {
         $destinationDirectory = $this->tempDir . DIRECTORY_SEPARATOR . "download-directory-test";
@@ -2295,13 +2121,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     * @param Closure $filter
-     * @param array $objectList
-     * @param array $expectedObjectList
-     *
-     * @return void
-     */
     #[DataProvider('downloadDirectoryAppliesFilter')]
     public function testDownloadDirectoryAppliesFilter(
         Closure $filter,
@@ -2478,9 +2297,6 @@ EOF
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadDirectoryFailsOnInvalidGetObjectRequestCallback(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -2538,9 +2354,6 @@ EOF
         )->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testDownloadDirectoryGetObjectRequestCallbackWorks(): void
     {
         $destinationDirectory = $this->tempDir . DIRECTORY_SEPARATOR . "download-directory-test";
@@ -2612,12 +2425,6 @@ EOF
         $this->assertTrue($called);
     }
 
-    /**
-     * @param array $listObjectsContent
-     * @param array $expectedFileKeys
-     *
-     * @return void
-     */
     #[DataProvider('downloadDirectoryCreateFilesProvider')]
     public function testDownloadDirectoryCreateFiles(
         array $listObjectsContent,
@@ -2696,9 +2503,6 @@ EOF
         }
     }
 
-    /**
-     * @return array
-     */
     public static function downloadDirectoryCreateFilesProvider(): array
     {
         return [
@@ -2731,13 +2535,6 @@ EOF
         ];
     }
 
-    /**
-     * @param string|null $prefix
-     * @param array $objects
-     * @param array $expectedOutput
-     *
-     * @return void
-     */
     #[DataProvider('resolvesOutsideTargetDirectoryProvider')]
     public function testResolvesOutsideTargetDirectory(
         ?string $prefix,
@@ -2837,9 +2634,6 @@ EOF
         }
     }
 
-    /**
-     * @return array
-     */
     public static function resolvesOutsideTargetDirectoryProvider(): array
     {
         return [
@@ -2927,15 +2721,6 @@ EOF
         ];
     }
 
-    /**
-     * @param string $testId
-     * @param array $config
-     * @param array $requestArgs
-     * @param array $expectations
-     * @param array $outcomes
-     *
-     * @return void
-     */
     #[DataProvider('modeledDownloadCasesProvider')]
     public function testModeledCasesForDownload(
         string $testId,
@@ -3099,15 +2884,6 @@ EOF
         }
     }
 
-    /**
-     * @param string $testId
-     * @param array $config
-     * @param array $requestArgs
-     * @param array $expectations
-     * @param array $outcomes
-     *
-     * @return void
-     */
     #[DataProvider('modeledUploadCasesProvider')]
     public function testModeledCasesForUpload(
         string $testId,
@@ -3245,13 +3021,6 @@ EOF
     }
 
     /**
-     * @param string $testId
-     * @param array $config
-     * @param array $uploadDirectoryRequestArgs
-     * @param array|null $sourceStructure
-     * @param array $expectations
-     * @param array $outcomes
-     *
      * @return void
      */
     #[DataProvider('modeledUploadDirectoryCasesProvider')]
@@ -3410,14 +3179,6 @@ EOF
     }
 
     /**
-     * @param string $testId
-     * @param array $config
-     * @param array $downloadDirectoryRequestArgs
-     * @param array $s3Objects
-     * @param array $expectations
-     * @param array $expectedFiles
-     * @param array $outcomes
-     *
      * @return void
      */
     #[DataProvider('modeledDownloadDirectoryCasesProvider')]
@@ -3602,15 +3363,12 @@ EOF
     }
 
     /**
-     * @param array $responses
      * @param callable $bodyBuilder
      *  A callable to build the body of the response. It receives as
      *  parameter:
      *  - The operation that the response is for.
      *  - The body given in the expectation.
      *  - The headers given in the expectation.
-     *
-     * @return S3Client
      */
     private function getS3ClientWithSequentialResponses(
         array $responses,
@@ -3654,11 +3412,6 @@ EOF
         ]);
     }
 
-    /**
-     * @param array $config
-     *
-     * @return void
-     */
     private function parseConfigFromCamelCaseToSnakeCase(
         array &$config
     ): void
@@ -3678,9 +3431,6 @@ EOF
         }
     }
 
-    /**
-     * @return Generator
-     */
     public static function modeledDownloadCasesProvider(): Generator
     {
         $downloadCases = json_decode(
@@ -3700,9 +3450,6 @@ EOF
         }
     }
 
-    /**
-     * @return Generator
-     */
     public static function modeledUploadCasesProvider(): Generator
     {
         $downloadCases = json_decode(
@@ -3722,9 +3469,6 @@ EOF
         }
     }
 
-    /**
-     * @return Generator
-     */
     public static function modeledUploadDirectoryCasesProvider(): Generator
     {
         $uploadDirectoryCases = json_decode(
@@ -3757,9 +3501,6 @@ EOF
         }
     }
 
-    /**
-     * @return Generator
-     */
     public static function modeledDownloadDirectoryCasesProvider(): Generator
     {
         $downloadDirectoryCases = json_decode(
@@ -3792,11 +3533,6 @@ EOF
         }
     }
 
-    /**
-     * @param array $requestArgs
-     *
-     * @return void
-     */
     private function parseRequestArgsFromCamelCaseToPascalCase(
         array &$requestArgs
     ): void
@@ -3808,11 +3544,6 @@ EOF
         }
     }
 
-    /**
-     * @param array $caseHeaders
-     *
-     * @return void
-     */
     private function parseCaseHeadersToAmzHeaders(array &$caseHeaders): void
     {
         foreach ($caseHeaders as $key => $value) {
@@ -3857,8 +3588,6 @@ EOF
      * - executeAsync: (Closure, optional) This callable will
      *   receive as parameter:
      *   - $command: (CommandInterface, optional)
-     *
-     * @return S3Client
      */
     private function getS3ClientMock(
         array $methodsCallback = []
@@ -3909,9 +3638,6 @@ EOF
         return $client;
     }
 
-    /**
-     * @return void
-     */
     public function testResumeDownloadFailsWithInvalidResumeFile(): void
     {
         $invalidResumeFile = $this->tempDir . 'invalid.resume';
@@ -3934,9 +3660,6 @@ EOF
         $manager->resumeDownload($request)->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testResumeDownloadFailsWhenTemporaryFileNoLongerExists(): void
     {
         $destination = $this->tempDir . 'download.txt';
@@ -3975,9 +3698,6 @@ EOF
         $manager->resumeDownload($request)->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testResumeUploadFailsWithInvalidResumeFile(): void
     {
         $invalidResumeFile = $this->tempDir . 'invalid.resume';
@@ -3999,9 +3719,6 @@ EOF
         $manager->resumeUpload($request)->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testResumeUploadFailsWhenSourceFileNoLongerExists(): void
     {
         $sourceFile = $this->tempDir . 'upload.txt';
@@ -4037,9 +3754,6 @@ EOF
         $manager->resumeUpload($request)->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testResumeUploadFailsWhenUploadIdNotFoundInS3(): void
     {
         $sourceFile = $this->tempDir . 'upload.txt';
@@ -4151,9 +3865,6 @@ EOF
         $manager->resumeDownload($request)->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testSuccessfullyResumesFailedDownload(): void
     {
         $destination = $this->tempDir . 'download.txt';
@@ -4223,9 +3934,6 @@ EOF
         );
     }
 
-    /**
-     * @return void
-     */
     public function testSuccessfullyResumesFailedUpload(): void
     {
         $sourceFile = $this->tempDir . 'upload.txt';

@@ -30,9 +30,7 @@ class EventParsingIterator implements Iterator
     private $primed = false;
 
     /**
-     * @param StreamInterface $stream
      * @param StructureShape $shape the event stream shape
-     * @param AbstractParser $parser
      * @param StructureShape|null $outputShape the operation output shape. When
      *        set, the initial response and modeled exceptions are parsed with
      *        the parser against the model.
@@ -52,8 +50,6 @@ class EventParsingIterator implements Iterator
     /**
      * This method choose a decoding iterator implementation based on if the stream
      * is seekable or not.
-     *
-     * @param $stream
      *
      * @return Iterator
      */
@@ -112,8 +108,6 @@ class EventParsingIterator implements Iterator
      * Reads the first message from the stream. When it is an initial-response
      * event, returns its members; otherwise returns an empty array and leaves
      * the message as the first item of the iteration.
-     *
-     * @return array
      *
      * @throws ParserException when the first message cannot be read or decoded
      */
@@ -182,12 +176,6 @@ class EventParsingIterator implements Iterator
         ];
     }
 
-    /**
-     * @param $headers
-     * @param $eventShape
-     *
-     * @return array
-     */
     private function parseEventHeaders($headers, $eventShape): array
     {
         $parsedHeaders = [];
@@ -200,12 +188,6 @@ class EventParsingIterator implements Iterator
         return $parsedHeaders;
     }
 
-    /**
-     * @param $payload
-     * @param $eventShape
-     *
-     * @return array
-     */
     private function parseEventPayload($payload, $eventShape): array
     {
         $parsedPayload = [];

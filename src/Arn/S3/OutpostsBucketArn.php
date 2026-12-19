@@ -21,7 +21,6 @@ class OutpostsBucketArn extends Arn implements
      * Parses a string into an associative array of components that represent
      * a OutpostsBucketArn
      *
-     * @param $string
      * @return array
      */
     public static function parse($string)
@@ -58,10 +57,6 @@ class OutpostsBucketArn extends Arn implements
         return $data;
     }
 
-    /**
-     *
-     * @param array $data
-     */
     public static function validate(array $data)
     {
         Arn::validate($data);

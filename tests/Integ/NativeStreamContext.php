@@ -36,8 +36,6 @@ class NativeStreamContext implements
 
     /**
      * @BeforeFeature @s3
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpS3Bucket(BeforeFeatureScope $scope)
     {
@@ -53,8 +51,6 @@ class NativeStreamContext implements
 
     /**
      * @AfterFeature @s3
-     *
-     * @param AfterFeatureScope $scope
      */
     public static function tearDownS3Bucket(AfterFeatureScope $scope)
     {

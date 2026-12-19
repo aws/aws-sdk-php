@@ -38,8 +38,6 @@ class ConcurrencyContext implements
 
     /**
      * @BeforeFeature @s3
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpS3Bucket(BeforeFeatureScope $scope)
     {
@@ -55,8 +53,6 @@ class ConcurrencyContext implements
 
     /**
      * @AfterFeature @s3
-     *
-     * @param AfterFeatureScope $scope
      */
     public static function tearDownS3Bucket(AfterFeatureScope $scope)
     {

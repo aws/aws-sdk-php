@@ -81,8 +81,6 @@ class SmokeContext implements
 
     /**
      * @BeforeFeature @cloudfront
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpCloudFront(BeforeFeatureScope $scope)
     {
@@ -103,8 +101,6 @@ class SmokeContext implements
 
     /**
      * @AfterFeature @cloudfront
-     *
-     * @param AfterFeatureScope $scope
      */
     public static function tearDownCloudFront(AfterFeatureScope $scope)
     {
@@ -121,8 +117,6 @@ class SmokeContext implements
      *
      * Ensure that the testing credentials have access to the EFS preview;
      * skip entire feature otherwise.
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpEfs(BeforeFeatureScope $scope)
     {
@@ -146,8 +140,6 @@ class SmokeContext implements
      *
      * Ensure that the testing credentials have access to the Inspector preview;
      * skip entire feature otherwise.
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpInspector(BeforeFeatureScope $scope)
     {
@@ -171,8 +163,6 @@ class SmokeContext implements
      *
      * Ensure that the testing credentials have a Marketplace Commerce Analytics
      * subscription; skip entire feature otherwise.
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpMarketplaceCommerceAnalytics(BeforeFeatureScope $scope)
     {
@@ -191,8 +181,6 @@ class SmokeContext implements
 
     /**
      * @BeforeFeature @sqs
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpSqs(BeforeFeatureScope $scope)
     {
@@ -206,8 +194,6 @@ class SmokeContext implements
 
     /**
      * @AfterFeature @sqs
-     *
-     * @param AfterFeatureScope $scope
      */
     public static function tearDownSqs(AfterFeatureScope $scope)
     {
@@ -226,8 +212,6 @@ class SmokeContext implements
      *
      * Ensure that the testing credentials have a support subscription;
      * skip entire feature otherwise.
-     *
-     * @param BeforeFeatureScope $scope
      */
     public static function setUpSupport(BeforeFeatureScope $scope)
     {
@@ -248,8 +232,6 @@ class SmokeContext implements
 
     /**
      * @BeforeScenario
-     *
-     * @param BeforeScenarioScope $scope
      */
     public function setUp(BeforeScenarioScope $scope)
     {
@@ -282,7 +264,6 @@ class SmokeContext implements
      * @When I call the :commandName API
      *
      * @param string $commandName
-     * @param array $payload
      */
     public function iCallTheApi($commandName, array $payload = [])
     {
@@ -293,7 +274,6 @@ class SmokeContext implements
      * @When I call the :commandName API with:
      *
      * @param string $command
-     * @param TableNode $payload
      */
     public function iCallTheApiWith($command, TableNode $payload)
     {
@@ -304,7 +284,6 @@ class SmokeContext implements
      * @When I call the :command API with JSON:
      *
      * @param string $command
-     * @param PyStringNode $payload
      */
     public function iCallTheApiWithJson($command, PyStringNode $payload)
     {
@@ -315,7 +294,6 @@ class SmokeContext implements
      * @When I attempt to call the :commandName API with:
      *
      * @param string $command
-     * @param TableNode $payload
      */
     public function iAttemptToCallTheApiWith($command, TableNode $payload)
     {
@@ -338,7 +316,6 @@ class SmokeContext implements
      * @When I attempt to call the :command API with JSON:
      *
      * @param string $command
-     * @param PyStringNode $payload
      */
     public function iAttemptToCallTheApiWithJson($command, PyStringNode $payload)
     {
@@ -387,8 +364,6 @@ class SmokeContext implements
 
     /**
      * @Then I expect the response error message to include:
-     *
-     * @param PyStringNode $string
      */
     public function iExpectTheResponseErrorMessageToInclude(PyStringNode $string)
     {
@@ -439,8 +414,6 @@ class SmokeContext implements
 
     /**
      * @Then the error message should contain:
-     *
-     * @param PyStringNode $string
      */
     public function theErrorMessageShouldContain(PyStringNode $string)
     {

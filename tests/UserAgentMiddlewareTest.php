@@ -134,9 +134,6 @@ class UserAgentMiddlewareTest extends TestCase
      * Tests the user agent header value contains the expected
      * component.
      *
-     * @param array $args
-     * @param string $expected
-     *
      * @return void
      */
     #[DataProvider('userAgentCasesDataProvider')]
@@ -163,8 +160,6 @@ class UserAgentMiddlewareTest extends TestCase
      * It returns a generator that yields an argument and an expected value
      * per iteration.
      * Example: yield [$arguments, 'ExpectedValue']
-     *
-     * @return \Generator
      */
     public static function userAgentCasesDataProvider(): \Generator
     {
@@ -772,10 +767,6 @@ class UserAgentMiddlewareTest extends TestCase
      * Returns a test dynamodb client,
      * where rules for resolving account endpoints
      * are present.
-     *
-     * @param array $args
-     *
-     * @return DynamoDbClient
      */
     private function getTestDynamoDBClient(
         array $args
@@ -832,10 +823,6 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the flexible checksum metric.
-     *
-     * @param string $algorithm
-     * @param string $checksumMetric
-     * @param bool $supported
      *
      * @return void
      */
@@ -1316,8 +1303,6 @@ EOF;
 
     /**
      * Creates a test IMDS http handler to mock request/response to/from IMDS.
-     *
-     * @return callable
      */
     private function imdsTestHandler(): callable
     {
@@ -1390,8 +1375,6 @@ EOF;
 
     /**
      * Creates a test ECS http handler to mock request/response to/from ECS.
-     *
-     * @return callable
      */
     private function ecsTestHandler(): callable
     {

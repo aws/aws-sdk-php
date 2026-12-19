@@ -64,8 +64,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      * This provider is automatically wrapped in a memoize function that caches
      * previously provided config options.
      *
-     * @param array $config
-     *
      * @return callable
      */
     public static function defaultProvider(array $config = [])

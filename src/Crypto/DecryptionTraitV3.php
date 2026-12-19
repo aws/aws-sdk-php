@@ -56,8 +56,6 @@ trait DecryptionTraitV3
      * @param string $commitmentPolicy Commitment Policy to use for decrypting objects.
      * @param array $options Options used for decryption.
      *
-     * @return AesStreamInterface
-     *
      * @throws \InvalidArgumentException Thrown when a value in $cipherOptions
      *                                   is not valid.
      *
@@ -399,8 +397,6 @@ trait DecryptionTraitV3
      *                    encrypting the plaintext data.
      * @param array $cipherOptions Options for use in determining the cipher to
      *                             be used for encrypting data.
-     *
-     * @return AesStreamInterface
      *
      * @internal
      */

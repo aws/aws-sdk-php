@@ -6,25 +6,18 @@ use Throwable;
 
 final class DirectoryTransferProgressSnapshot
 {
-    /** @var string */
     private string $identifier;
 
-    /** @var int */
     private int $transferredBytes;
 
-    /** @var int */
     private int $totalBytes;
 
-    /** @var int */
     private int $transferredFiles;
 
-    /** @var int */
     private int $totalFiles;
 
-    /** @var array|null */
     private ?array $response;
 
-    /** @var Throwable|string|null */
     private Throwable|string|null $reason;
 
     public function __construct(

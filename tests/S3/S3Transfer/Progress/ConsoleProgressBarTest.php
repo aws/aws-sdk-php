@@ -17,8 +17,6 @@ final class ConsoleProgressBarTest extends TestCase
     /**
      * Tests each instance of ConsoleProgressBar defaults to the
      * default values the parameters no provided.
-     *
-     * @return void
      */
     public function testDefaultValues(): void
     {
@@ -43,8 +41,6 @@ final class ConsoleProgressBarTest extends TestCase
 
     /**
      * Tests the percent is updated properly.
-     *
-     * @return void
      */
     public function testSetPercentCompleted(): void
     {
@@ -55,9 +51,6 @@ final class ConsoleProgressBarTest extends TestCase
         $this->assertEquals(100, $progressBar->getPercentCompleted());
     }
 
-    /**
-     * @return void
-     */
     public function testSetCustomValues(): void
     {
         $progressBar = new ConsoleProgressBar(
@@ -77,8 +70,6 @@ final class ConsoleProgressBarTest extends TestCase
 
     /**
      * To make sure the percent is not over 100.
-     *
-     * @return void
      */
     public function testPercentIsNotOverOneHundred(): void
     {
@@ -87,16 +78,6 @@ final class ConsoleProgressBarTest extends TestCase
         $this->assertEquals(100, $progressBar->getPercentCompleted());
     }
 
-    /**
-     * @param string $progressBarChar
-     * @param int $progressBarWidth
-     * @param int $percentCompleted
-     * @param AbstractProgressBarFormat $progressBarFormat
-     * @param array $progressBarFormatArgs
-     * @param string $expectedOutput
-     *
-     * @return void
-     */
     #[DataProvider('progressBarRenderingProvider')]
     public function testProgressBarRendering(
         string                    $progressBarChar,
@@ -120,8 +101,6 @@ final class ConsoleProgressBarTest extends TestCase
 
     /**
      * Data provider for testing progress bar rendering.
-     *
-     * @return array
      */
     public static function progressBarRenderingProvider(): array
     {

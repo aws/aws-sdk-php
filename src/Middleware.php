@@ -21,7 +21,6 @@ final class Middleware
      * Middleware used to allow a command parameter (e.g., "SourceFile") to
      * be used to specify the source of data for an upload operation.
      *
-     * @param Service $api
      * @param string  $bodyParameter
      * @param string  $sourceParameter
      *

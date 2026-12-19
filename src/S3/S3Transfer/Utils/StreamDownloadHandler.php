@@ -8,12 +8,8 @@ use Psr\Http\Message\StreamInterface;
 
 final class StreamDownloadHandler extends AbstractDownloadHandler
 {
-    /** @var StreamInterface|null */
     private ?StreamInterface $stream;
 
-    /**
-     * @param StreamInterface|null $stream
-     */
     public function __construct(?StreamInterface $stream = null)
     {
         if (is_null($stream)) {
@@ -28,9 +24,6 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
         $this->stream = $stream;
     }
 
-    /**
-     * @return int
-     */
     public function priority(): int
     {
         return -1;
@@ -57,21 +50,11 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
         return true;
     }
 
-    /**
-     * @param array $context
-     *
-     * @return void
-     */
     public function transferComplete(array $context): void
     {
         $this->stream->rewind();
     }
 
-    /**
-     * @param array $context
-     *
-     * @return void
-     */
     public function transferFail(array $context): void
     {
         $this->stream->close();
@@ -80,8 +63,6 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
 
     /**
      * @inheritDoc
-     *
-     * @return StreamInterface
      */
     public function getHandlerResult(): StreamInterface
     {

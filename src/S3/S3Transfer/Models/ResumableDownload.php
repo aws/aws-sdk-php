@@ -10,28 +10,20 @@ use Aws\S3\S3Transfer\Exception\S3TransferException;
  */
 final class ResumableDownload extends AbstractResumableTransfer
 {
-    /** @var array */
     private array $initialRequestResult;
 
-    /** @var array */
     private array $partsCompleted;
 
-    /** @var int */
     private int $totalNumberOfParts;
 
-    /** @var string|null */
     private ?string $temporaryFile;
 
-    /** @var string */
     private string $eTag;
 
-    /** @var int */
     private int $objectSizeInBytes;
 
-    /** @var int */
     private int $fixedPartSize;
 
-    /** @var string */
     private string $destination;
 
     /**
@@ -107,7 +99,6 @@ final class ResumableDownload extends AbstractResumableTransfer
      * Deserialize a resumable download state from JSON format.
      *
      * @param string $json JSON-encoded state
-     * @return self
      * @throws S3TransferException If the JSON is invalid or missing required fields
      */
     public static function fromJson(string $json): self
@@ -178,11 +169,6 @@ final class ResumableDownload extends AbstractResumableTransfer
         );
     }
 
-    /**
-     * @param string $filePath
-     *
-     * @return self
-     */
     public static function fromFile(string $filePath): self
     {
         if (!file_exists($filePath)) {
@@ -254,11 +240,6 @@ final class ResumableDownload extends AbstractResumableTransfer
         return $resumableDownload;
     }
 
-    /**
-     * @param string|null $filePath
-     *
-     * @return void
-     */
     public function toFile(?string $filePath = null): void
     {
         $saveFileToPath = $filePath ?? $this->resumeFilePath;
@@ -295,65 +276,41 @@ final class ResumableDownload extends AbstractResumableTransfer
         parent::toFile($filePath);
     }
 
-    /**
-     * @return array
-     */
     public function getInitialRequestResult(): array
     {
         return $this->initialRequestResult;
     }
 
-    /**
-     * @return array
-     */
     public function getPartsCompleted(): array
     {
         return $this->partsCompleted;
     }
 
-    /**
-     * @return int
-     */
     public function getTotalNumberOfParts(): int
     {
         return $this->totalNumberOfParts;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTemporaryFile(): ?string
     {
         return $this->temporaryFile;
     }
 
-    /**
-     * @return string
-     */
     public function getETag(): string
     {
         return $this->eTag;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectSizeInBytes(): int
     {
         return $this->objectSizeInBytes;
     }
 
-    /**
-     * @return int
-     */
     public function getFixedPartSize(): int
     {
         return $this->fixedPartSize;
     }
 
-    /**
-     * @return string
-     */
     public function getDestination(): string
     {
         return $this->destination;
@@ -395,8 +352,6 @@ final class ResumableDownload extends AbstractResumableTransfer
      * @param string $resumeFileDirectory Canonical resume file directory
      * @param string $fieldName Resume file field name
      *
-     * @return string
-     *
      * @throws S3TransferException If the path cannot be resolved or escapes
      * the resume file directory
      */
@@ -436,8 +391,6 @@ final class ResumableDownload extends AbstractResumableTransfer
     /**
      * @param string $path Canonical path to inspect
      * @param string $directory Canonical containing directory
-     *
-     * @return bool
      */
     private static function isPathWithinDirectory(
         string $path,

@@ -28,7 +28,6 @@ abstract class RestSerializer
 {
     use EndpointV2SerializerTrait;
 
-    /** @var Service */
     private Service $api;
 
     /** @var Uri */
@@ -463,11 +462,6 @@ abstract class RestSerializer
 
     /**
      * Expands `requestUri` members from the precompiled template parts.
-     *
-     * @param Plan $plan
-     * @param array $args
-     *
-     * @return string
      */
     private function expandUriTemplate(Plan $plan, array $args): string
     {
@@ -502,9 +496,6 @@ abstract class RestSerializer
     /**
      * Checks for path-like key names. If detected, traditional
      * URI resolution is bypassed.
-     *
-     * @param string $key
-     * @return bool
      */
     private function shouldPreservePath(string $key): bool
     {
@@ -526,12 +517,6 @@ abstract class RestSerializer
         return false;
     }
 
-    /**
-     * @param string $relativeUri
-     * @param array $opts
-     *
-     * @return UriInterface
-     */
     private function resolveUri(string $relativeUri, array $opts): UriInterface
     {
         $basePath = $this->endpoint->getPath();
@@ -578,10 +563,6 @@ abstract class RestSerializer
     /**
      * Builds a URI on the endpoint's authority, using the given reference
      * as a literal path and query rather than resolving it.
-     *
-     * @param string $relativeUri
-     *
-     * @return UriInterface
      */
     private function buildLiteralPathUri(string $relativeUri): UriInterface
     {
@@ -600,12 +581,6 @@ abstract class RestSerializer
             ->withFragment('');
     }
 
-    /**
-     * @param $query
-     * @param $relativeUri
-     *
-     * @return string
-     */
     private function appendQuery($query, $relativeUri): string
     {
         $append = Psr7\Query::build($query);
@@ -613,12 +588,6 @@ abstract class RestSerializer
             . (str_contains($relativeUri, '?') ? "&{$append}" : "?{$append}");
     }
 
-    /**
-     * @param DateTimeInterface|string|int|float $value
-     * @param string $timestampFormat
-     *
-     * @return string
-     */
     private function formatTimestamp(
         DateTimeInterface|string|int|float $value,
         string $timestampFormat
@@ -627,11 +596,6 @@ abstract class RestSerializer
         return TimestampShape::formatAsString($value, $timestampFormat);
     }
 
-    /**
-     * @param $value
-     *
-     * @return string
-     */
     private function formatBoolean($value): string
     {
         return $value ? 'true' : 'false';

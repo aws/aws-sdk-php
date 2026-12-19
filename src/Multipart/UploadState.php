@@ -125,8 +125,6 @@ class UploadState
      * 'track_upload' is true.
      *
      * @param $totalSize numeric Size of object to upload.
-     *
-     * @return array
      */
     public function setProgressThresholds($totalSize): array
     {

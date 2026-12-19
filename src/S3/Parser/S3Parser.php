@@ -30,12 +30,6 @@ final class S3Parser extends AbstractParser
     /** @var array */
     private $s3ResultMutators;
 
-    /**
-     * @param AbstractParser $protocolParser
-     * @param XmlErrorParser $errorParser
-     * @param Service $api
-     * @param string $exceptionClass
-     */
     public function __construct(
         AbstractParser $protocolParser,
         XmlErrorParser $errorParser,
@@ -87,11 +81,6 @@ final class S3Parser extends AbstractParser
      * Tries to parse a 200 response as an error from S3.
      * If the parsed result contains a code and message then that means an error
      * was found, and hence an exception is thrown with that error.
-     *
-     * @param CommandInterface $command
-     * @param ResponseInterface $response
-     *
-     * @return void
      */
     private function parse200Error(
         CommandInterface $command,
@@ -142,10 +131,6 @@ final class S3Parser extends AbstractParser
      * Checks if a specific operation should be considered
      * a s3 200 error. Operations where any of its output members
      * has a streaming or httpPayload trait should be not considered.
-     *
-     * @param $commandName
-     *
-     * @return bool
      */
     private function shouldBeConsidered200Error($commandName): bool
     {
@@ -165,10 +150,6 @@ final class S3Parser extends AbstractParser
      * when we should try to parse an error from a 200 response from s3.
      * It is recommended to make sure the stream given is seekable, otherwise
      * the rewind call will cause a user warning.
-     *
-     * @param StreamInterface $responseBody
-     *
-     * @return bool
      */
     private function isFirstRootElementError(StreamInterface $responseBody): bool
     {
@@ -186,12 +167,6 @@ final class S3Parser extends AbstractParser
     /**
      * Execute mutator implementations over a result.
      * Mutators are logics that modifies a result.
-     *
-     * @param ResultInterface $result
-     * @param CommandInterface $command
-     * @param ResponseInterface $response
-     *
-     * @return ResultInterface
      */
     private function executeS3ResultMutators(
         ResultInterface $result,
@@ -208,10 +183,6 @@ final class S3Parser extends AbstractParser
 
     /**
      * Adds a mutator into the list of mutators.
-     *
-     * @param string $mutatorName
-     * @param S3ResultMutator $s3ResultMutator
-     * @return void
      */
     public function addS3ResultMutator(
         string $mutatorName,
@@ -232,9 +203,6 @@ final class S3Parser extends AbstractParser
 
     /**
      * Removes a mutator from the mutator list.
-     *
-     * @param string $mutatorName
-     * @return void
      */
     public function removeS3ResultMutator(string $mutatorName): void
     {
@@ -252,8 +220,6 @@ final class S3Parser extends AbstractParser
 
     /**
      * Returns the list of result mutators available.
-     *
-     * @return array
      */
     public function getS3ResultMutators(): array
     {

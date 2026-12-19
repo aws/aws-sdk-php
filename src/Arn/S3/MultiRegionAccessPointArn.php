@@ -18,7 +18,6 @@ class MultiRegionAccessPointArn extends AccessPointArn
      * Parses a string into an associative array of components that represent
      * a MultiRegionArn
      *
-     * @param $string
      * @return array
      */
     public static function parse($string)
@@ -26,10 +25,6 @@ class MultiRegionAccessPointArn extends AccessPointArn
         return parent::parse($string);
     }
 
-    /**
-     *
-     * @param array $data
-     */
     public static function validate(array $data)
     {
         Arn::validate($data);

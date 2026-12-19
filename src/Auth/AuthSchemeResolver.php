@@ -61,10 +61,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
      * signature version.  For example, based on the default auth scheme mapping,
      * if `aws.auth#sigv4` is selected, `v4` will be returned.
      *
-     * @param array $authSchemes
-     * @param $identity
-     *
-     * @return string
      * @throws UnresolvedAuthSchemeException
      */
     public function selectAuthScheme(
@@ -101,10 +97,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     /**
      * Determines compatibility based on either Identity or the availability
      * of the CRT extension.
-     *
-     * @param $authScheme
-     *
-     * @return bool
      */
     private function isCompatibleAuthScheme($authScheme): bool
     {
@@ -124,10 +116,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
     /**
      * Provides incompatibility messages in the event an incompatible auth scheme
      * is encountered.
-     *
-     * @param $authScheme
-     *
-     * @return string
      */
     private function getIncompatibilityMessage($authScheme): string
     {
@@ -145,9 +133,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
         }
     }
 
-    /**
-     * @return bool
-     */
     private function hasAwsCredentialIdentity(): bool
     {
         // Several schemes need credentials; fetch them once per selection.
@@ -171,9 +156,6 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
         return $this->hasCredentials = $result instanceof AwsCredentialIdentity;
     }
 
-    /**
-     * @return bool
-     */
     private function hasBearerTokenIdentity(): bool
     {
         if ($this->tokenProvider) {

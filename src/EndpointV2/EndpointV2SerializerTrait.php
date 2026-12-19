@@ -17,11 +17,6 @@ trait EndpointV2SerializerTrait
     /**
      * Applies a resolved endpoint, headers and any custom HTTP schemes provided
      * in client configuration to options which are applied to the serialized request.
-     *
-     * @param $endpoint
-     * @param $headers
-     *
-     * @return void
      */
     private function setEndpointV2RequestOptions(
         RulesetEndpoint $endpoint,
@@ -38,10 +33,6 @@ trait EndpointV2SerializerTrait
 
     /**
      * Combines modeled headers and headers resolved from an endpoint object.
-     *
-     * @param $endpoint
-     * @param $headers
-     * @return void
      */
     private function applyHeaders(RulesetEndpoint $endpoint, array &$headers): void
     {
@@ -55,9 +46,6 @@ trait EndpointV2SerializerTrait
 
     /**
      * Applies custom HTTP schemes provided in client configuration.
-     *
-     * @param $resolvedUrl
-     * @return void
      */
     private function applyScheme(&$resolvedUrl): void
     {

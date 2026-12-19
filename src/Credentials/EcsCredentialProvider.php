@@ -145,8 +145,6 @@ class EcsCredentialProvider
 
     /**
      * Returns the number of attempts that have been done.
-     *
-     * @return int
      */
     public function getAttempts(): int
     {
@@ -277,8 +275,6 @@ class EcsCredentialProvider
     /**
      * Determines whether or not a given request URI is a valid
      * container credential request URI.
-     *
-     * @param $uri
      *
      * @return bool
      */

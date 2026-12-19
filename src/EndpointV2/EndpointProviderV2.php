@@ -125,9 +125,6 @@ class EndpointProviderV2
         return md5(serialize($inputParameters));
     }
 
-    /**
-     * @return array
-     */
     public function getActiveParameters(): array
     {
         if ($this->bddRuleset !== null) {

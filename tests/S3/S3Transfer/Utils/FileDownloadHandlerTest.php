@@ -167,11 +167,6 @@ final class FileDownloadHandlerTest extends TestCase
         );
     }
 
-    /**
-     * @param string $checksumAlgorithm
-     *
-     * @return void
-     */
     #[DataProvider('validatePartChecksumWhenWritingToDiskProvider')]
     public function testValidatesPartChecksumWhenWritingToDisk(
         string $checksumAlgorithm,
@@ -203,9 +198,6 @@ final class FileDownloadHandlerTest extends TestCase
         $this->assertTrue($result);
     }
 
-    /**
-     * @return array
-     */
     public static function validatePartChecksumWhenWritingToDiskProvider(): array
     {
         return [
@@ -319,12 +311,6 @@ final class FileDownloadHandlerTest extends TestCase
         $this->assertFileDoesNotExist($tempFile);
     }
 
-    /**
-     * @param FileDownloadHandler $handler
-     * @param string $content
-     *
-     * @return bool
-     */
     private function sendSinglePart(FileDownloadHandler $handler, string $content): bool
     {
         $length = strlen($content);

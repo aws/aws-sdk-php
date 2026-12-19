@@ -13,19 +13,14 @@ use Throwable;
  */
 final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 {
-    /** @var string */
     private string $identifier;
 
-    /** @var int */
     private int $totalBytes;
 
-    /** @var int */
     private int $totalFiles;
 
-    /** @var int */
     private int $transferredBytes = 0;
 
-    /** @var int */
     private int $transferredFiles = 0;
 
     /** @var array<string, int> */
@@ -34,7 +29,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
     /** @var array<string, bool> */
     private array $objectTerminal = [];
 
-    /** @var TransferListenerNotifier */
     private TransferListenerNotifier $directoryNotifier;
 
     public function __construct(
@@ -56,10 +50,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
     * Notify directory listeners that the directory transfer has been initiated.
-    *
-    * @param array $requestArgs
-    *
-    * @return void
     */
     public function notifyDirectoryInitiated(array $requestArgs): void
     {
@@ -71,10 +61,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
      * Notify directory listeners that the directory transfer completed.
-     *
-     * @param array|null $response
-     *
-     * @return void
      */
     public function notifyDirectoryComplete(?array $response = null): void
     {
@@ -91,10 +77,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
      * Notify directory listeners that the directory transfer failed.
-     *
-     * @param Throwable|string $reason
-     *
-     * @return void
      */
     public function notifyDirectoryFail(Throwable|string $reason): void
     {
@@ -108,11 +90,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
 
     /**
      * Update totals, useful when object list is streamed.
-     *
-     * @param int $bytes
-     * @param int $files
-     *
-     * @return void
      */
     public function incrementTotals(int $bytes, int $files = 1): void
     {
@@ -165,9 +142,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
         ]);
     }
 
-    /**
-     * @return DirectoryTransferProgressSnapshot
-     */
     public function getSnapshot(): DirectoryTransferProgressSnapshot
     {
         return new DirectoryTransferProgressSnapshot(
@@ -179,11 +153,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
         );
     }
 
-    /**
-     * @param TransferProgressSnapshot $snapshot
-     *
-     * @return void
-     */
     private function updateObjectProgress(TransferProgressSnapshot $snapshot): void
     {
         $identifier = $snapshot->getIdentifier();
@@ -199,11 +168,6 @@ final class DirectoryTransferProgressAggregator extends AbstractTransferListener
         $this->transferredBytes += $delta;
     }
 
-    /**
-     * @param TransferProgressSnapshot $snapshot
-     *
-     * @return void
-     */
     private function markObjectTerminal(TransferProgressSnapshot $snapshot): void
     {
         $this->updateObjectProgress($snapshot);

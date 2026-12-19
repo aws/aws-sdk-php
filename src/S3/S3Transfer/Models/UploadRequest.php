@@ -18,14 +18,11 @@ final class UploadRequest extends AbstractTransferRequest
         'resume_file_path' => 'string',
     ];
 
-    /** @var StreamInterface|string  */
     private StreamInterface|string $source;
 
-    /** @var array  */
     private array $uploadRequestArgs;
 
     /**
-     * @param string|StreamInterface $source
      * @param array $uploadRequestArgs The putObject request arguments.
      * Required parameters would be:
      * - Bucket: (string, required)
@@ -48,7 +45,6 @@ final class UploadRequest extends AbstractTransferRequest
      *     location to be generated. If specified the file name must end in `.resume`
      *      otherwise it will be added automatically.
      * @param AbstractTransferListener[]|null $listeners
-     * @param AbstractTransferListener|null $progressTracker
      *
      */
     public function __construct(
@@ -65,8 +61,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Get the source.
-     *
-     * @return StreamInterface|string
      */
     public function getSource(): StreamInterface|string
     {
@@ -75,8 +69,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Get the put object request.
-     *
-     * @return array
      */
     public function getUploadRequestArgs(): array
     {
@@ -85,8 +77,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Helper method for validating the given source.
-     *
-     * @return void
      */
     public function validateSource(): void
     {
@@ -100,9 +90,6 @@ final class UploadRequest extends AbstractTransferRequest
 
     /**
      * Helper method for validating required parameters.
-     *
-     * @param string|null $customMessage
-     * @return void
      */
     public function validateRequiredParameters(
         ?string $customMessage = null

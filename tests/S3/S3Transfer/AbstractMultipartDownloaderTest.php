@@ -26,8 +26,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
 {
     /**
      * Tests chooseDownloaderClass factory method.
-     *
-     * @return void
      */
     public function testChooseDownloaderClass(): void {
         $multipartDownloadTypes = [
@@ -42,8 +40,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
 
     /**
      * Tests chooseDownloaderClass throws exception for invalid type.
-     *
-     * @return void
      */
     public function testChooseDownloaderClassThrowsExceptionForInvalidType(): void
     {
@@ -55,8 +51,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
 
     /**
      * Tests constants are properly defined.
-     *
-     * @return void
      */
     public function testConstants(): void
     {
@@ -65,9 +59,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
         $this->assertEquals('ranged', AbstractMultipartDownloader::RANGED_GET_MULTIPART_DOWNLOADER);
     }
 
-    /**
-     * @return void
-     */
     public function testTransferListenerNotifierNotifiesListenersOnSuccess(): void
     {
         $listener1 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
@@ -131,9 +122,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
         $this->assertInstanceOf(DownloadResult::class, $response);
     }
 
-    /**
-     * @return void
-     */
     public function testTransferListenerNotifierNotifiesListenersOnFailure(): void
     {
         $listener1 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
@@ -185,9 +173,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
         $multipartDownloader->promise()->wait();
     }
 
-    /**
-     * @return void
-     */
     public function testTransferListenerNotifierWithEmptyListeners(): void
     {
         $listenerNotifier = new TransferListenerNotifier([]);
@@ -235,9 +220,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
         $this->assertInstanceOf(DownloadResult::class, $response);
     }
 
-    /**
-     * @return void
-     */
     public function testConfigIsSetToDefaultValues(): void {
         $mockClient = $this->getMockBuilder(S3Client::class)
             ->disableOriginalConstructor()
@@ -259,9 +241,6 @@ final class AbstractMultipartDownloaderTest extends TestCase
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCustomConfigIsSet(): void {
         $mockClient = $this->getMockBuilder(S3Client::class)
             ->disableOriginalConstructor()

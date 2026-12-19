@@ -35,8 +35,6 @@ class RestXmlSerializer extends RestSerializer
     }
 
     /**
-     * @param StructureShape $member
-     * @param array $value
      * @return string
      */
     private function getXmlBody(StructureShape $member, array $value)

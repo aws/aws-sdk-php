@@ -61,10 +61,7 @@ trait CalculatesChecksumTrait
     }
 
     /**
-     * @param string $requestedAlgorithm
      * @param mixed $value
-     *
-     * @return string
      */
     private static function getCrtEncodedValue(
         string $requestedAlgorithm,
@@ -93,10 +90,6 @@ trait CalculatesChecksumTrait
 
     /**
      * Returns the first checksum available, if available.
-     *
-     * @param array $parameters
-     *
-     * @return string|null
      */
     public static function filterChecksum(array $parameters): ?string
     {

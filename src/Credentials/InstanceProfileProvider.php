@@ -371,8 +371,6 @@ class InstanceProfileProvider
      * - From environment: "AWS_EC2_METADATA_V1_DISABLED".
      * - From config file: aws_ec2_metadata_v1_disabled
      * - Defaulted to false
-     *
-     * @return bool
      */
     private function shouldFallbackToIMDSv1(): bool
     {
@@ -396,8 +394,6 @@ class InstanceProfileProvider
      * will be used.
      * Example: if endpoint_mode is resolved to be IPv4 and the endpoint is not provided
      * then, the endpoint to be used will be http://169.254.169.254.
-     *
-     * @return string
      */
     private function resolveEndpoint(): string
     {
@@ -428,8 +424,6 @@ class InstanceProfileProvider
      * - endpoint = http://169.254.169.254
      * If endpoint_mode is resolved as IPv6 then:
      * - endpoint = http://[fd00:ec2::254]
-     *
-     * @return string
      */
     private function getDefaultEndpoint(): string
     {
@@ -447,8 +441,6 @@ class InstanceProfileProvider
     /**
      * Resolves the endpoint mode to be considered when resolving the default
      * metadata service endpoint.
-     *
-     * @return string
      */
     private function resolveEndpointMode(): string
     {

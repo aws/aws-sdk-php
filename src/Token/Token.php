@@ -59,9 +59,6 @@ class Token extends BearerTokenIdentity implements TokenInterface, \Serializable
         return $this->expires;
     }
 
-    /**
-     * @return string|null
-     */
     public function getSource(): ?string
     {
         return $this->source?->value;

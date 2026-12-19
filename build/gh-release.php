@@ -92,13 +92,6 @@ if ($pharAttempts === false) {
 /**
  * Attempts an artifact upload and retries up to MAX_ATTEMPTS times
  *
- * @param $client
- * @param $uploadClient
- * @param $owner
- * @param $repo
- * @param $releaseBody
- * @param $uploadUrl
- * @param $filename
  * @return bool|int
  */
 function retryUpload($client, $uploadClient, $owner, $repo, $releaseBody, $uploadUrl, $filename)

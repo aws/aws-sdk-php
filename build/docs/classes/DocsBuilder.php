@@ -378,12 +378,6 @@ EOT;
         file_put_contents($path, $contents);
     }
 
-    /**
-     * @param string $name
-     * @param string $html
-     *
-     * @return void
-     */
     private function updateMetadata(string $name, string &$html): void
     {
         // Standardize file name to be capitalized and without .html
@@ -418,11 +412,6 @@ EOT;
         );
     }
 
-    /**
-     * @param string $outputDir
-     *
-     * @return void
-     */
     public function updateMetadataInFiles(string $outputDir): void
     {
         $dirIterator = new \DirectoryIterator($outputDir);

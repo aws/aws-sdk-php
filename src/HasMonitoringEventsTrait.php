@@ -19,8 +19,6 @@ trait HasMonitoringEventsTrait
 
     /**
      * Prepend a client-side monitoring event to this object's event list
-     *
-     * @param array $event
      */
     public function prependMonitoringEvent(array $event)
     {
@@ -29,8 +27,6 @@ trait HasMonitoringEventsTrait
 
     /**
      * Append a client-side monitoring event to this object's event list
-     *
-     * @param array $event
      */
     public function appendMonitoringEvent(array $event)
     {

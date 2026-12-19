@@ -15,40 +15,25 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     private const RESUME_SUFFIX = '.resume';
     private const MAX_UNIQUE_ID_ATTEMPTS = 100;
 
-    /** @var string */
     private string $destination;
 
-    /** @var bool */
     private bool $failsWhenDestinationExists;
 
-    /** @var string|null */
     private ?string $temporaryFilePath;
 
-    /** @var int|null */
     private ?int $fixedPartSize;
 
-    /** @var bool */
     private bool $resumeEnabled;
 
     /** @var mixed|null */
     private mixed $handle;
 
-    /** @var bool */
     private bool $transferFailed;
 
-    /** @var bool */
     private bool $destinationInitialized;
 
-    /** @var bool */
     private bool $temporaryFileCreated;
 
-    /**
-     * @param string $destination
-     * @param bool $failsWhenDestinationExists
-     * @param bool $resumeEnabled
-     * @param string|null $temporaryFilePath
-     * @param int|null $fixedPartSize
-     */
     public function __construct(
         string $destination,
         bool $failsWhenDestinationExists,
@@ -67,27 +52,16 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         $this->temporaryFileCreated = false;
     }
 
-    /**
-     * @return string
-     */
     public function getDestination(): string
     {
         return $this->destination;
     }
 
-    /**
-     * @return bool
-     */
     public function isFailsWhenDestinationExists(): bool
     {
         return $this->failsWhenDestinationExists;
     }
 
-    /**
-     * @param array $context
-     *
-     * @return void
-     */
     public function transferInitiated(array $context): void
     {
         $this->validateDestination();
@@ -103,8 +77,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     /**
      * Open an existing temporary file for resuming.
      * Opens in 'r+' mode which allows reading and writing without truncating.
-     *
-     * @return void
      */
     private function openExistingFile(): void
     {
@@ -125,11 +97,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         $this->destinationInitialized = true;
     }
 
-    /**
-     * @param array $context
-     *
-     * @return bool
-     */
     public function bytesTransferred(array $context): bool
     {
         if ($this->transferFailed) {
@@ -153,22 +120,12 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         return $this->writePartToDestinationHandle($response);
     }
 
-    /**
-     * @param array $context
-     *
-     * @return void
-     */
     public function transferComplete(array $context): void
     {
         $this->closeDestinationHandle();
         $this->replaceDestinationFile();
     }
 
-    /**
-     * @param array $context
-     *
-     * @return void
-     */
     public function transferFail(array $context): void
     {
         $this->transferFailed = true;
@@ -176,11 +133,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         $this->cleanupAfterFailure($context);
     }
 
-    /**
-     * @param array $response
-     *
-     * @return void
-     */
     public function initializeDestination(array $response): void
     {
         $objectSize = AbstractMultipartDownloader::computeObjectSizeFromContentRange(
@@ -190,11 +142,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         $this->createTruncatedFile($objectSize);
     }
 
-    /**
-     * @param array $response
-     *
-     * @return bool
-     */
     private function writePartToDestinationHandle(array $response): bool
     {
         $contentRange = $response['ContentRange'] ?? null;
@@ -272,9 +219,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         }
     }
 
-    /**
-     * @return void
-     */
     private function closeDestinationHandle(): void
     {
         if (is_resource($this->handle)) {
@@ -283,17 +227,11 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         }
     }
 
-    /**
-     * @return string
-     */
     public function getHandlerResult(): string
     {
         return $this->destination;
     }
 
-    /**
-     * @return void
-     */
     private function validateDestination(): void
     {
         if ($this->failsWhenDestinationExists && file_exists($this->destination)) {
@@ -309,9 +247,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         }
     }
 
-    /**
-     * @return void
-     */
     private function ensureDirectoryExists(): void
     {
         $directory = dirname($this->destination);
@@ -327,8 +262,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     /**
      * Picks a random temporary file name. No file is created here. The file
      * is created exclusively when the first part arrives.
-     *
-     * @return string
      */
     private function generateTemporaryFilePath(): string
     {
@@ -351,8 +284,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
      * so an existing entry at the chosen path, a symlink included, is never
      * opened. On a collision a new random name is chosen. The handle is kept
      * and used for every write.
-     *
-     * @return void
      */
     private function createTemporaryFile(): void
     {
@@ -385,19 +316,11 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         );
     }
 
-    /**
-     * @return string
-     */
     private function generateUniqueIdentifier(): string
     {
         return bin2hex(random_bytes(self::IDENTIFIER_BYTES));
     }
 
-    /**
-     * @param int $size
-     *
-     * @return void
-     */
     private function createTruncatedFile(int $size): void
     {
         if (empty($this->temporaryFilePath)) {
@@ -419,9 +342,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         $this->destinationInitialized = true;
     }
 
-    /**
-     * @return void
-     */
     private function replaceDestinationFile(): void
     {
         if (file_exists($this->destination)) {
@@ -445,11 +365,6 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         }
     }
 
-    /**
-     * @param array $context
-     *
-     * @return void
-     */
     private function cleanupAfterFailure(array $context): void
     {
         if (!$this->resumeEnabled
@@ -490,25 +405,16 @@ final class FileDownloadHandler extends AbstractDownloadHandler
         return true;
     }
 
-    /**
-     * @return string
-     */
     public function getResumeFilePath(): string
     {
         return $this->temporaryFilePath . self::RESUME_SUFFIX;
     }
 
-    /**
-     * @return string
-     */
     public function getTemporaryFilePath(): string
     {
         return $this->temporaryFilePath;
     }
 
-    /**
-     * @return int
-     */
     public function getFixedPartSize(): int
     {
         return $this->fixedPartSize;
