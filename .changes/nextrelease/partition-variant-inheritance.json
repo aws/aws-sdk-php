@@ -1,0 +1,7 @@
+[
+  {
+    "type": "bugfix",
+    "category": "Endpoints",
+    "description": "Fixes an issue where FIPS and dualstack endpoint variants dropped fields and variants inherited from service and partition defaults"
+  }
+]

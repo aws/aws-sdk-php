@@ -159,15 +159,32 @@ final class Partition implements ArrayAccess, PartitionInterface
     private function getEndpointData($service, $region, $options)
     {
         $defaultRegion = $this->resolveRegion($service, $region, $options);
-        $data = isset($this->data['services'][$service]['endpoints'][$defaultRegion])
+        $endpoint = isset($this->data['services'][$service]['endpoints'][$defaultRegion])
             ? $this->data['services'][$service]['endpoints'][$defaultRegion]
             : [];
-        $data += isset($this->data['services'][$service]['defaults'])
+        $serviceDefaults = isset($this->data['services'][$service]['defaults'])
             ? $this->data['services'][$service]['defaults']
             : [];
-        $data += isset($this->data['defaults'])
+        $partitionDefaults = isset($this->data['defaults'])
             ? $this->data['defaults']
             : [];
+
+        $data = $endpoint + $serviceDefaults + $partitionDefaults;
+
+        // Unlike every other field, variants are inherited rather than
+        // replaced. A variant defined at a more specific level only overrides
+        // the fields it declares, and tag combinations it does not define at
+        // all keep resolving through the less specific levels.
+        if (isset($endpoint['variants'])
+            || isset($serviceDefaults['variants'])
+            || isset($partitionDefaults['variants'])
+        ) {
+            $data['variants'] = array_merge(
+                array_values($endpoint['variants'] ?? []),
+                array_values($serviceDefaults['variants'] ?? []),
+                array_values($partitionDefaults['variants'] ?? [])
+            );
+        }
 
         return $data;
     }
@@ -279,9 +296,16 @@ final class Partition implements ArrayAccess, PartitionInterface
     }
 
     /**
+     * Resolves the variant matching the requested tags.
+     *
+     * `$data['variants']` holds the variants of every level, most specific
+     * first. All variants matching the requested tags are merged, so a
+     * variant which omits `hostname` or `dnsSuffix` inherits it from the
+     * matching variant at the next less specific level.
+     *
      * @param array $options
      * @param array $data
-     * @return array
+     * @return array|null
      */
     private function getVariant(array $options, array $data)
     {
@@ -302,21 +326,17 @@ final class Partition implements ArrayAccess, PartitionInterface
                 $variantTags[] = 'dualstack';
             }
         }
-        if (!empty($variantTags)) {
-            if (isset($data['variants'])) {
-                foreach ($data['variants'] as $variant) {
-                    if (array_count_values($variant['tags']) == array_count_values($variantTags)) {
-                        return $variant;
-                    }
-                }
-            }
-            if (isset($this->data['defaults']['variants'])) {
-                foreach ($this->data['defaults']['variants'] as $variant) {
-                    if (array_count_values($variant['tags']) == array_count_values($variantTags)) {
-                        return $variant;
-                    }
-                }
+        if (empty($variantTags)) {
+            return null;
+        }
+
+        $variant = [];
+        foreach ($data['variants'] ?? [] as $candidate) {
+            if (array_count_values($candidate['tags']) == array_count_values($variantTags)) {
+                $variant += $candidate;
             }
         }
+
+        return $variant ?: null;
     }
 }

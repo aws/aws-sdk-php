@@ -957,4 +957,284 @@ class PartitionTest extends TestCase
             ]
         ];
     }
+
+    #[DataProvider('variantInheritanceProvider')]
+    public function testInheritsVariantsFromLessSpecificLevels(
+        array $definition,
+        array $options,
+        string $expectedEndpoint
+    ) {
+        $partition = new Partition($definition);
+        $resolved = $partition([
+            'region' => 'us-east-1',
+            'service' => 'service',
+            'options' => $options,
+        ]);
+
+        $this->assertSame($expectedEndpoint, $resolved['endpoint']);
+    }
+
+    public static function variantInheritanceProvider(): array
+    {
+        $fips = [
+            'use_fips_endpoint' => true,
+            'use_dual_stack_endpoint' => false,
+        ];
+        $dualstack = [
+            'use_fips_endpoint' => false,
+            'use_dual_stack_endpoint' => true,
+        ];
+        $fipsDualstack = [
+            'use_fips_endpoint' => true,
+            'use_dual_stack_endpoint' => true,
+        ];
+
+        $serviceFips = [[
+            'hostname' => 'service-fips.{region}.{dnsSuffix}',
+            'tags' => ['fips'],
+        ]];
+        $endpointDualstack = [[
+            'hostname' => 'endpoint-dualstack.{region}.{dnsSuffix}',
+            'tags' => ['dualstack'],
+        ]];
+
+        return [
+            'tag-only endpoint variant inherits hostname and dnsSuffix' => [
+                self::variantInheritanceDefinition(
+                    [['tags' => ['fips']]],
+                    $serviceFips
+                ),
+                $fips,
+                'https://service-fips.us-east-1.partition-fips.testsuffix.com',
+            ],
+            'tag-only endpoint variant inherits from partition defaults' => [
+                self::variantInheritanceDefinition([['tags' => ['fips']]]),
+                $fips,
+                'https://partition-fips.us-east-1.partition-fips.testsuffix.com',
+            ],
+            'endpoint variant without hostname inherits the service default hostname' => [
+                self::variantInheritanceDefinition(
+                    [['dnsSuffix' => 'endpoint-fips.testsuffix.com', 'tags' => ['fips']]],
+                    $serviceFips
+                ),
+                $fips,
+                'https://service-fips.us-east-1.endpoint-fips.testsuffix.com',
+            ],
+            'endpoint variant without dnsSuffix inherits the partition dnsSuffix' => [
+                self::variantInheritanceDefinition(
+                    [['hostname' => 'endpoint-fips.{region}.{dnsSuffix}', 'tags' => ['fips']]],
+                    $serviceFips
+                ),
+                $fips,
+                'https://endpoint-fips.us-east-1.partition-fips.testsuffix.com',
+            ],
+            'service defaults take precedence over partition defaults' => [
+                self::variantInheritanceDefinition(
+                    [['tags' => ['fips']]],
+                    [[
+                        'hostname' => 'service-fips.{region}.{dnsSuffix}',
+                        'dnsSuffix' => 'service-fips.testsuffix.com',
+                        'tags' => ['fips'],
+                    ]]
+                ),
+                $fips,
+                'https://service-fips.us-east-1.service-fips.testsuffix.com',
+            ],
+            'endpoint variants do not hide service default variants' => [
+                self::variantInheritanceDefinition(
+                    $endpointDualstack,
+                    $serviceFips
+                ),
+                $fips,
+                'https://service-fips.us-east-1.partition-fips.testsuffix.com',
+            ],
+            'endpoint variants do not hide partition default variants' => [
+                self::variantInheritanceDefinition($endpointDualstack),
+                $fips,
+                'https://partition-fips.us-east-1.partition-fips.testsuffix.com',
+            ],
+            'empty endpoint variants do not hide inherited variants' => [
+                self::variantInheritanceDefinition([], $serviceFips),
+                $fips,
+                'https://service-fips.us-east-1.partition-fips.testsuffix.com',
+            ],
+            'endpoint variant inherits dualstack fields' => [
+                self::variantInheritanceDefinition([['tags' => ['dualstack']]]),
+                $dualstack,
+                'https://partition-dualstack.us-east-1.partition-dualstack.testsuffix.com',
+            ],
+            'endpoint dualstack hostname overrides the partition hostname' => [
+                self::variantInheritanceDefinition($endpointDualstack),
+                $dualstack,
+                'https://endpoint-dualstack.us-east-1.partition-dualstack.testsuffix.com',
+            ],
+            'tags match across levels regardless of order' => [
+                self::variantInheritanceDefinition(
+                    [['tags' => ['fips', 'dualstack']]],
+                    [[
+                        'hostname' => 'service-fips.dualstack.{region}.{dnsSuffix}',
+                        'tags' => ['dualstack', 'fips'],
+                    ]]
+                ),
+                $fipsDualstack,
+                'https://service-fips.dualstack.us-east-1.partition-fips-dualstack.testsuffix.com',
+            ],
+            'inherited dnsSuffix applies to the endpoint hostname' => [
+                self::variantInheritanceDefinition(
+                    [['tags' => ['fips']]],
+                    null,
+                    [['dnsSuffix' => 'partition-fips.testsuffix.com', 'tags' => ['fips']]]
+                ),
+                $fips,
+                'https://service.us-east-1.partition-fips.testsuffix.com',
+            ],
+            'partially matching tags do not resolve a variant' => [
+                self::variantInheritanceDefinition(
+                    [['hostname' => 'endpoint-fips.{region}.{dnsSuffix}', 'tags' => ['fips']]],
+                    null,
+                    [['hostname' => 'partition-fips.{region}.{dnsSuffix}', 'tags' => ['fips']]]
+                ),
+                $fipsDualstack,
+                'https://service.us-east-1.amazonaws.com',
+            ],
+            'no variant is resolved without tags' => [
+                self::variantInheritanceDefinition(
+                    [['tags' => ['fips']]],
+                    $serviceFips
+                ),
+                [],
+                'https://service.us-east-1.amazonaws.com',
+            ],
+        ];
+    }
+
+    private static function variantInheritanceDefinition(
+        ?array $endpointVariants,
+        ?array $serviceVariants = null,
+        ?array $partitionVariants = null
+    ): array {
+        if ($partitionVariants === null) {
+            $partitionVariants = [
+                [
+                    'hostname' => 'partition-fips.{region}.{dnsSuffix}',
+                    'dnsSuffix' => 'partition-fips.testsuffix.com',
+                    'tags' => ['fips'],
+                ],
+                [
+                    'hostname' => 'partition-dualstack.{region}.{dnsSuffix}',
+                    'dnsSuffix' => 'partition-dualstack.testsuffix.com',
+                    'tags' => ['dualstack'],
+                ],
+                [
+                    'hostname' => 'partition-fips.dualstack.{region}.{dnsSuffix}',
+                    'dnsSuffix' => 'partition-fips-dualstack.testsuffix.com',
+                    'tags' => ['dualstack', 'fips'],
+                ],
+            ];
+        }
+
+        $service = [
+            'endpoints' => [
+                'us-east-1' => $endpointVariants === null
+                    ? []
+                    : ['variants' => $endpointVariants],
+            ],
+        ];
+        if ($serviceVariants !== null) {
+            $service['defaults'] = ['variants' => $serviceVariants];
+        }
+
+        return [
+            'partition' => 'aws_test',
+            'dnsSuffix' => 'amazonaws.com',
+            'regions' => ['us-east-1' => []],
+            'defaults' => [
+                'hostname' => '{service}.{region}.{dnsSuffix}',
+                'variants' => $partitionVariants,
+            ],
+            'services' => ['service' => $service],
+        ];
+    }
+
+    #[DataProvider('bundledVariantInheritanceProvider')]
+    public function testInheritsVariantsInBundledDefinitions(
+        string $service,
+        string $region,
+        array $options,
+        string $expectedEndpoint
+    ) {
+        $data = \Aws\load_compiled_json(
+            __DIR__ . '/../../src/data/endpoints.json'
+        );
+        $partitions = array_column($data['partitions'], null, 'partition');
+
+        $partition = new Partition($partitions['aws']);
+        $resolved = $partition([
+            'region' => $region,
+            'service' => $service,
+            'options' => $options,
+        ]);
+
+        $this->assertSame($expectedEndpoint, $resolved['endpoint']);
+    }
+
+    public static function bundledVariantInheritanceProvider(): array
+    {
+        $fips = [
+            'use_fips_endpoint' => true,
+            'use_dual_stack_endpoint' => false,
+        ];
+        $dualstack = [
+            'use_fips_endpoint' => false,
+            'use_dual_stack_endpoint' => true,
+        ];
+        $fipsDualstack = [
+            'use_fips_endpoint' => true,
+            'use_dual_stack_endpoint' => true,
+        ];
+
+        return [
+            // Tag-only variants inherit from the partition defaults.
+            [
+                'secretsmanager',
+                'us-east-1',
+                $fips,
+                'https://secretsmanager-fips.us-east-1.amazonaws.com',
+            ],
+            [
+                'secretsmanager',
+                'us-east-1',
+                $dualstack,
+                'https://secretsmanager.us-east-1.api.aws',
+            ],
+            [
+                'secretsmanager',
+                'us-east-1',
+                $fipsDualstack,
+                'https://secretsmanager-fips.us-east-1.api.aws',
+            ],
+            // The endpoint dualstack variant does not replace the service
+            // default FIPS variant.
+            [
+                'api.ecr',
+                'af-south-1',
+                $fips,
+                'https://ecr-fips.af-south-1.amazonaws.com',
+            ],
+            [
+                'api.ecr',
+                'af-south-1',
+                $dualstack,
+                'https://ecr.af-south-1.api.aws',
+            ],
+            // Neither level defines this combination, so the partition
+            // default applies.
+            [
+                'api.ecr',
+                'af-south-1',
+                $fipsDualstack,
+                'https://api.ecr-fips.af-south-1.api.aws',
+            ],
+        ];
+    }
 }
