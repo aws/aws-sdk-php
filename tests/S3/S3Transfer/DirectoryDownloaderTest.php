@@ -163,7 +163,7 @@ final class DirectoryDownloaderTest extends TestCase
                 $this->destDir,
                 [],
                 [
-                    'filter' => fn($key) => str_ends_with($key, '.txt'),
+                    'filter' => fn($key): bool => str_ends_with($key, '.txt'),
                 ]
             )
         );

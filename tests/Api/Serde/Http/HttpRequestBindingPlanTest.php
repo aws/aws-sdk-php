@@ -231,7 +231,7 @@ class HttpRequestBindingPlanTest extends TestCase
 
     public function testHeadersMatchLegacy(): void
     {
-        $result = $this->withoutWarnings(fn () => $this->serialize($this->service(), 'Plain', [
+        $result = $this->withoutWarnings(fn (): array => $this->serialize($this->service(), 'Plain', [
             'H' => 'v', 'HN' => 'n', 'HI' => 7, 'HB' => false, 'HT' => 1600000000,
             'HTE' => '2020-01-01T00:00:00Z', 'HJ' => ['a' => 1], 'HL' => ['a', 'b,c'],
             'HBL' => [true, false], 'HTL' => [1600000000, 1600000001],
@@ -256,7 +256,7 @@ class HttpRequestBindingPlanTest extends TestCase
 
     public function testQueryStringMatchesLegacy(): void
     {
-        $result = $this->withoutWarnings(fn () => $this->serialize($this->service(), 'Plain', [
+        $result = $this->withoutWarnings(fn (): array => $this->serialize($this->service(), 'Plain', [
             'Q' => 'a b', 'QN' => 'n', 'QI' => 3, 'QB' => true, 'QT' => 1600000000,
             'QL' => ['x', 'y'], 'QBL' => [true, false], 'QTL' => [1600000000],
             'QM' => ['m1' => 'v', 'q' => 'dup'],
@@ -291,7 +291,7 @@ class HttpRequestBindingPlanTest extends TestCase
 
     public function testUriLabelsMatchLegacy(): void
     {
-        $result = $this->withoutWarnings(fn () => $this->serialize($this->service(), 'Uri', [
+        $result = $this->withoutWarnings(fn (): array => $this->serialize($this->service(), 'Uri', [
             'A' => 'a', 'Bv' => 'b', 'T' => 1600000000, 'Flag' => true, 'G' => 'x/y z',
         ]));
 
@@ -392,12 +392,12 @@ class HttpRequestBindingPlanTest extends TestCase
         $this->assertSame(
             '{"Good":"g"}',
             $this->withoutWarnings(
-                fn () => $this->serialize($api, 'Op', ['Good' => 'g'])
+                fn (): array => $this->serialize($api, 'Op', ['Good' => 'g'])
             )[3],
             'an unused list with a malformed member must serialize'
         );
 
-        set_error_handler(fn () => true);
+        set_error_handler(fn (): bool => true);
         $threw = false;
         try {
             $this->serialize($api, 'Op', ['Good' => 'g', 'HL' => ['a']]);
@@ -464,7 +464,7 @@ class HttpRequestBindingPlanTest extends TestCase
         });
 
         $result = $this->withoutWarnings(
-            fn () => $this->serialize($api, 'Inline', ['Id' => 'i', 'H' => 0, 'L' => [true]])
+            fn (): array => $this->serialize($api, 'Inline', ['Id' => 'i', 'H' => 0, 'L' => [true]])
         );
 
         $this->assertSame('http://foo.com/i', $result[1]);

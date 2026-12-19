@@ -1596,8 +1596,8 @@ class RetryMiddlewareTest extends TestCase
             []
         );
 
-        $first = $factory(static fn ($cmd, $req) => null);
-        $second = $factory(static fn ($cmd, $req) => null);
+        $first = $factory(static fn ($cmd, $req): null => null);
+        $second = $factory(static fn ($cmd, $req): null => null);
 
         $this->assertInstanceOf(
             QuotaManager::class,
@@ -1616,8 +1616,8 @@ class RetryMiddlewareTest extends TestCase
             []
         );
 
-        $first = $factory(static fn ($cmd, $req) => null);
-        $second = $factory(static fn ($cmd, $req) => null);
+        $first = $factory(static fn ($cmd, $req): null => null);
+        $second = $factory(static fn ($cmd, $req): null => null);
 
         $this->assertInstanceOf(
             RateLimiter::class,
