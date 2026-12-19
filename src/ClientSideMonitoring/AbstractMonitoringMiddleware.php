@@ -61,12 +61,6 @@ abstract class AbstractMonitoringMiddleware
 
     /**
      * Constructor stores the passed in handler and options.
-     *
-     * @param callable $handler
-     * @param callable $credentialProvider
-     * @param $options
-     * @param $region
-     * @param $service
      */
     public function __construct(
         callable $handler,
@@ -86,8 +80,6 @@ abstract class AbstractMonitoringMiddleware
      * Standard invoke pattern for middleware execution to be implemented by
      * child classes.
      *
-     * @param  CommandInterface $cmd
-     * @param  RequestInterface $request
      * @return Promise\PromiseInterface
      */
     public function __invoke(CommandInterface $cmd, RequestInterface $request)
@@ -184,9 +176,6 @@ abstract class AbstractMonitoringMiddleware
     /**
      * Returns $eventData array with information from the request and command.
      *
-     * @param CommandInterface $cmd
-     * @param RequestInterface $request
-     * @param array $event
      * @return array
      */
     protected function populateRequestEventData(
@@ -208,7 +197,6 @@ abstract class AbstractMonitoringMiddleware
      * the calculation for attempt latency.
      *
      * @param ResultInterface|\Exception $result
-     * @param array $event
      * @return array
      */
     protected function populateResultEventData(
@@ -271,7 +259,6 @@ abstract class AbstractMonitoringMiddleware
      * Sends formatted monitoring event data via the UDP socket connection to
      * the CSM agent endpoint.
      *
-     * @param array $eventData
      * @return int
      */
     private function sendEventData(array $eventData)

@@ -86,8 +86,6 @@ class TokenProvider
     /**
      * Create a token provider function from a static token.
      *
-     * @param TokenInterface $token
-     *
      * @return callable
      */
     public static function fromToken(TokenInterface $token)

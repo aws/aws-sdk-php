@@ -10,9 +10,6 @@ abstract class AbstractProgressBarFormat
     /** @var array */
     private array $args;
 
-    /**
-     * @param array $args
-     */
     public function __construct(
         array $args = []
     ) {
@@ -30,8 +27,6 @@ abstract class AbstractProgressBarFormat
      * it adds the arguments individually and if a value
      * already exists then that value will be overridden.
      *
-     * @param array $args
-     *
      * @return void
      */
     public function setArgs(array $args): void
@@ -42,9 +37,6 @@ abstract class AbstractProgressBarFormat
     }
 
     /**
-     * @param string $key
-     * @param mixed $value
-     *
      * @return void
      */
     public function setArg(string $key, mixed $value): void

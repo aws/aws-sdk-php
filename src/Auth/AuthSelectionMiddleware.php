@@ -34,10 +34,6 @@ class AuthSelectionMiddleware
     /**
      * Create a middleware wrapper function
      *
-     * @param AuthSchemeResolverInterface $authResolver
-     * @param Service $api
-     * @param array|null $configuredAuthSchemes
-     * 
      * @return Closure
      */
     public static function wrap(
@@ -55,12 +51,6 @@ class AuthSelectionMiddleware
         };
     }
 
-    /**
-     * @param callable $nextHandler
-     * @param AuthSchemeResolverInterface $authResolver
-     * @param Service $api
-     * @param array|null $configuredAuthSchemes
-     */
     public function __construct(
         callable $nextHandler,
         AuthSchemeResolverInterface $authResolver,
@@ -75,8 +65,6 @@ class AuthSelectionMiddleware
     }
 
     /**
-     * @param CommandInterface $command
-     *
      * @return Promise
      */
     public function __invoke(CommandInterface $command)

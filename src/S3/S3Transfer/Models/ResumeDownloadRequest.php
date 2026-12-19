@@ -19,12 +19,6 @@ final class ResumeDownloadRequest
     /** @var AbstractTransferListener|null */
     private ?AbstractTransferListener $progressTracker;
 
-    /**
-     * @param ResumableDownload|string $resumableDownload
-     * @param string $downloadHandlerClass
-     * @param array $listeners
-     * @param AbstractTransferListener|null $progressTracker
-     */
     public function __construct(
         string|ResumableDownload $resumableDownload,
         string $downloadHandlerClass = FileDownloadHandler::class,

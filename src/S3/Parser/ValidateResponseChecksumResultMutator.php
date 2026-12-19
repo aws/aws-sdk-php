@@ -30,10 +30,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     /** @var array $api */
     private $config;
 
-    /**
-     * @param Service $api
-     * @param array $config
-     */
     public function __construct(Service $api, array $config = [])
     {
         $this->api = $api;
@@ -41,10 +37,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param ResultInterface $result
-     * @param CommandInterface|null $command
-     * @param ResponseInterface|null $response
-     *
      * @return ResultInterface
      */
     public function __invoke(
@@ -180,12 +172,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param StreamInterface $stream
-     * @param string $checksum
-     * @param string $checksumHeaderValue
-     * @param CommandInterface $command
-     * @param ResultInterface $result
-     *
      * @return StreamInterface
      */
     private function createChecksumValidatingStream(
@@ -227,9 +213,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param $checksumPriority
-     * @param ResponseInterface $response
-     *
      * @return string
      */
     private function chooseChecksumHeaderToValidate(
@@ -248,10 +231,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param string $mode
-     * @param string $checksumModeEnabled
-     * @param array $responseAlgorithms
-     *
      * @return bool
      */
     private function shouldSkipValidation(
@@ -275,9 +254,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param CommandInterface $command
-     * @param array $checksumValidationInfo
-     *
      * @return bool
      */
     private function isMultipartGetObject(
@@ -301,9 +277,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param CommandInterface $command
-     * @param ResponseInterface $response
-     *
      * @return bool
      */
     private function isDecodedResponse(

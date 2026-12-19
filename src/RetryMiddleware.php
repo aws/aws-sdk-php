@@ -174,7 +174,6 @@ class RetryMiddleware
     }
 
     /**
-     * @param CommandInterface $command
      * @param RequestInterface $request
      *
      * @return PromiseInterface

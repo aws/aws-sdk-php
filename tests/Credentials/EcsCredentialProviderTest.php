@@ -449,8 +449,6 @@ EOF;
     }
 
     /**
-     * @param array $clientDef
-     * @param CredentialsInterface $expected
      * @throws GuzzleException
      */
     #[DataProvider('successDataProvider')]
@@ -706,9 +704,6 @@ EOF;
     }
 
     /**
-     * @param $client
-     * @param \Exception $expected
-     *
      * @throws GuzzleException
      */
     #[DataProvider('failureDataProvider')]

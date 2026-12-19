@@ -31,10 +31,6 @@ class RetryMiddlewareTest extends TestCase
     use UsesServiceTrait;
 
     /**
-     * @param CommandInterface $command
-     * @param array $queue
-     * @param array $options
-     * @param $expected
      * @throws \Exception
      */
     #[DataProvider('standardModeTestCases')]
@@ -822,9 +818,6 @@ class RetryMiddlewareTest extends TestCase
         ];
     }
 
-    /**
-     * @param $err
-     */
     #[DataProvider('awsErrorCodeProvider')]
     public function testDeciderRetriesWhenAwsErrorCodeMatches($err)
     {

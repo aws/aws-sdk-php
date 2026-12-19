@@ -49,11 +49,6 @@ class EndpointV2Middleware
     /**
      * Create a middleware wrapper function
      *
-     * @param EndpointProviderV2 $endpointProvider
-     * @param Service $api
-     * @param array $args
-     * @param callable $credentialProvider
-     *
      * @return Closure
      */
     public static function wrap(
@@ -68,12 +63,6 @@ class EndpointV2Middleware
         };
     }
 
-    /**
-     * @param callable $nextHandler
-     * @param EndpointProviderV2 $endpointProvider
-     * @param Service $api
-     * @param array $args
-     */
     public function __construct(
         callable $nextHandler,
         EndpointProviderV2 $endpointProvider,
@@ -90,8 +79,6 @@ class EndpointV2Middleware
     }
 
     /**
-     * @param CommandInterface $command
-     *
      * @return Promise
      */
     public function __invoke(CommandInterface $command)
@@ -118,9 +105,6 @@ class EndpointV2Middleware
     /**
      * Resolves client, context params, static context params and endpoint provider
      * arguments provided at the command level.
-     *
-     * @param array $commandArgs
-     * @param Operation $operation
      *
      * @return array
      */
@@ -162,8 +146,6 @@ class EndpointV2Middleware
      * to create a mapping of arguments to pass into the
      * endpoint provider for endpoint resolution.
      *
-     * @param array $rulesetParams
-     * @param array $commandArgs
      * @return array
      */
     private function filterEndpointCommandArgs(
@@ -202,8 +184,6 @@ class EndpointV2Middleware
     /**
      * Binds static context params to their corresponding values.
      *
-     * @param $staticContextParams
-     *
      * @return array
      */
     private function bindStaticContextParams($staticContextParams): array
@@ -220,9 +200,6 @@ class EndpointV2Middleware
     /**
      * Binds context params to their corresponding values found in
      * command arguments.
-     *
-     * @param array $commandArgs
-     * @param array $contextParams
      *
      * @return array
      */
@@ -246,7 +223,6 @@ class EndpointV2Middleware
      * Binds context params to their corresponding values found in
      * command arguments.
      *
-     * @param array $commandArgs
      * @param array $contextParams
      *
      * @return array
@@ -271,9 +247,6 @@ class EndpointV2Middleware
 
     /**
      * Applies resolved auth schemes to the command object.
-     *
-     * @param $authSchemes
-     * @param $command
      *
      * @return void
      */
@@ -300,8 +273,6 @@ class EndpointV2Middleware
     /**
      * Returns the first compatible auth scheme in an endpoint object's
      * auth schemes.
-     *
-     * @param array $authSchemes
      *
      * @return array
      */
@@ -335,7 +306,6 @@ class EndpointV2Middleware
      * Normalizes an auth scheme's name, signing region or signing region set
      * to the auth keys recognized by the SDK.
      *
-     * @param array $authScheme
      * @return array
      */
     private function normalizeAuthScheme(array $authScheme): array

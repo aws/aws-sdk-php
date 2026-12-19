@@ -27,8 +27,6 @@ class AuthTokenGenerator
 
     /**
      * The constructor takes an instance of Credentials or a CredentialProvider
-     *
-     * @param Credentials|callable $creds
      */
     public function __construct(Credentials | callable $creds)
     {
@@ -41,10 +39,6 @@ class AuthTokenGenerator
     }
 
     /**
-     * @param string $endpoint
-     * @param string $region
-     * @param int $expiration
-     *
      * @return string
      */
     public function generateDbConnectAuthToken(
@@ -57,10 +51,6 @@ class AuthTokenGenerator
     }
 
     /**
-     * @param string $endpoint
-     * @param string $region
-     * @param int $expiration
-     *
      * @return string
      */
     public function generateDbConnectAdminAuthToken(

@@ -237,8 +237,6 @@ class StsClient extends AwsClient
      *   `regional`, or an associative array with the following keys:
      *   endpoint_types (string)  Set to `legacy` or `regional`, defaults to
      *   `legacy`
-     *
-     * @param array $args
      */
     public function __construct(array $args)
     {

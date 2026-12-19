@@ -204,9 +204,6 @@ EOF
     }
 
     /**
-     * @param array $bucketKeyArgs
-     * @param string $missingProperty
-     *
      * @return void
      */
     #[DataProvider('uploadBucketAndKeyProvider')]
@@ -378,11 +375,6 @@ EOF
 
     /**
      *
-     * @param int $mupThreshold
-     * @param int $expectedPartCount
-     * @param int $expectedPartSize
-     * @param bool $isMultipartUpload
-     *
      * @return void
      */
     #[DataProvider('uploadUsesCustomMupThresholdProvider')]
@@ -549,8 +541,6 @@ EOF
     }
 
     /**
-     * @param string $checksumAlgorithm
-     *
      * @return void
      */
     #[DataProvider('uploadUsesCustomChecksumAlgorithmProvider')]
@@ -580,9 +570,6 @@ EOF
     }
 
     /**
-     * @param string|null $checksumAlgorithm
-     * @param string $expectedChecksum
-     *
      * @return void
      */
     private function testUploadResolvedChecksum(
@@ -632,9 +619,6 @@ EOF
     }
 
     /**
-     * @param string $directory
-     * @param bool $isDirectoryValid
-     *
      * @return void
      */
     #[DataProvider('uploadDirectoryValidatesProvidedDirectoryProvider')]
@@ -1555,9 +1539,6 @@ EOF
     }
 
     /**
-     * @param array $sourceAsArray
-     * @param string $expectedExceptionMessage
-     *
      * @return void
      */
     #[DataProvider('downloadFailsWhenSourceAsArrayMissesBucketOrKeyPropertyProvider')]
@@ -1674,11 +1655,6 @@ EOF
     }
 
     /**
-     *
-     * @param array $transferManagerConfig
-     * @param array $downloadConfig
-     * @param array $downloadArgs
-     * @param bool $expectedChecksumMode
      *
      * @return void
      */
@@ -1802,9 +1778,6 @@ EOF
     }
 
     /**
-     * @param string $multipartDownloadType
-     * @param string $expectedParameter
-     *
      * @return void
      */
     #[DataProvider('downloadChoosesMultipartDownloadTypeProvider')]
@@ -1863,10 +1836,6 @@ EOF
     }
 
     /**
-     * @param int $minimumPartSize
-     * @param int $objectSize
-     * @param array $expectedRangeSizes
-     *
      * @return void
      */
     #[DataProvider('rangeGetMultipartDownloadMinimumPartSizeProvider')]
@@ -2009,9 +1978,6 @@ EOF
     }
 
     /**
-     * @param array $config
-     * @param string $expectedS3Prefix
-     *
      * @return void
      */
     #[DataProvider('downloadDirectoryAppliesS3PrefixProvider')]
@@ -2296,10 +2262,6 @@ EOF
     }
 
     /**
-     * @param Closure $filter
-     * @param array $objectList
-     * @param array $expectedObjectList
-     *
      * @return void
      */
     #[DataProvider('downloadDirectoryAppliesFilter')]
@@ -2613,9 +2575,6 @@ EOF
     }
 
     /**
-     * @param array $listObjectsContent
-     * @param array $expectedFileKeys
-     *
      * @return void
      */
     #[DataProvider('downloadDirectoryCreateFilesProvider')]
@@ -2732,10 +2691,6 @@ EOF
     }
 
     /**
-     * @param string|null $prefix
-     * @param array $objects
-     * @param array $expectedOutput
-     *
      * @return void
      */
     #[DataProvider('resolvesOutsideTargetDirectoryProvider')]
@@ -2928,12 +2883,6 @@ EOF
     }
 
     /**
-     * @param string $testId
-     * @param array $config
-     * @param array $requestArgs
-     * @param array $expectations
-     * @param array $outcomes
-     *
      * @return void
      */
     #[DataProvider('modeledDownloadCasesProvider')]
@@ -3100,12 +3049,6 @@ EOF
     }
 
     /**
-     * @param string $testId
-     * @param array $config
-     * @param array $requestArgs
-     * @param array $expectations
-     * @param array $outcomes
-     *
      * @return void
      */
     #[DataProvider('modeledUploadCasesProvider')]
@@ -3245,13 +3188,6 @@ EOF
     }
 
     /**
-     * @param string $testId
-     * @param array $config
-     * @param array $uploadDirectoryRequestArgs
-     * @param array|null $sourceStructure
-     * @param array $expectations
-     * @param array $outcomes
-     *
      * @return void
      */
     #[DataProvider('modeledUploadDirectoryCasesProvider')]
@@ -3410,14 +3346,6 @@ EOF
     }
 
     /**
-     * @param string $testId
-     * @param array $config
-     * @param array $downloadDirectoryRequestArgs
-     * @param array $s3Objects
-     * @param array $expectations
-     * @param array $expectedFiles
-     * @param array $outcomes
-     *
      * @return void
      */
     #[DataProvider('modeledDownloadDirectoryCasesProvider')]
@@ -3602,7 +3530,6 @@ EOF
     }
 
     /**
-     * @param array $responses
      * @param callable $bodyBuilder
      *  A callable to build the body of the response. It receives as
      *  parameter:
@@ -3655,8 +3582,6 @@ EOF
     }
 
     /**
-     * @param array $config
-     *
      * @return void
      */
     private function parseConfigFromCamelCaseToSnakeCase(
@@ -3793,8 +3718,6 @@ EOF
     }
 
     /**
-     * @param array $requestArgs
-     *
      * @return void
      */
     private function parseRequestArgsFromCamelCaseToPascalCase(
@@ -3809,8 +3732,6 @@ EOF
     }
 
     /**
-     * @param array $caseHeaders
-     *
      * @return void
      */
     private function parseCaseHeadersToAmzHeaders(array &$caseHeaders): void

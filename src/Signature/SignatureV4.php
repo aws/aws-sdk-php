@@ -175,7 +175,6 @@ class SignatureV4 implements SignatureInterface
      * Get the headers that were used to pre-sign the request.
      * Used for the X-Amz-SignedHeaders header.
      *
-     * @param array $headers
      * @return array
      */
     private function getPresignHeaders(array $headers)
@@ -334,7 +333,6 @@ class SignatureV4 implements SignatureInterface
     }
 
     /**
-     * @param array  $parsedRequest
      * @param string $payload Hash of the request payload
      * @return array Returns an array of context information
      */
@@ -602,10 +600,6 @@ class SignatureV4 implements SignatureInterface
     }
 
     /**
-     * @param CredentialsInterface $credentials
-     * @param RequestInterface $request
-     * @param $signingService
-     * @param SigningConfigAWS|null $signingConfig
      * @return RequestInterface
      */
     protected function signWithV4a(

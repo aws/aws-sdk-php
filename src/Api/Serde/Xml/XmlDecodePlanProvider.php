@@ -24,8 +24,6 @@ final class XmlDecodePlanProvider
     /**
      * Returns the cached plan for a shape, compiling it on first use.
      *
-     * @param Shape $shape
-     *
      * @return XmlDecodePlan
      */
     public function get(Shape $shape): XmlDecodePlan

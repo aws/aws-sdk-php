@@ -32,10 +32,6 @@ class LogRecordIterator implements \OuterIterator
     private $recordIndex;
 
     /**
-     * @param S3Client         $s3Client
-     * @param CloudTrailClient $cloudTrailClient
-     * @param array            $options
-     *
      * @return LogRecordIterator
      */
     public static function forTrail(
@@ -53,9 +49,7 @@ class LogRecordIterator implements \OuterIterator
     }
 
     /**
-     * @param S3Client $s3Client
      * @param string   $s3BucketName
-     * @param array    $options
      *
      * @return LogRecordIterator
      */
@@ -71,7 +65,6 @@ class LogRecordIterator implements \OuterIterator
     }
 
     /**
-     * @param S3Client $s3Client
      * @param string   $s3BucketName
      * @param string   $s3ObjectKey
      *
@@ -91,10 +84,6 @@ class LogRecordIterator implements \OuterIterator
         return new self($logFileReader, $logFileIterator);
     }
 
-    /**
-     * @param LogFileReader $logFileReader
-     * @param \Iterator     $logFileIterator
-     */
     public function __construct(
         LogFileReader $logFileReader,
         \Iterator $logFileIterator

@@ -23,18 +23,6 @@ final class ResumableUpload extends AbstractResumableTransfer
     /** @var bool */
     private bool $isFullObjectChecksum;
 
-    /**
-     * @param string $resumeFilePath
-     * @param array $requestArgs
-     * @param array $config
-     * @param array $currentSnapshot
-     * @param string $uploadId
-     * @param array $partsCompleted
-     * @param string $source
-     * @param int $objectSize
-     * @param int $partSize
-     * @param bool $isFullObjectChecksum
-     */
     public function __construct(
         string $resumeFilePath,
         array $requestArgs,
@@ -82,8 +70,6 @@ final class ResumableUpload extends AbstractResumableTransfer
     }
 
     /**
-     * @param string $json
-     *
      * @return self
      */
     public static function fromJson(string $json): self
@@ -129,8 +115,6 @@ final class ResumableUpload extends AbstractResumableTransfer
     }
 
     /**
-     * @param string $filePath
-     *
      * @return self
      */
     public static function fromFile(string $filePath): self

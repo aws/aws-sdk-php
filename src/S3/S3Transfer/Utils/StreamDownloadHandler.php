@@ -11,9 +11,6 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
     /** @var StreamInterface|null */
     private ?StreamInterface $stream;
 
-    /**
-     * @param StreamInterface|null $stream
-     */
     public function __construct(?StreamInterface $stream = null)
     {
         if (is_null($stream)) {
@@ -58,8 +55,6 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $context
-     *
      * @return void
      */
     public function transferComplete(array $context): void
@@ -68,8 +63,6 @@ final class StreamDownloadHandler extends AbstractDownloadHandler
     }
 
     /**
-     * @param array $context
-     *
      * @return void
      */
     public function transferFail(array $context): void

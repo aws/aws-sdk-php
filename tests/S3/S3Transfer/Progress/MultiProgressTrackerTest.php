@@ -31,12 +31,6 @@ final class MultiProgressTrackerTest extends TestCase
     }
 
     /**
-     * @param array $progressTrackers
-     * @param mixed $output
-     * @param int $transferCount
-     * @param int $completed
-     * @param int $failed
-     *
      * @return void
      */
     #[DataProvider('customInitializationProvider')]
@@ -62,10 +56,6 @@ final class MultiProgressTrackerTest extends TestCase
     }
 
     /**
-     * @param Closure $progressBarFactory
-     * @param callable $eventInvoker
-     * @param array $expectedOutputs
-     *
      * @return void
      */
     #[DataProvider('multiProgressTrackerProvider')]

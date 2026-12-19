@@ -15,11 +15,6 @@ final class DownloadDirectoryResult
     /** @var \Throwable|null */
     private ?\Throwable $reason;
 
-    /**
-     * @param int $objectsDownloaded
-     * @param int $objectsFailed
-     * @param Throwable|null $reason
-     */
     public function __construct(
         int $objectsDownloaded,
         int $objectsFailed,

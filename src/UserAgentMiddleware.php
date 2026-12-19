@@ -40,8 +40,6 @@ class UserAgentMiddleware
     /**
      * Returns a middleware wrapper function.
      *
-     * @param array $args
-     *
      * @return Closure
      */
     public static function wrap(
@@ -53,10 +51,6 @@ class UserAgentMiddleware
         };
     }
 
-    /**
-     * @param callable $nextHandler
-     * @param array $args
-     */
     public function __construct(callable $nextHandler, array $args=[])
     {
         $this->nextHandler = $nextHandler;
@@ -66,9 +60,6 @@ class UserAgentMiddleware
     /**
      * When invoked, its injects the user agent header into the
      * request headers.
-     *
-     * @param CommandInterface $command
-     * @param RequestInterface $request
      *
      * @return mixed
      */
@@ -84,8 +75,6 @@ class UserAgentMiddleware
     /**
      * Builds the user agent header value, and injects it into the request
      * headers. Then, it returns the mutated request.
-     *
-     * @param RequestInterface $request
      *
      * @return RequestInterface
      */

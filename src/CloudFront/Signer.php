@@ -237,8 +237,6 @@ class Signer
     /**
      * Validates a customer provided json document.
      *
-     * @param string $jsonPolicy
-     *
      * @return void
      */
     private static function validatePolicy(string $jsonPolicy): void
@@ -252,8 +250,6 @@ class Signer
     }
 
     /**
-     * @param string $url
-     *
      * @return void
      */
     private static function validateResourceUrl(string $url): void

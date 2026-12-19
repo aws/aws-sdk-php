@@ -15,11 +15,6 @@ final class UploadDirectoryResult
     /** @var Throwable|null */
     private ?Throwable $reason;
 
-    /**
-     * @param int $objectsUploaded
-     * @param int $objectsFailed
-     * @param Throwable|null $exception
-     */
     public function __construct(
         int $objectsUploaded,
         int $objectsFailed,

@@ -30,10 +30,7 @@ class ResultPaginator implements \Iterator
     private $requestCount = 0;
 
     /**
-     * @param AwsClientInterface $client
      * @param string             $operation
-     * @param array              $args
-     * @param array              $config
      */
     public function __construct(
         AwsClientInterface $client,

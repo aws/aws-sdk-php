@@ -20,11 +20,6 @@ final class DownloadFileRequest
     /** @var DownloadRequest */
     private DownloadRequest $downloadRequest;
 
-    /**
-     * @param string $destination
-     * @param bool $failsWhenDestinationExists
-     * @param DownloadRequest $downloadRequest
-     */
     public function __construct(
         string $destination,
         bool $failsWhenDestinationExists,

@@ -1016,9 +1016,6 @@ EOT
     }
 
     /**
-     * @param array $definition
-     * @param bool $isFlagPresent
-     *
      * @return void
      *
      * @throws Exception

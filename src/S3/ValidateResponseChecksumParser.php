@@ -96,10 +96,6 @@ class ValidateResponseChecksumParser extends AbstractParser
         return $this->parser->parseMemberFromStream($stream, $member, $response);
     }
 
-    /**
-     * @param $checksumPriority
-     * @param ResponseInterface $response
-     */
     public function validateChecksum($checksumPriority, ResponseInterface $response)
     {
         $checksumToValidate = $this->chooseChecksumHeaderToValidate(
@@ -130,10 +126,6 @@ class ValidateResponseChecksumParser extends AbstractParser
         ];
     }
 
-    /**
-     * @param $checksumPriority
-     * @param ResponseInterface $response
-     */
     public function chooseChecksumHeaderToValidate(
         $checksumPriority,
         ResponseInterface $response

@@ -21,13 +21,6 @@ final class TransferProgressSnapshot
     /** @var Throwable|string|null */
     private Throwable|string|null $reason;
 
-    /**
-     * @param string $identifier
-     * @param int $transferredBytes
-     * @param int $totalBytes
-     * @param array|null $response
-     * @param Throwable|string|null $reason
-     */
     public function __construct(
         string $identifier,
         int $transferredBytes,
@@ -107,8 +100,6 @@ final class TransferProgressSnapshot
     }
 
     /**
-     * @param array $response
-     *
      * @return TransferProgressSnapshot
      */
     public function withResponse(array $response): TransferProgressSnapshot
@@ -122,8 +113,6 @@ final class TransferProgressSnapshot
     }
 
     /**
-     * @param array $data
-     *
      * @return TransferProgressSnapshot
      */
     public static function fromArray(array $data): TransferProgressSnapshot

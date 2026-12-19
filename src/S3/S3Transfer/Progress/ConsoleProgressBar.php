@@ -20,12 +20,6 @@ final class ConsoleProgressBar implements ProgressBarInterface
     /** @var AbstractProgressBarFormat */
     private AbstractProgressBarFormat $progressBarFormat;
 
-    /**
-     * @param string $progressBarChar
-     * @param int $progressBarWidth
-     * @param int $percentCompleted
-     * @param AbstractProgressBarFormat $progressBarFormat
-     */
     public function __construct(
         string                    $progressBarChar = self::DEFAULT_PROGRESS_BAR_CHAR,
         int                       $progressBarWidth = self::DEFAULT_PROGRESS_BAR_WIDTH,
@@ -75,8 +69,6 @@ final class ConsoleProgressBar implements ProgressBarInterface
 
     /**
      * Set current progress percent.
-     *
-     * @param int $percent
      *
      * @return void
      */

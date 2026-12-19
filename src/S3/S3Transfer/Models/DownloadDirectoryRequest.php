@@ -35,7 +35,6 @@ final class DownloadDirectoryRequest extends AbstractTransferRequest
      * downloaded from.
      * @param string $destinationDirectory The destination path where the downloaded
      * files will be placed in.
-     * @param array $downloadRequestArgs
      * @param array $config The config options for this download directory operation.
      *  - s3_prefix: (string, optional) This parameter will be considered just if
      *    not provided as part of the list_objects_v2_args config option.

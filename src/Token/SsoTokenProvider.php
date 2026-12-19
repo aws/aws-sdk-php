@@ -248,7 +248,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
     }
 
     /**
-     * @param $sso_session
      * @return string
      */
     public static function getTokenLocation($sso_session): string
@@ -260,7 +259,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
     }
 
     /**
-     * @param $tokenLocation
      * @return array
      */
     function getTokenData($tokenLocation): array
@@ -282,8 +280,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
     }
 
     /**
-     * @param $tokenData
-     * @param $tokenLocation
      * @return mixed
      */
     private function validateTokenData($tokenLocation, $tokenData)
@@ -307,7 +303,6 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
     }
 
     /**
-     * @param array $tokenData
      * @param string $tokenLocation
      *
      * @return array

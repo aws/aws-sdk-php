@@ -595,8 +595,6 @@ class SesClient extends \Aws\AwsClient
      *
      * @link http://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html#smtp-credentials-convert
      *
-     * @param CredentialsInterface $creds
-     *
      * @return string
      */
     public static function generateSmtpPassword(CredentialsInterface $creds)
@@ -619,7 +617,6 @@ class SesClient extends \Aws\AwsClient
      *
      * @link https://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html#smtp-credentials-convert
      *
-     * @param CredentialsInterface $creds
      * @param string $region
      *
      * @return string

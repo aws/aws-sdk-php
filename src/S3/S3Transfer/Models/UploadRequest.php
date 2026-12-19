@@ -25,7 +25,6 @@ final class UploadRequest extends AbstractTransferRequest
     private array $uploadRequestArgs;
 
     /**
-     * @param string|StreamInterface $source
      * @param array $uploadRequestArgs The putObject request arguments.
      * Required parameters would be:
      * - Bucket: (string, required)
@@ -48,7 +47,6 @@ final class UploadRequest extends AbstractTransferRequest
      *     location to be generated. If specified the file name must end in `.resume`
      *      otherwise it will be added automatically.
      * @param AbstractTransferListener[]|null $listeners
-     * @param AbstractTransferListener|null $progressTracker
      *
      */
     public function __construct(
@@ -101,7 +99,6 @@ final class UploadRequest extends AbstractTransferRequest
     /**
      * Helper method for validating required parameters.
      *
-     * @param string|null $customMessage
      * @return void
      */
     public function validateRequiredParameters(

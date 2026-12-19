@@ -928,8 +928,6 @@ class Sdk
      * Constructs a new SDK object with an associative array of default
      * client settings.
      *
-     * @param array $args
-     *
      * @throws \InvalidArgumentException
      * @see Aws\AwsClient::__construct for a list of available options.
      */
@@ -996,8 +994,6 @@ class Sdk
     /**
      * Clone existing SDK instance with ability to pass an associative array
      * of extra client settings.
-     *
-     * @param array $args
      *
      * @return self
      */

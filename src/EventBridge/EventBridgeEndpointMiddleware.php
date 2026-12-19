@@ -91,7 +91,6 @@ class EventBridgeEndpointMiddleware
     }
 
     /**
-     * @param $endpointID
      * @param CommandInterface $cmd
      */
     private function validateEndpointId($endpointID)

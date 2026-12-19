@@ -50,11 +50,6 @@ final class MultipartUploaderTest extends TestCase
     }
 
     /**
-     * @param array $sourceConfig
-     * @param array $commandArgs
-     * @param array $config
-     * @param array $expected
-     *
      * @return void
      */
     #[DataProvider('multipartUploadProvider')]
@@ -286,9 +281,6 @@ EOF;
 
 
     /**
-     * @param int $partSize
-     * @param bool $expectError
-     *
      * @return void
      */
     #[DataProvider('validatePartSizeProvider')]
@@ -345,9 +337,6 @@ EOF;
     }
 
     /**
-     * @param string|int $source
-     * @param bool $expectError
-     *
      * @return void
      */
     #[DataProvider('invalidSourceStringProvider')]
@@ -542,10 +531,6 @@ EOF;
     }
 
     /**
-     * @param array $sourceConfig
-     * @param array $checksumConfig
-     * @param array $expectedOperationHeaders
-     *
      * @return void
      */
     #[DataProvider('multipartUploadWithCustomChecksumProvider')]
@@ -851,9 +836,6 @@ EOF;
      * This test makes sure that when full object checksum type is resolved
      * then, if a custom algorithm provide is not CRC family then it should fail.
      *
-     * @param array $checksumConfig
-     * @param bool $expectsError
-     *
      * @return void
      */
     #[DataProvider('fullObjectChecksumWorksJustWithCRCProvider')]
@@ -926,12 +908,6 @@ EOF;
     }
 
     /**
-     * @param array $sourceConfig
-     * @param array $requestArgs
-     * @param array $expectedInputArgs
-     * @param bool $expectsError
-     * @param int|null $errorOnPartNumber
-     *
      * @return void
      */
     #[DataProvider('inputArgumentsPerOperationProvider')]

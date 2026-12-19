@@ -134,9 +134,6 @@ class UserAgentMiddlewareTest extends TestCase
      * Tests the user agent header value contains the expected
      * component.
      *
-     * @param array $args
-     * @param string $expected
-     *
      * @return void
      */
     #[DataProvider('userAgentCasesDataProvider')]
@@ -773,8 +770,6 @@ class UserAgentMiddlewareTest extends TestCase
      * where rules for resolving account endpoints
      * are present.
      *
-     * @param array $args
-     *
      * @return DynamoDbClient
      */
     private function getTestDynamoDBClient(
@@ -832,10 +827,6 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the flexible checksum metric.
-     *
-     * @param string $algorithm
-     * @param string $checksumMetric
-     * @param bool $supported
      *
      * @return void
      */

@@ -61,7 +61,6 @@ trait CalculatesChecksumTrait
     }
 
     /**
-     * @param string $requestedAlgorithm
      * @param mixed $value
      *
      * @return string
@@ -93,8 +92,6 @@ trait CalculatesChecksumTrait
 
     /**
      * Returns the first checksum available, if available.
-     *
-     * @param array $parameters
      *
      * @return string|null
      */

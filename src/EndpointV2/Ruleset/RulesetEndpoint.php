@@ -33,7 +33,6 @@ class RulesetEndpoint
     }
 
     /**
-     * @param $property
      * @return mixed
      */
     public function getProperty($property)

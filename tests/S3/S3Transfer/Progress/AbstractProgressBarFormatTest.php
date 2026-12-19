@@ -18,10 +18,6 @@ final class AbstractProgressBarFormatTest extends TestCase
      * ProgressBarFormat. Each template and parameter
      * can be seen in each of the implementations.
      *
-     * @param string $implementationClass
-     * @param array $args
-     * @param string $expectedFormat
-     *
      * @return void
      */
     #[DataProvider('progressBarFormatProvider')]

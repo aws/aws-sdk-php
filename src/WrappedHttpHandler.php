@@ -107,11 +107,6 @@ class WrappedHttpHandler
     }
 
     /**
-     * @param CommandInterface  $command
-     * @param RequestInterface  $request
-     * @param ResponseInterface $response
-     * @param array             $stats
-     *
      * @return ResultInterface
      */
     private function parseResponse(

@@ -135,9 +135,6 @@ class EventParsingIteratorTest extends TestCase
      * This method is a helper of testParsedEventsMatchExpectedOutput for testing for whether
      * the deserialized event members match the equivalent shape member types.
      *
-     * @param $shape
-     * @param $event
-     *
      * @return void
      */
     private function parsedEventMatchesExpectedType($shape, $event)
@@ -295,8 +292,6 @@ class EventParsingIteratorTest extends TestCase
 
     /**
      * This method creates an instance of a RestParser class based on the protocol provided.
-     *
-     * @param $protocol
      *
      * @return AbstractRestParser
      */
@@ -726,7 +721,6 @@ EOF],
     /**
      * Creates a shape-aware iterator over the given messages and collects its items.
      *
-     * @param bool $seekable
      * @param string[] $messages
      *
      * @return array

@@ -88,7 +88,6 @@ trait AwsClientTrait
 
     /**
      * @param string $name
-     * @param array $args
      *
      * @return CommandInterface
      */

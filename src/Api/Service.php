@@ -34,9 +34,6 @@ class Service extends AbstractModel
     private $protocol;
 
     /**
-     * @param array    $definition
-     * @param callable $provider
-     *
      * @internal param array $definition Service description
      */
     public function __construct(array $definition, callable $provider)
@@ -550,8 +547,6 @@ class Service extends AbstractModel
      * Accepts a list of protocols derived from the service model.
      * Returns the highest priority compatible auth scheme if the `protocols` trait is present.
      * Otherwise, returns the value of the `protocol` field, if set, or null.
-     *
-     * @param array $definition
      *
      * @return string|null
      */

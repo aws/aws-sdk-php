@@ -85,8 +85,6 @@ class StructureShape extends Shape
     /**
      * Used to look up a shape's original definition.
      *
-     * @param string $name
-     *
      * @return array|null
      */
     public function getOriginalDefinition(string $name): ?array

@@ -585,9 +585,6 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
      * definition to use the provided response algorithms at the
      * command specified.
      *
-     * @param string $commandName
-     * @param array $responseAlgorithms
-     *
      * @see \Aws\Test\UsesServiceTrait::getTestClient() for more information.
      *
      * @return AwsClientInterface

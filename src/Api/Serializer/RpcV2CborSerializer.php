@@ -39,9 +39,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
     }
 
     /**
-     * @param StructureShape $inputShape
-     * @param array $commandArgs
-     *
      * @return string
      * @throws RpcV2CborException
      */
@@ -66,8 +63,6 @@ final class RpcV2CborSerializer extends AbstractRpcV2Serializer
     /**
      * Wraps blob values in order to be encoded properly into
      * byte strings.
-     *
-     * @param mixed $value
      *
      * @return string[]
      * @throws RpcV2CborException

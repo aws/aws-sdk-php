@@ -11,8 +11,6 @@ trait DecryptionTrait
      * Dependency to reverse lookup the openssl_* cipher name from the AESName
      * in the MetadataEnvelope.
      *
-     * @param $aesName
-     *
      * @return string
      *
      * @internal

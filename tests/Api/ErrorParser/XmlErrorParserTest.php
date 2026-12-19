@@ -16,12 +16,6 @@ class XmlErrorParserTest extends TestCase
     use TestServiceTrait;
 
     /**
-     * @param string $response
-     * @param string $protocol
-     * @param string $parser
-     * @param array $expected
-     * @param string|null $expectedParsedType
-     *
      * @throws \Exception
      */
     #[DataProvider('errorResponsesProvider')]

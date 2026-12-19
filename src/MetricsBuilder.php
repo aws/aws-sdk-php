@@ -162,8 +162,6 @@ final class MetricsBuilder
     /**
      * Appends the signature metric based on the signature value.
      *
-     * @param string $signature
-     *
      * @return void
      */
     private function appendSignatureMetric(string $signature): void
@@ -178,8 +176,6 @@ final class MetricsBuilder
     /**
      * Appends the request compression metric based on the format resolved.
      *
-     * @param string $format
-     *
      * @return void
      */
     private function appendRequestCompressionMetric(string $format): void
@@ -191,8 +187,6 @@ final class MetricsBuilder
 
     /**
      * Appends the request checksum metric based on the algorithm.
-     *
-     * @param string $algorithm
      *
      * @return void
      */
@@ -215,8 +209,6 @@ final class MetricsBuilder
     /**
      * Appends the credentials metric based on the type of credentials
      * resolved.
-     *
-     * @param CredentialsInterface $credentials
      *
      * @return void
      */
@@ -298,8 +290,6 @@ final class MetricsBuilder
      * Appends the account_id_endpoint_mode metrics based on
      * the value resolved.
      *
-     * @param string $accountIdEndpointMode
-     *
      * @return void
      */
     private function appendAccountIdEndpointMode(
@@ -323,8 +313,6 @@ final class MetricsBuilder
      * Appends the account_id_endpoint metric whenever a resolved endpoint
      * matches an account_id endpoint pattern which also defined here.
      *
-     * @param string $endpoint
-     *
      * @return void
      */
     private function appendAccountIdEndpoint(string $endpoint): void
@@ -337,8 +325,6 @@ final class MetricsBuilder
 
     /**
      * Resolves metrics from client arguments.
-     *
-     * @param array $args
      *
      * @return void
      */
@@ -358,8 +344,6 @@ final class MetricsBuilder
      * Appends the endpoint metric into the metrics builder,
      * just if a custom endpoint was provided at client construction.
      *
-     * @param array $args
-     *
      * @return void
      */
     private function appendEndpointMetric(array $args): void
@@ -372,8 +356,6 @@ final class MetricsBuilder
     /**
      * Appends the retry mode metric into the metrics builder,
      * based on the resolved retry config mode.
-     *
-     * @param array $args
      *
      * @return void
      */
@@ -410,8 +392,6 @@ final class MetricsBuilder
 
     /**
      * Appends the provided/resolved response checksum validation mode.
-     *
-     * @param array $args
      *
      * @return void
      */
@@ -481,9 +461,6 @@ final class MetricsBuilder
      * Helper method for appending a metrics capture middleware into a
      * handler stack given. The middleware appended here is on top of the
      * build step.
-     *
-     * @param HandlerList $handlerList
-     * @param $metric
      *
      * @return void
      */

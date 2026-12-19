@@ -315,12 +315,6 @@ class InstanceProfileProviderTest extends TestCase
         };
     }
 
-    /**
-     *
-     * @param array $clientDefinition
-     * @param CredentialsInterface $expected
-     * @param int|null $expectedAttempts
-     */
     #[DataProvider('successDataProvider')]
     public function testHandlesSuccessScenarios(
         array $clientDefinition,
@@ -559,11 +553,6 @@ class InstanceProfileProviderTest extends TestCase
         }
     }
 
-    /**
-     *
-     * @param array $clientDefinition
-     * @param \Exception $expected
-     */
     #[DataProvider('failureDataProvider')]
     public function testHandlesFailureScenarios(
         array $clientDefinition,
@@ -1091,8 +1080,6 @@ class InstanceProfileProviderTest extends TestCase
      * Under the refresh lifecycle, the provider returns expired IMDS
      * credentials as-is. memoize() decides what to do with them, so there is
      * no expiration extension and no warning.
-     *
-     * @param $client
      */
     #[DataProvider('returnsExpiredCredsProvider')]
     public function testRefreshLifecycleReturnsExpiredCredentialsAsIs($client)
@@ -1114,8 +1101,6 @@ class InstanceProfileProviderTest extends TestCase
     /**
      * Called directly, the provider is the only static stability, so it
      * extends expired IMDS credentials and warns, as before.
-     *
-     * @param $client
      */
     #[DataProvider('returnsExpiredCredsProvider')]
     public function testDirectCallExtendsExpiredCredentials($client)
@@ -1189,8 +1174,6 @@ class InstanceProfileProviderTest extends TestCase
      * rejects even when previous credentials are passed in. memoize() keeps
      * the cached credentials and applies the refresh backoff. `retries` is 0
      * so the failure surfaces without the retry backoff sleeps.
-     *
-     * @param $client
      */
     #[DataProvider('imdsUnavailableProvider')]
     public function testRefreshLifecycleThrowsWhenImdsUnavailable($client)
@@ -1221,8 +1204,6 @@ class InstanceProfileProviderTest extends TestCase
      * Called directly with previous credentials, an IMDS outage (500 or a
      * read timeout) returns the previous credentials with an extended
      * expiration and a warning, as before.
-     *
-     * @param $client
      */
     #[DataProvider('imdsUnavailableProvider')]
     public function testDirectCallReusesPreviousCredentialsWhenImdsUnavailable($client)

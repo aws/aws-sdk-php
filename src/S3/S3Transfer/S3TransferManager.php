@@ -42,7 +42,6 @@ final class S3TransferManager
      * @param S3ClientInterface|null $s3Client If provided as null then,
      * a default client will be created where its region will be the one
      * resolved from either the default from the config or the provided.
-     * @param array|S3TransferManagerConfig|null $config
      */
     public function __construct(
         ?S3ClientInterface $s3Client = null,
@@ -83,9 +82,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param UploadRequest $uploadRequest
-     * @param S3ClientInterface|null $s3Client
-     *
      * @return PromiseInterface
      */
     public function upload(
@@ -151,8 +147,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param UploadDirectoryRequest $uploadDirectoryRequest
-     *
      * @return PromiseInterface
      */
     public function uploadDirectory(
@@ -168,8 +162,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param DownloadRequest $downloadRequest
-     *
      * @return PromiseInterface
      */
     public function download(DownloadRequest $downloadRequest): PromiseInterface
@@ -178,9 +170,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param DownloadRequest $downloadRequest
-     * @param S3ClientInterface $s3Client
-     *
      * @return PromiseInterface
      */
     private function downloadInternal(
@@ -222,8 +211,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param ResumeDownloadRequest $resumeDownloadRequest
-     *
      * @return PromiseInterface
      */
     public function resumeDownload(
@@ -320,8 +307,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param ResumeUploadRequest $resumeUploadRequest
-     *
      * @return PromiseInterface
      */
     public function resumeUpload(
@@ -404,9 +389,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param DownloadFileRequest $downloadFileRequest
-     * @param S3ClientInterface|null $s3Client
-     *
      * @return PromiseInterface
      */
     public function downloadFile(
@@ -419,8 +401,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param DownloadDirectoryRequest $downloadDirectoryRequest
-     *
      * @return PromiseInterface
      */
     public function downloadDirectory(
@@ -438,12 +418,6 @@ final class S3TransferManager
     /**
      * Tries an object multipart download.
      *
-     * @param array $getObjectRequestArgs
-     * @param array $config
-     * @param AbstractDownloadHandler $downloadHandler
-     * @param TransferListenerNotifier|null $listenerNotifier
-     * @param S3ClientInterface|null $s3Client
-     * @param ResumableDownload|null $resumableDownload
      * @return PromiseInterface
      */
     private function tryMultipartDownload(
@@ -472,11 +446,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param string|StreamInterface $source
-     * @param array $requestArgs
-     * @param TransferListenerNotifier|null $listenerNotifier
-     * @param S3ClientInterface|null $s3Client
-     *
      * @return PromiseInterface
      */
     private function trySingleUpload(
@@ -569,10 +538,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param UploadRequest $uploadRequest
-     * @param S3ClientInterface|null $s3Client
-     * @param TransferListenerNotifier|null $listenerNotifier
-     *
      * @return PromiseInterface
      */
     private function tryMultipartUpload(
@@ -592,9 +557,6 @@ final class S3TransferManager
     }
 
     /**
-     * @param string|StreamInterface $source
-     * @param int $mupThreshold
-     *
      * @return bool
      */
     private function requiresMultipartUpload(
@@ -641,8 +603,6 @@ final class S3TransferManager
     /**
      * Validates a string value is a valid S3 URI.
      * Valid S3 URI Example: S3://mybucket.dev/myobject.txt
-     *
-     * @param string $uri
      *
      * @return bool
      */

@@ -79,9 +79,6 @@ class SessionHandler implements \SessionHandlerInterface
         return new static($connection);
     }
 
-    /**
-     * @param SessionConnectionInterface $connection
-     */
     public function __construct(SessionConnectionInterface $connection)
     {
         $this->connection = $connection;

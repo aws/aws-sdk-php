@@ -42,11 +42,8 @@ final class DirectoryUploader implements PromisorInterface
     private UploadDirectoryRequest $uploadDirectoryRequest;
 
     /**
-     * @param S3ClientInterface $s3Client
-     * @param array $config
      * @param Closure $uploadObject A closure that receives
      *  (S3ClientInterface, UploadRequest) and returns PromiseInterface
-     * @param UploadDirectoryRequest $uploadDirectoryRequest
      */
     public function __construct(
         S3ClientInterface $s3Client,
@@ -170,18 +167,6 @@ final class DirectoryUploader implements PromisorInterface
     }
 
     /**
-     * @param iterable $files
-     * @param array $config
-     * @param callable|null $uploadObjectRequestModifier
-     * @param callable|null $failurePolicyCallback
-     * @param string $sourceDirectory
-     * @param string $targetBucket
-     * @param string $baseDir
-     * @param string $delimiter
-     * @param string $s3Prefix
-     * @param DirectoryTransferProgressAggregator $aggregator
-     * @param array $singleObjectListeners
-     *
      * @return \Generator
      * @throws Throwable
      */
@@ -281,10 +266,6 @@ final class DirectoryUploader implements PromisorInterface
     /**
      * Iterate source files applying traversal config and filter.
      *
-     * @param string $sourceDirectory
-     * @param array $config
-     * @param callable|null $filter
-     *
      * @return \Generator
      */
     private function iterateSourceFiles(
@@ -343,10 +324,6 @@ final class DirectoryUploader implements PromisorInterface
     }
 
     /**
-     * @param string $sourceDirectory
-     * @param string $bucket
-     * @param string $s3Prefix
-     *
      * @return string
      */
     private function buildDirectoryIdentifier(

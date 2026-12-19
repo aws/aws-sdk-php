@@ -61,8 +61,6 @@ class OutpostsAccessPointArn extends BaseAccessPointArn implements
      * Validation specific to OutpostsAccessPointArn. Note this uses the base Arn
      * class validation instead of the direct parent due to it having slightly
      * differing requirements from its parent.
-     *
-     * @param array $data
      */
     public static function validate(array $data)
     {

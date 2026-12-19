@@ -23,8 +23,6 @@ trait HasDataTrait
      * This method returns a reference to the variable to allow for indirect
      * array modification (e.g., $foo['bar']['baz'] = 'qux').
      *
-     * @param $offset
-     *
      * @return mixed|null
      */
     #[\ReturnTypeWillChange]

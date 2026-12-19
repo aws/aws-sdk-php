@@ -649,7 +649,6 @@ class AwsClient implements AwsClientInterface
      * so that metrics around signatures are properly
      * captured.
      *
-     * @param $args
      * @return void
      */
     private function addUserAgentMiddleware($args)

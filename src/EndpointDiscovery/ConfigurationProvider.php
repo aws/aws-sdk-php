@@ -67,8 +67,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      * This provider is automatically wrapped in a memoize function that caches
      * previously provided config options.
      *
-     * @param array $config
-     *
      * @return callable
      */
     public static function defaultProvider(array $config = [])
@@ -98,7 +96,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
     /**
      * Provider that creates config from environment variables.
      *
-     * @param $cacheLimit
      * @return callable
      */
     public static function env($cacheLimit = self::DEFAULT_CACHE_LIMIT)

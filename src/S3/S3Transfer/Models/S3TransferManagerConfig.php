@@ -36,16 +36,6 @@ final class S3TransferManagerConfig
     /** @var string|null */
     private ?string $defaultRegion;
 
-    /**
-     * @param int $targetPartSizeBytes
-     * @param int $multipartUploadThresholdBytes
-     * @param string $requestChecksumCalculation
-     * @param string $responseChecksumValidation
-     * @param string $multipartDownloadType
-     * @param int $concurrency
-     * @param bool $trackProgress
-     * @param string|null $defaultRegion
-     */
     public function __construct(
         int $targetPartSizeBytes,
         int $multipartUploadThresholdBytes,

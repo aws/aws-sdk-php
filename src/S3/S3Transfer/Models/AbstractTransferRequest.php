@@ -23,11 +23,6 @@ abstract class AbstractTransferRequest
     /** @var array */
     protected array $config;
 
-    /**
-     * @param array $listeners
-     * @param AbstractTransferListener|null $progressTracker
-     * @param array $config
-     */
     public function __construct(
         array $listeners,
         ?AbstractTransferListener $progressTracker,
@@ -79,8 +74,6 @@ abstract class AbstractTransferRequest
     }
 
     /**
-     * @param array $defaultConfig
-     *
      * @return void
      */
     public function updateConfigWithDefaults(array $defaultConfig): void
