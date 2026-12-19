@@ -135,7 +135,7 @@ class AesEncryptingStreamTest extends TestCase
         $paddingLength = $cipherMethod->requiresPadding() ? 16 : 0;
 
         $this->assertSame($paddingLength, strlen($stream->read(self::MB)));
-        $this->assertSame($stream->read(self::MB), '');
+        $this->assertSame('', $stream->read(self::MB));
     }
 
     #[DataProvider('cipherMethodProvider')]

@@ -145,6 +145,6 @@ class AesDecryptingStreamTest extends TestCase
         $stream = new AesDecryptingStream(Psr7\Utils::streamFor(''), 'foo', $cipherMethod);
 
         $this->assertEmpty($stream->read(self::MB));
-        $this->assertSame($stream->read(self::MB), '');
+        $this->assertSame('', $stream->read(self::MB));
     }
 }

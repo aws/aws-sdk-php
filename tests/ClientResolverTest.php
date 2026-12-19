@@ -141,7 +141,7 @@ class ClientResolverTest extends TestCase
             'use_aws_shared_config_files' => false,
             'version' => 'latest'
         ], new HandlerList());
-        $this->assertSame($conf['use_aws_shared_config_files'], false);
+        $this->assertSame(false, $conf['use_aws_shared_config_files']);
     }
 
     public function testAppliesEndpointProviderV2()

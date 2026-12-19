@@ -55,7 +55,7 @@ class SessionConnectionConfigTraitTest extends TestCase
         $this->assertSame('expires_custom', $scc->getSessionLifetimeAttribute());
         $this->assertFalse($scc->isConsistentRead());
         $this->assertTrue($scc->isLocking());
-        $this->assertEquals($scc->getBatchConfig(), ['hello' => 'hello']);
+        $this->assertEquals(['hello' => 'hello'], $scc->getBatchConfig());
         $this->assertSame(2019, $scc->getMaxLockWaitTime());
         $this->assertSame(2019, $scc->getMinLockRetryMicrotime());
         $this->assertSame(2019, $scc->getMaxLockRetryMicrotime());
