@@ -656,6 +656,36 @@ EOT
                         'endpoint_url' => 'http://localhost:9324/?foo=bar'
                     ]
                 ]
+            ],
+            'empty indented property is a setting, not a subsection' => [
+                <<<EOT
+[services my-services]
+s3 =
+  endpoint_url = https://exmaple.com
+  use_fips_endpoint =
+  region = us-west-2
+dynamodb =
+  endpoint_url=http://localhost:8000
+  endpoint_url_empty=
+	tab_indented =
+  use_fips_endpoint =
+[default]
+foo_key = bar
+EOT
+                ,
+                [
+                    's3' => [
+                        'endpoint_url' => 'https://exmaple.com',
+                        'use_fips_endpoint' => '',
+                        'region' => 'us-west-2',
+                    ],
+                    'dynamodb' => [
+                        'endpoint_url' => 'http://localhost:8000',
+                        'endpoint_url_empty' => '',
+                        'tab_indented' => '',
+                        'use_fips_endpoint' => '',
+                    ]
+                ]
             ]
         ];
     }
