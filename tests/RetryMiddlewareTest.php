@@ -104,6 +104,7 @@ class RetryMiddlewareTest extends TestCase
             [new AwsException('e', $command, ['code' => 'TooManyRequestsException'])],
             [new AwsException('e', $command, ['code' => 'IDPCommunicationError'])],
             [new AwsException('e', $command, ['code' => 'EC2ThrottledException'])],
+            [new AwsException('e', $command, ['code' => 'LimitExceededException'])],
         ];
     }
 
@@ -131,6 +132,25 @@ class RetryMiddlewareTest extends TestCase
         $err = new AwsException('e', $command, ['response' => new Response(504)]);
         $this->assertTrue($decider(0, $command, $request, null, $err));
         $err = new AwsException('e', $command, ['response' => new Response(403)]);
+        $this->assertFalse($decider(0, $command, $request, null, $err));
+    }
+
+    public function testDeciderRetriesLimitExceededExceptionOnHttp400()
+    {
+        $decider = RetryMiddleware::createDefaultDecider();
+        $command = new Command('ListShards');
+        $request = new Request('POST', 'https://kinesis.us-east-1.amazonaws.com/');
+        $err = new AwsException('e', $command, [
+            'code' => 'LimitExceededException',
+            'response' => new Response(400),
+        ]);
+        $this->assertTrue($decider(0, $command, $request, null, $err));
+
+        // Other 400 errors are still not retried.
+        $err = new AwsException('e', $command, [
+            'code' => 'InvalidArgumentException',
+            'response' => new Response(400),
+        ]);
         $this->assertFalse($decider(0, $command, $request, null, $err));
     }
 

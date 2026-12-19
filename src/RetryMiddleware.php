@@ -36,6 +36,9 @@ class RetryMiddleware
         'TooManyRequestsException'               => true,
         'IDPCommunicationError'                  => true,
         'EC2ThrottledException'                  => true,
+        // Throttling error returned with a 4xx status (e.g. Kinesis
+        // ListShards), so it is only retryable by error code.
+        'LimitExceededException'                 => true,
     ];
 
     private $decider;
