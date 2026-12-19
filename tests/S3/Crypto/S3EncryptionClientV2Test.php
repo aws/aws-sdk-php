@@ -23,6 +23,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(S3EncryptionClientV2::class)]
 class S3EncryptionClientV2Test extends TestCase
@@ -365,7 +366,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): FulfilledPromise {
                 $this->assertNotEmpty($request->getHeader(
                     'x-amz-meta-' . MetadataEnvelope::CONTENT_KEY_V2_HEADER
                 ));
@@ -417,7 +418,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     [],
@@ -460,7 +461,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): FulfilledPromise {
                 $this->assertEquals(
                     [
                         'aws:x-amz-cek-alg' => 'AES/GCM/NoPadding',
@@ -519,7 +520,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($provider) {
+            'http_handler' => function () use ($provider): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -554,7 +555,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($provider) {
+            'http_handler' => function () use ($provider): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -588,7 +589,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($provider) {
+            'http_handler' => function () use ($provider): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -622,7 +623,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($provider) {
+            'http_handler' => function () use ($provider): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -647,7 +648,7 @@ EOXML;
     {
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
-        $list->setHandler(function($cmd, $req) {
+        $list->setHandler(function($cmd, $req): PromiseInterface {
             // Verify decryption command has correct parameters
             $this->assertSame('cek', $cmd['CiphertextBlob']);
             $this->assertEquals(
@@ -666,7 +667,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($providerV1) {
+            'http_handler' => function () use ($providerV1): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -696,7 +697,7 @@ EOXML;
     {
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
-        $list->setHandler(function($cmd, $req) {
+        $list->setHandler(function($cmd, $req): PromiseInterface {
             // Verify decryption command has correct parameters
             $this->assertSame('cek', $cmd['CiphertextBlob']);
             $this->assertEquals(
@@ -714,7 +715,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($provider) {
+            'http_handler' => function () use ($provider): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -741,7 +742,7 @@ EOXML;
     {
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
-        $list->setHandler(function($cmd, $req) {
+        $list->setHandler(function($cmd, $req): PromiseInterface {
             // Verify decryption command has correct parameters
             $this->assertSame('cek', $cmd['CiphertextBlob']);
             $this->assertEquals(
@@ -759,7 +760,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($provider) {
+            'http_handler' => function () use ($provider): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -796,7 +797,7 @@ EOXML;
             'http_handler' => function () use (
                 $provider,
                 &$responded
-            ) {
+            ): FulfilledPromise {
                 if ($responded) {
                     return new FulfilledPromise(new Response(
                         200,
@@ -845,7 +846,7 @@ EOXML;
             'http_handler' => function () use (
                 $provider,
                 &$responded
-            ) {
+            ): FulfilledPromise {
                 if ($responded) {
                     return new FulfilledPromise(new Response(
                         200,
@@ -890,7 +891,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($provider) {
+            'http_handler' => function () use ($provider): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -922,7 +923,7 @@ EOXML;
         }, E_USER_WARNING);
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
-        $list->setHandler(function($cmd, $req) {
+        $list->setHandler(function($cmd, $req): PromiseInterface {
             // Verify decryption command has correct parameters
             $this->assertSame('cek', $cmd['CiphertextBlob']);
             $this->assertEquals(
@@ -942,7 +943,7 @@ EOXML;
             $s3 = new S3Client([
                 'region' => 'us-west-2',
                 'version' => 'latest',
-                'http_handler' => function () use ($providerV1) {
+                'http_handler' => function () use ($providerV1): FulfilledPromise {
                     return new FulfilledPromise(new Response(
                         200,
                         $this->getFieldsAsMetaHeaders(
@@ -972,7 +973,7 @@ EOXML;
         $this->expectException(\Aws\Exception\CryptoException::class);
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
-        $list->setHandler(function($cmd, $req) {
+        $list->setHandler(function($cmd, $req): PromiseInterface {
             // Verify decryption command has correct parameters
             $this->assertSame('cek', $cmd['CiphertextBlob']);
             $this->assertEquals(
@@ -991,7 +992,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () use ($providerV1) {
+            'http_handler' => function () use ($providerV1): FulfilledPromise {
                 return new FulfilledPromise(new Response(
                     200,
                     $this->getFieldsAsMetaHeaders(
@@ -1064,7 +1065,7 @@ EOXML;
         $s3 = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function (RequestInterface $req) use ($provider) {
+            'http_handler' => function (RequestInterface $req) use ($provider): PromiseInterface {
                 $this->assertTrue(
                     in_array(
                         MetricsBuilder::S3_CRYPTO_V2,

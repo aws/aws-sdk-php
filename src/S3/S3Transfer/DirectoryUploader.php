@@ -150,7 +150,7 @@ final class DirectoryUploader implements PromisorInterface
                 $singleObjectListeners
             ),
             $maxConcurrency
-        )->then(function () use ($aggregator) {
+        )->then(function () use ($aggregator): UploadDirectoryResult {
             $aggregator->notifyDirectoryComplete([
                 'objects_uploaded' => $this->objectsUploaded,
                 'objects_failed' => $this->objectsFailed,
@@ -159,7 +159,7 @@ final class DirectoryUploader implements PromisorInterface
                 $this->objectsUploaded,
                 $this->objectsFailed
             );
-        })->otherwise(function (Throwable $reason) use ($aggregator) {
+        })->otherwise(function (Throwable $reason) use ($aggregator): UploadDirectoryResult {
             $aggregator->notifyDirectoryFail($reason);
             return new UploadDirectoryResult(
                 $this->objectsUploaded,
@@ -244,7 +244,7 @@ final class DirectoryUploader implements PromisorInterface
                     ),
                     progressTracker: null
                 )
-            )->then(function (UploadResult $response) {
+            )->then(function (UploadResult $response): UploadResult {
                 $this->objectsUploaded++;
 
                 return $response;
@@ -314,7 +314,7 @@ final class DirectoryUploader implements PromisorInterface
         $dirVisited = [];
         $files = filter(
             $dirIterator,
-            function ($file) use ($filter, &$dirVisited) {
+            function ($file) use ($filter, &$dirVisited): bool {
                 if (is_dir($file)) {
                     // To avoid circular symbolic links traversal
                     $dirRealPath = realpath($file);

@@ -22,7 +22,7 @@ class CognitoSyncClientTest extends TestCase
             'http_handler' => function (RequestInterface $request) use (
                 $identityId,
                 $identityPoolId
-            ) {
+            ): FulfilledPromise {
                 foreach ([$identityId, $identityPoolId] as $unencodedString) {
                     $this->assertStringContainsString(
                         urlencode($unencodedString),

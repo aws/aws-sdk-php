@@ -19,7 +19,7 @@ use Aws\DynamoDb\StandardSessionConnection;
 use Aws\Result;
 
 $diagnostics = [];
-set_error_handler(function ($level, $message, $file, $line) use (&$diagnostics) {
+set_error_handler(function ($level, $message, $file, $line) use (&$diagnostics): bool {
     // Only report what the session code raises, not other libraries.
     if (strpos($file, 'DynamoDb') !== false || $file === __FILE__) {
         $diagnostics[] = "$message in " . basename($file) . ":$line";

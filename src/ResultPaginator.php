@@ -108,7 +108,7 @@ class ResultPaginator implements \Iterator
     public function search($expression)
     {
         // Apply JMESPath expression on each result, but as a flat sequence.
-        return flatmap($this, function (Result $result) use ($expression) {
+        return flatmap($this, function (Result $result) use ($expression): array {
             return (array) $result->search($expression);
         });
     }

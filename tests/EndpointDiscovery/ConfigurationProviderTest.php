@@ -13,6 +13,7 @@ use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
@@ -287,7 +288,7 @@ EOT;
     {
         $called = 0;
         $expected = new Configuration(true);
-        $f = function () use (&$called, $expected) {
+        $f = function () use (&$called, $expected): PromiseInterface {
             $called++;
             return Promise\Create::promiseFor($expected);
         };
@@ -360,7 +361,7 @@ EOT;
         $expected = new Configuration(true, 3000);
 
         $timesCalled = 0;
-        $volatileProvider = function () use ($expected, &$timesCalled) {
+        $volatileProvider = function () use ($expected, &$timesCalled): PromiseInterface {
             if (0 === $timesCalled) {
                 ++$timesCalled;
                 return Promise\Create::promiseFor($expected);
@@ -433,7 +434,7 @@ EOT;
         $expected = new Configuration(true, 4000);
         return [
             [
-                function () use ($expected) {
+                function () use ($expected): Configuration {
                     return $expected;
                 },
                 $expected

@@ -225,7 +225,7 @@ class DynamoDbClientTest extends TestCase
             'stats' => ['retries' => true],
             'version' => 'latest',
             'region' => 'us-west-2',
-            'handler' => function () {
+            'handler' => function (): RejectedPromise {
                 return new RejectedPromise(
                     new DynamoDbException('a', new Command('b'), [
                         'connection_error' => true,

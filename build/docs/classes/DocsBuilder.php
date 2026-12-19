@@ -133,7 +133,7 @@ class DocsBuilder
             }
         }
 
-        uasort($services, function($a, $b) {
+        uasort($services, function($a, $b): int {
             $serviceA = current($a);
             $serviceB = current($b);
             return strcasecmp($serviceA->namespace, $serviceB->namespace);
@@ -184,8 +184,8 @@ class DocsBuilder
         fwrite(STDOUT, "Updating homepage quick links\n");
 
         // Determine which services in the provided array should have a quick link
-        $services = array_filter($services, function (array $versions) {
-            return 0 < count(array_filter($versions, function (Service $service) {
+        $services = array_filter($services, function (array $versions): bool {
+            return 0 < count(array_filter($versions, function (Service $service): bool {
                     return in_array($service->name, $this->quickLinks);
                 }));
         });
@@ -433,7 +433,7 @@ EOT;
                 }
             }
         };
-        $files = $filter($dirIterator, function ($file) {
+        $files = $filter($dirIterator, function ($file): bool {
             return str_ends_with($file, '.html');
         });
         foreach ($files as $file) {
@@ -720,7 +720,7 @@ EOHTML;
 
             // Skip over methods implementing base interfaces or that start with
             // an underscore
-            $methods = array_filter($methods, function (ReflectionMethod $method) use ($methodsToSkip) {
+            $methods = array_filter($methods, function (ReflectionMethod $method) use ($methodsToSkip): bool {
                 $name = $method->getName();
                 return !in_array($name, $methodsToSkip)
                     && $name[0] !== '_';
@@ -756,7 +756,7 @@ EOHTML;
         foreach ($interfacesToSkip as $interfaceToSkip) {
             $methodsToSkip = array_merge(
                 $methodsToSkip,
-                array_map(function (\ReflectionMethod $method) {
+                array_map(function (\ReflectionMethod $method): string {
                     return $method->getName();
                 }, (new \ReflectionClass($interfaceToSkip))->getMethods())
             );
@@ -772,7 +772,7 @@ EOHTML;
             [$this, 'filterVisible']
         );
 
-        return array_map(function (ReflectionFunction $function) {
+        return array_map(function (ReflectionFunction $function): array {
             return [
                 'name' => $function->getName(),
                 'match' => $function->getShortName(),
@@ -792,10 +792,10 @@ EOHTML;
 
     private function shiftDocCommentLine($comment)
     {
-        $comment = array_map(function ($line) {
+        $comment = array_map(function ($line): string {
             return ltrim($line, '/* ');
         }, explode("\n", $comment));
-        $comment = array_filter($comment, function ($line) {
+        $comment = array_filter($comment, function ($line): bool {
             return !empty($line);
         });
 

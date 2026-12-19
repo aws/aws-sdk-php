@@ -58,7 +58,7 @@ class NeptuneClientTest extends TestCase
                 ) use (
                     $expectedUrl,
                     $expectedSignature
-                ) {
+                ): Result {
                     $url = $cmd['PreSignedUrl'];
                     if (!empty($expectedUrl)) {
                         self::assertSame($expectedUrl, $url);

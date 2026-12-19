@@ -24,13 +24,13 @@ class ApiProviderTest extends TestCase
 
     public function testCanResolveProvider()
     {
-        $p = function ($a, $b, $c) {
+        $p = function ($a, $b, $c): array {
             return [];
         };
         $result = ['metadata'=> ['serviceIdentifier' => 's']];
         $this->assertEquals($result, ApiProvider::resolve($p, 't', 's', 'v'));
 
-        $p = function ($a, $b, $c) {return null;};
+        $p = function ($a, $b, $c): null {return null;};
         $this->expectException(UnresolvedApiException::class);
         ApiProvider::resolve($p, 't', 's', 'v');
     }

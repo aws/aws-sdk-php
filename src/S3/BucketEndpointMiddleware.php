@@ -33,7 +33,7 @@ class BucketEndpointMiddleware
         ?string $endpoint = null
     ): callable
     {
-        return function (callable $handler) use ($useEndpointV2, $endpoint) {
+        return function (callable $handler) use ($useEndpointV2, $endpoint): self {
             return new self($handler, $useEndpointV2, $endpoint);
         };
     }

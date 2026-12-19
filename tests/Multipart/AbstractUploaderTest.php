@@ -235,7 +235,7 @@ class AbstractUploaderTest extends TestCase
 
         $uploader = $this->getTestUploader($source, ['state' => $state]);
         $uploader->getState();
-        $handler = function (callable $handler) {
+        $handler = function (callable $handler): \Closure {
             return function ($c, $r) use ($handler) {
                 return $handler($c, $r);
             };

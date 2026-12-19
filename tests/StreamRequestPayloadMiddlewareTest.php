@@ -42,7 +42,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         ) use (
             $expectedHeaders,
             $expectedNonHeaders
-        ) {
+        ): Result {
             $this->assertArraySubset($expectedHeaders, $request->getHeaders());
             foreach ($expectedNonHeaders as $header) {
                 $this->assertArrayNotHasKey($header, $request->getHeaders());
@@ -277,7 +277,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
                     ],
                 ],
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

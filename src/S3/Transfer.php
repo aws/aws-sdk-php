@@ -367,10 +367,10 @@ class Transfer implements PromisorInterface
             $files = $this->client
                 ->getPaginator('ListObjects', $listArgs)
                 ->search('Contents[].Key');
-            $files = Aws\map($files, function ($key) use ($listArgs) {
+            $files = Aws\map($files, function ($key) use ($listArgs): string {
                 return "s3://{$listArgs['Bucket']}/$key";
             });
-            return Aws\filter($files, function ($key) {
+            return Aws\filter($files, function ($key): bool {
                 return substr($key, -1, 1) !== '/';
             });
         }

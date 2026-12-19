@@ -402,7 +402,7 @@ class MachineLearningClient extends AwsClient
      */
     private function predictEndpoint()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null

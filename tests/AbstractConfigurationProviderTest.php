@@ -10,6 +10,7 @@ use GuzzleHttp\Promise;
 use PHPUnit\Framework\MockObject\MockObject;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(AbstractConfigurationProvider::class)]
 class AbstractConfigurationProviderTest extends TestCase
@@ -38,7 +39,7 @@ class AbstractConfigurationProviderTest extends TestCase
     {
         $called = 0;
         $expected = ['expected', 'value'];
-        $f = function () use (&$called, $expected) {
+        $f = function () use (&$called, $expected): PromiseInterface {
             $called++;
             return Promise\Create::promiseFor($expected);
         };
@@ -52,10 +53,10 @@ class AbstractConfigurationProviderTest extends TestCase
     public function testChainsConfiguration()
     {
         $expected = ['expected', 'value'];
-        $a = function () {
+        $a = function (): PromiseInterface {
             return Promise\Create::rejectionFor(new \Exception('Failure'));
         };
-        $b = function () use ($expected) {
+        $b = function () use ($expected): PromiseInterface {
             return Promise\Create::promiseFor($expected);
         };
         $c = function () {
@@ -83,7 +84,7 @@ class AbstractConfigurationProviderTest extends TestCase
         $property->setValue(null,'\Aws\ResultInterface');
 
         $timesCalled = 0;
-        $volatileProvider = function () use ($expected, &$timesCalled) {
+        $volatileProvider = function () use ($expected, &$timesCalled): PromiseInterface {
             if (0 === $timesCalled) {
                 ++$timesCalled;
                 return Promise\Create::promiseFor($expected);

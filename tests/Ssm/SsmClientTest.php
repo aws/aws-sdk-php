@@ -19,7 +19,7 @@ class SsmClientTest extends TestCase
         ]);
 
         $mock = new MockHandler([
-            function ($command, $request) {
+            function ($command, $request): Result {
                 $this->assertNull($command['ClientToken']);
                 return new Result();
             }
@@ -45,7 +45,7 @@ class SsmClientTest extends TestCase
         ]);
 
         $mock = new MockHandler([
-            function ($command, $request) {
+            function ($command, $request): Result {
                 $this->assertSame('foo', $command['ClientToken']);
                 return new Result();
             }

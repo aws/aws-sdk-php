@@ -29,7 +29,7 @@ class RequestCompressionMiddleware
      */
     public static function wrap(array $config)
     {
-        return function (callable $handler) use ($config) {
+        return function (callable $handler) use ($config): self {
             return new self($handler, $config);
         };
     }

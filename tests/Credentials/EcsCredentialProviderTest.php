@@ -20,6 +20,7 @@ use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(EcsCredentialProvider::class)]
 class EcsCredentialProviderTest extends TestCase
@@ -74,7 +75,7 @@ class EcsCredentialProviderTest extends TestCase
     {
         $this->expectExceptionMessage("Error retrieving credentials from container metadata");
         $this->expectException(\Aws\Exception\CredentialsException::class);
-        $client = function () use (&$responses) {
+        $client = function () use (&$responses): PromiseInterface {
             return Promise\Create::rejectionFor([
                 'exception' => new \Exception('error')
             ]);
@@ -96,7 +97,7 @@ class EcsCredentialProviderTest extends TestCase
     {
         $provider = new EcsCredentialProvider([
             'client' => new GuzzleHandler(new Client([
-                'handler' => function () {
+                'handler' => function (): PromiseInterface {
                     $promise = new Promise\Promise();
                     $promise->cancel();
                     return $promise;
@@ -118,7 +119,7 @@ class EcsCredentialProviderTest extends TestCase
 
     public function testFailuresAreRecoverable()
     {
-        $client = function () {
+        $client = function (): PromiseInterface {
             return Promise\Create::rejectionFor([
                 'exception' => new \Exception('container metadata unavailable')
             ]);
@@ -171,7 +172,7 @@ class EcsCredentialProviderTest extends TestCase
             $config['client'] = function (
                 RequestInterface $request,
                 array $options
-            ) use ($response) {
+            ) use ($response): PromiseInterface {
                 $this->assertSame(1.5, $options['timeout']);
                 return Promise\Create::promiseFor($response);
             };
@@ -352,7 +353,7 @@ class EcsCredentialProviderTest extends TestCase
                 'handler' => function (
                     Psr7\Request $request,
                     array $options
-                ) use ($credentials) {
+                ) use ($credentials): PromiseInterface {
                     $this->assertSame('', $options['proxy']);
                     return Promise\Create::promiseFor(
                         new Response(
@@ -369,7 +370,7 @@ class EcsCredentialProviderTest extends TestCase
     private function getClientWithHeaderMiddleware($expectedValue)
     {
         $stack = HandlerStack::create();
-        $middleware = function (callable $handler) use ($expectedValue) {
+        $middleware = function (callable $handler) use ($expectedValue): \Closure {
             return function (RequestInterface $request, array $options) use ($handler, $expectedValue) {
                 $this->assertTrue($request->hasHeader('Authorization'));
                 $this->assertEquals($request->getHeader('Authorization'), $expectedValue);
@@ -386,7 +387,7 @@ class EcsCredentialProviderTest extends TestCase
     {
         $testAccountId = 'foo';
         $expiration = time() + 1000;
-        $testHandler = function (RequestInterface $_) use ($expiration, $testAccountId) {
+        $testHandler = function (RequestInterface $_) use ($expiration, $testAccountId): PromiseInterface {
             $jsonResponse = <<<EOF
 {
     "AccessKeyId": "foo",
@@ -420,7 +421,7 @@ EOF;
         $testAccountId = 'foo';
         $testArn = "arn:aws:iam::$testAccountId:role/role_name";
         $expiration = time() + 1000;
-        $testHandler = function (RequestInterface $_) use ($expiration, $testArn) {
+        $testHandler = function (RequestInterface $_) use ($expiration, $testArn): PromiseInterface {
             $jsonResponse = <<<EOF
 {
     "AccessKeyId": "foo",

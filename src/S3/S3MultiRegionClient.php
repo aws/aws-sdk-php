@@ -8,6 +8,7 @@ use Aws\MultiRegionClient as BaseClient;
 use Aws\Exception\AwsException;
 use Aws\S3\Exception\PermanentRedirectException;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\Coroutine;
 
 /**
  * **Amazon Simple Storage Service** multi-region client.
@@ -2440,8 +2441,8 @@ class S3MultiRegionClient extends BaseClient implements S3ClientInterface
     private function determineRegionMiddleware()
     {
         $clientRef = \WeakReference::create($this);
-        return static function (callable $handler) use ($clientRef) {
-            return static function (CommandInterface $command) use ($handler, $clientRef) {
+        return static function (callable $handler) use ($clientRef): \Closure {
+            return static function (CommandInterface $command) use ($handler, $clientRef): Coroutine {
                 $client = $clientRef->get();
                 $cacheKey = $client->getCacheKey($command['Bucket']);
                 if (

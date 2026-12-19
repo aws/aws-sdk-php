@@ -15,6 +15,7 @@ use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ResultPaginator::class)]
 class ResultPaginatorTest extends TestCase
@@ -298,7 +299,7 @@ class ResultPaginatorTest extends TestCase
             ['Key' => 4],
         ];
 
-        $handler = function (CommandInterface $cmd, RequestInterface $request) use ($objects, &$cmds) {
+        $handler = function (CommandInterface $cmd, RequestInterface $request) use ($objects, &$cmds): PromiseInterface {
             $cmds[] = $cmd;
 
             $result = [
@@ -397,7 +398,7 @@ class ResultPaginatorTest extends TestCase
             ]
         ];
 
-        $handler = function (CommandInterface $cmd, RequestInterface $request) use (&$pagingChatter) {
+        $handler = function (CommandInterface $cmd, RequestInterface $request) use (&$pagingChatter): PromiseInterface {
             $currentWindow = array_shift($pagingChatter);
             foreach ($currentWindow['request'] as $expectedKey => $expectedValue) {
                 $this->assertArrayHasKey($expectedKey, $cmd);
@@ -470,7 +471,7 @@ class ResultPaginatorTest extends TestCase
         $client = $this->getTestClient('logs');
         $tokens = [];
         $this->addMockResults($client, array_map(function (array $page) use (&$tokens) {
-            return static function (CommandInterface $command) use (&$tokens, $page) {
+            return static function (CommandInterface $command) use (&$tokens, $page): Result {
                 $tokens[] = $command['nextToken'];
                 return new Result($page);
             };
@@ -517,7 +518,7 @@ class ResultPaginatorTest extends TestCase
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $this->assertTrue(
                     in_array(
                         MetricsBuilder::PAGINATOR,

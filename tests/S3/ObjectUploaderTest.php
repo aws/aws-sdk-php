@@ -225,7 +225,7 @@ class ObjectUploaderTest extends TestCase
             'getSize' => function () use ($sizeKnown, $size) {
                 return $sizeKnown ? $size : null;
             },
-            'isSeekable' => function () use ($seekable) {
+            'isSeekable' => function () use ($seekable): bool {
                 return (bool) $seekable;
             }
         ]);

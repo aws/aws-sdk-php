@@ -30,6 +30,7 @@ use GuzzleHttp\Psr7\Utils;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 // Shadows time() within Aws\Credentials for the memoize() refresh-lifecycle
 // tests via $_SERVER['aws_time'].
@@ -294,7 +295,7 @@ EOT;
         $cache->set($key, $saved);
 
         $timesCalled = 0;
-        $recordKeepingProvider = static function () use (&$timesCalled) {
+        $recordKeepingProvider = static function () use (&$timesCalled): PromiseInterface {
             ++$timesCalled;
             return Create::promiseFor(new Credentials('foo', 'bar', 'baz', PHP_INT_MAX, null, CredentialSources::STS_ASSUME_ROLE));
         };
@@ -313,7 +314,7 @@ EOT;
         $creds = new Credentials('foo', 'bar', 'baz', PHP_INT_MAX, null, CredentialSources::STS_ASSUME_ROLE);
 
         $timesCalled = 0;
-        $volatileProvider = static function () use ($creds, &$timesCalled) {
+        $volatileProvider = static function () use ($creds, &$timesCalled): PromiseInterface {
             if (0 === $timesCalled) {
                 ++$timesCalled;
                 return Create::promiseFor($creds);
@@ -345,7 +346,7 @@ EOT;
         $fresh = new Credentials('fresh', 'secret', null, $now + 7200, null, CredentialSources::STS_ASSUME_ROLE);
         $cache->set($key, $saved, 0);
         $calls = 0;
-        $source = static function () use (&$calls, $fresh) {
+        $source = static function () use (&$calls, $fresh): PromiseInterface {
             $calls++;
             return Create::promiseFor($fresh);
         };
@@ -375,7 +376,7 @@ EOT;
         $saved = new Credentials('saved', 'secret', null, $now - 1, null, CredentialSources::STS_ASSUME_ROLE);
         $cache->set($key, $saved, 0);
         $calls = 0;
-        $source = static function () use (&$calls) {
+        $source = static function () use (&$calls): PromiseInterface {
             $calls++;
             return Create::rejectionFor(new CredentialsException('source down'));
         };
@@ -407,13 +408,13 @@ EOT;
         $cache->method('get')->willReturn(null);
         $cache->expects($this->once())
             ->method('set')
-            ->with($key, $fresh, $this->callback(static function ($ttl) {
+            ->with($key, $fresh, $this->callback(static function ($ttl): bool {
                 // time() can tick between the fetch and set().
                 return $ttl > 0 && $ttl <= 900;
             }));
         $provider = CredentialProvider::memoize(
             $this->createPersistentCredentialProvider(
-                static function () use ($fresh) {
+                static function () use ($fresh): PromiseInterface {
                     return Create::promiseFor($fresh);
                 },
                 $cache,
@@ -438,13 +439,13 @@ EOT;
         $expired = new Credentials('expired', 'secret', null, $now + 10, null, CredentialSources::STS_ASSUME_ROLE);
         $cache->set($key, $saved, 0);
         $pending = new Promise\Promise();
-        $source = static function () use ($pending) {
+        $source = static function () use ($pending): PromiseInterface {
             return $pending;
         };
         $provider = CredentialProvider::memoize(
             $this->createPersistentCredentialProvider($source, $cache, $key)
         );
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             $this->assertSame($saved, $provider()->wait());
@@ -467,7 +468,7 @@ EOT;
         $cache = new LruArrayCache();
         $key = __METHOD__;
         $expired = new Credentials('expired', 'secret', null, $now - 1, null, CredentialSources::STS_ASSUME_ROLE);
-        $source = static function () use ($expired) {
+        $source = static function () use ($expired): PromiseInterface {
             return Create::promiseFor($expired);
         };
         $provider = CredentialProvider::memoize(
@@ -495,7 +496,7 @@ EOT;
             time() + 3600
         );
         $sourceCalls = 0;
-        $source = static function () use (&$sourceCalls, $credentials) {
+        $source = static function () use (&$sourceCalls, $credentials): PromiseInterface {
             $sourceCalls++;
             return Create::promiseFor($credentials);
         };
@@ -1135,7 +1136,7 @@ EOT;
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () use (&$calls, $result) {
+            'handler' => static function () use (&$calls, $result): PromiseInterface {
                 $calls++;
                 if ($calls === 1) {
                     return Create::promiseFor(new Result($result));
@@ -1187,7 +1188,7 @@ EOT;
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () use (&$calls) {
+            'handler' => static function () use (&$calls): PromiseInterface {
                 $calls++;
                 return Create::rejectionFor(new StsException(
                     'access denied',
@@ -1233,7 +1234,7 @@ EOT;
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () use (&$stsCalls) {
+            'handler' => static function () use (&$stsCalls): PromiseInterface {
                 $stsCalls++;
                 return Create::rejectionFor(new StsException(
                     'service unavailable',
@@ -1243,7 +1244,7 @@ EOT;
             },
         ]);
         $ecsCalls = 0;
-        $ecsClient = static function () use (&$ecsCalls) {
+        $ecsClient = static function () use (&$ecsCalls): PromiseInterface {
             $ecsCalls++;
             return Create::promiseFor(new Response(
                 200,
@@ -1745,7 +1746,7 @@ EOT);
         ])]);
 
         $warnings = [];
-        set_error_handler(function ($errno, $errstr) use (&$warnings) {
+        set_error_handler(function ($errno, $errstr) use (&$warnings): bool {
             $warnings[] = $errstr;
             return true;
         });
@@ -2182,7 +2183,7 @@ EOT;
             ],
         ];
         $sts = $this->getTestClient('Sts', ['credentials' => false]);
-        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result) {
+        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result): PromiseInterface {
             $this->assertSame('fooEnv', $c->toArray()['RoleSessionName']);
             return Create::promiseFor(new Result($result));
         });
@@ -2221,7 +2222,7 @@ EOT;
             ],
         ];
         $sts = $this->getTestClient('Sts', ['credentials' => false]);
-        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result) {
+        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result): PromiseInterface {
             $this->assertSame('fooCreds', $c->toArray()['RoleSessionName']);
             return Create::promiseFor(new Result($result));
         });
@@ -2260,7 +2261,7 @@ EOT;
             ],
         ];
         $sts = $this->getTestClient('Sts', ['credentials' => false]);
-        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result) {
+        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result): PromiseInterface {
             $this->assertSame('fooConfig', $c->toArray()['RoleSessionName']);
             return Create::promiseFor(new Result($result));
         });
@@ -2292,7 +2293,7 @@ EOT;
         putenv('AWS_MAX_ATTEMPTS=1');
 
         $notices = 0;
-        set_error_handler(function () use (&$notices) {
+        set_error_handler(function () use (&$notices): bool {
             $notices++;
             return true;
         }, E_USER_NOTICE);
@@ -2356,7 +2357,7 @@ EOT;
             ],
         ];
         $sts = $this->getTestClient('Sts', ['credentials' => false]);
-        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result) {
+        $sts->getHandlerList()->setHandler(function ($c, $r) use ($result): PromiseInterface {
             $this->assertSame('fooRole', $c->toArray()['RoleSessionName']);
             return Create::promiseFor(new Result($result));
         });
@@ -2424,7 +2425,7 @@ EOT;
     {
         $called = 0;
         $creds = new Credentials('foo', 'bar');
-        $f = static function () use (&$called, $creds) {
+        $f = static function () use (&$called, $creds): PromiseInterface {
             $called++;
             return Create::promiseFor($creds);
         };
@@ -2438,7 +2439,7 @@ EOT;
     public function testMemoizesCleansUpOnError(): void
     {
         $called = 0;
-        $f = static function () use (&$called) {
+        $f = static function () use (&$called): PromiseInterface {
             $called++;
             return Create::rejectionFor('Error');
         };
@@ -2721,7 +2722,7 @@ EOT;
         // (already-expired) response, which is treated as a failed refresh and
         // emits a warning.
         $warning = null;
-        set_error_handler(static function ($errno, $errstr) use (&$warning) {
+        set_error_handler(static function ($errno, $errstr) use (&$warning): bool {
             $warning = $errstr;
             return true;
         }, E_USER_WARNING);
@@ -2765,7 +2766,7 @@ EOT;
         $this->assertSame($initial, $p()->wait());
 
         $warning = null;
-        set_error_handler(static function ($errno, $errstr) use (&$warning) {
+        set_error_handler(static function ($errno, $errstr) use (&$warning): bool {
             $warning = $errstr;
             return true;
         }, E_USER_WARNING);
@@ -2808,7 +2809,7 @@ EOT;
         $this->assertSame($initial, $p()->wait());
 
         $warning = null;
-        set_error_handler(static function ($errno, $errstr) use (&$warning) {
+        set_error_handler(static function ($errno, $errstr) use (&$warning): bool {
             $warning = $errstr;
             return true;
         }, E_USER_WARNING);
@@ -2842,7 +2843,7 @@ EOT;
     {
         $noExpiry = new Credentials('AKID1', 'secret1', null, null, null, CredentialSources::ECS);
         $calls = 0;
-        $f = static function () use (&$calls, $noExpiry) {
+        $f = static function () use (&$calls, $noExpiry): PromiseInterface {
             $calls++;
             return Create::promiseFor($noExpiry);
         };
@@ -2908,7 +2909,7 @@ EOT;
         $now = 1000000000;
         $_SERVER['aws_time'] = $now;
         $calls = 0;
-        $f = static function () use (&$calls, $now) {
+        $f = static function () use (&$calls, $now): PromiseInterface {
             $calls++;
             if ($calls === 1) {
                 return Create::promiseFor(new Credentials(
@@ -2959,7 +2960,7 @@ EOT;
         };
         $p = CredentialProvider::memoize($f);
 
-        set_error_handler(static function () {
+        set_error_handler(static function (): bool {
             return true;
         }, E_USER_WARNING);
         try {
@@ -3023,7 +3024,7 @@ EOT;
         $this->assertSame($initial, $p()->wait());
 
         $warning = null;
-        set_error_handler(static function ($errno, $errstr) use (&$warning) {
+        set_error_handler(static function ($errno, $errstr) use (&$warning): bool {
             $warning = $errstr;
             return true;
         }, E_USER_WARNING);
@@ -3060,7 +3061,7 @@ EOT;
             0,
             new \Aws\Exception\SsoTokenExpiredException('Cached SSO token returned an expired token')
         );
-        $p = CredentialProvider::memoize(static function () use ($expiredToken) {
+        $p = CredentialProvider::memoize(static function () use ($expiredToken): PromiseInterface {
             return Create::rejectionFor($expiredToken);
         });
 
@@ -3084,7 +3085,7 @@ EOT;
         $initial = new Credentials('AKID1', 'secret1', null, $now + 21600, null, CredentialSources::STS_ASSUME_ROLE);
 
         $calls = 0;
-        $f = static function () use (&$calls, $initial) {
+        $f = static function () use (&$calls, $initial): PromiseInterface {
             $calls++;
             if ($calls === 1) {
                 return Create::promiseFor($initial);
@@ -3094,7 +3095,7 @@ EOT;
 
         $warnings = 0;
         $message = null;
-        set_error_handler(static function ($errno, $errstr) use (&$warnings, &$message) {
+        set_error_handler(static function ($errno, $errstr) use (&$warnings, &$message): bool {
             $warnings++;
             $message = $errstr;
             return true;
@@ -3130,7 +3131,7 @@ EOT;
 
         $initial = new Credentials('AKID1', 'secret1', null, $now + 21600, null, CredentialSources::STS_ASSUME_ROLE);
         $calls = 0;
-        $f = static function () use (&$calls, $initial) {
+        $f = static function () use (&$calls, $initial): PromiseInterface {
             $calls++;
             if ($calls === 1) {
                 return Create::promiseFor($initial);
@@ -3177,7 +3178,7 @@ EOT;
         $fresh = new Credentials('fresh', 'secret', null, $now + 3600, null, CredentialSources::STS_ASSUME_ROLE);
         $pending = new Promise\Promise();
         $calls = 0;
-        $source = static function () use (&$calls, $initial, $fresh, $pending) {
+        $source = static function () use (&$calls, $initial, $fresh, $pending): PromiseInterface {
             $calls++;
             if ($calls === 1) {
                 return Create::promiseFor($initial);
@@ -3188,7 +3189,7 @@ EOT;
             return Create::promiseFor($fresh);
         };
         $provider = CredentialProvider::memoize($source);
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             $this->assertSame($initial, $provider()->wait());
@@ -3223,7 +3224,7 @@ EOT;
             $initial,
             $fresh,
             $pending
-        ) {
+        ): PromiseInterface {
             $calls++;
             if ($calls === 1) {
                 return Create::promiseFor($initial);
@@ -3334,7 +3335,7 @@ EOT;
                 : $pending;
         };
         $provider = CredentialProvider::memoize($source);
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             $this->assertSame($initial, $provider()->wait());
@@ -3365,7 +3366,7 @@ EOT;
             $initial,
             $fresh,
             $pending
-        ) {
+        ): PromiseInterface {
             $calls++;
             if ($calls === 1) {
                 return Create::promiseFor($initial);
@@ -3455,7 +3456,7 @@ EOT;
         $fresh = new Credentials('fresh', 'secret', null, $now + 3600, null, CredentialSources::STS_ASSUME_ROLE);
         $calls = 0;
         $provider = CredentialProvider::memoize(
-            static function () use (&$calls, $initial, $fresh) {
+            static function () use (&$calls, $initial, $fresh): PromiseInterface {
                 $calls++;
                 if ($calls === 1) {
                     return Create::promiseFor($initial);
@@ -3466,7 +3467,7 @@ EOT;
                 return Create::promiseFor($fresh);
             }
         );
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             $this->assertSame($initial, $provider()->wait());
@@ -3494,7 +3495,7 @@ EOT;
         $error = new NonRecoverableCredentialsException('customer action required');
         $calls = 0;
         $provider = CredentialProvider::memoize(
-            static function () use (&$calls, $initial, $fresh, $error) {
+            static function () use (&$calls, $initial, $fresh, $error): PromiseInterface {
                 $calls++;
                 if ($calls === 1) {
                     return Create::promiseFor($initial);
@@ -3588,7 +3589,7 @@ EOT;
                 );
             }
         );
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             // Six hour credentials use the 60 minute window.
@@ -3630,7 +3631,7 @@ EOT;
         int $longestBackoff
     ): void {
         $now = 1000000000;
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             // The delay is random, so repeat to cover both ends of the range.
@@ -3728,7 +3729,7 @@ EOT;
                 return Create::promiseFor($calls === 2 ? $response : $fresh);
             }
         );
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             $this->assertSame($initial, $provider()->wait());
@@ -3865,12 +3866,12 @@ EOT;
     {
         $nextCalls = 0;
         $chain = CredentialProvider::chain(
-            static function () {
+            static function (): PromiseInterface {
                 return Create::rejectionFor(
                     new NonRecoverableCredentialsException('customer action required')
                 );
             },
-            static function () use (&$nextCalls) {
+            static function () use (&$nextCalls): PromiseInterface {
                 $nextCalls++;
                 return Create::promiseFor(new Credentials('foo', 'bar'));
             }
@@ -3884,20 +3885,20 @@ EOT;
     {
         $error = new NonRecoverableCredentialsException('customer action required');
         $chain = CredentialProvider::chain(
-            static function () {
+            static function (): PromiseInterface {
                 return Create::rejectionFor(new CredentialsException('not configured'));
             },
-            static function () use ($error) {
+            static function () use ($error): PromiseInterface {
                 return Create::rejectionFor($error);
             },
-            static function () {
+            static function (): PromiseInterface {
                 return Create::rejectionFor(new CredentialsException(
                     'Error in retrieving assume role credentials.',
                     0,
                     new StsException('timed out', new Command('AssumeRole'), ['code' => 'RequestTimeout'])
                 ));
             },
-            static function () {
+            static function (): PromiseInterface {
                 return Create::rejectionFor(
                     new NonRecoverableCredentialsException('later non-recoverable error')
                 );
@@ -3920,13 +3921,13 @@ EOT;
             new StsException('timed out', new Command('AssumeRole'), ['code' => 'RequestTimeout'])
         );
         $chain = CredentialProvider::chain(
-            static function () {
+            static function (): PromiseInterface {
                 return Create::rejectionFor(new CredentialsException('not configured'));
             },
-            static function () use ($sourceError) {
+            static function () use ($sourceError): PromiseInterface {
                 return Create::rejectionFor($sourceError);
             },
-            static function () {
+            static function (): PromiseInterface {
                 return Create::rejectionFor(new CredentialsException('EC2 metadata service access disabled'));
             }
         );
@@ -3943,10 +3944,10 @@ EOT;
     {
         $last = new CredentialsException('EC2 metadata service access disabled');
         $chain = CredentialProvider::chain(
-            static function () {
+            static function (): PromiseInterface {
                 return Create::rejectionFor(new CredentialsException('not configured'));
             },
-            static function () use ($last) {
+            static function () use ($last): PromiseInterface {
                 return Create::rejectionFor($last);
             }
         );
@@ -3968,7 +3969,7 @@ EOT;
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () {
+            'handler' => static function (): PromiseInterface {
                 return Create::rejectionFor(new StsException(
                     'service unavailable',
                     new Command('AssumeRole'),
@@ -4003,7 +4004,7 @@ EOT;
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () use (&$stsCalls) {
+            'handler' => static function () use (&$stsCalls): PromiseInterface {
                 $stsCalls++;
                 return Create::rejectionFor(new StsException(
                     'access denied',
@@ -4043,7 +4044,7 @@ EOT;
             'version' => 'latest',
             'credentials' => false,
             'retries' => 0,
-            'handler' => static function () use (&$stsCalls) {
+            'handler' => static function () use (&$stsCalls): PromiseInterface {
                 $stsCalls++;
                 return Create::rejectionFor(new StsException(
                     'access denied',
@@ -4053,7 +4054,7 @@ EOT;
             },
         ]);
         $ecsCalls = 0;
-        $ecsClient = static function () use (&$ecsCalls) {
+        $ecsClient = static function () use (&$ecsCalls): PromiseInterface {
             $ecsCalls++;
             return Create::promiseFor(new Response(200, [], json_encode([
                 'AccessKeyId' => 'ecsKey',
@@ -4095,7 +4096,7 @@ EOT;
         $first = new Credentials('first', 'secret', null, $now + 900, null, $source);
         $second = new Credentials('second', 'secret', null, $now + 1800, null, $source);
         $provider = CredentialProvider::memoize(
-            static function () use (&$calls, $first, $second) {
+            static function () use (&$calls, $first, $second): PromiseInterface {
                 $calls++;
                 if ($calls === 1) {
                     return Create::promiseFor($first);
@@ -4149,7 +4150,7 @@ EOT;
                     : Create::rejectionFor(new CredentialsException('source down'));
             }
         );
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
 
         try {
             $this->assertSame($first, $provider()->wait());
@@ -4377,7 +4378,7 @@ EOT;
         $stsClient = new StsClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
                 return Create::promiseFor(new Result($result));
             }
         ]);
@@ -4426,7 +4427,7 @@ EOT;
         $stsClient = new StsClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
                 return Create::promiseFor(new Result($result));
             }
         ]);
@@ -4479,7 +4480,7 @@ EOF;
         $stsClient = new StsClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
                 return Create::promiseFor(new Result($result));
             }
         ]);
@@ -4501,7 +4502,7 @@ EOF;
         $stsClient = new StsClient([
             'region' => 'us-east-2',
             'credentials' => false,
-            'handler' => function ($command, $request) {
+            'handler' => function ($command, $request): PromiseInterface {
                 return Create::promiseFor(
                     new Result([
                         'Credentials' => [
@@ -4559,7 +4560,7 @@ EOF;
 
     public function testCredentialsSourceFromIMDS(): void
     {
-        $imdsHandler = static function ($request) {
+        $imdsHandler = static function ($request): PromiseInterface {
             $path = $request->getUri()->getPath();
             if ($path === '/latest/api/token') {
                 return Create::promiseFor(
@@ -4610,7 +4611,7 @@ EOF
 
     public function testCredentialsSourceFromECS(): void
     {
-        $ecsHandler = static function ($request) {
+        $ecsHandler = static function ($request): PromiseInterface {
             $expiration = time() + 1000;
             return Create::promiseFor(
                 new Response(
@@ -4719,7 +4720,7 @@ EOF;
         $ssoClient = new SSOClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
                 return Create::promiseFor(new Result($result));
             }
         ]);
@@ -4780,7 +4781,7 @@ EOF;
         $ssoClient = new SSOClient([
             'region' => 'us-east-1',
             'credentials' => false,
-            'handler' => function ($command, $request) use ($result) {
+            'handler' => function ($command, $request) use ($result): PromiseInterface {
                 return Create::promiseFor(new Result($result));
             }
         ]);
@@ -5441,7 +5442,7 @@ EOT;
 
         // Swallow the E_USER_WARNING emitted on a failed refresh. Behavior is
         // asserted separately.
-        set_error_handler(static function () { return true; }, E_USER_WARNING);
+        set_error_handler(static function (): bool { return true; }, E_USER_WARNING);
         try {
             $this->setComplianceNow(self::COMPLIANCE_BASE_TIME);
 

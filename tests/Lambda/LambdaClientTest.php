@@ -5,6 +5,7 @@ use Aws\Lambda\LambdaClient;
 use Aws\Result;
 use DMS\PHPUnitExtensions\ArraySubset\ArraySubsetAsserts;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
@@ -25,7 +26,7 @@ class LambdaClientTest extends TestCase
         ]);
 
         $list = $client->getHandlerList();
-        $list->setHandler(function ($command, $request) {
+        $list->setHandler(function ($command, $request): PromiseInterface {
             $this->assertArraySubset(
                 [
                     'curl' => [
@@ -52,7 +53,7 @@ class LambdaClientTest extends TestCase
         ]);
 
         $list = $client->getHandlerList();
-        $list->setHandler(function ($command, $request) {
+        $list->setHandler(function ($command, $request): PromiseInterface {
             $this->assertArrayNotHasKey('curl', $command['@http']);
 
             return Promise\Create::promiseFor(new Result([]));

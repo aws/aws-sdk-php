@@ -12,6 +12,7 @@ use Aws\S3\S3Transfer\Utils\StreamDownloadHandler;
 use Aws\Test\TestsUtility;
 use Generator;
 use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Promise\RejectedPromise;
 use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -65,7 +66,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
                 $partsCount,
                 $targetPartSize,
                 &$remainingToTransfer
-            ) {
+            ): PromiseInterface {
                 $currentPartLength = min(
                     $targetPartSize,
                     $remainingToTransfer
@@ -82,7 +83,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
                 ]));
             });
         $mockClient->method('getCommand')
-            -> willReturnCallback(function ($commandName, $args) {
+            -> willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -206,7 +207,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
             ->getMock();
         $s3Client->method('getCommand')
             ->willReturnCallback(function ($commandName, $args)
-            use ($eTag, &$ifMatchCalledTimes) {
+            use ($eTag, &$ifMatchCalledTimes): Command {
                 if (isset($args['IfMatch'])) {
                     $ifMatchCalledTimes++;
                     $this->assertEquals(
@@ -226,7 +227,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
                 $targetPartSize,
                 &$remainingToTransfer,
                 &$firstRequestCalled
-            ) {
+            ): PromiseInterface {
                 $firstRequestCalled = true;
                 $currentPartLength = min(
                     $targetPartSize,
@@ -302,7 +303,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
 
         $callCount = 0;
         $mockClient->method('executeAsync')
-            ->willReturnCallback(function () use (&$callCount, $objectSize, $partSize) {
+            ->willReturnCallback(function () use (&$callCount, $objectSize, $partSize): PromiseInterface {
                 $callCount++;
                 if ($callCount === 1) {
                     return Create::promiseFor(new Result([
@@ -317,7 +318,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
             });
 
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -360,7 +361,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
 
         $callCount = 0;
         $mockClient->method('executeAsync')
-            ->willReturnCallback(function () use (&$callCount, $objectSize, $partSize) {
+            ->willReturnCallback(function () use (&$callCount, $objectSize, $partSize): PromiseInterface {
                 $callCount++;
                 if ($callCount === 1) {
                     return Create::promiseFor(new Result([
@@ -375,7 +376,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
             });
 
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -410,7 +411,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
             ->getMock();
 
         $mockClient->method('executeAsync')
-            ->willReturnCallback(function () use ($objectSize, $partSize) {
+            ->willReturnCallback(function () use ($objectSize, $partSize): PromiseInterface {
                 static $callCount = 0;
                 $callCount++;
 
@@ -428,7 +429,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
             });
 
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 

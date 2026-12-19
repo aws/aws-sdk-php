@@ -267,7 +267,7 @@ EOT;
         $expected = new Configuration('regional');
         return [
             [
-                function () use ($expected) {
+                function () use ($expected): Configuration {
                     return $expected;
                 },
                 $expected

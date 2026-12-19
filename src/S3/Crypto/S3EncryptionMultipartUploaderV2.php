@@ -160,7 +160,7 @@ class S3EncryptionMultipartUploaderV2 extends MultipartUploader
                 $this->provider,
                 $envelope
             ))->then(
-                function ($bodyStream) use ($envelope) {
+                function ($bodyStream) use ($envelope): array {
                     $params = $this->strategy->save(
                         $envelope,
                         $this->config['params']

@@ -77,7 +77,7 @@ class ComplianceTest extends TestCase
                             $case['given']['name'] => $case['given']
                         ]
                     ];
-                    $service = new Service($serviceData, function () { return []; });
+                    $service = new Service($serviceData, function (): array { return []; });
                     if (!empty($case['error'])) {
                         if (empty($case['errorCode'])) {
                             throw new \InvalidArgumentException(

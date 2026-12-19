@@ -27,7 +27,7 @@ class DocsBuilderTest extends TestCase
                     'uid' => 'myservice-2020-01-01',
                 ],
             ],
-            function () {
+            function (): null {
                 return null;
             }
         );

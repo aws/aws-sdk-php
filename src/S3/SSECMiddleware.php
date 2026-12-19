@@ -22,7 +22,7 @@ class SSECMiddleware
      */
     public static function wrap($endpointScheme)
     {
-        return function (callable $handler) use ($endpointScheme) {
+        return function (callable $handler) use ($endpointScheme): self {
             return new self($endpointScheme, $handler);
         };
     }

@@ -18,6 +18,7 @@ use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(MultipartCopy::class)]
 class MultipartCopyTest extends TestCase
@@ -329,7 +330,7 @@ class MultipartCopyTest extends TestCase
         $this->expectException(MultipartUploadException::class);
         $counter = 0;
 
-        $httpHandler = function ($request, array $options) use (&$counter) {
+        $httpHandler = function ($request, array $options) use (&$counter): PromiseInterface {
             if ($counter < 4) {
                 $body = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><OperationNameResponse>" .
                     "<UploadId>baz</UploadId></OperationNameResponse>";
@@ -1227,7 +1228,7 @@ class MultipartCopyTest extends TestCase
                         'ETag' => 'dst-etag', 'VersionId' => 'dst-version']),
             // 1st PutObjectAnnotation: transient 500 (callable to fabricate
             // an exception with the right Command bound)
-            function (CommandInterface $cmd, $req) use (&$putAttempts) {
+            function (CommandInterface $cmd, $req) use (&$putAttempts): S3Exception {
                 $putAttempts++;
                 return new S3Exception('500 boom', $cmd, [
                     'code'     => 'InternalError',
@@ -1235,7 +1236,7 @@ class MultipartCopyTest extends TestCase
                 ]);
             },
             // 2nd PutObjectAnnotation: success
-            function (CommandInterface $cmd) use (&$putAttempts) {
+            function (CommandInterface $cmd) use (&$putAttempts): Result {
                 $putAttempts++;
                 return new Result([]);
             },
@@ -1273,7 +1274,7 @@ class MultipartCopyTest extends TestCase
             // PutObjectAnnotation 'good' succeeds
             new Result([]),
             // PutObjectAnnotation 'bad' fails with 403 (non-retryable)
-            function (CommandInterface $cmd) {
+            function (CommandInterface $cmd): S3Exception {
                 return new S3Exception('forbidden', $cmd, [
                     'code'     => 'AccessDenied',
                     'response' => new Psr7\Response(403),
@@ -1316,7 +1317,7 @@ class MultipartCopyTest extends TestCase
         // never initiates.
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
-            function (CommandInterface $cmd) {
+            function (CommandInterface $cmd): S3Exception {
                 return new S3Exception('forbidden', $cmd, [
                     'code'     => 'AccessDenied',
                     'response' => new Psr7\Response(403),
@@ -1349,7 +1350,7 @@ class MultipartCopyTest extends TestCase
         $this->addMockResults($client, [
             new Result(['TagSet' => []]),                                      // GetObjectTagging
             // ListObjectAnnotations: 412
-            function (CommandInterface $cmd) {
+            function (CommandInterface $cmd): S3Exception {
                 return new S3Exception('source mutated', $cmd, [
                     'code'     => 'PreconditionFailed',
                     'response' => new Psr7\Response(412),
@@ -1389,7 +1390,7 @@ class MultipartCopyTest extends TestCase
         $this->addMockResults($client, [
             new Result(['UploadId' => 'baz']),                                 // CreateMultipartUpload
             // 1st UploadPartCopy: 412
-            function (CommandInterface $cmd) {
+            function (CommandInterface $cmd): S3Exception {
                 return new S3Exception('source ETag mismatch', $cmd, [
                     'code'     => 'PreconditionFailed',
                     'response' => new Psr7\Response(412),
@@ -1397,13 +1398,13 @@ class MultipartCopyTest extends TestCase
             },
             // Subsequent attempted parts also fail with 412 before the pool
             // gives up. Reuse the same factory.
-            function (CommandInterface $cmd) {
+            function (CommandInterface $cmd): S3Exception {
                 return new S3Exception('source ETag mismatch', $cmd, [
                     'code'     => 'PreconditionFailed',
                     'response' => new Psr7\Response(412),
                 ]);
             },
-            function (CommandInterface $cmd) {
+            function (CommandInterface $cmd): S3Exception {
                 return new S3Exception('source ETag mismatch', $cmd, [
                     'code'     => 'PreconditionFailed',
                     'response' => new Psr7\Response(412),
@@ -1447,7 +1448,7 @@ class MultipartCopyTest extends TestCase
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
             // GetObjectTagging: 403
-            function (CommandInterface $cmd) {
+            function (CommandInterface $cmd): S3Exception {
                 return new S3Exception('no s3:GetObjectTagging', $cmd, [
                     'code'     => 'AccessDenied',
                     'response' => new Psr7\Response(403),
@@ -1502,7 +1503,7 @@ class MultipartCopyTest extends TestCase
             new Result(['Location' => 'http://foo/bar',
                         'ETag' => 'dst-etag', 'VersionId' => 'dst-version']),
             // PutObjectAnnotation: 412 (non-retryable)
-            function (CommandInterface $cmd) use (&$putAttempts) {
+            function (CommandInterface $cmd) use (&$putAttempts): S3Exception {
                 $putAttempts++;
                 return new S3Exception('dest ETag mismatch', $cmd, [
                     'code'     => 'PreconditionFailed',
@@ -2141,12 +2142,12 @@ class MultipartCopyTest extends TestCase
                 ['AnnotationName' => 'second'],
             ]]),
             // GetObjectAnnotation #1: succeed
-            function (CommandInterface $cmd) use (&$getCount) {
+            function (CommandInterface $cmd) use (&$getCount): Result {
                 $getCount++;
                 return new Result(['AnnotationPayload' => 'BODY-1']);
             },
             // GetObjectAnnotation #2: 412
-            function (CommandInterface $cmd) use (&$getCount) {
+            function (CommandInterface $cmd) use (&$getCount): S3Exception {
                 $getCount++;
                 return new S3Exception('source mutated', $cmd, [
                     'code'     => 'PreconditionFailed',
@@ -2202,7 +2203,7 @@ class MultipartCopyTest extends TestCase
             new Result(['Location' => 'http://foo/bar',
                         'ETag' => 'dst-etag', 'VersionId' => 'dst-version']),
             // PutObjectAnnotation #1: 500
-            function (CommandInterface $cmd) use (&$putAttempts) {
+            function (CommandInterface $cmd) use (&$putAttempts): S3Exception {
                 $putAttempts++;
                 return new S3Exception('500 boom', $cmd, [
                     'code'     => 'InternalError',
@@ -2210,7 +2211,7 @@ class MultipartCopyTest extends TestCase
                 ]);
             },
             // PutObjectAnnotation #2: 500
-            function (CommandInterface $cmd) use (&$putAttempts) {
+            function (CommandInterface $cmd) use (&$putAttempts): S3Exception {
                 $putAttempts++;
                 return new S3Exception('500 boom', $cmd, [
                     'code'     => 'InternalError',
@@ -2218,7 +2219,7 @@ class MultipartCopyTest extends TestCase
                 ]);
             },
             // PutObjectAnnotation #3: success
-            function (CommandInterface $cmd) use (&$putAttempts) {
+            function (CommandInterface $cmd) use (&$putAttempts): Result {
                 $putAttempts++;
                 return new Result([]);
             },

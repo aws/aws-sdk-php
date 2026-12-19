@@ -94,7 +94,7 @@ class CloudSearchDomainClient extends AwsClient
      */
     private function searchByPost()
     {
-        return static function (callable $handler) {
+        return static function (callable $handler): \Closure {
             return function (
                 CommandInterface $c,
                 ?RequestInterface $r = null

@@ -92,7 +92,7 @@ class HttpRequestBindingPlanTest extends TestCase
                 'apiVersion' => '2020-01-01'],
             'operations' => self::OPERATIONS,
             'shapes' => self::SHAPES,
-        ], function () {
+        ], function (): array {
             return [];
         });
     }
@@ -440,7 +440,7 @@ class HttpRequestBindingPlanTest extends TestCase
                     'QL' => ['shape' => 'BadL', 'location' => 'querystring', 'locationName' => 'ql'],
                 ]],
             ],
-        ], function () {
+        ], function (): array {
             return [];
         });
     }
@@ -459,7 +459,7 @@ class HttpRequestBindingPlanTest extends TestCase
                 'L' => ['type' => 'list', 'location' => 'header', 'member' => ['type' => 'boolean']],
                 'NoMember' => ['type' => 'list', 'location' => 'querystring'],
             ]]],
-        ], function () {
+        ], function (): array {
             return [];
         });
 

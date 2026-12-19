@@ -283,7 +283,7 @@ class LogFileIterator extends \IteratorIterator
                 // match the provided options.
                 $objectsIterator = new \CallbackFilterIterator(
                     $objectsIterator,
-                    function ($object) use ($regex) {
+                    function ($object) use ($regex): int|false {
                         return preg_match("#{$regex}#", $object['Key']);
                     }
                 );
@@ -308,7 +308,7 @@ class LogFileIterator extends \IteratorIterator
         // If either a start or end date was provided, filter out dates that
         // don't match the date range.
         if ($startDate || $endDate) {
-            $fn = function ($object) use ($startDate, $endDate) {
+            $fn = function ($object) use ($startDate, $endDate): bool {
                 if (!preg_match('/[0-9]{8}T[0-9]{4}Z/', $object['Key'], $m)) {
                     return false;
                 }

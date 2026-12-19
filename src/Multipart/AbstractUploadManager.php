@@ -299,11 +299,11 @@ abstract class AbstractUploadManager implements Promise\PromisorInterface
                 ?RequestInterface $request = null
             ) use ($handler, &$errors) {
                 return $handler($command, $request)->then(
-                    function (ResultInterface $result) use ($command) {
+                    function (ResultInterface $result) use ($command): ResultInterface {
                         $this->handleResult($command, $result);
                         return $result;
                     },
-                    function (AwsException $e) use (&$errors) {
+                    function (AwsException $e) use (&$errors): Result {
                         $errors[$e->getCommand()[$this->info['part_num']]] = $e;
                         return new Result();
                     }

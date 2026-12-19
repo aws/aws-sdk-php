@@ -43,7 +43,7 @@ function updateHtmlHrefs($directory) {
                 // Replace and capitalize as needed
                 $href = preg_replace_callback(
                     '/(namespaces|classes|packages)\/([a-zA-Z])/',
-                    function ($matches) {
+                    function ($matches): string {
                         // Capitalize the first letter after the prefix and replace / with -
                         if ($matches[1] === 'classes') {
                             $prefix = 'class'; // Directly set to 'class' for 'classes'
@@ -59,7 +59,7 @@ function updateHtmlHrefs($directory) {
                 // Replace dashes with dots after the specific prefixes
                 $href = preg_replace_callback(
                     '/(namespace-|class-|package-)([\w-]+)\.html/',
-                    function ($matches) {
+                    function ($matches): string {
                         // Replace all dashes in the suffix part with dots
                         $suffix = str_replace("-", ".", $matches[2]);
                         return $matches[1] . $suffix . '.html';
@@ -119,7 +119,7 @@ function updateSearchIndex($filePath) {
 
     // Regular expression to find and replace the URLs
     $pattern = '/("url":\s*")((?:classes|namespaces)\/)([^"]+)(")/';
-    $replacement = function ($matches) {
+    $replacement = function ($matches): string {
         // Replace 'classes/' with 'class-' and 'namespaces/' with 'namespace-'
         $newPrefix = str_replace(['classes/', 'namespaces/'], ['class-', 'namespace-'], $matches[2]);
 

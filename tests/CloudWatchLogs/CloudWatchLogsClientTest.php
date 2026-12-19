@@ -18,11 +18,11 @@ class CloudWatchLogsClientTest extends TestCase
     {
         $client = new CloudWatchLogsClient([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 return new Response(200);
             }
         ]);
-        $client->getHandlerList()->appendInit(function ($handler) {
+        $client->getHandlerList()->appendInit(function ($handler): \Closure {
             return function (CommandInterface $command, $request=null) use ($handler) {
                 self::assertNotEmpty($command['@http']['stream']);
                 self::assertTrue($command['@http']['stream']);
@@ -55,7 +55,7 @@ AAAAaAAAAFZOaBckDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAEGluaXRpYWwtcmVz
 EOF;
         $client = new CloudWatchLogsClient([
             'region' => 'us-east-1',
-            'http_handler' => function (RequestInterface $request) use ($responseBody) {
+            'http_handler' => function (RequestInterface $request) use ($responseBody): Response {
                 return new Response(200, [], new NoSeekStream(Utils::streamFor(base64_decode($responseBody))));
             }
         ]);

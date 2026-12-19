@@ -252,7 +252,7 @@ class RateLimiterTest extends TestCase
 
     public function testSystemClockSetBackDoesNotStallRequests()
     {
-        $requestAfterThrottle = function ($clockOffset) {
+        $requestAfterThrottle = function ($clockOffset): int|float {
             $_SERVER['aws_retry_sleeps'] = [];
             $_SERVER['aws_retry_clock_offset'] = 0;
             $rateLimiter = new RateLimiter();

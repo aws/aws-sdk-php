@@ -51,7 +51,7 @@ class BucketEndpointArnMiddleware
         array $config,
         $isUseEndpointV2
     ) {
-        return function (callable $handler) use ($service, $region, $config, $isUseEndpointV2) {
+        return function (callable $handler) use ($service, $region, $config, $isUseEndpointV2): self {
             return new self($handler, $service, $region, $config, $isUseEndpointV2);
         };
     }

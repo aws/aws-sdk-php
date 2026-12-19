@@ -75,7 +75,7 @@ class WaiterTest extends TestCase
             'http_handler' => function (
                 RequestInterface $request,
                 array $options
-            ) use (&$retries) {
+            ) use (&$retries): FulfilledPromise|RejectedPromise {
                 if (0 === --$retries) {
                     return new FulfilledPromise(new Response(200, [],
                         Psr7\Utils::streamFor('{"Table":{"TableStatus":"ACTIVE"}}')
@@ -115,7 +115,7 @@ class WaiterTest extends TestCase
         $statusQueue = ['CREATING', 'CREATING', 'CREATING', 'ACTIVE'];
         $handler = static function (Request $request, array $options) use (
             $statusQueue, &$waitTime, &$iteration
-        ) {
+        ): Promise\PromiseInterface {
             $waitTime += $options['delay'];
 
             $promise = new Promise\Promise();
@@ -238,7 +238,7 @@ class WaiterTest extends TestCase
 
     private function getApiProvider()
     {
-        return function ($type) {
+        return function ($type): array {
             if ($type == 'api') {
                 return [
                     'operations' => ['DescribeTable' => ['input' => []]],
@@ -480,7 +480,7 @@ class WaiterTest extends TestCase
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $_) {
+            'http_handler' => function (RequestInterface $_): Response {
                 $responseBody = <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?><Operation></Operation>
 EOXML;
@@ -520,7 +520,7 @@ EOXML;
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): RejectedPromise {
                 $responseBody = <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?><Operation></Operation>
 EOXML;
@@ -562,7 +562,7 @@ EOXML;
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $this->assertTrue(
                     in_array(
                         MetricsBuilder::WAITER,

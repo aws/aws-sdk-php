@@ -199,7 +199,7 @@ class StreamWrapper
         }
 
         $this->clearCacheKey("{$this->protocol}://{$params['Bucket']}/{$params['Key']}");
-        return $this->boolCall(function () use ($params) {
+        return $this->boolCall(function () use ($params): bool {
             return (bool) $this->getClient()->putObject($params);
         });
     }
@@ -213,7 +213,7 @@ class StreamWrapper
     {
         return !$this->body->isSeekable()
             ? false
-            : $this->boolCall(function () use ($offset, $whence) {
+            : $this->boolCall(function () use ($offset, $whence): bool {
                 $this->body->seek($offset, $whence);
                 return true;
             });
@@ -233,7 +233,7 @@ class StreamWrapper
     {
         $this->initProtocol($path);
 
-        return $this->boolCall(function () use ($path) {
+        return $this->boolCall(function () use ($path): bool {
             $this->clearCacheKey($path);
             $this->getClient()->deleteObject($this->withPath($path));
             return true;
@@ -436,12 +436,12 @@ class StreamWrapper
         // that if a filter function is provided that it passes the filter.
         $this->objectIterator = \Aws\flatmap(
             $this->getClient()->getPaginator('ListObjects', $op),
-            function (Result $result) use ($filterFn) {
+            function (Result $result) use ($filterFn): array {
                 $contentsAndPrefixes = $result->search('[Contents[], CommonPrefixes[]][]');
                 // Filter out dir place holder keys and use the filter fn.
                 return array_filter(
                     $contentsAndPrefixes,
-                    function ($key) use ($filterFn) {
+                    function ($key) use ($filterFn): bool {
                         return (!$filterFn || call_user_func($filterFn, $key))
                             && (!isset($key['Key']) || substr($key['Key'], -1, 1) !== '/');
                     }
@@ -472,7 +472,7 @@ class StreamWrapper
      */
     public function dir_rewinddir()
     {
-        return $this->boolCall(function() {
+        return $this->boolCall(function (): bool {
             $this->objectIterator = null;
             $this->dir_opendir($this->openedPath, null);
             return true;
@@ -564,7 +564,7 @@ class StreamWrapper
                 . 'rename must be different objects');
         }
 
-        return $this->boolCall(function () use ($partsFrom, $partsTo) {
+        return $this->boolCall(function () use ($partsFrom, $partsTo): bool {
             $options = $this->getOptions(true);
             // Copy the object and allow overriding default parameters if
             // desired, but by default copy metadata
@@ -851,7 +851,7 @@ class StreamWrapper
         }
 
         unset($params['ACL']);
-        return $this->boolCall(function () use ($params, $path) {
+        return $this->boolCall(function () use ($params, $path): bool {
             $this->getClient()->createBucket($params);
             $this->clearCacheKey($path);
             return true;
@@ -882,7 +882,7 @@ class StreamWrapper
             return $this->triggerError("Subfolder already exists: {$path}");
         }
 
-        return $this->boolCall(function () use ($params, $path) {
+        return $this->boolCall(function () use ($params, $path): bool {
             $this->getClient()->putObject($params);
             $this->clearCacheKey($path);
             return true;

@@ -44,7 +44,7 @@ class AwsClientTest extends TestCase
 
     private function getApiProvider()
     {
-        return function () {
+        return function (): array {
             return [
                 'metadata' => [
                     'protocol'       => 'query',
@@ -109,7 +109,7 @@ class AwsClientTest extends TestCase
         $parser = function () {};
         $errorParser = new JsonRpcErrorParser();
         $h = new WrappedHttpHandler(
-            function () {
+            function (): RejectedPromise {
                 return new RejectedPromise([
                     'exception'        => new Exception('Baz Bar!'),
                     'connection_error' => true,
@@ -340,7 +340,7 @@ class AwsClientTest extends TestCase
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) {
+                ): Result {
                     foreach (['Authorization', 'X-Amz-Date'] as $signatureHeader) {
                         if ('Bar' === $command->getName()) {
                             $this->assertFalse($request->hasHeader($signatureHeader));
@@ -369,7 +369,7 @@ class AwsClientTest extends TestCase
         $clientArguments += [
             'handler' => function(CommandInterface $command,
                                   RequestInterface $request)
-            use ($expectedHeaders, $expectedHeaderValues) {
+            use ($expectedHeaders, $expectedHeaderValues): Result {
                 foreach ($expectedHeaders as $header) {
                     $this->assertTrue($request->hasHeader($header));
                 }
@@ -450,7 +450,7 @@ class AwsClientTest extends TestCase
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) {
+                ): Result {
                     $this->assertStringContainsString(
                         'ap-southeast-1/custom-service',
                         $request->getHeader('Authorization')[0]
@@ -460,7 +460,7 @@ class AwsClientTest extends TestCase
             ]
         );
         $list = $client->getHandlerList();
-        $list->appendBuild(function ($handler) {
+        $list->appendBuild(function ($handler): \Closure {
             return function (CommandInterface $cmd, RequestInterface $req)
                 use ($handler)
             {
@@ -771,7 +771,7 @@ EOT
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) {
+                ): Result {
                     foreach (['Authorization', 'X-Amz-Date'] as $signatureHeader) {
                         $this->assertTrue($request->hasHeader($signatureHeader));
                     }
@@ -826,7 +826,7 @@ EOT
                 'handler' => function (
                     CommandInterface $command,
                     RequestInterface $request
-                ) use ($expected) {
+                ) use ($expected): Result {
                     $this->assertEquals($expected, $request->getHeaderLine('x-amz-region-set'));
                     return new Result;
                 },
@@ -914,7 +914,7 @@ EOT
 
     private function createHttpsEndpointClient(array $service = [], array $config = [])
     {
-        $apiProvider = function () use ($service) {
+        $apiProvider = function () use ($service): array {
             $service['metadata']['protocol'] = 'query';
             return $service;
         };
@@ -934,7 +934,7 @@ EOT
 
     private function createClient(array $service = [], array $config = [])
     {
-        $apiProvider = function ($type) use ($service, $config) {
+        $apiProvider = function ($type) use ($service, $config): array {
             if ($type == 'paginator') {
                 return isset($service['pagination'])
                     ? ['pagination' => $service['pagination']]
@@ -1004,7 +1004,7 @@ EOT
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $userAgentValue = $request->getHeaderLine('User-Agent');
 
                 $this->assertNotEmpty($userAgentValue);
@@ -1151,7 +1151,7 @@ EOT
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'handler' => function (CommandInterface $command, RequestInterface $request) {
+            'handler' => function (CommandInterface $command, RequestInterface $request): Result {
                 $this->assertEquals('foo', $command['Bucket']);
 
                 return new Result();
@@ -1202,7 +1202,7 @@ EOT
     {
         $captured = [];
         $list = $client->getHandlerList();
-        $list->setHandler(function ($command, $request) use (&$captured) {
+        $list->setHandler(function ($command, $request) use (&$captured): PromiseInterface {
             $captured = $command['@http']['curl'] ?? [];
             return Promise\Create::promiseFor(new Result([]));
         });
@@ -1380,7 +1380,7 @@ EOT
      */
     private function socketTimeoutBareClientWithoutServiceId(): AwsClient
     {
-        $apiProvider = function ($type) {
+        $apiProvider = function ($type): array {
             if ($type === 'paginator') {
                 return ['pagination' => []];
             }

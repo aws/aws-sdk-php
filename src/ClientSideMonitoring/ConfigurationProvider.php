@@ -131,7 +131,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function fallback()
     {
-        return function() {
+        return function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(
                     self::DEFAULT_ENABLED,

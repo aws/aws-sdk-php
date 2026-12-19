@@ -82,7 +82,7 @@ class InputValidationMiddlewareTest extends TestCase
         $command = $client->getCommand('RequiredOp', ['InputParameter' => $input]);
         $mandatoryInputList = [];
         $list = new HandlerList();
-        $list->setHandler(function ($command) {
+        $list->setHandler(function ($command): string {
             return "success";
         });
         $list->appendValidate(
@@ -102,7 +102,7 @@ class InputValidationMiddlewareTest extends TestCase
         $mandatoryInputList = ['InputParameter'];
 
         $list = new HandlerList();
-        $list->setHandler(function ($command) {
+        $list->setHandler(function ($command): string {
             return "success";
         });
         $list->appendValidate(
@@ -169,7 +169,7 @@ class InputValidationMiddlewareTest extends TestCase
                     ],
                 ],
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

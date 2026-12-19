@@ -85,7 +85,7 @@ class TraceMiddleware
     {
         $this->prevOutput = $this->prevInput = [];
 
-        return function (callable $next) use ($step, $name) {
+        return function (callable $next) use ($step, $name): \Closure {
             return function (
                 CommandInterface $command,
                 $request = null
@@ -120,7 +120,7 @@ class TraceMiddleware
                         ]);
                         return $value;
                     },
-                    function ($reason) use ($step, $name, $start, $command) {
+                    function ($reason) use ($step, $name, $start, $command): RejectedPromise {
                         $this->flushHttpDebug($command);
                         $this->stepOutput($start, [
                             'step'   => $step,

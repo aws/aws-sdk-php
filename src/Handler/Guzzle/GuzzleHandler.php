@@ -8,6 +8,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\TransferStats;
 use Psr\Http\Message\RequestInterface as Psr7Request;
+use GuzzleHttp\Promise\RejectedPromise;
 
 /**
  * A request handler that sends PSR-7-compatible requests with Guzzle.
@@ -53,7 +54,7 @@ class GuzzleHandler
 
         return $this->client->sendAsync($request, $this->parseOptions($options))
             ->otherwise(
-                static function (\Throwable $e) {
+                static function (\Throwable $e): RejectedPromise {
                     return new Promise\RejectedPromise([
                         'exception'        => $e,
                         'connection_error' => HttpHandlerError::isConnectionError($e),

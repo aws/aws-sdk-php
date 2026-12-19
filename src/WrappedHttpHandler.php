@@ -4,6 +4,7 @@ namespace Aws;
 use Aws\Api\Parser\Exception\ParserException;
 use Aws\Exception\AwsException;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\RejectedPromise;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
@@ -92,7 +93,7 @@ class WrappedHttpHandler
                 ) use ($command, $request, &$stats) {
                     return $this->parseResponse($command, $request, $res, $stats);
                 },
-                function ($err) use ($request, $command, &$stats) {
+                function ($err) use ($request, $command, &$stats): RejectedPromise {
                     if (is_array($err)) {
                         $err = $this->parseError(
                             $err,
