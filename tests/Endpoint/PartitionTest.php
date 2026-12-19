@@ -605,7 +605,7 @@ class PartitionTest extends TestCase
         $fipsConfig = null;
         if ($useFipsConfig) {
             $fipsConfig = $this->createMock(UseFipsEndpoint\Configuration::class);
-            $fipsConfig->expects($this->any())
+            $fipsConfig
                 ->method('isUseFipsEndpoint')
                 ->willReturn(true);
         }
@@ -613,7 +613,7 @@ class PartitionTest extends TestCase
         $dualstackConfig = null;
         if ($useDualstackConfig) {
             $dualstackConfig = $this->createMock(UseDualstackEndpoint\Configuration::class);
-            $dualstackConfig->expects($this->any())
+            $dualstackConfig
                 ->method('isUseDualstackEndpoint')
                 ->willReturn(true);
         }
@@ -751,7 +751,7 @@ class PartitionTest extends TestCase
         $fipsConfig = null;
         if ($useFipsConfig) {
             $fipsConfig = $this->createMock(UseFipsEndpoint\Configuration::class);
-            $fipsConfig->expects($this->any())
+            $fipsConfig
                 ->method('isUseFipsEndpoint')
                 ->willReturn(true);
         }
@@ -759,7 +759,7 @@ class PartitionTest extends TestCase
         $dualstackConfig = null;
         if ($useDualstackConfig) {
             $dualstackConfig = $this->createMock(UseDualstackEndpoint\Configuration::class);
-            $dualstackConfig->expects($this->any())
+            $dualstackConfig
                 ->method('isUseDualstackEndpoint')
                 ->willReturn(true);
         }
