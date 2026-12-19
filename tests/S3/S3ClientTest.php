@@ -638,6 +638,55 @@ class S3ClientTest extends TestCase
         ];
     }
 
+    public function testPutBucketWebsiteOmitsEmptyRoutingRules(): void
+    {
+        $mock = new MockHandler([new Result([])]);
+        $client = $this->getTestClient('S3', ['handler' => $mock]);
+
+        $client->putBucketWebsite([
+            'Bucket' => 'foo',
+            'WebsiteConfiguration' => [
+                'IndexDocument' => ['Suffix' => 'index.html'],
+                'RoutingRules' => [],
+            ],
+        ]);
+
+        $body = (string) $mock->getLastRequest()->getBody();
+        $this->assertStringContainsString(
+            '<IndexDocument><Suffix>index.html</Suffix></IndexDocument>',
+            $body
+        );
+        $this->assertStringNotContainsString('RoutingRules', $body);
+    }
+
+    public function testPutBucketWebsiteSerializesRoutingRules(): void
+    {
+        $mock = new MockHandler([new Result([])]);
+        $client = $this->getTestClient('S3', ['handler' => $mock]);
+
+        $client->putBucketWebsite([
+            'Bucket' => 'foo',
+            'WebsiteConfiguration' => [
+                'IndexDocument' => ['Suffix' => 'index.html'],
+                'RoutingRules' => [
+                    [
+                        'Condition' => ['KeyPrefixEquals' => 'docs/'],
+                        'Redirect' => ['HostName' => 'example.com'],
+                    ],
+                ],
+            ],
+        ]);
+
+        $body = (string) $mock->getLastRequest()->getBody();
+        $this->assertStringContainsString(
+            '<RoutingRules><RoutingRule>'
+            . '<Condition><KeyPrefixEquals>docs/</KeyPrefixEquals></Condition>'
+            . '<Redirect><HostName>example.com</HostName></Redirect>'
+            . '</RoutingRule></RoutingRules>',
+            $body
+        );
+    }
+
     public function testSaveAsParamAddsSink()
     {
         $client = $this->getTestClient('S3', [

@@ -2671,6 +2671,7 @@ class S3Client extends AwsClient implements S3ClientInterface
         $stack->appendInit(Middleware::sourceFile($this->getApi()), 's3.source_file');
         $stack->appendInit($this->getSaveAsParameter(), 's3.save_as');
         $stack->appendInit($this->getLocationConstraintMiddleware(), 's3.location');
+        $stack->appendInit($this->getEmptyRoutingRulesMiddleware(), 's3.routing_rules');
         $stack->appendInit($this->getEncodingTypeMiddleware(), 's3.auto_encode');
         $stack->appendInit($this->getHeadObjectMiddleware(), 's3.head_object');
         $this->processModel($this->isUseEndpointV2());
@@ -2911,6 +2912,37 @@ class S3Client extends AwsClient implements S3ClientInterface
                         } else {
                             $command['CreateBucketConfiguration'] = ['LocationConstraint' => $region];
                         }
+                    }
+                }
+
+                return $handler($command, $request);
+            };
+        };
+    }
+
+    /**
+     * Provides a middleware that omits the RoutingRules element from
+     * PutBucketWebsite requests when no routing rules are provided.
+     *
+     * S3 documents RoutingRules as an optional element that is left out
+     * when a website configuration has no redirects, but the XML serializer
+     * writes an empty element for an empty list. The parameter is dropped
+     * here so that the element is omitted from the request body instead.
+     *
+     * @return \Closure
+     */
+    private function getEmptyRoutingRulesMiddleware()
+    {
+        return static function (callable $handler) {
+            return function (CommandInterface $command, $request = null) use ($handler) {
+                if ($command->getName() === 'PutBucketWebsite') {
+                    $websiteConfiguration = $command['WebsiteConfiguration'];
+
+                    if (is_array($websiteConfiguration)
+                        && ($websiteConfiguration['RoutingRules'] ?? null) === []
+                    ) {
+                        unset($websiteConfiguration['RoutingRules']);
+                        $command['WebsiteConfiguration'] = $websiteConfiguration;
                     }
                 }
 
