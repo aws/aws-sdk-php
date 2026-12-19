@@ -23,7 +23,7 @@ class AuthSchemeResolverTest extends TestCase
             );
         };
         $resolver = new AuthSchemeResolver($credentialProvider);
-        $this->assertEquals('v4', $resolver->selectAuthScheme(['aws.auth#sigv4']));
+        $this->assertSame('v4', $resolver->selectAuthScheme(['aws.auth#sigv4']));
     }
 
     public function testAcceptsCustomSchemeMap()
@@ -35,7 +35,7 @@ class AuthSchemeResolverTest extends TestCase
         };
         $customMap = ['custom.auth#example' => 'v4'];
         $resolver = new AuthSchemeResolver($credentialProvider, null, $customMap);
-        $this->assertEquals('v4', $resolver->selectAuthScheme(['custom.auth#example']));
+        $this->assertSame('v4', $resolver->selectAuthScheme(['custom.auth#example']));
     }
 
     #[DataProvider('schemeForIdentityProvider')]
@@ -111,7 +111,7 @@ class AuthSchemeResolverTest extends TestCase
             );
         };
         $resolver = new AuthSchemeResolver($credentialProvider);
-        $this->assertEquals('v4', $resolver->selectAuthScheme(['aws.auth#sigv4', 'aws.auth#sigv4a']));
+        $this->assertSame('v4', $resolver->selectAuthScheme(['aws.auth#sigv4', 'aws.auth#sigv4a']));
     }
 
     public function testSelectAuthSchemeSkipsIncompatible()
@@ -122,7 +122,7 @@ class AuthSchemeResolverTest extends TestCase
             );
         };
         $resolver = new AuthSchemeResolver($credentialProvider);
-        $this->assertEquals(
+        $this->assertSame(
             'v4',
             $resolver->selectAuthScheme(['smithy.api#httpBearerAuth', 'aws.auth#sigv4'])
         );
@@ -213,7 +213,7 @@ class AuthSchemeResolverTest extends TestCase
             $this->expectException(UnresolvedAuthSchemeException::class);
         }
         $resolver = new AuthSchemeResolver($credentialProvider, $tokenProvider);
-        $this->assertEquals($expected, $resolver->selectAuthScheme($authSchemes));
+        $this->assertSame($expected, $resolver->selectAuthScheme($authSchemes));
     }
 
     public static function fallsBackWhenIdentityNotAvailableProvider(): array

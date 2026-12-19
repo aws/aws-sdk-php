@@ -83,8 +83,8 @@ final class DirectoryDownloaderTest extends TestCase
 
         $result = $downloader->promise()->wait();
         $this->assertInstanceOf(DownloadDirectoryResult::class, $result);
-        $this->assertEquals(2, $result->getObjectsDownloaded());
-        $this->assertEquals(0, $result->getObjectsFailed());
+        $this->assertSame(2, $result->getObjectsDownloaded());
+        $this->assertSame(0, $result->getObjectsFailed());
         $this->assertCount(2, $downloadedDestinations);
     }
 

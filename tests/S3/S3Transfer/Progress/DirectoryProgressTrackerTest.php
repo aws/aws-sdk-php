@@ -70,7 +70,7 @@ final class DirectoryProgressTrackerTest extends TestCase
         ]);
 
         $this->assertTrue($result);
-        $this->assertEquals(50, $tracker->getProgressBar()->getPercentCompleted());
+        $this->assertSame(50, $tracker->getProgressBar()->getPercentCompleted());
     }
 
     public function testTransferCompleteForces100Percent(): void
@@ -82,7 +82,7 @@ final class DirectoryProgressTrackerTest extends TestCase
             AbstractTransferListener::PROGRESS_SNAPSHOT_KEY => $snapshot,
         ]);
 
-        $this->assertEquals(100, $tracker->getProgressBar()->getPercentCompleted());
+        $this->assertSame(100, $tracker->getProgressBar()->getPercentCompleted());
     }
 
     public function testTransferFailUpdatesProgress(): void
@@ -94,7 +94,7 @@ final class DirectoryProgressTrackerTest extends TestCase
             AbstractTransferListener::PROGRESS_SNAPSHOT_KEY => $snapshot,
         ]);
 
-        $this->assertEquals(30, $tracker->getProgressBar()->getPercentCompleted());
+        $this->assertSame(30, $tracker->getProgressBar()->getPercentCompleted());
     }
 
     public function testShowProgressThrowsWithoutSnapshot(): void
@@ -173,7 +173,7 @@ final class DirectoryProgressTrackerTest extends TestCase
             AbstractTransferListener::PROGRESS_SNAPSHOT_KEY => $snapshot,
         ]);
 
-        $this->assertEquals(33, $tracker->getProgressBar()->getPercentCompleted());
+        $this->assertSame(33, $tracker->getProgressBar()->getPercentCompleted());
     }
 
     public function testZeroTotalBytesResultsInZeroPercent(): void
@@ -185,7 +185,7 @@ final class DirectoryProgressTrackerTest extends TestCase
             AbstractTransferListener::PROGRESS_SNAPSHOT_KEY => $snapshot,
         ]);
 
-        $this->assertEquals(0, $tracker->getProgressBar()->getPercentCompleted());
+        $this->assertSame(0, $tracker->getProgressBar()->getPercentCompleted());
     }
 
     public function testTransferredBytesClampedToTotalInProgressBarFormat(): void

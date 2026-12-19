@@ -99,7 +99,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $snapshot = $downloader->getCurrentSnapshot();
 
         $this->assertInstanceOf(DownloadResult::class, $response);
-        $this->assertEquals($objectKey, $snapshot->getIdentifier());
+        $this->assertSame($objectKey, $snapshot->getIdentifier());
         $this->assertEquals($objectSizeInBytes, $snapshot->getTotalBytes());
         $this->assertEquals($objectSizeInBytes, $snapshot->getTransferredBytes());
         $this->assertEquals($partsCount, $downloader->getObjectPartsCount());
@@ -177,7 +177,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         // First call should create range 0-1023
         $command1 = $nextCommandMethod->invoke($downloader);
         $this->assertEquals('bytes=0-1023', $command1['Range']);
-        $this->assertEquals(1, $downloader->getCurrentPartNo());
+        $this->assertSame(1, $downloader->getCurrentPartNo());
     }
 
     /**
@@ -215,8 +215,8 @@ final class RangeGetMultipartDownloaderTest extends TestCase
         $computeObjectDimensionsMethod->invoke($downloader, $result);
 
         // Should be single part download
-        $this->assertEquals(1, $downloader->getObjectPartsCount());
-        $this->assertEquals(512, $downloader->getObjectSizeInBytes());
+        $this->assertSame(1, $downloader->getObjectPartsCount());
+        $this->assertSame(512, $downloader->getObjectSizeInBytes());
     }
 
     /**

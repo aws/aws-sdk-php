@@ -60,9 +60,9 @@ final class AbstractMultipartDownloaderTest extends TestCase
      */
     public function testConstants(): void
     {
-        $this->assertEquals('GetObject', AbstractMultipartDownloader::GET_OBJECT_COMMAND);
-        $this->assertEquals('part', AbstractMultipartDownloader::PART_GET_MULTIPART_DOWNLOADER);
-        $this->assertEquals('ranged', AbstractMultipartDownloader::RANGED_GET_MULTIPART_DOWNLOADER);
+        $this->assertSame('GetObject', AbstractMultipartDownloader::GET_OBJECT_COMMAND);
+        $this->assertSame('part', AbstractMultipartDownloader::PART_GET_MULTIPART_DOWNLOADER);
+        $this->assertSame('ranged', AbstractMultipartDownloader::RANGED_GET_MULTIPART_DOWNLOADER);
     }
 
     /**
