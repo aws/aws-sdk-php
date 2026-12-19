@@ -1366,12 +1366,7 @@ EOXML;
             'region' => 'us-west-2',
             'version' => 'latest',
             'http_handler' => function (RequestInterface $req) use ($provider) {
-                $this->assertTrue(
-                    in_array(
-                        MetricsBuilder::S3_CRYPTO_V3,
-                        $this->getMetricsAsArray($req)
-                    )
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_CRYPTO_V3, $this->getMetricsAsArray($req));
 
                 return Promise\Create::promiseFor(new Response(
                     200,

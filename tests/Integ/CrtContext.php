@@ -142,7 +142,7 @@ class CrtContext implements Context, SnippetAcceptingContext
     public function iCanConfirmMyAccessPointHasAtLeastOneObject()
     {
         $result = $this->s3Client->listObjectsV2(['Bucket' => self::$multiRegionAccessPoint]);
-        Assert::assertNotTrue(empty($result['Contents']));
+        Assert::assertNotEmpty($result['Contents']);
     }
 
     /**

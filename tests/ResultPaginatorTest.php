@@ -518,12 +518,7 @@ class ResultPaginatorTest extends TestCase
         $client = new S3Client([
             'region' => 'us-east-2',
             'http_handler' => function (RequestInterface $request) {
-                $this->assertTrue(
-                    in_array(
-                        MetricsBuilder::PAGINATOR,
-                        $this->getMetricsAsArray($request)
-                    )
-                );
+                $this->assertContainsEquals(MetricsBuilder::PAGINATOR, $this->getMetricsAsArray($request));
 
                 return new Response();
             }
