@@ -1030,7 +1030,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
      */
     private function normalizeTagSet(array $tagSet): array
     {
-        usort($tagSet, fn ($a, $b) => strcmp($a['Key'], $b['Key']));
+        usort($tagSet, fn ($a, $b): int => strcmp($a['Key'], $b['Key']));
         return $tagSet;
     }
 

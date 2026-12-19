@@ -344,7 +344,7 @@ class RoutingTest extends TestCase
         $steps = $stepsProp->getValue($list);
 
         $entries = [];
-        $noop = static fn ($cmd, $req) => null;
+        $noop = static fn ($cmd, $req): null => null;
         foreach ($steps as $stepEntries) {
             foreach ($stepEntries as $tuple) {
                 [$middlewareFn, $name] = $tuple;

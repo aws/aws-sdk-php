@@ -50,7 +50,7 @@ final class DirectoryUploaderTest extends TestCase
         new DirectoryUploader(
             $this->createS3ClientMock(),
             [],
-            fn() => Create::promiseFor(new UploadResult([])),
+            fn(): PromiseInterface => Create::promiseFor(new UploadResult([])),
             new UploadDirectoryRequest(
                 '/non/existent/directory',
                 'bucket'
@@ -176,7 +176,7 @@ final class DirectoryUploaderTest extends TestCase
                 'my-bucket',
                 [],
                 [
-                    'filter' => fn($file) => str_ends_with($file, '.txt'),
+                    'filter' => fn($file): bool => str_ends_with($file, '.txt'),
                 ]
             ),
             $this->successUploadClosure($uploadedKeys)

@@ -1045,7 +1045,7 @@ EOT;
         $links = (new \ReflectionFunction($chain))->getStaticVariables()['links'];
         $imds = array_values(array_filter(
             $links,
-            fn($link) => $link instanceof InstanceProfileProvider
+            fn($link): bool => $link instanceof InstanceProfileProvider
         ));
 
         $this->assertCount(1, $imds);

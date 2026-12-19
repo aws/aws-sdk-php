@@ -90,7 +90,7 @@ class HttpResponseBindingPlanTest extends TestCase
         $operation = $this->service('rest-json', $output)->getOperation('Op');
 
         $plan = $this->withoutWarnings(
-            fn() => (new HttpResponseBindingPlanProvider())->get($operation)
+            fn(): Plan => (new HttpResponseBindingPlanProvider())->get($operation)
         );
         $coldHeaderShape = $operation->getOutput()->getMember('ColdList');
         $coldPrefixShape = $operation->getOutput()->getMember('ColdMetadata');
@@ -736,7 +736,7 @@ class HttpResponseBindingPlanTest extends TestCase
         $service = $this->service('rest-json', $output);
         $parser = new RestJsonParser($service);
         $command = new Command('Op');
-        $response = static fn() => new Response(201, [
+        $response = static fn(): Response => new Response(201, [
             'X-Header' => 'value',
             'X-Meta-Key' => 'metadata',
         ]);
