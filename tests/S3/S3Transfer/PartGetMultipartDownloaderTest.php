@@ -150,10 +150,8 @@ final class PartGetMultipartDownloaderTest extends TestCase
      */
     public function testComputeObjectDimensions(): void
     {
-        $mockClient = $this->createMock(S3Client::class);
-
         $downloader = new PartGetMultipartDownloader(
-            $mockClient,
+            $this->createMock(S3Client::class),
             [
                 'Bucket' => 'TestBucket',
                 'Key' => 'TestKey',

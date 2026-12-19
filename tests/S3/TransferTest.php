@@ -745,9 +745,8 @@ class TransferTest extends TestCase
     private function getMockS3Client()
     {
         $mockClient =  $this->createMock(S3Client::class);
-        $mockHandler = $this->createMock(HandlerList::class);
         $mockClient->method('getHandlerList')
-            ->willReturn($mockHandler);
+            ->willReturn($this->createMock(HandlerList::class));
 
         return $mockClient;
     }

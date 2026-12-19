@@ -703,9 +703,8 @@ EOT;
             'Signin',
             ['credentials' => false, 'signature_version' => 'dpop']
         );
-        $mockCommand = $this->createMock(CommandInterface::class);
         $this->addMockResults($mockClient, [
-            new AwsException('Network error', $mockCommand)
+            new AwsException('Network error', $this->createMock(CommandInterface::class))
         ]);
 
         $loginProvider = new LoginCredentialProvider('default', 'us-west-2');
@@ -762,10 +761,9 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
         
-        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Token expired',
-            $mockCommand,
+            $this->createMock(CommandInterface::class),
             [
                 'code' => 'AccessDeniedException',
                 'body' => ['error' => 'token_expired']
@@ -808,10 +806,9 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
         
-        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'User credentials changed',
-            $mockCommand,
+            $this->createMock(CommandInterface::class),
             [
                 'code' => 'AccessDeniedException',
                 'body' => ['error' => 'user_credentials_changed']
@@ -856,10 +853,9 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
 
-        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Insufficient permissions',
-            $mockCommand,
+            $this->createMock(CommandInterface::class),
             [
                 'code' => 'AccessDeniedException',
                 'body' => ['error' => 'insufficient_permissions']
@@ -904,10 +900,9 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
 
-        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Validation error',
-            $mockCommand,
+            $this->createMock(CommandInterface::class),
             ['code' => 'ValidationException']
         );
 
@@ -946,10 +941,9 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
         
-        $mockCommand = $this->createMock(CommandInterface::class);
         $exception = new SigninException(
             'Some other error',
-            $mockCommand,
+            $this->createMock(CommandInterface::class),
             [
                 'code' => 'SomeOtherError',
                 'body' => []

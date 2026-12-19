@@ -92,11 +92,9 @@ class EndpointV2MiddlewareTest extends TestCase
 
     public function testInvalidAuthSchemeThrows()
     {
-        $mockedEndpointProvider = $this->createMock(EndpointProviderV2::class);
-
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint) {},
-            $mockedEndpointProvider,
+            $this->createMock(EndpointProviderV2::class),
             $this->createMock(Service::class),
             []
         );
@@ -120,11 +118,9 @@ class EndpointV2MiddlewareTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $mockedEndpointProvider = $this->createMock(EndpointProviderV2::class);
-
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint) {},
-            $mockedEndpointProvider,
+            $this->createMock(EndpointProviderV2::class),
             $this->createMock(Service::class),
             []
         );
@@ -160,11 +156,9 @@ class EndpointV2MiddlewareTest extends TestCase
             . ' but the client currently supports `sigv4`, `none`, `bearer`, `sigv4-s3express`.'
         );
 
-        $mockedEndpointProvider = $this->createMock(EndpointProviderV2::class);
-
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint) {},
-            $mockedEndpointProvider,
+            $this->createMock(EndpointProviderV2::class),
             $this->createMock(Service::class),
             []
         );
@@ -231,11 +225,9 @@ class EndpointV2MiddlewareTest extends TestCase
         $this->expectException(\TypeError::class);
 
         $nextHandler = function ($command, $endpoint) {};
-        $endpointProvider = $this->createMock(EndpointProviderV2::class);
-        $api = $this->createMock(Service::class);
         $args = [];
 
-        $middleware = new EndpointV2Middleware($nextHandler, $endpointProvider, $api, $args);
+        $middleware = new EndpointV2Middleware($nextHandler, $this->createMock(EndpointProviderV2::class), $this->createMock(Service::class), $args);
         $middleware('not_a_command');
     }
 }
