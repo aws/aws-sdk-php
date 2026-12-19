@@ -792,7 +792,7 @@ EOHTML;
 
     private function shiftDocCommentLine($comment)
     {
-        $comment = array_map(function ($line): string {
+        $comment = array_map(function (string $line): string {
             return ltrim($line, '/* ');
         }, explode("\n", $comment));
         $comment = array_filter($comment, function ($line): bool {
