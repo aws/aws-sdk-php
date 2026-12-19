@@ -19,7 +19,7 @@ class PsrCacheAdapterTest extends TestCase
 
     public function set_up()
     {
-        $this->wrapped = $this->getMockBuilder(CacheItemPoolInterface::class)->getMock();
+        $this->wrapped = $this->createMock(CacheItemPoolInterface::class);
         $this->instance = new PsrCacheAdapter($this->wrapped);
     }
 
@@ -30,7 +30,7 @@ class PsrCacheAdapterTest extends TestCase
     #[DataProvider('cacheDataProvider')]
     public function testProxiesGetCallsToPsrCache($key, $value)
     {
-        $item = $this->getMockBuilder(CacheItemInterface::class)->getMock();
+        $item = $this->createMock(CacheItemInterface::class);
         $item->expects($this->once())
             ->method('isHit')
             ->willReturn(true);
@@ -54,7 +54,7 @@ class PsrCacheAdapterTest extends TestCase
     #[DataProvider('cacheDataProvider')]
     public function testProxiesSetCallsToPsrCache($key, $value, $ttl)
     {
-        $item = $this->getMockBuilder(CacheItemInterface::class)->getMock();
+        $item = $this->createMock(CacheItemInterface::class);
         $item->expects($this->once())
             ->method('set')
             ->with($value)

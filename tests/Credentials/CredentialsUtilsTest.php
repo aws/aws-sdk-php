@@ -21,7 +21,7 @@ class CredentialsUtilsTest extends TestCase
     public function testLoopBackAddressCases(string $host, bool $expectedResult)
     {
         $isLoopBack = CredentialsUtils::isLoopBackAddress($host);
-        $this->assertEquals($expectedResult, $isLoopBack);
+        $this->assertSame($expectedResult, $isLoopBack);
     }
 
     /**

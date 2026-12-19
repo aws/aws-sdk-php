@@ -135,7 +135,7 @@ class RestXmlSerializerTest extends TestCase
         $serializer = new RestXmlSerializer($service, $endpoint);
         $request = $serializer($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "S3 Endpoint Resolution - {$description}"
@@ -158,7 +158,7 @@ class RestXmlSerializerTest extends TestCase
         $endpointV2 = new RulesetEndpoint($endpoint);
         $request = $serializer($command, $endpointV2);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "S3 Endpoint V2 Resolution - {$description}"
@@ -180,7 +180,7 @@ class RestXmlSerializerTest extends TestCase
         $serializer = new RestXmlSerializer($service, $endpoint);
         $request = $serializer($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "S3 Dot Segments - {$description}"
@@ -203,7 +203,7 @@ class RestXmlSerializerTest extends TestCase
         $endpointV2 = new RulesetEndpoint($endpoint);
         $request = $serializer($command, $endpointV2);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "S3 V2 Dot Segments - {$description}"
@@ -226,7 +226,7 @@ class RestXmlSerializerTest extends TestCase
         $serializer = new RestXmlSerializer($service, $endpoint);
         $request = $serializer($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "REST XML Endpoint Resolution - {$description}"
@@ -250,7 +250,7 @@ class RestXmlSerializerTest extends TestCase
         $endpointV2 = new RulesetEndpoint($endpoint);
         $request = $serializer($command, $endpointV2);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "REST XML V2 Endpoint Resolution - {$description}"

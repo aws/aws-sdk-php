@@ -697,9 +697,7 @@ class S3ClientTest extends TestCase
 
                 return new RejectedPromise([
                     'connection_error' => true,
-                    'exception' => $this->getMockBuilder(ConnectException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(ConnectException::class),
                     'response' => null,
                 ]);
             },
@@ -856,9 +854,7 @@ EOXML;
             'http_handler' => function () {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->getMockBuilder(RequestException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(RequestException::class),
                     'response' => new Response(400, [], $this->getSocketTimeoutResponse()),
                 ]);
             },
@@ -1017,9 +1013,7 @@ EOXML;
                 $retryCount++;
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->getMockBuilder(S3Exception::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(S3Exception::class),
                     'response' => new Response(404, [], null),
                 ]);
             },
@@ -1384,9 +1378,7 @@ EOXML;
             'http_handler' => function() {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->getMockBuilder(AwsException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(AwsException::class),
                     'response' => new Response(400, [
                         'X-Amz-Bucket-Region' => 'us-west-2',
                     ]),
@@ -1405,9 +1397,7 @@ EOXML;
             'http_handler' => function() {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->getMockBuilder(AwsException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(AwsException::class),
                     'response' => null,
                 ]);
             },
@@ -2059,7 +2049,7 @@ EOXML;
             $client->createPresignedRequest($command, time() + 10000);
             self::fail("exception should have been thrown");
         } catch (\Exception $e) {
-            self::assertTrue($e instanceof  UnresolvedEndpointException);
+            self::assertInstanceOf(UnresolvedEndpointException::class, $e);
             self::assertStringContainsString($expectedException, $e->getMessage());
         }
     }

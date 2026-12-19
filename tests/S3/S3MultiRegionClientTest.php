@@ -97,9 +97,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                         'response' => new Response(400, [], $this->getAuthHeaderMalformedXml()),
                     ]);
                 }
@@ -127,9 +125,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                     ]);
                 }
 
@@ -152,9 +148,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                         'response' => new Response(400, [], $this->getAuthHeaderMalformedXmlWithoutRegion()),
                     ]);
                 }
@@ -176,9 +170,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                         'response' => new Response(
                             400,
                             ['X-Amz-Bucket-Region' => 'us-west-2'],
@@ -232,9 +224,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                         'response' => new Response(400, [], $this->getAuthHeaderMalformedXml()),
                     ]);
                 }
@@ -276,9 +266,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                         'response' => new Response(400, [], $this->getAuthHeaderMalformedXml()),
                     ]);
                 }
@@ -302,9 +290,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                         'response' => new Response(400, [], $this->getSocketTimeoutResponse()),
                     ]);
                 }
@@ -327,9 +313,7 @@ EOXML;
             'http_handler' => function (RequestInterface $request) {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
-                        'exception' => $this->getMockBuilder(RequestException::class)
-                            ->disableOriginalConstructor()
-                            ->getMock(),
+                        'exception' => $this->createMock(RequestException::class),
                         'response' => new Response(400, [], $this->getAuthHeaderMalformedXmlWithoutRegion()),
                     ]);
                 }
@@ -392,7 +376,7 @@ EOXML;
 
     public function testReadsBucketLocationFromCache()
     {
-        $cache = $this->getMockBuilder(CacheInterface::class)->getMock();
+        $cache = $this->createMock(CacheInterface::class);
         $cache->expects($this->once())
             ->method('get')
             ->with('aws:s3:foo:location')
@@ -417,7 +401,7 @@ EOXML;
 
     public function testReadsBucketLocationFromCacheWithPathStyle()
     {
-        $cache = $this->getMockBuilder(CacheInterface::class)->getMock();
+        $cache = $this->createMock(CacheInterface::class);
         $cache->expects($this->once())
             ->method('get')
             ->with('aws:s3:foo:location')
@@ -457,9 +441,7 @@ EOXML;
                 }
 
                 return new RejectedPromise([
-                    'exception' => $this->getMockBuilder(RequestException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(RequestException::class),
                     'response' => new Response(400, [], $this->getAuthHeaderMalformedXml()),
                 ]);
             },

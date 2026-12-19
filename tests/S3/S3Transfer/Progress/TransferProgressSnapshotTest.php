@@ -22,10 +22,10 @@ final class TransferProgressSnapshotTest extends TestCase
             ['Foo' => 'Bar']
         );
 
-        $this->assertEquals($snapshot->getIdentifier(), 'FooObject');
-        $this->assertEquals($snapshot->getTransferredBytes(), 0);
-        $this->assertEquals($snapshot->getTotalBytes(), 10);
-        $this->assertEquals($snapshot->getResponse(), ['Foo' => 'Bar']);
+        $this->assertSame('FooObject', $snapshot->getIdentifier());
+        $this->assertSame(0, $snapshot->getTransferredBytes());
+        $this->assertSame(10, $snapshot->getTotalBytes());
+        $this->assertEquals(['Foo' => 'Bar'], $snapshot->getResponse());
     }
 
     /**
@@ -47,7 +47,7 @@ final class TransferProgressSnapshotTest extends TestCase
             $transferredBytes,
             $totalBytes
         );
-        $this->assertEquals($expectedRatio, $snapshot->ratioTransferred());
+        $this->assertSame($expectedRatio, $snapshot->ratioTransferred());
     }
 
     /**

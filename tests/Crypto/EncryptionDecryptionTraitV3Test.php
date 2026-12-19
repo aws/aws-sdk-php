@@ -376,7 +376,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
         //= ../specification/s3-encryption/data-format/content-metadata.md#v3-only
         //= type=test
         //# The Encryption Context value MUST be used for wrapping algorithm `kms+context` or `12`.
-        $this->assertEquals($envelope[MetadataEnvelope::ENCRYPTED_DATA_KEY_ALGORITHM_V3], 12);
+        $this->assertEquals(12, $envelope[MetadataEnvelope::ENCRYPTED_DATA_KEY_ALGORITHM_V3]);
     }
 
     #[DataProvider('getAlgorithmSuites')]

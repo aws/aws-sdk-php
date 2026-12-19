@@ -84,9 +84,7 @@ class WaiterTest extends TestCase
 
                 return new RejectedPromise([
                     'connection_error' => true,
-                    'exception' => $this->getMockBuilder(ConnectException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(ConnectException::class),
                     'response' => null,
                 ]);
             },
@@ -459,7 +457,7 @@ class WaiterTest extends TestCase
     {
         if (is_string($data)) {
             return new AwsException('ERROR',
-                $this->getMockBuilder(CommandInterface::class)->getMock(),
+                $this->createMock(CommandInterface::class),
                 [
                     'code'   => $data,
                     'result' => new Result(['@metadata' => ['statusCode' => 200]])
@@ -563,12 +561,7 @@ EOXML;
         $client = new S3Client([
             'region' => 'us-east-2',
             'http_handler' => function (RequestInterface $request) {
-                $this->assertTrue(
-                    in_array(
-                        MetricsBuilder::WAITER,
-                        $this->getMetricsAsArray($request)
-                    )
-                );
+                $this->assertContainsEquals(MetricsBuilder::WAITER, $this->getMetricsAsArray($request));
 
                 return new Response();
             }

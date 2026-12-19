@@ -1242,10 +1242,8 @@ class StreamWrapperTest extends TestCase
         set_error_handler(function ($err, $message) {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
-        $stream = $this->getMockBuilder(Psr7\Stream::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $stream->expects($this->any())
+        $stream = $this->createMock(Psr7\Stream::class);
+        $stream
             ->method('getSize')
             ->willReturn(null);
 
@@ -1272,9 +1270,7 @@ class StreamWrapperTest extends TestCase
     {
         $reflection = new \ReflectionClass(StreamWrapper::class);
         $instance = $reflection->newInstanceWithoutConstructor();
-        $stream = $this->getMockBuilder(Psr7\Stream::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $stream = $this->createMock(Psr7\Stream::class);
 
         $this->addMockResults(
             $this->client,
@@ -1297,9 +1293,7 @@ class StreamWrapperTest extends TestCase
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
-            $stream = $this->getMockBuilder(Psr7\Stream::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $stream = $this->createMock(Psr7\Stream::class);
 
             $this->addMockResults(
                 $this->client,
@@ -1316,9 +1310,7 @@ class StreamWrapperTest extends TestCase
 
     public function testStreamTruncateReturnsFalse()
     {
-        $stream = $this->getMockBuilder(Psr7\Stream::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $stream = $this->createMock(Psr7\Stream::class);
 
         $this->addMockResults(
             $this->client,

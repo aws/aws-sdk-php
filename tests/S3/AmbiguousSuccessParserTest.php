@@ -38,12 +38,12 @@ class AmbiguousSuccessParserTest extends TestCase
     {
         $this->expectExceptionMessage("Sorry!");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
-        $command = $this->getMockBuilder(CommandInterface::class)->getMock();
-        $command->expects($this->any())
+        $command = $this->createMock(CommandInterface::class);
+        $command
             ->method('getName')
             ->willReturn($operation);
-        $response = $this->getMockBuilder(ResponseInterface::class)->getMock();
-        $response->expects($this->any())
+        $response = $this->createMock(ResponseInterface::class);
+        $response
             ->method('getStatusCode')
             ->willReturn(200);
 
@@ -55,12 +55,12 @@ class AmbiguousSuccessParserTest extends TestCase
     #[DoesNotPerformAssertions]
     public function testIgnoresAmbiguousSuccessesOnUnaffectedOperations(string $operation)
     {
-        $command = $this->getMockBuilder(CommandInterface::class)->getMock();
-        $command->expects($this->any())
+        $command = $this->createMock(CommandInterface::class);
+        $command
             ->method('getName')
             ->willReturn($operation);
-        $response = $this->getMockBuilder(ResponseInterface::class)->getMock();
-        $response->expects($this->any())
+        $response = $this->createMock(ResponseInterface::class);
+        $response
             ->method('getStatusCode')
             ->willReturn(200);
 

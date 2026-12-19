@@ -18,10 +18,10 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         $snapshot = $aggregator->getSnapshot();
 
         $this->assertInstanceOf(DirectoryTransferProgressSnapshot::class, $snapshot);
-        $this->assertEquals(0, $snapshot->getTransferredBytes());
-        $this->assertEquals(1000, $snapshot->getTotalBytes());
-        $this->assertEquals(0, $snapshot->getTransferredFiles());
-        $this->assertEquals(5, $snapshot->getTotalFiles());
+        $this->assertSame(0, $snapshot->getTransferredBytes());
+        $this->assertSame(1000, $snapshot->getTotalBytes());
+        $this->assertSame(0, $snapshot->getTransferredFiles());
+        $this->assertSame(5, $snapshot->getTotalFiles());
     }
 
     public function testIncrementTotals(): void
@@ -104,7 +104,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(200, $snapshot->getTransferredBytes());
+        $this->assertSame(200, $snapshot->getTransferredBytes());
     }
 
     public function testTransferCompleteIncrementsFiles(): void
@@ -150,7 +150,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(1, $snapshot->getTransferredFiles());
+        $this->assertSame(1, $snapshot->getTransferredFiles());
     }
 
     public function testTransferFailIncrementsFiles(): void
@@ -165,8 +165,8 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(200, $snapshot->getTransferredBytes());
-        $this->assertEquals(1, $snapshot->getTransferredFiles());
+        $this->assertSame(200, $snapshot->getTransferredBytes());
+        $this->assertSame(1, $snapshot->getTransferredFiles());
     }
 
     public function testTransferFailIsIdempotentForSameObject(): void
@@ -185,7 +185,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
             AbstractTransferListener::REQUEST_ARGS_KEY => [],
         ]);
 
-        $this->assertEquals(1, $aggregator->getSnapshot()->getTransferredFiles());
+        $this->assertSame(1, $aggregator->getSnapshot()->getTransferredFiles());
     }
 
     public function testNotifyDirectoryInitiatedForwardsToListeners(): void

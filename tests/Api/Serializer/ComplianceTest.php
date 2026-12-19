@@ -118,7 +118,7 @@ class ComplianceTest extends TestCase
                 return $service->toArray();
             },
             'credentials'  => false,
-            'signature'    => $this->getMockBuilder(SignatureInterface::class)->getMock(),
+            'signature'    => $this->createMock(SignatureInterface::class),
             'region'       => 'us-west-2',
             'endpoint'     => $ep,
             'error_parser' => Service::createErrorParser($service->getProtocol()),

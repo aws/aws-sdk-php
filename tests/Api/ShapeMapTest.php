@@ -9,12 +9,11 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(ShapeMap::class)]
 class ShapeMapTest extends TestCase
 {
-    private $shapeDefinitions;
     private $shapeMap;
 
     protected function setUp(): void
     {
-        $this->shapeDefinitions = [
+        $shapeDefinitions = [
             'StringShape' => [
                 'type' => 'string'
             ],
@@ -38,18 +37,18 @@ class ShapeMapTest extends TestCase
             ]
         ];
 
-        $this->shapeMap = new ShapeMap($this->shapeDefinitions);
+        $this->shapeMap = new ShapeMap($shapeDefinitions);
     }
 
     public function testOffsetExists(): void
     {
         // Test existing shapes
-        $this->assertTrue(isset($this->shapeMap['StringShape']));
-        $this->assertTrue(isset($this->shapeMap['PayloadWithXmlName']));
-        $this->assertTrue(isset($this->shapeMap['BodyWithXmlNameInputOutput']));
+        $this->assertArrayHasKey('StringShape', $this->shapeMap);
+        $this->assertArrayHasKey('PayloadWithXmlName', $this->shapeMap);
+        $this->assertArrayHasKey('BodyWithXmlNameInputOutput', $this->shapeMap);
 
         // Test non-existing shape
-        $this->assertFalse(isset($this->shapeMap['NonExistentShape']));
+        $this->assertArrayNotHasKey('NonExistentShape', $this->shapeMap);
     }
 
     public function testOffsetGet(): void

@@ -191,9 +191,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             'http_handler' => function () {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->getMockBuilder(AwsException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(AwsException::class),
                     'result' => null,
                 ]);
             }

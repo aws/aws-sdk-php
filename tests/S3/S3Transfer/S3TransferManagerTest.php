@@ -1375,11 +1375,11 @@ EOF
                             "Failed uploading second file",
                             $reason->getMessage()
                         );
-                        $this->assertEquals(
+                        $this->assertSame(
                             1,
                             $uploadDirectoryResponse->getObjectsUploaded()
                         );
-                        $this->assertEquals(
+                        $this->assertSame(
                             1,
                             $uploadDirectoryResponse->getObjectsFailed()
                         );
@@ -1500,9 +1500,7 @@ EOF
         $manager = new S3TransferManager(
             $client
         );
-        $transferListener = $this->getMockBuilder(AbstractTransferListener::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $transferListener = $this->createMock(AbstractTransferListener::class);
         $transferListener->expects($this->exactly(count($files)))
             ->method('transferInitiated');
         $transferListener->expects($this->exactly(count($files)))
@@ -2281,11 +2279,11 @@ EOF
                         "Failed downloading file",
                         $reason->getMessage()
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         1,
                         $downloadDirectoryResponse->getObjectsDownloaded()
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         1,
                         $downloadDirectoryResponse->getObjectsFailed()
                     );
@@ -2393,8 +2391,9 @@ EOF
                 $file
             );
 
-            $this->assertTrue(
-                isset($expectedObjectList[$file]),
+            $this->assertArrayHasKey(
+                $file,
+                $expectedObjectList,
                 "The file $file should have been downloaded!"
             );
         }
@@ -2593,7 +2592,7 @@ EOF
         );
         $getObjectRequestCallback = function($requestArgs) use (&$called) {
             $called = true;
-            $this->assertTrue(isset($requestArgs['CustomParameter']));
+            $this->assertArrayHasKey('CustomParameter', $requestArgs);
             $this->assertEquals(
                 'CustomParameterValue',
                 $requestArgs['CustomParameter']

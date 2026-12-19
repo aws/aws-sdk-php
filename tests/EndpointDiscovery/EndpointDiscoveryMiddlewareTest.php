@@ -380,7 +380,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
             $client->execute($command);
             $this->fail('Should have failed with an UnresolvedEndpointException.');
         } catch (\Exception $e) {
-            $this->assertTrue($e instanceof UnresolvedEndpointException);
+            $this->assertInstanceOf(UnresolvedEndpointException::class, $e);
             $this->assertSame(
                 "The supplied endpoint '#!@$' is invalid.",
                 $e->getMessage()
@@ -783,7 +783,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
                 $e->getAwsErrorMessage()
             );
             $previous = $e->getPrevious();
-            $this->assertTrue($previous instanceof UnresolvedEndpointException);
+            $this->assertInstanceOf(UnresolvedEndpointException::class, $previous);
             $this->assertSame(
                 'The endpoint discovery operation yielded a response that did '
                     . 'not contain properly formatted endpoint data.',
@@ -814,7 +814,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
                 $e->getAwsErrorMessage()
             );
             $previous = $e->getPrevious();
-            $this->assertTrue($previous instanceof UnresolvedEndpointException);
+            $this->assertInstanceOf(UnresolvedEndpointException::class, $previous);
             $this->assertSame(
                 'This command is set to use endpoint discovery, but no endpoint '
                     . 'discovery operation was found. Please verify the '
@@ -1165,7 +1165,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         ]);
         $command->getHandlerList()->appendSign(
             Middleware::tap(function ($cmd, $req) {
-                $this->assertEquals(
+                $this->assertSame(
                     'https://ingest-cell1.timestream.eu-west-1.amazonaws.com',
                     (string) $req->getUri()
                 );

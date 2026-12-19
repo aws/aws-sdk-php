@@ -25,9 +25,9 @@ final class MultiProgressTrackerTest extends TestCase
         $progressTracker = new MultiProgressTracker();
         $this->assertEquals([], $progressTracker->getSingleProgressTrackers());
         $this->assertEquals(STDOUT, $progressTracker->getOutput());
-        $this->assertEquals(0, $progressTracker->getTransferCount());
-        $this->assertEquals(0, $progressTracker->getCompleted());
-        $this->assertEquals(0, $progressTracker->getFailed());
+        $this->assertSame(0, $progressTracker->getTransferCount());
+        $this->assertSame(0, $progressTracker->getCompleted());
+        $this->assertSame(0, $progressTracker->getFailed());
     }
 
     /**

@@ -45,7 +45,7 @@ final class ResumableDownloadTest extends TestCase
         $download = $this->createResumableDownload([
             'resumeFilePath' => $path,
         ]);
-        $this->assertEquals($path, $download->getResumeFilePath());
+        $this->assertSame($path, $download->getResumeFilePath());
     }
 
     public function testGetters(): void
@@ -63,12 +63,12 @@ final class ResumableDownloadTest extends TestCase
 
         $this->assertEquals(['ContentLength' => 9999], $download->getInitialRequestResult());
         $this->assertEquals([1 => true, 2 => true], $download->getPartsCompleted());
-        $this->assertEquals(5, $download->getTotalNumberOfParts());
+        $this->assertSame(5, $download->getTotalNumberOfParts());
         $this->assertEquals('/tmp/dl.tmp', $download->getTemporaryFile());
-        $this->assertEquals('"etag-val"', $download->getETag());
-        $this->assertEquals(9999, $download->getObjectSizeInBytes());
-        $this->assertEquals(2048, $download->getFixedPartSize());
-        $this->assertEquals('/final/path.bin', $download->getDestination());
+        $this->assertSame('"etag-val"', $download->getETag());
+        $this->assertSame(9999, $download->getObjectSizeInBytes());
+        $this->assertSame(2048, $download->getFixedPartSize());
+        $this->assertSame('/final/path.bin', $download->getDestination());
     }
 
     public function testGetBucketAndKey(): void
@@ -76,8 +76,8 @@ final class ResumableDownloadTest extends TestCase
         $download = $this->createResumableDownload([
             'requestArgs' => ['Bucket' => 'b', 'Key' => 'k'],
         ]);
-        $this->assertEquals('b', $download->getBucket());
-        $this->assertEquals('k', $download->getKey());
+        $this->assertSame('b', $download->getBucket());
+        $this->assertSame('k', $download->getKey());
     }
 
     public function testGetConfigAndRequestArgs(): void
