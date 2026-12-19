@@ -7,7 +7,6 @@ namespace Aws\S3\S3Transfer\Progress;
  */
 abstract class AbstractProgressBarFormat
 {
-    /** @var array */
     private array $args;
 
     public function __construct(

@@ -22,7 +22,6 @@ use PHPUnit\Framework\TestCase;
 final class PartGetMultipartDownloaderTest extends TestCase
 {
 
-    /** @var string */
     private string $tempDir;
 
     protected function setUp(): void

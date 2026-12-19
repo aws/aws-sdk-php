@@ -6,19 +6,14 @@ use Throwable;
 
 final class TransferProgressSnapshot
 {
-    /** @var string */
     private string $identifier;
 
-    /** @var int */
     private int $transferredBytes;
 
-    /** @var int */
     private int $totalBytes;
 
-    /** @var array|null */
     private array|null $response;
 
-    /** @var Throwable|string|null */
     private Throwable|string|null $reason;
 
     public function __construct(

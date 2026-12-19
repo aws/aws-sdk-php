@@ -21,22 +21,16 @@ use function Aws\map;
 
 final class DirectoryDownloader implements PromisorInterface
 {
-    /** @var S3ClientInterface */
     private S3ClientInterface $s3Client;
 
-    /** @var array */
     private array $config;
 
-    /** @var Closure */
     private Closure $downloadFile;
 
-    /** @var int */
     private int $objectsDownloaded = 0;
 
-    /** @var int */
     private int $objectsFailed = 0;
 
-    /** @var DownloadDirectoryRequest */
     private DownloadDirectoryRequest $downloadDirectoryRequest;
 
     /**

@@ -17,7 +17,6 @@ use Psr\Http\Message\StreamInterface;
  */
 final class RpcV2CborErrorParser extends AbstractRpcV2ErrorParser
 {
-    /** @var CborDecoder */
     private CborDecoder $decoder;
 
     use RpcV2ParserTrait;

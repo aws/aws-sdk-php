@@ -28,7 +28,6 @@ use Psr\Http\Message\StreamInterface;
 #[CoversClass(MultipartUploader::class)]
 final class MultipartUploaderTest extends TestCase
 {
-    /** @var string */
     private string $tempDir;
 
     protected function setUp(): void

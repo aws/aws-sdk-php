@@ -15,10 +15,8 @@ use Psr\Http\Message\StreamInterface;
  */
 final class RpcV2CborParser extends AbstractRpcV2Parser
 {
-    /** @var string  */
     protected static string $smithyProtocol = 'rpc-v2-cbor';
 
-    /** @var CborDecoder  */
     private CborDecoder $decoder;
 
     use RpcV2ParserTrait;

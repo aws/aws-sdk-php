@@ -6,13 +6,10 @@ use Aws\S3\S3Transfer\Progress\AbstractTransferListener;
 
 final class ResumeUploadRequest
 {
-    /** @var ResumableUpload|string */
     private ResumableUpload|string $resumableUpload;
 
-    /** @var array */
     private array $listeners;
 
-    /** @var AbstractTransferListener|null */
     private ?AbstractTransferListener $progressTracker;
 
     public function __construct(

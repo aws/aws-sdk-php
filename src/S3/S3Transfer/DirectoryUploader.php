@@ -23,22 +23,16 @@ use function Aws\filter;
 
 final class DirectoryUploader implements PromisorInterface
 {
-    /** @var array */
     private array $config;
 
-    /** @var S3ClientInterface */
     private S3ClientInterface $s3Client;
 
-    /** @var Closure */
     private Closure $uploadObject;
 
-    /** @var int */
     private int $objectsUploaded = 0;
 
-    /** @var int */
     private int $objectsFailed = 0;
 
-    /** @var UploadDirectoryRequest */
     private UploadDirectoryRequest $uploadDirectoryRequest;
 
     /**

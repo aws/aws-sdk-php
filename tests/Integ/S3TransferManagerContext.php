@@ -28,14 +28,8 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
 
     const INTEG_LOG_BUCKET_PREFIX = 'aws-php-sdk-test-integ-logs';
 
-    /**
-     * @var string
-     */
     private static string $tempDir;
 
-    /**
-     * @var StreamInterface|null
-     */
     private StreamInterface | null $stream;
 
     /**
@@ -944,7 +938,6 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
             self::getSdk()->createS3()
         );
         $failListener = new class extends AbstractTransferListener {
-            /** @var int */
             private int $failAtTransferredMb = (1024 * 1024 * 8) * 2;
 
             public function bytesTransferred(array $context): bool
@@ -1054,7 +1047,6 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
     {
         $fullFilePath = self::$tempDir . DIRECTORY_SEPARATOR . $file;
         $failListener = new class extends AbstractTransferListener {
-            /** @var int */
             private int $failAtTransferredMb = (1024 * 1024 * 8) * 2;
 
             public function bytesTransferred(array $context): bool

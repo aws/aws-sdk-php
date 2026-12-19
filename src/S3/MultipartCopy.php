@@ -70,7 +70,6 @@ class MultipartCopy extends AbstractUploadManager
     private ?string $headDerivedVersionId = null;
     /** @var ResultInterface|null */
     private $sourceMetadata;
-    /** @var string|null */
     private ?string $sourceETag = null;
     /** @var array|null Source TagSet (populated when tags_directive resolves to COPY). */
     private ?array $sourceTags = null;

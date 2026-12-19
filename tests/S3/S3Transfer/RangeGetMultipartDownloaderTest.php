@@ -21,7 +21,6 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(RangeGetMultipartDownloader::class)]
 final class RangeGetMultipartDownloaderTest extends TestCase
 {
-    /** @var string */
     private string $tempDir;
 
     protected function setUp(): void

@@ -18,10 +18,8 @@ final class UploadRequest extends AbstractTransferRequest
         'resume_file_path' => 'string',
     ];
 
-    /** @var StreamInterface|string  */
     private StreamInterface|string $source;
 
-    /** @var array  */
     private array $uploadRequestArgs;
 
     /**

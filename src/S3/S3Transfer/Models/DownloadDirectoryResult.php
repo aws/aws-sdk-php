@@ -6,13 +6,10 @@ use Throwable;
 
 final class DownloadDirectoryResult
 {
-    /** @var int */
     private int $objectsDownloaded;
 
-    /** @var int */
     private int $objectsFailed;
 
-    /** @var \Throwable|null */
     private ?\Throwable $reason;
 
     public function __construct(

@@ -29,37 +29,27 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
     private const OBJECT_SIZE_REGEX = "/\/(\d+)$/";
     private const RANGE_TO_REGEX = "/(\d+)\//";
 
-    /** @var array */
     protected readonly array $downloadRequestArgs;
 
-    /** @var array */
     protected readonly array $config;
 
-    /** @var AbstractDownloadHandler */
     private AbstractDownloadHandler $downloadHandler;
 
-    /** @var int */
     protected int $currentPartNo;
 
-    /** @var int */
     protected int $objectPartsCount;
 
-    /** @var int */
     protected int $objectSizeInBytes;
 
-    /** @var string|null */
     protected ?string $eTag;
 
-    /** @var TransferListenerNotifier|null */
     private readonly ?TransferListenerNotifier $listenerNotifier;
 
     /** Tracking Members */
     private ?TransferProgressSnapshot $currentSnapshot;
 
-    /** @var array */
     private array $partsCompleted;
 
-    /** @var ResumableDownload|null */
     private ?ResumableDownload $resumableDownload;
 
     /** @var bool Whether this is a resumed download */

@@ -11,16 +11,12 @@ abstract class AbstractTransferRequest
         'track_progress' => 'bool',
     ];
 
-    /** @var array  */
     protected array $listeners;
 
-    /** @var AbstractTransferListener|null  */
     protected ?AbstractTransferListener $progressTracker;
 
-    /** @var array */
     protected array $singleObjectListeners;
 
-    /** @var array */
     protected array $config;
 
     public function __construct(

@@ -6,18 +6,14 @@ use Aws\S3\S3Transfer\Utils\FileDownloadHandler;
 
 final class DownloadFileRequest
 {
-    /** @var string */
     private string $destination;
 
     /**
      * To decide whether an error should be raised
      * if the destination file exists.
-     *
-     * @var bool
      */
     private bool $failsWhenDestinationExists;
 
-    /** @var DownloadRequest */
     private DownloadRequest $downloadRequest;
 
     public function __construct(
