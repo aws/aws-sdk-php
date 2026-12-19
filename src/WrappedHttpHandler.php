@@ -78,7 +78,7 @@ class WrappedHttpHandler
         if ($this->collectStats || !empty($options['collect_stats'])) {
             $options['http_stats_receiver'] = static function (
                 array $transferStats
-            ) use (&$stats) {
+            ) use (&$stats): void {
                 $stats = $transferStats;
             };
         } elseif (isset($options['http_stats_receiver'])) {

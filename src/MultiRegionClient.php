@@ -78,7 +78,7 @@ class MultiRegionClient implements AwsClientInterface
                         return PartitionEndpointProvider::defaultProvider()
                             ->getPartition($region, $args['service']);
                     },
-                    'fn'      => function ($value, array &$args) {
+                    'fn'      => function ($value, array &$args): void {
                         if (is_string($value)) {
                             $value = PartitionEndpointProvider::defaultProvider()
                                 ->getPartitionByName($value);

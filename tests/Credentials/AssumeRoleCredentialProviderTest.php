@@ -208,7 +208,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
             'region' => 'us-west-2',
             'version' => 'latest',
             'credentials' => new Credentials('foo', 'bar'),
-            'http_handler' => function () use ($exception) {
+            'http_handler' => function () use ($exception): void {
                 throw $exception;
             }
         ]);

@@ -189,7 +189,7 @@ abstract class AbstractMultipartUploader implements PromisorInterface
             }
         })->then(function (ResultInterface $result) {
             return $this->createResponse($result);
-        })->otherwise(function (Throwable $e) {
+        })->otherwise(function (Throwable $e): void {
             $this->operationFailed($e);
 
             throw $e;

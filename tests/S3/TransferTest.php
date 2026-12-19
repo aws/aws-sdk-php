@@ -132,7 +132,7 @@ class TransferTest extends TestCase
         $c = [];
         $i = \Aws\recursive_dir_iterator(__DIR__ . '/Crypto');
         $t = new Transfer($s3, $i, 's3://foo/bar', [
-            'before' => function ($command) use (&$c) {
+            'before' => function ($command) use (&$c): void {
                 $c[] = $command;
             },
             'debug' => true,
@@ -186,7 +186,7 @@ class TransferTest extends TestCase
 
         $i = \Aws\recursive_dir_iterator($path);
         $t = new Transfer($s3, $i, 's3://foo/bar', [
-            'after' => function ($result, $index, $aggregatePromise) use (&$results, &$indices, &$aggregatePromises) {
+            'after' => function ($result, $index, $aggregatePromise) use (&$results, &$indices, &$aggregatePromises): void {
                 $results[] = $result;
                 $indices[] = $index;
                 $aggregatePromises[] = $aggregatePromise;
@@ -233,7 +233,7 @@ class TransferTest extends TestCase
         ]);
 
         $s3->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd, RequestInterface $req) {
+            function (CommandInterface $cmd, RequestInterface $req): void {
                 $name = $cmd->getName();
                 if ($name === 'UploadPart') {
                     $this->assertTrue(isset($command['ContentMD5']));
@@ -313,7 +313,7 @@ class TransferTest extends TestCase
 
         $partNumbers = [];
         $s3->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$partNumbers) {
+            function (CommandInterface $cmd) use (&$partNumbers): void {
                 if ($cmd->getName() === 'UploadPart') {
                     $partNumbers[] = $cmd['PartNumber'];
                 }
@@ -400,7 +400,7 @@ class TransferTest extends TestCase
 
         $s3 = $this->getTestClient('s3');
         $s3->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd, RequestInterface $req) {
+            function (CommandInterface $cmd, RequestInterface $req): void {
                 $this->assertSame(
                     'myaccess-123456789012.s3-accesspoint.us-east-1.amazonaws.com',
                     $req->getUri()->getHost()
@@ -625,14 +625,14 @@ class TransferTest extends TestCase
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, []);
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_DEPRECATED);
         try {
             $this->expectException(\RuntimeException::class);
             $this->expectExceptionMessage('S3 no longer supports MD5 checksums.');
             $s3->getHandlerList()->appendSign(Middleware::tap(
-                function (CommandInterface $cmd, RequestInterface $req) {
+                function (CommandInterface $cmd, RequestInterface $req): void {
                     $this->assertTrue(isset($command['x-amz-checksum-crc32']));
                 }
             ));
@@ -680,7 +680,7 @@ class TransferTest extends TestCase
         ]);
 
         $s3->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd, RequestInterface $req) use ($checksumAlgorithm) {
+            function (CommandInterface $cmd, RequestInterface $req) use ($checksumAlgorithm): void {
                 $name = $cmd->getName();
                 if ($name === 'UploadPart') {
                     $headerName = 'x-amz-checksum-' . $checksumAlgorithm;
@@ -700,7 +700,7 @@ class TransferTest extends TestCase
         }
         fclose($f);
 
-        $before = function ($cmd, $req = null) use ($checksumAlgorithm) {
+        $before = function ($cmd, $req = null) use ($checksumAlgorithm): void {
             if ($cmd->getName() === 'UploadPart') {
                 $cmd['ChecksumAlgorithm'] = $checksumAlgorithm;
             }

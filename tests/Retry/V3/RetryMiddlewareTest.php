@@ -63,7 +63,7 @@ class RetryMiddlewareTest extends TestCase
             &$observedDelays,
             $quotaManager,
             $command
-        ) {
+        ): void {
             $observedQuotas[] = $quotaManager->getAvailableCapacity();
             $observedDelays[] = $command['@http']['delay'] ?? null;
         };
@@ -670,7 +670,7 @@ class RetryMiddlewareTest extends TestCase
         // Errors within MockHandler closure get caught silently
         $errors = [];
 
-        $assertFunction = function() use (&$time, &$attempt, &$errors, $expectedTimes) {
+        $assertFunction = function() use (&$time, &$attempt, &$errors, $expectedTimes): void {
             try {
                 $this->assertLessThanOrEqual(
                     0.5,
@@ -990,7 +990,7 @@ class RetryMiddlewareTest extends TestCase
 
     public function testDelaysExponentiallyWithJitter()
     {
-        $retryMiddleware = new RetryMiddleware(new Configuration('standard', 3), function () {});
+        $retryMiddleware = new RetryMiddleware(new Configuration('standard', 3), function (): void {});
         // With 50ms base: max at attempt 1 = 50*2^0 = 50ms, attempt 2 = 50*2^1 = 100ms
         $this->assertLessThanOrEqual(50, $retryMiddleware->exponentialDelayWithJitter(1));
         $this->assertLessThanOrEqual(100, $retryMiddleware->exponentialDelayWithJitter(2));
@@ -1000,7 +1000,7 @@ class RetryMiddlewareTest extends TestCase
 
     public function testDelaysWithSomeRandomness()
     {
-        $retryMiddleware = new RetryMiddleware(new Configuration('standard', 3), function () {});
+        $retryMiddleware = new RetryMiddleware(new Configuration('standard', 3), function (): void {});
         // With 50ms base: max at attempt 4 = 0.05 * 2^3 * 1000 = 400ms
         $maxDelay = 0.05 * pow(2, 3) * 1000;
         $values = array_map(function () use ($retryMiddleware): int {
@@ -1031,7 +1031,7 @@ class RetryMiddlewareTest extends TestCase
                     return $res2;
                 },
             ],
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(
@@ -1063,8 +1063,8 @@ class RetryMiddlewareTest extends TestCase
                     return new Result();
                 },
             ],
-            function () use (&$called) { $called[] = func_get_args(); },
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); },
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(
@@ -1090,8 +1090,8 @@ class RetryMiddlewareTest extends TestCase
                     return new AwsException('foo', $command);
                 }
             ],
-            function () use (&$called) { $called[] = func_get_args(); },
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); },
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(
@@ -1115,8 +1115,8 @@ class RetryMiddlewareTest extends TestCase
         $res1 = new Result();
         $mock = new MockHandler(
             [$res1],
-            function () use (&$called) { $called[] = func_get_args(); },
-            function () use (&$called) { $called[] = func_get_args(); }
+            function () use (&$called): void { $called[] = func_get_args(); },
+            function () use (&$called): void { $called[] = func_get_args(); }
         );
 
         $wrapped = new RetryMiddleware(

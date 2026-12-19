@@ -92,7 +92,7 @@ EOF
 
     protected function setUp(): void
     {
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             // Ignore trigger_error logging
         });
         $this->tempDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR
@@ -403,7 +403,7 @@ EOF
             ->method('bytesTransferred');
         $expectedIncrementalPartSize = $expectedPartSize;
         $transferListener->method('bytesTransferred')
-            -> willReturnCallback(function ($context) use ($expectedPartSize, &$expectedIncrementalPartSize) {
+            -> willReturnCallback(function ($context) use ($expectedPartSize, &$expectedIncrementalPartSize): void {
                 /** @var TransferProgressSnapshot $snapshot */
                 $snapshot = $context[AbstractTransferListener::PROGRESS_SNAPSHOT_KEY];
                 $this->assertEquals($expectedIncrementalPartSize, $snapshot->getTransferredBytes());
@@ -1306,7 +1306,7 @@ EOF
                 [
                     'upload_object_request_modifier' => function (
                         &$requestArgs
-                    ) use (&$called) {
+                    ) use (&$called): void {
                         $requestArgs["FooParameter"] = "Test";
                         $called++;
                     },
@@ -1362,7 +1362,7 @@ EOF
                         array $uploadDirectoryRequestArgs,
                         \Throwable $reason,
                         UploadDirectoryResult $uploadDirectoryResponse
-                    ) use ($directory, &$called) {
+                    ) use ($directory, &$called): void {
                         $called = true;
                         $this->assertEquals(
                             $directory,
@@ -2272,7 +2272,7 @@ EOF
                     array $uploadDirectoryRequestArgs,
                     \Throwable $reason,
                     DownloadDirectoryResult $downloadDirectoryResponse
-                ) use ($destinationDirectory, &$called) {
+                ) use ($destinationDirectory, &$called): void {
                     $called = true;
                     $this->assertEquals(
                         $destinationDirectory,
@@ -2592,7 +2592,7 @@ EOF
         $manager = new S3TransferManager(
             $client,
         );
-        $getObjectRequestCallback = function($requestArgs) use (&$called) {
+        $getObjectRequestCallback = function($requestArgs) use (&$called): void {
             $called = true;
             $this->assertTrue(isset($requestArgs['CustomParameter']));
             $this->assertEquals(

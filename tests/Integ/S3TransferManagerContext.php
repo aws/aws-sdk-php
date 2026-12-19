@@ -663,7 +663,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
     ): void
     {
         // Disable warning from trigger_error
-        set_error_handler(function ($errno, $errstr) {});
+        set_error_handler(function ($errno, $errstr): void {});
 
         $fullFilePath = self::$tempDir . DIRECTORY_SEPARATOR . $file;
         $s3TransferManager = new S3TransferManager(
@@ -1076,7 +1076,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
         );
         try {
             // Disable warning from trigger_error
-            set_error_handler(function ($errno, $errstr) {});
+            set_error_handler(function ($errno, $errstr): void {});
             $s3TransferManager->upload(
                 new UploadRequest(
                     source: $fullFilePath,

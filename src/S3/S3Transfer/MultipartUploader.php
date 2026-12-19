@@ -165,7 +165,7 @@ final class MultipartUploader extends AbstractMultipartUploader
         );
 
         return $this->s3Client->executeAsync($command)
-            ->then(function (ResultInterface $result) {
+            ->then(function (ResultInterface $result): void {
                 $this->uploadId = $result['UploadId'];
             });
     }
@@ -292,7 +292,7 @@ final class MultipartUploader extends AbstractMultipartUploader
             }
             $body = new LazyOpenStream($source, 'r');
             // To make sure the resource is closed.
-            $this->onCompletionCallbacks[] = function () use ($body) {
+            $this->onCompletionCallbacks[] = function () use ($body): void {
                 $body->close();
             };
         } elseif ($source instanceof StreamInterface) {
@@ -446,7 +446,7 @@ final class MultipartUploader extends AbstractMultipartUploader
                         $command->toArray(),
                         $partData,
                     );
-                })->otherwise(function (Throwable $e) use ($partBody) {
+                })->otherwise(function (Throwable $e) use ($partBody): void {
                     $partBody->close();
                     $this->partFailed($e);
 
@@ -580,7 +580,7 @@ final class MultipartUploader extends AbstractMultipartUploader
     {
         // Decorate source with a hashing stream
         $hash = new PhpHash('sha256');
-        return new HashingStream($stream, $hash, function ($result) use (&$data) {
+        return new HashingStream($stream, $hash, function ($result) use (&$data): void {
             $data['ContentSHA256'] = bin2hex($result);
         });
     }

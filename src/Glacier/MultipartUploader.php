@@ -242,14 +242,14 @@ class MultipartUploader extends AbstractUploader
     {
         // Make sure that a tree hash is calculated.
         $stream = new HashingStream($stream, new TreeHash(),
-            function ($result) use (&$data) {
+            function ($result) use (&$data): void {
                 $data['checksum'] = bin2hex($result);
             }
         );
 
         // Make sure that a linear SHA256 hash is calculated.
         $stream = new HashingStream($stream, new PhpHash('sha256'),
-            function ($result) use (&$data) {
+            function ($result) use (&$data): void {
                 $data['ContentSHA256'] = bin2hex($result);
             }
         );

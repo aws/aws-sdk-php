@@ -682,7 +682,7 @@ EOXML;
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('\'Aad\' has been supplied for content encryption'
             . ' with AES/GCM/NoPadding');
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         }, E_USER_WARNING);
         try {
@@ -1211,7 +1211,7 @@ EOXML;
 
     public function testEmitsWarningForLegacySecurityProfile(): void
     {
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         }, E_USER_WARNING);
         $this->expectExceptionMessage('This S3 Encryption Client operation'
@@ -1561,7 +1561,7 @@ EOXML;
     #[DataProvider('getValidV3SecurityProfiles')]
     public function testGetObjectAcceptsValidV3SecurityProfiles($securityProfile): void
     {
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         }, E_USER_WARNING);
         if ($securityProfile === 'V3_AND_LEGACY') {

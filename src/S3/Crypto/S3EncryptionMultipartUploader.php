@@ -143,7 +143,7 @@ class S3EncryptionMultipartUploader extends MultipartUploader
 
     private function getEncryptingDataPreparer()
     {
-        return function() {
+        return function (): void {
             // Defer encryption work until promise is executed
             $envelope = new MetadataEnvelope();
 

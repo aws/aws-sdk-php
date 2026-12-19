@@ -1165,7 +1165,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
             'TableName' => 'someTable'
         ]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertEquals(
                     'https://ingest-cell1.timestream.eu-west-1.amazonaws.com',
                     (string) $req->getUri()

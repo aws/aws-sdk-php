@@ -343,7 +343,7 @@ class WrappedHttpHandlerTest extends TestCase
         $e = new \Exception('a');
         $cmd = new Command('foo');
         $req = new Request('GET', 'http://foo.com');
-        $handler = function () use ($e) { throw $e; };
+        $handler = function () use ($e): void { throw $e; };
         $parser = [$this, 'fail'];
         $errorParser = [$this, 'fail'];
         $wrapped = new WrappedHttpHandler($handler, $parser, $errorParser);

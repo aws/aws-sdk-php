@@ -758,7 +758,7 @@ function is_associative(array $array): bool
 function detach_on_close_stream(StreamInterface $stream): StreamInterface
 {
     return FnStream::decorate($stream, [
-        'close' => static function () use ($stream) {
+        'close' => static function () use ($stream): void {
             $stream->detach();
         },
     ]);

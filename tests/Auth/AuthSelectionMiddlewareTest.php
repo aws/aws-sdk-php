@@ -35,7 +35,7 @@ class AuthSelectionMiddlewareTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals($expected, $command['@context']['signature_version']);
         };
         $credentialProvider = function (): PromiseInterface {
@@ -103,7 +103,7 @@ class AuthSelectionMiddlewareTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals($expected, $command['@context']['signature_version']);
         };
         $service = $this->generateTestService($serviceAuth, $operationAuth, $unsignedPayload);
@@ -168,7 +168,7 @@ class AuthSelectionMiddlewareTest extends TestCase
                     $this->createMock($identity)
                 );
         };
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals($expected, $command['@context']['signature_version']);
         };
         $credentialProvider = function (): PromiseInterface {
@@ -219,7 +219,7 @@ class AuthSelectionMiddlewareTest extends TestCase
 
     public function testCommandOverrideResolver()
     {
-        $nextHandler = function (CommandInterface $command) {
+        $nextHandler = function (CommandInterface $command): void {
             $this->assertEquals('v4', $command['@context']['signature_version']);
         };
         $service = $this->generateTestService(['v4'], []);
@@ -315,7 +315,7 @@ class AuthSelectionMiddlewareTest extends TestCase
             );
         }
 
-        $nextHandler = function (CommandInterface $command) use ($expected) {
+        $nextHandler = function (CommandInterface $command) use ($expected): void {
             $this->assertEquals(
                 $expected,
                 $command['@context']['signature_version']
@@ -473,7 +473,7 @@ class AuthSelectionMiddlewareTest extends TestCase
             'credentials' => $credentialProvider,
             'auth_scheme_preference' => 'aws.auth#sigv4, aws.auth#sigv4a'
         ]);
-        $middleware = Middleware::tap(function ($cmd, $req) {
+        $middleware = Middleware::tap(function ($cmd, $req): void {
             $this->assertSame('v4', $cmd['@context']['signature_version']);
         });
         $client->getHandlerList()->prependSign($middleware, 'assert-order');
@@ -513,7 +513,7 @@ class AuthSelectionMiddlewareTest extends TestCase
                 $calls++;
                 return Promise\Create::rejectionFor($error);
             },
-            'http_handler' => function () {
+            'http_handler' => function (): void {
                 $this->fail('No request should be sent.');
             },
         ]);

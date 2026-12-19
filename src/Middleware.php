@@ -67,7 +67,7 @@ final class Middleware
 
                                 return $result;
                             }
-                        )->otherwise(function (\Throwable $e) use ($lazyOpenStream) {
+                        )->otherwise(function (\Throwable $e) use ($lazyOpenStream): void {
                             $lazyOpenStream->close();
 
                             throw $e;

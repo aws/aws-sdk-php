@@ -33,7 +33,7 @@ class GlacierClientTest extends TestCase
         ]);
         $called = false;
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function($cmd, $req) use (&$called) {
+            Middleware::tap(function($cmd, $req) use (&$called): void {
                 $called = true;
                 $this->assertSame('foo', (string)$cmd['body']);
             }

@@ -298,10 +298,10 @@ class ObjectCopierTest extends TestCase
         $client = $this->getTestClient('s3');
         $copyOptions = [
             'params'          => ['RequestPayer' => 'test'],
-            'before_lookup'   => function($command) {
+            'before_lookup'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_upload'   => function($command) {
+            'before_upload'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
         ];
@@ -332,16 +332,16 @@ class ObjectCopierTest extends TestCase
         $copyOptions = [
             'mup_threshold'   => MultipartUploader::PART_MIN_SIZE,
             'params'          => ['RequestPayer' => 'test'],
-            'before_lookup'   => function($command) {
+            'before_lookup'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_initiate' => function($command) {
+            'before_initiate' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_upload'   => function($command) {
+            'before_upload'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_complete' => function($command) {
+            'before_complete' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             }
         ];

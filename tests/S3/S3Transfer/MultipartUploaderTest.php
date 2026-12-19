@@ -39,7 +39,7 @@ final class MultipartUploaderTest extends TestCase
             mkdir($this->tempDir, 0777, true);
         }
 
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             // Ignore trigger_error logging
         });
     }
@@ -1486,7 +1486,7 @@ EOF;
         // Convert the warning to an exception
         $this->expectException(S3TransferException::class);
         $this->expectExceptionMessage("Upload failed");
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             $this->assertStringContainsString(
                 "Multipart Upload with id: ",
                 $errstr,

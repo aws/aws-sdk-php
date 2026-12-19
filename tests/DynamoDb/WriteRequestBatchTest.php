@@ -76,7 +76,7 @@ class WriteRequestBatchTest extends TestCase
 
         $client = $this->getTestClient('DynamoDb');
         $client->getHandlerList()->appendSign(\Aws\Middleware::tap(
-            function (CommandInterface $command) use (&$commandCount) {
+            function (CommandInterface $command) use (&$commandCount): void {
                 if ($command->getName() == 'BatchWriteItem') {
                     $commandCount[] = count($command['RequestItems']);
                 }
@@ -176,7 +176,7 @@ class WriteRequestBatchTest extends TestCase
 
         $batch = new WriteRequestBatch($client, [
             'table' => 'foo',
-            'error' => function($e) use (&$unhandledErrors) {
+            'error' => function($e) use (&$unhandledErrors): void {
                 $unhandledErrors++;
             }
         ]);

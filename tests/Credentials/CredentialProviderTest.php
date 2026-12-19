@@ -273,7 +273,7 @@ EOT;
         $saved = new Credentials('foo', 'bar', 'baz', PHP_INT_MAX, null, CredentialSources::STS_ASSUME_ROLE);
         $cache->set($key, $saved, $saved->getExpiration() - time());
 
-        $explodingProvider = static function () {
+        $explodingProvider = static function (): void {
             throw new \BadFunctionCallException('This should never be called');
         };
 
@@ -505,7 +505,7 @@ EOT;
         );
         $second = CredentialProvider::memoize(
             $this->createPersistentCredentialProvider(
-                static function () {
+                static function (): void {
                     throw new \BadFunctionCallException(
                         'The second source should not be called.'
                     );
@@ -1280,7 +1280,7 @@ EOT;
         $this->expectExceptionMessage(
             'NOTICE: STS client created without explicit `region` configuration'
         );
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
 
@@ -1308,7 +1308,7 @@ EOT;
         $this->expectExceptionMessage(
             'NOTICE: STS client created without explicit `region` configuration'
         );
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         $awsDir = $this->createAwsHome();
@@ -2867,7 +2867,7 @@ EOT;
             if (++$calls > 1) {
                 return Create::promiseFor(new Credentials('AKID2', 'secret2'));
             }
-            $source = new Promise\Promise(static function () use (&$source, &$p) {
+            $source = new Promise\Promise(static function () use (&$source, &$p): void {
                 try {
                     $p()->wait();
                 } catch (\Throwable $e) {
@@ -3147,7 +3147,7 @@ EOT;
         $this->assertSame($initial, $p()->wait());
 
         set_error_handler(
-            static function ($severity, $message, $file, $line) {
+            static function ($severity, $message, $file, $line): void {
                 throw new \ErrorException($message, 0, $severity, $file, $line);
             },
             E_USER_WARNING
@@ -3400,7 +3400,7 @@ EOT;
     public function testMemoizeWrapsSynchronousInitialThrowAsNoCredentialsException(): void
     {
         $error = new CredentialsException('source down');
-        $provider = CredentialProvider::memoize(static function () use ($error) {
+        $provider = CredentialProvider::memoize(static function () use ($error): void {
             throw $error;
         });
 
@@ -3419,7 +3419,7 @@ EOT;
         $error = new NonRecoverableCredentialsException('customer action required');
         $calls = 0;
         $provider = CredentialProvider::memoize(
-            static function () use (&$calls, $error) {
+            static function () use (&$calls, $error): void {
                 $calls++;
                 throw $error;
             }

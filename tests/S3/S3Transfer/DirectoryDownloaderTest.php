@@ -193,7 +193,7 @@ final class DirectoryDownloaderTest extends TestCase
                 $this->destDir,
                 [],
                 [
-                    'failure_policy' => function ($requestArgs, $context, $reason, $result) use (&$failurePolicyCalls) {
+                    'failure_policy' => function ($requestArgs, $context, $reason, $result) use (&$failurePolicyCalls): void {
                         $failurePolicyCalls++;
                         $this->assertInstanceOf(RuntimeException::class, $reason);
                         $this->assertInstanceOf(DownloadDirectoryResult::class, $result);
@@ -334,7 +334,7 @@ final class DirectoryDownloaderTest extends TestCase
                 $this->destDir,
                 ['CustomParam' => 'CustomValue'],
                 [
-                    'download_object_request_modifier' => function ($args) use (&$modifierCalled, &$receivedBucket) {
+                    'download_object_request_modifier' => function ($args) use (&$modifierCalled, &$receivedBucket): void {
                         $modifierCalled = true;
                         $receivedBucket = $args['Bucket'];
                     },
@@ -427,7 +427,7 @@ final class DirectoryDownloaderTest extends TestCase
                 $destination,
                 [],
                 [
-                    'failure_policy' => function () use (&$failurePolicyCalls) {
+                    'failure_policy' => function () use (&$failurePolicyCalls): void {
                         $failurePolicyCalls++;
                     },
                 ]

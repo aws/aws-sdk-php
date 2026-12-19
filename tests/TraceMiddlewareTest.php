@@ -30,7 +30,7 @@ class TraceMiddlewareTest extends TestCase
     public function testEmitsDebugInfo()
     {
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
         $list->setHandler(function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result([
@@ -70,7 +70,7 @@ class TraceMiddlewareTest extends TestCase
     public function testTracksExceptions()
     {
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
         $list->setHandler(function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result());
@@ -102,7 +102,7 @@ class TraceMiddlewareTest extends TestCase
     public function testTracksAwsSpecificExceptions()
     {
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
         $list->setHandler(function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result());
@@ -138,7 +138,7 @@ class TraceMiddlewareTest extends TestCase
     public function testScrubsAuthStrings($key, $signature, array $headers)
     {
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
 
         $list->setHandler(function ($cmd, $req) use ($key): PromiseInterface {
@@ -302,7 +302,7 @@ class TraceMiddlewareTest extends TestCase
     public function testMasksResponseBodyOfOperationWithSensitiveOutput()
     {
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
         $list->setHandler(function ($cmd, $req): RejectedPromise {
             return new RejectedPromise(new AwsException('error', $cmd, [
@@ -341,7 +341,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringNotContainsString('[SecretString]', $withService);
 
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
         $list->setHandler(function () use ($data): PromiseInterface {
             return Promise\Create::promiseFor(new Result($data));
@@ -386,7 +386,7 @@ class TraceMiddlewareTest extends TestCase
     private function traceCognitoSignUp(string $secret, array $debug): string
     {
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $handler = new MockHandler();
         $handler->append(new Result(['UserConfirmed' => false]));
         $client = new CognitoIdentityProviderClient([
@@ -480,7 +480,7 @@ class TraceMiddlewareTest extends TestCase
                 }
                 return Promise\Create::promiseFor(new Response(200));
             },
-            'debug' => ['logfn' => function ($value) use (&$str) { $str .= $value; }],
+            'debug' => ['logfn' => function ($value) use (&$str): void { $str .= $value; }],
         ]);
         $client->{$method}($args);
 
@@ -494,7 +494,7 @@ class TraceMiddlewareTest extends TestCase
         ?Request $request = null
     ): string {
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
         $list->setHandler(function () use ($result): PromiseInterface {
             return Promise\Create::promiseFor($result);
@@ -522,7 +522,7 @@ class TraceMiddlewareTest extends TestCase
     {
 
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $handler = new MockHandler();
         $handler->append(new Result(['success']));
         $client = new EventBridgeClient([
@@ -571,7 +571,7 @@ class TraceMiddlewareTest extends TestCase
         ];
         $toScrub = 'OhNoIShouldBeHidden';
         $str = '';
-        $logfn = function ($value) use (&$str) { $str .= $value; };
+        $logfn = function ($value) use (&$str): void { $str .= $value; };
         $list = new HandlerList();
 
         $list->setHandler(function ($cmd, $req): PromiseInterface {
@@ -621,7 +621,7 @@ class TraceMiddlewareTest extends TestCase
                 return $handler($cmd, $req);
             };
         });
-        $list->interpose(new TraceMiddleware(['logfn' => function () {}]));
+        $list->interpose(new TraceMiddleware(['logfn' => function (): void {}]));
 
         $command = new Command('GetObject');
         $command['@http']['stream'] = true;

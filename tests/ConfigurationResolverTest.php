@@ -425,7 +425,7 @@ EOT;
         file_put_contents($dir . '/config', $this->stringIniFile);
 
         try {
-            ConfigurationResolver::withIniCache(function () {
+            ConfigurationResolver::withIniCache(function (): void {
                 ConfigurationResolver::ini(self::$configurationKey, 'string');
                 throw new \RuntimeException('boom');
             });

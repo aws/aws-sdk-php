@@ -270,14 +270,14 @@ final class DirectoryDownloader implements PromisorInterface
                         progressTracker: null
                     )
                 ),
-            )->then(function () {
+            )->then(function (): void {
                 $this->objectsDownloaded++;
             })->otherwise(function (Throwable $reason) use (
                 $sourceBucket,
                 $destinationDirectory,
                 $failurePolicyCallback,
                 $requestArgs
-            ) {
+            ): void {
                 $this->objectsFailed++;
                 if ($failurePolicyCallback !== null) {
                     call_user_func(

@@ -43,7 +43,7 @@ class EndpointArnMiddlewareTest extends TestCase
             Middleware::tap(function (
                 CommandInterface $cmd,
                 RequestInterface $req
-            ) use ($endpoint, $target, $headers, $signingRegion, $signingService) {
+            ) use ($endpoint, $target, $headers, $signingRegion, $signingService): void {
                 $this->assertEquals(
                     $endpoint,
                     $req->getUri()->getHost()

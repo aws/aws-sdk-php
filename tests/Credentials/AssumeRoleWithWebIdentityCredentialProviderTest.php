@@ -520,7 +520,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             }
 
             if ($expectNotice) {
-                set_error_handler(function ($errno, $errstr) use ($config) {
+                set_error_handler(function ($errno, $errstr) use ($config): void {
                     throw new \RuntimeException($errstr, $errno);
                 });
                 $this->expectException(\RuntimeException::class);
@@ -590,7 +590,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         $capturedEndpoint = null;
         $stsClient->getHandlerList()->appendBuild(
             Middleware::tap(
-                function ($cmd, $req) use (&$capturedEndpoint) {
+                function ($cmd, $req) use (&$capturedEndpoint): void {
                     $capturedEndpoint = (string) $req->getUri();
                 }
             )

@@ -130,7 +130,7 @@ class MultipartCopyTest extends TestCase
         $this->addMockResults($clientLower, $mpuResults);
 
         $captured = [];
-        $capture = function ($command) use (&$captured) {
+        $capture = function ($command) use (&$captured): void {
             $captured[] = $command->toArray();
         };
 
@@ -165,13 +165,13 @@ class MultipartCopyTest extends TestCase
             'key' => 'bar',
             'source_metadata' => new Result(['ContentLength' => 11 * self::MB]),
             'params'          => ['RequestPayer' => 'test'],
-            'before_initiate' => function($command) {
+            'before_initiate' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_upload'   => function($command) {
+            'before_upload'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_complete' => function($command) {
+            'before_complete' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             }
         ];
@@ -222,10 +222,10 @@ class MultipartCopyTest extends TestCase
             'key'             => 'bar',
             'source_metadata' => new Result(['ContentLength' => 11 * self::MB]),
             'params'          => ['ChecksumAlgorithm' => $algorithm],
-            'before_upload'   => function ($command) use ($algorithm) {
+            'before_upload'   => function ($command) use ($algorithm): void {
                 $this->assertSame($algorithm, $command['ChecksumAlgorithm']);
             },
-            'before_complete' => function ($command) use (&$completeParts) {
+            'before_complete' => function ($command) use (&$completeParts): void {
                 $completeParts = $command['MultipartUpload']['Parts'];
             },
         ]);
@@ -266,7 +266,7 @@ class MultipartCopyTest extends TestCase
             'key'             => 'bar',
             'source_metadata' => new Result(['ContentLength' => 5 * self::MB]),
             'params'          => ['ChecksumAlgorithm' => 'SHA256'],
-            'before_complete' => function ($command) use (&$completeParts) {
+            'before_complete' => function ($command) use (&$completeParts): void {
                 $completeParts = $command['MultipartUpload']['Parts'];
             },
         ]);
@@ -385,7 +385,7 @@ class MultipartCopyTest extends TestCase
             'bucket' => 'foo',
             'key' => 'bar',
             'source_metadata' => $sourceMetadata,
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -427,7 +427,7 @@ class MultipartCopyTest extends TestCase
             'key' => 'bar',
             'source_metadata' => $sourceMetadata,
             'metadata_directive' => 'REPLACE',
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -473,7 +473,7 @@ class MultipartCopyTest extends TestCase
                 'ContentType' => 'text/plain',
                 'Metadata' => ['user-key' => 'user-value'],
             ],
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -516,7 +516,7 @@ class MultipartCopyTest extends TestCase
             'bucket' => 'foo',
             'key' => 'bar',
             'source_metadata' => $sourceMetadata,
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -557,7 +557,7 @@ class MultipartCopyTest extends TestCase
             'key' => 'bar',
             'source_metadata' => $sourceMetadata,
             'metadata_directive' => 'copy',
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -592,7 +592,7 @@ class MultipartCopyTest extends TestCase
             'bucket' => 'foo',
             'key' => 'bar',
             'source_metadata' => $sourceMetadata,
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -646,7 +646,7 @@ class MultipartCopyTest extends TestCase
                 'ContentLanguage'    => 'caller-cl',
                 'Expires'            => 'caller-exp',
             ],
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -704,7 +704,7 @@ class MultipartCopyTest extends TestCase
             'key' => 'bar',
             'source_metadata' => $sourceMetadata,
             'metadata_directive' => 'replace',
-            'before_initiate' => function ($command) use (&$initiateParams) {
+            'before_initiate' => function ($command) use (&$initiateParams): void {
                 $initiateParams = $command->toArray();
             },
         ]);
@@ -743,7 +743,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -783,7 +783,7 @@ class MultipartCopyTest extends TestCase
 
         $putTaggingParams = null;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$putTaggingParams) {
+            function (CommandInterface $cmd) use (&$putTaggingParams): void {
                 if ($cmd->getName() === 'PutObjectTagging') {
                     $putTaggingParams = $cmd->toArray();
                 }
@@ -821,7 +821,7 @@ class MultipartCopyTest extends TestCase
 
         $putTaggingCount = 0;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$putTaggingCount) {
+            function (CommandInterface $cmd) use (&$putTaggingCount): void {
                 if ($cmd->getName() === 'PutObjectTagging') {
                     $putTaggingCount++;
                 }
@@ -859,7 +859,7 @@ class MultipartCopyTest extends TestCase
 
         $putAnnot = null;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$putAnnot) {
+            function (CommandInterface $cmd) use (&$putAnnot): void {
                 if ($cmd->getName() === 'PutObjectAnnotation') {
                     $putAnnot = $cmd->toArray();
                 }
@@ -897,7 +897,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -931,7 +931,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -962,7 +962,7 @@ class MultipartCopyTest extends TestCase
         $initiateParams = null;
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -983,7 +983,7 @@ class MultipartCopyTest extends TestCase
             'metadata_directive'    => 'REPLACE',
             'tags_directive'        => 'UNSPECIFIED',
             'annotations_directive' => 'EXCLUDE',
-            'before_initiate' => function ($cmd) use (&$initiateParams) {
+            'before_initiate' => function ($cmd) use (&$initiateParams): void {
                 $initiateParams = $cmd->toArray();
             },
         ]);
@@ -1030,7 +1030,7 @@ class MultipartCopyTest extends TestCase
 
         $uploadPartCopyCmds = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$uploadPartCopyCmds) {
+            function (CommandInterface $cmd) use (&$uploadPartCopyCmds): void {
                 if ($cmd->getName() === 'UploadPartCopy') {
                     $uploadPartCopyCmds[] = $cmd->toArray();
                 }
@@ -1072,7 +1072,7 @@ class MultipartCopyTest extends TestCase
 
         $uploadPartCopyCmds = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$uploadPartCopyCmds) {
+            function (CommandInterface $cmd) use (&$uploadPartCopyCmds): void {
                 if ($cmd->getName() === 'UploadPartCopy') {
                     $uploadPartCopyCmds[] = $cmd->toArray();
                 }
@@ -1106,7 +1106,7 @@ class MultipartCopyTest extends TestCase
 
         $uploadPartCopyCmds = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$uploadPartCopyCmds) {
+            function (CommandInterface $cmd) use (&$uploadPartCopyCmds): void {
                 if ($cmd->getName() === 'UploadPartCopy') {
                     $uploadPartCopyCmds[] = $cmd->toArray();
                 }
@@ -1144,7 +1144,7 @@ class MultipartCopyTest extends TestCase
 
         $captured = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$captured) {
+            function (CommandInterface $cmd) use (&$captured): void {
                 $captured[$cmd->getName()] = $cmd->toArray();
             }
         ));
@@ -1186,7 +1186,7 @@ class MultipartCopyTest extends TestCase
         $observed = [];
         $initiate = null;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed, &$initiate) {
+            function (CommandInterface $cmd) use (&$observed, &$initiate): void {
                 $observed[] = $cmd->getName();
                 if ($cmd->getName() === 'CreateMultipartUpload') {
                     $initiate = $cmd->toArray();
@@ -1327,7 +1327,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -1360,7 +1360,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -1414,7 +1414,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -1461,7 +1461,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -1550,7 +1550,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -1586,7 +1586,7 @@ class MultipartCopyTest extends TestCase
         $observed = [];
         $putTagging = null;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed, &$putTagging) {
+            function (CommandInterface $cmd) use (&$observed, &$putTagging): void {
                 $observed[] = $cmd->getName();
                 if ($cmd->getName() === 'PutObjectTagging') {
                     $putTagging = $cmd->toArray();
@@ -1628,7 +1628,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -1664,7 +1664,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -1742,7 +1742,7 @@ class MultipartCopyTest extends TestCase
         $initiate = null;
         $putTagging = null;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$initiate, &$putTagging) {
+            function (CommandInterface $cmd) use (&$initiate, &$putTagging): void {
                 if ($cmd->getName() === 'CreateMultipartUpload') {
                     $initiate = $cmd->toArray();
                 }
@@ -1799,7 +1799,7 @@ class MultipartCopyTest extends TestCase
 
         $initiate = null;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$initiate) {
+            function (CommandInterface $cmd) use (&$initiate): void {
                 if ($cmd->getName() === 'CreateMultipartUpload') {
                     $initiate = $cmd->toArray();
                 }
@@ -1843,7 +1843,7 @@ class MultipartCopyTest extends TestCase
         $initiate = null;
         $putTagging = null;
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$initiate, &$putTagging) {
+            function (CommandInterface $cmd) use (&$initiate, &$putTagging): void {
                 if ($cmd->getName() === 'CreateMultipartUpload') {
                     $initiate = $cmd->toArray();
                 }
@@ -1892,7 +1892,7 @@ class MultipartCopyTest extends TestCase
         $initiate = null;
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$initiate, &$observed) {
+            function (CommandInterface $cmd) use (&$initiate, &$observed): void {
                 $observed[] = $cmd->getName();
                 if ($cmd->getName() === 'CreateMultipartUpload') {
                     $initiate = $cmd->toArray();
@@ -1955,7 +1955,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -2008,7 +2008,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -2059,7 +2059,7 @@ class MultipartCopyTest extends TestCase
         $observed = [];
         $putAnnotNames = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed, &$putAnnotNames) {
+            function (CommandInterface $cmd) use (&$observed, &$putAnnotNames): void {
                 $observed[] = $cmd->getName();
                 if ($cmd->getName() === 'PutObjectAnnotation') {
                     $putAnnotNames[] = $cmd['AnnotationName'];
@@ -2107,7 +2107,7 @@ class MultipartCopyTest extends TestCase
 
         $captured = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$captured) {
+            function (CommandInterface $cmd) use (&$captured): void {
                 $captured[$cmd->getName()][] = $cmd->toArray();
             }
         ));
@@ -2158,7 +2158,7 @@ class MultipartCopyTest extends TestCase
 
         $observed = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$observed) {
+            function (CommandInterface $cmd) use (&$observed): void {
                 $observed[] = $cmd->getName();
             }
         ));
@@ -2227,7 +2227,7 @@ class MultipartCopyTest extends TestCase
 
         $putAnnotCmds = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$putAnnotCmds) {
+            function (CommandInterface $cmd) use (&$putAnnotCmds): void {
                 if ($cmd->getName() === 'PutObjectAnnotation') {
                     $putAnnotCmds[] = $cmd->toArray();
                 }
@@ -2285,7 +2285,7 @@ class MultipartCopyTest extends TestCase
         $listCalls = [];
         $putAnnotNames = [];
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd) use (&$listCalls, &$putAnnotNames) {
+            function (CommandInterface $cmd) use (&$listCalls, &$putAnnotNames): void {
                 if ($cmd->getName() === 'ListObjectAnnotations') {
                     $listCalls[] = $cmd->toArray();
                 }

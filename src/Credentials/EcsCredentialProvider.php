@@ -116,7 +116,7 @@ class EcsCredentialProvider
                             $result['AccountId'] ?? null,
                             CredentialSources::ECS
                         );
-                    })->otherwise(function ($reason) {
+                    })->otherwise(function ($reason): void {
                         $connectionError = is_array($reason) && !empty($reason['connection_error']);
                         $exception = is_array($reason) ? ($reason['exception'] ?? null) : $reason;
                         $isRetryable = $connectionError

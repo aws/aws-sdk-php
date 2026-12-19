@@ -253,7 +253,7 @@ final class DirectoryUploader implements PromisorInterface
                 $sourceDirectory,
                 $failurePolicyCallback,
                 $uploadRequestArgs
-            ) {
+            ): void {
                 $this->objectsFailed++;
                 if($failurePolicyCallback !== null) {
                     call_user_func(

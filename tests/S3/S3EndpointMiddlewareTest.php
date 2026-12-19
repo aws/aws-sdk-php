@@ -374,7 +374,7 @@ class S3EndpointMiddlewareTest extends TestCase
 
     public function testApplyingEndpointWhenEndpointOptionAndPathStyleAreSet()
     {
-        $nextHandler = function ($command, Request $request) {
+        $nextHandler = function ($command, Request $request): void {
             $uri = $request->getUri();
             $this->assertEquals($expectedHost = 'my-endpoint', $uri->getHost());
             $this->assertEquals($expectedScheme = 'http', $uri->getScheme());
@@ -416,7 +416,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $toHandle,
             RequestInterface $req
-        ) use ($command, $pattern) {
+        ) use ($command, $pattern): void {
             $this->assertStringNotContainsString($pattern, (string)$req->getUri());
             $this->assertStringContainsString($command['Bucket'], $req->getUri()->getHost());
         };
@@ -427,7 +427,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $toHandle,
             RequestInterface $req
-        ) use ($command, $pattern) {
+        ) use ($command, $pattern): void {
             $this->assertSame(
                 "{$command['Bucket']}.{$pattern}.amazonaws.com",
                 $req->getUri()->getHost()
@@ -441,7 +441,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "bucket.s3.dualstack.us-west-2.amazonaws.com",
                 $req->getUri()->getHost()
@@ -456,7 +456,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "s3.dualstack.us-west-2.amazonaws.com",
                 $req->getUri()->getHost()
@@ -471,7 +471,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "s3.dualstack.us-west-2.amazonaws.com",
                 $req->getUri()->getHost()
@@ -486,7 +486,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertStringNotContainsString('s3.dualstack', (string)$req->getUri());
             $this->assertStringContainsString($command['Bucket'], $req->getUri()->getHost());
             $this->assertStringContainsString('key=query', $req->getUri()->getQuery());
@@ -498,7 +498,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "127.250.250.250",
                 $req->getUri()->getHost()

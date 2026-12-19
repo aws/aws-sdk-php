@@ -321,7 +321,7 @@ class Transfer implements PromisorInterface
             'concurrency' => $this->concurrency,
             'before'      => $this->before,
             'fulfill'     => $this->after,
-            'rejected'    => function ($reason, $idx, Promise\PromiseInterface $p) {
+            'rejected'    => function ($reason, $idx, Promise\PromiseInterface $p): void {
                 $p->reject($reason);
             }
         ]))->promise();

@@ -46,7 +46,7 @@ class ApiCallMonitoringMiddlewareTest extends TestCase
     protected function resetMiddlewareSocket()
     {
         $prepareSocket = $this->getMethod('prepareSocket');
-        $middleware = new ApiCallMonitoringMiddleware(function(){},
+        $middleware = new ApiCallMonitoringMiddleware(function(): void{},
             $this->getCredentialProvider(),
             $this->getConfiguration(),
             'test',
@@ -195,9 +195,9 @@ class ApiCallMonitoringMiddlewareTest extends TestCase
     public function testDisablesMiddlewareForUnwrapErrors()
     {
         $middleware = new ApiCallMonitoringMiddleware(
-            function() {},
+            function(): void {},
             $this->getCredentialProvider(),
-            function() {
+            function(): void {
                 throw new \Exception('Test exception');
             },
             'us-east-1',

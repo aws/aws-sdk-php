@@ -191,7 +191,7 @@ class RpcV2CborParserTest extends TestCase
                     ],
                 ],
             ],
-            function () {
+            function (): void {
             }
         );
     }
@@ -729,7 +729,7 @@ class RpcV2CborParserTest extends TestCase
                 'IntegerShape' => ['type' => 'integer'],
                 'TimestampShape' => ['type' => 'timestamp'],
             ],
-        ], function () {
+        ], function (): void {
         });
         $stream = Utils::streamFor($body);
         $response = new Response(

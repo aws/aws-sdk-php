@@ -303,7 +303,7 @@ class S3EncryptionClientV3 extends AbstractCryptoClientV3
 
     private static function getContentShaDecorator(&$args): \Closure
     {
-        return function ($hash) use (&$args) {
+        return function ($hash) use (&$args): void {
             $args['ContentSHA256'] = bin2hex($hash);
         };
     }

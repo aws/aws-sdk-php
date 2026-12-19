@@ -15,7 +15,7 @@ require __DIR__ . '/../vendor/autoload.php';
 $options = getopt('', ['class:', 'tag:', 'all']) + ['class' => [], 'tag' => []];
 
 // make sure all options are arrays
-array_walk($options, function (&$value) {
+array_walk($options, function (&$value): void {
     if (!is_array($value)) {
         $value = [$value];
     }

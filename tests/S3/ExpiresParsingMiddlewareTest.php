@@ -24,7 +24,7 @@ class ExpiresParsingMiddlewareTest extends TestCase
             . " an invalid timestamp format.\nPlease refer to `ExpiresString` "
             . "for the unparsed string format of this header.\n"
         );
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {

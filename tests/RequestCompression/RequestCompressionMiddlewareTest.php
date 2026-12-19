@@ -21,7 +21,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertNotFalse(gzdecode($body));
             $this->assertEquals(
@@ -46,11 +46,11 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertEmpty($req->getHeader('content-encoding'));
             $this->expectException(\RuntimeException::class);
-            set_error_handler(function ($errno, $errstr) {
+            set_error_handler(function ($errno, $errstr): void {
                 throw new \RuntimeException($errstr, $errno);
             });
             gzdecode($body);
@@ -90,14 +90,14 @@ class RequestCompressionMiddlewareTest extends TestCase
         $list->before(
             'request-compression',
             'getBodySize',
-            Middleware::tap(function($cmd, $req) use ($minSize, $expectedBodySize) {
+            Middleware::tap(function($cmd, $req) use ($minSize, $expectedBodySize): void {
                 $bodySize = $req->getBody()->getSize();
                 $this->assertEquals($expectedBodySize, $bodySize);
                 $this->assertGreaterThanOrEqual($minSize, $bodySize);
             })
         );
 
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertNotFalse(gzdecode($body));
             $this->assertEquals(
@@ -119,7 +119,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(1);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertNotFalse(gzdecode($body));
             $this->assertEquals(
@@ -141,11 +141,11 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertEmpty($req->getHeader('content-encoding'));
             $this->expectException(\RuntimeException::class);
-            set_error_handler(function ($errno, $errstr) {
+            set_error_handler(function ($errno, $errstr): void {
                 throw new \RuntimeException($errstr, $errno);
             });
             gzdecode($body);
@@ -169,11 +169,11 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertEmpty($req->getHeader('content-encoding'));
             $this->expectException(\RuntimeException::class);
-            set_error_handler(function ($errno, $errstr) {
+            set_error_handler(function ($errno, $errstr): void {
                 throw new \RuntimeException($errstr, $errno);
             });
             gzdecode($body);
