@@ -135,8 +135,7 @@ class SessionHandlerTest extends TestCase
 
     public function testCreatesSessionId()
     {
-        $connection = $this->getMockBuilder(SessionConnectionInterface::class)
-            ->getMock();
+        $connection = $this->createMock(SessionConnectionInterface::class);
         $sh = new SessionHandler($connection);
 
         $this->assertMatchesRegularExpression('/^[a-zA-Z0-9,-]+$/', $sh->create_sid());

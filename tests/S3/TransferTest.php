@@ -562,7 +562,7 @@ class TransferTest extends TestCase
                         && $args['Key'] === $expectedKey;
                 })
             )
-            ->willReturn($this->getMockBuilder(CommandInterface::class)->getMock());
+            ->willReturn($this->createMock(CommandInterface::class));
 
         (new Transfer($s3, __DIR__, 's3://bare-bucket'))
             ->transfer();
@@ -588,7 +588,7 @@ class TransferTest extends TestCase
                         && realpath(__DIR__ . '/' . $args['Key']) === realpath($args['SourceFile']);
                 })
             )
-            ->willReturn($this->getMockBuilder(CommandInterface::class)->getMock());
+            ->willReturn($this->createMock(CommandInterface::class));
 
         $uploader = new Transfer($s3, new \ArrayIterator($justThisFile), 's3://bucket', [
             'base_dir' => __DIR__,
@@ -611,7 +611,7 @@ class TransferTest extends TestCase
                         && $args['Key'] === 'path/to/key';
                 })
             )
-            ->willReturn($this->getMockBuilder(CommandInterface::class)->getMock());
+            ->willReturn($this->createMock(CommandInterface::class));
 
         $downloader = new Transfer($s3, $justOneFile, sys_get_temp_dir() . '/downloads', [
             'base_dir' => 's3://bucket/path',
@@ -744,12 +744,8 @@ class TransferTest extends TestCase
     /** @return S3Client|\PHPUnit_Framework_MockObject_MockObject */
     private function getMockS3Client()
     {
-        $mockClient =  $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockHandler = $this->getMockBuilder(HandlerList::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient =  $this->createMock(S3Client::class);
+        $mockHandler = $this->createMock(HandlerList::class);
         $mockClient->method('getHandlerList')
             ->willReturn($mockHandler);
 

@@ -67,9 +67,7 @@ class LogRecordIteratorTest extends TestCase
 
     public function testIteratorBehavesCorrectlyBeforeRewind()
     {
-        $logFileReader = $this->getMockBuilder(LogFileReader::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $logFileReader = $this->createMock(LogFileReader::class);
         $logFileIterator = new \ArrayIterator;
         $records = new LogRecordIterator($logFileReader, $logFileIterator);
         $this->assertNull($records->key());

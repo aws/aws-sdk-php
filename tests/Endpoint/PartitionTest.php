@@ -604,9 +604,7 @@ class PartitionTest extends TestCase
     {
         $fipsConfig = null;
         if ($useFipsConfig) {
-            $fipsConfig = $this->getMockBuilder(UseFipsEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $fipsConfig = $this->createMock(UseFipsEndpoint\Configuration::class);
             $fipsConfig->expects($this->any())
                 ->method('isUseFipsEndpoint')
                 ->willReturn(true);
@@ -614,9 +612,7 @@ class PartitionTest extends TestCase
 
         $dualstackConfig = null;
         if ($useDualstackConfig) {
-            $dualstackConfig = $this->getMockBuilder(UseDualstackEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $dualstackConfig = $this->createMock(UseDualstackEndpoint\Configuration::class);
             $dualstackConfig->expects($this->any())
                 ->method('isUseDualstackEndpoint')
                 ->willReturn(true);
@@ -754,9 +750,7 @@ class PartitionTest extends TestCase
     {
         $fipsConfig = null;
         if ($useFipsConfig) {
-            $fipsConfig = $this->getMockBuilder(UseFipsEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $fipsConfig = $this->createMock(UseFipsEndpoint\Configuration::class);
             $fipsConfig->expects($this->any())
                 ->method('isUseFipsEndpoint')
                 ->willReturn(true);
@@ -764,9 +758,7 @@ class PartitionTest extends TestCase
 
         $dualstackConfig = null;
         if ($useDualstackConfig) {
-            $dualstackConfig = $this->getMockBuilder(UseDualstackEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $dualstackConfig = $this->createMock(UseDualstackEndpoint\Configuration::class);
             $dualstackConfig->expects($this->any())
                 ->method('isUseDualstackEndpoint')
                 ->willReturn(true);

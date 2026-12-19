@@ -12,7 +12,7 @@ class DoctrineCacheAdapterTest extends TestCase
 {
     public function testProxiesCallsToDoctrine()
     {
-        $wrappedCache = $this->getMockBuilder(Cache::class)->getMock();
+        $wrappedCache = $this->createMock(Cache::class);
 
         $wrappedCache->expects($this->once())
             ->method('fetch')
@@ -35,7 +35,7 @@ class DoctrineCacheAdapterTest extends TestCase
 
     public function testAdaptsCacheToAwsAndDoctrine()
     {
-        $wrappedCache = $this->getMockBuilder(Cache::class)->getMock();
+        $wrappedCache = $this->createMock(Cache::class);
         $cache = new DoctrineCacheAdapter($wrappedCache);
 
         $this->assertInstanceOf(Cache::class, $cache);

@@ -24,8 +24,8 @@ class RetryableMalformedResponseParserTest extends TestCase
         );
 
         $instance(
-            $this->getMockBuilder(CommandInterface::class)->getMock(),
-            $this->getMockBuilder(ResponseInterface::class)->getMock()
+            $this->createMock(CommandInterface::class),
+            $this->createMock(ResponseInterface::class)
         );
     }
 }

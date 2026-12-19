@@ -84,9 +84,7 @@ class WaiterTest extends TestCase
 
                 return new RejectedPromise([
                     'connection_error' => true,
-                    'exception' => $this->getMockBuilder(ConnectException::class)
-                        ->disableOriginalConstructor()
-                        ->getMock(),
+                    'exception' => $this->createMock(ConnectException::class),
                     'response' => null,
                 ]);
             },
@@ -459,7 +457,7 @@ class WaiterTest extends TestCase
     {
         if (is_string($data)) {
             return new AwsException('ERROR',
-                $this->getMockBuilder(CommandInterface::class)->getMock(),
+                $this->createMock(CommandInterface::class),
                 [
                     'code'   => $data,
                     'result' => new Result(['@metadata' => ['statusCode' => 200]])
