@@ -1046,8 +1046,9 @@ EOT
             return function (CommandInterface $command, ?RequestInterface $request = null)
             use ($handler, $isFlagPresent, &$called) {
                 $called = true;
-                $this->assertTrue(
-                    ($command['@http']['stream'] ?? false) === $isFlagPresent,
+                $this->assertSame(
+                    $isFlagPresent,
+                    $command['@http']['stream'] ?? false
                 );
 
                 return $handler($command, $request);
