@@ -1039,4 +1039,121 @@ class RestXmlSerializerTest extends TestCase
             (string) $request->getBody()
         );
     }
+
+    public static function inventoryEncryptionProvider(): array
+    {
+        return [
+            'SSE-KMS' => [
+                ['SSEKMS' => ['KeyId' => 'key-id']],
+                '<Encryption><SSE-KMS><KeyId>key-id</KeyId></SSE-KMS></Encryption>',
+                '<SSEKMS>',
+            ],
+            'SSE-S3' => [
+                ['SSES3' => []],
+                '<Encryption><SSE-S3/></Encryption>',
+                '<SSES3',
+            ],
+        ];
+    }
+
+    #[DataProvider('inventoryEncryptionProvider')]
+    public function testSerializesMemberLocationNameOverTargetLocationName(
+        array $encryption,
+        string $expected,
+        string $unexpected
+    ) {
+        // The members of InventoryEncryption name their elements, and their
+        // target structures carry the same names at the structure level.
+        $request = $this->getRequest('PutBucketInventoryConfiguration', [
+            'Bucket' => 'foo',
+            'Id' => 'inventory-id',
+            'InventoryConfiguration' => [
+                'Destination' => [
+                    'S3BucketDestination' => [
+                        'Bucket' => 'arn:aws:s3:::destination',
+                        'Format' => 'CSV',
+                        'Encryption' => $encryption,
+                    ],
+                ],
+                'IsEnabled' => true,
+                'Id' => 'inventory-id',
+                'IncludedObjectVersions' => 'All',
+                'Schedule' => ['Frequency' => 'Daily'],
+            ],
+        ]);
+
+        $body = (string) $request->getBody();
+        $this->assertStringContainsString($expected, $body);
+        $this->assertStringNotContainsString($unexpected, $body);
+    }
+
+    public function testSerializesUnionMemberLocationName()
+    {
+        $request = $this->getRequest('UpdateObjectEncryption', [
+            'Bucket' => 'foo',
+            'Key' => 'bar',
+            'ObjectEncryption' => [
+                'SSEKMS' => ['KMSKeyArn' => 'arn:aws:kms:us-east-1:111122223333:key/k'],
+            ],
+        ]);
+
+        $body = (string) $request->getBody();
+        $this->assertStringContainsString(
+            '<SSE-KMS><KMSKeyArn>arn:aws:kms:us-east-1:111122223333:key/k</KMSKeyArn></SSE-KMS>',
+            $body
+        );
+        $this->assertStringNotContainsString('<SSEKMS>', $body);
+    }
+
+    public function testMemberWithoutLocationNameKeepsMemberName()
+    {
+        // A member with no locationName of its own is written with its member
+        // name, also when its target structure has a locationName.
+        $service = new Service(
+            [
+                'metadata' => ['protocol' => 'rest-xml'],
+                'operations' => [
+                    'PutThing' => [
+                        'http' => ['method' => 'PUT', 'requestUri' => '/'],
+                        'input' => ['shape' => 'PutThingInput'],
+                    ],
+                ],
+                'shapes' => [
+                    'PutThingInput' => [
+                        'type' => 'structure',
+                        'members' => [
+                            'Thing' => ['shape' => 'Thing'],
+                        ],
+                        'payload' => 'Thing',
+                    ],
+                    'Thing' => [
+                        'type' => 'structure',
+                        'members' => [
+                            'Filter' => ['shape' => 'Filter'],
+                            'Named' => ['shape' => 'Filter', 'locationName' => 'NamedFilter'],
+                        ],
+                    ],
+                    'Filter' => [
+                        'type' => 'structure',
+                        'members' => ['Value' => ['shape' => 'String']],
+                        'locationName' => 'TargetFilter',
+                    ],
+                    'String' => ['type' => 'string'],
+                ],
+            ],
+            function () {}
+        );
+        $serializer = new RestXmlSerializer($service, 'http://foo.com');
+        $request = $serializer(new Command('PutThing', [
+            'Thing' => [
+                'Filter' => ['Value' => 'a'],
+                'Named' => ['Value' => 'b'],
+            ],
+        ]));
+
+        $body = (string) $request->getBody();
+        $this->assertStringContainsString('<Filter><Value>a</Value></Filter>', $body);
+        $this->assertStringContainsString('<NamedFilter><Value>b</Value></NamedFilter>', $body);
+        $this->assertStringNotContainsString('TargetFilter', $body);
+    }
 }

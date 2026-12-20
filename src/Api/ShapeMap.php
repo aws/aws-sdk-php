@@ -83,8 +83,12 @@ class ShapeMap implements \ArrayAccess
         $shapeDefinition = $this->definitions[$shape];
         $definition = $shapeRef + $shapeDefinition;
         // Property to know whether the locationName was set at member level
-        // or the structure level.
-        if (isset($shapeDefinition['locationName'])) {
+        // or the structure level. A locationName on the member reference
+        // takes precedence, so the flag is set only when the reference has
+        // none of its own.
+        if (isset($shapeDefinition['locationName'])
+            && !isset($shapeRef['locationName'])
+        ) {
             $definition['locationNameAtStructureLevel'] = true;
         }
 
