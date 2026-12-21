@@ -270,7 +270,7 @@ class ClientSideMonitoringContext
 
     private function compareMonitoringEvents($expected, $actual)
     {
-        Assert::assertSame(count($expected), count($actual));
+        Assert::assertCount(count($expected), $actual);
         foreach ($expected as $index => $expectedEvent) {
             $actualEvent = $actual[$index];
             foreach ($expectedEvent as $key => $value) {
@@ -282,7 +282,7 @@ class ClientSideMonitoringContext
                 array_keys($this->testData['defaults']['optionalEventFields'][$actualEvent['Type']])
             );
             foreach ($actualEvent as $key => $value) {
-                Assert::assertTrue(in_array($key, $allowedFields));
+                Assert::assertContainsEquals($key, $allowedFields);
                 if (in_array($key, $this->testData['defaults']['optionalEventFields'][$actualEvent['Type']])) {
                     $this->validateEventValue(
                         $this->testData['defaults']['optionalEventFields'][$actualEvent['Type']],

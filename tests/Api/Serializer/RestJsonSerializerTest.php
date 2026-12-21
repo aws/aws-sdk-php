@@ -600,7 +600,7 @@ class RestJsonSerializerTest extends TestCase
         $serializer = new RestJsonSerializer($service, $endpoint);
         $request = $serializer($command);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "Endpoint Resolution - {$description}"
@@ -624,7 +624,7 @@ class RestJsonSerializerTest extends TestCase
         $endpointV2 = new RulesetEndpoint($endpoint);
         $request = $serializer($command, $endpointV2);
 
-        $this->assertEquals(
+        $this->assertSame(
             $expected,
             (string) $request->getUri(),
             "Endpoint V2 Resolution - {$description}"

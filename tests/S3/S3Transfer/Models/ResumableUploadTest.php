@@ -61,7 +61,7 @@ final class ResumableUploadTest extends TestCase
         $upload = $this->createResumableUpload([
             'resumeFilePath' => $path,
         ]);
-        $this->assertEquals($path, $upload->getResumeFilePath());
+        $this->assertSame($path, $upload->getResumeFilePath());
     }
 
     public function testGetters(): void
@@ -75,14 +75,14 @@ final class ResumableUploadTest extends TestCase
             'isFullObjectChecksum' => true,
         ]);
 
-        $this->assertEquals('uid-123', $upload->getUploadId());
+        $this->assertSame('uid-123', $upload->getUploadId());
         $this->assertEquals(
             [1 => ['PartNumber' => 1, 'ETag' => 'e1']],
             $upload->getPartsCompleted()
         );
-        $this->assertEquals('/data/file.bin', $upload->getSource());
-        $this->assertEquals(9999, $upload->getObjectSize());
-        $this->assertEquals(1024, $upload->getPartSize());
+        $this->assertSame('/data/file.bin', $upload->getSource());
+        $this->assertSame(9999, $upload->getObjectSize());
+        $this->assertSame(1024, $upload->getPartSize());
         $this->assertTrue($upload->isFullObjectChecksum());
     }
 
@@ -91,8 +91,8 @@ final class ResumableUploadTest extends TestCase
         $upload = $this->createResumableUpload([
             'requestArgs' => ['Bucket' => 'b', 'Key' => 'k'],
         ]);
-        $this->assertEquals('b', $upload->getBucket());
-        $this->assertEquals('k', $upload->getKey());
+        $this->assertSame('b', $upload->getBucket());
+        $this->assertSame('k', $upload->getKey());
     }
 
     public function testGetConfigAndRequestArgs(): void

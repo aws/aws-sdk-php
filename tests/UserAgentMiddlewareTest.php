@@ -150,7 +150,7 @@ class UserAgentMiddlewareTest extends TestCase
             $userAgent = $request->getHeaderLine('User-Agent');
             $userAgentValues = explode(' ', $userAgent);
 
-            $this->assertTrue(in_array($expected, $userAgentValues));
+            $this->assertContainsEquals($expected, $userAgentValues);
         });
         $request = new Request('post', 'foo', [], 'buzz');
         $middleware(new Command('buzz'), $request);
@@ -262,8 +262,8 @@ class UserAgentMiddlewareTest extends TestCase
             $userAgent = $request->getHeaderLine('User-Agent');
             $pattern = "aws-sdk-php/" . Sdk::VERSION;
 
-            $this->assertTrue(
-                substr($userAgent, 0, strlen($pattern)) === $pattern
+            $this->assertSame(
+                $pattern, substr($userAgent, 0, strlen($pattern))
             );
         });
         $request = new Request('post', 'foo', [], 'buzz');
@@ -282,7 +282,7 @@ class UserAgentMiddlewareTest extends TestCase
             'http_handler' => function (RequestInterface $request) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(in_array(MetricsBuilder::WAITER, $metrics));
+                $this->assertContainsEquals(MetricsBuilder::WAITER, $metrics);
 
                 return new Response();
             }
@@ -303,9 +303,7 @@ class UserAgentMiddlewareTest extends TestCase
             'http_handler' => function (RequestInterface $request) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::PAGINATOR, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::PAGINATOR, $metrics);
 
                 return new Response();
             }
@@ -335,9 +333,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) use($expectedMetric) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array($expectedMetric, $metrics)
-                );
+                $this->assertContainsEquals($expectedMetric, $metrics);
 
                 return new Response();
             }
@@ -382,9 +378,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::S3_TRANSFER, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER, $metrics);
 
                 return new Response();
             }
@@ -429,9 +423,7 @@ class UserAgentMiddlewareTest extends TestCase
 
                     $metrics = $this->getMetricsAsArray($request);
 
-                    $this->assertTrue(
-                        in_array(MetricsBuilder::S3_CRYPTO_V2, $metrics)
-                    );
+                    $this->assertContainsEquals(MetricsBuilder::S3_CRYPTO_V2, $metrics);
 
                     return new Result([
                         'Body' => 'This is a test body'
@@ -507,9 +499,7 @@ class UserAgentMiddlewareTest extends TestCase
 
                     $metrics = $this->getMetricsAsArray($request);
 
-                    $this->assertTrue(
-                        in_array(MetricsBuilder::S3_CRYPTO_V2, $metrics)
-                    );
+                    $this->assertContainsEquals(MetricsBuilder::S3_CRYPTO_V2, $metrics);
 
                     return new Result([
                         'Body' => 'This is a test body'
@@ -577,9 +567,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::S3_EXPRESS_BUCKET, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_EXPRESS_BUCKET, $metrics);
 
                 return new Response();
             }
@@ -606,9 +594,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::SIGV4A_SIGNING, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::SIGV4A_SIGNING, $metrics);
 
                 return new Response();
             }
@@ -630,9 +616,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::GZIP_REQUEST_COMPRESSION, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::GZIP_REQUEST_COMPRESSION, $metrics);
 
                 return new Response(
                     200,
@@ -669,9 +653,7 @@ class UserAgentMiddlewareTest extends TestCase
                 ) {
                     $metrics = $this->getMetricsAsArray($request);
 
-                    $this->assertTrue(
-                        in_array(MetricsBuilder::RESOLVED_ACCOUNT_ID, $metrics)
-                    );
+                    $this->assertContainsEquals(MetricsBuilder::RESOLVED_ACCOUNT_ID, $metrics);
 
                     return new Response(
                         200,
@@ -711,9 +693,7 @@ class UserAgentMiddlewareTest extends TestCase
                     ) use ($metric) {
                         $metrics = $this->getMetricsAsArray($request);
 
-                        $this->assertTrue(
-                            in_array($metric, $metrics)
-                        );
+                        $this->assertContainsEquals($metric, $metrics);
 
                         return new Response(
                             200,
@@ -748,9 +728,7 @@ class UserAgentMiddlewareTest extends TestCase
                 ) {
                     $metrics = $this->getMetricsAsArray($request);
 
-                    $this->assertTrue(
-                        in_array(MetricsBuilder::ACCOUNT_ID_ENDPOINT, $metrics)
-                    );
+                    $this->assertContainsEquals(MetricsBuilder::ACCOUNT_ID_ENDPOINT, $metrics);
 
                     return new Response(
                         200,
@@ -846,9 +824,7 @@ class UserAgentMiddlewareTest extends TestCase
                 use ($checksumMetric) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array($checksumMetric, $metrics)
-                );
+                $this->assertContainsEquals($checksumMetric, $metrics);
 
                 return new Response(
                     200,
@@ -917,9 +893,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_CODE, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_CODE, $metrics);
 
                 return new Response(
                     200
@@ -958,12 +932,8 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_COGNITO, $metrics)
-                );
-                $this->assertFalse(
-                    in_array(MetricsBuilder::CREDENTIALS_CODE, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_COGNITO, $metrics);
+                $this->assertNotContainsEquals(MetricsBuilder::CREDENTIALS_CODE, $metrics);
 
                 return new Response(
                     200
@@ -989,9 +959,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_ENV_VARS, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_ENV_VARS, $metrics);
 
                 return new Response(
                     200
@@ -1051,12 +1019,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(
-                        MetricsBuilder::CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN,
-                        $metrics
-                    )
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN, $metrics);
 
                 return new Response(
                     200
@@ -1100,9 +1063,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_STS_ASSUME_ROLE, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_STS_ASSUME_ROLE, $metrics);
 
                 return new Response(
                     200
@@ -1148,9 +1109,7 @@ class UserAgentMiddlewareTest extends TestCase
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_STS_ASSUME_ROLE_WEB_ID, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_STS_ASSUME_ROLE_WEB_ID, $metrics);
 
                 return new Response(
                     200
@@ -1216,12 +1175,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(
-                        MetricsBuilder::CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN,
-                        $metrics
-                    )
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_STS_WEB_ID_TOKEN, $metrics);
 
                 return new Response(
                     200
@@ -1259,9 +1213,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_PROFILE, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE, $metrics);
 
                 return new Response(
                     200
@@ -1289,9 +1241,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_IMDS, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_IMDS, $metrics);
 
                 return new Response(
                     200
@@ -1361,9 +1311,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_HTTP, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_HTTP, $metrics);
 
                 return new Response(
                     200
@@ -1424,10 +1372,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_PROFILE_PROCESS,
-                        $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_PROCESS, $metrics);
 
                 return new Response(
                     200
@@ -1510,9 +1455,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_PROFILE_SSO, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_SSO, $metrics);
 
                 return new Response(
                     200
@@ -1590,10 +1533,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::CREDENTIALS_PROFILE_SSO_LEGACY,
-                        $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::CREDENTIALS_PROFILE_SSO_LEGACY, $metrics);
 
                 return new Response(
                     200
@@ -1623,9 +1563,7 @@ EOF;
                 use ($checksumCalculationMetric) {
                     $metrics = $this->getMetricsAsArray($request);
 
-                    $this->assertTrue(
-                        in_array($checksumCalculationMetric, $metrics)
-                    );
+                    $this->assertContainsEquals($checksumCalculationMetric, $metrics);
 
                     return new Response(
                         200,
@@ -1663,9 +1601,7 @@ EOF;
                 use ($checksumCalculationMetric) {
                     $metrics = $this->getMetricsAsArray($request);
 
-                    $this->assertTrue(
-                        in_array($checksumCalculationMetric, $metrics)
-                    );
+                    $this->assertContainsEquals($checksumCalculationMetric, $metrics);
 
                     return new Response(
                         200,
@@ -1697,9 +1633,7 @@ EOF;
             ) {
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::S3_TRANSFER, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER, $metrics);
 
                 return new Response();
             }
@@ -1745,16 +1679,9 @@ EOF;
                 $called = true;
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::S3_TRANSFER, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER, $metrics);
 
-                $this->assertTrue(
-                    in_array(
-                        MetricsBuilder::S3_TRANSFER_UPLOAD_DIRECTORY,
-                        $metrics
-                    )
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER_UPLOAD_DIRECTORY, $metrics);
 
                 return new Response();
             }
@@ -1825,16 +1752,9 @@ EOF;
                 $called = true;
                 $metrics = $this->getMetricsAsArray($request);
 
-                $this->assertTrue(
-                    in_array(MetricsBuilder::S3_TRANSFER, $metrics)
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER, $metrics);
 
-                $this->assertTrue(
-                    in_array(
-                        MetricsBuilder::S3_TRANSFER_DOWNLOAD_DIRECTORY,
-                        $metrics
-                    )
-                );
+                $this->assertContainsEquals(MetricsBuilder::S3_TRANSFER_DOWNLOAD_DIRECTORY, $metrics);
 
                 return new Response();
             }

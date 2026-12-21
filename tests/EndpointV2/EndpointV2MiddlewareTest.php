@@ -92,16 +92,10 @@ class EndpointV2MiddlewareTest extends TestCase
 
     public function testInvalidAuthSchemeThrows()
     {
-        $mockedEndpointProvider = $this->getMockBuilder(EndpointProviderV2::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint) {},
-            $mockedEndpointProvider,
-            $this->getMockBuilder(Service::class)
-                ->disableOriginalConstructor()
-                ->getMock(),
+            $this->createMock(EndpointProviderV2::class),
+            $this->createMock(Service::class),
             []
         );
 
@@ -124,16 +118,10 @@ class EndpointV2MiddlewareTest extends TestCase
             $this->markTestSkipped();
         }
 
-        $mockedEndpointProvider = $this->getMockBuilder(EndpointProviderV2::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint) {},
-            $mockedEndpointProvider,
-            $this->getMockBuilder(Service::class)
-                ->disableOriginalConstructor()
-                ->getMock(),
+            $this->createMock(EndpointProviderV2::class),
+            $this->createMock(Service::class),
             []
         );
 
@@ -168,16 +156,10 @@ class EndpointV2MiddlewareTest extends TestCase
             . ' but the client currently supports `sigv4`, `none`, `bearer`, `sigv4-s3express`.'
         );
 
-        $mockedEndpointProvider = $this->getMockBuilder(EndpointProviderV2::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint) {},
-            $mockedEndpointProvider,
-            $this->getMockBuilder(Service::class)
-                ->disableOriginalConstructor()
-                ->getMock(),
+            $this->createMock(EndpointProviderV2::class),
+            $this->createMock(Service::class),
             []
         );
 
@@ -196,16 +178,12 @@ class EndpointV2MiddlewareTest extends TestCase
     {
         $endpointProvider = 'invalid';
         if ($validEndpointProvider) {
-            $endpointProvider = $this->getMockBuilder(EndpointProviderV2::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $endpointProvider = $this->createMock(EndpointProviderV2::class);
         }
 
         $api = 'invalid';
         if ($validApi) {
-            $api = $this->getMockBuilder(Service::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $api = $this->createMock(Service::class);
         }
 
         $this->expectException(\TypeError::class);
@@ -247,11 +225,9 @@ class EndpointV2MiddlewareTest extends TestCase
         $this->expectException(\TypeError::class);
 
         $nextHandler = function ($command, $endpoint) {};
-        $endpointProvider = $this->getMockBuilder(EndpointProviderV2::class)->getMock();
-        $api = $this->getMockBuilder(Service::class)->getMock();
         $args = [];
 
-        $middleware = new EndpointV2Middleware($nextHandler, $endpointProvider, $api, $args);
+        $middleware = new EndpointV2Middleware($nextHandler, $this->createMock(EndpointProviderV2::class), $this->createMock(Service::class), $args);
         $middleware('not_a_command');
     }
 }

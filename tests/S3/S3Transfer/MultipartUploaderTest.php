@@ -56,9 +56,7 @@ final class MultipartUploaderTest extends TestCase
         array $expected
     ): void
     {
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             -> willReturnCallback(function ($command) use ($expected)
             {
@@ -397,9 +395,9 @@ EOF;
         $noOfListeners = 3;
         $listeners = [];
         for ($i = 0; $i < $noOfListeners; $i++) {
-            $listener = $this->getMockBuilder(
+            $listener = $this->createMock(
                 AbstractTransferListener::class
-            )->getMock();
+            );
             $listener->method('bytesTransferred')->willReturn(true);
             $listener->expects($this->once())->method('transferInitiated');
             $listener->expects($this->atLeastOnce())->method('bytesTransferred');
@@ -409,9 +407,7 @@ EOF;
 
         $listenerNotifier = new TransferListenerNotifier($listeners);
 
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command) {
                 if ($command->getName() === 'CreateMultipartUpload') {
@@ -464,9 +460,7 @@ EOF;
             'UploadPart' => false,
             'CompleteMultipartUpload' => false,
         ];
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command) use (&$operationsCalled) {
                 $operationsCalled[$command->getName()] = true;
@@ -644,9 +638,7 @@ EOF;
         $this->expectExceptionMessage('Upload failed');
         $abortMultipartCalled = false;
         $abortMultipartCalledTimes = 0;
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command)
             use (&$abortMultipartCalled, &$abortMultipartCalledTimes) {
@@ -700,8 +692,8 @@ EOF;
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage('Upload failed');
 
-        $listener1 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
-        $listener2 = $this->getMockBuilder(AbstractTransferListener::class)->getMock();
+        $listener1 = $this->createMock(AbstractTransferListener::class);
+        $listener2 = $this->createMock(AbstractTransferListener::class);
 
         $listener1->expects($this->once())->method('transferInitiated');
         $listener1->expects($this->once())->method('transferFail');
@@ -711,9 +703,7 @@ EOF;
 
         $listenerNotifier = new TransferListenerNotifier([$listener1, $listener2]);
 
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command) {
                 if ($command->getName() === 'CreateMultipartUpload') {
@@ -756,9 +746,7 @@ EOF;
     {
         $listenerNotifier = new TransferListenerNotifier([]);
 
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command) {
                 if ($command->getName() === 'CreateMultipartUpload') {
@@ -886,9 +874,7 @@ EOF;
                 $calledCommands,
                 "Expected input arguments should not be empty"
             );
-            $s3Client = $this->getMockBuilder(S3Client::class)
-                ->disableOriginalConstructor()
-                ->getMock();
+            $s3Client = $this->createMock(S3Client::class);
             $s3Client->method(
                 'getCommand'
             )->willReturnCallback(
@@ -1273,9 +1259,7 @@ EOF;
         $sourceFile = $this->tempDir . 'upload.txt';
         file_put_contents($sourceFile, str_repeat('a', 10485760));
 
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $callCount = 0;
         $mockClient->method('executeAsync')
@@ -1318,9 +1302,7 @@ EOF;
         $customResumePath = $this->tempDir . 'custom-resume.resume';
         file_put_contents($sourceFile, str_repeat('a', 10485760));
 
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $callCount = 0;
         $mockClient->method('executeAsync')
@@ -1365,9 +1347,7 @@ EOF;
         $sourceFile = $this->tempDir . 'upload.txt';
         file_put_contents($sourceFile, str_repeat('a', 10485760));
 
-        $mockClient = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockClient = $this->createMock(S3Client::class);
 
         $mockClient->method('executeAsync')
             ->willReturnCallback(function ($command) {
@@ -1417,9 +1397,7 @@ EOF;
 
         $abortMultipartCalled = false;
         $abortMultipartCalledTimes = 0;
-        $s3Client = $this->getMockBuilder(S3Client::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $s3Client = $this->createMock(S3Client::class);
         $s3Client->method('executeAsync')
             ->willReturnCallback(function ($command)
             use (&$abortMultipartCalled, &$abortMultipartCalledTimes) {

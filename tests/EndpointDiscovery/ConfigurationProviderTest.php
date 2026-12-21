@@ -388,7 +388,7 @@ EOT;
         $cacheBuilder = $this->getMockBuilder(CacheInterface::class);
         $cacheBuilder->onlyMethods(['get', 'set', 'remove']);
         $cache = $cacheBuilder->getMock();
-        $cache->expects($this->any())
+        $cache
             ->method('get')
             ->with(ConfigurationProvider::$cacheKey)
             ->willReturn($expected);

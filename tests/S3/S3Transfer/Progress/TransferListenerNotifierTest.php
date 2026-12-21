@@ -12,16 +12,11 @@ final class TransferListenerNotifierTest extends TestCase
 {
     public function testListenerNotifier(): void {
         $listeners = [
-            $this->getMockBuilder(AbstractTransferListener::class)
-                ->getMock(),
-            $this->getMockBuilder(AbstractTransferListener::class)
-                ->getMock(),
-            $this->getMockBuilder(AbstractTransferListener::class)
-                ->getMock(),
-            $this->getMockBuilder(AbstractTransferListener::class)
-                ->getMock(),
-            $this->getMockBuilder(AbstractTransferListener::class)
-                ->getMock(),
+            $this->createMock(AbstractTransferListener::class),
+            $this->createMock(AbstractTransferListener::class),
+            $this->createMock(AbstractTransferListener::class),
+            $this->createMock(AbstractTransferListener::class),
+            $this->createMock(AbstractTransferListener::class),
         ];
         foreach ($listeners as $listener) {
             $listener->expects($this->once())->method('transferInitiated');

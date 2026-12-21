@@ -46,22 +46,22 @@ class SessionHandlerTest extends TestCase
             true,
             array('getDataAttribute', 'getSessionLifetimeAttribute')
         );
-        $connection->expects($this->any())
+        $connection
             ->method('getDataAttribute')
             ->willReturn('data');
-        $connection->expects($this->any())
+        $connection
             ->method('getSessionLifetimeAttribute')
             ->willReturn('expires');
-        $connection->expects($this->any())
+        $connection
             ->method('read')
             ->willReturn([
                 'expires' => time() - 1000,
                 'data' => ['fizz' => 'buzz']
             ]);
-        $connection->expects($this->any())
+        $connection
             ->method('write')
             ->willReturnOnConsecutiveCalls(false, true);
-        $connection->expects($this->any())
+        $connection
             ->method('delete')
             ->willReturn(true);
 
@@ -83,14 +83,14 @@ class SessionHandlerTest extends TestCase
             true,
             array('getDataAttribute', 'getSessionLifetimeAttribute')
         );
-        $connection->expects($this->any())
+        $connection
             ->method('write')
             ->willReturn( true);
         $connection->expects($this->once())
             ->method('read')
             ->withAnyParameters('test')
             ->willReturn('test');
-        $connection->expects($this->any())
+        $connection
             ->method('getDataAttribute')
             ->willReturn('data');
 
@@ -112,16 +112,16 @@ class SessionHandlerTest extends TestCase
             true,
             array('getDataAttribute', 'getSessionLifetimeAttribute')
         );
-        $connection->expects($this->any())
+        $connection
             ->method('getDataAttribute')
             ->willReturn('data');
-        $connection->expects($this->any())
+        $connection
             ->method('getSessionLifetimeAttribute')
             ->willReturn('expires');
-        $connection->expects($this->any())
+        $connection
             ->method('write')
             ->willReturn( true);
-        $connection->expects($this->any())
+        $connection
             ->method('read')
             ->willReturn( ['expires' => time() + 1000, 'data' => 'serializedData']);
         $sh = new SessionHandler($connection);
@@ -135,9 +135,7 @@ class SessionHandlerTest extends TestCase
 
     public function testCreatesSessionId()
     {
-        $connection = $this->getMockBuilder(SessionConnectionInterface::class)
-            ->getMock();
-        $sh = new SessionHandler($connection);
+        $sh = new SessionHandler($this->createMock(SessionConnectionInterface::class));
 
         $this->assertMatchesRegularExpression('/^[a-zA-Z0-9,-]+$/', $sh->create_sid());
         $this->assertNotSame($sh->create_sid(), $sh->create_sid());

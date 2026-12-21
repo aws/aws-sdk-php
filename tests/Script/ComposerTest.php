@@ -116,12 +116,10 @@ class ComposerTest extends TestCase
                 'Removal failed after several attempts. Last error: Simulated Exception'
             );
         }
-        $filesystem = $this->getMockBuilder(Filesystem::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $filesystem = $this->createMock(Filesystem::class);
 
         $calls = 0;
-        $filesystem->expects($this->any())
+        $filesystem
             ->method('remove')
             ->willReturnCallback(function () use ($success, &$writeCalls, &$calls) {
                 if ($success && $calls >= ($writeCalls - 1)) {
@@ -132,7 +130,7 @@ class ComposerTest extends TestCase
 
                 throw new IOException('Simulated Exception');
             });
-        $filesystem->expects($this->any())
+        $filesystem
             ->method('exists')
             ->willReturn(true);
 
@@ -177,41 +175,31 @@ class ComposerTest extends TestCase
         $message = null,
         $writeCalls = 0
     ) {
-        $mockPackage = $this->getMockBuilder('Composer\Package\RootPackage')
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockPackage->expects($this->any())
+        $mockPackage = $this->createMock('Composer\Package\RootPackage');
+        $mockPackage
             ->method('getExtra')
             ->willReturn(['aws/aws-sdk-php' => $servicesToKeep]);
 
-        $mockConfig = $this->getMockBuilder('Composer\Config')
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockConfig->expects($this->any())
+        $mockConfig = $this->createMock('Composer\Config');
+        $mockConfig
             ->method('get')
             ->willReturn($vendorDir);
 
-        $mockComposer = $this->getMockBuilder('Composer\Composer')
-        ->disableOriginalConstructor()
-        ->getMock();
-        $mockComposer->expects($this->any())
+        $mockComposer = $this->createMock('Composer\Composer');
+        $mockComposer
             ->method('getPackage')
             ->willReturn($mockPackage);
-        $mockComposer->expects($this->any())
+        $mockComposer
             ->method('getConfig')
             ->willReturn($mockConfig);
 
-        $mockEvent = $this->getMockBuilder('Composer\Script\Event')
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockEvent->expects($this->any())
+        $mockEvent = $this->createMock('Composer\Script\Event');
+        $mockEvent
             ->method('getComposer')
             ->willReturn($mockComposer);
 
         if ($message || $writeCalls) {
-            $mockIO = $this->getMockBuilder('Composer\IO\ConsoleIO')
-                ->disableOriginalConstructor()
-                ->getMock();
+            $mockIO = $this->createMock('Composer\IO\ConsoleIO');
             if ($writeCalls) {
                 $mockIO->expects($this->exactly($writeCalls))
                     ->method('write');
@@ -220,7 +208,7 @@ class ComposerTest extends TestCase
                     ->method('write')
                     ->with($message);
             }
-            $mockEvent->expects($this->any())
+            $mockEvent
                 ->method('getIO')
                 ->willReturn($mockIO);
         }

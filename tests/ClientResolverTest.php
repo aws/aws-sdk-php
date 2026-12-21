@@ -93,8 +93,8 @@ class ClientResolverTest extends TestCase
             'region' => 'us-east-1',
             'version' => 'latest',
         ]);
-        self::assertFalse(isset($c->getConfig()['retries']));
-        self::assertFalse(isset($c->getConfig()['sts_regional_endpoints']));
+        self::assertArrayNotHasKey('retries', $c->getConfig());
+        self::assertArrayNotHasKey('sts_regional_endpoints', $c->getConfig());
     }
 
     public function testAppliesApiProvider()
@@ -141,7 +141,7 @@ class ClientResolverTest extends TestCase
             'use_aws_shared_config_files' => false,
             'version' => 'latest'
         ], new HandlerList());
-        $this->assertSame($conf['use_aws_shared_config_files'], false);
+        $this->assertFalse($conf['use_aws_shared_config_files']);
     }
 
     public function testAppliesEndpointProviderV2()

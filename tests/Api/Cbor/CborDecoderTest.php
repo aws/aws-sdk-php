@@ -116,7 +116,7 @@ class CborDecoderTest extends TestCase
     {
         $result = $this->decoder->decode($cbor);
         if (is_nan($expected)) {
-            $this->assertTrue(is_nan($result));
+            $this->assertNan($result);
         } else {
             $this->assertSame($expected, $result);
         }
@@ -528,7 +528,7 @@ class CborDecoderTest extends TestCase
         
         if (is_float($expected)) {
             if (is_nan($expected)) {
-                $this->assertTrue(is_nan($actual));
+                $this->assertNan($actual);
             } elseif (is_infinite($expected)) {
                 $this->assertEquals($expected, $actual);
             } else {

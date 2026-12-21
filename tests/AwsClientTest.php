@@ -666,7 +666,7 @@ class AwsClientTest extends TestCase
             'region' => 'us-west-2'
         ]);
 
-        $this->assertFalse(isset($client->getConfig()['configured_endpoint_url']));
+        $this->assertArrayNotHasKey('configured_endpoint_url', $client->getConfig());
         $this->assertNull( $client->getClientBuiltIns()['SDK::Endpoint']);
         $this->assertNull($client->getEndpointProviderArgs()['Endpoint']);
 
@@ -1041,8 +1041,9 @@ EOT
             return function (CommandInterface $command, ?RequestInterface $request = null)
             use ($handler, $isFlagPresent, &$called) {
                 $called = true;
-                $this->assertTrue(
-                    ($command['@http']['stream'] ?? false) === $isFlagPresent,
+                $this->assertSame(
+                    $isFlagPresent,
+                    $command['@http']['stream'] ?? false
                 );
 
                 return $handler($command, $request);

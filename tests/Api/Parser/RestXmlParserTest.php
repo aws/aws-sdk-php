@@ -87,7 +87,7 @@ class RestXmlParserTest extends TestCase
             'X-Empty' => ''
         ], '<?xml version="1.0" encoding="UTF-8"?><response/>');
 
-        $command = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $command = $this->createMock(CommandInterface::class);
         $command->method('getName')->willReturn('TestOperation');
 
         $result = $parser($command, $response);
@@ -145,9 +145,9 @@ class RestXmlParserTest extends TestCase
                 Utils::streamFor()
             )
         );
-        $command = $this->getMockBuilder(
+        $command = $this->createMock(
             CommandInterface::class
-        )->getMock();
+        );
         $command->method('getName')->willReturn('TestOperation');
 
         $parser($command, $response);

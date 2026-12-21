@@ -22,11 +22,11 @@ final class DirectoryTransferProgressSnapshotTest extends TestCase
             'some reason'
         );
 
-        $this->assertEquals('upload:/src->bucket/prefix', $snapshot->getIdentifier());
-        $this->assertEquals(500, $snapshot->getTransferredBytes());
-        $this->assertEquals(2000, $snapshot->getTotalBytes());
-        $this->assertEquals(3, $snapshot->getTransferredFiles());
-        $this->assertEquals(10, $snapshot->getTotalFiles());
+        $this->assertSame('upload:/src->bucket/prefix', $snapshot->getIdentifier());
+        $this->assertSame(500, $snapshot->getTransferredBytes());
+        $this->assertSame(2000, $snapshot->getTotalBytes());
+        $this->assertSame(3, $snapshot->getTransferredFiles());
+        $this->assertSame(10, $snapshot->getTotalFiles());
         $this->assertEquals(['status' => 'ok'], $snapshot->getResponse());
         $this->assertEquals('some reason', $snapshot->getReason());
     }
@@ -108,11 +108,11 @@ final class DirectoryTransferProgressSnapshotTest extends TestCase
         // New snapshot has the response
         $this->assertEquals(['status' => 'done'], $withResponse->getResponse());
         // Other fields are preserved
-        $this->assertEquals('id', $withResponse->getIdentifier());
-        $this->assertEquals(10, $withResponse->getTransferredBytes());
-        $this->assertEquals(100, $withResponse->getTotalBytes());
-        $this->assertEquals(1, $withResponse->getTransferredFiles());
-        $this->assertEquals(5, $withResponse->getTotalFiles());
+        $this->assertSame('id', $withResponse->getIdentifier());
+        $this->assertSame(10, $withResponse->getTransferredBytes());
+        $this->assertSame(100, $withResponse->getTotalBytes());
+        $this->assertSame(1, $withResponse->getTransferredFiles());
+        $this->assertSame(5, $withResponse->getTotalFiles());
     }
 
     public function testWithTotals(): void
@@ -124,14 +124,14 @@ final class DirectoryTransferProgressSnapshotTest extends TestCase
         $withTotals = $snapshot->withTotals(200, 10);
 
         // Original unchanged
-        $this->assertEquals(100, $snapshot->getTotalBytes());
-        $this->assertEquals(5, $snapshot->getTotalFiles());
+        $this->assertSame(100, $snapshot->getTotalBytes());
+        $this->assertSame(5, $snapshot->getTotalFiles());
         // New snapshot has updated totals
-        $this->assertEquals(200, $withTotals->getTotalBytes());
-        $this->assertEquals(10, $withTotals->getTotalFiles());
+        $this->assertSame(200, $withTotals->getTotalBytes());
+        $this->assertSame(10, $withTotals->getTotalFiles());
         // Progress preserved
-        $this->assertEquals(50, $withTotals->getTransferredBytes());
-        $this->assertEquals(2, $withTotals->getTransferredFiles());
+        $this->assertSame(50, $withTotals->getTransferredBytes());
+        $this->assertSame(2, $withTotals->getTransferredFiles());
     }
 
     public function testWithProgress(): void
@@ -143,14 +143,14 @@ final class DirectoryTransferProgressSnapshotTest extends TestCase
         $withProgress = $snapshot->withProgress(150, 8);
 
         // Original unchanged
-        $this->assertEquals(50, $snapshot->getTransferredBytes());
-        $this->assertEquals(2, $snapshot->getTransferredFiles());
+        $this->assertSame(50, $snapshot->getTransferredBytes());
+        $this->assertSame(2, $snapshot->getTransferredFiles());
         // New snapshot has updated progress
-        $this->assertEquals(150, $withProgress->getTransferredBytes());
-        $this->assertEquals(8, $withProgress->getTransferredFiles());
+        $this->assertSame(150, $withProgress->getTransferredBytes());
+        $this->assertSame(8, $withProgress->getTransferredFiles());
         // Totals preserved
-        $this->assertEquals(200, $withProgress->getTotalBytes());
-        $this->assertEquals(10, $withProgress->getTotalFiles());
+        $this->assertSame(200, $withProgress->getTotalBytes());
+        $this->assertSame(10, $withProgress->getTotalFiles());
     }
 
     public function testFromArray(): void
@@ -167,11 +167,11 @@ final class DirectoryTransferProgressSnapshotTest extends TestCase
 
         $snapshot = DirectoryTransferProgressSnapshot::fromArray($data);
 
-        $this->assertEquals('from-array-id', $snapshot->getIdentifier());
-        $this->assertEquals(75, $snapshot->getTransferredBytes());
-        $this->assertEquals(300, $snapshot->getTotalBytes());
-        $this->assertEquals(3, $snapshot->getTransferredFiles());
-        $this->assertEquals(12, $snapshot->getTotalFiles());
+        $this->assertSame('from-array-id', $snapshot->getIdentifier());
+        $this->assertSame(75, $snapshot->getTransferredBytes());
+        $this->assertSame(300, $snapshot->getTotalBytes());
+        $this->assertSame(3, $snapshot->getTransferredFiles());
+        $this->assertSame(12, $snapshot->getTotalFiles());
         $this->assertEquals(['ok' => true], $snapshot->getResponse());
         $this->assertEquals('test reason', $snapshot->getReason());
     }
@@ -180,11 +180,11 @@ final class DirectoryTransferProgressSnapshotTest extends TestCase
     {
         $snapshot = DirectoryTransferProgressSnapshot::fromArray([]);
 
-        $this->assertEquals('', $snapshot->getIdentifier());
-        $this->assertEquals(0, $snapshot->getTransferredBytes());
-        $this->assertEquals(0, $snapshot->getTotalBytes());
-        $this->assertEquals(0, $snapshot->getTransferredFiles());
-        $this->assertEquals(0, $snapshot->getTotalFiles());
+        $this->assertSame('', $snapshot->getIdentifier());
+        $this->assertSame(0, $snapshot->getTransferredBytes());
+        $this->assertSame(0, $snapshot->getTotalBytes());
+        $this->assertSame(0, $snapshot->getTransferredFiles());
+        $this->assertSame(0, $snapshot->getTotalFiles());
         $this->assertNull($snapshot->getResponse());
         $this->assertNull($snapshot->getReason());
     }

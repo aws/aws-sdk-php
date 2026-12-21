@@ -401,7 +401,7 @@ EOT;
     {
         $now = 1000000000;
         $_SERVER['aws_time'] = $now;
-        $cache = $this->getMockBuilder(CacheInterface::class)->getMock();
+        $cache = $this->createMock(CacheInterface::class);
         $key = __METHOD__;
         $fresh = new Credentials('fresh', 'secret', null, $now + 900, null, CredentialSources::STS_ASSUME_ROLE);
         $cache->method('get')->willReturn(null);

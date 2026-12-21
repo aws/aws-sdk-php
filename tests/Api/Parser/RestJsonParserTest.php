@@ -152,7 +152,7 @@ class RestJsonParserTest extends TestCase
             'X-Empty' => ''
         ], '{}');
 
-        $command = $this->getMockBuilder(CommandInterface::class)->getMock();
+        $command = $this->createMock(CommandInterface::class);
         $command->method('getName')->willReturn('TestOperation');
 
         $result = $parser($command, $response);
@@ -210,9 +210,9 @@ class RestJsonParserTest extends TestCase
                 Utils::streamFor()
             )
         );
-        $command = $this->getMockBuilder(
+        $command = $this->createMock(
             CommandInterface::class
-        )->getMock();
+        );
         $command->method('getName')->willReturn('TestOperation');
 
         $parser($command, $response);

@@ -21,15 +21,15 @@ final class ConsoleProgressBarTest extends TestCase
     public function testDefaultValues(): void
     {
         $progressBar = new ConsoleProgressBar();
-        $this->assertEquals(
+        $this->assertSame(
             ConsoleProgressBar::DEFAULT_PROGRESS_BAR_WIDTH,
             $progressBar->getProgressBarWidth()
         );
-        $this->assertEquals(
+        $this->assertSame(
             ConsoleProgressBar::DEFAULT_PROGRESS_BAR_CHAR,
             $progressBar->getProgressBarChar()
         );
-        $this->assertEquals(
+        $this->assertSame(
             0,
             $progressBar->getPercentCompleted()
         );
@@ -46,9 +46,9 @@ final class ConsoleProgressBarTest extends TestCase
     {
         $progressBar = new ConsoleProgressBar();
         $progressBar->setPercentCompleted(10);
-        $this->assertEquals(10, $progressBar->getPercentCompleted());
+        $this->assertSame(10, $progressBar->getPercentCompleted());
         $progressBar->setPercentCompleted(100);
-        $this->assertEquals(100, $progressBar->getPercentCompleted());
+        $this->assertSame(100, $progressBar->getPercentCompleted());
     }
 
     public function testSetCustomValues(): void
@@ -59,9 +59,9 @@ final class ConsoleProgressBarTest extends TestCase
             percentCompleted: 25,
             progressBarFormat: new PlainProgressBarFormat()
         );
-        $this->assertEquals('-', $progressBar->getProgressBarChar());
-        $this->assertEquals(10, $progressBar->getProgressBarWidth());
-        $this->assertEquals(25, $progressBar->getPercentCompleted());
+        $this->assertSame('-', $progressBar->getProgressBarChar());
+        $this->assertSame(10, $progressBar->getProgressBarWidth());
+        $this->assertSame(25, $progressBar->getPercentCompleted());
         $this->assertInstanceOf(
             PlainProgressBarFormat::class,
             $progressBar->getProgressBarFormat()
@@ -75,7 +75,7 @@ final class ConsoleProgressBarTest extends TestCase
     {
         $progressBar = new ConsoleProgressBar();
         $progressBar->setPercentCompleted(150);
-        $this->assertEquals(100, $progressBar->getPercentCompleted());
+        $this->assertSame(100, $progressBar->getPercentCompleted());
     }
 
     #[DataProvider('progressBarRenderingProvider')]
@@ -96,7 +96,7 @@ final class ConsoleProgressBarTest extends TestCase
             $progressBarFormat,
         );
 
-        $this->assertEquals($expectedOutput, $progressBar->render());
+        $this->assertSame($expectedOutput, $progressBar->render());
     }
 
     /**

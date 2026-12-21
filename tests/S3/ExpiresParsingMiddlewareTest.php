@@ -27,8 +27,8 @@ class ExpiresParsingMiddlewareTest extends TestCase
             throw new \RuntimeException($errstr, $errno);
         });
         try {
-            $command = $this->getMockBuilder(CommandInterface::class)->getMock();
-            $request = $this->getMockBuilder(RequestInterface::class)->getMock();
+            $command = $this->createMock(CommandInterface::class);
+            $request = $this->createMock(RequestInterface::class);
             $nextHandler = function ($cmd, $request) {
                 return Promise\Create::promiseFor(new Result([
                     'ExpiresString' => 'not-a-timestamp'
@@ -44,8 +44,8 @@ class ExpiresParsingMiddlewareTest extends TestCase
 
     public function testDoesNotEmitWarningWhenExpiresPresent()
     {
-        $command = $this->getMockBuilder(CommandInterface::class)->getMock();
-        $request = $this->getMockBuilder(RequestInterface::class)->getMock();
+        $command = $this->createMock(CommandInterface::class);
+        $request = $this->createMock(RequestInterface::class);
         $nextHandler = function ($cmd, $request) {
             return Promise\Create::promiseFor(new Result([
                 'ExpiresString' => 'test',

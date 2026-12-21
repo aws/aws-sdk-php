@@ -17,7 +17,7 @@ class Psr16CacheAdapterTest extends TestCase
 
     public function set_up()
     {
-        $this->wrapped = $this->getMockBuilder(CacheInterface::class)->getMock();
+        $this->wrapped = $this->createMock(CacheInterface::class);
         $this->instance = new Psr16CacheAdapter($this->wrapped);
     }
 

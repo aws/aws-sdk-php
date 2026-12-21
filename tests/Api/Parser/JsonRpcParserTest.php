@@ -27,7 +27,7 @@ class JsonRpcParserTest extends TestCase
             ->disableOriginalConstructor()
             ->onlyMethods(['getOutput'])
             ->getMock();
-        $operation->expects($this->any())
+        $operation
             ->method('getOutput')
             ->withAnyParameters()
             ->willReturn(
@@ -41,7 +41,7 @@ class JsonRpcParserTest extends TestCase
             ->disableOriginalConstructor()
             ->onlyMethods(['getOperation'])
             ->getMock();
-        $service->expects($this->any())
+        $service
             ->method('getOperation')
             ->withAnyParameters()
             ->willReturn($operation);
@@ -50,14 +50,14 @@ class JsonRpcParserTest extends TestCase
             ->disableOriginalConstructor()
             ->onlyMethods(['parse'])
             ->getMock();
-        $parser->expects($this->any())
+        $parser
             ->method('parse')
             ->withAnyParameters()
             ->willReturn(null);
 
         $instance = new JsonRpcParser($service, $parser);
         $result = $instance(
-            $this->getMockBuilder(CommandInterface::class)->getMock(),
+            $this->createMock(CommandInterface::class),
             new Response(200, [], json_encode(null))
         );
     }
@@ -77,7 +77,7 @@ class JsonRpcParserTest extends TestCase
             ->disableOriginalConstructor()
             ->onlyMethods(['getOperation'])
             ->getMock();
-        $service->expects($this->any())
+        $service
             ->method('getOperation')
             ->withAnyParameters()
             ->willReturn($operation);
@@ -91,7 +91,7 @@ class JsonRpcParserTest extends TestCase
 
         $instance = new JsonRpcParser($service, $parser);
         $result = $instance(
-            $this->getMockBuilder(CommandInterface::class)->getMock(),
+            $this->createMock(CommandInterface::class),
             new Response(200, [])
         );
     }

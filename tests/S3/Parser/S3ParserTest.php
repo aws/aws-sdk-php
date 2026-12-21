@@ -216,7 +216,7 @@ EOXML;
         $response = new Response();
         $result = $s3Parser($command, $response);
 
-        $this->assertTrue(isset($mutators[$s3MutatorName]));
+        $this->assertArrayHasKey($s3MutatorName, $mutators);
         $this->assertEquals($testValue, $result[$testField]);
     }
 
@@ -239,10 +239,10 @@ EOXML;
             }
         );
         $mutators = $s3Parser->getS3ResultMutators();
-        $this->assertTrue(isset($mutators[$s3MutatorName]));
+        $this->assertArrayHasKey($s3MutatorName, $mutators);
         $s3Parser->removeS3ResultMutator($s3MutatorName);
         $mutators = $s3Parser->getS3ResultMutators();
-        $this->assertFalse(isset($mutators[$s3MutatorName]));
+        $this->assertArrayNotHasKey($s3MutatorName, $mutators);
     }
 
     #[DataProvider('validate200ErrorValidationJustInSeekableStreamsProvider')]

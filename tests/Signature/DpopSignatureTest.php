@@ -138,7 +138,7 @@ class DpopSignatureTest extends TestCase
         $raw = $method->invoke($dpop, $signature);
         
         // Raw signature for ES256 should be exactly 64 bytes
-        $this->assertEquals(64, strlen($raw));
+        $this->assertSame(64, strlen($raw));
     }
 
     public function testDerToRawHandlesVariableLengthComponents(): void
@@ -156,7 +156,7 @@ class DpopSignatureTest extends TestCase
             . str_repeat('cd', 32)
         );
         $raw1 = $method->invoke($dpop, $der1);
-        $this->assertEquals(64, strlen($raw1));
+        $this->assertSame(64, strlen($raw1));
         
         // Test case 2: R with leading zero (33 bytes in DER)
         $der2 = hex2bin(
@@ -165,7 +165,7 @@ class DpopSignatureTest extends TestCase
             . str_repeat('aa', 32)
         );
         $raw2 = $method->invoke($dpop, $der2);
-        $this->assertEquals(64, strlen($raw2));
+        $this->assertSame(64, strlen($raw2));
         
         // Test case 3: S with leading zero (33 bytes in DER)
         $der3 = hex2bin(
@@ -174,7 +174,7 @@ class DpopSignatureTest extends TestCase
             . str_repeat('ee', 32)
         );
         $raw3 = $method->invoke($dpop, $der3);
-        $this->assertEquals(64, strlen($raw3));
+        $this->assertSame(64, strlen($raw3));
         
         // Test case 4: Both with leading zeros (33 bytes each in DER)
         $der4 = hex2bin(
@@ -183,7 +183,7 @@ class DpopSignatureTest extends TestCase
             . '00' . str_repeat('cc', 32)
         );
         $raw4 = $method->invoke($dpop, $der4);
-        $this->assertEquals(64, strlen($raw4));
+        $this->assertSame(64, strlen($raw4));
     }
 
     public function testDerToRawThrowsForInvalidSignatures(): void

@@ -86,7 +86,7 @@ class InputValidationMiddlewareTest extends TestCase
         );
         $handler = $list->resolve();
         $result = $handler($command, new Request('POST', 'https://foo.com'));
-        self::assertSame($result, "success");
+        self::assertSame("success", $result);
     }
 
     #[DataProvider('getValidInputs')]
@@ -108,7 +108,7 @@ class InputValidationMiddlewareTest extends TestCase
         $handler = $list->resolve();
 
         $result = $handler($command, new Request('POST', 'https://foo.com'));
-        self::assertSame($result, "success");
+        self::assertSame("success", $result);
     }
 
     private function generateTestClient(Service $service, $args = [])

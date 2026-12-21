@@ -604,20 +604,16 @@ class PartitionTest extends TestCase
     {
         $fipsConfig = null;
         if ($useFipsConfig) {
-            $fipsConfig = $this->getMockBuilder(UseFipsEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
-            $fipsConfig->expects($this->any())
+            $fipsConfig = $this->createMock(UseFipsEndpoint\Configuration::class);
+            $fipsConfig
                 ->method('isUseFipsEndpoint')
                 ->willReturn(true);
         }
 
         $dualstackConfig = null;
         if ($useDualstackConfig) {
-            $dualstackConfig = $this->getMockBuilder(UseDualstackEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
-            $dualstackConfig->expects($this->any())
+            $dualstackConfig = $this->createMock(UseDualstackEndpoint\Configuration::class);
+            $dualstackConfig
                 ->method('isUseDualstackEndpoint')
                 ->willReturn(true);
         }
@@ -754,20 +750,16 @@ class PartitionTest extends TestCase
     {
         $fipsConfig = null;
         if ($useFipsConfig) {
-            $fipsConfig = $this->getMockBuilder(UseFipsEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
-            $fipsConfig->expects($this->any())
+            $fipsConfig = $this->createMock(UseFipsEndpoint\Configuration::class);
+            $fipsConfig
                 ->method('isUseFipsEndpoint')
                 ->willReturn(true);
         }
 
         $dualstackConfig = null;
         if ($useDualstackConfig) {
-            $dualstackConfig = $this->getMockBuilder(UseDualstackEndpoint\Configuration::class)
-                ->disableOriginalConstructor()
-                ->getMock();
-            $dualstackConfig->expects($this->any())
+            $dualstackConfig = $this->createMock(UseDualstackEndpoint\Configuration::class);
+            $dualstackConfig
                 ->method('isUseDualstackEndpoint')
                 ->willReturn(true);
         }

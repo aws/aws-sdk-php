@@ -27,10 +27,8 @@ class MultiRegionClientTest extends TestCase
 
     public function set_up()
     {
-        $this->mockRegionalClient = $this->getMockBuilder(AwsClient::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $this->mockRegionalClient->expects($this->any())
+        $this->mockRegionalClient = $this->createMock(AwsClient::class);
+        $this->mockRegionalClient
             ->method('getApi')
             ->with()
             ->willReturn($this->getMockApi());
@@ -48,10 +46,8 @@ class MultiRegionClientTest extends TestCase
 
     private function getMockApi()
     {
-        $api = $this->getMockBuilder(Service::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $api->expects($this->any())
+        $api = $this->createMock(Service::class);
+        $api
             ->method('getWaiterConfig')
             ->withAnyParameters()
             ->willReturn([]);
@@ -90,9 +86,7 @@ class MultiRegionClientTest extends TestCase
 
     public function testProxiesArbitraryCallsToRegionalizedClient()
     {
-        $mockHandler = $this->getMockBuilder(HandlerList::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockHandler = $this->createMock(HandlerList::class);
         $mockHandler->expects($this->atLeastOnce())
             ->method('resolve')
             ->willReturn(function (CommandInterface $c) {

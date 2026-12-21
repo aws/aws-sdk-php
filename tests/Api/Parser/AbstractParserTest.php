@@ -20,7 +20,7 @@ final class AbstractParserTest extends TestCase
 
         $contents = AbstractParser::getBodyContents($response);
 
-        $this->assertEquals('test content', $contents);
+        $this->assertSame('test content', $contents);
     }
 
     public function testGetBodyContentsWithNonSeekableStream()
@@ -30,7 +30,7 @@ final class AbstractParserTest extends TestCase
         $response->getBody()->read(4);
         $contents = AbstractParser::getBodyContents($response);
 
-        $this->assertEquals('test content', $contents);
+        $this->assertSame('test content', $contents);
     }
 
     public function testGetResponseWithCachingStreamForNonSeekable()

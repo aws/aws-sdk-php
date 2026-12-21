@@ -511,7 +511,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
         ]);
 
         // Make sure request was successful
-        Assert::assertEquals($listObjectsResult['@metadata']['statusCode'], 200);
+        Assert::assertEquals(200, $listObjectsResult['@metadata']['statusCode']);
 
         // Make sure objects count from list objects match expected
         Assert::assertEquals(
@@ -534,8 +534,8 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
 
             // Validate the request was successful
             Assert::assertEquals(
-                @$getObjectResult['@metadata']['statusCode'],
-                200
+                200,
+                @$getObjectResult['@metadata']['statusCode']
             );
 
             // Validate file content against s3 object
@@ -990,9 +990,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
         $resumeFileRegex = $destinationFilePath . "*.resume";
         $matchResumeFile = glob($resumeFileRegex);
 
-        Assert::assertFalse(
-            empty($matchResumeFile),
-        );
+        Assert::assertNotEmpty($matchResumeFile);
     }
 
     /**
