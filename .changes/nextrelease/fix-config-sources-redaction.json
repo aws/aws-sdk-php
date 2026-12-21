@@ -1,7 +1,0 @@
-{
-    "type": "bugfix",
-    "packages": [
-        "core"
-    ],
-    "description": "Mask environment values, shared-config secret keys and container or metadata tokens in var_dump and print_r output of client config state."
-}
