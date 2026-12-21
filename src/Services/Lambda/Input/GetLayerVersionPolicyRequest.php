@@ -28,7 +28,8 @@ final class GetLayerVersionPolicyRequest implements SerializableStructInterface
     private static Schema $SCHEMA_VERSION_NUMBER;
 
     /**
-     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer.
+     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it
+     *        is limited to 140 characters in length.
      * @param ?int $versionNumber The version number.
      */
     public function __construct(

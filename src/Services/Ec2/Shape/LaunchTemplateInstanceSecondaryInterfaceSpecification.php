@@ -34,8 +34,13 @@ final class LaunchTemplateInstanceSecondaryInterfaceSpecification implements Ser
     private static Schema $SCHEMA_SECONDARY_SUBNET_ID;
     private static Schema $SCHEMA_INTERFACE_TYPE;
     private static Schema $SCHEMA_NETWORK_CARD_INDEX;
+    private static Schema $SCHEMA_IPV6_ADDRESSES;
+    private static Schema $SCHEMA_IPV6_ADDRESS_COUNT;
+    private static Schema $SCHEMA_ENA_QUEUE_COUNT;
+    private static Schema $SCHEMA_VLAN_MODE;
 
     public readonly ?SecondaryInterfaceType $interfaceType;
+    public readonly ?SecondaryInterfaceVlanMode $vlanMode;
 
     /**
      * @param ?bool $deleteOnTermination Indicates whether the secondary interface is deleted when the instance is
@@ -47,6 +52,13 @@ final class LaunchTemplateInstanceSecondaryInterfaceSpecification implements Ser
      * @param ?string $secondarySubnetId The ID of the secondary subnet.
      * @param ?SecondaryInterfaceType $interfaceType The type of secondary interface.
      * @param ?int $networkCardIndex The index of the network card.
+     * @param list<\Aws\Services\Ec2\Shape\LaunchTemplateSecondaryInterfaceIpv6Address>|null $ipv6Addresses
+     * @param ?int $ipv6AddressCount The number of IPv6 addresses to assign to the secondary interface. This value is
+     *        returned only for secondary interfaces in virtual-edge secondary networks.
+     * @param ?int $enaQueueCount The number of ENA queues to create for the secondary interface. This value is returned
+     *        only for secondary interfaces in virtual-edge secondary networks.
+     * @param ?SecondaryInterfaceVlanMode $vlanMode The VLAN mode of the secondary interface. This value is returned only
+     *        for secondary interfaces in virtual-edge secondary networks.
      */
     public function __construct(
         public readonly ?bool $deleteOnTermination = null,
@@ -55,9 +67,14 @@ final class LaunchTemplateInstanceSecondaryInterfaceSpecification implements Ser
         public readonly ?int $privateIpAddressCount = null,
         public readonly ?string $secondarySubnetId = null,
         SecondaryInterfaceType|string|null $interfaceType = null,
-        public readonly ?int $networkCardIndex = null
+        public readonly ?int $networkCardIndex = null,
+        public readonly ?array $ipv6Addresses = null,
+        public readonly ?int $ipv6AddressCount = null,
+        public readonly ?int $enaQueueCount = null,
+        SecondaryInterfaceVlanMode|string|null $vlanMode = null
     ) {
         $this->interfaceType = $interfaceType === null || $interfaceType instanceof SecondaryInterfaceType ? $interfaceType : SecondaryInterfaceType::fromValue($interfaceType);
+        $this->vlanMode = $vlanMode === null || $vlanMode instanceof SecondaryInterfaceVlanMode ? $vlanMode : SecondaryInterfaceVlanMode::fromValue($vlanMode);
     }
 
     /**
@@ -77,6 +94,10 @@ final class LaunchTemplateInstanceSecondaryInterfaceSpecification implements Ser
         self::$SCHEMA_SECONDARY_SUBNET_ID = $m[4];
         self::$SCHEMA_INTERFACE_TYPE = $m[5];
         self::$SCHEMA_NETWORK_CARD_INDEX = $m[6];
+        self::$SCHEMA_IPV6_ADDRESSES = $m[7];
+        self::$SCHEMA_IPV6_ADDRESS_COUNT = $m[8];
+        self::$SCHEMA_ENA_QUEUE_COUNT = $m[9];
+        self::$SCHEMA_VLAN_MODE = $m[10];
         return self::$SCHEMA = $s;
     }
 
@@ -126,6 +147,18 @@ final class LaunchTemplateInstanceSecondaryInterfaceSpecification implements Ser
         if (isset($this->networkCardIndex)) {
             $serializer->serializeInteger(self::$SCHEMA_NETWORK_CARD_INDEX, $this->networkCardIndex, 6);
         }
+        if (isset($this->ipv6Addresses)) {
+            $serializer->serializeList(self::$SCHEMA_IPV6_ADDRESSES, $this->ipv6Addresses, 7);
+        }
+        if (isset($this->ipv6AddressCount)) {
+            $serializer->serializeInteger(self::$SCHEMA_IPV6_ADDRESS_COUNT, $this->ipv6AddressCount, 8);
+        }
+        if (isset($this->enaQueueCount)) {
+            $serializer->serializeInteger(self::$SCHEMA_ENA_QUEUE_COUNT, $this->enaQueueCount, 9);
+        }
+        if (isset($this->vlanMode)) {
+            $serializer->serializeString(self::$SCHEMA_VLAN_MODE, $this->vlanMode->value, 10);
+        }
     }
 
     /**
@@ -141,6 +174,10 @@ final class LaunchTemplateInstanceSecondaryInterfaceSpecification implements Ser
             4 => $this->secondarySubnetId,
             5 => $this->interfaceType,
             6 => $this->networkCardIndex,
+            7 => $this->ipv6Addresses,
+            8 => $this->ipv6AddressCount,
+            9 => $this->enaQueueCount,
+            10 => $this->vlanMode,
             default => null,
         };
     }
@@ -157,7 +194,11 @@ final class LaunchTemplateInstanceSecondaryInterfaceSpecification implements Ser
             $this->privateIpAddressCount,
             $this->secondarySubnetId,
             $this->interfaceType,
-            $this->networkCardIndex
+            $this->networkCardIndex,
+            $this->ipv6Addresses,
+            $this->ipv6AddressCount,
+            $this->enaQueueCount,
+            $this->vlanMode
         ];
         $members[$member->memberIndex] = $value;
 

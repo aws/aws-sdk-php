@@ -56,11 +56,13 @@ final class Role implements SerializableStructInterface
      * @param ?int $maxSessionDuration The maximum session duration (in seconds) for the specified role. Anyone who uses the
      *        CLI, or API to assume the role can specify the duration using the optional DurationSeconds API parameter or
      *        duration-seconds CLI parameter.
-     * @param ?int $maxSigninSessionDuration The maximum duration (in seconds) of an Amazon Web Services Sign-In session for
-     *        users who sign in with this role. This value is independent of MaxSessionDuration. This member is omitted when
-     * the
-     *        setting is unset. In that case, no default value is returned and the existing sign-in session behavior
-     * applies.
+     * @param ?int $maxSigninSessionDuration The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+     *        authenticate with the specified role through OAuth-based flows (signin:CreateOAuth2Token), such as the AWS CLI
+     * (aws
+     *        login), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management
+     *        Console browser sessions or traditional STS sessions. This setting is independent of MaxSessionDuration. If
+     * this
+     *        setting is not set, the existing session duration behavior applies.
      * @param ?AttachedPermissionsBoundary $permissionsBoundary The ARN of the policy used to set the permissions boundary
      *        for the role. For more information about permissions boundaries, see Permissions boundaries for IAM identities
      * in the

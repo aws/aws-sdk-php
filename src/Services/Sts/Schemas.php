@@ -14,16 +14,22 @@ use Aws\Services\Sts\Exception\ExpiredTradeInTokenException;
 use Aws\Services\Sts\Exception\IDPCommunicationErrorException;
 use Aws\Services\Sts\Exception\IDPRejectedClaimException;
 use Aws\Services\Sts\Exception\InsufficientSessionLifetimeException;
+use Aws\Services\Sts\Exception\InvalidAttestationDocumentException;
 use Aws\Services\Sts\Exception\InvalidAuthorizationMessageException;
 use Aws\Services\Sts\Exception\InvalidContextAssertionException;
 use Aws\Services\Sts\Exception\InvalidIdentityTokenException;
 use Aws\Services\Sts\Exception\InvalidSubjectCredentialsException;
+use Aws\Services\Sts\Exception\InvalidWorkloadIdentityConfigurationException;
 use Aws\Services\Sts\Exception\JWTPayloadSizeExceededException;
+use Aws\Services\Sts\Exception\MalformedCertificateSigningRequestException;
 use Aws\Services\Sts\Exception\MalformedPolicyDocumentException;
 use Aws\Services\Sts\Exception\OutboundWebIdentityFederationDisabledException;
 use Aws\Services\Sts\Exception\PackedPolicyTooLargeException;
 use Aws\Services\Sts\Exception\RegionDisabledException;
+use Aws\Services\Sts\Exception\RegionalSignerUnavailableException;
+use Aws\Services\Sts\Exception\ResourceNotFoundException;
 use Aws\Services\Sts\Exception\SessionDurationEscalationException;
+use Aws\Services\Sts\Exception\SignerNotConfiguredException;
 use Aws\Services\Sts\Input\AssumeRoleRequest;
 use Aws\Services\Sts\Input\AssumeRoleWithSAMLRequest;
 use Aws\Services\Sts\Input\AssumeRoleWithWebIdentityRequest;
@@ -31,11 +37,14 @@ use Aws\Services\Sts\Input\AssumeRootRequest;
 use Aws\Services\Sts\Input\DecodeAuthorizationMessageRequest;
 use Aws\Services\Sts\Input\GetAccessKeyInfoRequest;
 use Aws\Services\Sts\Input\GetCallerIdentityRequest;
+use Aws\Services\Sts\Input\GetCertificateRequest;
 use Aws\Services\Sts\Input\GetDelegatedAccessTokenRequest;
 use Aws\Services\Sts\Input\GetFederationTokenRequest;
 use Aws\Services\Sts\Input\GetScopedCredentialsRequest;
 use Aws\Services\Sts\Input\GetSessionTokenRequest;
+use Aws\Services\Sts\Input\GetTrustBundlesRequest;
 use Aws\Services\Sts\Input\GetWebIdentityTokenRequest;
+use Aws\Services\Sts\Input\IssueWorkloadIdentityContextRequest;
 use Aws\Services\Sts\Output\AssumeRoleResponse;
 use Aws\Services\Sts\Output\AssumeRoleWithSAMLResponse;
 use Aws\Services\Sts\Output\AssumeRoleWithWebIdentityResponse;
@@ -43,11 +52,14 @@ use Aws\Services\Sts\Output\AssumeRootResponse;
 use Aws\Services\Sts\Output\DecodeAuthorizationMessageResponse;
 use Aws\Services\Sts\Output\GetAccessKeyInfoResponse;
 use Aws\Services\Sts\Output\GetCallerIdentityResponse;
+use Aws\Services\Sts\Output\GetCertificateResponse;
 use Aws\Services\Sts\Output\GetDelegatedAccessTokenResponse;
 use Aws\Services\Sts\Output\GetFederationTokenResponse;
 use Aws\Services\Sts\Output\GetScopedCredentialsResponse;
 use Aws\Services\Sts\Output\GetSessionTokenResponse;
+use Aws\Services\Sts\Output\GetTrustBundlesResponse;
 use Aws\Services\Sts\Output\GetWebIdentityTokenResponse;
+use Aws\Services\Sts\Output\IssueWorkloadIdentityContextResponse;
 use Aws\Services\Sts\Shape\AssumedRoleUser;
 use Aws\Services\Sts\Shape\Credentials;
 use Aws\Services\Sts\Shape\FederatedUser;
@@ -57,8 +69,12 @@ use Aws\Services\Sts\Shape\ProvidedContext;
 use Aws\Services\Sts\Shape\ScopedSession;
 use Aws\Services\Sts\Shape\Tag;
 use Aws\Services\Sts\Shape\TransactionContext;
+use Aws\Services\Sts\Shape\TrustBundleEntry;
 use Aws\Services\Sts\Shape\TrustedIdentityPropagationContext;
+use Aws\Services\Sts\Shape\invalidAttestationDocumentReason;
+use Aws\Services\Sts\Shape\invalidWorkloadIdentityConfigurationReason;
 use Aws\Services\Sts\Shape\webIdentityTokenSubjectModeType;
+use Aws\Services\Sts\Shape\webIdentityTokenTypeType;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Shape\ShapeType;
 
@@ -89,6 +105,8 @@ final class Schemas
     public static Schema $GetAccessKeyInfoResponse;
     public static Schema $GetCallerIdentityRequest;
     public static Schema $GetCallerIdentityResponse;
+    public static Schema $GetCertificateRequest;
+    public static Schema $GetCertificateResponse;
     public static Schema $GetDelegatedAccessTokenRequest;
     public static Schema $GetDelegatedAccessTokenResponse;
     public static Schema $GetFederationTokenRequest;
@@ -97,16 +115,23 @@ final class Schemas
     public static Schema $GetScopedCredentialsResponse;
     public static Schema $GetSessionTokenRequest;
     public static Schema $GetSessionTokenResponse;
+    public static Schema $GetTrustBundlesRequest;
+    public static Schema $GetTrustBundlesResponse;
     public static Schema $GetWebIdentityTokenRequest;
     public static Schema $GetWebIdentityTokenResponse;
     public static Schema $IDPCommunicationErrorException;
     public static Schema $IDPRejectedClaimException;
     public static Schema $InsufficientSessionLifetimeException;
+    public static Schema $InvalidAttestationDocumentException;
     public static Schema $InvalidAuthorizationMessageException;
     public static Schema $InvalidContextAssertionException;
     public static Schema $InvalidIdentityTokenException;
     public static Schema $InvalidSubjectCredentialsException;
+    public static Schema $InvalidWorkloadIdentityConfigurationException;
+    public static Schema $IssueWorkloadIdentityContextRequest;
+    public static Schema $IssueWorkloadIdentityContextResponse;
     public static Schema $JWTPayloadSizeExceededException;
+    public static Schema $MalformedCertificateSigningRequestException;
     public static Schema $MalformedPolicyDocumentException;
     public static Schema $OriginIdentity;
     public static Schema $OutboundWebIdentityFederationDisabledException;
@@ -114,12 +139,19 @@ final class Schemas
     public static Schema $PolicyDescriptorType;
     public static Schema $ProvidedContext;
     public static Schema $RegionDisabledException;
+    public static Schema $RegionalSignerUnavailableException;
+    public static Schema $ResourceNotFoundException;
     public static Schema $ScopedSession;
     public static Schema $SessionDurationEscalationException;
+    public static Schema $SignerNotConfiguredException;
     public static Schema $Tag;
     public static Schema $TransactionContext;
+    public static Schema $TrustBundleEntry;
     public static Schema $TrustedIdentityPropagationContext;
+    public static Schema $invalidAttestationDocumentReason;
+    public static Schema $invalidWorkloadIdentityConfigurationReason;
     public static Schema $webIdentityTokenSubjectModeType;
+    public static Schema $webIdentityTokenTypeType;
 
     public static function assumeRoleRequest(): Schema
     {
@@ -230,8 +262,8 @@ final class Schemas
             type: ShapeType::Structure,
             members: [
                 new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$RoleArn', type: ShapeType::String_, memberName: 'RoleArn', memberIndex: 0, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$RoleSessionName', type: ShapeType::String_, memberName: 'RoleSessionName', memberIndex: 1, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$WebIdentityToken', type: ShapeType::String_, memberName: 'WebIdentityToken', memberIndex: 2, traits: [14 => true, 20 => true]),
+                new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$WebIdentityToken', type: ShapeType::String_, memberName: 'WebIdentityToken', memberIndex: 1, traits: [14 => true, 20 => true]),
+                new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$RoleSessionName', type: ShapeType::String_, memberName: 'RoleSessionName', memberIndex: 2),
                 new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$ProviderId', type: ShapeType::String_, memberName: 'ProviderId', memberIndex: 3),
                 new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$PolicyArns', type: ShapeType::List_, memberName: 'PolicyArns', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.sts#policyDescriptorListType$member'] ??= new Schema(id: 'com.amazonaws.sts#policyDescriptorListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::policyDescriptorType()->getMembers(), targetClass: PolicyDescriptorType::class)),
                 new Schema(id: 'com.amazonaws.sts#AssumeRoleWithWebIdentityRequest$Policy', type: ShapeType::String_, memberName: 'Policy', memberIndex: 5),
@@ -487,6 +519,43 @@ final class Schemas
         );
     }
 
+    public static function getCertificateRequest(): Schema
+    {
+        if (isset(self::$GetCertificateRequest)) {
+            return self::$GetCertificateRequest;
+        }
+
+        return self::$GetCertificateRequest = new Schema(
+            id: 'com.amazonaws.sts#GetCertificateRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#GetCertificateRequest$CertificateSigningRequest', type: ShapeType::String_, memberName: 'CertificateSigningRequest', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sts#GetCertificateRequest$MaxDurationSeconds', type: ShapeType::Integer, memberName: 'MaxDurationSeconds', memberIndex: 1)
+            ],
+            targetClass: GetCertificateRequest::class
+        );
+    }
+
+    public static function getCertificateResponse(): Schema
+    {
+        if (isset(self::$GetCertificateResponse)) {
+            return self::$GetCertificateResponse;
+        }
+
+        return self::$GetCertificateResponse = new Schema(
+            id: 'com.amazonaws.sts#GetCertificateResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#GetCertificateResponse$Certificate', type: ShapeType::String_, memberName: 'Certificate', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.sts#GetCertificateResponse$CertificateChain', type: ShapeType::String_, memberName: 'CertificateChain', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.sts#GetCertificateResponse$NotBefore', type: ShapeType::Timestamp, memberName: 'NotBefore', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.sts#GetCertificateResponse$NotAfter', type: ShapeType::Timestamp, memberName: 'NotAfter', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.sts#GetCertificateResponse$Subject', type: ShapeType::String_, memberName: 'Subject', memberIndex: 4)
+            ],
+            targetClass: GetCertificateResponse::class
+        );
+    }
+
     public static function getDelegatedAccessTokenRequest(): Schema
     {
         if (isset(self::$GetDelegatedAccessTokenRequest)) {
@@ -639,6 +708,38 @@ final class Schemas
         );
     }
 
+    public static function getTrustBundlesRequest(): Schema
+    {
+        if (isset(self::$GetTrustBundlesRequest)) {
+            return self::$GetTrustBundlesRequest;
+        }
+
+        return self::$GetTrustBundlesRequest = new Schema(
+            id: 'com.amazonaws.sts#GetTrustBundlesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#GetTrustBundlesRequest$ProviderArn', type: ShapeType::String_, memberName: 'ProviderArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: GetTrustBundlesRequest::class
+        );
+    }
+
+    public static function getTrustBundlesResponse(): Schema
+    {
+        if (isset(self::$GetTrustBundlesResponse)) {
+            return self::$GetTrustBundlesResponse;
+        }
+
+        return self::$GetTrustBundlesResponse = new Schema(
+            id: 'com.amazonaws.sts#GetTrustBundlesResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#GetTrustBundlesResponse$TrustBundles', type: ShapeType::List_, memberName: 'TrustBundles', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.sts#trustBundleListType$member'] ??= new Schema(id: 'com.amazonaws.sts#trustBundleListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::trustBundleEntry()->getMembers(), targetClass: TrustBundleEntry::class))
+            ],
+            targetClass: GetTrustBundlesResponse::class
+        );
+    }
+
     public static function getWebIdentityTokenRequest(): Schema
     {
         if (isset(self::$GetWebIdentityTokenRequest)) {
@@ -654,7 +755,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sts#GetWebIdentityTokenRequest$DurationSeconds', type: ShapeType::Integer, memberName: 'DurationSeconds', memberIndex: 2),
                 new Schema(id: 'com.amazonaws.sts#GetWebIdentityTokenRequest$Scope', type: ShapeType::String_, memberName: 'Scope', memberIndex: 3),
                 new Schema(id: 'com.amazonaws.sts#GetWebIdentityTokenRequest$SubjectMode', type: ShapeType::Enum, memberName: 'SubjectMode', memberIndex: 4, targetClass: webIdentityTokenSubjectModeType::class),
-                new Schema(id: 'com.amazonaws.sts#GetWebIdentityTokenRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.sts#tagListType$member'] ??= new Schema(id: 'com.amazonaws.sts#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+                new Schema(id: 'com.amazonaws.sts#GetWebIdentityTokenRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.sts#tagListType$member'] ??= new Schema(id: 'com.amazonaws.sts#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class)),
+                new Schema(id: 'com.amazonaws.sts#GetWebIdentityTokenRequest$TokenType', type: ShapeType::Enum, memberName: 'TokenType', memberIndex: 6, targetClass: webIdentityTokenTypeType::class)
             ],
             targetClass: GetWebIdentityTokenRequest::class
         );
@@ -725,6 +827,23 @@ final class Schemas
         );
     }
 
+    public static function invalidAttestationDocumentException(): Schema
+    {
+        if (isset(self::$InvalidAttestationDocumentException)) {
+            return self::$InvalidAttestationDocumentException;
+        }
+
+        return self::$InvalidAttestationDocumentException = new Schema(
+            id: 'com.amazonaws.sts#InvalidAttestationDocumentException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#InvalidAttestationDocumentException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0, traits: [0 => 'Message', 14 => true]),
+                new Schema(id: 'com.amazonaws.sts#InvalidAttestationDocumentException$reason', type: ShapeType::Enum, memberName: 'reason', memberIndex: 1, traits: [14 => true], targetClass: invalidAttestationDocumentReason::class)
+            ], traits: [23 => 'client'],
+            targetClass: InvalidAttestationDocumentException::class
+        );
+    }
+
     public static function invalidAuthorizationMessageException(): Schema
     {
         if (isset(self::$InvalidAuthorizationMessageException)) {
@@ -789,6 +908,63 @@ final class Schemas
         );
     }
 
+    public static function invalidWorkloadIdentityConfigurationException(): Schema
+    {
+        if (isset(self::$InvalidWorkloadIdentityConfigurationException)) {
+            return self::$InvalidWorkloadIdentityConfigurationException;
+        }
+
+        return self::$InvalidWorkloadIdentityConfigurationException = new Schema(
+            id: 'com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0, traits: [0 => 'Message', 14 => true]),
+                new Schema(id: 'com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException$reason', type: ShapeType::Enum, memberName: 'reason', memberIndex: 1, traits: [14 => true], targetClass: invalidWorkloadIdentityConfigurationReason::class)
+            ], traits: [23 => 'client'],
+            targetClass: InvalidWorkloadIdentityConfigurationException::class
+        );
+    }
+
+    public static function issueWorkloadIdentityContextRequest(): Schema
+    {
+        if (isset(self::$IssueWorkloadIdentityContextRequest)) {
+            return self::$IssueWorkloadIdentityContextRequest;
+        }
+
+        return self::$IssueWorkloadIdentityContextRequest = new Schema(
+            id: 'com.amazonaws.sts#IssueWorkloadIdentityContextRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextRequest$AttestationDocument', type: ShapeType::String_, memberName: 'AttestationDocument', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextRequest$TargetRoleArn', type: ShapeType::String_, memberName: 'TargetRoleArn', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextRequest$DurationSeconds', type: ShapeType::Integer, memberName: 'DurationSeconds', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextRequest$SessionDurationSeconds', type: ShapeType::Integer, memberName: 'SessionDurationSeconds', memberIndex: 4)
+            ],
+            targetClass: IssueWorkloadIdentityContextRequest::class
+        );
+    }
+
+    public static function issueWorkloadIdentityContextResponse(): Schema
+    {
+        if (isset(self::$IssueWorkloadIdentityContextResponse)) {
+            return self::$IssueWorkloadIdentityContextResponse;
+        }
+
+        return self::$IssueWorkloadIdentityContextResponse = new Schema(
+            id: 'com.amazonaws.sts#IssueWorkloadIdentityContextResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextResponse$ProvidedContext', type: ShapeType::Structure, memberName: 'ProvidedContext', memberIndex: 0, members: self::providedContext()->getMembers(), traits: [14 => true], targetClass: ProvidedContext::class),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextResponse$Subject', type: ShapeType::String_, memberName: 'Subject', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextResponse$Audience', type: ShapeType::String_, memberName: 'Audience', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextResponse$Expiration', type: ShapeType::Timestamp, memberName: 'Expiration', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.sts#IssueWorkloadIdentityContextResponse$SessionExpiration', type: ShapeType::Timestamp, memberName: 'SessionExpiration', memberIndex: 4)
+            ],
+            targetClass: IssueWorkloadIdentityContextResponse::class
+        );
+    }
+
     public static function jWTPayloadSizeExceededException(): Schema
     {
         if (isset(self::$JWTPayloadSizeExceededException)) {
@@ -802,6 +978,22 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sts#JWTPayloadSizeExceededException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0)
             ], traits: [23 => 'client'],
             targetClass: JWTPayloadSizeExceededException::class
+        );
+    }
+
+    public static function malformedCertificateSigningRequestException(): Schema
+    {
+        if (isset(self::$MalformedCertificateSigningRequestException)) {
+            return self::$MalformedCertificateSigningRequestException;
+        }
+
+        return self::$MalformedCertificateSigningRequestException = new Schema(
+            id: 'com.amazonaws.sts#MalformedCertificateSigningRequestException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#MalformedCertificateSigningRequestException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0)
+            ], traits: [23 => 'client'],
+            targetClass: MalformedCertificateSigningRequestException::class
         );
     }
 
@@ -921,6 +1113,40 @@ final class Schemas
         );
     }
 
+    public static function regionalSignerUnavailableException(): Schema
+    {
+        if (isset(self::$RegionalSignerUnavailableException)) {
+            return self::$RegionalSignerUnavailableException;
+        }
+
+        return self::$RegionalSignerUnavailableException = new Schema(
+            id: 'com.amazonaws.sts#RegionalSignerUnavailableException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#RegionalSignerUnavailableException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0)
+            ], traits: [23 => 'client'],
+            targetClass: RegionalSignerUnavailableException::class
+        );
+    }
+
+    public static function resourceNotFoundException(): Schema
+    {
+        if (isset(self::$ResourceNotFoundException)) {
+            return self::$ResourceNotFoundException;
+        }
+
+        return self::$ResourceNotFoundException = new Schema(
+            id: 'com.amazonaws.sts#ResourceNotFoundException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#ResourceNotFoundException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.sts#ResourceNotFoundException$ResourceId', type: ShapeType::String_, memberName: 'ResourceId', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.sts#ResourceNotFoundException$ResourceType', type: ShapeType::String_, memberName: 'ResourceType', memberIndex: 2)
+            ], traits: [23 => 'client'],
+            targetClass: ResourceNotFoundException::class
+        );
+    }
+
     public static function scopedSession(): Schema
     {
         if (isset(self::$ScopedSession)) {
@@ -951,6 +1177,22 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sts#SessionDurationEscalationException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0)
             ], traits: [23 => 'client'],
             targetClass: SessionDurationEscalationException::class
+        );
+    }
+
+    public static function signerNotConfiguredException(): Schema
+    {
+        if (isset(self::$SignerNotConfiguredException)) {
+            return self::$SignerNotConfiguredException;
+        }
+
+        return self::$SignerNotConfiguredException = new Schema(
+            id: 'com.amazonaws.sts#SignerNotConfiguredException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#SignerNotConfiguredException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0)
+            ], traits: [23 => 'client'],
+            targetClass: SignerNotConfiguredException::class
         );
     }
 
@@ -987,6 +1229,23 @@ final class Schemas
         );
     }
 
+    public static function trustBundleEntry(): Schema
+    {
+        if (isset(self::$TrustBundleEntry)) {
+            return self::$TrustBundleEntry;
+        }
+
+        return self::$TrustBundleEntry = new Schema(
+            id: 'com.amazonaws.sts#TrustBundleEntry',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sts#TrustBundleEntry$TrustDomain', type: ShapeType::String_, memberName: 'TrustDomain', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sts#TrustBundleEntry$Bundle', type: ShapeType::String_, memberName: 'Bundle', memberIndex: 1, traits: [14 => true])
+            ],
+            targetClass: TrustBundleEntry::class
+        );
+    }
+
     public static function trustedIdentityPropagationContext(): Schema
     {
         if (isset(self::$TrustedIdentityPropagationContext)) {
@@ -1004,6 +1263,32 @@ final class Schemas
         );
     }
 
+    public static function invalidAttestationDocumentReason(): Schema
+    {
+        if (isset(self::$invalidAttestationDocumentReason)) {
+            return self::$invalidAttestationDocumentReason;
+        }
+
+        return self::$invalidAttestationDocumentReason = new Schema(
+            id: 'com.amazonaws.sts#invalidAttestationDocumentReason',
+            type: ShapeType::Enum,
+            targetClass: invalidAttestationDocumentReason::class
+        );
+    }
+
+    public static function invalidWorkloadIdentityConfigurationReason(): Schema
+    {
+        if (isset(self::$invalidWorkloadIdentityConfigurationReason)) {
+            return self::$invalidWorkloadIdentityConfigurationReason;
+        }
+
+        return self::$invalidWorkloadIdentityConfigurationReason = new Schema(
+            id: 'com.amazonaws.sts#invalidWorkloadIdentityConfigurationReason',
+            type: ShapeType::Enum,
+            targetClass: invalidWorkloadIdentityConfigurationReason::class
+        );
+    }
+
     public static function webIdentityTokenSubjectModeType(): Schema
     {
         if (isset(self::$webIdentityTokenSubjectModeType)) {
@@ -1014,6 +1299,19 @@ final class Schemas
             id: 'com.amazonaws.sts#webIdentityTokenSubjectModeType',
             type: ShapeType::Enum,
             targetClass: webIdentityTokenSubjectModeType::class
+        );
+    }
+
+    public static function webIdentityTokenTypeType(): Schema
+    {
+        if (isset(self::$webIdentityTokenTypeType)) {
+            return self::$webIdentityTokenTypeType;
+        }
+
+        return self::$webIdentityTokenTypeType = new Schema(
+            id: 'com.amazonaws.sts#webIdentityTokenTypeType',
+            type: ShapeType::Enum,
+            targetClass: webIdentityTokenTypeType::class
         );
     }
 

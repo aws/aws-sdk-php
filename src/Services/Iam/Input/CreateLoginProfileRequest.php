@@ -54,12 +54,16 @@ final class CreateLoginProfileRequest implements SerializableStructInterface, Js
      * have
      *        special meaning within that tool.
      * @param ?bool $passwordResetRequired Specifies whether the user is required to set a new password on next sign-in.
-     * @param ?int $maxSigninSessionDuration The maximum duration (in seconds) of an Amazon Web Services Sign-In session for
-     *        this IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds),
-     * inclusive. If
-     *        you do not specify a value, the setting remains unset and the existing sign-in session behavior applies. This
-     * setting
-     *        is not supported for the root user.
+     * @param ?int $maxSigninSessionDuration The maximum duration (in seconds) of an Amazon Web Services Sign-In session
+     *        that uses this login profile, which is the IAM user's user name and password. This setting can have a value
+     * from 1
+     *        hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting
+     * remains unset
+     *        and the existing sign-in session behavior applies. This setting applies only to sessions created through
+     * OAuth-based
+     *        flows (signin:CreateOAuth2Token). It does not affect Amazon Web Services Management Console browser sessions
+     * or
+     *        traditional STS sessions. This setting is not supported for the root user.
      */
     public function __construct(
         public readonly ?string $userName = null,

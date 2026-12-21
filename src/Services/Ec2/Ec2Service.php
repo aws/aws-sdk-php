@@ -15,6 +15,7 @@ use Aws\Services\Ec2\Operation\AcceptReservedInstancesExchangeQuoteOperation;
 use Aws\Services\Ec2\Operation\AcceptTransitGatewayClientVpnAttachmentOperation;
 use Aws\Services\Ec2\Operation\AcceptTransitGatewayMulticastDomainAssociationsOperation;
 use Aws\Services\Ec2\Operation\AcceptTransitGatewayPeeringAttachmentOperation;
+use Aws\Services\Ec2\Operation\AcceptTransitGatewaySseConnectAttachmentOperation;
 use Aws\Services\Ec2\Operation\AcceptTransitGatewayVpcAttachmentOperation;
 use Aws\Services\Ec2\Operation\AcceptVpcEndpointConnectionsOperation;
 use Aws\Services\Ec2\Operation\AcceptVpcPeeringConnectionOperation;
@@ -144,6 +145,9 @@ use Aws\Services\Ec2\Operation\CreateRouteServerEndpointOperation;
 use Aws\Services\Ec2\Operation\CreateRouteServerOperation;
 use Aws\Services\Ec2\Operation\CreateRouteServerPeerOperation;
 use Aws\Services\Ec2\Operation\CreateRouteTableOperation;
+use Aws\Services\Ec2\Operation\CreateSecondaryNetworkAclAssociationOperation;
+use Aws\Services\Ec2\Operation\CreateSecondaryNetworkAclEntriesOperation;
+use Aws\Services\Ec2\Operation\CreateSecondaryNetworkAclOperation;
 use Aws\Services\Ec2\Operation\CreateSecondaryNetworkOperation;
 use Aws\Services\Ec2\Operation\CreateSecondarySubnetOperation;
 use Aws\Services\Ec2\Operation\CreateSecurityGroupOperation;
@@ -177,6 +181,12 @@ use Aws\Services\Ec2\Operation\CreateVerifiedAccessEndpointOperation;
 use Aws\Services\Ec2\Operation\CreateVerifiedAccessGroupOperation;
 use Aws\Services\Ec2\Operation\CreateVerifiedAccessInstanceOperation;
 use Aws\Services\Ec2\Operation\CreateVerifiedAccessTrustProviderOperation;
+use Aws\Services\Ec2\Operation\CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOperation;
+use Aws\Services\Ec2\Operation\CreateVirtualEdgeNetworkGatewayOperation;
+use Aws\Services\Ec2\Operation\CreateVirtualEdgeNetworkGatewayRouteTableAssociationOperation;
+use Aws\Services\Ec2\Operation\CreateVirtualEdgeNetworkGatewayRouteTableOperation;
+use Aws\Services\Ec2\Operation\CreateVirtualEdgeNetworkGatewayRoutesOperation;
+use Aws\Services\Ec2\Operation\CreateVirtualEdgeNetworkRouteServerPeerOperation;
 use Aws\Services\Ec2\Operation\CreateVolumeOperation;
 use Aws\Services\Ec2\Operation\CreateVpcBlockPublicAccessExclusionOperation;
 use Aws\Services\Ec2\Operation\CreateVpcEncryptionControlOperation;
@@ -246,6 +256,9 @@ use Aws\Services\Ec2\Operation\DeleteRouteServerEndpointOperation;
 use Aws\Services\Ec2\Operation\DeleteRouteServerOperation;
 use Aws\Services\Ec2\Operation\DeleteRouteServerPeerOperation;
 use Aws\Services\Ec2\Operation\DeleteRouteTableOperation;
+use Aws\Services\Ec2\Operation\DeleteSecondaryNetworkAclAssociationOperation;
+use Aws\Services\Ec2\Operation\DeleteSecondaryNetworkAclEntriesOperation;
+use Aws\Services\Ec2\Operation\DeleteSecondaryNetworkAclOperation;
 use Aws\Services\Ec2\Operation\DeleteSecondaryNetworkOperation;
 use Aws\Services\Ec2\Operation\DeleteSecondarySubnetOperation;
 use Aws\Services\Ec2\Operation\DeleteSecurityGroupOperation;
@@ -278,6 +291,12 @@ use Aws\Services\Ec2\Operation\DeleteVerifiedAccessEndpointOperation;
 use Aws\Services\Ec2\Operation\DeleteVerifiedAccessGroupOperation;
 use Aws\Services\Ec2\Operation\DeleteVerifiedAccessInstanceOperation;
 use Aws\Services\Ec2\Operation\DeleteVerifiedAccessTrustProviderOperation;
+use Aws\Services\Ec2\Operation\DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOperation;
+use Aws\Services\Ec2\Operation\DeleteVirtualEdgeNetworkGatewayOperation;
+use Aws\Services\Ec2\Operation\DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOperation;
+use Aws\Services\Ec2\Operation\DeleteVirtualEdgeNetworkGatewayRouteTableOperation;
+use Aws\Services\Ec2\Operation\DeleteVirtualEdgeNetworkGatewayRoutesOperation;
+use Aws\Services\Ec2\Operation\DeleteVirtualEdgeNetworkRouteServerPeerOperation;
 use Aws\Services\Ec2\Operation\DeleteVolumeOperation;
 use Aws\Services\Ec2\Operation\DeleteVpcBlockPublicAccessExclusionOperation;
 use Aws\Services\Ec2\Operation\DeleteVpcEncryptionControlOperation;
@@ -431,6 +450,9 @@ use Aws\Services\Ec2\Operation\DescribeRouteTablesOperation;
 use Aws\Services\Ec2\Operation\DescribeScheduledInstanceAvailabilityOperation;
 use Aws\Services\Ec2\Operation\DescribeScheduledInstancesOperation;
 use Aws\Services\Ec2\Operation\DescribeSecondaryInterfacesOperation;
+use Aws\Services\Ec2\Operation\DescribeSecondaryNetworkAclAssociationsOperation;
+use Aws\Services\Ec2\Operation\DescribeSecondaryNetworkAclEntriesOperation;
+use Aws\Services\Ec2\Operation\DescribeSecondaryNetworkAclsOperation;
 use Aws\Services\Ec2\Operation\DescribeSecondaryNetworksOperation;
 use Aws\Services\Ec2\Operation\DescribeSecondarySubnetsOperation;
 use Aws\Services\Ec2\Operation\DescribeSecurityGroupReferencesOperation;
@@ -473,6 +495,14 @@ use Aws\Services\Ec2\Operation\DescribeVerifiedAccessGroupsOperation;
 use Aws\Services\Ec2\Operation\DescribeVerifiedAccessInstanceLoggingConfigurationsOperation;
 use Aws\Services\Ec2\Operation\DescribeVerifiedAccessInstancesOperation;
 use Aws\Services\Ec2\Operation\DescribeVerifiedAccessTrustProvidersOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkGatewayRouteTableFibOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkGatewayRouteTableRibOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkGatewayRouteTablesOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkGatewayRoutesOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkGatewaysOperation;
+use Aws\Services\Ec2\Operation\DescribeVirtualEdgeNetworkRouteServerPeersOperation;
 use Aws\Services\Ec2\Operation\DescribeVolumeAttributeOperation;
 use Aws\Services\Ec2\Operation\DescribeVolumeStatusOperation;
 use Aws\Services\Ec2\Operation\DescribeVolumesModificationsOperation;
@@ -506,6 +536,8 @@ use Aws\Services\Ec2\Operation\DisableAddressTransferOperation;
 use Aws\Services\Ec2\Operation\DisableAllowedImagesSettingsOperation;
 use Aws\Services\Ec2\Operation\DisableApplicationStatusCheckSuppressionOperation;
 use Aws\Services\Ec2\Operation\DisableAwsNetworkPerformanceMetricSubscriptionOperation;
+use Aws\Services\Ec2\Operation\DisableAwsOrganizationsFeatureOperation;
+use Aws\Services\Ec2\Operation\DisableAwsOrganizationsManagementOperation;
 use Aws\Services\Ec2\Operation\DisableCapacityManagerOperation;
 use Aws\Services\Ec2\Operation\DisableEbsEncryptionByDefaultOperation;
 use Aws\Services\Ec2\Operation\DisableFastLaunchOperation;
@@ -549,6 +581,8 @@ use Aws\Services\Ec2\Operation\EnableAddressTransferOperation;
 use Aws\Services\Ec2\Operation\EnableAllowedImagesSettingsOperation;
 use Aws\Services\Ec2\Operation\EnableApplicationStatusCheckSuppressionOperation;
 use Aws\Services\Ec2\Operation\EnableAwsNetworkPerformanceMetricSubscriptionOperation;
+use Aws\Services\Ec2\Operation\EnableAwsOrganizationsFeatureOperation;
+use Aws\Services\Ec2\Operation\EnableAwsOrganizationsManagementOperation;
 use Aws\Services\Ec2\Operation\EnableCapacityManagerOperation;
 use Aws\Services\Ec2\Operation\EnableEbsEncryptionByDefaultOperation;
 use Aws\Services\Ec2\Operation\EnableFastLaunchOperation;
@@ -575,11 +609,13 @@ use Aws\Services\Ec2\Operation\ExportClientVpnClientConfigurationOperation;
 use Aws\Services\Ec2\Operation\ExportImageOperation;
 use Aws\Services\Ec2\Operation\ExportTransitGatewayRoutesOperation;
 use Aws\Services\Ec2\Operation\ExportVerifiedAccessInstanceClientConfigurationOperation;
+use Aws\Services\Ec2\Operation\FailoverVolumesOperation;
 use Aws\Services\Ec2\Operation\GetActiveVpnTunnelStatusOperation;
 use Aws\Services\Ec2\Operation\GetAllowedImagesSettingsOperation;
 use Aws\Services\Ec2\Operation\GetAssociatedEnclaveCertificateIamRolesOperation;
 use Aws\Services\Ec2\Operation\GetAssociatedIpv6PoolCidrsOperation;
 use Aws\Services\Ec2\Operation\GetAwsNetworkPerformanceDataOperation;
+use Aws\Services\Ec2\Operation\GetAwsOrganizationsFeatureStateOperation;
 use Aws\Services\Ec2\Operation\GetCapacityManagerAttributesOperation;
 use Aws\Services\Ec2\Operation\GetCapacityManagerMetricDataOperation;
 use Aws\Services\Ec2\Operation\GetCapacityManagerMetricDimensionsOperation;
@@ -716,6 +752,7 @@ use Aws\Services\Ec2\Operation\ModifyPrivateDnsNameOptionsOperation;
 use Aws\Services\Ec2\Operation\ModifyPublicIpDnsNameOptionsOperation;
 use Aws\Services\Ec2\Operation\ModifyReservedInstancesOperation;
 use Aws\Services\Ec2\Operation\ModifyRouteServerOperation;
+use Aws\Services\Ec2\Operation\ModifySecurityGroupAttributeOperation;
 use Aws\Services\Ec2\Operation\ModifySecurityGroupRulesOperation;
 use Aws\Services\Ec2\Operation\ModifySnapshotAttributeOperation;
 use Aws\Services\Ec2\Operation\ModifySnapshotTierOperation;
@@ -779,6 +816,7 @@ use Aws\Services\Ec2\Operation\RejectCapacityReservationBillingOwnershipOperatio
 use Aws\Services\Ec2\Operation\RejectTransitGatewayClientVpnAttachmentOperation;
 use Aws\Services\Ec2\Operation\RejectTransitGatewayMulticastDomainAssociationsOperation;
 use Aws\Services\Ec2\Operation\RejectTransitGatewayPeeringAttachmentOperation;
+use Aws\Services\Ec2\Operation\RejectTransitGatewaySseConnectAttachmentOperation;
 use Aws\Services\Ec2\Operation\RejectTransitGatewayVpcAttachmentOperation;
 use Aws\Services\Ec2\Operation\RejectVpcEndpointConnectionsOperation;
 use Aws\Services\Ec2\Operation\RejectVpcPeeringConnectionOperation;
@@ -803,6 +841,7 @@ use Aws\Services\Ec2\Operation\ResetFpgaImageAttributeOperation;
 use Aws\Services\Ec2\Operation\ResetImageAttributeOperation;
 use Aws\Services\Ec2\Operation\ResetInstanceAttributeOperation;
 use Aws\Services\Ec2\Operation\ResetNetworkInterfaceAttributeOperation;
+use Aws\Services\Ec2\Operation\ResetSecurityGroupAttributeOperation;
 use Aws\Services\Ec2\Operation\ResetSnapshotAttributeOperation;
 use Aws\Services\Ec2\Operation\RestoreAddressToClassicOperation;
 use Aws\Services\Ec2\Operation\RestoreImageFromRecycleBinOperation;
@@ -963,6 +1002,7 @@ final class Ec2Service implements ServiceInterface
             AcceptTransitGatewayClientVpnAttachmentOperation::class,
             AcceptTransitGatewayMulticastDomainAssociationsOperation::class,
             AcceptTransitGatewayPeeringAttachmentOperation::class,
+            AcceptTransitGatewaySseConnectAttachmentOperation::class,
             AcceptTransitGatewayVpcAttachmentOperation::class,
             AcceptVpcEndpointConnectionsOperation::class,
             AcceptVpcPeeringConnectionOperation::class,
@@ -1093,6 +1133,9 @@ final class Ec2Service implements ServiceInterface
             CreateRouteServerPeerOperation::class,
             CreateRouteTableOperation::class,
             CreateSecondaryNetworkOperation::class,
+            CreateSecondaryNetworkAclOperation::class,
+            CreateSecondaryNetworkAclAssociationOperation::class,
+            CreateSecondaryNetworkAclEntriesOperation::class,
             CreateSecondarySubnetOperation::class,
             CreateSecurityGroupOperation::class,
             CreateSnapshotOperation::class,
@@ -1125,6 +1168,12 @@ final class Ec2Service implements ServiceInterface
             CreateVerifiedAccessGroupOperation::class,
             CreateVerifiedAccessInstanceOperation::class,
             CreateVerifiedAccessTrustProviderOperation::class,
+            CreateVirtualEdgeNetworkGatewayOperation::class,
+            CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOperation::class,
+            CreateVirtualEdgeNetworkGatewayRoutesOperation::class,
+            CreateVirtualEdgeNetworkGatewayRouteTableOperation::class,
+            CreateVirtualEdgeNetworkGatewayRouteTableAssociationOperation::class,
+            CreateVirtualEdgeNetworkRouteServerPeerOperation::class,
             CreateVolumeOperation::class,
             CreateVpcOperation::class,
             CreateVpcBlockPublicAccessExclusionOperation::class,
@@ -1195,6 +1244,9 @@ final class Ec2Service implements ServiceInterface
             DeleteRouteServerPeerOperation::class,
             DeleteRouteTableOperation::class,
             DeleteSecondaryNetworkOperation::class,
+            DeleteSecondaryNetworkAclOperation::class,
+            DeleteSecondaryNetworkAclAssociationOperation::class,
+            DeleteSecondaryNetworkAclEntriesOperation::class,
             DeleteSecondarySubnetOperation::class,
             DeleteSecurityGroupOperation::class,
             DeleteSnapshotOperation::class,
@@ -1226,6 +1278,12 @@ final class Ec2Service implements ServiceInterface
             DeleteVerifiedAccessGroupOperation::class,
             DeleteVerifiedAccessInstanceOperation::class,
             DeleteVerifiedAccessTrustProviderOperation::class,
+            DeleteVirtualEdgeNetworkGatewayOperation::class,
+            DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOperation::class,
+            DeleteVirtualEdgeNetworkGatewayRoutesOperation::class,
+            DeleteVirtualEdgeNetworkGatewayRouteTableOperation::class,
+            DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOperation::class,
+            DeleteVirtualEdgeNetworkRouteServerPeerOperation::class,
             DeleteVolumeOperation::class,
             DeleteVpcOperation::class,
             DeleteVpcBlockPublicAccessExclusionOperation::class,
@@ -1379,6 +1437,9 @@ final class Ec2Service implements ServiceInterface
             DescribeScheduledInstanceAvailabilityOperation::class,
             DescribeScheduledInstancesOperation::class,
             DescribeSecondaryInterfacesOperation::class,
+            DescribeSecondaryNetworkAclAssociationsOperation::class,
+            DescribeSecondaryNetworkAclEntriesOperation::class,
+            DescribeSecondaryNetworkAclsOperation::class,
             DescribeSecondaryNetworksOperation::class,
             DescribeSecondarySubnetsOperation::class,
             DescribeSecurityGroupReferencesOperation::class,
@@ -1421,6 +1482,14 @@ final class Ec2Service implements ServiceInterface
             DescribeVerifiedAccessInstanceLoggingConfigurationsOperation::class,
             DescribeVerifiedAccessInstancesOperation::class,
             DescribeVerifiedAccessTrustProvidersOperation::class,
+            DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOperation::class,
+            DescribeVirtualEdgeNetworkGatewayRoutesOperation::class,
+            DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOperation::class,
+            DescribeVirtualEdgeNetworkGatewayRouteTableFibOperation::class,
+            DescribeVirtualEdgeNetworkGatewayRouteTableRibOperation::class,
+            DescribeVirtualEdgeNetworkGatewayRouteTablesOperation::class,
+            DescribeVirtualEdgeNetworkGatewaysOperation::class,
+            DescribeVirtualEdgeNetworkRouteServerPeersOperation::class,
             DescribeVolumeAttributeOperation::class,
             DescribeVolumesOperation::class,
             DescribeVolumesModificationsOperation::class,
@@ -1454,6 +1523,8 @@ final class Ec2Service implements ServiceInterface
             DisableAllowedImagesSettingsOperation::class,
             DisableApplicationStatusCheckSuppressionOperation::class,
             DisableAwsNetworkPerformanceMetricSubscriptionOperation::class,
+            DisableAwsOrganizationsFeatureOperation::class,
+            DisableAwsOrganizationsManagementOperation::class,
             DisableCapacityManagerOperation::class,
             DisableEbsEncryptionByDefaultOperation::class,
             DisableFastLaunchOperation::class,
@@ -1497,6 +1568,8 @@ final class Ec2Service implements ServiceInterface
             EnableAllowedImagesSettingsOperation::class,
             EnableApplicationStatusCheckSuppressionOperation::class,
             EnableAwsNetworkPerformanceMetricSubscriptionOperation::class,
+            EnableAwsOrganizationsFeatureOperation::class,
+            EnableAwsOrganizationsManagementOperation::class,
             EnableCapacityManagerOperation::class,
             EnableEbsEncryptionByDefaultOperation::class,
             EnableFastLaunchOperation::class,
@@ -1523,11 +1596,13 @@ final class Ec2Service implements ServiceInterface
             ExportImageOperation::class,
             ExportTransitGatewayRoutesOperation::class,
             ExportVerifiedAccessInstanceClientConfigurationOperation::class,
+            FailoverVolumesOperation::class,
             GetActiveVpnTunnelStatusOperation::class,
             GetAllowedImagesSettingsOperation::class,
             GetAssociatedEnclaveCertificateIamRolesOperation::class,
             GetAssociatedIpv6PoolCidrsOperation::class,
             GetAwsNetworkPerformanceDataOperation::class,
+            GetAwsOrganizationsFeatureStateOperation::class,
             GetCapacityManagerAttributesOperation::class,
             GetCapacityManagerMetricDataOperation::class,
             GetCapacityManagerMetricDimensionsOperation::class,
@@ -1664,6 +1739,7 @@ final class Ec2Service implements ServiceInterface
             ModifyPublicIpDnsNameOptionsOperation::class,
             ModifyReservedInstancesOperation::class,
             ModifyRouteServerOperation::class,
+            ModifySecurityGroupAttributeOperation::class,
             ModifySecurityGroupRulesOperation::class,
             ModifySnapshotAttributeOperation::class,
             ModifySnapshotTierOperation::class,
@@ -1727,6 +1803,7 @@ final class Ec2Service implements ServiceInterface
             RejectTransitGatewayClientVpnAttachmentOperation::class,
             RejectTransitGatewayMulticastDomainAssociationsOperation::class,
             RejectTransitGatewayPeeringAttachmentOperation::class,
+            RejectTransitGatewaySseConnectAttachmentOperation::class,
             RejectTransitGatewayVpcAttachmentOperation::class,
             RejectVpcEndpointConnectionsOperation::class,
             RejectVpcPeeringConnectionOperation::class,
@@ -1751,6 +1828,7 @@ final class Ec2Service implements ServiceInterface
             ResetImageAttributeOperation::class,
             ResetInstanceAttributeOperation::class,
             ResetNetworkInterfaceAttributeOperation::class,
+            ResetSecurityGroupAttributeOperation::class,
             ResetSnapshotAttributeOperation::class,
             RestoreAddressToClassicOperation::class,
             RestoreImageFromRecycleBinOperation::class,

@@ -41,7 +41,8 @@ final class ListLayerVersionsRequest implements
     public readonly ?Runtime $compatibleRuntime;
 
     /**
-     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer.
+     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it
+     *        is limited to 140 characters in length.
      * @param ?Architecture $compatibleArchitecture The compatible instruction set architecture.
      * @param ?Runtime $compatibleRuntime A runtime identifier. The following list includes deprecated runtimes. For more
      *        information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported

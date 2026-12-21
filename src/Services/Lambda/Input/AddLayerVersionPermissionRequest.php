@@ -33,7 +33,8 @@ final class AddLayerVersionPermissionRequest implements SerializableStructInterf
     private static Schema $SCHEMA_REVISION_ID;
 
     /**
-     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer.
+     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it
+     *        is limited to 140 characters in length.
      * @param ?int $versionNumber The version number.
      * @param ?string $statementId An identifier that distinguishes the policy from others on the same layer version.
      * @param ?string $action The API action that grants access to the layer. For example, lambda:GetLayerVersion.

@@ -73,6 +73,11 @@ final class TransitGatewayAttachmentResourceType implements EnumInterface
         return self::$known['client-vpn'] ??= new self('client-vpn');
     }
 
+    public static function sse_connect(): self
+    {
+        return self::$known['sse-connect'] ??= new self('sse-connect');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -95,6 +100,7 @@ final class TransitGatewayAttachmentResourceType implements EnumInterface
             'tgw-peering' => self::$known['tgw-peering'] ??= new self('tgw-peering'),
             'network-function' => self::$known['network-function'] ??= new self('network-function'),
             'client-vpn' => self::$known['client-vpn'] ??= new self('client-vpn'),
+            'sse-connect' => self::$known['sse-connect'] ??= new self('sse-connect'),
             default => new self($value),
         };
     }
@@ -106,7 +112,7 @@ final class TransitGatewayAttachmentResourceType implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::vpc(), self::vpn(), self::vpn_concentrator(), self::direct_connect_gateway(), self::connect(), self::peering(), self::tgw_peering(), self::network_function(), self::client_vpn()];
+        return [self::vpc(), self::vpn(), self::vpn_concentrator(), self::direct_connect_gateway(), self::connect(), self::peering(), self::tgw_peering(), self::network_function(), self::client_vpn(), self::sse_connect()];
     }
 
     public function getValue(): string

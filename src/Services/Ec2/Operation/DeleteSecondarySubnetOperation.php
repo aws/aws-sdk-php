@@ -18,7 +18,9 @@ use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
 /**
- * Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.
+ * Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion. A
+ * virtual-edge secondary subnet also must not have a route table association, route server peers, or a secondary
+ * network ACL association prior to deletion.
  */
 final class DeleteSecondarySubnetOperation implements OperationInterface
 {

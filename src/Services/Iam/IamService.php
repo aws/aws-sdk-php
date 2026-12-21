@@ -34,6 +34,9 @@ use Aws\Services\Iam\Operation\CreateServiceLinkedRoleOperation;
 use Aws\Services\Iam\Operation\CreateServiceSpecificCredentialOperation;
 use Aws\Services\Iam\Operation\CreateUserOperation;
 use Aws\Services\Iam\Operation\CreateVirtualMFADeviceOperation;
+use Aws\Services\Iam\Operation\CreateWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\CreateWorkloadIdentityProviderOutboundSignerOperation;
+use Aws\Services\Iam\Operation\CreateWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\DeactivateMFADeviceOperation;
 use Aws\Services\Iam\Operation\DeleteAccessKeyOperation;
 use Aws\Services\Iam\Operation\DeleteAccountAliasOperation;
@@ -58,16 +61,25 @@ use Aws\Services\Iam\Operation\DeleteUserOperation;
 use Aws\Services\Iam\Operation\DeleteUserPermissionsBoundaryOperation;
 use Aws\Services\Iam\Operation\DeleteUserPolicyOperation;
 use Aws\Services\Iam\Operation\DeleteVirtualMFADeviceOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityProviderOutboundSignerOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityProviderResourcePolicyOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityTemplateAttestationPolicyOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\DetachGroupPolicyOperation;
 use Aws\Services\Iam\Operation\DetachRolePolicyOperation;
 use Aws\Services\Iam\Operation\DetachUserPolicyOperation;
+use Aws\Services\Iam\Operation\DisableOrganizationLevelResourcesOperation;
 use Aws\Services\Iam\Operation\DisableOrganizationsRootCredentialsManagementOperation;
 use Aws\Services\Iam\Operation\DisableOrganizationsRootSessionsOperation;
 use Aws\Services\Iam\Operation\DisableOutboundWebIdentityFederationOperation;
+use Aws\Services\Iam\Operation\DisableWorkloadIdentityProviderOutboundSignerOperation;
 use Aws\Services\Iam\Operation\EnableMFADeviceOperation;
+use Aws\Services\Iam\Operation\EnableOrganizationLevelResourcesOperation;
 use Aws\Services\Iam\Operation\EnableOrganizationsRootCredentialsManagementOperation;
 use Aws\Services\Iam\Operation\EnableOrganizationsRootSessionsOperation;
 use Aws\Services\Iam\Operation\EnableOutboundWebIdentityFederationOperation;
+use Aws\Services\Iam\Operation\EnableWorkloadIdentityProviderOutboundSignerOperation;
 use Aws\Services\Iam\Operation\GenerateCredentialReportOperation;
 use Aws\Services\Iam\Operation\GenerateOrganizationsAccessReportOperation;
 use Aws\Services\Iam\Operation\GenerateServiceLastAccessedDetailsOperation;
@@ -102,6 +114,11 @@ use Aws\Services\Iam\Operation\GetServiceLastAccessedDetailsWithEntitiesOperatio
 use Aws\Services\Iam\Operation\GetServiceLinkedRoleDeletionStatusOperation;
 use Aws\Services\Iam\Operation\GetUserOperation;
 use Aws\Services\Iam\Operation\GetUserPolicyOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityProviderDeletionStatusOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityProviderResourcePolicyOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityTemplateAttestationPolicyOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\ListAccessKeysOperation;
 use Aws\Services\Iam\Operation\ListAccountAliasesOperation;
 use Aws\Services\Iam\Operation\ListAttachedGroupPoliciesOperation;
@@ -138,12 +155,19 @@ use Aws\Services\Iam\Operation\ListUserPoliciesOperation;
 use Aws\Services\Iam\Operation\ListUserTagsOperation;
 use Aws\Services\Iam\Operation\ListUsersOperation;
 use Aws\Services\Iam\Operation\ListVirtualMFADevicesOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityProviderOutboundSignersOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityProviderTagsOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityProvidersOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityTemplateTagsOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityTemplatesOperation;
 use Aws\Services\Iam\Operation\PutAccountPropertiesOperation;
 use Aws\Services\Iam\Operation\PutGroupPolicyOperation;
 use Aws\Services\Iam\Operation\PutRolePermissionsBoundaryOperation;
 use Aws\Services\Iam\Operation\PutRolePolicyOperation;
 use Aws\Services\Iam\Operation\PutUserPermissionsBoundaryOperation;
 use Aws\Services\Iam\Operation\PutUserPolicyOperation;
+use Aws\Services\Iam\Operation\PutWorkloadIdentityProviderResourcePolicyOperation;
+use Aws\Services\Iam\Operation\PutWorkloadIdentityTemplateAttestationPolicyOperation;
 use Aws\Services\Iam\Operation\RejectDelegationRequestOperation;
 use Aws\Services\Iam\Operation\RemoveClientIDFromOpenIDConnectProviderOperation;
 use Aws\Services\Iam\Operation\RemoveRoleFromInstanceProfileOperation;
@@ -163,6 +187,8 @@ use Aws\Services\Iam\Operation\TagRoleOperation;
 use Aws\Services\Iam\Operation\TagSAMLProviderOperation;
 use Aws\Services\Iam\Operation\TagServerCertificateOperation;
 use Aws\Services\Iam\Operation\TagUserOperation;
+use Aws\Services\Iam\Operation\TagWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\TagWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\UntagInstanceProfileOperation;
 use Aws\Services\Iam\Operation\UntagMFADeviceOperation;
 use Aws\Services\Iam\Operation\UntagOpenIDConnectProviderOperation;
@@ -171,6 +197,8 @@ use Aws\Services\Iam\Operation\UntagRoleOperation;
 use Aws\Services\Iam\Operation\UntagSAMLProviderOperation;
 use Aws\Services\Iam\Operation\UntagServerCertificateOperation;
 use Aws\Services\Iam\Operation\UntagUserOperation;
+use Aws\Services\Iam\Operation\UntagWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\UntagWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\UpdateAccessKeyOperation;
 use Aws\Services\Iam\Operation\UpdateAccountPasswordPolicyOperation;
 use Aws\Services\Iam\Operation\UpdateAssumeRolePolicyOperation;
@@ -187,6 +215,7 @@ use Aws\Services\Iam\Operation\UpdateServerCertificateOperation;
 use Aws\Services\Iam\Operation\UpdateServiceSpecificCredentialOperation;
 use Aws\Services\Iam\Operation\UpdateSigningCertificateOperation;
 use Aws\Services\Iam\Operation\UpdateUserOperation;
+use Aws\Services\Iam\Operation\UpdateWorkloadIdentityProviderOutboundSignerOperation;
 use Aws\Services\Iam\Operation\UploadSSHPublicKeyOperation;
 use Aws\Services\Iam\Operation\UploadServerCertificateOperation;
 use Aws\Services\Iam\Operation\UploadSigningCertificateOperation;
@@ -351,6 +380,9 @@ final class IamService implements ServiceInterface
             CreateServiceSpecificCredentialOperation::class,
             CreateUserOperation::class,
             CreateVirtualMFADeviceOperation::class,
+            CreateWorkloadIdentityProviderOperation::class,
+            CreateWorkloadIdentityProviderOutboundSignerOperation::class,
+            CreateWorkloadIdentityTemplateOperation::class,
             DeactivateMFADeviceOperation::class,
             DeleteAccessKeyOperation::class,
             DeleteAccountAliasOperation::class,
@@ -375,16 +407,25 @@ final class IamService implements ServiceInterface
             DeleteUserPermissionsBoundaryOperation::class,
             DeleteUserPolicyOperation::class,
             DeleteVirtualMFADeviceOperation::class,
+            DeleteWorkloadIdentityProviderOperation::class,
+            DeleteWorkloadIdentityProviderOutboundSignerOperation::class,
+            DeleteWorkloadIdentityProviderResourcePolicyOperation::class,
+            DeleteWorkloadIdentityTemplateOperation::class,
+            DeleteWorkloadIdentityTemplateAttestationPolicyOperation::class,
             DetachGroupPolicyOperation::class,
             DetachRolePolicyOperation::class,
             DetachUserPolicyOperation::class,
+            DisableOrganizationLevelResourcesOperation::class,
             DisableOrganizationsRootCredentialsManagementOperation::class,
             DisableOrganizationsRootSessionsOperation::class,
             DisableOutboundWebIdentityFederationOperation::class,
+            DisableWorkloadIdentityProviderOutboundSignerOperation::class,
             EnableMFADeviceOperation::class,
+            EnableOrganizationLevelResourcesOperation::class,
             EnableOrganizationsRootCredentialsManagementOperation::class,
             EnableOrganizationsRootSessionsOperation::class,
             EnableOutboundWebIdentityFederationOperation::class,
+            EnableWorkloadIdentityProviderOutboundSignerOperation::class,
             GenerateCredentialReportOperation::class,
             GenerateOrganizationsAccessReportOperation::class,
             GenerateServiceLastAccessedDetailsOperation::class,
@@ -419,6 +460,11 @@ final class IamService implements ServiceInterface
             GetSSHPublicKeyOperation::class,
             GetUserOperation::class,
             GetUserPolicyOperation::class,
+            GetWorkloadIdentityProviderOperation::class,
+            GetWorkloadIdentityProviderDeletionStatusOperation::class,
+            GetWorkloadIdentityProviderResourcePolicyOperation::class,
+            GetWorkloadIdentityTemplateOperation::class,
+            GetWorkloadIdentityTemplateAttestationPolicyOperation::class,
             ListAccessKeysOperation::class,
             ListAccountAliasesOperation::class,
             ListAttachedGroupPoliciesOperation::class,
@@ -455,12 +501,19 @@ final class IamService implements ServiceInterface
             ListUsersOperation::class,
             ListUserTagsOperation::class,
             ListVirtualMFADevicesOperation::class,
+            ListWorkloadIdentityProviderOutboundSignersOperation::class,
+            ListWorkloadIdentityProvidersOperation::class,
+            ListWorkloadIdentityProviderTagsOperation::class,
+            ListWorkloadIdentityTemplatesOperation::class,
+            ListWorkloadIdentityTemplateTagsOperation::class,
             PutAccountPropertiesOperation::class,
             PutGroupPolicyOperation::class,
             PutRolePermissionsBoundaryOperation::class,
             PutRolePolicyOperation::class,
             PutUserPermissionsBoundaryOperation::class,
             PutUserPolicyOperation::class,
+            PutWorkloadIdentityProviderResourcePolicyOperation::class,
+            PutWorkloadIdentityTemplateAttestationPolicyOperation::class,
             RejectDelegationRequestOperation::class,
             RemoveClientIDFromOpenIDConnectProviderOperation::class,
             RemoveRoleFromInstanceProfileOperation::class,
@@ -480,6 +533,8 @@ final class IamService implements ServiceInterface
             TagSAMLProviderOperation::class,
             TagServerCertificateOperation::class,
             TagUserOperation::class,
+            TagWorkloadIdentityProviderOperation::class,
+            TagWorkloadIdentityTemplateOperation::class,
             UntagInstanceProfileOperation::class,
             UntagMFADeviceOperation::class,
             UntagOpenIDConnectProviderOperation::class,
@@ -488,6 +543,8 @@ final class IamService implements ServiceInterface
             UntagSAMLProviderOperation::class,
             UntagServerCertificateOperation::class,
             UntagUserOperation::class,
+            UntagWorkloadIdentityProviderOperation::class,
+            UntagWorkloadIdentityTemplateOperation::class,
             UpdateAccessKeyOperation::class,
             UpdateAccountPasswordPolicyOperation::class,
             UpdateAssumeRolePolicyOperation::class,
@@ -504,6 +561,7 @@ final class IamService implements ServiceInterface
             UpdateSigningCertificateOperation::class,
             UpdateSSHPublicKeyOperation::class,
             UpdateUserOperation::class,
+            UpdateWorkloadIdentityProviderOutboundSignerOperation::class,
             UploadServerCertificateOperation::class,
             UploadSigningCertificateOperation::class,
             UploadSSHPublicKeyOperation::class

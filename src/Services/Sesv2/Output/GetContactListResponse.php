@@ -35,6 +35,7 @@ final class GetContactListResponse implements SerializableStructInterface, \Arra
     private static Schema $SCHEMA_CREATED_TIMESTAMP;
     private static Schema $SCHEMA_LAST_UPDATED_TIMESTAMP;
     private static Schema $SCHEMA_TAGS;
+    private static Schema $SCHEMA_ATTRIBUTES_SCHEMA_DETAILS;
 
     /**
      * @param ?string $contactListName The name of the contact list.
@@ -43,6 +44,7 @@ final class GetContactListResponse implements SerializableStructInterface, \Arra
      * @param ?float $createdTimestamp A timestamp noting when the contact list was created.
      * @param ?float $lastUpdatedTimestamp A timestamp noting the last time the contact list was updated.
      * @param list<\Aws\Services\Sesv2\Shape\Tag>|null $tags
+     * @param array<string, \Aws\Services\Sesv2\Shape\ContactAttributesSchemaDetail>|null $attributesSchemaDetails
      */
     public function __construct(
         public readonly ?string $contactListName = null,
@@ -50,7 +52,8 @@ final class GetContactListResponse implements SerializableStructInterface, \Arra
         public readonly ?string $description = null,
         public readonly ?float $createdTimestamp = null,
         public readonly ?float $lastUpdatedTimestamp = null,
-        public readonly ?array $tags = null
+        public readonly ?array $tags = null,
+        public readonly ?array $attributesSchemaDetails = null
     ) {}
 
     /**
@@ -69,6 +72,7 @@ final class GetContactListResponse implements SerializableStructInterface, \Arra
         self::$SCHEMA_CREATED_TIMESTAMP = $m[3];
         self::$SCHEMA_LAST_UPDATED_TIMESTAMP = $m[4];
         self::$SCHEMA_TAGS = $m[5];
+        self::$SCHEMA_ATTRIBUTES_SCHEMA_DETAILS = $m[6];
         return self::$SCHEMA = $s;
     }
 
@@ -115,6 +119,9 @@ final class GetContactListResponse implements SerializableStructInterface, \Arra
         if (isset($this->tags)) {
             $serializer->serializeList(self::$SCHEMA_TAGS, $this->tags, 5);
         }
+        if (isset($this->attributesSchemaDetails)) {
+            $serializer->serializeMap(self::$SCHEMA_ATTRIBUTES_SCHEMA_DETAILS, $this->attributesSchemaDetails, 6);
+        }
     }
 
     /**
@@ -129,6 +136,7 @@ final class GetContactListResponse implements SerializableStructInterface, \Arra
             3 => $this->createdTimestamp,
             4 => $this->lastUpdatedTimestamp,
             5 => $this->tags,
+            6 => $this->attributesSchemaDetails,
             default => null,
         };
     }
@@ -144,7 +152,8 @@ final class GetContactListResponse implements SerializableStructInterface, \Arra
             $this->description,
             $this->createdTimestamp,
             $this->lastUpdatedTimestamp,
-            $this->tags
+            $this->tags,
+            $this->attributesSchemaDetails
         ];
         $members[$member->memberIndex] = $value;
 

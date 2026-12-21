@@ -17,7 +17,8 @@ use Smithy\Core\Shape\ArraySerializableTrait;
 use Smithy\Core\Shape\FromMembersTrait;
 
 /**
- * Used to associate a configuration set with a dedicated IP pool.
+ * The delivery options that apply to email that you send with a configuration set. They include the dedicated IP pool,
+ * the TLS policy, the maximum delivery time, and the shared pool delivery mode.
  */
 final class DeliveryOptions implements SerializableStructInterface
 {

@@ -18,11 +18,14 @@ use Aws\Services\Sts\Input\AssumeRootRequest;
 use Aws\Services\Sts\Input\DecodeAuthorizationMessageRequest;
 use Aws\Services\Sts\Input\GetAccessKeyInfoRequest;
 use Aws\Services\Sts\Input\GetCallerIdentityRequest;
+use Aws\Services\Sts\Input\GetCertificateRequest;
 use Aws\Services\Sts\Input\GetDelegatedAccessTokenRequest;
 use Aws\Services\Sts\Input\GetFederationTokenRequest;
 use Aws\Services\Sts\Input\GetScopedCredentialsRequest;
 use Aws\Services\Sts\Input\GetSessionTokenRequest;
+use Aws\Services\Sts\Input\GetTrustBundlesRequest;
 use Aws\Services\Sts\Input\GetWebIdentityTokenRequest;
+use Aws\Services\Sts\Input\IssueWorkloadIdentityContextRequest;
 use Aws\Services\Sts\Operation\AssumeRoleOperation;
 use Aws\Services\Sts\Operation\AssumeRoleWithSAMLOperation;
 use Aws\Services\Sts\Operation\AssumeRoleWithWebIdentityOperation;
@@ -30,11 +33,14 @@ use Aws\Services\Sts\Operation\AssumeRootOperation;
 use Aws\Services\Sts\Operation\DecodeAuthorizationMessageOperation;
 use Aws\Services\Sts\Operation\GetAccessKeyInfoOperation;
 use Aws\Services\Sts\Operation\GetCallerIdentityOperation;
+use Aws\Services\Sts\Operation\GetCertificateOperation;
 use Aws\Services\Sts\Operation\GetDelegatedAccessTokenOperation;
 use Aws\Services\Sts\Operation\GetFederationTokenOperation;
 use Aws\Services\Sts\Operation\GetScopedCredentialsOperation;
 use Aws\Services\Sts\Operation\GetSessionTokenOperation;
+use Aws\Services\Sts\Operation\GetTrustBundlesOperation;
 use Aws\Services\Sts\Operation\GetWebIdentityTokenOperation;
+use Aws\Services\Sts\Operation\IssueWorkloadIdentityContextOperation;
 use Aws\Services\Sts\Output\AssumeRoleResponse;
 use Aws\Services\Sts\Output\AssumeRoleWithSAMLResponse;
 use Aws\Services\Sts\Output\AssumeRoleWithWebIdentityResponse;
@@ -42,11 +48,14 @@ use Aws\Services\Sts\Output\AssumeRootResponse;
 use Aws\Services\Sts\Output\DecodeAuthorizationMessageResponse;
 use Aws\Services\Sts\Output\GetAccessKeyInfoResponse;
 use Aws\Services\Sts\Output\GetCallerIdentityResponse;
+use Aws\Services\Sts\Output\GetCertificateResponse;
 use Aws\Services\Sts\Output\GetDelegatedAccessTokenResponse;
 use Aws\Services\Sts\Output\GetFederationTokenResponse;
 use Aws\Services\Sts\Output\GetScopedCredentialsResponse;
 use Aws\Services\Sts\Output\GetSessionTokenResponse;
+use Aws\Services\Sts\Output\GetTrustBundlesResponse;
 use Aws\Services\Sts\Output\GetWebIdentityTokenResponse;
+use Aws\Services\Sts\Output\IssueWorkloadIdentityContextResponse;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
 
@@ -376,6 +385,42 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
     }
 
     /**
+     * Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload identity of the calling session.
+     * Your workload can use the certificate to prove its identity to peers, for example in mutual TLS (mTLS). The X.509
+     * signer of the workload identity provider that issued the workload identity of the session signs the certificate in
+     * the Amazon Web Services Region that you send the request to. You can call GetCertificate only with temporary
+     * credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE
+     * naming scheme. You can't call it with long-term IAM user credentials or with federated user credentials from
+     * GetFederationToken. Amazon Web Services STS denies the request if the calling session doesn't have a workload
+     * identity. Amazon Web Services STS also denies the request if the workload identity template or provider of the
+     * session no longer exists. Amazon Web Services STS takes the identity in the certificate from the calling session, not
+     * from the request. Amazon Web Services STS uses only the public key from the certificate signing request (CSR) that
+     * you provide. The certificate chain in the response can include the root certificate authority (CA) certificate, so
+     * don't use it as a source of trust anchors. To verify certificates that Amazon Web Services STS issues, get trust
+     * anchors only from GetTrustBundles. To call GetCertificate, you must have permission for the sts:GetCertificate
+     * action. Because Amazon Web Services STS issues the certificate on your behalf, you must also have permission for the
+     * acm-pca:IssueCertificate and acm-pca:GetCertificate actions on the certificate authority (CA) that the signer of the
+     * workload identity provider uses. Amazon Web Services STS returns some errors from Amazon Web Services Private CA to
+     * you. If Amazon Web Services Private CA denies the request, the request fails with an access denied error. Check your
+     * permissions on the CA. If the account that owns the CA has exceeded its Amazon Web Services Private CA quota for
+     * issuing certificates, the request fails with a throttling error. Check the quotas for Amazon Web Services Private CA
+     * in that account. The GetCertificate API is not available on the STS global endpoint. Send requests to an STS endpoint
+     * in an Amazon Web Services Region.
+     */
+    public function getCertificate(
+        GetCertificateRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetCertificateResponse
+    {
+        /** @var GetCertificateResponse */
+        return $this->executeOperation(
+            GetCertificateOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
      * Exchanges a trade-in token for temporary Amazon Web Services credentials with the permissions associated with the
      * assumed principal. This operation allows you to obtain credentials for a specific principal based on a trade-in
      * token, enabling delegation of access to Amazon Web Services resources.
@@ -518,14 +563,53 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
     }
 
     /**
+     * Returns the trust bundles for a workload identity provider. Relying parties use a trust bundle to verify the
+     * X509-SVIDs and JWT-SVIDs of the workloads of that provider. For more information, see GetCertificate and
+     * GetWebIdentityToken. A trust bundle contains the public keys that the provider currently publishes. Amazon Web
+     * Services STS publishes the key of a new signer before the signer starts signing. After a signer stops signing, Amazon
+     * Web Services STS continues to publish its key for at least as long as any certificate or token that it signed is
+     * valid. Get the trust bundle again at the interval in its spiffe_refresh_hint value, and trust every key that it
+     * contains. If the provider has no signers, the trust bundle contains no keys. You can get the trust bundles for a
+     * provider that your account owns. For a provider that an organization owns, you can get its trust bundles from any
+     * account in that organization. If you specify a provider that doesn't exist or that is outside that scope, the request
+     * fails with ResourceNotFoundException. You can call GetTrustBundles with long-term or temporary credentials. You must
+     * have permission for the sts:GetTrustBundles action. The action doesn't support resource-level permissions. The
+     * GetTrustBundles API is not available on the STS global endpoint. Send requests to an STS endpoint in an Amazon Web
+     * Services Region.
+     */
+    public function getTrustBundles(
+        GetTrustBundlesRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetTrustBundlesResponse
+    {
+        /** @var GetTrustBundlesResponse */
+        return $this->executeOperation(
+            GetTrustBundlesOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
      * Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set
      * SubjectMode to OriginIdentity, the human user or workload on whose behalf the calling session acts. The returned JWT
      * can be used to authenticate with external services that support OIDC discovery. The token is signed by Amazon Web
-     * Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint. The
-     * sub (subject) claim contains the identity that SubjectMode selects. Whichever subject mode you use, the principal_id
-     * claim under the https://sts.amazonaws.com/ namespace contains the ARN of the principal that requested the token, when
-     * that principal has an ARN. For a role session, this is the ARN of the role. The GetWebIdentityToken API is not
-     * available on the STS Global endpoint.
+     * Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint. For a
+     * token of type AWSIdentity (the default), the sub (subject) claim contains the identity that SubjectMode selects.
+     * Whichever subject mode you use, the principal_id claim under the https://sts.amazonaws.com/ namespace contains the
+     * ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of
+     * the role. If you set TokenType to JWT_SVID, Amazon Web Services STS instead returns a JWT SPIFFE Verifiable Identity
+     * Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary
+     * credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE
+     * naming scheme. Amazon Web Services STS sets the sub claim to the SPIFFE ID of the workload and the iss claim from the
+     * workload identity provider, and signs the token with the JWT signer of the provider. A JWT-SVID contains only the
+     * sub, aud, iss, iat, exp, and jti claims. You must specify exactly one audience for a JWT-SVID, and you can't specify
+     * Tags. The iss claim of a JWT-SVID identifies a public issuer endpoint that publishes OpenID Connect (OIDC) discovery
+     * metadata and a JSON Web Key Set (JWKS) for the provider. Services that verify the token (relying parties) can verify
+     * a JWT-SVID through standard OIDC discovery from the iss value, in the same way as a token of type AWSIdentity. They
+     * can also verify it with the trust bundle that GetTrustBundles returns. TokenType is mutually exclusive with
+     * SubjectMode and Scope. If you specify TokenType, with either value, you can't also specify SubjectMode or Scope. The
+     * GetWebIdentityToken API is not available on the STS Global endpoint.
      */
     public function getWebIdentityToken(
         GetWebIdentityTokenRequest $input,
@@ -535,6 +619,40 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
         /** @var GetWebIdentityTokenResponse */
         return $this->executeOperation(
             GetWebIdentityTokenOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Issues a workload identity context for a workload that an Amazon Web Services service runs for you. The service
+     * passes the context to AssumeRole in ProvidedContexts to get temporary security credentials for the workload. The
+     * resulting role session has the workload identity. If the workload identity provider uses the SPIFFE naming scheme,
+     * your workload can then call GetCertificate, or GetWebIdentityToken with a TokenType of JWT_SVID. Amazon Web Services
+     * services that run workloads call this operation with their own service credentials. You don't call it yourself. The
+     * service describes the workload in an attestation document, and names a workload identity template in
+     * WorkloadIdentityTemplateArn. Amazon Web Services STS builds the identity of the workload from the template and the
+     * attested values. The service must also name the account and the resource that it acts for, which Amazon Web Services
+     * STS makes available as the aws:SourceAccount and aws:SourceArn condition keys. For a template that an account owns,
+     * the source account must be that account. For one that an organization owns, the source account must be a member of
+     * that organization. Amazon Web Services STS issues the context only if the template has an attestation policy, and
+     * that policy allows the calling service to issue it for the attested values. The attestation policy sees each attested
+     * value as a condition key whose name begins with aws:WorkloadAttestation/aws/. If the policy doesn't allow the
+     * request, or the template doesn't exist, the request fails with AccessDenied. A context can be redeemed only by the
+     * service that requested it, with the same source account and source ARN, only for the role in TargetRoleArn, and only
+     * until Expiration. The role session that AssumeRole returns ends no later than SessionExpiration. The trust policy of
+     * the role must allow the sts:AssumeRole action for the calling service. The IssueWorkloadIdentityContext API is not
+     * available on the STS global endpoint or in every partition. Send requests to an STS endpoint in an Amazon Web
+     * Services Region where the API is available.
+     */
+    public function issueWorkloadIdentityContext(
+        IssueWorkloadIdentityContextRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): IssueWorkloadIdentityContextResponse
+    {
+        /** @var IssueWorkloadIdentityContextResponse */
+        return $this->executeOperation(
+            IssueWorkloadIdentityContextOperation::instance(),
             $input,
             $overrides
         );

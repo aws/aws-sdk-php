@@ -24,6 +24,9 @@ use Smithy\Core\Shape\ShapeType;
  * and software issues. For more information, see Status checks for your instances and Troubleshoot instances with
  * failed status checks in the Amazon EC2 User Guide. Application status checks - Amazon EC2 reports application-level
  * health status for instances, indicating whether applications running on the instance are functioning properly.
+ * Performance status checks - Amazon EC2 monitors for hardware issues that affect the performance of accelerated
+ * computing instances without making the instance unreachable. Performance status checks run only on supported
+ * accelerated instance types. For more information, see Status checks for your instances in the Amazon EC2 User Guide.
  * Scheduled events - Amazon EC2 can schedule events (such as reboot, stop, or terminate) for your instances related to
  * hardware issues, software updates, or system maintenance. For more information, see Scheduled events for your
  * instances in the Amazon EC2 User Guide. Instance state - You can manage your instances from the moment you launch

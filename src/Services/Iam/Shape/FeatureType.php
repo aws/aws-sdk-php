@@ -38,6 +38,11 @@ final class FeatureType implements EnumInterface
         return self::$known['RootSessions'] ??= new self('RootSessions');
     }
 
+    public static function organizationIamResources(): self
+    {
+        return self::$known['OrganizationIamResources'] ??= new self('OrganizationIamResources');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -53,6 +58,7 @@ final class FeatureType implements EnumInterface
         return match ($value) {
             'RootCredentialsManagement' => self::$known['RootCredentialsManagement'] ??= new self('RootCredentialsManagement'),
             'RootSessions' => self::$known['RootSessions'] ??= new self('RootSessions'),
+            'OrganizationIamResources' => self::$known['OrganizationIamResources'] ??= new self('OrganizationIamResources'),
             default => new self($value),
         };
     }
@@ -64,7 +70,7 @@ final class FeatureType implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::rootCredentialsManagement(), self::rootSessions()];
+        return [self::rootCredentialsManagement(), self::rootSessions(), self::organizationIamResources()];
     }
 
     public function getValue(): string

@@ -408,29 +408,35 @@ final class CopyObjectRequest implements SerializableStructInterface, JsonSerial
      *        rest. Data is automatically encrypted before being written to the file system, and automatically decrypted as
      * it is
      *        read. These processes are handled transparently by Amazon FSx.
-     * @param ?StorageClass $storageClass If the x-amz-storage-class header is not used, the copied object will be stored in
-     *        the STANDARD Storage Class by default. The STANDARD storage class provides high durability and high
-     * availability.
-     *        Depending on performance needs, you can specify a different Storage Class. Directory buckets - Directory
-     * buckets only
-     *        support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones and ONEZONE_IA (the S3
-     * One
-     *        Zone-Infrequent Access storage class) in Dedicated Local Zones. Unsupported storage class values won't write a
-     *        destination object and will respond with the HTTP status code 400 Bad Request. Amazon S3 on Outposts - S3 on
-     * Outposts
-     *        only uses the OUTPOSTS Storage Class. You can use the CopyObject action to change the storage class of an
-     * object that
-     *        is already stored in Amazon S3 by using the x-amz-storage-class header. For more information, see Storage
-     * Classes in
-     *        the Amazon S3 User Guide. Before using an object as a source object for the copy operation, you must restore a
-     * copy
-     *        of it if it meets any of the following conditions: The storage class of the source object is GLACIER or
-     * DEEP_ARCHIVE.
-     *        The storage class of the source object is INTELLIGENT_TIERING and it's S3 Intelligent-Tiering access tier is
-     * Archive
-     *        Access or Deep Archive Access. For more information, see RestoreObject and Copying Objects in the Amazon S3
-     * User
-     *        Guide.
+     * @param ?StorageClass $storageClass If you don't specify a storage class, the copied object is stored in the
+     *        destination bucket's default storage class, which is STANDARD unless you set a different default. The copy
+     * uses the
+     *        destination bucket's default storage class and does not inherit the storage class of the source object. For
+     * more
+     *        information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. A storage class
+     * that you
+     *        specify on the request takes precedence over the bucket default. The STANDARD storage class provides high
+     * durability
+     *        and high availability. Depending on performance needs, you can specify a different Storage Class. Directory
+     * buckets -
+     *        Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones
+     * and
+     *        ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Unsupported storage
+     * class
+     *        values won't write a destination object and will respond with the HTTP status code 400 Bad Request. Amazon S3
+     * on
+     *        Outposts - S3 on Outposts only uses the OUTPOSTS Storage Class. You can use the CopyObject action to change
+     * the
+     *        storage class of an object that is already stored in Amazon S3 by using the x-amz-storage-class header. For
+     * more
+     *        information, see Storage Classes in the Amazon S3 User Guide. Before using an object as a source object for
+     * the copy
+     *        operation, you must restore a copy of it if it meets any of the following conditions: The storage class of the
+     * source
+     *        object is GLACIER or DEEP_ARCHIVE. The storage class of the source object is INTELLIGENT_TIERING and it's S3
+     *        Intelligent-Tiering access tier is Archive Access or Deep Archive Access. For more information, see
+     * RestoreObject and
+     *        Copying Objects in the Amazon S3 User Guide.
      * @param ?string $websiteRedirectLocation If the destination bucket is configured as a website, redirects requests for
      *        this object copy to another object in the same bucket or to an external URL. Amazon S3 stores the value of
      * this

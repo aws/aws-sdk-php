@@ -5,6 +5,7 @@
 ### Enhancements
 
 - Require smithy-php 0.1.0-RC.11 and regenerate the preview services.
+- Update the s3, sts, lambda, ec2, sesv2 and iam clients to the latest service models.
 
 ### Documentation
 

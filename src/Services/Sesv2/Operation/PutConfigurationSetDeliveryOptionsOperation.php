@@ -21,8 +21,8 @@ use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
 /**
- * Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated
- * IP addresses for sending specific types of email.
+ * Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP
+ * pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.
  */
 final class PutConfigurationSetDeliveryOptionsOperation implements OperationInterface
 {

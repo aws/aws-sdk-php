@@ -108,7 +108,10 @@ final class EventSourceMappingConfiguration implements SerializableStructInterfa
      * batching
      *        window, you must create a new event source mapping. Related setting: For streams and Amazon SQS event sources,
      * when
-     *        you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1.
+     *        you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1. For
+     * Amazon
+     *        SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses
+     *        provisioned mode.
      * @param ?int $parallelizationFactor (Kinesis and DynamoDB Streams only) The number of batches to process concurrently
      *        from each shard. The default value is 1.
      * @param ?string $eventSourceArn The Amazon Resource Name (ARN) of the event source.

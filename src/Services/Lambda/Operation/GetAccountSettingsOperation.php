@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Aws\Services\Lambda\Operation;
 
+use Aws\Services\Lambda\Exception\InvalidParameterValueException;
 use Aws\Services\Lambda\Exception\LambdaException;
 use Aws\Services\Lambda\Exception\ServiceException;
 use Aws\Services\Lambda\Exception\TooManyRequestsException;
@@ -33,6 +34,8 @@ final class GetAccountSettingsOperation implements OperationInterface
         'aws.auth#sigv4'
     ];
     public const ERRORS = [
+        'com.amazonaws.lambda#InvalidParameterValueException' => 'com.amazonaws.lambda#InvalidParameterValueException',
+        'InvalidParameterValueException' => 'com.amazonaws.lambda#InvalidParameterValueException',
         'com.amazonaws.lambda#ServiceException' => 'com.amazonaws.lambda#ServiceException',
         'ServiceException' => 'com.amazonaws.lambda#ServiceException',
         'com.amazonaws.lambda#TooManyRequestsException' => 'com.amazonaws.lambda#TooManyRequestsException',
@@ -130,6 +133,7 @@ final class GetAccountSettingsOperation implements OperationInterface
     public function getErrorSchemas(): array
     {
         return [
+            InvalidParameterValueException::schema(),
             ServiceException::schema(),
             TooManyRequestsException::schema()
         ];
@@ -153,6 +157,8 @@ final class GetAccountSettingsOperation implements OperationInterface
     public function resolveErrorSchema(string $discriminator): ?Schema
     {
         return match ($discriminator) {
+            'com.amazonaws.lambda#InvalidParameterValueException' => InvalidParameterValueException::schema(),
+            'InvalidParameterValueException' => InvalidParameterValueException::schema(),
             'com.amazonaws.lambda#ServiceException' => ServiceException::schema(),
             'ServiceException' => ServiceException::schema(),
             'com.amazonaws.lambda#TooManyRequestsException' => TooManyRequestsException::schema(),

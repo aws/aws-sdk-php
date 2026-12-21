@@ -593,9 +593,39 @@ final class ResourceType implements EnumInterface
         return self::$known['capacity-reservation-modification-quote'] ??= new self('capacity-reservation-modification-quote');
     }
 
+    public static function secondary_network_acl(): self
+    {
+        return self::$known['secondary-network-acl'] ??= new self('secondary-network-acl');
+    }
+
+    public static function secondary_network_acl_association(): self
+    {
+        return self::$known['secondary-network-acl-association'] ??= new self('secondary-network-acl-association');
+    }
+
     public static function metric_category(): self
     {
         return self::$known['metric-category'] ??= new self('metric-category');
+    }
+
+    public static function virtual_edge_network_gateway(): self
+    {
+        return self::$known['virtual-edge-network-gateway'] ??= new self('virtual-edge-network-gateway');
+    }
+
+    public static function virtual_edge_network_gateway_route_table(): self
+    {
+        return self::$known['virtual-edge-network-gateway-route-table'] ??= new self('virtual-edge-network-gateway-route-table');
+    }
+
+    public static function virtual_edge_network_gateway_route_table_association(): self
+    {
+        return self::$known['virtual-edge-network-gateway-route-table-association'] ??= new self('virtual-edge-network-gateway-route-table-association');
+    }
+
+    public static function virtual_edge_network_route_server_peer(): self
+    {
+        return self::$known['virtual-edge-network-route-server-peer'] ??= new self('virtual-edge-network-route-server-peer');
     }
 
     /**
@@ -724,7 +754,13 @@ final class ResourceType implements EnumInterface
             'capacity-reservation-cancellation-quote' => self::$known['capacity-reservation-cancellation-quote'] ??= new self('capacity-reservation-cancellation-quote'),
             'application-status-check' => self::$known['application-status-check'] ??= new self('application-status-check'),
             'capacity-reservation-modification-quote' => self::$known['capacity-reservation-modification-quote'] ??= new self('capacity-reservation-modification-quote'),
+            'secondary-network-acl' => self::$known['secondary-network-acl'] ??= new self('secondary-network-acl'),
+            'secondary-network-acl-association' => self::$known['secondary-network-acl-association'] ??= new self('secondary-network-acl-association'),
             'metric-category' => self::$known['metric-category'] ??= new self('metric-category'),
+            'virtual-edge-network-gateway' => self::$known['virtual-edge-network-gateway'] ??= new self('virtual-edge-network-gateway'),
+            'virtual-edge-network-gateway-route-table' => self::$known['virtual-edge-network-gateway-route-table'] ??= new self('virtual-edge-network-gateway-route-table'),
+            'virtual-edge-network-gateway-route-table-association' => self::$known['virtual-edge-network-gateway-route-table-association'] ??= new self('virtual-edge-network-gateway-route-table-association'),
+            'virtual-edge-network-route-server-peer' => self::$known['virtual-edge-network-route-server-peer'] ??= new self('virtual-edge-network-route-server-peer'),
             default => new self($value),
         };
     }
@@ -736,7 +772,7 @@ final class ResourceType implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::capacity_reservation(), self::client_vpn_endpoint(), self::customer_gateway(), self::carrier_gateway(), self::coip_pool(), self::declarative_policies_report(), self::dedicated_host(), self::dhcp_options(), self::egress_only_internet_gateway(), self::elastic_ip(), self::elastic_gpu(), self::export_image_task(), self::export_instance_task(), self::fca_policy(), self::fleet(), self::fpga_image(), self::host_reservation(), self::image(), self::image_usage_report(), self::import_image_task(), self::import_snapshot_task(), self::instance(), self::instance_event_window(), self::internet_gateway(), self::ipam(), self::ipam_pool(), self::ipam_scope(), self::ipv4pool_ec2(), self::ipv6pool_ec2(), self::key_pair(), self::launch_template(), self::local_gateway(), self::local_gateway_route_table(), self::local_gateway_virtual_interface(), self::local_gateway_virtual_interface_group(), self::local_gateway_route_table_vpc_association(), self::local_gateway_route_table_virtual_interface_group_association(), self::natgateway(), self::network_acl(), self::network_interface(), self::network_insights_analysis(), self::network_insights_path(), self::network_insights_access_scope(), self::network_insights_access_scope_analysis(), self::outpost_lag(), self::placement_group(), self::prefix_list(), self::replace_root_volume_task(), self::reserved_instances(), self::route_table(), self::security_group(), self::security_group_rule(), self::service_link_virtual_interface(), self::snapshot(), self::spot_fleet_request(), self::spot_instances_request(), self::subnet(), self::subnet_cidr_reservation(), self::traffic_mirror_filter(), self::traffic_mirror_session(), self::traffic_mirror_target(), self::transit_gateway(), self::transit_gateway_attachment(), self::transit_gateway_connect_peer(), self::transit_gateway_multicast_domain(), self::transit_gateway_policy_table(), self::transit_gateway_metering_policy(), self::transit_gateway_route_table(), self::transit_gateway_route_table_announcement(), self::volume(), self::vpc(), self::vpc_endpoint(), self::vpc_endpoint_connection(), self::vpc_endpoint_service(), self::vpc_endpoint_service_permission(), self::vpc_peering_connection(), self::vpn_connection(), self::vpn_gateway(), self::vpc_flow_log(), self::capacity_reservation_fleet(), self::traffic_mirror_filter_rule(), self::vpc_endpoint_connection_device_type(), self::verified_access_instance(), self::verified_access_group(), self::verified_access_endpoint(), self::verified_access_policy(), self::verified_access_trust_provider(), self::vpn_connection_device_type(), self::vpc_block_public_access_exclusion(), self::vpc_encryption_control(), self::route_server(), self::route_server_endpoint(), self::route_server_peer(), self::ipam_resource_discovery(), self::ipam_resource_discovery_association(), self::instance_connect_endpoint(), self::verified_access_endpoint_target(), self::ipam_external_resource_verification_token(), self::capacity_block(), self::mac_modification_task(), self::ipam_prefix_list_resolver(), self::ipam_policy(), self::ipam_prefix_list_resolver_target(), self::ipam_internet_registry_association(), self::secondary_interface(), self::secondary_network(), self::secondary_subnet(), self::capacity_manager_data_export(), self::vpn_concentrator(), self::ipam_pool_allocation(), self::capacity_reservation_cancellation_quote(), self::application_status_check(), self::capacity_reservation_modification_quote(), self::metric_category()];
+        return [self::capacity_reservation(), self::client_vpn_endpoint(), self::customer_gateway(), self::carrier_gateway(), self::coip_pool(), self::declarative_policies_report(), self::dedicated_host(), self::dhcp_options(), self::egress_only_internet_gateway(), self::elastic_ip(), self::elastic_gpu(), self::export_image_task(), self::export_instance_task(), self::fca_policy(), self::fleet(), self::fpga_image(), self::host_reservation(), self::image(), self::image_usage_report(), self::import_image_task(), self::import_snapshot_task(), self::instance(), self::instance_event_window(), self::internet_gateway(), self::ipam(), self::ipam_pool(), self::ipam_scope(), self::ipv4pool_ec2(), self::ipv6pool_ec2(), self::key_pair(), self::launch_template(), self::local_gateway(), self::local_gateway_route_table(), self::local_gateway_virtual_interface(), self::local_gateway_virtual_interface_group(), self::local_gateway_route_table_vpc_association(), self::local_gateway_route_table_virtual_interface_group_association(), self::natgateway(), self::network_acl(), self::network_interface(), self::network_insights_analysis(), self::network_insights_path(), self::network_insights_access_scope(), self::network_insights_access_scope_analysis(), self::outpost_lag(), self::placement_group(), self::prefix_list(), self::replace_root_volume_task(), self::reserved_instances(), self::route_table(), self::security_group(), self::security_group_rule(), self::service_link_virtual_interface(), self::snapshot(), self::spot_fleet_request(), self::spot_instances_request(), self::subnet(), self::subnet_cidr_reservation(), self::traffic_mirror_filter(), self::traffic_mirror_session(), self::traffic_mirror_target(), self::transit_gateway(), self::transit_gateway_attachment(), self::transit_gateway_connect_peer(), self::transit_gateway_multicast_domain(), self::transit_gateway_policy_table(), self::transit_gateway_metering_policy(), self::transit_gateway_route_table(), self::transit_gateway_route_table_announcement(), self::volume(), self::vpc(), self::vpc_endpoint(), self::vpc_endpoint_connection(), self::vpc_endpoint_service(), self::vpc_endpoint_service_permission(), self::vpc_peering_connection(), self::vpn_connection(), self::vpn_gateway(), self::vpc_flow_log(), self::capacity_reservation_fleet(), self::traffic_mirror_filter_rule(), self::vpc_endpoint_connection_device_type(), self::verified_access_instance(), self::verified_access_group(), self::verified_access_endpoint(), self::verified_access_policy(), self::verified_access_trust_provider(), self::vpn_connection_device_type(), self::vpc_block_public_access_exclusion(), self::vpc_encryption_control(), self::route_server(), self::route_server_endpoint(), self::route_server_peer(), self::ipam_resource_discovery(), self::ipam_resource_discovery_association(), self::instance_connect_endpoint(), self::verified_access_endpoint_target(), self::ipam_external_resource_verification_token(), self::capacity_block(), self::mac_modification_task(), self::ipam_prefix_list_resolver(), self::ipam_policy(), self::ipam_prefix_list_resolver_target(), self::ipam_internet_registry_association(), self::secondary_interface(), self::secondary_network(), self::secondary_subnet(), self::capacity_manager_data_export(), self::vpn_concentrator(), self::ipam_pool_allocation(), self::capacity_reservation_cancellation_quote(), self::application_status_check(), self::capacity_reservation_modification_quote(), self::secondary_network_acl(), self::secondary_network_acl_association(), self::metric_category(), self::virtual_edge_network_gateway(), self::virtual_edge_network_gateway_route_table(), self::virtual_edge_network_gateway_route_table_association(), self::virtual_edge_network_route_server_peer()];
     }
 
     public function getValue(): string

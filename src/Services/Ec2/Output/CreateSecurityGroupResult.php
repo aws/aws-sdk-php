@@ -32,16 +32,19 @@ final class CreateSecurityGroupResult implements SerializableStructInterface, \A
     private static Schema $SCHEMA_GROUP_ID;
     private static Schema $SCHEMA_TAGS;
     private static Schema $SCHEMA_SECURITY_GROUP_ARN;
+    private static Schema $SCHEMA_MAX_RULES;
 
     /**
      * @param ?string $groupId The ID of the security group.
      * @param list<\Aws\Services\Ec2\Shape\Tag>|null $tags
      * @param ?string $securityGroupArn The security group ARN.
+     * @param ?int $maxRules The maximum number of inbound or outbound rules for the security group.
      */
     public function __construct(
         public readonly ?string $groupId = null,
         public readonly ?array $tags = null,
-        public readonly ?string $securityGroupArn = null
+        public readonly ?string $securityGroupArn = null,
+        public readonly ?int $maxRules = null
     ) {}
 
     /**
@@ -57,6 +60,7 @@ final class CreateSecurityGroupResult implements SerializableStructInterface, \A
         self::$SCHEMA_GROUP_ID = $m[0];
         self::$SCHEMA_TAGS = $m[1];
         self::$SCHEMA_SECURITY_GROUP_ARN = $m[2];
+        self::$SCHEMA_MAX_RULES = $m[3];
         return self::$SCHEMA = $s;
     }
 
@@ -94,6 +98,9 @@ final class CreateSecurityGroupResult implements SerializableStructInterface, \A
         if (isset($this->securityGroupArn)) {
             $serializer->serializeString(self::$SCHEMA_SECURITY_GROUP_ARN, $this->securityGroupArn, 2);
         }
+        if (isset($this->maxRules)) {
+            $serializer->serializeInteger(self::$SCHEMA_MAX_RULES, $this->maxRules, 3);
+        }
     }
 
     /**
@@ -105,6 +112,7 @@ final class CreateSecurityGroupResult implements SerializableStructInterface, \A
             0 => $this->groupId,
             1 => $this->tags,
             2 => $this->securityGroupArn,
+            3 => $this->maxRules,
             default => null,
         };
     }
@@ -117,7 +125,8 @@ final class CreateSecurityGroupResult implements SerializableStructInterface, \A
         $members = [
             $this->groupId,
             $this->tags,
-            $this->securityGroupArn
+            $this->securityGroupArn,
+            $this->maxRules
         ];
         $members[$member->memberIndex] = $value;
 

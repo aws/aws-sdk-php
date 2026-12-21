@@ -14,6 +14,7 @@ use Aws\Services\Sesv2\Exception\AlreadyExistsException;
 use Aws\Services\Sesv2\Exception\BadRequestException;
 use Aws\Services\Sesv2\Exception\ConcurrentModificationException;
 use Aws\Services\Sesv2\Exception\ConflictException;
+use Aws\Services\Sesv2\Exception\DnsSetupNotSupportedException;
 use Aws\Services\Sesv2\Exception\InternalServiceErrorException;
 use Aws\Services\Sesv2\Exception\InvalidNextTokenException;
 use Aws\Services\Sesv2\Exception\LimitExceededException;
@@ -32,6 +33,7 @@ use Aws\Services\Sesv2\Input\CreateContactRequest;
 use Aws\Services\Sesv2\Input\CreateCustomVerificationEmailTemplateRequest;
 use Aws\Services\Sesv2\Input\CreateDedicatedIpPoolRequest;
 use Aws\Services\Sesv2\Input\CreateDeliverabilityTestReportRequest;
+use Aws\Services\Sesv2\Input\CreateDnsSetupUrlRequest;
 use Aws\Services\Sesv2\Input\CreateEmailIdentityPolicyRequest;
 use Aws\Services\Sesv2\Input\CreateEmailIdentityRequest;
 use Aws\Services\Sesv2\Input\CreateEmailTemplateRequest;
@@ -73,9 +75,11 @@ use Aws\Services\Sesv2\Input\GetEmailIdentityPoliciesRequest;
 use Aws\Services\Sesv2\Input\GetEmailIdentityRequest;
 use Aws\Services\Sesv2\Input\GetEmailTemplateRequest;
 use Aws\Services\Sesv2\Input\GetExportJobRequest;
+use Aws\Services\Sesv2\Input\GetHealthRequest;
 use Aws\Services\Sesv2\Input\GetImportJobRequest;
 use Aws\Services\Sesv2\Input\GetMessageInsightsRequest;
 use Aws\Services\Sesv2\Input\GetMultiRegionEndpointRequest;
+use Aws\Services\Sesv2\Input\GetRecommendationRequest;
 use Aws\Services\Sesv2\Input\GetReputationEntityRequest;
 use Aws\Services\Sesv2\Input\GetSuppressedDestinationRequest;
 use Aws\Services\Sesv2\Input\GetTenantRequest;
@@ -92,6 +96,7 @@ use Aws\Services\Sesv2\Input\ListEmailTemplatesRequest;
 use Aws\Services\Sesv2\Input\ListExportJobsRequest;
 use Aws\Services\Sesv2\Input\ListImportJobsRequest;
 use Aws\Services\Sesv2\Input\ListMultiRegionEndpointsRequest;
+use Aws\Services\Sesv2\Input\ListRecommendationEventsRequest;
 use Aws\Services\Sesv2\Input\ListRecommendationsRequest;
 use Aws\Services\Sesv2\Input\ListReputationEntitiesRequest;
 use Aws\Services\Sesv2\Input\ListResourceTenantsRequest;
@@ -137,6 +142,7 @@ use Aws\Services\Sesv2\Input\UpdateContactRequest;
 use Aws\Services\Sesv2\Input\UpdateCustomVerificationEmailTemplateRequest;
 use Aws\Services\Sesv2\Input\UpdateEmailIdentityPolicyRequest;
 use Aws\Services\Sesv2\Input\UpdateEmailTemplateRequest;
+use Aws\Services\Sesv2\Input\UpdateRecommendationRequest;
 use Aws\Services\Sesv2\Input\UpdateReputationEntityCustomerManagedStatusRequest;
 use Aws\Services\Sesv2\Input\UpdateReputationEntityPolicyRequest;
 use Aws\Services\Sesv2\Output\AssociateEmailIdentityCertificateResponse;
@@ -149,6 +155,7 @@ use Aws\Services\Sesv2\Output\CreateContactResponse;
 use Aws\Services\Sesv2\Output\CreateCustomVerificationEmailTemplateResponse;
 use Aws\Services\Sesv2\Output\CreateDedicatedIpPoolResponse;
 use Aws\Services\Sesv2\Output\CreateDeliverabilityTestReportResponse;
+use Aws\Services\Sesv2\Output\CreateDnsSetupUrlResponse;
 use Aws\Services\Sesv2\Output\CreateEmailIdentityPolicyResponse;
 use Aws\Services\Sesv2\Output\CreateEmailIdentityResponse;
 use Aws\Services\Sesv2\Output\CreateEmailTemplateResponse;
@@ -190,9 +197,11 @@ use Aws\Services\Sesv2\Output\GetEmailIdentityPoliciesResponse;
 use Aws\Services\Sesv2\Output\GetEmailIdentityResponse;
 use Aws\Services\Sesv2\Output\GetEmailTemplateResponse;
 use Aws\Services\Sesv2\Output\GetExportJobResponse;
+use Aws\Services\Sesv2\Output\GetHealthResponse;
 use Aws\Services\Sesv2\Output\GetImportJobResponse;
 use Aws\Services\Sesv2\Output\GetMessageInsightsResponse;
 use Aws\Services\Sesv2\Output\GetMultiRegionEndpointResponse;
+use Aws\Services\Sesv2\Output\GetRecommendationResponse;
 use Aws\Services\Sesv2\Output\GetReputationEntityResponse;
 use Aws\Services\Sesv2\Output\GetSuppressedDestinationResponse;
 use Aws\Services\Sesv2\Output\GetTenantResponse;
@@ -209,6 +218,7 @@ use Aws\Services\Sesv2\Output\ListEmailTemplatesResponse;
 use Aws\Services\Sesv2\Output\ListExportJobsResponse;
 use Aws\Services\Sesv2\Output\ListImportJobsResponse;
 use Aws\Services\Sesv2\Output\ListMultiRegionEndpointsResponse;
+use Aws\Services\Sesv2\Output\ListRecommendationEventsResponse;
 use Aws\Services\Sesv2\Output\ListRecommendationsResponse;
 use Aws\Services\Sesv2\Output\ListReputationEntitiesResponse;
 use Aws\Services\Sesv2\Output\ListResourceTenantsResponse;
@@ -254,6 +264,7 @@ use Aws\Services\Sesv2\Output\UpdateContactResponse;
 use Aws\Services\Sesv2\Output\UpdateCustomVerificationEmailTemplateResponse;
 use Aws\Services\Sesv2\Output\UpdateEmailIdentityPolicyResponse;
 use Aws\Services\Sesv2\Output\UpdateEmailTemplateResponse;
+use Aws\Services\Sesv2\Output\UpdateRecommendationResponse;
 use Aws\Services\Sesv2\Output\UpdateReputationEntityCustomerManagedStatusResponse;
 use Aws\Services\Sesv2\Output\UpdateReputationEntityPolicyResponse;
 use Aws\Services\Sesv2\Shape\AccountDetails;
@@ -277,11 +288,30 @@ use Aws\Services\Sesv2\Shape\CloudWatchDimensionConfiguration;
 use Aws\Services\Sesv2\Shape\Complaint;
 use Aws\Services\Sesv2\Shape\ConfigurationOverrides;
 use Aws\Services\Sesv2\Shape\ConfigurationSetFilterKey;
+use Aws\Services\Sesv2\Shape\ConfigurationSetListManagementOptions;
 use Aws\Services\Sesv2\Shape\Contact;
+use Aws\Services\Sesv2\Shape\ContactAttributeBooleanExpression;
+use Aws\Services\Sesv2\Shape\ContactAttributeBooleanOperator;
+use Aws\Services\Sesv2\Shape\ContactAttributeDateExpression;
+use Aws\Services\Sesv2\Shape\ContactAttributeDateOperator;
+use Aws\Services\Sesv2\Shape\ContactAttributeExistenceExpression;
+use Aws\Services\Sesv2\Shape\ContactAttributeExistenceOperator;
+use Aws\Services\Sesv2\Shape\ContactAttributeExpression;
+use Aws\Services\Sesv2\Shape\ContactAttributeFilter;
+use Aws\Services\Sesv2\Shape\ContactAttributeFilterGroup;
+use Aws\Services\Sesv2\Shape\ContactAttributeLogicalOperator;
+use Aws\Services\Sesv2\Shape\ContactAttributeNumberExpression;
+use Aws\Services\Sesv2\Shape\ContactAttributeNumberOperator;
+use Aws\Services\Sesv2\Shape\ContactAttributeStringExpression;
+use Aws\Services\Sesv2\Shape\ContactAttributeStringOperator;
+use Aws\Services\Sesv2\Shape\ContactAttributeType;
+use Aws\Services\Sesv2\Shape\ContactAttributesSchemaDetail;
+use Aws\Services\Sesv2\Shape\ContactAttributesSchemaStatus;
 use Aws\Services\Sesv2\Shape\ContactLanguage;
 use Aws\Services\Sesv2\Shape\ContactList;
 use Aws\Services\Sesv2\Shape\ContactListDestination;
 use Aws\Services\Sesv2\Shape\ContactListImportAction;
+use Aws\Services\Sesv2\Shape\ContactListOptions;
 use Aws\Services\Sesv2\Shape\Content;
 use Aws\Services\Sesv2\Shape\CustomVerificationEmailTemplateMetadata;
 use Aws\Services\Sesv2\Shape\DailyVolume;
@@ -290,6 +320,7 @@ use Aws\Services\Sesv2\Shape\DashboardOptions;
 use Aws\Services\Sesv2\Shape\DataFormat;
 use Aws\Services\Sesv2\Shape\DedicatedIp;
 use Aws\Services\Sesv2\Shape\DedicatedIpPool;
+use Aws\Services\Sesv2\Shape\DefaultContactSubscriptionStatus;
 use Aws\Services\Sesv2\Shape\DefaultSigningScheme;
 use Aws\Services\Sesv2\Shape\DeliverabilityDashboardAccountStatus;
 use Aws\Services\Sesv2\Shape\DeliverabilityTestReport;
@@ -305,12 +336,23 @@ use Aws\Services\Sesv2\Shape\DkimSigningAttributes;
 use Aws\Services\Sesv2\Shape\DkimSigningAttributesOrigin;
 use Aws\Services\Sesv2\Shape\DkimSigningKeyLength;
 use Aws\Services\Sesv2\Shape\DkimStatus;
+use Aws\Services\Sesv2\Shape\DnsSetupBimi;
+use Aws\Services\Sesv2\Shape\DnsSetupDkim;
+use Aws\Services\Sesv2\Shape\DnsSetupDmarc;
+use Aws\Services\Sesv2\Shape\DnsSetupMailFrom;
+use Aws\Services\Sesv2\Shape\DnsSetupRecords;
+use Aws\Services\Sesv2\Shape\DnsSetupRecordsOutcome;
+use Aws\Services\Sesv2\Shape\DnsSetupRecordsResult;
+use Aws\Services\Sesv2\Shape\DnsSetupSkipReason;
+use Aws\Services\Sesv2\Shape\DnsSetupTracking;
 use Aws\Services\Sesv2\Shape\DomainDeliverabilityCampaign;
 use Aws\Services\Sesv2\Shape\DomainDeliverabilityTrackingOption;
 use Aws\Services\Sesv2\Shape\DomainIspPlacement;
 use Aws\Services\Sesv2\Shape\EmailAddressInsightsConfidenceVerdict;
 use Aws\Services\Sesv2\Shape\EmailAddressInsightsMailboxEvaluations;
 use Aws\Services\Sesv2\Shape\EmailAddressInsightsVerdict;
+use Aws\Services\Sesv2\Shape\EmailAddressValidation;
+use Aws\Services\Sesv2\Shape\EmailAddressValidationConfidenceVerdictThreshold;
 use Aws\Services\Sesv2\Shape\EmailContent;
 use Aws\Services\Sesv2\Shape\EmailInsights;
 use Aws\Services\Sesv2\Shape\EmailTemplateContent;
@@ -331,6 +373,11 @@ use Aws\Services\Sesv2\Shape\FailureInfo;
 use Aws\Services\Sesv2\Shape\FeatureStatus;
 use Aws\Services\Sesv2\Shape\GuardianAttributes;
 use Aws\Services\Sesv2\Shape\GuardianOptions;
+use Aws\Services\Sesv2\Shape\HealthIssue;
+use Aws\Services\Sesv2\Shape\HealthStatus;
+use Aws\Services\Sesv2\Shape\HealthStatusReason;
+use Aws\Services\Sesv2\Shape\HealthVital;
+use Aws\Services\Sesv2\Shape\HealthVitalName;
 use Aws\Services\Sesv2\Shape\HttpsPolicy;
 use Aws\Services\Sesv2\Shape\IdentityCertificate;
 use Aws\Services\Sesv2\Shape\IdentityCertificateStatus;
@@ -361,6 +408,7 @@ use Aws\Services\Sesv2\Shape\MessageInsightsDataSource;
 use Aws\Services\Sesv2\Shape\MessageInsightsFilters;
 use Aws\Services\Sesv2\Shape\MessageSecurityOptions;
 use Aws\Services\Sesv2\Shape\MessageTag;
+use Aws\Services\Sesv2\Shape\MessageThreading;
 use Aws\Services\Sesv2\Shape\Metric;
 use Aws\Services\Sesv2\Shape\MetricAggregation;
 use Aws\Services\Sesv2\Shape\MetricDataError;
@@ -369,6 +417,7 @@ use Aws\Services\Sesv2\Shape\MetricDimensionName;
 use Aws\Services\Sesv2\Shape\MetricNamespace;
 use Aws\Services\Sesv2\Shape\MetricsDataSource;
 use Aws\Services\Sesv2\Shape\MultiRegionEndpoint;
+use Aws\Services\Sesv2\Shape\NoContactListOptions;
 use Aws\Services\Sesv2\Shape\OverallVolume;
 use Aws\Services\Sesv2\Shape\PinpointDestination;
 use Aws\Services\Sesv2\Shape\PlacementStatistics;
@@ -377,6 +426,15 @@ use Aws\Services\Sesv2\Shape\PricingPlan;
 use Aws\Services\Sesv2\Shape\QueryErrorCode;
 use Aws\Services\Sesv2\Shape\RawMessage;
 use Aws\Services\Sesv2\Shape\Recommendation;
+use Aws\Services\Sesv2\Shape\RecommendationAction;
+use Aws\Services\Sesv2\Shape\RecommendationActionMode;
+use Aws\Services\Sesv2\Shape\RecommendationActionReversibility;
+use Aws\Services\Sesv2\Shape\RecommendationActionStatus;
+use Aws\Services\Sesv2\Shape\RecommendationActionType;
+use Aws\Services\Sesv2\Shape\RecommendationDecision;
+use Aws\Services\Sesv2\Shape\RecommendationDetails;
+use Aws\Services\Sesv2\Shape\RecommendationEvent;
+use Aws\Services\Sesv2\Shape\RecommendationEventType;
 use Aws\Services\Sesv2\Shape\RecommendationImpact;
 use Aws\Services\Sesv2\Shape\RecommendationStatus;
 use Aws\Services\Sesv2\Shape\RecommendationType;
@@ -402,6 +460,7 @@ use Aws\Services\Sesv2\Shape\SignatureFormat;
 use Aws\Services\Sesv2\Shape\SigningScheme;
 use Aws\Services\Sesv2\Shape\SmimeSigningScheme;
 use Aws\Services\Sesv2\Shape\SnsDestination;
+use Aws\Services\Sesv2\Shape\SortOrder;
 use Aws\Services\Sesv2\Shape\Status;
 use Aws\Services\Sesv2\Shape\StatusRecord;
 use Aws\Services\Sesv2\Shape\SubscriptionStatus;
@@ -473,8 +532,17 @@ final class Schemas
     public static Schema $Complaint;
     public static Schema $ConcurrentModificationException;
     public static Schema $ConfigurationOverrides;
+    public static Schema $ConfigurationSetListManagementOptions;
     public static Schema $ConflictException;
     public static Schema $Contact;
+    public static Schema $ContactAttributeBooleanExpression;
+    public static Schema $ContactAttributeDateExpression;
+    public static Schema $ContactAttributeExistenceExpression;
+    public static Schema $ContactAttributeFilter;
+    public static Schema $ContactAttributeFilterGroup;
+    public static Schema $ContactAttributeNumberExpression;
+    public static Schema $ContactAttributeStringExpression;
+    public static Schema $ContactAttributesSchemaDetail;
     public static Schema $ContactList;
     public static Schema $ContactListDestination;
     public static Schema $Content;
@@ -492,6 +560,8 @@ final class Schemas
     public static Schema $CreateDedicatedIpPoolResponse;
     public static Schema $CreateDeliverabilityTestReportRequest;
     public static Schema $CreateDeliverabilityTestReportResponse;
+    public static Schema $CreateDnsSetupUrlRequest;
+    public static Schema $CreateDnsSetupUrlResponse;
     public static Schema $CreateEmailIdentityPolicyRequest;
     public static Schema $CreateEmailIdentityPolicyResponse;
     public static Schema $CreateEmailIdentityRequest;
@@ -550,11 +620,20 @@ final class Schemas
     public static Schema $DisassociateEmailIdentityCertificateResponse;
     public static Schema $DkimAttributes;
     public static Schema $DkimSigningAttributes;
+    public static Schema $DnsSetupBimi;
+    public static Schema $DnsSetupDkim;
+    public static Schema $DnsSetupDmarc;
+    public static Schema $DnsSetupMailFrom;
+    public static Schema $DnsSetupNotSupportedException;
+    public static Schema $DnsSetupRecords;
+    public static Schema $DnsSetupRecordsResult;
+    public static Schema $DnsSetupTracking;
     public static Schema $DomainDeliverabilityCampaign;
     public static Schema $DomainDeliverabilityTrackingOption;
     public static Schema $DomainIspPlacement;
     public static Schema $EmailAddressInsightsMailboxEvaluations;
     public static Schema $EmailAddressInsightsVerdict;
+    public static Schema $EmailAddressValidation;
     public static Schema $EmailContent;
     public static Schema $EmailInsights;
     public static Schema $EmailTemplateContent;
@@ -607,12 +686,16 @@ final class Schemas
     public static Schema $GetEmailTemplateResponse;
     public static Schema $GetExportJobRequest;
     public static Schema $GetExportJobResponse;
+    public static Schema $GetHealthRequest;
+    public static Schema $GetHealthResponse;
     public static Schema $GetImportJobRequest;
     public static Schema $GetImportJobResponse;
     public static Schema $GetMessageInsightsRequest;
     public static Schema $GetMessageInsightsResponse;
     public static Schema $GetMultiRegionEndpointRequest;
     public static Schema $GetMultiRegionEndpointResponse;
+    public static Schema $GetRecommendationRequest;
+    public static Schema $GetRecommendationResponse;
     public static Schema $GetReputationEntityRequest;
     public static Schema $GetReputationEntityResponse;
     public static Schema $GetSuppressedDestinationRequest;
@@ -621,6 +704,8 @@ final class Schemas
     public static Schema $GetTenantResponse;
     public static Schema $GuardianAttributes;
     public static Schema $GuardianOptions;
+    public static Schema $HealthIssue;
+    public static Schema $HealthVital;
     public static Schema $IdentityCertificate;
     public static Schema $IdentityInfo;
     public static Schema $ImportDataSource;
@@ -661,6 +746,8 @@ final class Schemas
     public static Schema $ListManagementOptions;
     public static Schema $ListMultiRegionEndpointsRequest;
     public static Schema $ListMultiRegionEndpointsResponse;
+    public static Schema $ListRecommendationEventsRequest;
+    public static Schema $ListRecommendationEventsResponse;
     public static Schema $ListRecommendationsRequest;
     public static Schema $ListRecommendationsResponse;
     public static Schema $ListReputationEntitiesRequest;
@@ -685,10 +772,12 @@ final class Schemas
     public static Schema $MessageRejectedException;
     public static Schema $MessageSecurityOptions;
     public static Schema $MessageTag;
+    public static Schema $MessageThreading;
     public static Schema $MetricDataError;
     public static Schema $MetricDataResult;
     public static Schema $MetricsDataSource;
     public static Schema $MultiRegionEndpoint;
+    public static Schema $NoContactListOptions;
     public static Schema $NotFoundException;
     public static Schema $OverallVolume;
     public static Schema $PinpointDestination;
@@ -746,6 +835,9 @@ final class Schemas
     public static Schema $PutTenantSuppressionAttributesResponse;
     public static Schema $RawMessage;
     public static Schema $Recommendation;
+    public static Schema $RecommendationAction;
+    public static Schema $RecommendationDetails;
+    public static Schema $RecommendationEvent;
     public static Schema $ReplacementEmailContent;
     public static Schema $ReplacementTemplate;
     public static Schema $ReputationEntity;
@@ -809,6 +901,8 @@ final class Schemas
     public static Schema $UpdateEmailIdentityPolicyResponse;
     public static Schema $UpdateEmailTemplateRequest;
     public static Schema $UpdateEmailTemplateResponse;
+    public static Schema $UpdateRecommendationRequest;
+    public static Schema $UpdateRecommendationResponse;
     public static Schema $UpdateReputationEntityCustomerManagedStatusRequest;
     public static Schema $UpdateReputationEntityCustomerManagedStatusResponse;
     public static Schema $UpdateReputationEntityPolicyRequest;
@@ -817,6 +911,8 @@ final class Schemas
     public static Schema $VdmOptions;
     public static Schema $VerificationInfo;
     public static Schema $VolumeStatistics;
+    public static Schema $ContactAttributeExpression;
+    public static Schema $ContactListOptions;
     public static Schema $SigningScheme;
     public static Schema $AccountSharedPoolDeliveryMode;
     public static Schema $AttachmentContentDisposition;
@@ -825,9 +921,18 @@ final class Schemas
     public static Schema $BounceType;
     public static Schema $BulkEmailStatus;
     public static Schema $ConfigurationSetFilterKey;
+    public static Schema $ContactAttributeBooleanOperator;
+    public static Schema $ContactAttributeDateOperator;
+    public static Schema $ContactAttributeExistenceOperator;
+    public static Schema $ContactAttributeLogicalOperator;
+    public static Schema $ContactAttributeNumberOperator;
+    public static Schema $ContactAttributeStringOperator;
+    public static Schema $ContactAttributeType;
+    public static Schema $ContactAttributesSchemaStatus;
     public static Schema $ContactLanguage;
     public static Schema $ContactListImportAction;
     public static Schema $DataFormat;
+    public static Schema $DefaultContactSubscriptionStatus;
     public static Schema $DeliverabilityDashboardAccountStatus;
     public static Schema $DeliverabilityTestStatus;
     public static Schema $DeliveryEventType;
@@ -835,11 +940,17 @@ final class Schemas
     public static Schema $DkimSigningAttributesOrigin;
     public static Schema $DkimSigningKeyLength;
     public static Schema $DkimStatus;
+    public static Schema $DnsSetupRecordsOutcome;
+    public static Schema $DnsSetupSkipReason;
     public static Schema $EmailAddressInsightsConfidenceVerdict;
+    public static Schema $EmailAddressValidationConfidenceVerdictThreshold;
     public static Schema $EngagementEventType;
     public static Schema $EventType;
     public static Schema $ExportSourceType;
     public static Schema $FeatureStatus;
+    public static Schema $HealthStatus;
+    public static Schema $HealthStatusReason;
+    public static Schema $HealthVitalName;
     public static Schema $HttpsPolicy;
     public static Schema $IdentityCertificateStatus;
     public static Schema $IdentityFilterKey;
@@ -857,6 +968,12 @@ final class Schemas
     public static Schema $MetricNamespace;
     public static Schema $PricingPlan;
     public static Schema $QueryErrorCode;
+    public static Schema $RecommendationActionMode;
+    public static Schema $RecommendationActionReversibility;
+    public static Schema $RecommendationActionStatus;
+    public static Schema $RecommendationActionType;
+    public static Schema $RecommendationDecision;
+    public static Schema $RecommendationEventType;
     public static Schema $RecommendationImpact;
     public static Schema $RecommendationStatus;
     public static Schema $RecommendationType;
@@ -868,6 +985,7 @@ final class Schemas
     public static Schema $SendingStatus;
     public static Schema $SharedPoolDeliveryMode;
     public static Schema $SignatureFormat;
+    public static Schema $SortOrder;
     public static Schema $Status;
     public static Schema $SubscriptionStatus;
     public static Schema $SuppressionConfidenceVerdictThreshold;
@@ -1293,6 +1411,23 @@ final class Schemas
         );
     }
 
+    public static function configurationSetListManagementOptions(): Schema
+    {
+        if (isset(self::$ConfigurationSetListManagementOptions)) {
+            return self::$ConfigurationSetListManagementOptions;
+        }
+
+        return self::$ConfigurationSetListManagementOptions = new Schema(
+            id: 'com.amazonaws.sesv2#ConfigurationSetListManagementOptions',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ConfigurationSetListManagementOptions$ContactListName', type: ShapeType::String_, memberName: 'ContactListName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ConfigurationSetListManagementOptions$TopicName', type: ShapeType::String_, memberName: 'TopicName', memberIndex: 1)
+            ],
+            targetClass: ConfigurationSetListManagementOptions::class
+        );
+    }
+
     public static function conflictException(): Schema
     {
         if (isset(self::$ConflictException)) {
@@ -1323,9 +1458,152 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#Contact$EmailAddress', type: ShapeType::String_, memberName: 'EmailAddress', memberIndex: 1),
                 new Schema(id: 'com.amazonaws.sesv2#Contact$TopicPreferences', type: ShapeType::List_, memberName: 'TopicPreferences', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TopicPreferenceList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TopicPreferenceList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::topicPreference()->getMembers(), targetClass: TopicPreference::class)),
                 new Schema(id: 'com.amazonaws.sesv2#Contact$TopicDefaultPreferences', type: ShapeType::List_, memberName: 'TopicDefaultPreferences', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TopicPreferenceList$member']),
-                new Schema(id: 'com.amazonaws.sesv2#Contact$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 4)
+                new Schema(id: 'com.amazonaws.sesv2#Contact$AttributesData', type: ShapeType::String_, memberName: 'AttributesData', memberIndex: 4, traits: [20 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#Contact$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.sesv2#Contact$ContactExpiryTime', type: ShapeType::Timestamp, memberName: 'ContactExpiryTime', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.sesv2#Contact$DefaultSubscriptionStatus', type: ShapeType::Enum, memberName: 'DefaultSubscriptionStatus', memberIndex: 7, targetClass: DefaultContactSubscriptionStatus::class)
             ],
             targetClass: Contact::class
+        );
+    }
+
+    public static function contactAttributeBooleanExpression(): Schema
+    {
+        if (isset(self::$ContactAttributeBooleanExpression)) {
+            return self::$ContactAttributeBooleanExpression;
+        }
+
+        return self::$ContactAttributeBooleanExpression = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeBooleanExpression',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeBooleanExpression$AttributeName', type: ShapeType::String_, memberName: 'AttributeName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeBooleanExpression$Operator', type: ShapeType::Enum, memberName: 'Operator', memberIndex: 1, traits: [14 => true], targetClass: ContactAttributeBooleanOperator::class)
+            ],
+            targetClass: ContactAttributeBooleanExpression::class
+        );
+    }
+
+    public static function contactAttributeDateExpression(): Schema
+    {
+        if (isset(self::$ContactAttributeDateExpression)) {
+            return self::$ContactAttributeDateExpression;
+        }
+
+        return self::$ContactAttributeDateExpression = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeDateExpression',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeDateExpression$AttributeName', type: ShapeType::String_, memberName: 'AttributeName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeDateExpression$Operator', type: ShapeType::Enum, memberName: 'Operator', memberIndex: 1, traits: [14 => true], targetClass: ContactAttributeDateOperator::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeDateExpression$Value', type: ShapeType::Timestamp, memberName: 'Value', memberIndex: 2, traits: [14 => true, 20 => true])
+            ],
+            targetClass: ContactAttributeDateExpression::class
+        );
+    }
+
+    public static function contactAttributeExistenceExpression(): Schema
+    {
+        if (isset(self::$ContactAttributeExistenceExpression)) {
+            return self::$ContactAttributeExistenceExpression;
+        }
+
+        return self::$ContactAttributeExistenceExpression = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeExistenceExpression',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExistenceExpression$AttributeName', type: ShapeType::String_, memberName: 'AttributeName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExistenceExpression$Operator', type: ShapeType::Enum, memberName: 'Operator', memberIndex: 1, traits: [14 => true], targetClass: ContactAttributeExistenceOperator::class)
+            ],
+            targetClass: ContactAttributeExistenceExpression::class
+        );
+    }
+
+    public static function contactAttributeFilter(): Schema
+    {
+        if (isset(self::$ContactAttributeFilter)) {
+            return self::$ContactAttributeFilter;
+        }
+
+        return self::$ContactAttributeFilter = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeFilter',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilter$LogicalOperator', type: ShapeType::Enum, memberName: 'LogicalOperator', memberIndex: 0, traits: [14 => true], targetClass: ContactAttributeLogicalOperator::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilter$FilterGroups', type: ShapeType::List_, memberName: 'FilterGroups', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributeFilterGroups$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroups$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroup$LogicalOperator', type: ShapeType::Enum, memberName: 'LogicalOperator', memberIndex: 0, traits: [14 => true], targetClass: ContactAttributeLogicalOperator::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroup$Expressions', type: ShapeType::List_, memberName: 'Expressions', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributeExpressions$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpressions$member', type: ShapeType::Union, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$StringExpression', type: ShapeType::Structure, memberName: 'StringExpression', memberIndex: 0, targetClass: ContactAttributeStringExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$NumberExpression', type: ShapeType::Structure, memberName: 'NumberExpression', memberIndex: 1, targetClass: ContactAttributeNumberExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$BooleanExpression', type: ShapeType::Structure, memberName: 'BooleanExpression', memberIndex: 2, targetClass: ContactAttributeBooleanExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$DateExpression', type: ShapeType::Structure, memberName: 'DateExpression', memberIndex: 3, targetClass: ContactAttributeDateExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$ExistenceExpression', type: ShapeType::Structure, memberName: 'ExistenceExpression', memberIndex: 4, targetClass: ContactAttributeExistenceExpression::class)], targetClass: ContactAttributeExpression::class), traits: [14 => true])], targetClass: ContactAttributeFilterGroup::class), traits: [14 => true])
+            ],
+            targetClass: ContactAttributeFilter::class
+        );
+    }
+
+    public static function contactAttributeFilterGroup(): Schema
+    {
+        if (isset(self::$ContactAttributeFilterGroup)) {
+            return self::$ContactAttributeFilterGroup;
+        }
+
+        return self::$ContactAttributeFilterGroup = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeFilterGroup',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroup$LogicalOperator', type: ShapeType::Enum, memberName: 'LogicalOperator', memberIndex: 0, traits: [14 => true], targetClass: ContactAttributeLogicalOperator::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroup$Expressions', type: ShapeType::List_, memberName: 'Expressions', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributeExpressions$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpressions$member', type: ShapeType::Union, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$StringExpression', type: ShapeType::Structure, memberName: 'StringExpression', memberIndex: 0, targetClass: ContactAttributeStringExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$NumberExpression', type: ShapeType::Structure, memberName: 'NumberExpression', memberIndex: 1, targetClass: ContactAttributeNumberExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$BooleanExpression', type: ShapeType::Structure, memberName: 'BooleanExpression', memberIndex: 2, targetClass: ContactAttributeBooleanExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$DateExpression', type: ShapeType::Structure, memberName: 'DateExpression', memberIndex: 3, targetClass: ContactAttributeDateExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$ExistenceExpression', type: ShapeType::Structure, memberName: 'ExistenceExpression', memberIndex: 4, targetClass: ContactAttributeExistenceExpression::class)], targetClass: ContactAttributeExpression::class), traits: [14 => true])
+            ],
+            targetClass: ContactAttributeFilterGroup::class
+        );
+    }
+
+    public static function contactAttributeNumberExpression(): Schema
+    {
+        if (isset(self::$ContactAttributeNumberExpression)) {
+            return self::$ContactAttributeNumberExpression;
+        }
+
+        return self::$ContactAttributeNumberExpression = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeNumberExpression',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeNumberExpression$AttributeName', type: ShapeType::String_, memberName: 'AttributeName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeNumberExpression$Operator', type: ShapeType::Enum, memberName: 'Operator', memberIndex: 1, traits: [14 => true], targetClass: ContactAttributeNumberOperator::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeNumberExpression$Values', type: ShapeType::List_, memberName: 'Values', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributeNumberValues$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributeNumberValues$member', type: ShapeType::Double, memberName: 'member', memberIndex: 0, traits: [20 => true])),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeNumberExpression$Value', type: ShapeType::Double, memberName: 'Value', memberIndex: 3, traits: [20 => true])
+            ],
+            targetClass: ContactAttributeNumberExpression::class
+        );
+    }
+
+    public static function contactAttributeStringExpression(): Schema
+    {
+        if (isset(self::$ContactAttributeStringExpression)) {
+            return self::$ContactAttributeStringExpression;
+        }
+
+        return self::$ContactAttributeStringExpression = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeStringExpression',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeStringExpression$AttributeName', type: ShapeType::String_, memberName: 'AttributeName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeStringExpression$Operator', type: ShapeType::Enum, memberName: 'Operator', memberIndex: 1, traits: [14 => true], targetClass: ContactAttributeStringOperator::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeStringExpression$Values', type: ShapeType::List_, memberName: 'Values', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributeStringValues$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributeStringValues$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [20 => true]), traits: [14 => true])
+            ],
+            targetClass: ContactAttributeStringExpression::class
+        );
+    }
+
+    public static function contactAttributesSchemaDetail(): Schema
+    {
+        if (isset(self::$ContactAttributesSchemaDetail)) {
+            return self::$ContactAttributesSchemaDetail;
+        }
+
+        return self::$ContactAttributesSchemaDetail = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributesSchemaDetail',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchemaDetail$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 0, traits: [14 => true], targetClass: ContactAttributeType::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchemaDetail$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, traits: [14 => true], targetClass: ContactAttributesSchemaStatus::class)
+            ],
+            targetClass: ContactAttributesSchemaDetail::class
         );
     }
 
@@ -1357,7 +1635,8 @@ final class Schemas
             type: ShapeType::Structure,
             members: [
                 new Schema(id: 'com.amazonaws.sesv2#ContactListDestination$ContactListName', type: ShapeType::String_, memberName: 'ContactListName', memberIndex: 0, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.sesv2#ContactListDestination$ContactListImportAction', type: ShapeType::Enum, memberName: 'ContactListImportAction', memberIndex: 1, traits: [14 => true], targetClass: ContactListImportAction::class)
+                new Schema(id: 'com.amazonaws.sesv2#ContactListDestination$ContactListImportAction', type: ShapeType::Enum, memberName: 'ContactListImportAction', memberIndex: 1, traits: [14 => true], targetClass: ContactListImportAction::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactListDestination$EmailAddressValidation', type: ShapeType::Structure, memberName: 'EmailAddressValidation', memberIndex: 2, members: self::emailAddressValidation()->getMembers(), targetClass: EmailAddressValidation::class)
             ],
             targetClass: ContactListDestination::class
         );
@@ -1432,7 +1711,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#CreateConfigurationSetRequest$SuppressionOptions', type: ShapeType::Structure, memberName: 'SuppressionOptions', memberIndex: 6, members: [new Schema(id: 'com.amazonaws.sesv2#SuppressionOptions$SuppressedReasons', type: ShapeType::List_, memberName: 'SuppressedReasons', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#SuppressionListReasons$member'] ??= new Schema(id: 'com.amazonaws.sesv2#SuppressionListReasons$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: SuppressionListReason::class)), new Schema(id: 'com.amazonaws.sesv2#SuppressionOptions$SuppressionScope', type: ShapeType::Enum, memberName: 'SuppressionScope', memberIndex: 1, targetClass: SuppressionListScope::class), new Schema(id: 'com.amazonaws.sesv2#SuppressionOptions$ValidationOptions', type: ShapeType::Structure, memberName: 'ValidationOptions', memberIndex: 2, targetClass: SuppressionValidationOptions::class)], targetClass: SuppressionOptions::class),
                 new Schema(id: 'com.amazonaws.sesv2#CreateConfigurationSetRequest$VdmOptions', type: ShapeType::Structure, memberName: 'VdmOptions', memberIndex: 7, members: [new Schema(id: 'com.amazonaws.sesv2#VdmOptions$DashboardOptions', type: ShapeType::Structure, memberName: 'DashboardOptions', memberIndex: 0, targetClass: DashboardOptions::class), new Schema(id: 'com.amazonaws.sesv2#VdmOptions$GuardianOptions', type: ShapeType::Structure, memberName: 'GuardianOptions', memberIndex: 1, targetClass: GuardianOptions::class)], targetClass: VdmOptions::class),
                 new Schema(id: 'com.amazonaws.sesv2#CreateConfigurationSetRequest$ArchivingOptions', type: ShapeType::Structure, memberName: 'ArchivingOptions', memberIndex: 8, members: self::archivingOptions()->getMembers(), targetClass: ArchivingOptions::class),
-                new Schema(id: 'com.amazonaws.sesv2#CreateConfigurationSetRequest$MessageSecurityOptions', type: ShapeType::Structure, memberName: 'MessageSecurityOptions', memberIndex: 9, members: [new Schema(id: 'com.amazonaws.sesv2#MessageSecurityOptions$SigningScheme', type: ShapeType::Union, memberName: 'SigningScheme', memberIndex: 0, targetClass: SigningScheme::class)], targetClass: MessageSecurityOptions::class)
+                new Schema(id: 'com.amazonaws.sesv2#CreateConfigurationSetRequest$MessageSecurityOptions', type: ShapeType::Structure, memberName: 'MessageSecurityOptions', memberIndex: 9, members: [new Schema(id: 'com.amazonaws.sesv2#MessageSecurityOptions$SigningScheme', type: ShapeType::Union, memberName: 'SigningScheme', memberIndex: 0, targetClass: SigningScheme::class)], targetClass: MessageSecurityOptions::class),
+                new Schema(id: 'com.amazonaws.sesv2#CreateConfigurationSetRequest$ContactListOptions', type: ShapeType::Union, memberName: 'ContactListOptions', memberIndex: 10, members: [new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$NoContactListOptions', type: ShapeType::Structure, memberName: 'NoContactListOptions', memberIndex: 0, targetClass: NoContactListOptions::class), new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$ListManagementOptions', type: ShapeType::Structure, memberName: 'ListManagementOptions', memberIndex: 1, targetClass: ConfigurationSetListManagementOptions::class)], targetClass: ContactListOptions::class)
             ],
             targetClass: CreateConfigurationSetRequest::class
         );
@@ -1466,7 +1746,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#CreateContactListRequest$ContactListName', type: ShapeType::String_, memberName: 'ContactListName', memberIndex: 0, traits: [14 => true]),
                 new Schema(id: 'com.amazonaws.sesv2#CreateContactListRequest$Topics', type: ShapeType::List_, memberName: 'Topics', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#Topics$member'] ??= new Schema(id: 'com.amazonaws.sesv2#Topics$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::topic()->getMembers(), targetClass: Topic::class)),
                 new Schema(id: 'com.amazonaws.sesv2#CreateContactListRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
-                new Schema(id: 'com.amazonaws.sesv2#CreateContactListRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TagList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+                new Schema(id: 'com.amazonaws.sesv2#CreateContactListRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TagList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class)),
+                new Schema(id: 'com.amazonaws.sesv2#CreateContactListRequest$AttributesSchema', type: ShapeType::Map, memberName: 'AttributesSchema', memberIndex: 4, mapKey: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributesSchema$key'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchema$key', type: ShapeType::String_, memberName: 'key', memberIndex: 0), mapValue: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributesSchema$value'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchema$value', type: ShapeType::Enum, memberName: 'value', memberIndex: 1, targetClass: ContactAttributeType::class))
             ],
             targetClass: CreateContactListRequest::class
         );
@@ -1501,7 +1782,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#CreateContactRequest$EmailAddress', type: ShapeType::String_, memberName: 'EmailAddress', memberIndex: 1, traits: [14 => true]),
                 new Schema(id: 'com.amazonaws.sesv2#CreateContactRequest$TopicPreferences', type: ShapeType::List_, memberName: 'TopicPreferences', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TopicPreferenceList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TopicPreferenceList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::topicPreference()->getMembers(), targetClass: TopicPreference::class)),
                 new Schema(id: 'com.amazonaws.sesv2#CreateContactRequest$UnsubscribeAll', type: ShapeType::Boolean, memberName: 'UnsubscribeAll', memberIndex: 3),
-                new Schema(id: 'com.amazonaws.sesv2#CreateContactRequest$AttributesData', type: ShapeType::String_, memberName: 'AttributesData', memberIndex: 4)
+                new Schema(id: 'com.amazonaws.sesv2#CreateContactRequest$AttributesData', type: ShapeType::String_, memberName: 'AttributesData', memberIndex: 4, traits: [20 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#CreateContactRequest$DefaultSubscriptionStatus', type: ShapeType::Enum, memberName: 'DefaultSubscriptionStatus', memberIndex: 5, targetClass: DefaultContactSubscriptionStatus::class)
             ],
             targetClass: CreateContactRequest::class
         );
@@ -1625,6 +1907,45 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#CreateDeliverabilityTestReportResponse$DeliverabilityTestStatus', type: ShapeType::Enum, memberName: 'DeliverabilityTestStatus', memberIndex: 1, traits: [14 => true], targetClass: DeliverabilityTestStatus::class)
             ],
             targetClass: CreateDeliverabilityTestReportResponse::class
+        );
+    }
+
+    public static function createDnsSetupUrlRequest(): Schema
+    {
+        if (isset(self::$CreateDnsSetupUrlRequest)) {
+            return self::$CreateDnsSetupUrlRequest;
+        }
+
+        return self::$CreateDnsSetupUrlRequest = new Schema(
+            id: 'com.amazonaws.sesv2#CreateDnsSetupUrlRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlRequest$EmailIdentity', type: ShapeType::String_, memberName: 'EmailIdentity', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlRequest$Dkim', type: ShapeType::Structure, memberName: 'Dkim', memberIndex: 1, targetClass: DnsSetupDkim::class),
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlRequest$MailFrom', type: ShapeType::Structure, memberName: 'MailFrom', memberIndex: 2, targetClass: DnsSetupMailFrom::class),
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlRequest$Dmarc', type: ShapeType::Structure, memberName: 'Dmarc', memberIndex: 3, targetClass: DnsSetupDmarc::class),
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlRequest$Tracking', type: ShapeType::Structure, memberName: 'Tracking', memberIndex: 4, members: self::dnsSetupTracking()->getMembers(), targetClass: DnsSetupTracking::class),
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlRequest$Bimi', type: ShapeType::Structure, memberName: 'Bimi', memberIndex: 5, members: self::dnsSetupBimi()->getMembers(), targetClass: DnsSetupBimi::class)
+            ],
+            targetClass: CreateDnsSetupUrlRequest::class
+        );
+    }
+
+    public static function createDnsSetupUrlResponse(): Schema
+    {
+        if (isset(self::$CreateDnsSetupUrlResponse)) {
+            return self::$CreateDnsSetupUrlResponse;
+        }
+
+        return self::$CreateDnsSetupUrlResponse = new Schema(
+            id: 'com.amazonaws.sesv2#CreateDnsSetupUrlResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlResponse$SetupRecords', type: ShapeType::Structure, memberName: 'SetupRecords', memberIndex: 0, members: self::dnsSetupRecords()->getMembers(), traits: [14 => true], targetClass: DnsSetupRecords::class),
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlResponse$SetupUrl', type: ShapeType::String_, memberName: 'SetupUrl', memberIndex: 1, traits: [20 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#CreateDnsSetupUrlResponse$DnsProvider', type: ShapeType::String_, memberName: 'DnsProvider', memberIndex: 2)
+            ],
+            targetClass: CreateDnsSetupUrlResponse::class
         );
     }
 
@@ -2598,6 +2919,137 @@ final class Schemas
         );
     }
 
+    public static function dnsSetupBimi(): Schema
+    {
+        if (isset(self::$DnsSetupBimi)) {
+            return self::$DnsSetupBimi;
+        }
+
+        return self::$DnsSetupBimi = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupBimi',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupBimi$LogoUrl', type: ShapeType::String_, memberName: 'LogoUrl', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupBimi$CertificateUrl', type: ShapeType::String_, memberName: 'CertificateUrl', memberIndex: 1)
+            ],
+            targetClass: DnsSetupBimi::class
+        );
+    }
+
+    public static function dnsSetupDkim(): Schema
+    {
+        if (isset(self::$DnsSetupDkim)) {
+            return self::$DnsSetupDkim;
+        }
+
+        return self::$DnsSetupDkim = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupDkim',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: DnsSetupDkim::class
+        );
+    }
+
+    public static function dnsSetupDmarc(): Schema
+    {
+        if (isset(self::$DnsSetupDmarc)) {
+            return self::$DnsSetupDmarc;
+        }
+
+        return self::$DnsSetupDmarc = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupDmarc',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: DnsSetupDmarc::class
+        );
+    }
+
+    public static function dnsSetupMailFrom(): Schema
+    {
+        if (isset(self::$DnsSetupMailFrom)) {
+            return self::$DnsSetupMailFrom;
+        }
+
+        return self::$DnsSetupMailFrom = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupMailFrom',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: DnsSetupMailFrom::class
+        );
+    }
+
+    public static function dnsSetupNotSupportedException(): Schema
+    {
+        if (isset(self::$DnsSetupNotSupportedException)) {
+            return self::$DnsSetupNotSupportedException;
+        }
+
+        return self::$DnsSetupNotSupportedException = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupNotSupportedException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupNotSupportedException$message', type: ShapeType::String_, memberName: 'message', memberIndex: 0)
+            ], traits: [23 => 'client'],
+            targetClass: DnsSetupNotSupportedException::class
+        );
+    }
+
+    public static function dnsSetupRecords(): Schema
+    {
+        if (isset(self::$DnsSetupRecords)) {
+            return self::$DnsSetupRecords;
+        }
+
+        return self::$DnsSetupRecords = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupRecords',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupRecords$Dkim', type: ShapeType::Structure, memberName: 'Dkim', memberIndex: 0, members: self::dnsSetupRecordsResult()->getMembers(), targetClass: DnsSetupRecordsResult::class),
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupRecords$MailFrom', type: ShapeType::Structure, memberName: 'MailFrom', memberIndex: 1, members: self::dnsSetupRecordsResult()->getMembers(), targetClass: DnsSetupRecordsResult::class),
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupRecords$Dmarc', type: ShapeType::Structure, memberName: 'Dmarc', memberIndex: 2, members: self::dnsSetupRecordsResult()->getMembers(), targetClass: DnsSetupRecordsResult::class),
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupRecords$Tracking', type: ShapeType::Structure, memberName: 'Tracking', memberIndex: 3, members: self::dnsSetupRecordsResult()->getMembers(), targetClass: DnsSetupRecordsResult::class),
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupRecords$Bimi', type: ShapeType::Structure, memberName: 'Bimi', memberIndex: 4, members: self::dnsSetupRecordsResult()->getMembers(), targetClass: DnsSetupRecordsResult::class)
+            ],
+            targetClass: DnsSetupRecords::class
+        );
+    }
+
+    public static function dnsSetupRecordsResult(): Schema
+    {
+        if (isset(self::$DnsSetupRecordsResult)) {
+            return self::$DnsSetupRecordsResult;
+        }
+
+        return self::$DnsSetupRecordsResult = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupRecordsResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupRecordsResult$Outcome', type: ShapeType::Enum, memberName: 'Outcome', memberIndex: 0, traits: [14 => true], targetClass: DnsSetupRecordsOutcome::class),
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupRecordsResult$Reason', type: ShapeType::Enum, memberName: 'Reason', memberIndex: 1, targetClass: DnsSetupSkipReason::class)
+            ],
+            targetClass: DnsSetupRecordsResult::class
+        );
+    }
+
+    public static function dnsSetupTracking(): Schema
+    {
+        if (isset(self::$DnsSetupTracking)) {
+            return self::$DnsSetupTracking;
+        }
+
+        return self::$DnsSetupTracking = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupTracking',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#DnsSetupTracking$SubdomainPrefix', type: ShapeType::String_, memberName: 'SubdomainPrefix', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: DnsSetupTracking::class
+        );
+    }
+
     public static function domainDeliverabilityCampaign(): Schema
     {
         if (isset(self::$DomainDeliverabilityCampaign)) {
@@ -2699,6 +3151,23 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#EmailAddressInsightsVerdict$ConfidenceVerdict', type: ShapeType::Enum, memberName: 'ConfidenceVerdict', memberIndex: 0, targetClass: EmailAddressInsightsConfidenceVerdict::class)
             ],
             targetClass: EmailAddressInsightsVerdict::class
+        );
+    }
+
+    public static function emailAddressValidation(): Schema
+    {
+        if (isset(self::$EmailAddressValidation)) {
+            return self::$EmailAddressValidation;
+        }
+
+        return self::$EmailAddressValidation = new Schema(
+            id: 'com.amazonaws.sesv2#EmailAddressValidation',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#EmailAddressValidation$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 0, traits: [14 => true], targetClass: FeatureStatus::class),
+                new Schema(id: 'com.amazonaws.sesv2#EmailAddressValidation$ConfidenceVerdictThreshold', type: ShapeType::Enum, memberName: 'ConfidenceVerdictThreshold', memberIndex: 1, targetClass: EmailAddressValidationConfidenceVerdictThreshold::class)
+            ],
+            targetClass: EmailAddressValidation::class
         );
     }
 
@@ -3095,7 +3564,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#GetConfigurationSetResponse$SuppressionOptions', type: ShapeType::Structure, memberName: 'SuppressionOptions', memberIndex: 6, members: [new Schema(id: 'com.amazonaws.sesv2#SuppressionOptions$SuppressedReasons', type: ShapeType::List_, memberName: 'SuppressedReasons', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#SuppressionListReasons$member'] ??= new Schema(id: 'com.amazonaws.sesv2#SuppressionListReasons$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: SuppressionListReason::class)), new Schema(id: 'com.amazonaws.sesv2#SuppressionOptions$SuppressionScope', type: ShapeType::Enum, memberName: 'SuppressionScope', memberIndex: 1, targetClass: SuppressionListScope::class), new Schema(id: 'com.amazonaws.sesv2#SuppressionOptions$ValidationOptions', type: ShapeType::Structure, memberName: 'ValidationOptions', memberIndex: 2, targetClass: SuppressionValidationOptions::class)], targetClass: SuppressionOptions::class),
                 new Schema(id: 'com.amazonaws.sesv2#GetConfigurationSetResponse$VdmOptions', type: ShapeType::Structure, memberName: 'VdmOptions', memberIndex: 7, members: [new Schema(id: 'com.amazonaws.sesv2#VdmOptions$DashboardOptions', type: ShapeType::Structure, memberName: 'DashboardOptions', memberIndex: 0, targetClass: DashboardOptions::class), new Schema(id: 'com.amazonaws.sesv2#VdmOptions$GuardianOptions', type: ShapeType::Structure, memberName: 'GuardianOptions', memberIndex: 1, targetClass: GuardianOptions::class)], targetClass: VdmOptions::class),
                 new Schema(id: 'com.amazonaws.sesv2#GetConfigurationSetResponse$ArchivingOptions', type: ShapeType::Structure, memberName: 'ArchivingOptions', memberIndex: 8, members: self::archivingOptions()->getMembers(), targetClass: ArchivingOptions::class),
-                new Schema(id: 'com.amazonaws.sesv2#GetConfigurationSetResponse$MessageSecurityOptions', type: ShapeType::Structure, memberName: 'MessageSecurityOptions', memberIndex: 9, members: [new Schema(id: 'com.amazonaws.sesv2#MessageSecurityOptions$SigningScheme', type: ShapeType::Union, memberName: 'SigningScheme', memberIndex: 0, targetClass: SigningScheme::class)], targetClass: MessageSecurityOptions::class)
+                new Schema(id: 'com.amazonaws.sesv2#GetConfigurationSetResponse$MessageSecurityOptions', type: ShapeType::Structure, memberName: 'MessageSecurityOptions', memberIndex: 9, members: [new Schema(id: 'com.amazonaws.sesv2#MessageSecurityOptions$SigningScheme', type: ShapeType::Union, memberName: 'SigningScheme', memberIndex: 0, targetClass: SigningScheme::class)], targetClass: MessageSecurityOptions::class),
+                new Schema(id: 'com.amazonaws.sesv2#GetConfigurationSetResponse$ContactListOptions', type: ShapeType::Union, memberName: 'ContactListOptions', memberIndex: 10, members: [new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$NoContactListOptions', type: ShapeType::Structure, memberName: 'NoContactListOptions', memberIndex: 0, targetClass: NoContactListOptions::class), new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$ListManagementOptions', type: ShapeType::Structure, memberName: 'ListManagementOptions', memberIndex: 1, targetClass: ConfigurationSetListManagementOptions::class)], targetClass: ContactListOptions::class)
             ],
             targetClass: GetConfigurationSetResponse::class
         );
@@ -3132,7 +3602,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#GetContactListResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
                 new Schema(id: 'com.amazonaws.sesv2#GetContactListResponse$CreatedTimestamp', type: ShapeType::Timestamp, memberName: 'CreatedTimestamp', memberIndex: 3),
                 new Schema(id: 'com.amazonaws.sesv2#GetContactListResponse$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 4),
-                new Schema(id: 'com.amazonaws.sesv2#GetContactListResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TagList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+                new Schema(id: 'com.amazonaws.sesv2#GetContactListResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TagList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class)),
+                new Schema(id: 'com.amazonaws.sesv2#GetContactListResponse$AttributesSchemaDetails', type: ShapeType::Map, memberName: 'AttributesSchemaDetails', memberIndex: 6, mapKey: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap$key'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap$key', type: ShapeType::String_, memberName: 'key', memberIndex: 0), mapValue: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap$value'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchemaDetailsMap$value', type: ShapeType::Structure, memberName: 'value', memberIndex: 1, members: self::contactAttributesSchemaDetail()->getMembers(), targetClass: ContactAttributesSchemaDetail::class))
             ],
             targetClass: GetContactListResponse::class
         );
@@ -3170,9 +3641,11 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$EmailAddress', type: ShapeType::String_, memberName: 'EmailAddress', memberIndex: 2),
                 new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$TopicPreferences', type: ShapeType::List_, memberName: 'TopicPreferences', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TopicPreferenceList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TopicPreferenceList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::topicPreference()->getMembers(), targetClass: TopicPreference::class)),
                 new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$TopicDefaultPreferences', type: ShapeType::List_, memberName: 'TopicDefaultPreferences', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TopicPreferenceList$member']),
-                new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$AttributesData', type: ShapeType::String_, memberName: 'AttributesData', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$AttributesData', type: ShapeType::String_, memberName: 'AttributesData', memberIndex: 5, traits: [20 => true]),
                 new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$CreatedTimestamp', type: ShapeType::Timestamp, memberName: 'CreatedTimestamp', memberIndex: 6),
-                new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 7)
+                new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 7),
+                new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$ContactExpiryTime', type: ShapeType::Timestamp, memberName: 'ContactExpiryTime', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.sesv2#GetContactResponse$DefaultSubscriptionStatus', type: ShapeType::Enum, memberName: 'DefaultSubscriptionStatus', memberIndex: 9, targetClass: DefaultContactSubscriptionStatus::class)
             ],
             targetClass: GetContactResponse::class
         );
@@ -3632,6 +4105,40 @@ final class Schemas
         );
     }
 
+    public static function getHealthRequest(): Schema
+    {
+        if (isset(self::$GetHealthRequest)) {
+            return self::$GetHealthRequest;
+        }
+
+        return self::$GetHealthRequest = new Schema(
+            id: 'com.amazonaws.sesv2#GetHealthRequest',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: GetHealthRequest::class
+        );
+    }
+
+    public static function getHealthResponse(): Schema
+    {
+        if (isset(self::$GetHealthResponse)) {
+            return self::$GetHealthResponse;
+        }
+
+        return self::$GetHealthResponse = new Schema(
+            id: 'com.amazonaws.sesv2#GetHealthResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#GetHealthResponse$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 0, traits: [14 => true], targetClass: HealthStatus::class),
+                new Schema(id: 'com.amazonaws.sesv2#GetHealthResponse$Vitals', type: ShapeType::List_, memberName: 'Vitals', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#HealthVitalList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#HealthVitalList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::healthVital()->getMembers(), targetClass: HealthVital::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#GetHealthResponse$Score', type: ShapeType::Integer, memberName: 'Score', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.sesv2#GetHealthResponse$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 3)
+            ],
+            targetClass: GetHealthResponse::class
+        );
+    }
+
     public static function getImportJobRequest(): Schema
     {
         if (isset(self::$GetImportJobRequest)) {
@@ -3745,6 +4252,38 @@ final class Schemas
         );
     }
 
+    public static function getRecommendationRequest(): Schema
+    {
+        if (isset(self::$GetRecommendationRequest)) {
+            return self::$GetRecommendationRequest;
+        }
+
+        return self::$GetRecommendationRequest = new Schema(
+            id: 'com.amazonaws.sesv2#GetRecommendationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#GetRecommendationRequest$RecommendationId', type: ShapeType::String_, memberName: 'RecommendationId', memberIndex: 0, traits: [6 => true, 14 => true])
+            ],
+            targetClass: GetRecommendationRequest::class
+        );
+    }
+
+    public static function getRecommendationResponse(): Schema
+    {
+        if (isset(self::$GetRecommendationResponse)) {
+            return self::$GetRecommendationResponse;
+        }
+
+        return self::$GetRecommendationResponse = new Schema(
+            id: 'com.amazonaws.sesv2#GetRecommendationResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#GetRecommendationResponse$Recommendation', type: ShapeType::Structure, memberName: 'Recommendation', memberIndex: 0, members: self::recommendationDetails()->getMembers(), traits: [14 => true], targetClass: RecommendationDetails::class)
+            ],
+            targetClass: GetRecommendationResponse::class
+        );
+    }
+
     public static function getReputationEntityRequest(): Schema
     {
         if (isset(self::$GetReputationEntityRequest)) {
@@ -3853,7 +4392,8 @@ final class Schemas
             id: 'com.amazonaws.sesv2#GuardianAttributes',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.sesv2#GuardianAttributes$OptimizedSharedDelivery', type: ShapeType::Enum, memberName: 'OptimizedSharedDelivery', memberIndex: 0, targetClass: FeatureStatus::class)
+                new Schema(id: 'com.amazonaws.sesv2#GuardianAttributes$OptimizedSharedDelivery', type: ShapeType::Enum, memberName: 'OptimizedSharedDelivery', memberIndex: 0, targetClass: FeatureStatus::class),
+                new Schema(id: 'com.amazonaws.sesv2#GuardianAttributes$ActionMode', type: ShapeType::Enum, memberName: 'ActionMode', memberIndex: 1, targetClass: RecommendationActionMode::class)
             ],
             targetClass: GuardianAttributes::class
         );
@@ -3872,6 +4412,45 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#GuardianOptions$OptimizedSharedDelivery', type: ShapeType::Enum, memberName: 'OptimizedSharedDelivery', memberIndex: 0, targetClass: FeatureStatus::class)
             ],
             targetClass: GuardianOptions::class
+        );
+    }
+
+    public static function healthIssue(): Schema
+    {
+        if (isset(self::$HealthIssue)) {
+            return self::$HealthIssue;
+        }
+
+        return self::$HealthIssue = new Schema(
+            id: 'com.amazonaws.sesv2#HealthIssue',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#HealthIssue$Title', type: ShapeType::String_, memberName: 'Title', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#HealthIssue$Points', type: ShapeType::Integer, memberName: 'Points', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#HealthIssue$RecommendationIds', type: ShapeType::List_, memberName: 'RecommendationIds', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#RecommendationIdList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#RecommendationIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0), traits: [14 => true])
+            ],
+            targetClass: HealthIssue::class
+        );
+    }
+
+    public static function healthVital(): Schema
+    {
+        if (isset(self::$HealthVital)) {
+            return self::$HealthVital;
+        }
+
+        return self::$HealthVital = new Schema(
+            id: 'com.amazonaws.sesv2#HealthVital',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#HealthVital$VitalName', type: ShapeType::Enum, memberName: 'VitalName', memberIndex: 0, traits: [14 => true], targetClass: HealthVitalName::class),
+                new Schema(id: 'com.amazonaws.sesv2#HealthVital$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, traits: [14 => true], targetClass: HealthStatus::class),
+                new Schema(id: 'com.amazonaws.sesv2#HealthVital$Issues', type: ShapeType::List_, memberName: 'Issues', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#HealthIssueList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#HealthIssueList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::healthIssue()->getMembers(), targetClass: HealthIssue::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#HealthVital$Reason', type: ShapeType::Enum, memberName: 'Reason', memberIndex: 3, targetClass: HealthStatusReason::class),
+                new Schema(id: 'com.amazonaws.sesv2#HealthVital$Score', type: ShapeType::Integer, memberName: 'Score', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.sesv2#HealthVital$MaxScore', type: ShapeType::Integer, memberName: 'MaxScore', memberIndex: 5)
+            ],
+            targetClass: HealthVital::class
         );
     }
 
@@ -4165,7 +4744,8 @@ final class Schemas
             type: ShapeType::Structure,
             members: [
                 new Schema(id: 'com.amazonaws.sesv2#ListContactsFilter$FilteredStatus', type: ShapeType::Enum, memberName: 'FilteredStatus', memberIndex: 0, targetClass: SubscriptionStatus::class),
-                new Schema(id: 'com.amazonaws.sesv2#ListContactsFilter$TopicFilter', type: ShapeType::Structure, memberName: 'TopicFilter', memberIndex: 1, members: self::topicFilter()->getMembers(), targetClass: TopicFilter::class)
+                new Schema(id: 'com.amazonaws.sesv2#ListContactsFilter$TopicFilter', type: ShapeType::Structure, memberName: 'TopicFilter', memberIndex: 1, members: self::topicFilter()->getMembers(), targetClass: TopicFilter::class),
+                new Schema(id: 'com.amazonaws.sesv2#ListContactsFilter$AttributeFilter', type: ShapeType::Structure, memberName: 'AttributeFilter', memberIndex: 2, members: [new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilter$LogicalOperator', type: ShapeType::Enum, memberName: 'LogicalOperator', memberIndex: 0, traits: [14 => true], targetClass: ContactAttributeLogicalOperator::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilter$FilterGroups', type: ShapeType::List_, memberName: 'FilterGroups', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributeFilterGroups$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroups$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroup$LogicalOperator', type: ShapeType::Enum, memberName: 'LogicalOperator', memberIndex: 0, traits: [14 => true], targetClass: ContactAttributeLogicalOperator::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeFilterGroup$Expressions', type: ShapeType::List_, memberName: 'Expressions', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributeExpressions$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpressions$member', type: ShapeType::Union, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$StringExpression', type: ShapeType::Structure, memberName: 'StringExpression', memberIndex: 0, targetClass: ContactAttributeStringExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$NumberExpression', type: ShapeType::Structure, memberName: 'NumberExpression', memberIndex: 1, targetClass: ContactAttributeNumberExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$BooleanExpression', type: ShapeType::Structure, memberName: 'BooleanExpression', memberIndex: 2, targetClass: ContactAttributeBooleanExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$DateExpression', type: ShapeType::Structure, memberName: 'DateExpression', memberIndex: 3, targetClass: ContactAttributeDateExpression::class), new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$ExistenceExpression', type: ShapeType::Structure, memberName: 'ExistenceExpression', memberIndex: 4, targetClass: ContactAttributeExistenceExpression::class)], targetClass: ContactAttributeExpression::class), traits: [14 => true])], targetClass: ContactAttributeFilterGroup::class), traits: [14 => true])], targetClass: ContactAttributeFilter::class)
             ],
             targetClass: ListContactsFilter::class
         );
@@ -4182,9 +4762,10 @@ final class Schemas
             type: ShapeType::Structure,
             members: [
                 new Schema(id: 'com.amazonaws.sesv2#ListContactsRequest$ContactListName', type: ShapeType::String_, memberName: 'ContactListName', memberIndex: 0, traits: [6 => true, 14 => true]),
-                new Schema(id: 'com.amazonaws.sesv2#ListContactsRequest$Filter', type: ShapeType::Structure, memberName: 'Filter', memberIndex: 1, members: self::listContactsFilter()->getMembers(), targetClass: ListContactsFilter::class),
+                new Schema(id: 'com.amazonaws.sesv2#ListContactsRequest$Filter', type: ShapeType::Structure, memberName: 'Filter', memberIndex: 1, members: [new Schema(id: 'com.amazonaws.sesv2#ListContactsFilter$FilteredStatus', type: ShapeType::Enum, memberName: 'FilteredStatus', memberIndex: 0, targetClass: SubscriptionStatus::class), new Schema(id: 'com.amazonaws.sesv2#ListContactsFilter$TopicFilter', type: ShapeType::Structure, memberName: 'TopicFilter', memberIndex: 1, targetClass: TopicFilter::class), new Schema(id: 'com.amazonaws.sesv2#ListContactsFilter$AttributeFilter', type: ShapeType::Structure, memberName: 'AttributeFilter', memberIndex: 2, targetClass: ContactAttributeFilter::class)], targetClass: ListContactsFilter::class),
                 new Schema(id: 'com.amazonaws.sesv2#ListContactsRequest$PageSize', type: ShapeType::Integer, memberName: 'PageSize', memberIndex: 2),
-                new Schema(id: 'com.amazonaws.sesv2#ListContactsRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3)
+                new Schema(id: 'com.amazonaws.sesv2#ListContactsRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.sesv2#ListContactsRequest$AttributesToGet', type: ShapeType::List_, memberName: 'AttributesToGet', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributesToGet$member'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributesToGet$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0))
             ],
             targetClass: ListContactsRequest::class
         );
@@ -4569,6 +5150,43 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#ListMultiRegionEndpointsResponse$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1)
             ],
             targetClass: ListMultiRegionEndpointsResponse::class
+        );
+    }
+
+    public static function listRecommendationEventsRequest(): Schema
+    {
+        if (isset(self::$ListRecommendationEventsRequest)) {
+            return self::$ListRecommendationEventsRequest;
+        }
+
+        return self::$ListRecommendationEventsRequest = new Schema(
+            id: 'com.amazonaws.sesv2#ListRecommendationEventsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ListRecommendationEventsRequest$RecommendationId', type: ShapeType::String_, memberName: 'RecommendationId', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ListRecommendationEventsRequest$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 1, targetClass: RecommendationEventType::class),
+                new Schema(id: 'com.amazonaws.sesv2#ListRecommendationEventsRequest$SortOrder', type: ShapeType::Enum, memberName: 'SortOrder', memberIndex: 2, targetClass: SortOrder::class),
+                new Schema(id: 'com.amazonaws.sesv2#ListRecommendationEventsRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.sesv2#ListRecommendationEventsRequest$PageSize', type: ShapeType::Integer, memberName: 'PageSize', memberIndex: 4)
+            ],
+            targetClass: ListRecommendationEventsRequest::class
+        );
+    }
+
+    public static function listRecommendationEventsResponse(): Schema
+    {
+        if (isset(self::$ListRecommendationEventsResponse)) {
+            return self::$ListRecommendationEventsResponse;
+        }
+
+        return self::$ListRecommendationEventsResponse = new Schema(
+            id: 'com.amazonaws.sesv2#ListRecommendationEventsResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ListRecommendationEventsResponse$Events', type: ShapeType::List_, memberName: 'Events', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#RecommendationEventList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#RecommendationEventList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::recommendationEvent()->getMembers(), targetClass: RecommendationEvent::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#ListRecommendationEventsResponse$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1)
+            ],
+            targetClass: ListRecommendationEventsResponse::class
         );
     }
 
@@ -4996,6 +5614,25 @@ final class Schemas
         );
     }
 
+    public static function messageThreading(): Schema
+    {
+        if (isset(self::$MessageThreading)) {
+            return self::$MessageThreading;
+        }
+
+        return self::$MessageThreading = new Schema(
+            id: 'com.amazonaws.sesv2#MessageThreading',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#MessageThreading$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 0, targetClass: FeatureStatus::class),
+                new Schema(id: 'com.amazonaws.sesv2#MessageThreading$ReplyToLocalPartPrefix', type: ShapeType::String_, memberName: 'ReplyToLocalPartPrefix', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.sesv2#MessageThreading$ReplyToDisplayName', type: ShapeType::String_, memberName: 'ReplyToDisplayName', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.sesv2#MessageThreading$ReplyRuleSetArn', type: ShapeType::String_, memberName: 'ReplyRuleSetArn', memberIndex: 3)
+            ],
+            targetClass: MessageThreading::class
+        );
+    }
+
     public static function metricDataError(): Schema
     {
         if (isset(self::$MetricDataError)) {
@@ -5070,6 +5707,21 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#MultiRegionEndpoint$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 5)
             ],
             targetClass: MultiRegionEndpoint::class
+        );
+    }
+
+    public static function noContactListOptions(): Schema
+    {
+        if (isset(self::$NoContactListOptions)) {
+            return self::$NoContactListOptions;
+        }
+
+        return self::$NoContactListOptions = new Schema(
+            id: 'com.amazonaws.sesv2#NoContactListOptions',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: NoContactListOptions::class
         );
     }
 
@@ -6004,9 +6656,78 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#Recommendation$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 3, targetClass: RecommendationStatus::class),
                 new Schema(id: 'com.amazonaws.sesv2#Recommendation$CreatedTimestamp', type: ShapeType::Timestamp, memberName: 'CreatedTimestamp', memberIndex: 4),
                 new Schema(id: 'com.amazonaws.sesv2#Recommendation$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 5),
-                new Schema(id: 'com.amazonaws.sesv2#Recommendation$Impact', type: ShapeType::Enum, memberName: 'Impact', memberIndex: 6, targetClass: RecommendationImpact::class)
+                new Schema(id: 'com.amazonaws.sesv2#Recommendation$Impact', type: ShapeType::Enum, memberName: 'Impact', memberIndex: 6, targetClass: RecommendationImpact::class),
+                new Schema(id: 'com.amazonaws.sesv2#Recommendation$RecommendationId', type: ShapeType::String_, memberName: 'RecommendationId', memberIndex: 7),
+                new Schema(id: 'com.amazonaws.sesv2#Recommendation$Title', type: ShapeType::String_, memberName: 'Title', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.sesv2#Recommendation$Vital', type: ShapeType::Enum, memberName: 'Vital', memberIndex: 9, targetClass: HealthVitalName::class)
             ],
             targetClass: Recommendation::class
+        );
+    }
+
+    public static function recommendationAction(): Schema
+    {
+        if (isset(self::$RecommendationAction)) {
+            return self::$RecommendationAction;
+        }
+
+        return self::$RecommendationAction = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationAction',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationAction$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationAction$ActionType', type: ShapeType::Enum, memberName: 'ActionType', memberIndex: 1, traits: [14 => true], targetClass: RecommendationActionType::class),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationAction$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 2, traits: [14 => true], targetClass: RecommendationActionStatus::class),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationAction$Reversibility', type: ShapeType::Enum, memberName: 'Reversibility', memberIndex: 3, targetClass: RecommendationActionReversibility::class)
+            ],
+            targetClass: RecommendationAction::class
+        );
+    }
+
+    public static function recommendationDetails(): Schema
+    {
+        if (isset(self::$RecommendationDetails)) {
+            return self::$RecommendationDetails;
+        }
+
+        return self::$RecommendationDetails = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationDetails',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$RecommendationId', type: ShapeType::String_, memberName: 'RecommendationId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, traits: [14 => true], targetClass: RecommendationStatus::class),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$Title', type: ShapeType::String_, memberName: 'Title', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$ResourceArn', type: ShapeType::String_, memberName: 'ResourceArn', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 4, targetClass: RecommendationType::class),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$Impact', type: ShapeType::Enum, memberName: 'Impact', memberIndex: 6, targetClass: RecommendationImpact::class),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$Vital', type: ShapeType::Enum, memberName: 'Vital', memberIndex: 7, targetClass: HealthVitalName::class),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$SuccessCondition', type: ShapeType::String_, memberName: 'SuccessCondition', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$CreatedTimestamp', type: ShapeType::Timestamp, memberName: 'CreatedTimestamp', memberIndex: 9),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$LastUpdatedTimestamp', type: ShapeType::Timestamp, memberName: 'LastUpdatedTimestamp', memberIndex: 10),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationDetails$Action', type: ShapeType::Structure, memberName: 'Action', memberIndex: 11, members: self::recommendationAction()->getMembers(), targetClass: RecommendationAction::class)
+            ],
+            targetClass: RecommendationDetails::class
+        );
+    }
+
+    public static function recommendationEvent(): Schema
+    {
+        if (isset(self::$RecommendationEvent)) {
+            return self::$RecommendationEvent;
+        }
+
+        return self::$RecommendationEvent = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationEvent',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationEvent$EventId', type: ShapeType::String_, memberName: 'EventId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationEvent$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 1, traits: [14 => true], targetClass: RecommendationEventType::class),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationEvent$Timestamp', type: ShapeType::Timestamp, memberName: 'Timestamp', memberIndex: 2, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationEvent$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 3, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#RecommendationEvent$Metadata', type: ShapeType::Map, memberName: 'Metadata', memberIndex: 4, mapKey: SchemasMembers::$shared['com.amazonaws.sesv2#RecommendationEventMetadata$key'] ??= new Schema(id: 'com.amazonaws.sesv2#RecommendationEventMetadata$key', type: ShapeType::String_, memberName: 'key', memberIndex: 0), mapValue: SchemasMembers::$shared['com.amazonaws.sesv2#RecommendationEventMetadata$value'] ??= new Schema(id: 'com.amazonaws.sesv2#RecommendationEventMetadata$value', type: ShapeType::List_, memberName: 'value', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#RecommendationEventMetadataValues$member'] ??= new Schema(id: 'com.amazonaws.sesv2#RecommendationEventMetadataValues$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [20 => true])))
+            ],
+            targetClass: RecommendationEvent::class
         );
     }
 
@@ -6767,7 +7488,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#Topic$TopicName', type: ShapeType::String_, memberName: 'TopicName', memberIndex: 0, traits: [14 => true]),
                 new Schema(id: 'com.amazonaws.sesv2#Topic$DisplayName', type: ShapeType::String_, memberName: 'DisplayName', memberIndex: 1, traits: [14 => true]),
                 new Schema(id: 'com.amazonaws.sesv2#Topic$DefaultSubscriptionStatus', type: ShapeType::Enum, memberName: 'DefaultSubscriptionStatus', memberIndex: 2, traits: [14 => true], targetClass: SubscriptionStatus::class),
-                new Schema(id: 'com.amazonaws.sesv2#Topic$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 3)
+                new Schema(id: 'com.amazonaws.sesv2#Topic$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.sesv2#Topic$SubscriptionManagement', type: ShapeType::Enum, memberName: 'SubscriptionManagement', memberIndex: 4, targetClass: FeatureStatus::class)
             ],
             targetClass: Topic::class
         );
@@ -6834,8 +7556,9 @@ final class Schemas
             id: 'com.amazonaws.sesv2#TrackingOptions',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.sesv2#TrackingOptions$CustomRedirectDomain', type: ShapeType::String_, memberName: 'CustomRedirectDomain', memberIndex: 0, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.sesv2#TrackingOptions$HttpsPolicy', type: ShapeType::Enum, memberName: 'HttpsPolicy', memberIndex: 1, targetClass: HttpsPolicy::class)
+                new Schema(id: 'com.amazonaws.sesv2#TrackingOptions$CustomRedirectDomain', type: ShapeType::String_, memberName: 'CustomRedirectDomain', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.sesv2#TrackingOptions$HttpsPolicy', type: ShapeType::Enum, memberName: 'HttpsPolicy', memberIndex: 1, targetClass: HttpsPolicy::class),
+                new Schema(id: 'com.amazonaws.sesv2#TrackingOptions$MessageThreading', type: ShapeType::Structure, memberName: 'MessageThreading', memberIndex: 2, members: self::messageThreading()->getMembers(), targetClass: MessageThreading::class)
             ],
             targetClass: TrackingOptions::class
         );
@@ -6917,7 +7640,9 @@ final class Schemas
             type: ShapeType::Structure,
             members: [
                 new Schema(id: 'com.amazonaws.sesv2#UpdateConfigurationSetRequest$ConfigurationSetName', type: ShapeType::String_, memberName: 'ConfigurationSetName', memberIndex: 0, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.sesv2#UpdateConfigurationSetRequest$MessageSecurityOptions', type: ShapeType::Structure, memberName: 'MessageSecurityOptions', memberIndex: 1, members: [new Schema(id: 'com.amazonaws.sesv2#MessageSecurityOptions$SigningScheme', type: ShapeType::Union, memberName: 'SigningScheme', memberIndex: 0, targetClass: SigningScheme::class)], targetClass: MessageSecurityOptions::class)
+                new Schema(id: 'com.amazonaws.sesv2#UpdateConfigurationSetRequest$MessageSecurityOptions', type: ShapeType::Structure, memberName: 'MessageSecurityOptions', memberIndex: 1, members: [new Schema(id: 'com.amazonaws.sesv2#MessageSecurityOptions$SigningScheme', type: ShapeType::Union, memberName: 'SigningScheme', memberIndex: 0, targetClass: SigningScheme::class)], targetClass: MessageSecurityOptions::class),
+                new Schema(id: 'com.amazonaws.sesv2#UpdateConfigurationSetRequest$TrackingOptions', type: ShapeType::Structure, memberName: 'TrackingOptions', memberIndex: 2, members: self::trackingOptions()->getMembers(), targetClass: TrackingOptions::class),
+                new Schema(id: 'com.amazonaws.sesv2#UpdateConfigurationSetRequest$ContactListOptions', type: ShapeType::Union, memberName: 'ContactListOptions', memberIndex: 3, members: [new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$NoContactListOptions', type: ShapeType::Structure, memberName: 'NoContactListOptions', memberIndex: 0, targetClass: NoContactListOptions::class), new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$ListManagementOptions', type: ShapeType::Structure, memberName: 'ListManagementOptions', memberIndex: 1, targetClass: ConfigurationSetListManagementOptions::class)], targetClass: ContactListOptions::class)
             ],
             targetClass: UpdateConfigurationSetRequest::class
         );
@@ -6950,7 +7675,8 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.sesv2#UpdateContactListRequest$ContactListName', type: ShapeType::String_, memberName: 'ContactListName', memberIndex: 0, traits: [6 => true, 14 => true]),
                 new Schema(id: 'com.amazonaws.sesv2#UpdateContactListRequest$Topics', type: ShapeType::List_, memberName: 'Topics', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#Topics$member'] ??= new Schema(id: 'com.amazonaws.sesv2#Topics$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::topic()->getMembers(), targetClass: Topic::class)),
-                new Schema(id: 'com.amazonaws.sesv2#UpdateContactListRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2)
+                new Schema(id: 'com.amazonaws.sesv2#UpdateContactListRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.sesv2#UpdateContactListRequest$AttributesSchema', type: ShapeType::Map, memberName: 'AttributesSchema', memberIndex: 3, mapKey: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributesSchema$key'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchema$key', type: ShapeType::String_, memberName: 'key', memberIndex: 0), mapValue: SchemasMembers::$shared['com.amazonaws.sesv2#ContactAttributesSchema$value'] ??= new Schema(id: 'com.amazonaws.sesv2#ContactAttributesSchema$value', type: ShapeType::Enum, memberName: 'value', memberIndex: 1, targetClass: ContactAttributeType::class))
             ],
             targetClass: UpdateContactListRequest::class
         );
@@ -6985,7 +7711,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.sesv2#UpdateContactRequest$EmailAddress', type: ShapeType::String_, memberName: 'EmailAddress', memberIndex: 1, traits: [6 => true, 14 => true]),
                 new Schema(id: 'com.amazonaws.sesv2#UpdateContactRequest$TopicPreferences', type: ShapeType::List_, memberName: 'TopicPreferences', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.sesv2#TopicPreferenceList$member'] ??= new Schema(id: 'com.amazonaws.sesv2#TopicPreferenceList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::topicPreference()->getMembers(), targetClass: TopicPreference::class)),
                 new Schema(id: 'com.amazonaws.sesv2#UpdateContactRequest$UnsubscribeAll', type: ShapeType::Boolean, memberName: 'UnsubscribeAll', memberIndex: 3),
-                new Schema(id: 'com.amazonaws.sesv2#UpdateContactRequest$AttributesData', type: ShapeType::String_, memberName: 'AttributesData', memberIndex: 4)
+                new Schema(id: 'com.amazonaws.sesv2#UpdateContactRequest$AttributesData', type: ShapeType::String_, memberName: 'AttributesData', memberIndex: 4, traits: [20 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#UpdateContactRequest$DefaultSubscriptionStatus', type: ShapeType::Enum, memberName: 'DefaultSubscriptionStatus', memberIndex: 5, targetClass: DefaultContactSubscriptionStatus::class)
             ],
             targetClass: UpdateContactRequest::class
         );
@@ -7104,6 +7831,38 @@ final class Schemas
             members: [
             ],
             targetClass: UpdateEmailTemplateResponse::class
+        );
+    }
+
+    public static function updateRecommendationRequest(): Schema
+    {
+        if (isset(self::$UpdateRecommendationRequest)) {
+            return self::$UpdateRecommendationRequest;
+        }
+
+        return self::$UpdateRecommendationRequest = new Schema(
+            id: 'com.amazonaws.sesv2#UpdateRecommendationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#UpdateRecommendationRequest$RecommendationId', type: ShapeType::String_, memberName: 'RecommendationId', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.sesv2#UpdateRecommendationRequest$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, targetClass: RecommendationDecision::class)
+            ],
+            targetClass: UpdateRecommendationRequest::class
+        );
+    }
+
+    public static function updateRecommendationResponse(): Schema
+    {
+        if (isset(self::$UpdateRecommendationResponse)) {
+            return self::$UpdateRecommendationResponse;
+        }
+
+        return self::$UpdateRecommendationResponse = new Schema(
+            id: 'com.amazonaws.sesv2#UpdateRecommendationResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: UpdateRecommendationResponse::class
         );
     }
 
@@ -7246,6 +8005,43 @@ final class Schemas
         );
     }
 
+    public static function contactAttributeExpression(): Schema
+    {
+        if (isset(self::$ContactAttributeExpression)) {
+            return self::$ContactAttributeExpression;
+        }
+
+        return self::$ContactAttributeExpression = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeExpression',
+            type: ShapeType::Union,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$StringExpression', type: ShapeType::Structure, memberName: 'StringExpression', memberIndex: 0, members: self::contactAttributeStringExpression()->getMembers(), targetClass: ContactAttributeStringExpression::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$NumberExpression', type: ShapeType::Structure, memberName: 'NumberExpression', memberIndex: 1, members: self::contactAttributeNumberExpression()->getMembers(), targetClass: ContactAttributeNumberExpression::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$BooleanExpression', type: ShapeType::Structure, memberName: 'BooleanExpression', memberIndex: 2, members: self::contactAttributeBooleanExpression()->getMembers(), targetClass: ContactAttributeBooleanExpression::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$DateExpression', type: ShapeType::Structure, memberName: 'DateExpression', memberIndex: 3, members: self::contactAttributeDateExpression()->getMembers(), targetClass: ContactAttributeDateExpression::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactAttributeExpression$ExistenceExpression', type: ShapeType::Structure, memberName: 'ExistenceExpression', memberIndex: 4, members: self::contactAttributeExistenceExpression()->getMembers(), targetClass: ContactAttributeExistenceExpression::class)
+            ],
+            targetClass: ContactAttributeExpression::class
+        );
+    }
+
+    public static function contactListOptions(): Schema
+    {
+        if (isset(self::$ContactListOptions)) {
+            return self::$ContactListOptions;
+        }
+
+        return self::$ContactListOptions = new Schema(
+            id: 'com.amazonaws.sesv2#ContactListOptions',
+            type: ShapeType::Union,
+            members: [
+                new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$NoContactListOptions', type: ShapeType::Structure, memberName: 'NoContactListOptions', memberIndex: 0, targetClass: NoContactListOptions::class),
+                new Schema(id: 'com.amazonaws.sesv2#ContactListOptions$ListManagementOptions', type: ShapeType::Structure, memberName: 'ListManagementOptions', memberIndex: 1, members: self::configurationSetListManagementOptions()->getMembers(), targetClass: ConfigurationSetListManagementOptions::class)
+            ],
+            targetClass: ContactListOptions::class
+        );
+    }
+
     public static function signingScheme(): Schema
     {
         if (isset(self::$SigningScheme)) {
@@ -7354,6 +8150,110 @@ final class Schemas
         );
     }
 
+    public static function contactAttributeBooleanOperator(): Schema
+    {
+        if (isset(self::$ContactAttributeBooleanOperator)) {
+            return self::$ContactAttributeBooleanOperator;
+        }
+
+        return self::$ContactAttributeBooleanOperator = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeBooleanOperator',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributeBooleanOperator::class
+        );
+    }
+
+    public static function contactAttributeDateOperator(): Schema
+    {
+        if (isset(self::$ContactAttributeDateOperator)) {
+            return self::$ContactAttributeDateOperator;
+        }
+
+        return self::$ContactAttributeDateOperator = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeDateOperator',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributeDateOperator::class
+        );
+    }
+
+    public static function contactAttributeExistenceOperator(): Schema
+    {
+        if (isset(self::$ContactAttributeExistenceOperator)) {
+            return self::$ContactAttributeExistenceOperator;
+        }
+
+        return self::$ContactAttributeExistenceOperator = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeExistenceOperator',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributeExistenceOperator::class
+        );
+    }
+
+    public static function contactAttributeLogicalOperator(): Schema
+    {
+        if (isset(self::$ContactAttributeLogicalOperator)) {
+            return self::$ContactAttributeLogicalOperator;
+        }
+
+        return self::$ContactAttributeLogicalOperator = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeLogicalOperator',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributeLogicalOperator::class
+        );
+    }
+
+    public static function contactAttributeNumberOperator(): Schema
+    {
+        if (isset(self::$ContactAttributeNumberOperator)) {
+            return self::$ContactAttributeNumberOperator;
+        }
+
+        return self::$ContactAttributeNumberOperator = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeNumberOperator',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributeNumberOperator::class
+        );
+    }
+
+    public static function contactAttributeStringOperator(): Schema
+    {
+        if (isset(self::$ContactAttributeStringOperator)) {
+            return self::$ContactAttributeStringOperator;
+        }
+
+        return self::$ContactAttributeStringOperator = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeStringOperator',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributeStringOperator::class
+        );
+    }
+
+    public static function contactAttributeType(): Schema
+    {
+        if (isset(self::$ContactAttributeType)) {
+            return self::$ContactAttributeType;
+        }
+
+        return self::$ContactAttributeType = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributeType',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributeType::class
+        );
+    }
+
+    public static function contactAttributesSchemaStatus(): Schema
+    {
+        if (isset(self::$ContactAttributesSchemaStatus)) {
+            return self::$ContactAttributesSchemaStatus;
+        }
+
+        return self::$ContactAttributesSchemaStatus = new Schema(
+            id: 'com.amazonaws.sesv2#ContactAttributesSchemaStatus',
+            type: ShapeType::Enum,
+            targetClass: ContactAttributesSchemaStatus::class
+        );
+    }
+
     public static function contactLanguage(): Schema
     {
         if (isset(self::$ContactLanguage)) {
@@ -7390,6 +8290,19 @@ final class Schemas
             id: 'com.amazonaws.sesv2#DataFormat',
             type: ShapeType::Enum,
             targetClass: DataFormat::class
+        );
+    }
+
+    public static function defaultContactSubscriptionStatus(): Schema
+    {
+        if (isset(self::$DefaultContactSubscriptionStatus)) {
+            return self::$DefaultContactSubscriptionStatus;
+        }
+
+        return self::$DefaultContactSubscriptionStatus = new Schema(
+            id: 'com.amazonaws.sesv2#DefaultContactSubscriptionStatus',
+            type: ShapeType::Enum,
+            targetClass: DefaultContactSubscriptionStatus::class
         );
     }
 
@@ -7484,6 +8397,32 @@ final class Schemas
         );
     }
 
+    public static function dnsSetupRecordsOutcome(): Schema
+    {
+        if (isset(self::$DnsSetupRecordsOutcome)) {
+            return self::$DnsSetupRecordsOutcome;
+        }
+
+        return self::$DnsSetupRecordsOutcome = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupRecordsOutcome',
+            type: ShapeType::Enum,
+            targetClass: DnsSetupRecordsOutcome::class
+        );
+    }
+
+    public static function dnsSetupSkipReason(): Schema
+    {
+        if (isset(self::$DnsSetupSkipReason)) {
+            return self::$DnsSetupSkipReason;
+        }
+
+        return self::$DnsSetupSkipReason = new Schema(
+            id: 'com.amazonaws.sesv2#DnsSetupSkipReason',
+            type: ShapeType::Enum,
+            targetClass: DnsSetupSkipReason::class
+        );
+    }
+
     public static function emailAddressInsightsConfidenceVerdict(): Schema
     {
         if (isset(self::$EmailAddressInsightsConfidenceVerdict)) {
@@ -7494,6 +8433,19 @@ final class Schemas
             id: 'com.amazonaws.sesv2#EmailAddressInsightsConfidenceVerdict',
             type: ShapeType::Enum,
             targetClass: EmailAddressInsightsConfidenceVerdict::class
+        );
+    }
+
+    public static function emailAddressValidationConfidenceVerdictThreshold(): Schema
+    {
+        if (isset(self::$EmailAddressValidationConfidenceVerdictThreshold)) {
+            return self::$EmailAddressValidationConfidenceVerdictThreshold;
+        }
+
+        return self::$EmailAddressValidationConfidenceVerdictThreshold = new Schema(
+            id: 'com.amazonaws.sesv2#EmailAddressValidationConfidenceVerdictThreshold',
+            type: ShapeType::Enum,
+            targetClass: EmailAddressValidationConfidenceVerdictThreshold::class
         );
     }
 
@@ -7546,6 +8498,45 @@ final class Schemas
             id: 'com.amazonaws.sesv2#FeatureStatus',
             type: ShapeType::Enum,
             targetClass: FeatureStatus::class
+        );
+    }
+
+    public static function healthStatus(): Schema
+    {
+        if (isset(self::$HealthStatus)) {
+            return self::$HealthStatus;
+        }
+
+        return self::$HealthStatus = new Schema(
+            id: 'com.amazonaws.sesv2#HealthStatus',
+            type: ShapeType::Enum,
+            targetClass: HealthStatus::class
+        );
+    }
+
+    public static function healthStatusReason(): Schema
+    {
+        if (isset(self::$HealthStatusReason)) {
+            return self::$HealthStatusReason;
+        }
+
+        return self::$HealthStatusReason = new Schema(
+            id: 'com.amazonaws.sesv2#HealthStatusReason',
+            type: ShapeType::Enum,
+            targetClass: HealthStatusReason::class
+        );
+    }
+
+    public static function healthVitalName(): Schema
+    {
+        if (isset(self::$HealthVitalName)) {
+            return self::$HealthVitalName;
+        }
+
+        return self::$HealthVitalName = new Schema(
+            id: 'com.amazonaws.sesv2#HealthVitalName',
+            type: ShapeType::Enum,
+            targetClass: HealthVitalName::class
         );
     }
 
@@ -7770,6 +8761,84 @@ final class Schemas
         );
     }
 
+    public static function recommendationActionMode(): Schema
+    {
+        if (isset(self::$RecommendationActionMode)) {
+            return self::$RecommendationActionMode;
+        }
+
+        return self::$RecommendationActionMode = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationActionMode',
+            type: ShapeType::Enum,
+            targetClass: RecommendationActionMode::class
+        );
+    }
+
+    public static function recommendationActionReversibility(): Schema
+    {
+        if (isset(self::$RecommendationActionReversibility)) {
+            return self::$RecommendationActionReversibility;
+        }
+
+        return self::$RecommendationActionReversibility = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationActionReversibility',
+            type: ShapeType::Enum,
+            targetClass: RecommendationActionReversibility::class
+        );
+    }
+
+    public static function recommendationActionStatus(): Schema
+    {
+        if (isset(self::$RecommendationActionStatus)) {
+            return self::$RecommendationActionStatus;
+        }
+
+        return self::$RecommendationActionStatus = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationActionStatus',
+            type: ShapeType::Enum,
+            targetClass: RecommendationActionStatus::class
+        );
+    }
+
+    public static function recommendationActionType(): Schema
+    {
+        if (isset(self::$RecommendationActionType)) {
+            return self::$RecommendationActionType;
+        }
+
+        return self::$RecommendationActionType = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationActionType',
+            type: ShapeType::Enum,
+            targetClass: RecommendationActionType::class
+        );
+    }
+
+    public static function recommendationDecision(): Schema
+    {
+        if (isset(self::$RecommendationDecision)) {
+            return self::$RecommendationDecision;
+        }
+
+        return self::$RecommendationDecision = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationDecision',
+            type: ShapeType::Enum,
+            targetClass: RecommendationDecision::class
+        );
+    }
+
+    public static function recommendationEventType(): Schema
+    {
+        if (isset(self::$RecommendationEventType)) {
+            return self::$RecommendationEventType;
+        }
+
+        return self::$RecommendationEventType = new Schema(
+            id: 'com.amazonaws.sesv2#RecommendationEventType',
+            type: ShapeType::Enum,
+            targetClass: RecommendationEventType::class
+        );
+    }
+
     public static function recommendationImpact(): Schema
     {
         if (isset(self::$RecommendationImpact)) {
@@ -7910,6 +8979,19 @@ final class Schemas
             id: 'com.amazonaws.sesv2#SignatureFormat',
             type: ShapeType::Enum,
             targetClass: SignatureFormat::class
+        );
+    }
+
+    public static function sortOrder(): Schema
+    {
+        if (isset(self::$SortOrder)) {
+            return self::$SortOrder;
+        }
+
+        return self::$SortOrder = new Schema(
+            id: 'com.amazonaws.sesv2#SortOrder',
+            type: ShapeType::Enum,
+            targetClass: SortOrder::class
         );
     }
 

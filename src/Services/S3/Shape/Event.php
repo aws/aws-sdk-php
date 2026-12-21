@@ -186,6 +186,26 @@ final class Event implements EnumInterface
         return self::$known['s3:ObjectRetention:Put'] ??= new self('s3:ObjectRetention:Put');
     }
 
+    public static function s3_MultipartUpload_(): self
+    {
+        return self::$known['s3:MultipartUpload:*'] ??= new self('s3:MultipartUpload:*');
+    }
+
+    public static function s3_MultipartUpload_PartUploaded(): self
+    {
+        return self::$known['s3:MultipartUpload:PartUploaded'] ??= new self('s3:MultipartUpload:PartUploaded');
+    }
+
+    public static function s3_MultipartUpload_PartCopied(): self
+    {
+        return self::$known['s3:MultipartUpload:PartCopied'] ??= new self('s3:MultipartUpload:PartCopied');
+    }
+
+    public static function s3_MultipartUpload_Aborted(): self
+    {
+        return self::$known['s3:MultipartUpload:Aborted'] ??= new self('s3:MultipartUpload:Aborted');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -230,6 +250,10 @@ final class Event implements EnumInterface
             's3:ObjectAnnotation:Put' => self::$known['s3:ObjectAnnotation:Put'] ??= new self('s3:ObjectAnnotation:Put'),
             's3:ObjectAnnotation:Delete' => self::$known['s3:ObjectAnnotation:Delete'] ??= new self('s3:ObjectAnnotation:Delete'),
             's3:ObjectRetention:Put' => self::$known['s3:ObjectRetention:Put'] ??= new self('s3:ObjectRetention:Put'),
+            's3:MultipartUpload:*' => self::$known['s3:MultipartUpload:*'] ??= new self('s3:MultipartUpload:*'),
+            's3:MultipartUpload:PartUploaded' => self::$known['s3:MultipartUpload:PartUploaded'] ??= new self('s3:MultipartUpload:PartUploaded'),
+            's3:MultipartUpload:PartCopied' => self::$known['s3:MultipartUpload:PartCopied'] ??= new self('s3:MultipartUpload:PartCopied'),
+            's3:MultipartUpload:Aborted' => self::$known['s3:MultipartUpload:Aborted'] ??= new self('s3:MultipartUpload:Aborted'),
             default => new self($value),
         };
     }
@@ -241,7 +265,7 @@ final class Event implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::s3_ReducedRedundancyLostObject(), self::s3_ObjectCreated_(), self::s3_ObjectCreated_Put(), self::s3_ObjectCreated_Post(), self::s3_ObjectCreated_Copy(), self::s3_ObjectCreated_CompleteMultipartUpload(), self::s3_ObjectRemoved_(), self::s3_ObjectRemoved_Delete(), self::s3_ObjectRemoved_DeleteMarkerCreated(), self::s3_ObjectRestore_(), self::s3_ObjectRestore_Post(), self::s3_ObjectRestore_Completed(), self::s3_Replication_(), self::s3_Replication_OperationFailedReplication(), self::s3_Replication_OperationNotTracked(), self::s3_Replication_OperationMissedThreshold(), self::s3_Replication_OperationReplicatedAfterThreshold(), self::s3_ObjectRestore_Delete(), self::s3_LifecycleTransition(), self::s3_IntelligentTiering(), self::s3_ObjectAcl_Put(), self::s3_LifecycleExpiration_(), self::s3_LifecycleExpiration_Delete(), self::s3_LifecycleExpiration_DeleteMarkerCreated(), self::s3_ObjectTagging_(), self::s3_ObjectTagging_Put(), self::s3_ObjectTagging_Delete(), self::s3_ObjectAnnotation_(), self::s3_ObjectAnnotation_Put(), self::s3_ObjectAnnotation_Delete(), self::s3_ObjectRetention_Put()];
+        return [self::s3_ReducedRedundancyLostObject(), self::s3_ObjectCreated_(), self::s3_ObjectCreated_Put(), self::s3_ObjectCreated_Post(), self::s3_ObjectCreated_Copy(), self::s3_ObjectCreated_CompleteMultipartUpload(), self::s3_ObjectRemoved_(), self::s3_ObjectRemoved_Delete(), self::s3_ObjectRemoved_DeleteMarkerCreated(), self::s3_ObjectRestore_(), self::s3_ObjectRestore_Post(), self::s3_ObjectRestore_Completed(), self::s3_Replication_(), self::s3_Replication_OperationFailedReplication(), self::s3_Replication_OperationNotTracked(), self::s3_Replication_OperationMissedThreshold(), self::s3_Replication_OperationReplicatedAfterThreshold(), self::s3_ObjectRestore_Delete(), self::s3_LifecycleTransition(), self::s3_IntelligentTiering(), self::s3_ObjectAcl_Put(), self::s3_LifecycleExpiration_(), self::s3_LifecycleExpiration_Delete(), self::s3_LifecycleExpiration_DeleteMarkerCreated(), self::s3_ObjectTagging_(), self::s3_ObjectTagging_Put(), self::s3_ObjectTagging_Delete(), self::s3_ObjectAnnotation_(), self::s3_ObjectAnnotation_Put(), self::s3_ObjectAnnotation_Delete(), self::s3_ObjectRetention_Put(), self::s3_MultipartUpload_(), self::s3_MultipartUpload_PartUploaded(), self::s3_MultipartUpload_PartCopied(), self::s3_MultipartUpload_Aborted()];
     }
 
     public function getValue(): string

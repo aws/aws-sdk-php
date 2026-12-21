@@ -28,18 +28,21 @@ final class CreateContactListRequest implements SerializableStructInterface
     private static Schema $SCHEMA_TOPICS;
     private static Schema $SCHEMA_DESCRIPTION;
     private static Schema $SCHEMA_TAGS;
+    private static Schema $SCHEMA_ATTRIBUTES_SCHEMA;
 
     /**
      * @param ?string $contactListName The name of the contact list.
      * @param list<\Aws\Services\Sesv2\Shape\Topic>|null $topics
      * @param ?string $description A description of what the contact list is about.
      * @param list<\Aws\Services\Sesv2\Shape\Tag>|null $tags
+     * @param array<string, \Aws\Services\Sesv2\Shape\ContactAttributeType>|null $attributesSchema
      */
     public function __construct(
         public readonly ?string $contactListName = null,
         public readonly ?array $topics = null,
         public readonly ?string $description = null,
-        public readonly ?array $tags = null
+        public readonly ?array $tags = null,
+        public readonly ?array $attributesSchema = null
     ) {}
 
     /**
@@ -56,6 +59,7 @@ final class CreateContactListRequest implements SerializableStructInterface
         self::$SCHEMA_TOPICS = $m[1];
         self::$SCHEMA_DESCRIPTION = $m[2];
         self::$SCHEMA_TAGS = $m[3];
+        self::$SCHEMA_ATTRIBUTES_SCHEMA = $m[4];
         return self::$SCHEMA = $s;
     }
 
@@ -96,6 +100,9 @@ final class CreateContactListRequest implements SerializableStructInterface
         if (isset($this->tags)) {
             $serializer->serializeList(self::$SCHEMA_TAGS, $this->tags, 3);
         }
+        if (isset($this->attributesSchema)) {
+            $serializer->serializeMap(self::$SCHEMA_ATTRIBUTES_SCHEMA, $this->attributesSchema, 4);
+        }
     }
 
     /**
@@ -108,6 +115,7 @@ final class CreateContactListRequest implements SerializableStructInterface
             1 => $this->topics,
             2 => $this->description,
             3 => $this->tags,
+            4 => $this->attributesSchema,
             default => null,
         };
     }
@@ -121,7 +129,8 @@ final class CreateContactListRequest implements SerializableStructInterface
             $this->contactListName,
             $this->topics,
             $this->description,
-            $this->tags
+            $this->tags,
+            $this->attributesSchema
         ];
         $members[$member->memberIndex] = $value;
 

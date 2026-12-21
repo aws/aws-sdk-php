@@ -69,6 +69,7 @@ use Aws\Services\Lambda\Exception\TooManyRequestsException;
 use Aws\Services\Lambda\Exception\UnsupportedMediaTypeException;
 use Aws\Services\Lambda\Input\AddLayerVersionPermissionRequest;
 use Aws\Services\Lambda\Input\AddPermissionRequest;
+use Aws\Services\Lambda\Input\CancelDurableExecutionJobRequest;
 use Aws\Services\Lambda\Input\CheckpointDurableExecutionRequest;
 use Aws\Services\Lambda\Input\CreateAliasRequest;
 use Aws\Services\Lambda\Input\CreateCapacityProviderRequest;
@@ -76,6 +77,7 @@ use Aws\Services\Lambda\Input\CreateCodeSigningConfigRequest;
 use Aws\Services\Lambda\Input\CreateEventSourceMappingRequest;
 use Aws\Services\Lambda\Input\CreateFunctionRequest;
 use Aws\Services\Lambda\Input\CreateFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\CreateLayerRequest;
 use Aws\Services\Lambda\Input\DeleteAliasRequest;
 use Aws\Services\Lambda\Input\DeleteCapacityProviderRequest;
 use Aws\Services\Lambda\Input\DeleteCodeSigningConfigRequest;
@@ -86,6 +88,7 @@ use Aws\Services\Lambda\Input\DeleteFunctionConcurrencyRequest;
 use Aws\Services\Lambda\Input\DeleteFunctionEventInvokeConfigRequest;
 use Aws\Services\Lambda\Input\DeleteFunctionRequest;
 use Aws\Services\Lambda\Input\DeleteFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\DeleteLayerRequest;
 use Aws\Services\Lambda\Input\DeleteLayerVersionRequest;
 use Aws\Services\Lambda\Input\DeleteProvisionedConcurrencyConfigRequest;
 use Aws\Services\Lambda\Input\DeleteResourcePolicyRequest;
@@ -94,6 +97,7 @@ use Aws\Services\Lambda\Input\GetAliasRequest;
 use Aws\Services\Lambda\Input\GetCapacityProviderRequest;
 use Aws\Services\Lambda\Input\GetCodeSigningConfigRequest;
 use Aws\Services\Lambda\Input\GetDurableExecutionHistoryRequest;
+use Aws\Services\Lambda\Input\GetDurableExecutionJobRequest;
 use Aws\Services\Lambda\Input\GetDurableExecutionRequest;
 use Aws\Services\Lambda\Input\GetDurableExecutionStateRequest;
 use Aws\Services\Lambda\Input\GetEventSourceMappingRequest;
@@ -105,6 +109,7 @@ use Aws\Services\Lambda\Input\GetFunctionRecursionConfigRequest;
 use Aws\Services\Lambda\Input\GetFunctionRequest;
 use Aws\Services\Lambda\Input\GetFunctionScalingConfigRequest;
 use Aws\Services\Lambda\Input\GetFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\GetLayerRequest;
 use Aws\Services\Lambda\Input\GetLayerVersionByArnRequest;
 use Aws\Services\Lambda\Input\GetLayerVersionPolicyRequest;
 use Aws\Services\Lambda\Input\GetLayerVersionRequest;
@@ -118,6 +123,7 @@ use Aws\Services\Lambda\Input\InvokeWithResponseStreamRequest;
 use Aws\Services\Lambda\Input\ListAliasesRequest;
 use Aws\Services\Lambda\Input\ListCapacityProvidersRequest;
 use Aws\Services\Lambda\Input\ListCodeSigningConfigsRequest;
+use Aws\Services\Lambda\Input\ListDurableExecutionJobsRequest;
 use Aws\Services\Lambda\Input\ListDurableExecutionsByFunctionRequest;
 use Aws\Services\Lambda\Input\ListEventSourceMappingsRequest;
 use Aws\Services\Lambda\Input\ListFunctionEventInvokeConfigsRequest;
@@ -148,6 +154,7 @@ use Aws\Services\Lambda\Input\SendDurableExecutionCallbackFailureRequest;
 use Aws\Services\Lambda\Input\SendDurableExecutionCallbackHeartbeatRequest;
 use Aws\Services\Lambda\Input\SendDurableExecutionCallbackSuccessRequest;
 use Aws\Services\Lambda\Input\StopDurableExecutionRequest;
+use Aws\Services\Lambda\Input\StopDurableExecutionsByFunctionRequest;
 use Aws\Services\Lambda\Input\TagResourceRequest;
 use Aws\Services\Lambda\Input\UntagResourceRequest;
 use Aws\Services\Lambda\Input\UpdateAliasRequest;
@@ -158,18 +165,22 @@ use Aws\Services\Lambda\Input\UpdateFunctionCodeRequest;
 use Aws\Services\Lambda\Input\UpdateFunctionConfigurationRequest;
 use Aws\Services\Lambda\Input\UpdateFunctionEventInvokeConfigRequest;
 use Aws\Services\Lambda\Input\UpdateFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\UpdateLayerRequest;
 use Aws\Services\Lambda\Output\AddLayerVersionPermissionResponse;
 use Aws\Services\Lambda\Output\AddPermissionResponse;
 use Aws\Services\Lambda\Output\AliasConfiguration;
+use Aws\Services\Lambda\Output\CancelDurableExecutionJobResponse;
 use Aws\Services\Lambda\Output\CheckpointDurableExecutionResponse;
 use Aws\Services\Lambda\Output\Concurrency;
 use Aws\Services\Lambda\Output\CreateCapacityProviderResponse;
 use Aws\Services\Lambda\Output\CreateCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\CreateFunctionUrlConfigResponse;
+use Aws\Services\Lambda\Output\CreateLayerResponse;
 use Aws\Services\Lambda\Output\DeleteCapacityProviderResponse;
 use Aws\Services\Lambda\Output\DeleteCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\DeleteDurableExecutionResponse;
 use Aws\Services\Lambda\Output\DeleteFunctionResponse;
+use Aws\Services\Lambda\Output\DeleteLayerResponse;
 use Aws\Services\Lambda\Output\EventSourceMappingConfiguration;
 use Aws\Services\Lambda\Output\FunctionConfiguration;
 use Aws\Services\Lambda\Output\FunctionEventInvokeConfig;
@@ -177,6 +188,7 @@ use Aws\Services\Lambda\Output\GetAccountSettingsResponse;
 use Aws\Services\Lambda\Output\GetCapacityProviderResponse;
 use Aws\Services\Lambda\Output\GetCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\GetDurableExecutionHistoryResponse;
+use Aws\Services\Lambda\Output\GetDurableExecutionJobResponse;
 use Aws\Services\Lambda\Output\GetDurableExecutionResponse;
 use Aws\Services\Lambda\Output\GetDurableExecutionStateResponse;
 use Aws\Services\Lambda\Output\GetFunctionCodeSigningConfigResponse;
@@ -185,6 +197,7 @@ use Aws\Services\Lambda\Output\GetFunctionRecursionConfigResponse;
 use Aws\Services\Lambda\Output\GetFunctionResponse;
 use Aws\Services\Lambda\Output\GetFunctionScalingConfigResponse;
 use Aws\Services\Lambda\Output\GetFunctionUrlConfigResponse;
+use Aws\Services\Lambda\Output\GetLayerResponse;
 use Aws\Services\Lambda\Output\GetLayerVersionPolicyResponse;
 use Aws\Services\Lambda\Output\GetLayerVersionResponse;
 use Aws\Services\Lambda\Output\GetPolicyResponse;
@@ -197,6 +210,7 @@ use Aws\Services\Lambda\Output\InvokeWithResponseStreamResponse;
 use Aws\Services\Lambda\Output\ListAliasesResponse;
 use Aws\Services\Lambda\Output\ListCapacityProvidersResponse;
 use Aws\Services\Lambda\Output\ListCodeSigningConfigsResponse;
+use Aws\Services\Lambda\Output\ListDurableExecutionJobsResponse;
 use Aws\Services\Lambda\Output\ListDurableExecutionsByFunctionResponse;
 use Aws\Services\Lambda\Output\ListEventSourceMappingsResponse;
 use Aws\Services\Lambda\Output\ListFunctionEventInvokeConfigsResponse;
@@ -222,9 +236,11 @@ use Aws\Services\Lambda\Output\SendDurableExecutionCallbackFailureResponse;
 use Aws\Services\Lambda\Output\SendDurableExecutionCallbackHeartbeatResponse;
 use Aws\Services\Lambda\Output\SendDurableExecutionCallbackSuccessResponse;
 use Aws\Services\Lambda\Output\StopDurableExecutionResponse;
+use Aws\Services\Lambda\Output\StopDurableExecutionsByFunctionResponse;
 use Aws\Services\Lambda\Output\UpdateCapacityProviderResponse;
 use Aws\Services\Lambda\Output\UpdateCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\UpdateFunctionUrlConfigResponse;
+use Aws\Services\Lambda\Output\UpdateLayerResponse;
 use Aws\Services\Lambda\Shape\AcceleratorConfig;
 use Aws\Services\Lambda\Shape\AcceleratorMemoryGB;
 use Aws\Services\Lambda\Shape\AccountLimit;
@@ -272,6 +288,9 @@ use Aws\Services\Lambda\Shape\DestinationConfig;
 use Aws\Services\Lambda\Shape\DirectS3Read;
 use Aws\Services\Lambda\Shape\DocumentDBEventSourceConfig;
 use Aws\Services\Lambda\Shape\DurableConfig;
+use Aws\Services\Lambda\Shape\DurableExecutionJob;
+use Aws\Services\Lambda\Shape\DurableExecutionJobStatus;
+use Aws\Services\Lambda\Shape\DurableExecutionJobType;
 use Aws\Services\Lambda\Shape\EndPointType;
 use Aws\Services\Lambda\Shape\Environment;
 use Aws\Services\Lambda\Shape\EnvironmentError;
@@ -336,6 +355,10 @@ use Aws\Services\Lambda\Shape\LambdaManagedInstancesCapacityProviderConfig;
 use Aws\Services\Lambda\Shape\LastUpdateStatus;
 use Aws\Services\Lambda\Shape\LastUpdateStatusReasonCode;
 use Aws\Services\Lambda\Shape\Layer;
+use Aws\Services\Lambda\Shape\LayerLastUpdateStatusReasonCode;
+use Aws\Services\Lambda\Shape\LayerState;
+use Aws\Services\Lambda\Shape\LayerStateFilter;
+use Aws\Services\Lambda\Shape\LayerStateReasonCode;
 use Aws\Services\Lambda\Shape\LayerVersionContentInput;
 use Aws\Services\Lambda\Shape\LayerVersionContentOutput;
 use Aws\Services\Lambda\Shape\LayerVersionsListItem;
@@ -383,6 +406,8 @@ use Aws\Services\Lambda\Shape\StepFailedDetails;
 use Aws\Services\Lambda\Shape\StepOptions;
 use Aws\Services\Lambda\Shape\StepStartedDetails;
 use Aws\Services\Lambda\Shape\StepSucceededDetails;
+use Aws\Services\Lambda\Shape\StopDurableExecutionsByFunctionDetails;
+use Aws\Services\Lambda\Shape\StopDurableExecutionsByFunctionStatusFilter;
 use Aws\Services\Lambda\Shape\SystemLogLevel;
 use Aws\Services\Lambda\Shape\TagsError;
 use Aws\Services\Lambda\Shape\TargetTrackingScalingPolicy;
@@ -431,6 +456,8 @@ final class Schemas
     public static Schema $CallbackSucceededDetails;
     public static Schema $CallbackTimedOutDetails;
     public static Schema $CallbackTimeoutException;
+    public static Schema $CancelDurableExecutionJobRequest;
+    public static Schema $CancelDurableExecutionJobResponse;
     public static Schema $CapacityProvider;
     public static Schema $CapacityProviderConfig;
     public static Schema $CapacityProviderLimitExceededException;
@@ -473,6 +500,8 @@ final class Schemas
     public static Schema $CreateFunctionRequest;
     public static Schema $CreateFunctionUrlConfigRequest;
     public static Schema $CreateFunctionUrlConfigResponse;
+    public static Schema $CreateLayerRequest;
+    public static Schema $CreateLayerResponse;
     public static Schema $DeadLetterConfig;
     public static Schema $DeleteAliasRequest;
     public static Schema $DeleteCapacityProviderRequest;
@@ -488,6 +517,8 @@ final class Schemas
     public static Schema $DeleteFunctionRequest;
     public static Schema $DeleteFunctionResponse;
     public static Schema $DeleteFunctionUrlConfigRequest;
+    public static Schema $DeleteLayerRequest;
+    public static Schema $DeleteLayerResponse;
     public static Schema $DeleteLayerVersionRequest;
     public static Schema $DeleteProvisionedConcurrencyConfigRequest;
     public static Schema $DeleteResourcePolicyRequest;
@@ -495,6 +526,7 @@ final class Schemas
     public static Schema $DocumentDBEventSourceConfig;
     public static Schema $DurableConfig;
     public static Schema $DurableExecutionAlreadyStartedException;
+    public static Schema $DurableExecutionJob;
     public static Schema $EC2AccessDeniedException;
     public static Schema $EC2ThrottledException;
     public static Schema $EC2UnexpectedException;
@@ -550,6 +582,8 @@ final class Schemas
     public static Schema $GetCodeSigningConfigResponse;
     public static Schema $GetDurableExecutionHistoryRequest;
     public static Schema $GetDurableExecutionHistoryResponse;
+    public static Schema $GetDurableExecutionJobRequest;
+    public static Schema $GetDurableExecutionJobResponse;
     public static Schema $GetDurableExecutionRequest;
     public static Schema $GetDurableExecutionResponse;
     public static Schema $GetDurableExecutionStateRequest;
@@ -569,6 +603,8 @@ final class Schemas
     public static Schema $GetFunctionScalingConfigResponse;
     public static Schema $GetFunctionUrlConfigRequest;
     public static Schema $GetFunctionUrlConfigResponse;
+    public static Schema $GetLayerRequest;
+    public static Schema $GetLayerResponse;
     public static Schema $GetLayerVersionByArnRequest;
     public static Schema $GetLayerVersionPolicyRequest;
     public static Schema $GetLayerVersionPolicyResponse;
@@ -621,6 +657,8 @@ final class Schemas
     public static Schema $ListCapacityProvidersResponse;
     public static Schema $ListCodeSigningConfigsRequest;
     public static Schema $ListCodeSigningConfigsResponse;
+    public static Schema $ListDurableExecutionJobsRequest;
+    public static Schema $ListDurableExecutionJobsResponse;
     public static Schema $ListDurableExecutionsByFunctionRequest;
     public static Schema $ListDurableExecutionsByFunctionResponse;
     public static Schema $ListEventSourceMappingsRequest;
@@ -725,6 +763,9 @@ final class Schemas
     public static Schema $StepSucceededDetails;
     public static Schema $StopDurableExecutionRequest;
     public static Schema $StopDurableExecutionResponse;
+    public static Schema $StopDurableExecutionsByFunctionDetails;
+    public static Schema $StopDurableExecutionsByFunctionRequest;
+    public static Schema $StopDurableExecutionsByFunctionResponse;
     public static Schema $SubnetIPAddressLimitReachedException;
     public static Schema $TagResourceRequest;
     public static Schema $TagsError;
@@ -747,6 +788,8 @@ final class Schemas
     public static Schema $UpdateFunctionEventInvokeConfigRequest;
     public static Schema $UpdateFunctionUrlConfigRequest;
     public static Schema $UpdateFunctionUrlConfigResponse;
+    public static Schema $UpdateLayerRequest;
+    public static Schema $UpdateLayerResponse;
     public static Schema $VpcConfig;
     public static Schema $VpcConfigResponse;
     public static Schema $WaitCancelledDetails;
@@ -763,6 +806,8 @@ final class Schemas
     public static Schema $CapacityProviderState;
     public static Schema $CodeSigningPolicy;
     public static Schema $DirectS3Read;
+    public static Schema $DurableExecutionJobStatus;
+    public static Schema $DurableExecutionJobType;
     public static Schema $EndPointType;
     public static Schema $EventSourceMappingMetric;
     public static Schema $EventSourceMappingSystemLogLevel;
@@ -781,6 +826,10 @@ final class Schemas
     public static Schema $KafkaSchemaValidationAttribute;
     public static Schema $LastUpdateStatus;
     public static Schema $LastUpdateStatusReasonCode;
+    public static Schema $LayerLastUpdateStatusReasonCode;
+    public static Schema $LayerState;
+    public static Schema $LayerStateFilter;
+    public static Schema $LayerStateReasonCode;
     public static Schema $LogFormat;
     public static Schema $LogType;
     public static Schema $OperationAction;
@@ -799,6 +848,7 @@ final class Schemas
     public static Schema $SourceAccessType;
     public static Schema $State;
     public static Schema $StateReasonCode;
+    public static Schema $StopDurableExecutionsByFunctionStatusFilter;
     public static Schema $SystemLogLevel;
     public static Schema $TenantIsolationMode;
     public static Schema $ThrottleReason;
@@ -1145,6 +1195,41 @@ final class Schemas
         );
     }
 
+    public static function cancelDurableExecutionJobRequest(): Schema
+    {
+        if (isset(self::$CancelDurableExecutionJobRequest)) {
+            return self::$CancelDurableExecutionJobRequest;
+        }
+
+        return self::$CancelDurableExecutionJobRequest = new Schema(
+            id: 'com.amazonaws.lambda#CancelDurableExecutionJobRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#CancelDurableExecutionJobRequest$FunctionName', type: ShapeType::String_, memberName: 'FunctionName', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#CancelDurableExecutionJobRequest$JobId', type: ShapeType::String_, memberName: 'JobId', memberIndex: 1, traits: [9 => 'JobId', 14 => true])
+            ],
+            targetClass: CancelDurableExecutionJobRequest::class
+        );
+    }
+
+    public static function cancelDurableExecutionJobResponse(): Schema
+    {
+        if (isset(self::$CancelDurableExecutionJobResponse)) {
+            return self::$CancelDurableExecutionJobResponse;
+        }
+
+        return self::$CancelDurableExecutionJobResponse = new Schema(
+            id: 'com.amazonaws.lambda#CancelDurableExecutionJobResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#CancelDurableExecutionJobResponse$JobId', type: ShapeType::String_, memberName: 'JobId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#CancelDurableExecutionJobResponse$JobStatus', type: ShapeType::Enum, memberName: 'JobStatus', memberIndex: 1, traits: [14 => true], targetClass: DurableExecutionJobStatus::class),
+                new Schema(id: 'com.amazonaws.lambda#CancelDurableExecutionJobResponse$JobType', type: ShapeType::Enum, memberName: 'JobType', memberIndex: 2, traits: [14 => true], targetClass: DurableExecutionJobType::class)
+            ],
+            targetClass: CancelDurableExecutionJobResponse::class
+        );
+    }
+
     public static function capacityProvider(): Schema
     {
         if (isset(self::$CapacityProvider)) {
@@ -1332,7 +1417,8 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.lambda#ChainedInvokeOptions$FunctionName', type: ShapeType::String_, memberName: 'FunctionName', memberIndex: 0, traits: [14 => true]),
                 new Schema(id: 'com.amazonaws.lambda#ChainedInvokeOptions$TenantId', type: ShapeType::String_, memberName: 'TenantId', memberIndex: 1),
-                new Schema(id: 'com.amazonaws.lambda#ChainedInvokeOptions$XAmznTraceId', type: ShapeType::String_, memberName: 'XAmznTraceId', memberIndex: 2)
+                new Schema(id: 'com.amazonaws.lambda#ChainedInvokeOptions$ClientContext', type: ShapeType::String_, memberName: 'ClientContext', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.lambda#ChainedInvokeOptions$XAmznTraceId', type: ShapeType::String_, memberName: 'XAmznTraceId', memberIndex: 3)
             ],
             targetClass: ChainedInvokeOptions::class
         );
@@ -1940,6 +2026,49 @@ final class Schemas
         );
     }
 
+    public static function createLayerRequest(): Schema
+    {
+        if (isset(self::$CreateLayerRequest)) {
+            return self::$CreateLayerRequest;
+        }
+
+        return self::$CreateLayerRequest = new Schema(
+            id: 'com.amazonaws.lambda#CreateLayerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerRequest$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerRequest$Tags', type: ShapeType::Map, memberName: 'Tags', memberIndex: 2, mapKey: SchemasMembers::$shared['com.amazonaws.lambda#Tags$key'] ??= new Schema(id: 'com.amazonaws.lambda#Tags$key', type: ShapeType::String_, memberName: 'key', memberIndex: 0), mapValue: SchemasMembers::$shared['com.amazonaws.lambda#Tags$value'] ??= new Schema(id: 'com.amazonaws.lambda#Tags$value', type: ShapeType::String_, memberName: 'value', memberIndex: 1))
+            ],
+            targetClass: CreateLayerRequest::class
+        );
+    }
+
+    public static function createLayerResponse(): Schema
+    {
+        if (isset(self::$CreateLayerResponse)) {
+            return self::$CreateLayerResponse;
+        }
+
+        return self::$CreateLayerResponse = new Schema(
+            id: 'com.amazonaws.lambda#CreateLayerResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$LayerArn', type: ShapeType::String_, memberName: 'LayerArn', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 3, targetClass: LayerState::class),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$LastModified', type: ShapeType::String_, memberName: 'LastModified', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$StateReasonCode', type: ShapeType::Enum, memberName: 'StateReasonCode', memberIndex: 6, targetClass: LayerStateReasonCode::class),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$LastUpdateStatus', type: ShapeType::Enum, memberName: 'LastUpdateStatus', memberIndex: 7, targetClass: LastUpdateStatus::class),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$LastUpdateStatusReason', type: ShapeType::String_, memberName: 'LastUpdateStatusReason', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.lambda#CreateLayerResponse$LastUpdateStatusReasonCode', type: ShapeType::Enum, memberName: 'LastUpdateStatusReasonCode', memberIndex: 9, targetClass: LayerLastUpdateStatusReasonCode::class)
+            ],
+            targetClass: CreateLayerResponse::class
+        );
+    }
+
     public static function deadLetterConfig(): Schema
     {
         if (isset(self::$DeadLetterConfig)) {
@@ -2183,6 +2312,42 @@ final class Schemas
         );
     }
 
+    public static function deleteLayerRequest(): Schema
+    {
+        if (isset(self::$DeleteLayerRequest)) {
+            return self::$DeleteLayerRequest;
+        }
+
+        return self::$DeleteLayerRequest = new Schema(
+            id: 'com.amazonaws.lambda#DeleteLayerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#DeleteLayerRequest$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0, traits: [6 => true, 14 => true])
+            ],
+            targetClass: DeleteLayerRequest::class
+        );
+    }
+
+    public static function deleteLayerResponse(): Schema
+    {
+        if (isset(self::$DeleteLayerResponse)) {
+            return self::$DeleteLayerResponse;
+        }
+
+        return self::$DeleteLayerResponse = new Schema(
+            id: 'com.amazonaws.lambda#DeleteLayerResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#DeleteLayerResponse$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.lambda#DeleteLayerResponse$LayerArn', type: ShapeType::String_, memberName: 'LayerArn', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.lambda#DeleteLayerResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.lambda#DeleteLayerResponse$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 3, targetClass: LayerState::class),
+                new Schema(id: 'com.amazonaws.lambda#DeleteLayerResponse$LastModified', type: ShapeType::String_, memberName: 'LastModified', memberIndex: 4)
+            ],
+            targetClass: DeleteLayerResponse::class
+        );
+    }
+
     public static function deleteLayerVersionRequest(): Schema
     {
         if (isset(self::$DeleteLayerVersionRequest)) {
@@ -2301,6 +2466,28 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.lambda#DurableExecutionAlreadyStartedException$Message', type: ShapeType::String_, memberName: 'Message', memberIndex: 1)
             ], traits: [23 => 'client'],
             targetClass: DurableExecutionAlreadyStartedException::class
+        );
+    }
+
+    public static function durableExecutionJob(): Schema
+    {
+        if (isset(self::$DurableExecutionJob)) {
+            return self::$DurableExecutionJob;
+        }
+
+        return self::$DurableExecutionJob = new Schema(
+            id: 'com.amazonaws.lambda#DurableExecutionJob',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#DurableExecutionJob$JobId', type: ShapeType::String_, memberName: 'JobId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#DurableExecutionJob$JobStatus', type: ShapeType::Enum, memberName: 'JobStatus', memberIndex: 1, traits: [14 => true], targetClass: DurableExecutionJobStatus::class),
+                new Schema(id: 'com.amazonaws.lambda#DurableExecutionJob$JobType', type: ShapeType::Enum, memberName: 'JobType', memberIndex: 2, traits: [14 => true], targetClass: DurableExecutionJobType::class),
+                new Schema(id: 'com.amazonaws.lambda#DurableExecutionJob$StartTimestamp', type: ShapeType::Timestamp, memberName: 'StartTimestamp', memberIndex: 3, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#DurableExecutionJob$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.lambda#DurableExecutionJob$EndTimestamp', type: ShapeType::Timestamp, memberName: 'EndTimestamp', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.lambda#DurableExecutionJob$Qualifier', type: ShapeType::String_, memberName: 'Qualifier', memberIndex: 6)
+            ],
+            targetClass: DurableExecutionJob::class
         );
     }
 
@@ -3355,6 +3542,45 @@ final class Schemas
         );
     }
 
+    public static function getDurableExecutionJobRequest(): Schema
+    {
+        if (isset(self::$GetDurableExecutionJobRequest)) {
+            return self::$GetDurableExecutionJobRequest;
+        }
+
+        return self::$GetDurableExecutionJobRequest = new Schema(
+            id: 'com.amazonaws.lambda#GetDurableExecutionJobRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobRequest$FunctionName', type: ShapeType::String_, memberName: 'FunctionName', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobRequest$JobId', type: ShapeType::String_, memberName: 'JobId', memberIndex: 1, traits: [9 => 'JobId', 14 => true])
+            ],
+            targetClass: GetDurableExecutionJobRequest::class
+        );
+    }
+
+    public static function getDurableExecutionJobResponse(): Schema
+    {
+        if (isset(self::$GetDurableExecutionJobResponse)) {
+            return self::$GetDurableExecutionJobResponse;
+        }
+
+        return self::$GetDurableExecutionJobResponse = new Schema(
+            id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse$JobId', type: ShapeType::String_, memberName: 'JobId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse$JobStatus', type: ShapeType::Enum, memberName: 'JobStatus', memberIndex: 1, traits: [14 => true], targetClass: DurableExecutionJobStatus::class),
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse$JobType', type: ShapeType::Enum, memberName: 'JobType', memberIndex: 2, traits: [14 => true], targetClass: DurableExecutionJobType::class),
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse$StartTimestamp', type: ShapeType::Timestamp, memberName: 'StartTimestamp', memberIndex: 3, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse$EndTimestamp', type: ShapeType::Timestamp, memberName: 'EndTimestamp', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse$FailureReason', type: ShapeType::String_, memberName: 'FailureReason', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.lambda#GetDurableExecutionJobResponse$StopDurableExecutionsByFunctionDetails', type: ShapeType::Structure, memberName: 'StopDurableExecutionsByFunctionDetails', memberIndex: 6, members: self::stopDurableExecutionsByFunctionDetails()->getMembers(), targetClass: StopDurableExecutionsByFunctionDetails::class)
+            ],
+            targetClass: GetDurableExecutionJobResponse::class
+        );
+    }
+
     public static function getDurableExecutionRequest(): Schema
     {
         if (isset(self::$GetDurableExecutionRequest)) {
@@ -3693,6 +3919,47 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.lambda#GetFunctionUrlConfigResponse$InvokeMode', type: ShapeType::Enum, memberName: 'InvokeMode', memberIndex: 6, targetClass: InvokeMode::class)
             ],
             targetClass: GetFunctionUrlConfigResponse::class
+        );
+    }
+
+    public static function getLayerRequest(): Schema
+    {
+        if (isset(self::$GetLayerRequest)) {
+            return self::$GetLayerRequest;
+        }
+
+        return self::$GetLayerRequest = new Schema(
+            id: 'com.amazonaws.lambda#GetLayerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#GetLayerRequest$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0, traits: [6 => true, 14 => true])
+            ],
+            targetClass: GetLayerRequest::class
+        );
+    }
+
+    public static function getLayerResponse(): Schema
+    {
+        if (isset(self::$GetLayerResponse)) {
+            return self::$GetLayerResponse;
+        }
+
+        return self::$GetLayerResponse = new Schema(
+            id: 'com.amazonaws.lambda#GetLayerResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$LayerArn', type: ShapeType::String_, memberName: 'LayerArn', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 3, targetClass: LayerState::class),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$LastModified', type: ShapeType::String_, memberName: 'LastModified', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$StateReasonCode', type: ShapeType::Enum, memberName: 'StateReasonCode', memberIndex: 6, targetClass: LayerStateReasonCode::class),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$LastUpdateStatus', type: ShapeType::Enum, memberName: 'LastUpdateStatus', memberIndex: 7, targetClass: LastUpdateStatus::class),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$LastUpdateStatusReason', type: ShapeType::String_, memberName: 'LastUpdateStatusReason', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.lambda#GetLayerResponse$LastUpdateStatusReasonCode', type: ShapeType::Enum, memberName: 'LastUpdateStatusReasonCode', memberIndex: 9, targetClass: LayerLastUpdateStatusReasonCode::class)
+            ],
+            targetClass: GetLayerResponse::class
         );
     }
 
@@ -4519,7 +4786,9 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.lambda#LayersListItem$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0),
                 new Schema(id: 'com.amazonaws.lambda#LayersListItem$LayerArn', type: ShapeType::String_, memberName: 'LayerArn', memberIndex: 1),
-                new Schema(id: 'com.amazonaws.lambda#LayersListItem$LatestMatchingVersion', type: ShapeType::Structure, memberName: 'LatestMatchingVersion', memberIndex: 2, members: self::layerVersionsListItem()->getMembers(), targetClass: LayerVersionsListItem::class)
+                new Schema(id: 'com.amazonaws.lambda#LayersListItem$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.lambda#LayersListItem$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 3, targetClass: LayerState::class),
+                new Schema(id: 'com.amazonaws.lambda#LayersListItem$LatestMatchingVersion', type: ShapeType::Structure, memberName: 'LatestMatchingVersion', memberIndex: 4, members: self::layerVersionsListItem()->getMembers(), targetClass: LayerVersionsListItem::class)
             ],
             targetClass: LayersListItem::class
         );
@@ -4627,6 +4896,45 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.lambda#ListCodeSigningConfigsResponse$CodeSigningConfigs', type: ShapeType::List_, memberName: 'CodeSigningConfigs', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.lambda#CodeSigningConfigList$member'] ??= new Schema(id: 'com.amazonaws.lambda#CodeSigningConfigList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::codeSigningConfig()->getMembers(), targetClass: CodeSigningConfig::class))
             ],
             targetClass: ListCodeSigningConfigsResponse::class
+        );
+    }
+
+    public static function listDurableExecutionJobsRequest(): Schema
+    {
+        if (isset(self::$ListDurableExecutionJobsRequest)) {
+            return self::$ListDurableExecutionJobsRequest;
+        }
+
+        return self::$ListDurableExecutionJobsRequest = new Schema(
+            id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest$FunctionName', type: ShapeType::String_, memberName: 'FunctionName', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest$Qualifier', type: ShapeType::String_, memberName: 'Qualifier', memberIndex: 1, traits: [9 => 'Qualifier']),
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest$JobStatuses', type: ShapeType::List_, memberName: 'JobStatuses', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.lambda#DurableExecutionJobStatusList$member'] ??= new Schema(id: 'com.amazonaws.lambda#DurableExecutionJobStatusList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: DurableExecutionJobStatus::class), traits: [9 => 'JobStatuses']),
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest$JobType', type: ShapeType::Enum, memberName: 'JobType', memberIndex: 3, traits: [9 => 'JobType'], targetClass: DurableExecutionJobType::class),
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 4, traits: [9 => 'DryRun']),
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 5, traits: [9 => 'Marker']),
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 6, traits: [9 => 'MaxItems'])
+            ],
+            targetClass: ListDurableExecutionJobsRequest::class
+        );
+    }
+
+    public static function listDurableExecutionJobsResponse(): Schema
+    {
+        if (isset(self::$ListDurableExecutionJobsResponse)) {
+            return self::$ListDurableExecutionJobsResponse;
+        }
+
+        return self::$ListDurableExecutionJobsResponse = new Schema(
+            id: 'com.amazonaws.lambda#ListDurableExecutionJobsResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsResponse$Jobs', type: ShapeType::List_, memberName: 'Jobs', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.lambda#DurableExecutionJobList$member'] ??= new Schema(id: 'com.amazonaws.lambda#DurableExecutionJobList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::durableExecutionJob()->getMembers(), targetClass: DurableExecutionJob::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#ListDurableExecutionJobsResponse$NextMarker', type: ShapeType::String_, memberName: 'NextMarker', memberIndex: 1)
+            ],
+            targetClass: ListDurableExecutionJobsResponse::class
         );
     }
 
@@ -4934,7 +5242,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.lambda#ListLayersRequest$CompatibleArchitecture', type: ShapeType::Enum, memberName: 'CompatibleArchitecture', memberIndex: 0, traits: [9 => 'CompatibleArchitecture'], targetClass: Architecture::class),
                 new Schema(id: 'com.amazonaws.lambda#ListLayersRequest$CompatibleRuntime', type: ShapeType::Enum, memberName: 'CompatibleRuntime', memberIndex: 1, traits: [9 => 'CompatibleRuntime'], targetClass: Runtime::class),
                 new Schema(id: 'com.amazonaws.lambda#ListLayersRequest$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 2, traits: [9 => 'Marker']),
-                new Schema(id: 'com.amazonaws.lambda#ListLayersRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 3, traits: [9 => 'MaxItems'])
+                new Schema(id: 'com.amazonaws.lambda#ListLayersRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 3, traits: [9 => 'MaxItems']),
+                new Schema(id: 'com.amazonaws.lambda#ListLayersRequest$States', type: ShapeType::List_, memberName: 'States', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.lambda#LayerStateFilters$member'] ??= new Schema(id: 'com.amazonaws.lambda#LayerStateFilters$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: LayerStateFilter::class), traits: [9 => 'States'])
             ],
             targetClass: ListLayersRequest::class
         );
@@ -6466,6 +6775,68 @@ final class Schemas
         );
     }
 
+    public static function stopDurableExecutionsByFunctionDetails(): Schema
+    {
+        if (isset(self::$StopDurableExecutionsByFunctionDetails)) {
+            return self::$StopDurableExecutionsByFunctionDetails;
+        }
+
+        return self::$StopDurableExecutionsByFunctionDetails = new Schema(
+            id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails$ApproximateExecutionsToStopCount', type: ShapeType::Long, memberName: 'ApproximateExecutionsToStopCount', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails$StoppedExecutionCount', type: ShapeType::Long, memberName: 'StoppedExecutionCount', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails$Qualifier', type: ShapeType::String_, memberName: 'Qualifier', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails$ExecutionStatuses', type: ShapeType::List_, memberName: 'ExecutionStatuses', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.lambda#StopDurableExecutionsByFunctionStatusFilterList$member'] ??= new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionStatusFilterList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: StopDurableExecutionsByFunctionStatusFilter::class)),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails$StartedBefore', type: ShapeType::Timestamp, memberName: 'StartedBefore', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionDetails$StopReason', type: ShapeType::String_, memberName: 'StopReason', memberIndex: 6)
+            ],
+            targetClass: StopDurableExecutionsByFunctionDetails::class
+        );
+    }
+
+    public static function stopDurableExecutionsByFunctionRequest(): Schema
+    {
+        if (isset(self::$StopDurableExecutionsByFunctionRequest)) {
+            return self::$StopDurableExecutionsByFunctionRequest;
+        }
+
+        return self::$StopDurableExecutionsByFunctionRequest = new Schema(
+            id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest$FunctionName', type: ShapeType::String_, memberName: 'FunctionName', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest$ExecutionStatuses', type: ShapeType::List_, memberName: 'ExecutionStatuses', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.lambda#StopDurableExecutionsByFunctionStatusFilterList$member'] ??= new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionStatusFilterList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: StopDurableExecutionsByFunctionStatusFilter::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest$Qualifier', type: ShapeType::String_, memberName: 'Qualifier', memberIndex: 2, traits: [9 => 'Qualifier']),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest$StartedBefore', type: ShapeType::Timestamp, memberName: 'StartedBefore', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest$StopReason', type: ShapeType::String_, memberName: 'StopReason', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 5)
+            ],
+            targetClass: StopDurableExecutionsByFunctionRequest::class
+        );
+    }
+
+    public static function stopDurableExecutionsByFunctionResponse(): Schema
+    {
+        if (isset(self::$StopDurableExecutionsByFunctionResponse)) {
+            return self::$StopDurableExecutionsByFunctionResponse;
+        }
+
+        return self::$StopDurableExecutionsByFunctionResponse = new Schema(
+            id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionResponse$JobId', type: ShapeType::String_, memberName: 'JobId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionResponse$JobStatus', type: ShapeType::Enum, memberName: 'JobStatus', memberIndex: 1, traits: [14 => true], targetClass: DurableExecutionJobStatus::class),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionResponse$JobType', type: ShapeType::Enum, memberName: 'JobType', memberIndex: 2, traits: [14 => true], targetClass: DurableExecutionJobType::class),
+                new Schema(id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionResponse$StartTimestamp', type: ShapeType::Timestamp, memberName: 'StartTimestamp', memberIndex: 3, traits: [14 => true])
+            ],
+            targetClass: StopDurableExecutionsByFunctionResponse::class
+        );
+    }
+
     public static function subnetIPAddressLimitReachedException(): Schema
     {
         if (isset(self::$SubnetIPAddressLimitReachedException)) {
@@ -6907,6 +7278,48 @@ final class Schemas
         );
     }
 
+    public static function updateLayerRequest(): Schema
+    {
+        if (isset(self::$UpdateLayerRequest)) {
+            return self::$UpdateLayerRequest;
+        }
+
+        return self::$UpdateLayerRequest = new Schema(
+            id: 'com.amazonaws.lambda#UpdateLayerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerRequest$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0, traits: [6 => true, 14 => true]),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 1)
+            ],
+            targetClass: UpdateLayerRequest::class
+        );
+    }
+
+    public static function updateLayerResponse(): Schema
+    {
+        if (isset(self::$UpdateLayerResponse)) {
+            return self::$UpdateLayerResponse;
+        }
+
+        return self::$UpdateLayerResponse = new Schema(
+            id: 'com.amazonaws.lambda#UpdateLayerResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$LayerName', type: ShapeType::String_, memberName: 'LayerName', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$LayerArn', type: ShapeType::String_, memberName: 'LayerArn', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 3, targetClass: LayerState::class),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$LastModified', type: ShapeType::String_, memberName: 'LastModified', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$StateReasonCode', type: ShapeType::Enum, memberName: 'StateReasonCode', memberIndex: 6, targetClass: LayerStateReasonCode::class),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$LastUpdateStatus', type: ShapeType::Enum, memberName: 'LastUpdateStatus', memberIndex: 7, targetClass: LastUpdateStatus::class),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$LastUpdateStatusReason', type: ShapeType::String_, memberName: 'LastUpdateStatusReason', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.lambda#UpdateLayerResponse$LastUpdateStatusReasonCode', type: ShapeType::Enum, memberName: 'LastUpdateStatusReasonCode', memberIndex: 9, targetClass: LayerLastUpdateStatusReasonCode::class)
+            ],
+            targetClass: UpdateLayerResponse::class
+        );
+    }
+
     public static function vpcConfig(): Schema
     {
         if (isset(self::$VpcConfig)) {
@@ -7146,6 +7559,32 @@ final class Schemas
         );
     }
 
+    public static function durableExecutionJobStatus(): Schema
+    {
+        if (isset(self::$DurableExecutionJobStatus)) {
+            return self::$DurableExecutionJobStatus;
+        }
+
+        return self::$DurableExecutionJobStatus = new Schema(
+            id: 'com.amazonaws.lambda#DurableExecutionJobStatus',
+            type: ShapeType::Enum,
+            targetClass: DurableExecutionJobStatus::class
+        );
+    }
+
+    public static function durableExecutionJobType(): Schema
+    {
+        if (isset(self::$DurableExecutionJobType)) {
+            return self::$DurableExecutionJobType;
+        }
+
+        return self::$DurableExecutionJobType = new Schema(
+            id: 'com.amazonaws.lambda#DurableExecutionJobType',
+            type: ShapeType::Enum,
+            targetClass: DurableExecutionJobType::class
+        );
+    }
+
     public static function endPointType(): Schema
     {
         if (isset(self::$EndPointType)) {
@@ -7380,6 +7819,58 @@ final class Schemas
         );
     }
 
+    public static function layerLastUpdateStatusReasonCode(): Schema
+    {
+        if (isset(self::$LayerLastUpdateStatusReasonCode)) {
+            return self::$LayerLastUpdateStatusReasonCode;
+        }
+
+        return self::$LayerLastUpdateStatusReasonCode = new Schema(
+            id: 'com.amazonaws.lambda#LayerLastUpdateStatusReasonCode',
+            type: ShapeType::Enum,
+            targetClass: LayerLastUpdateStatusReasonCode::class
+        );
+    }
+
+    public static function layerState(): Schema
+    {
+        if (isset(self::$LayerState)) {
+            return self::$LayerState;
+        }
+
+        return self::$LayerState = new Schema(
+            id: 'com.amazonaws.lambda#LayerState',
+            type: ShapeType::Enum,
+            targetClass: LayerState::class
+        );
+    }
+
+    public static function layerStateFilter(): Schema
+    {
+        if (isset(self::$LayerStateFilter)) {
+            return self::$LayerStateFilter;
+        }
+
+        return self::$LayerStateFilter = new Schema(
+            id: 'com.amazonaws.lambda#LayerStateFilter',
+            type: ShapeType::Enum,
+            targetClass: LayerStateFilter::class
+        );
+    }
+
+    public static function layerStateReasonCode(): Schema
+    {
+        if (isset(self::$LayerStateReasonCode)) {
+            return self::$LayerStateReasonCode;
+        }
+
+        return self::$LayerStateReasonCode = new Schema(
+            id: 'com.amazonaws.lambda#LayerStateReasonCode',
+            type: ShapeType::Enum,
+            targetClass: LayerStateReasonCode::class
+        );
+    }
+
     public static function logFormat(): Schema
     {
         if (isset(self::$LogFormat)) {
@@ -7611,6 +8102,19 @@ final class Schemas
             id: 'com.amazonaws.lambda#StateReasonCode',
             type: ShapeType::Enum,
             targetClass: StateReasonCode::class
+        );
+    }
+
+    public static function stopDurableExecutionsByFunctionStatusFilter(): Schema
+    {
+        if (isset(self::$StopDurableExecutionsByFunctionStatusFilter)) {
+            return self::$StopDurableExecutionsByFunctionStatusFilter;
+        }
+
+        return self::$StopDurableExecutionsByFunctionStatusFilter = new Schema(
+            id: 'com.amazonaws.lambda#StopDurableExecutionsByFunctionStatusFilter',
+            type: ShapeType::Enum,
+            targetClass: StopDurableExecutionsByFunctionStatusFilter::class
         );
     }
 

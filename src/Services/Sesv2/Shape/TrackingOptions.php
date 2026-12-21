@@ -21,7 +21,8 @@ use Smithy\Core\Shape\FromMembersTrait;
  * email, it contains an invisible image that's used to track when recipients open your email. If your email contains
  * links, those links are changed slightly in order to track when recipients click them. These images and links include
  * references to a domain operated by Amazon Web Services. You can optionally configure the Amazon SES to use a domain
- * that you operate for these images and links.
+ * that you operate for these images and links. This object also holds the message threading options of the
+ * configuration set. You must specify CustomRedirectDomain, MessageThreading, or both.
  */
 final class TrackingOptions implements SerializableStructInterface
 {
@@ -33,17 +34,28 @@ final class TrackingOptions implements SerializableStructInterface
     private static Schema $SCHEMA;
     private static Schema $SCHEMA_CUSTOM_REDIRECT_DOMAIN;
     private static Schema $SCHEMA_HTTPS_POLICY;
+    private static Schema $SCHEMA_MESSAGE_THREADING;
 
+    public readonly string $customRedirectDomain;
     public readonly ?HttpsPolicy $httpsPolicy;
 
     /**
-     * @param ?string $customRedirectDomain The domain to use for tracking open and click events.
+     * @param ?string $customRedirectDomain The domain to use for tracking open and click events. This value is optional
+     *        when you specify MessageThreading.
      * @param ?HttpsPolicy $httpsPolicy The https policy to use for tracking open and click events.
+     * @param ?MessageThreading $messageThreading An object that defines the message threading options for emails that you
+     *        send using the configuration set. When you enable message threading, Amazon SES API v2 adds a Reply-To header
+     * and an
+     *        X-SES-CONVERSATION-ID header to each email. Replies from your recipients go to the Mail Manager rule set that
+     * you
+     *        specify.
      */
     public function __construct(
-        public readonly ?string $customRedirectDomain = null,
-        HttpsPolicy|string|null $httpsPolicy = null
+        ?string $customRedirectDomain = null,
+        HttpsPolicy|string|null $httpsPolicy = null,
+        public readonly ?MessageThreading $messageThreading = null
     ) {
+        $this->customRedirectDomain = $customRedirectDomain ?? '';
         $this->httpsPolicy = $httpsPolicy === null || $httpsPolicy instanceof HttpsPolicy ? $httpsPolicy : HttpsPolicy::fromValue($httpsPolicy);
     }
 
@@ -59,6 +71,7 @@ final class TrackingOptions implements SerializableStructInterface
         $m = $s->getMembersByIndex();
         self::$SCHEMA_CUSTOM_REDIRECT_DOMAIN = $m[0];
         self::$SCHEMA_HTTPS_POLICY = $m[1];
+        self::$SCHEMA_MESSAGE_THREADING = $m[2];
         return self::$SCHEMA = $s;
     }
 
@@ -87,11 +100,12 @@ final class TrackingOptions implements SerializableStructInterface
      */
     public function serializeMembers(ShapeSerializerInterface $serializer): void
     {
-        if (isset($this->customRedirectDomain)) {
-            $serializer->serializeString(self::$SCHEMA_CUSTOM_REDIRECT_DOMAIN, $this->customRedirectDomain, 0);
-        }
+        $serializer->serializeString(self::$SCHEMA_CUSTOM_REDIRECT_DOMAIN, $this->customRedirectDomain, 0);
         if (isset($this->httpsPolicy)) {
             $serializer->serializeString(self::$SCHEMA_HTTPS_POLICY, $this->httpsPolicy->value, 1);
+        }
+        if (isset($this->messageThreading)) {
+            $serializer->serializeStruct(self::$SCHEMA_MESSAGE_THREADING, $this->messageThreading, 2);
         }
     }
 
@@ -103,6 +117,7 @@ final class TrackingOptions implements SerializableStructInterface
         return match ($member->memberIndex) {
             0 => $this->customRedirectDomain,
             1 => $this->httpsPolicy,
+            2 => $this->messageThreading,
             default => null,
         };
     }
@@ -114,7 +129,8 @@ final class TrackingOptions implements SerializableStructInterface
     {
         $members = [
             $this->customRedirectDomain,
-            $this->httpsPolicy
+            $this->httpsPolicy,
+            $this->messageThreading
         ];
         $members[$member->memberIndex] = $value;
 

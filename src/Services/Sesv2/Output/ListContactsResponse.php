@@ -10,20 +10,23 @@ declare(strict_types=1);
 namespace Aws\Services\Sesv2\Output;
 
 use Aws\Services\Sesv2\Schemas;
+use JsonSerializable;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Serde\ShapeSerializerInterface;
 use Smithy\Core\Shape\ArraySerializableTrait;
 use Smithy\Core\Shape\FromMembersTrait;
 use Smithy\Core\Shape\ReadonlyArrayAccessTrait;
+use Smithy\Core\Shape\SensitiveStringableTrait;
 
 /**
  * @implements \ArrayAccess<string, mixed>
  */
-final class ListContactsResponse implements SerializableStructInterface, \ArrayAccess
+final class ListContactsResponse implements SerializableStructInterface, \ArrayAccess, JsonSerializable
 {
     use ReadonlyArrayAccessTrait;
     use ArraySerializableTrait;
+    use SensitiveStringableTrait;
     use FromMembersTrait;
 
     public const SHAPE_ID = 'com.amazonaws.sesv2#ListContactsResponse';

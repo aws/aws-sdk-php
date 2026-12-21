@@ -35,16 +35,17 @@ final class EbsBlockDeviceResponse implements SerializableStructInterface
     private static Schema $SCHEMA_SNAPSHOT_ID;
     private static Schema $SCHEMA_VOLUME_SIZE;
     private static Schema $SCHEMA_VOLUME_TYPE;
+    private static Schema $SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION;
 
     public readonly ?VolumeType $volumeType;
 
     /**
      * @param ?bool $encrypted Indicates whether the volume is encrypted.
      * @param ?bool $deleteOnTermination Indicates whether the volume is deleted on instance termination.
-     * @param ?int $iops The number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes, this represents the
-     *        number of IOPS that are provisioned for the volume. For gp2 volumes, this represents the baseline performance
-     * of the
-     *        volume and the rate at which the volume accumulates I/O credits for bursting.
+     * @param ?int $iops The number of I/O operations per second (IOPS). For gp3, gp3a, io1, io2, and io2a volumes, this
+     *        represents the number of IOPS that are provisioned for the volume. For gp2 volumes, this represents the
+     * baseline
+     *        performance of the volume and the rate at which the volume accumulates I/O credits for bursting.
      * @param ?int $throughput The throughput that the volume supports, in MiB/s.
      * @param ?string $kmsKeyId Identifier (key ID, key alias, key ARN, or alias ARN) of the customer managed KMS key to use
      *        for EBS encryption.
@@ -52,6 +53,8 @@ final class EbsBlockDeviceResponse implements SerializableStructInterface
      * @param ?int $volumeSize The size of the volume, in GiBs.
      * @param ?VolumeType $volumeType The volume type. For more information, see Amazon EBS volume types in the Amazon EBS
      *        User Guide.
+     * @param ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration The Multi-Availability Zone
+     *        configuration of the volume. Returned only for Multi-Availability Zone volumes.
      */
     public function __construct(
         public readonly ?bool $encrypted = null,
@@ -61,7 +64,8 @@ final class EbsBlockDeviceResponse implements SerializableStructInterface
         public readonly ?string $kmsKeyId = null,
         public readonly ?string $snapshotId = null,
         public readonly ?int $volumeSize = null,
-        VolumeType|string|null $volumeType = null
+        VolumeType|string|null $volumeType = null,
+        public readonly ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration = null
     ) {
         $this->volumeType = $volumeType === null || $volumeType instanceof VolumeType ? $volumeType : VolumeType::fromValue($volumeType);
     }
@@ -84,6 +88,7 @@ final class EbsBlockDeviceResponse implements SerializableStructInterface
         self::$SCHEMA_SNAPSHOT_ID = $m[5];
         self::$SCHEMA_VOLUME_SIZE = $m[6];
         self::$SCHEMA_VOLUME_TYPE = $m[7];
+        self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION = $m[8];
         return self::$SCHEMA = $s;
     }
 
@@ -136,6 +141,9 @@ final class EbsBlockDeviceResponse implements SerializableStructInterface
         if (isset($this->volumeType)) {
             $serializer->serializeString(self::$SCHEMA_VOLUME_TYPE, $this->volumeType->value, 7);
         }
+        if (isset($this->multiAvailabilityZoneConfiguration)) {
+            $serializer->serializeStruct(self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION, $this->multiAvailabilityZoneConfiguration, 8);
+        }
     }
 
     /**
@@ -152,6 +160,7 @@ final class EbsBlockDeviceResponse implements SerializableStructInterface
             5 => $this->snapshotId,
             6 => $this->volumeSize,
             7 => $this->volumeType,
+            8 => $this->multiAvailabilityZoneConfiguration,
             default => null,
         };
     }
@@ -169,7 +178,8 @@ final class EbsBlockDeviceResponse implements SerializableStructInterface
             $this->kmsKeyId,
             $this->snapshotId,
             $this->volumeSize,
-            $this->volumeType
+            $this->volumeType,
+            $this->multiAvailabilityZoneConfiguration
         ];
         $members[$member->memberIndex] = $value;
 

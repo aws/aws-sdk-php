@@ -44,10 +44,16 @@ final class VolumeModification implements SerializableStructInterface
     private static Schema $SCHEMA_START_TIME;
     private static Schema $SCHEMA_END_TIME;
     private static Schema $SCHEMA_OPERATOR;
+    private static Schema $SCHEMA_ORIGINAL_MULTI_AVAILABILITY_ZONE_CONFIGURATION;
+    private static Schema $SCHEMA_TARGET_MULTI_AVAILABILITY_ZONE_CONFIGURATION;
+    private static Schema $SCHEMA_TARGET_TRIM_ON_ATTACH;
+    private static Schema $SCHEMA_ORIGINAL_TRIM_ON_ATTACH;
 
     public readonly ?VolumeModificationState $modificationState;
     public readonly ?VolumeType $targetVolumeType;
     public readonly ?VolumeType $originalVolumeType;
+    public readonly ?TrimOnAttach $targetTrimOnAttach;
+    public readonly ?TrimOnAttach $originalTrimOnAttach;
 
     /**
      * @param ?string $volumeId The ID of the volume.
@@ -67,6 +73,12 @@ final class VolumeModification implements SerializableStructInterface
      * @param ?float $startTime The modification start time.
      * @param ?float $endTime The modification completion or failure time.
      * @param ?OperatorResponse $operator The service provider that manages the resource.
+     * @param ?MultiAvailabilityZoneVolumeConfiguration $originalMultiAvailabilityZoneConfiguration The Multi-Availability
+     *        Zone configuration of the volume before the modification.
+     * @param ?MultiAvailabilityZoneVolumeConfiguration $targetMultiAvailabilityZoneConfiguration The Multi-Availability
+     *        Zone configuration that the volume is being modified to.
+     * @param ?TrimOnAttach $targetTrimOnAttach The TrimOnAttach setting that the volume is being modified to.
+     * @param ?TrimOnAttach $originalTrimOnAttach The TrimOnAttach setting of the volume before the modification.
      */
     public function __construct(
         public readonly ?string $volumeId = null,
@@ -85,11 +97,17 @@ final class VolumeModification implements SerializableStructInterface
         public readonly ?int $progress = null,
         public readonly ?float $startTime = null,
         public readonly ?float $endTime = null,
-        public readonly ?OperatorResponse $operator = null
+        public readonly ?OperatorResponse $operator = null,
+        public readonly ?MultiAvailabilityZoneVolumeConfiguration $originalMultiAvailabilityZoneConfiguration = null,
+        public readonly ?MultiAvailabilityZoneVolumeConfiguration $targetMultiAvailabilityZoneConfiguration = null,
+        TrimOnAttach|string|null $targetTrimOnAttach = null,
+        TrimOnAttach|string|null $originalTrimOnAttach = null
     ) {
         $this->modificationState = $modificationState === null || $modificationState instanceof VolumeModificationState ? $modificationState : VolumeModificationState::fromValue($modificationState);
         $this->targetVolumeType = $targetVolumeType === null || $targetVolumeType instanceof VolumeType ? $targetVolumeType : VolumeType::fromValue($targetVolumeType);
         $this->originalVolumeType = $originalVolumeType === null || $originalVolumeType instanceof VolumeType ? $originalVolumeType : VolumeType::fromValue($originalVolumeType);
+        $this->targetTrimOnAttach = $targetTrimOnAttach === null || $targetTrimOnAttach instanceof TrimOnAttach ? $targetTrimOnAttach : TrimOnAttach::fromValue($targetTrimOnAttach);
+        $this->originalTrimOnAttach = $originalTrimOnAttach === null || $originalTrimOnAttach instanceof TrimOnAttach ? $originalTrimOnAttach : TrimOnAttach::fromValue($originalTrimOnAttach);
     }
 
     /**
@@ -119,6 +137,10 @@ final class VolumeModification implements SerializableStructInterface
         self::$SCHEMA_START_TIME = $m[14];
         self::$SCHEMA_END_TIME = $m[15];
         self::$SCHEMA_OPERATOR = $m[16];
+        self::$SCHEMA_ORIGINAL_MULTI_AVAILABILITY_ZONE_CONFIGURATION = $m[17];
+        self::$SCHEMA_TARGET_MULTI_AVAILABILITY_ZONE_CONFIGURATION = $m[18];
+        self::$SCHEMA_TARGET_TRIM_ON_ATTACH = $m[19];
+        self::$SCHEMA_ORIGINAL_TRIM_ON_ATTACH = $m[20];
         return self::$SCHEMA = $s;
     }
 
@@ -198,6 +220,18 @@ final class VolumeModification implements SerializableStructInterface
         if (isset($this->operator)) {
             $serializer->serializeStruct(self::$SCHEMA_OPERATOR, $this->operator, 16);
         }
+        if (isset($this->originalMultiAvailabilityZoneConfiguration)) {
+            $serializer->serializeStruct(self::$SCHEMA_ORIGINAL_MULTI_AVAILABILITY_ZONE_CONFIGURATION, $this->originalMultiAvailabilityZoneConfiguration, 17);
+        }
+        if (isset($this->targetMultiAvailabilityZoneConfiguration)) {
+            $serializer->serializeStruct(self::$SCHEMA_TARGET_MULTI_AVAILABILITY_ZONE_CONFIGURATION, $this->targetMultiAvailabilityZoneConfiguration, 18);
+        }
+        if (isset($this->targetTrimOnAttach)) {
+            $serializer->serializeString(self::$SCHEMA_TARGET_TRIM_ON_ATTACH, $this->targetTrimOnAttach->value, 19);
+        }
+        if (isset($this->originalTrimOnAttach)) {
+            $serializer->serializeString(self::$SCHEMA_ORIGINAL_TRIM_ON_ATTACH, $this->originalTrimOnAttach->value, 20);
+        }
     }
 
     /**
@@ -223,6 +257,10 @@ final class VolumeModification implements SerializableStructInterface
             14 => $this->startTime,
             15 => $this->endTime,
             16 => $this->operator,
+            17 => $this->originalMultiAvailabilityZoneConfiguration,
+            18 => $this->targetMultiAvailabilityZoneConfiguration,
+            19 => $this->targetTrimOnAttach,
+            20 => $this->originalTrimOnAttach,
             default => null,
         };
     }
@@ -249,7 +287,11 @@ final class VolumeModification implements SerializableStructInterface
             $this->progress,
             $this->startTime,
             $this->endTime,
-            $this->operator
+            $this->operator,
+            $this->originalMultiAvailabilityZoneConfiguration,
+            $this->targetMultiAvailabilityZoneConfiguration,
+            $this->targetTrimOnAttach,
+            $this->originalTrimOnAttach
         ];
         $members[$member->memberIndex] = $value;
 

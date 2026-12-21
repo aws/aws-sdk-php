@@ -23,9 +23,9 @@ use Smithy\Core\Shape\ShapeType;
  * advertised. Amazon Web Services verifies that you own the address range and are authorized to advertise it. You must
  * ensure that the address range is registered to you and that you created an RPKI ROA to authorize Amazon ASNs 16509
  * and 14618 to advertise the address range. For the Amazon Web Services GovCloud (US) Regions, authorize only ASN 8987.
- * For the Amazon Web Services European Sovereign Cloud, authorize ASNs 16509 and 214101. For more information, see
- * Bring your own IP addresses (BYOIP) in the Amazon EC2 User Guide. Provisioning an address range is an asynchronous
- * operation, so the call returns immediately, but the address range is not ready to use until its status changes from
+ * For the Amazon Web Services European Sovereign Cloud, authorize only ASN 214101. For more information, see Bring your
+ * own IP addresses (BYOIP) in the Amazon EC2 User Guide. Provisioning an address range is an asynchronous operation, so
+ * the call returns immediately, but the address range is not ready to use until its status changes from
  * pending-provision to provisioned. For more information, see Onboard your address range.
  */
 final class ProvisionByoipCidrOperation implements OperationInterface

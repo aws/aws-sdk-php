@@ -27,16 +27,19 @@ final class UpdateContactListRequest implements SerializableStructInterface
     private static Schema $SCHEMA_CONTACT_LIST_NAME;
     private static Schema $SCHEMA_TOPICS;
     private static Schema $SCHEMA_DESCRIPTION;
+    private static Schema $SCHEMA_ATTRIBUTES_SCHEMA;
 
     /**
      * @param ?string $contactListName The name of the contact list.
      * @param list<\Aws\Services\Sesv2\Shape\Topic>|null $topics
      * @param ?string $description A description of what the contact list is about.
+     * @param array<string, \Aws\Services\Sesv2\Shape\ContactAttributeType>|null $attributesSchema
      */
     public function __construct(
         public readonly ?string $contactListName = null,
         public readonly ?array $topics = null,
-        public readonly ?string $description = null
+        public readonly ?string $description = null,
+        public readonly ?array $attributesSchema = null
     ) {}
 
     /**
@@ -52,6 +55,7 @@ final class UpdateContactListRequest implements SerializableStructInterface
         self::$SCHEMA_CONTACT_LIST_NAME = $m[0];
         self::$SCHEMA_TOPICS = $m[1];
         self::$SCHEMA_DESCRIPTION = $m[2];
+        self::$SCHEMA_ATTRIBUTES_SCHEMA = $m[3];
         return self::$SCHEMA = $s;
     }
 
@@ -89,6 +93,9 @@ final class UpdateContactListRequest implements SerializableStructInterface
         if (isset($this->description)) {
             $serializer->serializeString(self::$SCHEMA_DESCRIPTION, $this->description, 2);
         }
+        if (isset($this->attributesSchema)) {
+            $serializer->serializeMap(self::$SCHEMA_ATTRIBUTES_SCHEMA, $this->attributesSchema, 3);
+        }
     }
 
     /**
@@ -100,6 +107,7 @@ final class UpdateContactListRequest implements SerializableStructInterface
             0 => $this->contactListName,
             1 => $this->topics,
             2 => $this->description,
+            3 => $this->attributesSchema,
             default => null,
         };
     }
@@ -112,7 +120,8 @@ final class UpdateContactListRequest implements SerializableStructInterface
         $members = [
             $this->contactListName,
             $this->topics,
-            $this->description
+            $this->description,
+            $this->attributesSchema
         ];
         $members[$member->memberIndex] = $value;
 

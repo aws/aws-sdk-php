@@ -23,7 +23,8 @@ use Smithy\Core\Shape\ShapeType;
 use Smithy\Core\Unit;
 
 /**
- * Adds tags to a function, event source mapping, or code signing configuration.
+ * Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector,
+ * customer-managed runtime, or layer.
  */
 final class TagResourceOperation implements OperationInterface
 {

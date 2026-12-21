@@ -19,7 +19,7 @@ use Smithy\Core\Shape\ArraySerializableTrait;
 use Smithy\Core\Shape\FromMembersTrait;
 
 /**
- * A request to associate a configuration set with a dedicated IP pool.
+ * A request to change the delivery options for a configuration set.
  */
 final class PutConfigurationSetDeliveryOptionsRequest implements SerializableStructInterface
 {
@@ -39,7 +39,7 @@ final class PutConfigurationSetDeliveryOptionsRequest implements SerializableStr
     public readonly ?SharedPoolDeliveryMode $sharedPoolDeliveryMode;
 
     /**
-     * @param ?string $configurationSetName The name of the configuration set to associate with a dedicated IP pool.
+     * @param ?string $configurationSetName The name of the configuration set to change the delivery options for.
      * @param ?TlsPolicy $tlsPolicy Specifies whether messages that use the configuration set are required to use Transport
      *        Layer Security (TLS). If the value is REQUIRE, messages are only delivered if a TLS connection can be
      * established. If

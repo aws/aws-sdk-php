@@ -19,6 +19,7 @@ use Aws\Services\Sesv2\Operation\CreateContactOperation;
 use Aws\Services\Sesv2\Operation\CreateCustomVerificationEmailTemplateOperation;
 use Aws\Services\Sesv2\Operation\CreateDedicatedIpPoolOperation;
 use Aws\Services\Sesv2\Operation\CreateDeliverabilityTestReportOperation;
+use Aws\Services\Sesv2\Operation\CreateDnsSetupUrlOperation;
 use Aws\Services\Sesv2\Operation\CreateEmailIdentityOperation;
 use Aws\Services\Sesv2\Operation\CreateEmailIdentityPolicyOperation;
 use Aws\Services\Sesv2\Operation\CreateEmailTemplateOperation;
@@ -60,9 +61,11 @@ use Aws\Services\Sesv2\Operation\GetEmailIdentityOperation;
 use Aws\Services\Sesv2\Operation\GetEmailIdentityPoliciesOperation;
 use Aws\Services\Sesv2\Operation\GetEmailTemplateOperation;
 use Aws\Services\Sesv2\Operation\GetExportJobOperation;
+use Aws\Services\Sesv2\Operation\GetHealthOperation;
 use Aws\Services\Sesv2\Operation\GetImportJobOperation;
 use Aws\Services\Sesv2\Operation\GetMessageInsightsOperation;
 use Aws\Services\Sesv2\Operation\GetMultiRegionEndpointOperation;
+use Aws\Services\Sesv2\Operation\GetRecommendationOperation;
 use Aws\Services\Sesv2\Operation\GetReputationEntityOperation;
 use Aws\Services\Sesv2\Operation\GetSuppressedDestinationOperation;
 use Aws\Services\Sesv2\Operation\GetTenantOperation;
@@ -79,6 +82,7 @@ use Aws\Services\Sesv2\Operation\ListEmailTemplatesOperation;
 use Aws\Services\Sesv2\Operation\ListExportJobsOperation;
 use Aws\Services\Sesv2\Operation\ListImportJobsOperation;
 use Aws\Services\Sesv2\Operation\ListMultiRegionEndpointsOperation;
+use Aws\Services\Sesv2\Operation\ListRecommendationEventsOperation;
 use Aws\Services\Sesv2\Operation\ListRecommendationsOperation;
 use Aws\Services\Sesv2\Operation\ListReputationEntitiesOperation;
 use Aws\Services\Sesv2\Operation\ListResourceTenantsOperation;
@@ -124,6 +128,7 @@ use Aws\Services\Sesv2\Operation\UpdateContactOperation;
 use Aws\Services\Sesv2\Operation\UpdateCustomVerificationEmailTemplateOperation;
 use Aws\Services\Sesv2\Operation\UpdateEmailIdentityPolicyOperation;
 use Aws\Services\Sesv2\Operation\UpdateEmailTemplateOperation;
+use Aws\Services\Sesv2\Operation\UpdateRecommendationOperation;
 use Aws\Services\Sesv2\Operation\UpdateReputationEntityCustomerManagedStatusOperation;
 use Aws\Services\Sesv2\Operation\UpdateReputationEntityPolicyOperation;
 use Smithy\Core\Serde\Schema;
@@ -201,6 +206,7 @@ final class Sesv2Service implements ServiceInterface
             CreateCustomVerificationEmailTemplateOperation::class,
             CreateDedicatedIpPoolOperation::class,
             CreateDeliverabilityTestReportOperation::class,
+            CreateDnsSetupUrlOperation::class,
             CreateEmailIdentityOperation::class,
             CreateEmailIdentityPolicyOperation::class,
             CreateEmailTemplateOperation::class,
@@ -242,9 +248,11 @@ final class Sesv2Service implements ServiceInterface
             GetEmailIdentityPoliciesOperation::class,
             GetEmailTemplateOperation::class,
             GetExportJobOperation::class,
+            GetHealthOperation::class,
             GetImportJobOperation::class,
             GetMessageInsightsOperation::class,
             GetMultiRegionEndpointOperation::class,
+            GetRecommendationOperation::class,
             GetReputationEntityOperation::class,
             GetSuppressedDestinationOperation::class,
             GetTenantOperation::class,
@@ -261,6 +269,7 @@ final class Sesv2Service implements ServiceInterface
             ListExportJobsOperation::class,
             ListImportJobsOperation::class,
             ListMultiRegionEndpointsOperation::class,
+            ListRecommendationEventsOperation::class,
             ListRecommendationsOperation::class,
             ListReputationEntitiesOperation::class,
             ListResourceTenantsOperation::class,
@@ -306,6 +315,7 @@ final class Sesv2Service implements ServiceInterface
             UpdateCustomVerificationEmailTemplateOperation::class,
             UpdateEmailIdentityPolicyOperation::class,
             UpdateEmailTemplateOperation::class,
+            UpdateRecommendationOperation::class,
             UpdateReputationEntityCustomerManagedStatusOperation::class,
             UpdateReputationEntityPolicyOperation::class
         ];

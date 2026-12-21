@@ -10,7 +10,10 @@ declare(strict_types=1);
 namespace Aws\Services\Ec2\Input;
 
 use Aws\Services\Ec2\Schemas;
+use Aws\Services\Ec2\Shape\MultiAvailabilityZoneVolumeConfigurationRequest;
 use Aws\Services\Ec2\Shape\OperatorRequest;
+use Aws\Services\Ec2\Shape\TrimOnAttach;
+use Aws\Services\Ec2\Shape\VolumePlacement;
 use Aws\Services\Ec2\Shape\VolumeType;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
@@ -39,14 +42,18 @@ final class CreateVolumeRequest implements SerializableStructInterface
     private static Schema $SCHEMA_MULTI_ATTACH_ENABLED;
     private static Schema $SCHEMA_THROUGHPUT;
     private static Schema $SCHEMA_CLIENT_TOKEN;
+    private static Schema $SCHEMA_VOLUME_PLACEMENT;
     private static Schema $SCHEMA_VOLUME_INITIALIZATION_RATE;
     private static Schema $SCHEMA_OPERATOR;
+    private static Schema $SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION;
+    private static Schema $SCHEMA_TRIM_ON_ATTACH;
     private static Schema $SCHEMA_DRY_RUN;
 
     public readonly ?VolumeType $volumeType;
+    public readonly ?TrimOnAttach $trimOnAttach;
 
     /**
-     * @param ?string $availabilityZone The ID of the Availability Zone in which to create the volume. For example,
+     * @param ?string $availabilityZone The name of the Availability Zone in which to create the volume. For example,
      *        us-east-1a. Either AvailabilityZone or AvailabilityZoneId must be specified, but not both.
      * @param ?string $availabilityZoneId The ID of the Availability Zone in which to create the volume. For example,
      *        use1-az1. Either AvailabilityZone or AvailabilityZoneId must be specified, but not both.
@@ -58,12 +65,13 @@ final class CreateVolumeRequest implements SerializableStructInterface
      *        Encrypted Amazon EBS volumes must be attached to instances that support Amazon EBS encryption. For more
      * information,
      *        see Supported instance types.
-     * @param ?int $iops The number of I/O operations per second (IOPS) to provision for the volume. Required for io1 and
-     *        io2 volumes. Optional for gp3 volumes. Omit for all other volume types. Valid ranges: gp3: 3,000 (default) -
-     * 80,000
-     *        IOPS io1: 100 - 64,000 IOPS io2: 100 - 256,000 IOPS Instances built on the Nitro System can support up to
-     * 256,000
-     *        IOPS. Other instances can support up to 32,000 IOPS.
+     * @param ?int $iops The number of I/O operations per second (IOPS) to provision for the volume. Required for io1, io2,
+     *        and io2a volumes. Optional for gp3 and gp3a volumes. Omit for all other volume types. Valid ranges: gp3: 3,000
+     *        (default) - 80,000 IOPS gp3a: 1,000 - 80,000 IOPS. Default: 3,000 io1: 100 - 64,000 IOPS io2: 100 - 256,000
+     * IOPS
+     *        io2a: 100 - 256,000 IOPS Instances built on the Nitro System can support up to 256,000 IOPS. Other instances
+     * can
+     *        support up to 32,000 IOPS.
      * @param ?string $kmsKeyId The identifier of the KMS key to use for Amazon EBS encryption. If this parameter is not
      *        specified, your KMS key for Amazon EBS is used. If KmsKeyId is specified, the encrypted state must be true.
      * You can
@@ -85,27 +93,31 @@ final class CreateVolumeRequest implements SerializableStructInterface
      * @param ?int $size The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you
      *        specify a snapshot, the default is the snapshot size, and you can specify a volume size that is equal to or
      * larger
-     *        than the snapshot size. Valid sizes: gp2: 1 - 16,384 GiB gp3: 1 - 65,536 GiB io1: 4 - 16,384 GiB io2: 4 -
-     * 65,536 GiB
-     *        st1 and sc1: 125 - 16,384 GiB standard: 1 - 1024 GiB
+     *        than the snapshot size. Valid sizes: gp2: 1 - 16,384 GiB gp3: 1 - 65,536 GiB gp3a: 1 - 65,536 GiB io1: 4 -
+     * 16,384 GiB
+     *        io2: 4 - 65,536 GiB io2a: 4 - 65,536 GiB st1 and sc1: 125 - 16,384 GiB standard: 1 - 1024 GiB
      * @param ?string $snapshotId The snapshot from which to create the volume. You must specify either a snapshot ID or a
      *        volume size.
      * @param ?VolumeType $volumeType The volume type. This parameter can be one of the following values: General Purpose
-     *        SSD: gp2 | gp3 Provisioned IOPS SSD: io1 | io2 Throughput Optimized HDD: st1 Cold HDD: sc1 Magnetic: standard
-     *        Throughput Optimized HDD (st1) and Cold HDD (sc1) volumes can't be used as boot volumes. For more information,
-     * see
-     *        Amazon EBS volume types in the Amazon EBS User Guide. Default: gp2
+     *        SSD: gp2 | gp3 General Purpose Adaptive SSD: gp3a Provisioned IOPS SSD: io1 | io2 Provisioned IOPS Adaptive
+     * SSD: io2a
+     *        Throughput Optimized HDD: st1 Cold HDD: sc1 Magnetic: standard Throughput Optimized HDD (st1) and Cold HDD
+     * (sc1)
+     *        volumes can't be used as boot volumes. For more information, see Amazon EBS volume types in the Amazon EBS
+     * User
+     *        Guide. Default: gp2
      * @param list<\Aws\Services\Ec2\Shape\TagSpecification>|null $tagSpecifications
      * @param ?bool $multiAttachEnabled Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you
      *        can attach the volume to up to 16 Instances built on the Nitro System in the same Availability Zone. This
      * parameter
-     *        is supported with io1 and io2 volumes only. For more information, see Amazon EBS Multi-Attach in the Amazon
-     * EBS User
-     *        Guide.
-     * @param ?int $throughput The throughput to provision for the volume, in MiB/s. Supported for gp3 volumes only. Omit
-     *        for all other volume types. Valid Range: 125 - 2000 MiB/s
+     *        is supported with io1, io2, and io2a volumes only. For more information, see Amazon EBS Multi-Attach in the
+     * Amazon
+     *        EBS User Guide.
+     * @param ?int $throughput The throughput to provision for the volume, in MiB/s. Supported for gp3 and gp3a volumes
+     *        only. Omit for all other volume types. Valid Range: 125 - 2000 MiB/s
      * @param ?string $clientToken Unique, case-sensitive identifier that you provide to ensure the idempotency of the
      *        request. For more information, see Ensure Idempotency.
+     * @param ?VolumePlacement $volumePlacement Reserved for future use.
      * @param ?int $volumeInitializationRate Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume
      *        initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is
      * also
@@ -124,6 +136,23 @@ final class CreateVolumeRequest implements SerializableStructInterface
      * range: 100
      *        - 300 MiB/s
      * @param ?OperatorRequest $operator Reserved for internal use.
+     * @param ?MultiAvailabilityZoneVolumeConfigurationRequest $multiAvailabilityZoneConfiguration The Multi-Availability
+     *        Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type
+     * and the
+     *        standby Availability Zone.
+     * @param ?TrimOnAttach $trimOnAttach Specifies whether the volume reports TRIM support to the operating system when the
+     *        volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2
+     *        instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an
+     * attached
+     *        volume is reporting TRIM support, use TrimState in the attachments of the volume using DescribeVolumes.
+     * Volumes
+     *        created from a snapshot don't inherit the source volume's setting. For more information, see Amazon EBS TRIM
+     * in the
+     *        Amazon EBS User Guide. If you omit this parameter, the default is enabled for gp3a and io2a volumes, and
+     * disabled for
+     *        gp2, gp3, io1, io2, sc1, and st1 volumes. Valid values: enabled: The volume reports TRIM support to the
+     * operating
+     *        system. disabled: The volume does not report TRIM support to the operating system.
      * @param ?bool $dryRun Checks whether you have the required permissions for the action, without actually making the
      *        request, and provides an error response. If you have the required permissions, the error response is
      * DryRunOperation.
@@ -143,11 +172,15 @@ final class CreateVolumeRequest implements SerializableStructInterface
         public readonly ?bool $multiAttachEnabled = null,
         public readonly ?int $throughput = null,
         public readonly ?string $clientToken = null,
+        public readonly ?VolumePlacement $volumePlacement = null,
         public readonly ?int $volumeInitializationRate = null,
         public readonly ?OperatorRequest $operator = null,
+        public readonly ?MultiAvailabilityZoneVolumeConfigurationRequest $multiAvailabilityZoneConfiguration = null,
+        TrimOnAttach|string|null $trimOnAttach = null,
         public readonly ?bool $dryRun = null
     ) {
         $this->volumeType = $volumeType === null || $volumeType instanceof VolumeType ? $volumeType : VolumeType::fromValue($volumeType);
+        $this->trimOnAttach = $trimOnAttach === null || $trimOnAttach instanceof TrimOnAttach ? $trimOnAttach : TrimOnAttach::fromValue($trimOnAttach);
     }
 
     /**
@@ -173,9 +206,12 @@ final class CreateVolumeRequest implements SerializableStructInterface
         self::$SCHEMA_MULTI_ATTACH_ENABLED = $m[10];
         self::$SCHEMA_THROUGHPUT = $m[11];
         self::$SCHEMA_CLIENT_TOKEN = $m[12];
-        self::$SCHEMA_VOLUME_INITIALIZATION_RATE = $m[13];
-        self::$SCHEMA_OPERATOR = $m[14];
-        self::$SCHEMA_DRY_RUN = $m[15];
+        self::$SCHEMA_VOLUME_PLACEMENT = $m[13];
+        self::$SCHEMA_VOLUME_INITIALIZATION_RATE = $m[14];
+        self::$SCHEMA_OPERATOR = $m[15];
+        self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION = $m[16];
+        self::$SCHEMA_TRIM_ON_ATTACH = $m[17];
+        self::$SCHEMA_DRY_RUN = $m[18];
         return self::$SCHEMA = $s;
     }
 
@@ -243,14 +279,23 @@ final class CreateVolumeRequest implements SerializableStructInterface
         if (isset($this->clientToken)) {
             $serializer->serializeString(self::$SCHEMA_CLIENT_TOKEN, $this->clientToken, 12);
         }
+        if (isset($this->volumePlacement)) {
+            $serializer->serializeStruct(self::$SCHEMA_VOLUME_PLACEMENT, $this->volumePlacement, 13);
+        }
         if (isset($this->volumeInitializationRate)) {
-            $serializer->serializeInteger(self::$SCHEMA_VOLUME_INITIALIZATION_RATE, $this->volumeInitializationRate, 13);
+            $serializer->serializeInteger(self::$SCHEMA_VOLUME_INITIALIZATION_RATE, $this->volumeInitializationRate, 14);
         }
         if (isset($this->operator)) {
-            $serializer->serializeStruct(self::$SCHEMA_OPERATOR, $this->operator, 14);
+            $serializer->serializeStruct(self::$SCHEMA_OPERATOR, $this->operator, 15);
+        }
+        if (isset($this->multiAvailabilityZoneConfiguration)) {
+            $serializer->serializeStruct(self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION, $this->multiAvailabilityZoneConfiguration, 16);
+        }
+        if (isset($this->trimOnAttach)) {
+            $serializer->serializeString(self::$SCHEMA_TRIM_ON_ATTACH, $this->trimOnAttach->value, 17);
         }
         if (isset($this->dryRun)) {
-            $serializer->serializeBoolean(self::$SCHEMA_DRY_RUN, $this->dryRun, 15);
+            $serializer->serializeBoolean(self::$SCHEMA_DRY_RUN, $this->dryRun, 18);
         }
     }
 
@@ -273,9 +318,12 @@ final class CreateVolumeRequest implements SerializableStructInterface
             10 => $this->multiAttachEnabled,
             11 => $this->throughput,
             12 => $this->clientToken,
-            13 => $this->volumeInitializationRate,
-            14 => $this->operator,
-            15 => $this->dryRun,
+            13 => $this->volumePlacement,
+            14 => $this->volumeInitializationRate,
+            15 => $this->operator,
+            16 => $this->multiAvailabilityZoneConfiguration,
+            17 => $this->trimOnAttach,
+            18 => $this->dryRun,
             default => null,
         };
     }
@@ -299,8 +347,11 @@ final class CreateVolumeRequest implements SerializableStructInterface
             $this->multiAttachEnabled,
             $this->throughput,
             $this->clientToken,
+            $this->volumePlacement,
             $this->volumeInitializationRate,
             $this->operator,
+            $this->multiAvailabilityZoneConfiguration,
+            $this->trimOnAttach,
             $this->dryRun
         ];
         $members[$member->memberIndex] = $value;

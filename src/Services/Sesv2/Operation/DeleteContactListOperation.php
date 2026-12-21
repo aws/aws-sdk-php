@@ -22,7 +22,8 @@ use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
 /**
- * Deletes a contact list and all of the contacts on that list.
+ * Deletes a contact list and all of the contacts on that list. While a configuration set uses the contact list in its
+ * ContactListOptions, the request fails.
  */
 final class DeleteContactListOperation implements OperationInterface
 {

@@ -28,23 +28,32 @@ use Smithy\Core\Shape\EnumInterface;
             <li>
                <p>
                  
- * <code>IMPACT</code> – The recommendation impact, with values like
-                    <code>HIGH</code> or
- * <code>LOW</code>.</p>
+ * <code>IMPACT</code> – The impact of the recommendation on your sending,
+                    such as
+ * <code>HIGH</code> or <code>LOW</code>.</p>
             </li>
             <li>
                <p>
-                  <code>STATUS</code> –
- * The recommendation status, with values like
-                    <code>OPEN</code> or <code>FIXED</code>.</p>
-        
- * </li>
+                 
+ * <code>STATUS</code> – The status of the recommendation, such as
+                    <code>OPEN</code> or
+ * <code>FIXED</code>.</p>
+            </li>
             <li>
                <p>
-                  <code>RESOURCE_ARN</code> – The resource affected by
- * the recommendation,
+                 
+ * <code>RESOURCE_ARN</code> – The resource affected by the recommendation,
                     with values like
  * <code>arn:aws:ses:us-east-1:123456789012:identity/example.com</code>.</p>
+            </li>
+            <li>
+        
+ * <p>
+                  <code>VITAL</code> – The deliverability category that the recommendation concerns.
+          
+ * The categories are <code>READINESS</code>, <code>DELIVERY</code>, and
+                   
+ * <code>ENGAGEMENT</code>.</p>
             </li>
          </ul>
  */
@@ -82,6 +91,11 @@ final class ListRecommendationsFilterKey implements EnumInterface
         return self::$known['RESOURCE_ARN'] ??= new self('RESOURCE_ARN');
     }
 
+    public static function vital(): self
+    {
+        return self::$known['VITAL'] ??= new self('VITAL');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -99,6 +113,7 @@ final class ListRecommendationsFilterKey implements EnumInterface
             'IMPACT' => self::$known['IMPACT'] ??= new self('IMPACT'),
             'STATUS' => self::$known['STATUS'] ??= new self('STATUS'),
             'RESOURCE_ARN' => self::$known['RESOURCE_ARN'] ??= new self('RESOURCE_ARN'),
+            'VITAL' => self::$known['VITAL'] ??= new self('VITAL'),
             default => new self($value),
         };
     }
@@ -110,7 +125,7 @@ final class ListRecommendationsFilterKey implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::type(), self::impact(), self::status(), self::resourceArn()];
+        return [self::type(), self::impact(), self::status(), self::resourceArn(), self::vital()];
     }
 
     public function getValue(): string

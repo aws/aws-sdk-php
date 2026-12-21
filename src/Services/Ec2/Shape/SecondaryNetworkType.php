@@ -33,6 +33,11 @@ final class SecondaryNetworkType implements EnumInterface
         return self::$known['rdma'] ??= new self('rdma');
     }
 
+    public static function virtual_edge(): self
+    {
+        return self::$known['virtual-edge'] ??= new self('virtual-edge');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -47,6 +52,7 @@ final class SecondaryNetworkType implements EnumInterface
     {
         return match ($value) {
             'rdma' => self::$known['rdma'] ??= new self('rdma'),
+            'virtual-edge' => self::$known['virtual-edge'] ??= new self('virtual-edge'),
             default => new self($value),
         };
     }
@@ -58,7 +64,7 @@ final class SecondaryNetworkType implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::rdma()];
+        return [self::rdma(), self::virtual_edge()];
     }
 
     public function getValue(): string

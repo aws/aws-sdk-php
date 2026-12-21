@@ -85,7 +85,9 @@ final class SendEmailRequest implements SerializableStructInterface
      * with
      *        this tenant.
      * @param ?ListManagementOptions $listManagementOptions An object used to specify a list or topic to which an email
-     *        belongs, which will be used when a contact chooses to unsubscribe.
+     *        belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email
+     * uses
+     *        specifies ContactListOptions, this value overrides it for this email.
      * @param ?ConfigurationOverrides $configurationOverrides An object that overrides, for this message only, settings that
      *        would otherwise apply to it. Each setting that you don't override keeps the value that already applies.
      */

@@ -33,6 +33,7 @@ final class SecurityGroupForVpc implements SerializableStructInterface
     private static Schema $SCHEMA_GROUP_ID;
     private static Schema $SCHEMA_TAGS;
     private static Schema $SCHEMA_PRIMARY_VPC_ID;
+    private static Schema $SCHEMA_MAX_RULES;
 
     /**
      * @param ?string $description The security group's description.
@@ -41,6 +42,7 @@ final class SecurityGroupForVpc implements SerializableStructInterface
      * @param ?string $groupId The security group ID.
      * @param list<\Aws\Services\Ec2\Shape\Tag>|null $tags
      * @param ?string $primaryVpcId The VPC ID in which the security group was created.
+     * @param ?int $maxRules The maximum number of inbound or outbound rules for the security group.
      */
     public function __construct(
         public readonly ?string $description = null,
@@ -48,7 +50,8 @@ final class SecurityGroupForVpc implements SerializableStructInterface
         public readonly ?string $ownerId = null,
         public readonly ?string $groupId = null,
         public readonly ?array $tags = null,
-        public readonly ?string $primaryVpcId = null
+        public readonly ?string $primaryVpcId = null,
+        public readonly ?int $maxRules = null
     ) {}
 
     /**
@@ -67,6 +70,7 @@ final class SecurityGroupForVpc implements SerializableStructInterface
         self::$SCHEMA_GROUP_ID = $m[3];
         self::$SCHEMA_TAGS = $m[4];
         self::$SCHEMA_PRIMARY_VPC_ID = $m[5];
+        self::$SCHEMA_MAX_RULES = $m[6];
         return self::$SCHEMA = $s;
     }
 
@@ -113,6 +117,9 @@ final class SecurityGroupForVpc implements SerializableStructInterface
         if (isset($this->primaryVpcId)) {
             $serializer->serializeString(self::$SCHEMA_PRIMARY_VPC_ID, $this->primaryVpcId, 5);
         }
+        if (isset($this->maxRules)) {
+            $serializer->serializeInteger(self::$SCHEMA_MAX_RULES, $this->maxRules, 6);
+        }
     }
 
     /**
@@ -127,6 +134,7 @@ final class SecurityGroupForVpc implements SerializableStructInterface
             3 => $this->groupId,
             4 => $this->tags,
             5 => $this->primaryVpcId,
+            6 => $this->maxRules,
             default => null,
         };
     }
@@ -142,7 +150,8 @@ final class SecurityGroupForVpc implements SerializableStructInterface
             $this->ownerId,
             $this->groupId,
             $this->tags,
-            $this->primaryVpcId
+            $this->primaryVpcId,
+            $this->maxRules
         ];
         $members[$member->memberIndex] = $value;
 

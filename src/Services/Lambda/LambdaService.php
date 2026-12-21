@@ -11,6 +11,7 @@ namespace Aws\Services\Lambda;
 
 use Aws\Services\Lambda\Operation\AddLayerVersionPermissionOperation;
 use Aws\Services\Lambda\Operation\AddPermissionOperation;
+use Aws\Services\Lambda\Operation\CancelDurableExecutionJobOperation;
 use Aws\Services\Lambda\Operation\CheckpointDurableExecutionOperation;
 use Aws\Services\Lambda\Operation\CreateAliasOperation;
 use Aws\Services\Lambda\Operation\CreateCapacityProviderOperation;
@@ -18,6 +19,7 @@ use Aws\Services\Lambda\Operation\CreateCodeSigningConfigOperation;
 use Aws\Services\Lambda\Operation\CreateEventSourceMappingOperation;
 use Aws\Services\Lambda\Operation\CreateFunctionOperation;
 use Aws\Services\Lambda\Operation\CreateFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\CreateLayerOperation;
 use Aws\Services\Lambda\Operation\DeleteAliasOperation;
 use Aws\Services\Lambda\Operation\DeleteCapacityProviderOperation;
 use Aws\Services\Lambda\Operation\DeleteCodeSigningConfigOperation;
@@ -28,6 +30,7 @@ use Aws\Services\Lambda\Operation\DeleteFunctionConcurrencyOperation;
 use Aws\Services\Lambda\Operation\DeleteFunctionEventInvokeConfigOperation;
 use Aws\Services\Lambda\Operation\DeleteFunctionOperation;
 use Aws\Services\Lambda\Operation\DeleteFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\DeleteLayerOperation;
 use Aws\Services\Lambda\Operation\DeleteLayerVersionOperation;
 use Aws\Services\Lambda\Operation\DeleteProvisionedConcurrencyConfigOperation;
 use Aws\Services\Lambda\Operation\DeleteResourcePolicyOperation;
@@ -36,6 +39,7 @@ use Aws\Services\Lambda\Operation\GetAliasOperation;
 use Aws\Services\Lambda\Operation\GetCapacityProviderOperation;
 use Aws\Services\Lambda\Operation\GetCodeSigningConfigOperation;
 use Aws\Services\Lambda\Operation\GetDurableExecutionHistoryOperation;
+use Aws\Services\Lambda\Operation\GetDurableExecutionJobOperation;
 use Aws\Services\Lambda\Operation\GetDurableExecutionOperation;
 use Aws\Services\Lambda\Operation\GetDurableExecutionStateOperation;
 use Aws\Services\Lambda\Operation\GetEventSourceMappingOperation;
@@ -47,6 +51,7 @@ use Aws\Services\Lambda\Operation\GetFunctionOperation;
 use Aws\Services\Lambda\Operation\GetFunctionRecursionConfigOperation;
 use Aws\Services\Lambda\Operation\GetFunctionScalingConfigOperation;
 use Aws\Services\Lambda\Operation\GetFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\GetLayerOperation;
 use Aws\Services\Lambda\Operation\GetLayerVersionByArnOperation;
 use Aws\Services\Lambda\Operation\GetLayerVersionOperation;
 use Aws\Services\Lambda\Operation\GetLayerVersionPolicyOperation;
@@ -60,6 +65,7 @@ use Aws\Services\Lambda\Operation\InvokeWithResponseStreamOperation;
 use Aws\Services\Lambda\Operation\ListAliasesOperation;
 use Aws\Services\Lambda\Operation\ListCapacityProvidersOperation;
 use Aws\Services\Lambda\Operation\ListCodeSigningConfigsOperation;
+use Aws\Services\Lambda\Operation\ListDurableExecutionJobsOperation;
 use Aws\Services\Lambda\Operation\ListDurableExecutionsByFunctionOperation;
 use Aws\Services\Lambda\Operation\ListEventSourceMappingsOperation;
 use Aws\Services\Lambda\Operation\ListFunctionEventInvokeConfigsOperation;
@@ -90,6 +96,7 @@ use Aws\Services\Lambda\Operation\SendDurableExecutionCallbackFailureOperation;
 use Aws\Services\Lambda\Operation\SendDurableExecutionCallbackHeartbeatOperation;
 use Aws\Services\Lambda\Operation\SendDurableExecutionCallbackSuccessOperation;
 use Aws\Services\Lambda\Operation\StopDurableExecutionOperation;
+use Aws\Services\Lambda\Operation\StopDurableExecutionsByFunctionOperation;
 use Aws\Services\Lambda\Operation\TagResourceOperation;
 use Aws\Services\Lambda\Operation\UntagResourceOperation;
 use Aws\Services\Lambda\Operation\UpdateAliasOperation;
@@ -100,6 +107,7 @@ use Aws\Services\Lambda\Operation\UpdateFunctionCodeOperation;
 use Aws\Services\Lambda\Operation\UpdateFunctionConfigurationOperation;
 use Aws\Services\Lambda\Operation\UpdateFunctionEventInvokeConfigOperation;
 use Aws\Services\Lambda\Operation\UpdateFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\UpdateLayerOperation;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Shape\GeneratedServiceTrait;
 use Smithy\Core\Shape\ServiceInterface;
@@ -170,7 +178,7 @@ final class LambdaService implements ServiceInterface
                 'aws.api#service' => ['sdkId' => 'Lambda', 'arnNamespace' => 'lambda', 'cloudFormationName' => 'Lambda', 'cloudTrailEventSource' => 'lambda.amazonaws.com', 'endpointPrefix' => 'lambda'],
                 'aws.api#tagEnabled' => ['disableDefaultOperations' => true],
                 'aws.auth#sigv4' => ['name' => 'lambda'],
-                'aws.iam#defineConditionKeys' => ['lambda:VpcIds' => ['type' => 'String', 'documentation' => 'Filters access by the ID of the VPC configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:SubnetIds' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the ID of subnets configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:Layer' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the ARN of a version of an AWS Lambda layer', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:EventSourceToken' => ['type' => 'String', 'documentation' => 'Filters access by the ID from a non-AWS event source configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:FunctionUrlAuthType' => ['type' => 'String', 'documentation' => 'Filters access by authorization type specified in request. Available during CreateFunctionUrlConfig, UpdateFunctionUrlConfig, DeleteFunctionUrlConfig, GetFunctionUrlConfig, ListFunctionUrlConfig, AddPermission and RemovePermission operations', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'aws:RequestTag/${TagKey}' => ['type' => 'String', 'documentation' => 'Filters access by the tags that are passed in the request', 'externalDocumentation' => '${DocHomeURL}/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag', 'required' => false], 'aws:ResourceTag/${TagKey}' => ['type' => 'String', 'documentation' => 'Filters access by the tags associated with the resource', 'externalDocumentation' => '${DocHomeURL}/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag', 'required' => false], 'lambda:CodeSigningConfigArn' => ['type' => 'ARN', 'documentation' => 'Filters access by the ARN of an AWS Lambda code signing config', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:FunctionArn' => ['type' => 'ARN', 'documentation' => 'Filters access by the ARN of an AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'aws:TagKeys' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the tag keys that are passed in the request', 'externalDocumentation' => '${DocHomeURL}/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys', 'required' => false], 'lambda:SourceFunctionArn' => ['type' => 'ARN', 'documentation' => 'Filters access by the ARN of the AWS Lambda function from which the request originated', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:SecurityGroupIds' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the ID of security groups configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:Principal' => ['type' => 'String', 'documentation' => 'Filters access by restricting the AWS service or account that can invoke a function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false]],
+                'aws.iam#defineConditionKeys' => ['lambda:VpcIds' => ['type' => 'String', 'documentation' => 'Filters access by the ID of the VPC configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:SubnetIds' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the ID of subnets configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:Layer' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the ARN of a version of an AWS Lambda layer', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:EventSourceToken' => ['type' => 'String', 'documentation' => 'Filters access by the ID from a non-AWS event source configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:FunctionUrlAuthType' => ['type' => 'String', 'documentation' => 'Filters access by authorization type specified in request. Available during CreateFunctionUrlConfig, UpdateFunctionUrlConfig, DeleteFunctionUrlConfig, GetFunctionUrlConfig, ListFunctionUrlConfig, AddPermission and RemovePermission operations', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'aws:RequestTag/${TagKey}' => ['type' => 'String', 'documentation' => 'Filters access by the tags that are passed in the request', 'externalDocumentation' => '${DocHomeURL}/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag', 'required' => false], 'aws:ResourceTag/${TagKey}' => ['type' => 'String', 'documentation' => 'Filters access by the tags associated with the resource', 'externalDocumentation' => '${DocHomeURL}/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag', 'required' => false], 'lambda:CodeSigningConfigArn' => ['type' => 'ARN', 'documentation' => 'Filters access by the ARN of an AWS Lambda code signing config', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:FunctionArn' => ['type' => 'ARN', 'documentation' => 'Filters access by the ARN of an AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'aws:TagKeys' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the tag keys that are passed in the request', 'externalDocumentation' => '${DocHomeURL}/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys', 'required' => false], 'lambda:SourceFunctionArn' => ['type' => 'ARN', 'documentation' => 'Filters access by the ARN of the AWS Lambda function from which the request originated', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:SecurityGroupIds' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the ID of security groups configured for the AWS Lambda function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:Principal' => ['type' => 'String', 'documentation' => 'Filters access by restricting the AWS service or account that can invoke a function', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false], 'lambda:ExecutionStatuses' => ['type' => 'ArrayOfString', 'documentation' => 'Filters access by the statuses of the AWS Lambda durable executions specified in the request. Available during StopDurableExecutionsByFunction operation', 'relativeDocumentation' => 'lambda-api-permissions-ref.html', 'required' => false]],
                 'aws.iam#disableConditionKeyInference' => [],
                 'aws.iam#supportedPrincipalTypes' => ['Root', 'IAMUser', 'IAMRole', 'FederatedUser'],
                 'aws.protocols#restJson1' => [],
@@ -241,9 +249,11 @@ final class LambdaService implements ServiceInterface
             PutFunctionConcurrencyOperation::class,
             UpdateFunctionCodeOperation::class,
             UpdateFunctionConfigurationOperation::class,
+            CancelDurableExecutionJobOperation::class,
             CreateFunctionUrlConfigOperation::class,
             DeleteFunctionCodeSigningConfigOperation::class,
             DeleteFunctionUrlConfigOperation::class,
+            GetDurableExecutionJobOperation::class,
             GetFunctionOperation::class,
             GetFunctionCodeSigningConfigOperation::class,
             GetFunctionConfigurationOperation::class,
@@ -255,12 +265,14 @@ final class LambdaService implements ServiceInterface
             InvokeOperation::class,
             InvokeAsyncOperation::class,
             InvokeWithResponseStreamOperation::class,
+            ListDurableExecutionJobsOperation::class,
             ListDurableExecutionsByFunctionOperation::class,
             ListFunctionUrlConfigsOperation::class,
             PutFunctionCodeSigningConfigOperation::class,
             PutFunctionRecursionConfigOperation::class,
             PutFunctionScalingConfigOperation::class,
             PutRuntimeManagementConfigOperation::class,
+            StopDurableExecutionsByFunctionOperation::class,
             UpdateFunctionUrlConfigOperation::class,
             CreateAliasOperation::class,
             GetAliasOperation::class,
@@ -269,6 +281,10 @@ final class LambdaService implements ServiceInterface
             ListAliasesOperation::class,
             PublishVersionOperation::class,
             ListVersionsByFunctionOperation::class,
+            CreateLayerOperation::class,
+            GetLayerOperation::class,
+            UpdateLayerOperation::class,
+            DeleteLayerOperation::class,
             ListLayersOperation::class,
             ListLayerVersionsOperation::class,
             AddLayerVersionPermissionOperation::class,

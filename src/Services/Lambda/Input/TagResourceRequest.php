@@ -28,7 +28,8 @@ final class TagResourceRequest implements SerializableStructInterface
     private static Schema $SCHEMA_TAGS;
 
     /**
-     * @param ?string $resource The resource's Amazon Resource Name (ARN).
+     * @param ?string $resource The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to
+     *        versions or aliases, for example function versions or function aliases.
      * @param array<string, string>|null $tags
      */
     public function __construct(

@@ -40,12 +40,13 @@ final class GetScopedCredentialsRequest implements SerializableStructInterface
      * policy
      *        characters can be any ASCII character from the space character to the end of the valid character list (\u0020
      * through
-     *        \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters. An
-     *        internal conversion compresses the inline scope down policy into a packed binary format that has a separate
-     * limit. If
-     *        the packed policy exceeds this limit, the request fails with PackedPolicyTooLarge. If the document is not
-     * valid IAM
-     *        policy JSON, the request fails with MalformedPolicyDocument.
+     *        \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters. If
+     * the
+     *        session token exceeds the maximum allowed size, GetScopedCredentials returns a PackedPolicyTooLarge error.
+     * Reduce the
+     *        size of the scope down policy and try again. If the document is not valid IAM policy JSON,
+     * GetScopedCredentials
+     *        returns a MalformedPolicyDocument error. Correct the policy document and try again.
      * @param ?int $durationSeconds The duration, in seconds, of the resulting scoped down credentials. The value can range
      *        from 1 second to 129,600 seconds (36 hours). If you do not specify this value, the scoped down credentials
      * will
