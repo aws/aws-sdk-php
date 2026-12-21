@@ -66,7 +66,7 @@ class S3ControlClientTest extends TestCase
         ]);
         $client->putStorageLensConfiguration([
             'ConfigId' => 'config-id',
-            'AccountId' => '111222333444',
+            'AccountId' => '123456789012',
             'StorageLensConfiguration' => [
                 'Id' => 'config-id',
                 'AccountLevel' => ['BucketLevel' => []],
@@ -75,7 +75,7 @@ class S3ControlClientTest extends TestCase
                     'S3BucketDestination' => [
                         'Format' => 'CSV',
                         'OutputSchemaVersion' => 'V_1',
-                        'AccountId' => '111222333444',
+                        'AccountId' => '123456789012',
                         'Arn' => 'arn:aws:s3:::destination',
                         'Encryption' => $encryption,
                     ],
@@ -94,7 +94,7 @@ class S3ControlClientTest extends TestCase
             . '<StorageLensConfiguration xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/">'
             . '<Id>config-id</Id><AccountLevel><BucketLevel/></AccountLevel>'
             . '<DataExport><S3BucketDestination><Format>CSV</Format>'
-            . '<OutputSchemaVersion>V_1</OutputSchemaVersion><AccountId>111222333444</AccountId>'
+            . '<OutputSchemaVersion>V_1</OutputSchemaVersion><AccountId>123456789012</AccountId>'
             . '<Arn>arn:aws:s3:::destination</Arn>'
             . '<Encryption><SSE-KMS><KeyId>key-id</KeyId></SSE-KMS></Encryption>'
             . '</S3BucketDestination></DataExport><IsEnabled>true</IsEnabled>'
@@ -108,7 +108,7 @@ class S3ControlClientTest extends TestCase
 
         $result = $client->getStorageLensConfiguration([
             'ConfigId' => 'config-id',
-            'AccountId' => '111222333444',
+            'AccountId' => '123456789012',
         ]);
 
         $this->assertSame(
