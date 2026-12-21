@@ -223,11 +223,13 @@ final class AwsCodegenIntegrationTest extends TestCase
         }
     }
 
-    public function testUsesTheJsonTargetPrefixForOperationTargets(): void
+    public function testUsesTheServiceShapeNameForJsonOperationTargets(): void
     {
         $data = $this->modelData();
         $service = &$data['shapes']['example.aws#ExampleService'];
         unset($service['traits']['aws.protocols#awsQuery']);
+        // The target is the service shape name plus the operation name,
+        // the same target the dynamic client derives from the model.
         $service['traits']['aws.protocols#awsJson1_1'] = [
             'targetPrefix' => 'ExamplePrefix'
         ];
@@ -239,7 +241,7 @@ final class AwsCodegenIntegrationTest extends TestCase
         );
 
         self::assertStringContainsString(
-            "public const TARGET = 'ExamplePrefix.DoThing';",
+            "public const TARGET = 'ExampleService.DoThing';",
             $this->content($files, 'DoThingOperation.php')
         );
     }
