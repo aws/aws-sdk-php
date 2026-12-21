@@ -60,11 +60,15 @@ final class Sesv2ClientTest extends TestCase
         $pages = 0;
         $names = [];
         $paginator = self::client()->listEmailIdentitiesPaginated(new ListEmailIdentitiesRequest(pageSize: 5));
-        foreach ($paginator->withMaxItems(20) as $page) {
+        // ListEmailIdentities models no pagination items, so cap pages.
+        foreach ($paginator as $page) {
             $pages++;
             foreach ($page->emailIdentities ?? [] as $identity) {
                 self::assertNotSame('', (string) $identity->identityName);
                 $names[] = (string) $identity->identityName;
+            }
+            if ($pages === 4) {
+                break;
             }
         }
 
