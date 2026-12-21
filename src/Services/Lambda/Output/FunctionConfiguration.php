@@ -181,7 +181,10 @@ final class FunctionConfiguration implements SerializableStructInterface, \Array
      *        configured for durability.
      * @param ?FunctionRuntimeConfig $runtimeConfig The customer-managed runtime configuration for your function. Specifies
      *        the customer-managed runtime and the runtime alias that your function uses.
-     * @param ?AcceleratorConfig $acceleratorConfig The accelerator resource settings for a Lambda execution environment.
+     * @param ?AcceleratorConfig $acceleratorConfig The accelerator resource settings for a Lambda execution environment,
+     *        including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a
+     * capacity
+     *        provider configuration (CapacityProviderConfig) for Lambda Managed Instances.
      */
     public function __construct(
         ?int $codeSize = null,

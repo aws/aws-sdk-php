@@ -9,6 +9,7 @@
 ### Enhancements
 
 - **core, credentials, s3, sts, lambda, ec2, sso, sso-oidc, sns, sesv2, iam, sqs**: Require smithy-php 0.1.0-RC.11 and regenerate the preview services.
+- **s3, sts, lambda, ec2, sesv2, iam**: Update the s3, sts, lambda, ec2, sesv2 and iam clients to the latest service models.
 
 ### Bug fixes
 

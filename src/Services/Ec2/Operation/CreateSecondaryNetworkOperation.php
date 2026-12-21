@@ -18,8 +18,7 @@ use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
 /**
- * Creates a secondary network. The allowed size for a secondary network CIDR block is between /28 netmask (16 IP
- * addresses) and /12 netmask (1,048,576 IP addresses).
+ * Creates a secondary network.
  */
 final class CreateSecondaryNetworkOperation implements OperationInterface
 {

@@ -58,6 +58,11 @@ final class ThrottleReason implements EnumInterface
         return self::$known['ConcurrentSnapshotCreateLimitExceeded'] ??= new self('ConcurrentSnapshotCreateLimitExceeded');
     }
 
+    public static function concurrentJobLimitExceeded(): self
+    {
+        return self::$known['ConcurrentJobLimitExceeded'] ??= new self('ConcurrentJobLimitExceeded');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -77,6 +82,7 @@ final class ThrottleReason implements EnumInterface
             'ReservedFunctionInvocationRateLimitExceeded' => self::$known['ReservedFunctionInvocationRateLimitExceeded'] ??= new self('ReservedFunctionInvocationRateLimitExceeded'),
             'CallerRateLimitExceeded' => self::$known['CallerRateLimitExceeded'] ??= new self('CallerRateLimitExceeded'),
             'ConcurrentSnapshotCreateLimitExceeded' => self::$known['ConcurrentSnapshotCreateLimitExceeded'] ??= new self('ConcurrentSnapshotCreateLimitExceeded'),
+            'ConcurrentJobLimitExceeded' => self::$known['ConcurrentJobLimitExceeded'] ??= new self('ConcurrentJobLimitExceeded'),
             default => new self($value),
         };
     }
@@ -88,7 +94,7 @@ final class ThrottleReason implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::concurrentInvocationLimitExceeded(), self::functionInvocationRateLimitExceeded(), self::reservedFunctionConcurrentInvocationLimitExceeded(), self::reservedFunctionInvocationRateLimitExceeded(), self::callerRateLimitExceeded(), self::concurrentSnapshotCreateLimitExceeded()];
+        return [self::concurrentInvocationLimitExceeded(), self::functionInvocationRateLimitExceeded(), self::reservedFunctionConcurrentInvocationLimitExceeded(), self::reservedFunctionInvocationRateLimitExceeded(), self::callerRateLimitExceeded(), self::concurrentSnapshotCreateLimitExceeded(), self::concurrentJobLimitExceeded()];
     }
 
     public function getValue(): string

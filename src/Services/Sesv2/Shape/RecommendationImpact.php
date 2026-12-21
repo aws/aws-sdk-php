@@ -38,6 +38,21 @@ final class RecommendationImpact implements EnumInterface
         return self::$known['HIGH'] ??= new self('HIGH');
     }
 
+    public static function none(): self
+    {
+        return self::$known['NONE'] ??= new self('NONE');
+    }
+
+    public static function medium(): self
+    {
+        return self::$known['MEDIUM'] ??= new self('MEDIUM');
+    }
+
+    public static function critical(): self
+    {
+        return self::$known['CRITICAL'] ??= new self('CRITICAL');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -53,6 +68,9 @@ final class RecommendationImpact implements EnumInterface
         return match ($value) {
             'LOW' => self::$known['LOW'] ??= new self('LOW'),
             'HIGH' => self::$known['HIGH'] ??= new self('HIGH'),
+            'NONE' => self::$known['NONE'] ??= new self('NONE'),
+            'MEDIUM' => self::$known['MEDIUM'] ??= new self('MEDIUM'),
+            'CRITICAL' => self::$known['CRITICAL'] ??= new self('CRITICAL'),
             default => new self($value),
         };
     }
@@ -64,7 +82,7 @@ final class RecommendationImpact implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::low(), self::high()];
+        return [self::low(), self::high(), self::none(), self::medium(), self::critical()];
     }
 
     public function getValue(): string

@@ -23,7 +23,8 @@ use Smithy\Core\Shape\ShapeType;
 use Smithy\Core\Unit;
 
 /**
- * Removes tags from a function, event source mapping, or code signing configuration.
+ * Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector,
+ * customer-managed runtime, or layer.
  */
 final class UntagResourceOperation implements OperationInterface
 {

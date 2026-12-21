@@ -18,7 +18,8 @@ use Smithy\Core\Shape\ArraySerializableTrait;
 use Smithy\Core\Shape\FromMembersTrait;
 
 /**
- * The specified multipart upload does not exist.
+ * The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have
+ * been aborted or completed.
  */
 final class NoSuchUploadException extends S3Exception implements SerializableStructInterface
 {

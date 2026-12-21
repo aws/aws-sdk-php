@@ -35,8 +35,11 @@ final class EbsInstanceBlockDevice implements SerializableStructInterface
     private static Schema $SCHEMA_VOLUME_OWNER_ID;
     private static Schema $SCHEMA_OPERATOR;
     private static Schema $SCHEMA_EBS_CARD_INDEX;
+    private static Schema $SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION;
+    private static Schema $SCHEMA_TRIM_STATE;
 
     public readonly ?AttachmentStatus $status;
+    public readonly ?TrimState $trimState;
 
     /**
      * @param ?float $attachTime The time stamp when the attachment initiated.
@@ -50,6 +53,19 @@ final class EbsInstanceBlockDevice implements SerializableStructInterface
      * @param ?OperatorResponse $operator The service provider that manages the EBS volume.
      * @param ?int $ebsCardIndex The index of the EBS card. Some instance types support multiple EBS cards. The default EBS
      *        card index is 0.
+     * @param ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration Reserved for future use.
+     * @param ?TrimState $trimState A read-only value that indicates whether the volume is reporting TRIM support to the
+     *        operating system for this attachment. Amazon EBS sets this value from the volume's TrimOnAttach setting when
+     * the
+     *        volume attaches, and the value doesn't change for the life of the attachment. You can't set TrimState
+     * directly. To
+     *        change it, modify TrimOnAttach, then detach and reattach the volume. For volumes with Multi-Attach enabled,
+     * each
+     *        attachment has its own TrimState. This value isn't returned for unattached volumes. Valid values: enabled: The
+     * volume
+     *        reports TRIM support to the operating system. disabled: The volume does not report TRIM support to the
+     * operating
+     *        system.
      */
     public function __construct(
         public readonly ?float $attachTime = null,
@@ -59,9 +75,12 @@ final class EbsInstanceBlockDevice implements SerializableStructInterface
         public readonly ?string $associatedResource = null,
         public readonly ?string $volumeOwnerId = null,
         public readonly ?OperatorResponse $operator = null,
-        public readonly ?int $ebsCardIndex = null
+        public readonly ?int $ebsCardIndex = null,
+        public readonly ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration = null,
+        TrimState|string|null $trimState = null
     ) {
         $this->status = $status === null || $status instanceof AttachmentStatus ? $status : AttachmentStatus::fromValue($status);
+        $this->trimState = $trimState === null || $trimState instanceof TrimState ? $trimState : TrimState::fromValue($trimState);
     }
 
     /**
@@ -82,6 +101,8 @@ final class EbsInstanceBlockDevice implements SerializableStructInterface
         self::$SCHEMA_VOLUME_OWNER_ID = $m[5];
         self::$SCHEMA_OPERATOR = $m[6];
         self::$SCHEMA_EBS_CARD_INDEX = $m[7];
+        self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION = $m[8];
+        self::$SCHEMA_TRIM_STATE = $m[9];
         return self::$SCHEMA = $s;
     }
 
@@ -134,6 +155,12 @@ final class EbsInstanceBlockDevice implements SerializableStructInterface
         if (isset($this->ebsCardIndex)) {
             $serializer->serializeInteger(self::$SCHEMA_EBS_CARD_INDEX, $this->ebsCardIndex, 7);
         }
+        if (isset($this->multiAvailabilityZoneConfiguration)) {
+            $serializer->serializeStruct(self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION, $this->multiAvailabilityZoneConfiguration, 8);
+        }
+        if (isset($this->trimState)) {
+            $serializer->serializeString(self::$SCHEMA_TRIM_STATE, $this->trimState->value, 9);
+        }
     }
 
     /**
@@ -150,6 +177,8 @@ final class EbsInstanceBlockDevice implements SerializableStructInterface
             5 => $this->volumeOwnerId,
             6 => $this->operator,
             7 => $this->ebsCardIndex,
+            8 => $this->multiAvailabilityZoneConfiguration,
+            9 => $this->trimState,
             default => null,
         };
     }
@@ -167,7 +196,9 @@ final class EbsInstanceBlockDevice implements SerializableStructInterface
             $this->associatedResource,
             $this->volumeOwnerId,
             $this->operator,
-            $this->ebsCardIndex
+            $this->ebsCardIndex,
+            $this->multiAvailabilityZoneConfiguration,
+            $this->trimState
         ];
         $members[$member->memberIndex] = $value;
 

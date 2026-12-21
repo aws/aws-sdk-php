@@ -30,11 +30,14 @@ final class ChainedInvokeOptions implements SerializableStructInterface
     private static Schema $SCHEMA;
     private static Schema $SCHEMA_FUNCTION_NAME;
     private static Schema $SCHEMA_TENANT_ID;
+    private static Schema $SCHEMA_CLIENT_CONTEXT;
     private static Schema $SCHEMA_X_AMZN_TRACE_ID;
 
     /**
      * @param ?string $functionName The name or ARN of the Lambda function to invoke.
      * @param ?string $tenantId The tenant identifier for the chained invocation.
+     * @param ?string $clientContext Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to
+     *        the invoked function in the context object.
      * @param ?string $xAmznTraceId The X-Ray trace header to use when starting the chained invocation. This parameter is
      *        optional. If you omit this value, the child invocation inherits the parent durable execution's trace header.
      * Specify
@@ -45,6 +48,7 @@ final class ChainedInvokeOptions implements SerializableStructInterface
     public function __construct(
         public readonly ?string $functionName = null,
         public readonly ?string $tenantId = null,
+        public readonly ?string $clientContext = null,
         public readonly ?string $xAmznTraceId = null
     ) {}
 
@@ -60,7 +64,8 @@ final class ChainedInvokeOptions implements SerializableStructInterface
         $m = $s->getMembersByIndex();
         self::$SCHEMA_FUNCTION_NAME = $m[0];
         self::$SCHEMA_TENANT_ID = $m[1];
-        self::$SCHEMA_X_AMZN_TRACE_ID = $m[2];
+        self::$SCHEMA_CLIENT_CONTEXT = $m[2];
+        self::$SCHEMA_X_AMZN_TRACE_ID = $m[3];
         return self::$SCHEMA = $s;
     }
 
@@ -95,8 +100,11 @@ final class ChainedInvokeOptions implements SerializableStructInterface
         if (isset($this->tenantId)) {
             $serializer->serializeString(self::$SCHEMA_TENANT_ID, $this->tenantId, 1);
         }
+        if (isset($this->clientContext)) {
+            $serializer->serializeString(self::$SCHEMA_CLIENT_CONTEXT, $this->clientContext, 2);
+        }
         if (isset($this->xAmznTraceId)) {
-            $serializer->serializeString(self::$SCHEMA_X_AMZN_TRACE_ID, $this->xAmznTraceId, 2);
+            $serializer->serializeString(self::$SCHEMA_X_AMZN_TRACE_ID, $this->xAmznTraceId, 3);
         }
     }
 
@@ -108,7 +116,8 @@ final class ChainedInvokeOptions implements SerializableStructInterface
         return match ($member->memberIndex) {
             0 => $this->functionName,
             1 => $this->tenantId,
-            2 => $this->xAmznTraceId,
+            2 => $this->clientContext,
+            3 => $this->xAmznTraceId,
             default => null,
         };
     }
@@ -121,6 +130,7 @@ final class ChainedInvokeOptions implements SerializableStructInterface
         $members = [
             $this->functionName,
             $this->tenantId,
+            $this->clientContext,
             $this->xAmznTraceId
         ];
         $members[$member->memberIndex] = $value;

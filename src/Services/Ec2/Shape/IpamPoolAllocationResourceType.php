@@ -63,6 +63,11 @@ final class IpamPoolAllocationResourceType implements EnumInterface
         return self::$known['anycast-ip-list'] ??= new self('anycast-ip-list');
     }
 
+    public static function virtual_edge_network_gateway_allowed_advertisement(): self
+    {
+        return self::$known['virtual-edge-network-gateway-allowed-advertisement'] ??= new self('virtual-edge-network-gateway-allowed-advertisement');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -83,6 +88,7 @@ final class IpamPoolAllocationResourceType implements EnumInterface
             'subnet' => self::$known['subnet'] ??= new self('subnet'),
             'eip' => self::$known['eip'] ??= new self('eip'),
             'anycast-ip-list' => self::$known['anycast-ip-list'] ??= new self('anycast-ip-list'),
+            'virtual-edge-network-gateway-allowed-advertisement' => self::$known['virtual-edge-network-gateway-allowed-advertisement'] ??= new self('virtual-edge-network-gateway-allowed-advertisement'),
             default => new self($value),
         };
     }
@@ -94,7 +100,7 @@ final class IpamPoolAllocationResourceType implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::ipam_pool(), self::vpc(), self::ec2_public_ipv4_pool(), self::custom(), self::subnet(), self::eip(), self::anycast_ip_list()];
+        return [self::ipam_pool(), self::vpc(), self::ec2_public_ipv4_pool(), self::custom(), self::subnet(), self::eip(), self::anycast_ip_list(), self::virtual_edge_network_gateway_allowed_advertisement()];
     }
 
     public function getValue(): string

@@ -16,6 +16,7 @@ use Aws\Services\Ec2\Input\AcceptReservedInstancesExchangeQuoteRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayClientVpnAttachmentRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayMulticastDomainAssociationsRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayPeeringAttachmentRequest;
+use Aws\Services\Ec2\Input\AcceptTransitGatewaySseConnectAttachmentRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayVpcAttachmentRequest;
 use Aws\Services\Ec2\Input\AcceptVpcEndpointConnectionsRequest;
 use Aws\Services\Ec2\Input\AcceptVpcPeeringConnectionRequest;
@@ -145,6 +146,9 @@ use Aws\Services\Ec2\Input\CreateRouteServerEndpointRequest;
 use Aws\Services\Ec2\Input\CreateRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\CreateRouteServerRequest;
 use Aws\Services\Ec2\Input\CreateRouteTableRequest;
+use Aws\Services\Ec2\Input\CreateSecondaryNetworkAclAssociationRequest;
+use Aws\Services\Ec2\Input\CreateSecondaryNetworkAclEntriesRequest;
+use Aws\Services\Ec2\Input\CreateSecondaryNetworkAclRequest;
 use Aws\Services\Ec2\Input\CreateSecondaryNetworkRequest;
 use Aws\Services\Ec2\Input\CreateSecondarySubnetRequest;
 use Aws\Services\Ec2\Input\CreateSecurityGroupRequest;
@@ -178,6 +182,12 @@ use Aws\Services\Ec2\Input\CreateVerifiedAccessEndpointRequest;
 use Aws\Services\Ec2\Input\CreateVerifiedAccessGroupRequest;
 use Aws\Services\Ec2\Input\CreateVerifiedAccessInstanceRequest;
 use Aws\Services\Ec2\Input\CreateVerifiedAccessTrustProviderRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRouteTableRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRoutesRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\CreateVolumeRequest;
 use Aws\Services\Ec2\Input\CreateVpcBlockPublicAccessExclusionRequest;
 use Aws\Services\Ec2\Input\CreateVpcEncryptionControlRequest;
@@ -247,6 +257,9 @@ use Aws\Services\Ec2\Input\DeleteRouteServerEndpointRequest;
 use Aws\Services\Ec2\Input\DeleteRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\DeleteRouteServerRequest;
 use Aws\Services\Ec2\Input\DeleteRouteTableRequest;
+use Aws\Services\Ec2\Input\DeleteSecondaryNetworkAclAssociationRequest;
+use Aws\Services\Ec2\Input\DeleteSecondaryNetworkAclEntriesRequest;
+use Aws\Services\Ec2\Input\DeleteSecondaryNetworkAclRequest;
 use Aws\Services\Ec2\Input\DeleteSecondaryNetworkRequest;
 use Aws\Services\Ec2\Input\DeleteSecondarySubnetRequest;
 use Aws\Services\Ec2\Input\DeleteSecurityGroupRequest;
@@ -279,6 +292,12 @@ use Aws\Services\Ec2\Input\DeleteVerifiedAccessEndpointRequest;
 use Aws\Services\Ec2\Input\DeleteVerifiedAccessGroupRequest;
 use Aws\Services\Ec2\Input\DeleteVerifiedAccessInstanceRequest;
 use Aws\Services\Ec2\Input\DeleteVerifiedAccessTrustProviderRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRouteTableRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRoutesRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\DeleteVolumeRequest;
 use Aws\Services\Ec2\Input\DeleteVpcBlockPublicAccessExclusionRequest;
 use Aws\Services\Ec2\Input\DeleteVpcEncryptionControlRequest;
@@ -432,6 +451,9 @@ use Aws\Services\Ec2\Input\DescribeRouteTablesRequest;
 use Aws\Services\Ec2\Input\DescribeScheduledInstanceAvailabilityRequest;
 use Aws\Services\Ec2\Input\DescribeScheduledInstancesRequest;
 use Aws\Services\Ec2\Input\DescribeSecondaryInterfacesRequest;
+use Aws\Services\Ec2\Input\DescribeSecondaryNetworkAclAssociationsRequest;
+use Aws\Services\Ec2\Input\DescribeSecondaryNetworkAclEntriesRequest;
+use Aws\Services\Ec2\Input\DescribeSecondaryNetworkAclsRequest;
 use Aws\Services\Ec2\Input\DescribeSecondaryNetworksRequest;
 use Aws\Services\Ec2\Input\DescribeSecondarySubnetsRequest;
 use Aws\Services\Ec2\Input\DescribeSecurityGroupReferencesRequest;
@@ -474,6 +496,14 @@ use Aws\Services\Ec2\Input\DescribeVerifiedAccessGroupsRequest;
 use Aws\Services\Ec2\Input\DescribeVerifiedAccessInstanceLoggingConfigurationsRequest;
 use Aws\Services\Ec2\Input\DescribeVerifiedAccessInstancesRequest;
 use Aws\Services\Ec2\Input\DescribeVerifiedAccessTrustProvidersRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTablesRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRoutesRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewaysRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkRouteServerPeersRequest;
 use Aws\Services\Ec2\Input\DescribeVolumeAttributeRequest;
 use Aws\Services\Ec2\Input\DescribeVolumeStatusRequest;
 use Aws\Services\Ec2\Input\DescribeVolumesModificationsRequest;
@@ -507,6 +537,8 @@ use Aws\Services\Ec2\Input\DisableAddressTransferRequest;
 use Aws\Services\Ec2\Input\DisableAllowedImagesSettingsRequest;
 use Aws\Services\Ec2\Input\DisableApplicationStatusCheckSuppressionRequest;
 use Aws\Services\Ec2\Input\DisableAwsNetworkPerformanceMetricSubscriptionRequest;
+use Aws\Services\Ec2\Input\DisableAwsOrganizationsFeatureRequest;
+use Aws\Services\Ec2\Input\DisableAwsOrganizationsManagementRequest;
 use Aws\Services\Ec2\Input\DisableCapacityManagerRequest;
 use Aws\Services\Ec2\Input\DisableEbsEncryptionByDefaultRequest;
 use Aws\Services\Ec2\Input\DisableFastLaunchRequest;
@@ -550,6 +582,8 @@ use Aws\Services\Ec2\Input\EnableAddressTransferRequest;
 use Aws\Services\Ec2\Input\EnableAllowedImagesSettingsRequest;
 use Aws\Services\Ec2\Input\EnableApplicationStatusCheckSuppressionRequest;
 use Aws\Services\Ec2\Input\EnableAwsNetworkPerformanceMetricSubscriptionRequest;
+use Aws\Services\Ec2\Input\EnableAwsOrganizationsFeatureRequest;
+use Aws\Services\Ec2\Input\EnableAwsOrganizationsManagementRequest;
 use Aws\Services\Ec2\Input\EnableCapacityManagerRequest;
 use Aws\Services\Ec2\Input\EnableEbsEncryptionByDefaultRequest;
 use Aws\Services\Ec2\Input\EnableFastLaunchRequest;
@@ -576,11 +610,13 @@ use Aws\Services\Ec2\Input\ExportClientVpnClientConfigurationRequest;
 use Aws\Services\Ec2\Input\ExportImageRequest;
 use Aws\Services\Ec2\Input\ExportTransitGatewayRoutesRequest;
 use Aws\Services\Ec2\Input\ExportVerifiedAccessInstanceClientConfigurationRequest;
+use Aws\Services\Ec2\Input\FailoverVolumesRequest;
 use Aws\Services\Ec2\Input\GetActiveVpnTunnelStatusRequest;
 use Aws\Services\Ec2\Input\GetAllowedImagesSettingsRequest;
 use Aws\Services\Ec2\Input\GetAssociatedEnclaveCertificateIamRolesRequest;
 use Aws\Services\Ec2\Input\GetAssociatedIpv6PoolCidrsRequest;
 use Aws\Services\Ec2\Input\GetAwsNetworkPerformanceDataRequest;
+use Aws\Services\Ec2\Input\GetAwsOrganizationsFeatureStateRequest;
 use Aws\Services\Ec2\Input\GetCapacityManagerAttributesRequest;
 use Aws\Services\Ec2\Input\GetCapacityManagerMetricDataRequest;
 use Aws\Services\Ec2\Input\GetCapacityManagerMetricDimensionsRequest;
@@ -717,6 +753,7 @@ use Aws\Services\Ec2\Input\ModifyPrivateDnsNameOptionsRequest;
 use Aws\Services\Ec2\Input\ModifyPublicIpDnsNameOptionsRequest;
 use Aws\Services\Ec2\Input\ModifyReservedInstancesRequest;
 use Aws\Services\Ec2\Input\ModifyRouteServerRequest;
+use Aws\Services\Ec2\Input\ModifySecurityGroupAttributeRequest;
 use Aws\Services\Ec2\Input\ModifySecurityGroupRulesRequest;
 use Aws\Services\Ec2\Input\ModifySnapshotAttributeRequest;
 use Aws\Services\Ec2\Input\ModifySnapshotTierRequest;
@@ -780,6 +817,7 @@ use Aws\Services\Ec2\Input\RejectCapacityReservationBillingOwnershipRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayClientVpnAttachmentRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayMulticastDomainAssociationsRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayPeeringAttachmentRequest;
+use Aws\Services\Ec2\Input\RejectTransitGatewaySseConnectAttachmentRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayVpcAttachmentRequest;
 use Aws\Services\Ec2\Input\RejectVpcEndpointConnectionsRequest;
 use Aws\Services\Ec2\Input\RejectVpcPeeringConnectionRequest;
@@ -804,6 +842,7 @@ use Aws\Services\Ec2\Input\ResetFpgaImageAttributeRequest;
 use Aws\Services\Ec2\Input\ResetImageAttributeRequest;
 use Aws\Services\Ec2\Input\ResetInstanceAttributeRequest;
 use Aws\Services\Ec2\Input\ResetNetworkInterfaceAttributeRequest;
+use Aws\Services\Ec2\Input\ResetSecurityGroupAttributeRequest;
 use Aws\Services\Ec2\Input\ResetSnapshotAttributeRequest;
 use Aws\Services\Ec2\Input\RestoreAddressToClassicRequest;
 use Aws\Services\Ec2\Input\RestoreImageFromRecycleBinRequest;
@@ -846,6 +885,7 @@ use Aws\Services\Ec2\Output\AcceptReservedInstancesExchangeQuoteResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayClientVpnAttachmentResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayMulticastDomainAssociationsResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayPeeringAttachmentResult;
+use Aws\Services\Ec2\Output\AcceptTransitGatewaySseConnectAttachmentResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayVpcAttachmentResult;
 use Aws\Services\Ec2\Output\AcceptVpcEndpointConnectionsResult;
 use Aws\Services\Ec2\Output\AcceptVpcPeeringConnectionResult;
@@ -968,6 +1008,9 @@ use Aws\Services\Ec2\Output\CreateRouteServerEndpointResult;
 use Aws\Services\Ec2\Output\CreateRouteServerPeerResult;
 use Aws\Services\Ec2\Output\CreateRouteServerResult;
 use Aws\Services\Ec2\Output\CreateRouteTableResult;
+use Aws\Services\Ec2\Output\CreateSecondaryNetworkAclAssociationResult;
+use Aws\Services\Ec2\Output\CreateSecondaryNetworkAclEntriesResult;
+use Aws\Services\Ec2\Output\CreateSecondaryNetworkAclResult;
 use Aws\Services\Ec2\Output\CreateSecondaryNetworkResult;
 use Aws\Services\Ec2\Output\CreateSecondarySubnetResult;
 use Aws\Services\Ec2\Output\CreateSecurityGroupResult;
@@ -999,6 +1042,12 @@ use Aws\Services\Ec2\Output\CreateVerifiedAccessEndpointResult;
 use Aws\Services\Ec2\Output\CreateVerifiedAccessGroupResult;
 use Aws\Services\Ec2\Output\CreateVerifiedAccessInstanceResult;
 use Aws\Services\Ec2\Output\CreateVerifiedAccessTrustProviderResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayRouteTableResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayRoutesResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkRouteServerPeerResult;
 use Aws\Services\Ec2\Output\CreateVpcBlockPublicAccessExclusionResult;
 use Aws\Services\Ec2\Output\CreateVpcEncryptionControlResult;
 use Aws\Services\Ec2\Output\CreateVpcEndpointConnectionNotificationResult;
@@ -1057,6 +1106,9 @@ use Aws\Services\Ec2\Output\DeleteQueuedReservedInstancesResult;
 use Aws\Services\Ec2\Output\DeleteRouteServerEndpointResult;
 use Aws\Services\Ec2\Output\DeleteRouteServerPeerResult;
 use Aws\Services\Ec2\Output\DeleteRouteServerResult;
+use Aws\Services\Ec2\Output\DeleteSecondaryNetworkAclAssociationResult;
+use Aws\Services\Ec2\Output\DeleteSecondaryNetworkAclEntriesResult;
+use Aws\Services\Ec2\Output\DeleteSecondaryNetworkAclResult;
 use Aws\Services\Ec2\Output\DeleteSecondaryNetworkResult;
 use Aws\Services\Ec2\Output\DeleteSecondarySubnetResult;
 use Aws\Services\Ec2\Output\DeleteSecurityGroupResult;
@@ -1085,6 +1137,12 @@ use Aws\Services\Ec2\Output\DeleteVerifiedAccessEndpointResult;
 use Aws\Services\Ec2\Output\DeleteVerifiedAccessGroupResult;
 use Aws\Services\Ec2\Output\DeleteVerifiedAccessInstanceResult;
 use Aws\Services\Ec2\Output\DeleteVerifiedAccessTrustProviderResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayRouteTableResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayRoutesResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkRouteServerPeerResult;
 use Aws\Services\Ec2\Output\DeleteVpcBlockPublicAccessExclusionResult;
 use Aws\Services\Ec2\Output\DeleteVpcEncryptionControlResult;
 use Aws\Services\Ec2\Output\DeleteVpcEndpointConnectionNotificationsResult;
@@ -1231,6 +1289,9 @@ use Aws\Services\Ec2\Output\DescribeRouteTablesResult;
 use Aws\Services\Ec2\Output\DescribeScheduledInstanceAvailabilityResult;
 use Aws\Services\Ec2\Output\DescribeScheduledInstancesResult;
 use Aws\Services\Ec2\Output\DescribeSecondaryInterfacesResult;
+use Aws\Services\Ec2\Output\DescribeSecondaryNetworkAclAssociationsResult;
+use Aws\Services\Ec2\Output\DescribeSecondaryNetworkAclEntriesResult;
+use Aws\Services\Ec2\Output\DescribeSecondaryNetworkAclsResult;
 use Aws\Services\Ec2\Output\DescribeSecondaryNetworksResult;
 use Aws\Services\Ec2\Output\DescribeSecondarySubnetsResult;
 use Aws\Services\Ec2\Output\DescribeSecurityGroupReferencesResult;
@@ -1273,6 +1334,14 @@ use Aws\Services\Ec2\Output\DescribeVerifiedAccessGroupsResult;
 use Aws\Services\Ec2\Output\DescribeVerifiedAccessInstanceLoggingConfigurationsResult;
 use Aws\Services\Ec2\Output\DescribeVerifiedAccessInstancesResult;
 use Aws\Services\Ec2\Output\DescribeVerifiedAccessTrustProvidersResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTableFibResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTableRibResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTablesResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRoutesResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewaysResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkRouteServerPeersResult;
 use Aws\Services\Ec2\Output\DescribeVolumeAttributeResult;
 use Aws\Services\Ec2\Output\DescribeVolumeStatusResult;
 use Aws\Services\Ec2\Output\DescribeVolumesModificationsResult;
@@ -1302,6 +1371,8 @@ use Aws\Services\Ec2\Output\DisableAddressTransferResult;
 use Aws\Services\Ec2\Output\DisableAllowedImagesSettingsResult;
 use Aws\Services\Ec2\Output\DisableApplicationStatusCheckSuppressionResult;
 use Aws\Services\Ec2\Output\DisableAwsNetworkPerformanceMetricSubscriptionResult;
+use Aws\Services\Ec2\Output\DisableAwsOrganizationsFeatureResult;
+use Aws\Services\Ec2\Output\DisableAwsOrganizationsManagementResult;
 use Aws\Services\Ec2\Output\DisableCapacityManagerResult;
 use Aws\Services\Ec2\Output\DisableEbsEncryptionByDefaultResult;
 use Aws\Services\Ec2\Output\DisableFastLaunchResult;
@@ -1342,6 +1413,8 @@ use Aws\Services\Ec2\Output\EnableAddressTransferResult;
 use Aws\Services\Ec2\Output\EnableAllowedImagesSettingsResult;
 use Aws\Services\Ec2\Output\EnableApplicationStatusCheckSuppressionResult;
 use Aws\Services\Ec2\Output\EnableAwsNetworkPerformanceMetricSubscriptionResult;
+use Aws\Services\Ec2\Output\EnableAwsOrganizationsFeatureResult;
+use Aws\Services\Ec2\Output\EnableAwsOrganizationsManagementResult;
 use Aws\Services\Ec2\Output\EnableCapacityManagerResult;
 use Aws\Services\Ec2\Output\EnableEbsEncryptionByDefaultResult;
 use Aws\Services\Ec2\Output\EnableFastLaunchResult;
@@ -1366,11 +1439,13 @@ use Aws\Services\Ec2\Output\ExportClientVpnClientConfigurationResult;
 use Aws\Services\Ec2\Output\ExportImageResult;
 use Aws\Services\Ec2\Output\ExportTransitGatewayRoutesResult;
 use Aws\Services\Ec2\Output\ExportVerifiedAccessInstanceClientConfigurationResult;
+use Aws\Services\Ec2\Output\FailoverVolumesResult;
 use Aws\Services\Ec2\Output\GetActiveVpnTunnelStatusResult;
 use Aws\Services\Ec2\Output\GetAllowedImagesSettingsResult;
 use Aws\Services\Ec2\Output\GetAssociatedEnclaveCertificateIamRolesResult;
 use Aws\Services\Ec2\Output\GetAssociatedIpv6PoolCidrsResult;
 use Aws\Services\Ec2\Output\GetAwsNetworkPerformanceDataResult;
+use Aws\Services\Ec2\Output\GetAwsOrganizationsFeatureStateResult;
 use Aws\Services\Ec2\Output\GetCapacityManagerAttributesResult;
 use Aws\Services\Ec2\Output\GetCapacityManagerMetricDataResult;
 use Aws\Services\Ec2\Output\GetCapacityManagerMetricDimensionsResult;
@@ -1505,6 +1580,7 @@ use Aws\Services\Ec2\Output\ModifyPrivateDnsNameOptionsResult;
 use Aws\Services\Ec2\Output\ModifyPublicIpDnsNameOptionsResult;
 use Aws\Services\Ec2\Output\ModifyReservedInstancesResult;
 use Aws\Services\Ec2\Output\ModifyRouteServerResult;
+use Aws\Services\Ec2\Output\ModifySecurityGroupAttributeResult;
 use Aws\Services\Ec2\Output\ModifySecurityGroupRulesResult;
 use Aws\Services\Ec2\Output\ModifySnapshotTierResult;
 use Aws\Services\Ec2\Output\ModifySpotFleetRequestResponse;
@@ -1563,6 +1639,7 @@ use Aws\Services\Ec2\Output\RejectCapacityReservationBillingOwnershipResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayClientVpnAttachmentResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayMulticastDomainAssociationsResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayPeeringAttachmentResult;
+use Aws\Services\Ec2\Output\RejectTransitGatewaySseConnectAttachmentResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayVpcAttachmentResult;
 use Aws\Services\Ec2\Output\RejectVpcEndpointConnectionsResult;
 use Aws\Services\Ec2\Output\RejectVpcPeeringConnectionResult;
@@ -1581,6 +1658,7 @@ use Aws\Services\Ec2\Output\Reservation;
 use Aws\Services\Ec2\Output\ResetAddressAttributeResult;
 use Aws\Services\Ec2\Output\ResetEbsDefaultKmsKeyIdResult;
 use Aws\Services\Ec2\Output\ResetFpgaImageAttributeResult;
+use Aws\Services\Ec2\Output\ResetSecurityGroupAttributeResult;
 use Aws\Services\Ec2\Output\RestoreAddressToClassicResult;
 use Aws\Services\Ec2\Output\RestoreImageFromRecycleBinResult;
 use Aws\Services\Ec2\Output\RestoreManagedPrefixListVersionResult;
@@ -1678,6 +1756,17 @@ interface Ec2ClientInterface extends AwsClientInterface
         AcceptTransitGatewayPeeringAttachmentRequest $input,
         ?RequestOverrideConfig $overrides = null
     ): AcceptTransitGatewayPeeringAttachmentResult;
+
+    /**
+     * Accepts an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit
+     * gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon
+     * Web Services RAM). The attachment must be in the pendingAcceptance state. To reject the attachment, use
+     * RejectTransitGatewaySseConnectAttachment.
+     */
+    public function acceptTransitGatewaySseConnectAttachment(
+        AcceptTransitGatewaySseConnectAttachmentRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): AcceptTransitGatewaySseConnectAttachmentResult;
 
     /**
      * Accepts a request to attach a VPC to a transit gateway. The VPC attachment must be in the pendingAcceptance state.
@@ -3181,8 +3270,7 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): CreateRouteTableResult;
 
     /**
-     * Creates a secondary network. The allowed size for a secondary network CIDR block is between /28 netmask (16 IP
-     * addresses) and /12 netmask (1,048,576 IP addresses).
+     * Creates a secondary network.
      */
     public function createSecondaryNetwork(
         CreateSecondaryNetworkRequest $input,
@@ -3190,11 +3278,46 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): CreateSecondaryNetworkResult;
 
     /**
+     * Creates a secondary network ACL in a secondary network. A secondary network ACL provides stateless filtering of
+     * inbound and outbound traffic for the secondary subnets that it is associated with. A secondary network ACL doesn't
+     * filter traffic between instances in the same secondary subnet. Traffic that matches no entry is denied. This
+     * operation is supported only for virtual-edge secondary networks.
+     */
+    public function createSecondaryNetworkAcl(
+        CreateSecondaryNetworkAclRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateSecondaryNetworkAclResult;
+
+    /**
+     * Associates a secondary network ACL with a secondary subnet. The secondary network ACL and the secondary subnet must
+     * belong to the same secondary network. The address family of the secondary network ACL must match the address family
+     * of the secondary subnet's CIDR block. This operation is supported only for secondary subnets in virtual-edge
+     * secondary networks.
+     */
+    public function createSecondaryNetworkAclAssociation(
+        CreateSecondaryNetworkAclAssociationRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateSecondaryNetworkAclAssociationResult;
+
+    /**
+     * Creates one or more entries in a secondary network ACL. Each secondary network ACL has a set of numbered ingress
+     * entries and a separate set of numbered egress entries. When determining whether a packet is allowed in or out of a
+     * secondary subnet that is associated with the secondary network ACL, we process the entries in ascending order by rule
+     * number. Each entry must have a unique combination of direction and rule number in the secondary network ACL.
+     */
+    public function createSecondaryNetworkAclEntries(
+        CreateSecondaryNetworkAclEntriesRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateSecondaryNetworkAclEntriesResult;
+
+    /**
      * Creates a secondary subnet in a secondary network. A secondary subnet CIDR block must not overlap with the CIDR block
      * of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its
-     * CIDR block. The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses) and /12
-     * netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses and the last IP address in each
-     * secondary subnet for internal use.
+     * CIDR block. For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block,
+     * the allowed size is between /44 netmask and /64 netmask. Amazon Web Services reserves IP addresses in each secondary
+     * subnet for internal use. In an rdma secondary subnet, Amazon Web Services reserves the first four IP addresses and
+     * the last IP address. In a virtual-edge secondary subnet, Amazon Web Services reserves the first five IP addresses and
+     * the last IP address.
      */
     public function createSecondarySubnet(
         CreateSecondarySubnetRequest $input,
@@ -3536,6 +3659,66 @@ interface Ec2ClientInterface extends AwsClientInterface
         CreateVerifiedAccessTrustProviderRequest $input,
         ?RequestOverrideConfig $overrides = null
     ): CreateVerifiedAccessTrustProviderResult;
+
+    /**
+     * Creates a virtual edge network gateway in a secondary network. The secondary network must have the network type
+     * virtual-edge. The virtual edge network gateway is in the same Availability Zone as the secondary network.
+     */
+    public function createVirtualEdgeNetworkGateway(
+        CreateVirtualEdgeNetworkGatewayRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateVirtualEdgeNetworkGatewayResult;
+
+    /**
+     * Creates an allowed advertisement for a virtual edge network gateway. An allowed advertisement specifies a CIDR block
+     * that the virtual edge network gateway is allowed to advertise, and where the CIDR block can be advertised. Specify
+     * one of the following combinations: IpamPoolId and exactly one of Ipv4CidrBlock or Ipv6CidrBlock, to allow a CIDR
+     * block from an IPAM pool. Exactly one of Ipv4NetmaskLength or Ipv6NetmaskLength, without IpamPoolId or a CIDR block,
+     * to have Amazon allocate a CIDR block of that size for you.
+     */
+    public function createVirtualEdgeNetworkGatewayAllowedAdvertisement(
+        CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+
+    /**
+     * Creates a route table for a virtual edge network gateway.
+     */
+    public function createVirtualEdgeNetworkGatewayRouteTable(
+        CreateVirtualEdgeNetworkGatewayRouteTableRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateVirtualEdgeNetworkGatewayRouteTableResult;
+
+    /**
+     * Associates a virtual edge network gateway route table with a secondary subnet. The secondary subnet must be in the
+     * same secondary network as the route table. The address family of the route table must match the address family of the
+     * secondary subnet CIDR block.
+     */
+    public function createVirtualEdgeNetworkGatewayRouteTableAssociation(
+        CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+
+    /**
+     * Creates one or more static routes in a virtual edge network gateway route table. The request creates all of the
+     * specified routes or none of them. Each destination CIDR block must be unique in the request and must not already
+     * exist in the route table.
+     */
+    public function createVirtualEdgeNetworkGatewayRoutes(
+        CreateVirtualEdgeNetworkGatewayRoutesRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateVirtualEdgeNetworkGatewayRoutesResult;
+
+    /**
+     * Creates a virtual edge network route server peer in a secondary subnet. A route server peer authorizes Border Gateway
+     * Protocol (BGP) sessions between a route server endpoint and your instances that run a BGP daemon in the secondary
+     * subnet. Each secondary subnet has two route server endpoints, endpoint-1 and endpoint-2. Each route server peer
+     * connects to one endpoint, so for redundancy, create a route server peer for each endpoint with the same settings.
+     */
+    public function createVirtualEdgeNetworkRouteServerPeer(
+        CreateVirtualEdgeNetworkRouteServerPeerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateVirtualEdgeNetworkRouteServerPeerResult;
 
     /**
      * Creates an EBS volume that can be attached to an instance in the same Availability Zone. You can create a new empty
@@ -4193,8 +4376,8 @@ interface Ec2ClientInterface extends AwsClientInterface
     public function deleteRouteTable(DeleteRouteTableRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
     /**
-     * Deletes a secondary network. You must delete all secondary subnets in the secondary network before you can delete the
-     * secondary network.
+     * Deletes a secondary network. You must delete all secondary subnets, virtual edge network gateways, and secondary
+     * network ACLs in the secondary network before you can delete the secondary network.
      */
     public function deleteSecondaryNetwork(
         DeleteSecondaryNetworkRequest $input,
@@ -4202,7 +4385,35 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): DeleteSecondaryNetworkResult;
 
     /**
-     * Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.
+     * Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete
+     * it. You don't need to delete its entries first.
+     */
+    public function deleteSecondaryNetworkAcl(
+        DeleteSecondaryNetworkAclRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteSecondaryNetworkAclResult;
+
+    /**
+     * Deletes an association between a secondary network ACL and a secondary subnet. A secondary subnet that isn't
+     * associated with a secondary network ACL denies all inbound and outbound traffic.
+     */
+    public function deleteSecondaryNetworkAclAssociation(
+        DeleteSecondaryNetworkAclAssociationRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteSecondaryNetworkAclAssociationResult;
+
+    /**
+     * Deletes one or more entries from a secondary network ACL. You identify each entry by its direction and rule number.
+     */
+    public function deleteSecondaryNetworkAclEntries(
+        DeleteSecondaryNetworkAclEntriesRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteSecondaryNetworkAclEntriesResult;
+
+    /**
+     * Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion. A
+     * virtual-edge secondary subnet also must not have a route table association, route server peers, or a secondary
+     * network ACL association prior to deletion.
      */
     public function deleteSecondarySubnet(
         DeleteSecondarySubnetRequest $input,
@@ -4456,6 +4667,60 @@ interface Ec2ClientInterface extends AwsClientInterface
         DeleteVerifiedAccessTrustProviderRequest $input,
         ?RequestOverrideConfig $overrides = null
     ): DeleteVerifiedAccessTrustProviderResult;
+
+    /**
+     * Deletes a virtual edge network gateway. A virtual edge network gateway must not have any route tables or allowed
+     * advertisements prior to deletion.
+     */
+    public function deleteVirtualEdgeNetworkGateway(
+        DeleteVirtualEdgeNetworkGatewayRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteVirtualEdgeNetworkGatewayResult;
+
+    /**
+     * Deletes an allowed advertisement from a virtual edge network gateway. An allowed advertisement is identified by the
+     * ID of the virtual edge network gateway and its CIDR block. An allowed advertisement must not be used by a secondary
+     * subnet, and must not cover an advertised route, prior to deletion.
+     */
+    public function deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+        DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+
+    /**
+     * Deletes a virtual edge network gateway route table. A route table must not have any route table associations prior to
+     * deletion. You don't need to delete the routes in the route table first.
+     */
+    public function deleteVirtualEdgeNetworkGatewayRouteTable(
+        DeleteVirtualEdgeNetworkGatewayRouteTableRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteVirtualEdgeNetworkGatewayRouteTableResult;
+
+    /**
+     * Deletes an association between a virtual edge network gateway route table and a secondary subnet.
+     */
+    public function deleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+        DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+
+    /**
+     * Deletes one or more static routes from a virtual edge network gateway route table. You identify each route by its
+     * destination CIDR block. Route deletions are atomic: either all of the specified routes are deleted or none of them
+     * are.
+     */
+    public function deleteVirtualEdgeNetworkGatewayRoutes(
+        DeleteVirtualEdgeNetworkGatewayRoutesRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteVirtualEdgeNetworkGatewayRoutesResult;
+
+    /**
+     * Deletes a virtual edge network route server peer.
+     */
+    public function deleteVirtualEdgeNetworkRouteServerPeer(
+        DeleteVirtualEdgeNetworkRouteServerPeerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteVirtualEdgeNetworkRouteServerPeerResult;
 
     /**
      * Deletes the specified EBS volume. The volume must be in the available state (not attached to an instance). The volume
@@ -5912,6 +6177,9 @@ interface Ec2ClientInterface extends AwsClientInterface
      * and software issues. For more information, see Status checks for your instances and Troubleshoot instances with
      * failed status checks in the Amazon EC2 User Guide. Application status checks - Amazon EC2 reports application-level
      * health status for instances, indicating whether applications running on the instance are functioning properly.
+     * Performance status checks - Amazon EC2 monitors for hardware issues that affect the performance of accelerated
+     * computing instances without making the instance unreachable. Performance status checks run only on supported
+     * accelerated instance types. For more information, see Status checks for your instances in the Amazon EC2 User Guide.
      * Scheduled events - Amazon EC2 can schedule events (such as reboot, stop, or terminate) for your instances related to
      * hardware issues, software updates, or system maintenance. For more information, see Scheduled events for your
      * instances in the Amazon EC2 User Guide. Instance state - You can manage your instances from the moment you launch
@@ -7142,6 +7410,127 @@ interface Ec2ClientInterface extends AwsClientInterface
     public function describeSecondaryInterfacesPaginated(?DescribeSecondaryInterfacesRequest $input = null): Paginator;
 
     /**
+     * Describes one or more secondary network ACL associations.
+     */
+    public function describeSecondaryNetworkAclAssociations(
+        ?DescribeSecondaryNetworkAclAssociationsRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeSecondaryNetworkAclAssociationsResult;
+
+    /**
+     * Create a paginator for {@see self::describeSecondaryNetworkAclAssociations()}.
+     *
+     * @return Paginator<DescribeSecondaryNetworkAclAssociationsResult>
+     */
+    public function describeSecondaryNetworkAclAssociationsPaginated(
+        ?DescribeSecondaryNetworkAclAssociationsRequest $input = null
+    ): Paginator;
+
+    /**
+     * Wait until {@see self::describeSecondaryNetworkAclAssociations()} reports the secondary network acl association
+     * creation as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeSecondaryNetworkAclAssociations()
+     */
+    public function waitUntilSecondaryNetworkAclAssociationCreateComplete(
+        DescribeSecondaryNetworkAclAssociationsRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Wait until {@see self::describeSecondaryNetworkAclAssociations()} reports the secondary network acl association
+     * deletion as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeSecondaryNetworkAclAssociations()
+     */
+    public function waitUntilSecondaryNetworkAclAssociationDeleteComplete(
+        DescribeSecondaryNetworkAclAssociationsRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Describes the entries in your secondary network ACLs.
+     */
+    public function describeSecondaryNetworkAclEntries(
+        ?DescribeSecondaryNetworkAclEntriesRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeSecondaryNetworkAclEntriesResult;
+
+    /**
+     * Create a paginator for {@see self::describeSecondaryNetworkAclEntries()}.
+     *
+     * @return Paginator<DescribeSecondaryNetworkAclEntriesResult>
+     */
+    public function describeSecondaryNetworkAclEntriesPaginated(
+        ?DescribeSecondaryNetworkAclEntriesRequest $input = null
+    ): Paginator;
+
+    /**
+     * Describes one or more secondary network ACLs.
+     */
+    public function describeSecondaryNetworkAcls(
+        ?DescribeSecondaryNetworkAclsRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeSecondaryNetworkAclsResult;
+
+    /**
+     * Create a paginator for {@see self::describeSecondaryNetworkAcls()}.
+     *
+     * @return Paginator<DescribeSecondaryNetworkAclsResult>
+     */
+    public function describeSecondaryNetworkAclsPaginated(
+        ?DescribeSecondaryNetworkAclsRequest $input = null
+    ): Paginator;
+
+    /**
+     * Wait until {@see self::describeSecondaryNetworkAcls()} reports the secondary network acl creation as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeSecondaryNetworkAcls()
+     */
+    public function waitUntilSecondaryNetworkAclCreateComplete(
+        DescribeSecondaryNetworkAclsRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Wait until {@see self::describeSecondaryNetworkAcls()} reports the secondary network acl deletion as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeSecondaryNetworkAcls()
+     */
+    public function waitUntilSecondaryNetworkAclDeleteComplete(
+        DescribeSecondaryNetworkAclsRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
      * Describes one or more secondary networks.
      */
     public function describeSecondaryNetworks(
@@ -7998,6 +8387,296 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): Paginator;
 
     /**
+     * Describes the allowed advertisements for your virtual edge network gateways.
+     */
+    public function describeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+        ?DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayAllowedAdvertisements()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult>
+     */
+    public function describeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginated(
+        ?DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest $input = null
+    ): Paginator;
+
+    /**
+     * Describes one or more virtual edge network gateway route table associations.
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTableAssociations(
+        ?DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTableAssociations()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult>
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginated(
+        ?DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest $input = null
+    ): Paginator;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkGatewayRouteTableAssociations()} reports the virtual edge network
+     * gateway route table association creation as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkGatewayRouteTableAssociations()
+     */
+    public function waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete(
+        DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkGatewayRouteTableAssociations()} reports the virtual edge network
+     * gateway route table association deletion as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkGatewayRouteTableAssociations()
+     */
+    public function waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete(
+        DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Describes the forwarding information base (FIB) of a virtual edge network gateway route table. The FIB contains the
+     * routes that are applied to traffic. For more information about viewing all candidate routes, including routes that
+     * are filtered out of the FIB, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTableFib(
+        DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkGatewayRouteTableFibResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTableFib()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableFibResult>
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTableFibPaginated(
+        DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest $input
+    ): Paginator;
+
+    /**
+     * Describes the routing information base (RIB) of a virtual edge network gateway route table. The RIB contains all
+     * candidate routes for the route table, including static routes and routes learned from route server peers. For each
+     * route, filtered indicates whether the route is filtered out of the forwarding information base (FIB), and
+     * filteredReason indicates why. To view only the routes that are applied to traffic, use
+     * DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTableRib(
+        DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkGatewayRouteTableRibResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTableRib()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableRibResult>
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTableRibPaginated(
+        DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest $input
+    ): Paginator;
+
+    /**
+     * Describes one or more virtual edge network gateway route tables. To view the routes in a route table, use
+     * DescribeVirtualEdgeNetworkGatewayRoutes, DescribeVirtualEdgeNetworkGatewayRouteTableRib, or
+     * DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTables(
+        ?DescribeVirtualEdgeNetworkGatewayRouteTablesRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkGatewayRouteTablesResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTables()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTablesResult>
+     */
+    public function describeVirtualEdgeNetworkGatewayRouteTablesPaginated(
+        ?DescribeVirtualEdgeNetworkGatewayRouteTablesRequest $input = null
+    ): Paginator;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkGatewayRouteTables()} reports the virtual edge network gateway route
+     * table creation as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkGatewayRouteTables()
+     */
+    public function waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete(
+        DescribeVirtualEdgeNetworkGatewayRouteTablesRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkGatewayRouteTables()} reports the virtual edge network gateway route
+     * table deletion as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkGatewayRouteTables()
+     */
+    public function waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete(
+        DescribeVirtualEdgeNetworkGatewayRouteTablesRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Describes the static routes in your virtual edge network gateway route tables. This operation returns only static
+     * routes. For more information about viewing all routes in a route table, including routes learned from route server
+     * peers, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+     */
+    public function describeVirtualEdgeNetworkGatewayRoutes(
+        ?DescribeVirtualEdgeNetworkGatewayRoutesRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkGatewayRoutesResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRoutes()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRoutesResult>
+     */
+    public function describeVirtualEdgeNetworkGatewayRoutesPaginated(
+        ?DescribeVirtualEdgeNetworkGatewayRoutesRequest $input = null
+    ): Paginator;
+
+    /**
+     * Describes one or more virtual edge network gateways.
+     */
+    public function describeVirtualEdgeNetworkGateways(
+        ?DescribeVirtualEdgeNetworkGatewaysRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkGatewaysResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkGateways()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkGatewaysResult>
+     */
+    public function describeVirtualEdgeNetworkGatewaysPaginated(
+        ?DescribeVirtualEdgeNetworkGatewaysRequest $input = null
+    ): Paginator;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkGateways()} reports the virtual edge network gateway creation as
+     * complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkGateways()
+     */
+    public function waitUntilVirtualEdgeNetworkGatewayCreateComplete(
+        DescribeVirtualEdgeNetworkGatewaysRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkGateways()} reports the virtual edge network gateway deletion as
+     * complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkGateways()
+     */
+    public function waitUntilVirtualEdgeNetworkGatewayDeleteComplete(
+        DescribeVirtualEdgeNetworkGatewaysRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Describes one or more virtual edge network route server peers.
+     */
+    public function describeVirtualEdgeNetworkRouteServerPeers(
+        ?DescribeVirtualEdgeNetworkRouteServerPeersRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DescribeVirtualEdgeNetworkRouteServerPeersResult;
+
+    /**
+     * Create a paginator for {@see self::describeVirtualEdgeNetworkRouteServerPeers()}.
+     *
+     * @return Paginator<DescribeVirtualEdgeNetworkRouteServerPeersResult>
+     */
+    public function describeVirtualEdgeNetworkRouteServerPeersPaginated(
+        ?DescribeVirtualEdgeNetworkRouteServerPeersRequest $input = null
+    ): Paginator;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkRouteServerPeers()} reports the virtual edge network route server
+     * peer creation as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkRouteServerPeers()
+     */
+    public function waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete(
+        DescribeVirtualEdgeNetworkRouteServerPeersRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
+     * Wait until {@see self::describeVirtualEdgeNetworkRouteServerPeers()} reports the virtual edge network route server
+     * peer deletion as complete.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::describeVirtualEdgeNetworkRouteServerPeers()
+     */
+    public function waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete(
+        DescribeVirtualEdgeNetworkRouteServerPeersRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult;
+
+    /**
      * Describes the specified attribute of the specified volume. You can specify only one attribute at a time. For more
      * information about EBS volumes, see Amazon EBS volumes in the Amazon EBS User Guide.
      */
@@ -8589,6 +9268,31 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): DisableAwsNetworkPerformanceMetricSubscriptionResult;
 
     /**
+     * Disables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your
+     * organization in the specified Amazon Web Services Region. Call this operation from the management account or the
+     * delegated administrator for Amazon EC2. Disabling image organization path stamping stops Amazon EC2 from recording
+     * the organization path on new AMIs. AMIs that already have an organization path keep it. For more information, see
+     * Manage image organization path stamping in the Amazon EC2 User Guide.
+     */
+    public function disableAwsOrganizationsFeature(
+        DisableAwsOrganizationsFeatureRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DisableAwsOrganizationsFeatureResult;
+
+    /**
+     * Disables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the specified
+     * Amazon Web Services Region. Call this operation from the management account. You must first disable every feature of
+     * the integration with DisableAwsOrganizationsFeature. While any feature is enabled, this operation returns
+     * OperationNotPermitted. After you turn off the integration, Amazon EC2 no longer reads your organization's structure
+     * in that Region. AMIs that already have an organization path keep it. For more information, see Turn off the
+     * integration in the Amazon EC2 User Guide.
+     */
+    public function disableAwsOrganizationsManagement(
+        ?DisableAwsOrganizationsManagementRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DisableAwsOrganizationsManagementResult;
+
+    /**
      * Disables EC2 Capacity Manager for your account. This stops data ingestion and removes access to capacity analytics
      * and optimization recommendations. Previously collected data is retained but no new data will be processed.
      */
@@ -9032,6 +9736,34 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): EnableAwsNetworkPerformanceMetricSubscriptionResult;
 
     /**
+     * Enables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your
+     * organization in the specified Amazon Web Services Region. Feature enablement is per Region, so enable the feature in
+     * each Region where you want it to apply. Call this operation from the management account or the delegated
+     * administrator for Amazon EC2. You must first turn on the integration with EnableAwsOrganizationsManagement. After you
+     * enable image organization path stamping, you can see the organization path of the owning account on AMIs that
+     * accounts in your organization create in that Region. For more information, see Manage image organization path
+     * stamping in the Amazon EC2 User Guide.
+     */
+    public function enableAwsOrganizationsFeature(
+        EnableAwsOrganizationsFeatureRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): EnableAwsOrganizationsFeatureResult;
+
+    /**
+     * Enables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the specified
+     * Amazon Web Services Region. Call this operation from the management account, after you enable trusted access for the
+     * service principal organizations.ec2.amazonaws.com in Amazon Web Services Organizations. This operation creates the
+     * service-linked role AWSServiceRoleForEC2Organizations in the management account if it doesn't exist yet. No feature
+     * is enabled by default. To enable image organization path stamping in the same call, pass
+     * image-organization-path-stamping in the Features parameter. For more information, see Set up the Amazon EC2
+     * integration with Amazon Web Services Organizations in the Amazon EC2 User Guide.
+     */
+    public function enableAwsOrganizationsManagement(
+        ?EnableAwsOrganizationsManagementRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): EnableAwsOrganizationsManagementResult;
+
+    /**
      * Enables EC2 Capacity Manager for your account. This starts data ingestion for your EC2 capacity usage across
      * On-Demand, Spot, and Capacity Reservations. Initial data processing may take several hours to complete.
      */
@@ -9298,6 +10030,22 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): ExportVerifiedAccessInstanceClientConfigurationResult;
 
     /**
+     * Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails over all Multi-AZ volumes
+     * that are attached to an instance and have their active replica in the instance's Availability Zone. During a
+     * failover, EBS promotes the standby replica to the active replica. After the failover, the volume's active and standby
+     * Availability Zones are swapped. Specify either a VolumeId or an InstanceId: VolumeId: Fails over the specified
+     * volume. InstanceId: Fails over all Multi-AZ volumes that are attached to the instance and have their active replica
+     * in the instance's Availability Zone. The following attached volumes are not failed over: Volumes that are not
+     * Multi-AZ volumes. Multi-AZ volumes whose standby replica is in the instance's Availability Zone. When you specify
+     * InstanceId, all of the volumes fail over together, and the failover is crash-consistent across all of the volumes.
+     * The failover is atomic: either all of the volumes fail over, or none of them do.
+     */
+    public function failoverVolumes(
+        ?FailoverVolumesRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): FailoverVolumesResult;
+
+    /**
      * Returns the currently negotiated security parameters for an active VPN tunnel, including IKE version, DH groups,
      * encryption algorithms, and integrity algorithms.
      */
@@ -9359,6 +10107,17 @@ interface Ec2ClientInterface extends AwsClientInterface
     public function getAwsNetworkPerformanceDataPaginated(
         ?GetAwsNetworkPerformanceDataRequest $input = null
     ): Paginator;
+
+    /**
+     * Gets the state of the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your
+     * organization in the specified Amazon Web Services Region. Call this operation from the management account or the
+     * delegated administrator for Amazon EC2. For more information, see Manage image organization path stamping in the
+     * Amazon EC2 User Guide.
+     */
+    public function getAwsOrganizationsFeatureState(
+        GetAwsOrganizationsFeatureStateRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetAwsOrganizationsFeatureStateResult;
 
     /**
      * Retrieves the current configuration and status of EC2 Capacity Manager for your account, including enablement status,
@@ -11019,6 +11778,22 @@ interface Ec2ClientInterface extends AwsClientInterface
     ): ModifyRouteServerResult;
 
     /**
+     * Modifies an attribute of the specified security group. To modify the maximum number of inbound or outbound rules,
+     * specify MaxRules. If you don't specify an attribute, the request fails. Use MaxRules to set a limit for one security
+     * group that differs from your quota for inbound or outbound rules per security group. The value applies separately to
+     * IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The update is asynchronous. The operation returns
+     * maxRulesUpdate with a status of modify-in-progress. To check the result, use DescribeSecurityGroups. The update fails
+     * if the security group has more rules than the new value, or if a network interface that uses the security group would
+     * exceed its quota for security group rules per network interface. If another update is in progress, the request fails
+     * with an IncorrectState error. To remove MaxRules, use ResetSecurityGroupAttribute. For more information about
+     * MaxRules and security group quotas, see Amazon VPC quotas in the Amazon VPC User Guide.
+     */
+    public function modifySecurityGroupAttribute(
+        ModifySecurityGroupAttributeRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ModifySecurityGroupAttributeResult;
+
+    /**
      * Modifies the rules of a security group.
      */
     public function modifySecurityGroupRules(
@@ -11513,9 +12288,9 @@ interface Ec2ClientInterface extends AwsClientInterface
      * advertised. Amazon Web Services verifies that you own the address range and are authorized to advertise it. You must
      * ensure that the address range is registered to you and that you created an RPKI ROA to authorize Amazon ASNs 16509
      * and 14618 to advertise the address range. For the Amazon Web Services GovCloud (US) Regions, authorize only ASN 8987.
-     * For the Amazon Web Services European Sovereign Cloud, authorize ASNs 16509 and 214101. For more information, see
-     * Bring your own IP addresses (BYOIP) in the Amazon EC2 User Guide. Provisioning an address range is an asynchronous
-     * operation, so the call returns immediately, but the address range is not ready to use until its status changes from
+     * For the Amazon Web Services European Sovereign Cloud, authorize only ASN 214101. For more information, see Bring your
+     * own IP addresses (BYOIP) in the Amazon EC2 User Guide. Provisioning an address range is an asynchronous operation, so
+     * the call returns immediately, but the address range is not ready to use until its status changes from
      * pending-provision to provisioned. For more information, see Onboard your address range.
      */
     public function provisionByoipCidr(
@@ -11709,6 +12484,17 @@ interface Ec2ClientInterface extends AwsClientInterface
         RejectTransitGatewayPeeringAttachmentRequest $input,
         ?RequestOverrideConfig $overrides = null
     ): RejectTransitGatewayPeeringAttachmentResult;
+
+    /**
+     * Rejects an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit
+     * gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon
+     * Web Services RAM). The attachment must be in the pendingAcceptance state. To accept the attachment, use
+     * AcceptTransitGatewaySseConnectAttachment.
+     */
+    public function rejectTransitGatewaySseConnectAttachment(
+        RejectTransitGatewaySseConnectAttachmentRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): RejectTransitGatewaySseConnectAttachmentResult;
 
     /**
      * Rejects a request to attach a VPC to a transit gateway. The VPC attachment must be in the pendingAcceptance state.
@@ -11969,6 +12755,19 @@ interface Ec2ClientInterface extends AwsClientInterface
         ResetNetworkInterfaceAttributeRequest $input,
         ?RequestOverrideConfig $overrides = null
     ): Unit;
+
+    /**
+     * Resets an attribute of the specified security group to its default value. To reset MaxRules and use your
+     * account-level quota for inbound or outbound rules per security group, specify maxRules for Attribute. The reset is
+     * asynchronous. To check the result, use DescribeSecurityGroups. The reset fails if the security group has more rules
+     * than that quota, or if a network interface that uses the security group would exceed one of its security group
+     * quotas. If another update is in progress, the request fails with an IncorrectState error. For more information about
+     * MaxRules and security group quotas, see Amazon VPC quotas in the Amazon VPC User Guide.
+     */
+    public function resetSecurityGroupAttribute(
+        ResetSecurityGroupAttributeRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ResetSecurityGroupAttributeResult;
 
     /**
      * Resets permission settings for the specified snapshot. For more information about modifying snapshot permissions, see

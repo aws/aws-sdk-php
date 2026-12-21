@@ -27,8 +27,8 @@ final class ListTagsRequest implements SerializableStructInterface
     private static Schema $SCHEMA_RESOURCE;
 
     /**
-     * @param ?string $resource The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to
-     *        function aliases or versions.
+     * @param ?string $resource The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or
+     *        aliases, for example function versions or function aliases.
      */
     public function __construct(
         public readonly ?string $resource = null

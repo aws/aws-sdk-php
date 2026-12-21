@@ -106,6 +106,16 @@ final class DescribeSecondarySubnetsOperation implements OperationInterface
                                 'matcher' => [
                                     'output' => [
                                         'path' => 'SecondarySubnets[].State',
+                                        'expected' => 'create-failed',
+                                        'comparator' => 'anyStringEquals'
+                                    ]
+                                ]
+                            ],
+                            [
+                                'state' => 'failure',
+                                'matcher' => [
+                                    'output' => [
+                                        'path' => 'SecondarySubnets[].State',
                                         'expected' => 'delete-failed',
                                         'comparator' => 'anyStringEquals'
                                     ]

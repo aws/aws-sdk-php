@@ -28,7 +28,8 @@ final class UntagResourceRequest implements SerializableStructInterface
     private static Schema $SCHEMA_TAG_KEYS;
 
     /**
-     * @param ?string $resource The resource's Amazon Resource Name (ARN).
+     * @param ?string $resource The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from
+     *        versions or aliases, for example function versions or function aliases.
      * @param list<string>|null $tagKeys
      */
     public function __construct(

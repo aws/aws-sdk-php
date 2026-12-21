@@ -38,6 +38,11 @@ final class IpamPoolAwsService implements EnumInterface
         return self::$known['global-services'] ??= new self('global-services');
     }
 
+    public static function virtual_edge_network(): self
+    {
+        return self::$known['virtual-edge-network'] ??= new self('virtual-edge-network');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -53,6 +58,7 @@ final class IpamPoolAwsService implements EnumInterface
         return match ($value) {
             'ec2' => self::$known['ec2'] ??= new self('ec2'),
             'global-services' => self::$known['global-services'] ??= new self('global-services'),
+            'virtual-edge-network' => self::$known['virtual-edge-network'] ??= new self('virtual-edge-network'),
             default => new self($value),
         };
     }
@@ -64,7 +70,7 @@ final class IpamPoolAwsService implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::ec2(), self::global_services()];
+        return [self::ec2(), self::global_services(), self::virtual_edge_network()];
     }
 
     public function getValue(): string

@@ -22,7 +22,10 @@ use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
 /**
- * Updates contact list metadata. This operation does a complete replacement.
+ * Updates contact list metadata. The request replaces the description and the topics of the contact list. If you don't
+ * specify Description or Topics, Amazon SES API v2 removes it from the contact list. The contact attributes schema
+ * changes only if you specify AttributesSchema. The request fails if it removes a topic that a configuration set uses
+ * in its ContactListOptions, or if it specifies a different SubscriptionManagement value for an existing topic.
  */
 final class UpdateContactListOperation implements OperationInterface
 {

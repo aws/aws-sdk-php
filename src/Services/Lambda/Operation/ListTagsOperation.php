@@ -22,8 +22,8 @@ use Smithy\Core\Shape\OperationInterface;
 use Smithy\Core\Shape\ShapeType;
 
 /**
- * Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with
- * GetFunction.
+ * Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network
+ * connector, customer-managed runtime, or layer. You can also view function tags with GetFunction.
  */
 final class ListTagsOperation implements OperationInterface
 {

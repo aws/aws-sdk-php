@@ -42,10 +42,13 @@ final class SecondaryInterface implements SerializableStructInterface
     private static Schema $SCHEMA_SOURCE_DEST_CHECK;
     private static Schema $SCHEMA_STATUS;
     private static Schema $SCHEMA_TAGS;
+    private static Schema $SCHEMA_IPV6_ADDRESSES;
+    private static Schema $SCHEMA_VLAN_MODE;
 
     public readonly ?SecondaryInterfaceType $secondaryInterfaceType;
     public readonly ?SecondaryNetworkType $secondaryNetworkType;
     public readonly ?SecondaryInterfaceStatus $status;
+    public readonly ?SecondaryInterfaceVlanMode $vlanMode;
 
     /**
      * @param ?string $availabilityZone The Availability Zone of the secondary interface.
@@ -63,6 +66,9 @@ final class SecondaryInterface implements SerializableStructInterface
      * @param ?bool $sourceDestCheck Indicates whether source/destination checking is enabled.
      * @param ?SecondaryInterfaceStatus $status The status of the secondary interface.
      * @param list<\Aws\Services\Ec2\Shape\Tag>|null $tags
+     * @param list<\Aws\Services\Ec2\Shape\SecondaryInterfaceIpv6Address>|null $ipv6Addresses
+     * @param ?SecondaryInterfaceVlanMode $vlanMode The VLAN mode of the secondary interface. This value is returned only
+     *        for secondary interfaces in virtual-edge secondary networks.
      */
     public function __construct(
         public readonly ?string $availabilityZone = null,
@@ -79,11 +85,14 @@ final class SecondaryInterface implements SerializableStructInterface
         SecondaryNetworkType|string|null $secondaryNetworkType = null,
         public readonly ?bool $sourceDestCheck = null,
         SecondaryInterfaceStatus|string|null $status = null,
-        public readonly ?array $tags = null
+        public readonly ?array $tags = null,
+        public readonly ?array $ipv6Addresses = null,
+        SecondaryInterfaceVlanMode|string|null $vlanMode = null
     ) {
         $this->secondaryInterfaceType = $secondaryInterfaceType === null || $secondaryInterfaceType instanceof SecondaryInterfaceType ? $secondaryInterfaceType : SecondaryInterfaceType::fromValue($secondaryInterfaceType);
         $this->secondaryNetworkType = $secondaryNetworkType === null || $secondaryNetworkType instanceof SecondaryNetworkType ? $secondaryNetworkType : SecondaryNetworkType::fromValue($secondaryNetworkType);
         $this->status = $status === null || $status instanceof SecondaryInterfaceStatus ? $status : SecondaryInterfaceStatus::fromValue($status);
+        $this->vlanMode = $vlanMode === null || $vlanMode instanceof SecondaryInterfaceVlanMode ? $vlanMode : SecondaryInterfaceVlanMode::fromValue($vlanMode);
     }
 
     /**
@@ -111,6 +120,8 @@ final class SecondaryInterface implements SerializableStructInterface
         self::$SCHEMA_SOURCE_DEST_CHECK = $m[12];
         self::$SCHEMA_STATUS = $m[13];
         self::$SCHEMA_TAGS = $m[14];
+        self::$SCHEMA_IPV6_ADDRESSES = $m[15];
+        self::$SCHEMA_VLAN_MODE = $m[16];
         return self::$SCHEMA = $s;
     }
 
@@ -184,6 +195,12 @@ final class SecondaryInterface implements SerializableStructInterface
         if (isset($this->tags)) {
             $serializer->serializeList(self::$SCHEMA_TAGS, $this->tags, 14);
         }
+        if (isset($this->ipv6Addresses)) {
+            $serializer->serializeList(self::$SCHEMA_IPV6_ADDRESSES, $this->ipv6Addresses, 15);
+        }
+        if (isset($this->vlanMode)) {
+            $serializer->serializeString(self::$SCHEMA_VLAN_MODE, $this->vlanMode->value, 16);
+        }
     }
 
     /**
@@ -207,6 +224,8 @@ final class SecondaryInterface implements SerializableStructInterface
             12 => $this->sourceDestCheck,
             13 => $this->status,
             14 => $this->tags,
+            15 => $this->ipv6Addresses,
+            16 => $this->vlanMode,
             default => null,
         };
     }
@@ -231,7 +250,9 @@ final class SecondaryInterface implements SerializableStructInterface
             $this->secondaryNetworkType,
             $this->sourceDestCheck,
             $this->status,
-            $this->tags
+            $this->tags,
+            $this->ipv6Addresses,
+            $this->vlanMode
         ];
         $members[$member->memberIndex] = $value;
 

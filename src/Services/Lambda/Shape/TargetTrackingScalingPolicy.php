@@ -35,7 +35,9 @@ final class TargetTrackingScalingPolicy implements SerializableStructInterface
 
     /**
      * @param ?CapacityProviderPredefinedMetricType $predefinedMetricType The predefined metric type to track for scaling
-     *        decisions.
+     *        decisions. Use LambdaCapacityProviderAverageCPUUtilization to scale on the average CPU utilization of compute
+     *        instances, or LambdaCapacityProviderAverageGPUUtilization to scale on the average GPU utilization of GPU
+     * instances.
      * @param ?float $targetValue The target value for the metric that the scaling policy attempts to maintain through
      *        scaling actions.
      */

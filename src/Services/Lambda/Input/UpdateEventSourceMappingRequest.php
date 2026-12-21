@@ -74,11 +74,10 @@ final class UpdateEventSourceMappingRequest implements SerializableStructInterfa
      * Streams
      *        – Default 100. Max 10,000. Amazon Simple Queue Service – Default 10. For standard queues the max is
      * 10,000. For
-     *        FIFO queues the max is 10. Amazon Managed Streaming for Apache Kafka – Default 100. Max 10,000. Self-managed
-     * Apache
-     *        Kafka – Default 100. Max 10,000. Amazon MQ (ActiveMQ and RabbitMQ) – Default 100. Max 10,000. DocumentDB
-     * –
-     *        Default 100. Max 10,000.
+     *        FIFO queues, the max is 10,000 if the event source mapping uses provisioned mode. Otherwise, the max is 10.
+     * Amazon
+     *        Managed Streaming for Apache Kafka – Default 100. Max 10,000. Self-managed Apache Kafka – Default 100. Max
+     *        10,000. Amazon MQ (ActiveMQ and RabbitMQ) – Default 100. Max 10,000. DocumentDB – Default 100. Max 10,000.
      * @param ?FilterCriteria $filterCriteria An object that defines the filter criteria that determine whether Lambda
      *        should process an event. For more information, see Lambda event filtering.
      * @param ?string $kMSKeyArn The ARN of the Key Management Service (KMS) customer managed key that Lambda uses to
@@ -103,9 +102,11 @@ final class UpdateEventSourceMappingRequest implements SerializableStructInterfa
      *        default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB,
      * and
      *        Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set
-     *        MaximumBatchingWindowInSeconds to at least 1. Not supported for Kafka event source mappings when
-     * ConsumptionMode is
-     *        Queue.
+     *        MaximumBatchingWindowInSeconds to at least 1. For Amazon SQS FIFO queues, you can set a batching window
+     * greater than
+     *        0 seconds only if the event source mapping uses provisioned mode. Not supported for Kafka event source
+     * mappings when
+     *        ConsumptionMode is Queue.
      * @param ?int $parallelizationFactor (Kinesis and DynamoDB Streams only) The number of batches to process from each
      *        shard concurrently.
      * @param ?DestinationConfig $destinationConfig (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) A

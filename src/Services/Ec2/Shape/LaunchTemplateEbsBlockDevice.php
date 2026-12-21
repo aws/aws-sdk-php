@@ -37,6 +37,7 @@ final class LaunchTemplateEbsBlockDevice implements SerializableStructInterface
     private static Schema $SCHEMA_THROUGHPUT;
     private static Schema $SCHEMA_VOLUME_INITIALIZATION_RATE;
     private static Schema $SCHEMA_EBS_CARD_INDEX;
+    private static Schema $SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION;
 
     public readonly ?VolumeType $volumeType;
 
@@ -56,6 +57,8 @@ final class LaunchTemplateEbsBlockDevice implements SerializableStructInterface
      *        null.
      * @param ?int $ebsCardIndex The index of the EBS card. Some instance types support multiple EBS cards. The default EBS
      *        card index is 0.
+     * @param ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration The Multi-Availability Zone
+     *        configuration of the volume. Returned only for Multi-Availability Zone volumes.
      */
     public function __construct(
         public readonly ?bool $encrypted = null,
@@ -67,7 +70,8 @@ final class LaunchTemplateEbsBlockDevice implements SerializableStructInterface
         VolumeType|string|null $volumeType = null,
         public readonly ?int $throughput = null,
         public readonly ?int $volumeInitializationRate = null,
-        public readonly ?int $ebsCardIndex = null
+        public readonly ?int $ebsCardIndex = null,
+        public readonly ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration = null
     ) {
         $this->volumeType = $volumeType === null || $volumeType instanceof VolumeType ? $volumeType : VolumeType::fromValue($volumeType);
     }
@@ -92,6 +96,7 @@ final class LaunchTemplateEbsBlockDevice implements SerializableStructInterface
         self::$SCHEMA_THROUGHPUT = $m[7];
         self::$SCHEMA_VOLUME_INITIALIZATION_RATE = $m[8];
         self::$SCHEMA_EBS_CARD_INDEX = $m[9];
+        self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION = $m[10];
         return self::$SCHEMA = $s;
     }
 
@@ -150,6 +155,9 @@ final class LaunchTemplateEbsBlockDevice implements SerializableStructInterface
         if (isset($this->ebsCardIndex)) {
             $serializer->serializeInteger(self::$SCHEMA_EBS_CARD_INDEX, $this->ebsCardIndex, 9);
         }
+        if (isset($this->multiAvailabilityZoneConfiguration)) {
+            $serializer->serializeStruct(self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION, $this->multiAvailabilityZoneConfiguration, 10);
+        }
     }
 
     /**
@@ -168,6 +176,7 @@ final class LaunchTemplateEbsBlockDevice implements SerializableStructInterface
             7 => $this->throughput,
             8 => $this->volumeInitializationRate,
             9 => $this->ebsCardIndex,
+            10 => $this->multiAvailabilityZoneConfiguration,
             default => null,
         };
     }
@@ -187,7 +196,8 @@ final class LaunchTemplateEbsBlockDevice implements SerializableStructInterface
             $this->volumeType,
             $this->throughput,
             $this->volumeInitializationRate,
-            $this->ebsCardIndex
+            $this->ebsCardIndex,
+            $this->multiAvailabilityZoneConfiguration
         ];
         $members[$member->memberIndex] = $value;
 

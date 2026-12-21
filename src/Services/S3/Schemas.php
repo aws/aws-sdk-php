@@ -24,6 +24,7 @@ use Aws\Services\S3\Exception\InvalidWriteOffsetException;
 use Aws\Services\S3\Exception\NoSuchAnnotationException;
 use Aws\Services\S3\Exception\NoSuchBucketException;
 use Aws\Services\S3\Exception\NoSuchKeyException;
+use Aws\Services\S3\Exception\NoSuchPartException;
 use Aws\Services\S3\Exception\NoSuchUploadException;
 use Aws\Services\S3\Exception\NotFoundException;
 use Aws\Services\S3\Exception\ObjectAlreadyInActiveTierErrorException;
@@ -63,6 +64,7 @@ use Aws\Services\S3\Input\GetBucketAccelerateConfigurationRequest;
 use Aws\Services\S3\Input\GetBucketAclRequest;
 use Aws\Services\S3\Input\GetBucketAnalyticsConfigurationRequest;
 use Aws\Services\S3\Input\GetBucketCorsRequest;
+use Aws\Services\S3\Input\GetBucketDefaultStorageClassRequest;
 use Aws\Services\S3\Input\GetBucketEncryptionRequest;
 use Aws\Services\S3\Input\GetBucketIntelligentTieringConfigurationRequest;
 use Aws\Services\S3\Input\GetBucketInventoryConfigurationRequest;
@@ -90,6 +92,7 @@ use Aws\Services\S3\Input\GetObjectRequest;
 use Aws\Services\S3\Input\GetObjectRetentionRequest;
 use Aws\Services\S3\Input\GetObjectTaggingRequest;
 use Aws\Services\S3\Input\GetObjectTorrentRequest;
+use Aws\Services\S3\Input\GetPartRequest;
 use Aws\Services\S3\Input\GetPublicAccessBlockRequest;
 use Aws\Services\S3\Input\HeadBucketRequest;
 use Aws\Services\S3\Input\HeadObjectRequest;
@@ -110,6 +113,7 @@ use Aws\Services\S3\Input\PutBucketAccelerateConfigurationRequest;
 use Aws\Services\S3\Input\PutBucketAclRequest;
 use Aws\Services\S3\Input\PutBucketAnalyticsConfigurationRequest;
 use Aws\Services\S3\Input\PutBucketCorsRequest;
+use Aws\Services\S3\Input\PutBucketDefaultStorageClassRequest;
 use Aws\Services\S3\Input\PutBucketEncryptionRequest;
 use Aws\Services\S3\Input\PutBucketIntelligentTieringConfigurationRequest;
 use Aws\Services\S3\Input\PutBucketInventoryConfigurationRequest;
@@ -157,6 +161,7 @@ use Aws\Services\S3\Output\GetBucketAccelerateConfigurationOutput;
 use Aws\Services\S3\Output\GetBucketAclOutput;
 use Aws\Services\S3\Output\GetBucketAnalyticsConfigurationOutput;
 use Aws\Services\S3\Output\GetBucketCorsOutput;
+use Aws\Services\S3\Output\GetBucketDefaultStorageClassOutput;
 use Aws\Services\S3\Output\GetBucketEncryptionOutput;
 use Aws\Services\S3\Output\GetBucketIntelligentTieringConfigurationOutput;
 use Aws\Services\S3\Output\GetBucketInventoryConfigurationOutput;
@@ -183,6 +188,7 @@ use Aws\Services\S3\Output\GetObjectOutput;
 use Aws\Services\S3\Output\GetObjectRetentionOutput;
 use Aws\Services\S3\Output\GetObjectTaggingOutput;
 use Aws\Services\S3\Output\GetObjectTorrentOutput;
+use Aws\Services\S3\Output\GetPartOutput;
 use Aws\Services\S3\Output\GetPublicAccessBlockOutput;
 use Aws\Services\S3\Output\HeadBucketOutput;
 use Aws\Services\S3\Output\HeadObjectOutput;
@@ -236,6 +242,7 @@ use Aws\Services\S3\Shape\Bucket;
 use Aws\Services\S3\Shape\BucketAbacStatus;
 use Aws\Services\S3\Shape\BucketAccelerateStatus;
 use Aws\Services\S3\Shape\BucketCannedACL;
+use Aws\Services\S3\Shape\BucketDefaultStorageClass;
 use Aws\Services\S3\Shape\BucketInfo;
 use Aws\Services\S3\Shape\BucketLifecycleConfiguration;
 use Aws\Services\S3\Shape\BucketLocationConstraint;
@@ -263,6 +270,7 @@ use Aws\Services\S3\Shape\CopyPartResult;
 use Aws\Services\S3\Shape\CreateBucketConfiguration;
 use Aws\Services\S3\Shape\DataRedundancy;
 use Aws\Services\S3\Shape\DefaultRetention;
+use Aws\Services\S3\Shape\DefaultStorageClassConfiguration;
 use Aws\Services\S3\Shape\Delete;
 use Aws\Services\S3\Shape\DeleteMarkerEntry;
 use Aws\Services\S3\Shape\DeleteMarkerReplication;
@@ -346,6 +354,7 @@ use Aws\Services\S3\Shape\MetricsConfiguration;
 use Aws\Services\S3\Shape\MetricsFilter;
 use Aws\Services\S3\Shape\MetricsStatus;
 use Aws\Services\S3\Shape\MultipartUpload;
+use Aws\Services\S3\Shape\MultipartUploadStatus;
 use Aws\Services\S3\Shape\NoncurrentVersionExpiration;
 use Aws\Services\S3\Shape\NoncurrentVersionTransition;
 use Aws\Services\S3\Shape\NotificationConfigurationFilter;
@@ -519,6 +528,7 @@ final class Schemas
     public static Schema $CreateSessionOutput;
     public static Schema $CreateSessionRequest;
     public static Schema $DefaultRetention;
+    public static Schema $DefaultStorageClassConfiguration;
     public static Schema $Delete;
     public static Schema $DeleteBucketAnalyticsConfigurationRequest;
     public static Schema $DeleteBucketCorsRequest;
@@ -570,6 +580,8 @@ final class Schemas
     public static Schema $GetBucketAnalyticsConfigurationRequest;
     public static Schema $GetBucketCorsOutput;
     public static Schema $GetBucketCorsRequest;
+    public static Schema $GetBucketDefaultStorageClassOutput;
+    public static Schema $GetBucketDefaultStorageClassRequest;
     public static Schema $GetBucketEncryptionOutput;
     public static Schema $GetBucketEncryptionRequest;
     public static Schema $GetBucketIntelligentTieringConfigurationOutput;
@@ -626,6 +638,8 @@ final class Schemas
     public static Schema $GetObjectTaggingRequest;
     public static Schema $GetObjectTorrentOutput;
     public static Schema $GetObjectTorrentRequest;
+    public static Schema $GetPartOutput;
+    public static Schema $GetPartRequest;
     public static Schema $GetPublicAccessBlockOutput;
     public static Schema $GetPublicAccessBlockRequest;
     public static Schema $GlacierJobParameters;
@@ -705,6 +719,7 @@ final class Schemas
     public static Schema $NoSuchAnnotationException;
     public static Schema $NoSuchBucketException;
     public static Schema $NoSuchKeyException;
+    public static Schema $NoSuchPartException;
     public static Schema $NoSuchUploadException;
     public static Schema $NoncurrentVersionExpiration;
     public static Schema $NoncurrentVersionTransition;
@@ -738,6 +753,7 @@ final class Schemas
     public static Schema $PutBucketAclRequest;
     public static Schema $PutBucketAnalyticsConfigurationRequest;
     public static Schema $PutBucketCorsRequest;
+    public static Schema $PutBucketDefaultStorageClassRequest;
     public static Schema $PutBucketEncryptionRequest;
     public static Schema $PutBucketIntelligentTieringConfigurationRequest;
     public static Schema $PutBucketInventoryConfigurationRequest;
@@ -846,6 +862,7 @@ final class Schemas
     public static Schema $BucketAbacStatus;
     public static Schema $BucketAccelerateStatus;
     public static Schema $BucketCannedACL;
+    public static Schema $BucketDefaultStorageClass;
     public static Schema $BucketLocationConstraint;
     public static Schema $BucketLogsPermission;
     public static Schema $BucketNamespace;
@@ -879,6 +896,7 @@ final class Schemas
     public static Schema $MFADeleteStatus;
     public static Schema $MetadataDirective;
     public static Schema $MetricsStatus;
+    public static Schema $MultipartUploadStatus;
     public static Schema $ObjectAttributes;
     public static Schema $ObjectCannedACL;
     public static Schema $ObjectLockEnabled;
@@ -1997,6 +2015,22 @@ final class Schemas
         );
     }
 
+    public static function defaultStorageClassConfiguration(): Schema
+    {
+        if (isset(self::$DefaultStorageClassConfiguration)) {
+            return self::$DefaultStorageClassConfiguration;
+        }
+
+        return self::$DefaultStorageClassConfiguration = new Schema(
+            id: 'com.amazonaws.s3#DefaultStorageClassConfiguration',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.s3#DefaultStorageClassConfiguration$DefaultStorageClass', type: ShapeType::Enum, memberName: 'DefaultStorageClass', memberIndex: 0, traits: [14 => true], targetClass: BucketDefaultStorageClass::class)
+            ], traits: [0 => 'DefaultStorageClassConfiguration'],
+            targetClass: DefaultStorageClassConfiguration::class
+        );
+    }
+
     public static function delete(): Schema
     {
         if (isset(self::$Delete)) {
@@ -2890,6 +2924,39 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.s3#GetBucketCorsRequest$ExpectedBucketOwner', type: ShapeType::String_, memberName: 'ExpectedBucketOwner', memberIndex: 1, traits: [5 => 'x-amz-expected-bucket-owner'])
             ],
             targetClass: GetBucketCorsRequest::class
+        );
+    }
+
+    public static function getBucketDefaultStorageClassOutput(): Schema
+    {
+        if (isset(self::$GetBucketDefaultStorageClassOutput)) {
+            return self::$GetBucketDefaultStorageClassOutput;
+        }
+
+        return self::$GetBucketDefaultStorageClassOutput = new Schema(
+            id: 'com.amazonaws.s3#GetBucketDefaultStorageClassOutput',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.s3#GetBucketDefaultStorageClassOutput$DefaultStorageClassConfiguration', type: ShapeType::Structure, memberName: 'DefaultStorageClassConfiguration', memberIndex: 0, members: self::defaultStorageClassConfiguration()->getMembers(), traits: [7 => true], targetClass: DefaultStorageClassConfiguration::class)
+            ],
+            targetClass: GetBucketDefaultStorageClassOutput::class
+        );
+    }
+
+    public static function getBucketDefaultStorageClassRequest(): Schema
+    {
+        if (isset(self::$GetBucketDefaultStorageClassRequest)) {
+            return self::$GetBucketDefaultStorageClassRequest;
+        }
+
+        return self::$GetBucketDefaultStorageClassRequest = new Schema(
+            id: 'com.amazonaws.s3#GetBucketDefaultStorageClassRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.s3#GetBucketDefaultStorageClassRequest$Bucket', type: ShapeType::String_, memberName: 'Bucket', memberIndex: 0, traits: [6 => true, 14 => true], directTraitsById: ['smithy.rules#contextParam' => ['name' => 'Bucket']]),
+                new Schema(id: 'com.amazonaws.s3#GetBucketDefaultStorageClassRequest$ExpectedBucketOwner', type: ShapeType::String_, memberName: 'ExpectedBucketOwner', memberIndex: 1, traits: [5 => 'x-amz-expected-bucket-owner'])
+            ],
+            targetClass: GetBucketDefaultStorageClassRequest::class
         );
     }
 
@@ -3950,6 +4017,66 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.s3#GetObjectTorrentRequest$ExpectedBucketOwner', type: ShapeType::String_, memberName: 'ExpectedBucketOwner', memberIndex: 3, traits: [5 => 'x-amz-expected-bucket-owner'])
             ],
             targetClass: GetObjectTorrentRequest::class
+        );
+    }
+
+    public static function getPartOutput(): Schema
+    {
+        if (isset(self::$GetPartOutput)) {
+            return self::$GetPartOutput;
+        }
+
+        return self::$GetPartOutput = new Schema(
+            id: 'com.amazonaws.s3#GetPartOutput',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$Body', type: ShapeType::Blob, memberName: 'Body', memberIndex: 0, traits: [7 => true, 16 => true]),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$AcceptRanges', type: ShapeType::String_, memberName: 'AcceptRanges', memberIndex: 1, traits: [5 => 'accept-ranges']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ContentLength', type: ShapeType::Long, memberName: 'ContentLength', memberIndex: 2, traits: [5 => 'Content-Length']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ETag', type: ShapeType::String_, memberName: 'ETag', memberIndex: 3, traits: [5 => 'ETag']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$MultipartUploadStatus', type: ShapeType::Enum, memberName: 'MultipartUploadStatus', memberIndex: 4, traits: [5 => 'x-amz-multipart-upload-status'], targetClass: MultipartUploadStatus::class),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumCRC32', type: ShapeType::String_, memberName: 'ChecksumCRC32', memberIndex: 5, traits: [5 => 'x-amz-checksum-crc32']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumCRC32C', type: ShapeType::String_, memberName: 'ChecksumCRC32C', memberIndex: 6, traits: [5 => 'x-amz-checksum-crc32c']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumCRC64NVME', type: ShapeType::String_, memberName: 'ChecksumCRC64NVME', memberIndex: 7, traits: [5 => 'x-amz-checksum-crc64nvme']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumSHA1', type: ShapeType::String_, memberName: 'ChecksumSHA1', memberIndex: 8, traits: [5 => 'x-amz-checksum-sha1']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumSHA256', type: ShapeType::String_, memberName: 'ChecksumSHA256', memberIndex: 9, traits: [5 => 'x-amz-checksum-sha256']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumSHA512', type: ShapeType::String_, memberName: 'ChecksumSHA512', memberIndex: 10, traits: [5 => 'x-amz-checksum-sha512']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumMD5', type: ShapeType::String_, memberName: 'ChecksumMD5', memberIndex: 11, traits: [5 => 'x-amz-checksum-md5']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumXXHASH64', type: ShapeType::String_, memberName: 'ChecksumXXHASH64', memberIndex: 12, traits: [5 => 'x-amz-checksum-xxhash64']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumXXHASH3', type: ShapeType::String_, memberName: 'ChecksumXXHASH3', memberIndex: 13, traits: [5 => 'x-amz-checksum-xxhash3']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ChecksumXXHASH128', type: ShapeType::String_, memberName: 'ChecksumXXHASH128', memberIndex: 14, traits: [5 => 'x-amz-checksum-xxhash128']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$VersionId', type: ShapeType::String_, memberName: 'VersionId', memberIndex: 15, traits: [5 => 'x-amz-version-id']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ContentRange', type: ShapeType::String_, memberName: 'ContentRange', memberIndex: 16, traits: [5 => 'Content-Range']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$ServerSideEncryption', type: ShapeType::Enum, memberName: 'ServerSideEncryption', memberIndex: 17, traits: [5 => 'x-amz-server-side-encryption'], targetClass: ServerSideEncryption::class),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$SSEKMSKeyId', type: ShapeType::String_, memberName: 'SSEKMSKeyId', memberIndex: 18, traits: [5 => 'x-amz-server-side-encryption-aws-kms-key-id', 20 => true]),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$BucketKeyEnabled', type: ShapeType::Boolean, memberName: 'BucketKeyEnabled', memberIndex: 19, traits: [5 => 'x-amz-server-side-encryption-bucket-key-enabled']),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$StorageClass', type: ShapeType::Enum, memberName: 'StorageClass', memberIndex: 20, traits: [5 => 'x-amz-storage-class'], targetClass: StorageClass::class),
+                new Schema(id: 'com.amazonaws.s3#GetPartOutput$RequestCharged', type: ShapeType::Enum, memberName: 'RequestCharged', memberIndex: 21, traits: [5 => 'x-amz-request-charged'], targetClass: RequestCharged::class)
+            ],
+            targetClass: GetPartOutput::class
+        );
+    }
+
+    public static function getPartRequest(): Schema
+    {
+        if (isset(self::$GetPartRequest)) {
+            return self::$GetPartRequest;
+        }
+
+        return self::$GetPartRequest = new Schema(
+            id: 'com.amazonaws.s3#GetPartRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$Bucket', type: ShapeType::String_, memberName: 'Bucket', memberIndex: 0, traits: [6 => true, 14 => true], directTraitsById: ['smithy.rules#contextParam' => ['name' => 'Bucket']]),
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$Key', type: ShapeType::String_, memberName: 'Key', memberIndex: 1, traits: [6 => true, 14 => true], directTraitsById: ['smithy.rules#contextParam' => ['name' => 'Key']]),
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$UploadId', type: ShapeType::String_, memberName: 'UploadId', memberIndex: 2, traits: [9 => 'uploadId', 14 => true]),
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$PartNumber', type: ShapeType::Integer, memberName: 'PartNumber', memberIndex: 3, traits: [9 => 'partNumber', 14 => true]),
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$Range', type: ShapeType::String_, memberName: 'Range', memberIndex: 4, traits: [5 => 'Range']),
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$RequestPayer', type: ShapeType::Enum, memberName: 'RequestPayer', memberIndex: 5, traits: [5 => 'x-amz-request-payer'], targetClass: RequestPayer::class),
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$ExpectedBucketOwner', type: ShapeType::String_, memberName: 'ExpectedBucketOwner', memberIndex: 6, traits: [5 => 'x-amz-expected-bucket-owner']),
+                new Schema(id: 'com.amazonaws.s3#GetPartRequest$ChecksumMode', type: ShapeType::Enum, memberName: 'ChecksumMode', memberIndex: 7, traits: [5 => 'x-amz-checksum-mode'], targetClass: ChecksumMode::class)
+            ],
+            targetClass: GetPartRequest::class
         );
     }
 
@@ -5512,6 +5639,21 @@ final class Schemas
         );
     }
 
+    public static function noSuchPartException(): Schema
+    {
+        if (isset(self::$NoSuchPartException)) {
+            return self::$NoSuchPartException;
+        }
+
+        return self::$NoSuchPartException = new Schema(
+            id: 'com.amazonaws.s3#NoSuchPart',
+            type: ShapeType::Structure,
+            members: [
+            ], traits: [23 => 'client'],
+            targetClass: NoSuchPartException::class
+        );
+    }
+
     public static function noSuchUploadException(): Schema
     {
         if (isset(self::$NoSuchUploadException)) {
@@ -6119,6 +6261,26 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.s3#PutBucketCorsRequest$ExpectedBucketOwner', type: ShapeType::String_, memberName: 'ExpectedBucketOwner', memberIndex: 4, traits: [5 => 'x-amz-expected-bucket-owner'])
             ],
             targetClass: PutBucketCorsRequest::class
+        );
+    }
+
+    public static function putBucketDefaultStorageClassRequest(): Schema
+    {
+        if (isset(self::$PutBucketDefaultStorageClassRequest)) {
+            return self::$PutBucketDefaultStorageClassRequest;
+        }
+
+        return self::$PutBucketDefaultStorageClassRequest = new Schema(
+            id: 'com.amazonaws.s3#PutBucketDefaultStorageClassRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.s3#PutBucketDefaultStorageClassRequest$Bucket', type: ShapeType::String_, memberName: 'Bucket', memberIndex: 0, traits: [6 => true, 14 => true], directTraitsById: ['smithy.rules#contextParam' => ['name' => 'Bucket']]),
+                new Schema(id: 'com.amazonaws.s3#PutBucketDefaultStorageClassRequest$DefaultStorageClassConfiguration', type: ShapeType::Structure, memberName: 'DefaultStorageClassConfiguration', memberIndex: 1, members: self::defaultStorageClassConfiguration()->getMembers(), traits: [0 => 'DefaultStorageClassConfiguration', 7 => true, 14 => true], targetClass: DefaultStorageClassConfiguration::class),
+                new Schema(id: 'com.amazonaws.s3#PutBucketDefaultStorageClassRequest$ContentMD5', type: ShapeType::String_, memberName: 'ContentMD5', memberIndex: 2, traits: [5 => 'Content-MD5']),
+                new Schema(id: 'com.amazonaws.s3#PutBucketDefaultStorageClassRequest$ChecksumAlgorithm', type: ShapeType::Enum, memberName: 'ChecksumAlgorithm', memberIndex: 3, traits: [5 => 'x-amz-sdk-checksum-algorithm'], targetClass: ChecksumAlgorithm::class),
+                new Schema(id: 'com.amazonaws.s3#PutBucketDefaultStorageClassRequest$ExpectedBucketOwner', type: ShapeType::String_, memberName: 'ExpectedBucketOwner', memberIndex: 4, traits: [5 => 'x-amz-expected-bucket-owner'])
+            ],
+            targetClass: PutBucketDefaultStorageClassRequest::class
         );
     }
 
@@ -8269,6 +8431,19 @@ final class Schemas
         );
     }
 
+    public static function bucketDefaultStorageClass(): Schema
+    {
+        if (isset(self::$BucketDefaultStorageClass)) {
+            return self::$BucketDefaultStorageClass;
+        }
+
+        return self::$BucketDefaultStorageClass = new Schema(
+            id: 'com.amazonaws.s3#BucketDefaultStorageClass',
+            type: ShapeType::Enum,
+            targetClass: BucketDefaultStorageClass::class
+        );
+    }
+
     public static function bucketLocationConstraint(): Schema
     {
         if (isset(self::$BucketLocationConstraint)) {
@@ -8695,6 +8870,19 @@ final class Schemas
             id: 'com.amazonaws.s3#MetricsStatus',
             type: ShapeType::Enum,
             targetClass: MetricsStatus::class
+        );
+    }
+
+    public static function multipartUploadStatus(): Schema
+    {
+        if (isset(self::$MultipartUploadStatus)) {
+            return self::$MultipartUploadStatus;
+        }
+
+        return self::$MultipartUploadStatus = new Schema(
+            id: 'com.amazonaws.s3#MultipartUploadStatus',
+            type: ShapeType::Enum,
+            targetClass: MultipartUploadStatus::class
         );
     }
 

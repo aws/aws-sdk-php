@@ -16,11 +16,14 @@ use Aws\Services\Sts\Operation\AssumeRootOperation;
 use Aws\Services\Sts\Operation\DecodeAuthorizationMessageOperation;
 use Aws\Services\Sts\Operation\GetAccessKeyInfoOperation;
 use Aws\Services\Sts\Operation\GetCallerIdentityOperation;
+use Aws\Services\Sts\Operation\GetCertificateOperation;
 use Aws\Services\Sts\Operation\GetDelegatedAccessTokenOperation;
 use Aws\Services\Sts\Operation\GetFederationTokenOperation;
 use Aws\Services\Sts\Operation\GetScopedCredentialsOperation;
 use Aws\Services\Sts\Operation\GetSessionTokenOperation;
+use Aws\Services\Sts\Operation\GetTrustBundlesOperation;
 use Aws\Services\Sts\Operation\GetWebIdentityTokenOperation;
+use Aws\Services\Sts\Operation\IssueWorkloadIdentityContextOperation;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Shape\GeneratedServiceTrait;
 use Smithy\Core\Shape\ServiceInterface;
@@ -121,11 +124,14 @@ final class StsService implements ServiceInterface
             DecodeAuthorizationMessageOperation::class,
             GetAccessKeyInfoOperation::class,
             GetCallerIdentityOperation::class,
+            GetCertificateOperation::class,
             GetDelegatedAccessTokenOperation::class,
             GetFederationTokenOperation::class,
             GetScopedCredentialsOperation::class,
             GetSessionTokenOperation::class,
-            GetWebIdentityTokenOperation::class
+            GetTrustBundlesOperation::class,
+            GetWebIdentityTokenOperation::class,
+            IssueWorkloadIdentityContextOperation::class
         ];
     }
 }

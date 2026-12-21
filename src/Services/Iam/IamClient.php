@@ -36,6 +36,9 @@ use Aws\Services\Iam\Input\CreateServiceLinkedRoleRequest;
 use Aws\Services\Iam\Input\CreateServiceSpecificCredentialRequest;
 use Aws\Services\Iam\Input\CreateUserRequest;
 use Aws\Services\Iam\Input\CreateVirtualMFADeviceRequest;
+use Aws\Services\Iam\Input\CreateWorkloadIdentityProviderOutboundSignerRequest;
+use Aws\Services\Iam\Input\CreateWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\CreateWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\DeactivateMFADeviceRequest;
 use Aws\Services\Iam\Input\DeleteAccessKeyRequest;
 use Aws\Services\Iam\Input\DeleteAccountAliasRequest;
@@ -59,14 +62,23 @@ use Aws\Services\Iam\Input\DeleteUserPermissionsBoundaryRequest;
 use Aws\Services\Iam\Input\DeleteUserPolicyRequest;
 use Aws\Services\Iam\Input\DeleteUserRequest;
 use Aws\Services\Iam\Input\DeleteVirtualMFADeviceRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityProviderOutboundSignerRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityProviderResourcePolicyRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityTemplateAttestationPolicyRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\DetachGroupPolicyRequest;
 use Aws\Services\Iam\Input\DetachRolePolicyRequest;
 use Aws\Services\Iam\Input\DetachUserPolicyRequest;
+use Aws\Services\Iam\Input\DisableOrganizationLevelResourcesRequest;
 use Aws\Services\Iam\Input\DisableOrganizationsRootCredentialsManagementRequest;
 use Aws\Services\Iam\Input\DisableOrganizationsRootSessionsRequest;
+use Aws\Services\Iam\Input\DisableWorkloadIdentityProviderOutboundSignerRequest;
 use Aws\Services\Iam\Input\EnableMFADeviceRequest;
+use Aws\Services\Iam\Input\EnableOrganizationLevelResourcesRequest;
 use Aws\Services\Iam\Input\EnableOrganizationsRootCredentialsManagementRequest;
 use Aws\Services\Iam\Input\EnableOrganizationsRootSessionsRequest;
+use Aws\Services\Iam\Input\EnableWorkloadIdentityProviderOutboundSignerRequest;
 use Aws\Services\Iam\Input\GenerateOrganizationsAccessReportRequest;
 use Aws\Services\Iam\Input\GenerateServiceLastAccessedDetailsRequest;
 use Aws\Services\Iam\Input\GetAccessKeyLastUsedRequest;
@@ -96,6 +108,11 @@ use Aws\Services\Iam\Input\GetServiceLastAccessedDetailsWithEntitiesRequest;
 use Aws\Services\Iam\Input\GetServiceLinkedRoleDeletionStatusRequest;
 use Aws\Services\Iam\Input\GetUserPolicyRequest;
 use Aws\Services\Iam\Input\GetUserRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityProviderDeletionStatusRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityProviderResourcePolicyRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityTemplateAttestationPolicyRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\ListAccessKeysRequest;
 use Aws\Services\Iam\Input\ListAccountAliasesRequest;
 use Aws\Services\Iam\Input\ListAttachedGroupPoliciesRequest;
@@ -132,12 +149,19 @@ use Aws\Services\Iam\Input\ListUserPoliciesRequest;
 use Aws\Services\Iam\Input\ListUserTagsRequest;
 use Aws\Services\Iam\Input\ListUsersRequest;
 use Aws\Services\Iam\Input\ListVirtualMFADevicesRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityProviderOutboundSignersRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityProviderTagsRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityProvidersRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityTemplateTagsRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityTemplatesRequest;
 use Aws\Services\Iam\Input\PutAccountPropertiesRequest;
 use Aws\Services\Iam\Input\PutGroupPolicyRequest;
 use Aws\Services\Iam\Input\PutRolePermissionsBoundaryRequest;
 use Aws\Services\Iam\Input\PutRolePolicyRequest;
 use Aws\Services\Iam\Input\PutUserPermissionsBoundaryRequest;
 use Aws\Services\Iam\Input\PutUserPolicyRequest;
+use Aws\Services\Iam\Input\PutWorkloadIdentityProviderResourcePolicyRequest;
+use Aws\Services\Iam\Input\PutWorkloadIdentityTemplateAttestationPolicyRequest;
 use Aws\Services\Iam\Input\RejectDelegationRequestRequest;
 use Aws\Services\Iam\Input\RemoveClientIDFromOpenIDConnectProviderRequest;
 use Aws\Services\Iam\Input\RemoveRoleFromInstanceProfileRequest;
@@ -157,6 +181,8 @@ use Aws\Services\Iam\Input\TagRoleRequest;
 use Aws\Services\Iam\Input\TagSAMLProviderRequest;
 use Aws\Services\Iam\Input\TagServerCertificateRequest;
 use Aws\Services\Iam\Input\TagUserRequest;
+use Aws\Services\Iam\Input\TagWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\TagWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\UntagInstanceProfileRequest;
 use Aws\Services\Iam\Input\UntagMFADeviceRequest;
 use Aws\Services\Iam\Input\UntagOpenIDConnectProviderRequest;
@@ -165,6 +191,8 @@ use Aws\Services\Iam\Input\UntagRoleRequest;
 use Aws\Services\Iam\Input\UntagSAMLProviderRequest;
 use Aws\Services\Iam\Input\UntagServerCertificateRequest;
 use Aws\Services\Iam\Input\UntagUserRequest;
+use Aws\Services\Iam\Input\UntagWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\UntagWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\UpdateAccessKeyRequest;
 use Aws\Services\Iam\Input\UpdateAccountPasswordPolicyRequest;
 use Aws\Services\Iam\Input\UpdateAssumeRolePolicyRequest;
@@ -181,6 +209,7 @@ use Aws\Services\Iam\Input\UpdateServerCertificateRequest;
 use Aws\Services\Iam\Input\UpdateServiceSpecificCredentialRequest;
 use Aws\Services\Iam\Input\UpdateSigningCertificateRequest;
 use Aws\Services\Iam\Input\UpdateUserRequest;
+use Aws\Services\Iam\Input\UpdateWorkloadIdentityProviderOutboundSignerRequest;
 use Aws\Services\Iam\Input\UploadSSHPublicKeyRequest;
 use Aws\Services\Iam\Input\UploadServerCertificateRequest;
 use Aws\Services\Iam\Input\UploadSigningCertificateRequest;
@@ -209,6 +238,9 @@ use Aws\Services\Iam\Operation\CreateServiceLinkedRoleOperation;
 use Aws\Services\Iam\Operation\CreateServiceSpecificCredentialOperation;
 use Aws\Services\Iam\Operation\CreateUserOperation;
 use Aws\Services\Iam\Operation\CreateVirtualMFADeviceOperation;
+use Aws\Services\Iam\Operation\CreateWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\CreateWorkloadIdentityProviderOutboundSignerOperation;
+use Aws\Services\Iam\Operation\CreateWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\DeactivateMFADeviceOperation;
 use Aws\Services\Iam\Operation\DeleteAccessKeyOperation;
 use Aws\Services\Iam\Operation\DeleteAccountAliasOperation;
@@ -233,16 +265,25 @@ use Aws\Services\Iam\Operation\DeleteUserOperation;
 use Aws\Services\Iam\Operation\DeleteUserPermissionsBoundaryOperation;
 use Aws\Services\Iam\Operation\DeleteUserPolicyOperation;
 use Aws\Services\Iam\Operation\DeleteVirtualMFADeviceOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityProviderOutboundSignerOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityProviderResourcePolicyOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityTemplateAttestationPolicyOperation;
+use Aws\Services\Iam\Operation\DeleteWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\DetachGroupPolicyOperation;
 use Aws\Services\Iam\Operation\DetachRolePolicyOperation;
 use Aws\Services\Iam\Operation\DetachUserPolicyOperation;
+use Aws\Services\Iam\Operation\DisableOrganizationLevelResourcesOperation;
 use Aws\Services\Iam\Operation\DisableOrganizationsRootCredentialsManagementOperation;
 use Aws\Services\Iam\Operation\DisableOrganizationsRootSessionsOperation;
 use Aws\Services\Iam\Operation\DisableOutboundWebIdentityFederationOperation;
+use Aws\Services\Iam\Operation\DisableWorkloadIdentityProviderOutboundSignerOperation;
 use Aws\Services\Iam\Operation\EnableMFADeviceOperation;
+use Aws\Services\Iam\Operation\EnableOrganizationLevelResourcesOperation;
 use Aws\Services\Iam\Operation\EnableOrganizationsRootCredentialsManagementOperation;
 use Aws\Services\Iam\Operation\EnableOrganizationsRootSessionsOperation;
 use Aws\Services\Iam\Operation\EnableOutboundWebIdentityFederationOperation;
+use Aws\Services\Iam\Operation\EnableWorkloadIdentityProviderOutboundSignerOperation;
 use Aws\Services\Iam\Operation\GenerateCredentialReportOperation;
 use Aws\Services\Iam\Operation\GenerateOrganizationsAccessReportOperation;
 use Aws\Services\Iam\Operation\GenerateServiceLastAccessedDetailsOperation;
@@ -277,6 +318,11 @@ use Aws\Services\Iam\Operation\GetServiceLastAccessedDetailsWithEntitiesOperatio
 use Aws\Services\Iam\Operation\GetServiceLinkedRoleDeletionStatusOperation;
 use Aws\Services\Iam\Operation\GetUserOperation;
 use Aws\Services\Iam\Operation\GetUserPolicyOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityProviderDeletionStatusOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityProviderResourcePolicyOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityTemplateAttestationPolicyOperation;
+use Aws\Services\Iam\Operation\GetWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\ListAccessKeysOperation;
 use Aws\Services\Iam\Operation\ListAccountAliasesOperation;
 use Aws\Services\Iam\Operation\ListAttachedGroupPoliciesOperation;
@@ -313,12 +359,19 @@ use Aws\Services\Iam\Operation\ListUserPoliciesOperation;
 use Aws\Services\Iam\Operation\ListUserTagsOperation;
 use Aws\Services\Iam\Operation\ListUsersOperation;
 use Aws\Services\Iam\Operation\ListVirtualMFADevicesOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityProviderOutboundSignersOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityProviderTagsOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityProvidersOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityTemplateTagsOperation;
+use Aws\Services\Iam\Operation\ListWorkloadIdentityTemplatesOperation;
 use Aws\Services\Iam\Operation\PutAccountPropertiesOperation;
 use Aws\Services\Iam\Operation\PutGroupPolicyOperation;
 use Aws\Services\Iam\Operation\PutRolePermissionsBoundaryOperation;
 use Aws\Services\Iam\Operation\PutRolePolicyOperation;
 use Aws\Services\Iam\Operation\PutUserPermissionsBoundaryOperation;
 use Aws\Services\Iam\Operation\PutUserPolicyOperation;
+use Aws\Services\Iam\Operation\PutWorkloadIdentityProviderResourcePolicyOperation;
+use Aws\Services\Iam\Operation\PutWorkloadIdentityTemplateAttestationPolicyOperation;
 use Aws\Services\Iam\Operation\RejectDelegationRequestOperation;
 use Aws\Services\Iam\Operation\RemoveClientIDFromOpenIDConnectProviderOperation;
 use Aws\Services\Iam\Operation\RemoveRoleFromInstanceProfileOperation;
@@ -338,6 +391,8 @@ use Aws\Services\Iam\Operation\TagRoleOperation;
 use Aws\Services\Iam\Operation\TagSAMLProviderOperation;
 use Aws\Services\Iam\Operation\TagServerCertificateOperation;
 use Aws\Services\Iam\Operation\TagUserOperation;
+use Aws\Services\Iam\Operation\TagWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\TagWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\UntagInstanceProfileOperation;
 use Aws\Services\Iam\Operation\UntagMFADeviceOperation;
 use Aws\Services\Iam\Operation\UntagOpenIDConnectProviderOperation;
@@ -346,6 +401,8 @@ use Aws\Services\Iam\Operation\UntagRoleOperation;
 use Aws\Services\Iam\Operation\UntagSAMLProviderOperation;
 use Aws\Services\Iam\Operation\UntagServerCertificateOperation;
 use Aws\Services\Iam\Operation\UntagUserOperation;
+use Aws\Services\Iam\Operation\UntagWorkloadIdentityProviderOperation;
+use Aws\Services\Iam\Operation\UntagWorkloadIdentityTemplateOperation;
 use Aws\Services\Iam\Operation\UpdateAccessKeyOperation;
 use Aws\Services\Iam\Operation\UpdateAccountPasswordPolicyOperation;
 use Aws\Services\Iam\Operation\UpdateAssumeRolePolicyOperation;
@@ -362,6 +419,7 @@ use Aws\Services\Iam\Operation\UpdateServerCertificateOperation;
 use Aws\Services\Iam\Operation\UpdateServiceSpecificCredentialOperation;
 use Aws\Services\Iam\Operation\UpdateSigningCertificateOperation;
 use Aws\Services\Iam\Operation\UpdateUserOperation;
+use Aws\Services\Iam\Operation\UpdateWorkloadIdentityProviderOutboundSignerOperation;
 use Aws\Services\Iam\Operation\UploadSSHPublicKeyOperation;
 use Aws\Services\Iam\Operation\UploadServerCertificateOperation;
 use Aws\Services\Iam\Operation\UploadSigningCertificateOperation;
@@ -380,12 +438,24 @@ use Aws\Services\Iam\Output\CreateServiceLinkedRoleResponse;
 use Aws\Services\Iam\Output\CreateServiceSpecificCredentialResponse;
 use Aws\Services\Iam\Output\CreateUserResponse;
 use Aws\Services\Iam\Output\CreateVirtualMFADeviceResponse;
+use Aws\Services\Iam\Output\CreateWorkloadIdentityProviderOutboundSignerResponse;
+use Aws\Services\Iam\Output\CreateWorkloadIdentityProviderResponse;
+use Aws\Services\Iam\Output\CreateWorkloadIdentityTemplateResponse;
 use Aws\Services\Iam\Output\DeleteServiceLinkedRoleResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityProviderOutboundSignerResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityProviderResourcePolicyResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityProviderResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityTemplateAttestationPolicyResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityTemplateResponse;
+use Aws\Services\Iam\Output\DisableOrganizationLevelResourcesResponse;
 use Aws\Services\Iam\Output\DisableOrganizationsRootCredentialsManagementResponse;
 use Aws\Services\Iam\Output\DisableOrganizationsRootSessionsResponse;
+use Aws\Services\Iam\Output\DisableWorkloadIdentityProviderOutboundSignerResponse;
+use Aws\Services\Iam\Output\EnableOrganizationLevelResourcesResponse;
 use Aws\Services\Iam\Output\EnableOrganizationsRootCredentialsManagementResponse;
 use Aws\Services\Iam\Output\EnableOrganizationsRootSessionsResponse;
 use Aws\Services\Iam\Output\EnableOutboundWebIdentityFederationResponse;
+use Aws\Services\Iam\Output\EnableWorkloadIdentityProviderOutboundSignerResponse;
 use Aws\Services\Iam\Output\GenerateCredentialReportResponse;
 use Aws\Services\Iam\Output\GenerateOrganizationsAccessReportResponse;
 use Aws\Services\Iam\Output\GenerateServiceLastAccessedDetailsResponse;
@@ -419,6 +489,11 @@ use Aws\Services\Iam\Output\GetServiceLastAccessedDetailsWithEntitiesResponse;
 use Aws\Services\Iam\Output\GetServiceLinkedRoleDeletionStatusResponse;
 use Aws\Services\Iam\Output\GetUserPolicyResponse;
 use Aws\Services\Iam\Output\GetUserResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityProviderDeletionStatusResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityProviderResourcePolicyResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityProviderResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityTemplateAttestationPolicyResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityTemplateResponse;
 use Aws\Services\Iam\Output\ListAccessKeysResponse;
 use Aws\Services\Iam\Output\ListAccountAliasesResponse;
 use Aws\Services\Iam\Output\ListAttachedGroupPoliciesResponse;
@@ -455,12 +530,20 @@ use Aws\Services\Iam\Output\ListUserPoliciesResponse;
 use Aws\Services\Iam\Output\ListUserTagsResponse;
 use Aws\Services\Iam\Output\ListUsersResponse;
 use Aws\Services\Iam\Output\ListVirtualMFADevicesResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityProviderOutboundSignersResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityProviderTagsResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityProvidersResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityTemplateTagsResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityTemplatesResponse;
 use Aws\Services\Iam\Output\PutAccountPropertiesResponse;
+use Aws\Services\Iam\Output\PutWorkloadIdentityProviderResourcePolicyResponse;
+use Aws\Services\Iam\Output\PutWorkloadIdentityTemplateAttestationPolicyResponse;
 use Aws\Services\Iam\Output\ResetServiceSpecificCredentialResponse;
 use Aws\Services\Iam\Output\SimulatePolicyResponse;
 use Aws\Services\Iam\Output\UpdateRoleDescriptionResponse;
 use Aws\Services\Iam\Output\UpdateRoleResponse;
 use Aws\Services\Iam\Output\UpdateSAMLProviderResponse;
+use Aws\Services\Iam\Output\UpdateWorkloadIdentityProviderOutboundSignerResponse;
 use Aws\Services\Iam\Output\UploadSSHPublicKeyResponse;
 use Aws\Services\Iam\Output\UploadServerCertificateResponse;
 use Aws\Services\Iam\Output\UploadSigningCertificateResponse;
@@ -540,11 +623,11 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
     }
 
     /**
-     * Creates an IAM role from the specified role template. The new role takes its configuration—including its name,
-     * path, trust policy, inline and managed policies, permissions boundary, tags, and maximum session duration—from the
-     * role template version that you specify. For more information about roles, see IAM roles in the IAM User Guide. If the
-     * template version defines parameters, use the ReplacementValues parameter to supply the values that the service
-     * substitutes into the role during creation.
+     * Acquires an IAM role from the specified role template, creating the role if it does not already exist in the account.
+     * The role takes its configuration—including its name, path, trust policy, inline and managed policies, permissions
+     * boundary, tags, and maximum session duration—from the role template version that you specify. For more information
+     * about roles, see IAM roles in the IAM User Guide. If the template version defines parameters, use the
+     * ReplacementValues parameter to supply the values that the service substitutes into the role during creation.
      */
     public function acquireRole(
         AcquireRoleRequest $input,
@@ -1026,6 +1109,96 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
     }
 
     /**
+     * Creates a workload identity provider in your account or in your organization, according to ResourceScope. A provider
+     * is the issuer and the trust boundary for every workload identifier minted under it. The provider's name must be
+     * unique within the collection it is created in. A name conflict returns EntityAlreadyExistsException. IAM creates one
+     * JSON Web Token (JWT) outbound signer for each supported signing algorithm along with the provider.
+     */
+    public function createWorkloadIdentityProvider(
+        CreateWorkloadIdentityProviderRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateWorkloadIdentityProviderResponse
+    {
+        /** @var CreateWorkloadIdentityProviderResponse */
+        return $this->executeOperation(
+            CreateWorkloadIdentityProviderOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Attaches an Amazon Web Services Private CA certificate authority to a workload identity provider as an X.509 outbound
+     * signer, in a slot that is empty. An outbound signer is the signing authority a provider uses to issue credentials of
+     * one format. It belongs to its provider and has no ARN of its own. IAM groups X.509 signers into slots by key
+     * algorithm. For an organization-scoped provider, only the organization's management account or a delegated
+     * administrator can call this operation. The new signer starts in IN_TRANSITION and begins signing after
+     * SigningDelayInHours. Until then, the provider issues no X.509 credentials from it. To see the new signer and its
+     * StartSigningTime, call GetWorkloadIdentityProvider or ListWorkloadIdentityProviderOutboundSigners. If the slot for
+     * the certificate authority's key algorithm already holds any signer, the request fails with
+     * EntityAlreadyExistsException. That includes a signer that is disabled, VALIDATING or INACTIVE. To replace the
+     * authority in a slot, use UpdateWorkloadIdentityProviderOutboundSigner. To free the slot, use
+     * DeleteWorkloadIdentityProviderOutboundSigner. The certificate authority must meet all of the following requirements,
+     * and a certificate authority that fails any of them returns InvalidInputException: It is in the US East (N. Virginia)
+     * Amazon Web Services Region, us-east-1. Its status is ACTIVE. Its type is ROOT or SUBORDINATE. A subordinate
+     * certificate authority must chain up to a root certificate authority, which is the certificate IAM publishes as the
+     * trust anchor. Its key algorithm is one of EC_prime256v1, EC_secp384r1, EC_secp521r1, RSA_2048, RSA_3072 or RSA_4096.
+     * ML-DSA and SM2 keys are not supported. It is a service-affiliated certificate authority created for use with IAM
+     * Workload Identity, with a UsageMode of SERVICE_AFFILIATED and a service affiliation code of IAM_WORKLOAD_IDENTITY.
+     * IAM chooses the signature algorithm from the certificate authority's key algorithm rather than from the certificate
+     * authority's configured signing algorithm: EC_prime256v1 signs with ECDSA_SHA_256. EC_secp384r1 signs with
+     * ECDSA_SHA_384. EC_secp521r1 signs with ECDSA_SHA_512. RSA_2048 signs with RSASSA_PKCS1_V1_5_SHA_256. RSA_3072 and
+     * RSA_4096 sign with RSASSA_PKCS1_V1_5_SHA_384. IAM calls Amazon Web Services Private CA with your credentials, so you
+     * need the acm-pca permissions on the certificate authority. If the certificate authority is in another account, that
+     * certificate authority's resource policy must grant them too.
+     */
+    public function createWorkloadIdentityProviderOutboundSigner(
+        CreateWorkloadIdentityProviderOutboundSignerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateWorkloadIdentityProviderOutboundSignerResponse
+    {
+        /** @var CreateWorkloadIdentityProviderOutboundSignerResponse */
+        return $this->executeOperation(
+            CreateWorkloadIdentityProviderOutboundSignerOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Creates a workload identity template under a workload identity provider. The operation accepts two mutually exclusive
+     * modes, and the member you supply decides which one you are in. TemplateDefinition puts the request in template
+     * definition mode, and PathPattern puts it in direct authoring mode. Use template definition mode when a service-owned
+     * definition already covers the workload you are onboarding. IAM then renders the pattern and the attestation policy
+     * for you, so there is less to get wrong. Use direct authoring mode when no definition covers your case, or when you
+     * need a pattern or an attestation policy that the available definitions do not offer. Template definition mode – You
+     * name a service-owned definition through TemplateDefinition and supply only the values that definition leaves open.
+     * WorkloadIdentityTemplateDefinitionType carries which values a given definition leaves open and the name it gives each
+     * one. IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. In this mode, Tags is
+     * the only other request parameter you can supply. Direct authoring mode – You must supply Name,
+     * WorkloadIdentityProviderArn and PathPattern yourself, and you can supply Description, PathPrefix, AttestationPolicy
+     * and Tags. Because the two modes make different members mandatory, no member of this request is unconditionally
+     * required, and every parameter below therefore reads Required: No. The per-mode rules are what govern.
+     * TemplateDefinition is required in template definition mode and forbidden in direct authoring mode. Name,
+     * WorkloadIdentityProviderArn and PathPattern are required in direct authoring mode and forbidden in template
+     * definition mode, where IAM renders all three from the definition. AttestationPolicy is optional on this operation. A
+     * policy supplied here is equivalent to one supplied later by PutWorkloadIdentityTemplateAttestationPolicy, and a
+     * template created without one admits nothing until a policy is set.
+     */
+    public function createWorkloadIdentityTemplate(
+        ?CreateWorkloadIdentityTemplateRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateWorkloadIdentityTemplateResponse
+    {
+        /** @var CreateWorkloadIdentityTemplateResponse */
+        return $this->executeOperation(
+            CreateWorkloadIdentityTemplateOperation::instance(),
+            $input ?? new CreateWorkloadIdentityTemplateRequest(),
+            $overrides
+        );
+    }
+
+    /**
      * Deactivates the specified MFA device and removes it from association with the user name for which it was originally
      * enabled. For more information about creating and working with virtual MFA devices, see Enabling a virtual
      * multi-factor authentication (MFA) device in the IAM User Guide.
@@ -1452,6 +1625,110 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
     }
 
     /**
+     * Deletes a workload identity provider. The provider must be empty first. A workload identity template that still
+     * references it causes DeleteConflictException. Delete every X.509 outbound signer on the provider before you delete
+     * the provider itself. A provider that does not exist returns NoSuchEntityException rather than success, so a
+     * mis-addressed ARN cannot read as a completed delete. The response carries a DeletionTaskId, a unique token that
+     * expires 24 hours after the call. Pass it to GetWorkloadIdentityProviderDeletionStatus to read the status of the
+     * deletion.
+     */
+    public function deleteWorkloadIdentityProvider(
+        DeleteWorkloadIdentityProviderRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteWorkloadIdentityProviderResponse
+    {
+        /** @var DeleteWorkloadIdentityProviderResponse */
+        return $this->executeOperation(
+            DeleteWorkloadIdentityProviderOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Permanently removes one X.509 outbound signer entry from a workload identity provider. The provider stops signing
+     * with that entry's certificate authority, and IAM stops publishing the entry's trust material. The certificate
+     * authority itself is not deleted. For an organization-scoped provider, only the organization's management account or a
+     * delegated administrator can call this operation. Credentials issued by a deleted signer can no longer be verified. To
+     * stop signing while keeping existing credentials verifiable, use DisableWorkloadIdentityProviderOutboundSigner and
+     * wait until the signer is INACTIVE before you delete it. You can delete a VALIDATING or an INACTIVE entry. IAM rejects
+     * an ACTIVE or an IN_TRANSITION entry with InvalidInputException, so disable the signer first. You identify the entry
+     * by its certificate authority, through the identifier and the account. IAM removes only that entry, even if the slot
+     * holds others. After you delete the last entry in a slot, CreateWorkloadIdentityProviderOutboundSigner can fill the
+     * slot again. IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web
+     * Services Private CA refuses to release the association, IAM removes nothing. If Amazon Web Services Private CA
+     * reports that the association is already gone, the deletion goes ahead. In neither case is the certificate authority
+     * or its certificate deleted. The certificate authority remains in Amazon Web Services Private CA in your account, and
+     * deleting it there is a separate action that you take yourself. Delete every X.509 outbound signer on a provider
+     * before you delete the provider itself.
+     */
+    public function deleteWorkloadIdentityProviderOutboundSigner(
+        DeleteWorkloadIdentityProviderOutboundSignerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteWorkloadIdentityProviderOutboundSignerResponse
+    {
+        /** @var DeleteWorkloadIdentityProviderOutboundSignerResponse */
+        return $this->executeOperation(
+            DeleteWorkloadIdentityProviderOutboundSignerOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Removes the resource policy from a workload identity provider and leaves the provider in place. Removing the policy
+     * while member accounts hold records bound to this provider leaves those members unable to delete their own records,
+     * because DeleteWorkloadIdentityTemplate requires iam:DisassociateWorkloadIdentityTemplate permission on the provider.
+     */
+    public function deleteWorkloadIdentityProviderResourcePolicy(
+        DeleteWorkloadIdentityProviderResourcePolicyRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteWorkloadIdentityProviderResourcePolicyResponse
+    {
+        /** @var DeleteWorkloadIdentityProviderResourcePolicyResponse */
+        return $this->executeOperation(
+            DeleteWorkloadIdentityProviderResourcePolicyOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Deletes a workload identity template, addressed by its own ARN. A template that does not exist returns
+     * NoSuchEntityException rather than success, so a mis-addressed ARN cannot read as a completed delete.
+     */
+    public function deleteWorkloadIdentityTemplate(
+        DeleteWorkloadIdentityTemplateRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteWorkloadIdentityTemplateResponse
+    {
+        /** @var DeleteWorkloadIdentityTemplateResponse */
+        return $this->executeOperation(
+            DeleteWorkloadIdentityTemplateOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Removes a workload identity template's attestation policy and leaves the template itself in place. The template
+     * admits nothing until a policy is set again. A template that holds no policy returns NoSuchEntityException rather than
+     * success.
+     */
+    public function deleteWorkloadIdentityTemplateAttestationPolicy(
+        DeleteWorkloadIdentityTemplateAttestationPolicyRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteWorkloadIdentityTemplateAttestationPolicyResponse
+    {
+        /** @var DeleteWorkloadIdentityTemplateAttestationPolicyResponse */
+        return $this->executeOperation(
+            DeleteWorkloadIdentityTemplateAttestationPolicyOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
      * Removes the specified managed policy from the specified IAM group. A group can also have inline policies embedded
      * with it. To delete an inline policy, use DeleteGroupPolicy. For information about policies, see Managed policies and
      * inline policies in the IAM User Guide.
@@ -1492,6 +1769,32 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
         return $this->executeOperation(
             DetachUserPolicyOperation::instance(),
             $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Disables your organization's ability to create organization-level resources. An organization-level resource is an IAM
+     * resource that your organization owns instead of an individual Amazon Web Services account owning it. After you
+     * disable this capability, your organization returns to its default state and cannot create organization-level
+     * resources until the management account enables the capability again. The organization-level resources that this
+     * capability governs include workload identity providers and workload identity templates that you create with a
+     * ResourceScope of ORGANIZATION. Delete your organization's organization-level resources before you call this
+     * operation. If any organization-level resource still exists, IAM rejects the request with
+     * OrganizationLevelResourcesExistException. To delete an organization-scoped workload identity provider or workload
+     * identity template, see DeleteWorkloadIdentityProvider and DeleteWorkloadIdentityTemplate. This operation acts on the
+     * organization that the calling account belongs to. Only the management account of that organization can call this
+     * operation. A delegated administrator for IAM cannot call it.
+     */
+    public function disableOrganizationLevelResources(
+        ?DisableOrganizationLevelResourcesRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): DisableOrganizationLevelResourcesResponse
+    {
+        /** @var DisableOrganizationLevelResourcesResponse */
+        return $this->executeOperation(
+            DisableOrganizationLevelResourcesOperation::instance(),
+            $input ?? new DisableOrganizationLevelResourcesRequest(),
             $overrides
         );
     }
@@ -1551,6 +1854,30 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
     }
 
     /**
+     * Immediately stops a workload identity provider from issuing X.509 credentials. For an organization-scoped provider,
+     * only the organization's management account or a delegated administrator can call this operation. It stops every X.509
+     * signer that is signing or waiting to sign – That includes both halves of a rotation in progress, across all slots.
+     * A signing entry gets an EndSigningTime of now, and an entry still in IN_TRANSITION stops before it ever signs. It
+     * keeps trust material published for 12 hours – Every stopped entry gets a DiscoveryExpirationTime of now plus 12
+     * hours, so credentials it already issued keep verifying. Stopped entries become VALIDATING, then INACTIVE after 12
+     * hours. It removes nothing – IAM keeps the certificate authority associations and the signer configuration, so
+     * EnableWorkloadIdentityProviderOutboundSigner can resume signing. It is idempotent – Calling it again while a signer
+     * is still VALIDATING succeeds and changes nothing.
+     */
+    public function disableWorkloadIdentityProviderOutboundSigner(
+        DisableWorkloadIdentityProviderOutboundSignerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DisableWorkloadIdentityProviderOutboundSignerResponse
+    {
+        /** @var DisableWorkloadIdentityProviderOutboundSignerResponse */
+        return $this->executeOperation(
+            DisableWorkloadIdentityProviderOutboundSignerOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
      * Enables the specified MFA device and associates it with the specified IAM user. When enabled, the MFA device is
      * required for every subsequent login by the IAM user associated with the device.
      */
@@ -1560,6 +1887,33 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
         return $this->executeOperation(
             EnableMFADeviceOperation::instance(),
             $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Enables your organization to create organization-level resources. An organization-level resource is an IAM resource
+     * that your organization owns instead of an individual Amazon Web Services account owning it. Creating
+     * organization-level resources is an opt-in capability. Your organization cannot create organization-level resources
+     * until the management account enables the capability by calling this operation. The organization-level resources that
+     * this capability governs include workload identity providers and workload identity templates that you create with a
+     * ResourceScope of ORGANIZATION. For more information, see CreateWorkloadIdentityProvider and
+     * CreateWorkloadIdentityTemplate. This operation acts on the organization that the calling account belongs to. Only the
+     * management account of that organization can call this operation. A delegated administrator for IAM cannot call it.
+     * Before you call this operation, your organization must be configured with the following settings: You must manage
+     * your Amazon Web Services accounts in Organizations. Your organization must have All features enabled. For more
+     * information, see Available feature sets in the Organizations User Guide. Enable trusted access for Identity and
+     * Access Management in Organizations. For details, see IAM and Organizations in the Organizations User Guide.
+     */
+    public function enableOrganizationLevelResources(
+        ?EnableOrganizationLevelResourcesRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): EnableOrganizationLevelResourcesResponse
+    {
+        /** @var EnableOrganizationLevelResourcesResponse */
+        return $this->executeOperation(
+            EnableOrganizationLevelResourcesOperation::instance(),
+            $input ?? new EnableOrganizationLevelResourcesRequest(),
             $overrides
         );
     }
@@ -1619,6 +1973,31 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
         return $this->executeOperation(
             EnableOutboundWebIdentityFederationOperation::instance(),
             $input ?? new Unit(),
+            $overrides
+        );
+    }
+
+    /**
+     * Resumes X.509 signing that was stopped with DisableWorkloadIdentityProviderOutboundSigner. For an organization-scoped
+     * provider, only the organization's management account or a delegated administrator can call this operation. In each
+     * slot, IAM resumes the entry that stopped signing most recently, even if that entry has already become INACTIVE. Each
+     * resumed entry returns to IN_TRANSITION and IAM clears its end and expiration times. The entry starts signing after
+     * SigningDelayInHours, so its trust material reaches verifiers again first. Other entries keep retiring on their own
+     * schedule. Two rules govern which entries IAM can resume. IAM never resumes an entry that a cancelled rotation stopped
+     * before it ever signed, and it does resume an entry that you disabled during its IN_TRANSITION period. IAM does not
+     * recheck the certificate authority when it resumes a signer. Confirm that the certificate authority is still active in
+     * Amazon Web Services Private CA before you enable the signer. Otherwise, credentials issued after signing resumes
+     * fail.
+     */
+    public function enableWorkloadIdentityProviderOutboundSigner(
+        EnableWorkloadIdentityProviderOutboundSignerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): EnableWorkloadIdentityProviderOutboundSignerResponse
+    {
+        /** @var EnableWorkloadIdentityProviderOutboundSignerResponse */
+        return $this->executeOperation(
+            EnableWorkloadIdentityProviderOutboundSignerOperation::instance(),
+            $input,
             $overrides
         );
     }
@@ -2505,6 +2884,92 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
         /** @var GetUserPolicyResponse */
         return $this->executeOperation(
             GetUserPolicyOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Retrieves a workload identity provider by ARN, including its tags and its outbound signers.
+     */
+    public function getWorkloadIdentityProvider(
+        GetWorkloadIdentityProviderRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetWorkloadIdentityProviderResponse
+    {
+        /** @var GetWorkloadIdentityProviderResponse */
+        return $this->executeOperation(
+            GetWorkloadIdentityProviderOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Reads the status of the deletion whose identifier DeleteWorkloadIdentityProvider returned. Only the account that sent
+     * the delete can read it, and only until the identifier expires.
+     */
+    public function getWorkloadIdentityProviderDeletionStatus(
+        GetWorkloadIdentityProviderDeletionStatusRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetWorkloadIdentityProviderDeletionStatusResponse
+    {
+        /** @var GetWorkloadIdentityProviderDeletionStatusResponse */
+        return $this->executeOperation(
+            GetWorkloadIdentityProviderDeletionStatusOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Reads the resource policy on a workload identity provider. NoSuchEntityException covers both a provider that does not
+     * exist and a provider that has no resource policy.
+     */
+    public function getWorkloadIdentityProviderResourcePolicy(
+        GetWorkloadIdentityProviderResourcePolicyRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetWorkloadIdentityProviderResourcePolicyResponse
+    {
+        /** @var GetWorkloadIdentityProviderResourcePolicyResponse */
+        return $this->executeOperation(
+            GetWorkloadIdentityProviderResourcePolicyOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name. The
+     * attestation policy is deliberately not returned here. It is read through
+     * GetWorkloadIdentityTemplateAttestationPolicy, so a principal that is granted the template read does not thereby learn
+     * what the template will attest.
+     */
+    public function getWorkloadIdentityTemplate(
+        GetWorkloadIdentityTemplateRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetWorkloadIdentityTemplateResponse
+    {
+        /** @var GetWorkloadIdentityTemplateResponse */
+        return $this->executeOperation(
+            GetWorkloadIdentityTemplateOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Retrieves a workload identity template's attestation policy. NoSuchEntityException covers both a template that does
+     * not exist and a template that holds no policy.
+     */
+    public function getWorkloadIdentityTemplateAttestationPolicy(
+        GetWorkloadIdentityTemplateAttestationPolicyRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetWorkloadIdentityTemplateAttestationPolicyResponse
+    {
+        /** @var GetWorkloadIdentityTemplateAttestationPolicyResponse */
+        return $this->executeOperation(
+            GetWorkloadIdentityTemplateAttestationPolicyOperation::instance(),
             $input,
             $overrides
         );
@@ -3641,6 +4106,181 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
     }
 
     /**
+     * Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status, including retired
+     * (INACTIVE) entries. For an organization-scoped provider, any account in the organization can call this operation.
+     * GetWorkloadIdentityProvider also returns the provider's signers, but at most ten per credential format and without
+     * retired entries. Use this operation to see every entry, for example to find retired entries to delete. One flat list
+     * – SignerType on each entry tells you its format and which member of Configuration is set. Consistent order, not
+     * chronological – Signers are returned in the same order on every call, but that order is not by signing time, so a
+     * signer recorded later can appear before one recorded earlier. Sort on StartSigningTime if you need time order.
+     * Consistent paging – Signers created or deleted between calls do not shift the page boundary, so each entry appears
+     * at most once. Markers are tied to the request – A marker only works with the same provider ARN, spelled exactly as
+     * in the request that returned it. A provider with no signers returns an empty list with IsTruncated set to false. You
+     * can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker
+     * in the next request to retrieve the next page, and repeat until IsTruncated is false.
+     */
+    public function listWorkloadIdentityProviderOutboundSigners(
+        ListWorkloadIdentityProviderOutboundSignersRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ListWorkloadIdentityProviderOutboundSignersResponse
+    {
+        /** @var ListWorkloadIdentityProviderOutboundSignersResponse */
+        return $this->executeOperation(
+            ListWorkloadIdentityProviderOutboundSignersOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Create a paginator for {@see self::listWorkloadIdentityProviderOutboundSigners()}.
+     *
+     * @return Paginator<ListWorkloadIdentityProviderOutboundSignersResponse>
+     */
+    public function listWorkloadIdentityProviderOutboundSignersPaginated(
+        ListWorkloadIdentityProviderOutboundSignersRequest $input
+    ): Paginator
+    {
+        return $this->createPaginator(
+            ListWorkloadIdentityProviderOutboundSignersOperation::instance(),
+            $input,
+            ListWorkloadIdentityProviderOutboundSignersResponse::class
+        );
+    }
+
+    /**
+     * Lists the tags that are attached to the specified workload identity provider. If no tags are attached to the
+     * specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM
+     * resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If
+     * IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+     */
+    public function listWorkloadIdentityProviderTags(
+        ListWorkloadIdentityProviderTagsRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ListWorkloadIdentityProviderTagsResponse
+    {
+        /** @var ListWorkloadIdentityProviderTagsResponse */
+        return $this->executeOperation(
+            ListWorkloadIdentityProviderTagsOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Create a paginator for {@see self::listWorkloadIdentityProviderTags()}.
+     *
+     * @return Paginator<ListWorkloadIdentityProviderTagsResponse>
+     */
+    public function listWorkloadIdentityProviderTagsPaginated(ListWorkloadIdentityProviderTagsRequest $input): Paginator
+    {
+        return $this->createPaginator(
+            ListWorkloadIdentityProviderTagsOperation::instance(),
+            $input,
+            ListWorkloadIdentityProviderTagsResponse::class
+        );
+    }
+
+    /**
+     * Lists the workload identity providers in one collection. If there are none, the operation returns an empty list.
+     * ResourceScope selects the collection and defaults to ACCOUNT, matching the create default, so you list an
+     * organization's providers by passing ORGANIZATION. You can paginate the results using the MaxItems and Marker
+     * parameters.
+     */
+    public function listWorkloadIdentityProviders(
+        ?ListWorkloadIdentityProvidersRequest $input = null,
+        ?RequestOverrideConfig $overrides = null
+    ): ListWorkloadIdentityProvidersResponse
+    {
+        /** @var ListWorkloadIdentityProvidersResponse */
+        return $this->executeOperation(
+            ListWorkloadIdentityProvidersOperation::instance(),
+            $input ?? new ListWorkloadIdentityProvidersRequest(),
+            $overrides
+        );
+    }
+
+    /**
+     * Create a paginator for {@see self::listWorkloadIdentityProviders()}.
+     *
+     * @return Paginator<ListWorkloadIdentityProvidersResponse>
+     */
+    public function listWorkloadIdentityProvidersPaginated(
+        ?ListWorkloadIdentityProvidersRequest $input = null
+    ): Paginator
+    {
+        return $this->createPaginator(
+            ListWorkloadIdentityProvidersOperation::instance(),
+            $input ?? new ListWorkloadIdentityProvidersRequest(),
+            ListWorkloadIdentityProvidersResponse::class
+        );
+    }
+
+    /**
+     * Lists the tags that are attached to the specified workload identity template. If no tags are attached to the
+     * specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM
+     * resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If
+     * IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+     */
+    public function listWorkloadIdentityTemplateTags(
+        ListWorkloadIdentityTemplateTagsRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ListWorkloadIdentityTemplateTagsResponse
+    {
+        /** @var ListWorkloadIdentityTemplateTagsResponse */
+        return $this->executeOperation(
+            ListWorkloadIdentityTemplateTagsOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Create a paginator for {@see self::listWorkloadIdentityTemplateTags()}.
+     *
+     * @return Paginator<ListWorkloadIdentityTemplateTagsResponse>
+     */
+    public function listWorkloadIdentityTemplateTagsPaginated(ListWorkloadIdentityTemplateTagsRequest $input): Paginator
+    {
+        return $this->createPaginator(
+            ListWorkloadIdentityTemplateTagsOperation::instance(),
+            $input,
+            ListWorkloadIdentityTemplateTagsResponse::class
+        );
+    }
+
+    /**
+     * Lists the workload identity templates under a workload identity provider. If there are none, the operation returns an
+     * empty list. You can paginate the results using the MaxItems and Marker parameters.
+     */
+    public function listWorkloadIdentityTemplates(
+        ListWorkloadIdentityTemplatesRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ListWorkloadIdentityTemplatesResponse
+    {
+        /** @var ListWorkloadIdentityTemplatesResponse */
+        return $this->executeOperation(
+            ListWorkloadIdentityTemplatesOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Create a paginator for {@see self::listWorkloadIdentityTemplates()}.
+     *
+     * @return Paginator<ListWorkloadIdentityTemplatesResponse>
+     */
+    public function listWorkloadIdentityTemplatesPaginated(ListWorkloadIdentityTemplatesRequest $input): Paginator
+    {
+        return $this->createPaginator(
+            ListWorkloadIdentityTemplatesOperation::instance(),
+            $input,
+            ListWorkloadIdentityTemplatesResponse::class
+        );
+    }
+
+    /**
      * Sets account-level properties for the caller's Amazon Web Services account. Account properties are configuration
      * settings that control account-wide IAM features such as Role Manager. Specify properties as key-value pairs in
      * Namespace/PropertyName format. All properties in a single request must belong to the same namespace. Use
@@ -3756,6 +4396,42 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
         /** @var Unit */
         return $this->executeOperation(
             PutUserPolicyOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Attaches a resource policy to a workload identity provider, or replaces the one attached. A provider carries at most
+     * one resource policy, and the policy is a property of the provider rather than a resource of its own. A member account
+     * binding to an organization-scoped provider needs a matching Allow here for iam:AssociateWorkloadIdentityTemplate or
+     * iam:DisassociateWorkloadIdentityTemplate, in addition to its own identity policy.
+     */
+    public function putWorkloadIdentityProviderResourcePolicy(
+        PutWorkloadIdentityProviderResourcePolicyRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): PutWorkloadIdentityProviderResourcePolicyResponse
+    {
+        /** @var PutWorkloadIdentityProviderResourcePolicyResponse */
+        return $this->executeOperation(
+            PutWorkloadIdentityProviderResourcePolicyOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Sets a workload identity template's attestation policy. The operation is an upsert, so any previous policy is
+     * superseded.
+     */
+    public function putWorkloadIdentityTemplateAttestationPolicy(
+        PutWorkloadIdentityTemplateAttestationPolicyRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): PutWorkloadIdentityTemplateAttestationPolicyResponse
+    {
+        /** @var PutWorkloadIdentityTemplateAttestationPolicyResponse */
+        return $this->executeOperation(
+            PutWorkloadIdentityTemplateAttestationPolicyOperation::instance(),
             $input,
             $overrides
         );
@@ -4236,6 +4912,46 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
     }
 
     /**
+     * Adds tags to the specified workload identity provider. A supplied key replaces the value of an existing tag with that
+     * key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the provider
+     * with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the
+     * request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User
+     * Guide.
+     */
+    public function tagWorkloadIdentityProvider(
+        TagWorkloadIdentityProviderRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): Unit
+    {
+        /** @var Unit */
+        return $this->executeOperation(
+            TagWorkloadIdentityProviderOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Adds tags to the specified workload identity template. A supplied key replaces the value of an existing tag with that
+     * key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the template
+     * with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the
+     * request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User
+     * Guide.
+     */
+    public function tagWorkloadIdentityTemplate(
+        TagWorkloadIdentityTemplateRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): Unit
+    {
+        /** @var Unit */
+        return $this->executeOperation(
+            TagWorkloadIdentityTemplateOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
      * Removes the specified tags from the IAM instance profile. For more information about tagging, see Tagging IAM
      * resources in the IAM User Guide.
      */
@@ -4356,6 +5072,40 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
         /** @var Unit */
         return $this->executeOperation(
             UntagUserOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Removes the specified tag keys from the workload identity provider. In a valid request, IAM ignores keys that are not
+     * attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+     */
+    public function untagWorkloadIdentityProvider(
+        UntagWorkloadIdentityProviderRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): Unit
+    {
+        /** @var Unit */
+        return $this->executeOperation(
+            UntagWorkloadIdentityProviderOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Removes the specified tag keys from the workload identity template. In a valid request, IAM ignores keys that are not
+     * attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+     */
+    public function untagWorkloadIdentityTemplate(
+        UntagWorkloadIdentityTemplateRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): Unit
+    {
+        /** @var Unit */
+        return $this->executeOperation(
+            UntagWorkloadIdentityTemplateOperation::instance(),
             $input,
             $overrides
         );
@@ -4677,6 +5427,40 @@ final class IamClient extends AbstractAwsClient implements IamClientInterface
         /** @var Unit */
         return $this->executeOperation(
             UpdateUserOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private CA certificate authority with
+     * the same key algorithm. You can also use it to cancel or re-time a rotation that is already in progress. For an
+     * organization-scoped provider, only the organization's management account or a delegated administrator can call this
+     * operation. The certificate authority you specify determines what happens: A new authority – IAM adds a new entry
+     * that starts signing after SigningDelayInHours. The current signer keeps signing until that moment and then stops, so
+     * there is no gap and no overlap in signing. The current signer stays VALIDATING for 12 hours after it stops, then
+     * becomes INACTIVE. The authority that is currently signing – If a rotation is pending, IAM cancels it and signing
+     * continues without interruption. If no rotation is pending, the request makes no change. The authority that is being
+     * rotated in – This changes the rotation's timing. Its start time moves to now plus SigningDelayInHours, and the
+     * current signer stops at that same moment. IAM adds no entry. You can shorten the delay, and IAM does not check that
+     * the delay leaves verifiers enough time to obtain the new trust material. An authority whose entry in the slot has
+     * stopped signing – An entry that is disabled, VALIDATING or INACTIVE attaches again as the incoming signer,
+     * following the rotation process above. A slot holds at most five entries. When a rotation would exceed that, IAM first
+     * deletes the oldest INACTIVE entries in the slot, calling DeleteWorkloadIdentityProviderOutboundSigner on your behalf.
+     * Those deletions are permanent even if the rotation then fails. If there are not enough INACTIVE entries, the request
+     * fails with LimitExceededException. This operation only rotates within a slot. The certificate authority must
+     * therefore use the same key algorithm as the slot's signer, and it must meet the certificate authority requirements
+     * listed under CreateWorkloadIdentityProviderOutboundSigner. To start using a different key algorithm, use
+     * CreateWorkloadIdentityProviderOutboundSigner to fill that slot.
+     */
+    public function updateWorkloadIdentityProviderOutboundSigner(
+        UpdateWorkloadIdentityProviderOutboundSignerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): UpdateWorkloadIdentityProviderOutboundSignerResponse
+    {
+        /** @var UpdateWorkloadIdentityProviderOutboundSignerResponse */
+        return $this->executeOperation(
+            UpdateWorkloadIdentityProviderOutboundSignerOperation::instance(),
             $input,
             $overrides
         );

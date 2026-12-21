@@ -18,6 +18,7 @@ use Aws\Services\Lambda\Exception\LambdaException;
 use Aws\Services\Lambda\Exception\ResourceConflictException;
 use Aws\Services\Lambda\Exception\ResourceNotFoundException;
 use Aws\Services\Lambda\Exception\ServiceException;
+use Aws\Services\Lambda\Exception\ServiceQuotaExceededException;
 use Aws\Services\Lambda\Exception\TooManyRequestsException;
 use Aws\Services\Lambda\Input\PauseDurableExecutionRequest;
 use Aws\Services\Lambda\Output\PauseDurableExecutionResponse;
@@ -60,6 +61,8 @@ final class PauseDurableExecutionOperation implements OperationInterface
         'ResourceNotFoundException' => 'com.amazonaws.lambda#ResourceNotFoundException',
         'com.amazonaws.lambda#ServiceException' => 'com.amazonaws.lambda#ServiceException',
         'ServiceException' => 'com.amazonaws.lambda#ServiceException',
+        'com.amazonaws.lambda#ServiceQuotaExceededException' => 'com.amazonaws.lambda#ServiceQuotaExceededException',
+        'ServiceQuotaExceededException' => 'com.amazonaws.lambda#ServiceQuotaExceededException',
         'com.amazonaws.lambda#TooManyRequestsException' => 'com.amazonaws.lambda#TooManyRequestsException',
         'TooManyRequestsException' => 'com.amazonaws.lambda#TooManyRequestsException'
     ];
@@ -164,6 +167,7 @@ final class PauseDurableExecutionOperation implements OperationInterface
             ResourceConflictException::schema(),
             ResourceNotFoundException::schema(),
             ServiceException::schema(),
+            ServiceQuotaExceededException::schema(),
             TooManyRequestsException::schema()
         ];
     }
@@ -202,6 +206,8 @@ final class PauseDurableExecutionOperation implements OperationInterface
             'ResourceNotFoundException' => ResourceNotFoundException::schema(),
             'com.amazonaws.lambda#ServiceException' => ServiceException::schema(),
             'ServiceException' => ServiceException::schema(),
+            'com.amazonaws.lambda#ServiceQuotaExceededException' => ServiceQuotaExceededException::schema(),
+            'ServiceQuotaExceededException' => ServiceQuotaExceededException::schema(),
             'com.amazonaws.lambda#TooManyRequestsException' => TooManyRequestsException::schema(),
             'TooManyRequestsException' => TooManyRequestsException::schema(),
             default => null

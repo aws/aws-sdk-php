@@ -31,12 +31,17 @@ final class SecondaryNetwork implements SerializableStructInterface
     private static Schema $SCHEMA_SECONDARY_NETWORK_ARN;
     private static Schema $SCHEMA_OWNER_ID;
     private static Schema $SCHEMA_TYPE;
+    private static Schema $SCHEMA_VLAN_MODE;
     private static Schema $SCHEMA_STATE;
     private static Schema $SCHEMA_STATE_REASON;
     private static Schema $SCHEMA_IPV4_CIDR_BLOCK_ASSOCIATIONS;
     private static Schema $SCHEMA_TAGS;
+    private static Schema $SCHEMA_AVAILABILITY_ZONE;
+    private static Schema $SCHEMA_AVAILABILITY_ZONE_ID;
+    private static Schema $SCHEMA_DEFAULT_NATIVE_VLAN;
 
     public readonly ?SecondaryNetworkType $type;
+    public readonly ?SecondaryNetworkVlanMode $vlanMode;
     public readonly ?SecondaryNetworkState $state;
 
     /**
@@ -44,22 +49,35 @@ final class SecondaryNetwork implements SerializableStructInterface
      * @param ?string $secondaryNetworkArn The Amazon Resource Name (ARN) of the secondary network.
      * @param ?string $ownerId The ID of the Amazon Web Services account that owns the secondary network.
      * @param ?SecondaryNetworkType $type The type of the secondary network.
+     * @param ?SecondaryNetworkVlanMode $vlanMode The VLAN mode of the secondary network. This value is returned only for
+     *        virtual-edge secondary networks.
      * @param ?SecondaryNetworkState $state The state of the secondary network.
      * @param ?string $stateReason The reason for the current state of the secondary network.
      * @param list<\Aws\Services\Ec2\Shape\SecondaryNetworkIpv4CidrBlockAssociation>|null $ipv4CidrBlockAssociations
      * @param list<\Aws\Services\Ec2\Shape\Tag>|null $tags
+     * @param ?string $availabilityZone The Availability Zone of the secondary network. This value is returned only for
+     *        virtual-edge secondary networks.
+     * @param ?string $availabilityZoneId The ID of the Availability Zone of the secondary network. This value is returned
+     *        only for virtual-edge secondary networks.
+     * @param ?int $defaultNativeVlan The default native VLAN ID for the secondary network. This value is returned only for
+     *        virtual-edge secondary networks.
      */
     public function __construct(
         public readonly ?string $secondaryNetworkId = null,
         public readonly ?string $secondaryNetworkArn = null,
         public readonly ?string $ownerId = null,
         SecondaryNetworkType|string|null $type = null,
+        SecondaryNetworkVlanMode|string|null $vlanMode = null,
         SecondaryNetworkState|string|null $state = null,
         public readonly ?string $stateReason = null,
         public readonly ?array $ipv4CidrBlockAssociations = null,
-        public readonly ?array $tags = null
+        public readonly ?array $tags = null,
+        public readonly ?string $availabilityZone = null,
+        public readonly ?string $availabilityZoneId = null,
+        public readonly ?int $defaultNativeVlan = null
     ) {
         $this->type = $type === null || $type instanceof SecondaryNetworkType ? $type : SecondaryNetworkType::fromValue($type);
+        $this->vlanMode = $vlanMode === null || $vlanMode instanceof SecondaryNetworkVlanMode ? $vlanMode : SecondaryNetworkVlanMode::fromValue($vlanMode);
         $this->state = $state === null || $state instanceof SecondaryNetworkState ? $state : SecondaryNetworkState::fromValue($state);
     }
 
@@ -77,10 +95,14 @@ final class SecondaryNetwork implements SerializableStructInterface
         self::$SCHEMA_SECONDARY_NETWORK_ARN = $m[1];
         self::$SCHEMA_OWNER_ID = $m[2];
         self::$SCHEMA_TYPE = $m[3];
-        self::$SCHEMA_STATE = $m[4];
-        self::$SCHEMA_STATE_REASON = $m[5];
-        self::$SCHEMA_IPV4_CIDR_BLOCK_ASSOCIATIONS = $m[6];
-        self::$SCHEMA_TAGS = $m[7];
+        self::$SCHEMA_VLAN_MODE = $m[4];
+        self::$SCHEMA_STATE = $m[5];
+        self::$SCHEMA_STATE_REASON = $m[6];
+        self::$SCHEMA_IPV4_CIDR_BLOCK_ASSOCIATIONS = $m[7];
+        self::$SCHEMA_TAGS = $m[8];
+        self::$SCHEMA_AVAILABILITY_ZONE = $m[9];
+        self::$SCHEMA_AVAILABILITY_ZONE_ID = $m[10];
+        self::$SCHEMA_DEFAULT_NATIVE_VLAN = $m[11];
         return self::$SCHEMA = $s;
     }
 
@@ -121,17 +143,29 @@ final class SecondaryNetwork implements SerializableStructInterface
         if (isset($this->type)) {
             $serializer->serializeString(self::$SCHEMA_TYPE, $this->type->value, 3);
         }
+        if (isset($this->vlanMode)) {
+            $serializer->serializeString(self::$SCHEMA_VLAN_MODE, $this->vlanMode->value, 4);
+        }
         if (isset($this->state)) {
-            $serializer->serializeString(self::$SCHEMA_STATE, $this->state->value, 4);
+            $serializer->serializeString(self::$SCHEMA_STATE, $this->state->value, 5);
         }
         if (isset($this->stateReason)) {
-            $serializer->serializeString(self::$SCHEMA_STATE_REASON, $this->stateReason, 5);
+            $serializer->serializeString(self::$SCHEMA_STATE_REASON, $this->stateReason, 6);
         }
         if (isset($this->ipv4CidrBlockAssociations)) {
-            $serializer->serializeList(self::$SCHEMA_IPV4_CIDR_BLOCK_ASSOCIATIONS, $this->ipv4CidrBlockAssociations, 6);
+            $serializer->serializeList(self::$SCHEMA_IPV4_CIDR_BLOCK_ASSOCIATIONS, $this->ipv4CidrBlockAssociations, 7);
         }
         if (isset($this->tags)) {
-            $serializer->serializeList(self::$SCHEMA_TAGS, $this->tags, 7);
+            $serializer->serializeList(self::$SCHEMA_TAGS, $this->tags, 8);
+        }
+        if (isset($this->availabilityZone)) {
+            $serializer->serializeString(self::$SCHEMA_AVAILABILITY_ZONE, $this->availabilityZone, 9);
+        }
+        if (isset($this->availabilityZoneId)) {
+            $serializer->serializeString(self::$SCHEMA_AVAILABILITY_ZONE_ID, $this->availabilityZoneId, 10);
+        }
+        if (isset($this->defaultNativeVlan)) {
+            $serializer->serializeInteger(self::$SCHEMA_DEFAULT_NATIVE_VLAN, $this->defaultNativeVlan, 11);
         }
     }
 
@@ -145,10 +179,14 @@ final class SecondaryNetwork implements SerializableStructInterface
             1 => $this->secondaryNetworkArn,
             2 => $this->ownerId,
             3 => $this->type,
-            4 => $this->state,
-            5 => $this->stateReason,
-            6 => $this->ipv4CidrBlockAssociations,
-            7 => $this->tags,
+            4 => $this->vlanMode,
+            5 => $this->state,
+            6 => $this->stateReason,
+            7 => $this->ipv4CidrBlockAssociations,
+            8 => $this->tags,
+            9 => $this->availabilityZone,
+            10 => $this->availabilityZoneId,
+            11 => $this->defaultNativeVlan,
             default => null,
         };
     }
@@ -163,10 +201,14 @@ final class SecondaryNetwork implements SerializableStructInterface
             $this->secondaryNetworkArn,
             $this->ownerId,
             $this->type,
+            $this->vlanMode,
             $this->state,
             $this->stateReason,
             $this->ipv4CidrBlockAssociations,
-            $this->tags
+            $this->tags,
+            $this->availabilityZone,
+            $this->availabilityZoneId,
+            $this->defaultNativeVlan
         ];
         $members[$member->memberIndex] = $value;
 

@@ -11,6 +11,7 @@ namespace Aws\Services\Sesv2\Input;
 
 use Aws\Services\Sesv2\Schemas;
 use Aws\Services\Sesv2\Shape\ListContactsFilter;
+use JsonSerializable;
 use Smithy\Client\Pagination\PageSizePaginatedRequestInterface;
 use Smithy\Client\Pagination\PaginatedRequestInterface;
 use Smithy\Core\Serde\Schema;
@@ -18,13 +19,16 @@ use Smithy\Core\Serde\SerializableStructInterface;
 use Smithy\Core\Serde\ShapeSerializerInterface;
 use Smithy\Core\Shape\ArraySerializableTrait;
 use Smithy\Core\Shape\FromMembersTrait;
+use Smithy\Core\Shape\SensitiveStringableTrait;
 
 final class ListContactsRequest implements
     SerializableStructInterface,
     PaginatedRequestInterface,
-    PageSizePaginatedRequestInterface
+    PageSizePaginatedRequestInterface,
+    JsonSerializable
 {
     use ArraySerializableTrait;
+    use SensitiveStringableTrait;
     use FromMembersTrait;
 
     public const SHAPE_ID = 'com.amazonaws.sesv2#ListContactsRequest';
@@ -34,6 +38,7 @@ final class ListContactsRequest implements
     private static Schema $SCHEMA_FILTER;
     private static Schema $SCHEMA_PAGE_SIZE;
     private static Schema $SCHEMA_NEXT_TOKEN;
+    private static Schema $SCHEMA_ATTRIBUTES_TO_GET;
 
     /**
      * @param ?string $contactListName The name of the contact list.
@@ -48,12 +53,14 @@ final class ListContactsRequest implements
      *        Use the token provided in the Response to use in the subsequent call to ListContacts with the same parameters
      * to
      *        retrieve the next page of contacts.
+     * @param list<string>|null $attributesToGet
      */
     public function __construct(
         public readonly ?string $contactListName = null,
         public readonly ?ListContactsFilter $filter = null,
         public readonly ?int $pageSize = null,
-        public readonly ?string $nextToken = null
+        public readonly ?string $nextToken = null,
+        public readonly ?array $attributesToGet = null
     ) {}
 
     /**
@@ -70,6 +77,7 @@ final class ListContactsRequest implements
         self::$SCHEMA_FILTER = $m[1];
         self::$SCHEMA_PAGE_SIZE = $m[2];
         self::$SCHEMA_NEXT_TOKEN = $m[3];
+        self::$SCHEMA_ATTRIBUTES_TO_GET = $m[4];
         return self::$SCHEMA = $s;
     }
 
@@ -148,6 +156,9 @@ final class ListContactsRequest implements
         if (isset($this->nextToken)) {
             $serializer->serializeString(self::$SCHEMA_NEXT_TOKEN, $this->nextToken, 3);
         }
+        if (isset($this->attributesToGet)) {
+            $serializer->serializeList(self::$SCHEMA_ATTRIBUTES_TO_GET, $this->attributesToGet, 4);
+        }
     }
 
     /**
@@ -160,6 +171,7 @@ final class ListContactsRequest implements
             1 => $this->filter,
             2 => $this->pageSize,
             3 => $this->nextToken,
+            4 => $this->attributesToGet,
             default => null,
         };
     }
@@ -173,7 +185,8 @@ final class ListContactsRequest implements
             $this->contactListName,
             $this->filter,
             $this->pageSize,
-            $this->nextToken
+            $this->nextToken,
+            $this->attributesToGet
         ];
         $members[$member->memberIndex] = $value;
 

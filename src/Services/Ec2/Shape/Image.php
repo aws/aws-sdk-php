@@ -56,6 +56,7 @@ final class Image implements SerializableStructInterface
     private static Schema $SCHEMA_IMAGE_WATERMARKS;
     private static Schema $SCHEMA_SCAN_RESULTS;
     private static Schema $SCHEMA_INSTANCE_TYPE_SPECIFICATION;
+    private static Schema $SCHEMA_OWNER_ORGANIZATION_PATHS;
     private static Schema $SCHEMA_IMAGE_ID;
     private static Schema $SCHEMA_IMAGE_LOCATION;
     private static Schema $SCHEMA_STATE;
@@ -145,6 +146,7 @@ final class Image implements SerializableStructInterface
      *        units (OUs), or make it public, its scan results are available to the accounts that can use the AMI.
      * @param ?InstanceTypeSpecification $instanceTypeSpecification The instance type specification for the AMI, which
      *        defines which instance types are compatible with this image.
+     * @param list<\Aws\Services\Ec2\Shape\OwnerOrganizationPath>|null $ownerOrganizationPaths
      * @param ?string $imageId The ID of the AMI.
      * @param ?string $imageLocation The location of the AMI.
      * @param ?ImageState $state The current state of the AMI. If the state is available, the image is successfully
@@ -190,6 +192,7 @@ final class Image implements SerializableStructInterface
         public readonly ?array $imageWatermarks = null,
         public readonly ?ScanResults $scanResults = null,
         public readonly ?InstanceTypeSpecification $instanceTypeSpecification = null,
+        public readonly ?array $ownerOrganizationPaths = null,
         public readonly ?string $imageId = null,
         public readonly ?string $imageLocation = null,
         ImageState|string|null $state = null,
@@ -254,18 +257,19 @@ final class Image implements SerializableStructInterface
         self::$SCHEMA_IMAGE_WATERMARKS = $m[26];
         self::$SCHEMA_SCAN_RESULTS = $m[27];
         self::$SCHEMA_INSTANCE_TYPE_SPECIFICATION = $m[28];
-        self::$SCHEMA_IMAGE_ID = $m[29];
-        self::$SCHEMA_IMAGE_LOCATION = $m[30];
-        self::$SCHEMA_STATE = $m[31];
-        self::$SCHEMA_OWNER_ID = $m[32];
-        self::$SCHEMA_CREATION_DATE = $m[33];
-        self::$SCHEMA_PUBLIC = $m[34];
-        self::$SCHEMA_PRODUCT_CODES = $m[35];
-        self::$SCHEMA_ARCHITECTURE = $m[36];
-        self::$SCHEMA_IMAGE_TYPE = $m[37];
-        self::$SCHEMA_KERNEL_ID = $m[38];
-        self::$SCHEMA_RAMDISK_ID = $m[39];
-        self::$SCHEMA_PLATFORM = $m[40];
+        self::$SCHEMA_OWNER_ORGANIZATION_PATHS = $m[29];
+        self::$SCHEMA_IMAGE_ID = $m[30];
+        self::$SCHEMA_IMAGE_LOCATION = $m[31];
+        self::$SCHEMA_STATE = $m[32];
+        self::$SCHEMA_OWNER_ID = $m[33];
+        self::$SCHEMA_CREATION_DATE = $m[34];
+        self::$SCHEMA_PUBLIC = $m[35];
+        self::$SCHEMA_PRODUCT_CODES = $m[36];
+        self::$SCHEMA_ARCHITECTURE = $m[37];
+        self::$SCHEMA_IMAGE_TYPE = $m[38];
+        self::$SCHEMA_KERNEL_ID = $m[39];
+        self::$SCHEMA_RAMDISK_ID = $m[40];
+        self::$SCHEMA_PLATFORM = $m[41];
         return self::$SCHEMA = $s;
     }
 
@@ -381,41 +385,44 @@ final class Image implements SerializableStructInterface
         if (isset($this->instanceTypeSpecification)) {
             $serializer->serializeStruct(self::$SCHEMA_INSTANCE_TYPE_SPECIFICATION, $this->instanceTypeSpecification, 28);
         }
+        if (isset($this->ownerOrganizationPaths)) {
+            $serializer->serializeList(self::$SCHEMA_OWNER_ORGANIZATION_PATHS, $this->ownerOrganizationPaths, 29);
+        }
         if (isset($this->imageId)) {
-            $serializer->serializeString(self::$SCHEMA_IMAGE_ID, $this->imageId, 29);
+            $serializer->serializeString(self::$SCHEMA_IMAGE_ID, $this->imageId, 30);
         }
         if (isset($this->imageLocation)) {
-            $serializer->serializeString(self::$SCHEMA_IMAGE_LOCATION, $this->imageLocation, 30);
+            $serializer->serializeString(self::$SCHEMA_IMAGE_LOCATION, $this->imageLocation, 31);
         }
         if (isset($this->state)) {
-            $serializer->serializeString(self::$SCHEMA_STATE, $this->state->value, 31);
+            $serializer->serializeString(self::$SCHEMA_STATE, $this->state->value, 32);
         }
         if (isset($this->ownerId)) {
-            $serializer->serializeString(self::$SCHEMA_OWNER_ID, $this->ownerId, 32);
+            $serializer->serializeString(self::$SCHEMA_OWNER_ID, $this->ownerId, 33);
         }
         if (isset($this->creationDate)) {
-            $serializer->serializeString(self::$SCHEMA_CREATION_DATE, $this->creationDate, 33);
+            $serializer->serializeString(self::$SCHEMA_CREATION_DATE, $this->creationDate, 34);
         }
         if (isset($this->public)) {
-            $serializer->serializeBoolean(self::$SCHEMA_PUBLIC, $this->public, 34);
+            $serializer->serializeBoolean(self::$SCHEMA_PUBLIC, $this->public, 35);
         }
         if (isset($this->productCodes)) {
-            $serializer->serializeList(self::$SCHEMA_PRODUCT_CODES, $this->productCodes, 35);
+            $serializer->serializeList(self::$SCHEMA_PRODUCT_CODES, $this->productCodes, 36);
         }
         if (isset($this->architecture)) {
-            $serializer->serializeString(self::$SCHEMA_ARCHITECTURE, $this->architecture->value, 36);
+            $serializer->serializeString(self::$SCHEMA_ARCHITECTURE, $this->architecture->value, 37);
         }
         if (isset($this->imageType)) {
-            $serializer->serializeString(self::$SCHEMA_IMAGE_TYPE, $this->imageType->value, 37);
+            $serializer->serializeString(self::$SCHEMA_IMAGE_TYPE, $this->imageType->value, 38);
         }
         if (isset($this->kernelId)) {
-            $serializer->serializeString(self::$SCHEMA_KERNEL_ID, $this->kernelId, 38);
+            $serializer->serializeString(self::$SCHEMA_KERNEL_ID, $this->kernelId, 39);
         }
         if (isset($this->ramdiskId)) {
-            $serializer->serializeString(self::$SCHEMA_RAMDISK_ID, $this->ramdiskId, 39);
+            $serializer->serializeString(self::$SCHEMA_RAMDISK_ID, $this->ramdiskId, 40);
         }
         if (isset($this->platform)) {
-            $serializer->serializeString(self::$SCHEMA_PLATFORM, $this->platform->value, 40);
+            $serializer->serializeString(self::$SCHEMA_PLATFORM, $this->platform->value, 41);
         }
     }
 
@@ -454,18 +461,19 @@ final class Image implements SerializableStructInterface
             26 => $this->imageWatermarks,
             27 => $this->scanResults,
             28 => $this->instanceTypeSpecification,
-            29 => $this->imageId,
-            30 => $this->imageLocation,
-            31 => $this->state,
-            32 => $this->ownerId,
-            33 => $this->creationDate,
-            34 => $this->public,
-            35 => $this->productCodes,
-            36 => $this->architecture,
-            37 => $this->imageType,
-            38 => $this->kernelId,
-            39 => $this->ramdiskId,
-            40 => $this->platform,
+            29 => $this->ownerOrganizationPaths,
+            30 => $this->imageId,
+            31 => $this->imageLocation,
+            32 => $this->state,
+            33 => $this->ownerId,
+            34 => $this->creationDate,
+            35 => $this->public,
+            36 => $this->productCodes,
+            37 => $this->architecture,
+            38 => $this->imageType,
+            39 => $this->kernelId,
+            40 => $this->ramdiskId,
+            41 => $this->platform,
             default => null,
         };
     }
@@ -505,6 +513,7 @@ final class Image implements SerializableStructInterface
             $this->imageWatermarks,
             $this->scanResults,
             $this->instanceTypeSpecification,
+            $this->ownerOrganizationPaths,
             $this->imageId,
             $this->imageLocation,
             $this->state,

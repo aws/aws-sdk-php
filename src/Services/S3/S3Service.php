@@ -42,6 +42,7 @@ use Aws\Services\S3\Operation\GetBucketAccelerateConfigurationOperation;
 use Aws\Services\S3\Operation\GetBucketAclOperation;
 use Aws\Services\S3\Operation\GetBucketAnalyticsConfigurationOperation;
 use Aws\Services\S3\Operation\GetBucketCorsOperation;
+use Aws\Services\S3\Operation\GetBucketDefaultStorageClassOperation;
 use Aws\Services\S3\Operation\GetBucketEncryptionOperation;
 use Aws\Services\S3\Operation\GetBucketIntelligentTieringConfigurationOperation;
 use Aws\Services\S3\Operation\GetBucketInventoryConfigurationOperation;
@@ -69,6 +70,7 @@ use Aws\Services\S3\Operation\GetObjectOperation;
 use Aws\Services\S3\Operation\GetObjectRetentionOperation;
 use Aws\Services\S3\Operation\GetObjectTaggingOperation;
 use Aws\Services\S3\Operation\GetObjectTorrentOperation;
+use Aws\Services\S3\Operation\GetPartOperation;
 use Aws\Services\S3\Operation\GetPublicAccessBlockOperation;
 use Aws\Services\S3\Operation\HeadBucketOperation;
 use Aws\Services\S3\Operation\HeadObjectOperation;
@@ -89,6 +91,7 @@ use Aws\Services\S3\Operation\PutBucketAccelerateConfigurationOperation;
 use Aws\Services\S3\Operation\PutBucketAclOperation;
 use Aws\Services\S3\Operation\PutBucketAnalyticsConfigurationOperation;
 use Aws\Services\S3\Operation\PutBucketCorsOperation;
+use Aws\Services\S3\Operation\PutBucketDefaultStorageClassOperation;
 use Aws\Services\S3\Operation\PutBucketEncryptionOperation;
 use Aws\Services\S3\Operation\PutBucketIntelligentTieringConfigurationOperation;
 use Aws\Services\S3\Operation\PutBucketInventoryConfigurationOperation;
@@ -129,15 +132,14 @@ use Smithy\Core\Shape\ShapeType;
 /**
  * For information about using the Amazon S3 API—including authentication, signing requests, code examples, and error
  * handling—see the Amazon S3 Developer Guide. Welcome to the Amazon S3 API Reference. This guide explains the Amazon
- * Simple Storage Service (Amazon S3) application programming interface (API). Welcome to the Amazon S3 API Reference.
- * This guide explains the Amazon Simple Storage Service (Amazon S3) application programming interface (API). You can
- * use any toolkit that supports HTTP to use the REST API. You can even use a browser to fetch objects, as long as they
- * are anonymously readable. The REST API uses the standard HTTP headers and status codes, so that standard browsers and
- * toolkits work as expected. In some areas, we have added functionality to HTTP (for example, we added headers to
- * support access control). In these cases, we have done our best to add the new functionality in a way that matched the
- * style of standard HTTP usage. The current version of the Amazon S3 API is 2006-03-01. Amazon S3 supports the REST
- * API. As announced on May 5, 2025, SOAP API support is discontinued. Requests that use the SOAP API return an HTTP 400
- * Bad Request error. Use this REST API or the Amazon Web Services SDKs instead.
+ * Simple Storage Service (Amazon S3) application programming interface (API). You can use any toolkit that supports
+ * HTTP to use the REST API. You can even use a browser to fetch objects, as long as they are anonymously readable. The
+ * REST API uses the standard HTTP headers and status codes, so that standard browsers and toolkits work as expected. In
+ * some areas, we have added functionality to HTTP (for example, we added headers to support access control). In these
+ * cases, we have done our best to add the new functionality in a way that matched the style of standard HTTP usage. The
+ * current version of the Amazon S3 API is 2006-03-01. Amazon S3 supports the REST API. As announced on May 5, 2025,
+ * SOAP API support is discontinued. Requests that use the SOAP API return an HTTP 400 Bad Request error. Use this REST
+ * API or the Amazon Web Services SDKs instead.
  */
 final class S3Service implements ServiceInterface
 {
@@ -175,8 +177,6 @@ final class S3Service implements ServiceInterface
                 'smithy.api#documentation' => '<note>
             <p>For information about using the Amazon S3 API—including authentication, signing requests, code examples, and error handling—see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Welcome.html">Amazon S3 Developer Guide</a>.</p>
          </note>
-         <p>Welcome to the <i>Amazon S3 API Reference</i>. This guide explains the Amazon Simple Storage Service (Amazon S3)
-      application programming interface (API).</p>
          <p>Welcome to the <i>Amazon S3 API Reference</i>. This guide explains the Amazon Simple Storage Service (Amazon S3)
       application programming interface (API).</p>
          <p>You can use any toolkit that supports HTTP to use the REST API. You can even use a browser
@@ -239,6 +239,7 @@ final class S3Service implements ServiceInterface
             GetBucketAclOperation::class,
             GetBucketAnalyticsConfigurationOperation::class,
             GetBucketCorsOperation::class,
+            GetBucketDefaultStorageClassOperation::class,
             GetBucketEncryptionOperation::class,
             GetBucketIntelligentTieringConfigurationOperation::class,
             GetBucketInventoryConfigurationOperation::class,
@@ -266,6 +267,7 @@ final class S3Service implements ServiceInterface
             GetObjectRetentionOperation::class,
             GetObjectTaggingOperation::class,
             GetObjectTorrentOperation::class,
+            GetPartOperation::class,
             GetPublicAccessBlockOperation::class,
             HeadBucketOperation::class,
             HeadObjectOperation::class,
@@ -286,6 +288,7 @@ final class S3Service implements ServiceInterface
             PutBucketAclOperation::class,
             PutBucketAnalyticsConfigurationOperation::class,
             PutBucketCorsOperation::class,
+            PutBucketDefaultStorageClassOperation::class,
             PutBucketEncryptionOperation::class,
             PutBucketIntelligentTieringConfigurationOperation::class,
             PutBucketInventoryConfigurationOperation::class,

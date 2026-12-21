@@ -38,9 +38,10 @@ final class NetworkFirewallAssociation implements SerializableStructInterface
     /**
      * @param ?string $firewallArn The Amazon Resource Name (ARN) of the firewall.
      * @param ?FirewallOnboardingStatus $firewallOnboardingStatus The status of the firewall for the VPC. Possible values:
-     *        active: The firewall inspects traffic for the VPC. disabling: AWS is removing the firewall from the VPC.
-     * pending: AWS
-     *        is setting up the firewall for the VPC. The firewall might not inspect traffic yet.
+     *        active: The firewall inspects traffic for the VPC. disabling: Amazon Web Services is removing the firewall
+     * from the
+     *        VPC. pending: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect
+     * traffic yet.
      * @param ?FirewallMode $firewallMode The mode of the firewall. Possible values: enforce: The firewall applies its
      *        policy to traffic. monitor: The firewall logs traffic that its policy would act on, but doesn't block it.
      */

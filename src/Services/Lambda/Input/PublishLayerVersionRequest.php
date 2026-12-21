@@ -36,7 +36,8 @@ final class PublishLayerVersionRequest implements SerializableStructInterface, J
     private static Schema $SCHEMA_LICENSE_INFO;
 
     /**
-     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer.
+     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it
+     *        is limited to 140 characters in length.
      * @param ?LayerVersionContentInput $content The function layer archive.
      * @param ?string $description The description of the version.
      * @param list<\Aws\Services\Lambda\Shape\Architecture>|null $compatibleArchitectures

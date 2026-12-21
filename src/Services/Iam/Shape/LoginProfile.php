@@ -40,9 +40,13 @@ final class LoginProfile implements SerializableStructInterface
      *        Console.
      * @param ?float $createDate The date when the password for the user was created.
      * @param ?bool $passwordResetRequired Specifies whether the user is required to set a new password on next sign-in.
-     * @param ?int $maxSigninSessionDuration The maximum duration (in seconds) of an Amazon Web Services Sign-In session for
-     *        the user. This member is omitted when the setting is unset. In that case, no default value is returned and the
-     *        existing sign-in session behavior applies.
+     * @param ?int $maxSigninSessionDuration The maximum duration (in seconds) of an Amazon Web Services Sign-In session
+     *        that uses this login profile (the user name and password). This setting applies only to sessions created
+     * through
+     *        OAuth-based flows (signin:CreateOAuth2Token). It does not affect Amazon Web Services Management Console
+     * browser
+     *        sessions or traditional STS sessions. If no value is configured, the existing sign-in session behavior
+     * applies.
      */
     public function __construct(
         public readonly ?string $userName = null,

@@ -43,6 +43,7 @@ use Aws\Services\S3\Input\GetBucketAccelerateConfigurationRequest;
 use Aws\Services\S3\Input\GetBucketAclRequest;
 use Aws\Services\S3\Input\GetBucketAnalyticsConfigurationRequest;
 use Aws\Services\S3\Input\GetBucketCorsRequest;
+use Aws\Services\S3\Input\GetBucketDefaultStorageClassRequest;
 use Aws\Services\S3\Input\GetBucketEncryptionRequest;
 use Aws\Services\S3\Input\GetBucketIntelligentTieringConfigurationRequest;
 use Aws\Services\S3\Input\GetBucketInventoryConfigurationRequest;
@@ -70,6 +71,7 @@ use Aws\Services\S3\Input\GetObjectRequest;
 use Aws\Services\S3\Input\GetObjectRetentionRequest;
 use Aws\Services\S3\Input\GetObjectTaggingRequest;
 use Aws\Services\S3\Input\GetObjectTorrentRequest;
+use Aws\Services\S3\Input\GetPartRequest;
 use Aws\Services\S3\Input\GetPublicAccessBlockRequest;
 use Aws\Services\S3\Input\HeadBucketRequest;
 use Aws\Services\S3\Input\HeadObjectRequest;
@@ -90,6 +92,7 @@ use Aws\Services\S3\Input\PutBucketAccelerateConfigurationRequest;
 use Aws\Services\S3\Input\PutBucketAclRequest;
 use Aws\Services\S3\Input\PutBucketAnalyticsConfigurationRequest;
 use Aws\Services\S3\Input\PutBucketCorsRequest;
+use Aws\Services\S3\Input\PutBucketDefaultStorageClassRequest;
 use Aws\Services\S3\Input\PutBucketEncryptionRequest;
 use Aws\Services\S3\Input\PutBucketIntelligentTieringConfigurationRequest;
 use Aws\Services\S3\Input\PutBucketInventoryConfigurationRequest;
@@ -137,6 +140,7 @@ use Aws\Services\S3\Output\GetBucketAccelerateConfigurationOutput;
 use Aws\Services\S3\Output\GetBucketAclOutput;
 use Aws\Services\S3\Output\GetBucketAnalyticsConfigurationOutput;
 use Aws\Services\S3\Output\GetBucketCorsOutput;
+use Aws\Services\S3\Output\GetBucketDefaultStorageClassOutput;
 use Aws\Services\S3\Output\GetBucketEncryptionOutput;
 use Aws\Services\S3\Output\GetBucketIntelligentTieringConfigurationOutput;
 use Aws\Services\S3\Output\GetBucketInventoryConfigurationOutput;
@@ -163,6 +167,7 @@ use Aws\Services\S3\Output\GetObjectOutput;
 use Aws\Services\S3\Output\GetObjectRetentionOutput;
 use Aws\Services\S3\Output\GetObjectTaggingOutput;
 use Aws\Services\S3\Output\GetObjectTorrentOutput;
+use Aws\Services\S3\Output\GetPartOutput;
 use Aws\Services\S3\Output\GetPublicAccessBlockOutput;
 use Aws\Services\S3\Output\HeadBucketOutput;
 use Aws\Services\S3\Output\HeadObjectOutput;
@@ -1217,6 +1222,19 @@ interface S3ClientInterface extends AwsClientInterface
     ): GetBucketCorsOutput;
 
     /**
+     * This operation is not supported for directory buckets. Returns the default storage class of the general purpose
+     * bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the
+     * x-amz-storage-class request header. If you haven't set a default storage class for the bucket, Amazon S3 returns
+     * STANDARD. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. To
+     * use this operation, you must have the s3:GetBucketDefaultStorageClass permission. The following operations are
+     * related to GetBucketDefaultStorageClass: PutBucketDefaultStorageClass PutObject CopyObject CreateMultipartUpload
+     */
+    public function getBucketDefaultStorageClass(
+        GetBucketDefaultStorageClassRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetBucketDefaultStorageClassOutput;
+
+    /**
      * Returns the default encryption configuration for an Amazon S3 bucket. By default, all buckets have a default
      * encryption configuration that uses server-side encryption with Amazon S3 managed keys (SSE-S3). This operation also
      * returns the BucketKeyEnabled and BlockedEncryptionTypes statuses. General purpose buckets - For information about the
@@ -1816,6 +1834,41 @@ interface S3ClientInterface extends AwsClientInterface
         GetObjectTorrentRequest $input,
         ?RequestOverrideConfig $overrides = null
     ): GetObjectTorrentOutput;
+
+    /**
+     * Retrieves a single part of an in-progress or completed multipart upload. Before retrieving any part corresponding to
+     * an upload ID, a multipart upload must be initiated (see CreateMultipartUpload). In response to the initiate request,
+     * S3 returns an upload ID, a unique identifier that must be included in the GetPart request. Part numbers can be any
+     * number from 1 to 10,000, inclusive. A part number uniquely identifies a part and also defines its position within the
+     * object being created. The GetPart request must specify the full key name for the object. To retrieve a specific range
+     * of bytes from a part, use the Range header to specify the byte range (for example, bytes=0-9). Both the
+     * virtual-hosted-style requests and the path-style requests are supported. For a virtual hosted-style request example,
+     * the object photos/2006/February/sample.jpg is specified as /photos/2006/February/sample.jpg. For a path-style request
+     * example, the object photos/2006/February/sample.jpg in the bucket named examplebucket is specified as
+     * /examplebucket/photos/2006/February/sample.jpg. For more information about request types, see HTTP Host Header Bucket
+     * Specification in the Amazon S3 User Guide. Permissions General purpose bucket permissions - The s3:GetObject
+     * permission is required to use GetPart for unversioned objects or uploads. For versioned objects or uploads, the
+     * s3:GetObjectVersion permission is required instead. For all requests to in-progress multipart uploads, the
+     * s3:GetIncompleteUpload permission is also required. For more information, see Specifying permissions in a policy in
+     * the Amazon S3 User Guide. Storage classes For completed multipart uploads, GetPart does not support retrieving a part
+     * from an object that is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage
+     * class, or objects in the Archive Access tier or Deep Archive Access tier of the S3 Intelligent-Tiering storage class.
+     * Such requests will return an InvalidObjectState error. Restoring is not supported for GetPart. For more information
+     * about storage classes, see Using Amazon S3 storage classes in the Amazon S3 User Guide. Encryption Encryption request
+     * headers, like x-amz-server-side-encryption, should not be sent for the GetPart requests, if your object uses
+     * server-side encryption with Amazon S3 managed encryption keys (SSE-S3), server-side encryption with Key Management
+     * Service (KMS) keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS). If
+     * you include the header in your GetPart requests for the object that uses these types of keys, you’ll get an HTTP
+     * 400 Bad Request error. Server-side encryption with customer-provided keys (SSE-C) is not supported for GetPart.
+     * GetPart is only supported for Amazon S3 general purpose buckets. It is not supported for Amazon S3 on Outposts, S3
+     * directory buckets, and S3 Access Points. GetPart is only supported for multipart uploads that were initiated after
+     * November 29, 2026, 00:00 UTC. GetPart is also not supported for multipart uploads completed with non-consecutive part
+     * numbers. Use GetObject instead. The following operations are related to GetPart: CreateMultipartUpload UploadPart
+     * CompleteMultipartUpload AbortMultipartUpload ListParts ListMultipartUploads You must URL encode any signed header
+     * values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you
+     * must URL encode this value to my%20%20file.txt.
+     */
+    public function getPart(GetPartRequest $input, ?RequestOverrideConfig $overrides = null): GetPartOutput;
 
     /**
      * This operation is not supported for directory buckets. Retrieves the PublicAccessBlock configuration for an Amazon S3
@@ -2472,6 +2525,22 @@ interface S3ClientInterface extends AwsClientInterface
      * is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
      */
     public function putBucketCors(PutBucketCorsRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
+
+    /**
+     * This operation is not supported for directory buckets. Sets the default storage class of the general purpose bucket.
+     * Amazon S3 uses the default storage class for new objects that you write to the bucket without the x-amz-storage-class
+     * request header. A storage class that you specify on the write request takes precedence over the bucket default. For
+     * more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. Changing the
+     * default storage class applies only to objects that you write after you change it. Amazon S3 doesn't change the
+     * storage class of objects that are already in the bucket. There is no operation to delete the default storage class.
+     * To revert the bucket to its original default, set the storage class to STANDARD. To use this operation, you must have
+     * the s3:PutBucketDefaultStorageClass permission. The following operations are related to PutBucketDefaultStorageClass:
+     * GetBucketDefaultStorageClass PutObject CopyObject CreateMultipartUpload
+     */
+    public function putBucketDefaultStorageClass(
+        PutBucketDefaultStorageClassRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): Unit;
 
     /**
      * This operation configures default encryption and Amazon S3 Bucket Keys for an existing bucket. You can also block

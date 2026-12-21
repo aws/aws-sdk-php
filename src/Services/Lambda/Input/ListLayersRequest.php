@@ -35,6 +35,7 @@ final class ListLayersRequest implements
     private static Schema $SCHEMA_COMPATIBLE_RUNTIME;
     private static Schema $SCHEMA_MARKER;
     private static Schema $SCHEMA_MAX_ITEMS;
+    private static Schema $SCHEMA_STATES;
 
     public readonly ?Architecture $compatibleArchitecture;
     public readonly ?Runtime $compatibleRuntime;
@@ -46,12 +47,14 @@ final class ListLayersRequest implements
      *        runtimes.
      * @param ?string $marker A pagination token returned by a previous call.
      * @param ?int $maxItems The maximum number of layers to return.
+     * @param list<\Aws\Services\Lambda\Shape\LayerStateFilter>|null $states
      */
     public function __construct(
         Architecture|string|null $compatibleArchitecture = null,
         Runtime|string|null $compatibleRuntime = null,
         public readonly ?string $marker = null,
-        public readonly ?int $maxItems = null
+        public readonly ?int $maxItems = null,
+        public readonly ?array $states = null
     ) {
         $this->compatibleArchitecture = $compatibleArchitecture === null || $compatibleArchitecture instanceof Architecture ? $compatibleArchitecture : Architecture::fromValue($compatibleArchitecture);
         $this->compatibleRuntime = $compatibleRuntime === null || $compatibleRuntime instanceof Runtime ? $compatibleRuntime : Runtime::fromValue($compatibleRuntime);
@@ -71,6 +74,7 @@ final class ListLayersRequest implements
         self::$SCHEMA_COMPATIBLE_RUNTIME = $m[1];
         self::$SCHEMA_MARKER = $m[2];
         self::$SCHEMA_MAX_ITEMS = $m[3];
+        self::$SCHEMA_STATES = $m[4];
         return self::$SCHEMA = $s;
     }
 
@@ -149,6 +153,9 @@ final class ListLayersRequest implements
         if (isset($this->maxItems)) {
             $serializer->serializeInteger(self::$SCHEMA_MAX_ITEMS, $this->maxItems, 3);
         }
+        if (isset($this->states)) {
+            $serializer->serializeList(self::$SCHEMA_STATES, $this->states, 4);
+        }
     }
 
     /**
@@ -161,6 +168,7 @@ final class ListLayersRequest implements
             1 => $this->compatibleRuntime,
             2 => $this->marker,
             3 => $this->maxItems,
+            4 => $this->states,
             default => null,
         };
     }
@@ -174,7 +182,8 @@ final class ListLayersRequest implements
             $this->compatibleArchitecture,
             $this->compatibleRuntime,
             $this->marker,
-            $this->maxItems
+            $this->maxItems,
+            $this->states
         ];
         $members[$member->memberIndex] = $value;
 

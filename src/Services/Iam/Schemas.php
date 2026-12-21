@@ -34,6 +34,7 @@ use Aws\Services\Iam\Exception\MalformedPolicyDocumentException;
 use Aws\Services\Iam\Exception\NameConflictException;
 use Aws\Services\Iam\Exception\NoSuchEntityException;
 use Aws\Services\Iam\Exception\OpenIdIdpCommunicationErrorException;
+use Aws\Services\Iam\Exception\OrganizationLevelResourcesExistException;
 use Aws\Services\Iam\Exception\OrganizationNotFoundException;
 use Aws\Services\Iam\Exception\OrganizationNotInAllFeaturesModeException;
 use Aws\Services\Iam\Exception\PasswordPolicyViolationException;
@@ -72,6 +73,9 @@ use Aws\Services\Iam\Input\CreateServiceLinkedRoleRequest;
 use Aws\Services\Iam\Input\CreateServiceSpecificCredentialRequest;
 use Aws\Services\Iam\Input\CreateUserRequest;
 use Aws\Services\Iam\Input\CreateVirtualMFADeviceRequest;
+use Aws\Services\Iam\Input\CreateWorkloadIdentityProviderOutboundSignerRequest;
+use Aws\Services\Iam\Input\CreateWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\CreateWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\DeactivateMFADeviceRequest;
 use Aws\Services\Iam\Input\DeleteAccessKeyRequest;
 use Aws\Services\Iam\Input\DeleteAccountAliasRequest;
@@ -95,14 +99,23 @@ use Aws\Services\Iam\Input\DeleteUserPermissionsBoundaryRequest;
 use Aws\Services\Iam\Input\DeleteUserPolicyRequest;
 use Aws\Services\Iam\Input\DeleteUserRequest;
 use Aws\Services\Iam\Input\DeleteVirtualMFADeviceRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityProviderOutboundSignerRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityProviderResourcePolicyRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityTemplateAttestationPolicyRequest;
+use Aws\Services\Iam\Input\DeleteWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\DetachGroupPolicyRequest;
 use Aws\Services\Iam\Input\DetachRolePolicyRequest;
 use Aws\Services\Iam\Input\DetachUserPolicyRequest;
+use Aws\Services\Iam\Input\DisableOrganizationLevelResourcesRequest;
 use Aws\Services\Iam\Input\DisableOrganizationsRootCredentialsManagementRequest;
 use Aws\Services\Iam\Input\DisableOrganizationsRootSessionsRequest;
+use Aws\Services\Iam\Input\DisableWorkloadIdentityProviderOutboundSignerRequest;
 use Aws\Services\Iam\Input\EnableMFADeviceRequest;
+use Aws\Services\Iam\Input\EnableOrganizationLevelResourcesRequest;
 use Aws\Services\Iam\Input\EnableOrganizationsRootCredentialsManagementRequest;
 use Aws\Services\Iam\Input\EnableOrganizationsRootSessionsRequest;
+use Aws\Services\Iam\Input\EnableWorkloadIdentityProviderOutboundSignerRequest;
 use Aws\Services\Iam\Input\GenerateOrganizationsAccessReportRequest;
 use Aws\Services\Iam\Input\GenerateServiceLastAccessedDetailsRequest;
 use Aws\Services\Iam\Input\GetAccessKeyLastUsedRequest;
@@ -132,6 +145,11 @@ use Aws\Services\Iam\Input\GetServiceLastAccessedDetailsWithEntitiesRequest;
 use Aws\Services\Iam\Input\GetServiceLinkedRoleDeletionStatusRequest;
 use Aws\Services\Iam\Input\GetUserPolicyRequest;
 use Aws\Services\Iam\Input\GetUserRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityProviderDeletionStatusRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityProviderResourcePolicyRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityTemplateAttestationPolicyRequest;
+use Aws\Services\Iam\Input\GetWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\ListAccessKeysRequest;
 use Aws\Services\Iam\Input\ListAccountAliasesRequest;
 use Aws\Services\Iam\Input\ListAttachedGroupPoliciesRequest;
@@ -168,12 +186,19 @@ use Aws\Services\Iam\Input\ListUserPoliciesRequest;
 use Aws\Services\Iam\Input\ListUserTagsRequest;
 use Aws\Services\Iam\Input\ListUsersRequest;
 use Aws\Services\Iam\Input\ListVirtualMFADevicesRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityProviderOutboundSignersRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityProviderTagsRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityProvidersRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityTemplateTagsRequest;
+use Aws\Services\Iam\Input\ListWorkloadIdentityTemplatesRequest;
 use Aws\Services\Iam\Input\PutAccountPropertiesRequest;
 use Aws\Services\Iam\Input\PutGroupPolicyRequest;
 use Aws\Services\Iam\Input\PutRolePermissionsBoundaryRequest;
 use Aws\Services\Iam\Input\PutRolePolicyRequest;
 use Aws\Services\Iam\Input\PutUserPermissionsBoundaryRequest;
 use Aws\Services\Iam\Input\PutUserPolicyRequest;
+use Aws\Services\Iam\Input\PutWorkloadIdentityProviderResourcePolicyRequest;
+use Aws\Services\Iam\Input\PutWorkloadIdentityTemplateAttestationPolicyRequest;
 use Aws\Services\Iam\Input\RejectDelegationRequestRequest;
 use Aws\Services\Iam\Input\RemoveClientIDFromOpenIDConnectProviderRequest;
 use Aws\Services\Iam\Input\RemoveRoleFromInstanceProfileRequest;
@@ -193,6 +218,8 @@ use Aws\Services\Iam\Input\TagRoleRequest;
 use Aws\Services\Iam\Input\TagSAMLProviderRequest;
 use Aws\Services\Iam\Input\TagServerCertificateRequest;
 use Aws\Services\Iam\Input\TagUserRequest;
+use Aws\Services\Iam\Input\TagWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\TagWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\UntagInstanceProfileRequest;
 use Aws\Services\Iam\Input\UntagMFADeviceRequest;
 use Aws\Services\Iam\Input\UntagOpenIDConnectProviderRequest;
@@ -201,6 +228,8 @@ use Aws\Services\Iam\Input\UntagRoleRequest;
 use Aws\Services\Iam\Input\UntagSAMLProviderRequest;
 use Aws\Services\Iam\Input\UntagServerCertificateRequest;
 use Aws\Services\Iam\Input\UntagUserRequest;
+use Aws\Services\Iam\Input\UntagWorkloadIdentityProviderRequest;
+use Aws\Services\Iam\Input\UntagWorkloadIdentityTemplateRequest;
 use Aws\Services\Iam\Input\UpdateAccessKeyRequest;
 use Aws\Services\Iam\Input\UpdateAccountPasswordPolicyRequest;
 use Aws\Services\Iam\Input\UpdateAssumeRolePolicyRequest;
@@ -217,6 +246,7 @@ use Aws\Services\Iam\Input\UpdateServerCertificateRequest;
 use Aws\Services\Iam\Input\UpdateServiceSpecificCredentialRequest;
 use Aws\Services\Iam\Input\UpdateSigningCertificateRequest;
 use Aws\Services\Iam\Input\UpdateUserRequest;
+use Aws\Services\Iam\Input\UpdateWorkloadIdentityProviderOutboundSignerRequest;
 use Aws\Services\Iam\Input\UploadSSHPublicKeyRequest;
 use Aws\Services\Iam\Input\UploadServerCertificateRequest;
 use Aws\Services\Iam\Input\UploadSigningCertificateRequest;
@@ -235,12 +265,24 @@ use Aws\Services\Iam\Output\CreateServiceLinkedRoleResponse;
 use Aws\Services\Iam\Output\CreateServiceSpecificCredentialResponse;
 use Aws\Services\Iam\Output\CreateUserResponse;
 use Aws\Services\Iam\Output\CreateVirtualMFADeviceResponse;
+use Aws\Services\Iam\Output\CreateWorkloadIdentityProviderOutboundSignerResponse;
+use Aws\Services\Iam\Output\CreateWorkloadIdentityProviderResponse;
+use Aws\Services\Iam\Output\CreateWorkloadIdentityTemplateResponse;
 use Aws\Services\Iam\Output\DeleteServiceLinkedRoleResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityProviderOutboundSignerResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityProviderResourcePolicyResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityProviderResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityTemplateAttestationPolicyResponse;
+use Aws\Services\Iam\Output\DeleteWorkloadIdentityTemplateResponse;
+use Aws\Services\Iam\Output\DisableOrganizationLevelResourcesResponse;
 use Aws\Services\Iam\Output\DisableOrganizationsRootCredentialsManagementResponse;
 use Aws\Services\Iam\Output\DisableOrganizationsRootSessionsResponse;
+use Aws\Services\Iam\Output\DisableWorkloadIdentityProviderOutboundSignerResponse;
+use Aws\Services\Iam\Output\EnableOrganizationLevelResourcesResponse;
 use Aws\Services\Iam\Output\EnableOrganizationsRootCredentialsManagementResponse;
 use Aws\Services\Iam\Output\EnableOrganizationsRootSessionsResponse;
 use Aws\Services\Iam\Output\EnableOutboundWebIdentityFederationResponse;
+use Aws\Services\Iam\Output\EnableWorkloadIdentityProviderOutboundSignerResponse;
 use Aws\Services\Iam\Output\GenerateCredentialReportResponse;
 use Aws\Services\Iam\Output\GenerateOrganizationsAccessReportResponse;
 use Aws\Services\Iam\Output\GenerateServiceLastAccessedDetailsResponse;
@@ -274,6 +316,11 @@ use Aws\Services\Iam\Output\GetServiceLastAccessedDetailsWithEntitiesResponse;
 use Aws\Services\Iam\Output\GetServiceLinkedRoleDeletionStatusResponse;
 use Aws\Services\Iam\Output\GetUserPolicyResponse;
 use Aws\Services\Iam\Output\GetUserResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityProviderDeletionStatusResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityProviderResourcePolicyResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityProviderResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityTemplateAttestationPolicyResponse;
+use Aws\Services\Iam\Output\GetWorkloadIdentityTemplateResponse;
 use Aws\Services\Iam\Output\ListAccessKeysResponse;
 use Aws\Services\Iam\Output\ListAccountAliasesResponse;
 use Aws\Services\Iam\Output\ListAttachedGroupPoliciesResponse;
@@ -310,12 +357,20 @@ use Aws\Services\Iam\Output\ListUserPoliciesResponse;
 use Aws\Services\Iam\Output\ListUserTagsResponse;
 use Aws\Services\Iam\Output\ListUsersResponse;
 use Aws\Services\Iam\Output\ListVirtualMFADevicesResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityProviderOutboundSignersResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityProviderTagsResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityProvidersResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityTemplateTagsResponse;
+use Aws\Services\Iam\Output\ListWorkloadIdentityTemplatesResponse;
 use Aws\Services\Iam\Output\PutAccountPropertiesResponse;
+use Aws\Services\Iam\Output\PutWorkloadIdentityProviderResourcePolicyResponse;
+use Aws\Services\Iam\Output\PutWorkloadIdentityTemplateAttestationPolicyResponse;
 use Aws\Services\Iam\Output\ResetServiceSpecificCredentialResponse;
 use Aws\Services\Iam\Output\SimulatePolicyResponse;
 use Aws\Services\Iam\Output\UpdateRoleDescriptionResponse;
 use Aws\Services\Iam\Output\UpdateRoleResponse;
 use Aws\Services\Iam\Output\UpdateSAMLProviderResponse;
+use Aws\Services\Iam\Output\UpdateWorkloadIdentityProviderOutboundSignerResponse;
 use Aws\Services\Iam\Output\UploadSSHPublicKeyResponse;
 use Aws\Services\Iam\Output\UploadServerCertificateResponse;
 use Aws\Services\Iam\Output\UploadSigningCertificateResponse;
@@ -400,6 +455,20 @@ use Aws\Services\Iam\Shape\TrackedActionLastAccessed;
 use Aws\Services\Iam\Shape\User;
 use Aws\Services\Iam\Shape\UserDetail;
 use Aws\Services\Iam\Shape\VirtualMFADevice;
+use Aws\Services\Iam\Shape\WorkloadIdentityJwtOutboundSignerDetail;
+use Aws\Services\Iam\Shape\WorkloadIdentityJwtSignerConfiguration;
+use Aws\Services\Iam\Shape\WorkloadIdentityOutboundSignerConfiguration;
+use Aws\Services\Iam\Shape\WorkloadIdentityOutboundSignerDetailConfiguration;
+use Aws\Services\Iam\Shape\WorkloadIdentityOutboundSignerSummary;
+use Aws\Services\Iam\Shape\WorkloadIdentityOutboundSigners;
+use Aws\Services\Iam\Shape\WorkloadIdentityPrivateCa;
+use Aws\Services\Iam\Shape\WorkloadIdentityProviderListEntry;
+use Aws\Services\Iam\Shape\WorkloadIdentityReplacementValueEntry;
+use Aws\Services\Iam\Shape\WorkloadIdentityResourceScopeType;
+use Aws\Services\Iam\Shape\WorkloadIdentityTemplateDefinitionType;
+use Aws\Services\Iam\Shape\WorkloadIdentityTemplateDeletionStatusType;
+use Aws\Services\Iam\Shape\WorkloadIdentityTemplateSummary;
+use Aws\Services\Iam\Shape\WorkloadIdentityX509OutboundSignerDetail;
 use Aws\Services\Iam\Shape\assertionEncryptionModeType;
 use Aws\Services\Iam\Shape\assignmentStatusType;
 use Aws\Services\Iam\Shape\encodingType;
@@ -417,6 +486,11 @@ use Aws\Services\Iam\Shape\stateType;
 use Aws\Services\Iam\Shape\statusType;
 use Aws\Services\Iam\Shape\summaryKeyType;
 use Aws\Services\Iam\Shape\summaryStateType;
+use Aws\Services\Iam\Shape\workloadIdentityOutboundSignerDeletionStatusType;
+use Aws\Services\Iam\Shape\workloadIdentityOutboundSignerStatusType;
+use Aws\Services\Iam\Shape\workloadIdentityOutboundSignerTypeType;
+use Aws\Services\Iam\Shape\workloadIdentityProviderSchemeType;
+use Aws\Services\Iam\Shape\workloadIdentityProviderScopeType;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Shape\ShapeType;
 
@@ -480,6 +554,12 @@ final class Schemas
     public static Schema $CreateUserResponse;
     public static Schema $CreateVirtualMFADeviceRequest;
     public static Schema $CreateVirtualMFADeviceResponse;
+    public static Schema $CreateWorkloadIdentityProviderOutboundSignerRequest;
+    public static Schema $CreateWorkloadIdentityProviderOutboundSignerResponse;
+    public static Schema $CreateWorkloadIdentityProviderRequest;
+    public static Schema $CreateWorkloadIdentityProviderResponse;
+    public static Schema $CreateWorkloadIdentityTemplateRequest;
+    public static Schema $CreateWorkloadIdentityTemplateResponse;
     public static Schema $CredentialReportExpiredException;
     public static Schema $CredentialReportNotPresentException;
     public static Schema $CredentialReportNotReadyException;
@@ -510,22 +590,40 @@ final class Schemas
     public static Schema $DeleteUserPolicyRequest;
     public static Schema $DeleteUserRequest;
     public static Schema $DeleteVirtualMFADeviceRequest;
+    public static Schema $DeleteWorkloadIdentityProviderOutboundSignerRequest;
+    public static Schema $DeleteWorkloadIdentityProviderOutboundSignerResponse;
+    public static Schema $DeleteWorkloadIdentityProviderRequest;
+    public static Schema $DeleteWorkloadIdentityProviderResourcePolicyRequest;
+    public static Schema $DeleteWorkloadIdentityProviderResourcePolicyResponse;
+    public static Schema $DeleteWorkloadIdentityProviderResponse;
+    public static Schema $DeleteWorkloadIdentityTemplateAttestationPolicyRequest;
+    public static Schema $DeleteWorkloadIdentityTemplateAttestationPolicyResponse;
+    public static Schema $DeleteWorkloadIdentityTemplateRequest;
+    public static Schema $DeleteWorkloadIdentityTemplateResponse;
     public static Schema $DeletionTaskFailureReasonType;
     public static Schema $DetachGroupPolicyRequest;
     public static Schema $DetachRolePolicyRequest;
     public static Schema $DetachUserPolicyRequest;
+    public static Schema $DisableOrganizationLevelResourcesRequest;
+    public static Schema $DisableOrganizationLevelResourcesResponse;
     public static Schema $DisableOrganizationsRootCredentialsManagementRequest;
     public static Schema $DisableOrganizationsRootCredentialsManagementResponse;
     public static Schema $DisableOrganizationsRootSessionsRequest;
     public static Schema $DisableOrganizationsRootSessionsResponse;
+    public static Schema $DisableWorkloadIdentityProviderOutboundSignerRequest;
+    public static Schema $DisableWorkloadIdentityProviderOutboundSignerResponse;
     public static Schema $DuplicateCertificateException;
     public static Schema $DuplicateSSHPublicKeyException;
     public static Schema $EnableMFADeviceRequest;
+    public static Schema $EnableOrganizationLevelResourcesRequest;
+    public static Schema $EnableOrganizationLevelResourcesResponse;
     public static Schema $EnableOrganizationsRootCredentialsManagementRequest;
     public static Schema $EnableOrganizationsRootCredentialsManagementResponse;
     public static Schema $EnableOrganizationsRootSessionsRequest;
     public static Schema $EnableOrganizationsRootSessionsResponse;
     public static Schema $EnableOutboundWebIdentityFederationResponse;
+    public static Schema $EnableWorkloadIdentityProviderOutboundSignerRequest;
+    public static Schema $EnableWorkloadIdentityProviderOutboundSignerResponse;
     public static Schema $EntityAlreadyExistsException;
     public static Schema $EntityDetails;
     public static Schema $EntityInfo;
@@ -596,6 +694,16 @@ final class Schemas
     public static Schema $GetUserPolicyResponse;
     public static Schema $GetUserRequest;
     public static Schema $GetUserResponse;
+    public static Schema $GetWorkloadIdentityProviderDeletionStatusRequest;
+    public static Schema $GetWorkloadIdentityProviderDeletionStatusResponse;
+    public static Schema $GetWorkloadIdentityProviderRequest;
+    public static Schema $GetWorkloadIdentityProviderResourcePolicyRequest;
+    public static Schema $GetWorkloadIdentityProviderResourcePolicyResponse;
+    public static Schema $GetWorkloadIdentityProviderResponse;
+    public static Schema $GetWorkloadIdentityTemplateAttestationPolicyRequest;
+    public static Schema $GetWorkloadIdentityTemplateAttestationPolicyResponse;
+    public static Schema $GetWorkloadIdentityTemplateRequest;
+    public static Schema $GetWorkloadIdentityTemplateResponse;
     public static Schema $Group;
     public static Schema $GroupDetail;
     public static Schema $InlinePolicy;
@@ -681,6 +789,16 @@ final class Schemas
     public static Schema $ListUsersResponse;
     public static Schema $ListVirtualMFADevicesRequest;
     public static Schema $ListVirtualMFADevicesResponse;
+    public static Schema $ListWorkloadIdentityProviderOutboundSignersRequest;
+    public static Schema $ListWorkloadIdentityProviderOutboundSignersResponse;
+    public static Schema $ListWorkloadIdentityProviderTagsRequest;
+    public static Schema $ListWorkloadIdentityProviderTagsResponse;
+    public static Schema $ListWorkloadIdentityProvidersRequest;
+    public static Schema $ListWorkloadIdentityProvidersResponse;
+    public static Schema $ListWorkloadIdentityTemplateTagsRequest;
+    public static Schema $ListWorkloadIdentityTemplateTagsResponse;
+    public static Schema $ListWorkloadIdentityTemplatesRequest;
+    public static Schema $ListWorkloadIdentityTemplatesResponse;
     public static Schema $LoginProfile;
     public static Schema $MFADevice;
     public static Schema $MalformedCertificateException;
@@ -691,6 +809,7 @@ final class Schemas
     public static Schema $OpenIDConnectProviderListEntry;
     public static Schema $OpenIdIdpCommunicationErrorException;
     public static Schema $OrderedOrganizationPolicyType;
+    public static Schema $OrganizationLevelResourcesExistException;
     public static Schema $OrganizationNotFoundException;
     public static Schema $OrganizationNotInAllFeaturesModeException;
     public static Schema $OrganizationsDecisionDetail;
@@ -716,6 +835,10 @@ final class Schemas
     public static Schema $PutRolePolicyRequest;
     public static Schema $PutUserPermissionsBoundaryRequest;
     public static Schema $PutUserPolicyRequest;
+    public static Schema $PutWorkloadIdentityProviderResourcePolicyRequest;
+    public static Schema $PutWorkloadIdentityProviderResourcePolicyResponse;
+    public static Schema $PutWorkloadIdentityTemplateAttestationPolicyRequest;
+    public static Schema $PutWorkloadIdentityTemplateAttestationPolicyResponse;
     public static Schema $RejectDelegationRequestRequest;
     public static Schema $RemoveClientIDFromOpenIDConnectProviderRequest;
     public static Schema $RemoveRoleFromInstanceProfileRequest;
@@ -765,6 +888,8 @@ final class Schemas
     public static Schema $TagServerCertificateRequest;
     public static Schema $TagTemplate;
     public static Schema $TagUserRequest;
+    public static Schema $TagWorkloadIdentityProviderRequest;
+    public static Schema $TagWorkloadIdentityTemplateRequest;
     public static Schema $TrackedActionLastAccessed;
     public static Schema $UnmodifiableEntityException;
     public static Schema $UnrecognizedPublicKeyEncodingException;
@@ -776,6 +901,8 @@ final class Schemas
     public static Schema $UntagSAMLProviderRequest;
     public static Schema $UntagServerCertificateRequest;
     public static Schema $UntagUserRequest;
+    public static Schema $UntagWorkloadIdentityProviderRequest;
+    public static Schema $UntagWorkloadIdentityTemplateRequest;
     public static Schema $UpdateAccessKeyRequest;
     public static Schema $UpdateAccountPasswordPolicyRequest;
     public static Schema $UpdateAssumeRolePolicyRequest;
@@ -795,6 +922,8 @@ final class Schemas
     public static Schema $UpdateServiceSpecificCredentialRequest;
     public static Schema $UpdateSigningCertificateRequest;
     public static Schema $UpdateUserRequest;
+    public static Schema $UpdateWorkloadIdentityProviderOutboundSignerRequest;
+    public static Schema $UpdateWorkloadIdentityProviderOutboundSignerResponse;
     public static Schema $UploadSSHPublicKeyRequest;
     public static Schema $UploadSSHPublicKeyResponse;
     public static Schema $UploadServerCertificateRequest;
@@ -804,7 +933,19 @@ final class Schemas
     public static Schema $User;
     public static Schema $UserDetail;
     public static Schema $VirtualMFADevice;
+    public static Schema $WorkloadIdentityJwtOutboundSignerDetail;
+    public static Schema $WorkloadIdentityJwtSignerConfiguration;
+    public static Schema $WorkloadIdentityOutboundSignerSummary;
+    public static Schema $WorkloadIdentityOutboundSigners;
+    public static Schema $WorkloadIdentityPrivateCa;
+    public static Schema $WorkloadIdentityProviderListEntry;
+    public static Schema $WorkloadIdentityReplacementValueEntry;
+    public static Schema $WorkloadIdentityTemplateDefinitionType;
+    public static Schema $WorkloadIdentityTemplateSummary;
+    public static Schema $WorkloadIdentityX509OutboundSignerDetail;
     public static Schema $PolicyIdentifier;
+    public static Schema $WorkloadIdentityOutboundSignerConfiguration;
+    public static Schema $WorkloadIdentityOutboundSignerDetailConfiguration;
     public static Schema $AccessAdvisorUsageGranularityType;
     public static Schema $AttachmentType;
     public static Schema $ContextKeyTypeEnum;
@@ -819,6 +960,8 @@ final class Schemas
     public static Schema $PolicyUsageType;
     public static Schema $ReportFormatType;
     public static Schema $ReportStateType;
+    public static Schema $WorkloadIdentityResourceScopeType;
+    public static Schema $WorkloadIdentityTemplateDeletionStatusType;
     public static Schema $assertionEncryptionModeType;
     public static Schema $assignmentStatusType;
     public static Schema $encodingType;
@@ -836,6 +979,11 @@ final class Schemas
     public static Schema $statusType;
     public static Schema $summaryKeyType;
     public static Schema $summaryStateType;
+    public static Schema $workloadIdentityOutboundSignerDeletionStatusType;
+    public static Schema $workloadIdentityOutboundSignerStatusType;
+    public static Schema $workloadIdentityOutboundSignerTypeType;
+    public static Schema $workloadIdentityProviderSchemeType;
+    public static Schema $workloadIdentityProviderScopeType;
 
     public static function acceptDelegationRequestRequest(): Schema
     {
@@ -1750,6 +1898,135 @@ final class Schemas
         );
     }
 
+    public static function createWorkloadIdentityProviderOutboundSignerRequest(): Schema
+    {
+        if (isset(self::$CreateWorkloadIdentityProviderOutboundSignerRequest)) {
+            return self::$CreateWorkloadIdentityProviderOutboundSignerRequest;
+        }
+
+        return self::$CreateWorkloadIdentityProviderOutboundSignerRequest = new Schema(
+            id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderOutboundSignerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderOutboundSignerRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderOutboundSignerRequest$OutboundSigner', type: ShapeType::Union, memberName: 'OutboundSigner', memberIndex: 1, members: [new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerConfiguration$X509', type: ShapeType::Structure, memberName: 'X509', memberIndex: 0, targetClass: WorkloadIdentityPrivateCa::class)], traits: [14 => true], targetClass: WorkloadIdentityOutboundSignerConfiguration::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderOutboundSignerRequest$SigningDelayInHours', type: ShapeType::Integer, memberName: 'SigningDelayInHours', memberIndex: 2)
+            ],
+            targetClass: CreateWorkloadIdentityProviderOutboundSignerRequest::class
+        );
+    }
+
+    public static function createWorkloadIdentityProviderOutboundSignerResponse(): Schema
+    {
+        if (isset(self::$CreateWorkloadIdentityProviderOutboundSignerResponse)) {
+            return self::$CreateWorkloadIdentityProviderOutboundSignerResponse;
+        }
+
+        return self::$CreateWorkloadIdentityProviderOutboundSignerResponse = new Schema(
+            id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderOutboundSignerResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: CreateWorkloadIdentityProviderOutboundSignerResponse::class
+        );
+    }
+
+    public static function createWorkloadIdentityProviderRequest(): Schema
+    {
+        if (isset(self::$CreateWorkloadIdentityProviderRequest)) {
+            return self::$CreateWorkloadIdentityProviderRequest;
+        }
+
+        return self::$CreateWorkloadIdentityProviderRequest = new Schema(
+            id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderRequest$ProviderName', type: ShapeType::String_, memberName: 'ProviderName', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderRequest$Scheme', type: ShapeType::Enum, memberName: 'Scheme', memberIndex: 1, traits: [14 => true], targetClass: workloadIdentityProviderSchemeType::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderRequest$WorkloadIdentityDomain', type: ShapeType::String_, memberName: 'WorkloadIdentityDomain', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderRequest$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 4, targetClass: workloadIdentityProviderScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+            ],
+            targetClass: CreateWorkloadIdentityProviderRequest::class
+        );
+    }
+
+    public static function createWorkloadIdentityProviderResponse(): Schema
+    {
+        if (isset(self::$CreateWorkloadIdentityProviderResponse)) {
+            return self::$CreateWorkloadIdentityProviderResponse;
+        }
+
+        return self::$CreateWorkloadIdentityProviderResponse = new Schema(
+            id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$Arn', type: ShapeType::String_, memberName: 'Arn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 1, traits: [14 => true], targetClass: workloadIdentityProviderScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$ProviderName', type: ShapeType::String_, memberName: 'ProviderName', memberIndex: 2, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$ProviderId', type: ShapeType::String_, memberName: 'ProviderId', memberIndex: 3, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$Scheme', type: ShapeType::Enum, memberName: 'Scheme', memberIndex: 4, traits: [14 => true], targetClass: workloadIdentityProviderSchemeType::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$CreateDate', type: ShapeType::Timestamp, memberName: 'CreateDate', memberIndex: 5, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$WorkloadIdentityDomain', type: ShapeType::String_, memberName: 'WorkloadIdentityDomain', memberIndex: 7),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$OutboundSigners', type: ShapeType::Structure, memberName: 'OutboundSigners', memberIndex: 8, members: [new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$X509', type: ShapeType::List_, memberName: 'X509', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityX509OutboundSignerListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityX509OutboundSignerListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityX509OutboundSignerDetail()->getMembers(), targetClass: WorkloadIdentityX509OutboundSignerDetail::class)), new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$Jwt', type: ShapeType::List_, memberName: 'Jwt', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityJwtOutboundSignerListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityJwtOutboundSignerListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityJwtOutboundSignerDetail()->getMembers(), targetClass: WorkloadIdentityJwtOutboundSignerDetail::class)), new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$OidcIssuerUri', type: ShapeType::String_, memberName: 'OidcIssuerUri', memberIndex: 2), new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$BundleEndpointUrl', type: ShapeType::String_, memberName: 'BundleEndpointUrl', memberIndex: 3)], targetClass: WorkloadIdentityOutboundSigners::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityProviderResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+            ],
+            targetClass: CreateWorkloadIdentityProviderResponse::class
+        );
+    }
+
+    public static function createWorkloadIdentityTemplateRequest(): Schema
+    {
+        if (isset(self::$CreateWorkloadIdentityTemplateRequest)) {
+            return self::$CreateWorkloadIdentityTemplateRequest;
+        }
+
+        return self::$CreateWorkloadIdentityTemplateRequest = new Schema(
+            id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$Name', type: ShapeType::String_, memberName: 'Name', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 2, targetClass: WorkloadIdentityResourceScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$PathPrefix', type: ShapeType::String_, memberName: 'PathPrefix', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$PathPattern', type: ShapeType::String_, memberName: 'PathPattern', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$AttestationPolicy', type: ShapeType::String_, memberName: 'AttestationPolicy', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class)),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateRequest$TemplateDefinition', type: ShapeType::Structure, memberName: 'TemplateDefinition', memberIndex: 8, members: self::workloadIdentityTemplateDefinitionType()->getMembers(), targetClass: WorkloadIdentityTemplateDefinitionType::class)
+            ],
+            targetClass: CreateWorkloadIdentityTemplateRequest::class
+        );
+    }
+
+    public static function createWorkloadIdentityTemplateResponse(): Schema
+    {
+        if (isset(self::$CreateWorkloadIdentityTemplateResponse)) {
+            return self::$CreateWorkloadIdentityTemplateResponse;
+        }
+
+        return self::$CreateWorkloadIdentityTemplateResponse = new Schema(
+            id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$Name', type: ShapeType::String_, memberName: 'Name', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$TemplateId', type: ShapeType::String_, memberName: 'TemplateId', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 2, traits: [14 => true], targetClass: WorkloadIdentityResourceScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$Arn', type: ShapeType::String_, memberName: 'Arn', memberIndex: 3, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 4, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$PathPattern', type: ShapeType::String_, memberName: 'PathPattern', memberIndex: 5, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$CreateDate', type: ShapeType::Timestamp, memberName: 'CreateDate', memberIndex: 6, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 7),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$PathPrefix', type: ShapeType::String_, memberName: 'PathPrefix', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$AttestationPolicy', type: ShapeType::String_, memberName: 'AttestationPolicy', memberIndex: 9),
+                new Schema(id: 'com.amazonaws.iam#CreateWorkloadIdentityTemplateResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+            ],
+            targetClass: CreateWorkloadIdentityTemplateResponse::class
+        );
+    }
+
     public static function credentialReportExpiredException(): Schema
     {
         if (isset(self::$CredentialReportExpiredException)) {
@@ -2259,6 +2536,168 @@ final class Schemas
         );
     }
 
+    public static function deleteWorkloadIdentityProviderOutboundSignerRequest(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityProviderOutboundSignerRequest)) {
+            return self::$DeleteWorkloadIdentityProviderOutboundSignerRequest;
+        }
+
+        return self::$DeleteWorkloadIdentityProviderOutboundSignerRequest = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderOutboundSignerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderOutboundSignerRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderOutboundSignerRequest$OutboundSigner', type: ShapeType::Union, memberName: 'OutboundSigner', memberIndex: 1, members: [new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerConfiguration$X509', type: ShapeType::Structure, memberName: 'X509', memberIndex: 0, targetClass: WorkloadIdentityPrivateCa::class)], traits: [14 => true], targetClass: WorkloadIdentityOutboundSignerConfiguration::class)
+            ],
+            targetClass: DeleteWorkloadIdentityProviderOutboundSignerRequest::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityProviderOutboundSignerResponse(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityProviderOutboundSignerResponse)) {
+            return self::$DeleteWorkloadIdentityProviderOutboundSignerResponse;
+        }
+
+        return self::$DeleteWorkloadIdentityProviderOutboundSignerResponse = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderOutboundSignerResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderOutboundSignerResponse$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderOutboundSignerResponse$OutboundSigner', type: ShapeType::Union, memberName: 'OutboundSigner', memberIndex: 1, members: [new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerConfiguration$X509', type: ShapeType::Structure, memberName: 'X509', memberIndex: 0, targetClass: WorkloadIdentityPrivateCa::class)], traits: [14 => true], targetClass: WorkloadIdentityOutboundSignerConfiguration::class),
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderOutboundSignerResponse$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 2, traits: [14 => true], targetClass: workloadIdentityOutboundSignerDeletionStatusType::class)
+            ],
+            targetClass: DeleteWorkloadIdentityProviderOutboundSignerResponse::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityProviderRequest(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityProviderRequest)) {
+            return self::$DeleteWorkloadIdentityProviderRequest;
+        }
+
+        return self::$DeleteWorkloadIdentityProviderRequest = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: DeleteWorkloadIdentityProviderRequest::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityProviderResourcePolicyRequest(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityProviderResourcePolicyRequest)) {
+            return self::$DeleteWorkloadIdentityProviderResourcePolicyRequest;
+        }
+
+        return self::$DeleteWorkloadIdentityProviderResourcePolicyRequest = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderResourcePolicyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderResourcePolicyRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: DeleteWorkloadIdentityProviderResourcePolicyRequest::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityProviderResourcePolicyResponse(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityProviderResourcePolicyResponse)) {
+            return self::$DeleteWorkloadIdentityProviderResourcePolicyResponse;
+        }
+
+        return self::$DeleteWorkloadIdentityProviderResourcePolicyResponse = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderResourcePolicyResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: DeleteWorkloadIdentityProviderResourcePolicyResponse::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityProviderResponse(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityProviderResponse)) {
+            return self::$DeleteWorkloadIdentityProviderResponse;
+        }
+
+        return self::$DeleteWorkloadIdentityProviderResponse = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityProviderResponse$DeletionTaskId', type: ShapeType::String_, memberName: 'DeletionTaskId', memberIndex: 0)
+            ],
+            targetClass: DeleteWorkloadIdentityProviderResponse::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityTemplateAttestationPolicyRequest(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityTemplateAttestationPolicyRequest)) {
+            return self::$DeleteWorkloadIdentityTemplateAttestationPolicyRequest;
+        }
+
+        return self::$DeleteWorkloadIdentityTemplateAttestationPolicyRequest = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateAttestationPolicyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateAttestationPolicyRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: DeleteWorkloadIdentityTemplateAttestationPolicyRequest::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityTemplateAttestationPolicyResponse(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityTemplateAttestationPolicyResponse)) {
+            return self::$DeleteWorkloadIdentityTemplateAttestationPolicyResponse;
+        }
+
+        return self::$DeleteWorkloadIdentityTemplateAttestationPolicyResponse = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateAttestationPolicyResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: DeleteWorkloadIdentityTemplateAttestationPolicyResponse::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityTemplateRequest(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityTemplateRequest)) {
+            return self::$DeleteWorkloadIdentityTemplateRequest;
+        }
+
+        return self::$DeleteWorkloadIdentityTemplateRequest = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: DeleteWorkloadIdentityTemplateRequest::class
+        );
+    }
+
+    public static function deleteWorkloadIdentityTemplateResponse(): Schema
+    {
+        if (isset(self::$DeleteWorkloadIdentityTemplateResponse)) {
+            return self::$DeleteWorkloadIdentityTemplateResponse;
+        }
+
+        return self::$DeleteWorkloadIdentityTemplateResponse = new Schema(
+            id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateResponse$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#DeleteWorkloadIdentityTemplateResponse$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, traits: [14 => true], targetClass: WorkloadIdentityTemplateDeletionStatusType::class)
+            ],
+            targetClass: DeleteWorkloadIdentityTemplateResponse::class
+        );
+    }
+
     public static function deletionTaskFailureReasonType(): Schema
     {
         if (isset(self::$DeletionTaskFailureReasonType)) {
@@ -2327,6 +2766,38 @@ final class Schemas
         );
     }
 
+    public static function disableOrganizationLevelResourcesRequest(): Schema
+    {
+        if (isset(self::$DisableOrganizationLevelResourcesRequest)) {
+            return self::$DisableOrganizationLevelResourcesRequest;
+        }
+
+        return self::$DisableOrganizationLevelResourcesRequest = new Schema(
+            id: 'com.amazonaws.iam#DisableOrganizationLevelResourcesRequest',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: DisableOrganizationLevelResourcesRequest::class
+        );
+    }
+
+    public static function disableOrganizationLevelResourcesResponse(): Schema
+    {
+        if (isset(self::$DisableOrganizationLevelResourcesResponse)) {
+            return self::$DisableOrganizationLevelResourcesResponse;
+        }
+
+        return self::$DisableOrganizationLevelResourcesResponse = new Schema(
+            id: 'com.amazonaws.iam#DisableOrganizationLevelResourcesResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DisableOrganizationLevelResourcesResponse$OrganizationId', type: ShapeType::String_, memberName: 'OrganizationId', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.iam#DisableOrganizationLevelResourcesResponse$EnabledFeatures', type: ShapeType::List_, memberName: 'EnabledFeatures', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#FeaturesListType$member'] ??= new Schema(id: 'com.amazonaws.iam#FeaturesListType$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: FeatureType::class))
+            ],
+            targetClass: DisableOrganizationLevelResourcesResponse::class
+        );
+    }
+
     public static function disableOrganizationsRootCredentialsManagementRequest(): Schema
     {
         if (isset(self::$DisableOrganizationsRootCredentialsManagementRequest)) {
@@ -2391,6 +2862,38 @@ final class Schemas
         );
     }
 
+    public static function disableWorkloadIdentityProviderOutboundSignerRequest(): Schema
+    {
+        if (isset(self::$DisableWorkloadIdentityProviderOutboundSignerRequest)) {
+            return self::$DisableWorkloadIdentityProviderOutboundSignerRequest;
+        }
+
+        return self::$DisableWorkloadIdentityProviderOutboundSignerRequest = new Schema(
+            id: 'com.amazonaws.iam#DisableWorkloadIdentityProviderOutboundSignerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#DisableWorkloadIdentityProviderOutboundSignerRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#DisableWorkloadIdentityProviderOutboundSignerRequest$SignerType', type: ShapeType::Enum, memberName: 'SignerType', memberIndex: 1, traits: [14 => true], targetClass: workloadIdentityOutboundSignerTypeType::class)
+            ],
+            targetClass: DisableWorkloadIdentityProviderOutboundSignerRequest::class
+        );
+    }
+
+    public static function disableWorkloadIdentityProviderOutboundSignerResponse(): Schema
+    {
+        if (isset(self::$DisableWorkloadIdentityProviderOutboundSignerResponse)) {
+            return self::$DisableWorkloadIdentityProviderOutboundSignerResponse;
+        }
+
+        return self::$DisableWorkloadIdentityProviderOutboundSignerResponse = new Schema(
+            id: 'com.amazonaws.iam#DisableWorkloadIdentityProviderOutboundSignerResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: DisableWorkloadIdentityProviderOutboundSignerResponse::class
+        );
+    }
+
     public static function duplicateCertificateException(): Schema
     {
         if (isset(self::$DuplicateCertificateException)) {
@@ -2439,6 +2942,38 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.iam#EnableMFADeviceRequest$AuthenticationCode2', type: ShapeType::String_, memberName: 'AuthenticationCode2', memberIndex: 3, traits: [14 => true])
             ],
             targetClass: EnableMFADeviceRequest::class
+        );
+    }
+
+    public static function enableOrganizationLevelResourcesRequest(): Schema
+    {
+        if (isset(self::$EnableOrganizationLevelResourcesRequest)) {
+            return self::$EnableOrganizationLevelResourcesRequest;
+        }
+
+        return self::$EnableOrganizationLevelResourcesRequest = new Schema(
+            id: 'com.amazonaws.iam#EnableOrganizationLevelResourcesRequest',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: EnableOrganizationLevelResourcesRequest::class
+        );
+    }
+
+    public static function enableOrganizationLevelResourcesResponse(): Schema
+    {
+        if (isset(self::$EnableOrganizationLevelResourcesResponse)) {
+            return self::$EnableOrganizationLevelResourcesResponse;
+        }
+
+        return self::$EnableOrganizationLevelResourcesResponse = new Schema(
+            id: 'com.amazonaws.iam#EnableOrganizationLevelResourcesResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#EnableOrganizationLevelResourcesResponse$OrganizationId', type: ShapeType::String_, memberName: 'OrganizationId', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.iam#EnableOrganizationLevelResourcesResponse$EnabledFeatures', type: ShapeType::List_, memberName: 'EnabledFeatures', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#FeaturesListType$member'] ??= new Schema(id: 'com.amazonaws.iam#FeaturesListType$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, targetClass: FeatureType::class))
+            ],
+            targetClass: EnableOrganizationLevelResourcesResponse::class
         );
     }
 
@@ -2519,6 +3054,39 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.iam#EnableOutboundWebIdentityFederationResponse$IssuerIdentifier', type: ShapeType::String_, memberName: 'IssuerIdentifier', memberIndex: 0)
             ],
             targetClass: EnableOutboundWebIdentityFederationResponse::class
+        );
+    }
+
+    public static function enableWorkloadIdentityProviderOutboundSignerRequest(): Schema
+    {
+        if (isset(self::$EnableWorkloadIdentityProviderOutboundSignerRequest)) {
+            return self::$EnableWorkloadIdentityProviderOutboundSignerRequest;
+        }
+
+        return self::$EnableWorkloadIdentityProviderOutboundSignerRequest = new Schema(
+            id: 'com.amazonaws.iam#EnableWorkloadIdentityProviderOutboundSignerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#EnableWorkloadIdentityProviderOutboundSignerRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#EnableWorkloadIdentityProviderOutboundSignerRequest$SignerType', type: ShapeType::Enum, memberName: 'SignerType', memberIndex: 1, traits: [14 => true], targetClass: workloadIdentityOutboundSignerTypeType::class),
+                new Schema(id: 'com.amazonaws.iam#EnableWorkloadIdentityProviderOutboundSignerRequest$SigningDelayInHours', type: ShapeType::Integer, memberName: 'SigningDelayInHours', memberIndex: 2)
+            ],
+            targetClass: EnableWorkloadIdentityProviderOutboundSignerRequest::class
+        );
+    }
+
+    public static function enableWorkloadIdentityProviderOutboundSignerResponse(): Schema
+    {
+        if (isset(self::$EnableWorkloadIdentityProviderOutboundSignerResponse)) {
+            return self::$EnableWorkloadIdentityProviderOutboundSignerResponse;
+        }
+
+        return self::$EnableWorkloadIdentityProviderOutboundSignerResponse = new Schema(
+            id: 'com.amazonaws.iam#EnableWorkloadIdentityProviderOutboundSignerResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: EnableWorkloadIdentityProviderOutboundSignerResponse::class
         );
     }
 
@@ -3742,6 +4310,187 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.iam#GetUserResponse$User', type: ShapeType::Structure, memberName: 'User', memberIndex: 0, members: self::user()->getMembers(), traits: [14 => true], targetClass: User::class)
             ],
             targetClass: GetUserResponse::class
+        );
+    }
+
+    public static function getWorkloadIdentityProviderDeletionStatusRequest(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityProviderDeletionStatusRequest)) {
+            return self::$GetWorkloadIdentityProviderDeletionStatusRequest;
+        }
+
+        return self::$GetWorkloadIdentityProviderDeletionStatusRequest = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityProviderDeletionStatusRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderDeletionStatusRequest$DeletionTaskId', type: ShapeType::String_, memberName: 'DeletionTaskId', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: GetWorkloadIdentityProviderDeletionStatusRequest::class
+        );
+    }
+
+    public static function getWorkloadIdentityProviderDeletionStatusResponse(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityProviderDeletionStatusResponse)) {
+            return self::$GetWorkloadIdentityProviderDeletionStatusResponse;
+        }
+
+        return self::$GetWorkloadIdentityProviderDeletionStatusResponse = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityProviderDeletionStatusResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderDeletionStatusResponse$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderDeletionStatusResponse$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, traits: [14 => true], targetClass: DeletionTaskStatusType::class)
+            ],
+            targetClass: GetWorkloadIdentityProviderDeletionStatusResponse::class
+        );
+    }
+
+    public static function getWorkloadIdentityProviderRequest(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityProviderRequest)) {
+            return self::$GetWorkloadIdentityProviderRequest;
+        }
+
+        return self::$GetWorkloadIdentityProviderRequest = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityProviderRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: GetWorkloadIdentityProviderRequest::class
+        );
+    }
+
+    public static function getWorkloadIdentityProviderResourcePolicyRequest(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityProviderResourcePolicyRequest)) {
+            return self::$GetWorkloadIdentityProviderResourcePolicyRequest;
+        }
+
+        return self::$GetWorkloadIdentityProviderResourcePolicyRequest = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResourcePolicyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResourcePolicyRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: GetWorkloadIdentityProviderResourcePolicyRequest::class
+        );
+    }
+
+    public static function getWorkloadIdentityProviderResourcePolicyResponse(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityProviderResourcePolicyResponse)) {
+            return self::$GetWorkloadIdentityProviderResourcePolicyResponse;
+        }
+
+        return self::$GetWorkloadIdentityProviderResourcePolicyResponse = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResourcePolicyResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResourcePolicyResponse$Arn', type: ShapeType::String_, memberName: 'Arn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResourcePolicyResponse$PolicyDocument', type: ShapeType::String_, memberName: 'PolicyDocument', memberIndex: 1, traits: [14 => true])
+            ],
+            targetClass: GetWorkloadIdentityProviderResourcePolicyResponse::class
+        );
+    }
+
+    public static function getWorkloadIdentityProviderResponse(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityProviderResponse)) {
+            return self::$GetWorkloadIdentityProviderResponse;
+        }
+
+        return self::$GetWorkloadIdentityProviderResponse = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$Arn', type: ShapeType::String_, memberName: 'Arn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 1, traits: [14 => true], targetClass: workloadIdentityProviderScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$ProviderName', type: ShapeType::String_, memberName: 'ProviderName', memberIndex: 2, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$ProviderId', type: ShapeType::String_, memberName: 'ProviderId', memberIndex: 3, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$Scheme', type: ShapeType::Enum, memberName: 'Scheme', memberIndex: 4, traits: [14 => true], targetClass: workloadIdentityProviderSchemeType::class),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$CreateDate', type: ShapeType::Timestamp, memberName: 'CreateDate', memberIndex: 5, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$WorkloadIdentityDomain', type: ShapeType::String_, memberName: 'WorkloadIdentityDomain', memberIndex: 7),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$OutboundSigners', type: ShapeType::Structure, memberName: 'OutboundSigners', memberIndex: 8, members: [new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$X509', type: ShapeType::List_, memberName: 'X509', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityX509OutboundSignerListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityX509OutboundSignerListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityX509OutboundSignerDetail()->getMembers(), targetClass: WorkloadIdentityX509OutboundSignerDetail::class)), new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$Jwt', type: ShapeType::List_, memberName: 'Jwt', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityJwtOutboundSignerListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityJwtOutboundSignerListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityJwtOutboundSignerDetail()->getMembers(), targetClass: WorkloadIdentityJwtOutboundSignerDetail::class)), new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$OidcIssuerUri', type: ShapeType::String_, memberName: 'OidcIssuerUri', memberIndex: 2), new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$BundleEndpointUrl', type: ShapeType::String_, memberName: 'BundleEndpointUrl', memberIndex: 3)], targetClass: WorkloadIdentityOutboundSigners::class),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityProviderResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+            ],
+            targetClass: GetWorkloadIdentityProviderResponse::class
+        );
+    }
+
+    public static function getWorkloadIdentityTemplateAttestationPolicyRequest(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityTemplateAttestationPolicyRequest)) {
+            return self::$GetWorkloadIdentityTemplateAttestationPolicyRequest;
+        }
+
+        return self::$GetWorkloadIdentityTemplateAttestationPolicyRequest = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateAttestationPolicyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateAttestationPolicyRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: GetWorkloadIdentityTemplateAttestationPolicyRequest::class
+        );
+    }
+
+    public static function getWorkloadIdentityTemplateAttestationPolicyResponse(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityTemplateAttestationPolicyResponse)) {
+            return self::$GetWorkloadIdentityTemplateAttestationPolicyResponse;
+        }
+
+        return self::$GetWorkloadIdentityTemplateAttestationPolicyResponse = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateAttestationPolicyResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateAttestationPolicyResponse$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateAttestationPolicyResponse$AttestationPolicy', type: ShapeType::String_, memberName: 'AttestationPolicy', memberIndex: 1, traits: [14 => true])
+            ],
+            targetClass: GetWorkloadIdentityTemplateAttestationPolicyResponse::class
+        );
+    }
+
+    public static function getWorkloadIdentityTemplateRequest(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityTemplateRequest)) {
+            return self::$GetWorkloadIdentityTemplateRequest;
+        }
+
+        return self::$GetWorkloadIdentityTemplateRequest = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: GetWorkloadIdentityTemplateRequest::class
+        );
+    }
+
+    public static function getWorkloadIdentityTemplateResponse(): Schema
+    {
+        if (isset(self::$GetWorkloadIdentityTemplateResponse)) {
+            return self::$GetWorkloadIdentityTemplateResponse;
+        }
+
+        return self::$GetWorkloadIdentityTemplateResponse = new Schema(
+            id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$Name', type: ShapeType::String_, memberName: 'Name', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$TemplateId', type: ShapeType::String_, memberName: 'TemplateId', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 2, traits: [14 => true], targetClass: WorkloadIdentityResourceScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$Arn', type: ShapeType::String_, memberName: 'Arn', memberIndex: 3, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 4, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$PathPattern', type: ShapeType::String_, memberName: 'PathPattern', memberIndex: 5, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$CreateDate', type: ShapeType::Timestamp, memberName: 'CreateDate', memberIndex: 6, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 7),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$PathPrefix', type: ShapeType::String_, memberName: 'PathPrefix', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.iam#GetWorkloadIdentityTemplateResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class))
+            ],
+            targetClass: GetWorkloadIdentityTemplateResponse::class
         );
     }
 
@@ -5267,6 +6016,188 @@ final class Schemas
         );
     }
 
+    public static function listWorkloadIdentityProviderOutboundSignersRequest(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityProviderOutboundSignersRequest)) {
+            return self::$ListWorkloadIdentityProviderOutboundSignersRequest;
+        }
+
+        return self::$ListWorkloadIdentityProviderOutboundSignersRequest = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersRequest$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityProviderOutboundSignersRequest::class
+        );
+    }
+
+    public static function listWorkloadIdentityProviderOutboundSignersResponse(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityProviderOutboundSignersResponse)) {
+            return self::$ListWorkloadIdentityProviderOutboundSignersResponse;
+        }
+
+        return self::$ListWorkloadIdentityProviderOutboundSignersResponse = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersResponse$OutboundSigners', type: ShapeType::List_, memberName: 'OutboundSigners', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityOutboundSignerSummaryListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityOutboundSignerSummaryListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityOutboundSignerSummary()->getMembers(), targetClass: WorkloadIdentityOutboundSignerSummary::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersResponse$IsTruncated', type: ShapeType::Boolean, memberName: 'IsTruncated', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderOutboundSignersResponse$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityProviderOutboundSignersResponse::class
+        );
+    }
+
+    public static function listWorkloadIdentityProviderTagsRequest(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityProviderTagsRequest)) {
+            return self::$ListWorkloadIdentityProviderTagsRequest;
+        }
+
+        return self::$ListWorkloadIdentityProviderTagsRequest = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsRequest$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityProviderTagsRequest::class
+        );
+    }
+
+    public static function listWorkloadIdentityProviderTagsResponse(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityProviderTagsResponse)) {
+            return self::$ListWorkloadIdentityProviderTagsResponse;
+        }
+
+        return self::$ListWorkloadIdentityProviderTagsResponse = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsResponse$IsTruncated', type: ShapeType::Boolean, memberName: 'IsTruncated', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProviderTagsResponse$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityProviderTagsResponse::class
+        );
+    }
+
+    public static function listWorkloadIdentityProvidersRequest(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityProvidersRequest)) {
+            return self::$ListWorkloadIdentityProvidersRequest;
+        }
+
+        return self::$ListWorkloadIdentityProvidersRequest = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersRequest$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 0, targetClass: workloadIdentityProviderScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersRequest$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityProvidersRequest::class
+        );
+    }
+
+    public static function listWorkloadIdentityProvidersResponse(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityProvidersResponse)) {
+            return self::$ListWorkloadIdentityProvidersResponse;
+        }
+
+        return self::$ListWorkloadIdentityProvidersResponse = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersResponse$WorkloadIdentityProviders', type: ShapeType::List_, memberName: 'WorkloadIdentityProviders', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityProviderListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityProviderListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityProviderListEntry()->getMembers(), targetClass: WorkloadIdentityProviderListEntry::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersResponse$IsTruncated', type: ShapeType::Boolean, memberName: 'IsTruncated', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityProvidersResponse$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityProvidersResponse::class
+        );
+    }
+
+    public static function listWorkloadIdentityTemplateTagsRequest(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityTemplateTagsRequest)) {
+            return self::$ListWorkloadIdentityTemplateTagsRequest;
+        }
+
+        return self::$ListWorkloadIdentityTemplateTagsRequest = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsRequest$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityTemplateTagsRequest::class
+        );
+    }
+
+    public static function listWorkloadIdentityTemplateTagsResponse(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityTemplateTagsResponse)) {
+            return self::$ListWorkloadIdentityTemplateTagsResponse;
+        }
+
+        return self::$ListWorkloadIdentityTemplateTagsResponse = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsResponse$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsResponse$IsTruncated', type: ShapeType::Boolean, memberName: 'IsTruncated', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplateTagsResponse$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityTemplateTagsResponse::class
+        );
+    }
+
+    public static function listWorkloadIdentityTemplatesRequest(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityTemplatesRequest)) {
+            return self::$ListWorkloadIdentityTemplatesRequest;
+        }
+
+        return self::$ListWorkloadIdentityTemplatesRequest = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesRequest$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 1, targetClass: WorkloadIdentityResourceScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesRequest$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesRequest$MaxItems', type: ShapeType::Integer, memberName: 'MaxItems', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesRequest$Filter', type: ShapeType::String_, memberName: 'Filter', memberIndex: 4)
+            ],
+            targetClass: ListWorkloadIdentityTemplatesRequest::class
+        );
+    }
+
+    public static function listWorkloadIdentityTemplatesResponse(): Schema
+    {
+        if (isset(self::$ListWorkloadIdentityTemplatesResponse)) {
+            return self::$ListWorkloadIdentityTemplatesResponse;
+        }
+
+        return self::$ListWorkloadIdentityTemplatesResponse = new Schema(
+            id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesResponse$WorkloadIdentityTemplates', type: ShapeType::List_, memberName: 'WorkloadIdentityTemplates', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityTemplateSummaryListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityTemplateSummaryListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityTemplateSummary()->getMembers(), targetClass: WorkloadIdentityTemplateSummary::class), traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesResponse$IsTruncated', type: ShapeType::Boolean, memberName: 'IsTruncated', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#ListWorkloadIdentityTemplatesResponse$Marker', type: ShapeType::String_, memberName: 'Marker', memberIndex: 2)
+            ],
+            targetClass: ListWorkloadIdentityTemplatesResponse::class
+        );
+    }
+
     public static function loginProfile(): Schema
     {
         if (isset(self::$LoginProfile)) {
@@ -5441,6 +6372,22 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.iam#OrderedOrganizationPolicyType$ServiceControlPolicyInputList', type: ShapeType::List_, memberName: 'ServiceControlPolicyInputList', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#SimulationPolicyListType$member'] ??= new Schema(id: 'com.amazonaws.iam#SimulationPolicyListType$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0))
             ],
             targetClass: OrderedOrganizationPolicyType::class
+        );
+    }
+
+    public static function organizationLevelResourcesExistException(): Schema
+    {
+        if (isset(self::$OrganizationLevelResourcesExistException)) {
+            return self::$OrganizationLevelResourcesExistException;
+        }
+
+        return self::$OrganizationLevelResourcesExistException = new Schema(
+            id: 'com.amazonaws.iam#OrganizationLevelResourcesExistException',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#OrganizationLevelResourcesExistException$Message', type: ShapeType::String_, memberName: 'Message', memberIndex: 0)
+            ], traits: [23 => 'client'],
+            targetClass: OrganizationLevelResourcesExistException::class
         );
     }
 
@@ -5888,6 +6835,70 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.iam#PutUserPolicyRequest$PolicyDocument', type: ShapeType::String_, memberName: 'PolicyDocument', memberIndex: 2, traits: [14 => true])
             ],
             targetClass: PutUserPolicyRequest::class
+        );
+    }
+
+    public static function putWorkloadIdentityProviderResourcePolicyRequest(): Schema
+    {
+        if (isset(self::$PutWorkloadIdentityProviderResourcePolicyRequest)) {
+            return self::$PutWorkloadIdentityProviderResourcePolicyRequest;
+        }
+
+        return self::$PutWorkloadIdentityProviderResourcePolicyRequest = new Schema(
+            id: 'com.amazonaws.iam#PutWorkloadIdentityProviderResourcePolicyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#PutWorkloadIdentityProviderResourcePolicyRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#PutWorkloadIdentityProviderResourcePolicyRequest$PolicyDocument', type: ShapeType::String_, memberName: 'PolicyDocument', memberIndex: 1, traits: [14 => true])
+            ],
+            targetClass: PutWorkloadIdentityProviderResourcePolicyRequest::class
+        );
+    }
+
+    public static function putWorkloadIdentityProviderResourcePolicyResponse(): Schema
+    {
+        if (isset(self::$PutWorkloadIdentityProviderResourcePolicyResponse)) {
+            return self::$PutWorkloadIdentityProviderResourcePolicyResponse;
+        }
+
+        return self::$PutWorkloadIdentityProviderResourcePolicyResponse = new Schema(
+            id: 'com.amazonaws.iam#PutWorkloadIdentityProviderResourcePolicyResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: PutWorkloadIdentityProviderResourcePolicyResponse::class
+        );
+    }
+
+    public static function putWorkloadIdentityTemplateAttestationPolicyRequest(): Schema
+    {
+        if (isset(self::$PutWorkloadIdentityTemplateAttestationPolicyRequest)) {
+            return self::$PutWorkloadIdentityTemplateAttestationPolicyRequest;
+        }
+
+        return self::$PutWorkloadIdentityTemplateAttestationPolicyRequest = new Schema(
+            id: 'com.amazonaws.iam#PutWorkloadIdentityTemplateAttestationPolicyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#PutWorkloadIdentityTemplateAttestationPolicyRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#PutWorkloadIdentityTemplateAttestationPolicyRequest$AttestationPolicy', type: ShapeType::String_, memberName: 'AttestationPolicy', memberIndex: 1, traits: [14 => true])
+            ],
+            targetClass: PutWorkloadIdentityTemplateAttestationPolicyRequest::class
+        );
+    }
+
+    public static function putWorkloadIdentityTemplateAttestationPolicyResponse(): Schema
+    {
+        if (isset(self::$PutWorkloadIdentityTemplateAttestationPolicyResponse)) {
+            return self::$PutWorkloadIdentityTemplateAttestationPolicyResponse;
+        }
+
+        return self::$PutWorkloadIdentityTemplateAttestationPolicyResponse = new Schema(
+            id: 'com.amazonaws.iam#PutWorkloadIdentityTemplateAttestationPolicyResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: PutWorkloadIdentityTemplateAttestationPolicyResponse::class
         );
     }
 
@@ -6822,6 +7833,40 @@ final class Schemas
         );
     }
 
+    public static function tagWorkloadIdentityProviderRequest(): Schema
+    {
+        if (isset(self::$TagWorkloadIdentityProviderRequest)) {
+            return self::$TagWorkloadIdentityProviderRequest;
+        }
+
+        return self::$TagWorkloadIdentityProviderRequest = new Schema(
+            id: 'com.amazonaws.iam#TagWorkloadIdentityProviderRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#TagWorkloadIdentityProviderRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#TagWorkloadIdentityProviderRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class), traits: [14 => true])
+            ],
+            targetClass: TagWorkloadIdentityProviderRequest::class
+        );
+    }
+
+    public static function tagWorkloadIdentityTemplateRequest(): Schema
+    {
+        if (isset(self::$TagWorkloadIdentityTemplateRequest)) {
+            return self::$TagWorkloadIdentityTemplateRequest;
+        }
+
+        return self::$TagWorkloadIdentityTemplateRequest = new Schema(
+            id: 'com.amazonaws.iam#TagWorkloadIdentityTemplateRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#TagWorkloadIdentityTemplateRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#TagWorkloadIdentityTemplateRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), targetClass: Tag::class), traits: [14 => true])
+            ],
+            targetClass: TagWorkloadIdentityTemplateRequest::class
+        );
+    }
+
     public static function trackedActionLastAccessed(): Schema
     {
         if (isset(self::$TrackedActionLastAccessed)) {
@@ -7006,6 +8051,40 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.iam#UntagUserRequest$TagKeys', type: ShapeType::List_, memberName: 'TagKeys', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagKeyListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagKeyListType$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0), traits: [14 => true])
             ],
             targetClass: UntagUserRequest::class
+        );
+    }
+
+    public static function untagWorkloadIdentityProviderRequest(): Schema
+    {
+        if (isset(self::$UntagWorkloadIdentityProviderRequest)) {
+            return self::$UntagWorkloadIdentityProviderRequest;
+        }
+
+        return self::$UntagWorkloadIdentityProviderRequest = new Schema(
+            id: 'com.amazonaws.iam#UntagWorkloadIdentityProviderRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#UntagWorkloadIdentityProviderRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#UntagWorkloadIdentityProviderRequest$TagKeys', type: ShapeType::List_, memberName: 'TagKeys', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagKeyListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagKeyListType$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0), traits: [14 => true])
+            ],
+            targetClass: UntagWorkloadIdentityProviderRequest::class
+        );
+    }
+
+    public static function untagWorkloadIdentityTemplateRequest(): Schema
+    {
+        if (isset(self::$UntagWorkloadIdentityTemplateRequest)) {
+            return self::$UntagWorkloadIdentityTemplateRequest;
+        }
+
+        return self::$UntagWorkloadIdentityTemplateRequest = new Schema(
+            id: 'com.amazonaws.iam#UntagWorkloadIdentityTemplateRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#UntagWorkloadIdentityTemplateRequest$WorkloadIdentityTemplateArn', type: ShapeType::String_, memberName: 'WorkloadIdentityTemplateArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#UntagWorkloadIdentityTemplateRequest$TagKeys', type: ShapeType::List_, memberName: 'TagKeys', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#tagKeyListType$member'] ??= new Schema(id: 'com.amazonaws.iam#tagKeyListType$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0), traits: [14 => true])
+            ],
+            targetClass: UntagWorkloadIdentityTemplateRequest::class
         );
     }
 
@@ -7358,6 +8437,39 @@ final class Schemas
         );
     }
 
+    public static function updateWorkloadIdentityProviderOutboundSignerRequest(): Schema
+    {
+        if (isset(self::$UpdateWorkloadIdentityProviderOutboundSignerRequest)) {
+            return self::$UpdateWorkloadIdentityProviderOutboundSignerRequest;
+        }
+
+        return self::$UpdateWorkloadIdentityProviderOutboundSignerRequest = new Schema(
+            id: 'com.amazonaws.iam#UpdateWorkloadIdentityProviderOutboundSignerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#UpdateWorkloadIdentityProviderOutboundSignerRequest$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#UpdateWorkloadIdentityProviderOutboundSignerRequest$OutboundSigner', type: ShapeType::Union, memberName: 'OutboundSigner', memberIndex: 1, members: [new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerConfiguration$X509', type: ShapeType::Structure, memberName: 'X509', memberIndex: 0, targetClass: WorkloadIdentityPrivateCa::class)], traits: [14 => true], targetClass: WorkloadIdentityOutboundSignerConfiguration::class),
+                new Schema(id: 'com.amazonaws.iam#UpdateWorkloadIdentityProviderOutboundSignerRequest$SigningDelayInHours', type: ShapeType::Integer, memberName: 'SigningDelayInHours', memberIndex: 2)
+            ],
+            targetClass: UpdateWorkloadIdentityProviderOutboundSignerRequest::class
+        );
+    }
+
+    public static function updateWorkloadIdentityProviderOutboundSignerResponse(): Schema
+    {
+        if (isset(self::$UpdateWorkloadIdentityProviderOutboundSignerResponse)) {
+            return self::$UpdateWorkloadIdentityProviderOutboundSignerResponse;
+        }
+
+        return self::$UpdateWorkloadIdentityProviderOutboundSignerResponse = new Schema(
+            id: 'com.amazonaws.iam#UpdateWorkloadIdentityProviderOutboundSignerResponse',
+            type: ShapeType::Structure,
+            members: [
+            ],
+            targetClass: UpdateWorkloadIdentityProviderOutboundSignerResponse::class
+        );
+    }
+
     public static function uploadSSHPublicKeyRequest(): Schema
     {
         if (isset(self::$UploadSSHPublicKeyRequest)) {
@@ -7531,6 +8643,197 @@ final class Schemas
         );
     }
 
+    public static function workloadIdentityJwtOutboundSignerDetail(): Schema
+    {
+        if (isset(self::$WorkloadIdentityJwtOutboundSignerDetail)) {
+            return self::$WorkloadIdentityJwtOutboundSignerDetail;
+        }
+
+        return self::$WorkloadIdentityJwtOutboundSignerDetail = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityJwtOutboundSignerDetail',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityJwtOutboundSignerDetail$SigningAlgorithm', type: ShapeType::String_, memberName: 'SigningAlgorithm', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityJwtOutboundSignerDetail$Configuration', type: ShapeType::Structure, memberName: 'Configuration', memberIndex: 1, members: self::workloadIdentityJwtSignerConfiguration()->getMembers(), targetClass: WorkloadIdentityJwtSignerConfiguration::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityJwtOutboundSignerDetail$StartSigningTime', type: ShapeType::Timestamp, memberName: 'StartSigningTime', memberIndex: 2)
+            ],
+            targetClass: WorkloadIdentityJwtOutboundSignerDetail::class
+        );
+    }
+
+    public static function workloadIdentityJwtSignerConfiguration(): Schema
+    {
+        if (isset(self::$WorkloadIdentityJwtSignerConfiguration)) {
+            return self::$WorkloadIdentityJwtSignerConfiguration;
+        }
+
+        return self::$WorkloadIdentityJwtSignerConfiguration = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityJwtSignerConfiguration',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityJwtSignerConfiguration$KeyAlgorithm', type: ShapeType::String_, memberName: 'KeyAlgorithm', memberIndex: 0, traits: [14 => true])
+            ],
+            targetClass: WorkloadIdentityJwtSignerConfiguration::class
+        );
+    }
+
+    public static function workloadIdentityOutboundSignerSummary(): Schema
+    {
+        if (isset(self::$WorkloadIdentityOutboundSignerSummary)) {
+            return self::$WorkloadIdentityOutboundSignerSummary;
+        }
+
+        return self::$WorkloadIdentityOutboundSignerSummary = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary$SignerType', type: ShapeType::Enum, memberName: 'SignerType', memberIndex: 0, traits: [14 => true], targetClass: workloadIdentityOutboundSignerTypeType::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary$StartSigningTime', type: ShapeType::Timestamp, memberName: 'StartSigningTime', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary$Configuration', type: ShapeType::Union, memberName: 'Configuration', memberIndex: 2, members: [new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerDetailConfiguration$X509', type: ShapeType::Structure, memberName: 'X509', memberIndex: 0, targetClass: WorkloadIdentityPrivateCa::class), new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerDetailConfiguration$Jwt', type: ShapeType::Structure, memberName: 'Jwt', memberIndex: 1, targetClass: WorkloadIdentityJwtSignerConfiguration::class)], targetClass: WorkloadIdentityOutboundSignerDetailConfiguration::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 3, targetClass: workloadIdentityOutboundSignerStatusType::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary$SigningAlgorithm', type: ShapeType::String_, memberName: 'SigningAlgorithm', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary$EndSigningTime', type: ShapeType::Timestamp, memberName: 'EndSigningTime', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerSummary$DiscoveryExpirationTime', type: ShapeType::Timestamp, memberName: 'DiscoveryExpirationTime', memberIndex: 6)
+            ],
+            targetClass: WorkloadIdentityOutboundSignerSummary::class
+        );
+    }
+
+    public static function workloadIdentityOutboundSigners(): Schema
+    {
+        if (isset(self::$WorkloadIdentityOutboundSigners)) {
+            return self::$WorkloadIdentityOutboundSigners;
+        }
+
+        return self::$WorkloadIdentityOutboundSigners = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$X509', type: ShapeType::List_, memberName: 'X509', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityX509OutboundSignerListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityX509OutboundSignerListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityX509OutboundSignerDetail()->getMembers(), targetClass: WorkloadIdentityX509OutboundSignerDetail::class)),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$Jwt', type: ShapeType::List_, memberName: 'Jwt', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityJwtOutboundSignerListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityJwtOutboundSignerListType$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::workloadIdentityJwtOutboundSignerDetail()->getMembers(), targetClass: WorkloadIdentityJwtOutboundSignerDetail::class)),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$OidcIssuerUri', type: ShapeType::String_, memberName: 'OidcIssuerUri', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSigners$BundleEndpointUrl', type: ShapeType::String_, memberName: 'BundleEndpointUrl', memberIndex: 3)
+            ],
+            targetClass: WorkloadIdentityOutboundSigners::class
+        );
+    }
+
+    public static function workloadIdentityPrivateCa(): Schema
+    {
+        if (isset(self::$WorkloadIdentityPrivateCa)) {
+            return self::$WorkloadIdentityPrivateCa;
+        }
+
+        return self::$WorkloadIdentityPrivateCa = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityPrivateCa',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityPrivateCa$CertificateAuthorityId', type: ShapeType::String_, memberName: 'CertificateAuthorityId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityPrivateCa$AccountId', type: ShapeType::String_, memberName: 'AccountId', memberIndex: 1, traits: [14 => true])
+            ],
+            targetClass: WorkloadIdentityPrivateCa::class
+        );
+    }
+
+    public static function workloadIdentityProviderListEntry(): Schema
+    {
+        if (isset(self::$WorkloadIdentityProviderListEntry)) {
+            return self::$WorkloadIdentityProviderListEntry;
+        }
+
+        return self::$WorkloadIdentityProviderListEntry = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$Arn', type: ShapeType::String_, memberName: 'Arn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$ProviderName', type: ShapeType::String_, memberName: 'ProviderName', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$ProviderId', type: ShapeType::String_, memberName: 'ProviderId', memberIndex: 2, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 3, traits: [14 => true], targetClass: workloadIdentityProviderScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$Scheme', type: ShapeType::Enum, memberName: 'Scheme', memberIndex: 4, traits: [14 => true], targetClass: workloadIdentityProviderSchemeType::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$CreateDate', type: ShapeType::Timestamp, memberName: 'CreateDate', memberIndex: 5, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityProviderListEntry$WorkloadIdentityDomain', type: ShapeType::String_, memberName: 'WorkloadIdentityDomain', memberIndex: 7)
+            ],
+            targetClass: WorkloadIdentityProviderListEntry::class
+        );
+    }
+
+    public static function workloadIdentityReplacementValueEntry(): Schema
+    {
+        if (isset(self::$WorkloadIdentityReplacementValueEntry)) {
+            return self::$WorkloadIdentityReplacementValueEntry;
+        }
+
+        return self::$WorkloadIdentityReplacementValueEntry = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityReplacementValueEntry',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityReplacementValueEntry$Values', type: ShapeType::List_, memberName: 'Values', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.iam#workloadIdentityReplacementValueListType$member'] ??= new Schema(id: 'com.amazonaws.iam#workloadIdentityReplacementValueListType$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0), traits: [14 => true])
+            ],
+            targetClass: WorkloadIdentityReplacementValueEntry::class
+        );
+    }
+
+    public static function workloadIdentityTemplateDefinitionType(): Schema
+    {
+        if (isset(self::$WorkloadIdentityTemplateDefinitionType)) {
+            return self::$WorkloadIdentityTemplateDefinitionType;
+        }
+
+        return self::$WorkloadIdentityTemplateDefinitionType = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityTemplateDefinitionType',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateDefinitionType$TemplateDefinitionArn', type: ShapeType::String_, memberName: 'TemplateDefinitionArn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateDefinitionType$ReplacementValues', type: ShapeType::Map, memberName: 'ReplacementValues', memberIndex: 1, mapKey: SchemasMembers::$shared['com.amazonaws.iam#mapStringWorkloadIdentityReplacementValueEntry$key'] ??= new Schema(id: 'com.amazonaws.iam#mapStringWorkloadIdentityReplacementValueEntry$key', type: ShapeType::String_, memberName: 'key', memberIndex: 0), mapValue: SchemasMembers::$shared['com.amazonaws.iam#mapStringWorkloadIdentityReplacementValueEntry$value'] ??= new Schema(id: 'com.amazonaws.iam#mapStringWorkloadIdentityReplacementValueEntry$value', type: ShapeType::Structure, memberName: 'value', memberIndex: 1, members: self::workloadIdentityReplacementValueEntry()->getMembers(), targetClass: WorkloadIdentityReplacementValueEntry::class))
+            ],
+            targetClass: WorkloadIdentityTemplateDefinitionType::class
+        );
+    }
+
+    public static function workloadIdentityTemplateSummary(): Schema
+    {
+        if (isset(self::$WorkloadIdentityTemplateSummary)) {
+            return self::$WorkloadIdentityTemplateSummary;
+        }
+
+        return self::$WorkloadIdentityTemplateSummary = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$Name', type: ShapeType::String_, memberName: 'Name', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$Arn', type: ShapeType::String_, memberName: 'Arn', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$WorkloadIdentityProviderArn', type: ShapeType::String_, memberName: 'WorkloadIdentityProviderArn', memberIndex: 2, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$ResourceScope', type: ShapeType::Enum, memberName: 'ResourceScope', memberIndex: 3, traits: [14 => true], targetClass: WorkloadIdentityResourceScopeType::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$PathPattern', type: ShapeType::String_, memberName: 'PathPattern', memberIndex: 4, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$CreateDate', type: ShapeType::Timestamp, memberName: 'CreateDate', memberIndex: 5, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityTemplateSummary$PathPrefix', type: ShapeType::String_, memberName: 'PathPrefix', memberIndex: 7)
+            ],
+            targetClass: WorkloadIdentityTemplateSummary::class
+        );
+    }
+
+    public static function workloadIdentityX509OutboundSignerDetail(): Schema
+    {
+        if (isset(self::$WorkloadIdentityX509OutboundSignerDetail)) {
+            return self::$WorkloadIdentityX509OutboundSignerDetail;
+        }
+
+        return self::$WorkloadIdentityX509OutboundSignerDetail = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityX509OutboundSignerDetail',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityX509OutboundSignerDetail$Configuration', type: ShapeType::Structure, memberName: 'Configuration', memberIndex: 0, members: self::workloadIdentityPrivateCa()->getMembers(), targetClass: WorkloadIdentityPrivateCa::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityX509OutboundSignerDetail$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, targetClass: workloadIdentityOutboundSignerStatusType::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityX509OutboundSignerDetail$StartSigningTime', type: ShapeType::Timestamp, memberName: 'StartSigningTime', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityX509OutboundSignerDetail$EndSigningTime', type: ShapeType::Timestamp, memberName: 'EndSigningTime', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityX509OutboundSignerDetail$DiscoveryExpirationTime', type: ShapeType::Timestamp, memberName: 'DiscoveryExpirationTime', memberIndex: 4)
+            ],
+            targetClass: WorkloadIdentityX509OutboundSignerDetail::class
+        );
+    }
+
     public static function policyIdentifier(): Schema
     {
         if (isset(self::$PolicyIdentifier)) {
@@ -7546,6 +8849,39 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.iam#PolicyIdentifier$InlinePolicyIdentifier', type: ShapeType::Structure, memberName: 'InlinePolicyIdentifier', memberIndex: 2, members: self::inlinePolicyIdentifierType()->getMembers(), targetClass: InlinePolicyIdentifierType::class)
             ],
             targetClass: PolicyIdentifier::class
+        );
+    }
+
+    public static function workloadIdentityOutboundSignerConfiguration(): Schema
+    {
+        if (isset(self::$WorkloadIdentityOutboundSignerConfiguration)) {
+            return self::$WorkloadIdentityOutboundSignerConfiguration;
+        }
+
+        return self::$WorkloadIdentityOutboundSignerConfiguration = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerConfiguration',
+            type: ShapeType::Union,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerConfiguration$X509', type: ShapeType::Structure, memberName: 'X509', memberIndex: 0, members: self::workloadIdentityPrivateCa()->getMembers(), targetClass: WorkloadIdentityPrivateCa::class)
+            ],
+            targetClass: WorkloadIdentityOutboundSignerConfiguration::class
+        );
+    }
+
+    public static function workloadIdentityOutboundSignerDetailConfiguration(): Schema
+    {
+        if (isset(self::$WorkloadIdentityOutboundSignerDetailConfiguration)) {
+            return self::$WorkloadIdentityOutboundSignerDetailConfiguration;
+        }
+
+        return self::$WorkloadIdentityOutboundSignerDetailConfiguration = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerDetailConfiguration',
+            type: ShapeType::Union,
+            members: [
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerDetailConfiguration$X509', type: ShapeType::Structure, memberName: 'X509', memberIndex: 0, members: self::workloadIdentityPrivateCa()->getMembers(), targetClass: WorkloadIdentityPrivateCa::class),
+                new Schema(id: 'com.amazonaws.iam#WorkloadIdentityOutboundSignerDetailConfiguration$Jwt', type: ShapeType::Structure, memberName: 'Jwt', memberIndex: 1, members: self::workloadIdentityJwtSignerConfiguration()->getMembers(), targetClass: WorkloadIdentityJwtSignerConfiguration::class)
+            ],
+            targetClass: WorkloadIdentityOutboundSignerDetailConfiguration::class
         );
     }
 
@@ -7728,6 +9064,32 @@ final class Schemas
             id: 'com.amazonaws.iam#ReportStateType',
             type: ShapeType::Enum,
             targetClass: ReportStateType::class
+        );
+    }
+
+    public static function workloadIdentityResourceScopeType(): Schema
+    {
+        if (isset(self::$WorkloadIdentityResourceScopeType)) {
+            return self::$WorkloadIdentityResourceScopeType;
+        }
+
+        return self::$WorkloadIdentityResourceScopeType = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityResourceScopeType',
+            type: ShapeType::Enum,
+            targetClass: WorkloadIdentityResourceScopeType::class
+        );
+    }
+
+    public static function workloadIdentityTemplateDeletionStatusType(): Schema
+    {
+        if (isset(self::$WorkloadIdentityTemplateDeletionStatusType)) {
+            return self::$WorkloadIdentityTemplateDeletionStatusType;
+        }
+
+        return self::$WorkloadIdentityTemplateDeletionStatusType = new Schema(
+            id: 'com.amazonaws.iam#WorkloadIdentityTemplateDeletionStatusType',
+            type: ShapeType::Enum,
+            targetClass: WorkloadIdentityTemplateDeletionStatusType::class
         );
     }
 
@@ -7949,6 +9311,71 @@ final class Schemas
             id: 'com.amazonaws.iam#summaryStateType',
             type: ShapeType::Enum,
             targetClass: summaryStateType::class
+        );
+    }
+
+    public static function workloadIdentityOutboundSignerDeletionStatusType(): Schema
+    {
+        if (isset(self::$workloadIdentityOutboundSignerDeletionStatusType)) {
+            return self::$workloadIdentityOutboundSignerDeletionStatusType;
+        }
+
+        return self::$workloadIdentityOutboundSignerDeletionStatusType = new Schema(
+            id: 'com.amazonaws.iam#workloadIdentityOutboundSignerDeletionStatusType',
+            type: ShapeType::Enum,
+            targetClass: workloadIdentityOutboundSignerDeletionStatusType::class
+        );
+    }
+
+    public static function workloadIdentityOutboundSignerStatusType(): Schema
+    {
+        if (isset(self::$workloadIdentityOutboundSignerStatusType)) {
+            return self::$workloadIdentityOutboundSignerStatusType;
+        }
+
+        return self::$workloadIdentityOutboundSignerStatusType = new Schema(
+            id: 'com.amazonaws.iam#workloadIdentityOutboundSignerStatusType',
+            type: ShapeType::Enum,
+            targetClass: workloadIdentityOutboundSignerStatusType::class
+        );
+    }
+
+    public static function workloadIdentityOutboundSignerTypeType(): Schema
+    {
+        if (isset(self::$workloadIdentityOutboundSignerTypeType)) {
+            return self::$workloadIdentityOutboundSignerTypeType;
+        }
+
+        return self::$workloadIdentityOutboundSignerTypeType = new Schema(
+            id: 'com.amazonaws.iam#workloadIdentityOutboundSignerTypeType',
+            type: ShapeType::Enum,
+            targetClass: workloadIdentityOutboundSignerTypeType::class
+        );
+    }
+
+    public static function workloadIdentityProviderSchemeType(): Schema
+    {
+        if (isset(self::$workloadIdentityProviderSchemeType)) {
+            return self::$workloadIdentityProviderSchemeType;
+        }
+
+        return self::$workloadIdentityProviderSchemeType = new Schema(
+            id: 'com.amazonaws.iam#workloadIdentityProviderSchemeType',
+            type: ShapeType::Enum,
+            targetClass: workloadIdentityProviderSchemeType::class
+        );
+    }
+
+    public static function workloadIdentityProviderScopeType(): Schema
+    {
+        if (isset(self::$workloadIdentityProviderScopeType)) {
+            return self::$workloadIdentityProviderScopeType;
+        }
+
+        return self::$workloadIdentityProviderScopeType = new Schema(
+            id: 'com.amazonaws.iam#workloadIdentityProviderScopeType',
+            type: ShapeType::Enum,
+            targetClass: workloadIdentityProviderScopeType::class
         );
     }
 

@@ -33,7 +33,7 @@ final class AcquireRoleResponse implements SerializableStructInterface, \ArrayAc
     private static Schema $SCHEMA_ROLE;
 
     /**
-     * @param ?Role $role A structure that contains details about the IAM role that was created.
+     * @param ?Role $role A structure that contains details about the IAM role that AcquireRole created or returned.
      */
     public function __construct(
         public readonly ?Role $role = null

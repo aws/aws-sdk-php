@@ -11,7 +11,9 @@ namespace Aws\Services\Sts\Operation;
 
 use Aws\Services\Sts\Exception\JWTPayloadSizeExceededException;
 use Aws\Services\Sts\Exception\OutboundWebIdentityFederationDisabledException;
+use Aws\Services\Sts\Exception\RegionalSignerUnavailableException;
 use Aws\Services\Sts\Exception\SessionDurationEscalationException;
+use Aws\Services\Sts\Exception\SignerNotConfiguredException;
 use Aws\Services\Sts\Exception\StsException;
 use Aws\Services\Sts\Input\GetWebIdentityTokenRequest;
 use Aws\Services\Sts\Output\GetWebIdentityTokenResponse;
@@ -24,11 +26,22 @@ use Smithy\Core\Shape\ShapeType;
  * Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set
  * SubjectMode to OriginIdentity, the human user or workload on whose behalf the calling session acts. The returned JWT
  * can be used to authenticate with external services that support OIDC discovery. The token is signed by Amazon Web
- * Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint. The
- * sub (subject) claim contains the identity that SubjectMode selects. Whichever subject mode you use, the principal_id
- * claim under the https://sts.amazonaws.com/ namespace contains the ARN of the principal that requested the token, when
- * that principal has an ARN. For a role session, this is the ARN of the role. The GetWebIdentityToken API is not
- * available on the STS Global endpoint.
+ * Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint. For a
+ * token of type AWSIdentity (the default), the sub (subject) claim contains the identity that SubjectMode selects.
+ * Whichever subject mode you use, the principal_id claim under the https://sts.amazonaws.com/ namespace contains the
+ * ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of
+ * the role. If you set TokenType to JWT_SVID, Amazon Web Services STS instead returns a JWT SPIFFE Verifiable Identity
+ * Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary
+ * credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE
+ * naming scheme. Amazon Web Services STS sets the sub claim to the SPIFFE ID of the workload and the iss claim from the
+ * workload identity provider, and signs the token with the JWT signer of the provider. A JWT-SVID contains only the
+ * sub, aud, iss, iat, exp, and jti claims. You must specify exactly one audience for a JWT-SVID, and you can't specify
+ * Tags. The iss claim of a JWT-SVID identifies a public issuer endpoint that publishes OpenID Connect (OIDC) discovery
+ * metadata and a JSON Web Key Set (JWKS) for the provider. Services that verify the token (relying parties) can verify
+ * a JWT-SVID through standard OIDC discovery from the iss value, in the same way as a token of type AWSIdentity. They
+ * can also verify it with the trust bundle that GetTrustBundles returns. TokenType is mutually exclusive with
+ * SubjectMode and Scope. If you specify TokenType, with either value, you can't also specify SubjectMode or Scope. The
+ * GetWebIdentityToken API is not available on the STS Global endpoint.
  */
 final class GetWebIdentityTokenOperation implements OperationInterface
 {
@@ -46,8 +59,12 @@ final class GetWebIdentityTokenOperation implements OperationInterface
         'JWTPayloadSizeExceededException' => 'com.amazonaws.sts#JWTPayloadSizeExceededException',
         'com.amazonaws.sts#OutboundWebIdentityFederationDisabledException' => 'com.amazonaws.sts#OutboundWebIdentityFederationDisabledException',
         'OutboundWebIdentityFederationDisabledException' => 'com.amazonaws.sts#OutboundWebIdentityFederationDisabledException',
+        'com.amazonaws.sts#RegionalSignerUnavailableException' => 'com.amazonaws.sts#RegionalSignerUnavailableException',
+        'RegionalSignerUnavailableException' => 'com.amazonaws.sts#RegionalSignerUnavailableException',
         'com.amazonaws.sts#SessionDurationEscalationException' => 'com.amazonaws.sts#SessionDurationEscalationException',
-        'SessionDurationEscalationException' => 'com.amazonaws.sts#SessionDurationEscalationException'
+        'SessionDurationEscalationException' => 'com.amazonaws.sts#SessionDurationEscalationException',
+        'com.amazonaws.sts#SignerNotConfiguredException' => 'com.amazonaws.sts#SignerNotConfiguredException',
+        'SignerNotConfiguredException' => 'com.amazonaws.sts#SignerNotConfiguredException'
     ];
     public const TARGET = 'GetWebIdentityToken';
 
@@ -138,7 +155,9 @@ final class GetWebIdentityTokenOperation implements OperationInterface
         return [
             JWTPayloadSizeExceededException::schema(),
             OutboundWebIdentityFederationDisabledException::schema(),
-            SessionDurationEscalationException::schema()
+            RegionalSignerUnavailableException::schema(),
+            SessionDurationEscalationException::schema(),
+            SignerNotConfiguredException::schema()
         ];
     }
 
@@ -164,8 +183,12 @@ final class GetWebIdentityTokenOperation implements OperationInterface
             'JWTPayloadSizeExceededException' => JWTPayloadSizeExceededException::schema(),
             'com.amazonaws.sts#OutboundWebIdentityFederationDisabledException' => OutboundWebIdentityFederationDisabledException::schema(),
             'OutboundWebIdentityFederationDisabledException' => OutboundWebIdentityFederationDisabledException::schema(),
+            'com.amazonaws.sts#RegionalSignerUnavailableException' => RegionalSignerUnavailableException::schema(),
+            'RegionalSignerUnavailableException' => RegionalSignerUnavailableException::schema(),
             'com.amazonaws.sts#SessionDurationEscalationException' => SessionDurationEscalationException::schema(),
             'SessionDurationEscalationException' => SessionDurationEscalationException::schema(),
+            'com.amazonaws.sts#SignerNotConfiguredException' => SignerNotConfiguredException::schema(),
+            'SignerNotConfiguredException' => SignerNotConfiguredException::schema(),
             default => null
         };
     }

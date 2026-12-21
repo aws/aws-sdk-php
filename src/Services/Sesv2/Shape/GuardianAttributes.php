@@ -28,19 +28,27 @@ final class GuardianAttributes implements SerializableStructInterface
 
     private static Schema $SCHEMA;
     private static Schema $SCHEMA_OPTIMIZED_SHARED_DELIVERY;
+    private static Schema $SCHEMA_ACTION_MODE;
 
     public readonly ?FeatureStatus $optimizedSharedDelivery;
+    public readonly ?RecommendationActionMode $actionMode;
 
     /**
      * @param ?FeatureStatus $optimizedSharedDelivery Specifies the status of your VDM optimized shared delivery. Can be one
      *        of the following: ENABLED – Amazon SES enables optimized shared delivery for your account. DISABLED –
      * Amazon SES
      *        disables optimized shared delivery for your account.
+     * @param ?RecommendationActionMode $actionMode Eligible accounts can set the action mode for recommendations. MANUAL
+     *        – Every change waits for you to accept it. AUTO – Amazon SES applies eligible changes itself. The default
+     * for
+     *        eligible accounts is MANUAL.
      */
     public function __construct(
-        FeatureStatus|string|null $optimizedSharedDelivery = null
+        FeatureStatus|string|null $optimizedSharedDelivery = null,
+        RecommendationActionMode|string|null $actionMode = null
     ) {
         $this->optimizedSharedDelivery = $optimizedSharedDelivery === null || $optimizedSharedDelivery instanceof FeatureStatus ? $optimizedSharedDelivery : FeatureStatus::fromValue($optimizedSharedDelivery);
+        $this->actionMode = $actionMode === null || $actionMode instanceof RecommendationActionMode ? $actionMode : RecommendationActionMode::fromValue($actionMode);
     }
 
     /**
@@ -54,6 +62,7 @@ final class GuardianAttributes implements SerializableStructInterface
         $s = Schemas::guardianAttributes();
         $m = $s->getMembersByIndex();
         self::$SCHEMA_OPTIMIZED_SHARED_DELIVERY = $m[0];
+        self::$SCHEMA_ACTION_MODE = $m[1];
         return self::$SCHEMA = $s;
     }
 
@@ -85,6 +94,9 @@ final class GuardianAttributes implements SerializableStructInterface
         if (isset($this->optimizedSharedDelivery)) {
             $serializer->serializeString(self::$SCHEMA_OPTIMIZED_SHARED_DELIVERY, $this->optimizedSharedDelivery->value, 0);
         }
+        if (isset($this->actionMode)) {
+            $serializer->serializeString(self::$SCHEMA_ACTION_MODE, $this->actionMode->value, 1);
+        }
     }
 
     /**
@@ -94,6 +106,7 @@ final class GuardianAttributes implements SerializableStructInterface
     {
         return match ($member->memberIndex) {
             0 => $this->optimizedSharedDelivery,
+            1 => $this->actionMode,
             default => null,
         };
     }
@@ -104,7 +117,8 @@ final class GuardianAttributes implements SerializableStructInterface
     public function withMemberValue(Schema $member, mixed $value): static
     {
         $members = [
-            $this->optimizedSharedDelivery
+            $this->optimizedSharedDelivery,
+            $this->actionMode
         ];
         $members[$member->memberIndex] = $value;
 

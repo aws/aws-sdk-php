@@ -29,6 +29,7 @@ final class ContactListDestination implements SerializableStructInterface
     private static Schema $SCHEMA;
     private static Schema $SCHEMA_CONTACT_LIST_NAME;
     private static Schema $SCHEMA_CONTACT_LIST_IMPORT_ACTION;
+    private static Schema $SCHEMA_EMAIL_ADDRESS_VALIDATION;
 
     public readonly ?ContactListImportAction $contactListImportAction;
 
@@ -38,10 +39,16 @@ final class ContactListDestination implements SerializableStructInterface
      *        following are the possible values: PUT: add the addresses to the contact list. If the record already exists,
      * it will
      *        override it with the new value. DELETE: remove the addresses from the contact list.
+     * @param ?EmailAddressValidation $emailAddressValidation The email address validation options for the import job. Use
+     *        these options to import only the contacts whose email addresses meet a confidence threshold. You can specify
+     * these
+     *        options only when ContactListImportAction is PUT. Otherwise, Amazon SES API v2 rejects the request with a
+     *        BadRequestException.
      */
     public function __construct(
         public readonly ?string $contactListName = null,
-        ContactListImportAction|string|null $contactListImportAction = null
+        ContactListImportAction|string|null $contactListImportAction = null,
+        public readonly ?EmailAddressValidation $emailAddressValidation = null
     ) {
         $this->contactListImportAction = $contactListImportAction === null || $contactListImportAction instanceof ContactListImportAction ? $contactListImportAction : ContactListImportAction::fromValue($contactListImportAction);
     }
@@ -58,6 +65,7 @@ final class ContactListDestination implements SerializableStructInterface
         $m = $s->getMembersByIndex();
         self::$SCHEMA_CONTACT_LIST_NAME = $m[0];
         self::$SCHEMA_CONTACT_LIST_IMPORT_ACTION = $m[1];
+        self::$SCHEMA_EMAIL_ADDRESS_VALIDATION = $m[2];
         return self::$SCHEMA = $s;
     }
 
@@ -92,6 +100,9 @@ final class ContactListDestination implements SerializableStructInterface
         if (isset($this->contactListImportAction)) {
             $serializer->serializeString(self::$SCHEMA_CONTACT_LIST_IMPORT_ACTION, $this->contactListImportAction->value, 1);
         }
+        if (isset($this->emailAddressValidation)) {
+            $serializer->serializeStruct(self::$SCHEMA_EMAIL_ADDRESS_VALIDATION, $this->emailAddressValidation, 2);
+        }
     }
 
     /**
@@ -102,6 +113,7 @@ final class ContactListDestination implements SerializableStructInterface
         return match ($member->memberIndex) {
             0 => $this->contactListName,
             1 => $this->contactListImportAction,
+            2 => $this->emailAddressValidation,
             default => null,
         };
     }
@@ -113,7 +125,8 @@ final class ContactListDestination implements SerializableStructInterface
     {
         $members = [
             $this->contactListName,
-            $this->contactListImportAction
+            $this->contactListImportAction,
+            $this->emailAddressValidation
         ];
         $members[$member->memberIndex] = $value;
 

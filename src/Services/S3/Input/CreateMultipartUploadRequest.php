@@ -270,16 +270,18 @@ final class CreateMultipartUploadRequest implements SerializableStructInterface,
      *        side encryption option is aws:fsx. All Amazon FSx file systems have encryption configured by default and are
      *        encrypted at rest. Data is automatically encrypted before being written to the file system, and automatically
      *        decrypted as it is read. These processes are handled transparently by Amazon FSx.
-     * @param ?StorageClass $storageClass By default, Amazon S3 uses the STANDARD Storage Class to store newly created
-     *        objects. The STANDARD storage class provides high durability and high availability. Depending on performance
-     * needs,
-     *        you can specify a different Storage Class. For more information, see Storage Classes in the Amazon S3 User
-     * Guide.
-     *        Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in Availability Zones
-     * and
-     *        ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Amazon S3 on Outposts
-     * only
-     *        uses the OUTPOSTS Storage Class.
+     * @param ?StorageClass $storageClass If you don't specify a storage class, Amazon S3 uses the bucket's default storage
+     *        class, which is STANDARD unless you set a different default. For more information, see Setting the default
+     * storage
+     *        class for a bucket in the Amazon S3 User Guide. A storage class that you specify on the request takes
+     * precedence over
+     *        the bucket default. The STANDARD storage class provides high durability and high availability. Depending on
+     *        performance needs, you can specify a different Storage Class. For more information, see Storage Classes in the
+     * Amazon
+     *        S3 User Guide. Directory buckets only support EXPRESS_ONEZONE (the S3 Express One Zone storage class) in
+     * Availability
+     *        Zones and ONEZONE_IA (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Amazon S3 on
+     *        Outposts only uses the OUTPOSTS Storage Class.
      * @param ?string $websiteRedirectLocation If the bucket is configured as a website, redirects requests for this object
      *        to another object in the same bucket or to an external URL. Amazon S3 stores the value of this header in the
      * object

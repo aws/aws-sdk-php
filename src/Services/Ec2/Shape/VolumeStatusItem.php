@@ -37,6 +37,7 @@ final class VolumeStatusItem implements SerializableStructInterface
     private static Schema $SCHEMA_INITIALIZATION_STATUS_DETAILS;
     private static Schema $SCHEMA_AVAILABILITY_ZONE_ID;
     private static Schema $SCHEMA_OPERATOR;
+    private static Schema $SCHEMA_MULTI_AVAILABILITY_ZONE_STATUS_DETAILS;
 
     /**
      * @param list<\Aws\Services\Ec2\Shape\VolumeStatusAction>|null $actions
@@ -54,6 +55,8 @@ final class VolumeStatusItem implements SerializableStructInterface
      *        EBS volumes.
      * @param ?string $availabilityZoneId The ID of the Availability Zone.
      * @param ?OperatorResponse $operator The service provider that manages the resource.
+     * @param ?MultiAvailabilityZoneStatusDetails $multiAvailabilityZoneStatusDetails The status information related to the
+     *        Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.
      */
     public function __construct(
         public readonly ?array $actions = null,
@@ -65,7 +68,8 @@ final class VolumeStatusItem implements SerializableStructInterface
         public readonly ?array $attachmentStatuses = null,
         public readonly ?InitializationStatusDetails $initializationStatusDetails = null,
         public readonly ?string $availabilityZoneId = null,
-        public readonly ?OperatorResponse $operator = null
+        public readonly ?OperatorResponse $operator = null,
+        public readonly ?MultiAvailabilityZoneStatusDetails $multiAvailabilityZoneStatusDetails = null
     ) {}
 
     /**
@@ -88,6 +92,7 @@ final class VolumeStatusItem implements SerializableStructInterface
         self::$SCHEMA_INITIALIZATION_STATUS_DETAILS = $m[7];
         self::$SCHEMA_AVAILABILITY_ZONE_ID = $m[8];
         self::$SCHEMA_OPERATOR = $m[9];
+        self::$SCHEMA_MULTI_AVAILABILITY_ZONE_STATUS_DETAILS = $m[10];
         return self::$SCHEMA = $s;
     }
 
@@ -146,6 +151,9 @@ final class VolumeStatusItem implements SerializableStructInterface
         if (isset($this->operator)) {
             $serializer->serializeStruct(self::$SCHEMA_OPERATOR, $this->operator, 9);
         }
+        if (isset($this->multiAvailabilityZoneStatusDetails)) {
+            $serializer->serializeStruct(self::$SCHEMA_MULTI_AVAILABILITY_ZONE_STATUS_DETAILS, $this->multiAvailabilityZoneStatusDetails, 10);
+        }
     }
 
     /**
@@ -164,6 +172,7 @@ final class VolumeStatusItem implements SerializableStructInterface
             7 => $this->initializationStatusDetails,
             8 => $this->availabilityZoneId,
             9 => $this->operator,
+            10 => $this->multiAvailabilityZoneStatusDetails,
             default => null,
         };
     }
@@ -183,7 +192,8 @@ final class VolumeStatusItem implements SerializableStructInterface
             $this->attachmentStatuses,
             $this->initializationStatusDetails,
             $this->availabilityZoneId,
-            $this->operator
+            $this->operator,
+            $this->multiAvailabilityZoneStatusDetails
         ];
         $members[$member->memberIndex] = $value;
 

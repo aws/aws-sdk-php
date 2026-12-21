@@ -38,6 +38,7 @@ final class SecondarySubnet implements SerializableStructInterface
     private static Schema $SCHEMA_STATE;
     private static Schema $SCHEMA_STATE_REASON;
     private static Schema $SCHEMA_TAGS;
+    private static Schema $SCHEMA_IPV6_CIDR_BLOCK_ASSOCIATIONS;
 
     public readonly ?SecondaryNetworkType $secondaryNetworkType;
     public readonly ?SecondarySubnetState $state;
@@ -54,6 +55,7 @@ final class SecondarySubnet implements SerializableStructInterface
      * @param ?SecondarySubnetState $state The state of the secondary subnet.
      * @param ?string $stateReason The reason for the current state of the secondary subnet.
      * @param list<\Aws\Services\Ec2\Shape\Tag>|null $tags
+     * @param list<\Aws\Services\Ec2\Shape\SecondarySubnetIpv6CidrBlockAssociation>|null $ipv6CidrBlockAssociations
      */
     public function __construct(
         public readonly ?string $secondarySubnetId = null,
@@ -66,7 +68,8 @@ final class SecondarySubnet implements SerializableStructInterface
         public readonly ?array $ipv4CidrBlockAssociations = null,
         SecondarySubnetState|string|null $state = null,
         public readonly ?string $stateReason = null,
-        public readonly ?array $tags = null
+        public readonly ?array $tags = null,
+        public readonly ?array $ipv6CidrBlockAssociations = null
     ) {
         $this->secondaryNetworkType = $secondaryNetworkType === null || $secondaryNetworkType instanceof SecondaryNetworkType ? $secondaryNetworkType : SecondaryNetworkType::fromValue($secondaryNetworkType);
         $this->state = $state === null || $state instanceof SecondarySubnetState ? $state : SecondarySubnetState::fromValue($state);
@@ -93,6 +96,7 @@ final class SecondarySubnet implements SerializableStructInterface
         self::$SCHEMA_STATE = $m[8];
         self::$SCHEMA_STATE_REASON = $m[9];
         self::$SCHEMA_TAGS = $m[10];
+        self::$SCHEMA_IPV6_CIDR_BLOCK_ASSOCIATIONS = $m[11];
         return self::$SCHEMA = $s;
     }
 
@@ -154,6 +158,9 @@ final class SecondarySubnet implements SerializableStructInterface
         if (isset($this->tags)) {
             $serializer->serializeList(self::$SCHEMA_TAGS, $this->tags, 10);
         }
+        if (isset($this->ipv6CidrBlockAssociations)) {
+            $serializer->serializeList(self::$SCHEMA_IPV6_CIDR_BLOCK_ASSOCIATIONS, $this->ipv6CidrBlockAssociations, 11);
+        }
     }
 
     /**
@@ -173,6 +180,7 @@ final class SecondarySubnet implements SerializableStructInterface
             8 => $this->state,
             9 => $this->stateReason,
             10 => $this->tags,
+            11 => $this->ipv6CidrBlockAssociations,
             default => null,
         };
     }
@@ -193,7 +201,8 @@ final class SecondarySubnet implements SerializableStructInterface
             $this->ipv4CidrBlockAssociations,
             $this->state,
             $this->stateReason,
-            $this->tags
+            $this->tags,
+            $this->ipv6CidrBlockAssociations
         ];
         $members[$member->memberIndex] = $value;
 

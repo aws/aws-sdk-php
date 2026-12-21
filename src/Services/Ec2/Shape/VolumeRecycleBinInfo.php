@@ -42,6 +42,7 @@ final class VolumeRecycleBinInfo implements SerializableStructInterface
     private static Schema $SCHEMA_CREATE_TIME;
     private static Schema $SCHEMA_RECYCLE_BIN_ENTER_TIME;
     private static Schema $SCHEMA_RECYCLE_BIN_EXIT_TIME;
+    private static Schema $SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION;
 
     public readonly ?VolumeType $volumeType;
     public readonly ?VolumeState $state;
@@ -64,6 +65,9 @@ final class VolumeRecycleBinInfo implements SerializableStructInterface
      * @param ?float $recycleBinEnterTime The date and time when the volume entered the Recycle Bin.
      * @param ?float $recycleBinExitTime The date and time when the volume is to be permanently deleted from the Recycle
      *        Bin.
+     * @param ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration The Multi-Availability Zone
+     *        configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone
+     * volumes.
      */
     public function __construct(
         public readonly ?string $volumeId = null,
@@ -80,7 +84,8 @@ final class VolumeRecycleBinInfo implements SerializableStructInterface
         public readonly ?OperatorResponse $operator = null,
         public readonly ?float $createTime = null,
         public readonly ?float $recycleBinEnterTime = null,
-        public readonly ?float $recycleBinExitTime = null
+        public readonly ?float $recycleBinExitTime = null,
+        public readonly ?MultiAvailabilityZoneVolumeConfiguration $multiAvailabilityZoneConfiguration = null
     ) {
         $this->volumeType = $volumeType === null || $volumeType instanceof VolumeType ? $volumeType : VolumeType::fromValue($volumeType);
         $this->state = $state === null || $state instanceof VolumeState ? $state : VolumeState::fromValue($state);
@@ -111,6 +116,7 @@ final class VolumeRecycleBinInfo implements SerializableStructInterface
         self::$SCHEMA_CREATE_TIME = $m[12];
         self::$SCHEMA_RECYCLE_BIN_ENTER_TIME = $m[13];
         self::$SCHEMA_RECYCLE_BIN_EXIT_TIME = $m[14];
+        self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION = $m[15];
         return self::$SCHEMA = $s;
     }
 
@@ -184,6 +190,9 @@ final class VolumeRecycleBinInfo implements SerializableStructInterface
         if (isset($this->recycleBinExitTime)) {
             $serializer->serializeTimestamp(self::$SCHEMA_RECYCLE_BIN_EXIT_TIME, $this->recycleBinExitTime, 14);
         }
+        if (isset($this->multiAvailabilityZoneConfiguration)) {
+            $serializer->serializeStruct(self::$SCHEMA_MULTI_AVAILABILITY_ZONE_CONFIGURATION, $this->multiAvailabilityZoneConfiguration, 15);
+        }
     }
 
     /**
@@ -207,6 +216,7 @@ final class VolumeRecycleBinInfo implements SerializableStructInterface
             12 => $this->createTime,
             13 => $this->recycleBinEnterTime,
             14 => $this->recycleBinExitTime,
+            15 => $this->multiAvailabilityZoneConfiguration,
             default => null,
         };
     }
@@ -231,7 +241,8 @@ final class VolumeRecycleBinInfo implements SerializableStructInterface
             $this->operator,
             $this->createTime,
             $this->recycleBinEnterTime,
-            $this->recycleBinExitTime
+            $this->recycleBinExitTime,
+            $this->multiAvailabilityZoneConfiguration
         ];
         $members[$member->memberIndex] = $value;
 

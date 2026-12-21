@@ -28,6 +28,7 @@ final class CreateSecurityGroupRequest implements SerializableStructInterface
     private static Schema $SCHEMA_GROUP_NAME;
     private static Schema $SCHEMA_VPC_ID;
     private static Schema $SCHEMA_TAG_SPECIFICATIONS;
+    private static Schema $SCHEMA_MAX_RULES;
     private static Schema $SCHEMA_DRY_RUN;
 
     /**
@@ -39,6 +40,11 @@ final class CreateSecurityGroupRequest implements SerializableStructInterface
      *        ._-:/()#,@[]+=&;{}!$*
      * @param ?string $vpcId The ID of the VPC. Required for a nondefault VPC.
      * @param list<\Aws\Services\Ec2\Shape\TagSpecification>|null $tagSpecifications
+     * @param ?int $maxRules The maximum number of inbound or outbound rules for the security group. Use this parameter to
+     *        set a limit that differs from your quota for inbound or outbound rules per security group. The value applies
+     *        separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1
+     * and
+     *        can't exceed your quota for security group rules per network interface.
      * @param ?bool $dryRun Checks whether you have the required permissions for the action, without actually making the
      *        request, and provides an error response. If you have the required permissions, the error response is
      * DryRunOperation.
@@ -49,6 +55,7 @@ final class CreateSecurityGroupRequest implements SerializableStructInterface
         public readonly ?string $groupName = null,
         public readonly ?string $vpcId = null,
         public readonly ?array $tagSpecifications = null,
+        public readonly ?int $maxRules = null,
         public readonly ?bool $dryRun = null
     ) {}
 
@@ -66,7 +73,8 @@ final class CreateSecurityGroupRequest implements SerializableStructInterface
         self::$SCHEMA_GROUP_NAME = $m[1];
         self::$SCHEMA_VPC_ID = $m[2];
         self::$SCHEMA_TAG_SPECIFICATIONS = $m[3];
-        self::$SCHEMA_DRY_RUN = $m[4];
+        self::$SCHEMA_MAX_RULES = $m[4];
+        self::$SCHEMA_DRY_RUN = $m[5];
         return self::$SCHEMA = $s;
     }
 
@@ -107,8 +115,11 @@ final class CreateSecurityGroupRequest implements SerializableStructInterface
         if (isset($this->tagSpecifications)) {
             $serializer->serializeList(self::$SCHEMA_TAG_SPECIFICATIONS, $this->tagSpecifications, 3);
         }
+        if (isset($this->maxRules)) {
+            $serializer->serializeInteger(self::$SCHEMA_MAX_RULES, $this->maxRules, 4);
+        }
         if (isset($this->dryRun)) {
-            $serializer->serializeBoolean(self::$SCHEMA_DRY_RUN, $this->dryRun, 4);
+            $serializer->serializeBoolean(self::$SCHEMA_DRY_RUN, $this->dryRun, 5);
         }
     }
 
@@ -122,7 +133,8 @@ final class CreateSecurityGroupRequest implements SerializableStructInterface
             1 => $this->groupName,
             2 => $this->vpcId,
             3 => $this->tagSpecifications,
-            4 => $this->dryRun,
+            4 => $this->maxRules,
+            5 => $this->dryRun,
             default => null,
         };
     }
@@ -137,6 +149,7 @@ final class CreateSecurityGroupRequest implements SerializableStructInterface
             $this->groupName,
             $this->vpcId,
             $this->tagSpecifications,
+            $this->maxRules,
             $this->dryRun
         ];
         $members[$member->memberIndex] = $value;

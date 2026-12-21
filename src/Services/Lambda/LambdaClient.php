@@ -13,6 +13,7 @@ use Aws\Core\Client\AbstractAwsClient;
 use Aws\Core\Client\AbstractAwsClientConfig;
 use Aws\Services\Lambda\Input\AddLayerVersionPermissionRequest;
 use Aws\Services\Lambda\Input\AddPermissionRequest;
+use Aws\Services\Lambda\Input\CancelDurableExecutionJobRequest;
 use Aws\Services\Lambda\Input\CheckpointDurableExecutionRequest;
 use Aws\Services\Lambda\Input\CreateAliasRequest;
 use Aws\Services\Lambda\Input\CreateCapacityProviderRequest;
@@ -20,6 +21,7 @@ use Aws\Services\Lambda\Input\CreateCodeSigningConfigRequest;
 use Aws\Services\Lambda\Input\CreateEventSourceMappingRequest;
 use Aws\Services\Lambda\Input\CreateFunctionRequest;
 use Aws\Services\Lambda\Input\CreateFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\CreateLayerRequest;
 use Aws\Services\Lambda\Input\DeleteAliasRequest;
 use Aws\Services\Lambda\Input\DeleteCapacityProviderRequest;
 use Aws\Services\Lambda\Input\DeleteCodeSigningConfigRequest;
@@ -30,6 +32,7 @@ use Aws\Services\Lambda\Input\DeleteFunctionConcurrencyRequest;
 use Aws\Services\Lambda\Input\DeleteFunctionEventInvokeConfigRequest;
 use Aws\Services\Lambda\Input\DeleteFunctionRequest;
 use Aws\Services\Lambda\Input\DeleteFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\DeleteLayerRequest;
 use Aws\Services\Lambda\Input\DeleteLayerVersionRequest;
 use Aws\Services\Lambda\Input\DeleteProvisionedConcurrencyConfigRequest;
 use Aws\Services\Lambda\Input\DeleteResourcePolicyRequest;
@@ -38,6 +41,7 @@ use Aws\Services\Lambda\Input\GetAliasRequest;
 use Aws\Services\Lambda\Input\GetCapacityProviderRequest;
 use Aws\Services\Lambda\Input\GetCodeSigningConfigRequest;
 use Aws\Services\Lambda\Input\GetDurableExecutionHistoryRequest;
+use Aws\Services\Lambda\Input\GetDurableExecutionJobRequest;
 use Aws\Services\Lambda\Input\GetDurableExecutionRequest;
 use Aws\Services\Lambda\Input\GetDurableExecutionStateRequest;
 use Aws\Services\Lambda\Input\GetEventSourceMappingRequest;
@@ -49,6 +53,7 @@ use Aws\Services\Lambda\Input\GetFunctionRecursionConfigRequest;
 use Aws\Services\Lambda\Input\GetFunctionRequest;
 use Aws\Services\Lambda\Input\GetFunctionScalingConfigRequest;
 use Aws\Services\Lambda\Input\GetFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\GetLayerRequest;
 use Aws\Services\Lambda\Input\GetLayerVersionByArnRequest;
 use Aws\Services\Lambda\Input\GetLayerVersionPolicyRequest;
 use Aws\Services\Lambda\Input\GetLayerVersionRequest;
@@ -62,6 +67,7 @@ use Aws\Services\Lambda\Input\InvokeWithResponseStreamRequest;
 use Aws\Services\Lambda\Input\ListAliasesRequest;
 use Aws\Services\Lambda\Input\ListCapacityProvidersRequest;
 use Aws\Services\Lambda\Input\ListCodeSigningConfigsRequest;
+use Aws\Services\Lambda\Input\ListDurableExecutionJobsRequest;
 use Aws\Services\Lambda\Input\ListDurableExecutionsByFunctionRequest;
 use Aws\Services\Lambda\Input\ListEventSourceMappingsRequest;
 use Aws\Services\Lambda\Input\ListFunctionEventInvokeConfigsRequest;
@@ -92,6 +98,7 @@ use Aws\Services\Lambda\Input\SendDurableExecutionCallbackFailureRequest;
 use Aws\Services\Lambda\Input\SendDurableExecutionCallbackHeartbeatRequest;
 use Aws\Services\Lambda\Input\SendDurableExecutionCallbackSuccessRequest;
 use Aws\Services\Lambda\Input\StopDurableExecutionRequest;
+use Aws\Services\Lambda\Input\StopDurableExecutionsByFunctionRequest;
 use Aws\Services\Lambda\Input\TagResourceRequest;
 use Aws\Services\Lambda\Input\UntagResourceRequest;
 use Aws\Services\Lambda\Input\UpdateAliasRequest;
@@ -102,8 +109,10 @@ use Aws\Services\Lambda\Input\UpdateFunctionCodeRequest;
 use Aws\Services\Lambda\Input\UpdateFunctionConfigurationRequest;
 use Aws\Services\Lambda\Input\UpdateFunctionEventInvokeConfigRequest;
 use Aws\Services\Lambda\Input\UpdateFunctionUrlConfigRequest;
+use Aws\Services\Lambda\Input\UpdateLayerRequest;
 use Aws\Services\Lambda\Operation\AddLayerVersionPermissionOperation;
 use Aws\Services\Lambda\Operation\AddPermissionOperation;
+use Aws\Services\Lambda\Operation\CancelDurableExecutionJobOperation;
 use Aws\Services\Lambda\Operation\CheckpointDurableExecutionOperation;
 use Aws\Services\Lambda\Operation\CreateAliasOperation;
 use Aws\Services\Lambda\Operation\CreateCapacityProviderOperation;
@@ -111,6 +120,7 @@ use Aws\Services\Lambda\Operation\CreateCodeSigningConfigOperation;
 use Aws\Services\Lambda\Operation\CreateEventSourceMappingOperation;
 use Aws\Services\Lambda\Operation\CreateFunctionOperation;
 use Aws\Services\Lambda\Operation\CreateFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\CreateLayerOperation;
 use Aws\Services\Lambda\Operation\DeleteAliasOperation;
 use Aws\Services\Lambda\Operation\DeleteCapacityProviderOperation;
 use Aws\Services\Lambda\Operation\DeleteCodeSigningConfigOperation;
@@ -121,6 +131,7 @@ use Aws\Services\Lambda\Operation\DeleteFunctionConcurrencyOperation;
 use Aws\Services\Lambda\Operation\DeleteFunctionEventInvokeConfigOperation;
 use Aws\Services\Lambda\Operation\DeleteFunctionOperation;
 use Aws\Services\Lambda\Operation\DeleteFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\DeleteLayerOperation;
 use Aws\Services\Lambda\Operation\DeleteLayerVersionOperation;
 use Aws\Services\Lambda\Operation\DeleteProvisionedConcurrencyConfigOperation;
 use Aws\Services\Lambda\Operation\DeleteResourcePolicyOperation;
@@ -129,6 +140,7 @@ use Aws\Services\Lambda\Operation\GetAliasOperation;
 use Aws\Services\Lambda\Operation\GetCapacityProviderOperation;
 use Aws\Services\Lambda\Operation\GetCodeSigningConfigOperation;
 use Aws\Services\Lambda\Operation\GetDurableExecutionHistoryOperation;
+use Aws\Services\Lambda\Operation\GetDurableExecutionJobOperation;
 use Aws\Services\Lambda\Operation\GetDurableExecutionOperation;
 use Aws\Services\Lambda\Operation\GetDurableExecutionStateOperation;
 use Aws\Services\Lambda\Operation\GetEventSourceMappingOperation;
@@ -140,6 +152,7 @@ use Aws\Services\Lambda\Operation\GetFunctionOperation;
 use Aws\Services\Lambda\Operation\GetFunctionRecursionConfigOperation;
 use Aws\Services\Lambda\Operation\GetFunctionScalingConfigOperation;
 use Aws\Services\Lambda\Operation\GetFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\GetLayerOperation;
 use Aws\Services\Lambda\Operation\GetLayerVersionByArnOperation;
 use Aws\Services\Lambda\Operation\GetLayerVersionOperation;
 use Aws\Services\Lambda\Operation\GetLayerVersionPolicyOperation;
@@ -153,6 +166,7 @@ use Aws\Services\Lambda\Operation\InvokeWithResponseStreamOperation;
 use Aws\Services\Lambda\Operation\ListAliasesOperation;
 use Aws\Services\Lambda\Operation\ListCapacityProvidersOperation;
 use Aws\Services\Lambda\Operation\ListCodeSigningConfigsOperation;
+use Aws\Services\Lambda\Operation\ListDurableExecutionJobsOperation;
 use Aws\Services\Lambda\Operation\ListDurableExecutionsByFunctionOperation;
 use Aws\Services\Lambda\Operation\ListEventSourceMappingsOperation;
 use Aws\Services\Lambda\Operation\ListFunctionEventInvokeConfigsOperation;
@@ -183,6 +197,7 @@ use Aws\Services\Lambda\Operation\SendDurableExecutionCallbackFailureOperation;
 use Aws\Services\Lambda\Operation\SendDurableExecutionCallbackHeartbeatOperation;
 use Aws\Services\Lambda\Operation\SendDurableExecutionCallbackSuccessOperation;
 use Aws\Services\Lambda\Operation\StopDurableExecutionOperation;
+use Aws\Services\Lambda\Operation\StopDurableExecutionsByFunctionOperation;
 use Aws\Services\Lambda\Operation\TagResourceOperation;
 use Aws\Services\Lambda\Operation\UntagResourceOperation;
 use Aws\Services\Lambda\Operation\UpdateAliasOperation;
@@ -193,18 +208,22 @@ use Aws\Services\Lambda\Operation\UpdateFunctionCodeOperation;
 use Aws\Services\Lambda\Operation\UpdateFunctionConfigurationOperation;
 use Aws\Services\Lambda\Operation\UpdateFunctionEventInvokeConfigOperation;
 use Aws\Services\Lambda\Operation\UpdateFunctionUrlConfigOperation;
+use Aws\Services\Lambda\Operation\UpdateLayerOperation;
 use Aws\Services\Lambda\Output\AddLayerVersionPermissionResponse;
 use Aws\Services\Lambda\Output\AddPermissionResponse;
 use Aws\Services\Lambda\Output\AliasConfiguration;
+use Aws\Services\Lambda\Output\CancelDurableExecutionJobResponse;
 use Aws\Services\Lambda\Output\CheckpointDurableExecutionResponse;
 use Aws\Services\Lambda\Output\Concurrency;
 use Aws\Services\Lambda\Output\CreateCapacityProviderResponse;
 use Aws\Services\Lambda\Output\CreateCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\CreateFunctionUrlConfigResponse;
+use Aws\Services\Lambda\Output\CreateLayerResponse;
 use Aws\Services\Lambda\Output\DeleteCapacityProviderResponse;
 use Aws\Services\Lambda\Output\DeleteCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\DeleteDurableExecutionResponse;
 use Aws\Services\Lambda\Output\DeleteFunctionResponse;
+use Aws\Services\Lambda\Output\DeleteLayerResponse;
 use Aws\Services\Lambda\Output\EventSourceMappingConfiguration;
 use Aws\Services\Lambda\Output\FunctionConfiguration;
 use Aws\Services\Lambda\Output\FunctionEventInvokeConfig;
@@ -212,6 +231,7 @@ use Aws\Services\Lambda\Output\GetAccountSettingsResponse;
 use Aws\Services\Lambda\Output\GetCapacityProviderResponse;
 use Aws\Services\Lambda\Output\GetCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\GetDurableExecutionHistoryResponse;
+use Aws\Services\Lambda\Output\GetDurableExecutionJobResponse;
 use Aws\Services\Lambda\Output\GetDurableExecutionResponse;
 use Aws\Services\Lambda\Output\GetDurableExecutionStateResponse;
 use Aws\Services\Lambda\Output\GetFunctionCodeSigningConfigResponse;
@@ -220,6 +240,7 @@ use Aws\Services\Lambda\Output\GetFunctionRecursionConfigResponse;
 use Aws\Services\Lambda\Output\GetFunctionResponse;
 use Aws\Services\Lambda\Output\GetFunctionScalingConfigResponse;
 use Aws\Services\Lambda\Output\GetFunctionUrlConfigResponse;
+use Aws\Services\Lambda\Output\GetLayerResponse;
 use Aws\Services\Lambda\Output\GetLayerVersionPolicyResponse;
 use Aws\Services\Lambda\Output\GetLayerVersionResponse;
 use Aws\Services\Lambda\Output\GetPolicyResponse;
@@ -232,6 +253,7 @@ use Aws\Services\Lambda\Output\InvokeWithResponseStreamResponse;
 use Aws\Services\Lambda\Output\ListAliasesResponse;
 use Aws\Services\Lambda\Output\ListCapacityProvidersResponse;
 use Aws\Services\Lambda\Output\ListCodeSigningConfigsResponse;
+use Aws\Services\Lambda\Output\ListDurableExecutionJobsResponse;
 use Aws\Services\Lambda\Output\ListDurableExecutionsByFunctionResponse;
 use Aws\Services\Lambda\Output\ListEventSourceMappingsResponse;
 use Aws\Services\Lambda\Output\ListFunctionEventInvokeConfigsResponse;
@@ -257,9 +279,11 @@ use Aws\Services\Lambda\Output\SendDurableExecutionCallbackFailureResponse;
 use Aws\Services\Lambda\Output\SendDurableExecutionCallbackHeartbeatResponse;
 use Aws\Services\Lambda\Output\SendDurableExecutionCallbackSuccessResponse;
 use Aws\Services\Lambda\Output\StopDurableExecutionResponse;
+use Aws\Services\Lambda\Output\StopDurableExecutionsByFunctionResponse;
 use Aws\Services\Lambda\Output\UpdateCapacityProviderResponse;
 use Aws\Services\Lambda\Output\UpdateCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\UpdateFunctionUrlConfigResponse;
+use Aws\Services\Lambda\Output\UpdateLayerResponse;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
@@ -360,6 +384,26 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
         /** @var AddPermissionResponse */
         return $this->executeOperation(
             AddPermissionOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Cancels a job. The job status changes to CANCELLING, and then to CANCELLED. If the job finishes before Lambda
+     * processes the cancellation, its status changes to COMPLETED, FAILED, or TIMED_OUT instead. Executions that the job
+     * already stopped stay stopped. If the job status is already CANCELLING or CANCELLED, this operation returns a
+     * successful response with the current status. If the job already finished with the status COMPLETED, FAILED, or
+     * TIMED_OUT, this operation returns a ResourceConflictException. For more information, see Cancelling a job.
+     */
+    public function cancelDurableExecutionJob(
+        CancelDurableExecutionJobRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CancelDurableExecutionJobResponse
+    {
+        /** @var CancelDurableExecutionJobResponse */
+        return $this->executeOperation(
+            CancelDurableExecutionJobOperation::instance(),
             $input,
             $overrides
         );
@@ -520,6 +564,28 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
         /** @var CreateFunctionUrlConfigResponse */
         return $this->executeOperation(
             CreateFunctionUrlConfigOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Creates an Lambda layer resource. You can add a description and tags to the layer. You can use tags with
+     * attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see
+     * Define permissions based on attributes with ABAC authorization. To add a version to the layer, use
+     * PublishLayerVersion. If the layer name has versions but no layer resource, those versions become versions of the new
+     * layer. Lambda uses the layer's tags for ABAC on requests for those versions. The versions and their permissions don't
+     * change. If a layer with this name already exists, CreateLayer returns ResourceConflictException. The layer's State is
+     * Pending until the layer is ready. Use GetLayer to check when the State is Active.
+     */
+    public function createLayer(
+        CreateLayerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): CreateLayerResponse
+    {
+        /** @var CreateLayerResponse */
+        return $this->executeOperation(
+            CreateLayerOperation::instance(),
             $input,
             $overrides
         );
@@ -695,6 +761,25 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     }
 
     /**
+     * Deletes an Lambda layer resource and all of its versions. Lambda also deletes the permissions of each version and the
+     * tags of the layer. The layer enters the Deleting state and might not be deleted immediately. You can't recover a
+     * deleted layer. After you delete a layer, it can take several minutes before you can create a layer with the same
+     * name. If the layer name has versions but no layer resource, DeleteLayer returns ResourceNotFoundException.
+     */
+    public function deleteLayer(
+        DeleteLayerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): DeleteLayerResponse
+    {
+        /** @var DeleteLayerResponse */
+        return $this->executeOperation(
+            DeleteLayerOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
      * Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid
      * breaking functions, a copy of the version remains in Lambda until no functions refer to it.
      */
@@ -849,6 +934,24 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
             GetDurableExecutionHistoryOperation::instance(),
             $input,
             GetDurableExecutionHistoryResponse::class
+        );
+    }
+
+    /**
+     * Returns details about a job, including its status. For a StopDurableExecutionsByFunction job, the response also
+     * includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least
+     * 90 days after it finishes. For more information, see Tracking jobs.
+     */
+    public function getDurableExecutionJob(
+        GetDurableExecutionJobRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): GetDurableExecutionJobResponse
+    {
+        /** @var GetDurableExecutionJobResponse */
+        return $this->executeOperation(
+            GetDurableExecutionJobOperation::instance(),
+            $input,
+            $overrides
         );
     }
 
@@ -1187,6 +1290,71 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     }
 
     /**
+     * Gets information about an Lambda layer resource, including its state and description. To get information about a
+     * version of the layer, use GetLayerVersion. If the layer name has versions but no layer resource, GetLayer returns
+     * ResourceNotFoundException. To get information about those versions, use ListLayerVersions and GetLayerVersion.
+     */
+    public function getLayer(GetLayerRequest $input, ?RequestOverrideConfig $overrides = null): GetLayerResponse
+    {
+        /** @var GetLayerResponse */
+        return $this->executeOperation(
+            GetLayerOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer
+     * creation.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::getLayer()
+     */
+    public function waitUntilLayerActive(
+        GetLayerRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult
+    {
+        return $this->createWaiter(
+            GetLayerOperation::instance(),
+            'LayerActive',
+            $config
+        )->wait($input, $maxWaitTime);
+    }
+
+    /**
+     * Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after
+     * layer updates.
+     *
+     * @param float $maxWaitTime Maximum total wait time in seconds.
+     *
+     * @return WaiterResult Terminal output or accepted error.
+     * @throws WaiterFailureException If waiting does not succeed.
+     * @throws \InvalidArgumentException If waiter timing is invalid.
+     *
+     * @see self::getLayer()
+     */
+    public function waitUntilLayerUpdated(
+        GetLayerRequest $input,
+        float $maxWaitTime,
+        ?WaiterConfig $config = null
+    ): WaiterResult
+    {
+        return $this->createWaiter(
+            GetLayerOperation::instance(),
+            'LayerUpdated',
+            $config
+        )->wait($input, $maxWaitTime);
+    }
+
+    /**
      * Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10
      * minutes.
      */
@@ -1460,6 +1628,40 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
             ListCodeSigningConfigsOperation::instance(),
             $input ?? new ListCodeSigningConfigsRequest(),
             ListCodeSigningConfigsResponse::class
+        );
+    }
+
+    /**
+     * Returns the jobs for a Lambda durable function, newest first. You can filter the results by job status, job type, and
+     * whether the job is a dry run. If you specify a version in FunctionName or Qualifier, this operation returns only the
+     * jobs that you started for that version, not jobs that cover all versions. If you don't specify a version, this
+     * operation returns every job for the function. A job that you just started might not appear right away. To get a job
+     * by ID, call GetDurableExecutionJob. For more information, see Tracking jobs.
+     */
+    public function listDurableExecutionJobs(
+        ListDurableExecutionJobsRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): ListDurableExecutionJobsResponse
+    {
+        /** @var ListDurableExecutionJobsResponse */
+        return $this->executeOperation(
+            ListDurableExecutionJobsOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Create a paginator for {@see self::listDurableExecutionJobs()}.
+     *
+     * @return Paginator<ListDurableExecutionJobsResponse>
+     */
+    public function listDurableExecutionJobsPaginated(ListDurableExecutionJobsRequest $input): Paginator
+    {
+        return $this->createPaginator(
+            ListDurableExecutionJobsOperation::instance(),
+            $input,
+            ListDurableExecutionJobsResponse::class
         );
     }
 
@@ -1780,8 +1982,8 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     }
 
     /**
-     * Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with
-     * GetFunction.
+     * Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network
+     * connector, customer-managed runtime, or layer. You can also view function tags with GetFunction.
      */
     public function listTags(ListTagsRequest $input, ?RequestOverrideConfig $overrides = null): ListTagsResponse
     {
@@ -2158,7 +2360,37 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     }
 
     /**
-     * Adds tags to a function, event source mapping, or code signing configuration.
+     * Starts a durable execution job that stops the durable executions of a Lambda durable function that match the filters.
+     * Stopped executions change to STOPPED and can't be resumed. You get a job ID back right away. To track the job, call
+     * GetDurableExecutionJob, and to stop it, call CancelDurableExecutionJob. To use this operation, you must also have
+     * permission for lambda:StopDurableExecution on the function's durable executions, because the job stops each execution
+     * by calling StopDurableExecution as you. If a stop request is denied or fails with an error that can't be retried, the
+     * job fails, and FailureReason says why. Executions that the job already stopped stay stopped. For more information,
+     * see Permissions for durable execution jobs. The job can miss an execution that changes status while the job runs, or
+     * one that started shortly before the job and isn't listed yet. If matching executions remain after the job finishes,
+     * start another job. A function version can have one active job (status IN_PROGRESS or CANCELLING), and a job that
+     * covers all versions blocks every other job for the function. A conflicting request returns a
+     * ResourceConflictException. An account can have up to 5 active jobs in each Amazon Web Services Region. Beyond that,
+     * this operation returns a TooManyRequestsException with the reason ConcurrentJobLimitExceeded. Wait for a job to
+     * finish, or cancel one, before you start another. For more information, see Stop job limits. For more information, see
+     * Stopping executions in bulk.
+     */
+    public function stopDurableExecutionsByFunction(
+        StopDurableExecutionsByFunctionRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): StopDurableExecutionsByFunctionResponse
+    {
+        /** @var StopDurableExecutionsByFunctionResponse */
+        return $this->executeOperation(
+            StopDurableExecutionsByFunctionOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector,
+     * customer-managed runtime, or layer.
      */
     public function tagResource(TagResourceRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -2171,7 +2403,8 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     }
 
     /**
-     * Removes tags from a function, event source mapping, or code signing configuration.
+     * Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector,
+     * customer-managed runtime, or layer.
      */
     public function untagResource(UntagResourceRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -2335,6 +2568,24 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
         /** @var UpdateFunctionUrlConfigResponse */
         return $this->executeOperation(
             UpdateFunctionUrlConfigOperation::instance(),
+            $input,
+            $overrides
+        );
+    }
+
+    /**
+     * Updates the description of an Lambda layer resource. The layer must be in the Active state. To change the layer's
+     * tags, use TagResource. The layer's LastUpdateStatus is InProgress until the update finishes. Use GetLayer to check
+     * when the LastUpdateStatus is Successful.
+     */
+    public function updateLayer(
+        UpdateLayerRequest $input,
+        ?RequestOverrideConfig $overrides = null
+    ): UpdateLayerResponse
+    {
+        /** @var UpdateLayerResponse */
+        return $this->executeOperation(
+            UpdateLayerOperation::instance(),
             $input,
             $overrides
         );

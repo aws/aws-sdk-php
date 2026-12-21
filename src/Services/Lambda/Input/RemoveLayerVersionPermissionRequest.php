@@ -30,7 +30,8 @@ final class RemoveLayerVersionPermissionRequest implements SerializableStructInt
     private static Schema $SCHEMA_REVISION_ID;
 
     /**
-     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer.
+     * @param ?string $layerName The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it
+     *        is limited to 140 characters in length.
      * @param ?int $versionNumber The version number.
      * @param ?string $statementId The identifier that was specified when the statement was added.
      * @param ?string $revisionId Only update the policy if the revision ID matches the ID specified. Use this option to

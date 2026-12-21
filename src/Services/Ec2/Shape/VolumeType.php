@@ -63,6 +63,16 @@ final class VolumeType implements EnumInterface
         return self::$known['gp3'] ??= new self('gp3');
     }
 
+    public static function gp3a(): self
+    {
+        return self::$known['gp3a'] ??= new self('gp3a');
+    }
+
+    public static function io2a(): self
+    {
+        return self::$known['io2a'] ??= new self('io2a');
+    }
+
     /**
      * Create an instance from a string value.
      *
@@ -83,6 +93,8 @@ final class VolumeType implements EnumInterface
             'sc1' => self::$known['sc1'] ??= new self('sc1'),
             'st1' => self::$known['st1'] ??= new self('st1'),
             'gp3' => self::$known['gp3'] ??= new self('gp3'),
+            'gp3a' => self::$known['gp3a'] ??= new self('gp3a'),
+            'io2a' => self::$known['io2a'] ??= new self('io2a'),
             default => new self($value),
         };
     }
@@ -94,7 +106,7 @@ final class VolumeType implements EnumInterface
      */
     public static function cases(): array
     {
-        return [self::standard(), self::io1(), self::io2(), self::gp2(), self::sc1(), self::st1(), self::gp3()];
+        return [self::standard(), self::io1(), self::io2(), self::gp2(), self::sc1(), self::st1(), self::gp3(), self::gp3a(), self::io2a()];
     }
 
     public function getValue(): string

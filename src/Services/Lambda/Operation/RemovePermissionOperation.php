@@ -13,6 +13,7 @@ use Aws\Services\Lambda\Exception\InvalidParameterValueException;
 use Aws\Services\Lambda\Exception\LambdaException;
 use Aws\Services\Lambda\Exception\PreconditionFailedException;
 use Aws\Services\Lambda\Exception\PublicPolicyException;
+use Aws\Services\Lambda\Exception\ResourceConflictException;
 use Aws\Services\Lambda\Exception\ResourceNotFoundException;
 use Aws\Services\Lambda\Exception\ServiceException;
 use Aws\Services\Lambda\Exception\TooManyRequestsException;
@@ -44,6 +45,8 @@ final class RemovePermissionOperation implements OperationInterface
         'PreconditionFailedException' => 'com.amazonaws.lambda#PreconditionFailedException',
         'com.amazonaws.lambda#PublicPolicyException' => 'com.amazonaws.lambda#PublicPolicyException',
         'PublicPolicyException' => 'com.amazonaws.lambda#PublicPolicyException',
+        'com.amazonaws.lambda#ResourceConflictException' => 'com.amazonaws.lambda#ResourceConflictException',
+        'ResourceConflictException' => 'com.amazonaws.lambda#ResourceConflictException',
         'com.amazonaws.lambda#ResourceNotFoundException' => 'com.amazonaws.lambda#ResourceNotFoundException',
         'ResourceNotFoundException' => 'com.amazonaws.lambda#ResourceNotFoundException',
         'com.amazonaws.lambda#ServiceException' => 'com.amazonaws.lambda#ServiceException',
@@ -146,6 +149,7 @@ final class RemovePermissionOperation implements OperationInterface
             InvalidParameterValueException::schema(),
             PreconditionFailedException::schema(),
             PublicPolicyException::schema(),
+            ResourceConflictException::schema(),
             ResourceNotFoundException::schema(),
             ServiceException::schema(),
             TooManyRequestsException::schema()
@@ -176,6 +180,8 @@ final class RemovePermissionOperation implements OperationInterface
             'PreconditionFailedException' => PreconditionFailedException::schema(),
             'com.amazonaws.lambda#PublicPolicyException' => PublicPolicyException::schema(),
             'PublicPolicyException' => PublicPolicyException::schema(),
+            'com.amazonaws.lambda#ResourceConflictException' => ResourceConflictException::schema(),
+            'ResourceConflictException' => ResourceConflictException::schema(),
             'com.amazonaws.lambda#ResourceNotFoundException' => ResourceNotFoundException::schema(),
             'ResourceNotFoundException' => ResourceNotFoundException::schema(),
             'com.amazonaws.lambda#ServiceException' => ServiceException::schema(),

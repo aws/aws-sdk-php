@@ -11,6 +11,7 @@ namespace Aws\Services\Sesv2\Output;
 
 use Aws\Services\Sesv2\Schemas;
 use Aws\Services\Sesv2\Shape\ArchivingOptions;
+use Aws\Services\Sesv2\Shape\ContactListOptions;
 use Aws\Services\Sesv2\Shape\DeliveryOptions;
 use Aws\Services\Sesv2\Shape\MessageSecurityOptions;
 use Aws\Services\Sesv2\Shape\ReputationOptions;
@@ -49,6 +50,7 @@ final class GetConfigurationSetResponse implements SerializableStructInterface, 
     private static Schema $SCHEMA_VDM_OPTIONS;
     private static Schema $SCHEMA_ARCHIVING_OPTIONS;
     private static Schema $SCHEMA_MESSAGE_SECURITY_OPTIONS;
+    private static Schema $SCHEMA_CONTACT_LIST_OPTIONS;
 
     /**
      * @param ?string $configurationSetName The name of the configuration set.
@@ -69,6 +71,8 @@ final class GetConfigurationSetResponse implements SerializableStructInterface, 
      *        archived that you send using the configuration set.
      * @param ?MessageSecurityOptions $messageSecurityOptions The message security options that are applied to the
      *        configuration set, such as the signing scheme used for messages that you send with the configuration set.
+     * @param ?ContactListOptions $contactListOptions An object that contains the contact list, and optionally the topic,
+     *        that Amazon SES applies to emails that you send using the configuration set.
      */
     public function __construct(
         public readonly ?string $configurationSetName = null,
@@ -80,7 +84,8 @@ final class GetConfigurationSetResponse implements SerializableStructInterface, 
         public readonly ?SuppressionOptions $suppressionOptions = null,
         public readonly ?VdmOptions $vdmOptions = null,
         public readonly ?ArchivingOptions $archivingOptions = null,
-        public readonly ?MessageSecurityOptions $messageSecurityOptions = null
+        public readonly ?MessageSecurityOptions $messageSecurityOptions = null,
+        public readonly ?ContactListOptions $contactListOptions = null
     ) {}
 
     /**
@@ -103,6 +108,7 @@ final class GetConfigurationSetResponse implements SerializableStructInterface, 
         self::$SCHEMA_VDM_OPTIONS = $m[7];
         self::$SCHEMA_ARCHIVING_OPTIONS = $m[8];
         self::$SCHEMA_MESSAGE_SECURITY_OPTIONS = $m[9];
+        self::$SCHEMA_CONTACT_LIST_OPTIONS = $m[10];
         return self::$SCHEMA = $s;
     }
 
@@ -161,6 +167,9 @@ final class GetConfigurationSetResponse implements SerializableStructInterface, 
         if (isset($this->messageSecurityOptions)) {
             $serializer->serializeStruct(self::$SCHEMA_MESSAGE_SECURITY_OPTIONS, $this->messageSecurityOptions, 9);
         }
+        if (isset($this->contactListOptions)) {
+            $serializer->serializeUnion(self::$SCHEMA_CONTACT_LIST_OPTIONS, $this->contactListOptions, 10);
+        }
     }
 
     /**
@@ -179,6 +188,7 @@ final class GetConfigurationSetResponse implements SerializableStructInterface, 
             7 => $this->vdmOptions,
             8 => $this->archivingOptions,
             9 => $this->messageSecurityOptions,
+            10 => $this->contactListOptions,
             default => null,
         };
     }
@@ -198,7 +208,8 @@ final class GetConfigurationSetResponse implements SerializableStructInterface, 
             $this->suppressionOptions,
             $this->vdmOptions,
             $this->archivingOptions,
-            $this->messageSecurityOptions
+            $this->messageSecurityOptions,
+            $this->contactListOptions
         ];
         $members[$member->memberIndex] = $value;
 

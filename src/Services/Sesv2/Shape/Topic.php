@@ -31,8 +31,10 @@ final class Topic implements SerializableStructInterface
     private static Schema $SCHEMA_DISPLAY_NAME;
     private static Schema $SCHEMA_DEFAULT_SUBSCRIPTION_STATUS;
     private static Schema $SCHEMA_DESCRIPTION;
+    private static Schema $SCHEMA_SUBSCRIPTION_MANAGEMENT;
 
     public readonly ?SubscriptionStatus $defaultSubscriptionStatus;
+    public readonly ?FeatureStatus $subscriptionManagement;
 
     /**
      * @param ?string $topicName The name of the topic.
@@ -40,14 +42,29 @@ final class Topic implements SerializableStructInterface
      * @param ?SubscriptionStatus $defaultSubscriptionStatus The default subscription status to be applied to a contact if
      *        the contact has not noted their preference for subscribing to a topic.
      * @param ?string $description A description of what the topic is about, which the contact will see.
+     * @param ?FeatureStatus $subscriptionManagement Specifies whether Amazon SES manages subscriptions for the topic. If
+     *        the value is DISABLED, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your
+     *        emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic
+     * uses
+     *        ENABLED. You set this value when you create the topic. An UpdateContactList request that specifies a different
+     * value
+     *        for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value
+     * doesn't
+     *        change. A topic whose value is DISABLED isn't in TopicDefaultPreferences, and isn't in the TopicPreferences of
+     * a
+     *        GetContact or ListContacts response, even when the contact has an explicit preference for it. Amazon SES still
+     * stores
+     *        that preference.
      */
     public function __construct(
         public readonly ?string $topicName = null,
         public readonly ?string $displayName = null,
         SubscriptionStatus|string|null $defaultSubscriptionStatus = null,
-        public readonly ?string $description = null
+        public readonly ?string $description = null,
+        FeatureStatus|string|null $subscriptionManagement = null
     ) {
         $this->defaultSubscriptionStatus = $defaultSubscriptionStatus === null || $defaultSubscriptionStatus instanceof SubscriptionStatus ? $defaultSubscriptionStatus : SubscriptionStatus::fromValue($defaultSubscriptionStatus);
+        $this->subscriptionManagement = $subscriptionManagement === null || $subscriptionManagement instanceof FeatureStatus ? $subscriptionManagement : FeatureStatus::fromValue($subscriptionManagement);
     }
 
     /**
@@ -64,6 +81,7 @@ final class Topic implements SerializableStructInterface
         self::$SCHEMA_DISPLAY_NAME = $m[1];
         self::$SCHEMA_DEFAULT_SUBSCRIPTION_STATUS = $m[2];
         self::$SCHEMA_DESCRIPTION = $m[3];
+        self::$SCHEMA_SUBSCRIPTION_MANAGEMENT = $m[4];
         return self::$SCHEMA = $s;
     }
 
@@ -104,6 +122,9 @@ final class Topic implements SerializableStructInterface
         if (isset($this->description)) {
             $serializer->serializeString(self::$SCHEMA_DESCRIPTION, $this->description, 3);
         }
+        if (isset($this->subscriptionManagement)) {
+            $serializer->serializeString(self::$SCHEMA_SUBSCRIPTION_MANAGEMENT, $this->subscriptionManagement->value, 4);
+        }
     }
 
     /**
@@ -116,6 +137,7 @@ final class Topic implements SerializableStructInterface
             1 => $this->displayName,
             2 => $this->defaultSubscriptionStatus,
             3 => $this->description,
+            4 => $this->subscriptionManagement,
             default => null,
         };
     }
@@ -129,7 +151,8 @@ final class Topic implements SerializableStructInterface
             $this->topicName,
             $this->displayName,
             $this->defaultSubscriptionStatus,
-            $this->description
+            $this->description,
+            $this->subscriptionManagement
         ];
         $members[$member->memberIndex] = $value;
 

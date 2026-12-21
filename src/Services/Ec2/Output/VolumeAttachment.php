@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Aws\Services\Ec2\Output;
 
 use Aws\Services\Ec2\Schemas;
+use Aws\Services\Ec2\Shape\TrimState;
 use Aws\Services\Ec2\Shape\VolumeAttachmentState;
 use Smithy\Core\Serde\Schema;
 use Smithy\Core\Serde\SerializableStructInterface;
@@ -36,12 +37,16 @@ final class VolumeAttachment implements SerializableStructInterface, \ArrayAcces
     private static Schema $SCHEMA_ASSOCIATED_RESOURCE;
     private static Schema $SCHEMA_INSTANCE_OWNING_SERVICE;
     private static Schema $SCHEMA_EBS_CARD_INDEX;
+    private static Schema $SCHEMA_AVAILABILITY_ZONE;
+    private static Schema $SCHEMA_AVAILABILITY_ZONE_ID;
+    private static Schema $SCHEMA_TRIM_STATE;
     private static Schema $SCHEMA_VOLUME_ID;
     private static Schema $SCHEMA_INSTANCE_ID;
     private static Schema $SCHEMA_DEVICE;
     private static Schema $SCHEMA_STATE;
     private static Schema $SCHEMA_ATTACH_TIME;
 
+    public readonly ?TrimState $trimState;
     public readonly ?VolumeAttachmentState $state;
 
     /**
@@ -54,6 +59,28 @@ final class VolumeAttachment implements SerializableStructInterface, \ArrayAcces
      *        Amazon Web Services-managed resources.
      * @param ?int $ebsCardIndex The index of the EBS card. Some instance types support multiple EBS cards. The default EBS
      *        card index is 0.
+     * @param ?string $availabilityZone The name of the Availability Zone of the attachment. For a Multi-Availability Zone
+     *        volume, compare this value with the volume's AvailabilityZone (the active Availability Zone) and the standby
+     *        Availability Zone in its MultiAvailabilityZoneConfiguration to determine whether the instance is in the active
+     * or the
+     *        standby Availability Zone.
+     * @param ?string $availabilityZoneId The ID of the Availability Zone of the attachment. For a Multi-Availability Zone
+     *        volume, compare this value with the volume's AvailabilityZoneId (the active Availability Zone) and the standby
+     *        Availability Zone ID in its MultiAvailabilityZoneConfiguration to determine whether the instance is in the
+     * active or
+     *        the standby Availability Zone.
+     * @param ?TrimState $trimState A read-only value that indicates whether the volume is reporting TRIM support to the
+     *        operating system for this attachment. Amazon EBS sets this value from the volume's TrimOnAttach setting when
+     * the
+     *        volume attaches, and the value doesn't change for the life of the attachment. You can't set TrimState
+     * directly. To
+     *        change it, modify TrimOnAttach, then detach and reattach the volume. For volumes with Multi-Attach enabled,
+     * each
+     *        attachment has its own TrimState. This value isn't returned for unattached volumes. Valid values: enabled: The
+     * volume
+     *        reports TRIM support to the operating system. disabled: The volume does not report TRIM support to the
+     * operating
+     *        system.
      * @param ?string $volumeId The ID of the volume.
      * @param ?string $instanceId The ID of the instance. If the volume is attached to an Amazon Web Services-managed
      *        resource, this parameter returns null.
@@ -67,12 +94,16 @@ final class VolumeAttachment implements SerializableStructInterface, \ArrayAcces
         public readonly ?string $associatedResource = null,
         public readonly ?string $instanceOwningService = null,
         public readonly ?int $ebsCardIndex = null,
+        public readonly ?string $availabilityZone = null,
+        public readonly ?string $availabilityZoneId = null,
+        TrimState|string|null $trimState = null,
         public readonly ?string $volumeId = null,
         public readonly ?string $instanceId = null,
         public readonly ?string $device = null,
         VolumeAttachmentState|string|null $state = null,
         public readonly ?float $attachTime = null
     ) {
+        $this->trimState = $trimState === null || $trimState instanceof TrimState ? $trimState : TrimState::fromValue($trimState);
         $this->state = $state === null || $state instanceof VolumeAttachmentState ? $state : VolumeAttachmentState::fromValue($state);
     }
 
@@ -90,11 +121,14 @@ final class VolumeAttachment implements SerializableStructInterface, \ArrayAcces
         self::$SCHEMA_ASSOCIATED_RESOURCE = $m[1];
         self::$SCHEMA_INSTANCE_OWNING_SERVICE = $m[2];
         self::$SCHEMA_EBS_CARD_INDEX = $m[3];
-        self::$SCHEMA_VOLUME_ID = $m[4];
-        self::$SCHEMA_INSTANCE_ID = $m[5];
-        self::$SCHEMA_DEVICE = $m[6];
-        self::$SCHEMA_STATE = $m[7];
-        self::$SCHEMA_ATTACH_TIME = $m[8];
+        self::$SCHEMA_AVAILABILITY_ZONE = $m[4];
+        self::$SCHEMA_AVAILABILITY_ZONE_ID = $m[5];
+        self::$SCHEMA_TRIM_STATE = $m[6];
+        self::$SCHEMA_VOLUME_ID = $m[7];
+        self::$SCHEMA_INSTANCE_ID = $m[8];
+        self::$SCHEMA_DEVICE = $m[9];
+        self::$SCHEMA_STATE = $m[10];
+        self::$SCHEMA_ATTACH_TIME = $m[11];
         return self::$SCHEMA = $s;
     }
 
@@ -135,20 +169,29 @@ final class VolumeAttachment implements SerializableStructInterface, \ArrayAcces
         if (isset($this->ebsCardIndex)) {
             $serializer->serializeInteger(self::$SCHEMA_EBS_CARD_INDEX, $this->ebsCardIndex, 3);
         }
+        if (isset($this->availabilityZone)) {
+            $serializer->serializeString(self::$SCHEMA_AVAILABILITY_ZONE, $this->availabilityZone, 4);
+        }
+        if (isset($this->availabilityZoneId)) {
+            $serializer->serializeString(self::$SCHEMA_AVAILABILITY_ZONE_ID, $this->availabilityZoneId, 5);
+        }
+        if (isset($this->trimState)) {
+            $serializer->serializeString(self::$SCHEMA_TRIM_STATE, $this->trimState->value, 6);
+        }
         if (isset($this->volumeId)) {
-            $serializer->serializeString(self::$SCHEMA_VOLUME_ID, $this->volumeId, 4);
+            $serializer->serializeString(self::$SCHEMA_VOLUME_ID, $this->volumeId, 7);
         }
         if (isset($this->instanceId)) {
-            $serializer->serializeString(self::$SCHEMA_INSTANCE_ID, $this->instanceId, 5);
+            $serializer->serializeString(self::$SCHEMA_INSTANCE_ID, $this->instanceId, 8);
         }
         if (isset($this->device)) {
-            $serializer->serializeString(self::$SCHEMA_DEVICE, $this->device, 6);
+            $serializer->serializeString(self::$SCHEMA_DEVICE, $this->device, 9);
         }
         if (isset($this->state)) {
-            $serializer->serializeString(self::$SCHEMA_STATE, $this->state->value, 7);
+            $serializer->serializeString(self::$SCHEMA_STATE, $this->state->value, 10);
         }
         if (isset($this->attachTime)) {
-            $serializer->serializeTimestamp(self::$SCHEMA_ATTACH_TIME, $this->attachTime, 8);
+            $serializer->serializeTimestamp(self::$SCHEMA_ATTACH_TIME, $this->attachTime, 11);
         }
     }
 
@@ -162,11 +205,14 @@ final class VolumeAttachment implements SerializableStructInterface, \ArrayAcces
             1 => $this->associatedResource,
             2 => $this->instanceOwningService,
             3 => $this->ebsCardIndex,
-            4 => $this->volumeId,
-            5 => $this->instanceId,
-            6 => $this->device,
-            7 => $this->state,
-            8 => $this->attachTime,
+            4 => $this->availabilityZone,
+            5 => $this->availabilityZoneId,
+            6 => $this->trimState,
+            7 => $this->volumeId,
+            8 => $this->instanceId,
+            9 => $this->device,
+            10 => $this->state,
+            11 => $this->attachTime,
             default => null,
         };
     }
@@ -181,6 +227,9 @@ final class VolumeAttachment implements SerializableStructInterface, \ArrayAcces
             $this->associatedResource,
             $this->instanceOwningService,
             $this->ebsCardIndex,
+            $this->availabilityZone,
+            $this->availabilityZoneId,
+            $this->trimState,
             $this->volumeId,
             $this->instanceId,
             $this->device,

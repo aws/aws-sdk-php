@@ -15,6 +15,7 @@ use Aws\Services\Ec2\Input\AcceptReservedInstancesExchangeQuoteRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayClientVpnAttachmentRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayMulticastDomainAssociationsRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayPeeringAttachmentRequest;
+use Aws\Services\Ec2\Input\AcceptTransitGatewaySseConnectAttachmentRequest;
 use Aws\Services\Ec2\Input\AcceptTransitGatewayVpcAttachmentRequest;
 use Aws\Services\Ec2\Input\AcceptVpcEndpointConnectionsRequest;
 use Aws\Services\Ec2\Input\AcceptVpcPeeringConnectionRequest;
@@ -144,6 +145,9 @@ use Aws\Services\Ec2\Input\CreateRouteServerEndpointRequest;
 use Aws\Services\Ec2\Input\CreateRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\CreateRouteServerRequest;
 use Aws\Services\Ec2\Input\CreateRouteTableRequest;
+use Aws\Services\Ec2\Input\CreateSecondaryNetworkAclAssociationRequest;
+use Aws\Services\Ec2\Input\CreateSecondaryNetworkAclEntriesRequest;
+use Aws\Services\Ec2\Input\CreateSecondaryNetworkAclRequest;
 use Aws\Services\Ec2\Input\CreateSecondaryNetworkRequest;
 use Aws\Services\Ec2\Input\CreateSecondarySubnetRequest;
 use Aws\Services\Ec2\Input\CreateSecurityGroupRequest;
@@ -177,6 +181,12 @@ use Aws\Services\Ec2\Input\CreateVerifiedAccessEndpointRequest;
 use Aws\Services\Ec2\Input\CreateVerifiedAccessGroupRequest;
 use Aws\Services\Ec2\Input\CreateVerifiedAccessInstanceRequest;
 use Aws\Services\Ec2\Input\CreateVerifiedAccessTrustProviderRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRouteTableRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkGatewayRoutesRequest;
+use Aws\Services\Ec2\Input\CreateVirtualEdgeNetworkRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\CreateVolumeRequest;
 use Aws\Services\Ec2\Input\CreateVpcBlockPublicAccessExclusionRequest;
 use Aws\Services\Ec2\Input\CreateVpcEncryptionControlRequest;
@@ -246,6 +256,9 @@ use Aws\Services\Ec2\Input\DeleteRouteServerEndpointRequest;
 use Aws\Services\Ec2\Input\DeleteRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\DeleteRouteServerRequest;
 use Aws\Services\Ec2\Input\DeleteRouteTableRequest;
+use Aws\Services\Ec2\Input\DeleteSecondaryNetworkAclAssociationRequest;
+use Aws\Services\Ec2\Input\DeleteSecondaryNetworkAclEntriesRequest;
+use Aws\Services\Ec2\Input\DeleteSecondaryNetworkAclRequest;
 use Aws\Services\Ec2\Input\DeleteSecondaryNetworkRequest;
 use Aws\Services\Ec2\Input\DeleteSecondarySubnetRequest;
 use Aws\Services\Ec2\Input\DeleteSecurityGroupRequest;
@@ -278,6 +291,12 @@ use Aws\Services\Ec2\Input\DeleteVerifiedAccessEndpointRequest;
 use Aws\Services\Ec2\Input\DeleteVerifiedAccessGroupRequest;
 use Aws\Services\Ec2\Input\DeleteVerifiedAccessInstanceRequest;
 use Aws\Services\Ec2\Input\DeleteVerifiedAccessTrustProviderRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRouteTableRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkGatewayRoutesRequest;
+use Aws\Services\Ec2\Input\DeleteVirtualEdgeNetworkRouteServerPeerRequest;
 use Aws\Services\Ec2\Input\DeleteVolumeRequest;
 use Aws\Services\Ec2\Input\DeleteVpcBlockPublicAccessExclusionRequest;
 use Aws\Services\Ec2\Input\DeleteVpcEncryptionControlRequest;
@@ -431,6 +450,9 @@ use Aws\Services\Ec2\Input\DescribeRouteTablesRequest;
 use Aws\Services\Ec2\Input\DescribeScheduledInstanceAvailabilityRequest;
 use Aws\Services\Ec2\Input\DescribeScheduledInstancesRequest;
 use Aws\Services\Ec2\Input\DescribeSecondaryInterfacesRequest;
+use Aws\Services\Ec2\Input\DescribeSecondaryNetworkAclAssociationsRequest;
+use Aws\Services\Ec2\Input\DescribeSecondaryNetworkAclEntriesRequest;
+use Aws\Services\Ec2\Input\DescribeSecondaryNetworkAclsRequest;
 use Aws\Services\Ec2\Input\DescribeSecondaryNetworksRequest;
 use Aws\Services\Ec2\Input\DescribeSecondarySubnetsRequest;
 use Aws\Services\Ec2\Input\DescribeSecurityGroupReferencesRequest;
@@ -473,6 +495,14 @@ use Aws\Services\Ec2\Input\DescribeVerifiedAccessGroupsRequest;
 use Aws\Services\Ec2\Input\DescribeVerifiedAccessInstanceLoggingConfigurationsRequest;
 use Aws\Services\Ec2\Input\DescribeVerifiedAccessInstancesRequest;
 use Aws\Services\Ec2\Input\DescribeVerifiedAccessTrustProvidersRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRouteTablesRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewayRoutesRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkGatewaysRequest;
+use Aws\Services\Ec2\Input\DescribeVirtualEdgeNetworkRouteServerPeersRequest;
 use Aws\Services\Ec2\Input\DescribeVolumeAttributeRequest;
 use Aws\Services\Ec2\Input\DescribeVolumeStatusRequest;
 use Aws\Services\Ec2\Input\DescribeVolumesModificationsRequest;
@@ -506,6 +536,8 @@ use Aws\Services\Ec2\Input\DisableAddressTransferRequest;
 use Aws\Services\Ec2\Input\DisableAllowedImagesSettingsRequest;
 use Aws\Services\Ec2\Input\DisableApplicationStatusCheckSuppressionRequest;
 use Aws\Services\Ec2\Input\DisableAwsNetworkPerformanceMetricSubscriptionRequest;
+use Aws\Services\Ec2\Input\DisableAwsOrganizationsFeatureRequest;
+use Aws\Services\Ec2\Input\DisableAwsOrganizationsManagementRequest;
 use Aws\Services\Ec2\Input\DisableCapacityManagerRequest;
 use Aws\Services\Ec2\Input\DisableEbsEncryptionByDefaultRequest;
 use Aws\Services\Ec2\Input\DisableFastLaunchRequest;
@@ -549,6 +581,8 @@ use Aws\Services\Ec2\Input\EnableAddressTransferRequest;
 use Aws\Services\Ec2\Input\EnableAllowedImagesSettingsRequest;
 use Aws\Services\Ec2\Input\EnableApplicationStatusCheckSuppressionRequest;
 use Aws\Services\Ec2\Input\EnableAwsNetworkPerformanceMetricSubscriptionRequest;
+use Aws\Services\Ec2\Input\EnableAwsOrganizationsFeatureRequest;
+use Aws\Services\Ec2\Input\EnableAwsOrganizationsManagementRequest;
 use Aws\Services\Ec2\Input\EnableCapacityManagerRequest;
 use Aws\Services\Ec2\Input\EnableEbsEncryptionByDefaultRequest;
 use Aws\Services\Ec2\Input\EnableFastLaunchRequest;
@@ -575,11 +609,13 @@ use Aws\Services\Ec2\Input\ExportClientVpnClientConfigurationRequest;
 use Aws\Services\Ec2\Input\ExportImageRequest;
 use Aws\Services\Ec2\Input\ExportTransitGatewayRoutesRequest;
 use Aws\Services\Ec2\Input\ExportVerifiedAccessInstanceClientConfigurationRequest;
+use Aws\Services\Ec2\Input\FailoverVolumesRequest;
 use Aws\Services\Ec2\Input\GetActiveVpnTunnelStatusRequest;
 use Aws\Services\Ec2\Input\GetAllowedImagesSettingsRequest;
 use Aws\Services\Ec2\Input\GetAssociatedEnclaveCertificateIamRolesRequest;
 use Aws\Services\Ec2\Input\GetAssociatedIpv6PoolCidrsRequest;
 use Aws\Services\Ec2\Input\GetAwsNetworkPerformanceDataRequest;
+use Aws\Services\Ec2\Input\GetAwsOrganizationsFeatureStateRequest;
 use Aws\Services\Ec2\Input\GetCapacityManagerAttributesRequest;
 use Aws\Services\Ec2\Input\GetCapacityManagerMetricDataRequest;
 use Aws\Services\Ec2\Input\GetCapacityManagerMetricDimensionsRequest;
@@ -716,6 +752,7 @@ use Aws\Services\Ec2\Input\ModifyPrivateDnsNameOptionsRequest;
 use Aws\Services\Ec2\Input\ModifyPublicIpDnsNameOptionsRequest;
 use Aws\Services\Ec2\Input\ModifyReservedInstancesRequest;
 use Aws\Services\Ec2\Input\ModifyRouteServerRequest;
+use Aws\Services\Ec2\Input\ModifySecurityGroupAttributeRequest;
 use Aws\Services\Ec2\Input\ModifySecurityGroupRulesRequest;
 use Aws\Services\Ec2\Input\ModifySnapshotAttributeRequest;
 use Aws\Services\Ec2\Input\ModifySnapshotTierRequest;
@@ -779,6 +816,7 @@ use Aws\Services\Ec2\Input\RejectCapacityReservationBillingOwnershipRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayClientVpnAttachmentRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayMulticastDomainAssociationsRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayPeeringAttachmentRequest;
+use Aws\Services\Ec2\Input\RejectTransitGatewaySseConnectAttachmentRequest;
 use Aws\Services\Ec2\Input\RejectTransitGatewayVpcAttachmentRequest;
 use Aws\Services\Ec2\Input\RejectVpcEndpointConnectionsRequest;
 use Aws\Services\Ec2\Input\RejectVpcPeeringConnectionRequest;
@@ -803,6 +841,7 @@ use Aws\Services\Ec2\Input\ResetFpgaImageAttributeRequest;
 use Aws\Services\Ec2\Input\ResetImageAttributeRequest;
 use Aws\Services\Ec2\Input\ResetInstanceAttributeRequest;
 use Aws\Services\Ec2\Input\ResetNetworkInterfaceAttributeRequest;
+use Aws\Services\Ec2\Input\ResetSecurityGroupAttributeRequest;
 use Aws\Services\Ec2\Input\ResetSnapshotAttributeRequest;
 use Aws\Services\Ec2\Input\RestoreAddressToClassicRequest;
 use Aws\Services\Ec2\Input\RestoreImageFromRecycleBinRequest;
@@ -845,6 +884,7 @@ use Aws\Services\Ec2\Output\AcceptReservedInstancesExchangeQuoteResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayClientVpnAttachmentResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayMulticastDomainAssociationsResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayPeeringAttachmentResult;
+use Aws\Services\Ec2\Output\AcceptTransitGatewaySseConnectAttachmentResult;
 use Aws\Services\Ec2\Output\AcceptTransitGatewayVpcAttachmentResult;
 use Aws\Services\Ec2\Output\AcceptVpcEndpointConnectionsResult;
 use Aws\Services\Ec2\Output\AcceptVpcPeeringConnectionResult;
@@ -967,6 +1007,9 @@ use Aws\Services\Ec2\Output\CreateRouteServerEndpointResult;
 use Aws\Services\Ec2\Output\CreateRouteServerPeerResult;
 use Aws\Services\Ec2\Output\CreateRouteServerResult;
 use Aws\Services\Ec2\Output\CreateRouteTableResult;
+use Aws\Services\Ec2\Output\CreateSecondaryNetworkAclAssociationResult;
+use Aws\Services\Ec2\Output\CreateSecondaryNetworkAclEntriesResult;
+use Aws\Services\Ec2\Output\CreateSecondaryNetworkAclResult;
 use Aws\Services\Ec2\Output\CreateSecondaryNetworkResult;
 use Aws\Services\Ec2\Output\CreateSecondarySubnetResult;
 use Aws\Services\Ec2\Output\CreateSecurityGroupResult;
@@ -998,6 +1041,12 @@ use Aws\Services\Ec2\Output\CreateVerifiedAccessEndpointResult;
 use Aws\Services\Ec2\Output\CreateVerifiedAccessGroupResult;
 use Aws\Services\Ec2\Output\CreateVerifiedAccessInstanceResult;
 use Aws\Services\Ec2\Output\CreateVerifiedAccessTrustProviderResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayRouteTableResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkGatewayRoutesResult;
+use Aws\Services\Ec2\Output\CreateVirtualEdgeNetworkRouteServerPeerResult;
 use Aws\Services\Ec2\Output\CreateVpcBlockPublicAccessExclusionResult;
 use Aws\Services\Ec2\Output\CreateVpcEncryptionControlResult;
 use Aws\Services\Ec2\Output\CreateVpcEndpointConnectionNotificationResult;
@@ -1056,6 +1105,9 @@ use Aws\Services\Ec2\Output\DeleteQueuedReservedInstancesResult;
 use Aws\Services\Ec2\Output\DeleteRouteServerEndpointResult;
 use Aws\Services\Ec2\Output\DeleteRouteServerPeerResult;
 use Aws\Services\Ec2\Output\DeleteRouteServerResult;
+use Aws\Services\Ec2\Output\DeleteSecondaryNetworkAclAssociationResult;
+use Aws\Services\Ec2\Output\DeleteSecondaryNetworkAclEntriesResult;
+use Aws\Services\Ec2\Output\DeleteSecondaryNetworkAclResult;
 use Aws\Services\Ec2\Output\DeleteSecondaryNetworkResult;
 use Aws\Services\Ec2\Output\DeleteSecondarySubnetResult;
 use Aws\Services\Ec2\Output\DeleteSecurityGroupResult;
@@ -1084,6 +1136,12 @@ use Aws\Services\Ec2\Output\DeleteVerifiedAccessEndpointResult;
 use Aws\Services\Ec2\Output\DeleteVerifiedAccessGroupResult;
 use Aws\Services\Ec2\Output\DeleteVerifiedAccessInstanceResult;
 use Aws\Services\Ec2\Output\DeleteVerifiedAccessTrustProviderResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayRouteTableResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkGatewayRoutesResult;
+use Aws\Services\Ec2\Output\DeleteVirtualEdgeNetworkRouteServerPeerResult;
 use Aws\Services\Ec2\Output\DeleteVpcBlockPublicAccessExclusionResult;
 use Aws\Services\Ec2\Output\DeleteVpcEncryptionControlResult;
 use Aws\Services\Ec2\Output\DeleteVpcEndpointConnectionNotificationsResult;
@@ -1230,6 +1288,9 @@ use Aws\Services\Ec2\Output\DescribeRouteTablesResult;
 use Aws\Services\Ec2\Output\DescribeScheduledInstanceAvailabilityResult;
 use Aws\Services\Ec2\Output\DescribeScheduledInstancesResult;
 use Aws\Services\Ec2\Output\DescribeSecondaryInterfacesResult;
+use Aws\Services\Ec2\Output\DescribeSecondaryNetworkAclAssociationsResult;
+use Aws\Services\Ec2\Output\DescribeSecondaryNetworkAclEntriesResult;
+use Aws\Services\Ec2\Output\DescribeSecondaryNetworkAclsResult;
 use Aws\Services\Ec2\Output\DescribeSecondaryNetworksResult;
 use Aws\Services\Ec2\Output\DescribeSecondarySubnetsResult;
 use Aws\Services\Ec2\Output\DescribeSecurityGroupReferencesResult;
@@ -1272,6 +1333,14 @@ use Aws\Services\Ec2\Output\DescribeVerifiedAccessGroupsResult;
 use Aws\Services\Ec2\Output\DescribeVerifiedAccessInstanceLoggingConfigurationsResult;
 use Aws\Services\Ec2\Output\DescribeVerifiedAccessInstancesResult;
 use Aws\Services\Ec2\Output\DescribeVerifiedAccessTrustProvidersResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTableFibResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTableRibResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRouteTablesResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewayRoutesResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkGatewaysResult;
+use Aws\Services\Ec2\Output\DescribeVirtualEdgeNetworkRouteServerPeersResult;
 use Aws\Services\Ec2\Output\DescribeVolumeAttributeResult;
 use Aws\Services\Ec2\Output\DescribeVolumeStatusResult;
 use Aws\Services\Ec2\Output\DescribeVolumesModificationsResult;
@@ -1301,6 +1370,8 @@ use Aws\Services\Ec2\Output\DisableAddressTransferResult;
 use Aws\Services\Ec2\Output\DisableAllowedImagesSettingsResult;
 use Aws\Services\Ec2\Output\DisableApplicationStatusCheckSuppressionResult;
 use Aws\Services\Ec2\Output\DisableAwsNetworkPerformanceMetricSubscriptionResult;
+use Aws\Services\Ec2\Output\DisableAwsOrganizationsFeatureResult;
+use Aws\Services\Ec2\Output\DisableAwsOrganizationsManagementResult;
 use Aws\Services\Ec2\Output\DisableCapacityManagerResult;
 use Aws\Services\Ec2\Output\DisableEbsEncryptionByDefaultResult;
 use Aws\Services\Ec2\Output\DisableFastLaunchResult;
@@ -1341,6 +1412,8 @@ use Aws\Services\Ec2\Output\EnableAddressTransferResult;
 use Aws\Services\Ec2\Output\EnableAllowedImagesSettingsResult;
 use Aws\Services\Ec2\Output\EnableApplicationStatusCheckSuppressionResult;
 use Aws\Services\Ec2\Output\EnableAwsNetworkPerformanceMetricSubscriptionResult;
+use Aws\Services\Ec2\Output\EnableAwsOrganizationsFeatureResult;
+use Aws\Services\Ec2\Output\EnableAwsOrganizationsManagementResult;
 use Aws\Services\Ec2\Output\EnableCapacityManagerResult;
 use Aws\Services\Ec2\Output\EnableEbsEncryptionByDefaultResult;
 use Aws\Services\Ec2\Output\EnableFastLaunchResult;
@@ -1365,11 +1438,13 @@ use Aws\Services\Ec2\Output\ExportClientVpnClientConfigurationResult;
 use Aws\Services\Ec2\Output\ExportImageResult;
 use Aws\Services\Ec2\Output\ExportTransitGatewayRoutesResult;
 use Aws\Services\Ec2\Output\ExportVerifiedAccessInstanceClientConfigurationResult;
+use Aws\Services\Ec2\Output\FailoverVolumesResult;
 use Aws\Services\Ec2\Output\GetActiveVpnTunnelStatusResult;
 use Aws\Services\Ec2\Output\GetAllowedImagesSettingsResult;
 use Aws\Services\Ec2\Output\GetAssociatedEnclaveCertificateIamRolesResult;
 use Aws\Services\Ec2\Output\GetAssociatedIpv6PoolCidrsResult;
 use Aws\Services\Ec2\Output\GetAwsNetworkPerformanceDataResult;
+use Aws\Services\Ec2\Output\GetAwsOrganizationsFeatureStateResult;
 use Aws\Services\Ec2\Output\GetCapacityManagerAttributesResult;
 use Aws\Services\Ec2\Output\GetCapacityManagerMetricDataResult;
 use Aws\Services\Ec2\Output\GetCapacityManagerMetricDimensionsResult;
@@ -1504,6 +1579,7 @@ use Aws\Services\Ec2\Output\ModifyPrivateDnsNameOptionsResult;
 use Aws\Services\Ec2\Output\ModifyPublicIpDnsNameOptionsResult;
 use Aws\Services\Ec2\Output\ModifyReservedInstancesResult;
 use Aws\Services\Ec2\Output\ModifyRouteServerResult;
+use Aws\Services\Ec2\Output\ModifySecurityGroupAttributeResult;
 use Aws\Services\Ec2\Output\ModifySecurityGroupRulesResult;
 use Aws\Services\Ec2\Output\ModifySnapshotTierResult;
 use Aws\Services\Ec2\Output\ModifySpotFleetRequestResponse;
@@ -1562,6 +1638,7 @@ use Aws\Services\Ec2\Output\RejectCapacityReservationBillingOwnershipResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayClientVpnAttachmentResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayMulticastDomainAssociationsResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayPeeringAttachmentResult;
+use Aws\Services\Ec2\Output\RejectTransitGatewaySseConnectAttachmentResult;
 use Aws\Services\Ec2\Output\RejectTransitGatewayVpcAttachmentResult;
 use Aws\Services\Ec2\Output\RejectVpcEndpointConnectionsResult;
 use Aws\Services\Ec2\Output\RejectVpcPeeringConnectionResult;
@@ -1580,6 +1657,7 @@ use Aws\Services\Ec2\Output\Reservation;
 use Aws\Services\Ec2\Output\ResetAddressAttributeResult;
 use Aws\Services\Ec2\Output\ResetEbsDefaultKmsKeyIdResult;
 use Aws\Services\Ec2\Output\ResetFpgaImageAttributeResult;
+use Aws\Services\Ec2\Output\ResetSecurityGroupAttributeResult;
 use Aws\Services\Ec2\Output\RestoreAddressToClassicResult;
 use Aws\Services\Ec2\Output\RestoreImageFromRecycleBinResult;
 use Aws\Services\Ec2\Output\RestoreManagedPrefixListVersionResult;
@@ -1719,6 +1797,8 @@ use Aws\Services\Ec2\Shape\AvailabilityZoneOptInStatus;
 use Aws\Services\Ec2\Shape\AvailabilityZoneState;
 use Aws\Services\Ec2\Shape\AvailabilityZoneSubGeography;
 use Aws\Services\Ec2\Shape\AvailableCapacity;
+use Aws\Services\Ec2\Shape\AwsOrganizationsFeature;
+use Aws\Services\Ec2\Shape\AwsOrganizationsFeatureStateValue;
 use Aws\Services\Ec2\Shape\BandwidthWeightingType;
 use Aws\Services\Ec2\Shape\BareMetal;
 use Aws\Services\Ec2\Shape\BaselineEbsBandwidthMbps;
@@ -2015,6 +2095,8 @@ use Aws\Services\Ec2\Shape\ExportToS3TaskSpecification;
 use Aws\Services\Ec2\Shape\ExternalAuthorityConfiguration;
 use Aws\Services\Ec2\Shape\FailedCapacityReservationFleetCancellationResult;
 use Aws\Services\Ec2\Shape\FailedQueuedPurchaseDeletion;
+use Aws\Services\Ec2\Shape\FailoverAvailabilityZone;
+use Aws\Services\Ec2\Shape\FailoverReadiness;
 use Aws\Services\Ec2\Shape\FastLaunchLaunchTemplateSpecificationRequest;
 use Aws\Services\Ec2\Shape\FastLaunchLaunchTemplateSpecificationResponse;
 use Aws\Services\Ec2\Shape\FastLaunchResourceType;
@@ -2229,6 +2311,8 @@ use Aws\Services\Ec2\Shape\InstanceRequirementsRequest;
 use Aws\Services\Ec2\Shape\InstanceRequirementsWithMetadataRequest;
 use Aws\Services\Ec2\Shape\InstanceSecondaryInterface;
 use Aws\Services\Ec2\Shape\InstanceSecondaryInterfaceAttachment;
+use Aws\Services\Ec2\Shape\InstanceSecondaryInterfaceIpv6Address;
+use Aws\Services\Ec2\Shape\InstanceSecondaryInterfaceIpv6AddressRequest;
 use Aws\Services\Ec2\Shape\InstanceSecondaryInterfacePrivateIpAddress;
 use Aws\Services\Ec2\Shape\InstanceSecondaryInterfacePrivateIpAddressRequest;
 use Aws\Services\Ec2\Shape\InstanceSecondaryInterfaceSpecificationRequest;
@@ -2427,6 +2511,8 @@ use Aws\Services\Ec2\Shape\LaunchTemplatePlacement;
 use Aws\Services\Ec2\Shape\LaunchTemplatePlacementRequest;
 use Aws\Services\Ec2\Shape\LaunchTemplatePrivateDnsNameOptions;
 use Aws\Services\Ec2\Shape\LaunchTemplatePrivateDnsNameOptionsRequest;
+use Aws\Services\Ec2\Shape\LaunchTemplateSecondaryInterfaceIpv6Address;
+use Aws\Services\Ec2\Shape\LaunchTemplateSecondaryInterfaceIpv6AddressRequest;
 use Aws\Services\Ec2\Shape\LaunchTemplateSpecification;
 use Aws\Services\Ec2\Shape\LaunchTemplateSpotMarketOptions;
 use Aws\Services\Ec2\Shape\LaunchTemplateSpotMarketOptionsRequest;
@@ -2475,6 +2561,8 @@ use Aws\Services\Ec2\Shape\ManagedPrefixList;
 use Aws\Services\Ec2\Shape\ManagedResourceDefaultVisibility;
 use Aws\Services\Ec2\Shape\ManagedResourceVisibilitySettings;
 use Aws\Services\Ec2\Shape\MarketType;
+use Aws\Services\Ec2\Shape\MaxRulesUpdate;
+use Aws\Services\Ec2\Shape\MaxRulesUpdateStatusCode;
 use Aws\Services\Ec2\Shape\MediaAcceleratorInfo;
 use Aws\Services\Ec2\Shape\MediaDeviceInfo;
 use Aws\Services\Ec2\Shape\MediaDeviceMemoryInfo;
@@ -2511,6 +2599,11 @@ use Aws\Services\Ec2\Shape\Monitoring;
 use Aws\Services\Ec2\Shape\MonitoringState;
 use Aws\Services\Ec2\Shape\MoveStatus;
 use Aws\Services\Ec2\Shape\MovingAddressStatus;
+use Aws\Services\Ec2\Shape\MultiAvailabilityZoneStatusDetails;
+use Aws\Services\Ec2\Shape\MultiAvailabilityZoneVolumeConfiguration;
+use Aws\Services\Ec2\Shape\MultiAvailabilityZoneVolumeConfigurationModifyRequest;
+use Aws\Services\Ec2\Shape\MultiAvailabilityZoneVolumeConfigurationRequest;
+use Aws\Services\Ec2\Shape\MultiAzConfigurationType;
 use Aws\Services\Ec2\Shape\MulticastSupportValue;
 use Aws\Services\Ec2\Shape\MultipathResilienceMode;
 use Aws\Services\Ec2\Shape\MultipathResilienceStatus;
@@ -2575,6 +2668,7 @@ use Aws\Services\Ec2\Shape\OperatorRequest;
 use Aws\Services\Ec2\Shape\OperatorResponse;
 use Aws\Services\Ec2\Shape\OutpostLag;
 use Aws\Services\Ec2\Shape\OutputFormat;
+use Aws\Services\Ec2\Shape\OwnerOrganizationPath;
 use Aws\Services\Ec2\Shape\PacketHeaderStatement;
 use Aws\Services\Ec2\Shape\PacketHeaderStatementRequest;
 use Aws\Services\Ec2\Shape\PartitionLoadFrequency;
@@ -2669,6 +2763,7 @@ use Aws\Services\Ec2\Shape\RemovePrefixListEntry;
 use Aws\Services\Ec2\Shape\ReplaceRootVolumeTask;
 use Aws\Services\Ec2\Shape\ReplaceRootVolumeTaskState;
 use Aws\Services\Ec2\Shape\ReplacementStrategy;
+use Aws\Services\Ec2\Shape\ReplicationDataState;
 use Aws\Services\Ec2\Shape\ReportInstanceReasonCodes;
 use Aws\Services\Ec2\Shape\ReportState;
 use Aws\Services\Ec2\Shape\ReportStatusType;
@@ -2767,21 +2862,40 @@ use Aws\Services\Ec2\Shape\ScheduledInstancesPrivateIpAddressConfig;
 use Aws\Services\Ec2\Shape\SecondaryInterface;
 use Aws\Services\Ec2\Shape\SecondaryInterfaceAttachment;
 use Aws\Services\Ec2\Shape\SecondaryInterfaceIpv4Address;
+use Aws\Services\Ec2\Shape\SecondaryInterfaceIpv6Address;
 use Aws\Services\Ec2\Shape\SecondaryInterfacePrivateIpAddressSpecification;
 use Aws\Services\Ec2\Shape\SecondaryInterfacePrivateIpAddressSpecificationRequest;
 use Aws\Services\Ec2\Shape\SecondaryInterfaceStatus;
 use Aws\Services\Ec2\Shape\SecondaryInterfaceType;
+use Aws\Services\Ec2\Shape\SecondaryInterfaceVlanMode;
 use Aws\Services\Ec2\Shape\SecondaryNetwork;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAcl;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclAddressType;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclAssociation;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclAssociationState;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntry;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryAction;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryDirection;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryIcmpTypeCode;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryIcmpTypeCodeRequest;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryKeyRequest;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryPortRange;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryPortRangeRequest;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclEntryRequest;
+use Aws\Services\Ec2\Shape\SecondaryNetworkAclState;
 use Aws\Services\Ec2\Shape\SecondaryNetworkCidrBlockAssociationState;
 use Aws\Services\Ec2\Shape\SecondaryNetworkIpv4CidrBlockAssociation;
 use Aws\Services\Ec2\Shape\SecondaryNetworkState;
 use Aws\Services\Ec2\Shape\SecondaryNetworkType;
+use Aws\Services\Ec2\Shape\SecondaryNetworkVlanMode;
 use Aws\Services\Ec2\Shape\SecondarySubnet;
 use Aws\Services\Ec2\Shape\SecondarySubnetCidrBlockAssociationState;
 use Aws\Services\Ec2\Shape\SecondarySubnetIpv4CidrBlockAssociation;
+use Aws\Services\Ec2\Shape\SecondarySubnetIpv6CidrBlockAssociation;
 use Aws\Services\Ec2\Shape\SecondarySubnetState;
 use Aws\Services\Ec2\Shape\SecureBlobAttributeValue;
 use Aws\Services\Ec2\Shape\SecurityGroup;
+use Aws\Services\Ec2\Shape\SecurityGroupAttributeName;
 use Aws\Services\Ec2\Shape\SecurityGroupForVpc;
 use Aws\Services\Ec2\Shape\SecurityGroupIdentifier;
 use Aws\Services\Ec2\Shape\SecurityGroupReference;
@@ -2842,6 +2956,8 @@ use Aws\Services\Ec2\Shape\SpreadLevel;
 use Aws\Services\Ec2\Shape\SqlServerLicenseUsage;
 use Aws\Services\Ec2\Shape\StaleIpPermission;
 use Aws\Services\Ec2\Shape\StaleSecurityGroup;
+use Aws\Services\Ec2\Shape\StandbyVolumeAvailabilityZone;
+use Aws\Services\Ec2\Shape\StandbyVolumeAvailabilityZoneRequest;
 use Aws\Services\Ec2\Shape\State;
 use Aws\Services\Ec2\Shape\StateReason;
 use Aws\Services\Ec2\Shape\StaticSourcesSupportValue;
@@ -2993,6 +3109,8 @@ use Aws\Services\Ec2\Shape\TransitGatewayState;
 use Aws\Services\Ec2\Shape\TransitGatewayVpcAttachment;
 use Aws\Services\Ec2\Shape\TransitGatewayVpcAttachmentOptions;
 use Aws\Services\Ec2\Shape\TransportProtocol;
+use Aws\Services\Ec2\Shape\TrimOnAttach;
+use Aws\Services\Ec2\Shape\TrimState;
 use Aws\Services\Ec2\Shape\TrunkInterfaceAssociation;
 use Aws\Services\Ec2\Shape\TrustProviderType;
 use Aws\Services\Ec2\Shape\TunnelInsideIpVersion;
@@ -3051,12 +3169,51 @@ use Aws\Services\Ec2\Shape\VerifiedAccessSseSpecificationResponse;
 use Aws\Services\Ec2\Shape\VerifiedAccessTrustProvider;
 use Aws\Services\Ec2\Shape\VerifiedAccessTrustProviderCondensed;
 use Aws\Services\Ec2\Shape\VgwTelemetry;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGateway;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayAllowedAdvertisement;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayAllowedAdvertisementState;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayAllowedAdvertisementType;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRoute;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteAnnouncementTarget;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteBorderScope;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteFibEntry;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteFilteredReason;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteInternetScope;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteOrigin;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteReachabilityScope;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteRequest;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteRibEntry;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteStatus;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTable;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableAddressType;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableAssociation;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableAssociationState;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTableState;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTarget;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTargetRequest;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayRouteTargetType;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkGatewayState;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeer;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeerBfdConfiguration;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeerBgpOptions;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeerEndpoint;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeerLivenessDetection;
+use Aws\Services\Ec2\Shape\VirtualEdgeNetworkRouteServerPeerState;
 use Aws\Services\Ec2\Shape\VirtualizationType;
 use Aws\Services\Ec2\Shape\VolumeAttachmentState;
 use Aws\Services\Ec2\Shape\VolumeAttributeName;
 use Aws\Services\Ec2\Shape\VolumeDetail;
+use Aws\Services\Ec2\Shape\VolumeFailoverInfo;
 use Aws\Services\Ec2\Shape\VolumeModification;
 use Aws\Services\Ec2\Shape\VolumeModificationState;
+use Aws\Services\Ec2\Shape\VolumePlacement;
+use Aws\Services\Ec2\Shape\VolumePlacementResponse;
 use Aws\Services\Ec2\Shape\VolumeRecycleBinInfo;
 use Aws\Services\Ec2\Shape\VolumeState;
 use Aws\Services\Ec2\Shape\VolumeStatusAction;
@@ -3150,6 +3307,8 @@ final class Schemas
     public static Schema $AcceptTransitGatewayMulticastDomainAssociationsResult;
     public static Schema $AcceptTransitGatewayPeeringAttachmentRequest;
     public static Schema $AcceptTransitGatewayPeeringAttachmentResult;
+    public static Schema $AcceptTransitGatewaySseConnectAttachmentRequest;
+    public static Schema $AcceptTransitGatewaySseConnectAttachmentResult;
     public static Schema $AcceptTransitGatewayVpcAttachmentRequest;
     public static Schema $AcceptTransitGatewayVpcAttachmentResult;
     public static Schema $AcceptVpcEndpointConnectionsRequest;
@@ -3558,6 +3717,12 @@ final class Schemas
     public static Schema $CreateRouteServerResult;
     public static Schema $CreateRouteTableRequest;
     public static Schema $CreateRouteTableResult;
+    public static Schema $CreateSecondaryNetworkAclAssociationRequest;
+    public static Schema $CreateSecondaryNetworkAclAssociationResult;
+    public static Schema $CreateSecondaryNetworkAclEntriesRequest;
+    public static Schema $CreateSecondaryNetworkAclEntriesResult;
+    public static Schema $CreateSecondaryNetworkAclRequest;
+    public static Schema $CreateSecondaryNetworkAclResult;
     public static Schema $CreateSecondaryNetworkRequest;
     public static Schema $CreateSecondaryNetworkResult;
     public static Schema $CreateSecondarySubnetRequest;
@@ -3634,6 +3799,18 @@ final class Schemas
     public static Schema $CreateVerifiedAccessTrustProviderOidcOptions;
     public static Schema $CreateVerifiedAccessTrustProviderRequest;
     public static Schema $CreateVerifiedAccessTrustProviderResult;
+    public static Schema $CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+    public static Schema $CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+    public static Schema $CreateVirtualEdgeNetworkGatewayRequest;
+    public static Schema $CreateVirtualEdgeNetworkGatewayResult;
+    public static Schema $CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+    public static Schema $CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+    public static Schema $CreateVirtualEdgeNetworkGatewayRouteTableRequest;
+    public static Schema $CreateVirtualEdgeNetworkGatewayRouteTableResult;
+    public static Schema $CreateVirtualEdgeNetworkGatewayRoutesRequest;
+    public static Schema $CreateVirtualEdgeNetworkGatewayRoutesResult;
+    public static Schema $CreateVirtualEdgeNetworkRouteServerPeerRequest;
+    public static Schema $CreateVirtualEdgeNetworkRouteServerPeerResult;
     public static Schema $CreateVolumePermission;
     public static Schema $CreateVolumePermissionModifications;
     public static Schema $CreateVolumeRequest;
@@ -3780,6 +3957,12 @@ final class Schemas
     public static Schema $DeleteRouteServerRequest;
     public static Schema $DeleteRouteServerResult;
     public static Schema $DeleteRouteTableRequest;
+    public static Schema $DeleteSecondaryNetworkAclAssociationRequest;
+    public static Schema $DeleteSecondaryNetworkAclAssociationResult;
+    public static Schema $DeleteSecondaryNetworkAclEntriesRequest;
+    public static Schema $DeleteSecondaryNetworkAclEntriesResult;
+    public static Schema $DeleteSecondaryNetworkAclRequest;
+    public static Schema $DeleteSecondaryNetworkAclResult;
     public static Schema $DeleteSecondaryNetworkRequest;
     public static Schema $DeleteSecondaryNetworkResult;
     public static Schema $DeleteSecondarySubnetRequest;
@@ -3841,6 +4024,18 @@ final class Schemas
     public static Schema $DeleteVerifiedAccessInstanceResult;
     public static Schema $DeleteVerifiedAccessTrustProviderRequest;
     public static Schema $DeleteVerifiedAccessTrustProviderResult;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayRequest;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayResult;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayRouteTableRequest;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayRouteTableResult;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayRoutesRequest;
+    public static Schema $DeleteVirtualEdgeNetworkGatewayRoutesResult;
+    public static Schema $DeleteVirtualEdgeNetworkRouteServerPeerRequest;
+    public static Schema $DeleteVirtualEdgeNetworkRouteServerPeerResult;
     public static Schema $DeleteVolumeRequest;
     public static Schema $DeleteVpcBlockPublicAccessExclusionRequest;
     public static Schema $DeleteVpcBlockPublicAccessExclusionResult;
@@ -4147,6 +4342,12 @@ final class Schemas
     public static Schema $DescribeScheduledInstancesResult;
     public static Schema $DescribeSecondaryInterfacesRequest;
     public static Schema $DescribeSecondaryInterfacesResult;
+    public static Schema $DescribeSecondaryNetworkAclAssociationsRequest;
+    public static Schema $DescribeSecondaryNetworkAclAssociationsResult;
+    public static Schema $DescribeSecondaryNetworkAclEntriesRequest;
+    public static Schema $DescribeSecondaryNetworkAclEntriesResult;
+    public static Schema $DescribeSecondaryNetworkAclsRequest;
+    public static Schema $DescribeSecondaryNetworkAclsResult;
     public static Schema $DescribeSecondaryNetworksRequest;
     public static Schema $DescribeSecondaryNetworksResult;
     public static Schema $DescribeSecondarySubnetsRequest;
@@ -4231,6 +4432,22 @@ final class Schemas
     public static Schema $DescribeVerifiedAccessInstancesResult;
     public static Schema $DescribeVerifiedAccessTrustProvidersRequest;
     public static Schema $DescribeVerifiedAccessTrustProvidersResult;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTableFibResult;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTableRibResult;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTablesRequest;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRouteTablesResult;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRoutesRequest;
+    public static Schema $DescribeVirtualEdgeNetworkGatewayRoutesResult;
+    public static Schema $DescribeVirtualEdgeNetworkGatewaysRequest;
+    public static Schema $DescribeVirtualEdgeNetworkGatewaysResult;
+    public static Schema $DescribeVirtualEdgeNetworkRouteServerPeersRequest;
+    public static Schema $DescribeVirtualEdgeNetworkRouteServerPeersResult;
     public static Schema $DescribeVolumeAttributeRequest;
     public static Schema $DescribeVolumeAttributeResult;
     public static Schema $DescribeVolumeStatusRequest;
@@ -4303,6 +4520,10 @@ final class Schemas
     public static Schema $DisableApplicationStatusCheckSuppressionResult;
     public static Schema $DisableAwsNetworkPerformanceMetricSubscriptionRequest;
     public static Schema $DisableAwsNetworkPerformanceMetricSubscriptionResult;
+    public static Schema $DisableAwsOrganizationsFeatureRequest;
+    public static Schema $DisableAwsOrganizationsFeatureResult;
+    public static Schema $DisableAwsOrganizationsManagementRequest;
+    public static Schema $DisableAwsOrganizationsManagementResult;
     public static Schema $DisableCapacityManagerRequest;
     public static Schema $DisableCapacityManagerResult;
     public static Schema $DisableEbsEncryptionByDefaultRequest;
@@ -4422,6 +4643,10 @@ final class Schemas
     public static Schema $EnableApplicationStatusCheckSuppressionResult;
     public static Schema $EnableAwsNetworkPerformanceMetricSubscriptionRequest;
     public static Schema $EnableAwsNetworkPerformanceMetricSubscriptionResult;
+    public static Schema $EnableAwsOrganizationsFeatureRequest;
+    public static Schema $EnableAwsOrganizationsFeatureResult;
+    public static Schema $EnableAwsOrganizationsManagementRequest;
+    public static Schema $EnableAwsOrganizationsManagementResult;
     public static Schema $EnableCapacityManagerRequest;
     public static Schema $EnableCapacityManagerResult;
     public static Schema $EnableEbsEncryptionByDefaultRequest;
@@ -4490,6 +4715,9 @@ final class Schemas
     public static Schema $ExternalAuthorityConfiguration;
     public static Schema $FailedCapacityReservationFleetCancellationResult;
     public static Schema $FailedQueuedPurchaseDeletion;
+    public static Schema $FailoverAvailabilityZone;
+    public static Schema $FailoverVolumesRequest;
+    public static Schema $FailoverVolumesResult;
     public static Schema $FastLaunchLaunchTemplateSpecificationRequest;
     public static Schema $FastLaunchLaunchTemplateSpecificationResponse;
     public static Schema $FastLaunchSnapshotConfigurationRequest;
@@ -4541,6 +4769,8 @@ final class Schemas
     public static Schema $GetAssociatedIpv6PoolCidrsResult;
     public static Schema $GetAwsNetworkPerformanceDataRequest;
     public static Schema $GetAwsNetworkPerformanceDataResult;
+    public static Schema $GetAwsOrganizationsFeatureStateRequest;
+    public static Schema $GetAwsOrganizationsFeatureStateResult;
     public static Schema $GetCapacityManagerAttributesRequest;
     public static Schema $GetCapacityManagerAttributesResult;
     public static Schema $GetCapacityManagerMetricDataRequest;
@@ -4814,6 +5044,8 @@ final class Schemas
     public static Schema $InstanceRequirementsWithMetadataRequest;
     public static Schema $InstanceSecondaryInterface;
     public static Schema $InstanceSecondaryInterfaceAttachment;
+    public static Schema $InstanceSecondaryInterfaceIpv6Address;
+    public static Schema $InstanceSecondaryInterfaceIpv6AddressRequest;
     public static Schema $InstanceSecondaryInterfacePrivateIpAddress;
     public static Schema $InstanceSecondaryInterfacePrivateIpAddressRequest;
     public static Schema $InstanceSecondaryInterfaceSpecificationRequest;
@@ -4945,6 +5177,8 @@ final class Schemas
     public static Schema $LaunchTemplatePlacementRequest;
     public static Schema $LaunchTemplatePrivateDnsNameOptions;
     public static Schema $LaunchTemplatePrivateDnsNameOptionsRequest;
+    public static Schema $LaunchTemplateSecondaryInterfaceIpv6Address;
+    public static Schema $LaunchTemplateSecondaryInterfaceIpv6AddressRequest;
     public static Schema $LaunchTemplateSpecification;
     public static Schema $LaunchTemplateSpotMarketOptions;
     public static Schema $LaunchTemplateSpotMarketOptionsRequest;
@@ -4982,6 +5216,7 @@ final class Schemas
     public static Schema $MaintenanceDetails;
     public static Schema $ManagedPrefixList;
     public static Schema $ManagedResourceVisibilitySettings;
+    public static Schema $MaxRulesUpdate;
     public static Schema $MediaAcceleratorInfo;
     public static Schema $MediaDeviceInfo;
     public static Schema $MediaDeviceMemoryInfo;
@@ -5090,6 +5325,8 @@ final class Schemas
     public static Schema $ModifyReservedInstancesResult;
     public static Schema $ModifyRouteServerRequest;
     public static Schema $ModifyRouteServerResult;
+    public static Schema $ModifySecurityGroupAttributeRequest;
+    public static Schema $ModifySecurityGroupAttributeResult;
     public static Schema $ModifySecurityGroupRulesRequest;
     public static Schema $ModifySecurityGroupRulesResult;
     public static Schema $ModifySnapshotAttributeRequest;
@@ -5190,6 +5427,10 @@ final class Schemas
     public static Schema $MoveCapacityReservationInstancesRequest;
     public static Schema $MoveCapacityReservationInstancesResult;
     public static Schema $MovingAddressStatus;
+    public static Schema $MultiAvailabilityZoneStatusDetails;
+    public static Schema $MultiAvailabilityZoneVolumeConfiguration;
+    public static Schema $MultiAvailabilityZoneVolumeConfigurationModifyRequest;
+    public static Schema $MultiAvailabilityZoneVolumeConfigurationRequest;
     public static Schema $NatFlexCostAllocationPolicyDocument;
     public static Schema $NatGateway;
     public static Schema $NatGatewayAddress;
@@ -5230,6 +5471,7 @@ final class Schemas
     public static Schema $OperatorRequest;
     public static Schema $OperatorResponse;
     public static Schema $OutpostLag;
+    public static Schema $OwnerOrganizationPath;
     public static Schema $PacketHeaderStatement;
     public static Schema $PacketHeaderStatementRequest;
     public static Schema $PathComponent;
@@ -5331,6 +5573,8 @@ final class Schemas
     public static Schema $RejectTransitGatewayMulticastDomainAssociationsResult;
     public static Schema $RejectTransitGatewayPeeringAttachmentRequest;
     public static Schema $RejectTransitGatewayPeeringAttachmentResult;
+    public static Schema $RejectTransitGatewaySseConnectAttachmentRequest;
+    public static Schema $RejectTransitGatewaySseConnectAttachmentResult;
     public static Schema $RejectTransitGatewayVpcAttachmentRequest;
     public static Schema $RejectTransitGatewayVpcAttachmentResult;
     public static Schema $RejectVpcEndpointConnectionsRequest;
@@ -5396,6 +5640,8 @@ final class Schemas
     public static Schema $ResetImageAttributeRequest;
     public static Schema $ResetInstanceAttributeRequest;
     public static Schema $ResetNetworkInterfaceAttributeRequest;
+    public static Schema $ResetSecurityGroupAttributeRequest;
+    public static Schema $ResetSecurityGroupAttributeResult;
     public static Schema $ResetSnapshotAttributeRequest;
     public static Schema $ResourceStatement;
     public static Schema $ResourceStatementRequest;
@@ -5471,12 +5717,23 @@ final class Schemas
     public static Schema $SecondaryInterface;
     public static Schema $SecondaryInterfaceAttachment;
     public static Schema $SecondaryInterfaceIpv4Address;
+    public static Schema $SecondaryInterfaceIpv6Address;
     public static Schema $SecondaryInterfacePrivateIpAddressSpecification;
     public static Schema $SecondaryInterfacePrivateIpAddressSpecificationRequest;
     public static Schema $SecondaryNetwork;
+    public static Schema $SecondaryNetworkAcl;
+    public static Schema $SecondaryNetworkAclAssociation;
+    public static Schema $SecondaryNetworkAclEntry;
+    public static Schema $SecondaryNetworkAclEntryIcmpTypeCode;
+    public static Schema $SecondaryNetworkAclEntryIcmpTypeCodeRequest;
+    public static Schema $SecondaryNetworkAclEntryKeyRequest;
+    public static Schema $SecondaryNetworkAclEntryPortRange;
+    public static Schema $SecondaryNetworkAclEntryPortRangeRequest;
+    public static Schema $SecondaryNetworkAclEntryRequest;
     public static Schema $SecondaryNetworkIpv4CidrBlockAssociation;
     public static Schema $SecondarySubnet;
     public static Schema $SecondarySubnetIpv4CidrBlockAssociation;
+    public static Schema $SecondarySubnetIpv6CidrBlockAssociation;
     public static Schema $SecureBlobAttributeValue;
     public static Schema $SecurityGroup;
     public static Schema $SecurityGroupForVpc;
@@ -5520,6 +5777,8 @@ final class Schemas
     public static Schema $SpotPrice;
     public static Schema $StaleIpPermission;
     public static Schema $StaleSecurityGroup;
+    public static Schema $StandbyVolumeAvailabilityZone;
+    public static Schema $StandbyVolumeAvailabilityZoneRequest;
     public static Schema $StartDeclarativePoliciesReportRequest;
     public static Schema $StartDeclarativePoliciesReportResult;
     public static Schema $StartInstancesRequest;
@@ -5696,10 +5955,32 @@ final class Schemas
     public static Schema $VerifiedAccessTrustProvider;
     public static Schema $VerifiedAccessTrustProviderCondensed;
     public static Schema $VgwTelemetry;
+    public static Schema $VirtualEdgeNetworkGateway;
+    public static Schema $VirtualEdgeNetworkGatewayAllowedAdvertisement;
+    public static Schema $VirtualEdgeNetworkGatewayRoute;
+    public static Schema $VirtualEdgeNetworkGatewayRouteFibEntry;
+    public static Schema $VirtualEdgeNetworkGatewayRouteRequest;
+    public static Schema $VirtualEdgeNetworkGatewayRouteRibEntry;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTable;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableAssociation;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTarget;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTargetRequest;
+    public static Schema $VirtualEdgeNetworkRouteServerPeer;
+    public static Schema $VirtualEdgeNetworkRouteServerPeerBfdConfiguration;
+    public static Schema $VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest;
+    public static Schema $VirtualEdgeNetworkRouteServerPeerBgpOptions;
+    public static Schema $VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest;
     public static Schema $Volume;
     public static Schema $VolumeAttachment;
     public static Schema $VolumeDetail;
+    public static Schema $VolumeFailoverInfo;
     public static Schema $VolumeModification;
+    public static Schema $VolumePlacement;
+    public static Schema $VolumePlacementResponse;
     public static Schema $VolumeRecycleBinInfo;
     public static Schema $VolumeStatusAction;
     public static Schema $VolumeStatusAttachmentStatus;
@@ -5784,6 +6065,8 @@ final class Schemas
     public static Schema $AvailabilityMode;
     public static Schema $AvailabilityZoneOptInStatus;
     public static Schema $AvailabilityZoneState;
+    public static Schema $AwsOrganizationsFeature;
+    public static Schema $AwsOrganizationsFeatureStateValue;
     public static Schema $BandwidthWeightingType;
     public static Schema $BareMetal;
     public static Schema $BatchState;
@@ -5877,6 +6160,7 @@ final class Schemas
     public static Schema $ExcessCapacityTerminationPolicy;
     public static Schema $ExportEnvironment;
     public static Schema $ExportTaskState;
+    public static Schema $FailoverReadiness;
     public static Schema $FastLaunchResourceType;
     public static Schema $FastLaunchStateCode;
     public static Schema $FastSnapshotRestoreStateCode;
@@ -6032,6 +6316,7 @@ final class Schemas
     public static Schema $ManagedBy;
     public static Schema $ManagedResourceDefaultVisibility;
     public static Schema $MarketType;
+    public static Schema $MaxRulesUpdateStatusCode;
     public static Schema $MembershipType;
     public static Schema $MetadataDefaultHttpTokensState;
     public static Schema $Metric;
@@ -6039,6 +6324,7 @@ final class Schemas
     public static Schema $ModifyAvailabilityZoneOptInStatus;
     public static Schema $MonitoringState;
     public static Schema $MoveStatus;
+    public static Schema $MultiAzConfigurationType;
     public static Schema $MulticastSupportValue;
     public static Schema $MultipathResilienceMode;
     public static Schema $MultipathResilienceStatus;
@@ -6087,6 +6373,7 @@ final class Schemas
     public static Schema $RecurringChargeFrequency;
     public static Schema $ReplaceRootVolumeTaskState;
     public static Schema $ReplacementStrategy;
+    public static Schema $ReplicationDataState;
     public static Schema $ReportInstanceReasonCodes;
     public static Schema $ReportState;
     public static Schema $ReportStatusType;
@@ -6121,11 +6408,19 @@ final class Schemas
     public static Schema $Schedule;
     public static Schema $SecondaryInterfaceStatus;
     public static Schema $SecondaryInterfaceType;
+    public static Schema $SecondaryInterfaceVlanMode;
+    public static Schema $SecondaryNetworkAclAddressType;
+    public static Schema $SecondaryNetworkAclAssociationState;
+    public static Schema $SecondaryNetworkAclEntryAction;
+    public static Schema $SecondaryNetworkAclEntryDirection;
+    public static Schema $SecondaryNetworkAclState;
     public static Schema $SecondaryNetworkCidrBlockAssociationState;
     public static Schema $SecondaryNetworkState;
     public static Schema $SecondaryNetworkType;
+    public static Schema $SecondaryNetworkVlanMode;
     public static Schema $SecondarySubnetCidrBlockAssociationState;
     public static Schema $SecondarySubnetState;
+    public static Schema $SecurityGroupAttributeName;
     public static Schema $SecurityGroupReferencingSupportValue;
     public static Schema $SecurityGroupVpcAssociationState;
     public static Schema $SelfServicePortal;
@@ -6205,6 +6500,8 @@ final class Schemas
     public static Schema $TransitGatewayRouteType;
     public static Schema $TransitGatewayState;
     public static Schema $TransportProtocol;
+    public static Schema $TrimOnAttach;
+    public static Schema $TrimState;
     public static Schema $TrustProviderType;
     public static Schema $TunnelInsideIpVersion;
     public static Schema $UnlimitedSupportedInstanceFamily;
@@ -6217,6 +6514,23 @@ final class Schemas
     public static Schema $VerifiedAccessEndpointStatusCode;
     public static Schema $VerifiedAccessEndpointType;
     public static Schema $VerifiedAccessLogDeliveryStatusCode;
+    public static Schema $VirtualEdgeNetworkGatewayAllowedAdvertisementState;
+    public static Schema $VirtualEdgeNetworkGatewayAllowedAdvertisementType;
+    public static Schema $VirtualEdgeNetworkGatewayRouteAnnouncementTarget;
+    public static Schema $VirtualEdgeNetworkGatewayRouteBorderScope;
+    public static Schema $VirtualEdgeNetworkGatewayRouteFilteredReason;
+    public static Schema $VirtualEdgeNetworkGatewayRouteInternetScope;
+    public static Schema $VirtualEdgeNetworkGatewayRouteOrigin;
+    public static Schema $VirtualEdgeNetworkGatewayRouteReachabilityScope;
+    public static Schema $VirtualEdgeNetworkGatewayRouteStatus;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableAddressType;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableAssociationState;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTableState;
+    public static Schema $VirtualEdgeNetworkGatewayRouteTargetType;
+    public static Schema $VirtualEdgeNetworkGatewayState;
+    public static Schema $VirtualEdgeNetworkRouteServerPeerEndpoint;
+    public static Schema $VirtualEdgeNetworkRouteServerPeerLivenessDetection;
+    public static Schema $VirtualEdgeNetworkRouteServerPeerState;
     public static Schema $VirtualizationType;
     public static Schema $VolumeAttachmentState;
     public static Schema $VolumeAttributeName;
@@ -6516,6 +6830,39 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#AcceptTransitGatewayPeeringAttachmentResult$TransitGatewayPeeringAttachment', type: ShapeType::Structure, memberName: 'TransitGatewayPeeringAttachment', memberIndex: 0, members: self::transitGatewayPeeringAttachment()->getMembers(), traits: [0 => 'transitGatewayPeeringAttachment', 27 => 'TransitGatewayPeeringAttachment'], traitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayPeeringAttachment'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayPeeringAttachment'], targetClass: TransitGatewayPeeringAttachment::class)
             ],
             targetClass: AcceptTransitGatewayPeeringAttachmentResult::class
+        );
+    }
+
+    public static function acceptTransitGatewaySseConnectAttachmentRequest(): Schema
+    {
+        if (isset(self::$AcceptTransitGatewaySseConnectAttachmentRequest)) {
+            return self::$AcceptTransitGatewaySseConnectAttachmentRequest;
+        }
+
+        return self::$AcceptTransitGatewaySseConnectAttachmentRequest = new Schema(
+            id: 'com.amazonaws.ec2#AcceptTransitGatewaySseConnectAttachmentRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#AcceptTransitGatewaySseConnectAttachmentRequest$TransitGatewayAttachmentId', type: ShapeType::String_, memberName: 'TransitGatewayAttachmentId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#AcceptTransitGatewaySseConnectAttachmentRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1)
+            ],
+            targetClass: AcceptTransitGatewaySseConnectAttachmentRequest::class
+        );
+    }
+
+    public static function acceptTransitGatewaySseConnectAttachmentResult(): Schema
+    {
+        if (isset(self::$AcceptTransitGatewaySseConnectAttachmentResult)) {
+            return self::$AcceptTransitGatewaySseConnectAttachmentResult;
+        }
+
+        return self::$AcceptTransitGatewaySseConnectAttachmentResult = new Schema(
+            id: 'com.amazonaws.ec2#AcceptTransitGatewaySseConnectAttachmentResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#AcceptTransitGatewaySseConnectAttachmentResult$TransitGatewayAttachment', type: ShapeType::Structure, memberName: 'TransitGatewayAttachment', memberIndex: 0, members: self::transitGatewayAttachment()->getMembers(), traits: [0 => 'transitGatewayAttachment', 27 => 'TransitGatewayAttachment'], traitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayAttachment'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayAttachment'], targetClass: TransitGatewayAttachment::class)
+            ],
+            targetClass: AcceptTransitGatewaySseConnectAttachmentResult::class
         );
     }
 
@@ -12582,7 +12929,7 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#CreateImageRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 5, traits: [0 => 'dryRun', 27 => 'DryRun'], traitsById: ['aws.protocols#ec2QueryName' => 'DryRun'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DryRun']),
                 new Schema(id: 'com.amazonaws.ec2#CreateImageRequest$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 6, traits: [0 => 'description', 27 => 'Description'], traitsById: ['aws.protocols#ec2QueryName' => 'Description'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Description']),
                 new Schema(id: 'com.amazonaws.ec2#CreateImageRequest$NoReboot', type: ShapeType::Boolean, memberName: 'NoReboot', memberIndex: 7, traits: [0 => 'noReboot', 27 => 'NoReboot'], traitsById: ['aws.protocols#ec2QueryName' => 'NoReboot'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoReboot']),
-                new Schema(id: 'com.amazonaws.ec2#CreateImageRequest$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 8, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'BlockDeviceMapping'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'])
+                new Schema(id: 'com.amazonaws.ec2#CreateImageRequest$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 8, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'BlockDeviceMapping'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'])
             ],
             targetClass: CreateImageRequest::class
         );
@@ -14349,6 +14696,114 @@ final class Schemas
         );
     }
 
+    public static function createSecondaryNetworkAclAssociationRequest(): Schema
+    {
+        if (isset(self::$CreateSecondaryNetworkAclAssociationRequest)) {
+            return self::$CreateSecondaryNetworkAclAssociationRequest;
+        }
+
+        return self::$CreateSecondaryNetworkAclAssociationRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationRequest$SecondaryNetworkAclId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationRequest$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 2, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])
+            ],
+            targetClass: CreateSecondaryNetworkAclAssociationRequest::class
+        );
+    }
+
+    public static function createSecondaryNetworkAclAssociationResult(): Schema
+    {
+        if (isset(self::$CreateSecondaryNetworkAclAssociationResult)) {
+            return self::$CreateSecondaryNetworkAclAssociationResult;
+        }
+
+        return self::$CreateSecondaryNetworkAclAssociationResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationResult$SecondaryNetworkAclAssociation', type: ShapeType::Structure, memberName: 'SecondaryNetworkAclAssociation', memberIndex: 0, members: self::secondaryNetworkAclAssociation()->getMembers(), traits: [0 => 'secondaryNetworkAclAssociation', 27 => 'SecondaryNetworkAclAssociation'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociation'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociation'], targetClass: SecondaryNetworkAclAssociation::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclAssociationResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: CreateSecondaryNetworkAclAssociationResult::class
+        );
+    }
+
+    public static function createSecondaryNetworkAclEntriesRequest(): Schema
+    {
+        if (isset(self::$CreateSecondaryNetworkAclEntriesRequest)) {
+            return self::$CreateSecondaryNetworkAclEntriesRequest;
+        }
+
+        return self::$CreateSecondaryNetworkAclEntriesRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesRequest$Entries', type: ShapeType::List_, memberName: 'Entries', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclEntryRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkAclEntryRequest()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkAclEntryRequest::class), traits: [0 => 'Entry', 14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesRequest$SecondaryNetworkAclId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclId', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: CreateSecondaryNetworkAclEntriesRequest::class
+        );
+    }
+
+    public static function createSecondaryNetworkAclEntriesResult(): Schema
+    {
+        if (isset(self::$CreateSecondaryNetworkAclEntriesResult)) {
+            return self::$CreateSecondaryNetworkAclEntriesResult;
+        }
+
+        return self::$CreateSecondaryNetworkAclEntriesResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclEntriesResult$SecondaryNetworkAclEntries', type: ShapeType::List_, memberName: 'SecondaryNetworkAclEntries', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclEntryList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkAclEntry()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkAclEntry::class), traits: [0 => 'secondaryNetworkAclEntrySet', 27 => 'SecondaryNetworkAclEntrySet'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclEntrySet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclEntrySet'])
+            ],
+            targetClass: CreateSecondaryNetworkAclEntriesResult::class
+        );
+    }
+
+    public static function createSecondaryNetworkAclRequest(): Schema
+    {
+        if (isset(self::$CreateSecondaryNetworkAclRequest)) {
+            return self::$CreateSecondaryNetworkAclRequest;
+        }
+
+        return self::$CreateSecondaryNetworkAclRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclRequest$SecondaryNetworkId', type: ShapeType::String_, memberName: 'SecondaryNetworkId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclRequest$AddressType', type: ShapeType::Enum, memberName: 'AddressType', memberIndex: 1, targetClass: SecondaryNetworkAclAddressType::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 2, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])
+            ],
+            targetClass: CreateSecondaryNetworkAclRequest::class
+        );
+    }
+
+    public static function createSecondaryNetworkAclResult(): Schema
+    {
+        if (isset(self::$CreateSecondaryNetworkAclResult)) {
+            return self::$CreateSecondaryNetworkAclResult;
+        }
+
+        return self::$CreateSecondaryNetworkAclResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclResult$SecondaryNetworkAcl', type: ShapeType::Structure, memberName: 'SecondaryNetworkAcl', memberIndex: 0, members: self::secondaryNetworkAcl()->getMembers(), traits: [0 => 'secondaryNetworkAcl', 27 => 'SecondaryNetworkAcl'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAcl'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAcl'], targetClass: SecondaryNetworkAcl::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkAclResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: CreateSecondaryNetworkAclResult::class
+        );
+    }
+
     public static function createSecondaryNetworkRequest(): Schema
     {
         if (isset(self::$CreateSecondaryNetworkRequest)) {
@@ -14359,11 +14814,15 @@ final class Schemas
             id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 0, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$NetworkType', type: ShapeType::Enum, memberName: 'NetworkType', memberIndex: 1, traits: [14 => true], targetClass: SecondaryNetworkType::class),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 2, traits: [19 => true]),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 3),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$NetworkType', type: ShapeType::Enum, memberName: 'NetworkType', memberIndex: 0, traits: [14 => true], targetClass: SecondaryNetworkType::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$VlanMode', type: ShapeType::Enum, memberName: 'VlanMode', memberIndex: 4, targetClass: SecondaryNetworkVlanMode::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification']),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 7),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondaryNetworkRequest$DefaultNativeVlan', type: ShapeType::Integer, memberName: 'DefaultNativeVlan', memberIndex: 8)
             ],
             targetClass: CreateSecondaryNetworkRequest::class
         );
@@ -14396,13 +14855,14 @@ final class Schemas
             id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 0, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$SecondaryNetworkId', type: ShapeType::String_, memberName: 'SecondaryNetworkId', memberIndex: 1, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 2, traits: [19 => true]),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 3),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 4),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 5),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 6, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$SecondaryNetworkId', type: ShapeType::String_, memberName: 'SecondaryNetworkId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 6, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification']),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecondarySubnetRequest$Ipv6CidrBlock', type: ShapeType::String_, memberName: 'Ipv6CidrBlock', memberIndex: 7)
             ],
             targetClass: CreateSecondarySubnetRequest::class
         );
@@ -14439,7 +14899,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupRequest$GroupName', type: ShapeType::String_, memberName: 'GroupName', memberIndex: 1, traits: [14 => true]),
                 new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupRequest$VpcId', type: ShapeType::String_, memberName: 'VpcId', memberIndex: 2),
                 new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification']),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 4, traits: [0 => 'dryRun', 27 => 'DryRun'], traitsById: ['aws.protocols#ec2QueryName' => 'DryRun'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DryRun'])
+                new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupRequest$MaxRules', type: ShapeType::Integer, memberName: 'MaxRules', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 5, traits: [0 => 'dryRun', 27 => 'DryRun'], traitsById: ['aws.protocols#ec2QueryName' => 'DryRun'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DryRun'])
             ],
             targetClass: CreateSecurityGroupRequest::class
         );
@@ -14457,7 +14918,8 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupResult$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 0, traits: [0 => 'groupId', 27 => 'GroupId'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupId']),
                 new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupResult$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']),
-                new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupResult$SecurityGroupArn', type: ShapeType::String_, memberName: 'SecurityGroupArn', memberIndex: 2, traits: [0 => 'securityGroupArn', 27 => 'SecurityGroupArn'], traitsById: ['aws.protocols#ec2QueryName' => 'SecurityGroupArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecurityGroupArn'])
+                new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupResult$SecurityGroupArn', type: ShapeType::String_, memberName: 'SecurityGroupArn', memberIndex: 2, traits: [0 => 'securityGroupArn', 27 => 'SecurityGroupArn'], traitsById: ['aws.protocols#ec2QueryName' => 'SecurityGroupArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecurityGroupArn']),
+                new Schema(id: 'com.amazonaws.ec2#CreateSecurityGroupResult$MaxRules', type: ShapeType::Integer, memberName: 'MaxRules', memberIndex: 3, traits: [0 => 'maxRules', 27 => 'MaxRules'], traitsById: ['aws.protocols#ec2QueryName' => 'MaxRules'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MaxRules'])
             ],
             targetClass: CreateSecurityGroupResult::class
         );
@@ -15793,6 +16255,231 @@ final class Schemas
         );
     }
 
+    public static function createVirtualEdgeNetworkGatewayAllowedAdvertisementRequest(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)) {
+            return self::$CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$VirtualEdgeNetworkGatewayId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$IpamPoolId', type: ShapeType::String_, memberName: 'IpamPoolId', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv4NetmaskLength', type: ShapeType::Integer, memberName: 'Ipv4NetmaskLength', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv6CidrBlock', type: ShapeType::String_, memberName: 'Ipv6CidrBlock', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv6NetmaskLength', type: ShapeType::Integer, memberName: 'Ipv6NetmaskLength', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Types', type: ShapeType::List_, memberName: 'Types', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisementType::class), traits: [0 => 'Type'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayAllowedAdvertisementResult(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult)) {
+            return self::$CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult$VirtualEdgeNetworkGatewayAllowedAdvertisement', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGatewayAllowedAdvertisement', memberIndex: 0, members: self::virtualEdgeNetworkGatewayAllowedAdvertisement()->getMembers(), traits: [0 => 'virtualEdgeNetworkGatewayAllowedAdvertisement', 27 => 'VirtualEdgeNetworkGatewayAllowedAdvertisement'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayAllowedAdvertisement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayAllowedAdvertisement'], targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisement::class)
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayRequest(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayRequest)) {
+            return self::$CreateVirtualEdgeNetworkGatewayRequest;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRequest$SecondaryNetworkId', type: ShapeType::String_, memberName: 'SecondaryNetworkId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayRequest::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayResult(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayResult)) {
+            return self::$CreateVirtualEdgeNetworkGatewayResult;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayResult$VirtualEdgeNetworkGateway', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGateway', memberIndex: 0, members: self::virtualEdgeNetworkGateway()->getMembers(), traits: [0 => 'virtualEdgeNetworkGateway', 27 => 'VirtualEdgeNetworkGateway'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGateway'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGateway'], targetClass: VirtualEdgeNetworkGateway::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayResult::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayRouteTableAssociationRequest(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest)) {
+            return self::$CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 1, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$BgpOptions', type: ShapeType::Structure, memberName: 'BgpOptions', memberIndex: 2, members: self::virtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest()->getMembers(), targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 3, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayRouteTableAssociationResult(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult)) {
+            return self::$CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult$VirtualEdgeNetworkGatewayRouteTableAssociation', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGatewayRouteTableAssociation', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTableAssociation()->getMembers(), traits: [0 => 'virtualEdgeNetworkGatewayRouteTableAssociation', 27 => 'VirtualEdgeNetworkGatewayRouteTableAssociation'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociation'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociation'], targetClass: VirtualEdgeNetworkGatewayRouteTableAssociation::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayRouteTableRequest(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayRouteTableRequest)) {
+            return self::$CreateVirtualEdgeNetworkGatewayRouteTableRequest;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayRouteTableRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableRequest$VirtualEdgeNetworkGatewayId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableRequest$AddressType', type: ShapeType::Enum, memberName: 'AddressType', memberIndex: 2, targetClass: VirtualEdgeNetworkGatewayRouteTableAddressType::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayRouteTableRequest::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayRouteTableResult(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayRouteTableResult)) {
+            return self::$CreateVirtualEdgeNetworkGatewayRouteTableResult;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayRouteTableResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableResult$VirtualEdgeNetworkGatewayRouteTable', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGatewayRouteTable', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTable()->getMembers(), traits: [0 => 'virtualEdgeNetworkGatewayRouteTable', 27 => 'VirtualEdgeNetworkGatewayRouteTable'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTable'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTable'], targetClass: VirtualEdgeNetworkGatewayRouteTable::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRouteTableResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayRouteTableResult::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayRoutesRequest(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayRoutesRequest)) {
+            return self::$CreateVirtualEdgeNetworkGatewayRoutesRequest;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayRoutesRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutesRequest$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutesRequest$Routes', type: ShapeType::List_, memberName: 'Routes', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteRequest()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteRequest::class), traits: [0 => 'Route', 14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayRoutesRequest::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkGatewayRoutesResult(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkGatewayRoutesResult)) {
+            return self::$CreateVirtualEdgeNetworkGatewayRoutesResult;
+        }
+
+        return self::$CreateVirtualEdgeNetworkGatewayRoutesResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkGatewayRoutesResult$VirtualEdgeNetworkGatewayRoutes', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRoutes', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRoute()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRoute::class), traits: [0 => 'virtualEdgeNetworkGatewayRouteSet', 27 => 'VirtualEdgeNetworkGatewayRouteSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkGatewayRoutesResult::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkRouteServerPeerRequest(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkRouteServerPeerRequest)) {
+            return self::$CreateVirtualEdgeNetworkRouteServerPeerRequest;
+        }
+
+        return self::$CreateVirtualEdgeNetworkRouteServerPeerRequest = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$AmazonSideAsn', type: ShapeType::Long, memberName: 'AmazonSideAsn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$BgpOptions', type: ShapeType::Structure, memberName: 'BgpOptions', memberIndex: 1, members: self::virtualEdgeNetworkRouteServerPeerBgpOptionsRequest()->getMembers(), traits: [14 => true], targetClass: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 2, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 3, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$Ipv4PeerAddressRange', type: ShapeType::String_, memberName: 'Ipv4PeerAddressRange', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$Ipv6PeerAddressRange', type: ShapeType::String_, memberName: 'Ipv6PeerAddressRange', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification']),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerRequest$RouteServerEndpoint', type: ShapeType::Enum, memberName: 'RouteServerEndpoint', memberIndex: 8, targetClass: VirtualEdgeNetworkRouteServerPeerEndpoint::class)
+            ],
+            targetClass: CreateVirtualEdgeNetworkRouteServerPeerRequest::class
+        );
+    }
+
+    public static function createVirtualEdgeNetworkRouteServerPeerResult(): Schema
+    {
+        if (isset(self::$CreateVirtualEdgeNetworkRouteServerPeerResult)) {
+            return self::$CreateVirtualEdgeNetworkRouteServerPeerResult;
+        }
+
+        return self::$CreateVirtualEdgeNetworkRouteServerPeerResult = new Schema(
+            id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerResult$VirtualEdgeNetworkRouteServerPeer', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkRouteServerPeer', memberIndex: 0, members: self::virtualEdgeNetworkRouteServerPeer()->getMembers(), traits: [0 => 'virtualEdgeNetworkRouteServerPeer', 27 => 'VirtualEdgeNetworkRouteServerPeer'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeer'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeer'], targetClass: VirtualEdgeNetworkRouteServerPeer::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVirtualEdgeNetworkRouteServerPeerResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: CreateVirtualEdgeNetworkRouteServerPeerResult::class
+        );
+    }
+
     public static function createVolumePermission(): Schema
     {
         if (isset(self::$CreateVolumePermission)) {
@@ -15850,9 +16537,12 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$MultiAttachEnabled', type: ShapeType::Boolean, memberName: 'MultiAttachEnabled', memberIndex: 10),
                 new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$Throughput', type: ShapeType::Integer, memberName: 'Throughput', memberIndex: 11),
                 new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 12, traits: [19 => true]),
-                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$VolumeInitializationRate', type: ShapeType::Integer, memberName: 'VolumeInitializationRate', memberIndex: 13),
-                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 14, members: self::operatorRequest()->getMembers(), targetClass: OperatorRequest::class),
-                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 15, traits: [0 => 'dryRun', 27 => 'DryRun'], traitsById: ['aws.protocols#ec2QueryName' => 'DryRun'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DryRun'])
+                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$VolumePlacement', type: ShapeType::Structure, memberName: 'VolumePlacement', memberIndex: 13, members: self::volumePlacement()->getMembers(), targetClass: VolumePlacement::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$VolumeInitializationRate', type: ShapeType::Integer, memberName: 'VolumeInitializationRate', memberIndex: 14),
+                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 15, members: self::operatorRequest()->getMembers(), targetClass: OperatorRequest::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 16, members: self::multiAvailabilityZoneVolumeConfigurationRequest()->getMembers(), targetClass: MultiAvailabilityZoneVolumeConfigurationRequest::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$TrimOnAttach', type: ShapeType::Enum, memberName: 'TrimOnAttach', memberIndex: 17, targetClass: TrimOnAttach::class),
+                new Schema(id: 'com.amazonaws.ec2#CreateVolumeRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 18, traits: [0 => 'dryRun', 27 => 'DryRun'], traitsById: ['aws.protocols#ec2QueryName' => 'DryRun'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DryRun'])
             ],
             targetClass: CreateVolumeRequest::class
         );
@@ -18344,6 +19034,110 @@ final class Schemas
         );
     }
 
+    public static function deleteSecondaryNetworkAclAssociationRequest(): Schema
+    {
+        if (isset(self::$DeleteSecondaryNetworkAclAssociationRequest)) {
+            return self::$DeleteSecondaryNetworkAclAssociationRequest;
+        }
+
+        return self::$DeleteSecondaryNetworkAclAssociationRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociationRequest$SecondaryNetworkAclAssociationId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclAssociationId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociationRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociationRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: DeleteSecondaryNetworkAclAssociationRequest::class
+        );
+    }
+
+    public static function deleteSecondaryNetworkAclAssociationResult(): Schema
+    {
+        if (isset(self::$DeleteSecondaryNetworkAclAssociationResult)) {
+            return self::$DeleteSecondaryNetworkAclAssociationResult;
+        }
+
+        return self::$DeleteSecondaryNetworkAclAssociationResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociationResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociationResult$SecondaryNetworkAclAssociation', type: ShapeType::Structure, memberName: 'SecondaryNetworkAclAssociation', memberIndex: 0, members: self::secondaryNetworkAclAssociation()->getMembers(), traits: [0 => 'secondaryNetworkAclAssociation', 27 => 'SecondaryNetworkAclAssociation'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociation'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociation'], targetClass: SecondaryNetworkAclAssociation::class),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclAssociationResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: DeleteSecondaryNetworkAclAssociationResult::class
+        );
+    }
+
+    public static function deleteSecondaryNetworkAclEntriesRequest(): Schema
+    {
+        if (isset(self::$DeleteSecondaryNetworkAclEntriesRequest)) {
+            return self::$DeleteSecondaryNetworkAclEntriesRequest;
+        }
+
+        return self::$DeleteSecondaryNetworkAclEntriesRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclEntriesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclEntriesRequest$SecondaryNetworkAclId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclEntriesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclEntriesRequest$Entries', type: ShapeType::List_, memberName: 'Entries', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclEntryKeyRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryKeyRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkAclEntryKeyRequest()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkAclEntryKeyRequest::class), traits: [0 => 'Entry'])
+            ],
+            targetClass: DeleteSecondaryNetworkAclEntriesRequest::class
+        );
+    }
+
+    public static function deleteSecondaryNetworkAclEntriesResult(): Schema
+    {
+        if (isset(self::$DeleteSecondaryNetworkAclEntriesResult)) {
+            return self::$DeleteSecondaryNetworkAclEntriesResult;
+        }
+
+        return self::$DeleteSecondaryNetworkAclEntriesResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclEntriesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclEntriesResult$SecondaryNetworkAclEntries', type: ShapeType::List_, memberName: 'SecondaryNetworkAclEntries', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclEntryList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkAclEntry()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkAclEntry::class), traits: [0 => 'secondaryNetworkAclEntrySet', 27 => 'SecondaryNetworkAclEntrySet'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclEntrySet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclEntrySet'])
+            ],
+            targetClass: DeleteSecondaryNetworkAclEntriesResult::class
+        );
+    }
+
+    public static function deleteSecondaryNetworkAclRequest(): Schema
+    {
+        if (isset(self::$DeleteSecondaryNetworkAclRequest)) {
+            return self::$DeleteSecondaryNetworkAclRequest;
+        }
+
+        return self::$DeleteSecondaryNetworkAclRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclRequest$SecondaryNetworkAclId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: DeleteSecondaryNetworkAclRequest::class
+        );
+    }
+
+    public static function deleteSecondaryNetworkAclResult(): Schema
+    {
+        if (isset(self::$DeleteSecondaryNetworkAclResult)) {
+            return self::$DeleteSecondaryNetworkAclResult;
+        }
+
+        return self::$DeleteSecondaryNetworkAclResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclResult$SecondaryNetworkAcl', type: ShapeType::Structure, memberName: 'SecondaryNetworkAcl', memberIndex: 0, members: self::secondaryNetworkAcl()->getMembers(), traits: [0 => 'secondaryNetworkAcl', 27 => 'SecondaryNetworkAcl'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAcl'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAcl'], targetClass: SecondaryNetworkAcl::class),
+                new Schema(id: 'com.amazonaws.ec2#DeleteSecondaryNetworkAclResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: DeleteSecondaryNetworkAclResult::class
+        );
+    }
+
     public static function deleteSecondaryNetworkRequest(): Schema
     {
         if (isset(self::$DeleteSecondaryNetworkRequest)) {
@@ -19364,6 +20158,216 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#DeleteVerifiedAccessTrustProviderResult$VerifiedAccessTrustProvider', type: ShapeType::Structure, memberName: 'VerifiedAccessTrustProvider', memberIndex: 0, members: self::verifiedAccessTrustProvider()->getMembers(), traits: [0 => 'verifiedAccessTrustProvider', 27 => 'VerifiedAccessTrustProvider'], traitsById: ['aws.protocols#ec2QueryName' => 'VerifiedAccessTrustProvider'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VerifiedAccessTrustProvider'], targetClass: VerifiedAccessTrustProvider::class)
             ],
             targetClass: DeleteVerifiedAccessTrustProviderResult::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$VirtualEdgeNetworkGatewayId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$Ipv6CidrBlock', type: ShapeType::String_, memberName: 'Ipv6CidrBlock', memberIndex: 3)
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult$VirtualEdgeNetworkGatewayAllowedAdvertisement', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGatewayAllowedAdvertisement', memberIndex: 0, members: self::virtualEdgeNetworkGatewayAllowedAdvertisement()->getMembers(), traits: [0 => 'virtualEdgeNetworkGatewayAllowedAdvertisement', 27 => 'VirtualEdgeNetworkGatewayAllowedAdvertisement'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayAllowedAdvertisement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayAllowedAdvertisement'], targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisement::class)
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayRequest(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayRequest)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayRequest;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRequest$VirtualEdgeNetworkGatewayId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayRequest::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayResult(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayResult)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayResult;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayResult$VirtualEdgeNetworkGateway', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGateway', memberIndex: 0, members: self::virtualEdgeNetworkGateway()->getMembers(), traits: [0 => 'virtualEdgeNetworkGateway', 27 => 'VirtualEdgeNetworkGateway'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGateway'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGateway'], targetClass: VirtualEdgeNetworkGateway::class),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayResult::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest$VirtualEdgeNetworkGatewayRouteTableAssociationId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableAssociationId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayRouteTableAssociationResult(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult$VirtualEdgeNetworkGatewayRouteTableAssociation', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGatewayRouteTableAssociation', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTableAssociation()->getMembers(), traits: [0 => 'virtualEdgeNetworkGatewayRouteTableAssociation', 27 => 'VirtualEdgeNetworkGatewayRouteTableAssociation'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociation'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociation'], targetClass: VirtualEdgeNetworkGatewayRouteTableAssociation::class),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayRouteTableRequest(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayRouteTableRequest)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayRouteTableRequest;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayRouteTableRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableRequest$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayRouteTableRequest::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayRouteTableResult(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayRouteTableResult)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayRouteTableResult;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayRouteTableResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableResult$VirtualEdgeNetworkGatewayRouteTable', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkGatewayRouteTable', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTable()->getMembers(), traits: [0 => 'virtualEdgeNetworkGatewayRouteTable', 27 => 'VirtualEdgeNetworkGatewayRouteTable'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTable'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTable'], targetClass: VirtualEdgeNetworkGatewayRouteTable::class),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRouteTableResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayRouteTableResult::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayRoutesRequest(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayRoutesRequest)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayRoutesRequest;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayRoutesRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesRequest$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesRequest$Ipv4DestinationCidrBlocks', type: ShapeType::List_, memberName: 'Ipv4DestinationCidrBlocks', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayDestinationCidrBlockList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayDestinationCidrBlockList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'Ipv4DestinationCidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesRequest$Ipv6DestinationCidrBlocks', type: ShapeType::List_, memberName: 'Ipv6DestinationCidrBlocks', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayDestinationCidrBlockList$member'], traits: [0 => 'Ipv6DestinationCidrBlock'])
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayRoutesRequest::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkGatewayRoutesResult(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkGatewayRoutesResult)) {
+            return self::$DeleteVirtualEdgeNetworkGatewayRoutesResult;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkGatewayRoutesResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkGatewayRoutesResult$VirtualEdgeNetworkGatewayRoutes', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRoutes', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRoute()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRoute::class), traits: [0 => 'virtualEdgeNetworkGatewayRouteSet', 27 => 'VirtualEdgeNetworkGatewayRouteSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet'])
+            ],
+            targetClass: DeleteVirtualEdgeNetworkGatewayRoutesResult::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkRouteServerPeerRequest(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkRouteServerPeerRequest)) {
+            return self::$DeleteVirtualEdgeNetworkRouteServerPeerRequest;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkRouteServerPeerRequest = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerRequest$VirtualEdgeNetworkRouteServerPeerId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkRouteServerPeerId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerRequest$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [19 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: DeleteVirtualEdgeNetworkRouteServerPeerRequest::class
+        );
+    }
+
+    public static function deleteVirtualEdgeNetworkRouteServerPeerResult(): Schema
+    {
+        if (isset(self::$DeleteVirtualEdgeNetworkRouteServerPeerResult)) {
+            return self::$DeleteVirtualEdgeNetworkRouteServerPeerResult;
+        }
+
+        return self::$DeleteVirtualEdgeNetworkRouteServerPeerResult = new Schema(
+            id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerResult$VirtualEdgeNetworkRouteServerPeer', type: ShapeType::Structure, memberName: 'VirtualEdgeNetworkRouteServerPeer', memberIndex: 0, members: self::virtualEdgeNetworkRouteServerPeer()->getMembers(), traits: [0 => 'virtualEdgeNetworkRouteServerPeer', 27 => 'VirtualEdgeNetworkRouteServerPeer'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeer'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeer'], targetClass: VirtualEdgeNetworkRouteServerPeer::class),
+                new Schema(id: 'com.amazonaws.ec2#DeleteVirtualEdgeNetworkRouteServerPeerResult$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 1, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'])
+            ],
+            targetClass: DeleteVirtualEdgeNetworkRouteServerPeerResult::class
         );
     }
 
@@ -24972,6 +25976,116 @@ final class Schemas
         );
     }
 
+    public static function describeSecondaryNetworkAclAssociationsRequest(): Schema
+    {
+        if (isset(self::$DescribeSecondaryNetworkAclAssociationsRequest)) {
+            return self::$DescribeSecondaryNetworkAclAssociationsRequest;
+        }
+
+        return self::$DescribeSecondaryNetworkAclAssociationsRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsRequest$SecondaryNetworkAclAssociationIds', type: ShapeType::List_, memberName: 'SecondaryNetworkAclAssociationIds', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclAssociationIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociationIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'SecondaryNetworkAclAssociationId'])
+            ],
+            targetClass: DescribeSecondaryNetworkAclAssociationsRequest::class
+        );
+    }
+
+    public static function describeSecondaryNetworkAclAssociationsResult(): Schema
+    {
+        if (isset(self::$DescribeSecondaryNetworkAclAssociationsResult)) {
+            return self::$DescribeSecondaryNetworkAclAssociationsResult;
+        }
+
+        return self::$DescribeSecondaryNetworkAclAssociationsResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsResult$SecondaryNetworkAclAssociations', type: ShapeType::List_, memberName: 'SecondaryNetworkAclAssociations', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclAssociationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkAclAssociation()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkAclAssociation::class), traits: [0 => 'secondaryNetworkAclAssociationSet', 27 => 'SecondaryNetworkAclAssociationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociationSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclAssociationsResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeSecondaryNetworkAclAssociationsResult::class
+        );
+    }
+
+    public static function describeSecondaryNetworkAclEntriesRequest(): Schema
+    {
+        if (isset(self::$DescribeSecondaryNetworkAclEntriesRequest)) {
+            return self::$DescribeSecondaryNetworkAclEntriesRequest;
+        }
+
+        return self::$DescribeSecondaryNetworkAclEntriesRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3)
+            ],
+            targetClass: DescribeSecondaryNetworkAclEntriesRequest::class
+        );
+    }
+
+    public static function describeSecondaryNetworkAclEntriesResult(): Schema
+    {
+        if (isset(self::$DescribeSecondaryNetworkAclEntriesResult)) {
+            return self::$DescribeSecondaryNetworkAclEntriesResult;
+        }
+
+        return self::$DescribeSecondaryNetworkAclEntriesResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesResult$SecondaryNetworkAclEntries', type: ShapeType::List_, memberName: 'SecondaryNetworkAclEntries', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclEntryList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkAclEntry()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkAclEntry::class), traits: [0 => 'secondaryNetworkAclEntrySet', 27 => 'SecondaryNetworkAclEntrySet'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclEntrySet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclEntrySet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclEntriesResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeSecondaryNetworkAclEntriesResult::class
+        );
+    }
+
+    public static function describeSecondaryNetworkAclsRequest(): Schema
+    {
+        if (isset(self::$DescribeSecondaryNetworkAclsRequest)) {
+            return self::$DescribeSecondaryNetworkAclsRequest;
+        }
+
+        return self::$DescribeSecondaryNetworkAclsRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsRequest$SecondaryNetworkAclIds', type: ShapeType::List_, memberName: 'SecondaryNetworkAclIds', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'SecondaryNetworkAclId'])
+            ],
+            targetClass: DescribeSecondaryNetworkAclsRequest::class
+        );
+    }
+
+    public static function describeSecondaryNetworkAclsResult(): Schema
+    {
+        if (isset(self::$DescribeSecondaryNetworkAclsResult)) {
+            return self::$DescribeSecondaryNetworkAclsResult;
+        }
+
+        return self::$DescribeSecondaryNetworkAclsResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsResult$SecondaryNetworkAcls', type: ShapeType::List_, memberName: 'SecondaryNetworkAcls', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkAclList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkAcl()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkAcl::class), traits: [0 => 'secondaryNetworkAclSet', 27 => 'SecondaryNetworkAclSet'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSecondaryNetworkAclsResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeSecondaryNetworkAclsResult::class
+        );
+    }
+
     public static function describeSecondaryNetworksRequest(): Schema
     {
         if (isset(self::$DescribeSecondaryNetworksRequest)) {
@@ -25514,7 +26628,7 @@ final class Schemas
             id: 'com.amazonaws.ec2#DescribeSpotInstanceRequestsResult',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.ec2#DescribeSpotInstanceRequestsResult$SpotInstanceRequests', type: ShapeType::List_, memberName: 'SpotInstanceRequests', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotInstanceRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotInstanceRequest()->getMembers(), traits: [0 => 'item'], targetClass: SpotInstanceRequest::class), traits: [0 => 'spotInstanceRequestSet', 27 => 'SpotInstanceRequestSet'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeSpotInstanceRequestsResult$SpotInstanceRequests', type: ShapeType::List_, memberName: 'SpotInstanceRequests', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotInstanceRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ActualBlockHourlyPrice', type: ShapeType::String_, memberName: 'ActualBlockHourlyPrice', memberIndex: 0, traits: [0 => 'actualBlockHourlyPrice', 27 => 'ActualBlockHourlyPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'ActualBlockHourlyPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ActualBlockHourlyPrice']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$AvailabilityZoneGroup', type: ShapeType::String_, memberName: 'AvailabilityZoneGroup', memberIndex: 1, traits: [0 => 'availabilityZoneGroup', 27 => 'AvailabilityZoneGroup'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneGroup'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneGroup']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$BlockDurationMinutes', type: ShapeType::Integer, memberName: 'BlockDurationMinutes', memberIndex: 2, traits: [0 => 'blockDurationMinutes', 27 => 'BlockDurationMinutes'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDurationMinutes'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDurationMinutes']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$CreateTime', type: ShapeType::Timestamp, memberName: 'CreateTime', memberIndex: 3, traits: [0 => 'createTime', 27 => 'CreateTime'], traitsById: ['aws.protocols#ec2QueryName' => 'CreateTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreateTime']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Fault', type: ShapeType::Structure, memberName: 'Fault', memberIndex: 4, traits: [0 => 'fault', 27 => 'Fault'], traitsById: ['aws.protocols#ec2QueryName' => 'Fault'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Fault'], targetClass: SpotInstanceStateFault::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 5, traits: [0 => 'instanceId', 27 => 'InstanceId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceId']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchGroup', type: ShapeType::String_, memberName: 'LaunchGroup', memberIndex: 6, traits: [0 => 'launchGroup', 27 => 'LaunchGroup'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchGroup'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchGroup']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchSpecification', type: ShapeType::Structure, memberName: 'LaunchSpecification', memberIndex: 7, traits: [0 => 'launchSpecification', 27 => 'LaunchSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], targetClass: LaunchSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchedAvailabilityZone', type: ShapeType::String_, memberName: 'LaunchedAvailabilityZone', memberIndex: 8, traits: [0 => 'launchedAvailabilityZone', 27 => 'LaunchedAvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZone']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchedAvailabilityZoneId', type: ShapeType::String_, memberName: 'LaunchedAvailabilityZoneId', memberIndex: 9, traits: [0 => 'launchedAvailabilityZoneId', 27 => 'LaunchedAvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZoneId']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ProductDescription', type: ShapeType::Enum, memberName: 'ProductDescription', memberIndex: 10, traits: [0 => 'productDescription', 27 => 'ProductDescription'], traitsById: ['aws.protocols#ec2QueryName' => 'ProductDescription'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ProductDescription'], targetClass: RIProductDescription::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$SpotInstanceRequestId', type: ShapeType::String_, memberName: 'SpotInstanceRequestId', memberIndex: 11, traits: [0 => 'spotInstanceRequestId', 27 => 'SpotInstanceRequestId'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestId']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 13, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SpotInstanceState::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Status', type: ShapeType::Structure, memberName: 'Status', memberIndex: 14, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: SpotInstanceStatus::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 15, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 16, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'], targetClass: SpotInstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ValidFrom', type: ShapeType::Timestamp, memberName: 'ValidFrom', memberIndex: 17, traits: [0 => 'validFrom', 27 => 'ValidFrom'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ValidUntil', type: ShapeType::Timestamp, memberName: 'ValidUntil', memberIndex: 18, traits: [0 => 'validUntil', 27 => 'ValidUntil'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$InstanceInterruptionBehavior', type: ShapeType::Enum, memberName: 'InstanceInterruptionBehavior', memberIndex: 19, traits: [0 => 'instanceInterruptionBehavior', 27 => 'InstanceInterruptionBehavior'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], targetClass: InstanceInterruptionBehavior::class)], traits: [0 => 'item'], targetClass: SpotInstanceRequest::class), traits: [0 => 'spotInstanceRequestSet', 27 => 'SpotInstanceRequestSet'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet']),
                 new Schema(id: 'com.amazonaws.ec2#DescribeSpotInstanceRequestsResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
             ],
             targetClass: DescribeSpotInstanceRequestsResult::class
@@ -26524,6 +27638,300 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#DescribeVerifiedAccessTrustProvidersResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
             ],
             targetClass: DescribeVerifiedAccessTrustProvidersResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$VirtualEdgeNetworkGatewayAllowedAdvertisements', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayAllowedAdvertisements', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayAllowedAdvertisement()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisement::class), traits: [0 => 'virtualEdgeNetworkGatewayAllowedAdvertisementSet', 27 => 'VirtualEdgeNetworkGatewayAllowedAdvertisementSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayAllowedAdvertisementSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayAllowedAdvertisementSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$VirtualEdgeNetworkGatewayRouteTableAssociationIds', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRouteTableAssociationIds', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'VirtualEdgeNetworkGatewayRouteTableAssociationId']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 4)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTableAssociationsResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$VirtualEdgeNetworkGatewayRouteTableAssociations', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRouteTableAssociations', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTableAssociation()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteTableAssociation::class), traits: [0 => 'virtualEdgeNetworkGatewayRouteTableAssociationSet', 27 => 'VirtualEdgeNetworkGatewayRouteTableAssociationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociationSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTableFibRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 4)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTableFibResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTableFibResult)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTableFibResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTableFibResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$VirtualEdgeNetworkGatewayRoutes', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRoutes', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntryList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntryList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteFibEntry()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteFibEntry::class), traits: [0 => 'virtualEdgeNetworkGatewayRouteSet', 27 => 'VirtualEdgeNetworkGatewayRouteSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTableFibResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTableRibRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 4)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTableRibResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTableRibResult)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTableRibResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTableRibResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$VirtualEdgeNetworkGatewayRoutes', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRoutes', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntryList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntryList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteRibEntry()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteRibEntry::class), traits: [0 => 'virtualEdgeNetworkGatewayRouteSet', 27 => 'VirtualEdgeNetworkGatewayRouteSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTableRibResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTablesRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTablesRequest)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTablesRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTablesRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$VirtualEdgeNetworkGatewayRouteTableIds', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRouteTableIds', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'VirtualEdgeNetworkGatewayRouteTableId']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 4)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTablesRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRouteTablesResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRouteTablesResult)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRouteTablesResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRouteTablesResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesResult$VirtualEdgeNetworkGatewayRouteTables', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRouteTables', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTable()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteTable::class), traits: [0 => 'virtualEdgeNetworkGatewayRouteTableSet', 27 => 'VirtualEdgeNetworkGatewayRouteTableSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRouteTablesResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRouteTablesResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRoutesRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRoutesRequest)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRoutesRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRoutesRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 3)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRoutesRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewayRoutesResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewayRoutesResult)) {
+            return self::$DescribeVirtualEdgeNetworkGatewayRoutesResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewayRoutesResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesResult$VirtualEdgeNetworkGatewayRoutes', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayRoutes', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRoute()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRoute::class), traits: [0 => 'virtualEdgeNetworkGatewayRouteSet', 27 => 'VirtualEdgeNetworkGatewayRouteSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewayRoutesResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewayRoutesResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewaysRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewaysRequest)) {
+            return self::$DescribeVirtualEdgeNetworkGatewaysRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewaysRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysRequest$VirtualEdgeNetworkGatewayIds', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGatewayIds', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'VirtualEdgeNetworkGatewayId']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 4)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewaysRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkGatewaysResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkGatewaysResult)) {
+            return self::$DescribeVirtualEdgeNetworkGatewaysResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkGatewaysResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysResult$VirtualEdgeNetworkGateways', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkGateways', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGateway()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGateway::class), traits: [0 => 'virtualEdgeNetworkGatewaySet', 27 => 'VirtualEdgeNetworkGatewaySet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewaySet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewaySet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkGatewaysResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkGatewaysResult::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkRouteServerPeersRequest(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkRouteServerPeersRequest)) {
+            return self::$DescribeVirtualEdgeNetworkRouteServerPeersRequest;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkRouteServerPeersRequest = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersRequest$VirtualEdgeNetworkRouteServerPeerIds', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkRouteServerPeerIds', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'VirtualEdgeNetworkRouteServerPeerId']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersRequest$Filters', type: ShapeType::List_, memberName: 'Filters', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FilterList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FilterList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::filter()->getMembers(), traits: [0 => 'Filter'], targetClass: Filter::class), traits: [0 => 'Filter']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersRequest$MaxResults', type: ShapeType::Integer, memberName: 'MaxResults', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersRequest$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 4)
+            ],
+            targetClass: DescribeVirtualEdgeNetworkRouteServerPeersRequest::class
+        );
+    }
+
+    public static function describeVirtualEdgeNetworkRouteServerPeersResult(): Schema
+    {
+        if (isset(self::$DescribeVirtualEdgeNetworkRouteServerPeersResult)) {
+            return self::$DescribeVirtualEdgeNetworkRouteServerPeersResult;
+        }
+
+        return self::$DescribeVirtualEdgeNetworkRouteServerPeersResult = new Schema(
+            id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersResult$VirtualEdgeNetworkRouteServerPeers', type: ShapeType::List_, memberName: 'VirtualEdgeNetworkRouteServerPeers', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkRouteServerPeer()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkRouteServerPeer::class), traits: [0 => 'virtualEdgeNetworkRouteServerPeerSet', 27 => 'VirtualEdgeNetworkRouteServerPeerSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeerSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeerSet']),
+                new Schema(id: 'com.amazonaws.ec2#DescribeVirtualEdgeNetworkRouteServerPeersResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
+            ],
+            targetClass: DescribeVirtualEdgeNetworkRouteServerPeersResult::class
         );
     }
 
@@ -27812,6 +29220,71 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#DisableAwsNetworkPerformanceMetricSubscriptionResult$Output', type: ShapeType::Boolean, memberName: 'Output', memberIndex: 0, traits: [0 => 'output', 27 => 'Output'], traitsById: ['aws.protocols#ec2QueryName' => 'Output'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Output'])
             ],
             targetClass: DisableAwsNetworkPerformanceMetricSubscriptionResult::class
+        );
+    }
+
+    public static function disableAwsOrganizationsFeatureRequest(): Schema
+    {
+        if (isset(self::$DisableAwsOrganizationsFeatureRequest)) {
+            return self::$DisableAwsOrganizationsFeatureRequest;
+        }
+
+        return self::$DisableAwsOrganizationsFeatureRequest = new Schema(
+            id: 'com.amazonaws.ec2#DisableAwsOrganizationsFeatureRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DisableAwsOrganizationsFeatureRequest$Feature', type: ShapeType::Enum, memberName: 'Feature', memberIndex: 0, traits: [14 => true], targetClass: AwsOrganizationsFeature::class),
+                new Schema(id: 'com.amazonaws.ec2#DisableAwsOrganizationsFeatureRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1)
+            ],
+            targetClass: DisableAwsOrganizationsFeatureRequest::class
+        );
+    }
+
+    public static function disableAwsOrganizationsFeatureResult(): Schema
+    {
+        if (isset(self::$DisableAwsOrganizationsFeatureResult)) {
+            return self::$DisableAwsOrganizationsFeatureResult;
+        }
+
+        return self::$DisableAwsOrganizationsFeatureResult = new Schema(
+            id: 'com.amazonaws.ec2#DisableAwsOrganizationsFeatureResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DisableAwsOrganizationsFeatureResult$Return', type: ShapeType::Boolean, memberName: 'Return', memberIndex: 0, traits: [0 => 'return', 27 => 'Return'], traitsById: ['aws.protocols#ec2QueryName' => 'Return'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Return'])
+            ],
+            targetClass: DisableAwsOrganizationsFeatureResult::class
+        );
+    }
+
+    public static function disableAwsOrganizationsManagementRequest(): Schema
+    {
+        if (isset(self::$DisableAwsOrganizationsManagementRequest)) {
+            return self::$DisableAwsOrganizationsManagementRequest;
+        }
+
+        return self::$DisableAwsOrganizationsManagementRequest = new Schema(
+            id: 'com.amazonaws.ec2#DisableAwsOrganizationsManagementRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DisableAwsOrganizationsManagementRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0)
+            ],
+            targetClass: DisableAwsOrganizationsManagementRequest::class
+        );
+    }
+
+    public static function disableAwsOrganizationsManagementResult(): Schema
+    {
+        if (isset(self::$DisableAwsOrganizationsManagementResult)) {
+            return self::$DisableAwsOrganizationsManagementResult;
+        }
+
+        return self::$DisableAwsOrganizationsManagementResult = new Schema(
+            id: 'com.amazonaws.ec2#DisableAwsOrganizationsManagementResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#DisableAwsOrganizationsManagementResult$Return', type: ShapeType::Boolean, memberName: 'Return', memberIndex: 0, traits: [0 => 'return', 27 => 'Return'], traitsById: ['aws.protocols#ec2QueryName' => 'Return'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Return'])
+            ],
+            targetClass: DisableAwsOrganizationsManagementResult::class
         );
     }
 
@@ -29351,10 +30824,12 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$Throughput', type: ShapeType::Integer, memberName: 'Throughput', memberIndex: 6, traits: [0 => 'throughput', 27 => 'Throughput'], traitsById: ['aws.protocols#ec2QueryName' => 'Throughput'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Throughput']),
                 new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$OutpostArn', type: ShapeType::String_, memberName: 'OutpostArn', memberIndex: 7, traits: [0 => 'outpostArn', 27 => 'OutpostArn'], traitsById: ['aws.protocols#ec2QueryName' => 'OutpostArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OutpostArn']),
                 new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 8, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
-                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$Encrypted', type: ShapeType::Boolean, memberName: 'Encrypted', memberIndex: 9, traits: [0 => 'encrypted', 27 => 'Encrypted'], traitsById: ['aws.protocols#ec2QueryName' => 'Encrypted'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Encrypted']),
-                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$VolumeInitializationRate', type: ShapeType::Integer, memberName: 'VolumeInitializationRate', memberIndex: 10),
-                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 11),
-                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 12)
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 9, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'multiAvailabilityZoneConfiguration', 27 => 'MultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class),
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$Encrypted', type: ShapeType::Boolean, memberName: 'Encrypted', memberIndex: 10, traits: [0 => 'encrypted', 27 => 'Encrypted'], traitsById: ['aws.protocols#ec2QueryName' => 'Encrypted'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Encrypted']),
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$VolumeInitializationRate', type: ShapeType::Integer, memberName: 'VolumeInitializationRate', memberIndex: 11),
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 12),
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 13),
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDevice$VolumePlacement', type: ShapeType::Structure, memberName: 'VolumePlacement', memberIndex: 14, members: self::volumePlacement()->getMembers(), targetClass: VolumePlacement::class)
             ],
             targetClass: EbsBlockDevice::class
         );
@@ -29377,7 +30852,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#EbsBlockDeviceResponse$KmsKeyId', type: ShapeType::String_, memberName: 'KmsKeyId', memberIndex: 4, traits: [0 => 'kmsKeyId', 27 => 'KmsKeyId'], traitsById: ['aws.protocols#ec2QueryName' => 'KmsKeyId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KmsKeyId']),
                 new Schema(id: 'com.amazonaws.ec2#EbsBlockDeviceResponse$SnapshotId', type: ShapeType::String_, memberName: 'SnapshotId', memberIndex: 5, traits: [0 => 'snapshotId', 27 => 'SnapshotId'], traitsById: ['aws.protocols#ec2QueryName' => 'SnapshotId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SnapshotId']),
                 new Schema(id: 'com.amazonaws.ec2#EbsBlockDeviceResponse$VolumeSize', type: ShapeType::Integer, memberName: 'VolumeSize', memberIndex: 6, traits: [0 => 'volumeSize', 27 => 'VolumeSize'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeSize'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeSize']),
-                new Schema(id: 'com.amazonaws.ec2#EbsBlockDeviceResponse$VolumeType', type: ShapeType::Enum, memberName: 'VolumeType', memberIndex: 7, traits: [0 => 'volumeType', 27 => 'VolumeType'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeType'], targetClass: VolumeType::class)
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDeviceResponse$VolumeType', type: ShapeType::Enum, memberName: 'VolumeType', memberIndex: 7, traits: [0 => 'volumeType', 27 => 'VolumeType'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeType'], targetClass: VolumeType::class),
+                new Schema(id: 'com.amazonaws.ec2#EbsBlockDeviceResponse$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 8, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'multiAvailabilityZoneConfiguration', 27 => 'MultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class)
             ],
             targetClass: EbsBlockDeviceResponse::class
         );
@@ -29445,7 +30921,9 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#EbsInstanceBlockDevice$AssociatedResource', type: ShapeType::String_, memberName: 'AssociatedResource', memberIndex: 4, traits: [0 => 'associatedResource', 27 => 'AssociatedResource'], traitsById: ['aws.protocols#ec2QueryName' => 'AssociatedResource'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AssociatedResource']),
                 new Schema(id: 'com.amazonaws.ec2#EbsInstanceBlockDevice$VolumeOwnerId', type: ShapeType::String_, memberName: 'VolumeOwnerId', memberIndex: 5, traits: [0 => 'volumeOwnerId', 27 => 'VolumeOwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeOwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeOwnerId']),
                 new Schema(id: 'com.amazonaws.ec2#EbsInstanceBlockDevice$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 6, members: self::operatorResponse()->getMembers(), traits: [0 => 'operator', 27 => 'Operator'], traitsById: ['aws.protocols#ec2QueryName' => 'Operator'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Operator'], targetClass: OperatorResponse::class),
-                new Schema(id: 'com.amazonaws.ec2#EbsInstanceBlockDevice$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 7, traits: [0 => 'ebsCardIndex', 27 => 'EbsCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex'])
+                new Schema(id: 'com.amazonaws.ec2#EbsInstanceBlockDevice$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 7, traits: [0 => 'ebsCardIndex', 27 => 'EbsCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex']),
+                new Schema(id: 'com.amazonaws.ec2#EbsInstanceBlockDevice$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 8, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'multiAvailabilityZoneConfiguration', 27 => 'MultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class),
+                new Schema(id: 'com.amazonaws.ec2#EbsInstanceBlockDevice$TrimState', type: ShapeType::Enum, memberName: 'TrimState', memberIndex: 9, traits: [0 => 'trimState', 27 => 'TrimState'], traitsById: ['aws.protocols#ec2QueryName' => 'TrimState'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TrimState'], targetClass: TrimState::class)
             ],
             targetClass: EbsInstanceBlockDevice::class
         );
@@ -29918,6 +31396,72 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#EnableAwsNetworkPerformanceMetricSubscriptionResult$Output', type: ShapeType::Boolean, memberName: 'Output', memberIndex: 0, traits: [0 => 'output', 27 => 'Output'], traitsById: ['aws.protocols#ec2QueryName' => 'Output'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Output'])
             ],
             targetClass: EnableAwsNetworkPerformanceMetricSubscriptionResult::class
+        );
+    }
+
+    public static function enableAwsOrganizationsFeatureRequest(): Schema
+    {
+        if (isset(self::$EnableAwsOrganizationsFeatureRequest)) {
+            return self::$EnableAwsOrganizationsFeatureRequest;
+        }
+
+        return self::$EnableAwsOrganizationsFeatureRequest = new Schema(
+            id: 'com.amazonaws.ec2#EnableAwsOrganizationsFeatureRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#EnableAwsOrganizationsFeatureRequest$Feature', type: ShapeType::Enum, memberName: 'Feature', memberIndex: 0, traits: [14 => true], targetClass: AwsOrganizationsFeature::class),
+                new Schema(id: 'com.amazonaws.ec2#EnableAwsOrganizationsFeatureRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1)
+            ],
+            targetClass: EnableAwsOrganizationsFeatureRequest::class
+        );
+    }
+
+    public static function enableAwsOrganizationsFeatureResult(): Schema
+    {
+        if (isset(self::$EnableAwsOrganizationsFeatureResult)) {
+            return self::$EnableAwsOrganizationsFeatureResult;
+        }
+
+        return self::$EnableAwsOrganizationsFeatureResult = new Schema(
+            id: 'com.amazonaws.ec2#EnableAwsOrganizationsFeatureResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#EnableAwsOrganizationsFeatureResult$Return', type: ShapeType::Boolean, memberName: 'Return', memberIndex: 0, traits: [0 => 'return', 27 => 'Return'], traitsById: ['aws.protocols#ec2QueryName' => 'Return'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Return'])
+            ],
+            targetClass: EnableAwsOrganizationsFeatureResult::class
+        );
+    }
+
+    public static function enableAwsOrganizationsManagementRequest(): Schema
+    {
+        if (isset(self::$EnableAwsOrganizationsManagementRequest)) {
+            return self::$EnableAwsOrganizationsManagementRequest;
+        }
+
+        return self::$EnableAwsOrganizationsManagementRequest = new Schema(
+            id: 'com.amazonaws.ec2#EnableAwsOrganizationsManagementRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#EnableAwsOrganizationsManagementRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#EnableAwsOrganizationsManagementRequest$Features', type: ShapeType::List_, memberName: 'Features', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#AwsOrganizationsFeatureList$member'] ??= new Schema(id: 'com.amazonaws.ec2#AwsOrganizationsFeatureList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, traits: [0 => 'item'], targetClass: AwsOrganizationsFeature::class), traits: [0 => 'Feature'])
+            ],
+            targetClass: EnableAwsOrganizationsManagementRequest::class
+        );
+    }
+
+    public static function enableAwsOrganizationsManagementResult(): Schema
+    {
+        if (isset(self::$EnableAwsOrganizationsManagementResult)) {
+            return self::$EnableAwsOrganizationsManagementResult;
+        }
+
+        return self::$EnableAwsOrganizationsManagementResult = new Schema(
+            id: 'com.amazonaws.ec2#EnableAwsOrganizationsManagementResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#EnableAwsOrganizationsManagementResult$Return', type: ShapeType::Boolean, memberName: 'Return', memberIndex: 0, traits: [0 => 'return', 27 => 'Return'], traitsById: ['aws.protocols#ec2QueryName' => 'Return'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Return'])
+            ],
+            targetClass: EnableAwsOrganizationsManagementResult::class
         );
     }
 
@@ -31182,6 +32726,59 @@ final class Schemas
         );
     }
 
+    public static function failoverAvailabilityZone(): Schema
+    {
+        if (isset(self::$FailoverAvailabilityZone)) {
+            return self::$FailoverAvailabilityZone;
+        }
+
+        return self::$FailoverAvailabilityZone = new Schema(
+            id: 'com.amazonaws.ec2#FailoverAvailabilityZone',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#FailoverAvailabilityZone$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 0, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#FailoverAvailabilityZone$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 1, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'])
+            ],
+            targetClass: FailoverAvailabilityZone::class
+        );
+    }
+
+    public static function failoverVolumesRequest(): Schema
+    {
+        if (isset(self::$FailoverVolumesRequest)) {
+            return self::$FailoverVolumesRequest;
+        }
+
+        return self::$FailoverVolumesRequest = new Schema(
+            id: 'com.amazonaws.ec2#FailoverVolumesRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#FailoverVolumesRequest$VolumeId', type: ShapeType::String_, memberName: 'VolumeId', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#FailoverVolumesRequest$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#FailoverVolumesRequest$SourceActiveAvailabilityZone', type: ShapeType::String_, memberName: 'SourceActiveAvailabilityZone', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#FailoverVolumesRequest$SourceActiveAvailabilityZoneId', type: ShapeType::String_, memberName: 'SourceActiveAvailabilityZoneId', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#FailoverVolumesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 4)
+            ],
+            targetClass: FailoverVolumesRequest::class
+        );
+    }
+
+    public static function failoverVolumesResult(): Schema
+    {
+        if (isset(self::$FailoverVolumesResult)) {
+            return self::$FailoverVolumesResult;
+        }
+
+        return self::$FailoverVolumesResult = new Schema(
+            id: 'com.amazonaws.ec2#FailoverVolumesResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#FailoverVolumesResult$VolumeFailovers', type: ShapeType::List_, memberName: 'VolumeFailovers', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VolumeFailoverInfoList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfoList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::volumeFailoverInfo()->getMembers(), traits: [0 => 'item'], targetClass: VolumeFailoverInfo::class), traits: [0 => 'volumeFailoverSet', 27 => 'VolumeFailoverSet'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeFailoverSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeFailoverSet'])
+            ],
+            targetClass: FailoverVolumesResult::class
+        );
+    }
+
     public static function fastLaunchLaunchTemplateSpecificationRequest(): Schema
     {
         if (isset(self::$FastLaunchLaunchTemplateSpecificationRequest)) {
@@ -31480,7 +33077,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#FleetEbsBlockDeviceRequest$KmsKeyId', type: ShapeType::String_, memberName: 'KmsKeyId', memberIndex: 4),
                 new Schema(id: 'com.amazonaws.ec2#FleetEbsBlockDeviceRequest$SnapshotId', type: ShapeType::String_, memberName: 'SnapshotId', memberIndex: 5),
                 new Schema(id: 'com.amazonaws.ec2#FleetEbsBlockDeviceRequest$VolumeSize', type: ShapeType::Integer, memberName: 'VolumeSize', memberIndex: 6),
-                new Schema(id: 'com.amazonaws.ec2#FleetEbsBlockDeviceRequest$VolumeType', type: ShapeType::Enum, memberName: 'VolumeType', memberIndex: 7, targetClass: VolumeType::class)
+                new Schema(id: 'com.amazonaws.ec2#FleetEbsBlockDeviceRequest$VolumeType', type: ShapeType::Enum, memberName: 'VolumeType', memberIndex: 7, targetClass: VolumeType::class),
+                new Schema(id: 'com.amazonaws.ec2#FleetEbsBlockDeviceRequest$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 8, members: self::multiAvailabilityZoneVolumeConfigurationRequest()->getMembers(), targetClass: MultiAvailabilityZoneVolumeConfigurationRequest::class)
             ],
             targetClass: FleetEbsBlockDeviceRequest::class
         );
@@ -32184,6 +33782,40 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#GetAwsNetworkPerformanceDataResult$NextToken', type: ShapeType::String_, memberName: 'NextToken', memberIndex: 1, traits: [0 => 'nextToken', 27 => 'NextToken'], traitsById: ['aws.protocols#ec2QueryName' => 'NextToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NextToken'])
             ],
             targetClass: GetAwsNetworkPerformanceDataResult::class
+        );
+    }
+
+    public static function getAwsOrganizationsFeatureStateRequest(): Schema
+    {
+        if (isset(self::$GetAwsOrganizationsFeatureStateRequest)) {
+            return self::$GetAwsOrganizationsFeatureStateRequest;
+        }
+
+        return self::$GetAwsOrganizationsFeatureStateRequest = new Schema(
+            id: 'com.amazonaws.ec2#GetAwsOrganizationsFeatureStateRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#GetAwsOrganizationsFeatureStateRequest$Feature', type: ShapeType::Enum, memberName: 'Feature', memberIndex: 0, traits: [14 => true], targetClass: AwsOrganizationsFeature::class),
+                new Schema(id: 'com.amazonaws.ec2#GetAwsOrganizationsFeatureStateRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1)
+            ],
+            targetClass: GetAwsOrganizationsFeatureStateRequest::class
+        );
+    }
+
+    public static function getAwsOrganizationsFeatureStateResult(): Schema
+    {
+        if (isset(self::$GetAwsOrganizationsFeatureStateResult)) {
+            return self::$GetAwsOrganizationsFeatureStateResult;
+        }
+
+        return self::$GetAwsOrganizationsFeatureStateResult = new Schema(
+            id: 'com.amazonaws.ec2#GetAwsOrganizationsFeatureStateResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#GetAwsOrganizationsFeatureStateResult$Feature', type: ShapeType::Enum, memberName: 'Feature', memberIndex: 0, traits: [0 => 'feature', 27 => 'Feature'], traitsById: ['aws.protocols#ec2QueryName' => 'Feature'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Feature'], targetClass: AwsOrganizationsFeature::class),
+                new Schema(id: 'com.amazonaws.ec2#GetAwsOrganizationsFeatureStateResult$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 1, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: AwsOrganizationsFeatureStateValue::class)
+            ],
+            targetClass: GetAwsOrganizationsFeatureStateResult::class
         );
     }
 
@@ -35559,7 +37191,7 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.ec2#Image$PlatformDetails', type: ShapeType::String_, memberName: 'PlatformDetails', memberIndex: 0, traits: [0 => 'platformDetails', 27 => 'PlatformDetails'], traitsById: ['aws.protocols#ec2QueryName' => 'PlatformDetails'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PlatformDetails']),
                 new Schema(id: 'com.amazonaws.ec2#Image$UsageOperation', type: ShapeType::String_, memberName: 'UsageOperation', memberIndex: 1, traits: [0 => 'usageOperation', 27 => 'UsageOperation'], traitsById: ['aws.protocols#ec2QueryName' => 'UsageOperation'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UsageOperation']),
-                new Schema(id: 'com.amazonaws.ec2#Image$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
+                new Schema(id: 'com.amazonaws.ec2#Image$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
                 new Schema(id: 'com.amazonaws.ec2#Image$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 3, traits: [0 => 'description', 27 => 'Description'], traitsById: ['aws.protocols#ec2QueryName' => 'Description'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Description']),
                 new Schema(id: 'com.amazonaws.ec2#Image$EnaSupport', type: ShapeType::Boolean, memberName: 'EnaSupport', memberIndex: 4, traits: [0 => 'enaSupport', 27 => 'EnaSupport'], traitsById: ['aws.protocols#ec2QueryName' => 'EnaSupport'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EnaSupport']),
                 new Schema(id: 'com.amazonaws.ec2#Image$Hypervisor', type: ShapeType::Enum, memberName: 'Hypervisor', memberIndex: 5, traits: [0 => 'hypervisor', 27 => 'Hypervisor'], traitsById: ['aws.protocols#ec2QueryName' => 'Hypervisor'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Hypervisor'], targetClass: HypervisorType::class),
@@ -35586,18 +37218,19 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#Image$ImageWatermarks', type: ShapeType::List_, memberName: 'ImageWatermarks', memberIndex: 26, listMember: SchemasMembers::$shared['com.amazonaws.ec2#ImageWatermarkList$member'] ??= new Schema(id: 'com.amazonaws.ec2#ImageWatermarkList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::imageWatermark()->getMembers(), traits: [0 => 'item'], targetClass: ImageWatermark::class), traits: [0 => 'imageWatermarkSet', 27 => 'ImageWatermarkSet'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageWatermarkSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageWatermarkSet']),
                 new Schema(id: 'com.amazonaws.ec2#Image$ScanResults', type: ShapeType::Structure, memberName: 'ScanResults', memberIndex: 27, members: self::scanResults()->getMembers(), traits: [0 => 'scanResults', 27 => 'ScanResults'], traitsById: ['aws.protocols#ec2QueryName' => 'ScanResults'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ScanResults'], targetClass: ScanResults::class),
                 new Schema(id: 'com.amazonaws.ec2#Image$InstanceTypeSpecification', type: ShapeType::Structure, memberName: 'InstanceTypeSpecification', memberIndex: 28, members: self::instanceTypeSpecification()->getMembers(), traits: [0 => 'instanceTypeSpecification', 27 => 'InstanceTypeSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceTypeSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceTypeSpecification'], targetClass: InstanceTypeSpecification::class),
-                new Schema(id: 'com.amazonaws.ec2#Image$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 29, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']),
-                new Schema(id: 'com.amazonaws.ec2#Image$ImageLocation', type: ShapeType::String_, memberName: 'ImageLocation', memberIndex: 30, traits: [0 => 'imageLocation', 27 => 'ImageLocation'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageLocation'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageLocation']),
-                new Schema(id: 'com.amazonaws.ec2#Image$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 31, traits: [0 => 'imageState', 27 => 'ImageState'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageState'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageState'], targetClass: ImageState::class),
-                new Schema(id: 'com.amazonaws.ec2#Image$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 32, traits: [0 => 'imageOwnerId', 27 => 'ImageOwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageOwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageOwnerId']),
-                new Schema(id: 'com.amazonaws.ec2#Image$CreationDate', type: ShapeType::String_, memberName: 'CreationDate', memberIndex: 33, traits: [0 => 'creationDate', 27 => 'CreationDate'], traitsById: ['aws.protocols#ec2QueryName' => 'CreationDate'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreationDate']),
-                new Schema(id: 'com.amazonaws.ec2#Image$Public', type: ShapeType::Boolean, memberName: 'Public', memberIndex: 34, traits: [0 => 'isPublic', 27 => 'IsPublic'], traitsById: ['aws.protocols#ec2QueryName' => 'IsPublic'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IsPublic']),
-                new Schema(id: 'com.amazonaws.ec2#Image$ProductCodes', type: ShapeType::List_, memberName: 'ProductCodes', memberIndex: 35, listMember: SchemasMembers::$shared['com.amazonaws.ec2#ProductCodeList$member'] ??= new Schema(id: 'com.amazonaws.ec2#ProductCodeList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::productCode()->getMembers(), traits: [0 => 'item'], targetClass: ProductCode::class), traits: [0 => 'productCodes', 27 => 'ProductCodes'], traitsById: ['aws.protocols#ec2QueryName' => 'ProductCodes'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ProductCodes']),
-                new Schema(id: 'com.amazonaws.ec2#Image$Architecture', type: ShapeType::Enum, memberName: 'Architecture', memberIndex: 36, traits: [0 => 'architecture', 27 => 'Architecture'], traitsById: ['aws.protocols#ec2QueryName' => 'Architecture'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Architecture'], targetClass: ArchitectureValues::class),
-                new Schema(id: 'com.amazonaws.ec2#Image$ImageType', type: ShapeType::Enum, memberName: 'ImageType', memberIndex: 37, traits: [0 => 'imageType', 27 => 'ImageType'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageType'], targetClass: ImageTypeValues::class),
-                new Schema(id: 'com.amazonaws.ec2#Image$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 38, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']),
-                new Schema(id: 'com.amazonaws.ec2#Image$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 39, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']),
-                new Schema(id: 'com.amazonaws.ec2#Image$Platform', type: ShapeType::Enum, memberName: 'Platform', memberIndex: 40, traits: [0 => 'platform', 27 => 'Platform'], traitsById: ['aws.protocols#ec2QueryName' => 'Platform'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Platform'], targetClass: PlatformValues::class)
+                new Schema(id: 'com.amazonaws.ec2#Image$OwnerOrganizationPaths', type: ShapeType::List_, memberName: 'OwnerOrganizationPaths', memberIndex: 29, listMember: SchemasMembers::$shared['com.amazonaws.ec2#OwnerOrganizationPathList$member'] ??= new Schema(id: 'com.amazonaws.ec2#OwnerOrganizationPathList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::ownerOrganizationPath()->getMembers(), traits: [0 => 'item'], targetClass: OwnerOrganizationPath::class), traits: [0 => 'ownerOrganizationPathSet', 27 => 'OwnerOrganizationPathSet'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerOrganizationPathSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerOrganizationPathSet']),
+                new Schema(id: 'com.amazonaws.ec2#Image$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 30, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']),
+                new Schema(id: 'com.amazonaws.ec2#Image$ImageLocation', type: ShapeType::String_, memberName: 'ImageLocation', memberIndex: 31, traits: [0 => 'imageLocation', 27 => 'ImageLocation'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageLocation'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageLocation']),
+                new Schema(id: 'com.amazonaws.ec2#Image$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 32, traits: [0 => 'imageState', 27 => 'ImageState'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageState'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageState'], targetClass: ImageState::class),
+                new Schema(id: 'com.amazonaws.ec2#Image$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 33, traits: [0 => 'imageOwnerId', 27 => 'ImageOwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageOwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageOwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#Image$CreationDate', type: ShapeType::String_, memberName: 'CreationDate', memberIndex: 34, traits: [0 => 'creationDate', 27 => 'CreationDate'], traitsById: ['aws.protocols#ec2QueryName' => 'CreationDate'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreationDate']),
+                new Schema(id: 'com.amazonaws.ec2#Image$Public', type: ShapeType::Boolean, memberName: 'Public', memberIndex: 35, traits: [0 => 'isPublic', 27 => 'IsPublic'], traitsById: ['aws.protocols#ec2QueryName' => 'IsPublic'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IsPublic']),
+                new Schema(id: 'com.amazonaws.ec2#Image$ProductCodes', type: ShapeType::List_, memberName: 'ProductCodes', memberIndex: 36, listMember: SchemasMembers::$shared['com.amazonaws.ec2#ProductCodeList$member'] ??= new Schema(id: 'com.amazonaws.ec2#ProductCodeList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::productCode()->getMembers(), traits: [0 => 'item'], targetClass: ProductCode::class), traits: [0 => 'productCodes', 27 => 'ProductCodes'], traitsById: ['aws.protocols#ec2QueryName' => 'ProductCodes'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ProductCodes']),
+                new Schema(id: 'com.amazonaws.ec2#Image$Architecture', type: ShapeType::Enum, memberName: 'Architecture', memberIndex: 37, traits: [0 => 'architecture', 27 => 'Architecture'], traitsById: ['aws.protocols#ec2QueryName' => 'Architecture'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Architecture'], targetClass: ArchitectureValues::class),
+                new Schema(id: 'com.amazonaws.ec2#Image$ImageType', type: ShapeType::Enum, memberName: 'ImageType', memberIndex: 38, traits: [0 => 'imageType', 27 => 'ImageType'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageType'], targetClass: ImageTypeValues::class),
+                new Schema(id: 'com.amazonaws.ec2#Image$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 39, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']),
+                new Schema(id: 'com.amazonaws.ec2#Image$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 40, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']),
+                new Schema(id: 'com.amazonaws.ec2#Image$Platform', type: ShapeType::Enum, memberName: 'Platform', memberIndex: 41, traits: [0 => 'platform', 27 => 'Platform'], traitsById: ['aws.protocols#ec2QueryName' => 'Platform'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Platform'], targetClass: PlatformValues::class)
             ],
             targetClass: Image::class
         );
@@ -35646,7 +37279,7 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#ImageAttribute$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 10, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']),
                 new Schema(id: 'com.amazonaws.ec2#ImageAttribute$LaunchPermissions', type: ShapeType::List_, memberName: 'LaunchPermissions', memberIndex: 11, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchPermissionList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchPermissionList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::launchPermission()->getMembers(), traits: [0 => 'item'], targetClass: LaunchPermission::class), traits: [0 => 'launchPermission', 27 => 'LaunchPermission'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchPermission'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchPermission']),
                 new Schema(id: 'com.amazonaws.ec2#ImageAttribute$ProductCodes', type: ShapeType::List_, memberName: 'ProductCodes', memberIndex: 12, listMember: SchemasMembers::$shared['com.amazonaws.ec2#ProductCodeList$member'] ??= new Schema(id: 'com.amazonaws.ec2#ProductCodeList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::productCode()->getMembers(), traits: [0 => 'item'], targetClass: ProductCode::class), traits: [0 => 'productCodes', 27 => 'ProductCodes'], traitsById: ['aws.protocols#ec2QueryName' => 'ProductCodes'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ProductCodes']),
-                new Schema(id: 'com.amazonaws.ec2#ImageAttribute$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 13, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'])
+                new Schema(id: 'com.amazonaws.ec2#ImageAttribute$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 13, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'])
             ],
             targetClass: ImageAttribute::class
         );
@@ -37455,7 +39088,9 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterface$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 6, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: SecondaryInterfaceStatus::class),
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterface$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 7, traits: [0 => 'secondarySubnetId', 27 => 'SecondarySubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId']),
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterface$SecondaryNetworkId', type: ShapeType::String_, memberName: 'SecondaryNetworkId', memberIndex: 8, traits: [0 => 'secondaryNetworkId', 27 => 'SecondaryNetworkId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkId']),
-                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterface$InterfaceType', type: ShapeType::Enum, memberName: 'InterfaceType', memberIndex: 9, traits: [0 => 'interfaceType', 27 => 'InterfaceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InterfaceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InterfaceType'], targetClass: SecondaryInterfaceType::class)
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterface$InterfaceType', type: ShapeType::Enum, memberName: 'InterfaceType', memberIndex: 9, traits: [0 => 'interfaceType', 27 => 'InterfaceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InterfaceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InterfaceType'], targetClass: SecondaryInterfaceType::class),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterface$Ipv6Addresses', type: ShapeType::List_, memberName: 'Ipv6Addresses', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6AddressList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6AddressList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceSecondaryInterfaceIpv6Address()->getMembers(), traits: [0 => 'item'], targetClass: InstanceSecondaryInterfaceIpv6Address::class), traits: [0 => 'ipv6AddressSet', 27 => 'Ipv6AddressSet'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressSet']),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterface$VlanMode', type: ShapeType::Enum, memberName: 'VlanMode', memberIndex: 11, traits: [0 => 'vlanMode', 27 => 'VlanMode'], traitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], targetClass: SecondaryInterfaceVlanMode::class)
             ],
             targetClass: InstanceSecondaryInterface::class
         );
@@ -37476,9 +39111,42 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceAttachment$DeleteOnTermination', type: ShapeType::Boolean, memberName: 'DeleteOnTermination', memberIndex: 2, traits: [0 => 'deleteOnTermination', 27 => 'DeleteOnTermination'], traitsById: ['aws.protocols#ec2QueryName' => 'DeleteOnTermination'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeleteOnTermination']),
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceAttachment$DeviceIndex', type: ShapeType::Integer, memberName: 'DeviceIndex', memberIndex: 3, traits: [0 => 'deviceIndex', 27 => 'DeviceIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceIndex']),
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceAttachment$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 4, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: AttachmentStatus::class),
-                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceAttachment$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 5, traits: [0 => 'networkCardIndex', 27 => 'NetworkCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'])
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceAttachment$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 5, traits: [0 => 'networkCardIndex', 27 => 'NetworkCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex']),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceAttachment$EnaQueueCount', type: ShapeType::Integer, memberName: 'EnaQueueCount', memberIndex: 6, traits: [0 => 'enaQueueCount', 27 => 'EnaQueueCount'], traitsById: ['aws.protocols#ec2QueryName' => 'EnaQueueCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EnaQueueCount'])
             ],
             targetClass: InstanceSecondaryInterfaceAttachment::class
+        );
+    }
+
+    public static function instanceSecondaryInterfaceIpv6Address(): Schema
+    {
+        if (isset(self::$InstanceSecondaryInterfaceIpv6Address)) {
+            return self::$InstanceSecondaryInterfaceIpv6Address;
+        }
+
+        return self::$InstanceSecondaryInterfaceIpv6Address = new Schema(
+            id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6Address',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6Address$Ipv6Address', type: ShapeType::String_, memberName: 'Ipv6Address', memberIndex: 0, traits: [0 => 'ipv6Address', 27 => 'Ipv6Address'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address'])
+            ],
+            targetClass: InstanceSecondaryInterfaceIpv6Address::class
+        );
+    }
+
+    public static function instanceSecondaryInterfaceIpv6AddressRequest(): Schema
+    {
+        if (isset(self::$InstanceSecondaryInterfaceIpv6AddressRequest)) {
+            return self::$InstanceSecondaryInterfaceIpv6AddressRequest;
+        }
+
+        return self::$InstanceSecondaryInterfaceIpv6AddressRequest = new Schema(
+            id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6AddressRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6AddressRequest$Ipv6Address', type: ShapeType::String_, memberName: 'Ipv6Address', memberIndex: 0)
+            ],
+            targetClass: InstanceSecondaryInterfaceIpv6AddressRequest::class
         );
     }
 
@@ -37528,9 +39196,13 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$DeviceIndex', type: ShapeType::Integer, memberName: 'DeviceIndex', memberIndex: 1),
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$PrivateIpAddresses', type: ShapeType::List_, memberName: 'PrivateIpAddresses', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceSecondaryInterfacePrivateIpAddressListRequest$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfacePrivateIpAddressListRequest$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceSecondaryInterfacePrivateIpAddressRequest()->getMembers(), traits: [0 => 'item'], targetClass: InstanceSecondaryInterfacePrivateIpAddressRequest::class), traits: [0 => 'PrivateIpAddress']),
                 new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$PrivateIpAddressCount', type: ShapeType::Integer, memberName: 'PrivateIpAddressCount', memberIndex: 3),
-                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 4),
-                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$InterfaceType', type: ShapeType::Enum, memberName: 'InterfaceType', memberIndex: 5, targetClass: SecondaryInterfaceType::class),
-                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 6)
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$Ipv6Addresses', type: ShapeType::List_, memberName: 'Ipv6Addresses', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6AddressListRequest$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceIpv6AddressListRequest$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceSecondaryInterfaceIpv6AddressRequest()->getMembers(), traits: [0 => 'item'], targetClass: InstanceSecondaryInterfaceIpv6AddressRequest::class), traits: [0 => 'Ipv6Address']),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$Ipv6AddressCount', type: ShapeType::Integer, memberName: 'Ipv6AddressCount', memberIndex: 5),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$InterfaceType', type: ShapeType::Enum, memberName: 'InterfaceType', memberIndex: 7, targetClass: SecondaryInterfaceType::class),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$EnaQueueCount', type: ShapeType::Integer, memberName: 'EnaQueueCount', memberIndex: 9),
+                new Schema(id: 'com.amazonaws.ec2#InstanceSecondaryInterfaceSpecificationRequest$VlanMode', type: ShapeType::Enum, memberName: 'VlanMode', memberIndex: 10, targetClass: SecondaryInterfaceVlanMode::class)
             ],
             targetClass: InstanceSecondaryInterfaceSpecificationRequest::class
         );
@@ -39317,7 +40989,7 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 0, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']),
                 new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 1, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']),
-                new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
+                new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
                 new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 3, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']),
                 new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 4, members: self::iamInstanceProfileSpecification()->getMembers(), traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class),
                 new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 5, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']),
@@ -39521,7 +41193,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDevice$VolumeType', type: ShapeType::Enum, memberName: 'VolumeType', memberIndex: 6, traits: [0 => 'volumeType', 27 => 'VolumeType'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeType'], targetClass: VolumeType::class),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDevice$Throughput', type: ShapeType::Integer, memberName: 'Throughput', memberIndex: 7, traits: [0 => 'throughput', 27 => 'Throughput'], traitsById: ['aws.protocols#ec2QueryName' => 'Throughput'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Throughput']),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDevice$VolumeInitializationRate', type: ShapeType::Integer, memberName: 'VolumeInitializationRate', memberIndex: 8, traits: [0 => 'volumeInitializationRate', 27 => 'VolumeInitializationRate'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeInitializationRate'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeInitializationRate']),
-                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDevice$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 9, traits: [0 => 'ebsCardIndex', 27 => 'EbsCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex'])
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDevice$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 9, traits: [0 => 'ebsCardIndex', 27 => 'EbsCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex']),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDevice$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 10, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'multiAvailabilityZoneConfiguration', 27 => 'MultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class)
             ],
             targetClass: LaunchTemplateEbsBlockDevice::class
         );
@@ -39546,7 +41219,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDeviceRequest$VolumeType', type: ShapeType::Enum, memberName: 'VolumeType', memberIndex: 6, targetClass: VolumeType::class),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDeviceRequest$Throughput', type: ShapeType::Integer, memberName: 'Throughput', memberIndex: 7),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDeviceRequest$VolumeInitializationRate', type: ShapeType::Integer, memberName: 'VolumeInitializationRate', memberIndex: 8),
-                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDeviceRequest$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 9)
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDeviceRequest$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 9),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateEbsBlockDeviceRequest$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 10, members: self::multiAvailabilityZoneVolumeConfigurationRequest()->getMembers(), targetClass: MultiAvailabilityZoneVolumeConfigurationRequest::class)
             ],
             targetClass: LaunchTemplateEbsBlockDeviceRequest::class
         );
@@ -39916,7 +41590,11 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$PrivateIpAddressCount', type: ShapeType::Integer, memberName: 'PrivateIpAddressCount', memberIndex: 3, traits: [0 => 'privateIpAddressCount', 27 => 'PrivateIpAddressCount'], traitsById: ['aws.protocols#ec2QueryName' => 'PrivateIpAddressCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PrivateIpAddressCount']),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 4, traits: [0 => 'secondarySubnetId', 27 => 'SecondarySubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId']),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$InterfaceType', type: ShapeType::Enum, memberName: 'InterfaceType', memberIndex: 5, traits: [0 => 'interfaceType', 27 => 'InterfaceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InterfaceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InterfaceType'], targetClass: SecondaryInterfaceType::class),
-                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 6, traits: [0 => 'networkCardIndex', 27 => 'NetworkCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'])
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 6, traits: [0 => 'networkCardIndex', 27 => 'NetworkCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex']),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$Ipv6Addresses', type: ShapeType::List_, memberName: 'Ipv6Addresses', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6AddressList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6AddressList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::launchTemplateSecondaryInterfaceIpv6Address()->getMembers(), traits: [0 => 'item'], targetClass: LaunchTemplateSecondaryInterfaceIpv6Address::class), traits: [0 => 'ipv6AddressSet', 27 => 'Ipv6AddressSet'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressSet']),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$Ipv6AddressCount', type: ShapeType::Integer, memberName: 'Ipv6AddressCount', memberIndex: 8, traits: [0 => 'ipv6AddressCount', 27 => 'Ipv6AddressCount'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressCount']),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$EnaQueueCount', type: ShapeType::Integer, memberName: 'EnaQueueCount', memberIndex: 9, traits: [0 => 'enaQueueCount', 27 => 'EnaQueueCount'], traitsById: ['aws.protocols#ec2QueryName' => 'EnaQueueCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EnaQueueCount']),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$VlanMode', type: ShapeType::Enum, memberName: 'VlanMode', memberIndex: 10, traits: [0 => 'vlanMode', 27 => 'VlanMode'], traitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], targetClass: SecondaryInterfaceVlanMode::class)
             ],
             targetClass: LaunchTemplateInstanceSecondaryInterfaceSpecification::class
         );
@@ -39938,7 +41616,11 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$PrivateIpAddressCount', type: ShapeType::Integer, memberName: 'PrivateIpAddressCount', memberIndex: 3),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 4),
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$InterfaceType', type: ShapeType::Enum, memberName: 'InterfaceType', memberIndex: 5, targetClass: SecondaryInterfaceType::class),
-                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 6)
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$Ipv6Addresses', type: ShapeType::List_, memberName: 'Ipv6Addresses', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6AddressListRequest$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6AddressListRequest$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::launchTemplateSecondaryInterfaceIpv6AddressRequest()->getMembers(), traits: [0 => 'item'], targetClass: LaunchTemplateSecondaryInterfaceIpv6AddressRequest::class), traits: [0 => 'Ipv6Address']),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$Ipv6AddressCount', type: ShapeType::Integer, memberName: 'Ipv6AddressCount', memberIndex: 8),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$EnaQueueCount', type: ShapeType::Integer, memberName: 'EnaQueueCount', memberIndex: 9),
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$VlanMode', type: ShapeType::Enum, memberName: 'VlanMode', memberIndex: 10, targetClass: SecondaryInterfaceVlanMode::class)
             ],
             targetClass: LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest::class
         );
@@ -40114,6 +41796,38 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#LaunchTemplatePrivateDnsNameOptionsRequest$EnableResourceNameDnsAAAARecord', type: ShapeType::Boolean, memberName: 'EnableResourceNameDnsAAAARecord', memberIndex: 2)
             ],
             targetClass: LaunchTemplatePrivateDnsNameOptionsRequest::class
+        );
+    }
+
+    public static function launchTemplateSecondaryInterfaceIpv6Address(): Schema
+    {
+        if (isset(self::$LaunchTemplateSecondaryInterfaceIpv6Address)) {
+            return self::$LaunchTemplateSecondaryInterfaceIpv6Address;
+        }
+
+        return self::$LaunchTemplateSecondaryInterfaceIpv6Address = new Schema(
+            id: 'com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6Address',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6Address$Ipv6Address', type: ShapeType::String_, memberName: 'Ipv6Address', memberIndex: 0, traits: [0 => 'ipv6Address', 27 => 'Ipv6Address'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address'])
+            ],
+            targetClass: LaunchTemplateSecondaryInterfaceIpv6Address::class
+        );
+    }
+
+    public static function launchTemplateSecondaryInterfaceIpv6AddressRequest(): Schema
+    {
+        if (isset(self::$LaunchTemplateSecondaryInterfaceIpv6AddressRequest)) {
+            return self::$LaunchTemplateSecondaryInterfaceIpv6AddressRequest;
+        }
+
+        return self::$LaunchTemplateSecondaryInterfaceIpv6AddressRequest = new Schema(
+            id: 'com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6AddressRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#LaunchTemplateSecondaryInterfaceIpv6AddressRequest$Ipv6Address', type: ShapeType::String_, memberName: 'Ipv6Address', memberIndex: 0)
+            ],
+            targetClass: LaunchTemplateSecondaryInterfaceIpv6AddressRequest::class
         );
     }
 
@@ -40854,6 +42568,24 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#ManagedResourceVisibilitySettings$DefaultVisibility', type: ShapeType::Enum, memberName: 'DefaultVisibility', memberIndex: 0, traits: [0 => 'defaultVisibility', 27 => 'DefaultVisibility'], traitsById: ['aws.protocols#ec2QueryName' => 'DefaultVisibility'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DefaultVisibility'], targetClass: ManagedResourceDefaultVisibility::class)
             ],
             targetClass: ManagedResourceVisibilitySettings::class
+        );
+    }
+
+    public static function maxRulesUpdate(): Schema
+    {
+        if (isset(self::$MaxRulesUpdate)) {
+            return self::$MaxRulesUpdate;
+        }
+
+        return self::$MaxRulesUpdate = new Schema(
+            id: 'com.amazonaws.ec2#MaxRulesUpdate',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#MaxRulesUpdate$Value', type: ShapeType::Integer, memberName: 'Value', memberIndex: 0, traits: [0 => 'value', 27 => 'Value'], traitsById: ['aws.protocols#ec2QueryName' => 'Value'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Value']),
+                new Schema(id: 'com.amazonaws.ec2#MaxRulesUpdate$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 1, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: MaxRulesUpdateStatusCode::class),
+                new Schema(id: 'com.amazonaws.ec2#MaxRulesUpdate$Message', type: ShapeType::String_, memberName: 'Message', memberIndex: 2, traits: [0 => 'message', 27 => 'Message'], traitsById: ['aws.protocols#ec2QueryName' => 'Message'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Message'])
+            ],
+            targetClass: MaxRulesUpdate::class
         );
     }
 
@@ -42884,6 +44616,41 @@ final class Schemas
         );
     }
 
+    public static function modifySecurityGroupAttributeRequest(): Schema
+    {
+        if (isset(self::$ModifySecurityGroupAttributeRequest)) {
+            return self::$ModifySecurityGroupAttributeRequest;
+        }
+
+        return self::$ModifySecurityGroupAttributeRequest = new Schema(
+            id: 'com.amazonaws.ec2#ModifySecurityGroupAttributeRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#ModifySecurityGroupAttributeRequest$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#ModifySecurityGroupAttributeRequest$MaxRules', type: ShapeType::Integer, memberName: 'MaxRules', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#ModifySecurityGroupAttributeRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: ModifySecurityGroupAttributeRequest::class
+        );
+    }
+
+    public static function modifySecurityGroupAttributeResult(): Schema
+    {
+        if (isset(self::$ModifySecurityGroupAttributeResult)) {
+            return self::$ModifySecurityGroupAttributeResult;
+        }
+
+        return self::$ModifySecurityGroupAttributeResult = new Schema(
+            id: 'com.amazonaws.ec2#ModifySecurityGroupAttributeResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#ModifySecurityGroupAttributeResult$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 0, traits: [0 => 'groupId', 27 => 'GroupId'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupId']),
+                new Schema(id: 'com.amazonaws.ec2#ModifySecurityGroupAttributeResult$MaxRulesUpdate', type: ShapeType::Structure, memberName: 'MaxRulesUpdate', memberIndex: 1, members: self::maxRulesUpdate()->getMembers(), traits: [0 => 'maxRulesUpdate', 27 => 'MaxRulesUpdate'], traitsById: ['aws.protocols#ec2QueryName' => 'MaxRulesUpdate'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MaxRulesUpdate'], targetClass: MaxRulesUpdate::class)
+            ],
+            targetClass: ModifySecurityGroupAttributeResult::class
+        );
+    }
+
     public static function modifySecurityGroupRulesRequest(): Schema
     {
         if (isset(self::$ModifySecurityGroupRulesRequest)) {
@@ -43955,7 +45722,9 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#ModifyVolumeRequest$VolumeType', type: ShapeType::Enum, memberName: 'VolumeType', memberIndex: 3, targetClass: VolumeType::class),
                 new Schema(id: 'com.amazonaws.ec2#ModifyVolumeRequest$Iops', type: ShapeType::Integer, memberName: 'Iops', memberIndex: 4),
                 new Schema(id: 'com.amazonaws.ec2#ModifyVolumeRequest$Throughput', type: ShapeType::Integer, memberName: 'Throughput', memberIndex: 5),
-                new Schema(id: 'com.amazonaws.ec2#ModifyVolumeRequest$MultiAttachEnabled', type: ShapeType::Boolean, memberName: 'MultiAttachEnabled', memberIndex: 6)
+                new Schema(id: 'com.amazonaws.ec2#ModifyVolumeRequest$MultiAttachEnabled', type: ShapeType::Boolean, memberName: 'MultiAttachEnabled', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.ec2#ModifyVolumeRequest$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 7, members: self::multiAvailabilityZoneVolumeConfigurationModifyRequest()->getMembers(), targetClass: MultiAvailabilityZoneVolumeConfigurationModifyRequest::class),
+                new Schema(id: 'com.amazonaws.ec2#ModifyVolumeRequest$TrimOnAttach', type: ShapeType::Enum, memberName: 'TrimOnAttach', memberIndex: 8, targetClass: TrimOnAttach::class)
             ],
             targetClass: ModifyVolumeRequest::class
         );
@@ -44763,6 +46532,77 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#MovingAddressStatus$PublicIp', type: ShapeType::String_, memberName: 'PublicIp', memberIndex: 1, traits: [0 => 'publicIp', 27 => 'PublicIp'], traitsById: ['aws.protocols#ec2QueryName' => 'PublicIp'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PublicIp'])
             ],
             targetClass: MovingAddressStatus::class
+        );
+    }
+
+    public static function multiAvailabilityZoneStatusDetails(): Schema
+    {
+        if (isset(self::$MultiAvailabilityZoneStatusDetails)) {
+            return self::$MultiAvailabilityZoneStatusDetails;
+        }
+
+        return self::$MultiAvailabilityZoneStatusDetails = new Schema(
+            id: 'com.amazonaws.ec2#MultiAvailabilityZoneStatusDetails',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneStatusDetails$ReplicationDataState', type: ShapeType::Enum, memberName: 'ReplicationDataState', memberIndex: 0, traits: [0 => 'replicationDataState', 27 => 'ReplicationDataState'], traitsById: ['aws.protocols#ec2QueryName' => 'ReplicationDataState'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ReplicationDataState'], targetClass: ReplicationDataState::class),
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneStatusDetails$FailoverReadiness', type: ShapeType::Enum, memberName: 'FailoverReadiness', memberIndex: 1, traits: [0 => 'failoverReadiness', 27 => 'FailoverReadiness'], traitsById: ['aws.protocols#ec2QueryName' => 'FailoverReadiness'], directTraitsById: ['aws.protocols#ec2QueryName' => 'FailoverReadiness'], targetClass: FailoverReadiness::class),
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneStatusDetails$CatchupProgress', type: ShapeType::Integer, memberName: 'CatchupProgress', memberIndex: 2, traits: [0 => 'catchupProgress', 27 => 'CatchupProgress'], traitsById: ['aws.protocols#ec2QueryName' => 'CatchupProgress'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CatchupProgress']),
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneStatusDetails$CatchupTotalBytes', type: ShapeType::Long, memberName: 'CatchupTotalBytes', memberIndex: 3, traits: [0 => 'catchupTotalBytes', 27 => 'CatchupTotalBytes'], traitsById: ['aws.protocols#ec2QueryName' => 'CatchupTotalBytes'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CatchupTotalBytes'])
+            ],
+            targetClass: MultiAvailabilityZoneStatusDetails::class
+        );
+    }
+
+    public static function multiAvailabilityZoneVolumeConfiguration(): Schema
+    {
+        if (isset(self::$MultiAvailabilityZoneVolumeConfiguration)) {
+            return self::$MultiAvailabilityZoneVolumeConfiguration;
+        }
+
+        return self::$MultiAvailabilityZoneVolumeConfiguration = new Schema(
+            id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration$ConfigurationType', type: ShapeType::Enum, memberName: 'ConfigurationType', memberIndex: 0, traits: [0 => 'configurationType', 27 => 'ConfigurationType'], traitsById: ['aws.protocols#ec2QueryName' => 'ConfigurationType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ConfigurationType'], targetClass: MultiAzConfigurationType::class),
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration$StandbyAvailabilityZones', type: ShapeType::List_, memberName: 'StandbyAvailabilityZones', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#StandbyVolumeAvailabilityZoneList$member'] ??= new Schema(id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZoneList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::standbyVolumeAvailabilityZone()->getMembers(), traits: [0 => 'item'], targetClass: StandbyVolumeAvailabilityZone::class), traits: [0 => 'standbyAvailabilityZoneSet', 27 => 'StandbyAvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'StandbyAvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StandbyAvailabilityZone'])
+            ],
+            targetClass: MultiAvailabilityZoneVolumeConfiguration::class
+        );
+    }
+
+    public static function multiAvailabilityZoneVolumeConfigurationModifyRequest(): Schema
+    {
+        if (isset(self::$MultiAvailabilityZoneVolumeConfigurationModifyRequest)) {
+            return self::$MultiAvailabilityZoneVolumeConfigurationModifyRequest;
+        }
+
+        return self::$MultiAvailabilityZoneVolumeConfigurationModifyRequest = new Schema(
+            id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationModifyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationModifyRequest$ConfigurationType', type: ShapeType::Enum, memberName: 'ConfigurationType', memberIndex: 0, targetClass: MultiAzConfigurationType::class),
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationModifyRequest$ForceDetachStandby', type: ShapeType::Boolean, memberName: 'ForceDetachStandby', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationModifyRequest$StandbyAvailabilityZones', type: ShapeType::List_, memberName: 'StandbyAvailabilityZones', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#StandbyVolumeAvailabilityZonesRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZonesRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::standbyVolumeAvailabilityZoneRequest()->getMembers(), traits: [0 => 'StandbyAvailabilityZone'], targetClass: StandbyVolumeAvailabilityZoneRequest::class), traits: [0 => 'StandbyAvailabilityZone'])
+            ],
+            targetClass: MultiAvailabilityZoneVolumeConfigurationModifyRequest::class
+        );
+    }
+
+    public static function multiAvailabilityZoneVolumeConfigurationRequest(): Schema
+    {
+        if (isset(self::$MultiAvailabilityZoneVolumeConfigurationRequest)) {
+            return self::$MultiAvailabilityZoneVolumeConfigurationRequest;
+        }
+
+        return self::$MultiAvailabilityZoneVolumeConfigurationRequest = new Schema(
+            id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationRequest$ConfigurationType', type: ShapeType::Enum, memberName: 'ConfigurationType', memberIndex: 0, targetClass: MultiAzConfigurationType::class),
+                new Schema(id: 'com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationRequest$StandbyAvailabilityZones', type: ShapeType::List_, memberName: 'StandbyAvailabilityZones', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#StandbyVolumeAvailabilityZonesRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZonesRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::standbyVolumeAvailabilityZoneRequest()->getMembers(), traits: [0 => 'StandbyAvailabilityZone'], targetClass: StandbyVolumeAvailabilityZoneRequest::class), traits: [0 => 'StandbyAvailabilityZone'])
+            ],
+            targetClass: MultiAvailabilityZoneVolumeConfigurationRequest::class
         );
     }
 
@@ -45625,6 +47465,22 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#OutpostLag$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 6, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
             ],
             targetClass: OutpostLag::class
+        );
+    }
+
+    public static function ownerOrganizationPath(): Schema
+    {
+        if (isset(self::$OwnerOrganizationPath)) {
+            return self::$OwnerOrganizationPath;
+        }
+
+        return self::$OwnerOrganizationPath = new Schema(
+            id: 'com.amazonaws.ec2#OwnerOrganizationPath',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#OwnerOrganizationPath$Path', type: ShapeType::String_, memberName: 'Path', memberIndex: 0, traits: [0 => 'path', 27 => 'Path'], traitsById: ['aws.protocols#ec2QueryName' => 'Path'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Path'])
+            ],
+            targetClass: OwnerOrganizationPath::class
         );
     }
 
@@ -47167,7 +49023,7 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 11, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']),
                 new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 12, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']),
                 new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$RootDeviceName', type: ShapeType::String_, memberName: 'RootDeviceName', memberIndex: 13, traits: [0 => 'rootDeviceName', 27 => 'RootDeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'RootDeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RootDeviceName']),
-                new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 14, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'BlockDeviceMapping'], targetClass: BlockDeviceMapping::class), traits: [0 => 'BlockDeviceMapping']),
+                new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 14, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'BlockDeviceMapping'], targetClass: BlockDeviceMapping::class), traits: [0 => 'BlockDeviceMapping']),
                 new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$VirtualizationType', type: ShapeType::String_, memberName: 'VirtualizationType', memberIndex: 15, traits: [0 => 'virtualizationType', 27 => 'VirtualizationType'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualizationType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualizationType']),
                 new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$SriovNetSupport', type: ShapeType::String_, memberName: 'SriovNetSupport', memberIndex: 16, traits: [0 => 'sriovNetSupport', 27 => 'SriovNetSupport'], traitsById: ['aws.protocols#ec2QueryName' => 'SriovNetSupport'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SriovNetSupport']),
                 new Schema(id: 'com.amazonaws.ec2#RegisterImageRequest$EnaSupport', type: ShapeType::Boolean, memberName: 'EnaSupport', memberIndex: 17, traits: [0 => 'enaSupport', 27 => 'EnaSupport'], traitsById: ['aws.protocols#ec2QueryName' => 'EnaSupport'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EnaSupport'])
@@ -47465,6 +49321,39 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#RejectTransitGatewayPeeringAttachmentResult$TransitGatewayPeeringAttachment', type: ShapeType::Structure, memberName: 'TransitGatewayPeeringAttachment', memberIndex: 0, members: self::transitGatewayPeeringAttachment()->getMembers(), traits: [0 => 'transitGatewayPeeringAttachment', 27 => 'TransitGatewayPeeringAttachment'], traitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayPeeringAttachment'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayPeeringAttachment'], targetClass: TransitGatewayPeeringAttachment::class)
             ],
             targetClass: RejectTransitGatewayPeeringAttachmentResult::class
+        );
+    }
+
+    public static function rejectTransitGatewaySseConnectAttachmentRequest(): Schema
+    {
+        if (isset(self::$RejectTransitGatewaySseConnectAttachmentRequest)) {
+            return self::$RejectTransitGatewaySseConnectAttachmentRequest;
+        }
+
+        return self::$RejectTransitGatewaySseConnectAttachmentRequest = new Schema(
+            id: 'com.amazonaws.ec2#RejectTransitGatewaySseConnectAttachmentRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#RejectTransitGatewaySseConnectAttachmentRequest$TransitGatewayAttachmentId', type: ShapeType::String_, memberName: 'TransitGatewayAttachmentId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#RejectTransitGatewaySseConnectAttachmentRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1)
+            ],
+            targetClass: RejectTransitGatewaySseConnectAttachmentRequest::class
+        );
+    }
+
+    public static function rejectTransitGatewaySseConnectAttachmentResult(): Schema
+    {
+        if (isset(self::$RejectTransitGatewaySseConnectAttachmentResult)) {
+            return self::$RejectTransitGatewaySseConnectAttachmentResult;
+        }
+
+        return self::$RejectTransitGatewaySseConnectAttachmentResult = new Schema(
+            id: 'com.amazonaws.ec2#RejectTransitGatewaySseConnectAttachmentResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#RejectTransitGatewaySseConnectAttachmentResult$TransitGatewayAttachment', type: ShapeType::Structure, memberName: 'TransitGatewayAttachment', memberIndex: 0, members: self::transitGatewayAttachment()->getMembers(), traits: [0 => 'transitGatewayAttachment', 27 => 'TransitGatewayAttachment'], traitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayAttachment'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TransitGatewayAttachment'], targetClass: TransitGatewayAttachment::class)
+            ],
+            targetClass: RejectTransitGatewaySseConnectAttachmentResult::class
         );
     }
 
@@ -48141,7 +50030,7 @@ final class Schemas
             id: 'com.amazonaws.ec2#RequestSpotFleetRequest',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.ec2#RequestSpotFleetRequest$SpotFleetRequestConfig', type: ShapeType::Structure, memberName: 'SpotFleetRequestConfig', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$IamFleetRole', type: ShapeType::String_, memberName: 'IamFleetRole', memberIndex: 0, traits: [0 => 'iamFleetRole', 14 => true, 27 => 'IamFleetRole'], traitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacity', type: ShapeType::Integer, memberName: 'TargetCapacity', memberIndex: 1, traits: [0 => 'targetCapacity', 14 => true, 27 => 'TargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$AllocationStrategy', type: ShapeType::Enum, memberName: 'AllocationStrategy', memberIndex: 2, traits: [0 => 'allocationStrategy', 27 => 'AllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], targetClass: AllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandAllocationStrategy', type: ShapeType::Enum, memberName: 'OnDemandAllocationStrategy', memberIndex: 3, traits: [0 => 'onDemandAllocationStrategy', 27 => 'OnDemandAllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], targetClass: OnDemandAllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaintenanceStrategies', type: ShapeType::Structure, memberName: 'SpotMaintenanceStrategies', memberIndex: 4, traits: [0 => 'spotMaintenanceStrategies', 27 => 'SpotMaintenanceStrategies'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], targetClass: SpotMaintenanceStrategies::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 5, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ExcessCapacityTerminationPolicy', type: ShapeType::Enum, memberName: 'ExcessCapacityTerminationPolicy', memberIndex: 6, traits: [0 => 'excessCapacityTerminationPolicy', 27 => 'ExcessCapacityTerminationPolicy'], traitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], targetClass: ExcessCapacityTerminationPolicy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$FulfilledCapacity', type: ShapeType::Double, memberName: 'FulfilledCapacity', memberIndex: 7, traits: [0 => 'fulfilledCapacity', 27 => 'FulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandFulfilledCapacity', type: ShapeType::Double, memberName: 'OnDemandFulfilledCapacity', memberIndex: 8, traits: [0 => 'onDemandFulfilledCapacity', 27 => 'OnDemandFulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchSpecifications', type: ShapeType::List_, memberName: 'LaunchSpecifications', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchSpecsList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchSpecsList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 0, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 2, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 3, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 4, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 5, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 6, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 7, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 8, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: SpotFleetMonitoring::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'networkInterfaceSet', 27 => 'NetworkInterfaceSet'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 10, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 11, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 13, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 14, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 15, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 16, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotFleetTagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotFleetTagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotFleetTagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: SpotFleetTagSpecification::class), traits: [0 => 'tagSpecificationSet', 27 => 'TagSpecificationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 17, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 18, listMember: SchemasMembers::$shared['com.amazonaws.ec2#GroupIdentifierList$member'] ??= new Schema(id: 'com.amazonaws.ec2#GroupIdentifierList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::groupIdentifier()->getMembers(), traits: [0 => 'item'], targetClass: GroupIdentifier::class), traits: [0 => 'groupSet', 27 => 'GroupSet'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'])], traits: [0 => 'item'], targetClass: SpotFleetLaunchSpecification::class), traits: [0 => 'launchSpecifications', 27 => 'LaunchSpecifications'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchTemplateConfigs', type: ShapeType::List_, memberName: 'LaunchTemplateConfigs', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateConfigList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfigList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$LaunchTemplateSpecification', type: ShapeType::Structure, memberName: 'LaunchTemplateSpecification', memberIndex: 0, traits: [0 => 'launchTemplateSpecification', 27 => 'LaunchTemplateSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], targetClass: FleetLaunchTemplateSpecification::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$Overrides', type: ShapeType::List_, memberName: 'Overrides', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateOverridesList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverridesList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 0, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 1, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 2, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 3, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 4, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$Priority', type: ShapeType::Double, memberName: 'Priority', memberIndex: 5, traits: [0 => 'priority', 27 => 'Priority'], traitsById: ['aws.protocols#ec2QueryName' => 'Priority'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Priority']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 6, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 7, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'])], traits: [0 => 'item'], targetClass: LaunchTemplateOverrides::class), traits: [0 => 'overrides', 27 => 'Overrides'], traitsById: ['aws.protocols#ec2QueryName' => 'Overrides'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Overrides'])], traits: [0 => 'item'], targetClass: LaunchTemplateConfig::class), traits: [0 => 'launchTemplateConfigs', 27 => 'LaunchTemplateConfigs'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 11, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandTargetCapacity', type: ShapeType::Integer, memberName: 'OnDemandTargetCapacity', memberIndex: 12, traits: [0 => 'onDemandTargetCapacity', 27 => 'OnDemandTargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandMaxTotalPrice', type: ShapeType::String_, memberName: 'OnDemandMaxTotalPrice', memberIndex: 13, traits: [0 => 'onDemandMaxTotalPrice', 27 => 'OnDemandMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaxTotalPrice', type: ShapeType::String_, memberName: 'SpotMaxTotalPrice', memberIndex: 14, traits: [0 => 'spotMaxTotalPrice', 27 => 'SpotMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TerminateInstancesWithExpiration', type: ShapeType::Boolean, memberName: 'TerminateInstancesWithExpiration', memberIndex: 15, traits: [0 => 'terminateInstancesWithExpiration', 27 => 'TerminateInstancesWithExpiration'], traitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 16, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'], targetClass: FleetType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidFrom', type: ShapeType::Timestamp, memberName: 'ValidFrom', memberIndex: 17, traits: [0 => 'validFrom', 27 => 'ValidFrom'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidUntil', type: ShapeType::Timestamp, memberName: 'ValidUntil', memberIndex: 18, traits: [0 => 'validUntil', 27 => 'ValidUntil'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ReplaceUnhealthyInstances', type: ShapeType::Boolean, memberName: 'ReplaceUnhealthyInstances', memberIndex: 19, traits: [0 => 'replaceUnhealthyInstances', 27 => 'ReplaceUnhealthyInstances'], traitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstanceInterruptionBehavior', type: ShapeType::Enum, memberName: 'InstanceInterruptionBehavior', memberIndex: 20, traits: [0 => 'instanceInterruptionBehavior', 27 => 'InstanceInterruptionBehavior'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], targetClass: InstanceInterruptionBehavior::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LoadBalancersConfig', type: ShapeType::Structure, memberName: 'LoadBalancersConfig', memberIndex: 21, traits: [0 => 'loadBalancersConfig', 27 => 'LoadBalancersConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], targetClass: LoadBalancersConfig::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstancePoolsToUseCount', type: ShapeType::Integer, memberName: 'InstancePoolsToUseCount', memberIndex: 22, traits: [0 => 'instancePoolsToUseCount', 27 => 'InstancePoolsToUseCount'], traitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Context', type: ShapeType::String_, memberName: 'Context', memberIndex: 23, traits: [0 => 'context', 27 => 'Context'], traitsById: ['aws.protocols#ec2QueryName' => 'Context'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Context']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacityUnitType', type: ShapeType::Enum, memberName: 'TargetCapacityUnitType', memberIndex: 24, traits: [0 => 'targetCapacityUnitType', 27 => 'TargetCapacityUnitType'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], targetClass: TargetCapacityUnitType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 25, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])], traits: [0 => 'spotFleetRequestConfig', 14 => true, 27 => 'SpotFleetRequestConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], targetClass: SpotFleetRequestConfigData::class),
+                new Schema(id: 'com.amazonaws.ec2#RequestSpotFleetRequest$SpotFleetRequestConfig', type: ShapeType::Structure, memberName: 'SpotFleetRequestConfig', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$IamFleetRole', type: ShapeType::String_, memberName: 'IamFleetRole', memberIndex: 0, traits: [0 => 'iamFleetRole', 14 => true, 27 => 'IamFleetRole'], traitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacity', type: ShapeType::Integer, memberName: 'TargetCapacity', memberIndex: 1, traits: [0 => 'targetCapacity', 14 => true, 27 => 'TargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$AllocationStrategy', type: ShapeType::Enum, memberName: 'AllocationStrategy', memberIndex: 2, traits: [0 => 'allocationStrategy', 27 => 'AllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], targetClass: AllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandAllocationStrategy', type: ShapeType::Enum, memberName: 'OnDemandAllocationStrategy', memberIndex: 3, traits: [0 => 'onDemandAllocationStrategy', 27 => 'OnDemandAllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], targetClass: OnDemandAllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaintenanceStrategies', type: ShapeType::Structure, memberName: 'SpotMaintenanceStrategies', memberIndex: 4, traits: [0 => 'spotMaintenanceStrategies', 27 => 'SpotMaintenanceStrategies'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], targetClass: SpotMaintenanceStrategies::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 5, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ExcessCapacityTerminationPolicy', type: ShapeType::Enum, memberName: 'ExcessCapacityTerminationPolicy', memberIndex: 6, traits: [0 => 'excessCapacityTerminationPolicy', 27 => 'ExcessCapacityTerminationPolicy'], traitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], targetClass: ExcessCapacityTerminationPolicy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$FulfilledCapacity', type: ShapeType::Double, memberName: 'FulfilledCapacity', memberIndex: 7, traits: [0 => 'fulfilledCapacity', 27 => 'FulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandFulfilledCapacity', type: ShapeType::Double, memberName: 'OnDemandFulfilledCapacity', memberIndex: 8, traits: [0 => 'onDemandFulfilledCapacity', 27 => 'OnDemandFulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchSpecifications', type: ShapeType::List_, memberName: 'LaunchSpecifications', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchSpecsList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchSpecsList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 0, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 2, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 3, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 4, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 5, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 6, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 7, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 8, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: SpotFleetMonitoring::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'networkInterfaceSet', 27 => 'NetworkInterfaceSet'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 10, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 11, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 13, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 14, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 15, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 16, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotFleetTagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotFleetTagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotFleetTagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: SpotFleetTagSpecification::class), traits: [0 => 'tagSpecificationSet', 27 => 'TagSpecificationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 17, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 18, listMember: SchemasMembers::$shared['com.amazonaws.ec2#GroupIdentifierList$member'] ??= new Schema(id: 'com.amazonaws.ec2#GroupIdentifierList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::groupIdentifier()->getMembers(), traits: [0 => 'item'], targetClass: GroupIdentifier::class), traits: [0 => 'groupSet', 27 => 'GroupSet'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'])], traits: [0 => 'item'], targetClass: SpotFleetLaunchSpecification::class), traits: [0 => 'launchSpecifications', 27 => 'LaunchSpecifications'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchTemplateConfigs', type: ShapeType::List_, memberName: 'LaunchTemplateConfigs', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateConfigList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfigList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$LaunchTemplateSpecification', type: ShapeType::Structure, memberName: 'LaunchTemplateSpecification', memberIndex: 0, traits: [0 => 'launchTemplateSpecification', 27 => 'LaunchTemplateSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], targetClass: FleetLaunchTemplateSpecification::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$Overrides', type: ShapeType::List_, memberName: 'Overrides', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateOverridesList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverridesList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 0, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 1, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 2, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 3, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 4, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$Priority', type: ShapeType::Double, memberName: 'Priority', memberIndex: 5, traits: [0 => 'priority', 27 => 'Priority'], traitsById: ['aws.protocols#ec2QueryName' => 'Priority'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Priority']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 6, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 7, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'])], traits: [0 => 'item'], targetClass: LaunchTemplateOverrides::class), traits: [0 => 'overrides', 27 => 'Overrides'], traitsById: ['aws.protocols#ec2QueryName' => 'Overrides'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Overrides'])], traits: [0 => 'item'], targetClass: LaunchTemplateConfig::class), traits: [0 => 'launchTemplateConfigs', 27 => 'LaunchTemplateConfigs'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 11, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandTargetCapacity', type: ShapeType::Integer, memberName: 'OnDemandTargetCapacity', memberIndex: 12, traits: [0 => 'onDemandTargetCapacity', 27 => 'OnDemandTargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandMaxTotalPrice', type: ShapeType::String_, memberName: 'OnDemandMaxTotalPrice', memberIndex: 13, traits: [0 => 'onDemandMaxTotalPrice', 27 => 'OnDemandMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaxTotalPrice', type: ShapeType::String_, memberName: 'SpotMaxTotalPrice', memberIndex: 14, traits: [0 => 'spotMaxTotalPrice', 27 => 'SpotMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TerminateInstancesWithExpiration', type: ShapeType::Boolean, memberName: 'TerminateInstancesWithExpiration', memberIndex: 15, traits: [0 => 'terminateInstancesWithExpiration', 27 => 'TerminateInstancesWithExpiration'], traitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 16, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'], targetClass: FleetType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidFrom', type: ShapeType::Timestamp, memberName: 'ValidFrom', memberIndex: 17, traits: [0 => 'validFrom', 27 => 'ValidFrom'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidUntil', type: ShapeType::Timestamp, memberName: 'ValidUntil', memberIndex: 18, traits: [0 => 'validUntil', 27 => 'ValidUntil'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ReplaceUnhealthyInstances', type: ShapeType::Boolean, memberName: 'ReplaceUnhealthyInstances', memberIndex: 19, traits: [0 => 'replaceUnhealthyInstances', 27 => 'ReplaceUnhealthyInstances'], traitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstanceInterruptionBehavior', type: ShapeType::Enum, memberName: 'InstanceInterruptionBehavior', memberIndex: 20, traits: [0 => 'instanceInterruptionBehavior', 27 => 'InstanceInterruptionBehavior'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], targetClass: InstanceInterruptionBehavior::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LoadBalancersConfig', type: ShapeType::Structure, memberName: 'LoadBalancersConfig', memberIndex: 21, traits: [0 => 'loadBalancersConfig', 27 => 'LoadBalancersConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], targetClass: LoadBalancersConfig::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstancePoolsToUseCount', type: ShapeType::Integer, memberName: 'InstancePoolsToUseCount', memberIndex: 22, traits: [0 => 'instancePoolsToUseCount', 27 => 'InstancePoolsToUseCount'], traitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Context', type: ShapeType::String_, memberName: 'Context', memberIndex: 23, traits: [0 => 'context', 27 => 'Context'], traitsById: ['aws.protocols#ec2QueryName' => 'Context'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Context']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacityUnitType', type: ShapeType::Enum, memberName: 'TargetCapacityUnitType', memberIndex: 24, traits: [0 => 'targetCapacityUnitType', 27 => 'TargetCapacityUnitType'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], targetClass: TargetCapacityUnitType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 25, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])], traits: [0 => 'spotFleetRequestConfig', 14 => true, 27 => 'SpotFleetRequestConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], targetClass: SpotFleetRequestConfigData::class),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotFleetRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 1, traits: [0 => 'dryRun', 27 => 'DryRun'], traitsById: ['aws.protocols#ec2QueryName' => 'DryRun'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DryRun'])
             ],
             targetClass: RequestSpotFleetRequest::class
@@ -48174,7 +50063,7 @@ final class Schemas
             id: 'com.amazonaws.ec2#RequestSpotInstancesRequest',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.ec2#RequestSpotInstancesRequest$LaunchSpecification', type: ShapeType::Structure, memberName: 'LaunchSpecification', memberIndex: 0, members: self::requestSpotLaunchSpecification()->getMembers(), targetClass: RequestSpotLaunchSpecification::class),
+                new Schema(id: 'com.amazonaws.ec2#RequestSpotInstancesRequest$LaunchSpecification', type: ShapeType::Structure, memberName: 'LaunchSpecification', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$SecurityGroupIds', type: ShapeType::List_, memberName: 'SecurityGroupIds', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'SecurityGroupId']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupList$member'] ??= new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'SecurityGroup']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 2, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 4, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 5, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 6, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 7, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 8, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 9, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 10, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: RunInstancesMonitoringEnabled::class), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 11, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'NetworkInterface']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 12, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 13, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 14, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 15, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData'])], targetClass: RequestSpotLaunchSpecification::class),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotInstancesRequest$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification']),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotInstancesRequest$InstanceInterruptionBehavior', type: ShapeType::Enum, memberName: 'InstanceInterruptionBehavior', memberIndex: 2, targetClass: InstanceInterruptionBehavior::class),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotInstancesRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 3, traits: [0 => 'dryRun', 27 => 'DryRun'], traitsById: ['aws.protocols#ec2QueryName' => 'DryRun'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DryRun']),
@@ -48202,7 +50091,7 @@ final class Schemas
             id: 'com.amazonaws.ec2#RequestSpotInstancesResult',
             type: ShapeType::Structure,
             members: [
-                new Schema(id: 'com.amazonaws.ec2#RequestSpotInstancesResult$SpotInstanceRequests', type: ShapeType::List_, memberName: 'SpotInstanceRequests', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotInstanceRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotInstanceRequest()->getMembers(), traits: [0 => 'item'], targetClass: SpotInstanceRequest::class), traits: [0 => 'spotInstanceRequestSet', 27 => 'SpotInstanceRequestSet'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet'])
+                new Schema(id: 'com.amazonaws.ec2#RequestSpotInstancesResult$SpotInstanceRequests', type: ShapeType::List_, memberName: 'SpotInstanceRequests', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotInstanceRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ActualBlockHourlyPrice', type: ShapeType::String_, memberName: 'ActualBlockHourlyPrice', memberIndex: 0, traits: [0 => 'actualBlockHourlyPrice', 27 => 'ActualBlockHourlyPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'ActualBlockHourlyPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ActualBlockHourlyPrice']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$AvailabilityZoneGroup', type: ShapeType::String_, memberName: 'AvailabilityZoneGroup', memberIndex: 1, traits: [0 => 'availabilityZoneGroup', 27 => 'AvailabilityZoneGroup'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneGroup'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneGroup']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$BlockDurationMinutes', type: ShapeType::Integer, memberName: 'BlockDurationMinutes', memberIndex: 2, traits: [0 => 'blockDurationMinutes', 27 => 'BlockDurationMinutes'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDurationMinutes'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDurationMinutes']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$CreateTime', type: ShapeType::Timestamp, memberName: 'CreateTime', memberIndex: 3, traits: [0 => 'createTime', 27 => 'CreateTime'], traitsById: ['aws.protocols#ec2QueryName' => 'CreateTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreateTime']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Fault', type: ShapeType::Structure, memberName: 'Fault', memberIndex: 4, traits: [0 => 'fault', 27 => 'Fault'], traitsById: ['aws.protocols#ec2QueryName' => 'Fault'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Fault'], targetClass: SpotInstanceStateFault::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 5, traits: [0 => 'instanceId', 27 => 'InstanceId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceId']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchGroup', type: ShapeType::String_, memberName: 'LaunchGroup', memberIndex: 6, traits: [0 => 'launchGroup', 27 => 'LaunchGroup'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchGroup'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchGroup']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchSpecification', type: ShapeType::Structure, memberName: 'LaunchSpecification', memberIndex: 7, traits: [0 => 'launchSpecification', 27 => 'LaunchSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], targetClass: LaunchSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchedAvailabilityZone', type: ShapeType::String_, memberName: 'LaunchedAvailabilityZone', memberIndex: 8, traits: [0 => 'launchedAvailabilityZone', 27 => 'LaunchedAvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZone']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchedAvailabilityZoneId', type: ShapeType::String_, memberName: 'LaunchedAvailabilityZoneId', memberIndex: 9, traits: [0 => 'launchedAvailabilityZoneId', 27 => 'LaunchedAvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZoneId']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ProductDescription', type: ShapeType::Enum, memberName: 'ProductDescription', memberIndex: 10, traits: [0 => 'productDescription', 27 => 'ProductDescription'], traitsById: ['aws.protocols#ec2QueryName' => 'ProductDescription'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ProductDescription'], targetClass: RIProductDescription::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$SpotInstanceRequestId', type: ShapeType::String_, memberName: 'SpotInstanceRequestId', memberIndex: 11, traits: [0 => 'spotInstanceRequestId', 27 => 'SpotInstanceRequestId'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestId']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 13, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SpotInstanceState::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Status', type: ShapeType::Structure, memberName: 'Status', memberIndex: 14, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: SpotInstanceStatus::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 15, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 16, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'], targetClass: SpotInstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ValidFrom', type: ShapeType::Timestamp, memberName: 'ValidFrom', memberIndex: 17, traits: [0 => 'validFrom', 27 => 'ValidFrom'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ValidUntil', type: ShapeType::Timestamp, memberName: 'ValidUntil', memberIndex: 18, traits: [0 => 'validUntil', 27 => 'ValidUntil'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil']), new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$InstanceInterruptionBehavior', type: ShapeType::Enum, memberName: 'InstanceInterruptionBehavior', memberIndex: 19, traits: [0 => 'instanceInterruptionBehavior', 27 => 'InstanceInterruptionBehavior'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], targetClass: InstanceInterruptionBehavior::class)], traits: [0 => 'item'], targetClass: SpotInstanceRequest::class), traits: [0 => 'spotInstanceRequestSet', 27 => 'SpotInstanceRequestSet'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotInstanceRequestSet'])
             ],
             targetClass: RequestSpotInstancesResult::class
         );
@@ -48221,7 +50110,7 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$SecurityGroupIds', type: ShapeType::List_, memberName: 'SecurityGroupIds', memberIndex: 0, listMember: SchemasMembers::$shared['com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupIdList$member'] ??= new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupIdList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'SecurityGroupId']),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupList$member'] ??= new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecificationSecurityGroupList$member', type: ShapeType::String_, memberName: 'member', memberIndex: 0, traits: [0 => 'item']), traits: [0 => 'SecurityGroup']),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 2, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']),
-                new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
+                new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 4, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 5, members: self::iamInstanceProfileSpecification()->getMembers(), traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class),
                 new Schema(id: 'com.amazonaws.ec2#RequestSpotLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 6, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']),
@@ -48721,6 +50610,41 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#ResetNetworkInterfaceAttributeRequest$SourceDestCheck', type: ShapeType::String_, memberName: 'SourceDestCheck', memberIndex: 2, traits: [0 => 'sourceDestCheck', 27 => 'SourceDestCheck'], traitsById: ['aws.protocols#ec2QueryName' => 'SourceDestCheck'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SourceDestCheck'])
             ],
             targetClass: ResetNetworkInterfaceAttributeRequest::class
+        );
+    }
+
+    public static function resetSecurityGroupAttributeRequest(): Schema
+    {
+        if (isset(self::$ResetSecurityGroupAttributeRequest)) {
+            return self::$ResetSecurityGroupAttributeRequest;
+        }
+
+        return self::$ResetSecurityGroupAttributeRequest = new Schema(
+            id: 'com.amazonaws.ec2#ResetSecurityGroupAttributeRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#ResetSecurityGroupAttributeRequest$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#ResetSecurityGroupAttributeRequest$Attribute', type: ShapeType::Enum, memberName: 'Attribute', memberIndex: 1, traits: [14 => true], targetClass: SecurityGroupAttributeName::class),
+                new Schema(id: 'com.amazonaws.ec2#ResetSecurityGroupAttributeRequest$DryRun', type: ShapeType::Boolean, memberName: 'DryRun', memberIndex: 2)
+            ],
+            targetClass: ResetSecurityGroupAttributeRequest::class
+        );
+    }
+
+    public static function resetSecurityGroupAttributeResult(): Schema
+    {
+        if (isset(self::$ResetSecurityGroupAttributeResult)) {
+            return self::$ResetSecurityGroupAttributeResult;
+        }
+
+        return self::$ResetSecurityGroupAttributeResult = new Schema(
+            id: 'com.amazonaws.ec2#ResetSecurityGroupAttributeResult',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#ResetSecurityGroupAttributeResult$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 0, traits: [0 => 'groupId', 27 => 'GroupId'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupId']),
+                new Schema(id: 'com.amazonaws.ec2#ResetSecurityGroupAttributeResult$MaxRulesUpdate', type: ShapeType::Structure, memberName: 'MaxRulesUpdate', memberIndex: 1, members: self::maxRulesUpdate()->getMembers(), traits: [0 => 'maxRulesUpdate', 27 => 'MaxRulesUpdate'], traitsById: ['aws.protocols#ec2QueryName' => 'MaxRulesUpdate'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MaxRulesUpdate'], targetClass: MaxRulesUpdate::class)
+            ],
+            targetClass: ResetSecurityGroupAttributeResult::class
         );
     }
 
@@ -49635,7 +51559,7 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.ec2#RunInstancesRequest$MaxCount', type: ShapeType::Integer, memberName: 'MaxCount', memberIndex: 0, traits: [14 => true]),
                 new Schema(id: 'com.amazonaws.ec2#RunInstancesRequest$MinCount', type: ShapeType::Integer, memberName: 'MinCount', memberIndex: 1, traits: [14 => true]),
-                new Schema(id: 'com.amazonaws.ec2#RunInstancesRequest$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'BlockDeviceMapping'], targetClass: BlockDeviceMapping::class), traits: [0 => 'BlockDeviceMapping']),
+                new Schema(id: 'com.amazonaws.ec2#RunInstancesRequest$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'BlockDeviceMapping'], targetClass: BlockDeviceMapping::class), traits: [0 => 'BlockDeviceMapping']),
                 new Schema(id: 'com.amazonaws.ec2#RunInstancesRequest$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 3),
                 new Schema(id: 'com.amazonaws.ec2#RunInstancesRequest$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 4, targetClass: InstanceType::class),
                 new Schema(id: 'com.amazonaws.ec2#RunInstancesRequest$Ipv6AddressCount', type: ShapeType::Integer, memberName: 'Ipv6AddressCount', memberIndex: 5),
@@ -50234,7 +52158,9 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecondaryInterface$SecondaryNetworkType', type: ShapeType::Enum, memberName: 'SecondaryNetworkType', memberIndex: 11, traits: [0 => 'secondaryNetworkType', 27 => 'SecondaryNetworkType'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkType'], targetClass: SecondaryNetworkType::class),
                 new Schema(id: 'com.amazonaws.ec2#SecondaryInterface$SourceDestCheck', type: ShapeType::Boolean, memberName: 'SourceDestCheck', memberIndex: 12, traits: [0 => 'sourceDestCheck', 27 => 'SourceDestCheck'], traitsById: ['aws.protocols#ec2QueryName' => 'SourceDestCheck'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SourceDestCheck']),
                 new Schema(id: 'com.amazonaws.ec2#SecondaryInterface$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 13, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: SecondaryInterfaceStatus::class),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryInterface$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 14, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterface$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 14, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterface$Ipv6Addresses', type: ShapeType::List_, memberName: 'Ipv6Addresses', memberIndex: 15, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryInterfaceIpv6AddressList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceIpv6AddressList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryInterfaceIpv6Address()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryInterfaceIpv6Address::class), traits: [0 => 'ipv6AddressSet', 27 => 'Ipv6AddressSet'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6AddressSet']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterface$VlanMode', type: ShapeType::Enum, memberName: 'VlanMode', memberIndex: 16, traits: [0 => 'vlanMode', 27 => 'VlanMode'], traitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], targetClass: SecondaryInterfaceVlanMode::class)
             ],
             targetClass: SecondaryInterface::class
         );
@@ -50254,10 +52180,11 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$AttachTime', type: ShapeType::Timestamp, memberName: 'AttachTime', memberIndex: 1, traits: [0 => 'attachTime', 27 => 'AttachTime'], traitsById: ['aws.protocols#ec2QueryName' => 'AttachTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AttachTime']),
                 new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$DeleteOnTermination', type: ShapeType::Boolean, memberName: 'DeleteOnTermination', memberIndex: 2, traits: [0 => 'deleteOnTermination', 27 => 'DeleteOnTermination'], traitsById: ['aws.protocols#ec2QueryName' => 'DeleteOnTermination'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeleteOnTermination']),
                 new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$DeviceIndex', type: ShapeType::Integer, memberName: 'DeviceIndex', memberIndex: 3, traits: [0 => 'deviceIndex', 27 => 'DeviceIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceIndex']),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 4, traits: [0 => 'instanceId', 27 => 'InstanceId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceId']),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceOwnerId', type: ShapeType::String_, memberName: 'InstanceOwnerId', memberIndex: 5, traits: [0 => 'instanceOwnerId', 27 => 'InstanceOwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceOwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceOwnerId']),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 6, traits: [0 => 'networkCardIndex', 27 => 'NetworkCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex']),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 7, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: AttachmentStatus::class)
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$EnaQueueCount', type: ShapeType::Integer, memberName: 'EnaQueueCount', memberIndex: 4, traits: [0 => 'enaQueueCount', 27 => 'EnaQueueCount'], traitsById: ['aws.protocols#ec2QueryName' => 'EnaQueueCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EnaQueueCount']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 5, traits: [0 => 'instanceId', 27 => 'InstanceId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceOwnerId', type: ShapeType::String_, memberName: 'InstanceOwnerId', memberIndex: 6, traits: [0 => 'instanceOwnerId', 27 => 'InstanceOwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceOwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceOwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$NetworkCardIndex', type: ShapeType::Integer, memberName: 'NetworkCardIndex', memberIndex: 7, traits: [0 => 'networkCardIndex', 27 => 'NetworkCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkCardIndex']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceAttachment$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 8, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: AttachmentStatus::class)
             ],
             targetClass: SecondaryInterfaceAttachment::class
         );
@@ -50276,6 +52203,22 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceIpv4Address$PrivateIpAddress', type: ShapeType::String_, memberName: 'PrivateIpAddress', memberIndex: 0, traits: [0 => 'privateIpAddress', 27 => 'PrivateIpAddress'], traitsById: ['aws.protocols#ec2QueryName' => 'PrivateIpAddress'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PrivateIpAddress'])
             ],
             targetClass: SecondaryInterfaceIpv4Address::class
+        );
+    }
+
+    public static function secondaryInterfaceIpv6Address(): Schema
+    {
+        if (isset(self::$SecondaryInterfaceIpv6Address)) {
+            return self::$SecondaryInterfaceIpv6Address;
+        }
+
+        return self::$SecondaryInterfaceIpv6Address = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryInterfaceIpv6Address',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryInterfaceIpv6Address$Ipv6Address', type: ShapeType::String_, memberName: 'Ipv6Address', memberIndex: 0, traits: [0 => 'ipv6Address', 27 => 'Ipv6Address'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address'])
+            ],
+            targetClass: SecondaryInterfaceIpv6Address::class
         );
     }
 
@@ -50325,12 +52268,199 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$SecondaryNetworkArn', type: ShapeType::String_, memberName: 'SecondaryNetworkArn', memberIndex: 1, traits: [0 => 'secondaryNetworkArn', 27 => 'SecondaryNetworkArn'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkArn']),
                 new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 2, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
                 new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 3, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'], targetClass: SecondaryNetworkType::class),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 4, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SecondaryNetworkState::class),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 5, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$Ipv4CidrBlockAssociations', type: ShapeType::List_, memberName: 'Ipv4CidrBlockAssociations', memberIndex: 6, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkIpv4CidrBlockAssociationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkIpv4CidrBlockAssociationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkIpv4CidrBlockAssociation()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkIpv4CidrBlockAssociation::class), traits: [0 => 'ipv4CidrBlockAssociationSet', 27 => 'Ipv4CidrBlockAssociationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlockAssociationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlockAssociationSet']),
-                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$VlanMode', type: ShapeType::Enum, memberName: 'VlanMode', memberIndex: 4, traits: [0 => 'vlanMode', 27 => 'VlanMode'], traitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VlanMode'], targetClass: SecondaryNetworkVlanMode::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 5, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SecondaryNetworkState::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 6, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$Ipv4CidrBlockAssociations', type: ShapeType::List_, memberName: 'Ipv4CidrBlockAssociations', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondaryNetworkIpv4CidrBlockAssociationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkIpv4CidrBlockAssociationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondaryNetworkIpv4CidrBlockAssociation()->getMembers(), traits: [0 => 'item'], targetClass: SecondaryNetworkIpv4CidrBlockAssociation::class), traits: [0 => 'ipv4CidrBlockAssociationSet', 27 => 'Ipv4CidrBlockAssociationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlockAssociationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlockAssociationSet']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 8, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 9, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 10, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetwork$DefaultNativeVlan', type: ShapeType::Integer, memberName: 'DefaultNativeVlan', memberIndex: 11, traits: [0 => 'defaultNativeVlan', 27 => 'DefaultNativeVlan'], traitsById: ['aws.protocols#ec2QueryName' => 'DefaultNativeVlan'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DefaultNativeVlan'])
             ],
             targetClass: SecondaryNetwork::class
+        );
+    }
+
+    public static function secondaryNetworkAcl(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAcl)) {
+            return self::$SecondaryNetworkAcl;
+        }
+
+        return self::$SecondaryNetworkAcl = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAcl',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$SecondaryNetworkAclId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclId', memberIndex: 0, traits: [0 => 'secondaryNetworkAclId', 27 => 'SecondaryNetworkAclId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$SecondaryNetworkAclArn', type: ShapeType::String_, memberName: 'SecondaryNetworkAclArn', memberIndex: 1, traits: [0 => 'secondaryNetworkAclArn', 27 => 'SecondaryNetworkAclArn'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclArn']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$SecondaryNetworkId', type: ShapeType::String_, memberName: 'SecondaryNetworkId', memberIndex: 2, traits: [0 => 'secondaryNetworkId', 27 => 'SecondaryNetworkId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 3, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 4, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 5, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$AddressType', type: ShapeType::Enum, memberName: 'AddressType', memberIndex: 6, traits: [0 => 'addressType', 27 => 'AddressType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressType'], targetClass: SecondaryNetworkAclAddressType::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 7, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SecondaryNetworkAclState::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 8, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAcl$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+            ],
+            targetClass: SecondaryNetworkAcl::class
+        );
+    }
+
+    public static function secondaryNetworkAclAssociation(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclAssociation)) {
+            return self::$SecondaryNetworkAclAssociation;
+        }
+
+        return self::$SecondaryNetworkAclAssociation = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$SecondaryNetworkAclAssociationId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclAssociationId', memberIndex: 0, traits: [0 => 'secondaryNetworkAclAssociationId', 27 => 'SecondaryNetworkAclAssociationId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociationId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociationId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$SecondaryNetworkAclAssociationArn', type: ShapeType::String_, memberName: 'SecondaryNetworkAclAssociationArn', memberIndex: 1, traits: [0 => 'secondaryNetworkAclAssociationArn', 27 => 'SecondaryNetworkAclAssociationArn'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociationArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclAssociationArn']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$SecondaryNetworkAclId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclId', memberIndex: 2, traits: [0 => 'secondaryNetworkAclId', 27 => 'SecondaryNetworkAclId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 3, traits: [0 => 'secondarySubnetId', 27 => 'SecondarySubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 4, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 5, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 6, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 7, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SecondaryNetworkAclAssociationState::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 8, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociation$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+            ],
+            targetClass: SecondaryNetworkAclAssociation::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntry(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntry)) {
+            return self::$SecondaryNetworkAclEntry;
+        }
+
+        return self::$SecondaryNetworkAclEntry = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$SecondaryNetworkAclId', type: ShapeType::String_, memberName: 'SecondaryNetworkAclId', memberIndex: 0, traits: [0 => 'secondaryNetworkAclId', 27 => 'SecondaryNetworkAclId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkAclId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$RuleNumber', type: ShapeType::Integer, memberName: 'RuleNumber', memberIndex: 1, traits: [0 => 'ruleNumber', 27 => 'RuleNumber'], traitsById: ['aws.protocols#ec2QueryName' => 'RuleNumber'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RuleNumber']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$Protocol', type: ShapeType::Integer, memberName: 'Protocol', memberIndex: 2, traits: [0 => 'protocol', 27 => 'Protocol'], traitsById: ['aws.protocols#ec2QueryName' => 'Protocol'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Protocol']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$PortRange', type: ShapeType::Structure, memberName: 'PortRange', memberIndex: 3, members: self::secondaryNetworkAclEntryPortRange()->getMembers(), traits: [0 => 'portRange', 27 => 'PortRange'], traitsById: ['aws.protocols#ec2QueryName' => 'PortRange'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PortRange'], targetClass: SecondaryNetworkAclEntryPortRange::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$IcmpTypeCode', type: ShapeType::Structure, memberName: 'IcmpTypeCode', memberIndex: 4, members: self::secondaryNetworkAclEntryIcmpTypeCode()->getMembers(), traits: [0 => 'icmpTypeCode', 27 => 'IcmpTypeCode'], traitsById: ['aws.protocols#ec2QueryName' => 'IcmpTypeCode'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IcmpTypeCode'], targetClass: SecondaryNetworkAclEntryIcmpTypeCode::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 5, traits: [0 => 'ipv4CidrBlock', 27 => 'Ipv4CidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$Ipv6CidrBlock', type: ShapeType::String_, memberName: 'Ipv6CidrBlock', memberIndex: 6, traits: [0 => 'ipv6CidrBlock', 27 => 'Ipv6CidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$Direction', type: ShapeType::Enum, memberName: 'Direction', memberIndex: 7, traits: [0 => 'direction', 27 => 'Direction'], traitsById: ['aws.protocols#ec2QueryName' => 'Direction'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Direction'], targetClass: SecondaryNetworkAclEntryDirection::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$Action', type: ShapeType::Enum, memberName: 'Action', memberIndex: 8, traits: [0 => 'action', 27 => 'Action'], traitsById: ['aws.protocols#ec2QueryName' => 'Action'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Action'], targetClass: SecondaryNetworkAclEntryAction::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntry$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 9, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'])
+            ],
+            targetClass: SecondaryNetworkAclEntry::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryIcmpTypeCode(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryIcmpTypeCode)) {
+            return self::$SecondaryNetworkAclEntryIcmpTypeCode;
+        }
+
+        return self::$SecondaryNetworkAclEntryIcmpTypeCode = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryIcmpTypeCode',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryIcmpTypeCode$Code', type: ShapeType::Integer, memberName: 'Code', memberIndex: 0, traits: [0 => 'code', 27 => 'Code'], traitsById: ['aws.protocols#ec2QueryName' => 'Code'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Code']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryIcmpTypeCode$Type', type: ShapeType::Integer, memberName: 'Type', memberIndex: 1, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'])
+            ],
+            targetClass: SecondaryNetworkAclEntryIcmpTypeCode::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryIcmpTypeCodeRequest(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryIcmpTypeCodeRequest)) {
+            return self::$SecondaryNetworkAclEntryIcmpTypeCodeRequest;
+        }
+
+        return self::$SecondaryNetworkAclEntryIcmpTypeCodeRequest = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryIcmpTypeCodeRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryIcmpTypeCodeRequest$Code', type: ShapeType::Integer, memberName: 'Code', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryIcmpTypeCodeRequest$Type', type: ShapeType::Integer, memberName: 'Type', memberIndex: 1)
+            ],
+            targetClass: SecondaryNetworkAclEntryIcmpTypeCodeRequest::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryKeyRequest(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryKeyRequest)) {
+            return self::$SecondaryNetworkAclEntryKeyRequest;
+        }
+
+        return self::$SecondaryNetworkAclEntryKeyRequest = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryKeyRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryKeyRequest$Direction', type: ShapeType::Enum, memberName: 'Direction', memberIndex: 0, targetClass: SecondaryNetworkAclEntryDirection::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryKeyRequest$RuleNumber', type: ShapeType::Integer, memberName: 'RuleNumber', memberIndex: 1)
+            ],
+            targetClass: SecondaryNetworkAclEntryKeyRequest::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryPortRange(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryPortRange)) {
+            return self::$SecondaryNetworkAclEntryPortRange;
+        }
+
+        return self::$SecondaryNetworkAclEntryPortRange = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryPortRange',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryPortRange$From', type: ShapeType::Integer, memberName: 'From', memberIndex: 0, traits: [0 => 'from', 27 => 'From'], traitsById: ['aws.protocols#ec2QueryName' => 'From'], directTraitsById: ['aws.protocols#ec2QueryName' => 'From']),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryPortRange$To', type: ShapeType::Integer, memberName: 'To', memberIndex: 1, traits: [0 => 'to', 27 => 'To'], traitsById: ['aws.protocols#ec2QueryName' => 'To'], directTraitsById: ['aws.protocols#ec2QueryName' => 'To'])
+            ],
+            targetClass: SecondaryNetworkAclEntryPortRange::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryPortRangeRequest(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryPortRangeRequest)) {
+            return self::$SecondaryNetworkAclEntryPortRangeRequest;
+        }
+
+        return self::$SecondaryNetworkAclEntryPortRangeRequest = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryPortRangeRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryPortRangeRequest$From', type: ShapeType::Integer, memberName: 'From', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryPortRangeRequest$To', type: ShapeType::Integer, memberName: 'To', memberIndex: 1)
+            ],
+            targetClass: SecondaryNetworkAclEntryPortRangeRequest::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryRequest(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryRequest)) {
+            return self::$SecondaryNetworkAclEntryRequest;
+        }
+
+        return self::$SecondaryNetworkAclEntryRequest = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$Action', type: ShapeType::Enum, memberName: 'Action', memberIndex: 0, targetClass: SecondaryNetworkAclEntryAction::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$Direction', type: ShapeType::Enum, memberName: 'Direction', memberIndex: 1, targetClass: SecondaryNetworkAclEntryDirection::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$IcmpTypeCode', type: ShapeType::Structure, memberName: 'IcmpTypeCode', memberIndex: 2, members: self::secondaryNetworkAclEntryIcmpTypeCodeRequest()->getMembers(), targetClass: SecondaryNetworkAclEntryIcmpTypeCodeRequest::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$Ipv6CidrBlock', type: ShapeType::String_, memberName: 'Ipv6CidrBlock', memberIndex: 4),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$PortRange', type: ShapeType::Structure, memberName: 'PortRange', memberIndex: 5, members: self::secondaryNetworkAclEntryPortRangeRequest()->getMembers(), targetClass: SecondaryNetworkAclEntryPortRangeRequest::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$Protocol', type: ShapeType::Integer, memberName: 'Protocol', memberIndex: 6),
+                new Schema(id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryRequest$RuleNumber', type: ShapeType::Integer, memberName: 'RuleNumber', memberIndex: 7)
+            ],
+            targetClass: SecondaryNetworkAclEntryRequest::class
         );
     }
 
@@ -50373,7 +52503,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecondarySubnet$Ipv4CidrBlockAssociations', type: ShapeType::List_, memberName: 'Ipv4CidrBlockAssociations', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondarySubnetIpv4CidrBlockAssociationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondarySubnetIpv4CidrBlockAssociationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondarySubnetIpv4CidrBlockAssociation()->getMembers(), traits: [0 => 'item'], targetClass: SecondarySubnetIpv4CidrBlockAssociation::class), traits: [0 => 'ipv4CidrBlockAssociationSet', 27 => 'Ipv4CidrBlockAssociationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlockAssociationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlockAssociationSet']),
                 new Schema(id: 'com.amazonaws.ec2#SecondarySubnet$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 8, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SecondarySubnetState::class),
                 new Schema(id: 'com.amazonaws.ec2#SecondarySubnet$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 9, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
-                new Schema(id: 'com.amazonaws.ec2#SecondarySubnet$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+                new Schema(id: 'com.amazonaws.ec2#SecondarySubnet$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']),
+                new Schema(id: 'com.amazonaws.ec2#SecondarySubnet$Ipv6CidrBlockAssociations', type: ShapeType::List_, memberName: 'Ipv6CidrBlockAssociations', memberIndex: 11, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SecondarySubnetIpv6CidrBlockAssociationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SecondarySubnetIpv6CidrBlockAssociationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::secondarySubnetIpv6CidrBlockAssociation()->getMembers(), traits: [0 => 'item'], targetClass: SecondarySubnetIpv6CidrBlockAssociation::class), traits: [0 => 'ipv6CidrBlockAssociationSet', 27 => 'Ipv6CidrBlockAssociationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlockAssociationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlockAssociationSet'])
             ],
             targetClass: SecondarySubnet::class
         );
@@ -50395,6 +52526,25 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecondarySubnetIpv4CidrBlockAssociation$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 3, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason'])
             ],
             targetClass: SecondarySubnetIpv4CidrBlockAssociation::class
+        );
+    }
+
+    public static function secondarySubnetIpv6CidrBlockAssociation(): Schema
+    {
+        if (isset(self::$SecondarySubnetIpv6CidrBlockAssociation)) {
+            return self::$SecondarySubnetIpv6CidrBlockAssociation;
+        }
+
+        return self::$SecondarySubnetIpv6CidrBlockAssociation = new Schema(
+            id: 'com.amazonaws.ec2#SecondarySubnetIpv6CidrBlockAssociation',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#SecondarySubnetIpv6CidrBlockAssociation$AssociationId', type: ShapeType::String_, memberName: 'AssociationId', memberIndex: 0, traits: [0 => 'associationId', 27 => 'AssociationId'], traitsById: ['aws.protocols#ec2QueryName' => 'AssociationId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AssociationId']),
+                new Schema(id: 'com.amazonaws.ec2#SecondarySubnetIpv6CidrBlockAssociation$Ipv6CidrBlock', type: ShapeType::String_, memberName: 'Ipv6CidrBlock', memberIndex: 1, traits: [0 => 'ipv6CidrBlock', 27 => 'Ipv6CidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#SecondarySubnetIpv6CidrBlockAssociation$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 2, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: SecondarySubnetCidrBlockAssociationState::class),
+                new Schema(id: 'com.amazonaws.ec2#SecondarySubnetIpv6CidrBlockAssociation$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 3, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason'])
+            ],
+            targetClass: SecondarySubnetIpv6CidrBlockAssociation::class
         );
     }
 
@@ -50429,10 +52579,12 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecurityGroup$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']),
                 new Schema(id: 'com.amazonaws.ec2#SecurityGroup$VpcId', type: ShapeType::String_, memberName: 'VpcId', memberIndex: 3, traits: [0 => 'vpcId', 27 => 'VpcId'], traitsById: ['aws.protocols#ec2QueryName' => 'VpcId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VpcId']),
                 new Schema(id: 'com.amazonaws.ec2#SecurityGroup$SecurityGroupArn', type: ShapeType::String_, memberName: 'SecurityGroupArn', memberIndex: 4, traits: [0 => 'securityGroupArn', 27 => 'SecurityGroupArn'], traitsById: ['aws.protocols#ec2QueryName' => 'SecurityGroupArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecurityGroupArn']),
-                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 5, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
-                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$GroupName', type: ShapeType::String_, memberName: 'GroupName', memberIndex: 6, traits: [0 => 'groupName', 27 => 'GroupName'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupName']),
-                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 7, traits: [0 => 'groupDescription', 27 => 'GroupDescription'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupDescription'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupDescription']),
-                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$IpPermissions', type: ShapeType::List_, memberName: 'IpPermissions', memberIndex: 8, listMember: SchemasMembers::$shared['com.amazonaws.ec2#IpPermissionList$member'], traits: [0 => 'ipPermissions', 27 => 'IpPermissions'], traitsById: ['aws.protocols#ec2QueryName' => 'IpPermissions'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IpPermissions'])
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$MaxRules', type: ShapeType::Integer, memberName: 'MaxRules', memberIndex: 5, traits: [0 => 'maxRules', 27 => 'MaxRules'], traitsById: ['aws.protocols#ec2QueryName' => 'MaxRules'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MaxRules']),
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$MaxRulesUpdate', type: ShapeType::Structure, memberName: 'MaxRulesUpdate', memberIndex: 6, members: self::maxRulesUpdate()->getMembers(), traits: [0 => 'maxRulesUpdate', 27 => 'MaxRulesUpdate'], traitsById: ['aws.protocols#ec2QueryName' => 'MaxRulesUpdate'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MaxRulesUpdate'], targetClass: MaxRulesUpdate::class),
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 7, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$GroupName', type: ShapeType::String_, memberName: 'GroupName', memberIndex: 8, traits: [0 => 'groupName', 27 => 'GroupName'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupName']),
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$Description', type: ShapeType::String_, memberName: 'Description', memberIndex: 9, traits: [0 => 'groupDescription', 27 => 'GroupDescription'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupDescription'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupDescription']),
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroup$IpPermissions', type: ShapeType::List_, memberName: 'IpPermissions', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#IpPermissionList$member'], traits: [0 => 'ipPermissions', 27 => 'IpPermissions'], traitsById: ['aws.protocols#ec2QueryName' => 'IpPermissions'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IpPermissions'])
             ],
             targetClass: SecurityGroup::class
         );
@@ -50453,7 +52605,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SecurityGroupForVpc$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 2, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
                 new Schema(id: 'com.amazonaws.ec2#SecurityGroupForVpc$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 3, traits: [0 => 'groupId', 27 => 'GroupId'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupId']),
                 new Schema(id: 'com.amazonaws.ec2#SecurityGroupForVpc$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']),
-                new Schema(id: 'com.amazonaws.ec2#SecurityGroupForVpc$PrimaryVpcId', type: ShapeType::String_, memberName: 'PrimaryVpcId', memberIndex: 5, traits: [0 => 'primaryVpcId', 27 => 'PrimaryVpcId'], traitsById: ['aws.protocols#ec2QueryName' => 'PrimaryVpcId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PrimaryVpcId'])
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroupForVpc$PrimaryVpcId', type: ShapeType::String_, memberName: 'PrimaryVpcId', memberIndex: 5, traits: [0 => 'primaryVpcId', 27 => 'PrimaryVpcId'], traitsById: ['aws.protocols#ec2QueryName' => 'PrimaryVpcId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PrimaryVpcId']),
+                new Schema(id: 'com.amazonaws.ec2#SecurityGroupForVpc$MaxRules', type: ShapeType::Integer, memberName: 'MaxRules', memberIndex: 6, traits: [0 => 'maxRules', 27 => 'MaxRules'], traitsById: ['aws.protocols#ec2QueryName' => 'MaxRules'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MaxRules'])
             ],
             targetClass: SecurityGroupForVpc::class
         );
@@ -50993,7 +53146,7 @@ final class Schemas
             type: ShapeType::Structure,
             members: [
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 0, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']),
-                new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
+                new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 2, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 3, members: self::iamInstanceProfileSpecification()->getMembers(), traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 4, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']),
@@ -51044,7 +53197,7 @@ final class Schemas
             members: [
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfig$ActivityStatus', type: ShapeType::Enum, memberName: 'ActivityStatus', memberIndex: 0, traits: [0 => 'activityStatus', 27 => 'ActivityStatus'], traitsById: ['aws.protocols#ec2QueryName' => 'ActivityStatus'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ActivityStatus'], targetClass: ActivityStatus::class),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfig$CreateTime', type: ShapeType::Timestamp, memberName: 'CreateTime', memberIndex: 1, traits: [0 => 'createTime', 27 => 'CreateTime'], traitsById: ['aws.protocols#ec2QueryName' => 'CreateTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreateTime']),
-                new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfig$SpotFleetRequestConfig', type: ShapeType::Structure, memberName: 'SpotFleetRequestConfig', memberIndex: 2, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$IamFleetRole', type: ShapeType::String_, memberName: 'IamFleetRole', memberIndex: 0, traits: [0 => 'iamFleetRole', 14 => true, 27 => 'IamFleetRole'], traitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacity', type: ShapeType::Integer, memberName: 'TargetCapacity', memberIndex: 1, traits: [0 => 'targetCapacity', 14 => true, 27 => 'TargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$AllocationStrategy', type: ShapeType::Enum, memberName: 'AllocationStrategy', memberIndex: 2, traits: [0 => 'allocationStrategy', 27 => 'AllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], targetClass: AllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandAllocationStrategy', type: ShapeType::Enum, memberName: 'OnDemandAllocationStrategy', memberIndex: 3, traits: [0 => 'onDemandAllocationStrategy', 27 => 'OnDemandAllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], targetClass: OnDemandAllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaintenanceStrategies', type: ShapeType::Structure, memberName: 'SpotMaintenanceStrategies', memberIndex: 4, traits: [0 => 'spotMaintenanceStrategies', 27 => 'SpotMaintenanceStrategies'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], targetClass: SpotMaintenanceStrategies::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 5, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ExcessCapacityTerminationPolicy', type: ShapeType::Enum, memberName: 'ExcessCapacityTerminationPolicy', memberIndex: 6, traits: [0 => 'excessCapacityTerminationPolicy', 27 => 'ExcessCapacityTerminationPolicy'], traitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], targetClass: ExcessCapacityTerminationPolicy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$FulfilledCapacity', type: ShapeType::Double, memberName: 'FulfilledCapacity', memberIndex: 7, traits: [0 => 'fulfilledCapacity', 27 => 'FulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandFulfilledCapacity', type: ShapeType::Double, memberName: 'OnDemandFulfilledCapacity', memberIndex: 8, traits: [0 => 'onDemandFulfilledCapacity', 27 => 'OnDemandFulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchSpecifications', type: ShapeType::List_, memberName: 'LaunchSpecifications', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchSpecsList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchSpecsList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 0, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 2, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 3, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 4, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 5, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 6, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 7, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 8, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: SpotFleetMonitoring::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'networkInterfaceSet', 27 => 'NetworkInterfaceSet'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 10, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 11, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 13, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 14, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 15, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 16, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotFleetTagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotFleetTagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotFleetTagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: SpotFleetTagSpecification::class), traits: [0 => 'tagSpecificationSet', 27 => 'TagSpecificationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 17, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 18, listMember: SchemasMembers::$shared['com.amazonaws.ec2#GroupIdentifierList$member'] ??= new Schema(id: 'com.amazonaws.ec2#GroupIdentifierList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::groupIdentifier()->getMembers(), traits: [0 => 'item'], targetClass: GroupIdentifier::class), traits: [0 => 'groupSet', 27 => 'GroupSet'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'])], traits: [0 => 'item'], targetClass: SpotFleetLaunchSpecification::class), traits: [0 => 'launchSpecifications', 27 => 'LaunchSpecifications'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchTemplateConfigs', type: ShapeType::List_, memberName: 'LaunchTemplateConfigs', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateConfigList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfigList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$LaunchTemplateSpecification', type: ShapeType::Structure, memberName: 'LaunchTemplateSpecification', memberIndex: 0, traits: [0 => 'launchTemplateSpecification', 27 => 'LaunchTemplateSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], targetClass: FleetLaunchTemplateSpecification::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$Overrides', type: ShapeType::List_, memberName: 'Overrides', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateOverridesList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverridesList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 0, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 1, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 2, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 3, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 4, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$Priority', type: ShapeType::Double, memberName: 'Priority', memberIndex: 5, traits: [0 => 'priority', 27 => 'Priority'], traitsById: ['aws.protocols#ec2QueryName' => 'Priority'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Priority']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 6, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 7, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'])], traits: [0 => 'item'], targetClass: LaunchTemplateOverrides::class), traits: [0 => 'overrides', 27 => 'Overrides'], traitsById: ['aws.protocols#ec2QueryName' => 'Overrides'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Overrides'])], traits: [0 => 'item'], targetClass: LaunchTemplateConfig::class), traits: [0 => 'launchTemplateConfigs', 27 => 'LaunchTemplateConfigs'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 11, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandTargetCapacity', type: ShapeType::Integer, memberName: 'OnDemandTargetCapacity', memberIndex: 12, traits: [0 => 'onDemandTargetCapacity', 27 => 'OnDemandTargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandMaxTotalPrice', type: ShapeType::String_, memberName: 'OnDemandMaxTotalPrice', memberIndex: 13, traits: [0 => 'onDemandMaxTotalPrice', 27 => 'OnDemandMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaxTotalPrice', type: ShapeType::String_, memberName: 'SpotMaxTotalPrice', memberIndex: 14, traits: [0 => 'spotMaxTotalPrice', 27 => 'SpotMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TerminateInstancesWithExpiration', type: ShapeType::Boolean, memberName: 'TerminateInstancesWithExpiration', memberIndex: 15, traits: [0 => 'terminateInstancesWithExpiration', 27 => 'TerminateInstancesWithExpiration'], traitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 16, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'], targetClass: FleetType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidFrom', type: ShapeType::Timestamp, memberName: 'ValidFrom', memberIndex: 17, traits: [0 => 'validFrom', 27 => 'ValidFrom'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidUntil', type: ShapeType::Timestamp, memberName: 'ValidUntil', memberIndex: 18, traits: [0 => 'validUntil', 27 => 'ValidUntil'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ReplaceUnhealthyInstances', type: ShapeType::Boolean, memberName: 'ReplaceUnhealthyInstances', memberIndex: 19, traits: [0 => 'replaceUnhealthyInstances', 27 => 'ReplaceUnhealthyInstances'], traitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstanceInterruptionBehavior', type: ShapeType::Enum, memberName: 'InstanceInterruptionBehavior', memberIndex: 20, traits: [0 => 'instanceInterruptionBehavior', 27 => 'InstanceInterruptionBehavior'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], targetClass: InstanceInterruptionBehavior::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LoadBalancersConfig', type: ShapeType::Structure, memberName: 'LoadBalancersConfig', memberIndex: 21, traits: [0 => 'loadBalancersConfig', 27 => 'LoadBalancersConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], targetClass: LoadBalancersConfig::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstancePoolsToUseCount', type: ShapeType::Integer, memberName: 'InstancePoolsToUseCount', memberIndex: 22, traits: [0 => 'instancePoolsToUseCount', 27 => 'InstancePoolsToUseCount'], traitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Context', type: ShapeType::String_, memberName: 'Context', memberIndex: 23, traits: [0 => 'context', 27 => 'Context'], traitsById: ['aws.protocols#ec2QueryName' => 'Context'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Context']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacityUnitType', type: ShapeType::Enum, memberName: 'TargetCapacityUnitType', memberIndex: 24, traits: [0 => 'targetCapacityUnitType', 27 => 'TargetCapacityUnitType'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], targetClass: TargetCapacityUnitType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 25, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])], traits: [0 => 'spotFleetRequestConfig', 27 => 'SpotFleetRequestConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], targetClass: SpotFleetRequestConfigData::class),
+                new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfig$SpotFleetRequestConfig', type: ShapeType::Structure, memberName: 'SpotFleetRequestConfig', memberIndex: 2, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$IamFleetRole', type: ShapeType::String_, memberName: 'IamFleetRole', memberIndex: 0, traits: [0 => 'iamFleetRole', 14 => true, 27 => 'IamFleetRole'], traitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamFleetRole']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacity', type: ShapeType::Integer, memberName: 'TargetCapacity', memberIndex: 1, traits: [0 => 'targetCapacity', 14 => true, 27 => 'TargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$AllocationStrategy', type: ShapeType::Enum, memberName: 'AllocationStrategy', memberIndex: 2, traits: [0 => 'allocationStrategy', 27 => 'AllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AllocationStrategy'], targetClass: AllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandAllocationStrategy', type: ShapeType::Enum, memberName: 'OnDemandAllocationStrategy', memberIndex: 3, traits: [0 => 'onDemandAllocationStrategy', 27 => 'OnDemandAllocationStrategy'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandAllocationStrategy'], targetClass: OnDemandAllocationStrategy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaintenanceStrategies', type: ShapeType::Structure, memberName: 'SpotMaintenanceStrategies', memberIndex: 4, traits: [0 => 'spotMaintenanceStrategies', 27 => 'SpotMaintenanceStrategies'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaintenanceStrategies'], targetClass: SpotMaintenanceStrategies::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ClientToken', type: ShapeType::String_, memberName: 'ClientToken', memberIndex: 5, traits: [0 => 'clientToken', 27 => 'ClientToken'], traitsById: ['aws.protocols#ec2QueryName' => 'ClientToken'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ClientToken']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ExcessCapacityTerminationPolicy', type: ShapeType::Enum, memberName: 'ExcessCapacityTerminationPolicy', memberIndex: 6, traits: [0 => 'excessCapacityTerminationPolicy', 27 => 'ExcessCapacityTerminationPolicy'], traitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], targetClass: ExcessCapacityTerminationPolicy::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$FulfilledCapacity', type: ShapeType::Double, memberName: 'FulfilledCapacity', memberIndex: 7, traits: [0 => 'fulfilledCapacity', 27 => 'FulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandFulfilledCapacity', type: ShapeType::Double, memberName: 'OnDemandFulfilledCapacity', memberIndex: 8, traits: [0 => 'onDemandFulfilledCapacity', 27 => 'OnDemandFulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchSpecifications', type: ShapeType::List_, memberName: 'LaunchSpecifications', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchSpecsList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchSpecsList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 0, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 2, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 3, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 4, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 5, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 6, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 7, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 8, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: SpotFleetMonitoring::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'networkInterfaceSet', 27 => 'NetworkInterfaceSet'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 10, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 11, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 13, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 14, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 15, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 16, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotFleetTagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotFleetTagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotFleetTagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: SpotFleetTagSpecification::class), traits: [0 => 'tagSpecificationSet', 27 => 'TagSpecificationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 17, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 18, listMember: SchemasMembers::$shared['com.amazonaws.ec2#GroupIdentifierList$member'] ??= new Schema(id: 'com.amazonaws.ec2#GroupIdentifierList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::groupIdentifier()->getMembers(), traits: [0 => 'item'], targetClass: GroupIdentifier::class), traits: [0 => 'groupSet', 27 => 'GroupSet'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'])], traits: [0 => 'item'], targetClass: SpotFleetLaunchSpecification::class), traits: [0 => 'launchSpecifications', 27 => 'LaunchSpecifications'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchTemplateConfigs', type: ShapeType::List_, memberName: 'LaunchTemplateConfigs', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateConfigList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfigList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$LaunchTemplateSpecification', type: ShapeType::Structure, memberName: 'LaunchTemplateSpecification', memberIndex: 0, traits: [0 => 'launchTemplateSpecification', 27 => 'LaunchTemplateSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], targetClass: FleetLaunchTemplateSpecification::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$Overrides', type: ShapeType::List_, memberName: 'Overrides', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateOverridesList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverridesList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 0, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 1, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 2, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 3, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 4, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$Priority', type: ShapeType::Double, memberName: 'Priority', memberIndex: 5, traits: [0 => 'priority', 27 => 'Priority'], traitsById: ['aws.protocols#ec2QueryName' => 'Priority'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Priority']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 6, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 7, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'])], traits: [0 => 'item'], targetClass: LaunchTemplateOverrides::class), traits: [0 => 'overrides', 27 => 'Overrides'], traitsById: ['aws.protocols#ec2QueryName' => 'Overrides'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Overrides'])], traits: [0 => 'item'], targetClass: LaunchTemplateConfig::class), traits: [0 => 'launchTemplateConfigs', 27 => 'LaunchTemplateConfigs'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 11, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandTargetCapacity', type: ShapeType::Integer, memberName: 'OnDemandTargetCapacity', memberIndex: 12, traits: [0 => 'onDemandTargetCapacity', 27 => 'OnDemandTargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandMaxTotalPrice', type: ShapeType::String_, memberName: 'OnDemandMaxTotalPrice', memberIndex: 13, traits: [0 => 'onDemandMaxTotalPrice', 27 => 'OnDemandMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotMaxTotalPrice', type: ShapeType::String_, memberName: 'SpotMaxTotalPrice', memberIndex: 14, traits: [0 => 'spotMaxTotalPrice', 27 => 'SpotMaxTotalPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotMaxTotalPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TerminateInstancesWithExpiration', type: ShapeType::Boolean, memberName: 'TerminateInstancesWithExpiration', memberIndex: 15, traits: [0 => 'terminateInstancesWithExpiration', 27 => 'TerminateInstancesWithExpiration'], traitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TerminateInstancesWithExpiration']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Type', type: ShapeType::Enum, memberName: 'Type', memberIndex: 16, traits: [0 => 'type', 27 => 'Type'], traitsById: ['aws.protocols#ec2QueryName' => 'Type'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Type'], targetClass: FleetType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidFrom', type: ShapeType::Timestamp, memberName: 'ValidFrom', memberIndex: 17, traits: [0 => 'validFrom', 27 => 'ValidFrom'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidFrom']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ValidUntil', type: ShapeType::Timestamp, memberName: 'ValidUntil', memberIndex: 18, traits: [0 => 'validUntil', 27 => 'ValidUntil'], traitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ValidUntil']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ReplaceUnhealthyInstances', type: ShapeType::Boolean, memberName: 'ReplaceUnhealthyInstances', memberIndex: 19, traits: [0 => 'replaceUnhealthyInstances', 27 => 'ReplaceUnhealthyInstances'], traitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ReplaceUnhealthyInstances']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstanceInterruptionBehavior', type: ShapeType::Enum, memberName: 'InstanceInterruptionBehavior', memberIndex: 20, traits: [0 => 'instanceInterruptionBehavior', 27 => 'InstanceInterruptionBehavior'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceInterruptionBehavior'], targetClass: InstanceInterruptionBehavior::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LoadBalancersConfig', type: ShapeType::Structure, memberName: 'LoadBalancersConfig', memberIndex: 21, traits: [0 => 'loadBalancersConfig', 27 => 'LoadBalancersConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LoadBalancersConfig'], targetClass: LoadBalancersConfig::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$InstancePoolsToUseCount', type: ShapeType::Integer, memberName: 'InstancePoolsToUseCount', memberIndex: 22, traits: [0 => 'instancePoolsToUseCount', 27 => 'InstancePoolsToUseCount'], traitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstancePoolsToUseCount']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$Context', type: ShapeType::String_, memberName: 'Context', memberIndex: 23, traits: [0 => 'context', 27 => 'Context'], traitsById: ['aws.protocols#ec2QueryName' => 'Context'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Context']), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TargetCapacityUnitType', type: ShapeType::Enum, memberName: 'TargetCapacityUnitType', memberIndex: 24, traits: [0 => 'targetCapacityUnitType', 27 => 'TargetCapacityUnitType'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetCapacityUnitType'], targetClass: TargetCapacityUnitType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 25, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: TagSpecification::class), traits: [0 => 'TagSpecification'])], traits: [0 => 'spotFleetRequestConfig', 27 => 'SpotFleetRequestConfig'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestConfig'], targetClass: SpotFleetRequestConfigData::class),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfig$SpotFleetRequestId', type: ShapeType::String_, memberName: 'SpotFleetRequestId', memberIndex: 3, traits: [0 => 'spotFleetRequestId', 27 => 'SpotFleetRequestId'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestId']),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfig$SpotFleetRequestState', type: ShapeType::Enum, memberName: 'SpotFleetRequestState', memberIndex: 4, traits: [0 => 'spotFleetRequestState', 27 => 'SpotFleetRequestState'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestState'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotFleetRequestState'], targetClass: BatchState::class),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfig$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
@@ -51072,7 +53225,7 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$ExcessCapacityTerminationPolicy', type: ShapeType::Enum, memberName: 'ExcessCapacityTerminationPolicy', memberIndex: 6, traits: [0 => 'excessCapacityTerminationPolicy', 27 => 'ExcessCapacityTerminationPolicy'], traitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ExcessCapacityTerminationPolicy'], targetClass: ExcessCapacityTerminationPolicy::class),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$FulfilledCapacity', type: ShapeType::Double, memberName: 'FulfilledCapacity', memberIndex: 7, traits: [0 => 'fulfilledCapacity', 27 => 'FulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'FulfilledCapacity']),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandFulfilledCapacity', type: ShapeType::Double, memberName: 'OnDemandFulfilledCapacity', memberIndex: 8, traits: [0 => 'onDemandFulfilledCapacity', 27 => 'OnDemandFulfilledCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandFulfilledCapacity']),
-                new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchSpecifications', type: ShapeType::List_, memberName: 'LaunchSpecifications', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchSpecsList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchSpecsList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 0, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::blockDeviceMapping()->getMembers(), traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 2, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 3, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 4, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 5, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 6, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 7, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 8, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: SpotFleetMonitoring::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'networkInterfaceSet', 27 => 'NetworkInterfaceSet'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 10, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 11, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 13, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 14, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 15, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 16, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotFleetTagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotFleetTagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotFleetTagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: SpotFleetTagSpecification::class), traits: [0 => 'tagSpecificationSet', 27 => 'TagSpecificationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 17, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 18, listMember: SchemasMembers::$shared['com.amazonaws.ec2#GroupIdentifierList$member'] ??= new Schema(id: 'com.amazonaws.ec2#GroupIdentifierList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::groupIdentifier()->getMembers(), traits: [0 => 'item'], targetClass: GroupIdentifier::class), traits: [0 => 'groupSet', 27 => 'GroupSet'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'])], traits: [0 => 'item'], targetClass: SpotFleetLaunchSpecification::class), traits: [0 => 'launchSpecifications', 27 => 'LaunchSpecifications'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications']),
+                new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchSpecifications', type: ShapeType::List_, memberName: 'LaunchSpecifications', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchSpecsList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchSpecsList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 0, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 2, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 3, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 4, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 5, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 6, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 7, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 8, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: SpotFleetMonitoring::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'networkInterfaceSet', 27 => 'NetworkInterfaceSet'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 10, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 11, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 12, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 13, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 14, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 15, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$TagSpecifications', type: ShapeType::List_, memberName: 'TagSpecifications', memberIndex: 16, listMember: SchemasMembers::$shared['com.amazonaws.ec2#SpotFleetTagSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#SpotFleetTagSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::spotFleetTagSpecification()->getMembers(), traits: [0 => 'item'], targetClass: SpotFleetTagSpecification::class), traits: [0 => 'tagSpecificationSet', 27 => 'TagSpecificationSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSpecificationSet']), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 17, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#SpotFleetLaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 18, listMember: SchemasMembers::$shared['com.amazonaws.ec2#GroupIdentifierList$member'] ??= new Schema(id: 'com.amazonaws.ec2#GroupIdentifierList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::groupIdentifier()->getMembers(), traits: [0 => 'item'], targetClass: GroupIdentifier::class), traits: [0 => 'groupSet', 27 => 'GroupSet'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'])], traits: [0 => 'item'], targetClass: SpotFleetLaunchSpecification::class), traits: [0 => 'launchSpecifications', 27 => 'LaunchSpecifications'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecifications']),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$LaunchTemplateConfigs', type: ShapeType::List_, memberName: 'LaunchTemplateConfigs', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateConfigList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfigList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$LaunchTemplateSpecification', type: ShapeType::Structure, memberName: 'LaunchTemplateSpecification', memberIndex: 0, traits: [0 => 'launchTemplateSpecification', 27 => 'LaunchTemplateSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateSpecification'], targetClass: FleetLaunchTemplateSpecification::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateConfig$Overrides', type: ShapeType::List_, memberName: 'Overrides', memberIndex: 1, listMember: SchemasMembers::$shared['com.amazonaws.ec2#LaunchTemplateOverridesList$member'] ??= new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverridesList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 0, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 1, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 2, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 3, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$WeightedCapacity', type: ShapeType::Double, memberName: 'WeightedCapacity', memberIndex: 4, traits: [0 => 'weightedCapacity', 27 => 'WeightedCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'WeightedCapacity']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$Priority', type: ShapeType::Double, memberName: 'Priority', memberIndex: 5, traits: [0 => 'priority', 27 => 'Priority'], traitsById: ['aws.protocols#ec2QueryName' => 'Priority'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Priority']), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$InstanceRequirements', type: ShapeType::Structure, memberName: 'InstanceRequirements', memberIndex: 6, traits: [0 => 'instanceRequirements', 27 => 'InstanceRequirements'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceRequirements'], targetClass: InstanceRequirements::class), new Schema(id: 'com.amazonaws.ec2#LaunchTemplateOverrides$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 7, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'])], traits: [0 => 'item'], targetClass: LaunchTemplateOverrides::class), traits: [0 => 'overrides', 27 => 'Overrides'], traitsById: ['aws.protocols#ec2QueryName' => 'Overrides'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Overrides'])], traits: [0 => 'item'], targetClass: LaunchTemplateConfig::class), traits: [0 => 'launchTemplateConfigs', 27 => 'LaunchTemplateConfigs'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchTemplateConfigs']),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$SpotPrice', type: ShapeType::String_, memberName: 'SpotPrice', memberIndex: 11, traits: [0 => 'spotPrice', 27 => 'SpotPrice'], traitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SpotPrice']),
                 new Schema(id: 'com.amazonaws.ec2#SpotFleetRequestConfigData$OnDemandTargetCapacity', type: ShapeType::Integer, memberName: 'OnDemandTargetCapacity', memberIndex: 12, traits: [0 => 'onDemandTargetCapacity', 27 => 'OnDemandTargetCapacity'], traitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OnDemandTargetCapacity']),
@@ -51128,7 +53281,7 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$Fault', type: ShapeType::Structure, memberName: 'Fault', memberIndex: 4, members: self::spotInstanceStateFault()->getMembers(), traits: [0 => 'fault', 27 => 'Fault'], traitsById: ['aws.protocols#ec2QueryName' => 'Fault'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Fault'], targetClass: SpotInstanceStateFault::class),
                 new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 5, traits: [0 => 'instanceId', 27 => 'InstanceId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceId']),
                 new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchGroup', type: ShapeType::String_, memberName: 'LaunchGroup', memberIndex: 6, traits: [0 => 'launchGroup', 27 => 'LaunchGroup'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchGroup'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchGroup']),
-                new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchSpecification', type: ShapeType::Structure, memberName: 'LaunchSpecification', memberIndex: 7, members: self::launchSpecification()->getMembers(), traits: [0 => 'launchSpecification', 27 => 'LaunchSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], targetClass: LaunchSpecification::class),
+                new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchSpecification', type: ShapeType::Structure, memberName: 'LaunchSpecification', memberIndex: 7, members: [new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$UserData', type: ShapeType::String_, memberName: 'UserData', memberIndex: 0, traits: [0 => 'userData', 20 => true, 27 => 'UserData'], traitsById: ['aws.protocols#ec2QueryName' => 'UserData'], directTraitsById: ['aws.protocols#ec2QueryName' => 'UserData']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$AddressingType', type: ShapeType::String_, memberName: 'AddressingType', memberIndex: 1, traits: [0 => 'addressingType', 27 => 'AddressingType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressingType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressingType']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$BlockDeviceMappings', type: ShapeType::List_, memberName: 'BlockDeviceMappings', memberIndex: 2, listMember: SchemasMembers::$shared['com.amazonaws.ec2#BlockDeviceMappingList$member'] ??= new Schema(id: 'com.amazonaws.ec2#BlockDeviceMappingList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: [new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$Ebs', type: ShapeType::Structure, memberName: 'Ebs', memberIndex: 0, traits: [0 => 'ebs', 27 => 'Ebs'], traitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ebs'], targetClass: EbsBlockDevice::class), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$NoDevice', type: ShapeType::String_, memberName: 'NoDevice', memberIndex: 1, traits: [0 => 'noDevice', 27 => 'NoDevice'], traitsById: ['aws.protocols#ec2QueryName' => 'NoDevice'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NoDevice']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$DeviceName', type: ShapeType::String_, memberName: 'DeviceName', memberIndex: 2, traits: [0 => 'deviceName', 27 => 'DeviceName'], traitsById: ['aws.protocols#ec2QueryName' => 'DeviceName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'DeviceName']), new Schema(id: 'com.amazonaws.ec2#BlockDeviceMapping$VirtualName', type: ShapeType::String_, memberName: 'VirtualName', memberIndex: 3, traits: [0 => 'virtualName', 27 => 'VirtualName'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualName'])], traits: [0 => 'item'], targetClass: BlockDeviceMapping::class), traits: [0 => 'blockDeviceMapping', 27 => 'BlockDeviceMapping'], traitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BlockDeviceMapping']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$EbsOptimized', type: ShapeType::Boolean, memberName: 'EbsOptimized', memberIndex: 3, traits: [0 => 'ebsOptimized', 27 => 'EbsOptimized'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsOptimized']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$IamInstanceProfile', type: ShapeType::Structure, memberName: 'IamInstanceProfile', memberIndex: 4, traits: [0 => 'iamInstanceProfile', 27 => 'IamInstanceProfile'], traitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IamInstanceProfile'], targetClass: IamInstanceProfileSpecification::class), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$ImageId', type: ShapeType::String_, memberName: 'ImageId', memberIndex: 5, traits: [0 => 'imageId', 27 => 'ImageId'], traitsById: ['aws.protocols#ec2QueryName' => 'ImageId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ImageId']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$InstanceType', type: ShapeType::Enum, memberName: 'InstanceType', memberIndex: 6, traits: [0 => 'instanceType', 27 => 'InstanceType'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceType'], targetClass: InstanceType::class), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$KernelId', type: ShapeType::String_, memberName: 'KernelId', memberIndex: 7, traits: [0 => 'kernelId', 27 => 'KernelId'], traitsById: ['aws.protocols#ec2QueryName' => 'KernelId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KernelId']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$KeyName', type: ShapeType::String_, memberName: 'KeyName', memberIndex: 8, traits: [0 => 'keyName', 27 => 'KeyName'], traitsById: ['aws.protocols#ec2QueryName' => 'KeyName'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KeyName']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$NetworkInterfaces', type: ShapeType::List_, memberName: 'NetworkInterfaces', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member'] ??= new Schema(id: 'com.amazonaws.ec2#InstanceNetworkInterfaceSpecificationList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::instanceNetworkInterfaceSpecification()->getMembers(), traits: [0 => 'item'], targetClass: InstanceNetworkInterfaceSpecification::class), traits: [0 => 'networkInterfaceSet', 27 => 'NetworkInterfaceSet'], traitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'NetworkInterfaceSet']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$Placement', type: ShapeType::Structure, memberName: 'Placement', memberIndex: 10, traits: [0 => 'placement', 27 => 'Placement'], traitsById: ['aws.protocols#ec2QueryName' => 'Placement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Placement'], targetClass: SpotPlacement::class), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$RamdiskId', type: ShapeType::String_, memberName: 'RamdiskId', memberIndex: 11, traits: [0 => 'ramdiskId', 27 => 'RamdiskId'], traitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RamdiskId']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$SubnetId', type: ShapeType::String_, memberName: 'SubnetId', memberIndex: 12, traits: [0 => 'subnetId', 27 => 'SubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SubnetId']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$SecurityGroups', type: ShapeType::List_, memberName: 'SecurityGroups', memberIndex: 13, listMember: SchemasMembers::$shared['com.amazonaws.ec2#GroupIdentifierList$member'] ??= new Schema(id: 'com.amazonaws.ec2#GroupIdentifierList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::groupIdentifier()->getMembers(), traits: [0 => 'item'], targetClass: GroupIdentifier::class), traits: [0 => 'groupSet', 27 => 'GroupSet'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupSet']), new Schema(id: 'com.amazonaws.ec2#LaunchSpecification$Monitoring', type: ShapeType::Structure, memberName: 'Monitoring', memberIndex: 14, traits: [0 => 'monitoring', 27 => 'Monitoring'], traitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Monitoring'], targetClass: RunInstancesMonitoringEnabled::class)], traits: [0 => 'launchSpecification', 27 => 'LaunchSpecification'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchSpecification'], targetClass: LaunchSpecification::class),
                 new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchedAvailabilityZone', type: ShapeType::String_, memberName: 'LaunchedAvailabilityZone', memberIndex: 8, traits: [0 => 'launchedAvailabilityZone', 27 => 'LaunchedAvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZone']),
                 new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$LaunchedAvailabilityZoneId', type: ShapeType::String_, memberName: 'LaunchedAvailabilityZoneId', memberIndex: 9, traits: [0 => 'launchedAvailabilityZoneId', 27 => 'LaunchedAvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LaunchedAvailabilityZoneId']),
                 new Schema(id: 'com.amazonaws.ec2#SpotInstanceRequest$ProductDescription', type: ShapeType::Enum, memberName: 'ProductDescription', memberIndex: 10, traits: [0 => 'productDescription', 27 => 'ProductDescription'], traitsById: ['aws.protocols#ec2QueryName' => 'ProductDescription'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ProductDescription'], targetClass: RIProductDescription::class),
@@ -51360,6 +53513,40 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#StaleSecurityGroup$VpcId', type: ShapeType::String_, memberName: 'VpcId', memberIndex: 5, traits: [0 => 'vpcId', 27 => 'VpcId'], traitsById: ['aws.protocols#ec2QueryName' => 'VpcId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VpcId'])
             ],
             targetClass: StaleSecurityGroup::class
+        );
+    }
+
+    public static function standbyVolumeAvailabilityZone(): Schema
+    {
+        if (isset(self::$StandbyVolumeAvailabilityZone)) {
+            return self::$StandbyVolumeAvailabilityZone;
+        }
+
+        return self::$StandbyVolumeAvailabilityZone = new Schema(
+            id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZone',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZone$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 0, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZone$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 1, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'])
+            ],
+            targetClass: StandbyVolumeAvailabilityZone::class
+        );
+    }
+
+    public static function standbyVolumeAvailabilityZoneRequest(): Schema
+    {
+        if (isset(self::$StandbyVolumeAvailabilityZoneRequest)) {
+            return self::$StandbyVolumeAvailabilityZoneRequest;
+        }
+
+        return self::$StandbyVolumeAvailabilityZoneRequest = new Schema(
+            id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZoneRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZoneRequest$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#StandbyVolumeAvailabilityZoneRequest$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 1)
+            ],
+            targetClass: StandbyVolumeAvailabilityZoneRequest::class
         );
     }
 
@@ -54762,6 +56949,406 @@ final class Schemas
         );
     }
 
+    public static function virtualEdgeNetworkGateway(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGateway)) {
+            return self::$VirtualEdgeNetworkGateway;
+        }
+
+        return self::$VirtualEdgeNetworkGateway = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$VirtualEdgeNetworkGatewayId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayId', memberIndex: 0, traits: [0 => 'virtualEdgeNetworkGatewayId', 27 => 'VirtualEdgeNetworkGatewayId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$VirtualEdgeNetworkGatewayArn', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayArn', memberIndex: 1, traits: [0 => 'virtualEdgeNetworkGatewayArn', 27 => 'VirtualEdgeNetworkGatewayArn'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayArn']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 2, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$SecondaryNetworkId', type: ShapeType::String_, memberName: 'SecondaryNetworkId', memberIndex: 3, traits: [0 => 'secondaryNetworkId', 27 => 'SecondaryNetworkId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryNetworkId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 4, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 5, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 6, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: VirtualEdgeNetworkGatewayState::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 7, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGateway$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 8, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+            ],
+            targetClass: VirtualEdgeNetworkGateway::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayAllowedAdvertisement(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayAllowedAdvertisement)) {
+            return self::$VirtualEdgeNetworkGatewayAllowedAdvertisement;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayAllowedAdvertisement = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$VirtualEdgeNetworkGatewayId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayId', memberIndex: 0, traits: [0 => 'virtualEdgeNetworkGatewayId', 27 => 'VirtualEdgeNetworkGatewayId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$IpamPoolId', type: ShapeType::String_, memberName: 'IpamPoolId', memberIndex: 1, traits: [0 => 'ipamPoolId', 27 => 'IpamPoolId'], traitsById: ['aws.protocols#ec2QueryName' => 'IpamPoolId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'IpamPoolId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$Ipv4CidrBlock', type: ShapeType::String_, memberName: 'Ipv4CidrBlock', memberIndex: 2, traits: [0 => 'ipv4CidrBlock', 27 => 'Ipv4CidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4CidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$Ipv6CidrBlock', type: ShapeType::String_, memberName: 'Ipv6CidrBlock', memberIndex: 3, traits: [0 => 'ipv6CidrBlock', 27 => 'Ipv6CidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6CidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 4, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 5, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisementState::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 6, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisement$Types', type: ShapeType::List_, memberName: 'Types', memberIndex: 7, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisementType::class), traits: [0 => 'typeSet', 27 => 'TypeSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TypeSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TypeSet'])
+            ],
+            targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisement::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRoute(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRoute)) {
+            return self::$VirtualEdgeNetworkGatewayRoute;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRoute = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [0 => 'virtualEdgeNetworkGatewayRouteTableId', 27 => 'VirtualEdgeNetworkGatewayRouteTableId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$Ipv4DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv4DestinationCidrBlock', memberIndex: 1, traits: [0 => 'ipv4DestinationCidrBlock', 27 => 'Ipv4DestinationCidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4DestinationCidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4DestinationCidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$Ipv6DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv6DestinationCidrBlock', memberIndex: 2, traits: [0 => 'ipv6DestinationCidrBlock', 27 => 'Ipv6DestinationCidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6DestinationCidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6DestinationCidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$TargetType', type: ShapeType::Enum, memberName: 'TargetType', memberIndex: 3, traits: [0 => 'targetType', 27 => 'TargetType'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetType'], targetClass: VirtualEdgeNetworkGatewayRouteTargetType::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$Targets', type: ShapeType::List_, memberName: 'Targets', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTarget()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteTarget::class), traits: [0 => 'targetSet', 27 => 'TargetSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetSet']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$ReachabilityScopes', type: ShapeType::List_, memberName: 'ReachabilityScopes', memberIndex: 5, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteReachabilityScopeList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteReachabilityScopeList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteReachabilityScope::class), traits: [0 => 'reachabilityScopeSet', 27 => 'ReachabilityScopeSet'], traitsById: ['aws.protocols#ec2QueryName' => 'ReachabilityScopeSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'ReachabilityScopeSet']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$RoutePreference', type: ShapeType::Integer, memberName: 'RoutePreference', memberIndex: 6, traits: [0 => 'routePreference', 27 => 'RoutePreference'], traitsById: ['aws.protocols#ec2QueryName' => 'RoutePreference'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RoutePreference']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$Mtu', type: ShapeType::Integer, memberName: 'Mtu', memberIndex: 7, traits: [0 => 'mtu', 27 => 'Mtu'], traitsById: ['aws.protocols#ec2QueryName' => 'Mtu'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Mtu']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRoute$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 8, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'])
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRoute::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteFibEntry(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteFibEntry)) {
+            return self::$VirtualEdgeNetworkGatewayRouteFibEntry;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteFibEntry = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntry',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntry$Ipv4DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv4DestinationCidrBlock', memberIndex: 0, traits: [0 => 'ipv4DestinationCidrBlock', 27 => 'Ipv4DestinationCidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4DestinationCidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4DestinationCidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntry$Ipv6DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv6DestinationCidrBlock', memberIndex: 1, traits: [0 => 'ipv6DestinationCidrBlock', 27 => 'Ipv6DestinationCidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6DestinationCidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6DestinationCidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntry$TargetType', type: ShapeType::Enum, memberName: 'TargetType', memberIndex: 2, traits: [0 => 'targetType', 27 => 'TargetType'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetType'], targetClass: VirtualEdgeNetworkGatewayRouteTargetType::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntry$Targets', type: ShapeType::List_, memberName: 'Targets', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTarget()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteTarget::class), traits: [0 => 'targetSet', 27 => 'TargetSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetSet']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFibEntry$Mtu', type: ShapeType::Integer, memberName: 'Mtu', memberIndex: 4, traits: [0 => 'mtu', 27 => 'Mtu'], traitsById: ['aws.protocols#ec2QueryName' => 'Mtu'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Mtu'])
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteFibEntry::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteRequest(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteRequest)) {
+            return self::$VirtualEdgeNetworkGatewayRouteRequest;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteRequest = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequest$Ipv4DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv4DestinationCidrBlock', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequest$Ipv6DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv6DestinationCidrBlock', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequest$TargetType', type: ShapeType::Enum, memberName: 'TargetType', memberIndex: 2, targetClass: VirtualEdgeNetworkGatewayRouteTargetType::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequest$Targets', type: ShapeType::List_, memberName: 'Targets', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequestList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequestList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTargetRequest()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteTargetRequest::class), traits: [0 => 'Target']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequest$ReachabilityScopes', type: ShapeType::List_, memberName: 'ReachabilityScopes', memberIndex: 4, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteReachabilityScopeList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteReachabilityScopeList$member', type: ShapeType::Enum, memberName: 'member', memberIndex: 0, traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteReachabilityScope::class), traits: [0 => 'ReachabilityScope']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRequest$RoutePreference', type: ShapeType::Integer, memberName: 'RoutePreference', memberIndex: 5)
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteRequest::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteRibEntry(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteRibEntry)) {
+            return self::$VirtualEdgeNetworkGatewayRouteRibEntry;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteRibEntry = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Ipv4DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv4DestinationCidrBlock', memberIndex: 0, traits: [0 => 'ipv4DestinationCidrBlock', 27 => 'Ipv4DestinationCidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4DestinationCidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4DestinationCidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Ipv6DestinationCidrBlock', type: ShapeType::String_, memberName: 'Ipv6DestinationCidrBlock', memberIndex: 1, traits: [0 => 'ipv6DestinationCidrBlock', 27 => 'Ipv6DestinationCidrBlock'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6DestinationCidrBlock'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6DestinationCidrBlock']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$TargetType', type: ShapeType::Enum, memberName: 'TargetType', memberIndex: 2, traits: [0 => 'targetType', 27 => 'TargetType'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetType'], targetClass: VirtualEdgeNetworkGatewayRouteTargetType::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Targets', type: ShapeType::List_, memberName: 'Targets', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::virtualEdgeNetworkGatewayRouteTarget()->getMembers(), traits: [0 => 'item'], targetClass: VirtualEdgeNetworkGatewayRouteTarget::class), traits: [0 => 'targetSet', 27 => 'TargetSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetSet']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$AnnouncementTarget', type: ShapeType::Enum, memberName: 'AnnouncementTarget', memberIndex: 4, traits: [0 => 'announcementTarget', 27 => 'AnnouncementTarget'], traitsById: ['aws.protocols#ec2QueryName' => 'AnnouncementTarget'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AnnouncementTarget'], targetClass: VirtualEdgeNetworkGatewayRouteAnnouncementTarget::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$BorderScope', type: ShapeType::Enum, memberName: 'BorderScope', memberIndex: 5, traits: [0 => 'borderScope', 27 => 'BorderScope'], traitsById: ['aws.protocols#ec2QueryName' => 'BorderScope'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BorderScope'], targetClass: VirtualEdgeNetworkGatewayRouteBorderScope::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$InternetScope', type: ShapeType::Enum, memberName: 'InternetScope', memberIndex: 6, traits: [0 => 'internetScope', 27 => 'InternetScope'], traitsById: ['aws.protocols#ec2QueryName' => 'InternetScope'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InternetScope'], targetClass: VirtualEdgeNetworkGatewayRouteInternetScope::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$PrependCount', type: ShapeType::Integer, memberName: 'PrependCount', memberIndex: 7, traits: [0 => 'prependCount', 27 => 'PrependCount'], traitsById: ['aws.protocols#ec2QueryName' => 'PrependCount'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PrependCount']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$RoutePreference', type: ShapeType::Integer, memberName: 'RoutePreference', memberIndex: 8, traits: [0 => 'routePreference', 27 => 'RoutePreference'], traitsById: ['aws.protocols#ec2QueryName' => 'RoutePreference'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RoutePreference']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Origin', type: ShapeType::Enum, memberName: 'Origin', memberIndex: 9, traits: [0 => 'origin', 27 => 'Origin'], traitsById: ['aws.protocols#ec2QueryName' => 'Origin'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Origin'], targetClass: VirtualEdgeNetworkGatewayRouteOrigin::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Status', type: ShapeType::Enum, memberName: 'Status', memberIndex: 10, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: VirtualEdgeNetworkGatewayRouteStatus::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$AsPathLength', type: ShapeType::Integer, memberName: 'AsPathLength', memberIndex: 11, traits: [0 => 'asPathLength', 27 => 'AsPathLength'], traitsById: ['aws.protocols#ec2QueryName' => 'AsPathLength'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AsPathLength']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Med', type: ShapeType::Integer, memberName: 'Med', memberIndex: 12, traits: [0 => 'med', 27 => 'Med'], traitsById: ['aws.protocols#ec2QueryName' => 'Med'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Med']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$LocalPref', type: ShapeType::Integer, memberName: 'LocalPref', memberIndex: 13, traits: [0 => 'localPref', 27 => 'LocalPref'], traitsById: ['aws.protocols#ec2QueryName' => 'LocalPref'], directTraitsById: ['aws.protocols#ec2QueryName' => 'LocalPref']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Mtu', type: ShapeType::Integer, memberName: 'Mtu', memberIndex: 14, traits: [0 => 'mtu', 27 => 'Mtu'], traitsById: ['aws.protocols#ec2QueryName' => 'Mtu'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Mtu']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$Filtered', type: ShapeType::Boolean, memberName: 'Filtered', memberIndex: 15, traits: [0 => 'filtered', 27 => 'Filtered'], traitsById: ['aws.protocols#ec2QueryName' => 'Filtered'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Filtered']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteRibEntry$FilteredReason', type: ShapeType::Enum, memberName: 'FilteredReason', memberIndex: 16, traits: [0 => 'filteredReason', 27 => 'FilteredReason'], traitsById: ['aws.protocols#ec2QueryName' => 'FilteredReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'FilteredReason'], targetClass: VirtualEdgeNetworkGatewayRouteFilteredReason::class)
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteRibEntry::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTable(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTable)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTable;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTable = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 0, traits: [0 => 'virtualEdgeNetworkGatewayRouteTableId', 27 => 'VirtualEdgeNetworkGatewayRouteTableId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$VirtualEdgeNetworkGatewayRouteTableArn', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableArn', memberIndex: 1, traits: [0 => 'virtualEdgeNetworkGatewayRouteTableArn', 27 => 'VirtualEdgeNetworkGatewayRouteTableArn'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableArn']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$VirtualEdgeNetworkGatewayId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayId', memberIndex: 2, traits: [0 => 'virtualEdgeNetworkGatewayId', 27 => 'VirtualEdgeNetworkGatewayId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 3, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$AddressType', type: ShapeType::Enum, memberName: 'AddressType', memberIndex: 4, traits: [0 => 'addressType', 27 => 'AddressType'], traitsById: ['aws.protocols#ec2QueryName' => 'AddressType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AddressType'], targetClass: VirtualEdgeNetworkGatewayRouteTableAddressType::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 5, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 6, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 7, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: VirtualEdgeNetworkGatewayRouteTableState::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 8, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTable$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 9, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTable::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableAssociation(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableAssociation)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableAssociation;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableAssociation = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$VirtualEdgeNetworkGatewayRouteTableAssociationId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableAssociationId', memberIndex: 0, traits: [0 => 'virtualEdgeNetworkGatewayRouteTableAssociationId', 27 => 'VirtualEdgeNetworkGatewayRouteTableAssociationId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociationId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociationId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$VirtualEdgeNetworkGatewayRouteTableAssociationArn', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableAssociationArn', memberIndex: 1, traits: [0 => 'virtualEdgeNetworkGatewayRouteTableAssociationArn', 27 => 'VirtualEdgeNetworkGatewayRouteTableAssociationArn'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociationArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableAssociationArn']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$VirtualEdgeNetworkGatewayRouteTableId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkGatewayRouteTableId', memberIndex: 2, traits: [0 => 'virtualEdgeNetworkGatewayRouteTableId', 27 => 'VirtualEdgeNetworkGatewayRouteTableId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkGatewayRouteTableId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 3, traits: [0 => 'secondarySubnetId', 27 => 'SecondarySubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 4, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 5, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 6, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$BgpOptions', type: ShapeType::Structure, memberName: 'BgpOptions', memberIndex: 7, members: self::virtualEdgeNetworkGatewayRouteTableAssociationBgpOptions()->getMembers(), traits: [0 => 'bgpOptions', 27 => 'BgpOptions'], traitsById: ['aws.protocols#ec2QueryName' => 'BgpOptions'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BgpOptions'], targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 8, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationState::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 9, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociation$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 10, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet'])
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTableAssociation::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableAssociationBgpOptions(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions$RoutePropagationEnabled', type: ShapeType::Boolean, memberName: 'RoutePropagationEnabled', memberIndex: 0, traits: [0 => 'routePropagationEnabled', 27 => 'RoutePropagationEnabled'], traitsById: ['aws.protocols#ec2QueryName' => 'RoutePropagationEnabled'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RoutePropagationEnabled']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions$RouteFilter', type: ShapeType::Structure, memberName: 'RouteFilter', memberIndex: 1, members: self::virtualEdgeNetworkGatewayRouteTableAssociationRouteFilter()->getMembers(), traits: [0 => 'routeFilter', 27 => 'RouteFilter'], traitsById: ['aws.protocols#ec2QueryName' => 'RouteFilter'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RouteFilter'], targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter::class)
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest$RoutePropagationEnabled', type: ShapeType::Boolean, memberName: 'RoutePropagationEnabled', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest$RouteFilter', type: ShapeType::Structure, memberName: 'RouteFilter', memberIndex: 1, members: self::virtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest()->getMembers(), targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest::class)
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableAssociationRouteFilter(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter$MaxPrefixLength', type: ShapeType::Integer, memberName: 'MaxPrefixLength', memberIndex: 0, traits: [0 => 'maxPrefixLength', 27 => 'MaxPrefixLength'], traitsById: ['aws.protocols#ec2QueryName' => 'MaxPrefixLength'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MaxPrefixLength'])
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest$MaxPrefixLength', type: ShapeType::Integer, memberName: 'MaxPrefixLength', memberIndex: 0)
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTarget(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTarget)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTarget;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTarget = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTarget',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTarget$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 0, traits: [0 => 'secondarySubnetId', 27 => 'SecondarySubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTarget$SecondaryInterfaceId', type: ShapeType::String_, memberName: 'SecondaryInterfaceId', memberIndex: 1, traits: [0 => 'secondaryInterfaceId', 27 => 'SecondaryInterfaceId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondaryInterfaceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondaryInterfaceId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTarget$Ipv4Address', type: ShapeType::String_, memberName: 'Ipv4Address', memberIndex: 2, traits: [0 => 'ipv4Address', 27 => 'Ipv4Address'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4Address'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4Address']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTarget$Ipv6Address', type: ShapeType::String_, memberName: 'Ipv6Address', memberIndex: 3, traits: [0 => 'ipv6Address', 27 => 'Ipv6Address'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6Address']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTarget$Weight', type: ShapeType::Integer, memberName: 'Weight', memberIndex: 4, traits: [0 => 'weight', 27 => 'Weight'], traitsById: ['aws.protocols#ec2QueryName' => 'Weight'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Weight'])
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTarget::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTargetRequest(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTargetRequest)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTargetRequest;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTargetRequest = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequest$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequest$SecondaryInterfaceId', type: ShapeType::String_, memberName: 'SecondaryInterfaceId', memberIndex: 1),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequest$Ipv4Address', type: ShapeType::String_, memberName: 'Ipv4Address', memberIndex: 2),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequest$Ipv6Address', type: ShapeType::String_, memberName: 'Ipv6Address', memberIndex: 3),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetRequest$Weight', type: ShapeType::Integer, memberName: 'Weight', memberIndex: 4)
+            ],
+            targetClass: VirtualEdgeNetworkGatewayRouteTargetRequest::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeer(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeer)) {
+            return self::$VirtualEdgeNetworkRouteServerPeer;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeer = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$VirtualEdgeNetworkRouteServerPeerId', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkRouteServerPeerId', memberIndex: 0, traits: [0 => 'virtualEdgeNetworkRouteServerPeerId', 27 => 'VirtualEdgeNetworkRouteServerPeerId'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeerId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$VirtualEdgeNetworkRouteServerPeerArn', type: ShapeType::String_, memberName: 'VirtualEdgeNetworkRouteServerPeerArn', memberIndex: 1, traits: [0 => 'virtualEdgeNetworkRouteServerPeerArn', 27 => 'VirtualEdgeNetworkRouteServerPeerArn'], traitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeerArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VirtualEdgeNetworkRouteServerPeerArn']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$SecondarySubnetId', type: ShapeType::String_, memberName: 'SecondarySubnetId', memberIndex: 2, traits: [0 => 'secondarySubnetId', 27 => 'SecondarySubnetId'], traitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SecondarySubnetId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 3, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 4, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 5, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$AmazonSideAsn', type: ShapeType::Long, memberName: 'AmazonSideAsn', memberIndex: 6, traits: [0 => 'amazonSideAsn', 27 => 'AmazonSideAsn'], traitsById: ['aws.protocols#ec2QueryName' => 'AmazonSideAsn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AmazonSideAsn']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$Ipv4PeerAddressRange', type: ShapeType::String_, memberName: 'Ipv4PeerAddressRange', memberIndex: 7, traits: [0 => 'ipv4PeerAddressRange', 27 => 'Ipv4PeerAddressRange'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv4PeerAddressRange'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv4PeerAddressRange']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$Ipv6PeerAddressRange', type: ShapeType::String_, memberName: 'Ipv6PeerAddressRange', memberIndex: 8, traits: [0 => 'ipv6PeerAddressRange', 27 => 'Ipv6PeerAddressRange'], traitsById: ['aws.protocols#ec2QueryName' => 'Ipv6PeerAddressRange'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Ipv6PeerAddressRange']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$BgpOptions', type: ShapeType::Structure, memberName: 'BgpOptions', memberIndex: 9, members: self::virtualEdgeNetworkRouteServerPeerBgpOptions()->getMembers(), traits: [0 => 'bgpOptions', 27 => 'BgpOptions'], traitsById: ['aws.protocols#ec2QueryName' => 'BgpOptions'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BgpOptions'], targetClass: VirtualEdgeNetworkRouteServerPeerBgpOptions::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 10, traits: [0 => 'state', 27 => 'State'], traitsById: ['aws.protocols#ec2QueryName' => 'State'], directTraitsById: ['aws.protocols#ec2QueryName' => 'State'], targetClass: VirtualEdgeNetworkRouteServerPeerState::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$StateReason', type: ShapeType::String_, memberName: 'StateReason', memberIndex: 11, traits: [0 => 'stateReason', 27 => 'StateReason'], traitsById: ['aws.protocols#ec2QueryName' => 'StateReason'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StateReason']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$Tags', type: ShapeType::List_, memberName: 'Tags', memberIndex: 12, listMember: SchemasMembers::$shared['com.amazonaws.ec2#TagList$member'] ??= new Schema(id: 'com.amazonaws.ec2#TagList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::tag()->getMembers(), traits: [0 => 'item'], targetClass: Tag::class), traits: [0 => 'tagSet', 27 => 'TagSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TagSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TagSet']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeer$RouteServerEndpoint', type: ShapeType::Enum, memberName: 'RouteServerEndpoint', memberIndex: 13, traits: [0 => 'routeServerEndpoint', 27 => 'RouteServerEndpoint'], traitsById: ['aws.protocols#ec2QueryName' => 'RouteServerEndpoint'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RouteServerEndpoint'], targetClass: VirtualEdgeNetworkRouteServerPeerEndpoint::class)
+            ],
+            targetClass: VirtualEdgeNetworkRouteServerPeer::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeerBfdConfiguration(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeerBfdConfiguration)) {
+            return self::$VirtualEdgeNetworkRouteServerPeerBfdConfiguration;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeerBfdConfiguration = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBfdConfiguration',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBfdConfiguration$Duration', type: ShapeType::Integer, memberName: 'Duration', memberIndex: 0, traits: [0 => 'duration', 27 => 'Duration'], traitsById: ['aws.protocols#ec2QueryName' => 'Duration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Duration']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBfdConfiguration$Multiplier', type: ShapeType::Integer, memberName: 'Multiplier', memberIndex: 1, traits: [0 => 'multiplier', 27 => 'Multiplier'], traitsById: ['aws.protocols#ec2QueryName' => 'Multiplier'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Multiplier'])
+            ],
+            targetClass: VirtualEdgeNetworkRouteServerPeerBfdConfiguration::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeerBfdConfigurationRequest(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest)) {
+            return self::$VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest$Duration', type: ShapeType::Integer, memberName: 'Duration', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest$Multiplier', type: ShapeType::Integer, memberName: 'Multiplier', memberIndex: 1)
+            ],
+            targetClass: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeerBgpOptions(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeerBgpOptions)) {
+            return self::$VirtualEdgeNetworkRouteServerPeerBgpOptions;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeerBgpOptions = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptions',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptions$PeerAsn', type: ShapeType::Long, memberName: 'PeerAsn', memberIndex: 0, traits: [0 => 'peerAsn', 27 => 'PeerAsn'], traitsById: ['aws.protocols#ec2QueryName' => 'PeerAsn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PeerAsn']),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptions$PeerLivenessDetection', type: ShapeType::Enum, memberName: 'PeerLivenessDetection', memberIndex: 1, traits: [0 => 'peerLivenessDetection', 27 => 'PeerLivenessDetection'], traitsById: ['aws.protocols#ec2QueryName' => 'PeerLivenessDetection'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PeerLivenessDetection'], targetClass: VirtualEdgeNetworkRouteServerPeerLivenessDetection::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptions$BfdConfiguration', type: ShapeType::Structure, memberName: 'BfdConfiguration', memberIndex: 2, members: self::virtualEdgeNetworkRouteServerPeerBfdConfiguration()->getMembers(), traits: [0 => 'bfdConfiguration', 27 => 'BfdConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'BfdConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'BfdConfiguration'], targetClass: VirtualEdgeNetworkRouteServerPeerBfdConfiguration::class)
+            ],
+            targetClass: VirtualEdgeNetworkRouteServerPeerBgpOptions::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeerBgpOptionsRequest(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest)) {
+            return self::$VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$PeerAsn', type: ShapeType::Long, memberName: 'PeerAsn', memberIndex: 0, traits: [14 => true]),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$PeerLivenessDetection', type: ShapeType::Enum, memberName: 'PeerLivenessDetection', memberIndex: 1, targetClass: VirtualEdgeNetworkRouteServerPeerLivenessDetection::class),
+                new Schema(id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$BfdConfiguration', type: ShapeType::Structure, memberName: 'BfdConfiguration', memberIndex: 2, members: self::virtualEdgeNetworkRouteServerPeerBfdConfigurationRequest()->getMembers(), targetClass: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest::class)
+            ],
+            targetClass: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest::class
+        );
+    }
+
     public static function volume(): Schema
     {
         if (isset(self::$Volume)) {
@@ -54784,17 +57371,20 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#Volume$SseType', type: ShapeType::Enum, memberName: 'SseType', memberIndex: 9, traits: [0 => 'sseType', 27 => 'SseType'], traitsById: ['aws.protocols#ec2QueryName' => 'SseType'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SseType'], targetClass: SSEType::class),
                 new Schema(id: 'com.amazonaws.ec2#Volume$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 10, members: self::operatorResponse()->getMembers(), traits: [0 => 'operator', 27 => 'Operator'], traitsById: ['aws.protocols#ec2QueryName' => 'Operator'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Operator'], targetClass: OperatorResponse::class),
                 new Schema(id: 'com.amazonaws.ec2#Volume$VolumeInitializationRate', type: ShapeType::Integer, memberName: 'VolumeInitializationRate', memberIndex: 11, traits: [0 => 'volumeInitializationRate', 27 => 'VolumeInitializationRate'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeInitializationRate'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeInitializationRate']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$VolumeArn', type: ShapeType::String_, memberName: 'VolumeArn', memberIndex: 12, traits: [0 => 'volumeArn', 27 => 'VolumeArn'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeArn']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 13, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$VolumeId', type: ShapeType::String_, memberName: 'VolumeId', memberIndex: 14, traits: [0 => 'volumeId', 27 => 'VolumeId'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeId']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$Size', type: ShapeType::Integer, memberName: 'Size', memberIndex: 15, traits: [0 => 'size', 27 => 'Size'], traitsById: ['aws.protocols#ec2QueryName' => 'Size'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Size']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$SnapshotId', type: ShapeType::String_, memberName: 'SnapshotId', memberIndex: 16, traits: [0 => 'snapshotId', 27 => 'SnapshotId'], traitsById: ['aws.protocols#ec2QueryName' => 'SnapshotId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SnapshotId']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 17, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 18, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: VolumeState::class),
-                new Schema(id: 'com.amazonaws.ec2#Volume$CreateTime', type: ShapeType::Timestamp, memberName: 'CreateTime', memberIndex: 19, traits: [0 => 'createTime', 27 => 'CreateTime'], traitsById: ['aws.protocols#ec2QueryName' => 'CreateTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreateTime']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$Attachments', type: ShapeType::List_, memberName: 'Attachments', memberIndex: 20, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VolumeAttachmentList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VolumeAttachmentList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::volumeAttachment()->getMembers(), traits: [0 => 'item'], targetClass: VolumeAttachment::class), traits: [0 => 'attachmentSet', 27 => 'AttachmentSet'], traitsById: ['aws.protocols#ec2QueryName' => 'AttachmentSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AttachmentSet']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$Encrypted', type: ShapeType::Boolean, memberName: 'Encrypted', memberIndex: 21, traits: [0 => 'encrypted', 27 => 'Encrypted'], traitsById: ['aws.protocols#ec2QueryName' => 'Encrypted'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Encrypted']),
-                new Schema(id: 'com.amazonaws.ec2#Volume$KmsKeyId', type: ShapeType::String_, memberName: 'KmsKeyId', memberIndex: 22, traits: [0 => 'kmsKeyId', 27 => 'KmsKeyId'], traitsById: ['aws.protocols#ec2QueryName' => 'KmsKeyId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KmsKeyId'])
+                new Schema(id: 'com.amazonaws.ec2#Volume$VolumePlacement', type: ShapeType::Structure, memberName: 'VolumePlacement', memberIndex: 12, members: self::volumePlacementResponse()->getMembers(), traits: [0 => 'volumePlacement', 27 => 'VolumePlacement'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumePlacement'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumePlacement'], targetClass: VolumePlacementResponse::class),
+                new Schema(id: 'com.amazonaws.ec2#Volume$VolumeArn', type: ShapeType::String_, memberName: 'VolumeArn', memberIndex: 13, traits: [0 => 'volumeArn', 27 => 'VolumeArn'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeArn'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeArn']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$OwnerId', type: ShapeType::String_, memberName: 'OwnerId', memberIndex: 14, traits: [0 => 'ownerId', 27 => 'OwnerId'], traitsById: ['aws.protocols#ec2QueryName' => 'OwnerId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OwnerId']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 15, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'multiAvailabilityZoneConfiguration', 27 => 'MultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class),
+                new Schema(id: 'com.amazonaws.ec2#Volume$TrimOnAttach', type: ShapeType::Enum, memberName: 'TrimOnAttach', memberIndex: 16, traits: [0 => 'trimOnAttach', 27 => 'TrimOnAttach'], traitsById: ['aws.protocols#ec2QueryName' => 'TrimOnAttach'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TrimOnAttach'], targetClass: TrimOnAttach::class),
+                new Schema(id: 'com.amazonaws.ec2#Volume$VolumeId', type: ShapeType::String_, memberName: 'VolumeId', memberIndex: 17, traits: [0 => 'volumeId', 27 => 'VolumeId'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeId']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$Size', type: ShapeType::Integer, memberName: 'Size', memberIndex: 18, traits: [0 => 'size', 27 => 'Size'], traitsById: ['aws.protocols#ec2QueryName' => 'Size'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Size']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$SnapshotId', type: ShapeType::String_, memberName: 'SnapshotId', memberIndex: 19, traits: [0 => 'snapshotId', 27 => 'SnapshotId'], traitsById: ['aws.protocols#ec2QueryName' => 'SnapshotId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SnapshotId']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 20, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 21, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: VolumeState::class),
+                new Schema(id: 'com.amazonaws.ec2#Volume$CreateTime', type: ShapeType::Timestamp, memberName: 'CreateTime', memberIndex: 22, traits: [0 => 'createTime', 27 => 'CreateTime'], traitsById: ['aws.protocols#ec2QueryName' => 'CreateTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreateTime']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$Attachments', type: ShapeType::List_, memberName: 'Attachments', memberIndex: 23, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VolumeAttachmentList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VolumeAttachmentList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::volumeAttachment()->getMembers(), traits: [0 => 'item'], targetClass: VolumeAttachment::class), traits: [0 => 'attachmentSet', 27 => 'AttachmentSet'], traitsById: ['aws.protocols#ec2QueryName' => 'AttachmentSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AttachmentSet']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$Encrypted', type: ShapeType::Boolean, memberName: 'Encrypted', memberIndex: 24, traits: [0 => 'encrypted', 27 => 'Encrypted'], traitsById: ['aws.protocols#ec2QueryName' => 'Encrypted'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Encrypted']),
+                new Schema(id: 'com.amazonaws.ec2#Volume$KmsKeyId', type: ShapeType::String_, memberName: 'KmsKeyId', memberIndex: 25, traits: [0 => 'kmsKeyId', 27 => 'KmsKeyId'], traitsById: ['aws.protocols#ec2QueryName' => 'KmsKeyId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'KmsKeyId'])
             ],
             targetClass: Volume::class
         );
@@ -54814,11 +57404,14 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$AssociatedResource', type: ShapeType::String_, memberName: 'AssociatedResource', memberIndex: 1, traits: [0 => 'associatedResource', 27 => 'AssociatedResource'], traitsById: ['aws.protocols#ec2QueryName' => 'AssociatedResource'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AssociatedResource']),
                 new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$InstanceOwningService', type: ShapeType::String_, memberName: 'InstanceOwningService', memberIndex: 2, traits: [0 => 'instanceOwningService', 27 => 'InstanceOwningService'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceOwningService'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceOwningService']),
                 new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$EbsCardIndex', type: ShapeType::Integer, memberName: 'EbsCardIndex', memberIndex: 3, traits: [0 => 'ebsCardIndex', 27 => 'EbsCardIndex'], traitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EbsCardIndex']),
-                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$VolumeId', type: ShapeType::String_, memberName: 'VolumeId', memberIndex: 4, traits: [0 => 'volumeId', 27 => 'VolumeId'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeId']),
-                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 5, traits: [0 => 'instanceId', 27 => 'InstanceId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceId']),
-                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$Device', type: ShapeType::String_, memberName: 'Device', memberIndex: 6, traits: [0 => 'device', 27 => 'Device'], traitsById: ['aws.protocols#ec2QueryName' => 'Device'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Device']),
-                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 7, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: VolumeAttachmentState::class),
-                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$AttachTime', type: ShapeType::Timestamp, memberName: 'AttachTime', memberIndex: 8, traits: [0 => 'attachTime', 27 => 'AttachTime'], traitsById: ['aws.protocols#ec2QueryName' => 'AttachTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AttachTime'])
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$AvailabilityZone', type: ShapeType::String_, memberName: 'AvailabilityZone', memberIndex: 4, traits: [0 => 'availabilityZone', 27 => 'AvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 5, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$TrimState', type: ShapeType::Enum, memberName: 'TrimState', memberIndex: 6, traits: [0 => 'trimState', 27 => 'TrimState'], traitsById: ['aws.protocols#ec2QueryName' => 'TrimState'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TrimState'], targetClass: TrimState::class),
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$VolumeId', type: ShapeType::String_, memberName: 'VolumeId', memberIndex: 7, traits: [0 => 'volumeId', 27 => 'VolumeId'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeId']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$InstanceId', type: ShapeType::String_, memberName: 'InstanceId', memberIndex: 8, traits: [0 => 'instanceId', 27 => 'InstanceId'], traitsById: ['aws.protocols#ec2QueryName' => 'InstanceId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InstanceId']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$Device', type: ShapeType::String_, memberName: 'Device', memberIndex: 9, traits: [0 => 'device', 27 => 'Device'], traitsById: ['aws.protocols#ec2QueryName' => 'Device'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Device']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$State', type: ShapeType::Enum, memberName: 'State', memberIndex: 10, traits: [0 => 'status', 27 => 'Status'], traitsById: ['aws.protocols#ec2QueryName' => 'Status'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Status'], targetClass: VolumeAttachmentState::class),
+                new Schema(id: 'com.amazonaws.ec2#VolumeAttachment$AttachTime', type: ShapeType::Timestamp, memberName: 'AttachTime', memberIndex: 11, traits: [0 => 'attachTime', 27 => 'AttachTime'], traitsById: ['aws.protocols#ec2QueryName' => 'AttachTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AttachTime'])
             ],
             targetClass: VolumeAttachment::class
         );
@@ -54837,6 +57430,28 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#VolumeDetail$Size', type: ShapeType::Long, memberName: 'Size', memberIndex: 0, traits: [0 => 'size', 14 => true, 27 => 'Size'], traitsById: ['aws.protocols#ec2QueryName' => 'Size'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Size'])
             ],
             targetClass: VolumeDetail::class
+        );
+    }
+
+    public static function volumeFailoverInfo(): Schema
+    {
+        if (isset(self::$VolumeFailoverInfo)) {
+            return self::$VolumeFailoverInfo;
+        }
+
+        return self::$VolumeFailoverInfo = new Schema(
+            id: 'com.amazonaws.ec2#VolumeFailoverInfo',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfo$VolumeId', type: ShapeType::String_, memberName: 'VolumeId', memberIndex: 0, traits: [0 => 'volumeId', 27 => 'VolumeId'], traitsById: ['aws.protocols#ec2QueryName' => 'VolumeId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'VolumeId']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfo$SourceActiveAvailabilityZone', type: ShapeType::String_, memberName: 'SourceActiveAvailabilityZone', memberIndex: 1, traits: [0 => 'sourceActiveAvailabilityZone', 27 => 'SourceActiveAvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'SourceActiveAvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SourceActiveAvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfo$SourceActiveAvailabilityZoneId', type: ShapeType::String_, memberName: 'SourceActiveAvailabilityZoneId', memberIndex: 2, traits: [0 => 'sourceActiveAvailabilityZoneId', 27 => 'SourceActiveAvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'SourceActiveAvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SourceActiveAvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfo$SourceStandbyAvailabilityZones', type: ShapeType::List_, memberName: 'SourceStandbyAvailabilityZones', memberIndex: 3, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FailoverAvailabilityZoneList$member'] ??= new Schema(id: 'com.amazonaws.ec2#FailoverAvailabilityZoneList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::failoverAvailabilityZone()->getMembers(), traits: [0 => 'item'], targetClass: FailoverAvailabilityZone::class), traits: [0 => 'sourceStandbyAvailabilityZoneSet', 27 => 'SourceStandbyAvailabilityZoneSet'], traitsById: ['aws.protocols#ec2QueryName' => 'SourceStandbyAvailabilityZoneSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'SourceStandbyAvailabilityZoneSet']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfo$TargetActiveAvailabilityZone', type: ShapeType::String_, memberName: 'TargetActiveAvailabilityZone', memberIndex: 4, traits: [0 => 'targetActiveAvailabilityZone', 27 => 'TargetActiveAvailabilityZone'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetActiveAvailabilityZone'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetActiveAvailabilityZone']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfo$TargetActiveAvailabilityZoneId', type: ShapeType::String_, memberName: 'TargetActiveAvailabilityZoneId', memberIndex: 5, traits: [0 => 'targetActiveAvailabilityZoneId', 27 => 'TargetActiveAvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetActiveAvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetActiveAvailabilityZoneId']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeFailoverInfo$TargetStandbyAvailabilityZones', type: ShapeType::List_, memberName: 'TargetStandbyAvailabilityZones', memberIndex: 6, listMember: SchemasMembers::$shared['com.amazonaws.ec2#FailoverAvailabilityZoneList$member'], traits: [0 => 'targetStandbyAvailabilityZoneSet', 27 => 'TargetStandbyAvailabilityZoneSet'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetStandbyAvailabilityZoneSet'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetStandbyAvailabilityZoneSet'])
+            ],
+            targetClass: VolumeFailoverInfo::class
         );
     }
 
@@ -54866,9 +57481,47 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#VolumeModification$Progress', type: ShapeType::Long, memberName: 'Progress', memberIndex: 13, traits: [0 => 'progress', 27 => 'Progress'], traitsById: ['aws.protocols#ec2QueryName' => 'Progress'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Progress']),
                 new Schema(id: 'com.amazonaws.ec2#VolumeModification$StartTime', type: ShapeType::Timestamp, memberName: 'StartTime', memberIndex: 14, traits: [0 => 'startTime', 27 => 'StartTime'], traitsById: ['aws.protocols#ec2QueryName' => 'StartTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'StartTime']),
                 new Schema(id: 'com.amazonaws.ec2#VolumeModification$EndTime', type: ShapeType::Timestamp, memberName: 'EndTime', memberIndex: 15, traits: [0 => 'endTime', 27 => 'EndTime'], traitsById: ['aws.protocols#ec2QueryName' => 'EndTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'EndTime']),
-                new Schema(id: 'com.amazonaws.ec2#VolumeModification$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 16, members: self::operatorResponse()->getMembers(), traits: [0 => 'operator', 27 => 'Operator'], traitsById: ['aws.protocols#ec2QueryName' => 'Operator'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Operator'], targetClass: OperatorResponse::class)
+                new Schema(id: 'com.amazonaws.ec2#VolumeModification$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 16, members: self::operatorResponse()->getMembers(), traits: [0 => 'operator', 27 => 'Operator'], traitsById: ['aws.protocols#ec2QueryName' => 'Operator'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Operator'], targetClass: OperatorResponse::class),
+                new Schema(id: 'com.amazonaws.ec2#VolumeModification$OriginalMultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'OriginalMultiAvailabilityZoneConfiguration', memberIndex: 17, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'originalMultiAvailabilityZoneConfiguration', 27 => 'OriginalMultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'OriginalMultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OriginalMultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class),
+                new Schema(id: 'com.amazonaws.ec2#VolumeModification$TargetMultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'TargetMultiAvailabilityZoneConfiguration', memberIndex: 18, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'targetMultiAvailabilityZoneConfiguration', 27 => 'TargetMultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetMultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetMultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class),
+                new Schema(id: 'com.amazonaws.ec2#VolumeModification$TargetTrimOnAttach', type: ShapeType::Enum, memberName: 'TargetTrimOnAttach', memberIndex: 19, traits: [0 => 'targetTrimOnAttach', 27 => 'TargetTrimOnAttach'], traitsById: ['aws.protocols#ec2QueryName' => 'TargetTrimOnAttach'], directTraitsById: ['aws.protocols#ec2QueryName' => 'TargetTrimOnAttach'], targetClass: TrimOnAttach::class),
+                new Schema(id: 'com.amazonaws.ec2#VolumeModification$OriginalTrimOnAttach', type: ShapeType::Enum, memberName: 'OriginalTrimOnAttach', memberIndex: 20, traits: [0 => 'originalTrimOnAttach', 27 => 'OriginalTrimOnAttach'], traitsById: ['aws.protocols#ec2QueryName' => 'OriginalTrimOnAttach'], directTraitsById: ['aws.protocols#ec2QueryName' => 'OriginalTrimOnAttach'], targetClass: TrimOnAttach::class)
             ],
             targetClass: VolumeModification::class
+        );
+    }
+
+    public static function volumePlacement(): Schema
+    {
+        if (isset(self::$VolumePlacement)) {
+            return self::$VolumePlacement;
+        }
+
+        return self::$VolumePlacement = new Schema(
+            id: 'com.amazonaws.ec2#VolumePlacement',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VolumePlacement$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 0),
+                new Schema(id: 'com.amazonaws.ec2#VolumePlacement$PartitionNumber', type: ShapeType::Integer, memberName: 'PartitionNumber', memberIndex: 1)
+            ],
+            targetClass: VolumePlacement::class
+        );
+    }
+
+    public static function volumePlacementResponse(): Schema
+    {
+        if (isset(self::$VolumePlacementResponse)) {
+            return self::$VolumePlacementResponse;
+        }
+
+        return self::$VolumePlacementResponse = new Schema(
+            id: 'com.amazonaws.ec2#VolumePlacementResponse',
+            type: ShapeType::Structure,
+            members: [
+                new Schema(id: 'com.amazonaws.ec2#VolumePlacementResponse$GroupId', type: ShapeType::String_, memberName: 'GroupId', memberIndex: 0, traits: [0 => 'groupId', 27 => 'GroupId'], traitsById: ['aws.protocols#ec2QueryName' => 'GroupId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'GroupId']),
+                new Schema(id: 'com.amazonaws.ec2#VolumePlacementResponse$PartitionNumber', type: ShapeType::Integer, memberName: 'PartitionNumber', memberIndex: 1, traits: [0 => 'partitionNumber', 27 => 'PartitionNumber'], traitsById: ['aws.protocols#ec2QueryName' => 'PartitionNumber'], directTraitsById: ['aws.protocols#ec2QueryName' => 'PartitionNumber'])
+            ],
+            targetClass: VolumePlacementResponse::class
         );
     }
 
@@ -54896,7 +57549,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#VolumeRecycleBinInfo$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 11, members: self::operatorResponse()->getMembers(), traits: [0 => 'operator', 27 => 'Operator'], traitsById: ['aws.protocols#ec2QueryName' => 'Operator'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Operator'], targetClass: OperatorResponse::class),
                 new Schema(id: 'com.amazonaws.ec2#VolumeRecycleBinInfo$CreateTime', type: ShapeType::Timestamp, memberName: 'CreateTime', memberIndex: 12, traits: [0 => 'createTime', 27 => 'CreateTime'], traitsById: ['aws.protocols#ec2QueryName' => 'CreateTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'CreateTime']),
                 new Schema(id: 'com.amazonaws.ec2#VolumeRecycleBinInfo$RecycleBinEnterTime', type: ShapeType::Timestamp, memberName: 'RecycleBinEnterTime', memberIndex: 13, traits: [0 => 'recycleBinEnterTime', 27 => 'RecycleBinEnterTime'], traitsById: ['aws.protocols#ec2QueryName' => 'RecycleBinEnterTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RecycleBinEnterTime']),
-                new Schema(id: 'com.amazonaws.ec2#VolumeRecycleBinInfo$RecycleBinExitTime', type: ShapeType::Timestamp, memberName: 'RecycleBinExitTime', memberIndex: 14, traits: [0 => 'recycleBinExitTime', 27 => 'RecycleBinExitTime'], traitsById: ['aws.protocols#ec2QueryName' => 'RecycleBinExitTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RecycleBinExitTime'])
+                new Schema(id: 'com.amazonaws.ec2#VolumeRecycleBinInfo$RecycleBinExitTime', type: ShapeType::Timestamp, memberName: 'RecycleBinExitTime', memberIndex: 14, traits: [0 => 'recycleBinExitTime', 27 => 'RecycleBinExitTime'], traitsById: ['aws.protocols#ec2QueryName' => 'RecycleBinExitTime'], directTraitsById: ['aws.protocols#ec2QueryName' => 'RecycleBinExitTime']),
+                new Schema(id: 'com.amazonaws.ec2#VolumeRecycleBinInfo$MultiAvailabilityZoneConfiguration', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneConfiguration', memberIndex: 15, members: self::multiAvailabilityZoneVolumeConfiguration()->getMembers(), traits: [0 => 'multiAvailabilityZoneConfiguration', 27 => 'MultiAvailabilityZoneConfiguration'], traitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneConfiguration'], targetClass: MultiAvailabilityZoneVolumeConfiguration::class)
             ],
             targetClass: VolumeRecycleBinInfo::class
         );
@@ -55012,7 +57666,8 @@ final class Schemas
                 new Schema(id: 'com.amazonaws.ec2#VolumeStatusItem$AttachmentStatuses', type: ShapeType::List_, memberName: 'AttachmentStatuses', memberIndex: 6, listMember: SchemasMembers::$shared['com.amazonaws.ec2#VolumeStatusAttachmentStatusList$member'] ??= new Schema(id: 'com.amazonaws.ec2#VolumeStatusAttachmentStatusList$member', type: ShapeType::Structure, memberName: 'member', memberIndex: 0, members: self::volumeStatusAttachmentStatus()->getMembers(), traits: [0 => 'item'], targetClass: VolumeStatusAttachmentStatus::class), traits: [0 => 'attachmentStatuses', 27 => 'AttachmentStatuses'], traitsById: ['aws.protocols#ec2QueryName' => 'AttachmentStatuses'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AttachmentStatuses']),
                 new Schema(id: 'com.amazonaws.ec2#VolumeStatusItem$InitializationStatusDetails', type: ShapeType::Structure, memberName: 'InitializationStatusDetails', memberIndex: 7, members: self::initializationStatusDetails()->getMembers(), traits: [0 => 'initializationStatusDetails', 27 => 'InitializationStatusDetails'], traitsById: ['aws.protocols#ec2QueryName' => 'InitializationStatusDetails'], directTraitsById: ['aws.protocols#ec2QueryName' => 'InitializationStatusDetails'], targetClass: InitializationStatusDetails::class),
                 new Schema(id: 'com.amazonaws.ec2#VolumeStatusItem$AvailabilityZoneId', type: ShapeType::String_, memberName: 'AvailabilityZoneId', memberIndex: 8, traits: [0 => 'availabilityZoneId', 27 => 'AvailabilityZoneId'], traitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId'], directTraitsById: ['aws.protocols#ec2QueryName' => 'AvailabilityZoneId']),
-                new Schema(id: 'com.amazonaws.ec2#VolumeStatusItem$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 9, members: self::operatorResponse()->getMembers(), traits: [0 => 'operator', 27 => 'Operator'], traitsById: ['aws.protocols#ec2QueryName' => 'Operator'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Operator'], targetClass: OperatorResponse::class)
+                new Schema(id: 'com.amazonaws.ec2#VolumeStatusItem$Operator', type: ShapeType::Structure, memberName: 'Operator', memberIndex: 9, members: self::operatorResponse()->getMembers(), traits: [0 => 'operator', 27 => 'Operator'], traitsById: ['aws.protocols#ec2QueryName' => 'Operator'], directTraitsById: ['aws.protocols#ec2QueryName' => 'Operator'], targetClass: OperatorResponse::class),
+                new Schema(id: 'com.amazonaws.ec2#VolumeStatusItem$MultiAvailabilityZoneStatusDetails', type: ShapeType::Structure, memberName: 'MultiAvailabilityZoneStatusDetails', memberIndex: 10, members: self::multiAvailabilityZoneStatusDetails()->getMembers(), traits: [0 => 'multiAvailabilityZoneStatusDetails', 27 => 'MultiAvailabilityZoneStatusDetails'], traitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneStatusDetails'], directTraitsById: ['aws.protocols#ec2QueryName' => 'MultiAvailabilityZoneStatusDetails'], targetClass: MultiAvailabilityZoneStatusDetails::class)
             ],
             targetClass: VolumeStatusItem::class
         );
@@ -56334,6 +58989,32 @@ final class Schemas
         );
     }
 
+    public static function awsOrganizationsFeature(): Schema
+    {
+        if (isset(self::$AwsOrganizationsFeature)) {
+            return self::$AwsOrganizationsFeature;
+        }
+
+        return self::$AwsOrganizationsFeature = new Schema(
+            id: 'com.amazonaws.ec2#AwsOrganizationsFeature',
+            type: ShapeType::Enum,
+            targetClass: AwsOrganizationsFeature::class
+        );
+    }
+
+    public static function awsOrganizationsFeatureStateValue(): Schema
+    {
+        if (isset(self::$AwsOrganizationsFeatureStateValue)) {
+            return self::$AwsOrganizationsFeatureStateValue;
+        }
+
+        return self::$AwsOrganizationsFeatureStateValue = new Schema(
+            id: 'com.amazonaws.ec2#AwsOrganizationsFeatureStateValue',
+            type: ShapeType::Enum,
+            targetClass: AwsOrganizationsFeatureStateValue::class
+        );
+    }
+
     public static function bandwidthWeightingType(): Schema
     {
         if (isset(self::$BandwidthWeightingType)) {
@@ -57540,6 +60221,19 @@ final class Schemas
             id: 'com.amazonaws.ec2#ExportTaskState',
             type: ShapeType::Enum,
             targetClass: ExportTaskState::class
+        );
+    }
+
+    public static function failoverReadiness(): Schema
+    {
+        if (isset(self::$FailoverReadiness)) {
+            return self::$FailoverReadiness;
+        }
+
+        return self::$FailoverReadiness = new Schema(
+            id: 'com.amazonaws.ec2#FailoverReadiness',
+            type: ShapeType::Enum,
+            targetClass: FailoverReadiness::class
         );
     }
 
@@ -59558,6 +62252,19 @@ final class Schemas
         );
     }
 
+    public static function maxRulesUpdateStatusCode(): Schema
+    {
+        if (isset(self::$MaxRulesUpdateStatusCode)) {
+            return self::$MaxRulesUpdateStatusCode;
+        }
+
+        return self::$MaxRulesUpdateStatusCode = new Schema(
+            id: 'com.amazonaws.ec2#MaxRulesUpdateStatusCode',
+            type: ShapeType::Enum,
+            targetClass: MaxRulesUpdateStatusCode::class
+        );
+    }
+
     public static function membershipType(): Schema
     {
         if (isset(self::$MembershipType)) {
@@ -59646,6 +62353,19 @@ final class Schemas
             id: 'com.amazonaws.ec2#MoveStatus',
             type: ShapeType::Enum,
             targetClass: MoveStatus::class
+        );
+    }
+
+    public static function multiAzConfigurationType(): Schema
+    {
+        if (isset(self::$MultiAzConfigurationType)) {
+            return self::$MultiAzConfigurationType;
+        }
+
+        return self::$MultiAzConfigurationType = new Schema(
+            id: 'com.amazonaws.ec2#MultiAzConfigurationType',
+            type: ShapeType::Enum,
+            targetClass: MultiAzConfigurationType::class
         );
     }
 
@@ -60273,6 +62993,19 @@ final class Schemas
         );
     }
 
+    public static function replicationDataState(): Schema
+    {
+        if (isset(self::$ReplicationDataState)) {
+            return self::$ReplicationDataState;
+        }
+
+        return self::$ReplicationDataState = new Schema(
+            id: 'com.amazonaws.ec2#ReplicationDataState',
+            type: ShapeType::Enum,
+            targetClass: ReplicationDataState::class
+        );
+    }
+
     public static function reportInstanceReasonCodes(): Schema
     {
         if (isset(self::$ReportInstanceReasonCodes)) {
@@ -60715,6 +63448,84 @@ final class Schemas
         );
     }
 
+    public static function secondaryInterfaceVlanMode(): Schema
+    {
+        if (isset(self::$SecondaryInterfaceVlanMode)) {
+            return self::$SecondaryInterfaceVlanMode;
+        }
+
+        return self::$SecondaryInterfaceVlanMode = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryInterfaceVlanMode',
+            type: ShapeType::Enum,
+            targetClass: SecondaryInterfaceVlanMode::class
+        );
+    }
+
+    public static function secondaryNetworkAclAddressType(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclAddressType)) {
+            return self::$SecondaryNetworkAclAddressType;
+        }
+
+        return self::$SecondaryNetworkAclAddressType = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclAddressType',
+            type: ShapeType::Enum,
+            targetClass: SecondaryNetworkAclAddressType::class
+        );
+    }
+
+    public static function secondaryNetworkAclAssociationState(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclAssociationState)) {
+            return self::$SecondaryNetworkAclAssociationState;
+        }
+
+        return self::$SecondaryNetworkAclAssociationState = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclAssociationState',
+            type: ShapeType::Enum,
+            targetClass: SecondaryNetworkAclAssociationState::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryAction(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryAction)) {
+            return self::$SecondaryNetworkAclEntryAction;
+        }
+
+        return self::$SecondaryNetworkAclEntryAction = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryAction',
+            type: ShapeType::Enum,
+            targetClass: SecondaryNetworkAclEntryAction::class
+        );
+    }
+
+    public static function secondaryNetworkAclEntryDirection(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclEntryDirection)) {
+            return self::$SecondaryNetworkAclEntryDirection;
+        }
+
+        return self::$SecondaryNetworkAclEntryDirection = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclEntryDirection',
+            type: ShapeType::Enum,
+            targetClass: SecondaryNetworkAclEntryDirection::class
+        );
+    }
+
+    public static function secondaryNetworkAclState(): Schema
+    {
+        if (isset(self::$SecondaryNetworkAclState)) {
+            return self::$SecondaryNetworkAclState;
+        }
+
+        return self::$SecondaryNetworkAclState = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkAclState',
+            type: ShapeType::Enum,
+            targetClass: SecondaryNetworkAclState::class
+        );
+    }
+
     public static function secondaryNetworkCidrBlockAssociationState(): Schema
     {
         if (isset(self::$SecondaryNetworkCidrBlockAssociationState)) {
@@ -60754,6 +63565,19 @@ final class Schemas
         );
     }
 
+    public static function secondaryNetworkVlanMode(): Schema
+    {
+        if (isset(self::$SecondaryNetworkVlanMode)) {
+            return self::$SecondaryNetworkVlanMode;
+        }
+
+        return self::$SecondaryNetworkVlanMode = new Schema(
+            id: 'com.amazonaws.ec2#SecondaryNetworkVlanMode',
+            type: ShapeType::Enum,
+            targetClass: SecondaryNetworkVlanMode::class
+        );
+    }
+
     public static function secondarySubnetCidrBlockAssociationState(): Schema
     {
         if (isset(self::$SecondarySubnetCidrBlockAssociationState)) {
@@ -60777,6 +63601,19 @@ final class Schemas
             id: 'com.amazonaws.ec2#SecondarySubnetState',
             type: ShapeType::Enum,
             targetClass: SecondarySubnetState::class
+        );
+    }
+
+    public static function securityGroupAttributeName(): Schema
+    {
+        if (isset(self::$SecurityGroupAttributeName)) {
+            return self::$SecurityGroupAttributeName;
+        }
+
+        return self::$SecurityGroupAttributeName = new Schema(
+            id: 'com.amazonaws.ec2#SecurityGroupAttributeName',
+            type: ShapeType::Enum,
+            targetClass: SecurityGroupAttributeName::class
         );
     }
 
@@ -61807,6 +64644,32 @@ final class Schemas
         );
     }
 
+    public static function trimOnAttach(): Schema
+    {
+        if (isset(self::$TrimOnAttach)) {
+            return self::$TrimOnAttach;
+        }
+
+        return self::$TrimOnAttach = new Schema(
+            id: 'com.amazonaws.ec2#TrimOnAttach',
+            type: ShapeType::Enum,
+            targetClass: TrimOnAttach::class
+        );
+    }
+
+    public static function trimState(): Schema
+    {
+        if (isset(self::$TrimState)) {
+            return self::$TrimState;
+        }
+
+        return self::$TrimState = new Schema(
+            id: 'com.amazonaws.ec2#TrimState',
+            type: ShapeType::Enum,
+            targetClass: TrimState::class
+        );
+    }
+
     public static function trustProviderType(): Schema
     {
         if (isset(self::$TrustProviderType)) {
@@ -61960,6 +64823,227 @@ final class Schemas
             id: 'com.amazonaws.ec2#VerifiedAccessLogDeliveryStatusCode',
             type: ShapeType::Enum,
             targetClass: VerifiedAccessLogDeliveryStatusCode::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayAllowedAdvertisementState(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayAllowedAdvertisementState)) {
+            return self::$VirtualEdgeNetworkGatewayAllowedAdvertisementState;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayAllowedAdvertisementState = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementState',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisementState::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayAllowedAdvertisementType(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayAllowedAdvertisementType)) {
+            return self::$VirtualEdgeNetworkGatewayAllowedAdvertisementType;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayAllowedAdvertisementType = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayAllowedAdvertisementType',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayAllowedAdvertisementType::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteAnnouncementTarget(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteAnnouncementTarget)) {
+            return self::$VirtualEdgeNetworkGatewayRouteAnnouncementTarget;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteAnnouncementTarget = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteAnnouncementTarget',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteAnnouncementTarget::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteBorderScope(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteBorderScope)) {
+            return self::$VirtualEdgeNetworkGatewayRouteBorderScope;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteBorderScope = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteBorderScope',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteBorderScope::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteFilteredReason(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteFilteredReason)) {
+            return self::$VirtualEdgeNetworkGatewayRouteFilteredReason;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteFilteredReason = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteFilteredReason',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteFilteredReason::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteInternetScope(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteInternetScope)) {
+            return self::$VirtualEdgeNetworkGatewayRouteInternetScope;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteInternetScope = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteInternetScope',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteInternetScope::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteOrigin(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteOrigin)) {
+            return self::$VirtualEdgeNetworkGatewayRouteOrigin;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteOrigin = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteOrigin',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteOrigin::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteReachabilityScope(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteReachabilityScope)) {
+            return self::$VirtualEdgeNetworkGatewayRouteReachabilityScope;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteReachabilityScope = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteReachabilityScope',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteReachabilityScope::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteStatus(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteStatus)) {
+            return self::$VirtualEdgeNetworkGatewayRouteStatus;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteStatus = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteStatus',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteStatus::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableAddressType(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableAddressType)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableAddressType;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableAddressType = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAddressType',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteTableAddressType::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableAssociationState(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableAssociationState)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableAssociationState;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableAssociationState = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableAssociationState',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteTableAssociationState::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTableState(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTableState)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTableState;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTableState = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTableState',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteTableState::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayRouteTargetType(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayRouteTargetType)) {
+            return self::$VirtualEdgeNetworkGatewayRouteTargetType;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayRouteTargetType = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayRouteTargetType',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayRouteTargetType::class
+        );
+    }
+
+    public static function virtualEdgeNetworkGatewayState(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkGatewayState)) {
+            return self::$VirtualEdgeNetworkGatewayState;
+        }
+
+        return self::$VirtualEdgeNetworkGatewayState = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkGatewayState',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkGatewayState::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeerEndpoint(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeerEndpoint)) {
+            return self::$VirtualEdgeNetworkRouteServerPeerEndpoint;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeerEndpoint = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerEndpoint',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkRouteServerPeerEndpoint::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeerLivenessDetection(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeerLivenessDetection)) {
+            return self::$VirtualEdgeNetworkRouteServerPeerLivenessDetection;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeerLivenessDetection = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerLivenessDetection',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkRouteServerPeerLivenessDetection::class
+        );
+    }
+
+    public static function virtualEdgeNetworkRouteServerPeerState(): Schema
+    {
+        if (isset(self::$VirtualEdgeNetworkRouteServerPeerState)) {
+            return self::$VirtualEdgeNetworkRouteServerPeerState;
+        }
+
+        return self::$VirtualEdgeNetworkRouteServerPeerState = new Schema(
+            id: 'com.amazonaws.ec2#VirtualEdgeNetworkRouteServerPeerState',
+            type: ShapeType::Enum,
+            targetClass: VirtualEdgeNetworkRouteServerPeerState::class
         );
     }
 

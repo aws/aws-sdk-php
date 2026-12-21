@@ -32,6 +32,8 @@ final class SecurityGroup implements SerializableStructInterface
     private static Schema $SCHEMA_TAGS;
     private static Schema $SCHEMA_VPC_ID;
     private static Schema $SCHEMA_SECURITY_GROUP_ARN;
+    private static Schema $SCHEMA_MAX_RULES;
+    private static Schema $SCHEMA_MAX_RULES_UPDATE;
     private static Schema $SCHEMA_OWNER_ID;
     private static Schema $SCHEMA_GROUP_NAME;
     private static Schema $SCHEMA_DESCRIPTION;
@@ -43,6 +45,11 @@ final class SecurityGroup implements SerializableStructInterface
      * @param list<\Aws\Services\Ec2\Shape\Tag>|null $tags
      * @param ?string $vpcId The ID of the VPC for the security group.
      * @param ?string $securityGroupArn The ARN of the security group.
+     * @param ?int $maxRules The maximum number of inbound or outbound rules for the security group.
+     * @param ?MaxRulesUpdate $maxRulesUpdate The status of the most recent update to MaxRules for the security group. This
+     *        information is present while an update is in progress and for a limited time after it completes or fails.
+     * Setting
+     *        MaxRules when you create a security group also counts as an update. To find the current value, check maxRules.
      * @param ?string $ownerId The Amazon Web Services account ID of the owner of the security group.
      * @param ?string $groupName The name of the security group.
      * @param ?string $description A description of the security group.
@@ -54,6 +61,8 @@ final class SecurityGroup implements SerializableStructInterface
         public readonly ?array $tags = null,
         public readonly ?string $vpcId = null,
         public readonly ?string $securityGroupArn = null,
+        public readonly ?int $maxRules = null,
+        public readonly ?MaxRulesUpdate $maxRulesUpdate = null,
         public readonly ?string $ownerId = null,
         public readonly ?string $groupName = null,
         public readonly ?string $description = null,
@@ -75,10 +84,12 @@ final class SecurityGroup implements SerializableStructInterface
         self::$SCHEMA_TAGS = $m[2];
         self::$SCHEMA_VPC_ID = $m[3];
         self::$SCHEMA_SECURITY_GROUP_ARN = $m[4];
-        self::$SCHEMA_OWNER_ID = $m[5];
-        self::$SCHEMA_GROUP_NAME = $m[6];
-        self::$SCHEMA_DESCRIPTION = $m[7];
-        self::$SCHEMA_IP_PERMISSIONS = $m[8];
+        self::$SCHEMA_MAX_RULES = $m[5];
+        self::$SCHEMA_MAX_RULES_UPDATE = $m[6];
+        self::$SCHEMA_OWNER_ID = $m[7];
+        self::$SCHEMA_GROUP_NAME = $m[8];
+        self::$SCHEMA_DESCRIPTION = $m[9];
+        self::$SCHEMA_IP_PERMISSIONS = $m[10];
         return self::$SCHEMA = $s;
     }
 
@@ -122,17 +133,23 @@ final class SecurityGroup implements SerializableStructInterface
         if (isset($this->securityGroupArn)) {
             $serializer->serializeString(self::$SCHEMA_SECURITY_GROUP_ARN, $this->securityGroupArn, 4);
         }
+        if (isset($this->maxRules)) {
+            $serializer->serializeInteger(self::$SCHEMA_MAX_RULES, $this->maxRules, 5);
+        }
+        if (isset($this->maxRulesUpdate)) {
+            $serializer->serializeStruct(self::$SCHEMA_MAX_RULES_UPDATE, $this->maxRulesUpdate, 6);
+        }
         if (isset($this->ownerId)) {
-            $serializer->serializeString(self::$SCHEMA_OWNER_ID, $this->ownerId, 5);
+            $serializer->serializeString(self::$SCHEMA_OWNER_ID, $this->ownerId, 7);
         }
         if (isset($this->groupName)) {
-            $serializer->serializeString(self::$SCHEMA_GROUP_NAME, $this->groupName, 6);
+            $serializer->serializeString(self::$SCHEMA_GROUP_NAME, $this->groupName, 8);
         }
         if (isset($this->description)) {
-            $serializer->serializeString(self::$SCHEMA_DESCRIPTION, $this->description, 7);
+            $serializer->serializeString(self::$SCHEMA_DESCRIPTION, $this->description, 9);
         }
         if (isset($this->ipPermissions)) {
-            $serializer->serializeList(self::$SCHEMA_IP_PERMISSIONS, $this->ipPermissions, 8);
+            $serializer->serializeList(self::$SCHEMA_IP_PERMISSIONS, $this->ipPermissions, 10);
         }
     }
 
@@ -147,10 +164,12 @@ final class SecurityGroup implements SerializableStructInterface
             2 => $this->tags,
             3 => $this->vpcId,
             4 => $this->securityGroupArn,
-            5 => $this->ownerId,
-            6 => $this->groupName,
-            7 => $this->description,
-            8 => $this->ipPermissions,
+            5 => $this->maxRules,
+            6 => $this->maxRulesUpdate,
+            7 => $this->ownerId,
+            8 => $this->groupName,
+            9 => $this->description,
+            10 => $this->ipPermissions,
             default => null,
         };
     }
@@ -166,6 +185,8 @@ final class SecurityGroup implements SerializableStructInterface
             $this->tags,
             $this->vpcId,
             $this->securityGroupArn,
+            $this->maxRules,
+            $this->maxRulesUpdate,
             $this->ownerId,
             $this->groupName,
             $this->description,

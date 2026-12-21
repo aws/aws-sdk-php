@@ -33,6 +33,7 @@ final class InstanceSecondaryInterfaceAttachment implements SerializableStructIn
     private static Schema $SCHEMA_DEVICE_INDEX;
     private static Schema $SCHEMA_STATUS;
     private static Schema $SCHEMA_NETWORK_CARD_INDEX;
+    private static Schema $SCHEMA_ENA_QUEUE_COUNT;
 
     public readonly ?AttachmentStatus $status;
 
@@ -44,6 +45,8 @@ final class InstanceSecondaryInterfaceAttachment implements SerializableStructIn
      * @param ?int $deviceIndex The device index of the secondary interface.
      * @param ?AttachmentStatus $status The attachment state.
      * @param ?int $networkCardIndex The index of the network card.
+     * @param ?int $enaQueueCount The number of ENA queues for the secondary interface. This value is returned only for
+     *        secondary interfaces in virtual-edge secondary networks.
      */
     public function __construct(
         public readonly ?float $attachTime = null,
@@ -51,7 +54,8 @@ final class InstanceSecondaryInterfaceAttachment implements SerializableStructIn
         public readonly ?bool $deleteOnTermination = null,
         public readonly ?int $deviceIndex = null,
         AttachmentStatus|string|null $status = null,
-        public readonly ?int $networkCardIndex = null
+        public readonly ?int $networkCardIndex = null,
+        public readonly ?int $enaQueueCount = null
     ) {
         $this->status = $status === null || $status instanceof AttachmentStatus ? $status : AttachmentStatus::fromValue($status);
     }
@@ -72,6 +76,7 @@ final class InstanceSecondaryInterfaceAttachment implements SerializableStructIn
         self::$SCHEMA_DEVICE_INDEX = $m[3];
         self::$SCHEMA_STATUS = $m[4];
         self::$SCHEMA_NETWORK_CARD_INDEX = $m[5];
+        self::$SCHEMA_ENA_QUEUE_COUNT = $m[6];
         return self::$SCHEMA = $s;
     }
 
@@ -118,6 +123,9 @@ final class InstanceSecondaryInterfaceAttachment implements SerializableStructIn
         if (isset($this->networkCardIndex)) {
             $serializer->serializeInteger(self::$SCHEMA_NETWORK_CARD_INDEX, $this->networkCardIndex, 5);
         }
+        if (isset($this->enaQueueCount)) {
+            $serializer->serializeInteger(self::$SCHEMA_ENA_QUEUE_COUNT, $this->enaQueueCount, 6);
+        }
     }
 
     /**
@@ -132,6 +140,7 @@ final class InstanceSecondaryInterfaceAttachment implements SerializableStructIn
             3 => $this->deviceIndex,
             4 => $this->status,
             5 => $this->networkCardIndex,
+            6 => $this->enaQueueCount,
             default => null,
         };
     }
@@ -147,7 +156,8 @@ final class InstanceSecondaryInterfaceAttachment implements SerializableStructIn
             $this->deleteOnTermination,
             $this->deviceIndex,
             $this->status,
-            $this->networkCardIndex
+            $this->networkCardIndex,
+            $this->enaQueueCount
         ];
         $members[$member->memberIndex] = $value;
 
