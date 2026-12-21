@@ -12,8 +12,6 @@ class AccessPointArn extends Arn implements AccessPointArnInterface
 
     /**
      * AccessPointArn constructor
-     *
-     * @param $data
      */
     public function __construct($data)
     {
@@ -36,8 +34,6 @@ class AccessPointArn extends Arn implements AccessPointArnInterface
 
     /**
      * Validation specific to AccessPointArn
-     *
-     * @param array $data
      */
     protected static function validate(array $data)
     {

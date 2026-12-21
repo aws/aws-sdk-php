@@ -8,31 +8,21 @@ final class MultiProgressTracker extends AbstractTransferListener implements Pro
 {
     private const CLEAR_ASCII_CODE = "\033[2J\033[H";
 
-    /** @var array */
     private array $singleProgressTrackers;
 
     /** @var resource */
     private mixed $output;
 
-    /** @var int */
     private int $transferCount;
 
-    /** @var int */
     private int $completed;
 
-    /** @var int */
     private int $failed;
 
-    /** @var ProgressBarFactoryInterface|Closure|null */
     private readonly ProgressBarFactoryInterface|Closure|null $progressBarFactory;
 
     /**
-     * @param array $singleProgressTrackers
      * @param mixed|false|resource $output
-     * @param int $transferCount
-     * @param int $completed
-     * @param int $failed
-     * @param ProgressBarFactoryInterface|Closure|null $progressBarFactory
      */
     public function __construct(
         array $singleProgressTrackers = [],
@@ -51,49 +41,31 @@ final class MultiProgressTracker extends AbstractTransferListener implements Pro
         $this->progressBarFactory = $progressBarFactory;
     }
 
-    /**
-     * @return array
-     */
     public function getSingleProgressTrackers(): array
     {
         return $this->singleProgressTrackers;
     }
 
-    /**
-     * @return mixed
-     */
     public function getOutput(): mixed
     {
         return $this->output;
     }
 
-    /**
-     * @return int
-     */
     public function getTransferCount(): int
     {
         return $this->transferCount;
     }
 
-    /**
-     * @return int
-     */
     public function getCompleted(): int
     {
         return $this->completed;
     }
 
-    /**
-     * @return int
-     */
     public function getFailed(): int
     {
         return $this->failed;
     }
 
-    /**
-     * @return ProgressBarFactoryInterface|Closure|null
-     */
     public function getProgressBarFactory(): ProgressBarFactoryInterface|Closure|null
     {
         return $this->progressBarFactory;

@@ -11,23 +11,14 @@ abstract class AbstractTransferRequest
         'track_progress' => 'bool',
     ];
 
-    /** @var array  */
     protected array $listeners;
 
-    /** @var AbstractTransferListener|null  */
     protected ?AbstractTransferListener $progressTracker;
 
-    /** @var array */
     protected array $singleObjectListeners;
 
-    /** @var array */
     protected array $config;
 
-    /**
-     * @param array $listeners
-     * @param AbstractTransferListener|null $progressTracker
-     * @param array $config
-     */
     public function __construct(
         array $listeners,
         ?AbstractTransferListener $progressTracker,
@@ -42,8 +33,6 @@ abstract class AbstractTransferRequest
 
     /**
      * Get current listeners.
-     *
-     * @return array
      */
     public function getListeners(): array
     {
@@ -52,8 +41,6 @@ abstract class AbstractTransferRequest
 
     /**
      * Get the progress tracker.
-     *
-     * @return AbstractTransferListener|null
      */
     public function getProgressTracker(): ?AbstractTransferListener
     {
@@ -62,27 +49,17 @@ abstract class AbstractTransferRequest
 
     /**
      * Get listeners that should receive single-object events.
-     *
-     * @return array
      */
     public function getSingleObjectListeners(): array
     {
         return $this->singleObjectListeners;
     }
 
-    /**
-     * @return array
-     */
     public function getConfig(): array
     {
         return $this->config;
     }
 
-    /**
-     * @param array $defaultConfig
-     *
-     * @return void
-     */
     public function updateConfigWithDefaults(array $defaultConfig): void
     {
         foreach (static::$configKeys as $key => $_) {
@@ -95,7 +72,6 @@ abstract class AbstractTransferRequest
     /**
      * For validating config. By default, it provides an empty
      * implementation.
-     * @return void
      */
     public function validateConfig(): void {
         foreach (static::$configKeys as $key => $type) {

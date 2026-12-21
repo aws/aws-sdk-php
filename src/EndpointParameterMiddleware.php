@@ -23,7 +23,6 @@ class EndpointParameterMiddleware
     /**
      * Create a middleware wrapper function
      *
-     * @param Service $service
      * @param array $args
      * @return \Closure
      */

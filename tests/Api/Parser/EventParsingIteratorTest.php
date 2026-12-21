@@ -69,8 +69,6 @@ class EventParsingIteratorTest extends TestCase
     /**
      * This method is used to generate the event parsing iterator and the expected output
      * for a provided input from a test case.
-     *
-     * @return \Generator
      */
     public static function iteratorDataProvider(): \Generator
     {
@@ -134,9 +132,6 @@ class EventParsingIteratorTest extends TestCase
     /**
      * This method is a helper of testParsedEventsMatchExpectedOutput for testing for whether
      * the deserialized event members match the equivalent shape member types.
-     *
-     * @param $shape
-     * @param $event
      *
      * @return void
      */
@@ -277,8 +272,6 @@ class EventParsingIteratorTest extends TestCase
      * This method loads a shape defined in JSON format, from a specified path.
      *
      * @param string $jsonFilePath
-     *
-     * @return StructureShape
      */
     private static function loadEventStreamShapeFromJson($jsonFilePath): StructureShape
     {
@@ -295,10 +288,6 @@ class EventParsingIteratorTest extends TestCase
 
     /**
      * This method creates an instance of a RestParser class based on the protocol provided.
-     *
-     * @param $protocol
-     *
-     * @return AbstractRestParser
      */
     private static function createRestParser($protocol): AbstractRestParser
     {
@@ -622,8 +611,6 @@ EOF],
 
     /**
      * A service with an rpcv2Cbor operation that has an output event stream.
-     *
-     * @return Service
      */
     private static function cborService(): Service
     {
@@ -726,10 +713,7 @@ EOF],
     /**
      * Creates a shape-aware iterator over the given messages and collects its items.
      *
-     * @param bool $seekable
      * @param string[] $messages
-     *
-     * @return array
      */
     private function collectCborEvents(bool $seekable, array $messages): array
     {

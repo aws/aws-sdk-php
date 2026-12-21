@@ -12,11 +12,8 @@ trait EventStreamMessageTrait
     /**
      * Encodes one header.
      *
-     * @param string $name
      * @param int $type the header value type byte
      * @param string $value the encoded value
-     *
-     * @return string
      */
     private static function eventStreamHeader(string $name, int $type, string $value): string
     {
@@ -25,11 +22,6 @@ trait EventStreamMessageTrait
 
     /**
      * Frames one message from encoded headers and a payload.
-     *
-     * @param string $headers
-     * @param string $payload
-     *
-     * @return string
      */
     private static function eventStreamMessage(string $headers, string $payload = ''): string
     {
@@ -43,9 +35,6 @@ trait EventStreamMessageTrait
      * Frames one message whose headers are all strings.
      *
      * @param array $headers header name => string value
-     * @param string $payload
-     *
-     * @return string
      */
     private static function stringHeaderMessage(array $headers, string $payload): string
     {

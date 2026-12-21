@@ -98,9 +98,6 @@ class MetricsBuilderTest extends TestCase
     /**
      * Tests resolves and appends metrics from client args.
      *
-     * @param array $args
-     * @param string $expectedMetrics
-     *
      * @return void
      */
     #[DataProvider('resolveAndAppendFromArgsProvider')]
@@ -169,8 +166,6 @@ class MetricsBuilderTest extends TestCase
 
     /**
      * Tests that metric middlewares are appended just once.
-     *
-     * @return void
      */
     public function testAppendMetricsCaptureMiddlewareJustOnce(): void
     {

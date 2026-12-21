@@ -69,8 +69,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      * This provider is automatically wrapped in a memoize function that caches
      * previously provided config options.
      *
-     * @param array $config
-     *
      * @return callable
      */
     public static function defaultProvider(array $config = [])
@@ -149,8 +147,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      *           is lowercased, matching {@see Configuration}.
      *
      * @param array $config Client arguments ('use_aws_shared_config_files').
-     *
-     * @return string
      */
     public static function resolveMode(array $config = []): string
     {
@@ -173,8 +169,6 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      *           unvalidated; {@see Configuration} rejects invalid values.
      *
      * @param array $config Client arguments ('use_aws_shared_config_files').
-     *
-     * @return string|null
      */
     public static function resolveMaxAttempts(array $config = []): ?string
     {

@@ -317,7 +317,6 @@ class ObjectUploaderTest extends TestCase
     }
 
     /**
-     * @param $checksumAlgorithm
      * @return void
      */
     #[DataProvider('flexibleChecksumsProvider')]

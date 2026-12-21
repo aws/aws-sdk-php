@@ -10,9 +10,6 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(TransferListenerNotifier::class)]
 final class TransferListenerNotifierTest extends TestCase
 {
-    /**
-     * @return void
-     */
     public function testListenerNotifier(): void {
         $listeners = [
             $this->getMockBuilder(AbstractTransferListener::class)

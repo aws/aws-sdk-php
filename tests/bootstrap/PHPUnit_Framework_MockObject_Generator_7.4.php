@@ -131,7 +131,6 @@ class PHPUnit_Framework_MockObject_Generator
      *
      * @param array|string $type
      * @param array        $methods
-     * @param array        $arguments
      * @param string       $mockClassName
      * @param bool         $callOriginalConstructor
      * @param bool         $callOriginalClone
@@ -281,7 +280,6 @@ class PHPUnit_Framework_MockObject_Generator
      * @param array|string $type
      * @param bool         $callOriginalConstructor
      * @param bool         $callAutoload
-     * @param array        $arguments
      * @param bool         $callOriginalMethods
      * @param object       $proxyTarget
      *
@@ -352,7 +350,6 @@ class PHPUnit_Framework_MockObject_Generator
      * the last parameter
      *
      * @param string $originalClassName
-     * @param array  $arguments
      * @param string $mockClassName
      * @param bool   $callOriginalConstructor
      * @param bool   $callOriginalClone
@@ -415,7 +412,6 @@ class PHPUnit_Framework_MockObject_Generator
      * `$mockedMethods` parameter.
      *
      * @param string $traitName
-     * @param array  $arguments
      * @param string $mockClassName
      * @param bool   $callOriginalConstructor
      * @param bool   $callOriginalClone
@@ -478,7 +474,6 @@ class PHPUnit_Framework_MockObject_Generator
      * Returns an object for the specified trait.
      *
      * @param string $traitName
-     * @param array  $arguments
      * @param string $traitClassName
      * @param bool   $callOriginalConstructor
      * @param bool   $callOriginalClone
@@ -584,8 +579,6 @@ class PHPUnit_Framework_MockObject_Generator
     /**
      * @param string $wsdlFile
      * @param string $className
-     * @param array  $methods
-     * @param array  $options
      *
      * @return string
      *
@@ -933,9 +926,7 @@ class PHPUnit_Framework_MockObject_Generator
     }
 
     /**
-     * @param array $mockClassName
      * @param bool  $isInterface
-     * @param array $additionalInterfaces
      *
      * @return array
      */
@@ -977,7 +968,6 @@ class PHPUnit_Framework_MockObject_Generator
 
     /**
      * @param string           $templateDir
-     * @param ReflectionMethod $method
      * @param bool             $cloneArguments
      * @param bool             $callOriginalMethods
      *
@@ -1109,8 +1099,6 @@ class PHPUnit_Framework_MockObject_Generator
     }
 
     /**
-     * @param ReflectionMethod $method
-     *
      * @return bool
      */
     private function canMockMethod(ReflectionMethod $method)
@@ -1150,7 +1138,6 @@ class PHPUnit_Framework_MockObject_Generator
     /**
      * Returns the parameters of a function or method.
      *
-     * @param ReflectionMethod $method
      * @param bool             $forCall
      *
      * @return string
@@ -1239,8 +1226,6 @@ class PHPUnit_Framework_MockObject_Generator
     }
 
     /**
-     * @param ReflectionParameter $parameter
-     *
      * @return bool
      *
      * @since  Method available since Release 2.2.1
@@ -1251,8 +1236,6 @@ class PHPUnit_Framework_MockObject_Generator
     }
 
     /**
-     * @param ReflectionParameter $parameter
-     *
      * @return bool
      *
      * @since  Method available since Release 2.3.4
@@ -1263,8 +1246,6 @@ class PHPUnit_Framework_MockObject_Generator
     }
 
     /**
-     * @param ReflectionMethod $method
-     *
      * @return bool
      */
     private function hasReturnType(ReflectionMethod $method)
@@ -1273,8 +1254,6 @@ class PHPUnit_Framework_MockObject_Generator
     }
 
     /**
-     * @param ReflectionMethod $method
-     *
      * @return bool
      */
     private function allowsReturnNull(ReflectionMethod $method)

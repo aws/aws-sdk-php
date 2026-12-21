@@ -53,8 +53,6 @@ EOXML;
 
     /**
      * Returns a set of s3 operations.
-     *
-     * @return \Generator
      */
     public static function s3200ErrorHandlingCasesProvider(): \Generator
     {

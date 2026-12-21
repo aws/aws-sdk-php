@@ -22,7 +22,6 @@ class InputValidationMiddleware
     /**
      * Create a middleware wrapper function.
      *
-     * @param Service $service
      * @param array $mandatoryAttributeList
      * @return callable     */
     public static function wrap(Service $service, $mandatoryAttributeList) {

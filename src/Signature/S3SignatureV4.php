@@ -45,10 +45,6 @@ class S3SignatureV4 extends SignatureV4
     }
 
     /**
-     * @param CredentialsInterface $credentials
-     * @param RequestInterface $request
-     * @param $signingService
-     * @param SigningConfigAWS|null $signingConfig
      * @return RequestInterface
      *
      * Instantiates a separate sigv4a signing config.  All services except S3

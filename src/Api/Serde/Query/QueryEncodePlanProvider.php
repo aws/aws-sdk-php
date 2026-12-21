@@ -20,10 +20,6 @@ class QueryEncodePlanProvider
 
     /**
      * Returns the cached plan for a shape, compiling it on first use.
-     *
-     * @param Shape $shape
-     *
-     * @return QueryEncodePlan
      */
     public function get(Shape $shape): QueryEncodePlan
     {
@@ -35,7 +31,6 @@ class QueryEncodePlanProvider
      * Query name precedence: queryName, locationName, a flattened target's
      * member locationName, then the default.
      *
-     * @param Shape       $shape
      * @param string|null $default
      *
      * @return mixed

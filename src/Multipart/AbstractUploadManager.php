@@ -52,10 +52,6 @@ abstract class AbstractUploadManager implements Promise\PromisorInterface
     /** @var bool Configuration used to indicate if upload progress will be displayed. */
     protected $displayProgress;
 
-    /**
-     * @param Client $client
-     * @param array  $config
-     */
     public function __construct(Client $client, array $config = [])
     {
         $this->client = $client;
@@ -94,8 +90,6 @@ abstract class AbstractUploadManager implements Promise\PromisorInterface
 
     /**
      * Upload the source asynchronously using multipart upload operations.
-     *
-     * @return PromiseInterface
      */
     public function promise(): PromiseInterface
     {
@@ -201,9 +195,6 @@ abstract class AbstractUploadManager implements Promise\PromisorInterface
     /**
      * Uses information from the Command and Result to determine which part was
      * uploaded and mark it as uploaded in the upload's state.
-     *
-     * @param CommandInterface $command
-     * @param ResultInterface  $result
      */
     abstract protected function handleResult(
         CommandInterface $command,
@@ -319,8 +310,6 @@ abstract class AbstractUploadManager implements Promise\PromisorInterface
      * with others to form the complete parameters of a  command. This can
      * include the Body parameter, which is a limited stream (i.e., a Stream
      * object, decorated with a LimitStream).
-     *
-     * @param callable $resultHandler
      *
      * @return \Generator
      */

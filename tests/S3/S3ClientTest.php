@@ -612,9 +612,6 @@ class S3ClientTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $bucket
-     */
     #[DataProvider('directoryBucketLocationConstraintProvider')]
     public function testDoesNotAddLocationConstraintForDirectoryBuckets(
         string $bucket
@@ -736,12 +733,6 @@ class S3ClientTest extends TestCase
         ];
     }
 
-    /**
-     *
-     * @param string   $operation
-     * @param array    $payload
-     * @param array    $retryOptions
-     */
     #[DataProvider('s3OperationsProvider')]
     public function testRetries200Errors(
         string $operation,
@@ -774,8 +765,6 @@ class S3ClientTest extends TestCase
     /**
      * This provider returns a set of s3 operations along with
      * the required params, and a retry configuration.
-     *
-     * @return \Generator
      */
     public static function s3OperationsProvider(): \Generator
     {
@@ -884,10 +873,6 @@ EOXML;
 EOXML;
     }
 
-    /**
-     *
-     * @param array $retrySettings
-     */
     #[DataProvider('clientRetrySettingsProvider')]
     public function testNetworkingErrorsAreRetriedOnIdempotentCommands(
         array $retrySettings
@@ -1003,9 +988,6 @@ EOXML;
         $this->assertSame(0, $retries);
     }
 
-    /**
-     * @param $retrySettings
-     */
     #[DataProvider('clientRetrySettingsProvider')]
     public function testRetriesFailOn400Errors($retrySettings) {
         $retryCount = 0;
@@ -1677,9 +1659,6 @@ EOXML;
 
     /**
      * Tests that S3 client configuration options lead to correct endpoints
-     *
-     * @param $options
-     * @param $host
      */
     #[DataProvider('optionsToEndpointsCases')]
     public function testResolvesOptionsToProperEndpoints($options, $host)
@@ -1932,14 +1911,6 @@ EOXML;
         }
     }
 
-    /**
-     * @param $bucketFieldInput
-     * @param $clientRegion
-     * @param $additionalFlags
-     * @param $useArnRegion
-     * @param $disableMraps
-     * @param $expectedException
-     */
     #[DataProvider('AccessPointFailureProvider')]
     public function testAccessPointFailures (
         $bucketFieldInput,
@@ -2108,15 +2079,6 @@ EOXML;
         ]);
     }
 
-    /**
-     *
-     * @param $bucketFieldInput
-     * @param $clientRegion
-     * @param $additionalFlags
-     * @param $useArnRegion
-     * @param $endpointUrl
-     * @param $expectedEndpoint
-     */
     #[DataProvider('objectLambdasSuccessProvider')]
     public function testObjectLambdaArnSuccess(
         $bucketFieldInput,
@@ -2182,15 +2144,6 @@ EOXML;
         ];
     }
 
-    /**
-     *
-     * @param $bucketFieldInput
-     * @param $clientRegion
-     * @param $additionalFlags
-     * @param $useArnRegion
-     * @param $endpointUrl
-     * @param $expectedException
-     */
     #[DataProvider('objectLambdasFailureProvider')]
     public function testObjectLambdaArnFailures(
         $bucketFieldInput,
@@ -2311,13 +2264,6 @@ EOXML;
     }
 
 
-    /**
-     *
-     * @param $clientRegion
-     * @param $route
-     * @param $endpointUrl
-     * @param $expectedEndpoint
-     */
     #[DataProvider('writeGetObjectResponseProvider')]
     public function testWriteGetObjectResponse(
         $clientRegion,
@@ -2611,8 +2557,6 @@ EOXML;
      * This test makes sure that not parsable xml errors are retried.
      * This handling is specified in the s3 parser implementation.
      *
-     * @param array $retrySettings
-     *
      * @return void
      */
     #[DataProvider('clientRetrySettingsProvider')]
@@ -2635,12 +2579,6 @@ EOXML;
         $this->assertEquals(0, $retries);
     }
   
-  /**
-     * @param string $bucketName
-     * @param bool $expected
-     *
-     * @return void
-     */
     #[DataProvider('directoryBucketProvider')]
     public function testIsDirectoryBucket(string $bucketName, bool $expected): void
     {
@@ -2855,10 +2793,6 @@ EOXML;
         ];
     }
 
-    /**
-     * @param array $clientConfig
-     * @return void
-     */
     #[DataProvider('responseChecksumValidationProvider')]
     public function testResponseChecksumValidation(
         array $clientConfig,
@@ -2959,9 +2893,6 @@ EOXML;
         ];
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('checksumConfigProvider')]
     public function testChecksumConfigThrowsForInvalidInput(
         string $option,

@@ -19,8 +19,6 @@ trait UsesServiceTrait
     /**
      * Creates an instance of the AWS SDK for a test
      *
-     * @param array $args
-     *
      * @return Sdk
      */
     private function getTestSdk(array $args = [])
@@ -40,7 +38,6 @@ trait UsesServiceTrait
      * Creates an instance of a service client for a test
      *
      * @param string $service
-     * @param array  $args
      *
      * @return AwsClientInterface
      */
@@ -61,7 +58,6 @@ trait UsesServiceTrait
     /**
      * Queues up mock Result objects for a client
      *
-     * @param AwsClientInterface $client
      * @param Result[]|array[]   $results
      * @param callable $onFulfilled Callback to invoke when the return value is fulfilled.
      * @param callable $onRejected  Callback to invoke when the return value is rejected.

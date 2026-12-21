@@ -14,7 +14,6 @@ use XMLWriter;
  */
 class XmlBody
 {
-    /** @var Service */
     private Service $api;
 
     /** @var XmlEncodePlanProvider */

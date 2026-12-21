@@ -62,8 +62,6 @@ class RestXmlSerializer extends RestSerializer
      * around it are not character data, and a character reference is not
      * allowed in the prolog or epilog.
      *
-     * @param StructureShape $member
-     * @param array $value
      * @return string
      */
     private function getXmlBody(StructureShape $member, array $value)

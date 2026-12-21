@@ -32,8 +32,6 @@ class ConfigurationResolver
      *
      * @internal
      *
-     * @param callable $fn
-     *
      * @return mixed The callable's return value.
      */
     public static function withIniCache(callable $fn)
@@ -194,7 +192,6 @@ class ConfigurationResolver
      * The default profile is conventionally written as [default], with
      * [profile default] tolerated as a fallback.
      *
-     * @param array  $data
      * @param string $profile
      *
      * @return array|null
@@ -216,11 +213,9 @@ class ConfigurationResolver
      * Resolves a value nested in a referenced section (e.g. a profile that
      * points at a "services" section via `services = my-services`).
      *
-     * @param array  $data
      * @param string $profile
      * @param string $filename
      * @param string $expectedType
-     * @param array  $options
      *
      * @return mixed|null
      */
@@ -293,11 +288,6 @@ class ConfigurationResolver
      * Coerces a value to the expected type. The value may be a raw string
      * (from env()) or already typed by INI_SCANNER_TYPED (from ini()).
      * Unrecognized values are returned unchanged.
-     *
-     * @param mixed  $value
-     * @param string $type
-     *
-     * @return mixed
      */
     private static function convertType(mixed $value, string $type): mixed
     {
@@ -317,10 +307,6 @@ class ConfigurationResolver
     /**
      * Coerces a non-bool value (typically a string from env()) to bool.
      * \Aws\boolean_value() returns null when it can't interpret the value.
-     *
-     * @param mixed $value
-     *
-     * @return mixed
      */
     private static function toBool(mixed $value): mixed
     {
@@ -334,10 +320,6 @@ class ConfigurationResolver
      * Coerces a non-int value (typically a string from env()) to int. Uses
      * !== false on filter_var() so a valid "0" is not dropped; if the value
      * is not a valid int, the original is returned unchanged.
-     *
-     * @param mixed $value
-     *
-     * @return mixed
      */
     private static function toInt(mixed $value): mixed
     {

@@ -86,8 +86,6 @@ class Command implements CommandInterface
      * For overriding auth schemes on a per endpoint basis when using
      * EndpointV2 provider. Intended for internal use only.
      *
-     * @param array $authSchemes
-     *
      * @deprecated In favor of using the @context property bag.
      *             Auth Schemes are now accessible via the `signature_version` key
      *             in a Command's context, if applicable. Auth Schemes set using
@@ -137,8 +135,6 @@ class Command implements CommandInterface
      * Returns the metrics builder instance tied up to this command.
      *
      * @internal
-     *
-     * @return MetricsBuilder
      */
     public function getMetricsBuilder(): MetricsBuilder
     {

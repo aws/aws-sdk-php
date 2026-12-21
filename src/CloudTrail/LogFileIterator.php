@@ -44,10 +44,6 @@ class LogFileIterator extends \IteratorIterator
      * information about the trail necessary for constructing the
      * LogRecordIterator.
      *
-     * @param S3Client         $s3Client
-     * @param CloudTrailClient $cloudTrailClient
-     * @param array            $options
-     *
      * @return LogRecordIterator
      * @throws \InvalidArgumentException
      * @see LogRecordIterator::__contruct
@@ -107,9 +103,7 @@ class LogFileIterator extends \IteratorIterator
      *   Credentials* page. See https://console.aws.amazon.com/iam/home?#security_credential
      * - log_region: Region of the services of the log records you want to read.
      *
-     * @param S3Client $s3Client
      * @param string   $s3BucketName
-     * @param array    $options
      */
     public function __construct(
         S3Client $s3Client,
@@ -143,8 +137,6 @@ class LogFileIterator extends \IteratorIterator
     /**
      * Constructs an S3 ListObjects iterator, optionally decorated with
      * FilterIterators, based on the provided options.
-     *
-     * @param array $options
      *
      * @return \Iterator
      */

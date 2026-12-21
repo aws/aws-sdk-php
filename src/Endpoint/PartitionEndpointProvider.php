@@ -22,7 +22,6 @@ class PartitionEndpointProvider
      *   to use the regional endpoint, 'legacy' to use the legacy global endpoint.
      *   Defaults to 'legacy'.
      *
-     * @param array $partitions
      * @param string $defaultPartition
      * @param array $options
      */
@@ -104,8 +103,6 @@ class PartitionEndpointProvider
     /**
      * Copy endpoint data for other prefixes used by a given service
      *
-     * @param $data
-     * @param $prefixData
      * @return array
      */
     public static function mergePrefixData($data, $prefixData)

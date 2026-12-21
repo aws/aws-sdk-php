@@ -146,7 +146,6 @@ abstract class AbstractConfigurationProvider
     /**
      * Reject promise with standardized exception.
      *
-     * @param $msg
      * @return Promise\RejectedPromise
      */
     protected static function reject($msg)

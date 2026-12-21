@@ -1108,8 +1108,6 @@ class S3ControlClient extends AwsClient
      *   Can be enabled or disabled on individual operations by setting
      *   '@use_dual_stack_endpoint\' to true or false. Note:
      *   you cannot use it together with an accelerate endpoint.
-     *
-     * @param array $args
      */
     public function __construct(array $args)
     {

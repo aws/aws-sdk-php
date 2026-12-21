@@ -90,7 +90,6 @@ class TimestampShape extends Shape
      * @param mixed  $value  Value to format
      * @param string $format Format used to serialize the value
      *
-     * @return string
      * @throws \UnexpectedValueException if the format is unknown.
      * @throws \InvalidArgumentException if the value is an unsupported type.
      */

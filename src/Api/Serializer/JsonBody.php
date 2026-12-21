@@ -29,8 +29,6 @@ class JsonBody
     /**
      * Gets the JSON Content-Type header for a service API
      *
-     * @param Service $service
-     *
      * @return string
      */
     public static function getContentType(Service $service)

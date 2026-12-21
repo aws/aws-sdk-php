@@ -191,8 +191,6 @@ class CredentialProvider
     /**
      * Create a credential provider function from a set of static credentials.
      *
-     * @param CredentialsInterface $creds
-     *
      * @return callable
      */
     public static function fromCredentials(CredentialsInterface $creds)
@@ -1259,12 +1257,6 @@ class CredentialProvider
 
     /**
      * Resolves the alternate config-file form of a profile section.
-     *
-     * @param array  $data
-     * @param string $profile
-     * @param bool   $useProfileFallback
-     *
-     * @return string
      */
     private static function resolveProfileName(
         array $data,
@@ -1292,8 +1284,6 @@ class CredentialProvider
      *                      pass `'region' => <your_region>` to configure a region,
      *                      otherwise, provider construction falls back to AWS_REGION,
      *                      then the profile specified for `login`
-     *
-     * @return callable
      */
     public static function login(
         ?string $profileName = null,
@@ -1577,8 +1567,6 @@ class CredentialProvider
      * Locates shared configuration file by first checking for AWS_CONFIG,
      * then falling back to the default location.  Returns the path of the
      * resolved configuration file.
-     *
-     * @return string
      */
     public static function getConfigFileName(): string
     {
@@ -1589,9 +1577,6 @@ class CredentialProvider
      *  Locates credentials file by first checking for AWS_SHARED_CREDENTIALS_FILE,
      *  then falling back to the default location.  Returns the path of the
      *  resolved credentials file.
-     *
-     * @param $filename
-     * @return string
      */
     public static function getCredentialsFileName($filename): string
     {
@@ -1617,10 +1602,6 @@ class CredentialProvider
     }
 
     /**
-     * @param $profiles
-     * @param $ssoProfileName
-     * @param $filename
-     * @param $config
      * @return Promise\PromiseInterface
      */
     private static function getSsoCredentials($profiles, $ssoProfileName, $filename, $config)
@@ -1701,10 +1682,6 @@ class CredentialProvider
     }
 
     /**
-     * @param $profiles
-     * @param $ssoProfileName
-     * @param $filename
-     * @param $config
      * @return Promise\PromiseInterface
      */
     private static function getSsoCredentialsLegacy($profiles, $ssoProfileName, $filename, $config)
@@ -1805,10 +1782,7 @@ class CredentialProvider
     /**
      * Reuses one default STS client per region across credential refreshes.
      *
-     * @param string|null $region
      * @param StsClient[] $clients
-     *
-     * @return StsClient
      */
     private static function reusableWebIdentityStsClient(
         ?string $region,
@@ -1823,9 +1797,6 @@ class CredentialProvider
 
     /**
      * @param CredentialsInterface $credentials
-     * @param string|null $region
-     *
-     * @return StsClient
      */
     private static function createDefaultStsClient(
         CredentialsInterface|callable $credentials,

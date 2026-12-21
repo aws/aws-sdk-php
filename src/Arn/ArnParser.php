@@ -18,7 +18,6 @@ use Aws\Arn\S3\OutpostsAccessPointArn;
 class ArnParser
 {
     /**
-     * @param $string
      * @return bool
      */
     public static function isArn($string)
@@ -31,7 +30,6 @@ class ArnParser
      * specific type of Arn object if it has a specific class representation
      * or a generic Arn object if not.
      *
-     * @param $string
      * @return ArnInterface
      */
     public static function parse($string)

@@ -17,12 +17,7 @@ class EndpointDefinitionProvider
      * is driven by which file is packaged, so callers get a typed object
      * rather than having to inspect the raw array.
      *
-     * @param $service
-     * @param $apiVersion
-     * @param array $partitions
      * @param null $baseDir
-     *
-     * @return Ruleset|BddRuleset
      */
     public static function getParsedRuleset(
         $service,

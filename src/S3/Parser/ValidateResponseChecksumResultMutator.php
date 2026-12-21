@@ -30,23 +30,12 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     /** @var array $api */
     private $config;
 
-    /**
-     * @param Service $api
-     * @param array $config
-     */
     public function __construct(Service $api, array $config = [])
     {
         $this->api = $api;
         $this->config = $config;
     }
 
-    /**
-     * @param ResultInterface $result
-     * @param CommandInterface|null $command
-     * @param ResponseInterface|null $response
-     *
-     * @return ResultInterface
-     */
     public function __invoke(
         ResultInterface $result,
         ?CommandInterface $command = null,
@@ -179,15 +168,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         return $result;
     }
 
-    /**
-     * @param StreamInterface $stream
-     * @param string $checksum
-     * @param string $checksumHeaderValue
-     * @param CommandInterface $command
-     * @param ResultInterface $result
-     *
-     * @return StreamInterface
-     */
     private function createChecksumValidatingStream(
         StreamInterface $stream,
         string $checksum,
@@ -227,9 +207,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
     }
 
     /**
-     * @param $checksumPriority
-     * @param ResponseInterface $response
-     *
      * @return string
      */
     private function chooseChecksumHeaderToValidate(
@@ -247,13 +224,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         return null;
     }
 
-    /**
-     * @param string $mode
-     * @param string $checksumModeEnabled
-     * @param array $responseAlgorithms
-     *
-     * @return bool
-     */
     private function shouldSkipValidation(
         string $mode,
         string $checksumModeEnabled,
@@ -274,12 +244,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
             : array_slice(self::$supportedAlgorithms, 1);
     }
 
-    /**
-     * @param CommandInterface $command
-     * @param array $checksumValidationInfo
-     *
-     * @return bool
-     */
     private function isMultipartGetObject(
         CommandInterface $command,
         array $checksumValidationInfo
@@ -300,12 +264,6 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
             && (int) $endOfChecksum <= 10000;
     }
 
-    /**
-     * @param CommandInterface $command
-     * @param ResponseInterface $response
-     *
-     * @return bool
-     */
     private function isDecodedResponse(
         CommandInterface $command,
         ResponseInterface $response

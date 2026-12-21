@@ -73,7 +73,6 @@ class StructureShape extends Shape
      * member and target shape definitions, causing certain
      * properties like `locationName` to be overwritten.
      *
-     * @return ShapeMap
      * @internal This method is for internal use only and should not be used
      * by external code. It may be changed or removed without notice.
      */
@@ -84,10 +83,6 @@ class StructureShape extends Shape
 
     /**
      * Used to look up a shape's original definition.
-     *
-     * @param string $name
-     *
-     * @return array|null
      */
     public function getOriginalDefinition(string $name): ?array
     {

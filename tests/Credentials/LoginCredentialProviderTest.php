@@ -1504,7 +1504,6 @@ EOT;
     /**
      * Provider for test cases from JSON file
      *
-     * @return \Generator
      * @throws \JsonException
      */
     public static function loginTestCasesProvider(): \Generator

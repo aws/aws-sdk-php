@@ -473,8 +473,6 @@ class WaiterTest extends TestCase
     /**
      * Tests the waiter expects not error.
      * This means the operation should succeed.
-     *
-     * @return void
      */
     public function testWaiterMatcherExpectNoError(): void
     {
@@ -513,8 +511,6 @@ EOXML;
     /**
      * Tests the waiter should receive an error.
      * This means the operation should fail.
-     *
-     * @return void
      */
     public function testWaiterMatcherExpectsAnyError(): void
     {
@@ -594,13 +590,6 @@ EOXML;
 
     /**
      * Creates a test waiter.
-     *
-     * @param array $acceptors
-     * @param string $operation
-     * @param array $commandArgs
-     * @param AwsClientInterface $client
-     *
-     * @return Waiter
      */
     private function getTestWaiter(
         array $acceptors,

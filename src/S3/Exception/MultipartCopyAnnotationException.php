@@ -17,7 +17,6 @@ class MultipartCopyAnnotationException extends MultipartUploadException
     private array $failed;
 
     /**
-     * @param UploadState               $state
      * @param array<string,S3Exception> $failed
      * @param string[]                  $succeeded
      */

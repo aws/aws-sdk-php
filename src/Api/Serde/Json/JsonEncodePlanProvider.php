@@ -18,10 +18,6 @@ final class JsonEncodePlanProvider
 {
     /**
      * Returns the cached plan for a shape, compiling it on first use.
-     *
-     * @param Shape $shape
-     *
-     * @return JsonEncodePlan
      */
     public function get(Shape $shape): JsonEncodePlan
     {
