@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.415.4 - 2026-12-21
 
 * `Aws\Api` - RestXmlSerializer no longer turns literal "\r" and "\n" sequences in request values into carriage return and line feed characters. Line break characters in values (CR, LF, NEL and U+2028) are now written as numeric character references. Values that relied on a literal `\n` or `\r` being sent as a line break will now be sent as written.
 * `Aws\` - Raise the minimum `mtdowling/jmespath.php` version to 2.9.4.
