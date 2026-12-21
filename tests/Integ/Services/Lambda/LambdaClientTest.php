@@ -193,13 +193,12 @@ final class LambdaClientTest extends TestCase
             self::assertSame('created', $function->tags[self::TAG_KEY] ?? null);
 
             $client->tagResource(new TagResourceRequest(resource: $arn, tags: ['extra' => 'value']));
-            $tags = $client->listTags(new ListTagsRequest(resource: $arn))->tags;
+            $tags = self::listTags($client, $arn);
             self::assertSame('created', $tags[self::TAG_KEY] ?? null);
             self::assertSame('value', $tags['extra'] ?? null);
 
             $client->untagResource(new UntagResourceRequest(resource: $arn, tagKeys: ['extra']));
-            $tags = $client->listTags(new ListTagsRequest(resource: $arn))->tags;
-            self::assertArrayNotHasKey('extra', $tags ?? []);
+            self::assertArrayNotHasKey('extra', self::listTags($client, $arn));
         });
     }
 
@@ -242,6 +241,14 @@ final class LambdaClientTest extends TestCase
             } catch (ResourceNotFoundException) {
             }
         }
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private static function listTags(LambdaClient $client, string $arn): array
+    {
+        return $client->listTags(new ListTagsRequest(resource: $arn))->tags ?? [];
     }
 
     private static function functionName(string $label): string
