@@ -5,13 +5,13 @@
     "license": "Apache-2.0",
     "require": {
         "php": ">=8.2",
-        "smithy/auth": "^0.1.0-RC.10",
-        "smithy/client": "^0.1.0-RC.10",
-        "smithy/codec": "^0.1.0-RC.10",
-        "smithy/core": "^0.1.0-RC.10",
-        "smithy/http": "^0.1.0-RC.10",
-        "smithy/protocol": "^0.1.0-RC.10",
-        "smithy/protocol-aws": "^0.1.0-RC.10"
+        "smithy/auth": "^0.1.0-RC.11",
+        "smithy/client": "^0.1.0-RC.11",
+        "smithy/codec": "^0.1.0-RC.11",
+        "smithy/core": "^0.1.0-RC.11",
+        "smithy/http": "^0.1.0-RC.11",
+        "smithy/protocol": "^0.1.0-RC.11",
+        "smithy/protocol-aws": "^0.1.0-RC.11"
     },
     "suggest": {
         "aws-sdk/credentials": "Adds the service-backed credential providers (STS AssumeRole/WebIdentity, SSO session) and the full standard credential chain. Core resolves the remaining sources on its own."
