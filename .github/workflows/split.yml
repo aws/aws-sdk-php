@@ -74,12 +74,28 @@ jobs:
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout monorepo at the tag (full history)
+      - name: Checkout monorepo at the tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/tags/${{ steps.tag.outputs.tag }}
-          fetch-depth: 0   # git subtree split needs the whole history
+          fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
+
+      # split.sh cuts the history at V4_ROOT ("remove V3 SDK source"), so the
+      # split needs only the commits from the tag back to V4_ROOT. The fetch
+      # stops at V4_ROOT, and the check fails the job when the shallow
+      # boundary is any other commit, so the split SHAs match a full clone.
+      - name: Fetch v4 history back to V4_ROOT
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          V4_ROOT: 4a4153678109c2121c87ec17b10d58dfe9504e1b
+        run: |
+          git fetch --no-tags --shallow-since=2026-11-08T00:00:00Z origin "+refs/tags/${TAG}:refs/tags/${TAG}"
+          if [[ "$(cat "$(git rev-parse --git-dir)/shallow")" != "${V4_ROOT}" ]]; then
+            echo "::error::The shallow boundary is not V4_ROOT; move the --shallow-since date back."
+            exit 1
+          fi
 
       # One write-deploy-key secret per split repo. Each step names its secret
       # statically so the runner receives only that one secret.
