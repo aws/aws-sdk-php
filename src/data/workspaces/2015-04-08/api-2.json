@@ -1673,6 +1673,7 @@
       "input":{"shape":"RebuildWorkspacesRequest"},
       "output":{"shape":"RebuildWorkspacesResult"},
       "errors":[
+        {"shape":"AccessDeniedException"},
         {"shape":"OperationNotSupportedException"}
       ]
     },
@@ -5188,6 +5189,12 @@
       "min":1,
       "pattern":"^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws):infrastructure-configuration/[a-z0-9-_]+$"
     },
+    "InstalledApplicationsDifference":{
+      "type":"structure",
+      "members":{
+        "RemovedApplications":{"shape":"WorkSpaceApplicationSummaryList"}
+      }
+    },
     "InternalServerException":{
       "type":"structure",
       "members":{
@@ -5950,7 +5957,8 @@
       "type":"structure",
       "required":["WorkspaceId"],
       "members":{
-        "WorkspaceId":{"shape":"WorkspaceId"}
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "SelectedSnapshotTimestamp":{"shape":"Timestamp"}
       }
     },
     "RebuildWorkspaceRequests":{
@@ -6112,7 +6120,8 @@
       "type":"structure",
       "required":["WorkspaceId"],
       "members":{
-        "WorkspaceId":{"shape":"WorkspaceId"}
+        "WorkspaceId":{"shape":"WorkspaceId"},
+        "SelectedSnapshotTimestamp":{"shape":"Timestamp"}
       }
     },
     "RestoreWorkspaceResult":{
@@ -6232,12 +6241,45 @@
     "Snapshot":{
       "type":"structure",
       "members":{
-        "SnapshotTime":{"shape":"Timestamp"}
+        "SnapshotTime":{"shape":"Timestamp"},
+        "ExpirationTime":{"shape":"Timestamp"},
+        "SnapshotProperties":{"shape":"SnapshotProperties"}
       }
     },
     "SnapshotList":{
       "type":"list",
       "member":{"shape":"Snapshot"}
+    },
+    "SnapshotProperties":{
+      "type":"structure",
+      "members":{
+        "PropertyDifferences":{"shape":"SnapshotPropertyDifferenceList"}
+      }
+    },
+    "SnapshotPropertyDifference":{
+      "type":"structure",
+      "members":{
+        "PropertyName":{"shape":"SnapshotPropertyName"},
+        "Details":{"shape":"SnapshotPropertyDifferenceDetails"}
+      }
+    },
+    "SnapshotPropertyDifferenceDetails":{
+      "type":"structure",
+      "members":{
+        "InstalledApplications":{"shape":"InstalledApplicationsDifference"}
+      }
+    },
+    "SnapshotPropertyDifferenceList":{
+      "type":"list",
+      "member":{"shape":"SnapshotPropertyDifference"}
+    },
+    "SnapshotPropertyName":{
+      "type":"string",
+      "enum":[
+        "INSTALLED_APPLICATIONS",
+        "PROTOCOL_COMPATIBILITY",
+        "FIRMWARE_COMPATIBILITY"
+      ]
     },
     "StandbyWorkspace":{
       "type":"structure",
@@ -6781,6 +6823,23 @@
         "AVAILABLE",
         "UNINSTALL_ONLY"
       ]
+    },
+    "WorkSpaceApplicationSummary":{
+      "type":"structure",
+      "required":["ApplicationId"],
+      "members":{
+        "ApplicationId":{"shape":"WorkSpaceApplicationId"},
+        "DisplayName":{"shape":"WorkSpaceApplicationSummaryDisplayName"}
+      }
+    },
+    "WorkSpaceApplicationSummaryDisplayName":{
+      "type":"string",
+      "max":100
+    },
+    "WorkSpaceApplicationSummaryList":{
+      "type":"list",
+      "member":{"shape":"WorkSpaceApplicationSummary"},
+      "max":500
     },
     "WorkSpaceAssociatedResourceType":{
       "type":"string",

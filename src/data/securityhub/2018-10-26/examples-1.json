@@ -840,6 +840,162 @@
         "title": "To add a member account"
       }
     ],
+    "CreateProviderDeployment": [
+      {
+        "input": {
+          "AutoDeploymentMode": "DISABLED",
+          "CapabilityId": "BASE_NATIVE",
+          "ClientToken": "create-deployment-example-1",
+          "CrossAccountRoleArns": [
+            "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+          ],
+          "DeploymentParameters": [
+            {
+              "Key": "ScanFrequency",
+              "Value": "DAILY"
+            }
+          ],
+          "DeploymentTargets": {
+            "OrganizationalUnitIds": [
+              "ou-abcd-11111111"
+            ],
+            "TargetType": "ORGANIZATIONAL_UNITS"
+          },
+          "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+          "TargetRegions": [
+            "aa-example-1"
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        },
+        "output": {
+          "AutoDeploymentMode": "DISABLED",
+          "CapabilityId": "BASE_NATIVE",
+          "CapabilityVersion": "1.0",
+          "CreatedAt": "2026-12-14T18:10:00Z",
+          "CrossAccountRoleArns": [
+            "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+          ],
+          "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentParameters": [
+            {
+              "Key": "ScanFrequency",
+              "Value": "DAILY"
+            }
+          ],
+          "DeploymentStatus": "CAPABILITY_PROVISIONING_IN_PROGRESS",
+          "DeploymentTargets": {
+            "OrganizationalUnitIds": [
+              "ou-abcd-11111111"
+            ],
+            "TargetType": "ORGANIZATIONAL_UNITS"
+          },
+          "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+          "ProductId": "prod-1234567890abc",
+          "TargetRegions": [
+            "aa-example-1"
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "UpdatedAt": "2026-12-14T18:10:00Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example creates a provider deployment for one capability. The deployment targets one organizational unit (OU) in one Region and uses a management account role.",
+        "id": "to-create-a-provider-deployment-1765735200007",
+        "title": "To create a provider deployment"
+      }
+    ],
+    "CreateProviderTenant": [
+      {
+        "input": {
+          "ClientToken": "create-tenant-example-1",
+          "ProductId": "prod-1234567890abc",
+          "TenantData": [
+            {
+              "Key": "CompanyName",
+              "Value": "AnyCompany"
+            },
+            {
+              "Key": "AdminEmail",
+              "Value": "mary_major@example.com"
+            }
+          ]
+        },
+        "output": {
+          "CreatedAt": "2026-12-14T18:04:11Z",
+          "EncryptionKeyType": "AWS_OWNED_KEY",
+          "ProductId": "prod-1234567890abc",
+          "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantData": [
+            {
+              "Key": "CompanyName",
+              "Value": "AnyCompany"
+            },
+            {
+              "Key": "AdminEmail",
+              "Value": "mary_major@example.com"
+            }
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantStatus": "PROVIDER_PROVISIONING_IN_PROGRESS",
+          "UpdatedAt": "2026-12-14T18:04:11Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with an AWS owned key.",
+        "id": "to-create-a-provider-tenant-with-an-aws-owned-key-1765735200001",
+        "title": "To create a provider tenant that uses an AWS owned key"
+      },
+      {
+        "input": {
+          "ClientToken": "create-tenant-example-2",
+          "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+          "KmsEncryptionKeyId": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "ProductId": "prod-1234567890abc",
+          "TenantData": [
+            {
+              "Key": "CompanyName",
+              "Value": "AnyCompany"
+            },
+            {
+              "Key": "AdminEmail",
+              "Value": "mary_major@example.com"
+            }
+          ]
+        },
+        "output": {
+          "CreatedAt": "2026-12-14T18:04:11Z",
+          "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+          "KmsEncryptionKeyArn": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "ProductId": "prod-1234567890abc",
+          "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantData": [
+            {
+              "Key": "CompanyName",
+              "Value": "AnyCompany"
+            },
+            {
+              "Key": "AdminEmail",
+              "Value": "mary_major@example.com"
+            }
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantStatus": "PROVIDER_PROVISIONING_IN_PROGRESS",
+          "UpdatedAt": "2026-12-14T18:04:11Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example creates a provider tenant for a product. Security Hub encrypts the tenant data with the specified customer managed key.",
+        "id": "to-create-a-provider-tenant-with-a-customer-managed-key-1765735200002",
+        "title": "To create a provider tenant that uses a customer managed key"
+      }
+    ],
     "DeclineInvitations": [
       {
         "input": {
@@ -976,6 +1132,46 @@
         "description": "The following example deletes the specified member account from Security Hub. This operation can be used to delete member accounts that are part of an organization or that were invited manually.",
         "id": "to-delete-a-member-account-1675883040513",
         "title": "To delete a member account"
+      }
+    ],
+    "DeleteProviderDeployment": [
+      {
+        "input": {
+          "ClientToken": "delete-deployment-example-1",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+        },
+        "output": {
+          "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentStatus": "DELETING"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example deletes a provider deployment. Security Hub deletes the CloudFormation stack of the deployment, and the status changes to DELETING.",
+        "id": "to-delete-a-provider-deployment-1765735200012",
+        "title": "To delete a provider deployment"
+      }
+    ],
+    "DeleteProviderTenant": [
+      {
+        "input": {
+          "ClientToken": "delete-tenant-example-1",
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        },
+        "output": {
+          "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantStatus": "DELETED"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example deletes a provider tenant that has no provider deployments.",
+        "id": "to-delete-a-provider-tenant-1765735200006",
+        "title": "To delete a provider tenant"
       }
     ],
     "DescribeActionTargets": [
@@ -1968,6 +2164,87 @@
         "title": "To get member account details"
       }
     ],
+    "GetProviderDeployment": [
+      {
+        "input": {
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+        },
+        "output": {
+          "AutoDeploymentMode": "DISABLED",
+          "CapabilityId": "BASE_NATIVE",
+          "CapabilityVersion": "1.0",
+          "CreatedAt": "2026-12-14T18:10:00Z",
+          "CrossAccountRoleArns": [
+            "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+          ],
+          "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentParameters": [
+            {
+              "Key": "ScanFrequency",
+              "Value": "DAILY"
+            }
+          ],
+          "DeploymentRequestToken": "start-deployment-example-1",
+          "DeploymentResourceArn": "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+          "DeploymentStatus": "DEPLOYED",
+          "DeploymentTargets": {
+            "OrganizationalUnitIds": [
+              "ou-abcd-11111111"
+            ],
+            "TargetType": "ORGANIZATIONAL_UNITS"
+          },
+          "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+          "ProductId": "prod-1234567890abc",
+          "StartedAt": "2026-12-14T18:20:00Z",
+          "TargetRegions": [
+            "aa-example-1"
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "UpdatedAt": "2026-12-14T18:32:45Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example retrieves a provider deployment that CloudFormation deployed to the target accounts.",
+        "id": "to-get-a-deployed-provider-deployment-1765735200009",
+        "title": "To get the details of a provider deployment"
+      }
+    ],
+    "GetProviderTenant": [
+      {
+        "input": {
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        },
+        "output": {
+          "CreatedAt": "2026-12-14T18:04:11Z",
+          "EncryptionKeyType": "AWS_OWNED_KEY",
+          "ProductId": "prod-1234567890abc",
+          "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantData": [
+            {
+              "Key": "CompanyName",
+              "Value": "AnyCompany"
+            },
+            {
+              "Key": "AdminEmail",
+              "Value": "mary_major@example.com"
+            }
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantStatus": "PROVIDER_PROVISIONING_COMPLETED",
+          "UpdatedAt": "2026-12-14T18:06:30Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example retrieves a provider tenant that the provider has provisioned.",
+        "id": "to-get-a-provider-tenant-1765735200004",
+        "title": "To get the details of a provider tenant"
+      }
+    ],
     "GetSecurityControlDefinition": [
       {
         "input": {
@@ -2302,6 +2579,65 @@
         "title": "To list administrator acccounts for an organization"
       }
     ],
+    "ListProviderDeployments": [
+      {
+        "input": {
+          "MaxResults": 10,
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        },
+        "output": {
+          "ProviderDeployments": [
+            {
+              "AutoDeploymentMode": "DISABLED",
+              "CapabilityId": "BASE_NATIVE",
+              "CapabilityVersion": "1.0",
+              "CreatedAt": "2026-12-14T18:10:00Z",
+              "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+              "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+              "DeploymentStatus": "DEPLOYED",
+              "ProductId": "prod-1234567890abc",
+              "StartedAt": "2026-12-14T18:20:00Z",
+              "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "UpdatedAt": "2026-12-14T18:32:45Z"
+            }
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example lists the provider deployments of one provider tenant.",
+        "id": "to-list-provider-deployments-1765735200010",
+        "title": "To list the provider deployments of a provider tenant"
+      }
+    ],
+    "ListProviderTenants": [
+      {
+        "input": {
+          "MaxResults": 10,
+          "ProductId": "prod-1234567890abc"
+        },
+        "output": {
+          "ProviderTenants": [
+            {
+              "CreatedAt": "2026-12-14T18:04:11Z",
+              "ProductId": "prod-1234567890abc",
+              "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "TenantStatus": "PROVIDER_PROVISIONING_COMPLETED",
+              "UpdatedAt": "2026-12-14T18:06:30Z"
+            }
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example lists the provider tenants in the account for one product.",
+        "id": "to-list-provider-tenants-1765735200005",
+        "title": "To list the provider tenants for a product"
+      }
+    ],
     "ListSecurityControlDefinitions": [
       {
         "input": {
@@ -2541,6 +2877,32 @@
         "title": "To get a list of tags for a resource"
       }
     ],
+    "PutProviderParameters": [
+      {
+        "input": {
+          "ClientToken": "put-parameters-example-1",
+          "CustomerAccountId": "111122223333",
+          "MessageId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "ProviderParameters": [
+            {
+              "Key": "ProviderEndpoint",
+              "Value": "https://api.example.com"
+            }
+          ],
+          "ProvisioningStatus": "COMPLETED"
+        },
+        "output": {
+          "MessageId": "a1b2c3d4-5678-90ab-cdef-111122223333"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example is a call from a provider. It reports that the provisioning is complete and sends one provider parameter.",
+        "id": "to-report-completed-provisioning-1765735200013",
+        "title": "To report a completed provisioning"
+      }
+    ],
     "StartConfigurationPolicyAssociation": [
       {
         "input": {
@@ -2695,6 +3057,55 @@
         "description": "The following example, run by a delegated administrator, starts an export of the last 30 days of findings for a specific organizational unit (OU) in OCSF JSON format.",
         "id": "to-start-an-ocsf-json-org-scoped-export-1711563852000",
         "title": "Example – Starting an OCSF JSON export scoped to an organizational unit"
+      }
+    ],
+    "StartProviderDeployment": [
+      {
+        "input": {
+          "ClientToken": "start-deployment-example-1",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0"
+        },
+        "output": {
+          "AutoDeploymentMode": "DISABLED",
+          "CapabilityId": "BASE_NATIVE",
+          "CapabilityVersion": "1.0",
+          "CreatedAt": "2026-12-14T18:10:00Z",
+          "CrossAccountRoleArns": [
+            "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+          ],
+          "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentParameters": [
+            {
+              "Key": "ScanFrequency",
+              "Value": "DAILY"
+            }
+          ],
+          "DeploymentRequestToken": "start-deployment-example-1",
+          "DeploymentResourceArn": "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+          "DeploymentStatus": "DEPLOYING",
+          "DeploymentTargets": {
+            "OrganizationalUnitIds": [
+              "ou-abcd-11111111"
+            ],
+            "TargetType": "ORGANIZATIONAL_UNITS"
+          },
+          "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+          "ProductId": "prod-1234567890abc",
+          "StartedAt": "2026-12-14T18:20:00Z",
+          "TargetRegions": [
+            "aa-example-1"
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "UpdatedAt": "2026-12-14T18:20:02Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example starts a provider deployment that is ready to deploy. The deployment runs asynchronously.",
+        "id": "to-start-a-provider-deployment-1765735200011",
+        "title": "To start a provider deployment"
       }
     ],
     "TagResource": [
@@ -2937,6 +3348,98 @@
         "description": "This operation updates the way your organization is configured in Security Hub. Only a Security Hub administrator account can invoke this operation.",
         "id": "to-update-organization-configuration-1678911630846",
         "title": "To update organization configuration"
+      }
+    ],
+    "UpdateProviderDeployment": [
+      {
+        "input": {
+          "ClientToken": "update-deployment-example-1",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentTargets": {
+            "OrganizationalUnitIds": [
+              "r-abcd"
+            ],
+            "TargetType": "ALL_ACCOUNTS"
+          }
+        },
+        "output": {
+          "AutoDeploymentMode": "DISABLED",
+          "CapabilityId": "BASE_NATIVE",
+          "CapabilityVersion": "1.0",
+          "CreatedAt": "2026-12-14T18:10:00Z",
+          "CrossAccountRoleArns": [
+            "arn:aws:iam::444455556666:role/SecurityHub-Deployment-exampleprovider-MA"
+          ],
+          "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "DeploymentParameters": [
+            {
+              "Key": "ScanFrequency",
+              "Value": "DAILY"
+            }
+          ],
+          "DeploymentRequestToken": "start-deployment-example-1",
+          "DeploymentResourceArn": "arn:aws:cloudformation:aa-example-1:444455556666:stack/SecurityHub-Deployment-exampleprovider-0f1e2d3c4b5a69788796a5b4c3d2e1f0/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+          "DeploymentStatus": "CAPABILITY_PROVISIONING_IN_PROGRESS",
+          "DeploymentTargets": {
+            "OrganizationalUnitIds": [
+              "r-abcd"
+            ],
+            "TargetType": "ALL_ACCOUNTS"
+          },
+          "InvokerRoleArn": "arn:aws:iam::111122223333:role/SecurityHubDeploymentInvokerRole",
+          "ProductId": "prod-1234567890abc",
+          "StartedAt": "2026-12-14T18:20:00Z",
+          "TargetRegions": [
+            "aa-example-1"
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "UpdatedAt": "2026-12-16T10:00:00Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example changes a deployed provider deployment to target all accounts in the organization. Security Hub sends a new provisioning request to the provider, and the status changes to CAPABILITY_PROVISIONING_IN_PROGRESS.",
+        "id": "to-update-the-targets-of-a-provider-deployment-1765735200008",
+        "title": "To change the target of a provider deployment"
+      }
+    ],
+    "UpdateProviderTenant": [
+      {
+        "input": {
+          "ClientToken": "update-tenant-example-1",
+          "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+          "KmsEncryptionKeyId": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        },
+        "output": {
+          "CreatedAt": "2026-12-14T18:04:11Z",
+          "EncryptionKeyType": "CUSTOMER_MANAGED_KEY",
+          "KmsEncryptionKeyArn": "arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+          "ProductId": "prod-1234567890abc",
+          "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantData": [
+            {
+              "Key": "CompanyName",
+              "Value": "AnyCompany"
+            },
+            {
+              "Key": "AdminEmail",
+              "Value": "mary_major@example.com"
+            }
+          ],
+          "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "TenantStatus": "PROVIDER_PROVISIONING_IN_PROGRESS",
+          "UpdatedAt": "2026-12-15T09:30:00Z"
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "The following example changes the encryption key of a provider tenant from an AWS owned key to a customer managed key. Security Hub sends the provisioning request to the provider again.",
+        "id": "to-change-the-key-of-a-provider-tenant-1765735200003",
+        "title": "To change a provider tenant to a customer managed key"
       }
     ],
     "UpdateSecurityControl": [

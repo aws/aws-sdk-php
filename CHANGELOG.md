@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\Api` - RestXmlSerializer no longer turns literal "\r" and "\n" sequences in request values into carriage return and line feed characters. Line break characters in values (CR, LF, NEL and U+2028) are now written as numeric character references. Values that relied on a literal `\n` or `\r` being sent as a line break will now be sent as written.
+* `Aws\` - Raise the minimum `mtdowling/jmespath.php` version to 2.9.4.
+* `Aws\SecurityIR` - Update public SDK docs to remove internal comments.
+* `Aws\Omics` - Adds the resourceDigestsUri field to GetRun, a presigned URL to a file that lists the digest of every input of a run started with parametersUri. Adds the parametersUri field to the per-run settings of StartRunBatch, so each run in a batch can read its parameters from a file in Amazon S3.
+* `Aws\Continuum` - Adds optional accessToken to GitHubConfiguration in CreateIntegration for GitHub fine-grained access tokens. Adds optional sourceRepository to GetCodeFinding, ListCodeFindings, GetCodeIssue and ListCodeIssues. Enables tagging for Continuum environments and collectors.
+* `Aws\WorkSpaces` - Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace.
+* `Aws\Route53Resolver` - Documentation updates for Route 53 Resolver on Outposts and DNS Firewall AutoAllowlist.
+* `Aws\ConnectHealth` - Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds.
+* `Aws\SecurityHub` - Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place.
+
 ## 3.415.3 - 2026-12-18
 
 * `Aws\` - Removes `LookoutEquipment` client, which is no longer in service.

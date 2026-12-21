@@ -2694,6 +2694,12 @@
         "ImportCustomWorkspaceImageRequest$InfrastructureConfigurationArn": "<p>The infrastructure configuration ARN that specifies how the WorkSpace image is built.</p>"
       }
     },
+    "InstalledApplicationsDifference": {
+      "base": "<p>Describes the applications that differ between a snapshot and the WorkSpace as it is now.</p>",
+      "refs": {
+        "SnapshotPropertyDifferenceDetails$InstalledApplications": "<p>The details of an <code>INSTALLED_APPLICATIONS</code> difference.</p>"
+      }
+    },
     "InternalServerException": {
       "base": "<p>An unexpected server error occurred. Retry your request.</p>",
       "refs": {}
@@ -3678,6 +3684,36 @@
         "DescribeWorkspaceSnapshotsResult$RestoreSnapshots": "<p>Information about the snapshots that can be used to restore a WorkSpace. These snapshots include both the root volume and the user volume.</p>"
       }
     },
+    "SnapshotProperties": {
+      "base": "<p>Describes the properties of a snapshot.</p>",
+      "refs": {
+        "Snapshot$SnapshotProperties": "<p>The properties of the snapshot, including how it differs from the WorkSpace as it is now.</p>"
+      }
+    },
+    "SnapshotPropertyDifference": {
+      "base": "<p>Describes a difference between a snapshot and the WorkSpace as it is now.</p>",
+      "refs": {
+        "SnapshotPropertyDifferenceList$member": null
+      }
+    },
+    "SnapshotPropertyDifferenceDetails": {
+      "base": "<p>Describes the details of a snapshot property difference. At most one member is set, and it matches <code>PropertyName</code>. No member exists for <code>PROTOCOL_COMPATIBILITY</code> or <code>FIRMWARE_COMPATIBILITY</code>.</p>",
+      "refs": {
+        "SnapshotPropertyDifference$Details": "<p>The details of the difference that <code>PropertyName</code> names. This member is absent when the property has no details to report.</p>"
+      }
+    },
+    "SnapshotPropertyDifferenceList": {
+      "base": null,
+      "refs": {
+        "SnapshotProperties$PropertyDifferences": "<p>The differences between the snapshot and the WorkSpace as it is now.</p>"
+      }
+    },
+    "SnapshotPropertyName": {
+      "base": null,
+      "refs": {
+        "SnapshotPropertyDifference$PropertyName": "<p>The property that differs. The possible values are:</p> <ul> <li> <p> <code>INSTALLED_APPLICATIONS</code> means that applications installed when the snapshot was taken aren't installed on the WorkSpace now.</p> </li> <li> <p> <code>PROTOCOL_COMPATIBILITY</code> means that the streaming protocol of the WorkSpace changed after the snapshot was taken. You can use the snapshot only to rebuild the WorkSpace.</p> </li> <li> <p> <code>FIRMWARE_COMPATIBILITY</code> means that the firmware of the WorkSpace changed after the snapshot was taken. You can use the snapshot only to rebuild the WorkSpace.</p> </li> </ul>"
+      }
+    },
     "StandbyWorkspace": {
       "base": "<p>Describes a standby WorkSpace.</p>",
       "refs": {
@@ -3962,7 +3998,10 @@
         "DescribeCustomWorkspaceImageImportResult$LastUpdatedTime": "<p>The timestamp when the WorkSpace image import was last updated.</p>",
         "ImageResourceAssociation$Created": "<p>The time the association is created.</p>",
         "ImageResourceAssociation$LastUpdatedTime": "<p>The time the association status was last updated.</p>",
+        "RebuildRequest$SelectedSnapshotTimestamp": "<p>The time of the snapshot to rebuild the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RebuildSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent snapshot.</p>",
+        "RestoreWorkspaceRequest$SelectedSnapshotTimestamp": "<p>The time of the snapshot to restore the WorkSpace from. Use a <code>SnapshotTime</code> value from <code>RestoreSnapshots</code> in the <code>DescribeWorkspaceSnapshots</code> response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.</p>",
         "Snapshot$SnapshotTime": "<p>The time when the snapshot was created.</p>",
+        "Snapshot$ExpirationTime": "<p>The time when the snapshot expires. After this time, you can't use the snapshot to restore or rebuild the WorkSpace.</p>",
         "StandbyWorkspacesProperties$RecoverySnapshotTime": "<p>The date and time at which the last successful snapshot was taken of the primary WorkSpace used for replicating data.</p>",
         "WorkSpaceApplication$Created": "<p>The time the application is created.</p>",
         "WorkspaceBundle$LastUpdatedTime": "<p>The last time that the bundle was updated.</p>",
@@ -4144,7 +4183,8 @@
         "DescribeApplicationAssociationsRequest$ApplicationId": "<p>The identifier of the specified application.</p>",
         "DisassociateWorkspaceApplicationRequest$ApplicationId": "<p>The identifier of the application.</p>",
         "WorkSpaceApplication$ApplicationId": "<p>The identifier of the application.</p>",
-        "WorkSpaceApplicationIdList$member": null
+        "WorkSpaceApplicationIdList$member": null,
+        "WorkSpaceApplicationSummary$ApplicationId": "<p>The identifier of the WorkSpaces application. Use it to associate and deploy the application again after a restore.</p>"
       }
     },
     "WorkSpaceApplicationIdList": {
@@ -4177,6 +4217,24 @@
       "base": null,
       "refs": {
         "WorkSpaceApplication$State": "<p>The status of WorkSpace application.</p>"
+      }
+    },
+    "WorkSpaceApplicationSummary": {
+      "base": "<p>Describes a WorkSpaces application that a snapshot property difference refers to.</p>",
+      "refs": {
+        "WorkSpaceApplicationSummaryList$member": null
+      }
+    },
+    "WorkSpaceApplicationSummaryDisplayName": {
+      "base": null,
+      "refs": {
+        "WorkSpaceApplicationSummary$DisplayName": "<p>The display name of the application. Use <code>ApplicationId</code> to identify or compare applications. This member is absent when WorkSpaces can't resolve the name.</p>"
+      }
+    },
+    "WorkSpaceApplicationSummaryList": {
+      "base": null,
+      "refs": {
+        "InstalledApplicationsDifference$RemovedApplications": "<p>The applications that were installed when the snapshot was taken and aren't installed on the WorkSpace now. Restoring the snapshot restores the files of these applications, but it doesn't update the WorkSpaces application metadata. Associate and deploy each application again before you use it.</p>"
       }
     },
     "WorkSpaceAssociatedResourceType": {

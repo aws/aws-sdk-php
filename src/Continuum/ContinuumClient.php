@@ -104,7 +104,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     name?: string,
  *     providerConfiguration?: array{
- *         github?: array{authorization?: array, organizationName?: string, ...},
+ *         github?: array{authorization?: array, organizationName?: string, accessToken?: string, ...},
  *         gitlab?: array{instanceUrl?: string, targetType?: 'GROUP'|'PROJECT', targetPath?: string, accessToken?: string, ...},
  *         s3?: array{bucket?: string, roleArn?: string, externalId?: string, ...},
  *         ...,
@@ -118,7 +118,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     name?: string,
  *     providerConfiguration?: array{
- *         github?: array{authorization?: array, organizationName?: string, ...},
+ *         github?: array{authorization?: array, organizationName?: string, accessToken?: string, ...},
  *         gitlab?: array{instanceUrl?: string, targetType?: 'GROUP'|'PROJECT', targetPath?: string, accessToken?: string, ...},
  *         s3?: array{bucket?: string, roleArn?: string, externalId?: string, ...},
  *         ...,

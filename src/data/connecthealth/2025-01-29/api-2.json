@@ -671,6 +671,10 @@
                 }
             }
         },
+        "AllBaseSections": {
+            "type": "structure",
+            "members": []
+        },
         "ArtifactDetails": {
             "type": "structure",
             "members": {
@@ -697,6 +701,42 @@
         "AudioOffset": {
             "type": "double",
             "box": true
+        },
+        "BaseSectionName": {
+            "type": "string",
+            "enum": [
+                "CHIEF_COMPLAINT",
+                "HISTORY_OF_PRESENT_ILLNESS",
+                "REVIEW_OF_SYSTEMS",
+                "PAST_MEDICAL_HISTORY",
+                "PAST_FAMILY_HISTORY",
+                "PAST_SOCIAL_HISTORY",
+                "PHYSICAL_EXAMINATION",
+                "DIAGNOSTIC_TESTING",
+                "ASSESSMENT",
+                "PLAN",
+                "DATA",
+                "GOAL",
+                "PROGRESS",
+                "INTERVENTION",
+                "RESPONSE",
+                "SITUATION",
+                "BEHAVIOR",
+                "SUBJECTIVE",
+                "OBJECTIVE"
+            ]
+        },
+        "BaseSectionSelection": {
+            "type": "structure",
+            "members": {
+                "allSections": {
+                    "shape": "AllBaseSections"
+                },
+                "sectionNames": {
+                    "shape": "SectionNameList"
+                }
+            },
+            "union": true
         },
         "Boolean": {
             "type": "boolean",
@@ -1024,8 +1064,7 @@
         "CustomTemplate": {
             "type": "structure",
             "required": [
-                "templateType",
-                "templateInstructions"
+                "templateType"
             ],
             "members": {
                 "templateType": {
@@ -1033,6 +1072,9 @@
                 },
                 "templateInstructions": {
                     "shape": "TemplateInstructions"
+                },
+                "baseSectionsToInclude": {
+                    "shape": "BaseSectionSelection"
                 }
             }
         },
@@ -2753,6 +2795,14 @@
             "min": 0,
             "pattern": "s3:\/\/[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](\/.*)?"
         },
+        "SectionNameList": {
+            "type": "list",
+            "member": {
+                "shape": "BaseSectionName"
+            },
+            "max": 50,
+            "min": 1
+        },
         "SensitiveIsoDateString": {
             "type": "string",
             "pattern": "\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])",
@@ -3170,7 +3220,7 @@
                 "shape": "TemplateSectionInstruction"
             },
             "max": 20,
-            "min": 1
+            "min": 0
         },
         "TemplateSectionInstruction": {
             "type": "structure",

@@ -4523,7 +4523,8 @@
         "sessionPolicy":{"shape":"SessionPolicy"},
         "outputUriPrefixMode":{"shape":"RunOutputUriPrefixMode"},
         "requesterPaysEnabled":{"shape":"Boolean"},
-        "parametersUri":{"shape":"RunParametersUriOrPresignedUrl"}
+        "parametersUri":{"shape":"RunParametersUriOrPresignedUrl"},
+        "resourceDigestsUri":{"shape":"RunResourceDigestsPresignedUrl"}
       }
     },
     "GetRunResponsePriorityInteger":{
@@ -5027,7 +5028,8 @@
         "parameters":{"shape":"RunParameters"},
         "outputBucketOwnerId":{"shape":"AwsAccountId"},
         "runTags":{"shape":"TagMap"},
-        "engineSettings":{"shape":"EngineSettings"}
+        "engineSettings":{"shape":"EngineSettings"},
+        "parametersUri":{"shape":"RunParametersUri"}
       }
     },
     "InlineSettingPriorityInteger":{
@@ -7027,6 +7029,12 @@
       "type":"map",
       "key":{"shape":"RunResourceDigestKey"},
       "value":{"shape":"RunResourceDigest"}
+    },
+    "RunResourceDigestsPresignedUrl":{
+      "type":"string",
+      "max":8192,
+      "min":1,
+      "sensitive":true
     },
     "RunRetentionMode":{
       "type":"string",

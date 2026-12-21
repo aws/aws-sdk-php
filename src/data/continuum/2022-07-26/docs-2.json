@@ -373,6 +373,7 @@
     "BuildRepositoryName": {
       "base": "<p>Workspace-safe repository name stored in a Build source manifest.</p>",
       "refs": {
+        "CodeSourceRepository$workspaceName": "<p>The Build workspace directory used in workspace-qualified code paths.</p>",
         "PatchBody$repositoryName": "<p>The repository Name.</p>"
       }
     },
@@ -432,6 +433,27 @@
         "CodeConfigurationDetails$latestScan": "<p>The latest Scan.</p>",
         "CodeScanSummaries$member": null,
         "CreateCodeScanOutput$scan": "<p>The scan.</p>"
+      }
+    },
+    "CodeSourceRepository": {
+      "base": "<p>The historical code source selected for a finding or issue. This is provenance, not the environment's current configuration. The referenced integration may have been removed.</p>",
+      "refs": {
+        "FindingSummary$sourceRepository": "<p>The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.</p>",
+        "GetCodeFindingOutput$sourceRepository": "<p>The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.</p>",
+        "GetCodeIssueOutput$sourceRepository": "<p>The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.</p>",
+        "IssueSummary$sourceRepository": "<p>The historical repository or archive this item came from. Absent when source lineage is not yet pinned, or when older records cannot be resolved. Absence means unknown, not the currently configured repository. An issue carries its primary finding's source; all sourced members must have compatible repository provenance.</p>"
+      }
+    },
+    "CodeSourceRepositoryName": {
+      "base": "<p>The provider repository path, or the logical normalized S3 archive name. The service validates provider-specific syntax. Not a URL or file path.</p>",
+      "refs": {
+        "CodeSourceRepository$repository": "<p>GitHub owner/repo, GitLab full project path, or S3 logical archive name.</p>"
+      }
+    },
+    "CodeSourceRepositoryProvider": {
+      "base": "<p>The provider that supplied the historical code source.</p>",
+      "refs": {
+        "CodeSourceRepository$provider": "<p>The provider that supplied this repository.</p>"
       }
     },
     "CollectorArn": {
@@ -524,7 +546,7 @@
       "base": "<p>A condition value, from 1 to 256 characters.</p>",
       "refs": {
         "ConditionStringSet$member": null,
-        "ConditionValue$stringValue": "<p>A single value, for the EQUALS and NOT_EQUALS operators.</p>"
+        "ConditionValue$stringValue": "<p>A single string value. No signal accepts it, so a condition that sets <code>stringValue</code> returns <code>ValidationException</code>. For one severity, use <code>severity</code>.</p>"
       }
     },
     "ConditionStringSet": {
@@ -534,7 +556,7 @@
       }
     },
     "ConditionValue": {
-      "base": "<p>The value of a condition. Specify exactly one member, matching the signal and operator: <code>packageIdentity</code> for PACKAGE_IDENTITY with MATCHES, <code>severity</code> for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, <code>stringValue</code> for EQUALS or NOT_EQUALS, and <code>stringSet</code> for IN.</p>",
+      "base": "<p>The value of a condition. Specify exactly one member, matching the signal and operator: <code>packageIdentity</code> for PACKAGE_IDENTITY with MATCHES, <code>severity</code> for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, and <code>stringSet</code> for INSPECTOR_SEVERITY with IN. No signal takes <code>stringValue</code>.</p>",
       "refs": {
         "Condition$value": "<p>The value to compare the signal with. Omit it for the PRESENT operator, which takes no value.</p>"
       }
@@ -766,6 +788,7 @@
     "DeliveryGitCommitSha": {
       "base": null,
       "refs": {
+        "CodeSourceRepository$commitSha": "<p>Optional pinned GitHub or GitLab commit captured from the verified manifest when the finding is pinned or released, then inherited by its issue. Absent for S3 and for older or backfilled records whose manifest has expired or did not record a commit. Read operations never fetch the manifest. The repository can be known even when this member is absent.</p>",
         "GitHubTarget$headSha": "<p>The head Sha.</p>",
         "GitLabTarget$headSha": "<p>The head commit SHA of the merge request. Absent until the merge request is opened.</p>"
       }
@@ -1170,7 +1193,7 @@
       }
     },
     "FindingFilePath": {
-      "base": "<p>A repository-relative path to the file a finding is about.</p>",
+      "base": "<p>The existing code path exactly as reported by the producer. Adding repository labels does not rewrite, normalize, or change this field's bytes or format. Existing scanner paths can already include a workspace root followed by the repository workspace directory; single-repository Builds can omit that directory. Customer-submitted code locations likewise retain their submitted path. Use the additive sourceRepository to identify the repository, not path prefixes. An absent sourceRepository means unknown lineage; it does not change filePath.</p>",
       "refs": {
         "FindingEvidence$file": "<p>The file.</p>",
         "FindingLocation$filePath": "<p>The file Path.</p>",
@@ -1258,11 +1281,11 @@
       }
     },
     "FindingStatus": {
-      "base": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED and NOT_PURSUED are terminal states -- a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that. Clients must tolerate status values added in the future.</p>",
+      "base": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that. Clients must tolerate status values added in the future.</p>",
       "refs": {
-        "CreateCodeFindingOutput$status": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>",
-        "FindingSummary$status": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>",
-        "GetCodeFindingOutput$status": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>"
+        "CreateCodeFindingOutput$status": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>",
+        "FindingSummary$status": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>",
+        "GetCodeFindingOutput$status": "<p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.</p>"
       }
     },
     "FindingStatusMessage": {
@@ -1473,16 +1496,22 @@
       "base": "<p>Output for <code>GetVulnerability</code>.</p>",
       "refs": {}
     },
+    "GitHubAccessToken": {
+      "base": "<p>A fine-grained personal access token that an owner of a GitHub organization created. Write-only; not stored or returned.</p>",
+      "refs": {
+        "GitHubConfiguration$accessToken": "<p>A GitHub access token used to establish the integration in place of <code>authorization</code>. Set exactly one of <code>authorization</code> and <code>accessToken</code>. Requires <code>organizationName</code>. Write-only; not stored or returned after creation.</p> <p>Use a fine-grained personal access token that an owner of the GitHub organization created, with read access to Organization Administration. The Continuum GitHub App must be installed on the organization.</p>"
+      }
+    },
     "GitHubAuthorizationConfiguration": {
       "base": "<p>Write-only OAuth credentials used to authorize a GitHub.com integration. Not stored or returned after creation.</p>",
       "refs": {
-        "GitHubConfiguration$authorization": "<p>OAuth authorization used to establish the integration. Required on create; not returned on read operations.</p>"
+        "GitHubConfiguration$authorization": "<p>OAuth authorization used to establish the integration. Optional when <code>accessToken</code> is set. Set exactly one of <code>authorization</code> and <code>accessToken</code>. Not returned on read operations.</p>"
       }
     },
     "GitHubConfiguration": {
-      "base": "<p>Configuration for a GitHub.com integration using the OAuth authorization code flow.</p>",
+      "base": "<p>Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization code or an organization owner's access token.</p>",
       "refs": {
-        "ProviderConfiguration$github": "<p>Configuration for a GitHub.com integration using the OAuth authorization code flow.</p>"
+        "ProviderConfiguration$github": "<p>Configuration for a GitHub.com integration. Authorize it with either an OAuth authorization code or an organization owner's access token.</p>"
       }
     },
     "GitHubDetails": {
@@ -1608,6 +1637,7 @@
     "IntegrationId": {
       "base": "<p>Unique identifier of a Continuum integration.</p>",
       "refs": {
+        "CodeSourceRepository$integrationId": "<p>The integration that supplied this repository when its source was pinned.</p>",
         "CreateIntegrationOutput$integrationId": "<p>Unique identifier of a Continuum integration.</p>",
         "DeleteIntegrationInput$integrationId": "<p>The identifier of the integration.</p>",
         "EnvironmentRepositorySource$integrationId": "<p>Integration that provides the selected repository.</p>",
@@ -3661,6 +3691,7 @@
     "RepositoryBranch": {
       "base": "<p>A repository branch name.</p>",
       "refs": {
+        "CodeSourceRepository$branch": "<p>Optional pinned GitHub or GitLab branch captured with the finding's source. Absent for S3 and for older or backfilled records whose manifest has expired or did not record a branch. Read operations never fetch the manifest.</p>",
         "EnvironmentRepositorySource$defaultBranch": "<p>The default Branch.</p>"
       }
     },

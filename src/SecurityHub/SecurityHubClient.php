@@ -763,6 +763,54 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createMembers(array{AccountDetails?: list<array{AccountId?: string, Email?: string, ...}>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createMembersAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createMembersAsync(array{AccountDetails?: list<array{AccountId?: string, Email?: string, ...}>, ...} $args = [])
+ * @method \Aws\Result createProviderDeployment(array $args = [])
+ * @phpstan-method \Aws\Result createProviderDeployment(array{
+ *     TenantId?: string,
+ *     CapabilityId?: string,
+ *     DeploymentTargets?: array{TargetType?: 'ALL_ACCOUNTS'|'ORGANIZATIONAL_UNITS', OrganizationalUnitIds?: list<string>, ...},
+ *     TargetRegions?: list<string>,
+ *     DeploymentParameters?: list<array{Key?: string, Value?: string, ...}>,
+ *     AutoDeploymentMode?: 'DISABLED'|'ENABLED',
+ *     InvokerRoleArn?: string,
+ *     CrossAccountRoleArns?: list<string>,
+ *     ClientToken?: string,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createProviderDeploymentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createProviderDeploymentAsync(array{
+ *     TenantId?: string,
+ *     CapabilityId?: string,
+ *     DeploymentTargets?: array{TargetType?: 'ALL_ACCOUNTS'|'ORGANIZATIONAL_UNITS', OrganizationalUnitIds?: list<string>, ...},
+ *     TargetRegions?: list<string>,
+ *     DeploymentParameters?: list<array{Key?: string, Value?: string, ...}>,
+ *     AutoDeploymentMode?: 'DISABLED'|'ENABLED',
+ *     InvokerRoleArn?: string,
+ *     CrossAccountRoleArns?: list<string>,
+ *     ClientToken?: string,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createProviderTenant(array $args = [])
+ * @phpstan-method \Aws\Result createProviderTenant(array{
+ *     ProductId?: string,
+ *     TenantData?: list<array{Key?: string, Value?: string, ...}>,
+ *     KmsEncryptionKeyId?: string,
+ *     EncryptionKeyType?: 'AWS_OWNED_KEY'|'CUSTOMER_MANAGED_KEY',
+ *     ClientToken?: string,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createProviderTenantAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createProviderTenantAsync(array{
+ *     ProductId?: string,
+ *     TenantData?: list<array{Key?: string, Value?: string, ...}>,
+ *     KmsEncryptionKeyId?: string,
+ *     EncryptionKeyType?: 'AWS_OWNED_KEY'|'CUSTOMER_MANAGED_KEY',
+ *     ClientToken?: string,
+ *     Tags?: array<string, string>,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createTicketV2(array $args = [])
  * @phpstan-method \Aws\Result createTicketV2(array{ConnectorId?: string, FindingMetadataUid?: string, ClientToken?: string, Mode?: 'DRYRUN', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise createTicketV2Async(array $args = [])
@@ -811,6 +859,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteMembers(array{AccountIds?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteMembersAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteMembersAsync(array{AccountIds?: list<string>, ...} $args = [])
+ * @method \Aws\Result deleteProviderDeployment(array $args = [])
+ * @phpstan-method \Aws\Result deleteProviderDeployment(array{DeploymentId?: string, ClientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteProviderDeploymentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteProviderDeploymentAsync(array{DeploymentId?: string, ClientToken?: string, ...} $args = [])
+ * @method \Aws\Result deleteProviderTenant(array $args = [])
+ * @phpstan-method \Aws\Result deleteProviderTenant(array{TenantId?: string, ClientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteProviderTenantAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteProviderTenantAsync(array{TenantId?: string, ClientToken?: string, ...} $args = [])
  * @method \Aws\Result describeActionTargets(array $args = [])
  * @phpstan-method \Aws\Result describeActionTargets(array{ActionTargetArns?: list<string>, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeActionTargetsAsync(array $args = [])
@@ -1293,6 +1349,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getMembers(array{AccountIds?: list<string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getMembersAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getMembersAsync(array{AccountIds?: list<string>, ...} $args = [])
+ * @method \Aws\Result getProviderDeployment(array $args = [])
+ * @phpstan-method \Aws\Result getProviderDeployment(array{DeploymentId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getProviderDeploymentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getProviderDeploymentAsync(array{DeploymentId?: string, ...} $args = [])
+ * @method \Aws\Result getProviderTenant(array $args = [])
+ * @phpstan-method \Aws\Result getProviderTenant(array{TenantId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getProviderTenantAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getProviderTenantAsync(array{TenantId?: string, ...} $args = [])
  * @method \Aws\Result getRecommendedPolicyV2(array $args = [])
  * @phpstan-method \Aws\Result getRecommendedPolicyV2(array{MetadataUid?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getRecommendedPolicyV2Async(array $args = [])
@@ -1585,6 +1649,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listOrganizationAdminAccounts(array{MaxResults?: int, NextToken?: string, Feature?: 'SecurityHub'|'SecurityHubV2', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listOrganizationAdminAccountsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listOrganizationAdminAccountsAsync(array{MaxResults?: int, NextToken?: string, Feature?: 'SecurityHub'|'SecurityHubV2', ...} $args = [])
+ * @method \Aws\Result listProviderDeployments(array $args = [])
+ * @phpstan-method \Aws\Result listProviderDeployments(array{TenantId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listProviderDeploymentsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listProviderDeploymentsAsync(array{TenantId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listProviderTenants(array $args = [])
+ * @phpstan-method \Aws\Result listProviderTenants(array{ProductId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listProviderTenantsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listProviderTenantsAsync(array{ProductId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listSecurityControlDefinitions(array $args = [])
  * @phpstan-method \Aws\Result listSecurityControlDefinitions(array{StandardsArn?: string, NextToken?: string, MaxResults?: int, Providers?: list<'AWS'|'Azure'|'GCP'>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listSecurityControlDefinitionsAsync(array $args = [])
@@ -1597,6 +1669,26 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listTagsForResource(array{ResourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listTagsForResourceAsync(array{ResourceArn?: string, ...} $args = [])
+ * @method \Aws\Result putProviderParameters(array $args = [])
+ * @phpstan-method \Aws\Result putProviderParameters(array{
+ *     MessageId?: string,
+ *     CustomerAccountId?: string,
+ *     ProvisioningStatus?: 'ACKNOWLEDGED'|'COMPLETED'|'FAILED'|'IN_PROGRESS',
+ *     FailedReason?: string,
+ *     ProviderParameters?: list<array{Key?: string, Value?: string, ...}>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putProviderParametersAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putProviderParametersAsync(array{
+ *     MessageId?: string,
+ *     CustomerAccountId?: string,
+ *     ProvisioningStatus?: 'ACKNOWLEDGED'|'COMPLETED'|'FAILED'|'IN_PROGRESS',
+ *     FailedReason?: string,
+ *     ProviderParameters?: list<array{Key?: string, Value?: string, ...}>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result registerConnectorV2(array $args = [])
  * @phpstan-method \Aws\Result registerConnectorV2(array{AuthCode?: string, AuthState?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise registerConnectorV2Async(array $args = [])
@@ -1659,6 +1751,10 @@ use Aws\AwsClient;
  *     ClientToken?: string,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result startProviderDeployment(array $args = [])
+ * @phpstan-method \Aws\Result startProviderDeployment(array{DeploymentId?: string, ClientToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise startProviderDeploymentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise startProviderDeploymentAsync(array{DeploymentId?: string, ClientToken?: string, ...} $args = [])
  * @method \Aws\Result tagResource(array $args = [])
  * @phpstan-method \Aws\Result tagResource(array{ResourceArn?: string, Tags?: array<string, string>, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise tagResourceAsync(array $args = [])
@@ -2291,6 +2387,46 @@ use Aws\AwsClient;
  *         StatusMessage?: string,
  *         ...,
  *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateProviderDeployment(array $args = [])
+ * @phpstan-method \Aws\Result updateProviderDeployment(array{
+ *     DeploymentId?: string,
+ *     DeploymentTargets?: array{TargetType?: 'ALL_ACCOUNTS'|'ORGANIZATIONAL_UNITS', OrganizationalUnitIds?: list<string>, ...},
+ *     TargetRegions?: list<string>,
+ *     DeploymentParameters?: list<array{Key?: string, Value?: string, ...}>,
+ *     AutoDeploymentMode?: 'DISABLED'|'ENABLED',
+ *     InvokerRoleArn?: string,
+ *     CrossAccountRoleArns?: list<string>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateProviderDeploymentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateProviderDeploymentAsync(array{
+ *     DeploymentId?: string,
+ *     DeploymentTargets?: array{TargetType?: 'ALL_ACCOUNTS'|'ORGANIZATIONAL_UNITS', OrganizationalUnitIds?: list<string>, ...},
+ *     TargetRegions?: list<string>,
+ *     DeploymentParameters?: list<array{Key?: string, Value?: string, ...}>,
+ *     AutoDeploymentMode?: 'DISABLED'|'ENABLED',
+ *     InvokerRoleArn?: string,
+ *     CrossAccountRoleArns?: list<string>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateProviderTenant(array $args = [])
+ * @phpstan-method \Aws\Result updateProviderTenant(array{
+ *     TenantId?: string,
+ *     KmsEncryptionKeyId?: string,
+ *     EncryptionKeyType?: 'AWS_OWNED_KEY'|'CUSTOMER_MANAGED_KEY',
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateProviderTenantAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateProviderTenantAsync(array{
+ *     TenantId?: string,
+ *     KmsEncryptionKeyId?: string,
+ *     EncryptionKeyType?: 'AWS_OWNED_KEY'|'CUSTOMER_MANAGED_KEY',
+ *     ClientToken?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateSecurityControl(array $args = [])

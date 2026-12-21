@@ -801,7 +801,7 @@
       }
     },
     "DefaultRunSetting": {
-      "base": "<p>Shared configuration applied to all runs in a batch. Fields specified in a per-run <code>InlineSetting</code> entry override the corresponding fields in this object for that run. The <code>parameters</code> and <code>runTags</code> fields are merged rather than replaced — run-specific values take precedence when keys overlap.</p>",
+      "base": "<p>Shared configuration applied to all runs in a batch. Fields specified in a per-run <code>InlineSetting</code> entry override the corresponding fields in this object for that run. The <code>parameters</code> and <code>runTags</code> fields are merged rather than replaced — run-specific values take precedence when keys overlap. An entry that specifies <code>parametersUri</code> doesn't use the <code>parameters</code> of this object.</p>",
       "refs": {
         "GetBatchResponse$defaultRunSetting": "<p>The shared configuration applied to all runs in the batch. See <code>DefaultRunSetting</code>.</p>",
         "StartRunBatchRequest$defaultRunSetting": "<p>Shared configuration applied to all runs in the batch. See <code>DefaultRunSetting</code>.</p>"
@@ -3054,13 +3054,14 @@
       "refs": {
         "DefaultRunSetting$parameters": "<p>Workflow parameter names and values shared across all runs. Merged with per-run parameters; run-specific values take precedence when keys overlap. Can be overridden per run.</p>",
         "GetRunResponse$parameters": "<p>The run's parameters.</p>",
-        "InlineSetting$parameters": "<p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap.</p>",
+        "InlineSetting$parameters": "<p>Per-run workflow parameters. Merged with <code>defaultRunSetting.parameters</code>; values in this object take precedence when keys overlap. If this entry specifies <code>parametersUri</code>, the run doesn't use <code>defaultRunSetting.parameters</code>.</p>",
         "StartRunRequest$parameters": "<p>Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation. To supply the parameters in a file in S3 instead, use <code>parametersUri</code>. Specify either <code>parameters</code> or <code>parametersUri</code>, not both.</p>"
       }
     },
     "RunParametersUri": {
       "base": null,
       "refs": {
+        "InlineSetting$parametersUri": "<p>The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either <code>parameters</code> or <code>parametersUri</code> for this run, not both. If you specify both, only this run fails. When you specify <code>parametersUri</code>, the run uses only this file and doesn't use <code>defaultRunSetting.parameters</code>.</p> <p>Amazon Web Services HealthOmics validates this file in the same way that it validates the <code>parametersUri</code> field of <code>StartRun</code>. If the file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. To fix the file, check <code>failureReason</code> and <code>statusMessage</code> in the <code>GetRun</code> response, correct the file, and start the run again. For more information about permissions, limits, and other requirements, see <a href=\"https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html\">Amazon Web Services HealthOmics run inputs</a> and <a href=\"https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html\">Amazon Web Services HealthOmics service quotas</a> in the Amazon Web Services HealthOmics User Guide.</p>",
         "StartRunRequest$parametersUri": "<p>The S3 URI of a JSON file that contains the run parameters. Use this field instead of <code>parameters</code> when your parameters are too large for the request. Specify either <code>parameters</code> or <code>parametersUri</code>, not both.</p> <p>Amazon Web Services HealthOmics validates the file after <code>StartRun</code> returns. If the file isn't valid, Amazon Web Services HealthOmics fails the run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. For more information about permissions, limits, and other requirements, see <a href=\"https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html\">Amazon Web Services HealthOmics run inputs</a> and <a href=\"https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html\">Amazon Web Services HealthOmics service quotas</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>"
       }
     },
@@ -3091,7 +3092,13 @@
     "RunResourceDigests": {
       "base": null,
       "refs": {
-        "GetRunResponse$resourceDigests": "<p>The run's resource digests.</p>"
+        "GetRunResponse$resourceDigests": "<p>The run's resource digests.</p> <p>For a run that you started with <code>parametersUri</code>, <code>GetRun</code> returns either <code>resourceDigests</code> or <code>resourceDigestsUri</code>, never both. If the digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>. If the file is larger, or Amazon Web Services HealthOmics can't read it, <code>GetRun</code> returns <code>resourceDigestsUri</code> and omits <code>resourceDigests</code>.</p> <p>While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file. For more information, see <code>resourceDigestsUri</code>.</p>"
+      }
+    },
+    "RunResourceDigestsPresignedUrl": {
+      "base": null,
+      "refs": {
+        "GetRunResponse$resourceDigestsUri": "<p>For a run that you started with <code>parametersUri</code>, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of the run. The file is one JSON object that maps each input URI to its digest, in the same form as <code>resourceDigests</code>. The digest of an S3 object starts with <code>etag:</code>, the digest of a container image starts with <code>sha256:</code>, and the value for an <code>omics://</code> URI is <code>ACTIVE</code>.</p> <p>When <code>GetRun</code> returns this field, it omits <code>resourceDigests</code>. <code>GetRun</code> omits this field when any of the following is true:</p> <ul> <li> <p>You did not start the run with <code>parametersUri</code>.</p> </li> <li> <p>The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, <code>GetRun</code> returns all of its digests in <code>resourceDigests</code>.</p> </li> <li> <p>Amazon Web Services HealthOmics is still validating the parameters, or validation failed.</p> </li> <li> <p>The run started before this field was available.</p> </li> <li> <p>Amazon Web Services HealthOmics could not record the file or create the URL.</p> </li> </ul> <p>In the last three cases, <code>resourceDigests</code> contains only the digests of container images and of the <code>engineConfig</code> file.</p> <p>The presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential. You must not share or log it, because anyone who has it can read the file.</p>"
       }
     },
     "RunRetentionMode": {

@@ -1,7 +1,0 @@
-[
-    {
-        "type": "bugfix",
-        "category": "Api",
-        "description": "RestXmlSerializer no longer turns literal \"\\r\" and \"\\n\" sequences in request values into carriage return and line feed characters. Line break characters in values (CR, LF, NEL and U+2028) are now written as numeric character references. Values that relied on a literal `\\n` or `\\r` being sent as a line break will now be sent as written."
-    }
-]

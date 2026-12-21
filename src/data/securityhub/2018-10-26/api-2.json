@@ -425,6 +425,41 @@
         {"shape":"AccessDeniedException"}
       ]
     },
+    "CreateProviderDeployment":{
+      "name":"CreateProviderDeployment",
+      "http":{
+        "method":"POST",
+        "requestUri":"/providerdeployments",
+        "responseCode":201
+      },
+      "input":{"shape":"CreateProviderDeploymentRequest"},
+      "output":{"shape":"CreateProviderDeploymentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "CreateProviderTenant":{
+      "name":"CreateProviderTenant",
+      "http":{
+        "method":"POST",
+        "requestUri":"/providertenants",
+        "responseCode":201
+      },
+      "input":{"shape":"CreateProviderTenantRequest"},
+      "output":{"shape":"CreateProviderTenantResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
     "CreateTicketV2":{
       "name":"CreateTicketV2",
       "http":{
@@ -622,6 +657,41 @@
         {"shape":"InvalidAccessException"},
         {"shape":"LimitExceededException"},
         {"shape":"ResourceNotFoundException"}
+      ]
+    },
+    "DeleteProviderDeployment":{
+      "name":"DeleteProviderDeployment",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/providerdeployments/{DeploymentId}",
+        "responseCode":202
+      },
+      "input":{"shape":"DeleteProviderDeploymentRequest"},
+      "output":{"shape":"DeleteProviderDeploymentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "DeleteProviderTenant":{
+      "name":"DeleteProviderTenant",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/providertenants/{TenantId}"
+      },
+      "input":{"shape":"DeleteProviderTenantRequest"},
+      "output":{"shape":"DeleteProviderTenantResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
       ]
     },
     "DescribeActionTargets":{
@@ -1302,6 +1372,41 @@
         {"shape":"ResourceNotFoundException"}
       ]
     },
+    "GetProviderDeployment":{
+      "name":"GetProviderDeployment",
+      "http":{
+        "method":"GET",
+        "requestUri":"/providerdeployments/{DeploymentId}"
+      },
+      "input":{"shape":"GetProviderDeploymentRequest"},
+      "output":{"shape":"GetProviderDeploymentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "GetProviderTenant":{
+      "name":"GetProviderTenant",
+      "http":{
+        "method":"GET",
+        "requestUri":"/providertenants/{TenantId}"
+      },
+      "input":{"shape":"GetProviderTenantRequest"},
+      "output":{"shape":"GetProviderTenantResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
     "GetRecommendedPolicyV2":{
       "name":"GetRecommendedPolicyV2",
       "http":{
@@ -1717,6 +1822,38 @@
         {"shape":"LimitExceededException"}
       ]
     },
+    "ListProviderDeployments":{
+      "name":"ListProviderDeployments",
+      "http":{
+        "method":"GET",
+        "requestUri":"/providerdeployments"
+      },
+      "input":{"shape":"ListProviderDeploymentsRequest"},
+      "output":{"shape":"ListProviderDeploymentsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
+    "ListProviderTenants":{
+      "name":"ListProviderTenants",
+      "http":{
+        "method":"GET",
+        "requestUri":"/providertenants"
+      },
+      "input":{"shape":"ListProviderTenantsRequest"},
+      "output":{"shape":"ListProviderTenantsResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ],
+      "readonly":true
+    },
     "ListSecurityControlDefinitions":{
       "name":"ListSecurityControlDefinitions",
       "http":{
@@ -1759,6 +1896,22 @@
         {"shape":"InternalException"},
         {"shape":"InvalidInputException"},
         {"shape":"ResourceNotFoundException"}
+      ]
+    },
+    "PutProviderParameters":{
+      "name":"PutProviderParameters",
+      "http":{
+        "method":"POST",
+        "requestUri":"/providerparameters/{MessageId}"
+      },
+      "input":{"shape":"PutProviderParametersRequest"},
+      "output":{"shape":"PutProviderParametersResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
       ]
     },
     "RegisterConnectorV2":{
@@ -1830,6 +1983,24 @@
         {"shape":"ServiceQuotaExceededException"},
         {"shape":"ThrottlingException"},
         {"shape":"ValidationException"}
+      ]
+    },
+    "StartProviderDeployment":{
+      "name":"StartProviderDeployment",
+      "http":{
+        "method":"POST",
+        "requestUri":"/providerdeployments/{DeploymentId}/start",
+        "responseCode":202
+      },
+      "input":{"shape":"StartProviderDeploymentRequest"},
+      "output":{"shape":"StartProviderDeploymentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
       ]
     },
     "TagResource":{
@@ -2028,6 +2199,40 @@
         {"shape":"AccessDeniedException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"ResourceConflictException"}
+      ]
+    },
+    "UpdateProviderDeployment":{
+      "name":"UpdateProviderDeployment",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/providerdeployments/{DeploymentId}"
+      },
+      "input":{"shape":"UpdateProviderDeploymentRequest"},
+      "output":{"shape":"UpdateProviderDeploymentResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
+      ]
+    },
+    "UpdateProviderTenant":{
+      "name":"UpdateProviderTenant",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/providertenants/{TenantId}"
+      },
+      "input":{"shape":"UpdateProviderTenantRequest"},
+      "output":{"shape":"UpdateProviderTenantResponse"},
+      "errors":[
+        {"shape":"ValidationException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ConflictException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServerException"}
       ]
     },
     "UpdateSecurityControl":{
@@ -2409,6 +2614,51 @@
         "INHERITED",
         "APPLIED"
       ]
+    },
+    "AutoDeploymentMode":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "AutoDeploymentOrganizationalUnitId":{
+      "type":"string",
+      "max":68,
+      "min":1,
+      "pattern":"^(ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}|r-[a-z0-9]{4,32})$"
+    },
+    "AutoDeploymentOrganizationalUnitIdList":{
+      "type":"list",
+      "member":{"shape":"AutoDeploymentOrganizationalUnitId"},
+      "max":50,
+      "min":1
+    },
+    "AutoDeploymentRegion":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
+    "AutoDeploymentRegionList":{
+      "type":"list",
+      "member":{"shape":"AutoDeploymentRegion"},
+      "max":50,
+      "min":1
+    },
+    "AutoDeploymentResourceArn":{
+      "type":"string",
+      "max":2048,
+      "min":20
+    },
+    "AutoDeploymentResourceId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"^[a-z0-9]{1,64}$"
+    },
+    "AutoDeploymentStatusReason":{
+      "type":"string",
+      "max":1024
     },
     "AutoEnableStandards":{
       "type":"string",
@@ -8523,6 +8773,17 @@
         "Status":{"shape":"ExportStatus"}
       }
     },
+    "CapabilityId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"^[A-Z][A-Z0-9_]*$"
+    },
+    "CapabilityVersion":{
+      "type":"string",
+      "max":64,
+      "min":1
+    },
     "CategoryList":{
       "type":"list",
       "member":{"shape":"NonEmptyString"}
@@ -9054,6 +9315,111 @@
         "UnprocessedAccounts":{"shape":"ResultList"}
       }
     },
+    "CreateProviderDeploymentRequest":{
+      "type":"structure",
+      "required":[
+        "TenantId",
+        "CapabilityId",
+        "DeploymentTargets",
+        "TargetRegions",
+        "InvokerRoleArn"
+      ],
+      "members":{
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "CapabilityId":{"shape":"CapabilityId"},
+        "DeploymentTargets":{"shape":"DeploymentTargets"},
+        "TargetRegions":{"shape":"AutoDeploymentRegionList"},
+        "DeploymentParameters":{"shape":"DeploymentParameterList"},
+        "AutoDeploymentMode":{"shape":"AutoDeploymentMode"},
+        "InvokerRoleArn":{"shape":"IamRoleArn"},
+        "CrossAccountRoleArns":{"shape":"CrossAccountRoleArnList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        },
+        "Tags":{"shape":"TagMap"}
+      }
+    },
+    "CreateProviderDeploymentResponse":{
+      "type":"structure",
+      "required":[
+        "DeploymentId",
+        "DeploymentArn",
+        "TenantId",
+        "ProductId",
+        "CapabilityId",
+        "CapabilityVersion",
+        "DeploymentTargets",
+        "TargetRegions",
+        "DeploymentParameters",
+        "AutoDeploymentMode",
+        "InvokerRoleArn",
+        "DeploymentStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "DeploymentId":{"shape":"AutoDeploymentResourceId"},
+        "DeploymentArn":{"shape":"AutoDeploymentResourceArn"},
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "ProductId":{"shape":"ProductId"},
+        "CapabilityId":{"shape":"CapabilityId"},
+        "CapabilityVersion":{"shape":"CapabilityVersion"},
+        "DeploymentTargets":{"shape":"DeploymentTargets"},
+        "TargetRegions":{"shape":"AutoDeploymentRegionList"},
+        "DeploymentParameters":{"shape":"DeploymentParameterList"},
+        "AutoDeploymentMode":{"shape":"AutoDeploymentMode"},
+        "InvokerRoleArn":{"shape":"IamRoleArn"},
+        "CrossAccountRoleArns":{"shape":"CrossAccountRoleArnList"},
+        "DeploymentStatus":{"shape":"DeploymentStatus"},
+        "DeploymentStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "DeploymentResourceArn":{"shape":"DeploymentResourceArn"},
+        "DeploymentRequestToken":{"shape":"NonEmptyString"},
+        "StartedAt":{"shape":"Timestamp"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "CreateProviderTenantRequest":{
+      "type":"structure",
+      "required":["ProductId"],
+      "members":{
+        "ProductId":{"shape":"ProductId"},
+        "TenantData":{"shape":"TenantDataList"},
+        "KmsEncryptionKeyId":{"shape":"KmsEncryptionKeyId"},
+        "EncryptionKeyType":{"shape":"EncryptionKeyType"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        },
+        "Tags":{"shape":"TagMap"}
+      }
+    },
+    "CreateProviderTenantResponse":{
+      "type":"structure",
+      "required":[
+        "TenantId",
+        "TenantArn",
+        "ProductId",
+        "TenantData",
+        "EncryptionKeyType",
+        "TenantStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "TenantArn":{"shape":"AutoDeploymentResourceArn"},
+        "ProductId":{"shape":"ProductId"},
+        "TenantData":{"shape":"TenantDataList"},
+        "EncryptionKeyType":{"shape":"EncryptionKeyType"},
+        "KmsEncryptionKeyArn":{"shape":"KmsKeyArn"},
+        "TenantStatus":{"shape":"TenantStatus"},
+        "TenantStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
     "CreateTicketV2Request":{
       "type":"structure",
       "required":[
@@ -9116,6 +9482,11 @@
       "type":"integer",
       "max":50,
       "min":1
+    },
+    "CrossAccountRoleArnList":{
+      "type":"list",
+      "member":{"shape":"IamRoleArn"},
+      "max":1
     },
     "CspmConnectorProviderName":{
       "type":"string",
@@ -9223,6 +9594,12 @@
         "Detections":{"shape":"CustomDataIdentifiersDetectionsList"},
         "TotalCount":{"shape":"Long"}
       }
+    },
+    "CustomerAccountId":{
+      "type":"string",
+      "max":12,
+      "min":12,
+      "pattern":"^[0-9]{12}$"
     },
     "CustomizableProperties":{
       "type":"list",
@@ -9447,6 +9824,122 @@
       "type":"structure",
       "members":{
         "UnprocessedAccounts":{"shape":"ResultList"}
+      }
+    },
+    "DeleteProviderDeploymentRequest":{
+      "type":"structure",
+      "required":["DeploymentId"],
+      "members":{
+        "DeploymentId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"uri",
+          "locationName":"DeploymentId"
+        },
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true,
+          "location":"querystring",
+          "locationName":"ClientToken"
+        }
+      }
+    },
+    "DeleteProviderDeploymentResponse":{
+      "type":"structure",
+      "required":[
+        "DeploymentId",
+        "DeploymentArn",
+        "DeploymentStatus"
+      ],
+      "members":{
+        "DeploymentId":{"shape":"AutoDeploymentResourceId"},
+        "DeploymentArn":{"shape":"AutoDeploymentResourceArn"},
+        "DeploymentStatus":{"shape":"DeploymentStatus"},
+        "DeploymentStatusReason":{"shape":"AutoDeploymentStatusReason"}
+      }
+    },
+    "DeleteProviderTenantRequest":{
+      "type":"structure",
+      "required":["TenantId"],
+      "members":{
+        "TenantId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"uri",
+          "locationName":"TenantId"
+        },
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true,
+          "location":"querystring",
+          "locationName":"ClientToken"
+        }
+      }
+    },
+    "DeleteProviderTenantResponse":{
+      "type":"structure",
+      "required":[
+        "TenantId",
+        "TenantArn",
+        "TenantStatus"
+      ],
+      "members":{
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "TenantArn":{"shape":"AutoDeploymentResourceArn"},
+        "TenantStatus":{"shape":"TenantStatus"},
+        "TenantStatusReason":{"shape":"AutoDeploymentStatusReason"}
+      }
+    },
+    "DeploymentParameter":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Value"
+      ],
+      "members":{
+        "Key":{"shape":"KeyValuePairKey"},
+        "Value":{"shape":"KeyValuePairValue"}
+      }
+    },
+    "DeploymentParameterList":{
+      "type":"list",
+      "member":{"shape":"DeploymentParameter"},
+      "max":100
+    },
+    "DeploymentResourceArn":{
+      "type":"string",
+      "max":2048,
+      "min":20
+    },
+    "DeploymentStatus":{
+      "type":"string",
+      "enum":[
+        "CAPABILITY_PROVISIONING_IN_PROGRESS",
+        "CAPABILITY_PROVISIONING_COMPLETED",
+        "CAPABILITY_PROVISIONING_FAILED",
+        "PENDING_DEPLOYMENT",
+        "DEPLOYING",
+        "DEPLOY_FAILED",
+        "DEPLOYED",
+        "DELETING",
+        "DELETE_FAILED",
+        "DELETED"
+      ]
+    },
+    "DeploymentTargetType":{
+      "type":"string",
+      "enum":[
+        "ALL_ACCOUNTS",
+        "ORGANIZATIONAL_UNITS"
+      ]
+    },
+    "DeploymentTargets":{
+      "type":"structure",
+      "required":[
+        "TargetType",
+        "OrganizationalUnitIds"
+      ],
+      "members":{
+        "TargetType":{"shape":"DeploymentTargetType"},
+        "OrganizationalUnitIds":{"shape":"AutoDeploymentOrganizationalUnitIdList"}
       }
     },
     "DescribeActionTargetsRequest":{
@@ -9823,6 +10316,13 @@
         "FAILED_TO_DELETE"
       ]
     },
+    "EncryptionKeyType":{
+      "type":"string",
+      "enum":[
+        "CUSTOMER_MANAGED_KEY",
+        "AWS_OWNED_KEY"
+      ]
+    },
     "EnumConfigurationOptions":{
       "type":"structure",
       "members":{
@@ -9975,6 +10475,10 @@
       "members":{
         "ConnectorArn":{"shape":"NonEmptyString"}
       }
+    },
+    "FailedReason":{
+      "type":"string",
+      "max":1024
     },
     "FeatureDetail":{
       "type":"structure",
@@ -10868,6 +11372,93 @@
         "UnprocessedAccounts":{"shape":"ResultList"}
       }
     },
+    "GetProviderDeploymentRequest":{
+      "type":"structure",
+      "required":["DeploymentId"],
+      "members":{
+        "DeploymentId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"uri",
+          "locationName":"DeploymentId"
+        }
+      }
+    },
+    "GetProviderDeploymentResponse":{
+      "type":"structure",
+      "required":[
+        "DeploymentId",
+        "DeploymentArn",
+        "TenantId",
+        "ProductId",
+        "CapabilityId",
+        "CapabilityVersion",
+        "DeploymentTargets",
+        "TargetRegions",
+        "DeploymentParameters",
+        "AutoDeploymentMode",
+        "InvokerRoleArn",
+        "DeploymentStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "DeploymentId":{"shape":"AutoDeploymentResourceId"},
+        "DeploymentArn":{"shape":"AutoDeploymentResourceArn"},
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "ProductId":{"shape":"ProductId"},
+        "CapabilityId":{"shape":"CapabilityId"},
+        "CapabilityVersion":{"shape":"CapabilityVersion"},
+        "DeploymentTargets":{"shape":"DeploymentTargets"},
+        "TargetRegions":{"shape":"AutoDeploymentRegionList"},
+        "DeploymentParameters":{"shape":"DeploymentParameterList"},
+        "AutoDeploymentMode":{"shape":"AutoDeploymentMode"},
+        "InvokerRoleArn":{"shape":"IamRoleArn"},
+        "CrossAccountRoleArns":{"shape":"CrossAccountRoleArnList"},
+        "DeploymentStatus":{"shape":"DeploymentStatus"},
+        "DeploymentStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "DeploymentResourceArn":{"shape":"DeploymentResourceArn"},
+        "DeploymentRequestToken":{"shape":"NonEmptyString"},
+        "StartedAt":{"shape":"Timestamp"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "GetProviderTenantRequest":{
+      "type":"structure",
+      "required":["TenantId"],
+      "members":{
+        "TenantId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"uri",
+          "locationName":"TenantId"
+        }
+      }
+    },
+    "GetProviderTenantResponse":{
+      "type":"structure",
+      "required":[
+        "TenantId",
+        "TenantArn",
+        "ProductId",
+        "TenantData",
+        "EncryptionKeyType",
+        "TenantStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "TenantArn":{"shape":"AutoDeploymentResourceArn"},
+        "ProductId":{"shape":"ProductId"},
+        "TenantData":{"shape":"TenantDataList"},
+        "EncryptionKeyType":{"shape":"EncryptionKeyType"},
+        "KmsEncryptionKeyArn":{"shape":"KmsKeyArn"},
+        "TenantStatus":{"shape":"TenantStatus"},
+        "TenantStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
     "GetRecommendedPolicyV2Request":{
       "type":"structure",
       "required":["MetadataUid"],
@@ -11194,6 +11785,11 @@
       "type":"list",
       "member":{"shape":"HealthIssue"}
     },
+    "IamRoleArn":{
+      "type":"string",
+      "max":2048,
+      "min":20
+    },
     "IcmpTypeCode":{
       "type":"structure",
       "members":{
@@ -11460,6 +12056,16 @@
       "max":10,
       "min":0
     },
+    "KeyValuePairKey":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "KeyValuePairValue":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
     "KeywordFilter":{
       "type":"structure",
       "members":{
@@ -11469,6 +12075,17 @@
     "KeywordFilterList":{
       "type":"list",
       "member":{"shape":"KeywordFilter"}
+    },
+    "KmsEncryptionKeyId":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9:/_-]+$"
+    },
+    "KmsKeyArn":{
+      "type":"string",
+      "max":2048,
+      "min":20
     },
     "LimitExceededException":{
       "type":"structure",
@@ -11856,6 +12473,62 @@
         "Feature":{"shape":"SecurityHubFeature"}
       }
     },
+    "ListProviderDeploymentsRequest":{
+      "type":"structure",
+      "members":{
+        "TenantId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"querystring",
+          "locationName":"TenantId"
+        },
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"NextToken"
+        }
+      }
+    },
+    "ListProviderDeploymentsResponse":{
+      "type":"structure",
+      "required":["ProviderDeployments"],
+      "members":{
+        "ProviderDeployments":{"shape":"ProviderDeploymentSummaryList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListProviderTenantsRequest":{
+      "type":"structure",
+      "members":{
+        "ProductId":{
+          "shape":"ProductId",
+          "location":"querystring",
+          "locationName":"ProductId"
+        },
+        "MaxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"MaxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"NextToken"
+        }
+      }
+    },
+    "ListProviderTenantsResponse":{
+      "type":"structure",
+      "required":["ProviderTenants"],
+      "members":{
+        "ProviderTenants":{"shape":"ProviderTenantSummaryList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
     "ListSecurityControlDefinitionsRequest":{
       "type":"structure",
       "members":{
@@ -12035,6 +12708,12 @@
     "MemberList":{
       "type":"list",
       "member":{"shape":"Member"}
+    },
+    "MessageId":{
+      "type":"string",
+      "max":36,
+      "min":36,
+      "pattern":"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
     "MetadataUidList":{
       "type":"list",
@@ -12644,6 +13323,12 @@
         "ProductSubscriptionResourcePolicy":{"shape":"NonEmptyString"}
       }
     },
+    "ProductId":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"^[\\w\\-]+$"
+    },
     "ProductSubscriptionArnList":{
       "type":"list",
       "member":{"shape":"NonEmptyString"}
@@ -12689,6 +13374,38 @@
       },
       "union":true
     },
+    "ProviderDeploymentSummary":{
+      "type":"structure",
+      "required":[
+        "DeploymentId",
+        "DeploymentArn",
+        "TenantId",
+        "ProductId",
+        "CapabilityId",
+        "CapabilityVersion",
+        "DeploymentStatus",
+        "AutoDeploymentMode",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "DeploymentId":{"shape":"AutoDeploymentResourceId"},
+        "DeploymentArn":{"shape":"AutoDeploymentResourceArn"},
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "ProductId":{"shape":"ProductId"},
+        "CapabilityId":{"shape":"CapabilityId"},
+        "CapabilityVersion":{"shape":"CapabilityVersion"},
+        "DeploymentStatus":{"shape":"DeploymentStatus"},
+        "AutoDeploymentMode":{"shape":"AutoDeploymentMode"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"},
+        "StartedAt":{"shape":"Timestamp"}
+      }
+    },
+    "ProviderDeploymentSummaryList":{
+      "type":"list",
+      "member":{"shape":"ProviderDeploymentSummary"}
+    },
     "ProviderDetail":{
       "type":"structure",
       "members":{
@@ -12699,6 +13416,22 @@
       },
       "union":true
     },
+    "ProviderParameter":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Value"
+      ],
+      "members":{
+        "Key":{"shape":"KeyValuePairKey"},
+        "Value":{"shape":"SensitiveKeyValuePairValue"}
+      }
+    },
+    "ProviderParameterList":{
+      "type":"list",
+      "member":{"shape":"ProviderParameter"},
+      "max":100
+    },
     "ProviderSummary":{
       "type":"structure",
       "members":{
@@ -12706,6 +13439,30 @@
         "ConnectorStatus":{"shape":"ConnectorStatus"},
         "ProviderConfiguration":{"shape":"ProviderDetail"}
       }
+    },
+    "ProviderTenantSummary":{
+      "type":"structure",
+      "required":[
+        "TenantId",
+        "TenantArn",
+        "ProductId",
+        "TenantStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "TenantArn":{"shape":"AutoDeploymentResourceArn"},
+        "ProductId":{"shape":"ProductId"},
+        "TenantStatus":{"shape":"TenantStatus"},
+        "TenantStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "ProviderTenantSummaryList":{
+      "type":"list",
+      "member":{"shape":"ProviderTenantSummary"}
     },
     "ProviderUpdateConfiguration":{
       "type":"structure",
@@ -12716,6 +13473,46 @@
         "GCP":{"shape":"GcpUpdateConfiguration"}
       },
       "union":true
+    },
+    "ProvisioningStatus":{
+      "type":"string",
+      "enum":[
+        "ACKNOWLEDGED",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "FAILED"
+      ]
+    },
+    "PutProviderParametersRequest":{
+      "type":"structure",
+      "required":[
+        "MessageId",
+        "CustomerAccountId",
+        "ProvisioningStatus"
+      ],
+      "members":{
+        "MessageId":{
+          "shape":"MessageId",
+          "location":"uri",
+          "locationName":"MessageId"
+        },
+        "CustomerAccountId":{"shape":"CustomerAccountId"},
+        "ProvisioningStatus":{"shape":"ProvisioningStatus"},
+        "FailedReason":{"shape":"FailedReason"},
+        "ProviderParameters":{"shape":"ProviderParameterList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "PutProviderParametersResponse":{
+      "type":"structure",
+      "required":["MessageId"],
+      "members":{
+        "MessageId":{"shape":"MessageId"},
+        "Error":{"shape":"NonEmptyString"}
+      }
     },
     "Range":{
       "type":"structure",
@@ -14111,6 +14908,12 @@
       "type":"list",
       "member":{"shape":"SensitiveDataResult"}
     },
+    "SensitiveKeyValuePairValue":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "sensitive":true
+    },
     "Sequence":{
       "type":"structure",
       "members":{
@@ -14676,6 +15479,61 @@
         "ExportJobId":{"shape":"ExportJobId"}
       }
     },
+    "StartProviderDeploymentRequest":{
+      "type":"structure",
+      "required":["DeploymentId"],
+      "members":{
+        "DeploymentId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"uri",
+          "locationName":"DeploymentId"
+        },
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "StartProviderDeploymentResponse":{
+      "type":"structure",
+      "required":[
+        "DeploymentId",
+        "DeploymentArn",
+        "TenantId",
+        "ProductId",
+        "CapabilityId",
+        "CapabilityVersion",
+        "DeploymentTargets",
+        "TargetRegions",
+        "DeploymentParameters",
+        "AutoDeploymentMode",
+        "InvokerRoleArn",
+        "DeploymentStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "DeploymentId":{"shape":"AutoDeploymentResourceId"},
+        "DeploymentArn":{"shape":"AutoDeploymentResourceArn"},
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "ProductId":{"shape":"ProductId"},
+        "CapabilityId":{"shape":"CapabilityId"},
+        "CapabilityVersion":{"shape":"CapabilityVersion"},
+        "DeploymentTargets":{"shape":"DeploymentTargets"},
+        "TargetRegions":{"shape":"AutoDeploymentRegionList"},
+        "DeploymentParameters":{"shape":"DeploymentParameterList"},
+        "AutoDeploymentMode":{"shape":"AutoDeploymentMode"},
+        "InvokerRoleArn":{"shape":"IamRoleArn"},
+        "CrossAccountRoleArns":{"shape":"CrossAccountRoleArnList"},
+        "DeploymentStatus":{"shape":"DeploymentStatus"},
+        "DeploymentStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "DeploymentResourceArn":{"shape":"DeploymentResourceArn"},
+        "DeploymentRequestToken":{"shape":"NonEmptyString"},
+        "StartedAt":{"shape":"Timestamp"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
     "StatelessCustomActionDefinition":{
       "type":"structure",
       "members":{
@@ -14820,6 +15678,31 @@
         "ACCOUNT",
         "ORGANIZATIONAL_UNIT",
         "ROOT"
+      ]
+    },
+    "TenantDataItem":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Value"
+      ],
+      "members":{
+        "Key":{"shape":"KeyValuePairKey"},
+        "Value":{"shape":"SensitiveKeyValuePairValue"}
+      }
+    },
+    "TenantDataList":{
+      "type":"list",
+      "member":{"shape":"TenantDataItem"},
+      "max":20
+    },
+    "TenantStatus":{
+      "type":"string",
+      "enum":[
+        "PROVIDER_PROVISIONING_IN_PROGRESS",
+        "PROVIDER_PROVISIONING_COMPLETED",
+        "PROVIDER_PROVISIONING_FAILED",
+        "DELETED"
       ]
     },
     "Threat":{
@@ -15253,6 +16136,109 @@
     "UpdateOrganizationConfigurationResponse":{
       "type":"structure",
       "members":{}
+    },
+    "UpdateProviderDeploymentRequest":{
+      "type":"structure",
+      "required":["DeploymentId"],
+      "members":{
+        "DeploymentId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"uri",
+          "locationName":"DeploymentId"
+        },
+        "DeploymentTargets":{"shape":"DeploymentTargets"},
+        "TargetRegions":{"shape":"AutoDeploymentRegionList"},
+        "DeploymentParameters":{"shape":"DeploymentParameterList"},
+        "AutoDeploymentMode":{"shape":"AutoDeploymentMode"},
+        "InvokerRoleArn":{"shape":"IamRoleArn"},
+        "CrossAccountRoleArns":{"shape":"CrossAccountRoleArnList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "UpdateProviderDeploymentResponse":{
+      "type":"structure",
+      "required":[
+        "DeploymentId",
+        "DeploymentArn",
+        "TenantId",
+        "ProductId",
+        "CapabilityId",
+        "CapabilityVersion",
+        "DeploymentTargets",
+        "TargetRegions",
+        "DeploymentParameters",
+        "AutoDeploymentMode",
+        "InvokerRoleArn",
+        "DeploymentStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "DeploymentId":{"shape":"AutoDeploymentResourceId"},
+        "DeploymentArn":{"shape":"AutoDeploymentResourceArn"},
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "ProductId":{"shape":"ProductId"},
+        "CapabilityId":{"shape":"CapabilityId"},
+        "CapabilityVersion":{"shape":"CapabilityVersion"},
+        "DeploymentTargets":{"shape":"DeploymentTargets"},
+        "TargetRegions":{"shape":"AutoDeploymentRegionList"},
+        "DeploymentParameters":{"shape":"DeploymentParameterList"},
+        "AutoDeploymentMode":{"shape":"AutoDeploymentMode"},
+        "InvokerRoleArn":{"shape":"IamRoleArn"},
+        "CrossAccountRoleArns":{"shape":"CrossAccountRoleArnList"},
+        "DeploymentStatus":{"shape":"DeploymentStatus"},
+        "DeploymentStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "DeploymentResourceArn":{"shape":"DeploymentResourceArn"},
+        "DeploymentRequestToken":{"shape":"NonEmptyString"},
+        "StartedAt":{"shape":"Timestamp"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
+    },
+    "UpdateProviderTenantRequest":{
+      "type":"structure",
+      "required":["TenantId"],
+      "members":{
+        "TenantId":{
+          "shape":"AutoDeploymentResourceId",
+          "location":"uri",
+          "locationName":"TenantId"
+        },
+        "KmsEncryptionKeyId":{"shape":"KmsEncryptionKeyId"},
+        "EncryptionKeyType":{"shape":"EncryptionKeyType"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "UpdateProviderTenantResponse":{
+      "type":"structure",
+      "required":[
+        "TenantId",
+        "TenantArn",
+        "ProductId",
+        "TenantData",
+        "EncryptionKeyType",
+        "TenantStatus",
+        "CreatedAt",
+        "UpdatedAt"
+      ],
+      "members":{
+        "TenantId":{"shape":"AutoDeploymentResourceId"},
+        "TenantArn":{"shape":"AutoDeploymentResourceArn"},
+        "ProductId":{"shape":"ProductId"},
+        "TenantData":{"shape":"TenantDataList"},
+        "EncryptionKeyType":{"shape":"EncryptionKeyType"},
+        "KmsEncryptionKeyArn":{"shape":"KmsKeyArn"},
+        "TenantStatus":{"shape":"TenantStatus"},
+        "TenantStatusReason":{"shape":"AutoDeploymentStatusReason"},
+        "CreatedAt":{"shape":"Timestamp"},
+        "UpdatedAt":{"shape":"Timestamp"}
+      }
     },
     "UpdateSecurityControlRequest":{
       "type":"structure",
