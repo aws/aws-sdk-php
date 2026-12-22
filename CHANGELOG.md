@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.415.5 - 2026-12-22
 
 * `Aws\` - Adds native types to closures and arrow functions.
 * `Aws\` - Uses null coalescing in place of isset() ternaries on array keys and variables.
