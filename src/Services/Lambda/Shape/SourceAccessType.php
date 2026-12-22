@@ -109,9 +109,6 @@ final class SourceAccessType implements EnumInterface
      * Known values are cached as singletons.
      * Unknown values create a fresh instance
      * for forward-compatibility with newer service versions.
-     *
-     * @param string $value
-     * @return self
      */
     public static function fromValue(string $value): self
     {
@@ -168,8 +165,6 @@ final class SourceAccessType implements EnumInterface
 
     /**
      * Serialize the shape to the desired wire format.
-     *
-     * @return void
      */
     public function serialize(ShapeSerializerInterface $serializer, int $idx): void
     {

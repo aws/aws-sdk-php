@@ -82,9 +82,6 @@ final class AcceleratorMemoryGB implements EnumInterface
      * Known values are cached as singletons.
      * Unknown values create a fresh instance
      * for forward-compatibility with newer service versions.
-     *
-     * @param int $value
-     * @return self
      */
     public static function fromValue(int $value): self
     {
@@ -132,8 +129,6 @@ final class AcceleratorMemoryGB implements EnumInterface
 
     /**
      * Serialize the shape to the desired wire format.
-     *
-     * @return void
      */
     public function serialize(ShapeSerializerInterface $serializer, int $idx): void
     {

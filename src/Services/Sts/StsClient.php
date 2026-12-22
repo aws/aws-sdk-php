@@ -11,6 +11,28 @@ namespace Aws\Services\Sts;
 
 use Aws\Core\Client\AbstractAwsClient;
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Services\Sts\Exception\ExpiredTokenException;
+use Aws\Services\Sts\Exception\ExpiredTradeInTokenException;
+use Aws\Services\Sts\Exception\IDPCommunicationErrorException;
+use Aws\Services\Sts\Exception\IDPRejectedClaimException;
+use Aws\Services\Sts\Exception\InsufficientSessionLifetimeException;
+use Aws\Services\Sts\Exception\InvalidAttestationDocumentException;
+use Aws\Services\Sts\Exception\InvalidAuthorizationMessageException;
+use Aws\Services\Sts\Exception\InvalidContextAssertionException;
+use Aws\Services\Sts\Exception\InvalidIdentityTokenException;
+use Aws\Services\Sts\Exception\InvalidSubjectCredentialsException;
+use Aws\Services\Sts\Exception\InvalidWorkloadIdentityConfigurationException;
+use Aws\Services\Sts\Exception\JWTPayloadSizeExceededException;
+use Aws\Services\Sts\Exception\MalformedCertificateSigningRequestException;
+use Aws\Services\Sts\Exception\MalformedPolicyDocumentException;
+use Aws\Services\Sts\Exception\OutboundWebIdentityFederationDisabledException;
+use Aws\Services\Sts\Exception\PackedPolicyTooLargeException;
+use Aws\Services\Sts\Exception\RegionDisabledException;
+use Aws\Services\Sts\Exception\RegionalSignerUnavailableException;
+use Aws\Services\Sts\Exception\ResourceNotFoundException;
+use Aws\Services\Sts\Exception\SessionDurationEscalationException;
+use Aws\Services\Sts\Exception\SignerNotConfiguredException;
+use Aws\Services\Sts\Exception\StsException;
 use Aws\Services\Sts\Input\AssumeRoleRequest;
 use Aws\Services\Sts\Input\AssumeRoleWithSAMLRequest;
 use Aws\Services\Sts\Input\AssumeRoleWithWebIdentityRequest;
@@ -137,6 +159,13 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * IAM User Guide guide. To use MFA with AssumeRole, you pass values for the SerialNumber and TokenCode parameters. The
      * SerialNumber value identifies the user's hardware or virtual MFA device. The TokenCode is the time-based one-time
      * password (TOTP) that the MFA device produces.
+     *
+     * @throws ExpiredTokenException
+     * @throws InvalidContextAssertionException
+     * @throws MalformedPolicyDocumentException
+     * @throws PackedPolicyTooLargeException
+     * @throws RegionDisabledException
+     * @throws StsException
      */
     public function assumeRole(AssumeRoleRequest $input, ?RequestOverrideConfig $overrides = null): AssumeRoleResponse
     {
@@ -202,6 +231,14 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * information, see the following resources: About SAML 2.0-based Federation in the IAM User Guide. Creating SAML
      * Identity Providers in the IAM User Guide. Configuring a Relying Party and Claims in the IAM User Guide. Creating a
      * Role for SAML 2.0 Federation in the IAM User Guide.
+     *
+     * @throws ExpiredTokenException
+     * @throws IDPRejectedClaimException
+     * @throws InvalidIdentityTokenException
+     * @throws MalformedPolicyDocumentException
+     * @throws PackedPolicyTooLargeException
+     * @throws RegionDisabledException
+     * @throws StsException
      */
     public function assumeRoleWithSAML(
         AssumeRoleWithSAMLRequest $input,
@@ -272,6 +309,15 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * Web Services SDK for Android Developer Guide. These toolkits contain sample apps that show how to invoke the identity
      * providers. The toolkits then show how to use the information from these providers to get and use temporary security
      * credentials.
+     *
+     * @throws ExpiredTokenException
+     * @throws IDPCommunicationErrorException
+     * @throws IDPRejectedClaimException
+     * @throws InvalidIdentityTokenException
+     * @throws MalformedPolicyDocumentException
+     * @throws PackedPolicyTooLargeException
+     * @throws RegionDisabledException
+     * @throws StsException
      */
     public function assumeRoleWithWebIdentity(
         AssumeRoleWithWebIdentityRequest $input,
@@ -298,6 +344,10 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * the necessary permissions required to perform that task. For more information, see Security best practices in IAM. In
      * addition, you can use service control policies (SCPs) to manage and limit permissions in your organization. See
      * General examples in the Organizations User Guide for more information on SCPs.
+     *
+     * @throws ExpiredTokenException
+     * @throws RegionDisabledException
+     * @throws StsException
      */
     public function assumeRoot(AssumeRootRequest $input, ?RequestOverrideConfig $overrides = null): AssumeRootResponse
     {
@@ -323,6 +373,9 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * explicit deny or due to the absence of an explicit allow. For more information, see Determining Whether a Request is
      * Allowed or Denied in the IAM User Guide. The principal who made the request. The requested action. The requested
      * resource. The values of condition keys in the context of the user's request.
+     *
+     * @throws InvalidAuthorizationMessageException
+     * @throws StsException
      */
     public function decodeAuthorizationMessage(
         DecodeAuthorizationMessageRequest $input,
@@ -350,6 +403,8 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * does not indicate the state of the access key. The key might be active, inactive, or deleted. Active keys might not
      * have permissions to perform an operation. Providing a deleted access key might return an error that the key doesn't
      * exist.
+     *
+     * @throws StsException
      */
     public function getAccessKeyInfo(
         GetAccessKeyInfoRequest $input,
@@ -370,6 +425,8 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * access to the sts:GetCallerIdentity action, you can still perform this operation. Permissions are not required
      * because the same information is returned when access is denied. To view an example response, see I Am Not Authorized
      * to Perform: iam:DeleteVirtualMFADevice in the IAM User Guide.
+     *
+     * @throws StsException
      */
     public function getCallerIdentity(
         ?GetCallerIdentityRequest $input = null,
@@ -406,6 +463,11 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * issuing certificates, the request fails with a throttling error. Check the quotas for Amazon Web Services Private CA
      * in that account. The GetCertificate API is not available on the STS global endpoint. Send requests to an STS endpoint
      * in an Amazon Web Services Region.
+     *
+     * @throws MalformedCertificateSigningRequestException
+     * @throws RegionalSignerUnavailableException
+     * @throws SignerNotConfiguredException
+     * @throws StsException
      */
     public function getCertificate(
         GetCertificateRequest $input,
@@ -424,6 +486,11 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * Exchanges a trade-in token for temporary Amazon Web Services credentials with the permissions associated with the
      * assumed principal. This operation allows you to obtain credentials for a specific principal based on a trade-in
      * token, enabling delegation of access to Amazon Web Services resources.
+     *
+     * @throws ExpiredTradeInTokenException
+     * @throws PackedPolicyTooLargeException
+     * @throws RegionDisabledException
+     * @throws StsException
      */
     public function getDelegatedAccessToken(
         GetDelegatedAccessTokenRequest $input,
@@ -483,6 +550,11 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * have separate Department and department tag keys. Assume that the user that you are federating has the
      * Department=Marketing tag and you pass the department=engineering session tag. Department and department are not saved
      * as separate tags, and the session tag passed in the request takes precedence over the user tag.
+     *
+     * @throws MalformedPolicyDocumentException
+     * @throws PackedPolicyTooLargeException
+     * @throws RegionDisabledException
+     * @throws StsException
      */
     public function getFederationToken(
         GetFederationTokenRequest $input,
@@ -507,6 +579,12 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * root credentials. If you want to scope down IAM user credentials, first call GetSessionToken to get temporary
      * security credentials, and then call GetScopedCredentials with those credentials. The GetScopedCredentials API is not
      * available on the STS Global endpoint.
+     *
+     * @throws InsufficientSessionLifetimeException
+     * @throws InvalidSubjectCredentialsException
+     * @throws MalformedPolicyDocumentException
+     * @throws PackedPolicyTooLargeException
+     * @throws StsException
      */
     public function getScopedCredentials(
         ?GetScopedCredentialsRequest $input = null,
@@ -548,6 +626,9 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * information, see Safeguard your root user credentials and don't use them for everyday tasks in the IAM User Guide For
      * more information about using GetSessionToken to create temporary credentials, see Temporary Credentials for Users in
      * Untrusted Environments in the IAM User Guide.
+     *
+     * @throws RegionDisabledException
+     * @throws StsException
      */
     public function getSessionToken(
         ?GetSessionTokenRequest $input = null,
@@ -576,6 +657,9 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * have permission for the sts:GetTrustBundles action. The action doesn't support resource-level permissions. The
      * GetTrustBundles API is not available on the STS global endpoint. Send requests to an STS endpoint in an Amazon Web
      * Services Region.
+     *
+     * @throws ResourceNotFoundException
+     * @throws StsException
      */
     public function getTrustBundles(
         GetTrustBundlesRequest $input,
@@ -610,6 +694,13 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * can also verify it with the trust bundle that GetTrustBundles returns. TokenType is mutually exclusive with
      * SubjectMode and Scope. If you specify TokenType, with either value, you can't also specify SubjectMode or Scope. The
      * GetWebIdentityToken API is not available on the STS Global endpoint.
+     *
+     * @throws JWTPayloadSizeExceededException
+     * @throws OutboundWebIdentityFederationDisabledException
+     * @throws RegionalSignerUnavailableException
+     * @throws SessionDurationEscalationException
+     * @throws SignerNotConfiguredException
+     * @throws StsException
      */
     public function getWebIdentityToken(
         GetWebIdentityTokenRequest $input,
@@ -644,6 +735,10 @@ final class StsClient extends AbstractAwsClient implements StsClientInterface
      * the role must allow the sts:AssumeRole action for the calling service. The IssueWorkloadIdentityContext API is not
      * available on the STS global endpoint or in every partition. Send requests to an STS endpoint in an Amazon Web
      * Services Region where the API is available.
+     *
+     * @throws InvalidAttestationDocumentException
+     * @throws InvalidWorkloadIdentityConfigurationException
+     * @throws StsException
      */
     public function issueWorkloadIdentityContext(
         IssueWorkloadIdentityContextRequest $input,

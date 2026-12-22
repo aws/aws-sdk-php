@@ -11,6 +11,7 @@ namespace Aws\Services\Ec2;
 
 use Aws\Core\Client\AbstractAwsClient;
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Services\Ec2\Exception\Ec2Exception;
 use Aws\Services\Ec2\Input\AcceptAddressTransferRequest;
 use Aws\Services\Ec2\Input\AcceptCapacityReservationBillingOwnershipRequest;
 use Aws\Services\Ec2\Input\AcceptReservedInstancesExchangeQuoteRequest;
@@ -2564,6 +2565,7 @@ use Aws\Services\Ec2\Output\ValidateSecurityGroupQuotasForInterfaceResult;
 use Aws\Services\Ec2\Output\Volume;
 use Aws\Services\Ec2\Output\VolumeAttachment;
 use Aws\Services\Ec2\Output\WithdrawByoipCidrResult;
+use Smithy\Client\Pagination\ItemPaginator;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
@@ -2607,6 +2609,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Accepts an Elastic IP address transfer. For more information, see Accept a transferred Elastic IP address in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function acceptAddressTransfer(
         AcceptAddressTransferRequest $input,
@@ -2624,6 +2628,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Accepts a request to assign billing of the available capacity of a shared Capacity Reservation to your account. For
      * more information, see Billing assignment for shared Amazon EC2 Capacity Reservations.
+     *
+     * @throws Ec2Exception
      */
     public function acceptCapacityReservationBillingOwnership(
         AcceptCapacityReservationBillingOwnershipRequest $input,
@@ -2640,6 +2646,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Accepts the Convertible Reserved Instance exchange quote described in the GetReservedInstancesExchangeQuote call.
+     *
+     * @throws Ec2Exception
      */
     public function acceptReservedInstancesExchangeQuote(
         AcceptReservedInstancesExchangeQuoteRequest $input,
@@ -2657,6 +2665,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Accepts a Transit Gateway attachment request for a Client VPN endpoint. The Transit Gateway owner must accept the
      * attachment request before the Client VPN endpoint can route traffic through the Transit Gateway.
+     *
+     * @throws Ec2Exception
      */
     public function acceptTransitGatewayClientVpnAttachment(
         AcceptTransitGatewayClientVpnAttachmentRequest $input,
@@ -2673,6 +2683,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Accepts a request to associate subnets with a transit gateway multicast domain.
+     *
+     * @throws Ec2Exception
      */
     public function acceptTransitGatewayMulticastDomainAssociations(
         ?AcceptTransitGatewayMulticastDomainAssociationsRequest $input = null,
@@ -2689,6 +2701,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Accepts a transit gateway peering attachment request. The peering attachment must be in the pendingAcceptance state.
+     *
+     * @throws Ec2Exception
      */
     public function acceptTransitGatewayPeeringAttachment(
         AcceptTransitGatewayPeeringAttachmentRequest $input,
@@ -2708,6 +2722,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon
      * Web Services RAM). The attachment must be in the pendingAcceptance state. To reject the attachment, use
      * RejectTransitGatewaySseConnectAttachment.
+     *
+     * @throws Ec2Exception
      */
     public function acceptTransitGatewaySseConnectAttachment(
         AcceptTransitGatewaySseConnectAttachmentRequest $input,
@@ -2726,6 +2742,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Accepts a request to attach a VPC to a transit gateway. The VPC attachment must be in the pendingAcceptance state.
      * Use DescribeTransitGatewayVpcAttachments to view your pending VPC attachment requests. Use
      * RejectTransitGatewayVpcAttachment to reject a VPC attachment request.
+     *
+     * @throws Ec2Exception
      */
     public function acceptTransitGatewayVpcAttachment(
         AcceptTransitGatewayVpcAttachmentRequest $input,
@@ -2742,6 +2760,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Accepts connection requests to your VPC endpoint service.
+     *
+     * @throws Ec2Exception
      */
     public function acceptVpcEndpointConnections(
         AcceptVpcEndpointConnectionsRequest $input,
@@ -2765,6 +2785,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * connection becomes enabled. Additional charges apply. For more information, see Amazon VPC pricing. To stop allowing
      * multipath resilience for the accepter VPC, use ModifyVpcPeeringConnectionOptions and set AllowMultipathResilience to
      * false.
+     *
+     * @throws Ec2Exception
      */
     public function acceptVpcPeeringConnection(
         AcceptVpcPeeringConnectionRequest $input,
@@ -2788,6 +2810,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * advertising it from the current location and start advertising it through Amazon Web Services. It can take a few
      * minutes before traffic to the specified addresses starts routing to Amazon Web Services because of BGP propagation
      * delays.
+     *
+     * @throws Ec2Exception
      */
     public function advertiseByoipCidr(
         AdvertiseByoipCidrRequest $input,
@@ -2815,6 +2839,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * attempt to recover an Elastic IP address that you released, specify it in this operation. You can allocate a carrier
      * IP address which is a public IP address from a telecommunication carrier, to a network interface which resides in a
      * subnet in a Wavelength Zone (for example an EC2 instance).
+     *
+     * @throws Ec2Exception
      */
     public function allocateAddress(
         ?AllocateAddressRequest $input = null,
@@ -2832,6 +2858,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Allocates a Dedicated Host to your account. At a minimum, specify the supported instance type or instance family, the
      * Availability Zone in which to allocate the host, and the number of hosts to allocate.
+     *
+     * @throws Ec2Exception
      */
     public function allocateHosts(
         ?AllocateHostsRequest $input = null,
@@ -2852,6 +2880,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * an IPAM pool to another IPAM pool or to a resource. For more information, see Allocate CIDRs in the Amazon VPC IPAM
      * User Guide. This action creates an allocation with strong consistency. The returned CIDR will not overlap with any
      * other allocations from the same pool.
+     *
+     * @throws Ec2Exception
      */
     public function allocateIpamPoolCidr(
         AllocateIpamPoolCidrRequest $input,
@@ -2869,6 +2899,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Applies a security group to the association between the target network and the Client VPN endpoint. This action
      * replaces the existing security groups with the specified security groups.
+     *
+     * @throws Ec2Exception
      */
     public function applySecurityGroupsToClientVpnTargetNetwork(
         ApplySecurityGroupsToClientVpnTargetNetworkRequest $input,
@@ -2891,6 +2923,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * optionally use Prefix Delegation on the network interface. You must specify either the IPV6 Prefix Delegation
      * prefixes, or the IPv6 Prefix Delegation count. For information, see Assigning prefixes to network interfaces in the
      * Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function assignIpv6Addresses(
         AssignIpv6AddressesRequest $input,
@@ -2917,6 +2951,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * can optionally use Prefix Delegation on the network interface. You must specify either the IPv4 Prefix Delegation
      * prefixes, or the IPv4 Prefix Delegation count. For information, see Assigning prefixes to network interfaces in the
      * Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function assignPrivateIpAddresses(
         AssignPrivateIpAddressesRequest $input,
@@ -2934,6 +2970,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Assigns private IPv4 addresses to a private NAT gateway. For more information, see Work with NAT gateways in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function assignPrivateNatGatewayAddress(
         AssignPrivateNatGatewayAddressRequest $input,
@@ -2959,6 +2997,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * This is an idempotent operation. If you perform the operation more than once, Amazon EC2 doesn't return an error, and
      * you may be charged for each time the Elastic IP address is remapped to the same instance. For more information, see
      * the Elastic IP Addresses section of Amazon EC2 Pricing.
+     *
+     * @throws Ec2Exception
      */
     public function associateAddress(
         ?AssociateAddressRequest $input = null,
@@ -2981,6 +3021,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * account. You must not leave tag keys blank. You can create a maximum of 50 tag associations for each application
      * status check. You can use DisassociateApplicationStatusCheck to remove associations. You can associate tags so that
      * the application status check automatically monitors all current and future instances that have the specified tags.
+     *
+     * @throws Ec2Exception
      */
     public function associateApplicationStatusCheck(
         AssociateApplicationStatusCheckRequest $input,
@@ -2999,6 +3041,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Initiates a request to assign billing of the unused capacity of a shared Capacity Reservation to a consumer account
      * that is consolidated under the same Amazon Web Services organizations payer account. For more information, see
      * Billing assignment for shared Amazon EC2 Capacity Reservations.
+     *
+     * @throws Ec2Exception
      */
     public function associateCapacityReservationBillingOwner(
         AssociateCapacityReservationBillingOwnerRequest $input,
@@ -3020,6 +3064,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * a VPC when you created the Client VPN endpoint or if you have previous subnet associations, the specified subnet must
      * be in the same VPC. To specify a subnet that's in a different VPC, you must first modify the Client VPN endpoint
      * (ModifyClientVpnEndpoint) and change the VPC that's associated with it.
+     *
+     * @throws Ec2Exception
      */
     public function associateClientVpnTargetNetwork(
         AssociateClientVpnTargetNetworkRequest $input,
@@ -3041,6 +3087,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * up the changes within a few hours, depending on how frequently the instance renews its DHCP lease. You can explicitly
      * renew the lease using the operating system on the instance. For more information, see DHCP option sets in the Amazon
      * VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateDhcpOptions(
         AssociateDhcpOptionsRequest $input,
@@ -3066,6 +3114,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the command. To enable the IAM role to access the KMS key, you must grant it permission to call kms:Decrypt on the
      * KMS key returned by the command. For more information, see Grant the role permission to access the certificate and
      * encryption key in the Amazon Web Services Nitro Enclaves User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateEnclaveCertificateIamRole(
         AssociateEnclaveCertificateIamRoleRequest $input,
@@ -3083,6 +3133,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Associates an IAM instance profile with a running or stopped instance. You cannot associate more than one IAM
      * instance profile with an instance.
+     *
+     * @throws Ec2Exception
      */
     public function associateIamInstanceProfile(
         AssociateIamInstanceProfileRequest $input,
@@ -3101,6 +3153,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Associates one or more targets with an event window. Only one type of target (instance IDs, Dedicated Host IDs, or
      * tags) can be specified with an event window. For more information, see Define event windows for scheduled events in
      * the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateInstanceEventWindow(
         AssociateInstanceEventWindowRequest $input,
@@ -3120,6 +3174,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * For more information, see Tutorial: Bring your ASN to IPAM in the Amazon VPC IPAM guide. After the association
      * succeeds, the ASN is eligible for advertisement. You can view the association with DescribeByoipCidrs. You can
      * advertise the CIDR with AdvertiseByoipCidr.
+     *
+     * @throws Ec2Exception
      */
     public function associateIpamByoasn(
         AssociateIpamByoasnRequest $input,
@@ -3137,6 +3193,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Associates an IPAM resource discovery with an Amazon VPC IPAM. A resource discovery is an IPAM component that enables
      * IPAM to manage and monitor resources that belong to the owning account.
+     *
+     * @throws Ec2Exception
      */
     public function associateIpamResourceDiscovery(
         AssociateIpamResourceDiscoveryRequest $input,
@@ -3156,6 +3214,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * independent way to access the snapshot's data, in addition to the key the snapshot is already encrypted under.
      * Associating a key doesn't re-encrypt the snapshot or grant access to its original key. For more information, see
      * Associated KMS keys in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateKmsKeyId(
         AssociateKmsKeyIdRequest $input,
@@ -3180,6 +3240,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * group for the subnet's AZ by viewing the details of the subnet. Similarly, you can view the network border group of
      * an EIP by viewing the details of the EIP address. For more information about network border groups and EIPs, see
      * Allocate an Elastic IP address in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateNatGatewayAddress(
         AssociateNatGatewayAddressRequest $input,
@@ -3200,6 +3262,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * or subnet. The following limits apply: A request can associate up to 20 resources. A policy can have up to 100 active
      * associations. A network resource can have only one active association, across all policies. If a resource is already
      * associated, the response includes it in the failures with the code ResourceAlreadyAssociated.
+     *
+     * @throws Ec2Exception
      */
     public function associateNetworkingFlexCostAllocationPolicy(
         AssociateNetworkingFlexCostAllocationPolicyRequest $input,
@@ -3218,6 +3282,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Associates a route server with a VPC to enable dynamic route updates. A route server association is the connection
      * established between a route server and a VPC. For more information see Dynamic routing in your VPC with VPC Route
      * Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateRouteServer(
         AssociateRouteServerRequest $input,
@@ -3238,6 +3304,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the route table. The action returns an association ID, which you need in order to disassociate the route table later.
      * A route table can be associated with multiple subnets. For more information, see Route tables in the Amazon VPC User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateRouteTable(
         AssociateRouteTableRequest $input,
@@ -3258,6 +3326,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * in the same Region. You can associate the security group with another VPC if your account owns the VPC or if the VPC
      * was shared with you. You must own the security group. You cannot use this feature with default security groups. You
      * cannot use this feature with the default VPC.
+     *
+     * @throws Ec2Exception
      */
     public function associateSecurityGroupVpc(
         AssociateSecurityGroupVpcRequest $input,
@@ -3274,6 +3344,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Associates a CIDR block with your subnet. You can only associate a single IPv6 CIDR block with your subnet.
+     *
+     * @throws Ec2Exception
      */
     public function associateSubnetCidrBlock(
         AssociateSubnetCidrBlockRequest $input,
@@ -3292,6 +3364,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Associates the specified subnets and transit gateway attachments with the specified transit gateway multicast domain.
      * The transit gateway attachment must be in the available state before you can add a resource. Use
      * DescribeTransitGatewayAttachments to see the state of the attachment.
+     *
+     * @throws Ec2Exception
      */
     public function associateTransitGatewayMulticastDomain(
         AssociateTransitGatewayMulticastDomainRequest $input,
@@ -3308,6 +3382,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Associates the specified transit gateway attachment with a transit gateway policy table.
+     *
+     * @throws Ec2Exception
      */
     public function associateTransitGatewayPolicyTable(
         AssociateTransitGatewayPolicyTableRequest $input,
@@ -3325,6 +3401,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Associates the specified attachment with the specified transit gateway route table. You can associate only one route
      * table with an attachment.
+     *
+     * @throws Ec2Exception
      */
     public function associateTransitGatewayRouteTable(
         AssociateTransitGatewayRouteTableRequest $input,
@@ -3343,6 +3421,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Associates a branch network interface with a trunk network interface. Before you create the association, use
      * CreateNetworkInterface command and set the interface type to trunk. You must also create a network interface for each
      * branch network interface that you want to associate with the trunk network interface.
+     *
+     * @throws Ec2Exception
      */
     public function associateTrunkInterface(
         AssociateTrunkInterfaceRequest $input,
@@ -3363,6 +3443,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * (BYOIP). You must specify one of the following in the request: an IPv4 CIDR block, an IPv6 pool, or an
      * Amazon-provided IPv6 CIDR block. For more information about associating CIDR blocks with your VPC and applicable
      * restrictions, see IP addressing for your VPCs and subnets in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function associateVpcCidrBlock(
         AssociateVpcCidrBlockRequest $input,
@@ -3384,6 +3466,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * link it to the VPC again when you restart it. After you've linked an instance, you cannot change the VPC security
      * groups that are associated with it. To change the security groups, you must first unlink the instance, and then link
      * it again. Linking your instance to a VPC is sometimes referred to as attaching your instance.
+     *
+     * @throws Ec2Exception
      */
     public function attachClassicLinkVpc(
         AttachClassicLinkVpcRequest $input,
@@ -3402,6 +3486,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Attaches a watermark to a non-public AMI. The watermark is a structured identifier that automatically propagates to
      * all derivative images created through CreateImage, and CopyImage. Only the AMI owner can attach watermarks.
      * Watermarks cannot be added to public AMIs.
+     *
+     * @throws Ec2Exception
      */
     public function attachImageWatermark(
         AttachImageWatermarkRequest $input,
@@ -3419,6 +3505,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Attaches an internet gateway or a virtual private gateway to a VPC, enabling connectivity between the internet and
      * the VPC. For more information, see Internet gateways in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function attachInternetGateway(
         AttachInternetGatewayRequest $input,
@@ -3435,6 +3523,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Attaches a network interface to an instance.
+     *
+     * @throws Ec2Exception
      */
     public function attachNetworkInterface(
         AttachNetworkInterfaceRequest $input,
@@ -3452,6 +3542,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Attaches the specified Amazon Web Services Verified Access trust provider to the specified Amazon Web Services
      * Verified Access instance.
+     *
+     * @throws Ec2Exception
      */
     public function attachVerifiedAccessTrustProvider(
         AttachVerifiedAccessTrustProviderRequest $input,
@@ -3477,6 +3569,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * The instance type and operating system of the instance must support the product. For example, you can't detach a
      * volume from a Windows instance and attach it to a Linux instance. For more information, see Attach an Amazon EBS
      * volume to an instance in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function attachVolume(AttachVolumeRequest $input, ?RequestOverrideConfig $overrides = null): VolumeAttachment
     {
@@ -3492,6 +3586,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Attaches an available virtual private gateway to a VPC. You can attach one virtual private gateway to one VPC at a
      * time. For more information, see Amazon Web Services Site-to-Site VPN in the Amazon Web Services Site-to-Site VPN User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function attachVpnGateway(
         AttachVpnGatewayRequest $input,
@@ -3510,6 +3606,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Adds an ingress authorization rule to a Client VPN endpoint. Ingress authorization rules act as firewall rules that
      * grant access to networks. You must configure ingress authorization rules to enable clients to access resources in
      * Amazon Web Services or on-premises networks.
+     *
+     * @throws Ec2Exception
      */
     public function authorizeClientVpnIngress(
         AuthorizeClientVpnIngressRequest $input,
@@ -3535,6 +3633,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * occur. For examples of rules that you can add to security groups for specific access scenarios, see Security group
      * rules for different use cases in the Amazon EC2 User Guide. For information about security group quotas, see Amazon
      * VPC quotas in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function authorizeSecurityGroupEgress(
         AuthorizeSecurityGroupEgressRequest $input,
@@ -3560,6 +3660,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * might occur. For examples of rules that you can add to security groups for specific access scenarios, see Security
      * group rules for different use cases in the Amazon EC2 User Guide. For more information about security group quotas,
      * see Amazon VPC quotas in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function authorizeSecurityGroupIngress(
         ?AuthorizeSecurityGroupIngressRequest $input = null,
@@ -3577,6 +3679,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies multiple routing policy registrations in a single operation. You can create, update, or delete Route Origin
      * Authorizations (ROAs) in batch.
+     *
+     * @throws Ec2Exception
      */
     public function batchModifyIpamRoutingPolicyRegistrations(
         BatchModifyIpamRoutingPolicyRegistrationsRequest $input,
@@ -3596,6 +3700,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * bundled. Data on other instance store volumes is not preserved. BundleInstance is no longer supported. To create an
      * AMI, use CreateImage instead. For more information about creating an Amazon EBS-backed AMI, see Create an Amazon
      * EBS-backed AMI in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function bundleInstance(
         BundleInstanceRequest $input,
@@ -3613,6 +3719,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Cancels a bundling operation for an instance store-backed Windows instance. CancelBundleTask is no longer supported
      * because BundleInstance, the operation it cancels, is no longer supported.
+     *
+     * @throws Ec2Exception
      */
     public function cancelBundleTask(
         CancelBundleTaskRequest $input,
@@ -3641,6 +3749,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * until you stop them. Stopped instances that target the Capacity Reservation can no longer launch. Modify these
      * instances to either target a different Capacity Reservation, launch On-Demand Instance capacity, or run in any open
      * Capacity Reservation that has matching attributes and sufficient capacity.
+     *
+     * @throws Ec2Exception
      */
     public function cancelCapacityReservation(
         CancelCapacityReservationRequest $input,
@@ -3660,6 +3770,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * The Capacity Reservation Fleet's status changes to cancelled. The individual Capacity Reservations in the Fleet are
      * cancelled. Instances running in the Capacity Reservations at the time of cancelling the Fleet continue to run in
      * shared capacity. The Fleet stops creating new Capacity Reservations.
+     *
+     * @throws Ec2Exception
      */
     public function cancelCapacityReservationFleets(
         CancelCapacityReservationFleetsRequest $input,
@@ -3678,6 +3790,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Cancels an active conversion task. The task can be the import of an instance or volume. The action removes all
      * artifacts of the conversion, including a partially uploaded volume or instance. If the conversion is complete or is
      * in the process of transferring the final disk image, the command fails and returns an exception.
+     *
+     * @throws Ec2Exception
      */
     public function cancelConversionTask(CancelConversionRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -3693,6 +3807,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Cancels the generation of an account status report. You can only cancel a report while it has the running status.
      * Reports with other statuses (complete, cancelled, or error) can't be canceled. For more information, see Generating
      * the account status report for declarative policies in the Amazon Web Services Organizations User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function cancelDeclarativePoliciesReport(
         CancelDeclarativePoliciesReportRequest $input,
@@ -3711,6 +3827,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Cancels an active export task. The request removes all artifacts of the export, including any partially-created
      * Amazon S3 objects. If the export task is complete or is in the process of transferring the final disk image, the
      * command fails and returns an error.
+     *
+     * @throws Ec2Exception
      */
     public function cancelExportTask(CancelExportTaskRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -3725,6 +3843,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Removes your Amazon Web Services account from the launch permissions for the specified AMI. For more information, see
      * Cancel having an AMI shared with your Amazon Web Services account in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function cancelImageLaunchPermission(
         CancelImageLaunchPermissionRequest $input,
@@ -3741,6 +3861,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Cancels an in-process import virtual machine or import snapshot task.
+     *
+     * @throws Ec2Exception
      */
     public function cancelImportTask(
         ?CancelImportTaskRequest $input = null,
@@ -3758,6 +3880,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Cancels the specified Reserved Instance listing in the Reserved Instance Marketplace. For more information, see Sell
      * in the Reserved Instance Marketplace in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function cancelReservedInstancesListing(
         CancelReservedInstancesListingRequest $input,
@@ -3784,6 +3908,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * ensure that you have backed up all data that you need to retain after the termination to persistent storage.
      * Restrictions You can delete up to 100 fleets in a single request. If you exceed the specified number, no fleets are
      * deleted.
+     *
+     * @throws Ec2Exception
      */
     public function cancelSpotFleetRequests(
         CancelSpotFleetRequestsRequest $input,
@@ -3801,6 +3927,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Cancels one or more Spot Instance requests. Canceling a Spot Instance request does not terminate running Spot
      * Instances associated with the request.
+     *
+     * @throws Ec2Exception
      */
     public function cancelSpotInstanceRequests(
         CancelSpotInstanceRequestsRequest $input,
@@ -3819,6 +3947,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Determines whether a product code is associated with an instance. This action can only be used by the owner of the
      * product code. It is useful when a product code owner must verify whether another user's instance is eligible for
      * support.
+     *
+     * @throws Ec2Exception
      */
     public function confirmProductInstance(
         ConfirmProductInstanceRequest $input,
@@ -3835,6 +3965,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Copies the specified Amazon FPGA Image (AFI) to the current Region.
+     *
+     * @throws Ec2Exception
      */
     public function copyFpgaImage(
         CopyFpgaImageRequest $input,
@@ -3867,6 +3999,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * backing snapshots are automatically encrypted during copy. In Local Zones where encryption is not required, snapshots
      * retain their original encryption state (encrypted or unencrypted) by default. For more information, including the
      * required permissions for copying an AMI, see Copy an Amazon EC2 AMI in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function copyImage(CopyImageRequest $input, ?RequestOverrideConfig $overrides = null): CopyImageResult
     {
@@ -3890,6 +4024,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * an Outpost must be encrypted. Unencrypted snapshots are not supported on Outposts. For more information, Amazon EBS
      * local snapshots on Outposts. Snapshots copies have an arbitrary source volume ID. Do not use this volume ID for any
      * purpose. For more information, see Copy an Amazon EBS snapshot in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function copySnapshot(
         CopySnapshotRequest $input,
@@ -3908,6 +4044,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a crash-consistent, point-in-time copy of an existing Amazon EBS volume within the same Availability Zone.
      * The volume copy can be attached to an Amazon EC2 instance once it reaches the available state. For more information,
      * see Copy an Amazon EBS volume.
+     *
+     * @throws Ec2Exception
      */
     public function copyVolumes(CopyVolumesRequest $input, ?RequestOverrideConfig $overrides = null): CopyVolumesResult
     {
@@ -3930,6 +4068,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * seconds, FailureThreshold is 2, SuccessThreshold is 2, StatusCodeMatcher is 200, InitializationGracePeriodSeconds is
      * 300 seconds. You can tag the application status check during creation. For more information, see Tag your Amazon EC2
      * resources.
+     *
+     * @throws Ec2Exception
      */
     public function createApplicationStatusCheck(
         CreateApplicationStatusCheckRequest $input,
@@ -3948,6 +4088,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a new data export configuration for EC2 Capacity Manager. This allows you to automatically export capacity
      * usage data to an S3 bucket on a scheduled basis. The exported data includes metrics for On-Demand, Spot, and Capacity
      * Reservations usage across your organization.
+     *
+     * @throws Ec2Exception
      */
     public function createCapacityManagerDataExport(
         CreateCapacityManagerDataExportRequest $input,
@@ -3973,6 +4115,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * sizes, try with different instance attributes. The requested quantity exceeds your On-Demand Instance quota. In this
      * case, increase your On-Demand Instance quota for the requested instance type and try again. For more information, see
      * Amazon EC2 Service Quotas in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createCapacityReservation(
         CreateCapacityReservationRequest $input,
@@ -3991,6 +4135,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Create a new Capacity Reservation by splitting the capacity of the source Capacity Reservation. The new Capacity
      * Reservation will have the same attributes as the source Capacity Reservation except for tags. The source Capacity
      * Reservation must be active and owned by your Amazon Web Services account.
+     *
+     * @throws Ec2Exception
      */
     public function createCapacityReservationBySplitting(
         CreateCapacityReservationBySplittingRequest $input,
@@ -4009,6 +4155,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Generates a cancellation quote for a future-dated Capacity Reservation that is within its commitment duration. The
      * quote includes the cancellation terms and a quote ID that you can pass to the CancelCapacityReservation action.
      * Cancellation quotes are valid for 24 hours.
+     *
+     * @throws Ec2Exception
      */
     public function createCapacityReservationCancellationQuote(
         CreateCapacityReservationCancellationQuoteRequest $input,
@@ -4029,6 +4177,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * ModifyCapacityReservation to apply the change. The cumulative pushout across all changes is limited to 30 days from
      * the Capacity Reservation's original start date. Quotes are valid for 24 hours, and always expire at least one hour
      * before the start date.
+     *
+     * @throws Ec2Exception
      */
     public function createCapacityReservationDateChangeQuote(
         CreateCapacityReservationDateChangeQuoteRequest $input,
@@ -4046,6 +4196,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a Capacity Reservation Fleet. For more information, see Create a Capacity Reservation Fleet in the Amazon EC2
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createCapacityReservationFleet(
         CreateCapacityReservationFleetRequest $input,
@@ -4063,6 +4215,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a carrier gateway. For more information about carrier gateways, see Carrier gateways in the Amazon Web
      * Services Wavelength Developer Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createCarrierGateway(
         CreateCarrierGatewayRequest $input,
@@ -4080,6 +4234,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a Client VPN endpoint. A Client VPN endpoint is the resource you create and configure to enable and manage
      * client VPN sessions. It is the destination endpoint at which all client VPN sessions are terminated.
+     *
+     * @throws Ec2Exception
      */
     public function createClientVpnEndpoint(
         CreateClientVpnEndpointRequest $input,
@@ -4098,6 +4254,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Adds a route to a network to a Client VPN endpoint. Each Client VPN endpoint has a route table that describes the
      * available destination network routes. Each route in the route table specifies the path for traﬃc to speciﬁc
      * resources or networks.
+     *
+     * @throws Ec2Exception
      */
     public function createClientVpnRoute(
         CreateClientVpnRouteRequest $input,
@@ -4114,6 +4272,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a range of customer-owned IP addresses.
+     *
+     * @throws Ec2Exception
      */
     public function createCoipCidr(
         CreateCoipCidrRequest $input,
@@ -4130,6 +4290,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a pool of customer-owned IP (CoIP) addresses.
+     *
+     * @throws Ec2Exception
      */
     public function createCoipPool(
         CreateCoipPoolRequest $input,
@@ -4154,6 +4316,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Web Services Site-to-Site VPN User Guide. To create more than one customer gateway with the same VPN type, IP
      * address, and BGP ASN, specify a unique device name for each customer gateway. An identical request returns
      * information about the existing customer gateway; it doesn't create a new customer gateway.
+     *
+     * @throws Ec2Exception
      */
     public function createCustomerGateway(
         CreateCustomerGatewayRequest $input,
@@ -4172,6 +4336,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a default subnet with a size /20 IPv4 CIDR block in the specified Availability Zone in your default VPC. You
      * can have only one default subnet per Availability Zone. For more information, see Create a default subnet in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createDefaultSubnet(
         ?CreateDefaultSubnetRequest $input = null,
@@ -4191,6 +4357,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * information about the components of a default VPC, see Default VPCs in the Amazon VPC User Guide. You cannot specify
      * the components of the default VPC yourself. If you deleted your previous default VPC, you can create a default VPC.
      * You cannot have more than one default VPC per Region.
+     *
+     * @throws Ec2Exception
      */
     public function createDefaultVpc(
         ?CreateDefaultVpcRequest $input = null,
@@ -4207,6 +4375,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Delegates ownership of the Amazon EBS root volume for an Apple silicon Mac instance to an administrative user.
+     *
+     * @throws Ec2Exception
      */
     public function createDelegateMacVolumeOwnershipTask(
         CreateDelegateMacVolumeOwnershipTaskRequest $input,
@@ -4242,6 +4412,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * 2147483647 seconds (approximately 68 years). If no value is entered, the default lease time is 140 seconds. If you
      * use long-term addressing for EC2 instances, you can increase the lease time and avoid frequent lease renewal
      * requests. Lease renewal typically occurs when half of the lease time has elapsed.
+     *
+     * @throws Ec2Exception
      */
     public function createDhcpOptions(
         CreateDhcpOptionsRequest $input,
@@ -4260,6 +4432,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * [IPv6 only] Creates an egress-only internet gateway for your VPC. An egress-only internet gateway is used to enable
      * outbound communication over IPv6 from instances in your VPC to the internet, and prevents hosts outside of your VPC
      * from initiating an IPv6 connection with your instance.
+     *
+     * @throws Ec2Exception
      */
     public function createEgressOnlyInternetGateway(
         CreateEgressOnlyInternetGatewayRequest $input,
@@ -4279,6 +4453,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Instances are launched immediately if there is available capacity. A single EC2 Fleet can include multiple launch
      * specifications that vary by instance type, AMI, Availability Zone, or subnet. For more information, see EC2 Fleet in
      * the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createFleet(CreateFleetRequest $input, ?RequestOverrideConfig $overrides = null): CreateFleetResult
     {
@@ -4298,6 +4474,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * unique log stream in the log group. When publishing to Amazon S3, flow log records for all of the monitored network
      * interfaces are published to a single log file object that is stored in the specified bucket. For more information,
      * see VPC Flow Logs in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createFlowLogs(
         CreateFlowLogsRequest $input,
@@ -4317,6 +4495,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * To verify that the AFI was successfully created and is ready for use, check the output logs. An AFI contains the FPGA
      * bitstream that is ready to download to an FPGA. You can securely deploy an AFI on multiple FPGA-accelerated
      * instances. For more information, see the Amazon Web Services FPGA Hardware Development Kit.
+     *
+     * @throws Ec2Exception
      */
     public function createFpgaImage(
         CreateFpgaImageRequest $input,
@@ -4342,6 +4522,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * can create the snapshots on the same Outpost or in the parent Region of that Outpost. In this case, you must use the
      * SnapshotLocation parameter to specify where to create the snapshots. For more information, see Create an Amazon
      * EBS-backed AMI in the Amazon Elastic Compute Cloud User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createImage(CreateImageRequest $input, ?RequestOverrideConfig $overrides = null): CreateImageResult
     {
@@ -4358,6 +4540,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * visibility into which accounts are using the specified image, and how many resources (EC2 instances, EC2 launch
      * templates, Image Builder image recipes, or Image Builder container recipes) are referencing it. For more information,
      * see View your AMI usage in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createImageUsageReport(
         CreateImageUsageReportRequest $input,
@@ -4376,6 +4560,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates an EC2 Instance Connect Endpoint. An EC2 Instance Connect Endpoint allows you to connect to an instance,
      * without requiring the instance to have a public IPv4 or public IPv6 address. For more information, see Connect to
      * your instances using EC2 Instance Connect Endpoint in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createInstanceConnectEndpoint(
         CreateInstanceConnectEndpointRequest $input,
@@ -4400,6 +4586,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * applicable for: Expedited scheduled events and network maintenance events. Unscheduled maintenance such as
      * AutoRecovery and unplanned reboots. For more information, see Define event windows for scheduled events in the Amazon
      * EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createInstanceEventWindow(
         ?CreateInstanceEventWindowRequest $input = null,
@@ -4418,6 +4606,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Exports a running or stopped instance to an Amazon S3 bucket. For information about the prerequisites for your Amazon
      * S3 bucket, supported operating systems, image formats, and known limitations for the types of instances you can
      * export, see Exporting an instance as a VM Using VM Import/Export in the VM Import/Export User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createInstanceExportTask(
         CreateInstanceExportTaskRequest $input,
@@ -4435,6 +4625,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates an internet gateway for use with a VPC. After creating the internet gateway, you attach it to a VPC using
      * AttachInternetGateway. For more information, see Internet gateways in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createInternetGateway(
         ?CreateInternetGatewayRequest $input = null,
@@ -4453,6 +4645,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates an interruptible Capacity Reservation by specifying the number of unused instances you want to allocate from
      * your source reservation. This helps you make unused capacity available for other workloads within your account while
      * maintaining control to reclaim it.
+     *
+     * @throws Ec2Exception
      */
     public function createInterruptibleCapacityReservationAllocation(
         CreateInterruptibleCapacityReservationAllocationRequest $input,
@@ -4472,6 +4666,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * management workflows including assigning, tracking, troubleshooting, and auditing IP addresses across Amazon Web
      * Services Regions and accounts throughout your Amazon Web Services Organization. For more information, see Create an
      * IPAM in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createIpam(
         ?CreateIpamRequest $input = null,
@@ -4490,6 +4686,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Create a verification token. A verification token is an Amazon Web Services-generated random value that you can use
      * to prove ownership of an external resource. For example, you can use a verification token to validate that you
      * control a public IP address range when you bring an IP address range to Amazon Web Services (BYOIP).
+     *
+     * @throws Ec2Exception
      */
     public function createIpamExternalResourceVerificationToken(
         CreateIpamExternalResourceVerificationTokenRequest $input,
@@ -4508,6 +4706,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates an association between an IPAM and a Regional Internet Registry (RIR) for Resource Public Key Infrastructure
      * (RPKI) management. You can use this association to create Route Origin Authorizations (ROAs) for IP address prefixes
      * registered with the internet registry. Your IPAM must be in the Advanced tier to use this feature.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamInternetRegistryAssociation(
         CreateIpamInternetRegistryAssociationRequest $input,
@@ -4530,6 +4730,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web Services
      * Organizations. For more information, see Define public IPv4 allocation strategy with IPAM policies in the Amazon VPC
      * IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamPolicy(
         CreateIpamPolicyRequest $input,
@@ -4549,6 +4751,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * addresses CIDRs. Pools enable you to organize your IP addresses according to your routing and security needs. For
      * example, if you have separate routing and security needs for development and production applications, you can create
      * a pool for each. For more information, see Create a top-level pool in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamPool(
         CreateIpamPoolRequest $input,
@@ -4569,6 +4773,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * selecting CIDRs from IPAM's database based on your business logic and synchronizing them with prefix lists used in
      * resources such as VPC route tables and security groups. For more information about IPAM prefix list resolver, see
      * Automate prefix list updates with IPAM in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamPrefixListResolver(
         CreateIpamPrefixListResolverRequest $input,
@@ -4589,6 +4795,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * selected by its rules into the specified prefix list, which can then be referenced in Amazon Web Services resources.
      * For more information about IPAM prefix list resolver, see Automate prefix list updates with IPAM in the Amazon VPC
      * IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamPrefixListResolverTarget(
         CreateIpamPrefixListResolverTargetRequest $input,
@@ -4606,6 +4814,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates an IPAM resource discovery. A resource discovery is an IPAM component that enables IPAM to manage and monitor
      * resources that belong to the owning account.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamResourceDiscovery(
         ?CreateIpamResourceDiscoveryRequest $input = null,
@@ -4623,6 +4833,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a routing policy registration and publishes Route Origin Authorizations (ROAs) to the RPKI for the specified
      * CIDR prefix and ASNs.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamRoutingPolicyRegistration(
         CreateIpamRoutingPolicyRegistrationRequest $input,
@@ -4643,6 +4855,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * address space. The public scope is intended for all public IP address space. Scopes enable you to reuse IP addresses
      * across multiple unconnected networks without causing IP address overlap or conflict. For more information, see Add a
      * scope in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createIpamScope(
         CreateIpamScopeRequest $input,
@@ -4665,6 +4879,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Amazon Web Services Region in which you create it. If you prefer, you can create your own key pair using a
      * third-party tool and upload it to any Region using ImportKeyPair. You can have up to 5,000 key pairs per Amazon Web
      * Services Region. For more information, see Amazon EC2 key pairs in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createKeyPair(CreateKeyPairRequest $input, ?RequestOverrideConfig $overrides = null): KeyPair
     {
@@ -4683,6 +4899,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * User Guide. To clone an existing launch template as the basis for a new launch template, use the Amazon EC2 console.
      * The API, SDKs, and CLI do not support cloning a template. For more information, see Create a launch template from an
      * existing launch template in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createLaunchTemplate(
         CreateLaunchTemplateRequest $input,
@@ -4705,6 +4923,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * template, you can't modify it. Instead, you can create a new version of the launch template that includes the changes
      * that you require. For more information, see Modify a launch template (manage launch template versions) in the Amazon
      * EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createLaunchTemplateVersion(
         CreateLaunchTemplateVersionRequest $input,
@@ -4722,6 +4942,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a static route for the specified local gateway route table. You must specify one of the following targets:
      * LocalGatewayVirtualInterfaceGroupId NetworkInterfaceId
+     *
+     * @throws Ec2Exception
      */
     public function createLocalGatewayRoute(
         CreateLocalGatewayRouteRequest $input,
@@ -4738,6 +4960,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a local gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function createLocalGatewayRouteTable(
         CreateLocalGatewayRouteTableRequest $input,
@@ -4754,6 +4978,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a local gateway route table virtual interface group association.
+     *
+     * @throws Ec2Exception
      */
     public function createLocalGatewayRouteTableVirtualInterfaceGroupAssociation(
         CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest $input,
@@ -4770,6 +4996,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Associates the specified VPC with the specified local gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function createLocalGatewayRouteTableVpcAssociation(
         CreateLocalGatewayRouteTableVpcAssociationRequest $input,
@@ -4786,6 +5014,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Create a virtual interface for a local gateway.
+     *
+     * @throws Ec2Exception
      */
     public function createLocalGatewayVirtualInterface(
         CreateLocalGatewayVirtualInterfaceRequest $input,
@@ -4802,6 +5032,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Create a local gateway virtual interface group.
+     *
+     * @throws Ec2Exception
      */
     public function createLocalGatewayVirtualInterfaceGroup(
         CreateLocalGatewayVirtualInterfaceGroupRequest $input,
@@ -4833,6 +5065,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * MacSystemIntegrityProtectionStatus. For example, to enable all SIP settings, except NvramProtections, specify the
      * following: MacSystemIntegrityProtectionStatus=enabled MacSystemIntegrityProtectionConfigurationRequest
      * "NvramProtections=disabled"
+     *
+     * @throws Ec2Exception
      */
     public function createMacSystemIntegrityProtectionModificationTask(
         CreateMacSystemIntegrityProtectionModificationTaskRequest $input,
@@ -4850,6 +5084,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a managed prefix list. You can specify entries for the prefix list. Each entry consists of a CIDR block and
      * an optional description.
+     *
+     * @throws Ec2Exception
      */
     public function createManagedPrefixList(
         CreateManagedPrefixListRequest $input,
@@ -4868,6 +5104,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a metric category. A metric category is a set of additional metrics that you can associate with an instance
      * that has detailed monitoring enabled. For more information, see Use metric categories for additional metrics in the
      * Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createMetricCategory(
         CreateMetricCategoryRequest $input,
@@ -4896,6 +5134,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the subnet's AZ by viewing the details of the subnet. Similarly, you can view the network border group of an EIP by
      * viewing the details of the EIP address. For more information about network border groups and EIPs, see Allocate an
      * Elastic IP address in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createNatGateway(
         ?CreateNatGatewayRequest $input = null,
@@ -4913,6 +5153,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a network ACL in a VPC. Network ACLs provide an optional layer of security (in addition to security groups)
      * for the instances in your VPC. For more information, see Network ACLs in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createNetworkAcl(
         CreateNetworkAclRequest $input,
@@ -4936,6 +5178,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * other (for example, 101, 102, 103, ...). This makes it easier to add a rule between existing ones without having to
      * renumber the rules. After you add an entry, you can't modify it; you must either replace it, or create an entry and
      * delete the old one. For more information about network ACLs, see Network ACLs in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createNetworkAclEntry(
         CreateNetworkAclEntryRequest $input,
@@ -4954,6 +5198,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a Network Access Scope. Amazon Web Services Network Access Analyzer enables cloud networking and cloud
      * operations teams to verify that their networks on Amazon Web Services conform to their network security and
      * governance objectives. For more information, see the Amazon Web Services Network Access Analyzer Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createNetworkInsightsAccessScope(
         CreateNetworkInsightsAccessScopeRequest $input,
@@ -4972,6 +5218,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a path to analyze for reachability. Reachability Analyzer enables you to analyze and debug network
      * reachability between two resources in your virtual private cloud (VPC). For more information, see the Reachability
      * Analyzer Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createNetworkInsightsPath(
         CreateNetworkInsightsPathRequest $input,
@@ -4990,6 +5238,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a network interface in the specified subnet. The number of IP addresses you can assign to a network interface
      * varies by instance type. For more information about network interfaces, see Elastic network interfaces in the Amazon
      * EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createNetworkInterface(
         CreateNetworkInterfaceRequest $input,
@@ -5008,6 +5258,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Grants an Amazon Web Services-authorized account permission to attach the specified network interface to an instance
      * in their account. You can grant permission to a single Amazon Web Services account only, and only one account at a
      * time.
+     *
+     * @throws Ec2Exception
      */
     public function createNetworkInterfacePermission(
         CreateNetworkInterfacePermissionRequest $input,
@@ -5030,6 +5282,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * processing charges for NAT gateways. You can have up to 100 policies per account in each Amazon Web Services Region,
      * plus one additional policy per network resource type created by a declarative policy, for a maximum of 103 policies
      * in an Amazon Web Services Region.
+     *
+     * @throws Ec2Exception
      */
     public function createNetworkingFlexCostAllocationPolicy(
         CreateNetworkingFlexCostAllocationPolicyRequest $input,
@@ -5053,6 +5307,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * precision-time placement group places instances on supported hardware with direct access to high-precision time
      * sources in Amazon Web Services infrastructure. For more information, see Placement groups in the Amazon EC2 User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createPlacementGroup(
         ?CreatePlacementGroupRequest $input = null,
@@ -5071,6 +5327,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a public IPv4 address pool. A public IPv4 pool is an EC2 IP address pool required for the public IPv4 CIDRs
      * that you own and bring to Amazon Web Services to manage with IPAM. IPv6 addresses you bring to Amazon Web Services,
      * however, use IPAM pools only. To monitor the status of pool creation, use DescribePublicIpv4Pools.
+     *
+     * @throws Ec2Exception
      */
     public function createPublicIpv4Pool(
         ?CreatePublicIpv4PoolRequest $input = null,
@@ -5090,6 +5348,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * volume's launch state, that is restored to a specific snapshot taken from the original root volume, that is restored
      * from an AMI that has the same key characteristics as that of the instance, or that is replaced by a specified volume.
      * For more information, see Replace a root volume in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createReplaceRootVolumeTask(
         CreateReplaceRootVolumeTaskRequest $input,
@@ -5117,6 +5377,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Standard Reserved Instance listings then become available for purchase. To view the details of your Standard Reserved
      * Instance listing, you can use the DescribeReservedInstancesListings operation. For more information, see Sell in the
      * Reserved Instance Marketplace in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createReservedInstancesListing(
         CreateReservedInstancesListingRequest $input,
@@ -5136,6 +5398,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * CreateStoreImageTask. To use this API, you must have the required permissions. For more information, see Permissions
      * for storing and restoring AMIs using S3 in the Amazon EC2 User Guide. For more information, see Store and restore an
      * AMI using S3 in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createRestoreImageTask(
         CreateRestoreImageTaskRequest $input,
@@ -5158,6 +5422,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * target B) Both routes apply to the traffic destined for 192.0.2.3. However, the second route in the list covers a
      * smaller number of IP addresses and is therefore more specific, so we use that route to determine where to target the
      * traffic. For more information about route tables, see Route tables in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createRoute(CreateRouteRequest $input, ?RequestOverrideConfig $overrides = null): CreateRouteResult
     {
@@ -5179,6 +5445,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Route server does not support route tables associated with virtual private gateways. To propagate routes into a
      * transit gateway route table, use Transit Gateway Connect. For more information see Dynamic routing in your VPC with
      * VPC Route Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createRouteServer(
         CreateRouteServerRequest $input,
@@ -5198,6 +5466,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Services-managed component inside a subnet that facilitates BGP (Border Gateway Protocol) connections between your
      * route server and your BGP peers. For more information see Dynamic routing in your VPC with VPC Route Server in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createRouteServerEndpoint(
         CreateRouteServerEndpointRequest $input,
@@ -5218,6 +5488,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * function running on an EC2 instance). The device must meet these requirements: Have an elastic network interface in
      * the VPC Support BGP (Border Gateway Protocol) Can initiate BGP sessions For more information see Dynamic routing in
      * your VPC with VPC Route Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createRouteServerPeer(
         CreateRouteServerPeerRequest $input,
@@ -5235,6 +5507,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a route table for the specified VPC. After you create a route table, you can add routes and associate the
      * table with a subnet. For more information, see Route tables in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createRouteTable(
         CreateRouteTableRequest $input,
@@ -5251,6 +5525,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a secondary network.
+     *
+     * @throws Ec2Exception
      */
     public function createSecondaryNetwork(
         CreateSecondaryNetworkRequest $input,
@@ -5270,6 +5546,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * inbound and outbound traffic for the secondary subnets that it is associated with. A secondary network ACL doesn't
      * filter traffic between instances in the same secondary subnet. Traffic that matches no entry is denied. This
      * operation is supported only for virtual-edge secondary networks.
+     *
+     * @throws Ec2Exception
      */
     public function createSecondaryNetworkAcl(
         CreateSecondaryNetworkAclRequest $input,
@@ -5289,6 +5567,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * belong to the same secondary network. The address family of the secondary network ACL must match the address family
      * of the secondary subnet's CIDR block. This operation is supported only for secondary subnets in virtual-edge
      * secondary networks.
+     *
+     * @throws Ec2Exception
      */
     public function createSecondaryNetworkAclAssociation(
         CreateSecondaryNetworkAclAssociationRequest $input,
@@ -5308,6 +5588,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * entries and a separate set of numbered egress entries. When determining whether a packet is allowed in or out of a
      * secondary subnet that is associated with the secondary network ACL, we process the entries in ascending order by rule
      * number. Each entry must have a unique combination of direction and rule number in the secondary network ACL.
+     *
+     * @throws Ec2Exception
      */
     public function createSecondaryNetworkAclEntries(
         CreateSecondaryNetworkAclEntriesRequest $input,
@@ -5330,6 +5612,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * subnet for internal use. In an rdma secondary subnet, Amazon Web Services reserves the first four IP addresses and
      * the last IP address. In a virtual-edge secondary subnet, Amazon Web Services reserves the first five IP addresses and
      * the last IP address.
+     *
+     * @throws Ec2Exception
      */
     public function createSecondarySubnet(
         CreateSecondarySubnetRequest $input,
@@ -5354,6 +5638,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * instances unrestricted network access to each other. You can add or remove rules from your security groups using
      * AuthorizeSecurityGroupIngress, AuthorizeSecurityGroupEgress, RevokeSecurityGroupIngress, and
      * RevokeSecurityGroupEgress. For more information about VPC security group limits, see Amazon VPC Limits.
+     *
+     * @throws Ec2Exception
      */
     public function createSecurityGroup(
         CreateSecurityGroupRequest $input,
@@ -5386,6 +5672,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * snapshot. Snapshots that are taken from encrypted volumes are automatically encrypted. Volumes that are created from
      * encrypted snapshots are also automatically encrypted. Your encrypted volumes and any associated snapshots always
      * remain protected. For more information, see Amazon EBS encryption in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createSnapshot(CreateSnapshotRequest $input, ?RequestOverrideConfig $overrides = null): Snapshot
     {
@@ -5406,6 +5694,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * create the snapshots in the same Region as the instance. If the source instance is in a Local Zone, you can create
      * the snapshots in the same Local Zone or in its parent Amazon Web Services Region. If the source instance is on an
      * Outpost, you can create the snapshots on the same Outpost or in its parent Amazon Web Services Region.
+     *
+     * @throws Ec2Exception
      */
     public function createSnapshots(
         CreateSnapshotsRequest $input,
@@ -5423,6 +5713,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a data feed for Spot Instances, enabling you to view Spot Instance usage logs. You can create one data feed
      * per Amazon Web Services account. For more information, see Spot Instance data feed in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createSpotDatafeedSubscription(
         CreateSpotDatafeedSubscriptionRequest $input,
@@ -5441,6 +5733,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Stores an AMI as a single object in an Amazon S3 bucket. To use this API, you must have the required permissions. For
      * more information, see Permissions for storing and restoring AMIs using S3 in the Amazon EC2 User Guide. For more
      * information, see Store and restore an AMI using S3 in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createStoreImageTask(
         CreateStoreImageTaskRequest $input,
@@ -5467,6 +5761,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * star topology with a logical router in the middle. When you stop an instance in a subnet, it retains its private IPv4
      * address. It's therefore possible to have a subnet with no running instances (they're all stopped), but no remaining
      * IP addresses available. For more information, see Subnets in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createSubnet(
         CreateSubnetRequest $input,
@@ -5484,6 +5780,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a subnet CIDR reservation. For more information, see Subnet CIDR reservations in the Amazon VPC User Guide
      * and Manage prefixes for your network interfaces in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createSubnetCidrReservation(
         CreateSubnetCidrReservationRequest $input,
@@ -5505,6 +5803,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * your Amazon EC2 resources in the Amazon Elastic Compute Cloud User Guide. For more information about creating IAM
      * policies that control users' access to resources based on tags, see Supported resource-level permissions for Amazon
      * EC2 API actions in the Amazon Elastic Compute Cloud User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createTags(CreateTagsRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -5521,6 +5821,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * default, no traffic is mirrored. To mirror traffic, use CreateTrafficMirrorFilterRule to add Traffic Mirror rules to
      * the filter. The rules you add define what traffic gets mirrored. You can also use
      * ModifyTrafficMirrorFilterNetworkServices to mirror supported network services.
+     *
+     * @throws Ec2Exception
      */
     public function createTrafficMirrorFilter(
         ?CreateTrafficMirrorFilterRequest $input = null,
@@ -5538,6 +5840,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a Traffic Mirror filter rule. A Traffic Mirror rule defines the Traffic Mirror source traffic to mirror. You
      * need the Traffic Mirror filter ID when you create the rule.
+     *
+     * @throws Ec2Exception
      */
     public function createTrafficMirrorFilterRule(
         CreateTrafficMirrorFilterRuleRequest $input,
@@ -5558,6 +5862,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * mirror, for example all TCP traffic. The Traffic Mirror source and the Traffic Mirror target (monitoring appliances)
      * can be in the same VPC, or in a different VPC connected via VPC peering or a transit gateway. By default, no traffic
      * is mirrored. Use CreateTrafficMirrorFilter to create filter rules that specify the traffic to mirror.
+     *
+     * @throws Ec2Exception
      */
     public function createTrafficMirrorSession(
         CreateTrafficMirrorSessionRequest $input,
@@ -5578,6 +5884,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * different VPCs connected via VPC peering or a transit gateway. A Traffic Mirror target can be a network interface, a
      * Network Load Balancer, or a Gateway Load Balancer endpoint. To use the target in a Traffic Mirror session, use
      * CreateTrafficMirrorSession.
+     *
+     * @throws Ec2Exception
      */
     public function createTrafficMirrorTarget(
         ?CreateTrafficMirrorTargetRequest $input = null,
@@ -5604,6 +5912,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * EnableTransitGatewayRouteTablePropagation to propagate routes from a resource attachment to a transit gateway route
      * table. If you disable automatic associations, you can use AssociateTransitGatewayRouteTable to associate a resource
      * attachment with a transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGateway(
         ?CreateTransitGatewayRequest $input = null,
@@ -5623,6 +5933,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * attachment that you can use to establish a connection between a transit gateway and an appliance. A Connect
      * attachment uses an existing VPC or Amazon Web Services Direct Connect attachment as the underlying transport
      * mechanism.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayConnect(
         CreateTransitGatewayConnectRequest $input,
@@ -5641,6 +5953,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a Connect peer for a specified transit gateway Connect attachment between a transit gateway and an appliance.
      * The peer address and transit gateway address must be the same IP address family (IPv4 or IPv6). For more information,
      * see Connect peers in the Amazon Web Services Transit Gateways Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayConnectPeer(
         CreateTransitGatewayConnectPeerRequest $input,
@@ -5657,6 +5971,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a metering policy for a transit gateway to track and measure network traffic.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayMeteringPolicy(
         CreateTransitGatewayMeteringPolicyRequest $input,
@@ -5673,6 +5989,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates an entry in a transit gateway metering policy to define traffic measurement rules.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayMeteringPolicyEntry(
         CreateTransitGatewayMeteringPolicyEntryRequest $input,
@@ -5690,6 +6008,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a multicast domain using the specified transit gateway. The transit gateway must be in the available state
      * before you create a domain. Use DescribeTransitGateways to see the state of transit gateway.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayMulticastDomain(
         CreateTransitGatewayMulticastDomainRequest $input,
@@ -5710,6 +6030,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * service. To use this operation, you must be the owner of the transit gateway. You can create one network function
      * attachment for each combination of transit gateway and endpoint service. The attachment remains in the
      * pendingAcceptance state until the endpoint service owner accepts the endpoint connection.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayNetworkFunctionAttachment(
         CreateTransitGatewayNetworkFunctionAttachmentRequest $input,
@@ -5728,6 +6050,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Requests a transit gateway peering attachment between the specified transit gateway (requester) and a peer transit
      * gateway (accepter). The peer transit gateway can be in your account or a different Amazon Web Services account. After
      * you create the peering attachment, the owner of the accepter transit gateway must accept the attachment request.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayPeeringAttachment(
         CreateTransitGatewayPeeringAttachmentRequest $input,
@@ -5744,6 +6068,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a transit gateway policy table.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayPolicyTable(
         CreateTransitGatewayPolicyTableRequest $input,
@@ -5760,6 +6086,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates an entry in a transit gateway policy table to route matching traffic to a specified route table.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayPolicyTableEntry(
         CreateTransitGatewayPolicyTableEntryRequest $input,
@@ -5776,6 +6104,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a reference (route) to a prefix list in a specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayPrefixListReference(
         CreateTransitGatewayPrefixListReferenceRequest $input,
@@ -5792,6 +6122,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a static route for the specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayRoute(
         CreateTransitGatewayRouteRequest $input,
@@ -5808,6 +6140,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a route table for the specified transit gateway.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayRouteTable(
         CreateTransitGatewayRouteTableRequest $input,
@@ -5824,6 +6158,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Advertises a new transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayRouteTableAnnouncement(
         CreateTransitGatewayRouteTableAnnouncementRequest $input,
@@ -5843,6 +6179,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * CIDR range of a VPC that is already attached, the new VPC CIDR range is not propagated to the default propagation
      * route table. To send VPC traffic to an attached transit gateway, add a route to the VPC route table using
      * CreateRoute.
+     *
+     * @throws Ec2Exception
      */
     public function createTransitGatewayVpcAttachment(
         CreateTransitGatewayVpcAttachmentRequest $input,
@@ -5860,6 +6198,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * An Amazon Web Services Verified Access endpoint is where you define your application along with an optional
      * endpoint-level access policy.
+     *
+     * @throws Ec2Exception
      */
     public function createVerifiedAccessEndpoint(
         CreateVerifiedAccessEndpointRequest $input,
@@ -5879,6 +6219,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * associated applications have similar security requirements. Each instance within a Verified Access group shares an
      * Verified Access policy. For example, you can group all Verified Access instances associated with "sales" applications
      * together and use one common Verified Access policy.
+     *
+     * @throws Ec2Exception
      */
     public function createVerifiedAccessGroup(
         CreateVerifiedAccessGroupRequest $input,
@@ -5896,6 +6238,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * An Amazon Web Services Verified Access instance is a regional entity that evaluates application requests and grants
      * access only when your security requirements are met.
+     *
+     * @throws Ec2Exception
      */
     public function createVerifiedAccessInstance(
         ?CreateVerifiedAccessInstanceRequest $input = null,
@@ -5914,6 +6258,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * A trust provider is a third-party entity that creates, maintains, and manages identity information for users and
      * devices. When an application request is made, the identity information sent by the trust provider is evaluated by
      * Verified Access before allowing or denying the application request.
+     *
+     * @throws Ec2Exception
      */
     public function createVerifiedAccessTrustProvider(
         CreateVerifiedAccessTrustProviderRequest $input,
@@ -5931,6 +6277,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Creates a virtual edge network gateway in a secondary network. The secondary network must have the network type
      * virtual-edge. The virtual edge network gateway is in the same Availability Zone as the secondary network.
+     *
+     * @throws Ec2Exception
      */
     public function createVirtualEdgeNetworkGateway(
         CreateVirtualEdgeNetworkGatewayRequest $input,
@@ -5951,6 +6299,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * one of the following combinations: IpamPoolId and exactly one of Ipv4CidrBlock or Ipv6CidrBlock, to allow a CIDR
      * block from an IPAM pool. Exactly one of Ipv4NetmaskLength or Ipv6NetmaskLength, without IpamPoolId or a CIDR block,
      * to have Amazon allocate a CIDR block of that size for you.
+     *
+     * @throws Ec2Exception
      */
     public function createVirtualEdgeNetworkGatewayAllowedAdvertisement(
         CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest $input,
@@ -5967,6 +6317,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a route table for a virtual edge network gateway.
+     *
+     * @throws Ec2Exception
      */
     public function createVirtualEdgeNetworkGatewayRouteTable(
         CreateVirtualEdgeNetworkGatewayRouteTableRequest $input,
@@ -5985,6 +6337,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Associates a virtual edge network gateway route table with a secondary subnet. The secondary subnet must be in the
      * same secondary network as the route table. The address family of the route table must match the address family of the
      * secondary subnet CIDR block.
+     *
+     * @throws Ec2Exception
      */
     public function createVirtualEdgeNetworkGatewayRouteTableAssociation(
         CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest $input,
@@ -6003,6 +6357,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates one or more static routes in a virtual edge network gateway route table. The request creates all of the
      * specified routes or none of them. Each destination CIDR block must be unique in the request and must not already
      * exist in the route table.
+     *
+     * @throws Ec2Exception
      */
     public function createVirtualEdgeNetworkGatewayRoutes(
         CreateVirtualEdgeNetworkGatewayRoutesRequest $input,
@@ -6022,6 +6378,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Protocol (BGP) sessions between a route server endpoint and your instances that run a BGP daemon in the secondary
      * subnet. Each secondary subnet has two route server endpoints, endpoint-1 and endpoint-2. Each route server peer
      * connects to one endpoint, so for redundancy, create a route server peer for each endpoint with the same settings.
+     *
+     * @throws Ec2Exception
      */
     public function createVirtualEdgeNetworkRouteServerPeer(
         CreateVirtualEdgeNetworkRouteServerPeerRequest $input,
@@ -6044,6 +6402,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * For more information, see Amazon EBS encryption in the Amazon EBS User Guide. You can tag your volumes during
      * creation. For more information, see Tag your Amazon EC2 resources in the Amazon EC2 User Guide. For more information,
      * see Create an Amazon EBS volume in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVolume(?CreateVolumeRequest $input = null, ?RequestOverrideConfig $overrides = null): Volume
     {
@@ -6065,6 +6425,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the Amazon VPC User Guide. You can specify DNS options and tenancy for a VPC when you create it. You can't change the
      * tenancy of a VPC after you create it. For more information, see VPC configuration options in the Amazon VPC User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpc(
         ?CreateVpcRequest $input = null,
@@ -6085,6 +6447,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * create BPA exclusions for VPCs and subnets even when BPA is not enabled on the account to ensure that there is no
      * traffic disruption to the exclusions when VPC BPA is turned on. To learn more about VPC BPA, see Block public access
      * to VPCs and subnets in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpcBlockPublicAccessExclusion(
         CreateVpcBlockPublicAccessExclusionRequest $input,
@@ -6103,6 +6467,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a VPC Encryption Control configuration for a specified VPC. VPC Encryption Control enables you to enforce
      * encryption for all data in transit within and between VPCs to meet compliance requirements for standards like HIPAA,
      * FedRAMP, and PCI DSS. For more information, see Enforce VPC encryption in transit in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpcEncryptionControl(
         CreateVpcEncryptionControlRequest $input,
@@ -6122,6 +6488,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * endpoint service. You can use an endpoint service provided by Amazon Web Services, an Amazon Web Services Marketplace
      * Partner, or another Amazon Web Services account. For more information, see the Amazon Web Services PrivateLink User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpcEndpoint(
         CreateVpcEndpointRequest $input,
@@ -6141,6 +6509,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * notifies you of specific endpoint events. You must create an SNS topic to receive notifications. For more
      * information, see Creating an Amazon SNS topic in the Amazon SNS Developer Guide. You can create a connection
      * notification for interface endpoints only.
+     *
+     * @throws Ec2Exception
      */
     public function createVpcEndpointConnectionNotification(
         CreateVpcEndpointConnectionNotificationRequest $input,
@@ -6161,6 +6531,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Balancer. Service consumers connect to your service using an interface endpoint. A Gateway Load Balancer. Service
      * consumers connect to your service using a Gateway Load Balancer endpoint. If you set the private DNS name, you must
      * prove that you own the private DNS domain name. For more information, see the Amazon Web Services PrivateLink Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpcEndpointServiceConfiguration(
         ?CreateVpcEndpointServiceConfigurationRequest $input = null,
@@ -6185,6 +6557,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * replicates the traffic of an inter-Region VPC peering connection across multiple network paths. If you create a VPC
      * peering connection request between VPCs with overlapping CIDR blocks, the VPC peering connection has a status of
      * failed.
+     *
+     * @throws Ec2Exception
      */
     public function createVpcPeeringConnection(
         CreateVpcPeeringConnectionRequest $input,
@@ -6201,6 +6575,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Creates a VPN concentrator that aggregates multiple VPN connections to a transit gateway.
+     *
+     * @throws Ec2Exception
      */
     public function createVpnConcentrator(
         CreateVpnConcentratorRequest $input,
@@ -6224,6 +6600,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * reconfigure your customer gateway with the new information returned from this call. This is an idempotent operation.
      * If you perform the operation more than once, Amazon EC2 doesn't return an error. For more information, see Amazon Web
      * Services Site-to-Site VPN in the Amazon Web Services Site-to-Site VPN User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpnConnection(
         CreateVpnConnectionRequest $input,
@@ -6243,6 +6621,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * customer gateway. The static route allows traffic to be routed from the virtual private gateway to the VPN customer
      * gateway. For more information, see Amazon Web Services Site-to-Site VPN in the Amazon Web Services Site-to-Site VPN
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpnConnectionRoute(
         CreateVpnConnectionRouteRequest $input,
@@ -6261,6 +6641,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates a virtual private gateway. A virtual private gateway is the endpoint on the VPC side of your VPN connection.
      * You can create a virtual private gateway before creating the VPC itself. For more information, see Amazon Web
      * Services Site-to-Site VPN in the Amazon Web Services Site-to-Site VPN User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function createVpnGateway(
         CreateVpnGatewayRequest $input,
@@ -6278,6 +6660,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes an application status check. The following rules apply: Deleting a check automatically removes all of its
      * associations. Use DescribeApplicationStatusChecks to view existing checks before deleting.
+     *
+     * @throws Ec2Exception
      */
     public function deleteApplicationStatusCheck(
         DeleteApplicationStatusCheckRequest $input,
@@ -6295,6 +6679,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes an existing Capacity Manager data export configuration. This stops future scheduled exports but does not
      * delete previously exported files from S3.
+     *
+     * @throws Ec2Exception
      */
     public function deleteCapacityManagerDataExport(
         DeleteCapacityManagerDataExportRequest $input,
@@ -6312,6 +6698,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes a carrier gateway. If you do not delete the route that contains the carrier gateway as the Target, the route
      * is a blackhole route. For information about how to delete a route, see DeleteRoute.
+     *
+     * @throws Ec2Exception
      */
     public function deleteCarrierGateway(
         DeleteCarrierGatewayRequest $input,
@@ -6329,6 +6717,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified Client VPN endpoint. You must disassociate all target networks before you can delete a Client
      * VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function deleteClientVpnEndpoint(
         DeleteClientVpnEndpointRequest $input,
@@ -6345,6 +6735,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the authorization policy for a Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function deleteClientVpnEndpointAuthorizationPolicy(
         DeleteClientVpnEndpointAuthorizationPolicyRequest $input,
@@ -6363,6 +6755,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes a route from a Client VPN endpoint. You can only delete routes that you manually added using the
      * CreateClientVpnRoute action. You cannot delete routes that were automatically added when associating a subnet. To
      * remove routes that have been automatically added, disassociate the target subnet from the Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function deleteClientVpnRoute(
         DeleteClientVpnRouteRequest $input,
@@ -6379,6 +6773,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a range of customer-owned IP addresses.
+     *
+     * @throws Ec2Exception
      */
     public function deleteCoipCidr(
         DeleteCoipCidrRequest $input,
@@ -6395,6 +6791,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a pool of customer-owned IP (CoIP) addresses.
+     *
+     * @throws Ec2Exception
      */
     public function deleteCoipPool(
         DeleteCoipPoolRequest $input,
@@ -6412,6 +6810,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified customer gateway. You must delete the VPN connection before you can delete the customer
      * gateway.
+     *
+     * @throws Ec2Exception
      */
     public function deleteCustomerGateway(
         DeleteCustomerGatewayRequest $input,
@@ -6430,6 +6830,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes the specified set of DHCP options. You must disassociate the set of DHCP options before you can delete it.
      * You can disassociate the set of DHCP options by associating either a new set of options or the default set of options
      * with the VPC.
+     *
+     * @throws Ec2Exception
      */
     public function deleteDhcpOptions(DeleteDhcpOptionsRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -6443,6 +6845,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes an egress-only internet gateway.
+     *
+     * @throws Ec2Exception
      */
     public function deleteEgressOnlyInternetGateway(
         DeleteEgressOnlyInternetGatewayRequest $input,
@@ -6475,6 +6879,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * single request, provided you do not exceed the quota for each fleet type, as specified above. If you exceed the
      * specified number of fleets to delete, no fleets are deleted. For more information, see Delete an EC2 Fleet request
      * and the instances in the fleet in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteFleets(
         DeleteFleetsRequest $input,
@@ -6491,6 +6897,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes one or more flow logs.
+     *
+     * @throws Ec2Exception
      */
     public function deleteFlowLogs(
         DeleteFlowLogsRequest $input,
@@ -6507,6 +6915,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified Amazon FPGA Image (AFI).
+     *
+     * @throws Ec2Exception
      */
     public function deleteFpgaImage(
         DeleteFpgaImageRequest $input,
@@ -6523,6 +6933,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified image usage report. For more information, see View your AMI usage in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteImageUsageReport(
         DeleteImageUsageReportRequest $input,
@@ -6539,6 +6951,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified EC2 Instance Connect Endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function deleteInstanceConnectEndpoint(
         DeleteInstanceConnectEndpointRequest $input,
@@ -6556,6 +6970,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified event window. For more information, see Define event windows for scheduled events in the Amazon
      * EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteInstanceEventWindow(
         DeleteInstanceEventWindowRequest $input,
@@ -6572,6 +6988,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified internet gateway. You must detach the internet gateway from the VPC before you can delete it.
+     *
+     * @throws Ec2Exception
      */
     public function deleteInternetGateway(
         DeleteInternetGatewayRequest $input,
@@ -6589,6 +7007,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Delete an IPAM. Deleting an IPAM removes all monitored data associated with the IPAM including the historical data
      * for CIDRs. For more information, see Delete an IPAM in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpam(DeleteIpamRequest $input, ?RequestOverrideConfig $overrides = null): DeleteIpamResult
     {
@@ -6604,6 +7024,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Delete a verification token. A verification token is an Amazon Web Services-generated random value that you can use
      * to prove ownership of an external resource. For example, you can use a verification token to validate that you
      * control a public IP address range when you bring an IP address range to Amazon Web Services (BYOIP).
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamExternalResourceVerificationToken(
         DeleteIpamExternalResourceVerificationTokenRequest $input,
@@ -6621,6 +7043,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes an IPAM internet registry association. Before deleting, you must remove all routing policy registrations
      * associated with the internet registry.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamInternetRegistryAssociation(
         DeleteIpamInternetRegistryAssociationRequest $input,
@@ -6642,6 +7066,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Services Regions. If the IPAM pool run out of addresses then the services fallback to Amazon-provided IP addresses. A
      * policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web Services
      * Organizations.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamPolicy(
         DeleteIpamPolicyRequest $input,
@@ -6660,6 +7086,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Delete an IPAM pool. You cannot delete an IPAM pool if there are allocations in it or CIDRs provisioned to it. To
      * release allocations, see ReleaseIpamPoolAllocation. To deprovision pool CIDRs, see DeprovisionIpamPoolCidr. For more
      * information, see Delete a pool in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamPool(
         DeleteIpamPoolRequest $input,
@@ -6677,6 +7105,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes an IPAM prefix list resolver. Before deleting a resolver, you must first delete all resolver targets
      * associated with it.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamPrefixListResolver(
         DeleteIpamPrefixListResolverRequest $input,
@@ -6695,6 +7125,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes an IPAM prefix list resolver target. This removes the association between the resolver and the managed prefix
      * list, stopping automatic CIDR synchronization. For more information about IPAM prefix list resolver, see Automate
      * prefix list updates with IPAM in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamPrefixListResolverTarget(
         DeleteIpamPrefixListResolverTargetRequest $input,
@@ -6712,6 +7144,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes an IPAM resource discovery. A resource discovery is an IPAM component that enables IPAM to manage and monitor
      * resources that belong to the owning account.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamResourceDiscovery(
         DeleteIpamResourceDiscoveryRequest $input,
@@ -6728,6 +7162,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a routing policy registration for a specified CIDR prefix.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamRoutingPolicyRegistration(
         DeleteIpamRoutingPolicyRegistrationRequest $input,
@@ -6745,6 +7181,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Delete the scope for an IPAM. You cannot delete the default scopes. For more information, see Delete a scope in the
      * Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteIpamScope(
         DeleteIpamScopeRequest $input,
@@ -6761,6 +7199,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified key pair, by removing the public key from Amazon EC2.
+     *
+     * @throws Ec2Exception
      */
     public function deleteKeyPair(
         ?DeleteKeyPairRequest $input = null,
@@ -6777,6 +7217,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a launch template. Deleting a launch template deletes all of its versions.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLaunchTemplate(
         ?DeleteLaunchTemplateRequest $input = null,
@@ -6798,6 +7240,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * template versions in a single request. To delete more than 200 versions in a single request, use
      * DeleteLaunchTemplate, which deletes the launch template and all of its versions. For more information, see Delete a
      * launch template version in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLaunchTemplateVersions(
         DeleteLaunchTemplateVersionsRequest $input,
@@ -6814,6 +7258,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified route from the specified local gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLocalGatewayRoute(
         DeleteLocalGatewayRouteRequest $input,
@@ -6830,6 +7276,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a local gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLocalGatewayRouteTable(
         DeleteLocalGatewayRouteTableRequest $input,
@@ -6846,6 +7294,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a local gateway route table virtual interface group association.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation(
         DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest $input,
@@ -6862,6 +7312,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified association between a VPC and local gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLocalGatewayRouteTableVpcAssociation(
         DeleteLocalGatewayRouteTableVpcAssociationRequest $input,
@@ -6878,6 +7330,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified local gateway virtual interface.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLocalGatewayVirtualInterface(
         DeleteLocalGatewayVirtualInterfaceRequest $input,
@@ -6894,6 +7348,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Delete the specified local gateway interface group.
+     *
+     * @throws Ec2Exception
      */
     public function deleteLocalGatewayVirtualInterfaceGroup(
         DeleteLocalGatewayVirtualInterfaceGroupRequest $input,
@@ -6910,6 +7366,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified managed prefix list. You must first remove all references to the prefix list in your resources.
+     *
+     * @throws Ec2Exception
      */
     public function deleteManagedPrefixList(
         DeleteManagedPrefixListRequest $input,
@@ -6927,6 +7385,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified metric category. Associations between the metric category and your instances are removed
      * asynchronously. For more information, see Use metric categories for additional metrics in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteMetricCategory(
         DeleteMetricCategoryRequest $input,
@@ -6945,6 +7405,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes the specified NAT gateway. Deleting a public NAT gateway disassociates its Elastic IP address, but does not
      * release the address from your account. Deleting a NAT gateway does not delete any NAT gateway routes in your route
      * tables.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNatGateway(
         DeleteNatGatewayRequest $input,
@@ -6962,6 +7424,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified network ACL. You can't delete the ACL if it's associated with any subnets. You can't delete the
      * default network ACL.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkAcl(DeleteNetworkAclRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -6975,6 +7439,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified ingress or egress entry (rule) from the specified network ACL.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkAclEntry(
         DeleteNetworkAclEntryRequest $input,
@@ -6991,6 +7457,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified Network Access Scope.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkInsightsAccessScope(
         DeleteNetworkInsightsAccessScopeRequest $input,
@@ -7007,6 +7475,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified Network Access Scope analysis.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkInsightsAccessScopeAnalysis(
         DeleteNetworkInsightsAccessScopeAnalysisRequest $input,
@@ -7023,6 +7493,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified network insights analysis.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkInsightsAnalysis(
         DeleteNetworkInsightsAnalysisRequest $input,
@@ -7039,6 +7511,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified path.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkInsightsPath(
         DeleteNetworkInsightsPathRequest $input,
@@ -7055,6 +7529,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified network interface. You must detach the network interface before you can delete it.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkInterface(
         DeleteNetworkInterfaceRequest $input,
@@ -7073,6 +7549,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes a permission for a network interface. By default, you cannot delete the permission if the account for which
      * you're removing the permission has attached the network interface to an instance. However, you can force delete the
      * permission, regardless of any attachment.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkInterfacePermission(
         DeleteNetworkInterfacePermissionRequest $input,
@@ -7089,6 +7567,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes one or more flex cost allocation policies.
+     *
+     * @throws Ec2Exception
      */
     public function deleteNetworkingFlexCostAllocationPolicies(
         DeleteNetworkingFlexCostAllocationPoliciesRequest $input,
@@ -7107,6 +7587,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes the specified placement group. You must terminate all instances in the placement group before you can delete
      * the placement group. You cannot delete a placement group that is a parent of a cluster placement group. Delete the
      * cluster placement groups first. For more information, see Placement groups in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deletePlacementGroup(
         DeletePlacementGroupRequest $input,
@@ -7125,6 +7607,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Delete a public IPv4 pool. A public IPv4 pool is an EC2 IP address pool required for the public IPv4 CIDRs that you
      * own and bring to Amazon Web Services to manage with IPAM. IPv6 addresses you bring to Amazon Web Services, however,
      * use IPAM pools only.
+     *
+     * @throws Ec2Exception
      */
     public function deletePublicIpv4Pool(
         DeletePublicIpv4PoolRequest $input,
@@ -7141,6 +7625,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the queued purchases for the specified Reserved Instances.
+     *
+     * @throws Ec2Exception
      */
     public function deleteQueuedReservedInstances(
         DeleteQueuedReservedInstancesRequest $input,
@@ -7157,6 +7643,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified route from the specified route table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteRoute(DeleteRouteRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -7178,6 +7666,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * support route tables associated with virtual private gateways. To propagate routes into a transit gateway route
      * table, use Transit Gateway Connect. For more information see Dynamic routing in your VPC with VPC Route Server in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteRouteServer(
         DeleteRouteServerRequest $input,
@@ -7196,6 +7686,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes the specified route server endpoint. A route server endpoint is an Amazon Web Services-managed component
      * inside a subnet that facilitates BGP (Border Gateway Protocol) connections between your route server and your BGP
      * peers.
+     *
+     * @throws Ec2Exception
      */
     public function deleteRouteServerEndpoint(
         DeleteRouteServerEndpointRequest $input,
@@ -7215,6 +7707,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * and the device deployed in Amazon Web Services (such as a firewall appliance or other network security function
      * running on an EC2 instance). The device must meet these requirements: Have an elastic network interface in the VPC
      * Support BGP (Border Gateway Protocol) Can initiate BGP sessions
+     *
+     * @throws Ec2Exception
      */
     public function deleteRouteServerPeer(
         DeleteRouteServerPeerRequest $input,
@@ -7232,6 +7726,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified route table. You must disassociate the route table from any subnets before you can delete it.
      * You can't delete the main route table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteRouteTable(DeleteRouteTableRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -7246,6 +7742,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes a secondary network. You must delete all secondary subnets, virtual edge network gateways, and secondary
      * network ACLs in the secondary network before you can delete the secondary network.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSecondaryNetwork(
         DeleteSecondaryNetworkRequest $input,
@@ -7263,6 +7761,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete
      * it. You don't need to delete its entries first.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSecondaryNetworkAcl(
         DeleteSecondaryNetworkAclRequest $input,
@@ -7280,6 +7780,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes an association between a secondary network ACL and a secondary subnet. A secondary subnet that isn't
      * associated with a secondary network ACL denies all inbound and outbound traffic.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSecondaryNetworkAclAssociation(
         DeleteSecondaryNetworkAclAssociationRequest $input,
@@ -7296,6 +7798,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes one or more entries from a secondary network ACL. You identify each entry by its direction and rule number.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSecondaryNetworkAclEntries(
         DeleteSecondaryNetworkAclEntriesRequest $input,
@@ -7314,6 +7818,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion. A
      * virtual-edge secondary subnet also must not have a route table association, route server peers, or a secondary
      * network ACL association prior to deletion.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSecondarySubnet(
         DeleteSecondarySubnetRequest $input,
@@ -7332,6 +7838,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes a security group. If you attempt to delete a security group that is associated with an instance or network
      * interface, is referenced by another security group in the same VPC, or has a VPC association, the operation fails
      * with DependencyViolation.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSecurityGroup(
         ?DeleteSecurityGroupRequest $input = null,
@@ -7354,6 +7862,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * delete a snapshot of the root device of an EBS volume used by a registered AMI. You must first deregister the AMI
      * before you can delete the snapshot. For more information, see Delete an Amazon EBS snapshot in the Amazon EBS User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSnapshot(DeleteSnapshotRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -7367,6 +7877,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the data feed for Spot Instances.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSpotDatafeedSubscription(
         ?DeleteSpotDatafeedSubscriptionRequest $input = null,
@@ -7384,6 +7896,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified subnet. You must terminate all running instances in the subnet before you can delete the
      * subnet.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSubnet(DeleteSubnetRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -7397,6 +7911,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a subnet CIDR reservation.
+     *
+     * @throws Ec2Exception
      */
     public function deleteSubnetCidrReservation(
         DeleteSubnetCidrReservationRequest $input,
@@ -7414,6 +7930,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified set of tags from the specified set of resources. To list the current tags, use DescribeTags.
      * For more information about tags, see Tag your Amazon EC2 resources in the Amazon Elastic Compute Cloud User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTags(DeleteTagsRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -7428,6 +7946,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified Traffic Mirror filter. You cannot delete a Traffic Mirror filter that is in use by a Traffic
      * Mirror session.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTrafficMirrorFilter(
         DeleteTrafficMirrorFilterRequest $input,
@@ -7444,6 +7964,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified Traffic Mirror rule.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTrafficMirrorFilterRule(
         DeleteTrafficMirrorFilterRuleRequest $input,
@@ -7460,6 +7982,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified Traffic Mirror session.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTrafficMirrorSession(
         DeleteTrafficMirrorSessionRequest $input,
@@ -7477,6 +8001,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified Traffic Mirror target. You cannot delete a Traffic Mirror target that is in use by a Traffic
      * Mirror session.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTrafficMirrorTarget(
         DeleteTrafficMirrorTargetRequest $input,
@@ -7493,6 +8019,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified transit gateway.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGateway(
         DeleteTransitGatewayRequest $input,
@@ -7510,6 +8038,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes a Transit Gateway attachment for a Client VPN endpoint. The Transit Gateway owner can delete the attachment
      * to remove the association between the Client VPN endpoint and the Transit Gateway.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayClientVpnAttachment(
         DeleteTransitGatewayClientVpnAttachmentRequest $input,
@@ -7526,6 +8056,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified Connect attachment. You must first delete any Connect peers for the attachment.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayConnect(
         DeleteTransitGatewayConnectRequest $input,
@@ -7542,6 +8074,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified Connect peer.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayConnectPeer(
         DeleteTransitGatewayConnectPeerRequest $input,
@@ -7558,6 +8092,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a transit gateway metering policy.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayMeteringPolicy(
         DeleteTransitGatewayMeteringPolicyRequest $input,
@@ -7574,6 +8110,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes an entry from a transit gateway metering policy.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayMeteringPolicyEntry(
         DeleteTransitGatewayMeteringPolicyEntryRequest $input,
@@ -7590,6 +8128,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified transit gateway multicast domain.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayMulticastDomain(
         DeleteTransitGatewayMulticastDomainRequest $input,
@@ -7607,6 +8147,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified network function attachment. The attachment must be in the available or pendingAcceptance
      * state.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayNetworkFunctionAttachment(
         DeleteTransitGatewayNetworkFunctionAttachmentRequest $input,
@@ -7623,6 +8165,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a transit gateway peering attachment.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayPeeringAttachment(
         DeleteTransitGatewayPeeringAttachmentRequest $input,
@@ -7639,6 +8183,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified transit gateway policy table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayPolicyTable(
         DeleteTransitGatewayPolicyTableRequest $input,
@@ -7655,6 +8201,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified transit gateway policy table entry.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayPolicyTableEntry(
         DeleteTransitGatewayPolicyTableEntryRequest $input,
@@ -7671,6 +8219,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a reference (route) to a prefix list in a specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayPrefixListReference(
         DeleteTransitGatewayPrefixListReferenceRequest $input,
@@ -7687,6 +8237,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified route from the specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayRoute(
         DeleteTransitGatewayRouteRequest $input,
@@ -7706,6 +8258,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * disassociate all attachments from it by using DisassociateTransitGatewayRouteTable and wait for the disassociations
      * to complete. You can't delete a transit gateway route table that is the default association route table or default
      * propagation route table for the transit gateway. To change the default route tables, use ModifyTransitGateway.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayRouteTable(
         DeleteTransitGatewayRouteTableRequest $input,
@@ -7722,6 +8276,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Advertises to the transit gateway that a transit gateway route table is deleted.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayRouteTableAnnouncement(
         DeleteTransitGatewayRouteTableAnnouncementRequest $input,
@@ -7738,6 +8294,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified VPC attachment.
+     *
+     * @throws Ec2Exception
      */
     public function deleteTransitGatewayVpcAttachment(
         DeleteTransitGatewayVpcAttachmentRequest $input,
@@ -7754,6 +8312,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Delete an Amazon Web Services Verified Access endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVerifiedAccessEndpoint(
         DeleteVerifiedAccessEndpointRequest $input,
@@ -7770,6 +8330,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Delete an Amazon Web Services Verified Access group.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVerifiedAccessGroup(
         DeleteVerifiedAccessGroupRequest $input,
@@ -7786,6 +8348,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Delete an Amazon Web Services Verified Access instance.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVerifiedAccessInstance(
         DeleteVerifiedAccessInstanceRequest $input,
@@ -7802,6 +8366,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Delete an Amazon Web Services Verified Access trust provider.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVerifiedAccessTrustProvider(
         DeleteVerifiedAccessTrustProviderRequest $input,
@@ -7819,6 +8385,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes a virtual edge network gateway. A virtual edge network gateway must not have any route tables or allowed
      * advertisements prior to deletion.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVirtualEdgeNetworkGateway(
         DeleteVirtualEdgeNetworkGatewayRequest $input,
@@ -7837,6 +8405,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes an allowed advertisement from a virtual edge network gateway. An allowed advertisement is identified by the
      * ID of the virtual edge network gateway and its CIDR block. An allowed advertisement must not be used by a secondary
      * subnet, and must not cover an advertised route, prior to deletion.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
         DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest $input,
@@ -7854,6 +8424,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes a virtual edge network gateway route table. A route table must not have any route table associations prior to
      * deletion. You don't need to delete the routes in the route table first.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVirtualEdgeNetworkGatewayRouteTable(
         DeleteVirtualEdgeNetworkGatewayRouteTableRequest $input,
@@ -7870,6 +8442,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes an association between a virtual edge network gateway route table and a secondary subnet.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVirtualEdgeNetworkGatewayRouteTableAssociation(
         DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest $input,
@@ -7888,6 +8462,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes one or more static routes from a virtual edge network gateway route table. You identify each route by its
      * destination CIDR block. Route deletions are atomic: either all of the specified routes are deleted or none of them
      * are.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVirtualEdgeNetworkGatewayRoutes(
         DeleteVirtualEdgeNetworkGatewayRoutesRequest $input,
@@ -7904,6 +8480,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes a virtual edge network route server peer.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVirtualEdgeNetworkRouteServerPeer(
         DeleteVirtualEdgeNetworkRouteServerPeerRequest $input,
@@ -7922,6 +8500,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes the specified EBS volume. The volume must be in the available state (not attached to an instance). The volume
      * can remain in the deleting state for several minutes. For more information, see Delete an Amazon EBS volume in the
      * Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVolume(DeleteVolumeRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -7940,6 +8520,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * default one), and so on. When you delete the VPC, it deletes the default security group, network ACL, and route table
      * for the VPC. If you created a flow log for the VPC that you are deleting, note that flow logs for deleted VPCs are
      * eventually automatically removed.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpc(DeleteVpcRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -7957,6 +8539,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * create BPA exclusions for VPCs and subnets even when BPA is not enabled on the account to ensure that there is no
      * traffic disruption to the exclusions when VPC BPA is turned on. To learn more about VPC BPA, see Block public access
      * to VPCs and subnets in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpcBlockPublicAccessExclusion(
         DeleteVpcBlockPublicAccessExclusionRequest $input,
@@ -7974,6 +8558,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes a VPC Encryption Control configuration. This removes the encryption policy enforcement from the specified
      * VPC. For more information, see Enforce VPC encryption in transit in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpcEncryptionControl(
         DeleteVpcEncryptionControlRequest $input,
@@ -7990,6 +8576,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified VPC endpoint connection notifications.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpcEndpointConnectionNotifications(
         DeleteVpcEndpointConnectionNotificationsRequest $input,
@@ -8007,6 +8595,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deletes the specified VPC endpoint service configurations. Before you can delete an endpoint service configuration,
      * you must reject any Available or PendingAcceptance interface endpoint connections that are attached to the service.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpcEndpointServiceConfigurations(
         DeleteVpcEndpointServiceConfigurationsRequest $input,
@@ -8026,6 +8616,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * tables for the endpoint. When you delete a Gateway Load Balancer endpoint, we delete its endpoint network interfaces.
      * You can only delete Gateway Load Balancer endpoints when the routes that are associated with the endpoint are
      * deleted. When you delete an interface endpoint, we delete its endpoint network interfaces.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpcEndpoints(
         DeleteVpcEndpointsRequest $input,
@@ -8045,6 +8637,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the VPC peering connection if it's in the active state. The owner of the requester VPC can delete a VPC peering
      * connection in the pending-acceptance state. You cannot delete a VPC peering connection that's in the failed or
      * rejected state.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpcPeeringConnection(
         DeleteVpcPeeringConnectionRequest $input,
@@ -8061,6 +8655,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deletes the specified VPN concentrator.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpnConcentrator(
         DeleteVpnConcentratorRequest $input,
@@ -8084,6 +8680,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * with the new VPN connection ID. For certificate-based authentication, delete all Certificate Manager (ACM) private
      * certificates used for the Amazon Web Services-side tunnel endpoints for the VPN connection before deleting the VPN
      * connection.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpnConnection(
         DeleteVpnConnectionRequest $input,
@@ -8102,6 +8700,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes the specified static route associated with a VPN connection between an existing virtual private gateway and a
      * VPN customer gateway. The static route allows traffic to be routed from the virtual private gateway to the VPN
      * customer gateway.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpnConnectionRoute(
         DeleteVpnConnectionRouteRequest $input,
@@ -8120,6 +8720,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deletes the specified virtual private gateway. You must first detach the virtual private gateway from the VPC. Note
      * that you don't need to delete the virtual private gateway if you plan to delete and recreate the VPN connection
      * between your VPC and your network.
+     *
+     * @throws Ec2Exception
      */
     public function deleteVpnGateway(DeleteVpnGatewayRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -8135,6 +8737,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Releases the specified address range that you provisioned for use with your Amazon Web Services resources through
      * bring your own IP addresses (BYOIP) and deletes the corresponding address pool. Before you can release an address
      * range, you must stop advertising it and you must not have any IP addresses allocated from its address range.
+     *
+     * @throws Ec2Exception
      */
     public function deprovisionByoipCidr(
         DeprovisionByoipCidrRequest $input,
@@ -8153,6 +8757,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deprovisions your Autonomous System Number (ASN) from your Amazon Web Services account. This action can only be
      * called after any BYOIP CIDR associations are removed from your Amazon Web Services account with
      * DisassociateIpamByoasn. For more information, see Tutorial: Bring your ASN to IPAM in the Amazon VPC IPAM guide.
+     *
+     * @throws Ec2Exception
      */
     public function deprovisionIpamByoasn(
         DeprovisionIpamByoasnRequest $input,
@@ -8171,6 +8777,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Deprovision a CIDR provisioned from an IPAM pool. If you deprovision a CIDR from a pool that has a source pool, the
      * CIDR is recycled back into the source pool. For more information, see Deprovision pool CIDRs in the Amazon VPC IPAM
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deprovisionIpamPoolCidr(
         DeprovisionIpamPoolCidrRequest $input,
@@ -8187,6 +8795,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deprovision a CIDR from a public IPv4 pool.
+     *
+     * @throws Ec2Exception
      */
     public function deprovisionPublicIpv4PoolCidr(
         DeprovisionPublicIpv4PoolCidrRequest $input,
@@ -8214,6 +8824,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * multiple AMIs. You'll continue to incur snapshot storage costs. For instance store-backed AMIs: The files uploaded to
      * Amazon S3 during AMI creation. You'll continue to incur S3 storage costs. For more information, see Deregister an
      * Amazon EC2 AMI in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function deregisterImage(
         DeregisterImageRequest $input,
@@ -8231,6 +8843,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Deregisters tag keys to prevent tags that have the specified tag keys from being included in scheduled event
      * notifications for resources in the Region.
+     *
+     * @throws Ec2Exception
      */
     public function deregisterInstanceEventNotificationAttributes(
         DeregisterInstanceEventNotificationAttributesRequest $input,
@@ -8247,6 +8861,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deregisters the specified members (network interfaces) from the transit gateway multicast group.
+     *
+     * @throws Ec2Exception
      */
     public function deregisterTransitGatewayMulticastGroupMembers(
         ?DeregisterTransitGatewayMulticastGroupMembersRequest $input = null,
@@ -8263,6 +8879,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Deregisters the specified sources (network interfaces) from the transit gateway multicast group.
+     *
+     * @throws Ec2Exception
      */
     public function deregisterTransitGatewayMulticastGroupSources(
         ?DeregisterTransitGatewayMulticastGroupSourcesRequest $input = null,
@@ -8287,6 +8905,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * vpc-max-security-groups-per-interface: The maximum number of security groups that you can assign to a network
      * interface. The order of the elements in the response, including those within nested structures, might vary.
      * Applications should not assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeAccountAttributes(
         ?DescribeAccountAttributesRequest $input = null,
@@ -8305,6 +8925,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the account-level VPC Encryption Control configuration for your account. VPC Encryption Control enables you
      * to enforce encryption for all data in transit within and between VPCs to meet compliance requirements. For more
      * information, see Enforce VPC encryption in transit in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeAccountVpcEncryptionControl(
         ?DescribeAccountVpcEncryptionControlRequest $input = null,
@@ -8327,6 +8949,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * using this action. After seven days, the transfer expires and ownership of the Elastic IP address returns to the
      * source account. Accepted transfers are visible to the source account for 14 days after the transfers have been
      * accepted.
+     *
+     * @throws Ec2Exception
      */
     public function describeAddressTransfers(
         ?DescribeAddressTransfersRequest $input = null,
@@ -8344,11 +8968,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeAddressTransfers()}.
      *
-     * @return Paginator<DescribeAddressTransfersResult>
+     * @return ItemPaginator<DescribeAddressTransfersResult>
      */
-    public function describeAddressTransfersPaginated(?DescribeAddressTransfersRequest $input = null): Paginator
+    public function describeAddressTransfersPaginated(?DescribeAddressTransfersRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeAddressTransfersOperation::instance(),
             $input ?? new DescribeAddressTransfersRequest(),
             DescribeAddressTransfersResult::class
@@ -8357,6 +8981,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Elastic IP addresses or all of your Elastic IP addresses.
+     *
+     * @throws Ec2Exception
      */
     public function describeAddresses(
         ?DescribeAddressesRequest $input = null,
@@ -8374,6 +9000,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the attributes of the specified Elastic IP addresses. For requirements, see Using reverse DNS for email
      * applications.
+     *
+     * @throws Ec2Exception
      */
     public function describeAddressesAttribute(
         ?DescribeAddressesAttributeRequest $input = null,
@@ -8391,11 +9019,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeAddressesAttribute()}.
      *
-     * @return Paginator<DescribeAddressesAttributeResult>
+     * @return ItemPaginator<DescribeAddressesAttributeResult>
      */
-    public function describeAddressesAttributePaginated(?DescribeAddressesAttributeRequest $input = null): Paginator
+    public function describeAddressesAttributePaginated(?DescribeAddressesAttributeRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeAddressesAttributeOperation::instance(),
             $input ?? new DescribeAddressesAttributeRequest(),
             DescribeAddressesAttributeResult::class
@@ -8411,6 +9039,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * network-acl-association | network-interface | network-interface-attachment | prefix-list | reservation | route-table
      * | route-table-association | security-group | snapshot | subnet | subnet-cidr-block-association | volume | vpc |
      * vpc-cidr-block-association | vpc-endpoint | vpc-peering-connection | vpn-connection | vpn-gateway.
+     *
+     * @throws Ec2Exception
      */
     public function describeAggregateIdFormat(
         ?DescribeAggregateIdFormatRequest $input = null,
@@ -8431,6 +9061,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * DescribeApplicationStatusChecks to view the configuration of individual checks. Use
      * EnableApplicationStatusCheckSuppression to temporarily suppress health check results from affecting the
      * instance-level status.
+     *
+     * @throws Ec2Exception
      */
     public function describeApplicationStatus(
         ?DescribeApplicationStatusRequest $input = null,
@@ -8449,6 +9081,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the associations for one or more application status checks. For more information, see Application status
      * checks. To avoid timeouts and retrieve complete results, use the pagination parameters. The order of the elements in
      * the response, including those within nested structures, might vary.
+     *
+     * @throws Ec2Exception
      */
     public function describeApplicationStatusCheckAssociations(
         ?DescribeApplicationStatusCheckAssociationsRequest $input = null,
@@ -8468,6 +9102,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * associations. Results are paginated. Use the NextToken parameter to retrieve additional results. The following rules
      * apply: If you do not specify any application status check IDs, all checks in your account are returned. Use
      * DescribeApplicationStatus to see the actual health status of instances.
+     *
+     * @throws Ec2Exception
      */
     public function describeApplicationStatusChecks(
         ?DescribeApplicationStatusChecksRequest $input = null,
@@ -8487,6 +9123,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * about Availability Zones, Local Zones, and Wavelength Zones, see Regions and zones in the Amazon EC2 User Guide. The
      * order of the elements in the response, including those within nested structures, might vary. Applications should not
      * assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeAvailabilityZones(
         ?DescribeAvailabilityZonesRequest $input = null,
@@ -8503,6 +9141,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the current Infrastructure Performance metric subscriptions.
+     *
+     * @throws Ec2Exception
      */
     public function describeAwsNetworkPerformanceMetricSubscriptions(
         ?DescribeAwsNetworkPerformanceMetricSubscriptionsRequest $input = null,
@@ -8520,13 +9160,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeAwsNetworkPerformanceMetricSubscriptions()}.
      *
-     * @return Paginator<DescribeAwsNetworkPerformanceMetricSubscriptionsResult>
+     * @return ItemPaginator<DescribeAwsNetworkPerformanceMetricSubscriptionsResult>
      */
     public function describeAwsNetworkPerformanceMetricSubscriptionsPaginated(
         ?DescribeAwsNetworkPerformanceMetricSubscriptionsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeAwsNetworkPerformanceMetricSubscriptionsOperation::instance(),
             $input ?? new DescribeAwsNetworkPerformanceMetricSubscriptionsRequest(),
             DescribeAwsNetworkPerformanceMetricSubscriptionsResult::class
@@ -8539,6 +9179,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * RegisterImage with the Amazon S3 bucket name and image manifest name you provided to the bundle task. The order of
      * the elements in the response, including those within nested structures, might vary. Applications should not assume
      * the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeBundleTasks(
         ?DescribeBundleTasksRequest $input = null,
@@ -8580,6 +9222,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the IP address ranges that were provisioned for use with Amazon Web Services resources through through
      * bring your own IP addresses (BYOIP).
+     *
+     * @throws Ec2Exception
      */
     public function describeByoipCidrs(
         DescribeByoipCidrsRequest $input,
@@ -8597,11 +9241,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeByoipCidrs()}.
      *
-     * @return Paginator<DescribeByoipCidrsResult>
+     * @return ItemPaginator<DescribeByoipCidrsResult>
      */
-    public function describeByoipCidrsPaginated(DescribeByoipCidrsRequest $input): Paginator
+    public function describeByoipCidrsPaginated(DescribeByoipCidrsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeByoipCidrsOperation::instance(),
             $input,
             DescribeByoipCidrsResult::class
@@ -8610,6 +9254,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the events for the specified Capacity Block extension during the specified time.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityBlockExtensionHistory(
         ?DescribeCapacityBlockExtensionHistoryRequest $input = null,
@@ -8627,13 +9273,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityBlockExtensionHistory()}.
      *
-     * @return Paginator<DescribeCapacityBlockExtensionHistoryResult>
+     * @return ItemPaginator<DescribeCapacityBlockExtensionHistoryResult>
      */
     public function describeCapacityBlockExtensionHistoryPaginated(
         ?DescribeCapacityBlockExtensionHistoryRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityBlockExtensionHistoryOperation::instance(),
             $input ?? new DescribeCapacityBlockExtensionHistoryRequest(),
             DescribeCapacityBlockExtensionHistoryResult::class
@@ -8643,6 +9289,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes Capacity Block extension offerings available for purchase in the Amazon Web Services Region that you're
      * currently using.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityBlockExtensionOfferings(
         DescribeCapacityBlockExtensionOfferingsRequest $input,
@@ -8660,13 +9308,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityBlockExtensionOfferings()}.
      *
-     * @return Paginator<DescribeCapacityBlockExtensionOfferingsResult>
+     * @return ItemPaginator<DescribeCapacityBlockExtensionOfferingsResult>
      */
     public function describeCapacityBlockExtensionOfferingsPaginated(
         DescribeCapacityBlockExtensionOfferingsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityBlockExtensionOfferingsOperation::instance(),
             $input,
             DescribeCapacityBlockExtensionOfferingsResult::class
@@ -8677,6 +9325,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes Capacity Block offerings available for purchase in the Amazon Web Services Region that you're currently
      * using. With Capacity Blocks, you can purchase a specific GPU instance type or EC2 UltraServer for a period of time.
      * To search for an available Capacity Block offering, you specify a reservation duration and instance count.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityBlockOfferings(
         DescribeCapacityBlockOfferingsRequest $input,
@@ -8694,11 +9344,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityBlockOfferings()}.
      *
-     * @return Paginator<DescribeCapacityBlockOfferingsResult>
+     * @return ItemPaginator<DescribeCapacityBlockOfferingsResult>
      */
-    public function describeCapacityBlockOfferingsPaginated(DescribeCapacityBlockOfferingsRequest $input): Paginator
+    public function describeCapacityBlockOfferingsPaginated(DescribeCapacityBlockOfferingsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityBlockOfferingsOperation::instance(),
             $input,
             DescribeCapacityBlockOfferingsResult::class
@@ -8707,6 +9357,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the availability of capacity for the specified Capacity blocks, or all of your Capacity Blocks.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityBlockStatus(
         ?DescribeCapacityBlockStatusRequest $input = null,
@@ -8724,11 +9376,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityBlockStatus()}.
      *
-     * @return Paginator<DescribeCapacityBlockStatusResult>
+     * @return ItemPaginator<DescribeCapacityBlockStatusResult>
      */
-    public function describeCapacityBlockStatusPaginated(?DescribeCapacityBlockStatusRequest $input = null): Paginator
+    public function describeCapacityBlockStatusPaginated(
+        ?DescribeCapacityBlockStatusRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityBlockStatusOperation::instance(),
             $input ?? new DescribeCapacityBlockStatusRequest(),
             DescribeCapacityBlockStatusResult::class
@@ -8737,6 +9391,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes details about Capacity Blocks in the Amazon Web Services Region that you're currently using.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityBlocks(
         ?DescribeCapacityBlocksRequest $input = null,
@@ -8754,11 +9410,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityBlocks()}.
      *
-     * @return Paginator<DescribeCapacityBlocksResult>
+     * @return ItemPaginator<DescribeCapacityBlocksResult>
      */
-    public function describeCapacityBlocksPaginated(?DescribeCapacityBlocksRequest $input = null): Paginator
+    public function describeCapacityBlocksPaginated(?DescribeCapacityBlocksRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityBlocksOperation::instance(),
             $input ?? new DescribeCapacityBlocksRequest(),
             DescribeCapacityBlocksResult::class
@@ -8768,6 +9424,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more Capacity Manager data export configurations. Returns information about export settings,
      * delivery status, and recent export activity.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityManagerDataExports(
         ?DescribeCapacityManagerDataExportsRequest $input = null,
@@ -8785,13 +9443,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityManagerDataExports()}.
      *
-     * @return Paginator<DescribeCapacityManagerDataExportsResult>
+     * @return ItemPaginator<DescribeCapacityManagerDataExportsResult>
      */
     public function describeCapacityManagerDataExportsPaginated(
         ?DescribeCapacityManagerDataExportsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityManagerDataExportsOperation::instance(),
             $input ?? new DescribeCapacityManagerDataExportsRequest(),
             DescribeCapacityManagerDataExportsResult::class
@@ -8801,6 +9459,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes a request to assign the billing of the unused capacity of a Capacity Reservation. For more information, see
      * Billing assignment for shared Amazon EC2 Capacity Reservations.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityReservationBillingRequests(
         DescribeCapacityReservationBillingRequestsRequest $input,
@@ -8818,13 +9478,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityReservationBillingRequests()}.
      *
-     * @return Paginator<DescribeCapacityReservationBillingRequestsResult>
+     * @return ItemPaginator<DescribeCapacityReservationBillingRequestsResult>
      */
     public function describeCapacityReservationBillingRequestsPaginated(
         DescribeCapacityReservationBillingRequestsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityReservationBillingRequestsOperation::instance(),
             $input,
             DescribeCapacityReservationBillingRequestsResult::class
@@ -8834,6 +9494,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more Capacity Reservation cancellation quotes. The results describe only the quotes that you have
      * previously generated by using the CreateCapacityReservationCancellationQuote action.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityReservationCancellationQuotes(
         ?DescribeCapacityReservationCancellationQuotesRequest $input = null,
@@ -8851,6 +9513,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more Capacity Reservation date change quotes that you generated by using the
      * CreateCapacityReservationDateChangeQuote operation.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityReservationDateChangeQuotes(
         ?DescribeCapacityReservationDateChangeQuotesRequest $input = null,
@@ -8868,13 +9532,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityReservationDateChangeQuotes()}.
      *
-     * @return Paginator<DescribeCapacityReservationDateChangeQuotesResult>
+     * @return ItemPaginator<DescribeCapacityReservationDateChangeQuotesResult>
      */
     public function describeCapacityReservationDateChangeQuotesPaginated(
         ?DescribeCapacityReservationDateChangeQuotesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityReservationDateChangeQuotesOperation::instance(),
             $input ?? new DescribeCapacityReservationDateChangeQuotesRequest(),
             DescribeCapacityReservationDateChangeQuotesResult::class
@@ -8883,6 +9547,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more Capacity Reservation Fleets.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityReservationFleets(
         ?DescribeCapacityReservationFleetsRequest $input = null,
@@ -8900,13 +9566,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityReservationFleets()}.
      *
-     * @return Paginator<DescribeCapacityReservationFleetsResult>
+     * @return ItemPaginator<DescribeCapacityReservationFleetsResult>
      */
     public function describeCapacityReservationFleetsPaginated(
         ?DescribeCapacityReservationFleetsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityReservationFleetsOperation::instance(),
             $input ?? new DescribeCapacityReservationFleetsRequest(),
             DescribeCapacityReservationFleetsResult::class
@@ -8924,6 +9590,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * launching instances, the response might return a null value for capacityBlockId because the data might not have fully
      * propagated across all subsystems. For more information, see Eventual consistency in the Amazon EC2 API in the Amazon
      * EC2 Developer Guide. For more information, see Amazon EC2 topology in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityReservationTopology(
         ?DescribeCapacityReservationTopologyRequest $input = null,
@@ -8941,6 +9609,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more of your Capacity Reservations. The results describe only the Capacity Reservations in the
      * Amazon Web Services Region that you're currently using.
+     *
+     * @throws Ec2Exception
      */
     public function describeCapacityReservations(
         ?DescribeCapacityReservationsRequest $input = null,
@@ -8958,11 +9628,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCapacityReservations()}.
      *
-     * @return Paginator<DescribeCapacityReservationsResult>
+     * @return ItemPaginator<DescribeCapacityReservationsResult>
      */
-    public function describeCapacityReservationsPaginated(?DescribeCapacityReservationsRequest $input = null): Paginator
+    public function describeCapacityReservationsPaginated(
+        ?DescribeCapacityReservationsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCapacityReservationsOperation::instance(),
             $input ?? new DescribeCapacityReservationsRequest(),
             DescribeCapacityReservationsResult::class
@@ -8971,6 +9643,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more of your carrier gateways.
+     *
+     * @throws Ec2Exception
      */
     public function describeCarrierGateways(
         ?DescribeCarrierGatewaysRequest $input = null,
@@ -8988,11 +9662,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCarrierGateways()}.
      *
-     * @return Paginator<DescribeCarrierGatewaysResult>
+     * @return ItemPaginator<DescribeCarrierGatewaysResult>
      */
-    public function describeCarrierGatewaysPaginated(?DescribeCarrierGatewaysRequest $input = null): Paginator
+    public function describeCarrierGatewaysPaginated(?DescribeCarrierGatewaysRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCarrierGatewaysOperation::instance(),
             $input ?? new DescribeCarrierGatewaysRequest(),
             DescribeCarrierGatewaysResult::class
@@ -9003,6 +9677,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * This action is deprecated. Describes your linked EC2-Classic instances. This request only returns information about
      * EC2-Classic instances linked to a VPC through ClassicLink. You cannot use this request to return information about
      * other instances.
+     *
+     * @throws Ec2Exception
      */
     public function describeClassicLinkInstances(
         ?DescribeClassicLinkInstancesRequest $input = null,
@@ -9020,11 +9696,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeClassicLinkInstances()}.
      *
-     * @return Paginator<DescribeClassicLinkInstancesResult>
+     * @return ItemPaginator<DescribeClassicLinkInstancesResult>
      */
-    public function describeClassicLinkInstancesPaginated(?DescribeClassicLinkInstancesRequest $input = null): Paginator
+    public function describeClassicLinkInstancesPaginated(
+        ?DescribeClassicLinkInstancesRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeClassicLinkInstancesOperation::instance(),
             $input ?? new DescribeClassicLinkInstancesRequest(),
             DescribeClassicLinkInstancesResult::class
@@ -9033,6 +9711,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the authorization rules for a specified Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function describeClientVpnAuthorizationRules(
         DescribeClientVpnAuthorizationRulesRequest $input,
@@ -9050,13 +9730,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeClientVpnAuthorizationRules()}.
      *
-     * @return Paginator<DescribeClientVpnAuthorizationRulesResult>
+     * @return ItemPaginator<DescribeClientVpnAuthorizationRulesResult>
      */
     public function describeClientVpnAuthorizationRulesPaginated(
         DescribeClientVpnAuthorizationRulesRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeClientVpnAuthorizationRulesOperation::instance(),
             $input,
             DescribeClientVpnAuthorizationRulesResult::class
@@ -9066,6 +9746,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes active client connections and connections that have been terminated within the last 60 minutes for the
      * specified Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function describeClientVpnConnections(
         DescribeClientVpnConnectionsRequest $input,
@@ -9083,11 +9765,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeClientVpnConnections()}.
      *
-     * @return Paginator<DescribeClientVpnConnectionsResult>
+     * @return ItemPaginator<DescribeClientVpnConnectionsResult>
      */
-    public function describeClientVpnConnectionsPaginated(DescribeClientVpnConnectionsRequest $input): Paginator
+    public function describeClientVpnConnectionsPaginated(DescribeClientVpnConnectionsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeClientVpnConnectionsOperation::instance(),
             $input,
             DescribeClientVpnConnectionsResult::class
@@ -9096,6 +9778,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more Client VPN endpoints in the account.
+     *
+     * @throws Ec2Exception
      */
     public function describeClientVpnEndpoints(
         ?DescribeClientVpnEndpointsRequest $input = null,
@@ -9113,11 +9797,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeClientVpnEndpoints()}.
      *
-     * @return Paginator<DescribeClientVpnEndpointsResult>
+     * @return ItemPaginator<DescribeClientVpnEndpointsResult>
      */
-    public function describeClientVpnEndpointsPaginated(?DescribeClientVpnEndpointsRequest $input = null): Paginator
+    public function describeClientVpnEndpointsPaginated(?DescribeClientVpnEndpointsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeClientVpnEndpointsOperation::instance(),
             $input ?? new DescribeClientVpnEndpointsRequest(),
             DescribeClientVpnEndpointsResult::class
@@ -9126,6 +9810,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the routes for the specified Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function describeClientVpnRoutes(
         DescribeClientVpnRoutesRequest $input,
@@ -9143,11 +9829,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeClientVpnRoutes()}.
      *
-     * @return Paginator<DescribeClientVpnRoutesResult>
+     * @return ItemPaginator<DescribeClientVpnRoutesResult>
      */
-    public function describeClientVpnRoutesPaginated(DescribeClientVpnRoutesRequest $input): Paginator
+    public function describeClientVpnRoutesPaginated(DescribeClientVpnRoutesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeClientVpnRoutesOperation::instance(),
             $input,
             DescribeClientVpnRoutesResult::class
@@ -9156,6 +9842,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the target networks associated with the specified Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function describeClientVpnTargetNetworks(
         DescribeClientVpnTargetNetworksRequest $input,
@@ -9173,11 +9861,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeClientVpnTargetNetworks()}.
      *
-     * @return Paginator<DescribeClientVpnTargetNetworksResult>
+     * @return ItemPaginator<DescribeClientVpnTargetNetworksResult>
      */
-    public function describeClientVpnTargetNetworksPaginated(DescribeClientVpnTargetNetworksRequest $input): Paginator
+    public function describeClientVpnTargetNetworksPaginated(
+        DescribeClientVpnTargetNetworksRequest $input
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeClientVpnTargetNetworksOperation::instance(),
             $input,
             DescribeClientVpnTargetNetworksResult::class
@@ -9186,6 +9876,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified customer-owned address pools or all of your customer-owned address pools.
+     *
+     * @throws Ec2Exception
      */
     public function describeCoipPools(
         ?DescribeCoipPoolsRequest $input = null,
@@ -9203,11 +9895,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeCoipPools()}.
      *
-     * @return Paginator<DescribeCoipPoolsResult>
+     * @return ItemPaginator<DescribeCoipPoolsResult>
      */
-    public function describeCoipPoolsPaginated(?DescribeCoipPoolsRequest $input = null): Paginator
+    public function describeCoipPoolsPaginated(?DescribeCoipPoolsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeCoipPoolsOperation::instance(),
             $input ?? new DescribeCoipPoolsRequest(),
             DescribeCoipPoolsResult::class
@@ -9217,6 +9909,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the specified conversion tasks or all your conversion tasks. For more information, see the VM Import/Export
      * User Guide. For information about the import manifest referenced by this API action, see VM Import Manifest.
+     *
+     * @throws Ec2Exception
      */
     public function describeConversionTasks(
         ?DescribeConversionTasksRequest $input = null,
@@ -9306,6 +10000,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more of your VPN customer gateways. For more information, see Amazon Web Services Site-to-Site VPN
      * in the Amazon Web Services Site-to-Site VPN User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeCustomerGateways(
         ?DescribeCustomerGatewaysRequest $input = null,
@@ -9351,6 +10047,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * information about downloading objects from an S3 bucket, see Downloading objects in the Amazon Simple Storage Service
      * User Guide. For more information, see Generating the account status report for declarative policies in the Amazon Web
      * Services Organizations User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeDeclarativePoliciesReports(
         ?DescribeDeclarativePoliciesReportsRequest $input = null,
@@ -9369,6 +10067,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes your DHCP option sets. The default is to describe all your DHCP option sets. Alternatively, you can specify
      * specific DHCP option set IDs or filter the results to include only the DHCP option sets that match specific criteria.
      * For more information, see DHCP option sets in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeDhcpOptions(
         ?DescribeDhcpOptionsRequest $input = null,
@@ -9386,11 +10086,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeDhcpOptions()}.
      *
-     * @return Paginator<DescribeDhcpOptionsResult>
+     * @return ItemPaginator<DescribeDhcpOptionsResult>
      */
-    public function describeDhcpOptionsPaginated(?DescribeDhcpOptionsRequest $input = null): Paginator
+    public function describeDhcpOptionsPaginated(?DescribeDhcpOptionsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeDhcpOptionsOperation::instance(),
             $input ?? new DescribeDhcpOptionsRequest(),
             DescribeDhcpOptionsResult::class
@@ -9401,6 +10101,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes your egress-only internet gateways. The default is to describe all your egress-only internet gateways.
      * Alternatively, you can specify specific egress-only internet gateway IDs or filter the results to include only the
      * egress-only internet gateways that match specific criteria.
+     *
+     * @throws Ec2Exception
      */
     public function describeEgressOnlyInternetGateways(
         ?DescribeEgressOnlyInternetGatewaysRequest $input = null,
@@ -9418,13 +10120,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeEgressOnlyInternetGateways()}.
      *
-     * @return Paginator<DescribeEgressOnlyInternetGatewaysResult>
+     * @return ItemPaginator<DescribeEgressOnlyInternetGatewaysResult>
      */
     public function describeEgressOnlyInternetGatewaysPaginated(
         ?DescribeEgressOnlyInternetGatewaysRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeEgressOnlyInternetGatewaysOperation::instance(),
             $input ?? new DescribeEgressOnlyInternetGatewaysRequest(),
             DescribeEgressOnlyInternetGatewaysResult::class
@@ -9434,6 +10136,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Amazon Elastic Graphics reached end of life on January 8, 2024. Describes the Elastic Graphics accelerator associated
      * with your instances.
+     *
+     * @throws Ec2Exception
      */
     public function describeElasticGpus(
         ?DescribeElasticGpusRequest $input = null,
@@ -9450,6 +10154,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified export image tasks or all of your export image tasks.
+     *
+     * @throws Ec2Exception
      */
     public function describeExportImageTasks(
         ?DescribeExportImageTasksRequest $input = null,
@@ -9467,11 +10173,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeExportImageTasks()}.
      *
-     * @return Paginator<DescribeExportImageTasksResult>
+     * @return ItemPaginator<DescribeExportImageTasksResult>
      */
-    public function describeExportImageTasksPaginated(?DescribeExportImageTasksRequest $input = null): Paginator
+    public function describeExportImageTasksPaginated(?DescribeExportImageTasksRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeExportImageTasksOperation::instance(),
             $input ?? new DescribeExportImageTasksRequest(),
             DescribeExportImageTasksResult::class
@@ -9480,6 +10186,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified export instance tasks or all of your export instance tasks.
+     *
+     * @throws Ec2Exception
      */
     public function describeExportTasks(
         ?DescribeExportTasksRequest $input = null,
@@ -9544,6 +10252,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describe details for Windows AMIs that are configured for Windows fast launch.
+     *
+     * @throws Ec2Exception
      */
     public function describeFastLaunchImages(
         ?DescribeFastLaunchImagesRequest $input = null,
@@ -9561,11 +10271,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeFastLaunchImages()}.
      *
-     * @return Paginator<DescribeFastLaunchImagesResult>
+     * @return ItemPaginator<DescribeFastLaunchImagesResult>
      */
-    public function describeFastLaunchImagesPaginated(?DescribeFastLaunchImagesRequest $input = null): Paginator
+    public function describeFastLaunchImagesPaginated(?DescribeFastLaunchImagesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeFastLaunchImagesOperation::instance(),
             $input ?? new DescribeFastLaunchImagesRequest(),
             DescribeFastLaunchImagesResult::class
@@ -9574,6 +10284,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the state of fast snapshot restores for your snapshots.
+     *
+     * @throws Ec2Exception
      */
     public function describeFastSnapshotRestores(
         ?DescribeFastSnapshotRestoresRequest $input = null,
@@ -9591,11 +10303,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeFastSnapshotRestores()}.
      *
-     * @return Paginator<DescribeFastSnapshotRestoresResult>
+     * @return ItemPaginator<DescribeFastSnapshotRestoresResult>
      */
-    public function describeFastSnapshotRestoresPaginated(?DescribeFastSnapshotRestoresRequest $input = null): Paginator
+    public function describeFastSnapshotRestoresPaginated(
+        ?DescribeFastSnapshotRestoresRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeFastSnapshotRestoresOperation::instance(),
             $input ?? new DescribeFastSnapshotRestoresRequest(),
             DescribeFastSnapshotRestoresResult::class
@@ -9607,6 +10321,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * seconds before they can be described. This ensures that you can query by the last evaluated time and not miss a
      * recorded event. EC2 Fleet events are available for 48 hours. For more information, see Monitor fleet events using
      * Amazon EventBridge in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeFleetHistory(
         DescribeFleetHistoryRequest $input,
@@ -9625,6 +10341,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the running instances for the specified EC2 Fleet. Currently, DescribeFleetInstances does not support
      * fleets of type instant. Instead, use DescribeFleets, specifying the instant fleet ID in the request. For more
      * information, see Describe your EC2 Fleet in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeFleetInstances(
         DescribeFleetInstancesRequest $input,
@@ -9643,6 +10361,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the specified EC2 Fleet or all of your EC2 Fleets. If a fleet is of type instant, you must specify the
      * fleet ID in the request, otherwise the fleet does not appear in the response. For more information, see Describe your
      * EC2 Fleet in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeFleets(
         ?DescribeFleetsRequest $input = null,
@@ -9660,11 +10380,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeFleets()}.
      *
-     * @return Paginator<DescribeFleetsResult>
+     * @return ItemPaginator<DescribeFleetsResult>
      */
-    public function describeFleetsPaginated(?DescribeFleetsRequest $input = null): Paginator
+    public function describeFleetsPaginated(?DescribeFleetsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeFleetsOperation::instance(),
             $input ?? new DescribeFleetsRequest(),
             DescribeFleetsResult::class
@@ -9674,6 +10394,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more flow logs. To view the published flow log records, you must view the log destination. For
      * example, the CloudWatch Logs log group, the Amazon S3 bucket, or the Kinesis Data Firehose delivery stream.
+     *
+     * @throws Ec2Exception
      */
     public function describeFlowLogs(
         ?DescribeFlowLogsRequest $input = null,
@@ -9691,11 +10413,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeFlowLogs()}.
      *
-     * @return Paginator<DescribeFlowLogsResult>
+     * @return ItemPaginator<DescribeFlowLogsResult>
      */
-    public function describeFlowLogsPaginated(?DescribeFlowLogsRequest $input = null): Paginator
+    public function describeFlowLogsPaginated(?DescribeFlowLogsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeFlowLogsOperation::instance(),
             $input ?? new DescribeFlowLogsRequest(),
             DescribeFlowLogsResult::class
@@ -9704,6 +10426,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified attribute of the specified Amazon FPGA Image (AFI).
+     *
+     * @throws Ec2Exception
      */
     public function describeFpgaImageAttribute(
         DescribeFpgaImageAttributeRequest $input,
@@ -9721,6 +10445,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the Amazon FPGA Images (AFIs) available to you. These include public AFIs, private AFIs that you own, and
      * AFIs owned by other Amazon Web Services accounts for which you have load permissions.
+     *
+     * @throws Ec2Exception
      */
     public function describeFpgaImages(
         ?DescribeFpgaImagesRequest $input = null,
@@ -9738,11 +10464,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeFpgaImages()}.
      *
-     * @return Paginator<DescribeFpgaImagesResult>
+     * @return ItemPaginator<DescribeFpgaImagesResult>
      */
-    public function describeFpgaImagesPaginated(?DescribeFpgaImagesRequest $input = null): Paginator
+    public function describeFpgaImagesPaginated(?DescribeFpgaImagesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeFpgaImagesOperation::instance(),
             $input ?? new DescribeFpgaImagesRequest(),
             DescribeFpgaImagesResult::class
@@ -9755,6 +10481,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Hosts. When purchasing an offering, ensure that the instance family and Region of the offering matches that of the
      * Dedicated Hosts with which it is to be associated. For more information about supported instance types, see Dedicated
      * Hosts in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeHostReservationOfferings(
         ?DescribeHostReservationOfferingsRequest $input = null,
@@ -9772,13 +10500,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeHostReservationOfferings()}.
      *
-     * @return Paginator<DescribeHostReservationOfferingsResult>
+     * @return ItemPaginator<DescribeHostReservationOfferingsResult>
      */
     public function describeHostReservationOfferingsPaginated(
         ?DescribeHostReservationOfferingsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeHostReservationOfferingsOperation::instance(),
             $input ?? new DescribeHostReservationOfferingsRequest(),
             DescribeHostReservationOfferingsResult::class
@@ -9787,6 +10515,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes reservations that are associated with Dedicated Hosts in your account.
+     *
+     * @throws Ec2Exception
      */
     public function describeHostReservations(
         ?DescribeHostReservationsRequest $input = null,
@@ -9804,11 +10534,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeHostReservations()}.
      *
-     * @return Paginator<DescribeHostReservationsResult>
+     * @return ItemPaginator<DescribeHostReservationsResult>
      */
-    public function describeHostReservationsPaginated(?DescribeHostReservationsRequest $input = null): Paginator
+    public function describeHostReservationsPaginated(?DescribeHostReservationsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeHostReservationsOperation::instance(),
             $input ?? new DescribeHostReservationsRequest(),
             DescribeHostReservationsResult::class
@@ -9819,6 +10549,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the specified Dedicated Hosts or all your Dedicated Hosts. The results describe only the Dedicated Hosts in
      * the Region you're currently using. All listed instances consume capacity on your Dedicated Host. Dedicated Hosts that
      * have recently been released are listed with the state released.
+     *
+     * @throws Ec2Exception
      */
     public function describeHosts(
         ?DescribeHostsRequest $input = null,
@@ -9836,11 +10568,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeHosts()}.
      *
-     * @return Paginator<DescribeHostsResult>
+     * @return ItemPaginator<DescribeHostsResult>
      */
-    public function describeHostsPaginated(?DescribeHostsRequest $input = null): Paginator
+    public function describeHostsPaginated(?DescribeHostsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeHostsOperation::instance(),
             $input ?? new DescribeHostsRequest(),
             DescribeHostsResult::class
@@ -9849,6 +10581,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes your IAM instance profile associations.
+     *
+     * @throws Ec2Exception
      */
     public function describeIamInstanceProfileAssociations(
         ?DescribeIamInstanceProfileAssociationsRequest $input = null,
@@ -9866,13 +10600,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIamInstanceProfileAssociations()}.
      *
-     * @return Paginator<DescribeIamInstanceProfileAssociationsResult>
+     * @return ItemPaginator<DescribeIamInstanceProfileAssociationsResult>
      */
     public function describeIamInstanceProfileAssociationsPaginated(
         ?DescribeIamInstanceProfileAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIamInstanceProfileAssociationsOperation::instance(),
             $input ?? new DescribeIamInstanceProfileAssociationsRequest(),
             DescribeIamInstanceProfileAssociationsResult::class
@@ -9892,6 +10626,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * same settings as the root user, unless they explicitly override the settings by running the ModifyIdFormat command.
      * Resources created with longer IDs are visible to all IAM users, regardless of these settings and provided that they
      * have permission to use the relevant Describe command for the resource type.
+     *
+     * @throws Ec2Exception
      */
     public function describeIdFormat(
         ?DescribeIdFormatRequest $input = null,
@@ -9917,6 +10653,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * | route-table-association | security-group | snapshot | subnet | subnet-cidr-block-association | volume | vpc |
      * vpc-cidr-block-association | vpc-endpoint | vpc-peering-connection | vpn-connection | vpn-gateway. These settings
      * apply to the principal specified in the request. They do not apply to the principal that makes the request.
+     *
+     * @throws Ec2Exception
      */
     public function describeIdentityIdFormat(
         DescribeIdentityIdFormatRequest $input,
@@ -9935,6 +10673,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the specified attribute of the specified AMI. You can specify only one attribute at a time. The order of
      * the elements in the response, including those within nested structures, might vary. Applications should not assume
      * the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeImageAttribute(
         DescribeImageAttributeRequest $input,
@@ -9952,6 +10692,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes your Amazon Web Services resources that are referencing the specified images. For more information, see
      * Identify your resources referencing specified AMIs in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeImageReferences(
         DescribeImageReferencesRequest $input,
@@ -9969,11 +10711,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeImageReferences()}.
      *
-     * @return Paginator<DescribeImageReferencesResult>
+     * @return ItemPaginator<DescribeImageReferencesResult>
      */
-    public function describeImageReferencesPaginated(DescribeImageReferencesRequest $input): Paginator
+    public function describeImageReferencesPaginated(DescribeImageReferencesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeImageReferencesOperation::instance(),
             $input,
             DescribeImageReferencesResult::class
@@ -9983,6 +10725,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the entries in image usage reports, showing how your images are used across other Amazon Web Services
      * accounts. For more information, see View your AMI usage in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeImageUsageReportEntries(
         ?DescribeImageUsageReportEntriesRequest $input = null,
@@ -10000,13 +10744,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeImageUsageReportEntries()}.
      *
-     * @return Paginator<DescribeImageUsageReportEntriesResult>
+     * @return ItemPaginator<DescribeImageUsageReportEntriesResult>
      */
     public function describeImageUsageReportEntriesPaginated(
         ?DescribeImageUsageReportEntriesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeImageUsageReportEntriesOperation::instance(),
             $input ?? new DescribeImageUsageReportEntriesRequest(),
             DescribeImageUsageReportEntriesResult::class
@@ -10016,6 +10760,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the configuration and status of image usage reports, filtered by report IDs or image IDs. For more
      * information, see View your AMI usage in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeImageUsageReports(
         ?DescribeImageUsageReportsRequest $input = null,
@@ -10033,11 +10779,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeImageUsageReports()}.
      *
-     * @return Paginator<DescribeImageUsageReportsResult>
+     * @return ItemPaginator<DescribeImageUsageReportsResult>
      */
-    public function describeImageUsageReportsPaginated(?DescribeImageUsageReportsRequest $input = null): Paginator
+    public function describeImageUsageReportsPaginated(?DescribeImageUsageReportsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeImageUsageReportsOperation::instance(),
             $input ?? new DescribeImageUsageReportsRequest(),
             DescribeImageUsageReportsResult::class
@@ -10083,6 +10829,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * in the Amazon EC2 Developer Guide. We strongly recommend using only paginated requests. Unpaginated requests are
      * susceptible to throttling and timeouts. The order of the elements in the response, including those within nested
      * structures, might vary. Applications should not assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeImages(
         ?DescribeImagesRequest $input = null,
@@ -10100,11 +10848,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeImages()}.
      *
-     * @return Paginator<DescribeImagesResult>
+     * @return ItemPaginator<DescribeImagesResult>
      */
-    public function describeImagesPaginated(?DescribeImagesRequest $input = null): Paginator
+    public function describeImagesPaginated(?DescribeImagesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeImagesOperation::instance(),
             $input ?? new DescribeImagesRequest(),
             DescribeImagesResult::class
@@ -10161,6 +10909,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Displays details about an import virtual machine or import snapshot tasks that are already created.
+     *
+     * @throws Ec2Exception
      */
     public function describeImportImageTasks(
         ?DescribeImportImageTasksRequest $input = null,
@@ -10178,11 +10928,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeImportImageTasks()}.
      *
-     * @return Paginator<DescribeImportImageTasksResult>
+     * @return ItemPaginator<DescribeImportImageTasksResult>
      */
-    public function describeImportImageTasksPaginated(?DescribeImportImageTasksRequest $input = null): Paginator
+    public function describeImportImageTasksPaginated(?DescribeImportImageTasksRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeImportImageTasksOperation::instance(),
             $input ?? new DescribeImportImageTasksRequest(),
             DescribeImportImageTasksResult::class
@@ -10191,6 +10941,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes your import snapshot tasks.
+     *
+     * @throws Ec2Exception
      */
     public function describeImportSnapshotTasks(
         ?DescribeImportSnapshotTasksRequest $input = null,
@@ -10208,11 +10960,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeImportSnapshotTasks()}.
      *
-     * @return Paginator<DescribeImportSnapshotTasksResult>
+     * @return ItemPaginator<DescribeImportSnapshotTasksResult>
      */
-    public function describeImportSnapshotTasksPaginated(?DescribeImportSnapshotTasksRequest $input = null): Paginator
+    public function describeImportSnapshotTasksPaginated(
+        ?DescribeImportSnapshotTasksRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeImportSnapshotTasksOperation::instance(),
             $input ?? new DescribeImportSnapshotTasksRequest(),
             DescribeImportSnapshotTasksResult::class
@@ -10246,6 +11000,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the specified attribute of the specified instance. You can specify only one attribute at a time. Available
      * attributes include SQL license exemption configuration for instances registered with the SQL LE service.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceAttribute(
         DescribeInstanceAttributeRequest $input,
@@ -10262,6 +11018,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified EC2 Instance Connect Endpoints or all EC2 Instance Connect Endpoints.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceConnectEndpoints(
         ?DescribeInstanceConnectEndpointsRequest $input = null,
@@ -10279,13 +11037,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceConnectEndpoints()}.
      *
-     * @return Paginator<DescribeInstanceConnectEndpointsResult>
+     * @return ItemPaginator<DescribeInstanceConnectEndpointsResult>
      */
     public function describeInstanceConnectEndpointsPaginated(
         ?DescribeInstanceConnectEndpointsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceConnectEndpointsOperation::instance(),
             $input ?? new DescribeInstanceConnectEndpointsRequest(),
             DescribeInstanceConnectEndpointsResult::class
@@ -10304,6 +11062,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * and you specify instance IDs in the affected zone, or do not specify any instance IDs at all, the call fails. If you
      * specify only instance IDs in an unaffected zone, the call works normally. For more information, see Burstable
      * performance instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceCreditSpecifications(
         ?DescribeInstanceCreditSpecificationsRequest $input = null,
@@ -10321,13 +11081,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceCreditSpecifications()}.
      *
-     * @return Paginator<DescribeInstanceCreditSpecificationsResult>
+     * @return ItemPaginator<DescribeInstanceCreditSpecificationsResult>
      */
     public function describeInstanceCreditSpecificationsPaginated(
         ?DescribeInstanceCreditSpecificationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceCreditSpecificationsOperation::instance(),
             $input ?? new DescribeInstanceCreditSpecificationsRequest(),
             DescribeInstanceCreditSpecificationsResult::class
@@ -10337,6 +11097,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the tag keys that are registered to appear in scheduled event notifications for resources in the current
      * Region.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceEventNotificationAttributes(
         ?DescribeInstanceEventNotificationAttributesRequest $input = null,
@@ -10358,6 +11120,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * includes information for all event windows, which can affect performance. We recommend that you use pagination to
      * ensure that the operation returns quickly and successfully. For more information, see Define event windows for
      * scheduled events in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceEventWindows(
         ?DescribeInstanceEventWindowsRequest $input = null,
@@ -10375,11 +11139,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceEventWindows()}.
      *
-     * @return Paginator<DescribeInstanceEventWindowsResult>
+     * @return ItemPaginator<DescribeInstanceEventWindowsResult>
      */
-    public function describeInstanceEventWindowsPaginated(?DescribeInstanceEventWindowsRequest $input = null): Paginator
+    public function describeInstanceEventWindowsPaginated(
+        ?DescribeInstanceEventWindowsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceEventWindowsOperation::instance(),
             $input ?? new DescribeInstanceEventWindowsRequest(),
             DescribeInstanceEventWindowsResult::class
@@ -10399,6 +11165,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * instance IDs that are in an unaffected Availability Zone, the call works normally. The order of the elements in the
      * response, including those within nested structures, might vary. Applications should not assume the elements appear in
      * a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceImageMetadata(
         ?DescribeInstanceImageMetadataRequest $input = null,
@@ -10416,13 +11184,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceImageMetadata()}.
      *
-     * @return Paginator<DescribeInstanceImageMetadataResult>
+     * @return ItemPaginator<DescribeInstanceImageMetadataResult>
      */
     public function describeInstanceImageMetadataPaginated(
         ?DescribeInstanceImageMetadataRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceImageMetadataOperation::instance(),
             $input ?? new DescribeInstanceImageMetadataRequest(),
             DescribeInstanceImageMetadataResult::class
@@ -10432,6 +11200,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the historical SQL Server High Availability states for Amazon EC2 instances that are enabled for Amazon EC2
      * High Availability for SQL Server monitoring.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceSqlHaHistoryStates(
         ?DescribeInstanceSqlHaHistoryStatesRequest $input = null,
@@ -10449,6 +11219,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the SQL Server High Availability states for Amazon EC2 instances that are enabled for Amazon EC2 High
      * Availability for SQL Server monitoring.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceSqlHaStates(
         ?DescribeInstanceSqlHaStatesRequest $input = null,
@@ -10482,6 +11254,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * manage eventual consistency, see Eventual consistency in the Amazon EC2 API in the Amazon EC2 Developer Guide. The
      * order of the elements in the response, including those within nested structures, might vary. Applications should not
      * assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceStatus(
         ?DescribeInstanceStatusRequest $input = null,
@@ -10499,11 +11273,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceStatus()}.
      *
-     * @return Paginator<DescribeInstanceStatusResult>
+     * @return ItemPaginator<DescribeInstanceStatusResult>
      */
-    public function describeInstanceStatusPaginated(?DescribeInstanceStatusRequest $input = null): Paginator
+    public function describeInstanceStatusPaginated(?DescribeInstanceStatusRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceStatusOperation::instance(),
             $input ?? new DescribeInstanceStatusRequest(),
             DescribeInstanceStatusResult::class
@@ -10568,6 +11342,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * launching instances, the response might return a null value for capacityBlockId because the data might not have fully
      * propagated across all subsystems. For more information, see Eventual consistency in the Amazon EC2 API in the Amazon
      * EC2 Developer Guide. For more information, see Amazon EC2 topology in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceTopology(
         ?DescribeInstanceTopologyRequest $input = null,
@@ -10585,11 +11361,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceTopology()}.
      *
-     * @return Paginator<DescribeInstanceTopologyResult>
+     * @return ItemPaginator<DescribeInstanceTopologyResult>
      */
-    public function describeInstanceTopologyPaginated(?DescribeInstanceTopologyRequest $input = null): Paginator
+    public function describeInstanceTopologyPaginated(?DescribeInstanceTopologyRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceTopologyOperation::instance(),
             $input ?? new DescribeInstanceTopologyRequest(),
             DescribeInstanceTopologyResult::class
@@ -10599,6 +11375,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Lists the instance types that are offered for the specified location. If no location is specified, the default is to
      * list the instance types that are offered in the current Region.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceTypeOfferings(
         ?DescribeInstanceTypeOfferingsRequest $input = null,
@@ -10616,13 +11394,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceTypeOfferings()}.
      *
-     * @return Paginator<DescribeInstanceTypeOfferingsResult>
+     * @return ItemPaginator<DescribeInstanceTypeOfferingsResult>
      */
     public function describeInstanceTypeOfferingsPaginated(
         ?DescribeInstanceTypeOfferingsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceTypeOfferingsOperation::instance(),
             $input ?? new DescribeInstanceTypeOfferingsRequest(),
             DescribeInstanceTypeOfferingsResult::class
@@ -10633,6 +11411,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the specified instance types. By default, all instance types for the current Region are described.
      * Alternatively, you can filter the results. To include instance types that are not supported in the current Region,
      * set IncludeUnsupportedInRegion to true.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstanceTypes(
         ?DescribeInstanceTypesRequest $input = null,
@@ -10650,11 +11430,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstanceTypes()}.
      *
-     * @return Paginator<DescribeInstanceTypesResult>
+     * @return ItemPaginator<DescribeInstanceTypesResult>
      */
-    public function describeInstanceTypesPaginated(?DescribeInstanceTypesRequest $input = null): Paginator
+    public function describeInstanceTypesPaginated(?DescribeInstanceTypesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstanceTypesOperation::instance(),
             $input ?? new DescribeInstanceTypesRequest(),
             DescribeInstanceTypesResult::class
@@ -10679,6 +11459,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Developer Guide. We strongly recommend using only paginated requests. Unpaginated requests are susceptible to
      * throttling and timeouts. The order of the elements in the response, including those within nested structures, might
      * vary. Applications should not assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeInstances(
         ?DescribeInstancesRequest $input = null,
@@ -10696,11 +11478,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInstances()}.
      *
-     * @return Paginator<DescribeInstancesResult>
+     * @return ItemPaginator<DescribeInstancesResult>
      */
-    public function describeInstancesPaginated(?DescribeInstancesRequest $input = null): Paginator
+    public function describeInstancesPaginated(?DescribeInstancesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInstancesOperation::instance(),
             $input ?? new DescribeInstancesRequest(),
             DescribeInstancesResult::class
@@ -10807,6 +11589,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes your internet gateways. The default is to describe all your internet gateways. Alternatively, you can
      * specify specific internet gateway IDs or filter the results to include only the internet gateways that match specific
      * criteria.
+     *
+     * @throws Ec2Exception
      */
     public function describeInternetGateways(
         ?DescribeInternetGatewaysRequest $input = null,
@@ -10824,11 +11608,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeInternetGateways()}.
      *
-     * @return Paginator<DescribeInternetGatewaysResult>
+     * @return ItemPaginator<DescribeInternetGatewaysResult>
      */
-    public function describeInternetGatewaysPaginated(?DescribeInternetGatewaysRequest $input = null): Paginator
+    public function describeInternetGatewaysPaginated(?DescribeInternetGatewaysRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeInternetGatewaysOperation::instance(),
             $input ?? new DescribeInternetGatewaysRequest(),
             DescribeInternetGatewaysResult::class
@@ -10862,6 +11646,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes your Autonomous System Numbers (ASNs), their provisioning statuses, and the BYOIP CIDRs with which they are
      * associated. For more information, see Tutorial: Bring your ASN to IPAM in the Amazon VPC IPAM guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamByoasn(
         ?DescribeIpamByoasnRequest $input = null,
@@ -10880,6 +11666,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describe verification tokens. A verification token is an Amazon Web Services-generated random value that you can use
      * to prove ownership of an external resource. For example, you can use a verification token to validate that you
      * control a public IP address range when you bring an IP address range to Amazon Web Services (BYOIP).
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamExternalResourceVerificationTokens(
         ?DescribeIpamExternalResourceVerificationTokensRequest $input = null,
@@ -10897,6 +11685,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more IPAM internet registry associations. We recommend using pagination to ensure that the operation
      * returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamInternetRegistryAssociations(
         ?DescribeIpamInternetRegistryAssociationsRequest $input = null,
@@ -10918,6 +11708,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Amazon Web Services Regions. If the IPAM pool run out of addresses then the services fallback to Amazon-provided IP
      * addresses. A policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web
      * Services Organizations.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamPolicies(
         ?DescribeIpamPoliciesRequest $input = null,
@@ -10938,6 +11730,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * If you do not specify IpamPoolAllocationIds, the results include all allocations owned by you. You can use Filters to
      * narrow the results. This action returns only allocations directly owned by you. To view all allocations in a pool you
      * own or that has been shared with you, including allocations owned by other accounts, use GetIpamPoolAllocations.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamPoolAllocations(
         ?DescribeIpamPoolAllocationsRequest $input = null,
@@ -10955,11 +11749,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpamPoolAllocations()}.
      *
-     * @return Paginator<DescribeIpamPoolAllocationsResult>
+     * @return ItemPaginator<DescribeIpamPoolAllocationsResult>
      */
-    public function describeIpamPoolAllocationsPaginated(?DescribeIpamPoolAllocationsRequest $input = null): Paginator
+    public function describeIpamPoolAllocationsPaginated(
+        ?DescribeIpamPoolAllocationsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamPoolAllocationsOperation::instance(),
             $input ?? new DescribeIpamPoolAllocationsRequest(),
             DescribeIpamPoolAllocationsResult::class
@@ -10968,6 +11764,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Get information about your IPAM pools.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamPools(
         ?DescribeIpamPoolsRequest $input = null,
@@ -10985,11 +11783,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpamPools()}.
      *
-     * @return Paginator<DescribeIpamPoolsResult>
+     * @return ItemPaginator<DescribeIpamPoolsResult>
      */
-    public function describeIpamPoolsPaginated(?DescribeIpamPoolsRequest $input = null): Paginator
+    public function describeIpamPoolsPaginated(?DescribeIpamPoolsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamPoolsOperation::instance(),
             $input ?? new DescribeIpamPoolsRequest(),
             DescribeIpamPoolsResult::class
@@ -10999,6 +11797,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more IPAM prefix list resolver Targets. Use this operation to view the configuration and status of
      * resolver targets.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamPrefixListResolverTargets(
         ?DescribeIpamPrefixListResolverTargetsRequest $input = null,
@@ -11016,13 +11816,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpamPrefixListResolverTargets()}.
      *
-     * @return Paginator<DescribeIpamPrefixListResolverTargetsResult>
+     * @return ItemPaginator<DescribeIpamPrefixListResolverTargetsResult>
      */
     public function describeIpamPrefixListResolverTargetsPaginated(
         ?DescribeIpamPrefixListResolverTargetsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamPrefixListResolverTargetsOperation::instance(),
             $input ?? new DescribeIpamPrefixListResolverTargetsRequest(),
             DescribeIpamPrefixListResolverTargetsResult::class
@@ -11032,6 +11832,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more IPAM prefix list resolvers. Use this operation to view the configuration, status, and
      * properties of your resolvers.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamPrefixListResolvers(
         ?DescribeIpamPrefixListResolversRequest $input = null,
@@ -11049,13 +11851,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpamPrefixListResolvers()}.
      *
-     * @return Paginator<DescribeIpamPrefixListResolversResult>
+     * @return ItemPaginator<DescribeIpamPrefixListResolversResult>
      */
     public function describeIpamPrefixListResolversPaginated(
         ?DescribeIpamPrefixListResolversRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamPrefixListResolversOperation::instance(),
             $input ?? new DescribeIpamPrefixListResolversRequest(),
             DescribeIpamPrefixListResolversResult::class
@@ -11065,6 +11867,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes IPAM resource discoveries. A resource discovery is an IPAM component that enables IPAM to manage and
      * monitor resources that belong to the owning account.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamResourceDiscoveries(
         ?DescribeIpamResourceDiscoveriesRequest $input = null,
@@ -11082,13 +11886,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpamResourceDiscoveries()}.
      *
-     * @return Paginator<DescribeIpamResourceDiscoveriesResult>
+     * @return ItemPaginator<DescribeIpamResourceDiscoveriesResult>
      */
     public function describeIpamResourceDiscoveriesPaginated(
         ?DescribeIpamResourceDiscoveriesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamResourceDiscoveriesOperation::instance(),
             $input ?? new DescribeIpamResourceDiscoveriesRequest(),
             DescribeIpamResourceDiscoveriesResult::class
@@ -11098,6 +11902,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes resource discovery association with an Amazon VPC IPAM. An associated resource discovery is a resource
      * discovery that has been associated with an IPAM..
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamResourceDiscoveryAssociations(
         ?DescribeIpamResourceDiscoveryAssociationsRequest $input = null,
@@ -11115,13 +11921,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpamResourceDiscoveryAssociations()}.
      *
-     * @return Paginator<DescribeIpamResourceDiscoveryAssociationsResult>
+     * @return ItemPaginator<DescribeIpamResourceDiscoveryAssociationsResult>
      */
     public function describeIpamResourceDiscoveryAssociationsPaginated(
         ?DescribeIpamResourceDiscoveryAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamResourceDiscoveryAssociationsOperation::instance(),
             $input ?? new DescribeIpamResourceDiscoveryAssociationsRequest(),
             DescribeIpamResourceDiscoveryAssociationsResult::class
@@ -11130,6 +11936,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Get information about your IPAM scopes.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpamScopes(
         ?DescribeIpamScopesRequest $input = null,
@@ -11147,11 +11955,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpamScopes()}.
      *
-     * @return Paginator<DescribeIpamScopesResult>
+     * @return ItemPaginator<DescribeIpamScopesResult>
      */
-    public function describeIpamScopesPaginated(?DescribeIpamScopesRequest $input = null): Paginator
+    public function describeIpamScopesPaginated(?DescribeIpamScopesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamScopesOperation::instance(),
             $input ?? new DescribeIpamScopesRequest(),
             DescribeIpamScopesResult::class
@@ -11160,6 +11968,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Get information about your IPAM pools. For more information, see What is IPAM? in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpams(
         ?DescribeIpamsRequest $input = null,
@@ -11177,11 +11987,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpams()}.
      *
-     * @return Paginator<DescribeIpamsResult>
+     * @return ItemPaginator<DescribeIpamsResult>
      */
-    public function describeIpamsPaginated(?DescribeIpamsRequest $input = null): Paginator
+    public function describeIpamsPaginated(?DescribeIpamsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpamsOperation::instance(),
             $input ?? new DescribeIpamsRequest(),
             DescribeIpamsResult::class
@@ -11190,6 +12000,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes your IPv6 address pools.
+     *
+     * @throws Ec2Exception
      */
     public function describeIpv6Pools(
         ?DescribeIpv6PoolsRequest $input = null,
@@ -11207,11 +12019,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeIpv6Pools()}.
      *
-     * @return Paginator<DescribeIpv6PoolsResult>
+     * @return ItemPaginator<DescribeIpv6PoolsResult>
      */
-    public function describeIpv6PoolsPaginated(?DescribeIpv6PoolsRequest $input = null): Paginator
+    public function describeIpv6PoolsPaginated(?DescribeIpv6PoolsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeIpv6PoolsOperation::instance(),
             $input ?? new DescribeIpv6PoolsRequest(),
             DescribeIpv6PoolsResult::class
@@ -11221,6 +12033,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the specified key pairs or all of your key pairs. For more information about key pairs, see Amazon EC2 key
      * pairs in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeKeyPairs(
         ?DescribeKeyPairsRequest $input = null,
@@ -11263,6 +12077,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes one or more versions of a specified launch template. You can describe all versions, individual versions, or
      * a range of versions. You can also describe all the latest versions or all the default versions of all the launch
      * templates in your account.
+     *
+     * @throws Ec2Exception
      */
     public function describeLaunchTemplateVersions(
         ?DescribeLaunchTemplateVersionsRequest $input = null,
@@ -11280,13 +12096,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLaunchTemplateVersions()}.
      *
-     * @return Paginator<DescribeLaunchTemplateVersionsResult>
+     * @return ItemPaginator<DescribeLaunchTemplateVersionsResult>
      */
     public function describeLaunchTemplateVersionsPaginated(
         ?DescribeLaunchTemplateVersionsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLaunchTemplateVersionsOperation::instance(),
             $input ?? new DescribeLaunchTemplateVersionsRequest(),
             DescribeLaunchTemplateVersionsResult::class
@@ -11295,6 +12111,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more launch templates.
+     *
+     * @throws Ec2Exception
      */
     public function describeLaunchTemplates(
         ?DescribeLaunchTemplatesRequest $input = null,
@@ -11312,11 +12130,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLaunchTemplates()}.
      *
-     * @return Paginator<DescribeLaunchTemplatesResult>
+     * @return ItemPaginator<DescribeLaunchTemplatesResult>
      */
-    public function describeLaunchTemplatesPaginated(?DescribeLaunchTemplatesRequest $input = null): Paginator
+    public function describeLaunchTemplatesPaginated(?DescribeLaunchTemplatesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLaunchTemplatesOperation::instance(),
             $input ?? new DescribeLaunchTemplatesRequest(),
             DescribeLaunchTemplatesResult::class
@@ -11325,6 +12143,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the associations between virtual interface groups and local gateway route tables.
+     *
+     * @throws Ec2Exception
      */
     public function describeLocalGatewayRouteTableVirtualInterfaceGroupAssociations(
         ?DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest $input = null,
@@ -11342,13 +12162,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLocalGatewayRouteTableVirtualInterfaceGroupAssociations()}.
      *
-     * @return Paginator<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult>
+     * @return ItemPaginator<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult>
      */
     public function describeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsPaginated(
         ?DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOperation::instance(),
             $input ?? new DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest(),
             DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult::class
@@ -11357,6 +12177,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified associations between VPCs and local gateway route tables.
+     *
+     * @throws Ec2Exception
      */
     public function describeLocalGatewayRouteTableVpcAssociations(
         ?DescribeLocalGatewayRouteTableVpcAssociationsRequest $input = null,
@@ -11374,13 +12196,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLocalGatewayRouteTableVpcAssociations()}.
      *
-     * @return Paginator<DescribeLocalGatewayRouteTableVpcAssociationsResult>
+     * @return ItemPaginator<DescribeLocalGatewayRouteTableVpcAssociationsResult>
      */
     public function describeLocalGatewayRouteTableVpcAssociationsPaginated(
         ?DescribeLocalGatewayRouteTableVpcAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLocalGatewayRouteTableVpcAssociationsOperation::instance(),
             $input ?? new DescribeLocalGatewayRouteTableVpcAssociationsRequest(),
             DescribeLocalGatewayRouteTableVpcAssociationsResult::class
@@ -11390,6 +12212,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more local gateway route tables. By default, all local gateway route tables are described.
      * Alternatively, you can filter the results.
+     *
+     * @throws Ec2Exception
      */
     public function describeLocalGatewayRouteTables(
         ?DescribeLocalGatewayRouteTablesRequest $input = null,
@@ -11407,13 +12231,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLocalGatewayRouteTables()}.
      *
-     * @return Paginator<DescribeLocalGatewayRouteTablesResult>
+     * @return ItemPaginator<DescribeLocalGatewayRouteTablesResult>
      */
     public function describeLocalGatewayRouteTablesPaginated(
         ?DescribeLocalGatewayRouteTablesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLocalGatewayRouteTablesOperation::instance(),
             $input ?? new DescribeLocalGatewayRouteTablesRequest(),
             DescribeLocalGatewayRouteTablesResult::class
@@ -11422,6 +12246,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified local gateway virtual interface groups.
+     *
+     * @throws Ec2Exception
      */
     public function describeLocalGatewayVirtualInterfaceGroups(
         ?DescribeLocalGatewayVirtualInterfaceGroupsRequest $input = null,
@@ -11439,13 +12265,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLocalGatewayVirtualInterfaceGroups()}.
      *
-     * @return Paginator<DescribeLocalGatewayVirtualInterfaceGroupsResult>
+     * @return ItemPaginator<DescribeLocalGatewayVirtualInterfaceGroupsResult>
      */
     public function describeLocalGatewayVirtualInterfaceGroupsPaginated(
         ?DescribeLocalGatewayVirtualInterfaceGroupsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLocalGatewayVirtualInterfaceGroupsOperation::instance(),
             $input ?? new DescribeLocalGatewayVirtualInterfaceGroupsRequest(),
             DescribeLocalGatewayVirtualInterfaceGroupsResult::class
@@ -11454,6 +12280,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified local gateway virtual interfaces.
+     *
+     * @throws Ec2Exception
      */
     public function describeLocalGatewayVirtualInterfaces(
         ?DescribeLocalGatewayVirtualInterfacesRequest $input = null,
@@ -11471,13 +12299,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLocalGatewayVirtualInterfaces()}.
      *
-     * @return Paginator<DescribeLocalGatewayVirtualInterfacesResult>
+     * @return ItemPaginator<DescribeLocalGatewayVirtualInterfacesResult>
      */
     public function describeLocalGatewayVirtualInterfacesPaginated(
         ?DescribeLocalGatewayVirtualInterfacesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLocalGatewayVirtualInterfacesOperation::instance(),
             $input ?? new DescribeLocalGatewayVirtualInterfacesRequest(),
             DescribeLocalGatewayVirtualInterfacesResult::class
@@ -11487,6 +12315,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more local gateways. By default, all local gateways are described. Alternatively, you can filter the
      * results.
+     *
+     * @throws Ec2Exception
      */
     public function describeLocalGateways(
         ?DescribeLocalGatewaysRequest $input = null,
@@ -11504,11 +12334,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeLocalGateways()}.
      *
-     * @return Paginator<DescribeLocalGatewaysResult>
+     * @return ItemPaginator<DescribeLocalGatewaysResult>
      */
-    public function describeLocalGatewaysPaginated(?DescribeLocalGatewaysRequest $input = null): Paginator
+    public function describeLocalGatewaysPaginated(?DescribeLocalGatewaysRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeLocalGatewaysOperation::instance(),
             $input ?? new DescribeLocalGatewaysRequest(),
             DescribeLocalGatewaysResult::class
@@ -11517,6 +12347,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the lock status for a snapshot.
+     *
+     * @throws Ec2Exception
      */
     public function describeLockedSnapshots(
         ?DescribeLockedSnapshotsRequest $input = null,
@@ -11533,6 +12365,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified EC2 Mac Dedicated Host or all of your EC2 Mac Dedicated Hosts.
+     *
+     * @throws Ec2Exception
      */
     public function describeMacHosts(
         ?DescribeMacHostsRequest $input = null,
@@ -11550,11 +12384,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeMacHosts()}.
      *
-     * @return Paginator<DescribeMacHostsResult>
+     * @return ItemPaginator<DescribeMacHostsResult>
      */
-    public function describeMacHostsPaginated(?DescribeMacHostsRequest $input = null): Paginator
+    public function describeMacHostsPaginated(?DescribeMacHostsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeMacHostsOperation::instance(),
             $input ?? new DescribeMacHostsRequest(),
             DescribeMacHostsResult::class
@@ -11564,6 +12398,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes a System Integrity Protection (SIP) modification task or volume ownership delegation task for an Amazon EC2
      * Mac instance. For more information, see Configure SIP for Amazon EC2 instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeMacModificationTasks(
         ?DescribeMacModificationTasksRequest $input = null,
@@ -11581,11 +12417,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeMacModificationTasks()}.
      *
-     * @return Paginator<DescribeMacModificationTasksResult>
+     * @return ItemPaginator<DescribeMacModificationTasksResult>
      */
-    public function describeMacModificationTasksPaginated(?DescribeMacModificationTasksRequest $input = null): Paginator
+    public function describeMacModificationTasksPaginated(
+        ?DescribeMacModificationTasksRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeMacModificationTasksOperation::instance(),
             $input ?? new DescribeMacModificationTasksRequest(),
             DescribeMacModificationTasksResult::class
@@ -11594,6 +12432,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes your managed prefix lists and any Amazon Web Services-managed prefix lists.
+     *
+     * @throws Ec2Exception
      */
     public function describeManagedPrefixLists(
         ?DescribeManagedPrefixListsRequest $input = null,
@@ -11611,11 +12451,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeManagedPrefixLists()}.
      *
-     * @return Paginator<DescribeManagedPrefixListsResult>
+     * @return ItemPaginator<DescribeManagedPrefixListsResult>
      */
-    public function describeManagedPrefixListsPaginated(?DescribeManagedPrefixListsRequest $input = null): Paginator
+    public function describeManagedPrefixListsPaginated(?DescribeManagedPrefixListsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeManagedPrefixListsOperation::instance(),
             $input ?? new DescribeManagedPrefixListsRequest(),
             DescribeManagedPrefixListsResult::class
@@ -11625,6 +12465,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the specified metric categories, or all of your metric categories. For more information, see Use metric
      * categories for additional metrics in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeMetricCategories(
         ?DescribeMetricCategoriesRequest $input = null,
@@ -11642,11 +12484,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeMetricCategories()}.
      *
-     * @return Paginator<DescribeMetricCategoriesResult>
+     * @return ItemPaginator<DescribeMetricCategoriesResult>
      */
-    public function describeMetricCategoriesPaginated(?DescribeMetricCategoriesRequest $input = null): Paginator
+    public function describeMetricCategoriesPaginated(?DescribeMetricCategoriesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeMetricCategoriesOperation::instance(),
             $input ?? new DescribeMetricCategoriesRequest(),
             DescribeMetricCategoriesResult::class
@@ -11656,6 +12498,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * This action is deprecated. Describes your Elastic IP addresses that are being moved from or being restored to the
      * EC2-Classic platform. This request does not return information about any other Elastic IP addresses in your account.
+     *
+     * @throws Ec2Exception
      */
     public function describeMovingAddresses(
         ?DescribeMovingAddressesRequest $input = null,
@@ -11673,11 +12517,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeMovingAddresses()}.
      *
-     * @return Paginator<DescribeMovingAddressesResult>
+     * @return ItemPaginator<DescribeMovingAddressesResult>
      */
-    public function describeMovingAddressesPaginated(?DescribeMovingAddressesRequest $input = null): Paginator
+    public function describeMovingAddressesPaginated(?DescribeMovingAddressesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeMovingAddressesOperation::instance(),
             $input ?? new DescribeMovingAddressesRequest(),
             DescribeMovingAddressesResult::class
@@ -11687,6 +12531,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes your NAT gateways. The default is to describe all your NAT gateways. Alternatively, you can specify
      * specific NAT gateway IDs or filter the results to include only the NAT gateways that match specific criteria.
+     *
+     * @throws Ec2Exception
      */
     public function describeNatGateways(
         ?DescribeNatGatewaysRequest $input = null,
@@ -11704,11 +12550,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNatGateways()}.
      *
-     * @return Paginator<DescribeNatGatewaysResult>
+     * @return ItemPaginator<DescribeNatGatewaysResult>
      */
-    public function describeNatGatewaysPaginated(?DescribeNatGatewaysRequest $input = null): Paginator
+    public function describeNatGatewaysPaginated(?DescribeNatGatewaysRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNatGatewaysOperation::instance(),
             $input ?? new DescribeNatGatewaysRequest(),
             DescribeNatGatewaysResult::class
@@ -11767,6 +12613,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes your network ACLs. The default is to describe all your network ACLs. Alternatively, you can specify
      * specific network ACL IDs or filter the results to include only the network ACLs that match specific criteria. For
      * more information, see Network ACLs in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkAcls(
         ?DescribeNetworkAclsRequest $input = null,
@@ -11784,11 +12632,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkAcls()}.
      *
-     * @return Paginator<DescribeNetworkAclsResult>
+     * @return ItemPaginator<DescribeNetworkAclsResult>
      */
-    public function describeNetworkAclsPaginated(?DescribeNetworkAclsRequest $input = null): Paginator
+    public function describeNetworkAclsPaginated(?DescribeNetworkAclsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkAclsOperation::instance(),
             $input ?? new DescribeNetworkAclsRequest(),
             DescribeNetworkAclsResult::class
@@ -11797,6 +12645,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Network Access Scope analyses.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkInsightsAccessScopeAnalyses(
         ?DescribeNetworkInsightsAccessScopeAnalysesRequest $input = null,
@@ -11814,13 +12664,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkInsightsAccessScopeAnalyses()}.
      *
-     * @return Paginator<DescribeNetworkInsightsAccessScopeAnalysesResult>
+     * @return ItemPaginator<DescribeNetworkInsightsAccessScopeAnalysesResult>
      */
     public function describeNetworkInsightsAccessScopeAnalysesPaginated(
         ?DescribeNetworkInsightsAccessScopeAnalysesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkInsightsAccessScopeAnalysesOperation::instance(),
             $input ?? new DescribeNetworkInsightsAccessScopeAnalysesRequest(),
             DescribeNetworkInsightsAccessScopeAnalysesResult::class
@@ -11829,6 +12679,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Network Access Scopes.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkInsightsAccessScopes(
         ?DescribeNetworkInsightsAccessScopesRequest $input = null,
@@ -11846,13 +12698,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkInsightsAccessScopes()}.
      *
-     * @return Paginator<DescribeNetworkInsightsAccessScopesResult>
+     * @return ItemPaginator<DescribeNetworkInsightsAccessScopesResult>
      */
     public function describeNetworkInsightsAccessScopesPaginated(
         ?DescribeNetworkInsightsAccessScopesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkInsightsAccessScopesOperation::instance(),
             $input ?? new DescribeNetworkInsightsAccessScopesRequest(),
             DescribeNetworkInsightsAccessScopesResult::class
@@ -11861,6 +12713,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more of your network insights analyses.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkInsightsAnalyses(
         ?DescribeNetworkInsightsAnalysesRequest $input = null,
@@ -11878,13 +12732,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkInsightsAnalyses()}.
      *
-     * @return Paginator<DescribeNetworkInsightsAnalysesResult>
+     * @return ItemPaginator<DescribeNetworkInsightsAnalysesResult>
      */
     public function describeNetworkInsightsAnalysesPaginated(
         ?DescribeNetworkInsightsAnalysesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkInsightsAnalysesOperation::instance(),
             $input ?? new DescribeNetworkInsightsAnalysesRequest(),
             DescribeNetworkInsightsAnalysesResult::class
@@ -11893,6 +12747,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more of your paths.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkInsightsPaths(
         ?DescribeNetworkInsightsPathsRequest $input = null,
@@ -11910,11 +12766,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkInsightsPaths()}.
      *
-     * @return Paginator<DescribeNetworkInsightsPathsResult>
+     * @return ItemPaginator<DescribeNetworkInsightsPathsResult>
      */
-    public function describeNetworkInsightsPathsPaginated(?DescribeNetworkInsightsPathsRequest $input = null): Paginator
+    public function describeNetworkInsightsPathsPaginated(
+        ?DescribeNetworkInsightsPathsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkInsightsPathsOperation::instance(),
             $input ?? new DescribeNetworkInsightsPathsRequest(),
             DescribeNetworkInsightsPathsResult::class
@@ -11923,6 +12781,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes a network interface attribute. You can specify only one attribute at a time.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkInterfaceAttribute(
         DescribeNetworkInterfaceAttributeRequest $input,
@@ -11939,6 +12799,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the permissions for your network interfaces.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkInterfacePermissions(
         ?DescribeNetworkInterfacePermissionsRequest $input = null,
@@ -11956,13 +12818,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkInterfacePermissions()}.
      *
-     * @return Paginator<DescribeNetworkInterfacePermissionsResult>
+     * @return ItemPaginator<DescribeNetworkInterfacePermissionsResult>
      */
     public function describeNetworkInterfacePermissionsPaginated(
         ?DescribeNetworkInterfacePermissionsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkInterfacePermissionsOperation::instance(),
             $input ?? new DescribeNetworkInterfacePermissionsRequest(),
             DescribeNetworkInterfacePermissionsResult::class
@@ -11974,6 +12836,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * interfaces, the operation fails unless you use pagination or one of the following filters: attachment.instance-id,
      * group-id, mac-address, private-dns-name, private-ip-address, subnet-id, or vpc-id. We strongly recommend using only
      * paginated requests. Unpaginated requests are susceptible to throttling and timeouts.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkInterfaces(
         ?DescribeNetworkInterfacesRequest $input = null,
@@ -11991,11 +12855,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkInterfaces()}.
      *
-     * @return Paginator<DescribeNetworkInterfacesResult>
+     * @return ItemPaginator<DescribeNetworkInterfacesResult>
      */
-    public function describeNetworkInterfacesPaginated(?DescribeNetworkInterfacesRequest $input = null): Paginator
+    public function describeNetworkInterfacesPaginated(?DescribeNetworkInterfacesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkInterfacesOperation::instance(),
             $input ?? new DescribeNetworkInterfacesRequest(),
             DescribeNetworkInterfacesResult::class
@@ -12029,6 +12893,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more of your flex cost allocation policies. We recommend using pagination to ensure that the
      * operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkingFlexCostAllocationPolicies(
         ?DescribeNetworkingFlexCostAllocationPoliciesRequest $input = null,
@@ -12046,13 +12912,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkingFlexCostAllocationPolicies()}.
      *
-     * @return Paginator<DescribeNetworkingFlexCostAllocationPoliciesResult>
+     * @return ItemPaginator<DescribeNetworkingFlexCostAllocationPoliciesResult>
      */
     public function describeNetworkingFlexCostAllocationPoliciesPaginated(
         ?DescribeNetworkingFlexCostAllocationPoliciesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkingFlexCostAllocationPoliciesOperation::instance(),
             $input ?? new DescribeNetworkingFlexCostAllocationPoliciesRequest(),
             DescribeNetworkingFlexCostAllocationPoliciesResult::class
@@ -12062,6 +12928,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the associations between your flex cost allocation policies and network resources. We recommend using
      * pagination to ensure that the operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function describeNetworkingFlexCostAllocationPolicyAssociations(
         ?DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest $input = null,
@@ -12079,13 +12947,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeNetworkingFlexCostAllocationPolicyAssociations()}.
      *
-     * @return Paginator<DescribeNetworkingFlexCostAllocationPolicyAssociationsResult>
+     * @return ItemPaginator<DescribeNetworkingFlexCostAllocationPolicyAssociationsResult>
      */
     public function describeNetworkingFlexCostAllocationPolicyAssociationsPaginated(
         ?DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeNetworkingFlexCostAllocationPolicyAssociationsOperation::instance(),
             $input ?? new DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest(),
             DescribeNetworkingFlexCostAllocationPolicyAssociationsResult::class
@@ -12095,6 +12963,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the Outposts link aggregation groups (LAGs). LAGs are only available for second-generation Outposts racks
      * at this time.
+     *
+     * @throws Ec2Exception
      */
     public function describeOutpostLags(
         ?DescribeOutpostLagsRequest $input = null,
@@ -12114,6 +12984,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * is shared with your account, you must specify the ID of the placement group using the GroupId parameter. Specifying
      * the name of a shared placement group using the GroupNames parameter will result in an error. For more information,
      * see Placement groups in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describePlacementGroups(
         ?DescribePlacementGroupsRequest $input = null,
@@ -12131,6 +13003,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes available Amazon Web Services services in a prefix list format, which includes the prefix list name and
      * prefix list ID of the service and the IP address range for the service.
+     *
+     * @throws Ec2Exception
      */
     public function describePrefixLists(
         ?DescribePrefixListsRequest $input = null,
@@ -12148,11 +13022,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describePrefixLists()}.
      *
-     * @return Paginator<DescribePrefixListsResult>
+     * @return ItemPaginator<DescribePrefixListsResult>
      */
-    public function describePrefixListsPaginated(?DescribePrefixListsRequest $input = null): Paginator
+    public function describePrefixListsPaginated(?DescribePrefixListsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribePrefixListsOperation::instance(),
             $input ?? new DescribePrefixListsRequest(),
             DescribePrefixListsResult::class
@@ -12169,6 +13043,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * network-interface | network-interface-attachment | prefix-list | reservation | route-table | route-table-association
      * | security-group | snapshot | subnet | subnet-cidr-block-association | volume | vpc | vpc-cidr-block-association |
      * vpc-endpoint | vpc-peering-connection | vpn-connection | vpn-gateway.
+     *
+     * @throws Ec2Exception
      */
     public function describePrincipalIdFormat(
         ?DescribePrincipalIdFormatRequest $input = null,
@@ -12186,11 +13062,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describePrincipalIdFormat()}.
      *
-     * @return Paginator<DescribePrincipalIdFormatResult>
+     * @return ItemPaginator<DescribePrincipalIdFormatResult>
      */
-    public function describePrincipalIdFormatPaginated(?DescribePrincipalIdFormatRequest $input = null): Paginator
+    public function describePrincipalIdFormatPaginated(?DescribePrincipalIdFormatRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribePrincipalIdFormatOperation::instance(),
             $input ?? new DescribePrincipalIdFormatRequest(),
             DescribePrincipalIdFormatResult::class
@@ -12199,6 +13075,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified IPv4 address pools.
+     *
+     * @throws Ec2Exception
      */
     public function describePublicIpv4Pools(
         ?DescribePublicIpv4PoolsRequest $input = null,
@@ -12216,11 +13094,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describePublicIpv4Pools()}.
      *
-     * @return Paginator<DescribePublicIpv4PoolsResult>
+     * @return ItemPaginator<DescribePublicIpv4PoolsResult>
      */
-    public function describePublicIpv4PoolsPaginated(?DescribePublicIpv4PoolsRequest $input = null): Paginator
+    public function describePublicIpv4PoolsPaginated(?DescribePublicIpv4PoolsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribePublicIpv4PoolsOperation::instance(),
             $input ?? new DescribePublicIpv4PoolsRequest(),
             DescribePublicIpv4PoolsResult::class
@@ -12233,6 +13111,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * see Specify which Amazon Web Services Regions your account can use in the Amazon Web Services Account Management
      * Reference Guide. The order of the elements in the response, including those within nested structures, might vary.
      * Applications should not assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeRegions(
         ?DescribeRegionsRequest $input = null,
@@ -12250,6 +13130,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes a root volume replacement task. For more information, see Replace a root volume in the Amazon EC2 User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeReplaceRootVolumeTasks(
         ?DescribeReplaceRootVolumeTasksRequest $input = null,
@@ -12267,13 +13149,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeReplaceRootVolumeTasks()}.
      *
-     * @return Paginator<DescribeReplaceRootVolumeTasksResult>
+     * @return ItemPaginator<DescribeReplaceRootVolumeTasksResult>
      */
     public function describeReplaceRootVolumeTasksPaginated(
         ?DescribeReplaceRootVolumeTasksRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeReplaceRootVolumeTasksOperation::instance(),
             $input ?? new DescribeReplaceRootVolumeTasksRequest(),
             DescribeReplaceRootVolumeTasksResult::class
@@ -12284,6 +13166,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes one or more of the Reserved Instances that you purchased. For more information about Reserved Instances,
      * see Reserved Instances in the Amazon EC2 User Guide. The order of the elements in the response, including those
      * within nested structures, might vary. Applications should not assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeReservedInstances(
         ?DescribeReservedInstancesRequest $input = null,
@@ -12311,6 +13195,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * information, see Sell in the Reserved Instance Marketplace in the Amazon EC2 User Guide. The order of the elements in
      * the response, including those within nested structures, might vary. Applications should not assume the elements
      * appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeReservedInstancesListings(
         ?DescribeReservedInstancesListingsRequest $input = null,
@@ -12331,6 +13217,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * specific modification is returned. For more information, see Modify Reserved Instances in the Amazon EC2 User Guide.
      * The order of the elements in the response, including those within nested structures, might vary. Applications should
      * not assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeReservedInstancesModifications(
         ?DescribeReservedInstancesModificationsRequest $input = null,
@@ -12370,6 +13258,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * in the Reserved Instance Marketplace in the Amazon EC2 User Guide. The order of the elements in the response,
      * including those within nested structures, might vary. Applications should not assume the elements appear in a
      * particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeReservedInstancesOfferings(
         ?DescribeReservedInstancesOfferingsRequest $input = null,
@@ -12387,13 +13277,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeReservedInstancesOfferings()}.
      *
-     * @return Paginator<DescribeReservedInstancesOfferingsResult>
+     * @return ItemPaginator<DescribeReservedInstancesOfferingsResult>
      */
     public function describeReservedInstancesOfferingsPaginated(
         ?DescribeReservedInstancesOfferingsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeReservedInstancesOfferingsOperation::instance(),
             $input ?? new DescribeReservedInstancesOfferingsRequest(),
             DescribeReservedInstancesOfferingsResult::class
@@ -12404,6 +13294,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes one or more route server endpoints. A route server endpoint is an Amazon Web Services-managed component
      * inside a subnet that facilitates BGP (Border Gateway Protocol) connections between your route server and your BGP
      * peers. For more information see Dynamic routing in your VPC with VPC Route Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeRouteServerEndpoints(
         ?DescribeRouteServerEndpointsRequest $input = null,
@@ -12421,11 +13313,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeRouteServerEndpoints()}.
      *
-     * @return Paginator<DescribeRouteServerEndpointsResult>
+     * @return ItemPaginator<DescribeRouteServerEndpointsResult>
      */
-    public function describeRouteServerEndpointsPaginated(?DescribeRouteServerEndpointsRequest $input = null): Paginator
+    public function describeRouteServerEndpointsPaginated(
+        ?DescribeRouteServerEndpointsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeRouteServerEndpointsOperation::instance(),
             $input ?? new DescribeRouteServerEndpointsRequest(),
             DescribeRouteServerEndpointsResult::class
@@ -12438,6 +13332,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * EC2 instance). The device must meet these requirements: Have an elastic network interface in the VPC Support BGP
      * (Border Gateway Protocol) Can initiate BGP sessions For more information see Dynamic routing in your VPC with VPC
      * Route Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeRouteServerPeers(
         ?DescribeRouteServerPeersRequest $input = null,
@@ -12455,11 +13351,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeRouteServerPeers()}.
      *
-     * @return Paginator<DescribeRouteServerPeersResult>
+     * @return ItemPaginator<DescribeRouteServerPeersResult>
      */
-    public function describeRouteServerPeersPaginated(?DescribeRouteServerPeersRequest $input = null): Paginator
+    public function describeRouteServerPeersPaginated(?DescribeRouteServerPeersRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeRouteServerPeersOperation::instance(),
             $input ?? new DescribeRouteServerPeersRequest(),
             DescribeRouteServerPeersResult::class
@@ -12476,6 +13372,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * support route tables associated with virtual private gateways. To propagate routes into a transit gateway route
      * table, use Transit Gateway Connect. For more information see Dynamic routing in your VPC with VPC Route Server in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeRouteServers(
         ?DescribeRouteServersRequest $input = null,
@@ -12493,11 +13391,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeRouteServers()}.
      *
-     * @return Paginator<DescribeRouteServersResult>
+     * @return ItemPaginator<DescribeRouteServersResult>
      */
-    public function describeRouteServersPaginated(?DescribeRouteServersRequest $input = null): Paginator
+    public function describeRouteServersPaginated(?DescribeRouteServersRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeRouteServersOperation::instance(),
             $input ?? new DescribeRouteServersRequest(),
             DescribeRouteServersResult::class
@@ -12510,6 +13408,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * subnet in your VPC must be associated with a route table. If a subnet is not explicitly associated with any route
      * table, it is implicitly associated with the main route table. This command does not return the subnet ID for implicit
      * associations. For more information, see Route tables in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeRouteTables(
         ?DescribeRouteTablesRequest $input = null,
@@ -12527,11 +13427,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeRouteTables()}.
      *
-     * @return Paginator<DescribeRouteTablesResult>
+     * @return ItemPaginator<DescribeRouteTablesResult>
      */
-    public function describeRouteTablesPaginated(?DescribeRouteTablesRequest $input = null): Paginator
+    public function describeRouteTablesPaginated(?DescribeRouteTablesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeRouteTablesOperation::instance(),
             $input ?? new DescribeRouteTablesRequest(),
             DescribeRouteTablesResult::class
@@ -12544,6 +13444,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * daily schedule is 4 hours, the minimum weekly schedule is 24 hours, and the minimum monthly schedule is 100 hours.
      * After you find a schedule that meets your needs, call PurchaseScheduledInstances to purchase Scheduled Instances with
      * that schedule.
+     *
+     * @throws Ec2Exception
      */
     public function describeScheduledInstanceAvailability(
         DescribeScheduledInstanceAvailabilityRequest $input,
@@ -12561,13 +13463,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeScheduledInstanceAvailability()}.
      *
-     * @return Paginator<DescribeScheduledInstanceAvailabilityResult>
+     * @return ItemPaginator<DescribeScheduledInstanceAvailabilityResult>
      */
     public function describeScheduledInstanceAvailabilityPaginated(
         DescribeScheduledInstanceAvailabilityRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeScheduledInstanceAvailabilityOperation::instance(),
             $input,
             DescribeScheduledInstanceAvailabilityResult::class
@@ -12576,6 +13478,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Scheduled Instances or all your Scheduled Instances.
+     *
+     * @throws Ec2Exception
      */
     public function describeScheduledInstances(
         ?DescribeScheduledInstancesRequest $input = null,
@@ -12593,11 +13497,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeScheduledInstances()}.
      *
-     * @return Paginator<DescribeScheduledInstancesResult>
+     * @return ItemPaginator<DescribeScheduledInstancesResult>
      */
-    public function describeScheduledInstancesPaginated(?DescribeScheduledInstancesRequest $input = null): Paginator
+    public function describeScheduledInstancesPaginated(?DescribeScheduledInstancesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeScheduledInstancesOperation::instance(),
             $input ?? new DescribeScheduledInstancesRequest(),
             DescribeScheduledInstancesResult::class
@@ -12606,6 +13510,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more of your secondary interfaces.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecondaryInterfaces(
         ?DescribeSecondaryInterfacesRequest $input = null,
@@ -12623,11 +13529,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecondaryInterfaces()}.
      *
-     * @return Paginator<DescribeSecondaryInterfacesResult>
+     * @return ItemPaginator<DescribeSecondaryInterfacesResult>
      */
-    public function describeSecondaryInterfacesPaginated(?DescribeSecondaryInterfacesRequest $input = null): Paginator
+    public function describeSecondaryInterfacesPaginated(
+        ?DescribeSecondaryInterfacesRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecondaryInterfacesOperation::instance(),
             $input ?? new DescribeSecondaryInterfacesRequest(),
             DescribeSecondaryInterfacesResult::class
@@ -12636,6 +13544,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more secondary network ACL associations.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecondaryNetworkAclAssociations(
         ?DescribeSecondaryNetworkAclAssociationsRequest $input = null,
@@ -12653,13 +13563,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecondaryNetworkAclAssociations()}.
      *
-     * @return Paginator<DescribeSecondaryNetworkAclAssociationsResult>
+     * @return ItemPaginator<DescribeSecondaryNetworkAclAssociationsResult>
      */
     public function describeSecondaryNetworkAclAssociationsPaginated(
         ?DescribeSecondaryNetworkAclAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecondaryNetworkAclAssociationsOperation::instance(),
             $input ?? new DescribeSecondaryNetworkAclAssociationsRequest(),
             DescribeSecondaryNetworkAclAssociationsResult::class
@@ -12718,6 +13628,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the entries in your secondary network ACLs.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecondaryNetworkAclEntries(
         ?DescribeSecondaryNetworkAclEntriesRequest $input = null,
@@ -12735,13 +13647,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecondaryNetworkAclEntries()}.
      *
-     * @return Paginator<DescribeSecondaryNetworkAclEntriesResult>
+     * @return ItemPaginator<DescribeSecondaryNetworkAclEntriesResult>
      */
     public function describeSecondaryNetworkAclEntriesPaginated(
         ?DescribeSecondaryNetworkAclEntriesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecondaryNetworkAclEntriesOperation::instance(),
             $input ?? new DescribeSecondaryNetworkAclEntriesRequest(),
             DescribeSecondaryNetworkAclEntriesResult::class
@@ -12750,6 +13662,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more secondary network ACLs.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecondaryNetworkAcls(
         ?DescribeSecondaryNetworkAclsRequest $input = null,
@@ -12767,11 +13681,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecondaryNetworkAcls()}.
      *
-     * @return Paginator<DescribeSecondaryNetworkAclsResult>
+     * @return ItemPaginator<DescribeSecondaryNetworkAclsResult>
      */
-    public function describeSecondaryNetworkAclsPaginated(?DescribeSecondaryNetworkAclsRequest $input = null): Paginator
+    public function describeSecondaryNetworkAclsPaginated(
+        ?DescribeSecondaryNetworkAclsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecondaryNetworkAclsOperation::instance(),
             $input ?? new DescribeSecondaryNetworkAclsRequest(),
             DescribeSecondaryNetworkAclsResult::class
@@ -12828,6 +13744,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more secondary networks.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecondaryNetworks(
         ?DescribeSecondaryNetworksRequest $input = null,
@@ -12845,11 +13763,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecondaryNetworks()}.
      *
-     * @return Paginator<DescribeSecondaryNetworksResult>
+     * @return ItemPaginator<DescribeSecondaryNetworksResult>
      */
-    public function describeSecondaryNetworksPaginated(?DescribeSecondaryNetworksRequest $input = null): Paginator
+    public function describeSecondaryNetworksPaginated(?DescribeSecondaryNetworksRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecondaryNetworksOperation::instance(),
             $input ?? new DescribeSecondaryNetworksRequest(),
             DescribeSecondaryNetworksResult::class
@@ -12906,6 +13824,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more of your secondary subnets.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecondarySubnets(
         ?DescribeSecondarySubnetsRequest $input = null,
@@ -12923,11 +13843,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecondarySubnets()}.
      *
-     * @return Paginator<DescribeSecondarySubnetsResult>
+     * @return ItemPaginator<DescribeSecondarySubnetsResult>
      */
-    public function describeSecondarySubnetsPaginated(?DescribeSecondarySubnetsRequest $input = null): Paginator
+    public function describeSecondarySubnetsPaginated(?DescribeSecondarySubnetsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecondarySubnetsOperation::instance(),
             $input ?? new DescribeSecondarySubnetsRequest(),
             DescribeSecondarySubnetsResult::class
@@ -12985,6 +13905,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the VPCs on the other side of a VPC peering or Transit Gateway connection that are referencing the security
      * groups you've specified in this request.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecurityGroupReferences(
         DescribeSecurityGroupReferencesRequest $input,
@@ -13001,6 +13923,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more of your security group rules.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecurityGroupRules(
         ?DescribeSecurityGroupRulesRequest $input = null,
@@ -13018,11 +13942,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecurityGroupRules()}.
      *
-     * @return Paginator<DescribeSecurityGroupRulesResult>
+     * @return ItemPaginator<DescribeSecurityGroupRulesResult>
      */
-    public function describeSecurityGroupRulesPaginated(?DescribeSecurityGroupRulesRequest $input = null): Paginator
+    public function describeSecurityGroupRulesPaginated(?DescribeSecurityGroupRulesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecurityGroupRulesOperation::instance(),
             $input ?? new DescribeSecurityGroupRulesRequest(),
             DescribeSecurityGroupRulesResult::class
@@ -13031,6 +13955,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes security group VPC associations made with AssociateSecurityGroupVpc.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecurityGroupVpcAssociations(
         ?DescribeSecurityGroupVpcAssociationsRequest $input = null,
@@ -13048,13 +13974,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecurityGroupVpcAssociations()}.
      *
-     * @return Paginator<DescribeSecurityGroupVpcAssociationsResult>
+     * @return ItemPaginator<DescribeSecurityGroupVpcAssociationsResult>
      */
     public function describeSecurityGroupVpcAssociationsPaginated(
         ?DescribeSecurityGroupVpcAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecurityGroupVpcAssociationsOperation::instance(),
             $input ?? new DescribeSecurityGroupVpcAssociationsRequest(),
             DescribeSecurityGroupVpcAssociationsResult::class
@@ -13113,6 +14039,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified security groups or all of your security groups.
+     *
+     * @throws Ec2Exception
      */
     public function describeSecurityGroups(
         ?DescribeSecurityGroupsRequest $input = null,
@@ -13130,11 +14058,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSecurityGroups()}.
      *
-     * @return Paginator<DescribeSecurityGroupsResult>
+     * @return ItemPaginator<DescribeSecurityGroupsResult>
      */
-    public function describeSecurityGroupsPaginated(?DescribeSecurityGroupsRequest $input = null): Paginator
+    public function describeSecurityGroupsPaginated(?DescribeSecurityGroupsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSecurityGroupsOperation::instance(),
             $input ?? new DescribeSecurityGroupsRequest(),
             DescribeSecurityGroupsResult::class
@@ -13167,6 +14095,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the Outpost service link virtual interfaces.
+     *
+     * @throws Ec2Exception
      */
     public function describeServiceLinkVirtualInterfaces(
         ?DescribeServiceLinkVirtualInterfacesRequest $input = null,
@@ -13184,6 +14114,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the specified attribute of the specified snapshot. You can specify only one attribute at a time. For more
      * information about EBS snapshots, see Amazon EBS snapshots in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeSnapshotAttribute(
         DescribeSnapshotAttributeRequest $input,
@@ -13200,6 +14132,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the storage tier status of one or more Amazon EBS snapshots.
+     *
+     * @throws Ec2Exception
      */
     public function describeSnapshotTierStatus(
         ?DescribeSnapshotTierStatusRequest $input = null,
@@ -13217,11 +14151,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSnapshotTierStatus()}.
      *
-     * @return Paginator<DescribeSnapshotTierStatusResult>
+     * @return ItemPaginator<DescribeSnapshotTierStatusResult>
      */
-    public function describeSnapshotTierStatusPaginated(?DescribeSnapshotTierStatusRequest $input = null): Paginator
+    public function describeSnapshotTierStatusPaginated(?DescribeSnapshotTierStatusRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSnapshotTierStatusOperation::instance(),
             $input ?? new DescribeSnapshotTierStatusRequest(),
             DescribeSnapshotTierStatusResult::class
@@ -13250,6 +14184,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * information, see Pagination. For more information about EBS snapshots, see Amazon EBS snapshots in the Amazon EBS
      * User Guide. We strongly recommend using only paginated requests. Unpaginated requests are susceptible to throttling
      * and timeouts.
+     *
+     * @throws Ec2Exception
      */
     public function describeSnapshots(
         ?DescribeSnapshotsRequest $input = null,
@@ -13267,11 +14203,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSnapshots()}.
      *
-     * @return Paginator<DescribeSnapshotsResult>
+     * @return ItemPaginator<DescribeSnapshotsResult>
      */
-    public function describeSnapshotsPaginated(?DescribeSnapshotsRequest $input = null): Paginator
+    public function describeSnapshotsPaginated(?DescribeSnapshotsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSnapshotsOperation::instance(),
             $input ?? new DescribeSnapshotsRequest(),
             DescribeSnapshotsResult::class
@@ -13305,6 +14241,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the data feed for Spot Instances. For more information, see Spot Instance data feed in the Amazon EC2 User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeSpotDatafeedSubscription(
         ?DescribeSpotDatafeedSubscriptionRequest $input = null,
@@ -13321,6 +14259,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the running instances for the specified Spot Fleet.
+     *
+     * @throws Ec2Exception
      */
     public function describeSpotFleetInstances(
         DescribeSpotFleetInstancesRequest $input,
@@ -13340,6 +14280,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * up to 30 seconds before they can be described. This ensures that you can query by the last evaluated time and not
      * miss a recorded event. Spot Fleet events are available for 48 hours. For more information, see Monitor fleet events
      * using Amazon EventBridge in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeSpotFleetRequestHistory(
         DescribeSpotFleetRequestHistoryRequest $input,
@@ -13357,6 +14299,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes your Spot Fleet requests. Spot Fleet requests are deleted 48 hours after they are canceled and their
      * instances are terminated.
+     *
+     * @throws Ec2Exception
      */
     public function describeSpotFleetRequests(
         ?DescribeSpotFleetRequestsRequest $input = null,
@@ -13374,11 +14318,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSpotFleetRequests()}.
      *
-     * @return Paginator<DescribeSpotFleetRequestsResponse>
+     * @return ItemPaginator<DescribeSpotFleetRequestsResponse>
      */
-    public function describeSpotFleetRequestsPaginated(?DescribeSpotFleetRequestsRequest $input = null): Paginator
+    public function describeSpotFleetRequestsPaginated(?DescribeSpotFleetRequestsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSpotFleetRequestsOperation::instance(),
             $input ?? new DescribeSpotFleetRequestsRequest(),
             DescribeSpotFleetRequestsResponse::class
@@ -13395,6 +14339,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * along with a NextToken value that can be passed to a subsequent DescribeSpotInstanceRequests request to retrieve the
      * remaining items. Spot Instance requests are deleted four hours after they are canceled and their instances are
      * terminated.
+     *
+     * @throws Ec2Exception
      */
     public function describeSpotInstanceRequests(
         ?DescribeSpotInstanceRequestsRequest $input = null,
@@ -13412,11 +14358,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSpotInstanceRequests()}.
      *
-     * @return Paginator<DescribeSpotInstanceRequestsResult>
+     * @return ItemPaginator<DescribeSpotInstanceRequestsResult>
      */
-    public function describeSpotInstanceRequestsPaginated(?DescribeSpotInstanceRequestsRequest $input = null): Paginator
+    public function describeSpotInstanceRequestsPaginated(
+        ?DescribeSpotInstanceRequestsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSpotInstanceRequestsOperation::instance(),
             $input ?? new DescribeSpotInstanceRequestsRequest(),
             DescribeSpotInstanceRequestsResult::class
@@ -13453,6 +14401,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Guide. When you specify a start and end time, the operation returns the prices of the instance types within that time
      * range. It also returns the last price change before the start time, which is the effective price as of the start
      * time.
+     *
+     * @throws Ec2Exception
      */
     public function describeSpotPriceHistory(
         ?DescribeSpotPriceHistoryRequest $input = null,
@@ -13470,11 +14420,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSpotPriceHistory()}.
      *
-     * @return Paginator<DescribeSpotPriceHistoryResult>
+     * @return ItemPaginator<DescribeSpotPriceHistoryResult>
      */
-    public function describeSpotPriceHistoryPaginated(?DescribeSpotPriceHistoryRequest $input = null): Paginator
+    public function describeSpotPriceHistoryPaginated(?DescribeSpotPriceHistoryRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSpotPriceHistoryOperation::instance(),
             $input ?? new DescribeSpotPriceHistoryRequest(),
             DescribeSpotPriceHistoryResult::class
@@ -13487,6 +14437,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * group. Rules can also be stale if they reference a security group in a peer VPC for which the VPC peering connection
      * has been deleted, across a transit gateway where the transit gateway has been deleted (or the transit gateway
      * security group referencing feature has been disabled), or if a security group VPC association has been disassociated.
+     *
+     * @throws Ec2Exception
      */
     public function describeStaleSecurityGroups(
         DescribeStaleSecurityGroupsRequest $input,
@@ -13504,11 +14456,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeStaleSecurityGroups()}.
      *
-     * @return Paginator<DescribeStaleSecurityGroupsResult>
+     * @return ItemPaginator<DescribeStaleSecurityGroupsResult>
      */
-    public function describeStaleSecurityGroupsPaginated(DescribeStaleSecurityGroupsRequest $input): Paginator
+    public function describeStaleSecurityGroupsPaginated(DescribeStaleSecurityGroupsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeStaleSecurityGroupsOperation::instance(),
             $input,
             DescribeStaleSecurityGroupsResult::class
@@ -13523,6 +14475,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * days can be viewed. To use this API, you must have the required permissions. For more information, see Permissions
      * for storing and restoring AMIs using S3 in the Amazon EC2 User Guide. For more information, see Store and restore an
      * AMI using S3 in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeStoreImageTasks(
         ?DescribeStoreImageTasksRequest $input = null,
@@ -13540,11 +14494,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeStoreImageTasks()}.
      *
-     * @return Paginator<DescribeStoreImageTasksResult>
+     * @return ItemPaginator<DescribeStoreImageTasksResult>
      */
-    public function describeStoreImageTasksPaginated(?DescribeStoreImageTasksRequest $input = null): Paginator
+    public function describeStoreImageTasksPaginated(?DescribeStoreImageTasksRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeStoreImageTasksOperation::instance(),
             $input ?? new DescribeStoreImageTasksRequest(),
             DescribeStoreImageTasksResult::class
@@ -13579,6 +14533,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes your subnets. The default is to describe all your subnets. Alternatively, you can specify specific subnet
      * IDs or filter the results to include only the subnets that match specific criteria. For more information, see Subnets
      * in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeSubnets(
         ?DescribeSubnetsRequest $input = null,
@@ -13596,11 +14552,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeSubnets()}.
      *
-     * @return Paginator<DescribeSubnetsResult>
+     * @return ItemPaginator<DescribeSubnetsResult>
      */
-    public function describeSubnetsPaginated(?DescribeSubnetsRequest $input = null): Paginator
+    public function describeSubnetsPaginated(?DescribeSubnetsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeSubnetsOperation::instance(),
             $input ?? new DescribeSubnetsRequest(),
             DescribeSubnetsResult::class
@@ -13636,6 +14592,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * resources in the Amazon Elastic Compute Cloud User Guide. We strongly recommend using only paginated requests.
      * Unpaginated requests are susceptible to throttling and timeouts. The order of the elements in the response, including
      * those within nested structures, might vary. Applications should not assume the elements appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeTags(
         ?DescribeTagsRequest $input = null,
@@ -13653,11 +14611,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTags()}.
      *
-     * @return Paginator<DescribeTagsResult>
+     * @return ItemPaginator<DescribeTagsResult>
      */
-    public function describeTagsPaginated(?DescribeTagsRequest $input = null): Paginator
+    public function describeTagsPaginated(?DescribeTagsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTagsOperation::instance(),
             $input ?? new DescribeTagsRequest(),
             DescribeTagsResult::class
@@ -13666,6 +14624,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describe traffic mirror filters that determine the traffic that is mirrored.
+     *
+     * @throws Ec2Exception
      */
     public function describeTrafficMirrorFilterRules(
         ?DescribeTrafficMirrorFilterRulesRequest $input = null,
@@ -13682,6 +14642,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more Traffic Mirror filters.
+     *
+     * @throws Ec2Exception
      */
     public function describeTrafficMirrorFilters(
         ?DescribeTrafficMirrorFiltersRequest $input = null,
@@ -13699,11 +14661,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTrafficMirrorFilters()}.
      *
-     * @return Paginator<DescribeTrafficMirrorFiltersResult>
+     * @return ItemPaginator<DescribeTrafficMirrorFiltersResult>
      */
-    public function describeTrafficMirrorFiltersPaginated(?DescribeTrafficMirrorFiltersRequest $input = null): Paginator
+    public function describeTrafficMirrorFiltersPaginated(
+        ?DescribeTrafficMirrorFiltersRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTrafficMirrorFiltersOperation::instance(),
             $input ?? new DescribeTrafficMirrorFiltersRequest(),
             DescribeTrafficMirrorFiltersResult::class
@@ -13713,6 +14677,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more Traffic Mirror sessions. By default, all Traffic Mirror sessions are described. Alternatively,
      * you can filter the results.
+     *
+     * @throws Ec2Exception
      */
     public function describeTrafficMirrorSessions(
         ?DescribeTrafficMirrorSessionsRequest $input = null,
@@ -13730,13 +14696,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTrafficMirrorSessions()}.
      *
-     * @return Paginator<DescribeTrafficMirrorSessionsResult>
+     * @return ItemPaginator<DescribeTrafficMirrorSessionsResult>
      */
     public function describeTrafficMirrorSessionsPaginated(
         ?DescribeTrafficMirrorSessionsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTrafficMirrorSessionsOperation::instance(),
             $input ?? new DescribeTrafficMirrorSessionsRequest(),
             DescribeTrafficMirrorSessionsResult::class
@@ -13745,6 +14711,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Information about one or more Traffic Mirror targets.
+     *
+     * @throws Ec2Exception
      */
     public function describeTrafficMirrorTargets(
         ?DescribeTrafficMirrorTargetsRequest $input = null,
@@ -13762,11 +14730,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTrafficMirrorTargets()}.
      *
-     * @return Paginator<DescribeTrafficMirrorTargetsResult>
+     * @return ItemPaginator<DescribeTrafficMirrorTargetsResult>
      */
-    public function describeTrafficMirrorTargetsPaginated(?DescribeTrafficMirrorTargetsRequest $input = null): Paginator
+    public function describeTrafficMirrorTargetsPaginated(
+        ?DescribeTrafficMirrorTargetsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTrafficMirrorTargetsOperation::instance(),
             $input ?? new DescribeTrafficMirrorTargetsRequest(),
             DescribeTrafficMirrorTargetsResult::class
@@ -13776,6 +14746,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more attachments between resources and transit gateways. By default, all attachments are described.
      * Alternatively, you can filter the results by attachment ID, attachment state, resource ID, or resource owner.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayAttachments(
         ?DescribeTransitGatewayAttachmentsRequest $input = null,
@@ -13793,13 +14765,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayAttachments()}.
      *
-     * @return Paginator<DescribeTransitGatewayAttachmentsResult>
+     * @return ItemPaginator<DescribeTransitGatewayAttachmentsResult>
      */
     public function describeTransitGatewayAttachmentsPaginated(
         ?DescribeTransitGatewayAttachmentsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayAttachmentsOperation::instance(),
             $input ?? new DescribeTransitGatewayAttachmentsRequest(),
             DescribeTransitGatewayAttachmentsResult::class
@@ -13808,6 +14780,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more Connect peers.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayConnectPeers(
         ?DescribeTransitGatewayConnectPeersRequest $input = null,
@@ -13825,13 +14799,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayConnectPeers()}.
      *
-     * @return Paginator<DescribeTransitGatewayConnectPeersResult>
+     * @return ItemPaginator<DescribeTransitGatewayConnectPeersResult>
      */
     public function describeTransitGatewayConnectPeersPaginated(
         ?DescribeTransitGatewayConnectPeersRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayConnectPeersOperation::instance(),
             $input ?? new DescribeTransitGatewayConnectPeersRequest(),
             DescribeTransitGatewayConnectPeersResult::class
@@ -13840,6 +14814,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more Connect attachments.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayConnects(
         ?DescribeTransitGatewayConnectsRequest $input = null,
@@ -13857,13 +14833,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayConnects()}.
      *
-     * @return Paginator<DescribeTransitGatewayConnectsResult>
+     * @return ItemPaginator<DescribeTransitGatewayConnectsResult>
      */
     public function describeTransitGatewayConnectsPaginated(
         ?DescribeTransitGatewayConnectsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayConnectsOperation::instance(),
             $input ?? new DescribeTransitGatewayConnectsRequest(),
             DescribeTransitGatewayConnectsResult::class
@@ -13872,6 +14848,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more transit gateway metering policies.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayMeteringPolicies(
         ?DescribeTransitGatewayMeteringPoliciesRequest $input = null,
@@ -13888,6 +14866,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more transit gateway multicast domains.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayMulticastDomains(
         ?DescribeTransitGatewayMulticastDomainsRequest $input = null,
@@ -13905,13 +14885,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayMulticastDomains()}.
      *
-     * @return Paginator<DescribeTransitGatewayMulticastDomainsResult>
+     * @return ItemPaginator<DescribeTransitGatewayMulticastDomainsResult>
      */
     public function describeTransitGatewayMulticastDomainsPaginated(
         ?DescribeTransitGatewayMulticastDomainsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayMulticastDomainsOperation::instance(),
             $input ?? new DescribeTransitGatewayMulticastDomainsRequest(),
             DescribeTransitGatewayMulticastDomainsResult::class
@@ -13921,6 +14901,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more network function attachments. You can describe attachments that you own or that are attached to
      * a transit gateway that you own.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayNetworkFunctionAttachments(
         ?DescribeTransitGatewayNetworkFunctionAttachmentsRequest $input = null,
@@ -13937,6 +14919,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes your transit gateway peering attachments.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayPeeringAttachments(
         ?DescribeTransitGatewayPeeringAttachmentsRequest $input = null,
@@ -13954,13 +14938,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayPeeringAttachments()}.
      *
-     * @return Paginator<DescribeTransitGatewayPeeringAttachmentsResult>
+     * @return ItemPaginator<DescribeTransitGatewayPeeringAttachmentsResult>
      */
     public function describeTransitGatewayPeeringAttachmentsPaginated(
         ?DescribeTransitGatewayPeeringAttachmentsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayPeeringAttachmentsOperation::instance(),
             $input ?? new DescribeTransitGatewayPeeringAttachmentsRequest(),
             DescribeTransitGatewayPeeringAttachmentsResult::class
@@ -13969,6 +14953,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more transit gateway route policy tables.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayPolicyTables(
         ?DescribeTransitGatewayPolicyTablesRequest $input = null,
@@ -13986,13 +14972,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayPolicyTables()}.
      *
-     * @return Paginator<DescribeTransitGatewayPolicyTablesResult>
+     * @return ItemPaginator<DescribeTransitGatewayPolicyTablesResult>
      */
     public function describeTransitGatewayPolicyTablesPaginated(
         ?DescribeTransitGatewayPolicyTablesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayPolicyTablesOperation::instance(),
             $input ?? new DescribeTransitGatewayPolicyTablesRequest(),
             DescribeTransitGatewayPolicyTablesResult::class
@@ -14001,6 +14987,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more transit gateway route table advertisements.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayRouteTableAnnouncements(
         ?DescribeTransitGatewayRouteTableAnnouncementsRequest $input = null,
@@ -14018,13 +15006,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayRouteTableAnnouncements()}.
      *
-     * @return Paginator<DescribeTransitGatewayRouteTableAnnouncementsResult>
+     * @return ItemPaginator<DescribeTransitGatewayRouteTableAnnouncementsResult>
      */
     public function describeTransitGatewayRouteTableAnnouncementsPaginated(
         ?DescribeTransitGatewayRouteTableAnnouncementsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayRouteTableAnnouncementsOperation::instance(),
             $input ?? new DescribeTransitGatewayRouteTableAnnouncementsRequest(),
             DescribeTransitGatewayRouteTableAnnouncementsResult::class
@@ -14034,6 +15022,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more transit gateway route tables. By default, all transit gateway route tables are described.
      * Alternatively, you can filter the results.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayRouteTables(
         ?DescribeTransitGatewayRouteTablesRequest $input = null,
@@ -14051,13 +15041,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayRouteTables()}.
      *
-     * @return Paginator<DescribeTransitGatewayRouteTablesResult>
+     * @return ItemPaginator<DescribeTransitGatewayRouteTablesResult>
      */
     public function describeTransitGatewayRouteTablesPaginated(
         ?DescribeTransitGatewayRouteTablesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayRouteTablesOperation::instance(),
             $input ?? new DescribeTransitGatewayRouteTablesRequest(),
             DescribeTransitGatewayRouteTablesResult::class
@@ -14067,6 +15057,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more VPC attachments. By default, all VPC attachments are described. Alternatively, you can filter
      * the results.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGatewayVpcAttachments(
         ?DescribeTransitGatewayVpcAttachmentsRequest $input = null,
@@ -14084,13 +15076,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGatewayVpcAttachments()}.
      *
-     * @return Paginator<DescribeTransitGatewayVpcAttachmentsResult>
+     * @return ItemPaginator<DescribeTransitGatewayVpcAttachmentsResult>
      */
     public function describeTransitGatewayVpcAttachmentsPaginated(
         ?DescribeTransitGatewayVpcAttachmentsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewayVpcAttachmentsOperation::instance(),
             $input ?? new DescribeTransitGatewayVpcAttachmentsRequest(),
             DescribeTransitGatewayVpcAttachmentsResult::class
@@ -14100,6 +15092,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more transit gateways. By default, all transit gateways are described. Alternatively, you can filter
      * the results.
+     *
+     * @throws Ec2Exception
      */
     public function describeTransitGateways(
         ?DescribeTransitGatewaysRequest $input = null,
@@ -14117,11 +15111,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTransitGateways()}.
      *
-     * @return Paginator<DescribeTransitGatewaysResult>
+     * @return ItemPaginator<DescribeTransitGatewaysResult>
      */
-    public function describeTransitGatewaysPaginated(?DescribeTransitGatewaysRequest $input = null): Paginator
+    public function describeTransitGatewaysPaginated(?DescribeTransitGatewaysRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTransitGatewaysOperation::instance(),
             $input ?? new DescribeTransitGatewaysRequest(),
             DescribeTransitGatewaysResult::class
@@ -14130,6 +15124,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more network interface trunk associations.
+     *
+     * @throws Ec2Exception
      */
     public function describeTrunkInterfaceAssociations(
         ?DescribeTrunkInterfaceAssociationsRequest $input = null,
@@ -14147,13 +15143,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeTrunkInterfaceAssociations()}.
      *
-     * @return Paginator<DescribeTrunkInterfaceAssociationsResult>
+     * @return ItemPaginator<DescribeTrunkInterfaceAssociationsResult>
      */
     public function describeTrunkInterfaceAssociationsPaginated(
         ?DescribeTrunkInterfaceAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeTrunkInterfaceAssociationsOperation::instance(),
             $input ?? new DescribeTrunkInterfaceAssociationsRequest(),
             DescribeTrunkInterfaceAssociationsResult::class
@@ -14162,6 +15158,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Amazon Web Services Verified Access endpoints.
+     *
+     * @throws Ec2Exception
      */
     public function describeVerifiedAccessEndpoints(
         ?DescribeVerifiedAccessEndpointsRequest $input = null,
@@ -14179,13 +15177,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVerifiedAccessEndpoints()}.
      *
-     * @return Paginator<DescribeVerifiedAccessEndpointsResult>
+     * @return ItemPaginator<DescribeVerifiedAccessEndpointsResult>
      */
     public function describeVerifiedAccessEndpointsPaginated(
         ?DescribeVerifiedAccessEndpointsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVerifiedAccessEndpointsOperation::instance(),
             $input ?? new DescribeVerifiedAccessEndpointsRequest(),
             DescribeVerifiedAccessEndpointsResult::class
@@ -14194,6 +15192,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Verified Access groups.
+     *
+     * @throws Ec2Exception
      */
     public function describeVerifiedAccessGroups(
         ?DescribeVerifiedAccessGroupsRequest $input = null,
@@ -14211,11 +15211,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVerifiedAccessGroups()}.
      *
-     * @return Paginator<DescribeVerifiedAccessGroupsResult>
+     * @return ItemPaginator<DescribeVerifiedAccessGroupsResult>
      */
-    public function describeVerifiedAccessGroupsPaginated(?DescribeVerifiedAccessGroupsRequest $input = null): Paginator
+    public function describeVerifiedAccessGroupsPaginated(
+        ?DescribeVerifiedAccessGroupsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVerifiedAccessGroupsOperation::instance(),
             $input ?? new DescribeVerifiedAccessGroupsRequest(),
             DescribeVerifiedAccessGroupsResult::class
@@ -14224,6 +15226,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Amazon Web Services Verified Access instances.
+     *
+     * @throws Ec2Exception
      */
     public function describeVerifiedAccessInstanceLoggingConfigurations(
         ?DescribeVerifiedAccessInstanceLoggingConfigurationsRequest $input = null,
@@ -14241,13 +15245,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVerifiedAccessInstanceLoggingConfigurations()}.
      *
-     * @return Paginator<DescribeVerifiedAccessInstanceLoggingConfigurationsResult>
+     * @return ItemPaginator<DescribeVerifiedAccessInstanceLoggingConfigurationsResult>
      */
     public function describeVerifiedAccessInstanceLoggingConfigurationsPaginated(
         ?DescribeVerifiedAccessInstanceLoggingConfigurationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVerifiedAccessInstanceLoggingConfigurationsOperation::instance(),
             $input ?? new DescribeVerifiedAccessInstanceLoggingConfigurationsRequest(),
             DescribeVerifiedAccessInstanceLoggingConfigurationsResult::class
@@ -14256,6 +15260,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Amazon Web Services Verified Access instances.
+     *
+     * @throws Ec2Exception
      */
     public function describeVerifiedAccessInstances(
         ?DescribeVerifiedAccessInstancesRequest $input = null,
@@ -14273,13 +15279,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVerifiedAccessInstances()}.
      *
-     * @return Paginator<DescribeVerifiedAccessInstancesResult>
+     * @return ItemPaginator<DescribeVerifiedAccessInstancesResult>
      */
     public function describeVerifiedAccessInstancesPaginated(
         ?DescribeVerifiedAccessInstancesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVerifiedAccessInstancesOperation::instance(),
             $input ?? new DescribeVerifiedAccessInstancesRequest(),
             DescribeVerifiedAccessInstancesResult::class
@@ -14288,6 +15294,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified Amazon Web Services Verified Access trust providers.
+     *
+     * @throws Ec2Exception
      */
     public function describeVerifiedAccessTrustProviders(
         ?DescribeVerifiedAccessTrustProvidersRequest $input = null,
@@ -14305,13 +15313,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVerifiedAccessTrustProviders()}.
      *
-     * @return Paginator<DescribeVerifiedAccessTrustProvidersResult>
+     * @return ItemPaginator<DescribeVerifiedAccessTrustProvidersResult>
      */
     public function describeVerifiedAccessTrustProvidersPaginated(
         ?DescribeVerifiedAccessTrustProvidersRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVerifiedAccessTrustProvidersOperation::instance(),
             $input ?? new DescribeVerifiedAccessTrustProvidersRequest(),
             DescribeVerifiedAccessTrustProvidersResult::class
@@ -14320,6 +15328,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the allowed advertisements for your virtual edge network gateways.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkGatewayAllowedAdvertisements(
         ?DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest $input = null,
@@ -14337,13 +15347,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayAllowedAdvertisements()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult>
      */
     public function describeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginated(
         ?DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOperation::instance(),
             $input ?? new DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest(),
             DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult::class
@@ -14352,6 +15362,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more virtual edge network gateway route table associations.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkGatewayRouteTableAssociations(
         ?DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest $input = null,
@@ -14369,13 +15381,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTableAssociations()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult>
      */
     public function describeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginated(
         ?DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOperation::instance(),
             $input ?? new DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest(),
             DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult::class
@@ -14436,6 +15448,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the forwarding information base (FIB) of a virtual edge network gateway route table. The FIB contains the
      * routes that are applied to traffic. For more information about viewing all candidate routes, including routes that
      * are filtered out of the FIB, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkGatewayRouteTableFib(
         DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest $input,
@@ -14453,13 +15467,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTableFib()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableFibResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkGatewayRouteTableFibResult>
      */
     public function describeVirtualEdgeNetworkGatewayRouteTableFibPaginated(
         DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkGatewayRouteTableFibOperation::instance(),
             $input,
             DescribeVirtualEdgeNetworkGatewayRouteTableFibResult::class
@@ -14472,6 +15486,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * route, filtered indicates whether the route is filtered out of the forwarding information base (FIB), and
      * filteredReason indicates why. To view only the routes that are applied to traffic, use
      * DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkGatewayRouteTableRib(
         DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest $input,
@@ -14489,13 +15505,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTableRib()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableRibResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkGatewayRouteTableRibResult>
      */
     public function describeVirtualEdgeNetworkGatewayRouteTableRibPaginated(
         DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkGatewayRouteTableRibOperation::instance(),
             $input,
             DescribeVirtualEdgeNetworkGatewayRouteTableRibResult::class
@@ -14506,6 +15522,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes one or more virtual edge network gateway route tables. To view the routes in a route table, use
      * DescribeVirtualEdgeNetworkGatewayRoutes, DescribeVirtualEdgeNetworkGatewayRouteTableRib, or
      * DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkGatewayRouteTables(
         ?DescribeVirtualEdgeNetworkGatewayRouteTablesRequest $input = null,
@@ -14523,13 +15541,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRouteTables()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRouteTablesResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkGatewayRouteTablesResult>
      */
     public function describeVirtualEdgeNetworkGatewayRouteTablesPaginated(
         ?DescribeVirtualEdgeNetworkGatewayRouteTablesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkGatewayRouteTablesOperation::instance(),
             $input ?? new DescribeVirtualEdgeNetworkGatewayRouteTablesRequest(),
             DescribeVirtualEdgeNetworkGatewayRouteTablesResult::class
@@ -14590,6 +15608,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the static routes in your virtual edge network gateway route tables. This operation returns only static
      * routes. For more information about viewing all routes in a route table, including routes learned from route server
      * peers, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkGatewayRoutes(
         ?DescribeVirtualEdgeNetworkGatewayRoutesRequest $input = null,
@@ -14607,13 +15627,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkGatewayRoutes()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkGatewayRoutesResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkGatewayRoutesResult>
      */
     public function describeVirtualEdgeNetworkGatewayRoutesPaginated(
         ?DescribeVirtualEdgeNetworkGatewayRoutesRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkGatewayRoutesOperation::instance(),
             $input ?? new DescribeVirtualEdgeNetworkGatewayRoutesRequest(),
             DescribeVirtualEdgeNetworkGatewayRoutesResult::class
@@ -14622,6 +15642,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more virtual edge network gateways.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkGateways(
         ?DescribeVirtualEdgeNetworkGatewaysRequest $input = null,
@@ -14639,13 +15661,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkGateways()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkGatewaysResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkGatewaysResult>
      */
     public function describeVirtualEdgeNetworkGatewaysPaginated(
         ?DescribeVirtualEdgeNetworkGatewaysRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkGatewaysOperation::instance(),
             $input ?? new DescribeVirtualEdgeNetworkGatewaysRequest(),
             DescribeVirtualEdgeNetworkGatewaysResult::class
@@ -14704,6 +15726,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more virtual edge network route server peers.
+     *
+     * @throws Ec2Exception
      */
     public function describeVirtualEdgeNetworkRouteServerPeers(
         ?DescribeVirtualEdgeNetworkRouteServerPeersRequest $input = null,
@@ -14721,13 +15745,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVirtualEdgeNetworkRouteServerPeers()}.
      *
-     * @return Paginator<DescribeVirtualEdgeNetworkRouteServerPeersResult>
+     * @return ItemPaginator<DescribeVirtualEdgeNetworkRouteServerPeersResult>
      */
     public function describeVirtualEdgeNetworkRouteServerPeersPaginated(
         ?DescribeVirtualEdgeNetworkRouteServerPeersRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVirtualEdgeNetworkRouteServerPeersOperation::instance(),
             $input ?? new DescribeVirtualEdgeNetworkRouteServerPeersRequest(),
             DescribeVirtualEdgeNetworkRouteServerPeersResult::class
@@ -14787,6 +15811,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the specified attribute of the specified volume. You can specify only one attribute at a time. For more
      * information about EBS volumes, see Amazon EBS volumes in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeVolumeAttribute(
         DescribeVolumeAttributeRequest $input,
@@ -14823,6 +15849,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the error state (for example, when a volume is incapable of accepting I/O.) The order of the elements in the
      * response, including those within nested structures, might vary. Applications should not assume the elements appear in
      * a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeVolumeStatus(
         ?DescribeVolumeStatusRequest $input = null,
@@ -14840,11 +15868,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVolumeStatus()}.
      *
-     * @return Paginator<DescribeVolumeStatusResult>
+     * @return ItemPaginator<DescribeVolumeStatusResult>
      */
-    public function describeVolumeStatusPaginated(?DescribeVolumeStatusRequest $input = null): Paginator
+    public function describeVolumeStatusPaginated(?DescribeVolumeStatusRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVolumeStatusOperation::instance(),
             $input ?? new DescribeVolumeStatusRequest(),
             DescribeVolumeStatusResult::class
@@ -14858,6 +15886,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * only paginated requests. Unpaginated requests are susceptible to throttling and timeouts. The order of the elements
      * in the response, including those within nested structures, might vary. Applications should not assume the elements
      * appear in a particular order.
+     *
+     * @throws Ec2Exception
      */
     public function describeVolumes(
         ?DescribeVolumesRequest $input = null,
@@ -14875,11 +15905,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVolumes()}.
      *
-     * @return Paginator<DescribeVolumesResult>
+     * @return ItemPaginator<DescribeVolumesResult>
      */
-    public function describeVolumesPaginated(?DescribeVolumesRequest $input = null): Paginator
+    public function describeVolumesPaginated(?DescribeVolumesRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVolumesOperation::instance(),
             $input ?? new DescribeVolumesRequest(),
             DescribeVolumesResult::class
@@ -14961,6 +15991,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the most recent volume modification request for the specified EBS volumes. For more information, see
      * Monitor the progress of volume modifications in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeVolumesModifications(
         ?DescribeVolumesModificationsRequest $input = null,
@@ -14978,11 +16010,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVolumesModifications()}.
      *
-     * @return Paginator<DescribeVolumesModificationsResult>
+     * @return ItemPaginator<DescribeVolumesModificationsResult>
      */
-    public function describeVolumesModificationsPaginated(?DescribeVolumesModificationsRequest $input = null): Paginator
+    public function describeVolumesModificationsPaginated(
+        ?DescribeVolumesModificationsRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVolumesModificationsOperation::instance(),
             $input ?? new DescribeVolumesModificationsRequest(),
             DescribeVolumesModificationsResult::class
@@ -14991,6 +16025,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the specified attribute of the specified VPC. You can specify only one attribute at a time.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcAttribute(
         DescribeVpcAttributeRequest $input,
@@ -15011,6 +16047,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * create BPA exclusions for VPCs and subnets even when BPA is not enabled on the account to ensure that there is no
      * traffic disruption to the exclusions when VPC BPA is turned on. To learn more about VPC BPA, see Block public access
      * to VPCs and subnets in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcBlockPublicAccessExclusions(
         ?DescribeVpcBlockPublicAccessExclusionsRequest $input = null,
@@ -15030,6 +16068,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and
      * egress-only internet gateways. To learn more about VPC BPA, see Block public access to VPCs and subnets in the Amazon
      * VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcBlockPublicAccessOptions(
         ?DescribeVpcBlockPublicAccessOptionsRequest $input = null,
@@ -15046,6 +16086,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * This action is deprecated. Describes the ClassicLink status of the specified VPCs.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcClassicLink(
         ?DescribeVpcClassicLinkRequest $input = null,
@@ -15065,6 +16107,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * hostname of a linked EC2-Classic instance resolves to its private IP address when addressed from an instance in the
      * VPC to which it's linked. Similarly, the DNS hostname of an instance in a VPC resolves to its private IP address when
      * addressed from a linked EC2-Classic instance.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcClassicLinkDnsSupport(
         ?DescribeVpcClassicLinkDnsSupportRequest $input = null,
@@ -15082,13 +16126,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcClassicLinkDnsSupport()}.
      *
-     * @return Paginator<DescribeVpcClassicLinkDnsSupportResult>
+     * @return ItemPaginator<DescribeVpcClassicLinkDnsSupportResult>
      */
     public function describeVpcClassicLinkDnsSupportPaginated(
         ?DescribeVpcClassicLinkDnsSupportRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcClassicLinkDnsSupportOperation::instance(),
             $input ?? new DescribeVpcClassicLinkDnsSupportRequest(),
             DescribeVpcClassicLinkDnsSupportResult::class
@@ -15100,6 +16144,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * for all data in transit within and between VPCs to meet compliance requirements You can filter the results to return
      * information about specific encryption controls or VPCs. For more information, see Enforce VPC encryption in transit
      * in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEncryptionControls(
         ?DescribeVpcEncryptionControlsRequest $input = null,
@@ -15117,6 +16163,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the VPC resources, VPC endpoint services, Amazon Lattice services, or service networks associated with the
      * VPC endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEndpointAssociations(
         ?DescribeVpcEndpointAssociationsRequest $input = null,
@@ -15133,6 +16181,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the connection notifications for VPC endpoints and VPC endpoint services.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEndpointConnectionNotifications(
         ?DescribeVpcEndpointConnectionNotificationsRequest $input = null,
@@ -15150,13 +16200,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcEndpointConnectionNotifications()}.
      *
-     * @return Paginator<DescribeVpcEndpointConnectionNotificationsResult>
+     * @return ItemPaginator<DescribeVpcEndpointConnectionNotificationsResult>
      */
     public function describeVpcEndpointConnectionNotificationsPaginated(
         ?DescribeVpcEndpointConnectionNotificationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcEndpointConnectionNotificationsOperation::instance(),
             $input ?? new DescribeVpcEndpointConnectionNotificationsRequest(),
             DescribeVpcEndpointConnectionNotificationsResult::class
@@ -15166,6 +16216,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the VPC endpoint connections to your VPC endpoint services, including any endpoints that are pending your
      * acceptance.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEndpointConnections(
         ?DescribeVpcEndpointConnectionsRequest $input = null,
@@ -15183,13 +16235,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcEndpointConnections()}.
      *
-     * @return Paginator<DescribeVpcEndpointConnectionsResult>
+     * @return ItemPaginator<DescribeVpcEndpointConnectionsResult>
      */
     public function describeVpcEndpointConnectionsPaginated(
         ?DescribeVpcEndpointConnectionsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcEndpointConnectionsOperation::instance(),
             $input ?? new DescribeVpcEndpointConnectionsRequest(),
             DescribeVpcEndpointConnectionsResult::class
@@ -15198,6 +16250,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the VPC endpoint service configurations in your account (your services).
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEndpointServiceConfigurations(
         ?DescribeVpcEndpointServiceConfigurationsRequest $input = null,
@@ -15215,13 +16269,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcEndpointServiceConfigurations()}.
      *
-     * @return Paginator<DescribeVpcEndpointServiceConfigurationsResult>
+     * @return ItemPaginator<DescribeVpcEndpointServiceConfigurationsResult>
      */
     public function describeVpcEndpointServiceConfigurationsPaginated(
         ?DescribeVpcEndpointServiceConfigurationsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcEndpointServiceConfigurationsOperation::instance(),
             $input ?? new DescribeVpcEndpointServiceConfigurationsRequest(),
             DescribeVpcEndpointServiceConfigurationsResult::class
@@ -15231,6 +16285,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the principals (service consumers) that are permitted to discover your VPC endpoint service. Principal ARNs
      * with path components aren't supported.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEndpointServicePermissions(
         DescribeVpcEndpointServicePermissionsRequest $input,
@@ -15248,13 +16304,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcEndpointServicePermissions()}.
      *
-     * @return Paginator<DescribeVpcEndpointServicePermissionsResult>
+     * @return ItemPaginator<DescribeVpcEndpointServicePermissionsResult>
      */
     public function describeVpcEndpointServicePermissionsPaginated(
         DescribeVpcEndpointServicePermissionsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcEndpointServicePermissionsOperation::instance(),
             $input,
             DescribeVpcEndpointServicePermissionsResult::class
@@ -15267,6 +16323,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * response only includes the common Availability Zones. For example, when the service provider account uses us-east-1a
      * and us-east-1c and the consumer uses us-east-1a and us-east-1b, the response includes the VPC endpoint services in
      * the common Availability Zone, us-east-1a.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEndpointServices(
         ?DescribeVpcEndpointServicesRequest $input = null,
@@ -15284,6 +16342,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes your VPC endpoints. The default is to describe all your VPC endpoints. Alternatively, you can specify
      * specific VPC endpoint IDs or filter the results to include only the VPC endpoints that match specific criteria.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcEndpoints(
         ?DescribeVpcEndpointsRequest $input = null,
@@ -15301,11 +16361,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcEndpoints()}.
      *
-     * @return Paginator<DescribeVpcEndpointsResult>
+     * @return ItemPaginator<DescribeVpcEndpointsResult>
      */
-    public function describeVpcEndpointsPaginated(?DescribeVpcEndpointsRequest $input = null): Paginator
+    public function describeVpcEndpointsPaginated(?DescribeVpcEndpointsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcEndpointsOperation::instance(),
             $input ?? new DescribeVpcEndpointsRequest(),
             DescribeVpcEndpointsResult::class
@@ -15316,6 +16376,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes your VPC peering connections. The default is to describe all your VPC peering connections. Alternatively,
      * you can specify specific VPC peering connection IDs or filter the results to include only the VPC peering connections
      * that match specific criteria.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcPeeringConnections(
         ?DescribeVpcPeeringConnectionsRequest $input = null,
@@ -15333,13 +16395,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcPeeringConnections()}.
      *
-     * @return Paginator<DescribeVpcPeeringConnectionsResult>
+     * @return ItemPaginator<DescribeVpcPeeringConnectionsResult>
      */
     public function describeVpcPeeringConnectionsPaginated(
         ?DescribeVpcPeeringConnectionsRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcPeeringConnectionsOperation::instance(),
             $input ?? new DescribeVpcPeeringConnectionsRequest(),
             DescribeVpcPeeringConnectionsResult::class
@@ -15397,6 +16459,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes your VPCs. The default is to describe all your VPCs. Alternatively, you can specify specific VPC IDs or
      * filter the results to include only the VPCs that match specific criteria.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpcs(
         ?DescribeVpcsRequest $input = null,
@@ -15414,11 +16478,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpcs()}.
      *
-     * @return Paginator<DescribeVpcsResult>
+     * @return ItemPaginator<DescribeVpcsResult>
      */
-    public function describeVpcsPaginated(?DescribeVpcsRequest $input = null): Paginator
+    public function describeVpcsPaginated(?DescribeVpcsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpcsOperation::instance(),
             $input ?? new DescribeVpcsRequest(),
             DescribeVpcsResult::class
@@ -15475,6 +16539,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes one or more of your VPN concentrators.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpnConcentrators(
         ?DescribeVpnConcentratorsRequest $input = null,
@@ -15492,11 +16558,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::describeVpnConcentrators()}.
      *
-     * @return Paginator<DescribeVpnConcentratorsResult>
+     * @return ItemPaginator<DescribeVpnConcentratorsResult>
      */
-    public function describeVpnConcentratorsPaginated(?DescribeVpnConcentratorsRequest $input = null): Paginator
+    public function describeVpnConcentratorsPaginated(?DescribeVpnConcentratorsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             DescribeVpnConcentratorsOperation::instance(),
             $input ?? new DescribeVpnConcentratorsRequest(),
             DescribeVpnConcentratorsResult::class
@@ -15506,6 +16572,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more of your VPN connections. For more information, see Amazon Web Services Site-to-Site VPN in the
      * Amazon Web Services Site-to-Site VPN User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpnConnections(
         ?DescribeVpnConnectionsRequest $input = null,
@@ -15571,6 +16639,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes one or more of your virtual private gateways. For more information, see Amazon Web Services Site-to-Site
      * VPN in the Amazon Web Services Site-to-Site VPN User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function describeVpnGateways(
         ?DescribeVpnGatewaysRequest $input = null,
@@ -15589,6 +16659,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * This action is deprecated. Unlinks (detaches) a linked EC2-Classic instance from a VPC. After the instance has been
      * unlinked, the VPC security groups are no longer associated with it. An instance is automatically unlinked from a VPC
      * when it's stopped.
+     *
+     * @throws Ec2Exception
      */
     public function detachClassicLinkVpc(
         DetachClassicLinkVpcRequest $input,
@@ -15607,6 +16679,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Removes a watermark from the specified AMI. This is an idempotent operation. It succeeds even if the watermark does
      * not exist on the image. Removing a watermark from an image does not affect derivative images that already carry the
      * watermark. Only the AMI owner can detach watermarks.
+     *
+     * @throws Ec2Exception
      */
     public function detachImageWatermark(
         DetachImageWatermarkRequest $input,
@@ -15624,6 +16698,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Detaches an internet gateway from a VPC, disabling connectivity between the internet and the VPC. The VPC must not
      * contain any running instances with Elastic IP addresses or public IPv4 addresses.
+     *
+     * @throws Ec2Exception
      */
     public function detachInternetGateway(
         DetachInternetGatewayRequest $input,
@@ -15640,6 +16716,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Detaches a network interface from an instance.
+     *
+     * @throws Ec2Exception
      */
     public function detachNetworkInterface(
         DetachNetworkInterfaceRequest $input,
@@ -15657,6 +16735,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Detaches the specified Amazon Web Services Verified Access trust provider from the specified Amazon Web Services
      * Verified Access instance.
+     *
+     * @throws Ec2Exception
      */
     public function detachVerifiedAccessTrustProvider(
         DetachVerifiedAccessTrustProviderRequest $input,
@@ -15681,6 +16761,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * You can't detach or force detach volumes that are attached to Amazon Web Services-managed resources. Attempting to do
      * this results in the UnsupportedOperationException exception. For more information, see Detach an Amazon EBS volume in
      * the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function detachVolume(DetachVolumeRequest $input, ?RequestOverrideConfig $overrides = null): VolumeAttachment
     {
@@ -15698,6 +16780,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * private gateway (any attachments to the virtual private gateway are also described). You must wait for the
      * attachment's state to switch to detached before you can delete the VPC or attach a different VPC to the virtual
      * private gateway.
+     *
+     * @throws Ec2Exception
      */
     public function detachVpnGateway(DetachVpnGatewayRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -15712,6 +16796,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disables Elastic IP address transfer. For more information, see Transfer Elastic IP addresses in the Amazon VPC User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableAddressTransfer(
         DisableAddressTransferRequest $input,
@@ -15733,6 +16819,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * feature does not restrict the AMIs owned by your account. Regardless of the criteria you set, the AMIs created by
      * your account will always be discoverable and usable by users in your account. For more information, see Control the
      * discovery and use of AMIs in Amazon EC2 with Allowed AMIs in Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableAllowedImagesSettings(
         ?DisableAllowedImagesSettingsRequest $input = null,
@@ -15751,6 +16839,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Disables suppression of application status checks for the specified instances. After suppression is disabled, health
      * check results resume affecting the instance-level application status. You can specify a maximum of 100 instance IDs
      * for each request.
+     *
+     * @throws Ec2Exception
      */
     public function disableApplicationStatusCheckSuppression(
         ?DisableApplicationStatusCheckSuppressionRequest $input = null,
@@ -15767,6 +16857,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Disables Infrastructure Performance metric subscriptions.
+     *
+     * @throws Ec2Exception
      */
     public function disableAwsNetworkPerformanceMetricSubscription(
         ?DisableAwsNetworkPerformanceMetricSubscriptionRequest $input = null,
@@ -15787,6 +16879,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * delegated administrator for Amazon EC2. Disabling image organization path stamping stops Amazon EC2 from recording
      * the organization path on new AMIs. AMIs that already have an organization path keep it. For more information, see
      * Manage image organization path stamping in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableAwsOrganizationsFeature(
         DisableAwsOrganizationsFeatureRequest $input,
@@ -15808,6 +16902,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * OperationNotPermitted. After you turn off the integration, Amazon EC2 no longer reads your organization's structure
      * in that Region. AMIs that already have an organization path keep it. For more information, see Turn off the
      * integration in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableAwsOrganizationsManagement(
         ?DisableAwsOrganizationsManagementRequest $input = null,
@@ -15825,6 +16921,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disables EC2 Capacity Manager for your account. This stops data ingestion and removes access to capacity analytics
      * and optimization recommendations. Previously collected data is retained but no new data will be processed.
+     *
+     * @throws Ec2Exception
      */
     public function disableCapacityManager(
         ?DisableCapacityManagerRequest $input = null,
@@ -15844,6 +16942,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * you can still create encrypted volumes by enabling encryption when you create each volume. Disabling encryption by
      * default does not change the encryption status of your existing volumes. For more information, see Amazon EBS
      * encryption in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableEbsEncryptionByDefault(
         ?DisableEbsEncryptionByDefaultRequest $input = null,
@@ -15863,6 +16963,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Windows fast launch, the AMI uses the standard launch process for each new instance. Amazon EC2 must remove all
      * pre-provisioned snapshots before you can enable Windows fast launch again. You can only change these settings for
      * Windows AMIs that you own or that have been shared with you.
+     *
+     * @throws Ec2Exception
      */
     public function disableFastLaunch(
         DisableFastLaunchRequest $input,
@@ -15879,6 +16981,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Disables fast snapshot restores for the specified snapshots in the specified Availability Zones.
+     *
+     * @throws Ec2Exception
      */
     public function disableFastSnapshotRestores(
         DisableFastSnapshotRestoresRequest $input,
@@ -15900,6 +17004,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * disabled AMI. A disabled AMI does not appear in DescribeImages API calls by default. Only the AMI owner can disable
      * an AMI. You can re-enable a disabled AMI using EnableImage. For more information, see Disable an AMI in the Amazon
      * EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableImage(
         DisableImageRequest $input,
@@ -15919,6 +17025,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the block public access restriction from your account. With the restriction removed, you can publicly share your AMIs
      * in the specified Amazon Web Services Region. For more information, see Block public access to your AMIs in the Amazon
      * EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableImageBlockPublicAccess(
         ?DisableImageBlockPublicAccessRequest $input = null,
@@ -15936,6 +17044,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Cancels the deprecation of the specified AMI. For more information, see Deprecate an Amazon EC2 AMI in the Amazon EC2
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableImageDeprecation(
         DisableImageDeprecationRequest $input,
@@ -15955,6 +17065,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * deregistered. If you chose to include a 24-hour cooldown period when you enabled deregistration protection for the
      * AMI, then, when you disable deregistration protection, you won’t immediately be able to deregister the AMI. For
      * more information, see Protect an Amazon EC2 AMI from deregistration in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableImageDeregistrationProtection(
         DisableImageDeregistrationProtectionRequest $input,
@@ -15973,6 +17085,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Disable Amazon EC2 instances running in an SQL Server High Availability cluster from SQL Server High Availability
      * instance standby detection monitoring. Once disabled, Amazon Web Services no longer monitors the metadata for the
      * instances to determine whether they are active or standby nodes in the SQL Server High Availability cluster.
+     *
+     * @throws Ec2Exception
      */
     public function disableInstanceSqlHaStandbyDetections(
         DisableInstanceSqlHaStandbyDetectionsRequest $input,
@@ -15990,6 +17104,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disable the IPAM account. For more information, see Enable integration with Organizations in the Amazon VPC IPAM User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableIpamOrganizationAdminAccount(
         DisableIpamOrganizationAdminAccountRequest $input,
@@ -16011,6 +17127,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Services Regions. If the IPAM pool run out of addresses then the services fallback to Amazon-provided IP addresses. A
      * policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web Services
      * Organizations.
+     *
+     * @throws Ec2Exception
      */
     public function disableIpamPolicy(
         DisableIpamPolicyRequest $input,
@@ -16036,6 +17154,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * associated with subnets Subnet route tables Internet gateway route tables Route server does not support route tables
      * associated with virtual private gateways. To propagate routes into a transit gateway route table, use Transit Gateway
      * Connect. For more information see Dynamic routing in your VPC with VPC Route Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableRouteServerPropagation(
         DisableRouteServerPropagationRequest $input,
@@ -16054,6 +17174,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Disables access to the EC2 serial console of all instances for your account. By default, access to the EC2 serial
      * console is disabled for your account. For more information, see Manage account access to the EC2 serial console in
      * the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disableSerialConsoleAccess(
         ?DisableSerialConsoleAccessRequest $input = null,
@@ -16076,6 +17198,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * publicly accessible. Therefore, the attributes for these snapshots still indicate that they are publicly shared, even
      * though they are not publicly available. If you disable block public access , these snapshots will become publicly
      * available again. For more information, see Block public access for snapshots in the Amazon EBS User Guide .
+     *
+     * @throws Ec2Exception
      */
     public function disableSnapshotBlockPublicAccess(
         ?DisableSnapshotBlockPublicAccessRequest $input = null,
@@ -16092,6 +17216,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Disables the specified resource attachment from propagating routes to the specified propagation route table.
+     *
+     * @throws Ec2Exception
      */
     public function disableTransitGatewayRouteTablePropagation(
         DisableTransitGatewayRouteTablePropagationRequest $input,
@@ -16108,6 +17234,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Disables a virtual private gateway (VGW) from propagating routes to a specified route table of a VPC.
+     *
+     * @throws Ec2Exception
      */
     public function disableVgwRoutePropagation(
         DisableVgwRoutePropagationRequest $input,
@@ -16125,6 +17253,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * This action is deprecated. Disables ClassicLink for a VPC. You cannot disable ClassicLink for a VPC that has
      * EC2-Classic instances linked to it.
+     *
+     * @throws Ec2Exception
      */
     public function disableVpcClassicLink(
         DisableVpcClassicLinkRequest $input,
@@ -16143,6 +17273,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * This action is deprecated. Disables ClassicLink DNS support for a VPC. If disabled, DNS hostnames resolve to public
      * IP addresses when addressed between a linked EC2-Classic instance and instances in the VPC to which it's linked. You
      * must specify a VPC ID in the request.
+     *
+     * @throws Ec2Exception
      */
     public function disableVpcClassicLinkDnsSupport(
         ?DisableVpcClassicLinkDnsSupportRequest $input = null,
@@ -16163,6 +17295,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * cannot be disassociated if the all of the following conditions are met: Network interface has a
      * publicDualStackDnsName publicDnsName Public IPv4 address is the primary public IPv4 address Network interface only
      * has one remaining public IPv4 address
+     *
+     * @throws Ec2Exception
      */
     public function disassociateAddress(
         ?DisassociateAddressRequest $input = null,
@@ -16182,6 +17316,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the affected instances. The following rules apply: You must specify either TargetTagAssociations or InstanceIds, but
      * not both. Specifying both results in an InvalidParameterCombination error. The application status check must already
      * exist and belong to your account. Tag keys must not be blank.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateApplicationStatusCheck(
         DisassociateApplicationStatusCheckRequest $input,
@@ -16200,6 +17336,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Cancels a pending request to assign billing of the unused capacity of a Capacity Reservation to a consumer account,
      * or revokes a request that has already been accepted. For more information, see Billing assignment for shared Amazon
      * EC2 Capacity Reservations.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateCapacityReservationBillingOwner(
         DisassociateCapacityReservationBillingOwnerRequest $input,
@@ -16219,6 +17357,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * from a Client VPN, the following happens: The route that was automatically added for the VPC is deleted All active
      * client connections are terminated New client connections are disallowed The Client VPN endpoint's status changes to
      * pending-associate
+     *
+     * @throws Ec2Exception
      */
     public function disassociateClientVpnTargetNetwork(
         DisassociateClientVpnTargetNetworkRequest $input,
@@ -16238,6 +17378,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * certificate removes the Amazon S3 object that contains the certificate, certificate chain, and encrypted private key
      * from the Amazon S3 bucket. It also revokes the IAM role's permission to use the KMS key used to encrypt the private
      * key. This effectively revokes the role's permission to use the certificate.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateEnclaveCertificateIamRole(
         DisassociateEnclaveCertificateIamRoleRequest $input,
@@ -16255,6 +17397,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disassociates an IAM instance profile from a running or stopped instance. Use DescribeIamInstanceProfileAssociations
      * to get the association ID.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateIamInstanceProfile(
         DisassociateIamInstanceProfileRequest $input,
@@ -16272,6 +17416,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disassociates one or more targets from an event window. For more information, see Define event windows for scheduled
      * events in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateInstanceEventWindow(
         DisassociateInstanceEventWindowRequest $input,
@@ -16290,6 +17436,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Remove the association between your Autonomous System Number (ASN) and your BYOIP CIDR. You may want to use this
      * action to disassociate an ASN from a CIDR or if you want to swap ASNs. For more information, see Tutorial: Bring your
      * ASN to IPAM in the Amazon VPC IPAM guide.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateIpamByoasn(
         DisassociateIpamByoasnRequest $input,
@@ -16307,6 +17455,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disassociates a resource discovery from an Amazon VPC IPAM. A resource discovery is an IPAM component that enables
      * IPAM to manage and monitor resources that belong to the owning account.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateIpamResourceDiscovery(
         DisassociateIpamResourceDiscoveryRequest $input,
@@ -16324,6 +17474,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Removes an associated KMS key from an Amazon EBS snapshot. After you disassociate the key, it can no longer be used
      * to access the snapshot's data. The snapshot's original encryption key is unaffected.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateKmsKeyId(
         DisassociateKmsKeyIdRequest $input,
@@ -16346,6 +17498,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * MaxDrainDurationSeconds. It stays associated and supports the existing connections but does not support any new
      * connections (new connections are distributed across the remaining associated EIPs). As the existing connections drain
      * out, the EIPs (and the corresponding private IP addresses mapped to them) are released.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateNatGatewayAddress(
         DisassociateNatGatewayAddressRequest $input,
@@ -16362,6 +17516,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Disassociates a flex cost allocation policy from one or more network resources.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateNetworkingFlexCostAllocationPolicy(
         DisassociateNetworkingFlexCostAllocationPolicyRequest $input,
@@ -16380,6 +17536,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Disassociates a route server from a VPC. A route server association is the connection established between a route
      * server and a VPC. For more information see Dynamic routing in your VPC with VPC Route Server in the Amazon VPC User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateRouteServer(
         DisassociateRouteServerRequest $input,
@@ -16398,6 +17556,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Disassociates a subnet or gateway from a route table. After you perform this action, the subnet no longer uses the
      * routes in the route table. Instead, it uses the routes in the VPC's main route table. For more information about
      * route tables, see Route tables in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateRouteTable(
         DisassociateRouteTableRequest $input,
@@ -16416,6 +17576,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Disassociates a security group from a VPC. You cannot disassociate the security group if any Elastic network
      * interfaces in the associated VPC are still associated with the security group. Note that the disassociation is
      * asynchronous and you can check the status of the request with DescribeSecurityGroupVpcAssociations.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateSecurityGroupVpc(
         DisassociateSecurityGroupVpcRequest $input,
@@ -16433,6 +17595,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disassociates a CIDR block from a subnet. Currently, you can disassociate an IPv6 CIDR block only. You must detach or
      * delete all gateways and resources that are associated with the CIDR block before you can disassociate it.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateSubnetCidrBlock(
         DisassociateSubnetCidrBlockRequest $input,
@@ -16449,6 +17613,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Disassociates the specified subnets from the transit gateway multicast domain.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateTransitGatewayMulticastDomain(
         DisassociateTransitGatewayMulticastDomainRequest $input,
@@ -16465,6 +17631,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Removes the association between an an attachment and a policy table.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateTransitGatewayPolicyTable(
         DisassociateTransitGatewayPolicyTableRequest $input,
@@ -16481,6 +17649,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Disassociates a resource attachment from a transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateTransitGatewayRouteTable(
         DisassociateTransitGatewayRouteTableRequest $input,
@@ -16497,6 +17667,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Removes an association between a branch network interface with a trunk network interface.
+     *
+     * @throws Ec2Exception
      */
     public function disassociateTrunkInterface(
         DisassociateTrunkInterfaceRequest $input,
@@ -16516,6 +17688,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * get the association ID by using DescribeVpcs. You must detach or delete all gateways and resources that are
      * associated with the CIDR block before you can disassociate it. You cannot disassociate the CIDR block with which you
      * originally created the VPC (the primary CIDR block).
+     *
+     * @throws Ec2Exception
      */
     public function disassociateVpcCidrBlock(
         DisassociateVpcCidrBlockRequest $input,
@@ -16533,6 +17707,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Enables Elastic IP address transfer. For more information, see Transfer Elastic IP addresses in the Amazon VPC User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableAddressTransfer(
         EnableAddressTransferRequest $input,
@@ -16559,6 +17735,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * criteria you set, the AMIs created by your account will always be discoverable and usable by users in your account.
      * For more information, see Control the discovery and use of AMIs in Amazon EC2 with Allowed AMIs in Amazon EC2 User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableAllowedImagesSettings(
         EnableAllowedImagesSettingsRequest $input,
@@ -16579,6 +17757,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * instance IDs for each request. Use DisableApplicationStatusCheckSuppression to resume normal health check reporting.
      * If you do not specify DurationSeconds, suppression continues indefinitely until you call
      * DisableApplicationStatusCheckSuppression.
+     *
+     * @throws Ec2Exception
      */
     public function enableApplicationStatusCheckSuppression(
         ?EnableApplicationStatusCheckSuppressionRequest $input = null,
@@ -16595,6 +17775,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Enables Infrastructure Performance subscriptions.
+     *
+     * @throws Ec2Exception
      */
     public function enableAwsNetworkPerformanceMetricSubscription(
         ?EnableAwsNetworkPerformanceMetricSubscriptionRequest $input = null,
@@ -16617,6 +17799,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * enable image organization path stamping, you can see the organization path of the owning account on AMIs that
      * accounts in your organization create in that Region. For more information, see Manage image organization path
      * stamping in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableAwsOrganizationsFeature(
         EnableAwsOrganizationsFeatureRequest $input,
@@ -16639,6 +17823,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * is enabled by default. To enable image organization path stamping in the same call, pass
      * image-organization-path-stamping in the Features parameter. For more information, see Set up the Amazon EC2
      * integration with Amazon Web Services Organizations in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableAwsOrganizationsManagement(
         ?EnableAwsOrganizationsManagementRequest $input = null,
@@ -16656,6 +17842,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Enables EC2 Capacity Manager for your account. This starts data ingestion for your EC2 capacity usage across
      * On-Demand, Spot, and Capacity Reservations. Initial data processing may take several hours to complete.
+     *
+     * @throws Ec2Exception
      */
     public function enableCapacityManager(
         ?EnableCapacityManagerRequest $input = null,
@@ -16677,6 +17865,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * encryption by default has no effect on the encryption status of your existing volumes. After you enable encryption by
      * default, you can no longer launch instances using instance types that do not support encryption. For more
      * information, see Supported instance types.
+     *
+     * @throws Ec2Exception
      */
     public function enableEbsEncryptionByDefault(
         ?EnableEbsEncryptionByDefaultRequest $input = null,
@@ -16697,6 +17887,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Sysprep steps, rebooting as required. Then it creates a set of reserved snapshots that are used for subsequent
      * launches. The reserved snapshots are automatically replenished as they are used, depending on your settings for
      * launch frequency. You can only change these settings for Windows AMIs that you own or that have been shared with you.
+     *
+     * @throws Ec2Exception
      */
     public function enableFastLaunch(
         EnableFastLaunchRequest $input,
@@ -16715,6 +17907,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Enables fast snapshot restores for the specified snapshots in the specified Availability Zones. You get the full
      * benefit of fast snapshot restores after they enter the enabled state. For more information, see Amazon EBS fast
      * snapshot restore in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableFastSnapshotRestores(
         EnableFastSnapshotRestoresRequest $input,
@@ -16735,6 +17929,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * lost access to the AMI when it was disabled do not regain access automatically. Once the AMI is available, it can be
      * shared with them again. Only the AMI owner can re-enable a disabled AMI. For more information, see Disable an Amazon
      * EC2 AMI in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableImage(EnableImageRequest $input, ?RequestOverrideConfig $overrides = null): EnableImageResult
     {
@@ -16752,6 +17948,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * API can take up to 10 minutes to configure this setting. During this time, if you run GetImageBlockPublicAccessState,
      * the response will be unblocked. When the API has completed the configuration, the response will be block-new-sharing.
      * For more information, see Block public access to your AMIs in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableImageBlockPublicAccess(
         EnableImageBlockPublicAccessRequest $input,
@@ -16769,6 +17967,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Enables deprecation of the specified AMI at the specified date and time. For more information, see Deprecate an AMI
      * in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableImageDeprecation(
         EnableImageDeprecationRequest $input,
@@ -16787,6 +17987,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Enables deregistration protection for an AMI. When deregistration protection is enabled, the AMI can't be
      * deregistered. To allow the AMI to be deregistered, you must first disable deregistration protection. For more
      * information, see Protect an Amazon EC2 AMI from deregistration in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableImageDeregistrationProtection(
         EnableImageDeregistrationProtectionRequest $input,
@@ -16810,6 +18012,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the Amazon Web Services Systems Manager agent installed and running. Only Windows Server 2019 and later and SQL
      * Server (Standard and Enterprise editions) 2017 and later are supported. For more information, see Prerequisites for
      * using SQL Server High Availability instance standby detection.
+     *
+     * @throws Ec2Exception
      */
     public function enableInstanceSqlHaStandbyDetections(
         EnableInstanceSqlHaStandbyDetectionsRequest $input,
@@ -16828,6 +18032,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Enables Resource Public Key Infrastructure (RPKI) on an existing IPAM internet registry association by providing BGP
      * Public Key Infrastructure (BPKI) certificate details. After enabling, you can create Route Origin Authorizations
      * (ROAs) for prefixes registered with the internet registry.
+     *
+     * @throws Ec2Exception
      */
     public function enableIpamInternetRegistryAssociation(
         EnableIpamInternetRegistryAssociationRequest $input,
@@ -16846,6 +18052,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Enable an Organizations member account as the IPAM admin account. You cannot select the Organizations management
      * account as the IPAM admin account. For more information, see Enable integration with Organizations in the Amazon VPC
      * IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableIpamOrganizationAdminAccount(
         EnableIpamOrganizationAdminAccountRequest $input,
@@ -16868,6 +18076,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web Services
      * Organizations. For more information, see Define public IPv4 allocation strategy with IPAM policies in the Amazon VPC
      * IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableIpamPolicy(
         EnableIpamPolicyRequest $input,
@@ -16887,6 +18097,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the management account for the organization. After you establish a trust relationship, a user in the management
      * account or a delegated administrator account can run a cross-account analysis using resources from the member
      * accounts.
+     *
+     * @throws Ec2Exception
      */
     public function enableReachabilityAnalyzerOrganizationSharing(
         ?EnableReachabilityAnalyzerOrganizationSharingRequest $input = null,
@@ -16905,6 +18117,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Defines which route tables the route server can update with routes. When enabled, route server propagation installs
      * the routes in the FIB on the route table you've specified. Route server supports IPv4 and IPv6 route propagation. For
      * more information see Dynamic routing in your VPC with VPC Route Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableRouteServerPropagation(
         EnableRouteServerPropagationRequest $input,
@@ -16923,6 +18137,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Enables access to the EC2 serial console of all instances for your account. By default, access to the EC2 serial
      * console is disabled for your account. For more information, see Manage account access to the EC2 serial console in
      * the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableSerialConsoleAccess(
         ?EnableSerialConsoleAccessRequest $input = null,
@@ -16947,6 +18163,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * snapshots still indicate that they are publicly shared, even though they are not publicly available. If you later
      * disable block public access or change the mode to block new sharing, these snapshots will become publicly available
      * again. For more information, see Block public access for snapshots in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function enableSnapshotBlockPublicAccess(
         EnableSnapshotBlockPublicAccessRequest $input,
@@ -16963,6 +18181,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Enables the specified attachment to propagate routes to the specified propagation route table.
+     *
+     * @throws Ec2Exception
      */
     public function enableTransitGatewayRouteTablePropagation(
         EnableTransitGatewayRouteTablePropagationRequest $input,
@@ -16979,6 +18199,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Enables a virtual private gateway (VGW) to propagate routes to the specified route table of a VPC.
+     *
+     * @throws Ec2Exception
      */
     public function enableVgwRoutePropagation(
         EnableVgwRoutePropagationRequest $input,
@@ -16996,6 +18218,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Enables I/O operations for a volume that had I/O operations disabled because the data on the volume was potentially
      * inconsistent.
+     *
+     * @throws Ec2Exception
      */
     public function enableVolumeIO(EnableVolumeIORequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -17012,6 +18236,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * ClassicLink-enabled VPC to allow communication over private IP addresses. You cannot enable your VPC for ClassicLink
      * if any of your VPC route tables have existing routes for address ranges within the 10.0.0.0/8 IP address range,
      * excluding local routes for VPCs in the 10.0.0.0/16 and 10.1.0.0/16 IP address ranges.
+     *
+     * @throws Ec2Exception
      */
     public function enableVpcClassicLink(
         EnableVpcClassicLinkRequest $input,
@@ -17031,6 +18257,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * hostname of a linked EC2-Classic instance resolves to its private IP address when addressed from an instance in the
      * VPC to which it's linked. Similarly, the DNS hostname of an instance in a VPC resolves to its private IP address when
      * addressed from a linked EC2-Classic instance. You must specify a VPC ID in the request.
+     *
+     * @throws Ec2Exception
      */
     public function enableVpcClassicLinkDnsSupport(
         ?EnableVpcClassicLinkDnsSupportRequest $input = null,
@@ -17047,6 +18275,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Downloads the client certificate revocation list for the specified Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function exportClientVpnClientCertificateRevocationList(
         ExportClientVpnClientCertificateRevocationListRequest $input,
@@ -17065,6 +18295,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Downloads the contents of the Client VPN endpoint configuration file for the specified Client VPN endpoint. The
      * Client VPN endpoint configuration file includes the Client VPN endpoint and certificate information clients need to
      * establish a connection with the Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function exportClientVpnClientConfiguration(
         ExportClientVpnClientConfigurationRequest $input,
@@ -17082,6 +18314,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Exports an Amazon Machine Image (AMI) to a VM file. For more information, see Exporting a VM directly from an Amazon
      * Machine Image (AMI) in the VM Import/Export User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function exportImage(ExportImageRequest $input, ?RequestOverrideConfig $overrides = null): ExportImageResult
     {
@@ -17097,6 +18331,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Exports routes from the specified transit gateway route table to the specified S3 bucket. By default, all routes are
      * exported. Alternatively, you can filter by CIDR range. The routes are saved to the specified bucket in a JSON file.
      * For more information, see Export route tables to Amazon S3 in the Amazon Web Services Transit Gateways Guide.
+     *
+     * @throws Ec2Exception
      */
     public function exportTransitGatewayRoutes(
         ExportTransitGatewayRoutesRequest $input,
@@ -17113,6 +18349,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Exports the client configuration for a Verified Access instance.
+     *
+     * @throws Ec2Exception
      */
     public function exportVerifiedAccessInstanceClientConfiguration(
         ExportVerifiedAccessInstanceClientConfigurationRequest $input,
@@ -17137,6 +18375,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Multi-AZ volumes. Multi-AZ volumes whose standby replica is in the instance's Availability Zone. When you specify
      * InstanceId, all of the volumes fail over together, and the failover is crash-consistent across all of the volumes.
      * The failover is atomic: either all of the volumes fail over, or none of them do.
+     *
+     * @throws Ec2Exception
      */
     public function failoverVolumes(
         ?FailoverVolumesRequest $input = null,
@@ -17154,6 +18394,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Returns the currently negotiated security parameters for an active VPN tunnel, including IKE version, DH groups,
      * encryption algorithms, and integrity algorithms.
+     *
+     * @throws Ec2Exception
      */
     public function getActiveVpnTunnelStatus(
         GetActiveVpnTunnelStatusRequest $input,
@@ -17174,6 +18416,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * criteria you set, the AMIs created by your account will always be discoverable and usable by users in your account.
      * For more information, see Control the discovery and use of AMIs in Amazon EC2 with Allowed AMIs in Amazon EC2 User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getAllowedImagesSettings(
         ?GetAllowedImagesSettingsRequest $input = null,
@@ -17192,6 +18436,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Returns the IAM roles that are associated with the specified ACM (ACM) certificate. It also returns the name of the
      * Amazon S3 bucket and the Amazon S3 object key where the certificate, certificate chain, and encrypted private key
      * bundle are stored, and the ARN of the KMS key that's used to encrypt the private key.
+     *
+     * @throws Ec2Exception
      */
     public function getAssociatedEnclaveCertificateIamRoles(
         GetAssociatedEnclaveCertificateIamRolesRequest $input,
@@ -17208,6 +18454,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the IPv6 CIDR block associations for a specified IPv6 address pool.
+     *
+     * @throws Ec2Exception
      */
     public function getAssociatedIpv6PoolCidrs(
         GetAssociatedIpv6PoolCidrsRequest $input,
@@ -17225,11 +18473,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getAssociatedIpv6PoolCidrs()}.
      *
-     * @return Paginator<GetAssociatedIpv6PoolCidrsResult>
+     * @return ItemPaginator<GetAssociatedIpv6PoolCidrsResult>
      */
-    public function getAssociatedIpv6PoolCidrsPaginated(GetAssociatedIpv6PoolCidrsRequest $input): Paginator
+    public function getAssociatedIpv6PoolCidrsPaginated(GetAssociatedIpv6PoolCidrsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetAssociatedIpv6PoolCidrsOperation::instance(),
             $input,
             GetAssociatedIpv6PoolCidrsResult::class
@@ -17238,6 +18486,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets network performance data.
+     *
+     * @throws Ec2Exception
      */
     public function getAwsNetworkPerformanceData(
         ?GetAwsNetworkPerformanceDataRequest $input = null,
@@ -17255,11 +18505,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getAwsNetworkPerformanceData()}.
      *
-     * @return Paginator<GetAwsNetworkPerformanceDataResult>
+     * @return ItemPaginator<GetAwsNetworkPerformanceDataResult>
      */
-    public function getAwsNetworkPerformanceDataPaginated(?GetAwsNetworkPerformanceDataRequest $input = null): Paginator
+    public function getAwsNetworkPerformanceDataPaginated(
+        ?GetAwsNetworkPerformanceDataRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetAwsNetworkPerformanceDataOperation::instance(),
             $input ?? new GetAwsNetworkPerformanceDataRequest(),
             GetAwsNetworkPerformanceDataResult::class
@@ -17271,6 +18523,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * organization in the specified Amazon Web Services Region. Call this operation from the management account or the
      * delegated administrator for Amazon EC2. For more information, see Manage image organization path stamping in the
      * Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getAwsOrganizationsFeatureState(
         GetAwsOrganizationsFeatureStateRequest $input,
@@ -17288,6 +18542,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the current configuration and status of EC2 Capacity Manager for your account, including enablement status,
      * Organizations access settings, and data ingestion status.
+     *
+     * @throws Ec2Exception
      */
     public function getCapacityManagerAttributes(
         ?GetCapacityManagerAttributesRequest $input = null,
@@ -17306,6 +18562,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Retrieves capacity usage metrics for your EC2 resources. Returns time-series data for metrics like unused capacity,
      * utilization rates, and costs across On-Demand, Spot, and Capacity Reservations. Data can be grouped and filtered by
      * various dimensions such as region, account, and instance family.
+     *
+     * @throws Ec2Exception
      */
     public function getCapacityManagerMetricData(
         GetCapacityManagerMetricDataRequest $input,
@@ -17323,11 +18581,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getCapacityManagerMetricData()}.
      *
-     * @return Paginator<GetCapacityManagerMetricDataResult>
+     * @return ItemPaginator<GetCapacityManagerMetricDataResult>
      */
-    public function getCapacityManagerMetricDataPaginated(GetCapacityManagerMetricDataRequest $input): Paginator
+    public function getCapacityManagerMetricDataPaginated(GetCapacityManagerMetricDataRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetCapacityManagerMetricDataOperation::instance(),
             $input,
             GetCapacityManagerMetricDataResult::class
@@ -17338,6 +18596,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Retrieves the available dimension values for capacity metrics within a specified time range. This is useful for
      * discovering what accounts, regions, instance families, and other dimensions have data available for filtering and
      * grouping.
+     *
+     * @throws Ec2Exception
      */
     public function getCapacityManagerMetricDimensions(
         GetCapacityManagerMetricDimensionsRequest $input,
@@ -17355,13 +18615,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getCapacityManagerMetricDimensions()}.
      *
-     * @return Paginator<GetCapacityManagerMetricDimensionsResult>
+     * @return ItemPaginator<GetCapacityManagerMetricDimensionsResult>
      */
     public function getCapacityManagerMetricDimensionsPaginated(
         GetCapacityManagerMetricDimensionsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetCapacityManagerMetricDimensionsOperation::instance(),
             $input,
             GetCapacityManagerMetricDimensionsResult::class
@@ -17371,6 +18631,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the tag keys that are currently being monitored by EC2 Capacity Manager. Monitored tag keys are included as
      * dimensions in capacity metric data, enabling you to group and filter metrics by tag values.
+     *
+     * @throws Ec2Exception
      */
     public function getCapacityManagerMonitoredTagKeys(
         ?GetCapacityManagerMonitoredTagKeysRequest $input = null,
@@ -17388,13 +18650,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getCapacityManagerMonitoredTagKeys()}.
      *
-     * @return Paginator<GetCapacityManagerMonitoredTagKeysResult>
+     * @return ItemPaginator<GetCapacityManagerMonitoredTagKeysResult>
      */
     public function getCapacityManagerMonitoredTagKeysPaginated(
         ?GetCapacityManagerMonitoredTagKeysRequest $input = null
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetCapacityManagerMonitoredTagKeysOperation::instance(),
             $input ?? new GetCapacityManagerMonitoredTagKeysRequest(),
             GetCapacityManagerMonitoredTagKeysResult::class
@@ -17409,6 +18671,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Availability Zones in any Region. Real-time supportability checks are available only to Amazon Web Services Support
      * customers on the Unified Operations plan. For more information, see Check supportability in the Amazon EC2 User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getCapacityManagerSupportabilityScores(
         GetCapacityManagerSupportabilityScoresRequest $input,
@@ -17427,6 +18691,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Gets usage information about a Capacity Reservation. If the Capacity Reservation is shared, it shows usage
      * information for the Capacity Reservation owner and each Amazon Web Services account that is currently using the
      * shared capacity. If the Capacity Reservation is not shared, it shows only the Capacity Reservation owner's usage.
+     *
+     * @throws Ec2Exception
      */
     public function getCapacityReservationUsage(
         GetCapacityReservationUsageRequest $input,
@@ -17443,6 +18709,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the authorization policy for a Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function getClientVpnEndpointAuthorizationPolicy(
         GetClientVpnEndpointAuthorizationPolicyRequest $input,
@@ -17459,6 +18727,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Describes the allocations from the specified customer-owned address pool.
+     *
+     * @throws Ec2Exception
      */
     public function getCoipPoolUsage(
         GetCoipPoolUsageRequest $input,
@@ -17478,6 +18748,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * exact console output that would normally be displayed on a physical monitor attached to a computer. For Windows
      * instances, the instance console output includes the last three system event log errors. For more information, see
      * Instance console output in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getConsoleOutput(
         GetConsoleOutputRequest $input,
@@ -17495,6 +18767,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieve a JPG-format screenshot of a running instance to help with troubleshooting. The returned content is
      * Base64-encoded. For more information, see Instance console output in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getConsoleScreenshot(
         GetConsoleScreenshotRequest $input,
@@ -17515,6 +18789,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * (running, cancelled, or error) are not available in the S3 bucket. For more information about downloading objects
      * from an S3 bucket, see Downloading objects in the Amazon Simple Storage Service User Guide. For more information, see
      * Generating the account status report for declarative policies in the Amazon Web Services Organizations User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getDeclarativePoliciesReportSummary(
         GetDeclarativePoliciesReportSummaryRequest $input,
@@ -17532,6 +18808,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the default credit option for CPU usage of a burstable performance instance family. For more information,
      * see Burstable performance instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getDefaultCreditSpecification(
         GetDefaultCreditSpecificationRequest $input,
@@ -17549,6 +18827,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the default KMS key for EBS encryption by default for your account in this Region. For more information,
      * see Amazon EBS encryption in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getEbsDefaultKmsKeyId(
         ?GetEbsDefaultKmsKeyIdRequest $input = null,
@@ -17566,6 +18846,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes whether EBS encryption by default is enabled for your account in the current Region. For more information,
      * see Amazon EBS encryption in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getEbsEncryptionByDefault(
         ?GetEbsEncryptionByDefaultRequest $input = null,
@@ -17587,6 +18869,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Services Regions. If the IPAM pool run out of addresses then the services fallback to Amazon-provided IP addresses. A
      * policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web Services
      * Organizations.
+     *
+     * @throws Ec2Exception
      */
     public function getEnabledIpamPolicy(
         ?GetEnabledIpamPolicyRequest $input = null,
@@ -17609,6 +18893,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * monthly basis Create a table partitioned between two timestamps in the past Create a set of named queries in Athena
      * that you can use to get started quickly GetFlowLogsIntegrationTemplate does not support integration between Amazon
      * Web Services Transit Gateway Flow Logs or Amazon Web Services Cloud WAN Flow Logs and Amazon Athena.
+     *
+     * @throws Ec2Exception
      */
     public function getFlowLogsIntegrationTemplate(
         GetFlowLogsIntegrationTemplateRequest $input,
@@ -17625,6 +18911,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Lists the resource groups to which a Capacity Reservation has been added.
+     *
+     * @throws Ec2Exception
      */
     public function getGroupsForCapacityReservation(
         GetGroupsForCapacityReservationRequest $input,
@@ -17642,11 +18930,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getGroupsForCapacityReservation()}.
      *
-     * @return Paginator<GetGroupsForCapacityReservationResult>
+     * @return ItemPaginator<GetGroupsForCapacityReservationResult>
      */
-    public function getGroupsForCapacityReservationPaginated(GetGroupsForCapacityReservationRequest $input): Paginator
+    public function getGroupsForCapacityReservationPaginated(
+        GetGroupsForCapacityReservationRequest $input
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetGroupsForCapacityReservationOperation::instance(),
             $input,
             GetGroupsForCapacityReservationResult::class
@@ -17657,6 +18947,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Preview a reservation purchase with configurations that match those of your Dedicated Host. You must have active
      * Dedicated Hosts in your account before you purchase a reservation. This is a preview of the PurchaseHostReservation
      * action and does not result in the offering being purchased.
+     *
+     * @throws Ec2Exception
      */
     public function getHostReservationPurchasePreview(
         GetHostReservationPurchasePreviewRequest $input,
@@ -17674,6 +18966,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the ancestry chain of the specified AMI, tracing its lineage back to the root AMI. For more information,
      * see AMI ancestry in Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getImageAncestry(
         GetImageAncestryRequest $input,
@@ -17691,6 +18985,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Gets the current state of block public access for AMIs at the account level in the specified Amazon Web Services
      * Region. For more information, see Block public access to your AMIs in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getImageBlockPublicAccessState(
         ?GetImageBlockPublicAccessStateRequest $input = null,
@@ -17709,6 +19005,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Describes the Amazon Inspector vulnerability findings for the specified AMI. You can get findings for AMIs that you
      * own, AMIs that are shared with you, and public AMIs. Amazon Inspector returns findings only for AMIs that it has
      * scanned.
+     *
+     * @throws Ec2Exception
      */
     public function getImageFindings(
         GetImageFindingsRequest $input,
@@ -17726,11 +19024,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getImageFindings()}.
      *
-     * @return Paginator<GetImageFindingsResult>
+     * @return ItemPaginator<GetImageFindingsResult>
      */
-    public function getImageFindingsPaginated(GetImageFindingsRequest $input): Paginator
+    public function getImageFindingsPaginated(GetImageFindingsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetImageFindingsOperation::instance(),
             $input,
             GetImageFindingsResult::class
@@ -17741,6 +19039,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Gets the default instance metadata service (IMDS) settings that are set at the account level in the specified Amazon
      * Web Services  Region. For more information, see Order of precedence for instance metadata options in the Amazon EC2
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getInstanceMetadataDefaults(
         ?GetInstanceMetadataDefaultsRequest $input = null,
@@ -17758,6 +19058,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Gets the public endorsement key associated with the Nitro Trusted Platform Module (NitroTPM) for the specified
      * instance.
+     *
+     * @throws Ec2Exception
      */
     public function getInstanceTpmEkPub(
         GetInstanceTpmEkPubRequest $input,
@@ -17780,6 +19082,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Preview instance types with specified attributes, Specify attributes for instance type selection for EC2 Fleet or
      * Spot Fleet, and Spot placement score in the Amazon EC2 User Guide, and Creating mixed instance groups using
      * attribute-based instance type selection in the Amazon EC2 Auto Scaling User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getInstanceTypesFromInstanceRequirements(
         GetInstanceTypesFromInstanceRequirementsRequest $input,
@@ -17797,13 +19101,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getInstanceTypesFromInstanceRequirements()}.
      *
-     * @return Paginator<GetInstanceTypesFromInstanceRequirementsResult>
+     * @return ItemPaginator<GetInstanceTypesFromInstanceRequirementsResult>
      */
     public function getInstanceTypesFromInstanceRequirementsPaginated(
         GetInstanceTypesFromInstanceRequirementsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetInstanceTypesFromInstanceRequirementsOperation::instance(),
             $input,
             GetInstanceTypesFromInstanceRequirementsResult::class
@@ -17817,6 +19121,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * UEFI data by using the python-uefivars tool on GitHub. You can use the tool to convert the UEFI data into a
      * human-readable format (JSON), which you can inspect and modify, and then convert back into the binary format to use
      * with register-image. For more information, see UEFI Secure Boot in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getInstanceUefiData(
         GetInstanceUefiDataRequest $input,
@@ -17834,6 +19140,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieve historical information about a CIDR within an IPAM scope. For more information, see View the history of IP
      * addresses in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamAddressHistory(
         GetIpamAddressHistoryRequest $input,
@@ -17851,11 +19159,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamAddressHistory()}.
      *
-     * @return Paginator<GetIpamAddressHistoryResult>
+     * @return ItemPaginator<GetIpamAddressHistoryResult>
      */
-    public function getIpamAddressHistoryPaginated(GetIpamAddressHistoryRequest $input): Paginator
+    public function getIpamAddressHistoryPaginated(GetIpamAddressHistoryRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamAddressHistoryOperation::instance(),
             $input,
             GetIpamAddressHistoryResult::class
@@ -17866,6 +19174,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Gets IPAM discovered accounts. A discovered account is an Amazon Web Services account that is monitored under a
      * resource discovery. If you have integrated IPAM with Amazon Web Services Organizations, all accounts in the
      * organization are discovered accounts. Only the IPAM account can get all discovered accounts in the organization.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamDiscoveredAccounts(
         GetIpamDiscoveredAccountsRequest $input,
@@ -17883,11 +19193,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamDiscoveredAccounts()}.
      *
-     * @return Paginator<GetIpamDiscoveredAccountsResult>
+     * @return ItemPaginator<GetIpamDiscoveredAccountsResult>
      */
-    public function getIpamDiscoveredAccountsPaginated(GetIpamDiscoveredAccountsRequest $input): Paginator
+    public function getIpamDiscoveredAccountsPaginated(GetIpamDiscoveredAccountsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamDiscoveredAccountsOperation::instance(),
             $input,
             GetIpamDiscoveredAccountsResult::class
@@ -17896,6 +19206,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets the public IP addresses that have been discovered by IPAM.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamDiscoveredPublicAddresses(
         GetIpamDiscoveredPublicAddressesRequest $input,
@@ -17914,6 +19226,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Returns the resource CIDRs that are monitored as part of a resource discovery. A discovered resource is a resource
      * CIDR monitored under a resource discovery. The following resources can be discovered: VPCs, Public IPv4 pools, VPC
      * subnets, and Elastic IP addresses.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamDiscoveredResourceCidrs(
         GetIpamDiscoveredResourceCidrsRequest $input,
@@ -17931,11 +19245,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamDiscoveredResourceCidrs()}.
      *
-     * @return Paginator<GetIpamDiscoveredResourceCidrsResult>
+     * @return ItemPaginator<GetIpamDiscoveredResourceCidrsResult>
      */
-    public function getIpamDiscoveredResourceCidrsPaginated(GetIpamDiscoveredResourceCidrsRequest $input): Paginator
+    public function getIpamDiscoveredResourceCidrsPaginated(GetIpamDiscoveredResourceCidrsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamDiscoveredResourceCidrsOperation::instance(),
             $input,
             GetIpamDiscoveredResourceCidrsResult::class
@@ -17946,6 +19260,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Retrieves Border Gateway Protocol (BGP) routes discovered by IPAM resource discovery for a specified Region. Use this
      * operation to view the Bring Your Own IP (BYOIP) address ranges that are currently advertised through BGP. We
      * recommend using pagination to ensure that the operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamDiscoveredRoutes(
         GetIpamDiscoveredRoutesRequest $input,
@@ -17963,6 +19279,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves Autonomous System Numbers (ASNs) registered with an internet registry for an IPAM internet registry
      * association. We recommend using pagination to ensure that the operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamInternetRegistryAssociationAsns(
         GetIpamInternetRegistryAssociationAsnsRequest $input,
@@ -17980,6 +19298,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves IP address CIDRs registered with an internet registry for an IPAM internet registry association. We
      * recommend using pagination to ensure that the operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamInternetRegistryAssociationCidrs(
         GetIpamInternetRegistryAssociationCidrsRequest $input,
@@ -18003,6 +19323,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * within Amazon Web Services Organizations. Allocation rules are optional configurations within an IPAM policy that map
      * Amazon Web Services resource types to specific IPAM pools. If no rules are defined, the resource types default to
      * using Amazon-provided IP addresses.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamPolicyAllocationRules(
         GetIpamPolicyAllocationRulesRequest $input,
@@ -18025,6 +19347,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * fallback to Amazon-provided IP addresses. A policy can be applied to an individual Amazon Web Services account or an
      * entity within Amazon Web Services Organizations. A target can be an individual Amazon Web Services account or an
      * entity within an Amazon Web Services Organization to which an IPAM policy can be applied.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamPolicyOrganizationTargets(
         GetIpamPolicyOrganizationTargetsRequest $input,
@@ -18044,6 +19368,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * is the Amazon Web Services Region where this IPAM pool is available for allocations. If you use this action after
      * AllocateIpamPoolCidr or ReleaseIpamPoolAllocation, note that all EC2 API actions follow an eventual consistency
      * model.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamPoolAllocations(
         GetIpamPoolAllocationsRequest $input,
@@ -18061,11 +19387,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamPoolAllocations()}.
      *
-     * @return Paginator<GetIpamPoolAllocationsResult>
+     * @return ItemPaginator<GetIpamPoolAllocationsResult>
      */
-    public function getIpamPoolAllocationsPaginated(GetIpamPoolAllocationsRequest $input): Paginator
+    public function getIpamPoolAllocationsPaginated(GetIpamPoolAllocationsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamPoolAllocationsOperation::instance(),
             $input,
             GetIpamPoolAllocationsResult::class
@@ -18074,6 +19400,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Get the CIDRs provisioned to an IPAM pool.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamPoolCidrs(
         GetIpamPoolCidrsRequest $input,
@@ -18091,11 +19419,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamPoolCidrs()}.
      *
-     * @return Paginator<GetIpamPoolCidrsResult>
+     * @return ItemPaginator<GetIpamPoolCidrsResult>
      */
-    public function getIpamPoolCidrsPaginated(GetIpamPoolCidrsRequest $input): Paginator
+    public function getIpamPoolCidrsPaginated(GetIpamPoolCidrsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamPoolCidrsOperation::instance(),
             $input,
             GetIpamPoolCidrsResult::class
@@ -18105,6 +19433,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the CIDR selection rules for an IPAM prefix list resolver. Use this operation to view the business logic
      * that determines which CIDRs are selected for synchronization with prefix lists.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamPrefixListResolverRules(
         GetIpamPrefixListResolverRulesRequest $input,
@@ -18122,11 +19452,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamPrefixListResolverRules()}.
      *
-     * @return Paginator<GetIpamPrefixListResolverRulesResult>
+     * @return ItemPaginator<GetIpamPrefixListResolverRulesResult>
      */
-    public function getIpamPrefixListResolverRulesPaginated(GetIpamPrefixListResolverRulesRequest $input): Paginator
+    public function getIpamPrefixListResolverRulesPaginated(GetIpamPrefixListResolverRulesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamPrefixListResolverRulesOperation::instance(),
             $input,
             GetIpamPrefixListResolverRulesResult::class
@@ -18136,6 +19466,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the CIDR entries for a specific version of an IPAM prefix list resolver. This shows the actual CIDRs that
      * were selected and synchronized at a particular point in time.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamPrefixListResolverVersionEntries(
         GetIpamPrefixListResolverVersionEntriesRequest $input,
@@ -18153,13 +19485,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamPrefixListResolverVersionEntries()}.
      *
-     * @return Paginator<GetIpamPrefixListResolverVersionEntriesResult>
+     * @return ItemPaginator<GetIpamPrefixListResolverVersionEntriesResult>
      */
     public function getIpamPrefixListResolverVersionEntriesPaginated(
         GetIpamPrefixListResolverVersionEntriesRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamPrefixListResolverVersionEntriesOperation::instance(),
             $input,
             GetIpamPrefixListResolverVersionEntriesResult::class
@@ -18174,6 +19506,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * 10.1.0.0/16, 10.2.0.0/16 Infrastructure Change (Version 2) New VPC added: vpc-prod-api (10.3.0.0/16) - tagged
      * env=prod IPAM automatically detects the change and creates a new version. Version 2 CIDRs: 10.1.0.0/16, 10.2.0.0/16,
      * 10.3.0.0/16
+     *
+     * @throws Ec2Exception
      */
     public function getIpamPrefixListResolverVersions(
         GetIpamPrefixListResolverVersionsRequest $input,
@@ -18191,13 +19525,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamPrefixListResolverVersions()}.
      *
-     * @return Paginator<GetIpamPrefixListResolverVersionsResult>
+     * @return ItemPaginator<GetIpamPrefixListResolverVersionsResult>
      */
     public function getIpamPrefixListResolverVersionsPaginated(
         GetIpamPrefixListResolverVersionsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamPrefixListResolverVersionsOperation::instance(),
             $input,
             GetIpamPrefixListResolverVersionsResult::class
@@ -18208,6 +19542,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Returns resource CIDRs managed by IPAM in a given scope. If an IPAM is associated with more than one resource
      * discovery, the resource CIDRs across all of the resource discoveries is returned. A resource discovery is an IPAM
      * component that enables IPAM to manage and monitor resources that belong to the owning account.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamResourceCidrs(
         GetIpamResourceCidrsRequest $input,
@@ -18225,11 +19561,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getIpamResourceCidrs()}.
      *
-     * @return Paginator<GetIpamResourceCidrsResult>
+     * @return ItemPaginator<GetIpamResourceCidrsResult>
      */
-    public function getIpamResourceCidrsPaginated(GetIpamResourceCidrsRequest $input): Paginator
+    public function getIpamResourceCidrsPaginated(GetIpamResourceCidrsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetIpamResourceCidrsOperation::instance(),
             $input,
             GetIpamResourceCidrsResult::class
@@ -18239,6 +19575,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the current Route Origin Authorizations (ROAs) published to the RPKI for an IPAM internet registry
      * association. We recommend using pagination to ensure that the operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamRouteOriginAuthorizations(
         GetIpamRouteOriginAuthorizationsRequest $input,
@@ -18258,6 +19596,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Infrastructure (RPKI) validation status of your Bring Your Own IP (BYOIP) routes. Findings identify routes that have
      * valid, invalid, or unknown validation states. We recommend using pagination to ensure that the operation returns
      * quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamRouteProtectionFindings(
         GetIpamRouteProtectionFindingsRequest $input,
@@ -18275,6 +19615,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the history of routing policy registration changes for an IPAM internet registry association. We recommend
      * using pagination to ensure that the operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamRoutingPolicyRegistrationDeltas(
         GetIpamRoutingPolicyRegistrationDeltasRequest $input,
@@ -18293,6 +19635,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Retrieves routing policy registrations for an IPAM internet registry association. Each registration represents a
      * Route Origin Authorization (ROA) that has been created or is pending publication to the RPKI. We recommend using
      * pagination to ensure that the operation returns quickly and successfully.
+     *
+     * @throws Ec2Exception
      */
     public function getIpamRoutingPolicyRegistrations(
         GetIpamRoutingPolicyRegistrationsRequest $input,
@@ -18313,6 +19657,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * need to allow the following actions in your IAM policy: DescribeSpotInstanceRequests,
      * DescribeInstanceCreditSpecifications, DescribeVolumes, and DescribeInstanceAttribute. Or, you can allow describe*
      * depending on your instance requirements.
+     *
+     * @throws Ec2Exception
      */
     public function getLaunchTemplateData(
         GetLaunchTemplateDataRequest $input,
@@ -18329,6 +19675,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the resources that are associated with the specified managed prefix list.
+     *
+     * @throws Ec2Exception
      */
     public function getManagedPrefixListAssociations(
         GetManagedPrefixListAssociationsRequest $input,
@@ -18346,11 +19694,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getManagedPrefixListAssociations()}.
      *
-     * @return Paginator<GetManagedPrefixListAssociationsResult>
+     * @return ItemPaginator<GetManagedPrefixListAssociationsResult>
      */
-    public function getManagedPrefixListAssociationsPaginated(GetManagedPrefixListAssociationsRequest $input): Paginator
+    public function getManagedPrefixListAssociationsPaginated(
+        GetManagedPrefixListAssociationsRequest $input
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetManagedPrefixListAssociationsOperation::instance(),
             $input,
             GetManagedPrefixListAssociationsResult::class
@@ -18359,6 +19709,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the entries for a specified managed prefix list.
+     *
+     * @throws Ec2Exception
      */
     public function getManagedPrefixListEntries(
         GetManagedPrefixListEntriesRequest $input,
@@ -18376,11 +19728,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getManagedPrefixListEntries()}.
      *
-     * @return Paginator<GetManagedPrefixListEntriesResult>
+     * @return ItemPaginator<GetManagedPrefixListEntriesResult>
      */
-    public function getManagedPrefixListEntriesPaginated(GetManagedPrefixListEntriesRequest $input): Paginator
+    public function getManagedPrefixListEntriesPaginated(GetManagedPrefixListEntriesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetManagedPrefixListEntriesOperation::instance(),
             $input,
             GetManagedPrefixListEntriesResult::class
@@ -18390,6 +19742,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Retrieves the managed resource visibility configuration for the account. The response indicates whether managed
      * resources are hidden or visible by default.
+     *
+     * @throws Ec2Exception
      */
     public function getManagedResourceVisibility(
         ?GetManagedResourceVisibilityRequest $input = null,
@@ -18406,6 +19760,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets the findings for the specified Network Access Scope analysis.
+     *
+     * @throws Ec2Exception
      */
     public function getNetworkInsightsAccessScopeAnalysisFindings(
         GetNetworkInsightsAccessScopeAnalysisFindingsRequest $input,
@@ -18423,13 +19779,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getNetworkInsightsAccessScopeAnalysisFindings()}.
      *
-     * @return Paginator<GetNetworkInsightsAccessScopeAnalysisFindingsResult>
+     * @return ItemPaginator<GetNetworkInsightsAccessScopeAnalysisFindingsResult>
      */
     public function getNetworkInsightsAccessScopeAnalysisFindingsPaginated(
         GetNetworkInsightsAccessScopeAnalysisFindingsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetNetworkInsightsAccessScopeAnalysisFindingsOperation::instance(),
             $input,
             GetNetworkInsightsAccessScopeAnalysisFindingsResult::class
@@ -18438,6 +19794,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets the content for the specified Network Access Scope.
+     *
+     * @throws Ec2Exception
      */
     public function getNetworkInsightsAccessScopeContent(
         GetNetworkInsightsAccessScopeContentRequest $input,
@@ -18454,6 +19812,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Retrieves the versions of a flex cost allocation policy.
+     *
+     * @throws Ec2Exception
      */
     public function getNetworkingFlexCostAllocationPolicyVersions(
         GetNetworkingFlexCostAllocationPolicyVersionsRequest $input,
@@ -18478,6 +19838,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * few minutes. If you try to retrieve the password before it's available, the output returns an empty string. We
      * recommend that you wait up to 15 minutes after launching an instance before trying to retrieve the generated
      * password.
+     *
+     * @throws Ec2Exception
      */
     public function getPasswordData(
         GetPasswordDataRequest $input,
@@ -18520,6 +19882,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Returns a quote and exchange information for exchanging one or more specified Convertible Reserved Instances for a
      * new Convertible Reserved Instance. If the exchange cannot be performed, the reason is returned in the response. Use
      * AcceptReservedInstancesExchangeQuote to perform the exchange.
+     *
+     * @throws Ec2Exception
      */
     public function getReservedInstancesExchangeQuote(
         GetReservedInstancesExchangeQuoteRequest $input,
@@ -18538,6 +19902,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Gets information about the associations for the specified route server. A route server association is the connection
      * established between a route server and a VPC. For more information see Dynamic routing in your VPC with VPC Route
      * Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getRouteServerAssociations(
         GetRouteServerAssociationsRequest $input,
@@ -18563,6 +19929,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * associated with subnets Subnet route tables Internet gateway route tables Route server does not support route tables
      * associated with virtual private gateways. To propagate routes into a transit gateway route table, use Transit Gateway
      * Connect.
+     *
+     * @throws Ec2Exception
      */
     public function getRouteServerPropagations(
         GetRouteServerPropagationsRequest $input,
@@ -18590,6 +19958,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * route tables not associated with subnets Subnet route tables Internet gateway route tables Route server does not
      * support route tables associated with virtual private gateways. To propagate routes into a transit gateway route
      * table, use Transit Gateway Connect.
+     *
+     * @throws Ec2Exception
      */
     public function getRouteServerRoutingDatabase(
         GetRouteServerRoutingDatabaseRequest $input,
@@ -18607,6 +19977,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Gets security groups that can be associated by the Amazon Web Services account making the request with network
      * interfaces in the specified VPC.
+     *
+     * @throws Ec2Exception
      */
     public function getSecurityGroupsForVpc(
         GetSecurityGroupsForVpcRequest $input,
@@ -18624,11 +19996,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getSecurityGroupsForVpc()}.
      *
-     * @return Paginator<GetSecurityGroupsForVpcResult>
+     * @return ItemPaginator<GetSecurityGroupsForVpcResult>
      */
-    public function getSecurityGroupsForVpcPaginated(GetSecurityGroupsForVpcRequest $input): Paginator
+    public function getSecurityGroupsForVpcPaginated(GetSecurityGroupsForVpcRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetSecurityGroupsForVpcOperation::instance(),
             $input,
             GetSecurityGroupsForVpcResult::class
@@ -18639,6 +20011,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Retrieves the access status of your account to the EC2 serial console of all instances. By default, access to the EC2
      * serial console is disabled for your account. For more information, see Manage account access to the EC2 serial
      * console in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getSerialConsoleAccessStatus(
         ?GetSerialConsoleAccessStatusRequest $input = null,
@@ -18656,6 +20030,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Gets the current state of block public access for snapshots setting for the account and Region. For more information,
      * see Block public access for snapshots in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getSnapshotBlockPublicAccessState(
         ?GetSnapshotBlockPublicAccessStateRequest $input = null,
@@ -18675,6 +20051,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * compute requirements. You can specify your compute requirements either by using InstanceRequirementsWithMetadata and
      * letting Amazon EC2 choose the optimal instance types to fulfill your Spot request, or you can specify the instance
      * types by using InstanceTypes. For more information, see Spot placement score in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getSpotPlacementScores(
         GetSpotPlacementScoresRequest $input,
@@ -18692,11 +20070,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getSpotPlacementScores()}.
      *
-     * @return Paginator<GetSpotPlacementScoresResult>
+     * @return ItemPaginator<GetSpotPlacementScoresResult>
      */
-    public function getSpotPlacementScoresPaginated(GetSpotPlacementScoresRequest $input): Paginator
+    public function getSpotPlacementScoresPaginated(GetSpotPlacementScoresRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetSpotPlacementScoresOperation::instance(),
             $input,
             GetSpotPlacementScoresResult::class
@@ -18705,6 +20083,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the subnet CIDR reservations.
+     *
+     * @throws Ec2Exception
      */
     public function getSubnetCidrReservations(
         GetSubnetCidrReservationsRequest $input,
@@ -18722,6 +20102,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Describes the NAT configuration for the specified transit gateway attachment. Only the owner of the transit gateway
      * can describe the NAT configuration.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayAttachmentNatConfiguration(
         GetTransitGatewayAttachmentNatConfigurationRequest $input,
@@ -18738,6 +20120,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Lists the route tables to which the specified resource attachment propagates routes.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayAttachmentPropagations(
         GetTransitGatewayAttachmentPropagationsRequest $input,
@@ -18755,13 +20139,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getTransitGatewayAttachmentPropagations()}.
      *
-     * @return Paginator<GetTransitGatewayAttachmentPropagationsResult>
+     * @return ItemPaginator<GetTransitGatewayAttachmentPropagationsResult>
      */
     public function getTransitGatewayAttachmentPropagationsPaginated(
         GetTransitGatewayAttachmentPropagationsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetTransitGatewayAttachmentPropagationsOperation::instance(),
             $input,
             GetTransitGatewayAttachmentPropagationsResult::class
@@ -18770,6 +20154,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Retrieves the entries for a transit gateway metering policy.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayMeteringPolicyEntries(
         GetTransitGatewayMeteringPolicyEntriesRequest $input,
@@ -18786,6 +20172,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the associations for the transit gateway multicast domain.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayMulticastDomainAssociations(
         GetTransitGatewayMulticastDomainAssociationsRequest $input,
@@ -18803,13 +20191,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getTransitGatewayMulticastDomainAssociations()}.
      *
-     * @return Paginator<GetTransitGatewayMulticastDomainAssociationsResult>
+     * @return ItemPaginator<GetTransitGatewayMulticastDomainAssociationsResult>
      */
     public function getTransitGatewayMulticastDomainAssociationsPaginated(
         GetTransitGatewayMulticastDomainAssociationsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetTransitGatewayMulticastDomainAssociationsOperation::instance(),
             $input,
             GetTransitGatewayMulticastDomainAssociationsResult::class
@@ -18818,6 +20206,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets a list of the transit gateway policy table associations.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayPolicyTableAssociations(
         GetTransitGatewayPolicyTableAssociationsRequest $input,
@@ -18835,13 +20225,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getTransitGatewayPolicyTableAssociations()}.
      *
-     * @return Paginator<GetTransitGatewayPolicyTableAssociationsResult>
+     * @return ItemPaginator<GetTransitGatewayPolicyTableAssociationsResult>
      */
     public function getTransitGatewayPolicyTableAssociationsPaginated(
         GetTransitGatewayPolicyTableAssociationsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetTransitGatewayPolicyTableAssociationsOperation::instance(),
             $input,
             GetTransitGatewayPolicyTableAssociationsResult::class
@@ -18850,6 +20240,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Returns a list of transit gateway policy table entries.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayPolicyTableEntries(
         GetTransitGatewayPolicyTableEntriesRequest $input,
@@ -18867,13 +20259,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getTransitGatewayPolicyTableEntries()}.
      *
-     * @return Paginator<GetTransitGatewayPolicyTableEntriesResult>
+     * @return ItemPaginator<GetTransitGatewayPolicyTableEntriesResult>
      */
     public function getTransitGatewayPolicyTableEntriesPaginated(
         GetTransitGatewayPolicyTableEntriesRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetTransitGatewayPolicyTableEntriesOperation::instance(),
             $input,
             GetTransitGatewayPolicyTableEntriesResult::class
@@ -18882,6 +20274,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the prefix list references in a specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayPrefixListReferences(
         GetTransitGatewayPrefixListReferencesRequest $input,
@@ -18899,13 +20293,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getTransitGatewayPrefixListReferences()}.
      *
-     * @return Paginator<GetTransitGatewayPrefixListReferencesResult>
+     * @return ItemPaginator<GetTransitGatewayPrefixListReferencesResult>
      */
     public function getTransitGatewayPrefixListReferencesPaginated(
         GetTransitGatewayPrefixListReferencesRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetTransitGatewayPrefixListReferencesOperation::instance(),
             $input,
             GetTransitGatewayPrefixListReferencesResult::class
@@ -18914,6 +20308,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the associations for the specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayRouteTableAssociations(
         GetTransitGatewayRouteTableAssociationsRequest $input,
@@ -18931,13 +20327,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getTransitGatewayRouteTableAssociations()}.
      *
-     * @return Paginator<GetTransitGatewayRouteTableAssociationsResult>
+     * @return ItemPaginator<GetTransitGatewayRouteTableAssociationsResult>
      */
     public function getTransitGatewayRouteTableAssociationsPaginated(
         GetTransitGatewayRouteTableAssociationsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetTransitGatewayRouteTableAssociationsOperation::instance(),
             $input,
             GetTransitGatewayRouteTableAssociationsResult::class
@@ -18946,6 +20342,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets information about the route table propagations for the specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function getTransitGatewayRouteTablePropagations(
         GetTransitGatewayRouteTablePropagationsRequest $input,
@@ -18963,13 +20361,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getTransitGatewayRouteTablePropagations()}.
      *
-     * @return Paginator<GetTransitGatewayRouteTablePropagationsResult>
+     * @return ItemPaginator<GetTransitGatewayRouteTablePropagationsResult>
      */
     public function getTransitGatewayRouteTablePropagationsPaginated(
         GetTransitGatewayRouteTablePropagationsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetTransitGatewayRouteTablePropagationsOperation::instance(),
             $input,
             GetTransitGatewayRouteTablePropagationsResult::class
@@ -18978,6 +20376,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Get the Verified Access policy associated with the endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function getVerifiedAccessEndpointPolicy(
         GetVerifiedAccessEndpointPolicyRequest $input,
@@ -18994,6 +20394,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Gets the targets for the specified network CIDR endpoint for Verified Access.
+     *
+     * @throws Ec2Exception
      */
     public function getVerifiedAccessEndpointTargets(
         GetVerifiedAccessEndpointTargetsRequest $input,
@@ -19010,6 +20412,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Shows the contents of the Verified Access policy associated with the group.
+     *
+     * @throws Ec2Exception
      */
     public function getVerifiedAccessGroupPolicy(
         GetVerifiedAccessGroupPolicyRequest $input,
@@ -19027,6 +20431,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Gets information about resources in a VPC that are blocking encryption enforcement. For more information, see Enforce
      * VPC encryption in transit in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getVpcResourcesBlockingEncryptionEnforcement(
         GetVpcResourcesBlockingEncryptionEnforcementRequest $input,
@@ -19044,6 +20450,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Download an Amazon Web Services-provided sample configuration file to be used with the customer gateway device
      * specified for your Site-to-Site VPN connection.
+     *
+     * @throws Ec2Exception
      */
     public function getVpnConnectionDeviceSampleConfiguration(
         GetVpnConnectionDeviceSampleConfigurationRequest $input,
@@ -19062,6 +20470,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Obtain a list of customer gateway devices for which sample configuration files can be provided. The request has no
      * additional parameters. You can also see the list of device types with sample configuration files available under Your
      * customer gateway device in the Amazon Web Services Site-to-Site VPN User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function getVpnConnectionDeviceTypes(
         ?GetVpnConnectionDeviceTypesRequest $input = null,
@@ -19079,11 +20489,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::getVpnConnectionDeviceTypes()}.
      *
-     * @return Paginator<GetVpnConnectionDeviceTypesResult>
+     * @return ItemPaginator<GetVpnConnectionDeviceTypesResult>
      */
-    public function getVpnConnectionDeviceTypesPaginated(?GetVpnConnectionDeviceTypesRequest $input = null): Paginator
+    public function getVpnConnectionDeviceTypesPaginated(
+        ?GetVpnConnectionDeviceTypesRequest $input = null
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetVpnConnectionDeviceTypesOperation::instance(),
             $input ?? new GetVpnConnectionDeviceTypesRequest(),
             GetVpnConnectionDeviceTypesResult::class
@@ -19092,6 +20504,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Get details of available tunnel endpoint maintenance.
+     *
+     * @throws Ec2Exception
      */
     public function getVpnTunnelReplacementStatus(
         GetVpnTunnelReplacementStatusRequest $input,
@@ -19110,6 +20524,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Uploads a client certificate revocation list to the specified Client VPN endpoint. Uploading a client certificate
      * revocation list overwrites the existing client certificate revocation list. Uploading a client certificate revocation
      * list resets existing client connections.
+     *
+     * @throws Ec2Exception
      */
     public function importClientVpnClientCertificateRevocationList(
         ImportClientVpnClientCertificateRevocationListRequest $input,
@@ -19132,6 +20548,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * --usage-operation parameter when you create a new VM Import task. This ensures your operating system is licensed
      * appropriately and your billing is optimized. For more information, see Importing a VM as an image using VM
      * Import/Export in the VM Import/Export User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function importImage(
         ?ImportImageRequest $input = null,
@@ -19152,6 +20570,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * disk image. This API action supports only single-volume VMs. To import multi-volume VMs, use ImportImage instead. For
      * information about the import manifest referenced by this API action, see VM Import Manifest. This API action is not
      * supported by the Command Line Interface (CLI).
+     *
+     * @throws Ec2Exception
      */
     public function importInstance(
         ImportInstanceRequest $input,
@@ -19171,6 +20591,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Services only the public key. The private key is never transferred between you and Amazon Web Services. For more
      * information about the requirements for importing a key pair, see Create a key pair and import the public key to
      * Amazon EC2 in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function importKeyPair(
         ImportKeyPairRequest $input,
@@ -19188,6 +20610,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Imports a disk into an EBS snapshot. For more information, see Importing a disk as a snapshot using VM Import/Export
      * in the VM Import/Export User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function importSnapshot(
         ?ImportSnapshotRequest $input = null,
@@ -19207,6 +20631,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * disk to a snapshot, use ImportSnapshot instead. Creates an import volume task using metadata from the specified disk
      * image. For information about the import manifest referenced by this API action, see VM Import Manifest. This API
      * action is not supported by the Command Line Interface (CLI).
+     *
+     * @throws Ec2Exception
      */
     public function importVolume(
         ImportVolumeRequest $input,
@@ -19224,6 +20650,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Lists one or more AMIs that are currently in the Recycle Bin. For more information, see Recycle Bin in the Amazon EC2
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function listImagesInRecycleBin(
         ?ListImagesInRecycleBinRequest $input = null,
@@ -19241,11 +20669,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::listImagesInRecycleBin()}.
      *
-     * @return Paginator<ListImagesInRecycleBinResult>
+     * @return ItemPaginator<ListImagesInRecycleBinResult>
      */
-    public function listImagesInRecycleBinPaginated(?ListImagesInRecycleBinRequest $input = null): Paginator
+    public function listImagesInRecycleBinPaginated(?ListImagesInRecycleBinRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListImagesInRecycleBinOperation::instance(),
             $input ?? new ListImagesInRecycleBinRequest(),
             ListImagesInRecycleBinResult::class
@@ -19254,6 +20682,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Lists one or more snapshots that are currently in the Recycle Bin.
+     *
+     * @throws Ec2Exception
      */
     public function listSnapshotsInRecycleBin(
         ?ListSnapshotsInRecycleBinRequest $input = null,
@@ -19271,11 +20701,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::listSnapshotsInRecycleBin()}.
      *
-     * @return Paginator<ListSnapshotsInRecycleBinResult>
+     * @return ItemPaginator<ListSnapshotsInRecycleBinResult>
      */
-    public function listSnapshotsInRecycleBinPaginated(?ListSnapshotsInRecycleBinRequest $input = null): Paginator
+    public function listSnapshotsInRecycleBinPaginated(?ListSnapshotsInRecycleBinRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListSnapshotsInRecycleBinOperation::instance(),
             $input ?? new ListSnapshotsInRecycleBinRequest(),
             ListSnapshotsInRecycleBinResult::class
@@ -19284,6 +20714,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Lists one or more volumes that are currently in the Recycle Bin.
+     *
+     * @throws Ec2Exception
      */
     public function listVolumesInRecycleBin(
         ?ListVolumesInRecycleBinRequest $input = null,
@@ -19306,6 +20738,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * expiration date. If the snapshot is locked in compliance mode and it is in the cooling-off period, you can modify the
      * lock mode and the lock duration or lock expiration date. If the snapshot is locked in compliance mode and the
      * cooling-off period has lapsed, you can only increase the lock duration or extend the lock expiration date.
+     *
+     * @throws Ec2Exception
      */
     public function lockSnapshot(
         LockSnapshotRequest $input,
@@ -19325,6 +20759,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * exclusions that apply to the VPCs in your account. VPC Encryption Control enables you to enforce encryption for all
      * data in transit within and between VPCs to meet compliance requirements. For more information, see Enforce VPC
      * encryption in transit in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyAccountVpcEncryptionControl(
         ?ModifyAccountVpcEncryptionControlRequest $input = null,
@@ -19342,6 +20778,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies an attribute of the specified Elastic IP address. For requirements, see Using reverse DNS for email
      * applications.
+     *
+     * @throws Ec2Exception
      */
     public function modifyAddressAttribute(
         ModifyAddressAttributeRequest $input,
@@ -19360,6 +20798,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies an existing application status check. You can update the protocol, port, path, thresholds, and other
      * configuration settings. The following rules apply: The application status check must exist and belong to your
      * account. Changes take effect on the next health check interval.
+     *
+     * @throws Ec2Exception
      */
     public function modifyApplicationStatusCheck(
         ModifyApplicationStatusCheckRequest $input,
@@ -19376,6 +20816,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Changes the opt-in status of the specified zone group for your account.
+     *
+     * @throws Ec2Exception
      */
     public function modifyAvailabilityZoneGroup(
         ModifyAvailabilityZoneGroupRequest $input,
@@ -19403,6 +20845,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * can't modify the Capacity Reservation in any way. For a future-dated Capacity Reservation that has not yet been
      * delivered, pushing out the start date requires a quote generated by CreateCapacityReservationDateChangeQuote. For
      * more information, see Modify an active Capacity Reservation in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyCapacityReservation(
         ModifyCapacityReservationRequest $input,
@@ -19422,6 +20866,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Fleet automatically creates new Capacity Reservations, or modifies or cancels existing Capacity Reservations in the
      * Fleet to meet the new total target capacity. When you modify the end date for the Fleet, the end dates for all of the
      * individual Capacity Reservations in the Fleet are updated accordingly.
+     *
+     * @throws Ec2Exception
      */
     public function modifyCapacityReservationFleet(
         ModifyCapacityReservationFleetRequest $input,
@@ -19438,6 +20884,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified Client VPN endpoint. Modifying the DNS server resets existing client connections.
+     *
+     * @throws Ec2Exception
      */
     public function modifyClientVpnEndpoint(
         ModifyClientVpnEndpointRequest $input,
@@ -19456,6 +20904,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Creates or updates the authorization policy for a Client VPN endpoint. A Client VPN endpoint can have one
      * authorization policy. If a policy already exists for the endpoint, the values that you specify replace the
      * corresponding values in the existing policy, and values that you do not specify remain unchanged.
+     *
+     * @throws Ec2Exception
      */
     public function modifyClientVpnEndpointAuthorizationPolicy(
         ModifyClientVpnEndpointAuthorizationPolicyRequest $input,
@@ -19479,6 +20929,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * operation, they might not get the new credit option until the zone is updated. To verify whether the update has
      * occurred, you can call GetDefaultCreditSpecification and check DefaultCreditSpecification for updates. For more
      * information, see Burstable performance instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyDefaultCreditSpecification(
         ModifyDefaultCreditSpecificationRequest $input,
@@ -19500,6 +20952,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * KMS key. Amazon EBS does not support asymmetric KMS keys. If you delete or disable the customer managed KMS key that
      * you specified for use with encryption by default, your instances will fail to launch. For more information, see
      * Amazon EBS encryption in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyEbsDefaultKmsKeyId(
         ModifyEbsDefaultKmsKeyIdRequest $input,
@@ -19530,6 +20984,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * instances across the Spot Instance pools. Alternatively, you can request that the EC2 Fleet keep the fleet at its
      * current size, but not replace any Spot Instances that are interrupted or that you terminate manually. If you are
      * finished with your EC2 Fleet for now, but will use it again later, you can set the target capacity to 0.
+     *
+     * @throws Ec2Exception
      */
     public function modifyFleet(ModifyFleetRequest $input, ?RequestOverrideConfig $overrides = null): ModifyFleetResult
     {
@@ -19543,6 +20999,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified attribute of the specified Amazon FPGA Image (AFI).
+     *
+     * @throws Ec2Exception
      */
     public function modifyFpgaImageAttribute(
         ModifyFpgaImageAttributeRequest $input,
@@ -19564,6 +21022,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * launch onto a specific host. If no host ID is provided, the instance is launched onto a suitable host with
      * auto-placement enabled. You can also use this API action to modify a Dedicated Host to support either multiple
      * instance types in an instance family, or to support a specific instance type only.
+     *
+     * @throws Ec2Exception
      */
     public function modifyHosts(ModifyHostsRequest $input, ?RequestOverrideConfig $overrides = null): ModifyHostsResult
     {
@@ -19590,6 +21050,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Elastic Compute Cloud User Guide. Resources created with longer IDs are visible to all IAM roles and users,
      * regardless of these settings and provided that they have permission to use the relevant Describe command for the
      * resource type.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIdFormat(ModifyIdFormatRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -19614,6 +21076,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * This setting applies to the principal specified in the request; it does not apply to the principal that makes the
      * request. Resources created with longer IDs are visible to all IAM roles and users, regardless of these settings and
      * provided that they have permission to use the relevant Describe command for the resource type.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIdentityIdFormat(
         ModifyIdentityIdFormatRequest $input,
@@ -19634,6 +21098,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * LaunchPermission. Images with an Amazon Web Services Marketplace product code cannot be made public. To enable the
      * SriovNetSupport enhanced networking attribute of an image, enable SriovNetSupport on an instance and create an AMI
      * from the instance.
+     *
+     * @throws Ec2Exception
      */
     public function modifyImageAttribute(
         ModifyImageAttributeRequest $input,
@@ -19655,6 +21121,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * attached to an instance that has multiple ENIs, we recommend that you use the ModifyNetworkInterfaceAttribute action.
      * To modify some attributes, the instance must be stopped. For more information, see Modify a stopped instance in the
      * Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceAttribute(
         ModifyInstanceAttributeRequest $input,
@@ -19673,6 +21141,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies the Capacity Reservation settings for a stopped instance. Use this action to configure an instance to target
      * a specific Capacity Reservation, run in any open Capacity Reservation with matching attributes, run in On-Demand
      * Instance capacity, or only run in a Capacity Reservation.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceCapacityReservationAttributes(
         ModifyInstanceCapacityReservationAttributesRequest $input,
@@ -19690,6 +21160,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the specified EC2 Instance Connect Endpoint. For more information, see Modify an EC2 Instance Connect
      * Endpoint in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceConnectEndpoint(
         ModifyInstanceConnectEndpointRequest $input,
@@ -19710,6 +21182,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * instance remains unchanged. The number of active vCPUs equals the number of threads per CPU core multiplied by the
      * number of cores. The instance must be in a Stopped state before you make changes. Some instance type options do not
      * support this capability. For more information, see Supported CPU options in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceCpuOptions(
         ModifyInstanceCpuOptionsRequest $input,
@@ -19727,6 +21201,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the credit option for CPU usage on a running or stopped burstable performance instance. The credit options
      * are standard and unlimited. For more information, see Burstable performance instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceCreditSpecification(
         ModifyInstanceCreditSpecificationRequest $input,
@@ -19743,6 +21219,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the start time for a scheduled Amazon EC2 instance event.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceEventStartTime(
         ModifyInstanceEventStartTimeRequest $input,
@@ -19763,6 +21241,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * AssociateInstanceEventWindow and DisassociateInstanceEventWindow API. If Amazon Web Services has already scheduled an
      * event, modifying an event window won't change the time of the scheduled event. For more information, see Define event
      * windows for scheduled events in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceEventWindow(
         ModifyInstanceEventWindowRequest $input,
@@ -19783,6 +21263,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * For more information, see Simplified automatic recovery. Modifies the reboot migration behavior during a
      * user-initiated reboot of an instance that has a pending system-reboot event. For more information, see Enable or
      * disable reboot migration.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceMaintenanceOptions(
         ModifyInstanceMaintenanceOptionsRequest $input,
@@ -19802,6 +21284,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Services  Region. To remove a parameter's account-level default setting, specify no-preference. If an account-level
      * setting is cleared with no-preference, then the instance launch considers the other instance metadata settings. For
      * more information, see Order of precedence for instance metadata options in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceMetadataDefaults(
         ?ModifyInstanceMetadataDefaultsRequest $input = null,
@@ -19822,6 +21306,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * API responds with a state of “pending”. After the parameter modifications are successfully applied to the
      * instance, the state of the modifications changes from “pending” to “applied” in subsequent describe-instances
      * API calls. For more information, see Instance metadata and user data in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceMetadataOptions(
         ModifyInstanceMetadataOptionsRequest $input,
@@ -19838,6 +21324,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Change the configuration of the network performance options for an existing instance.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstanceNetworkPerformanceOptions(
         ModifyInstanceNetworkPerformanceRequest $input,
@@ -19861,6 +21349,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * least one attribute for affinity, host ID, tenancy, or placement group name must be specified in the request.
      * Affinity and tenancy can be modified in the same request. To modify the host ID, tenancy, placement group, or
      * partition for an instance, the instance must be in the stopped state.
+     *
+     * @throws Ec2Exception
      */
     public function modifyInstancePlacement(
         ModifyInstancePlacementRequest $input,
@@ -19877,6 +21367,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modify the configurations of an IPAM.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpam(ModifyIpamRequest $input, ?RequestOverrideConfig $overrides = null): ModifyIpamResult
     {
@@ -19897,6 +21389,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * within Amazon Web Services Organizations. Allocation rules are optional configurations within an IPAM policy that map
      * Amazon Web Services resource types to specific IPAM pools. If no rules are defined, the resource types default to
      * using Amazon-provided IP addresses.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamPolicyAllocationRules(
         ModifyIpamPolicyAllocationRulesRequest $input,
@@ -19913,6 +21407,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modify the configurations of an IPAM pool. For more information, see Modify a pool in the Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamPool(
         ModifyIpamPoolRequest $input,
@@ -19930,6 +21426,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the description of an IPAM pool allocation. For more information, see Modify an IPAM pool allocation in the
      * Amazon VPC IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamPoolAllocation(
         ModifyIpamPoolAllocationRequest $input,
@@ -19947,6 +21445,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies an IPAM prefix list resolver. You can update the description and CIDR selection rules. Changes to rules will
      * trigger re-evaluation and potential updates to associated prefix lists.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamPrefixListResolver(
         ModifyIpamPrefixListResolverRequest $input,
@@ -19964,6 +21464,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies an IPAM prefix list resolver target. You can update version tracking settings and the desired version of the
      * target prefix list.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamPrefixListResolverTarget(
         ModifyIpamPrefixListResolverTargetRequest $input,
@@ -19984,6 +21486,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * auto-imported into a pool, and it will be removed from any pool it has an allocation in. For more information, see
      * Move resource CIDRs between scopes and Change the monitoring state of resource CIDRs in the Amazon VPC IPAM User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamResourceCidr(
         ModifyIpamResourceCidrRequest $input,
@@ -20001,6 +21505,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies a resource discovery. A resource discovery is an IPAM component that enables IPAM to manage and monitor
      * resources that belong to the owning account.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamResourceDiscovery(
         ModifyIpamResourceDiscoveryRequest $input,
@@ -20018,6 +21524,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies an existing routing policy registration. You can update the authorized ASNs, maximum prefix length, and
      * other properties of a Route Origin Authorization (ROA).
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamRoutingPolicyRegistration(
         ModifyIpamRoutingPolicyRegistrationRequest $input,
@@ -20034,6 +21542,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modify an IPAM scope.
+     *
+     * @throws Ec2Exception
      */
     public function modifyIpamScope(
         ModifyIpamScopeRequest $input,
@@ -20051,6 +21561,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies a launch template. You can specify which version of the launch template to set as the default version. When
      * launching an instance, the default version applies when a launch template version is not specified.
+     *
+     * @throws Ec2Exception
      */
     public function modifyLaunchTemplate(
         ?ModifyLaunchTemplateRequest $input = null,
@@ -20067,6 +21579,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified local gateway route.
+     *
+     * @throws Ec2Exception
      */
     public function modifyLocalGatewayRoute(
         ModifyLocalGatewayRouteRequest $input,
@@ -20085,6 +21599,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies the specified managed prefix list. Adding or removing entries in a prefix list creates a new version of the
      * prefix list. Changing the name of the prefix list does not affect the version. If you specify a current version
      * number that does not match the true current version number, the request fails.
+     *
+     * @throws Ec2Exception
      */
     public function modifyManagedPrefixList(
         ModifyManagedPrefixListRequest $input,
@@ -20103,6 +21619,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies the managed resource visibility configuration for the account. Use this operation to control whether managed
      * resources are hidden or visible by default. Visibility settings are account-wide and affect all IAM principals
      * uniformly. Hidden resources remain fully operational and billable.
+     *
+     * @throws Ec2Exception
      */
     public function modifyManagedResourceVisibility(
         ModifyManagedResourceVisibilityRequest $input,
@@ -20121,6 +21639,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies the metrics in the specified metric category. The metrics that you specify replace the existing metrics.
      * Instances that are associated with the metric category are updated asynchronously. For more information, see Use
      * metric categories for additional metrics in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyMetricCategory(
         ModifyMetricCategoryRequest $input,
@@ -20138,6 +21658,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the specified network interface attribute. You can specify only one attribute at a time. You can use this
      * action to attach and detach security groups from an existing EC2 instance.
+     *
+     * @throws Ec2Exception
      */
     public function modifyNetworkInterfaceAttribute(
         ModifyNetworkInterfaceAttributeRequest $input,
@@ -20157,6 +21679,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * policy. Changing only the description doesn't create a new version. A policy can have up to 100 versions. Versions
      * are never removed, so after a policy reaches 100 versions, you can't change its policy document or ShowBackEnabled.
      * Policies that are managed by a declarative policy aren't subject to this limit.
+     *
+     * @throws Ec2Exception
      */
     public function modifyNetworkingFlexCostAllocationPolicy(
         ModifyNetworkingFlexCostAllocationPolicyRequest $input,
@@ -20173,6 +21697,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the options for instance hostnames for the specified instance.
+     *
+     * @throws Ec2Exception
      */
     public function modifyPrivateDnsNameOptions(
         ModifyPrivateDnsNameOptionsRequest $input,
@@ -20190,6 +21716,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modify public hostname options for a network interface. For more information, see EC2 instance hostnames, DNS names,
      * and domains in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyPublicIpDnsNameOptions(
         ModifyPublicIpDnsNameOptionsRequest $input,
@@ -20208,6 +21736,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies the configuration of your Reserved Instances, such as the Availability Zone, instance count, or instance
      * type. The Reserved Instances to be modified must be identical, except for Availability Zone, network platform, and
      * instance type. For more information, see Modify Reserved Instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyReservedInstances(
         ModifyReservedInstancesRequest $input,
@@ -20232,6 +21762,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Route server does not support route tables associated with virtual private gateways. To propagate routes into a
      * transit gateway route table, use Transit Gateway Connect. For more information see Dynamic routing in your VPC with
      * VPC Route Server in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyRouteServer(
         ModifyRouteServerRequest $input,
@@ -20256,6 +21788,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * exceed its quota for security group rules per network interface. If another update is in progress, the request fails
      * with an IncorrectState error. To remove MaxRules, use ResetSecurityGroupAttribute. For more information about
      * MaxRules and security group quotas, see Amazon VPC quotas in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifySecurityGroupAttribute(
         ModifySecurityGroupAttributeRequest $input,
@@ -20272,6 +21806,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the rules of a security group.
+     *
+     * @throws Ec2Exception
      */
     public function modifySecurityGroupRules(
         ModifySecurityGroupRulesRequest $input,
@@ -20294,6 +21830,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Marketplace product codes cannot be made public. Snapshots encrypted with your default KMS key cannot be shared with
      * other accounts. For more information about modifying snapshot permissions, see Share a snapshot in the Amazon EBS
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifySnapshotAttribute(
         ModifySnapshotAttributeRequest $input,
@@ -20312,6 +21850,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Archives an Amazon EBS snapshot. When you archive a snapshot, it is converted to a full snapshot that includes all of
      * the blocks of data that were written to the volume at the time the snapshot was created, and moved from the standard
      * tier to the archive tier. For more information, see Archive Amazon EBS snapshots in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifySnapshotTier(
         ModifySnapshotTierRequest $input,
@@ -20343,6 +21883,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the Spot Fleet keep the fleet at its current size, but not replace any Spot Instances that are interrupted or that
      * you terminate manually. If you are finished with your Spot Fleet for now, but will use it again later, you can set
      * the target capacity to 0.
+     *
+     * @throws Ec2Exception
      */
     public function modifySpotFleetRequest(
         ModifySpotFleetRequestRequest $input,
@@ -20363,6 +21905,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * CustomerOwnedIpv4Pool. These two parameters act as a single attribute. To modify a subnet on an Outpost server, set
      * either EnableLniAtDeviceIndex or DisableLniAtDeviceIndex. For more information about Amazon Web Services Outposts,
      * see the following: Outpost servers Outpost racks
+     *
+     * @throws Ec2Exception
      */
     public function modifySubnetAttribute(
         ModifySubnetAttributeRequest $input,
@@ -20382,6 +21926,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Mirror. Use AddNetworkServices to add network services to a Traffic Mirror filter. When a network service is added to
      * the Traffic Mirror filter, all traffic related to that network service will be mirrored. When you no longer want to
      * mirror network services, use RemoveNetworkServices to remove the network services from the Traffic Mirror filter.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTrafficMirrorFilterNetworkServices(
         ModifyTrafficMirrorFilterNetworkServicesRequest $input,
@@ -20399,6 +21945,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the specified Traffic Mirror rule. DestinationCidrBlock and SourceCidrBlock must both be an IPv4 range or an
      * IPv6 range.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTrafficMirrorFilterRule(
         ModifyTrafficMirrorFilterRuleRequest $input,
@@ -20415,6 +21963,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies a Traffic Mirror session.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTrafficMirrorSession(
         ModifyTrafficMirrorSessionRequest $input,
@@ -20432,6 +21982,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the specified transit gateway. When you modify a transit gateway, the modified options are applied to new
      * transit gateway attachments only. Your existing transit gateway attachments are not modified.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGateway(
         ModifyTransitGatewayRequest $input,
@@ -20453,6 +22005,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * configuration. With NAT gateway support enabled, the transit gateway translates addresses in each rule's
      * MatchSourceCidr range to the corresponding addresses in its NatCidr range. The transit gateway applies changes
      * asynchronously. To check the result, use GetTransitGatewayAttachmentNatConfiguration.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGatewayAttachmentNatConfiguration(
         ModifyTransitGatewayAttachmentNatConfigurationRequest $input,
@@ -20469,6 +22023,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies a transit gateway metering policy.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGatewayMeteringPolicy(
         ModifyTransitGatewayMeteringPolicyRequest $input,
@@ -20489,6 +22045,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * attachment must keep at least one Availability Zone. Adding an Availability Zone provisions a new Gateway Load
      * Balancer endpoint in that Availability Zone. If the endpoint service doesn't automatically accept connection
      * requests, the endpoint service owner must accept the endpoint connection for each Availability Zone that you add.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGatewayNetworkFunctionAttachment(
         ModifyTransitGatewayNetworkFunctionAttachmentRequest $input,
@@ -20511,6 +22069,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * request in the Region of the requester transit gateway. To modify the accepter side, send the request in the Region
      * of the accepter transit gateway. To check whether multipath resilience is in effect, use
      * DescribeTransitGatewayPeeringAttachments and check multipathResilienceStatus.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGatewayPeeringAttachment(
         ModifyTransitGatewayPeeringAttachmentRequest $input,
@@ -20527,6 +22087,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified transit gateway policy table entry.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGatewayPolicyTableEntry(
         ModifyTransitGatewayPolicyTableEntryRequest $input,
@@ -20543,6 +22105,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies a reference (route) to a prefix list in a specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGatewayPrefixListReference(
         ModifyTransitGatewayPrefixListReferenceRequest $input,
@@ -20559,6 +22123,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified VPC attachment.
+     *
+     * @throws Ec2Exception
      */
     public function modifyTransitGatewayVpcAttachment(
         ModifyTransitGatewayVpcAttachmentRequest $input,
@@ -20575,6 +22141,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the configuration of the specified Amazon Web Services Verified Access endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVerifiedAccessEndpoint(
         ModifyVerifiedAccessEndpointRequest $input,
@@ -20591,6 +22159,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified Amazon Web Services Verified Access endpoint policy.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVerifiedAccessEndpointPolicy(
         ModifyVerifiedAccessEndpointPolicyRequest $input,
@@ -20607,6 +22177,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified Amazon Web Services Verified Access group configuration.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVerifiedAccessGroup(
         ModifyVerifiedAccessGroupRequest $input,
@@ -20623,6 +22195,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified Amazon Web Services Verified Access group policy.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVerifiedAccessGroupPolicy(
         ModifyVerifiedAccessGroupPolicyRequest $input,
@@ -20639,6 +22213,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the configuration of the specified Amazon Web Services Verified Access instance.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVerifiedAccessInstance(
         ModifyVerifiedAccessInstanceRequest $input,
@@ -20655,6 +22231,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the logging configuration for the specified Amazon Web Services Verified Access instance.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVerifiedAccessInstanceLoggingConfiguration(
         ModifyVerifiedAccessInstanceLoggingConfigurationRequest $input,
@@ -20671,6 +22249,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the configuration of the specified Amazon Web Services Verified Access trust provider.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVerifiedAccessTrustProvider(
         ModifyVerifiedAccessTrustProviderRequest $input,
@@ -20698,6 +22278,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * modify a volume up to four times within a rolling 24-hour period, as long as the volume is in the in-use or available
      * state, and all previous modifications for that volume are completed. If you exceed this limit, you get an error
      * message that indicates when you can perform your next modification.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVolume(
         ModifyVolumeRequest $input,
@@ -20718,6 +22300,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * volume can be resumed by first enabling I/O access and then checking the data consistency on your volume. You can
      * change the default behavior to resume I/O operations. We recommend that you change this only for boot volumes or for
      * volumes that are stateless or disposable.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVolumeAttribute(
         ModifyVolumeAttributeRequest $input,
@@ -20734,6 +22318,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the specified attribute of the specified VPC.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcAttribute(ModifyVpcAttributeRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -20750,6 +22336,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * subnet that exempts it from the account’s BPA mode and will allow bidirectional or egress-only access. You can
      * create BPA exclusions for VPCs and subnets even when BPA is not enabled on the account to ensure that there is no
      * traffic disruption to the exclusions when VPC BPA is turned on.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcBlockPublicAccessExclusion(
         ModifyVpcBlockPublicAccessExclusionRequest $input,
@@ -20769,6 +22357,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and
      * egress-only internet gateways. To learn more about VPC BPA, see Block public access to VPCs and subnets in the Amazon
      * VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcBlockPublicAccessOptions(
         ModifyVpcBlockPublicAccessOptionsRequest $input,
@@ -20787,6 +22377,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies the encryption control configuration for a VPC. You can update the encryption mode and exclusion settings
      * for various gateway types and peering connections. For more information, see Enforce VPC encryption in transit in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcEncryptionControl(
         ModifyVpcEncryptionControlRequest $input,
@@ -20805,6 +22397,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies attributes of a specified VPC endpoint. The attributes that you can modify depend on the type of VPC
      * endpoint (interface, gateway, or Gateway Load Balancer). For more information, see the Amazon Web Services
      * PrivateLink Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcEndpoint(
         ModifyVpcEndpointRequest $input,
@@ -20822,6 +22416,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies a connection notification for VPC endpoint or VPC endpoint service. You can change the SNS topic for the
      * notification, or the events for which to be notified.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcEndpointConnectionNotification(
         ModifyVpcEndpointConnectionNotificationRequest $input,
@@ -20838,6 +22434,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the billing account for VPC endpoint usage/charges.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcEndpointPayerResponsibility(
         ModifyVpcEndpointPayerResponsibilityRequest $input,
@@ -20855,6 +22453,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the attributes of the specified VPC endpoint service configuration. If you set or modify the private DNS
      * name, you must prove that you own the private DNS domain name.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcEndpointServiceConfiguration(
         ModifyVpcEndpointServiceConfigurationRequest $input,
@@ -20871,6 +22471,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the payer responsibility for your VPC endpoint service.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcEndpointServicePayerResponsibility(
         ModifyVpcEndpointServicePayerResponsibilityRequest $input,
@@ -20895,6 +22497,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * permissions so that principals can create transit gateway attachments that connect to your endpoint service. To do
      * so, specify transit-gateway-attachment for PermissionType. The two permission types are independent. A principal can
      * have either or both.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcEndpointServicePermissions(
         ModifyVpcEndpointServicePermissionsRequest $input,
@@ -20923,6 +22527,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * of its Regions are supported. It takes effect only when both the requester and the accepter allow it. Additional
      * charges apply when multipath resilience is in effect. For more information, see Amazon VPC pricing. To check whether
      * multipath resilience is in effect, use DescribeVpcPeeringConnections and check multipathResilienceStatus.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcPeeringConnectionOptions(
         ModifyVpcPeeringConnectionOptionsRequest $input,
@@ -20943,6 +22549,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * VPC, any new instances that you launch into the VPC have a tenancy of default, unless you specify otherwise during
      * launch. The tenancy of any existing instances in the VPC is not affected. For more information, see Dedicated
      * Instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpcTenancy(
         ModifyVpcTenancyRequest $input,
@@ -20974,6 +22582,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * transit gateway route table. After you perform this operation, the VPN endpoint's IP addresses on the Amazon Web
      * Services side and the tunnel options remain intact. Your Amazon Web Services Site-to-Site VPN connection will be
      * temporarily unavailable for a brief period while we provision the new endpoints.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpnConnection(
         ModifyVpnConnectionRequest $input,
@@ -20992,6 +22602,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Modifies the connection options for your Site-to-Site VPN connection. When you modify the VPN connection options, the
      * VPN endpoint IP addresses on the Amazon Web Services side do not change, and the tunnel options do not change. Your
      * VPN connection will be temporarily unavailable for a brief period while the VPN connection is updated.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpnConnectionOptions(
         ModifyVpnConnectionOptionsRequest $input,
@@ -21008,6 +22620,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Modifies the VPN tunnel endpoint certificate.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpnTunnelCertificate(
         ModifyVpnTunnelCertificateRequest $input,
@@ -21027,6 +22641,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * options for a tunnel in a single request, but you can only modify one tunnel at a time. For more information, see
      * Site-to-Site VPN tunnel options for your Site-to-Site VPN connection in the Amazon Web Services Site-to-Site VPN User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function modifyVpnTunnelOptions(
         ModifyVpnTunnelOptionsRequest $input,
@@ -21045,6 +22661,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Enables detailed monitoring for a running instance. Otherwise, basic monitoring is enabled. For more information, see
      * Monitor your instances using CloudWatch in the Amazon EC2 User Guide. To disable detailed monitoring, see
      * UnmonitorInstances.
+     *
+     * @throws Ec2Exception
      */
     public function monitorInstances(
         MonitorInstancesRequest $input,
@@ -21065,6 +22683,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * instance. After the Elastic IP address is moved, it is no longer available for use in the EC2-Classic platform. You
      * cannot move an Elastic IP address that was originally allocated for use in the EC2-VPC platform to the EC2-Classic
      * platform.
+     *
+     * @throws Ec2Exception
      */
     public function moveAddressToVpc(
         MoveAddressToVpcRequest $input,
@@ -21083,6 +22703,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Move a BYOIPv4 CIDR to IPAM from a public IPv4 pool. If you already have a BYOIPv4 CIDR with Amazon Web Services, you
      * can move the CIDR to IPAM from a public IPv4 pool. You cannot move an IPv6 CIDR to IPAM. If you are bringing a new IP
      * address to Amazon Web Services for the first time, complete the steps in Tutorial: BYOIP address CIDRs to IPAM.
+     *
+     * @throws Ec2Exception
      */
     public function moveByoipCidrToIpam(
         MoveByoipCidrToIpamRequest $input,
@@ -21102,6 +22724,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Reservation and the destination Capacity Reservation must be active, owned by your Amazon Web Services account, and
      * share the following: Instance type Platform Availability Zone Tenancy Placement group Capacity Reservation end time -
      * At specific time or Manually.
+     *
+     * @throws Ec2Exception
      */
     public function moveCapacityReservationInstances(
         MoveCapacityReservationInstancesRequest $input,
@@ -21126,6 +22750,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * own IP addresses (BYOIP) in the Amazon EC2 User Guide. Provisioning an address range is an asynchronous operation, so
      * the call returns immediately, but the address range is not ready to use until its status changes from
      * pending-provision to provisioned. For more information, see Onboard your address range.
+     *
+     * @throws Ec2Exception
      */
     public function provisionByoipCidr(
         ProvisionByoipCidrRequest $input,
@@ -21144,6 +22770,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Provisions your Autonomous System Number (ASN) for use in your Amazon Web Services account. This action requires
      * authorization context for Amazon to bring the ASN to an Amazon Web Services account. For more information, see
      * Tutorial: Bring your ASN to IPAM in the Amazon VPC IPAM guide.
+     *
+     * @throws Ec2Exception
      */
     public function provisionIpamByoasn(
         ProvisionIpamByoasnRequest $input,
@@ -21162,6 +22790,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Provision a CIDR to an IPAM pool. You can use this action to provision new CIDRs to a top-level pool or to transfer a
      * CIDR from a top-level pool to a pool within it. For more information, see Provision CIDRs to pools in the Amazon VPC
      * IPAM User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function provisionIpamPoolCidr(
         ProvisionIpamPoolCidrRequest $input,
@@ -21179,6 +22809,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Provision a CIDR to a public IPv4 pool. For more information about IPAM, see What is IPAM? in the Amazon VPC IPAM
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function provisionPublicIpv4PoolCidr(
         ProvisionPublicIpv4PoolCidrRequest $input,
@@ -21196,6 +22828,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Purchase the Capacity Block for use with your account. With Capacity Blocks you ensure GPU capacity is available for
      * machine learning (ML) workloads. You must specify the ID of the Capacity Block offering you are purchasing.
+     *
+     * @throws Ec2Exception
      */
     public function purchaseCapacityBlock(
         PurchaseCapacityBlockRequest $input,
@@ -21213,6 +22847,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Purchase the Capacity Block extension for use with your account. You must specify the ID of the Capacity Block
      * extension offering you are purchasing.
+     *
+     * @throws Ec2Exception
      */
     public function purchaseCapacityBlockExtension(
         PurchaseCapacityBlockExtensionRequest $input,
@@ -21231,6 +22867,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Purchase a reservation with configurations that match those of your Dedicated Host. You must have active Dedicated
      * Hosts in your account before you purchase a reservation. This action results in the specified reservation being
      * purchased and charged to your account.
+     *
+     * @throws Ec2Exception
      */
     public function purchaseHostReservation(
         PurchaseHostReservationRequest $input,
@@ -21252,6 +22890,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Reserved Instance with DescribeReservedInstances. To queue a purchase for a future date and time, specify a purchase
      * time. If you do not specify a purchase time, the default is the current time. For more information, see Reserved
      * Instances and Sell in the Reserved Instance Marketplace in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function purchaseReservedInstancesOffering(
         PurchaseReservedInstancesOfferingRequest $input,
@@ -21273,6 +22913,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * schedules and obtain a purchase token. After you purchase a Scheduled Instance, you must call RunScheduledInstances
      * during each scheduled time period. After you purchase a Scheduled Instance, you can't cancel, modify, or resell your
      * purchase.
+     *
+     * @throws Ec2Exception
      */
     public function purchaseScheduledInstances(
         PurchaseScheduledInstancesRequest $input,
@@ -21293,6 +22935,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * terminated instances are ignored. If an instance does not cleanly shut down within a few minutes, Amazon EC2 performs
      * a hard reboot. For more information about troubleshooting, see Troubleshoot an unreachable instance in the Amazon EC2
      * User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function rebootInstances(RebootInstancesRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -21328,6 +22972,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Reserved Instance without the matching billing product code, the Reserved Instance is not applied to the On-Demand
      * Instance. For information about how to obtain the platform details and billing information of an AMI, see Understand
      * AMI billing information in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function registerImage(
         RegisterImageRequest $input,
@@ -21345,6 +22991,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Registers a set of tag keys to include in scheduled event notifications for your resources. To remove tags, use
      * DeregisterInstanceEventNotificationAttributes.
+     *
+     * @throws Ec2Exception
      */
     public function registerInstanceEventNotificationAttributes(
         RegisterInstanceEventNotificationAttributesRequest $input,
@@ -21364,6 +23012,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * associated with a supported EC2 instance that receives multicast traffic. For more information, see Multicast on
      * transit gateways in the Amazon Web Services Transit Gateways Guide. After you add the members, use
      * SearchTransitGatewayMulticastGroups to verify that the members were added to the transit gateway multicast group.
+     *
+     * @throws Ec2Exception
      */
     public function registerTransitGatewayMulticastGroupMembers(
         RegisterTransitGatewayMulticastGroupMembersRequest $input,
@@ -21383,6 +23033,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * network interface attached to a supported instance that sends multicast traffic. For more information about supported
      * instances, see Multicast on transit gateways in the Amazon Web Services Transit Gateways Guide. After you add the
      * source, use SearchTransitGatewayMulticastGroups to verify that the source was added to the multicast group.
+     *
+     * @throws Ec2Exception
      */
     public function registerTransitGatewayMulticastGroupSources(
         RegisterTransitGatewayMulticastGroupSourcesRequest $input,
@@ -21400,6 +23052,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Rejects a request to assign billing of the available capacity of a shared Capacity Reservation to your account. For
      * more information, see Billing assignment for shared Amazon EC2 Capacity Reservations.
+     *
+     * @throws Ec2Exception
      */
     public function rejectCapacityReservationBillingOwnership(
         RejectCapacityReservationBillingOwnershipRequest $input,
@@ -21417,6 +23071,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Rejects a Transit Gateway attachment request for a Client VPN endpoint. The Transit Gateway owner can reject the
      * attachment request to prevent the Client VPN endpoint from routing traffic through the Transit Gateway.
+     *
+     * @throws Ec2Exception
      */
     public function rejectTransitGatewayClientVpnAttachment(
         RejectTransitGatewayClientVpnAttachmentRequest $input,
@@ -21433,6 +23089,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Rejects a request to associate cross-account subnets with a transit gateway multicast domain.
+     *
+     * @throws Ec2Exception
      */
     public function rejectTransitGatewayMulticastDomainAssociations(
         ?RejectTransitGatewayMulticastDomainAssociationsRequest $input = null,
@@ -21449,6 +23107,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Rejects a transit gateway peering attachment request.
+     *
+     * @throws Ec2Exception
      */
     public function rejectTransitGatewayPeeringAttachment(
         RejectTransitGatewayPeeringAttachmentRequest $input,
@@ -21468,6 +23128,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon
      * Web Services RAM). The attachment must be in the pendingAcceptance state. To accept the attachment, use
      * AcceptTransitGatewaySseConnectAttachment.
+     *
+     * @throws Ec2Exception
      */
     public function rejectTransitGatewaySseConnectAttachment(
         RejectTransitGatewaySseConnectAttachmentRequest $input,
@@ -21486,6 +23148,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Rejects a request to attach a VPC to a transit gateway. The VPC attachment must be in the pendingAcceptance state.
      * Use DescribeTransitGatewayVpcAttachments to view your pending VPC attachment requests. Use
      * AcceptTransitGatewayVpcAttachment to accept a VPC attachment request.
+     *
+     * @throws Ec2Exception
      */
     public function rejectTransitGatewayVpcAttachment(
         RejectTransitGatewayVpcAttachmentRequest $input,
@@ -21502,6 +23166,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Rejects VPC endpoint connection requests to your VPC endpoint service.
+     *
+     * @throws Ec2Exception
      */
     public function rejectVpcEndpointConnections(
         RejectVpcEndpointConnectionsRequest $input,
@@ -21521,6 +23187,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * DescribeVpcPeeringConnections request to view your outstanding VPC peering connection requests. To delete an active
      * VPC peering connection, or to delete a VPC peering connection request that you initiated, use
      * DeleteVpcPeeringConnection.
+     *
+     * @throws Ec2Exception
      */
     public function rejectVpcPeeringConnection(
         RejectVpcPeeringConnectionRequest $input,
@@ -21544,6 +23212,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * attempt to release an Elastic IP address that you already released, you'll get an AuthFailure error if the address is
      * already allocated to another Amazon Web Services account. After you release an Elastic IP address, you might be able
      * to recover it. For more information, see Release an Elastic IP address.
+     *
+     * @throws Ec2Exception
      */
     public function releaseAddress(?ReleaseAddressRequest $input = null, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -21562,6 +23232,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * released. When Dedicated Hosts are released, it may take some time for them to stop counting toward your limit and
      * you may receive capacity errors when trying to allocate new Dedicated Hosts. Wait a few minutes and then try again.
      * Released hosts still appear in a DescribeHosts response.
+     *
+     * @throws Ec2Exception
      */
     public function releaseHosts(
         ReleaseHostsRequest $input,
@@ -21582,6 +23254,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * manual allocations. To remove an allocation for a resource without deleting the resource, set its monitored state to
      * false using ModifyIpamResourceCidr. For more information, see Release an allocation in the Amazon VPC IPAM User
      * Guide. All EC2 API actions follow an eventual consistency model.
+     *
+     * @throws Ec2Exception
      */
     public function releaseIpamPoolAllocation(
         ReleaseIpamPoolAllocationRequest $input,
@@ -21600,6 +23274,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Replaces an IAM instance profile for the specified running instance. You can use this action to change the IAM
      * instance profile that's associated with an instance without having to disassociate the existing IAM instance profile
      * first. Use DescribeIamInstanceProfileAssociations to get the association ID.
+     *
+     * @throws Ec2Exception
      */
     public function replaceIamInstanceProfileAssociation(
         ReplaceIamInstanceProfileAssociationRequest $input,
@@ -21619,6 +23295,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * AMIs feature does not restrict the AMIs owned by your account. Regardless of the criteria you set, the AMIs created
      * by your account will always be discoverable and usable by users in your account. For more information, see Control
      * the discovery and use of AMIs in Amazon EC2 with Allowed AMIs in Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function replaceImageCriteriaInAllowedImagesSettings(
         ?ReplaceImageCriteriaInAllowedImagesSettingsRequest $input = null,
@@ -21646,6 +23324,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * instance type specification, you must be the AMI owner. You cannot set an instance type specification on an AMI that
      * is listed in Amazon Web Services Marketplace, and you cannot list an AMI in Amazon Web Services Marketplace if it has
      * an instance type specification set.
+     *
+     * @throws Ec2Exception
      */
     public function replaceImageInstanceTypeSpecification(
         ReplaceImageInstanceTypeSpecificationRequest $input,
@@ -21664,6 +23344,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Changes which network ACL a subnet is associated with. By default when you create a subnet, it's automatically
      * associated with the default network ACL. For more information, see Network ACLs in the Amazon VPC User Guide. This is
      * an idempotent operation.
+     *
+     * @throws Ec2Exception
      */
     public function replaceNetworkAclAssociation(
         ReplaceNetworkAclAssociationRequest $input,
@@ -21680,6 +23362,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Replaces an entry (rule) in a network ACL. For more information, see Network ACLs in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function replaceNetworkAclEntry(
         ReplaceNetworkAclEntryRequest $input,
@@ -21698,6 +23382,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Replaces an existing route within a route table in a VPC. You must specify either a destination CIDR block or a
      * prefix list ID. You must also specify exactly one of the resources from the parameter list, or reset the local route
      * to its default target. For more information, see Route tables in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function replaceRoute(ReplaceRouteRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -21715,6 +23401,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * route tables, see Route tables in the Amazon VPC User Guide. You can also use this operation to change which table is
      * the main route table in the VPC. Specify the main route table's association ID and the route table ID of the new main
      * route table.
+     *
+     * @throws Ec2Exception
      */
     public function replaceRouteTableAssociation(
         ReplaceRouteTableAssociationRequest $input,
@@ -21731,6 +23419,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Replaces the specified route in the specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function replaceTransitGatewayRoute(
         ReplaceTransitGatewayRouteRequest $input,
@@ -21747,6 +23437,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Trigger replacement of specified VPN tunnel.
+     *
+     * @throws Ec2Exception
      */
     public function replaceVpnTunnel(
         ReplaceVpnTunnelRequest $input,
@@ -21766,6 +23458,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * the instance differs from the instance status returned by DescribeInstanceStatus, use ReportInstanceStatus to report
      * your experience with the instance. Amazon EC2 collects this information to improve the accuracy of status checks. Use
      * of this action does not change the value returned by DescribeInstanceStatus.
+     *
+     * @throws Ec2Exception
      */
     public function reportInstanceStatus(
         ReportInstanceStatusRequest $input,
@@ -21794,6 +23488,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * For more information, see Spot Fleet requests in the Amazon EC2 User Guide. We strongly discourage using the
      * RequestSpotFleet API because it is a legacy API with no planned investment. For options for requesting Spot
      * Instances, see Which is the best Spot request method to use? in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function requestSpotFleet(
         RequestSpotFleetRequest $input,
@@ -21813,6 +23509,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * strongly discourage using the RequestSpotInstances API because it is a legacy API with no planned investment. For
      * options for requesting Spot Instances, see Which is the best Spot request method to use? in the Amazon EC2 User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function requestSpotInstances(
         ?RequestSpotInstancesRequest $input = null,
@@ -21829,6 +23527,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Resets the attribute of the specified IP address. For requirements, see Using reverse DNS for email applications.
+     *
+     * @throws Ec2Exception
      */
     public function resetAddressAttribute(
         ResetAddressAttributeRequest $input,
@@ -21848,6 +23548,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * key for EBS. After resetting the default KMS key to the Amazon Web Services managed KMS key, you can continue to
      * encrypt by a customer managed KMS key by specifying it when you create the volume. For more information, see Amazon
      * EBS encryption in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function resetEbsDefaultKmsKeyId(
         ?ResetEbsDefaultKmsKeyIdRequest $input = null,
@@ -21865,6 +23567,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Resets the specified attribute of the specified Amazon FPGA Image (AFI) to its default value. You can only reset the
      * load permission attribute.
+     *
+     * @throws Ec2Exception
      */
     public function resetFpgaImageAttribute(
         ResetFpgaImageAttributeRequest $input,
@@ -21881,6 +23585,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Resets an attribute of an AMI to its default value.
+     *
+     * @throws Ec2Exception
      */
     public function resetImageAttribute(
         ResetImageAttributeRequest $input,
@@ -21901,6 +23607,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * attribute controls whether source/destination checking is enabled. The default value is true, which means checking is
      * enabled. This value must be false for a NAT instance to perform NAT. For more information, see NAT instances in the
      * Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function resetInstanceAttribute(
         ResetInstanceAttributeRequest $input,
@@ -21917,6 +23625,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Resets a network interface attribute. You can specify only one attribute at a time.
+     *
+     * @throws Ec2Exception
      */
     public function resetNetworkInterfaceAttribute(
         ResetNetworkInterfaceAttributeRequest $input,
@@ -21938,6 +23648,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * than that quota, or if a network interface that uses the security group would exceed one of its security group
      * quotas. If another update is in progress, the request fails with an IncorrectState error. For more information about
      * MaxRules and security group quotas, see Amazon VPC quotas in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function resetSecurityGroupAttribute(
         ResetSecurityGroupAttributeRequest $input,
@@ -21955,6 +23667,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Resets permission settings for the specified snapshot. For more information about modifying snapshot permissions, see
      * Share a snapshot in the Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function resetSnapshotAttribute(
         ResetSnapshotAttributeRequest $input,
@@ -21973,6 +23687,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * This action is deprecated. Restores an Elastic IP address that was previously moved to the EC2-VPC platform back to
      * the EC2-Classic platform. You cannot move an Elastic IP address that was originally allocated for use in EC2-VPC. The
      * Elastic IP address must not be associated with an instance or network interface.
+     *
+     * @throws Ec2Exception
      */
     public function restoreAddressToClassic(
         RestoreAddressToClassicRequest $input,
@@ -21990,6 +23706,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Restores an AMI from the Recycle Bin. For more information, see Recover deleted Amazon EBS snapshots and EBS-back
      * AMIs with Recycle Bin in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function restoreImageFromRecycleBin(
         RestoreImageFromRecycleBinRequest $input,
@@ -22006,6 +23724,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Restores the entries from a previous version of a managed prefix list to a new version of the prefix list.
+     *
+     * @throws Ec2Exception
      */
     public function restoreManagedPrefixListVersion(
         RestoreManagedPrefixListVersionRequest $input,
@@ -22023,6 +23743,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Restores a snapshot from the Recycle Bin. For more information, see Restore snapshots from the Recycle Bin in the
      * Amazon EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function restoreSnapshotFromRecycleBin(
         RestoreSnapshotFromRecycleBinRequest $input,
@@ -22042,6 +23764,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * restore type for a snapshot that was previously temporarily restored. For more information see Restore an archived
      * snapshot and modify the restore period or restore type for a temporarily restored snapshot in the Amazon EBS User
      * Guide.
+     *
+     * @throws Ec2Exception
      */
     public function restoreSnapshotTier(
         RestoreSnapshotTierRequest $input,
@@ -22059,6 +23783,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Restores a volume from the Recycle Bin. For more information, see Restore volumes from the Recycle Bin in the Amazon
      * EBS User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function restoreVolumeFromRecycleBin(
         RestoreVolumeFromRecycleBinRequest $input,
@@ -22075,6 +23801,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Removes an ingress authorization rule from a Client VPN endpoint.
+     *
+     * @throws Ec2Exception
      */
     public function revokeClientVpnIngress(
         RevokeClientVpnIngressRequest $input,
@@ -22100,6 +23828,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * security group rules that were not revoked. Amazon Web Services recommends that you describe the security group to
      * verify that the rules were removed. Rule changes are propagated to instances within the security group as quickly as
      * possible. However, a small delay might occur.
+     *
+     * @throws Ec2Exception
      */
     public function revokeSecurityGroupEgress(
         RevokeSecurityGroupEgressRequest $input,
@@ -22126,6 +23856,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * values, an InvalidPermission.NotFound client error is returned, and no rules are revoked. Amazon Web Services
      * recommends that you describe the security group to verify that the rules were removed. Rule changes are propagated to
      * instances within the security group as quickly as possible. However, a small delay might occur.
+     *
+     * @throws Ec2Exception
      */
     public function revokeSecurityGroupIngress(
         ?RevokeSecurityGroupIngressRequest $input = null,
@@ -22160,6 +23892,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Amazon EC2 public images use this feature to provide secure access without passwords. For more information, see Key
      * pairs. For troubleshooting, see What to do if an instance immediately terminates, and Troubleshooting connecting to
      * your instance.
+     *
+     * @throws Ec2Exception
      */
     public function runInstances(RunInstancesRequest $input, ?RequestOverrideConfig $overrides = null): Reservation
     {
@@ -22176,6 +23910,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * obtain an identifier using PurchaseScheduledInstances. You must launch a Scheduled Instance during its scheduled time
      * period. You can't stop or reboot a Scheduled Instance, but you can terminate it as needed. If you terminate a
      * Scheduled Instance before the current scheduled time period ends, you can launch it again after a few minutes.
+     *
+     * @throws Ec2Exception
      */
     public function runScheduledInstances(
         RunScheduledInstancesRequest $input,
@@ -22192,6 +23928,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Searches for routes in the specified local gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function searchLocalGatewayRoutes(
         SearchLocalGatewayRoutesRequest $input,
@@ -22209,11 +23947,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::searchLocalGatewayRoutes()}.
      *
-     * @return Paginator<SearchLocalGatewayRoutesResult>
+     * @return ItemPaginator<SearchLocalGatewayRoutesResult>
      */
-    public function searchLocalGatewayRoutesPaginated(SearchLocalGatewayRoutesRequest $input): Paginator
+    public function searchLocalGatewayRoutesPaginated(SearchLocalGatewayRoutesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             SearchLocalGatewayRoutesOperation::instance(),
             $input,
             SearchLocalGatewayRoutesResult::class
@@ -22222,6 +23960,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Searches one or more transit gateway multicast groups and returns the group membership information.
+     *
+     * @throws Ec2Exception
      */
     public function searchTransitGatewayMulticastGroups(
         SearchTransitGatewayMulticastGroupsRequest $input,
@@ -22239,13 +23979,13 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::searchTransitGatewayMulticastGroups()}.
      *
-     * @return Paginator<SearchTransitGatewayMulticastGroupsResult>
+     * @return ItemPaginator<SearchTransitGatewayMulticastGroupsResult>
      */
     public function searchTransitGatewayMulticastGroupsPaginated(
         SearchTransitGatewayMulticastGroupsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             SearchTransitGatewayMulticastGroupsOperation::instance(),
             $input,
             SearchTransitGatewayMulticastGroupsResult::class
@@ -22254,6 +23994,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Searches for routes in the specified transit gateway route table.
+     *
+     * @throws Ec2Exception
      */
     public function searchTransitGatewayRoutes(
         SearchTransitGatewayRoutesRequest $input,
@@ -22271,11 +24013,11 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Create a paginator for {@see self::searchTransitGatewayRoutes()}.
      *
-     * @return Paginator<SearchTransitGatewayRoutesResult>
+     * @return ItemPaginator<SearchTransitGatewayRoutesResult>
      */
-    public function searchTransitGatewayRoutesPaginated(SearchTransitGatewayRoutesRequest $input): Paginator
+    public function searchTransitGatewayRoutesPaginated(SearchTransitGatewayRoutesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             SearchTransitGatewayRoutesOperation::instance(),
             $input,
             SearchTransitGatewayRoutesResult::class
@@ -22291,6 +24033,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * interrupt to your instance, ensure that its operating system is configured to perform the required diagnostic tasks.
      * For more information about configuring your operating system to generate a crash dump when a kernel panic or stop
      * error occurs, see Send a diagnostic interrupt (for advanced users) in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function sendDiagnosticInterrupt(
         SendDiagnosticInterruptRequest $input,
@@ -22325,6 +24069,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * organization can be generated at a time. Attempting to generate a report while another is in progress will result in
      * an error. For more information, including the required IAM permissions to run this API, see Generating the account
      * status report for declarative policies in the Amazon Web Services Organizations User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function startDeclarativePoliciesReport(
         StartDeclarativePoliciesReportRequest $input,
@@ -22351,6 +24097,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * unlimited CPU credit option, the request fails. The unlimited CPU credit option is not supported on Dedicated Hosts.
      * Before you start the instance, either change its CPU credit option to standard, or change its tenancy to default or
      * dedicated. For more information, see Stop and start Amazon EC2 instances in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function startInstances(
         StartInstancesRequest $input,
@@ -22367,6 +24115,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Starts analyzing the specified Network Access Scope.
+     *
+     * @throws Ec2Exception
      */
     public function startNetworkInsightsAccessScopeAnalysis(
         StartNetworkInsightsAccessScopeAnalysisRequest $input,
@@ -22383,6 +24133,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Starts analyzing the specified path. If the path is reachable, the operation returns the shortest feasible path.
+     *
+     * @throws Ec2Exception
      */
     public function startNetworkInsightsAnalysis(
         StartNetworkInsightsAnalysisRequest $input,
@@ -22401,6 +24153,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Initiates the verification process to prove that the service provider owns the private DNS name domain for the
      * endpoint service. The service provider must successfully perform the verification before the consumer can use the
      * name to access the service. Before the service provider runs this command, they must add a record to the DNS server.
+     *
+     * @throws Ec2Exception
      */
     public function startVpcEndpointServicePrivateDnsVerification(
         StartVpcEndpointServicePrivateDnsVerificationRequest $input,
@@ -22434,6 +24188,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * remain and continue to persist your data, and you're charged for volume usage. Every time you start your instance,
      * Amazon EC2 charges a one-minute minimum for instance usage, followed by per-second billing. You can't stop or
      * hibernate instance store-backed instances.
+     *
+     * @throws Ec2Exception
      */
     public function stopInstances(
         StopInstancesRequest $input,
@@ -22451,6 +24207,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Terminates active Client VPN endpoint connections. This action can be used to terminate a specific client connection,
      * or up to five connections established by a specific user.
+     *
+     * @throws Ec2Exception
      */
     public function terminateClientVpnConnections(
         TerminateClientVpnConnectionsRequest $input,
@@ -22496,6 +24254,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * shutting-down state after a period of time, there might be an issue with the underlying host computer. For more
      * information about terminating and troubleshooting terminating your instances, see Terminate Amazon EC2 instances and
      * Troubleshooting terminating your instance in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function terminateInstances(
         TerminateInstancesRequest $input,
@@ -22512,6 +24272,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Unassigns the specified IPv6 addresses or Prefix Delegation prefixes from a network interface.
+     *
+     * @throws Ec2Exception
      */
     public function unassignIpv6Addresses(
         UnassignIpv6AddressesRequest $input,
@@ -22528,6 +24290,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
 
     /**
      * Unassigns the specified secondary private IP addresses or IPv4 Prefix Delegation prefixes from a network interface.
+     *
+     * @throws Ec2Exception
      */
     public function unassignPrivateIpAddresses(
         UnassignPrivateIpAddressesRequest $input,
@@ -22550,6 +24314,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * MaxDrainDurationSeconds. The private IP addresses stay associated and support the existing connections, but do not
      * support any new connections (new connections are distributed across the remaining assigned private IP address). After
      * the existing connections drain out, the private IP addresses are released.
+     *
+     * @throws Ec2Exception
      */
     public function unassignPrivateNatGatewayAddress(
         UnassignPrivateNatGatewayAddressRequest $input,
@@ -22568,6 +24334,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Unlocks a snapshot that is locked in governance mode or that is locked in compliance mode but still in the
      * cooling-off period. You can't unlock a snapshot that is locked in compliance mode after the cooling-off period has
      * expired.
+     *
+     * @throws Ec2Exception
      */
     public function unlockSnapshot(
         UnlockSnapshotRequest $input,
@@ -22585,6 +24353,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Disables detailed monitoring for a running instance. For more information, see Monitoring your instances and volumes
      * in the Amazon EC2 User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function unmonitorInstances(
         UnmonitorInstancesRequest $input,
@@ -22602,6 +24372,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Activates or deactivates tag keys for monitoring by EC2 Capacity Manager. Activated tag keys are included as
      * dimensions in capacity metric data, enabling you to group and filter metrics by tag values.
+     *
+     * @throws Ec2Exception
      */
     public function updateCapacityManagerMonitoredTagKeys(
         ?UpdateCapacityManagerMonitoredTagKeysRequest $input = null,
@@ -22619,6 +24391,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Updates the Organizations access setting for EC2 Capacity Manager. This controls whether Capacity Manager can
      * aggregate data from all accounts in your Amazon Web Services Organization or only from the current account.
+     *
+     * @throws Ec2Exception
      */
     public function updateCapacityManagerOrganizationsAccess(
         UpdateCapacityManagerOrganizationsAccessRequest $input,
@@ -22636,6 +24410,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
     /**
      * Modifies the number of instances allocated to an interruptible reservation, allowing you to add more capacity or
      * reclaim capacity to your source Capacity Reservation.
+     *
+     * @throws Ec2Exception
      */
     public function updateInterruptibleCapacityReservationAllocation(
         UpdateInterruptibleCapacityReservationAllocationRequest $input,
@@ -22654,6 +24430,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Updates the description of an egress (outbound) security group rule. You can replace an existing description, or add
      * a description to a rule that did not have one previously. You can remove a description for a security group rule by
      * omitting the description parameter in the request.
+     *
+     * @throws Ec2Exception
      */
     public function updateSecurityGroupRuleDescriptionsEgress(
         ?UpdateSecurityGroupRuleDescriptionsEgressRequest $input = null,
@@ -22672,6 +24450,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Updates the description of an ingress (inbound) security group rule. You can replace an existing description, or add
      * a description to a rule that did not have one previously. You can remove a description for a security group rule by
      * omitting the description parameter in the request.
+     *
+     * @throws Ec2Exception
      */
     public function updateSecurityGroupRuleDescriptionsIngress(
         ?UpdateSecurityGroupRuleDescriptionsIngressRequest $input = null,
@@ -22691,6 +24471,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * checks Amazon Virtual Private Cloud (Amazon VPC) quotas. It checks inbound or outbound rules per security group and
      * security groups per network interface. Only authorized Amazon Web Services services can call this operation. For more
      * information about security group quotas, see Amazon VPC quotas in the Amazon VPC User Guide.
+     *
+     * @throws Ec2Exception
      */
     public function validateSecurityGroupQuotasForInterface(
         ValidateSecurityGroupQuotasForInterfaceRequest $input,
@@ -22709,6 +24491,8 @@ final class Ec2Client extends AbstractAwsClient implements Ec2ClientInterface
      * Stops advertising an address range that is provisioned as an address pool. You can perform this operation at most
      * once every 10 seconds, even if you specify different address ranges each time. It can take a few minutes before
      * traffic to the specified addresses stops routing to Amazon Web Services because of BGP propagation delays.
+     *
+     * @throws Ec2Exception
      */
     public function withdrawByoipCidr(
         WithdrawByoipCidrRequest $input,

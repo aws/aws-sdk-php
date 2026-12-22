@@ -31,7 +31,6 @@ final class Owner implements SerializableStructInterface
     private static Schema $SCHEMA_ID;
 
     /**
-     * @param ?string $displayName 
      * @param ?string $iD Container for the ID of the owner.
      */
     public function __construct(
@@ -64,8 +63,6 @@ final class Owner implements SerializableStructInterface
 
     /**
      * Serialize the shape to the desired wire format.
-     *
-     * @return void
      */
     public function serialize(ShapeSerializerInterface $serializer, int $idx): void
     {
@@ -74,8 +71,6 @@ final class Owner implements SerializableStructInterface
 
     /**
      * Serialize the shape members to the desired wire format.
-     *
-     * @return void
      */
     public function serializeMembers(ShapeSerializerInterface $serializer): void
     {

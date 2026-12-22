@@ -472,8 +472,6 @@ final class CreateMultipartUploadRequest implements SerializableStructInterface,
 
     /**
      * Serialize the shape to the desired wire format.
-     *
-     * @return void
      */
     public function serialize(ShapeSerializerInterface $serializer, int $idx): void
     {
@@ -482,8 +480,6 @@ final class CreateMultipartUploadRequest implements SerializableStructInterface,
 
     /**
      * Serialize the shape members to the desired wire format.
-     *
-     * @return void
      */
     public function serializeMembers(ShapeSerializerInterface $serializer): void
     {
