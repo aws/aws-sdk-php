@@ -1,0 +1,7 @@
+{
+    "type": "bugfix",
+    "packages": [
+        "*"
+    ],
+    "description": "Disable host prefix injection by default in the generated S3 Control client config: the S3 Control endpoint rules already build the whole host."
+}
