@@ -989,12 +989,8 @@ class CredentialProvider
         return function () use ($config, &$defaultStsClients) {
             $arnFromEnv = getenv(self::ENV_ARN);
             $tokenFromEnv = getenv(self::ENV_TOKEN_FILE);
-            $stsClient = isset($config['stsClient'])
-                ? $config['stsClient']
-                : null;
-            $region = isset($config['region'])
-                ? $config['region']
-                : null;
+            $stsClient = $config['stsClient'] ?? null;
+            $region = $config['region'] ?? null;
 
             if ($tokenFromEnv && $arnFromEnv) {
                 $sessionName = getenv(self::ENV_ROLE_SESSION_NAME)
@@ -1028,9 +1024,7 @@ class CredentialProvider
                 if (isset($profile['web_identity_token_file'])
                     && isset($profile['role_arn'])
                 ) {
-                    $sessionName = isset($profile['role_session_name'])
-                        ? $profile['role_session_name']
-                        : null;
+                    $sessionName = $profile['role_session_name'] ?? null;
                     $provider = new AssumeRoleWithWebIdentityCredentialProvider([
                         'RoleArn' => $profile['role_arn'],
                         'WebIdentityTokenFile' => $profile['web_identity_token_file'],
@@ -1142,9 +1136,7 @@ class CredentialProvider
 
             if (empty($data[$profile]['aws_session_token'])) {
                 $data[$profile]['aws_session_token']
-                    = isset($data[$profile]['aws_security_token'])
-                    ? $data[$profile]['aws_security_token']
-                    : null;
+                    = $data[$profile]['aws_security_token'] ?? null;
             }
 
             return Promise\Create::promiseFor(

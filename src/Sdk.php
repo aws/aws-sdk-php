@@ -945,7 +945,7 @@ class Sdk
 
     public function __call($name, array $args)
     {
-        $args = isset($args[0]) ? $args[0] : [];
+        $args = $args[0] ?? [];
         if (strpos($name, 'createMultiRegion') === 0) {
             return $this->createMultiRegionClient(substr($name, 17), $args);
         }

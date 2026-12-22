@@ -113,7 +113,7 @@ class EndpointProviderV2Test extends TestCase
             foreach($serviceTests['testCases'] as $case) {
                 $testCase = [$service];
 
-                $inputParams = isset($case['params']) ? $case['params'] : [];
+                $inputParams = $case['params'] ?? [];
                 $expected = $case['expect'];
                 if (isset($expected['endpoint'])) {
                     $testCase[] = 'true';
@@ -244,7 +244,7 @@ class EndpointProviderV2Test extends TestCase
         $this->addMockResults($client, [[]]);
         $command = $client->getCommand(
             $operationInput['operationName'],
-            isset($operationInput['operationParams']) ? $operationInput['operationParams'] : []
+            $operationInput['operationParams'] ?? []
         );
         $list = $client->getHandlerList();
 

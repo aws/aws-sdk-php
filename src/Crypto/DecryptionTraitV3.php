@@ -422,9 +422,7 @@ trait DecryptionTraitV3
                     $cek,
                     $cipherOptions['Iv'],
                     $cipherOptions['Tag'],
-                    $cipherOptions['Aad'] = isset($cipherOptions['Aad'])
-                    ? $cipherOptions['Aad']
-                    : '',
+                    $cipherOptions['Aad'] = $cipherOptions['Aad'] ?? '',
                     $cipherOptions['TagLength'] ?: null,
                     $cipherOptions['KeySize']
                 );

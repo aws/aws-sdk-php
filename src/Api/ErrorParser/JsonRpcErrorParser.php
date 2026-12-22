@@ -37,7 +37,7 @@ class JsonRpcErrorParser extends AbstractErrorParser
         if (isset($data['parsed']['__type'])) {
             if (!isset($data['code'])) {
                 $parts = explode('#', $data['parsed']['__type']);
-                $data['code'] = isset($parts[1]) ? $parts[1] : $parts[0];
+                $data['code'] = $parts[1] ?? $parts[0];
             }
             $data['message'] = $data['parsed']['message'] ?? null;
         }

@@ -70,7 +70,7 @@ $client = new DynamoDbClient([
                         'code' => 'ConditionalCheckFailedException',
                     ]);
                 }
-                $item = isset($table[$key]) ? $table[$key] : [];
+                $item = $table[$key] ?? [];
                 $item += [key($command['Key']) => ['S' => $key]];
                 foreach ($command['AttributeUpdates'] as $name => $update) {
                     if (isset($update['Action']) && $update['Action'] === 'DELETE') {
@@ -179,7 +179,7 @@ switch ($scenario) {
         $_SESSION['count'] = 1;
         session_write_close();
         $out['resumed'] = start($id) === $id;
-        $out['count'] = isset($_SESSION['count']) ? $_SESSION['count'] : null;
+        $out['count'] = $_SESSION['count'] ?? null;
         break;
 
     case 'create_id':
@@ -202,7 +202,7 @@ switch ($scenario) {
         session_create_id();
         session_write_close();
         $out['after_close'] = start($id) === $id;
-        $out['count'] = isset($_SESSION['count']) ? $_SESSION['count'] : null;
+        $out['count'] = $_SESSION['count'] ?? null;
         // Switching to an ID from session_create_id() by hand, like the
         // example in the PHP manual. Strict mode rejects it when the
         // handler can tell it does not exist yet, as with files.
@@ -222,7 +222,7 @@ switch ($scenario) {
             $out[$label] = [
                 'changed' => $new !== $old && $new !== '',
                 'resumed' => start($new) === $new,
-                'count' => isset($_SESSION['count']) ? $_SESSION['count'] : null,
+                'count' => $_SESSION['count'] ?? null,
                 'old_kept' => isset($table["{$name}_$old"]),
             ];
             session_write_close();
@@ -236,7 +236,7 @@ switch ($scenario) {
         session_write_close();
         session_id('');
         $out['expired'] = start('expired') === 'expired';
-        $out['count'] = isset($_SESSION['count']) ? $_SESSION['count'] : null;
+        $out['count'] = $_SESSION['count'] ?? null;
         break;
 
     case 'empty_session':
@@ -265,7 +265,7 @@ switch ($scenario) {
         $table["{$name}_active"] = item('count|i:2;', time() + 100);
         $failNext = 1;
         $out['resumed'] = start('active') === 'active';
-        $out['count'] = isset($_SESSION['count']) ? $_SESSION['count'] : null;
+        $out['count'] = $_SESSION['count'] ?? null;
         break;
 }
 

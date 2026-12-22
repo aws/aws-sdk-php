@@ -82,7 +82,7 @@ class Ruleset
     private function validateInputParameters(array &$inputParameters)
     {
         foreach($this->parameters as $paramName => $param) {
-            $inputParam = isset($inputParameters[$paramName]) ? $inputParameters[$paramName] : null;
+            $inputParam = $inputParameters[$paramName] ?? null;
 
             if (is_null($inputParam) && !is_null($param->getDefault())) {
                 $inputParameters[$paramName] = $param->getDefault();

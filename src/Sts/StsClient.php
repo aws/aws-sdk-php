@@ -324,7 +324,7 @@ class StsClient extends AwsClient
         return new Credentials(
             $credentials['AccessKeyId'],
             $credentials['SecretAccessKey'],
-            isset($credentials['SessionToken']) ? $credentials['SessionToken'] : null,
+            $credentials['SessionToken'] ?? null,
             $expiration,
             $accountId,
             $source

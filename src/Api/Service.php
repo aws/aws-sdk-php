@@ -364,9 +364,7 @@ class Service extends AbstractModel
                 $this->serviceName,
                 $this->apiVersion
             );
-            $this->paginators = isset($res['pagination'])
-                ? $res['pagination']
-                : [];
+            $this->paginators = $res['pagination'] ?? [];
         }
 
         return $this->paginators;
@@ -427,9 +425,7 @@ class Service extends AbstractModel
                 $this->serviceName,
                 $this->apiVersion
             );
-            $this->waiters = isset($res['waiters'])
-                ? $res['waiters']
-                : [];
+            $this->waiters = $res['waiters'] ?? [];
         }
 
         return $this->waiters;

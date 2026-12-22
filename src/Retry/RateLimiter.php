@@ -34,24 +34,12 @@ class RateLimiter
 
     public function __construct($options = [])
     {
-        $this->beta = isset($options['beta'])
-            ? $options['beta']
-            : 0.7;
-        $this->minCapacity = isset($options['min_capacity'])
-            ? $options['min_capacity']
-            : 1;
-        $this->minFillRate = isset($options['min_fill_rate'])
-            ? $options['min_fill_rate']
-            : 0.5;
-        $this->scaleConstant = isset($options['scale_constant'])
-            ? $options['scale_constant']
-            : 0.4;
-        $this->smooth = isset($options['smooth'])
-            ? $options['smooth']
-            : 0.8;
-        $this->timeProvider = isset($options['time_provider'])
-            ? $options['time_provider']
-            : null;
+        $this->beta = $options['beta'] ?? 0.7;
+        $this->minCapacity = $options['min_capacity'] ?? 1;
+        $this->minFillRate = $options['min_fill_rate'] ?? 0.5;
+        $this->scaleConstant = $options['scale_constant'] ?? 0.4;
+        $this->smooth = $options['smooth'] ?? 0.8;
+        $this->timeProvider = $options['time_provider'] ?? null;
 
         $this->lastTxRateBucket = floor($this->time());
         $this->lastThrottleTime = $this->time();

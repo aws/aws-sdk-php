@@ -20,15 +20,15 @@ class PatternEndpointProvider
 
     public function __invoke(array $args = [])
     {
-        $service = isset($args['service']) ? $args['service'] : '';
-        $region = isset($args['region']) ? $args['region'] : '';
+        $service = $args['service'] ?? '';
+        $region = $args['region'] ?? '';
         $keys = ["{$region}/{$service}", "{$region}/*", "*/{$service}", "*/*"];
 
         foreach ($keys as $key) {
             if (isset($this->patterns[$key])) {
                 return $this->expand(
                     $this->patterns[$key],
-                    isset($args['scheme']) ? $args['scheme'] : 'https',
+                    $args['scheme'] ?? 'https',
                     $service,
                     $region
                 );

@@ -571,7 +571,7 @@ class StreamWrapper
                 $partsFrom['Key'],
                 $partsTo['Bucket'],
                 $partsTo['Key'],
-                isset($options['acl']) ? $options['acl'] : 'private',
+                $options['acl'] ?? 'private',
                 $options
             );
             // Delete the original object
@@ -660,15 +660,11 @@ class StreamWrapper
             $options = [];
         } else {
             $options = stream_context_get_options($this->context);
-            $options = isset($options[$this->protocol])
-                ? $options[$this->protocol]
-                : [];
+            $options = $options[$this->protocol] ?? [];
         }
 
         $default = stream_context_get_options(stream_context_get_default());
-        $default = isset($default[$this->protocol])
-            ? $default[$this->protocol]
-            : [];
+        $default = $default[$this->protocol] ?? [];
         $result = $this->params + $options + $default;
 
         if ($removeContextData) {
@@ -689,7 +685,7 @@ class StreamWrapper
     {
         $options = $this->getOptions();
 
-        return isset($options[$name]) ? $options[$name] : null;
+        return $options[$name] ?? null;
     }
 
     /**
@@ -716,7 +712,7 @@ class StreamWrapper
 
         return [
             'Bucket' => $parts[0],
-            'Key'    => isset($parts[1]) ? $parts[1] : null
+            'Key'    => $parts[1] ?? null
         ];
     }
 

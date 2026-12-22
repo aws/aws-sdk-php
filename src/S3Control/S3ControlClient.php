@@ -1125,9 +1125,7 @@ class S3ControlClient extends AwsClient
                         'use_arn_region' => $this->getConfig('use_arn_region'),
                         'dual_stack' =>
                             $this->getConfig('use_dual_stack_endpoint')->isUseDualStackEndpoint(),
-                        'endpoint' => isset($args['endpoint'])
-                            ? $args['endpoint']
-                            : null,
+                        'endpoint' => $args['endpoint'] ?? null,
                         'use_fips_endpoint' => $this->getConfig('use_fips_endpoint'),
                     ],
                     $this->isUseEndpointV2()

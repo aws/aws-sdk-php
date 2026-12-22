@@ -44,9 +44,7 @@ class PutObjectUrlMiddleware
                 switch ($name) {
                     case 'PutObject':
                     case 'CopyObject':
-                        $result['ObjectURL'] = isset($result['@metadata']['effectiveUri'])
-                            ? $result['@metadata']['effectiveUri']
-                            : null;
+                        $result['ObjectURL'] = $result['@metadata']['effectiveUri'] ?? null;
                         break;
                     case 'CompleteMultipartUpload':
                         $result['ObjectURL'] = urldecode($result['Location'] ?? '');

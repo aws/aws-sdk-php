@@ -40,8 +40,8 @@ class PartitionEndpointProvider
     public function __invoke(array $args = [])
     {
         $partition = $this->getPartition(
-            isset($args['region']) ? $args['region'] : '',
-            isset($args['service']) ? $args['service'] : ''
+            $args['region'] ?? '',
+            $args['service'] ?? ''
         );
         $args['options'] = $this->options;
 

@@ -54,9 +54,7 @@ class KmsMaterialsProvider extends MaterialsProvider implements MaterialsProvide
 
         return new self(
             $this->kmsClient,
-            isset($materialsDescription['kms_cmk_id'])
-                ? $materialsDescription['kms_cmk_id']
-                : null
+            $materialsDescription['kms_cmk_id'] ?? null
         );
     }
 

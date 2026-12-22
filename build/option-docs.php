@@ -32,11 +32,11 @@ function generateDocblock(array $args)
     }
 }
 
-$clientName = isset($argv[1]) ? $argv[1] : 'Aws\AwsClient';
+$clientName = $argv[1] ?? 'Aws\AwsClient';
 $args = call_user_func([$clientName, 'getArguments']);
 ksort($args);
 
-$type = isset($argv[2]) ? $argv[2] : 'docblock';
+$type = $argv[2] ?? 'docblock';
 
 switch ($type) {
     case 'docblock':

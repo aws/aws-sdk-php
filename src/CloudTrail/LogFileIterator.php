@@ -53,9 +53,7 @@ class LogFileIterator extends \IteratorIterator
         CloudTrailClient $cloudTrailClient,
         array $options = []
     ) {
-        $trailName = isset($options[self::TRAIL_NAME])
-            ? $options[self::TRAIL_NAME]
-            : self::DEFAULT_TRAIL_NAME;
+        $trailName = $options[self::TRAIL_NAME] ?? self::DEFAULT_TRAIL_NAME;
 
         $s3BucketName = null;
 
@@ -75,7 +73,7 @@ class LogFileIterator extends \IteratorIterator
 
         // If the bucket name is still unknown, then throw an exception
         if (!$s3BucketName) {
-            $prev = isset($e) ? $e : null;
+            $prev = $e ?? null;
             throw new \InvalidArgumentException('The bucket name could not '
                 . 'be determined from the trail.', 0, $prev);
         }
@@ -152,15 +150,9 @@ class LogFileIterator extends \IteratorIterator
 
         // Determine the parts of the key prefix of the log files being read
         $parts = [
-            'prefix' => isset($options[self::KEY_PREFIX])
-                    ? $options[self::KEY_PREFIX]
-                    : null,
-            'account' => isset($options[self::ACCOUNT_ID])
-                    ? $options[self::ACCOUNT_ID]
-                    : self::PREFIX_WILDCARD,
-            'region' => isset($options[self::LOG_REGION])
-                    ? $options[self::LOG_REGION]
-                    : self::PREFIX_WILDCARD,
+            'prefix' => $options[self::KEY_PREFIX] ?? null,
+            'account' => $options[self::ACCOUNT_ID] ?? self::PREFIX_WILDCARD,
+            'region' => $options[self::LOG_REGION] ?? self::PREFIX_WILDCARD,
             'date' => $this->determineDateForPrefix($startDate, $endDate),
         ];
 

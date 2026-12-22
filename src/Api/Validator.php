@@ -122,7 +122,7 @@ class Validator
                     $this->path[] = $name;
                     $this->dispatch(
                         $shape->getMember($name),
-                        isset($value[$name]) ? $value[$name] : null
+                        $value[$name] ?? null
                     );
                     array_pop($this->path);
                 }

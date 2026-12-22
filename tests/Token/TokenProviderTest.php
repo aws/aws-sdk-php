@@ -171,12 +171,12 @@ EOT;
         $token = new SsoToken(
             $cachedToken['accessToken'],
             strToTime($cachedToken['expiresAt']),
-            isset($cachedToken['refreshToken']) ? $cachedToken['refreshToken'] : null,
-            isset($cachedToken['clientId']) ? $cachedToken['clientId'] : null,
-            isset($cachedToken['clientSecret']) ? $cachedToken['clientSecret'] : null,
-            isset($cachedToken['registrationExpiresAt']) ? $cachedToken['registrationExpiresAt'] : null,
-            isset($cachedToken['region']) ? $cachedToken['region'] : null,
-            isset($cachedToken['startUrl']) ? $cachedToken['startUrl'] : null
+            $cachedToken['refreshToken'] ?? null,
+            $cachedToken['clientId'] ?? null,
+            $cachedToken['clientSecret'] ?? null,
+            $cachedToken['registrationExpiresAt'] ?? null,
+            $cachedToken['region'] ?? null,
+            $cachedToken['startUrl'] ?? null
         );
         $saved = ['token' => $token];
         $cache->set($key, $saved, $token->getExpiration());
@@ -323,12 +323,12 @@ EOT;
             $token = new SsoToken(
                 $cachedToken['accessToken'],
                 strToTime($cachedToken['expiresAt']),
-                isset($cachedToken['refreshToken']) ? $cachedToken['refreshToken'] : null,
-                isset($cachedToken['clientId']) ? $cachedToken['clientId'] : null,
-                isset($cachedToken['clientSecret']) ? $cachedToken['clientSecret'] : null,
+                $cachedToken['refreshToken'] ?? null,
+                $cachedToken['clientId'] ?? null,
+                $cachedToken['clientSecret'] ?? null,
                 isset($cachedToken['registrationExpiresAt']) ? strToTime($cachedToken['registrationExpiresAt']) : null,
-                isset($cachedToken['region']) ? $cachedToken['region'] : null,
-                isset($cachedToken['startUrl']) ? $cachedToken['startUrl'] : null
+                $cachedToken['region'] ?? null,
+                $cachedToken['startUrl'] ?? null
             );
             $saved = [
                 'token' => $token,
@@ -402,12 +402,12 @@ EOT;
         $token = new SsoToken(
             'string',
             PHP_INT_MAX,
-            isset($cachedToken['refreshToken']) ? $cachedToken['refreshToken'] : null,
-            isset($cachedToken['clientId']) ? $cachedToken['clientId'] : null,
-            isset($cachedToken['clientSecret']) ? $cachedToken['clientSecret'] : null,
-            isset($cachedToken['registrationExpiresAt']) ? $cachedToken['registrationExpiresAt'] : null,
-            isset($cachedToken['region']) ? $cachedToken['region'] : null,
-            isset($cachedToken['startUrl']) ? $cachedToken['startUrl'] : null
+            $cachedToken['refreshToken'] ?? null,
+            $cachedToken['clientId'] ?? null,
+            $cachedToken['clientSecret'] ?? null,
+            $cachedToken['registrationExpiresAt'] ?? null,
+            $cachedToken['region'] ?? null,
+            $cachedToken['startUrl'] ?? null
         );
         $saved = ['token' => $token];
         $cache->set($key, $saved, $token->getExpiration() - time());

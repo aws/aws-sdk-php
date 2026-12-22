@@ -305,7 +305,7 @@ EOT;
                 $service,
                 $opName,
                 $operation,
-                isset($examples[$opName]) ? $examples[$opName] : []
+                $examples[$opName] ?? []
             ));
         }
         $html->close(); //close operations section
@@ -989,17 +989,15 @@ EOT;
                 $comments = $example['comments'] ?? [];
                 $html->elem('pre', 'phpdocumentor-code', $generator->generateInput(
                     $name,
-                    isset($example['input']) ? $example['input'] : [],
-                    isset($comments['input']) ? $comments['input'] : []
+                    $example['input'] ?? [],
+                    $comments['input'] ?? []
                 ));
                 if (isset($example['output'])) {
                     $html->elem('p', 'phpdocumentor-summary', 'Result syntax:');
                     $html->elem('pre', 'phpdocumentor-code', $generator->generateOutput(
                         $name,
                         $example['output'],
-                        isset($comments['output'])
-                            ? $comments['output']
-                            : []
+                        $comments['output'] ?? []
                     ));
                 }
             }

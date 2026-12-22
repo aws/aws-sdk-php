@@ -82,8 +82,7 @@ abstract class AbstractModel implements \ArrayAccess
     #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
-        return isset($this->definition[$offset])
-            ? $this->definition[$offset] : null;
+        return $this->definition[$offset] ?? null;
     }
 
     /**

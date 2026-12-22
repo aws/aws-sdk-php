@@ -298,9 +298,7 @@ class S3EncryptionClient extends AbstractCryptoClient
                         $result['Body'],
                         $provider,
                         $envelope,
-                        isset($args['@CipherOptions'])
-                            ? $args['@CipherOptions']
-                            : []
+                        $args['@CipherOptions'] ?? []
                     );
                     return $result;
                 }
