@@ -11,6 +11,41 @@ namespace Aws\Services\Sns;
 
 use Aws\Core\Client\AbstractAwsClient;
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Services\Sns\Exception\AuthorizationErrorException;
+use Aws\Services\Sns\Exception\BatchEntryIdsNotDistinctException;
+use Aws\Services\Sns\Exception\BatchRequestTooLongException;
+use Aws\Services\Sns\Exception\ConcurrentAccessException;
+use Aws\Services\Sns\Exception\EmptyBatchRequestException;
+use Aws\Services\Sns\Exception\EndpointDisabledException;
+use Aws\Services\Sns\Exception\FilterPolicyLimitExceededException;
+use Aws\Services\Sns\Exception\InternalErrorException;
+use Aws\Services\Sns\Exception\InvalidBatchEntryIdException;
+use Aws\Services\Sns\Exception\InvalidParameterException;
+use Aws\Services\Sns\Exception\InvalidParameterValueException;
+use Aws\Services\Sns\Exception\InvalidSecurityException;
+use Aws\Services\Sns\Exception\InvalidStateException;
+use Aws\Services\Sns\Exception\KMSAccessDeniedException;
+use Aws\Services\Sns\Exception\KMSDisabledException;
+use Aws\Services\Sns\Exception\KMSInvalidStateException;
+use Aws\Services\Sns\Exception\KMSNotFoundException;
+use Aws\Services\Sns\Exception\KMSOptInRequiredException;
+use Aws\Services\Sns\Exception\KMSThrottlingException;
+use Aws\Services\Sns\Exception\NotFoundException;
+use Aws\Services\Sns\Exception\OptedOutException;
+use Aws\Services\Sns\Exception\PlatformApplicationDisabledException;
+use Aws\Services\Sns\Exception\ReplayLimitExceededException;
+use Aws\Services\Sns\Exception\ResourceNotFoundException;
+use Aws\Services\Sns\Exception\SnsException;
+use Aws\Services\Sns\Exception\StaleTagException;
+use Aws\Services\Sns\Exception\SubscriptionLimitExceededException;
+use Aws\Services\Sns\Exception\TagLimitExceededException;
+use Aws\Services\Sns\Exception\TagPolicyException;
+use Aws\Services\Sns\Exception\ThrottledException;
+use Aws\Services\Sns\Exception\TooManyEntriesInBatchRequestException;
+use Aws\Services\Sns\Exception\TopicLimitExceededException;
+use Aws\Services\Sns\Exception\UserErrorException;
+use Aws\Services\Sns\Exception\ValidationException;
+use Aws\Services\Sns\Exception\VerificationException;
 use Aws\Services\Sns\Input\AddPermissionInput;
 use Aws\Services\Sns\Input\CheckIfPhoneNumberIsOptedOutInput;
 use Aws\Services\Sns\Input\ConfirmSubscriptionInput;
@@ -126,6 +161,7 @@ use Aws\Services\Sns\Output\SubscribeResponse;
 use Aws\Services\Sns\Output\TagResourceResponse;
 use Aws\Services\Sns\Output\UntagResourceResponse;
 use Aws\Services\Sns\Output\VerifySMSSandboxPhoneNumberResult;
+use Smithy\Client\Pagination\ItemPaginator;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
@@ -166,6 +202,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Adds a statement to a topic's access control policy, granting access for the specified Amazon Web Services accounts
      * to the specified actions. To remove the ability to change topic permissions, you must deny permissions to the
      * AddPermission, RemovePermission, and SetTopicAttributes actions in your IAM policy.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function addPermission(AddPermissionInput $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -181,6 +223,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Accepts a phone number and indicates whether the phone holder has opted out of receiving SMS messages from your
      * Amazon Web Services account. You cannot send SMS messages to a number that is opted out. To resume sending messages,
      * you can opt in the number by using the OptInPhoneNumber action.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ThrottledException
+     * @throws SnsException
      */
     public function checkIfPhoneNumberIsOptedOut(
         CheckIfPhoneNumberIsOptedOutInput $input,
@@ -199,6 +247,15 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Verifies an endpoint owner's intent to receive messages by validating the token sent to the endpoint by an earlier
      * Subscribe action. If the token is valid, the action creates a new subscription and returns its Amazon Resource Name
      * (ARN). This call requires an AWS signature only when the AuthenticateOnUnsubscribe flag is set to "true".
+     *
+     * @throws AuthorizationErrorException
+     * @throws FilterPolicyLimitExceededException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws ReplayLimitExceededException
+     * @throws SubscriptionLimitExceededException
+     * @throws SnsException
      */
     public function confirmSubscription(
         ConfirmSubscriptionInput $input,
@@ -229,6 +286,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * service.json). For MPNS, PlatformPrincipal is TLS certificate and PlatformCredential is private key. For WNS,
      * PlatformPrincipal is Package Security Identifier and PlatformCredential is secret key. You can use the returned
      * PlatformApplicationArn as an attribute for the CreatePlatformEndpoint action.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws SnsException
      */
     public function createPlatformApplication(
         CreatePlatformApplicationInput $input,
@@ -252,6 +314,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * endpoint. For more information, see Using Amazon SNS Mobile Push Notifications. When using CreatePlatformEndpoint
      * with Baidu, two attributes must be provided: ChannelId and UserId. The token field must also contain the ChannelId.
      * For more information, see Creating an Amazon SNS Endpoint for Baidu.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function createPlatformEndpoint(
         CreatePlatformEndpointInput $input,
@@ -274,6 +342,14 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * the features of Amazon SNS. However, you can send SMS messages only to verified destination phone numbers. For more
      * information, including how to move out of the sandbox to send messages without restrictions, see SMS sandbox in the
      * Amazon SNS Developer Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws OptedOutException
+     * @throws ThrottledException
+     * @throws UserErrorException
+     * @throws SnsException
      */
     public function createSMSSandboxPhoneNumber(
         CreateSMSSandboxPhoneNumberInput $input,
@@ -293,6 +369,17 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * 1,000 FIFO topics). For more information, see Creating an Amazon SNS topic in the Amazon SNS Developer Guide. This
      * action is idempotent, so if the requester already owns a topic with the specified name, that topic's ARN is returned
      * without creating a new topic.
+     *
+     * @throws AuthorizationErrorException
+     * @throws ConcurrentAccessException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidSecurityException
+     * @throws StaleTagException
+     * @throws TagLimitExceededException
+     * @throws TagPolicyException
+     * @throws TopicLimitExceededException
+     * @throws SnsException
      */
     public function createTopic(CreateTopicInput $input, ?RequestOverrideConfig $overrides = null): CreateTopicResponse
     {
@@ -308,6 +395,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Deletes the endpoint for a device and mobile app from Amazon SNS. This action is idempotent. For more information,
      * see Using Amazon SNS Mobile Push Notifications. When you delete an endpoint that is also subscribed to a topic, then
      * you must also unsubscribe the endpoint from the topic.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws SnsException
      */
     public function deleteEndpoint(DeleteEndpointInput $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -322,6 +414,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Deletes a platform application object for one of the supported push notification services, such as APNS and GCM
      * (Firebase Cloud Messaging). For more information, see Using Amazon SNS Mobile Push Notifications.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws SnsException
      */
     public function deletePlatformApplication(
         DeletePlatformApplicationInput $input,
@@ -343,6 +440,14 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Amazon Web Services account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can
      * send SMS messages only to verified destination phone numbers. For more information, including how to move out of the
      * sandbox to send messages without restrictions, see SMS sandbox in the Amazon SNS Developer Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ResourceNotFoundException
+     * @throws ThrottledException
+     * @throws UserErrorException
+     * @throws SnsException
      */
     public function deleteSMSSandboxPhoneNumber(
         DeleteSMSSandboxPhoneNumberInput $input,
@@ -361,6 +466,16 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Deletes a topic and all its subscriptions. Deleting a topic might prevent some messages previously sent to the topic
      * from being delivered to subscribers. This action is idempotent, so deleting a topic that does not exist does not
      * result in an error.
+     *
+     * @throws AuthorizationErrorException
+     * @throws ConcurrentAccessException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidStateException
+     * @throws NotFoundException
+     * @throws StaleTagException
+     * @throws TagPolicyException
+     * @throws SnsException
      */
     public function deleteTopic(DeleteTopicInput $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -376,6 +491,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Amazon SNS message data protection is no longer available to new customers. For more information and guidance on
      * alternatives, see Amazon SNS message data protection availability change. Retrieves the specified inline
      * DataProtectionPolicy document that is stored in the specified Amazon SNS topic.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidSecurityException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function getDataProtectionPolicy(
         GetDataProtectionPolicyInput $input,
@@ -393,6 +515,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Retrieves the endpoint attributes for a device on one of the supported push notification services, such as GCM
      * (Firebase Cloud Messaging) and APNS. For more information, see Using Amazon SNS Mobile Push Notifications.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function getEndpointAttributes(
         GetEndpointAttributesInput $input,
@@ -410,6 +538,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Retrieves the attributes of the platform application object for the supported push notification services, such as
      * APNS and GCM (Firebase Cloud Messaging). For more information, see Using Amazon SNS Mobile Push Notifications.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function getPlatformApplicationAttributes(
         GetPlatformApplicationAttributesInput $input,
@@ -427,6 +561,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Returns the settings for sending SMS messages from your Amazon Web Services account. These settings are set with the
      * SetSMSAttributes action.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ThrottledException
+     * @throws SnsException
      */
     public function getSMSAttributes(
         ?GetSMSAttributesInput $input = null,
@@ -449,6 +589,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * SNS. However, you can send SMS messages only to verified destination phone numbers. For more information, including
      * how to move out of the sandbox to send messages without restrictions, see SMS sandbox in the Amazon SNS Developer
      * Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws ThrottledException
+     * @throws SnsException
      */
     public function getSMSSandboxAccountStatus(
         ?GetSMSSandboxAccountStatusInput $input = null,
@@ -465,6 +610,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
 
     /**
      * Returns all of the properties of a subscription.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function getSubscriptionAttributes(
         GetSubscriptionAttributesInput $input,
@@ -482,6 +633,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Returns all of the properties of a topic. Topic properties returned might differ based on the authorization of the
      * user.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidSecurityException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function getTopicAttributes(
         GetTopicAttributesInput $input,
@@ -504,6 +662,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * the NextToken string received from the previous call. When there are no more records to return, NextToken will be
      * null. For more information, see Using Amazon SNS Mobile Push Notifications. This action is throttled at 30
      * transactions per second (TPS).
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function listEndpointsByPlatformApplication(
         ListEndpointsByPlatformApplicationInput $input,
@@ -537,6 +701,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Lists the calling Amazon Web Services account's dedicated origination numbers and their metadata. For more
      * information about origination numbers, see Origination numbers in the Amazon SNS Developer Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ThrottledException
+     * @throws ValidationException
+     * @throws SnsException
      */
     public function listOriginationNumbers(
         ?ListOriginationNumbersRequest $input = null,
@@ -554,11 +725,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Create a paginator for {@see self::listOriginationNumbers()}.
      *
-     * @return Paginator<ListOriginationNumbersResult>
+     * @return ItemPaginator<ListOriginationNumbersResult>
      */
-    public function listOriginationNumbersPaginated(?ListOriginationNumbersRequest $input = null): Paginator
+    public function listOriginationNumbersPaginated(?ListOriginationNumbersRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListOriginationNumbersOperation::instance(),
             $input ?? new ListOriginationNumbersRequest(),
             ListOriginationNumbersResult::class
@@ -571,6 +742,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * are available after the first page of results, then a NextToken string will be returned. To receive the next page,
      * you call ListPhoneNumbersOptedOut again using the NextToken string received from the previous call. When there are no
      * more records to return, NextToken will be null.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ThrottledException
+     * @throws SnsException
      */
     public function listPhoneNumbersOptedOut(
         ?ListPhoneNumbersOptedOutInput $input = null,
@@ -606,6 +783,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * returned. To receive the next page, you call ListPlatformApplications using the NextToken string received from the
      * previous call. When there are no more records to return, NextToken will be null. For more information, see Using
      * Amazon SNS Mobile Push Notifications. This action is throttled at 15 transactions per second (TPS).
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws SnsException
      */
     public function listPlatformApplications(
         ?ListPlatformApplicationsInput $input = null,
@@ -642,6 +824,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * features of Amazon SNS. However, you can send SMS messages only to verified destination phone numbers. For more
      * information, including how to move out of the sandbox to send messages without restrictions, see SMS sandbox in the
      * Amazon SNS Developer Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ResourceNotFoundException
+     * @throws ThrottledException
+     * @throws SnsException
      */
     public function listSMSSandboxPhoneNumbers(
         ?ListSMSSandboxPhoneNumbersInput $input = null,
@@ -659,11 +848,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Create a paginator for {@see self::listSMSSandboxPhoneNumbers()}.
      *
-     * @return Paginator<ListSMSSandboxPhoneNumbersResult>
+     * @return ItemPaginator<ListSMSSandboxPhoneNumbersResult>
      */
-    public function listSMSSandboxPhoneNumbersPaginated(?ListSMSSandboxPhoneNumbersInput $input = null): Paginator
+    public function listSMSSandboxPhoneNumbersPaginated(?ListSMSSandboxPhoneNumbersInput $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListSMSSandboxPhoneNumbersOperation::instance(),
             $input ?? new ListSMSSandboxPhoneNumbersInput(),
             ListSMSSandboxPhoneNumbersResult::class
@@ -674,6 +863,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Returns a list of the requester's subscriptions. Each call returns a limited list of subscriptions, up to 100. If
      * there are more subscriptions, a NextToken is also returned. Use the NextToken parameter in a new ListSubscriptions
      * call to get further results. This action is throttled at 30 transactions per second (TPS).
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws SnsException
      */
     public function listSubscriptions(
         ?ListSubscriptionsInput $input = null,
@@ -706,6 +900,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Returns a list of the subscriptions to a specific topic. Each call returns a limited list of subscriptions, up to
      * 100. If there are more subscriptions, a NextToken is also returned. Use the NextToken parameter in a new
      * ListSubscriptionsByTopic call to get further results. This action is throttled at 30 transactions per second (TPS).
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function listSubscriptionsByTopic(
         ListSubscriptionsByTopicInput $input,
@@ -737,6 +937,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * List all tags added to the specified Amazon SNS topic. For an overview, see Amazon SNS Tags in the Amazon Simple
      * Notification Service Developer Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws ConcurrentAccessException
+     * @throws InvalidParameterException
+     * @throws ResourceNotFoundException
+     * @throws TagPolicyException
+     * @throws SnsException
      */
     public function listTagsForResource(
         ListTagsForResourceRequest $input,
@@ -755,6 +962,11 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Returns a list of the requester's topics. Each call returns a limited list of topics, up to 100. If there are more
      * topics, a NextToken is also returned. Use the NextToken parameter in a new ListTopics call to get further results.
      * This action is throttled at 30 transactions per second (TPS).
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws SnsException
      */
     public function listTopics(
         ?ListTopicsInput $input = null,
@@ -786,6 +998,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Use this request to opt in a phone number that is opted out, which enables you to resume sending SMS messages to the
      * number. You can opt in a phone number only once every 30 days.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ThrottledException
+     * @throws SnsException
      */
     public function optInPhoneNumber(
         OptInPhoneNumberInput $input,
@@ -810,6 +1028,23 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * returned when making a call with the CreatePlatformEndpoint action. For more information about formatting messages,
      * see Send Custom Platform-Specific Payloads in Messages to Mobile Devices. You can publish messages only to topics and
      * endpoints in the same Amazon Web Services Region.
+     *
+     * @throws AuthorizationErrorException
+     * @throws EndpointDisabledException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidParameterValueException
+     * @throws InvalidSecurityException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws KMSOptInRequiredException
+     * @throws KMSThrottlingException
+     * @throws NotFoundException
+     * @throws PlatformApplicationDisabledException
+     * @throws ValidationException
+     * @throws SnsException
      */
     public function publish(PublishInput $input, ?RequestOverrideConfig $overrides = null): PublishResponse
     {
@@ -841,6 +1076,28 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * message to each endpoint that is subscribed to the topic. The format of the batch message depends on the notification
      * protocol for each subscribed endpoint. When a messageId is returned, the batch message is saved, and Amazon SNS
      * immediately delivers the message to subscribers.
+     *
+     * @throws AuthorizationErrorException
+     * @throws BatchEntryIdsNotDistinctException
+     * @throws BatchRequestTooLongException
+     * @throws EmptyBatchRequestException
+     * @throws EndpointDisabledException
+     * @throws InternalErrorException
+     * @throws InvalidBatchEntryIdException
+     * @throws InvalidParameterException
+     * @throws InvalidParameterValueException
+     * @throws InvalidSecurityException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws KMSOptInRequiredException
+     * @throws KMSThrottlingException
+     * @throws NotFoundException
+     * @throws PlatformApplicationDisabledException
+     * @throws TooManyEntriesInBatchRequestException
+     * @throws ValidationException
+     * @throws SnsException
      */
     public function publishBatch(
         PublishBatchInput $input,
@@ -859,6 +1116,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Amazon SNS message data protection is no longer available to new customers. For more information and guidance on
      * alternatives, see Amazon SNS message data protection availability change. Adds or updates an inline policy document
      * that is stored in the specified Amazon SNS topic.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidSecurityException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function putDataProtectionPolicy(
         PutDataProtectionPolicyInput $input,
@@ -876,6 +1140,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Removes a statement from a topic's access control policy. To remove the ability to change topic permissions, you must
      * deny permissions to the AddPermission, RemovePermission, and SetTopicAttributes actions in your IAM policy.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function removePermission(RemovePermissionInput $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -890,6 +1160,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Sets the attributes for an endpoint for a device on one of the supported push notification services, such as GCM
      * (Firebase Cloud Messaging) and APNS. For more information, see Using Amazon SNS Mobile Push Notifications.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function setEndpointAttributes(
         SetEndpointAttributesInput $input,
@@ -909,6 +1185,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * GCM (Firebase Cloud Messaging). For more information, see Using Amazon SNS Mobile Push Notifications. For information
      * on configuring attributes for message delivery status, see Using Amazon SNS Application Attributes for Message
      * Delivery Status.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function setPlatformApplicationAttributes(
         SetPlatformApplicationAttributesInput $input,
@@ -929,6 +1211,12 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * MessageAttributes.entry.N parameter. For more information, see Publishing to a mobile phone in the Amazon SNS
      * Developer Guide. To use this operation, you must grant the Amazon SNS service principal (sns.amazonaws.com)
      * permission to perform the s3:ListBucket action.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ThrottledException
+     * @throws SnsException
      */
     public function setSMSAttributes(
         SetSMSAttributesInput $input,
@@ -945,6 +1233,14 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
 
     /**
      * Allows a subscription owner to set an attribute of the subscription to a new value.
+     *
+     * @throws AuthorizationErrorException
+     * @throws FilterPolicyLimitExceededException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws NotFoundException
+     * @throws ReplayLimitExceededException
+     * @throws SnsException
      */
     public function setSubscriptionAttributes(
         SetSubscriptionAttributesInput $input,
@@ -963,6 +1259,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * Allows a topic owner to set an attribute of the topic to a new value. To remove the ability to change topic
      * permissions, you must deny permissions to the AddPermission, RemovePermission, and SetTopicAttributes actions in your
      * IAM policy.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidSecurityException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function setTopicAttributes(SetTopicAttributesInput $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -979,6 +1282,16 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * topic are not in the same Amazon Web Services account, the endpoint owner must run the ConfirmSubscription action to
      * confirm the subscription. You call the ConfirmSubscription action with the token from the subscription response.
      * Confirmation tokens are valid for two days. This action is throttled at 100 transactions per second (TPS).
+     *
+     * @throws AuthorizationErrorException
+     * @throws FilterPolicyLimitExceededException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidSecurityException
+     * @throws NotFoundException
+     * @throws ReplayLimitExceededException
+     * @throws SubscriptionLimitExceededException
+     * @throws SnsException
      */
     public function subscribe(SubscribeInput $input, ?RequestOverrideConfig $overrides = null): SubscribeResponse
     {
@@ -997,6 +1310,15 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * case-sensitive. A new tag with a key identical to that of an existing tag overwrites the existing tag. Tagging
      * actions are limited to 10 TPS per Amazon Web Services account, per Amazon Web Services Region. If your application
      * requires a higher throughput, file a technical support request.
+     *
+     * @throws AuthorizationErrorException
+     * @throws ConcurrentAccessException
+     * @throws InvalidParameterException
+     * @throws ResourceNotFoundException
+     * @throws StaleTagException
+     * @throws TagLimitExceededException
+     * @throws TagPolicyException
+     * @throws SnsException
      */
     public function tagResource(
         TagResourceRequest $input,
@@ -1017,6 +1339,13 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * not require authentication and the requester is not the subscription owner, a final cancellation message is delivered
      * to the endpoint, so that the endpoint owner can easily resubscribe to the topic if the Unsubscribe request was
      * unintended. This action is throttled at 100 transactions per second (TPS).
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws InvalidSecurityException
+     * @throws NotFoundException
+     * @throws SnsException
      */
     public function unsubscribe(UnsubscribeInput $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -1031,6 +1360,15 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
     /**
      * Remove tags from the specified Amazon SNS topic. For an overview, see Amazon SNS Tags in the Amazon SNS Developer
      * Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws ConcurrentAccessException
+     * @throws InvalidParameterException
+     * @throws ResourceNotFoundException
+     * @throws StaleTagException
+     * @throws TagLimitExceededException
+     * @throws TagPolicyException
+     * @throws SnsException
      */
     public function untagResource(
         UntagResourceRequest $input,
@@ -1052,6 +1390,14 @@ final class SnsClient extends AbstractAwsClient implements SnsClientInterface
      * sender. While your Amazon Web Services account is in the SMS sandbox, you can use all of the features of Amazon SNS.
      * However, you can send SMS messages only to verified destination phone numbers. For more information, including how to
      * move out of the sandbox to send messages without restrictions, see SMS sandbox in the Amazon SNS Developer Guide.
+     *
+     * @throws AuthorizationErrorException
+     * @throws InternalErrorException
+     * @throws InvalidParameterException
+     * @throws ResourceNotFoundException
+     * @throws ThrottledException
+     * @throws VerificationException
+     * @throws SnsException
      */
     public function verifySMSSandboxPhoneNumber(
         VerifySMSSandboxPhoneNumberInput $input,

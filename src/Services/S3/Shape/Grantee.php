@@ -37,8 +37,6 @@ final class Grantee implements SerializableStructInterface
 
     /**
      * @param ?Type $type Type of grantee
-     * @param ?string $displayName 
-     * @param ?string $emailAddress 
      * @param ?string $iD The canonical user ID of the grantee.
      * @param ?string $uRI URI of the grantee group.
      */
@@ -80,8 +78,6 @@ final class Grantee implements SerializableStructInterface
 
     /**
      * Serialize the shape to the desired wire format.
-     *
-     * @return void
      */
     public function serialize(ShapeSerializerInterface $serializer, int $idx): void
     {
@@ -90,8 +86,6 @@ final class Grantee implements SerializableStructInterface
 
     /**
      * Serialize the shape members to the desired wire format.
-     *
-     * @return void
      */
     public function serializeMembers(ShapeSerializerInterface $serializer): void
     {

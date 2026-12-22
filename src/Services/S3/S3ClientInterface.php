@@ -10,6 +10,29 @@ declare(strict_types=1);
 namespace Aws\Services\S3;
 
 use Aws\Core\Client\AwsClientInterface;
+use Aws\Services\S3\Exception\AccessDeniedException;
+use Aws\Services\S3\Exception\AnnotationLimitExceededException;
+use Aws\Services\S3\Exception\AnnotationNameTooLongException;
+use Aws\Services\S3\Exception\BucketAlreadyExistsException;
+use Aws\Services\S3\Exception\BucketAlreadyOwnedByYouException;
+use Aws\Services\S3\Exception\EncryptionTypeMismatchException;
+use Aws\Services\S3\Exception\IdempotencyParameterMismatchException;
+use Aws\Services\S3\Exception\InvalidAnnotationNameException;
+use Aws\Services\S3\Exception\InvalidObjectStateException;
+use Aws\Services\S3\Exception\InvalidPrefixException;
+use Aws\Services\S3\Exception\InvalidRequestException;
+use Aws\Services\S3\Exception\InvalidWriteOffsetException;
+use Aws\Services\S3\Exception\NoSuchAnnotationException;
+use Aws\Services\S3\Exception\NoSuchBucketException;
+use Aws\Services\S3\Exception\NoSuchKeyException;
+use Aws\Services\S3\Exception\NoSuchPartException;
+use Aws\Services\S3\Exception\NoSuchUploadException;
+use Aws\Services\S3\Exception\NotFoundException;
+use Aws\Services\S3\Exception\ObjectAlreadyInActiveTierErrorException;
+use Aws\Services\S3\Exception\ObjectNotInActiveTierErrorException;
+use Aws\Services\S3\Exception\S3Exception;
+use Aws\Services\S3\Exception\TooManyPartsException;
+use Aws\Services\S3\Exception\UnsupportedMediaTypeException;
 use Aws\Services\S3\Input\AbortMultipartUploadRequest;
 use Aws\Services\S3\Input\CompleteMultipartUploadRequest;
 use Aws\Services\S3\Input\CopyObjectRequest;
@@ -198,6 +221,7 @@ use Aws\Services\S3\Output\SelectObjectContentOutput;
 use Aws\Services\S3\Output\UpdateObjectEncryptionResponse;
 use Aws\Services\S3\Output\UploadPartCopyOutput;
 use Aws\Services\S3\Output\UploadPartOutput;
+use Smithy\Client\Pagination\ItemPaginator;
 use Smithy\Client\Pagination\Paginator;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Waiter\WaiterConfig;
@@ -239,6 +263,9 @@ interface S3ClientInterface extends AwsClientInterface
      * AbortMultipartUpload: CreateMultipartUpload UploadPart CompleteMultipartUpload ListParts ListMultipartUploads You
      * must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws NoSuchUploadException
+     * @throws S3Exception
      */
     public function abortMultipartUpload(
         AbortMultipartUploadRequest $input,
@@ -296,6 +323,8 @@ interface S3ClientInterface extends AwsClientInterface
      * following operations are related to CompleteMultipartUpload: CreateMultipartUpload UploadPart AbortMultipartUpload
      * ListParts ListMultipartUploads You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function completeMultipartUpload(
         CompleteMultipartUploadRequest $input,
@@ -373,6 +402,9 @@ interface S3ClientInterface extends AwsClientInterface
      * you use the Amazon Web Services CLI or SDKs. The following operations are related to CopyObject: PutObject GetObject
      * You must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws ObjectNotInActiveTierErrorException
+     * @throws S3Exception
      */
     public function copyObject(CopyObjectRequest $input, ?RequestOverrideConfig $overrides = null): CopyObjectOutput;
 
@@ -433,6 +465,10 @@ interface S3ClientInterface extends AwsClientInterface
      * s3express-control.region-code.amazonaws.com. The following operations are related to CreateBucket: PutObject
      * DeleteBucket You must URL encode any signed header values that contain spaces. For example, if your header value is
      * my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws BucketAlreadyExistsException
+     * @throws BucketAlreadyOwnedByYouException
+     * @throws S3Exception
      */
     public function createBucket(
         CreateBucketRequest $input,
@@ -461,6 +497,8 @@ interface S3ClientInterface extends AwsClientInterface
      * The following examples show a trust policy and a permissions policy that you can adapt for your bucket and account.
      * You must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function createBucketMetadataConfiguration(
         CreateBucketMetadataConfigurationRequest $input,
@@ -485,6 +523,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteBucketMetadataTableConfiguration GetBucketMetadataTableConfiguration You must URL encode any signed header
      * values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you
      * must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function createBucketMetadataTableConfiguration(
         CreateBucketMetadataTableConfigurationRequest $input,
@@ -596,6 +636,8 @@ interface S3ClientInterface extends AwsClientInterface
      * CreateMultipartUpload: UploadPart CompleteMultipartUpload AbortMultipartUpload ListParts ListMultipartUploads You
      * must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function createMultipartUpload(
         CreateMultipartUploadRequest $input,
@@ -668,6 +710,9 @@ interface S3ClientInterface extends AwsClientInterface
      * HTTP Host header syntax is Bucket-name.s3express-zone-id.region-code.amazonaws.com. You must URL encode any signed
      * header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my,
      * you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws NoSuchBucketException
+     * @throws S3Exception
      */
     public function createSession(
         CreateSessionRequest $input,
@@ -692,6 +737,8 @@ interface S3ClientInterface extends AwsClientInterface
      * is s3express-control.region-code.amazonaws.com. The following operations are related to DeleteBucket: CreateBucket
      * DeleteObject You must URL encode any signed header values that contain spaces. For example, if your header value is
      * my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucket(DeleteBucketRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -705,6 +752,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteBucketAnalyticsConfiguration: GetBucketAnalyticsConfiguration ListBucketAnalyticsConfigurations
      * PutBucketAnalyticsConfiguration You must URL encode any signed header values that contain spaces. For example, if
      * your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketAnalyticsConfiguration(
         DeleteBucketAnalyticsConfigurationRequest $input,
@@ -718,6 +767,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Resource Sharing in the Amazon S3 User Guide. Related Resources PutBucketCors RESTOPTIONSobject You must URL encode
      * any signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces
      * after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketCors(DeleteBucketCorsRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -740,6 +791,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketEncryption GetBucketEncryption You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketEncryption(
         DeleteBucketEncryptionRequest $input,
@@ -761,6 +814,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketIntelligentTieringConfiguration ListBucketIntelligentTieringConfigurations You must URL encode any signed
      * header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my,
      * you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketIntelligentTieringConfiguration(
         DeleteBucketIntelligentTieringConfigurationRequest $input,
@@ -790,6 +845,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketInventoryConfiguration ListBucketInventoryConfigurations You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketInventoryConfiguration(
         DeleteBucketInventoryConfigurationRequest $input,
@@ -820,6 +877,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Lifecycle Actions. Related actions include: PutBucketLifecycleConfiguration GetBucketLifecycleConfiguration You must
      * URL encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing
      * two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketLifecycle(
         DeleteBucketLifecycleRequest $input,
@@ -838,6 +897,8 @@ interface S3ClientInterface extends AwsClientInterface
      * UpdateBucketMetadataInventoryTableConfiguration UpdateBucketMetadataJournalTableConfiguration You must URL encode any
      * signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces
      * after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketMetadataConfiguration(
         DeleteBucketMetadataConfigurationRequest $input,
@@ -861,6 +922,8 @@ interface S3ClientInterface extends AwsClientInterface
      * CreateBucketMetadataTableConfiguration GetBucketMetadataTableConfiguration You must URL encode any signed header
      * values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you
      * must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketMetadataTableConfiguration(
         DeleteBucketMetadataTableConfigurationRequest $input,
@@ -891,6 +954,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketMetricsConfiguration ListBucketMetricsConfigurations Monitoring Metrics with Amazon CloudWatch You must URL
      * encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two
      * spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketMetricsConfiguration(
         DeleteBucketMetricsConfigurationRequest $input,
@@ -904,6 +969,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Object Ownership. The following operations are related to DeleteBucketOwnershipControls: GetBucketOwnershipControls
      * PutBucketOwnershipControls You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketOwnershipControls(
         DeleteBucketOwnershipControlsRequest $input,
@@ -936,6 +1003,8 @@ interface S3ClientInterface extends AwsClientInterface
      * is s3express-control.region-code.amazonaws.com. The following operations are related to DeleteBucketPolicy
      * CreateBucket DeleteObject You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketPolicy(
         DeleteBucketPolicyRequest $input,
@@ -952,6 +1021,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteBucketReplication: PutBucketReplication GetBucketReplication You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketReplication(
         DeleteBucketReplicationRequest $input,
@@ -966,6 +1037,8 @@ interface S3ClientInterface extends AwsClientInterface
      * this permission to others. The following operations are related to DeleteBucketTagging: GetBucketTagging
      * PutBucketTagging You must URL encode any signed header values that contain spaces. For example, if your header value
      * is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketTagging(
         DeleteBucketTaggingRequest $input,
@@ -983,6 +1056,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Hosting Websites on Amazon S3. The following operations are related to DeleteBucketWebsite: GetBucketWebsite
      * PutBucketWebsite You must URL encode any signed header values that contain spaces. For example, if your header value
      * is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteBucketWebsite(
         DeleteBucketWebsiteRequest $input,
@@ -1035,6 +1110,8 @@ interface S3ClientInterface extends AwsClientInterface
      * your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
      * The If-Match header is supported for both general purpose and directory buckets. IfMatchLastModifiedTime and
      * IfMatchSize is only supported for directory buckets.
+     *
+     * @throws S3Exception
      */
     public function deleteObject(
         DeleteObjectRequest $input,
@@ -1051,6 +1128,10 @@ interface S3ClientInterface extends AwsClientInterface
      * Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express
      * One Zone (directory buckets). The following operations are related to DeleteObjectAnnotation: PutObjectAnnotation
      * GetObjectAnnotation ListObjectAnnotations
+     *
+     * @throws NoSuchBucketException
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function deleteObjectAnnotation(
         DeleteObjectAnnotationRequest $input,
@@ -1065,6 +1146,8 @@ interface S3ClientInterface extends AwsClientInterface
      * operations are related to DeleteObjectTagging: PutObjectTagging GetObjectTagging You must URL encode any signed
      * header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my,
      * you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteObjectTagging(
         DeleteObjectTaggingRequest $input,
@@ -1114,6 +1197,8 @@ interface S3ClientInterface extends AwsClientInterface
      * The following operations are related to DeleteObjects: CreateMultipartUpload UploadPart CompleteMultipartUpload
      * ListParts AbortMultipartUpload You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deleteObjects(
         DeleteObjectsRequest $input,
@@ -1130,6 +1215,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutPublicAccessBlock GetBucketPolicyStatus You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function deletePublicAccessBlock(
         DeletePublicAccessBlockRequest $input,
@@ -1140,6 +1227,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Returns the attribute-based access control (ABAC) property of the general purpose bucket. If ABAC is enabled on your
      * bucket, you can use tags on the bucket for access control. For more information, see Enabling ABAC in general purpose
      * buckets.
+     *
+     * @throws S3Exception
      */
     public function getBucketAbac(
         GetBucketAbacRequest $input,
@@ -1160,6 +1249,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Acceleration in the Amazon S3 User Guide. The following operations are related to GetBucketAccelerateConfiguration:
      * PutBucketAccelerateConfiguration You must URL encode any signed header values that contain spaces. For example, if
      * your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketAccelerateConfiguration(
         GetBucketAccelerateConfigurationRequest $input,
@@ -1180,6 +1271,8 @@ interface S3ClientInterface extends AwsClientInterface
      * ACLs in the Amazon S3 User Guide. You must URL encode any signed header values that contain spaces. For example, if
      * your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
      * The following operations are related to GetBucketAcl: ListObjects
+     *
+     * @throws S3Exception
      */
     public function getBucketAcl(
         GetBucketAclRequest $input,
@@ -1197,6 +1290,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteBucketAnalyticsConfiguration ListBucketAnalyticsConfigurations PutBucketAnalyticsConfiguration You must URL
      * encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two
      * spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketAnalyticsConfiguration(
         GetBucketAnalyticsConfigurationRequest $input,
@@ -1215,6 +1310,8 @@ interface S3ClientInterface extends AwsClientInterface
      * related to GetBucketCors: PutBucketCors DeleteBucketCors You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketCors(
         GetBucketCorsRequest $input,
@@ -1228,6 +1325,8 @@ interface S3ClientInterface extends AwsClientInterface
      * STANDARD. For more information, see Setting the default storage class for a bucket in the Amazon S3 User Guide. To
      * use this operation, you must have the s3:GetBucketDefaultStorageClass permission. The following operations are
      * related to GetBucketDefaultStorageClass: PutBucketDefaultStorageClass PutObject CopyObject CreateMultipartUpload
+     *
+     * @throws S3Exception
      */
     public function getBucketDefaultStorageClass(
         GetBucketDefaultStorageClassRequest $input,
@@ -1254,6 +1353,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketEncryption DeleteBucketEncryption You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketEncryption(
         GetBucketEncryptionRequest $input,
@@ -1275,6 +1376,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketIntelligentTieringConfiguration ListBucketIntelligentTieringConfigurations You must URL encode any signed
      * header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my,
      * you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketIntelligentTieringConfiguration(
         GetBucketIntelligentTieringConfigurationRequest $input,
@@ -1302,6 +1405,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketInventoryConfiguration: DeleteBucketInventoryConfiguration ListBucketInventoryConfigurations
      * PutBucketInventoryConfiguration You must URL encode any signed header values that contain spaces. For example, if
      * your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketInventoryConfiguration(
         GetBucketInventoryConfigurationRequest $input,
@@ -1338,6 +1443,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketLifecycle PutBucketLifecycle DeleteBucketLifecycle You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketLifecycleConfiguration(
         GetBucketLifecycleConfigurationRequest $input,
@@ -1361,6 +1468,8 @@ interface S3ClientInterface extends AwsClientInterface
      * The following operations are related to GetBucketLocation: GetObject CreateBucket You must URL encode any signed
      * header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my,
      * you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketLocation(
         GetBucketLocationRequest $input,
@@ -1372,6 +1481,8 @@ interface S3ClientInterface extends AwsClientInterface
      * users have to view and modify that status. The following operations are related to GetBucketLogging: CreateBucket
      * PutBucketLogging You must URL encode any signed header values that contain spaces. For example, if your header value
      * is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketLogging(
         GetBucketLoggingRequest $input,
@@ -1390,6 +1501,8 @@ interface S3ClientInterface extends AwsClientInterface
      * UpdateBucketMetadataInventoryTableConfiguration UpdateBucketMetadataJournalTableConfiguration You must URL encode any
      * signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces
      * after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketMetadataConfiguration(
         GetBucketMetadataConfigurationRequest $input,
@@ -1413,6 +1526,8 @@ interface S3ClientInterface extends AwsClientInterface
      * CreateBucketMetadataTableConfiguration DeleteBucketMetadataTableConfiguration You must URL encode any signed header
      * values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you
      * must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketMetadataTableConfiguration(
         GetBucketMetadataTableConfigurationRequest $input,
@@ -1443,6 +1558,8 @@ interface S3ClientInterface extends AwsClientInterface
      * ListBucketMetricsConfigurations Monitoring Metrics with Amazon CloudWatch You must URL encode any signed header
      * values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you
      * must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketMetricsConfiguration(
         GetBucketMetricsConfigurationRequest $input,
@@ -1463,6 +1580,8 @@ interface S3ClientInterface extends AwsClientInterface
      * bucket policies, see Using Bucket Policies. The following action is related to GetBucketNotification:
      * PutBucketNotification You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketNotificationConfiguration(
         GetBucketNotificationConfigurationRequest $input,
@@ -1480,6 +1599,8 @@ interface S3ClientInterface extends AwsClientInterface
      * related to GetBucketOwnershipControls: PutBucketOwnershipControls DeleteBucketOwnershipControls You must URL encode
      * any signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces
      * after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketOwnershipControls(
         GetBucketOwnershipControlsRequest $input,
@@ -1514,6 +1635,8 @@ interface S3ClientInterface extends AwsClientInterface
      * syntax is s3express-control.region-code.amazonaws.com. The following action is related to GetBucketPolicy: GetObject
      * You must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketPolicy(
         GetBucketPolicyRequest $input,
@@ -1528,6 +1651,8 @@ interface S3ClientInterface extends AwsClientInterface
      * related to GetBucketPolicyStatus: Using Amazon S3 Block Public Access GetPublicAccessBlock PutPublicAccessBlock
      * DeletePublicAccessBlock You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketPolicyStatus(
         GetBucketPolicyStatusRequest $input,
@@ -1545,6 +1670,8 @@ interface S3ClientInterface extends AwsClientInterface
      * codes The following operations are related to GetBucketReplication: PutBucketReplication DeleteBucketReplication You
      * must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketReplication(
         GetBucketReplicationRequest $input,
@@ -1557,6 +1684,8 @@ interface S3ClientInterface extends AwsClientInterface
      * following operations are related to GetBucketRequestPayment: ListObjects You must URL encode any signed header values
      * that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL
      * encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketRequestPayment(
         GetBucketRequestPaymentRequest $input,
@@ -1571,6 +1700,8 @@ interface S3ClientInterface extends AwsClientInterface
      * are related to GetBucketTagging: PutBucketTagging DeleteBucketTagging You must URL encode any signed header values
      * that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL
      * encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketTagging(
         GetBucketTaggingRequest $input,
@@ -1584,6 +1715,8 @@ interface S3ClientInterface extends AwsClientInterface
      * change the versioning state of the bucket. The following operations are related to GetBucketVersioning: GetObject
      * PutObject DeleteObject You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketVersioning(
         GetBucketVersioningRequest $input,
@@ -1599,6 +1732,8 @@ interface S3ClientInterface extends AwsClientInterface
      * permission. The following operations are related to GetBucketWebsite: DeleteBucketWebsite PutBucketWebsite You must
      * URL encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing
      * two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getBucketWebsite(
         GetBucketWebsiteRequest $input,
@@ -1668,6 +1803,10 @@ interface S3ClientInterface extends AwsClientInterface
      * syntax is Bucket-name.s3express-zone-id.region-code.amazonaws.com. The following operations are related to GetObject:
      * ListBuckets GetObjectAcl You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws InvalidObjectStateException
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function getObject(GetObjectRequest $input, ?RequestOverrideConfig $overrides = null): GetObjectOutput;
 
@@ -1683,6 +1822,9 @@ interface S3ClientInterface extends AwsClientInterface
      * GetObjectAcl: GetObject GetObjectAttributes DeleteObject PutObject You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function getObjectAcl(
         GetObjectAclRequest $input,
@@ -1696,6 +1838,11 @@ interface S3ClientInterface extends AwsClientInterface
      * Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express
      * One Zone (directory buckets). The following operations are related to GetObjectAnnotation: PutObjectAnnotation
      * ListObjectAnnotations DeleteObjectAnnotation
+     *
+     * @throws NoSuchAnnotationException
+     * @throws NoSuchBucketException
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function getObjectAnnotation(
         GetObjectAnnotationRequest $input,
@@ -1762,6 +1909,9 @@ interface S3ClientInterface extends AwsClientInterface
      * GetObjectTagging HeadObject ListParts You must URL encode any signed header values that contain spaces. For example,
      * if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function getObjectAttributes(
         GetObjectAttributesRequest $input,
@@ -1774,6 +1924,8 @@ interface S3ClientInterface extends AwsClientInterface
      * is related to GetObjectLegalHold: GetObjectAttributes You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getObjectLegalHold(
         GetObjectLegalHoldRequest $input,
@@ -1786,6 +1938,8 @@ interface S3ClientInterface extends AwsClientInterface
      * bucket. For more information, see Locking Objects. The following action is related to GetObjectLockConfiguration:
      * GetObjectAttributes You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getObjectLockConfiguration(
         GetObjectLockConfigurationRequest $input,
@@ -1798,6 +1952,8 @@ interface S3ClientInterface extends AwsClientInterface
      * is related to GetObjectRetention: GetObjectAttributes You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getObjectRetention(
         GetObjectRetentionRequest $input,
@@ -1815,6 +1971,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteObjectTagging GetObjectAttributes PutObjectTagging You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getObjectTagging(
         GetObjectTaggingRequest $input,
@@ -1829,6 +1987,8 @@ interface S3ClientInterface extends AwsClientInterface
      * is related to GetObjectTorrent: GetObject You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getObjectTorrent(
         GetObjectTorrentRequest $input,
@@ -1867,6 +2027,12 @@ interface S3ClientInterface extends AwsClientInterface
      * CompleteMultipartUpload AbortMultipartUpload ListParts ListMultipartUploads You must URL encode any signed header
      * values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you
      * must URL encode this value to my%20%20file.txt.
+     *
+     * @throws InvalidObjectStateException
+     * @throws NoSuchBucketException
+     * @throws NoSuchPartException
+     * @throws NoSuchUploadException
+     * @throws S3Exception
      */
     public function getPart(GetPartRequest $input, ?RequestOverrideConfig $overrides = null): GetPartOutput;
 
@@ -1884,6 +2050,8 @@ interface S3ClientInterface extends AwsClientInterface
      * to GetPublicAccessBlock: Using Amazon S3 Block Public Access PutPublicAccessBlock GetPublicAccessBlock
      * DeletePublicAccessBlock You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function getPublicAccessBlock(
         GetPublicAccessBlockRequest $input,
@@ -1922,6 +2090,9 @@ interface S3ClientInterface extends AwsClientInterface
      * directory buckets in Local Zones in the Amazon S3 User Guide. You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws NotFoundException
+     * @throws S3Exception
      */
     public function headBucket(HeadBucketRequest $input, ?RequestOverrideConfig $overrides = null): HeadBucketOutput;
 
@@ -2012,6 +2183,9 @@ interface S3ClientInterface extends AwsClientInterface
      * HeadObject: GetObject GetObjectAttributes You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws NotFoundException
+     * @throws S3Exception
      */
     public function headObject(HeadObjectRequest $input, ?RequestOverrideConfig $overrides = null): HeadObjectOutput;
 
@@ -2064,6 +2238,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteBucketAnalyticsConfiguration PutBucketAnalyticsConfiguration You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listBucketAnalyticsConfigurations(
         ListBucketAnalyticsConfigurationsRequest $input,
@@ -2085,6 +2261,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketIntelligentTieringConfiguration GetBucketIntelligentTieringConfiguration You must URL encode any signed
      * header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my,
      * you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listBucketIntelligentTieringConfigurations(
         ListBucketIntelligentTieringConfigurationsRequest $input,
@@ -2117,6 +2295,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteBucketInventoryConfiguration PutBucketInventoryConfiguration You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listBucketInventoryConfigurations(
         ListBucketInventoryConfigurationsRequest $input,
@@ -2152,6 +2332,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketMetricsConfiguration DeleteBucketMetricsConfiguration You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listBucketMetricsConfigurations(
         ListBucketMetricsConfigurationsRequest $input,
@@ -2169,6 +2351,8 @@ interface S3ClientInterface extends AwsClientInterface
      * purpose bucket quota greater than 10,000. You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listBuckets(
         ?ListBucketsRequest $input = null,
@@ -2178,9 +2362,9 @@ interface S3ClientInterface extends AwsClientInterface
     /**
      * Create a paginator for {@see self::listBuckets()}.
      *
-     * @return Paginator<ListBucketsOutput>
+     * @return ItemPaginator<ListBucketsOutput>
      */
-    public function listBucketsPaginated(?ListBucketsRequest $input = null): Paginator;
+    public function listBucketsPaginated(?ListBucketsRequest $input = null): ItemPaginator;
 
     /**
      * Returns a list of all Amazon S3 directory buckets owned by the authenticated sender of the request. For more
@@ -2198,6 +2382,8 @@ interface S3ClientInterface extends AwsClientInterface
      * s3express-control.region.amazonaws.com. The BucketRegion response element is not part of the ListDirectoryBuckets
      * Response Syntax. You must URL encode any signed header values that contain spaces. For example, if your header value
      * is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listDirectoryBuckets(
         ?ListDirectoryBucketsRequest $input = null,
@@ -2207,9 +2393,9 @@ interface S3ClientInterface extends AwsClientInterface
     /**
      * Create a paginator for {@see self::listDirectoryBuckets()}.
      *
-     * @return Paginator<ListDirectoryBucketsOutput>
+     * @return ItemPaginator<ListDirectoryBucketsOutput>
      */
-    public function listDirectoryBucketsPaginated(?ListDirectoryBucketsRequest $input = null): Paginator;
+    public function listDirectoryBucketsPaginated(?ListDirectoryBucketsRequest $input = null): ItemPaginator;
 
     /**
      * This operation lists in-progress multipart uploads in a bucket. An in-progress multipart upload is a multipart upload
@@ -2254,6 +2440,8 @@ interface S3ClientInterface extends AwsClientInterface
      * ListMultipartUploads: CreateMultipartUpload UploadPart CompleteMultipartUpload ListParts AbortMultipartUpload You
      * must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listMultipartUploads(
         ListMultipartUploadsRequest $input,
@@ -2267,6 +2455,11 @@ interface S3ClientInterface extends AwsClientInterface
      * Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone
      * (directory buckets). The following operations are related to ListObjectAnnotations: PutObjectAnnotation
      * GetObjectAnnotation DeleteObjectAnnotation
+     *
+     * @throws InvalidPrefixException
+     * @throws NoSuchBucketException
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function listObjectAnnotations(
         ListObjectAnnotationsRequest $input,
@@ -2276,9 +2469,9 @@ interface S3ClientInterface extends AwsClientInterface
     /**
      * Create a paginator for {@see self::listObjectAnnotations()}.
      *
-     * @return Paginator<ListObjectAnnotationsOutput>
+     * @return ItemPaginator<ListObjectAnnotationsOutput>
      */
-    public function listObjectAnnotationsPaginated(ListObjectAnnotationsRequest $input): Paginator;
+    public function listObjectAnnotationsPaginated(ListObjectAnnotationsRequest $input): ItemPaginator;
 
     /**
      * This operation is not supported for directory buckets. Returns metadata about all versions of the objects in a
@@ -2289,6 +2482,8 @@ interface S3ClientInterface extends AwsClientInterface
      * the bucket. The following operations are related to ListObjectVersions: ListObjectsV2 GetObject PutObject
      * DeleteObject You must URL encode any signed header values that contain spaces. For example, if your header value is
      * my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listObjectVersions(
         ListObjectVersionsRequest $input,
@@ -2304,6 +2499,9 @@ interface S3ClientInterface extends AwsClientInterface
      * The following operations are related to ListObjects: ListObjectsV2 GetObject PutObject CreateBucket ListBuckets You
      * must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws NoSuchBucketException
+     * @throws S3Exception
      */
     public function listObjects(ListObjectsRequest $input, ?RequestOverrideConfig $overrides = null): ListObjectsOutput;
 
@@ -2341,6 +2539,9 @@ interface S3ClientInterface extends AwsClientInterface
      * ListObjectsV2: GetObject PutObject CreateBucket You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws NoSuchBucketException
+     * @throws S3Exception
      */
     public function listObjectsV2(
         ListObjectsV2Request $input,
@@ -2385,15 +2586,17 @@ interface S3ClientInterface extends AwsClientInterface
      * AbortMultipartUpload GetObjectAttributes ListMultipartUploads You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function listParts(ListPartsRequest $input, ?RequestOverrideConfig $overrides = null): ListPartsOutput;
 
     /**
      * Create a paginator for {@see self::listParts()}.
      *
-     * @return Paginator<ListPartsOutput>
+     * @return ItemPaginator<ListPartsOutput>
      */
-    public function listPartsPaginated(ListPartsRequest $input): Paginator;
+    public function listPartsPaginated(ListPartsRequest $input): ItemPaginator;
 
     /**
      * Sets the attribute-based access control (ABAC) property of the general purpose bucket. You must have s3:PutBucketABAC
@@ -2401,6 +2604,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Additionally, when ABAC is enabled, you must use the TagResource and UntagResource actions to manage tags on your
      * buckets. You can nolonger use the PutBucketTagging and DeleteBucketTagging actions to tag your bucket. For more
      * information, see Enabling ABAC in general purpose buckets.
+     *
+     * @throws S3Exception
      */
     public function putBucketAbac(PutBucketAbacRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2419,6 +2624,8 @@ interface S3ClientInterface extends AwsClientInterface
      * following operations are related to PutBucketAccelerateConfiguration: GetBucketAccelerateConfiguration CreateBucket
      * You must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketAccelerateConfiguration(
         PutBucketAccelerateConfigurationRequest $input,
@@ -2473,6 +2680,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketAcl: CreateBucket DeleteBucket GetObjectAcl You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketAcl(PutBucketAclRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2498,6 +2707,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketAnalyticsConfiguration DeleteBucketAnalyticsConfiguration ListBucketAnalyticsConfigurations You must URL
      * encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two
      * spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketAnalyticsConfiguration(
         PutBucketAnalyticsConfigurationRequest $input,
@@ -2523,6 +2734,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Amazon S3 User Guide. The following operations are related to PutBucketCors: GetBucketCors DeleteBucketCors
      * RESTOPTIONSobject You must URL encode any signed header values that contain spaces. For example, if your header value
      * is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketCors(PutBucketCorsRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2536,6 +2749,8 @@ interface S3ClientInterface extends AwsClientInterface
      * To revert the bucket to its original default, set the storage class to STANDARD. To use this operation, you must have
      * the s3:PutBucketDefaultStorageClass permission. The following operations are related to PutBucketDefaultStorageClass:
      * GetBucketDefaultStorageClass PutObject CopyObject CreateMultipartUpload
+     *
+     * @throws S3Exception
      */
     public function putBucketDefaultStorageClass(
         PutBucketDefaultStorageClassRequest $input,
@@ -2589,6 +2804,8 @@ interface S3ClientInterface extends AwsClientInterface
      * following operations are related to PutBucketEncryption: GetBucketEncryption DeleteBucketEncryption You must URL
      * encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two
      * spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketEncryption(
         PutBucketEncryptionRequest $input,
@@ -2617,6 +2834,8 @@ interface S3ClientInterface extends AwsClientInterface
      * s3:PutIntelligentTieringConfiguration bucket permission to set the configuration on the bucket. You must URL encode
      * any signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces
      * after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketIntelligentTieringConfiguration(
         PutBucketIntelligentTieringConfigurationRequest $input,
@@ -2663,6 +2882,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketInventoryConfiguration DeleteBucketInventoryConfiguration ListBucketInventoryConfigurations You must URL
      * encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two
      * spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketInventoryConfiguration(
         PutBucketInventoryConfigurationRequest $input,
@@ -2714,6 +2935,8 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketLifecycleConfiguration: GetBucketLifecycleConfiguration DeleteBucketLifecycle You must URL encode any signed
      * header values that contain spaces. For example, if your header value is my file.txt, containing two spaces after my,
      * you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketLifecycleConfiguration(
         PutBucketLifecycleConfigurationRequest $input,
@@ -2745,6 +2968,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketLogging. The following operations are related to PutBucketLogging: PutObject DeleteBucket CreateBucket
      * GetBucketLogging You must URL encode any signed header values that contain spaces. For example, if your header value
      * is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketLogging(PutBucketLoggingRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2776,6 +3001,8 @@ interface S3ClientInterface extends AwsClientInterface
      * 1,000-configuration limit. HTTP Status Code: HTTP 400 Bad Request You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketMetricsConfiguration(
         PutBucketMetricsConfigurationRequest $input,
@@ -2807,6 +3034,8 @@ interface S3ClientInterface extends AwsClientInterface
      * sent to the topic. The following action is related to PutBucketNotificationConfiguration:
      * GetBucketNotificationConfiguration You must URL encode any signed header values that contain spaces. For example, if
      * your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketNotificationConfiguration(
         PutBucketNotificationConfigurationRequest $input,
@@ -2820,6 +3049,8 @@ interface S3ClientInterface extends AwsClientInterface
      * object ownership. The following operations are related to PutBucketOwnershipControls: GetBucketOwnershipControls
      * DeleteBucketOwnershipControls You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketOwnershipControls(
         PutBucketOwnershipControlsRequest $input,
@@ -2854,6 +3085,8 @@ interface S3ClientInterface extends AwsClientInterface
      * syntax is s3express-control.region-code.amazonaws.com. The following operations are related to PutBucketPolicy:
      * CreateBucket DeleteBucket You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketPolicy(PutBucketPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2885,6 +3118,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketReplication DeleteBucketReplication You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketReplication(
         PutBucketReplicationRequest $input,
@@ -2898,6 +3133,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Requester Pays Buckets. The following operations are related to PutBucketRequestPayment: CreateBucket
      * GetBucketRequestPayment You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketRequestPayment(
         PutBucketRequestPaymentRequest $input,
@@ -2926,6 +3163,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketTagging DeleteBucketTagging You must URL encode any signed header values that contain spaces. For example,
      * if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketTagging(PutBucketTaggingRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2949,6 +3188,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Versioning. The following operations are related to PutBucketVersioning: CreateBucket DeleteBucket
      * GetBucketVersioning You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketVersioning(
         PutBucketVersioningRequest $input,
@@ -2974,6 +3215,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Configuring an Object Redirect in the Amazon S3 User Guide. The maximum request length is limited to 128 KB. You must
      * URL encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing
      * two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putBucketWebsite(PutBucketWebsiteRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -3033,6 +3276,12 @@ interface S3ClientInterface extends AwsClientInterface
      * more information about related Amazon S3 APIs, see the following: CopyObject DeleteObject You must URL encode any
      * signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces
      * after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws EncryptionTypeMismatchException
+     * @throws InvalidRequestException
+     * @throws InvalidWriteOffsetException
+     * @throws TooManyPartsException
+     * @throws S3Exception
      */
     public function putObject(PutObjectRequest $input, ?RequestOverrideConfig $overrides = null): PutObjectOutput;
 
@@ -3084,6 +3333,9 @@ interface S3ClientInterface extends AwsClientInterface
      * set the ACL of a different version, use the versionId subresource. The following operations are related to
      * PutObjectAcl: CopyObject GetObject You must URL encode any signed header values that contain spaces. For example, if
      * your header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function putObjectAcl(
         PutObjectAclRequest $input,
@@ -3101,6 +3353,15 @@ interface S3ClientInterface extends AwsClientInterface
      * Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory
      * buckets). The following operations are related to PutObjectAnnotation: GetObjectAnnotation ListObjectAnnotations
      * DeleteObjectAnnotation
+     *
+     * @throws AnnotationLimitExceededException
+     * @throws AnnotationNameTooLongException
+     * @throws InvalidAnnotationNameException
+     * @throws InvalidRequestException
+     * @throws NoSuchBucketException
+     * @throws NoSuchKeyException
+     * @throws UnsupportedMediaTypeException
+     * @throws S3Exception
      */
     public function putObjectAnnotation(
         PutObjectAnnotationRequest $input,
@@ -3112,6 +3373,8 @@ interface S3ClientInterface extends AwsClientInterface
      * For more information, see Locking Objects. This functionality is not supported for Amazon S3 on Outposts. You must
      * URL encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing
      * two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putObjectLegalHold(
         PutObjectLegalHoldRequest $input,
@@ -3126,6 +3389,8 @@ interface S3ClientInterface extends AwsClientInterface
      * Years at the same time. You can enable Object Lock for new or existing buckets. For more information, see Configuring
      * Object Lock. You must URL encode any signed header values that contain spaces. For example, if your header value is
      * my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putObjectLockConfiguration(
         PutObjectLockConfigurationRequest $input,
@@ -3139,6 +3404,8 @@ interface S3ClientInterface extends AwsClientInterface
      * s3:BypassGovernanceRetention permission. This functionality is not supported for Amazon S3 on Outposts. You must URL
      * encode any signed header values that contain spaces. For example, if your header value is my file.txt, containing two
      * spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putObjectRetention(
         PutObjectRetentionRequest $input,
@@ -3161,6 +3428,8 @@ interface S3ClientInterface extends AwsClientInterface
      * provided tag to the object. The following operations are related to PutObjectTagging: GetObjectTagging
      * DeleteObjectTagging You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putObjectTagging(
         PutObjectTaggingRequest $input,
@@ -3180,6 +3449,8 @@ interface S3ClientInterface extends AwsClientInterface
      * GetBucketPolicyStatus Using Amazon S3 Block Public Access You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function putPublicAccessBlock(
         PutPublicAccessBlockRequest $input,
@@ -3209,6 +3480,9 @@ interface S3ClientInterface extends AwsClientInterface
      * Bucket-name.s3express-zone-id.region-code.amazonaws.com. You must URL encode any signed header values that contain
      * spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode this
      * value to my%20%20file.txt.
+     *
+     * @throws IdempotencyParameterMismatchException
+     * @throws S3Exception
      */
     public function renameObject(
         RenameObjectRequest $input,
@@ -3274,6 +3548,9 @@ interface S3ClientInterface extends AwsClientInterface
      * PutBucketLifecycleConfiguration GetBucketNotificationConfiguration You must URL encode any signed header values that
      * contain spaces. For example, if your header value is my file.txt, containing two spaces after my, you must URL encode
      * this value to my%20%20file.txt.
+     *
+     * @throws ObjectAlreadyInActiveTierErrorException
+     * @throws S3Exception
      */
     public function restoreObject(
         RestoreObjectRequest $input,
@@ -3315,6 +3592,8 @@ interface S3ClientInterface extends AwsClientInterface
      * to SelectObjectContent: GetObject GetBucketLifecycleConfiguration PutBucketLifecycleConfiguration You must URL encode
      * any signed header values that contain spaces. For example, if your header value is my file.txt, containing two spaces
      * after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function selectObjectContent(
         SelectObjectContentRequest $input,
@@ -3332,6 +3611,8 @@ interface S3ClientInterface extends AwsClientInterface
      * bucket. The following examples show a trust policy and a permissions policy that you can adapt for your bucket and
      * account. The following operations are related to UpdateBucketMetadataAnnotationTableConfiguration:
      * CreateBucketMetadataConfiguration GetBucketMetadataConfiguration
+     *
+     * @throws S3Exception
      */
     public function updateBucketMetadataAnnotationTableConfiguration(
         UpdateBucketMetadataAnnotationTableConfigurationRequest $input,
@@ -3352,6 +3633,8 @@ interface S3ClientInterface extends AwsClientInterface
      * UpdateBucketMetadataJournalTableConfiguration You must URL encode any signed header values that contain spaces. For
      * example, if your header value is my file.txt, containing two spaces after my, you must URL encode this value to
      * my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function updateBucketMetadataInventoryTableConfiguration(
         UpdateBucketMetadataInventoryTableConfigurationRequest $input,
@@ -3367,6 +3650,8 @@ interface S3ClientInterface extends AwsClientInterface
      * DeleteBucketMetadataConfiguration GetBucketMetadataConfiguration UpdateBucketMetadataInventoryTableConfiguration You
      * must URL encode any signed header values that contain spaces. For example, if your header value is my file.txt,
      * containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function updateBucketMetadataJournalTableConfiguration(
         UpdateBucketMetadataJournalTableConfigurationRequest $input,
@@ -3424,6 +3709,11 @@ interface S3ClientInterface extends AwsClientInterface
      * first remove the Object Lock status on the object before you issue your UpdateObjectEncryption request. You can't use
      * the UpdateObjectEncryption operation with objects that have an Object Lock compliance mode retention period applied
      * to them.
+     *
+     * @throws AccessDeniedException
+     * @throws InvalidRequestException
+     * @throws NoSuchKeyException
+     * @throws S3Exception
      */
     public function updateObjectEncryption(
         UpdateObjectEncryptionRequest $input,
@@ -3498,6 +3788,8 @@ interface S3ClientInterface extends AwsClientInterface
      * related to UploadPart: CreateMultipartUpload CompleteMultipartUpload AbortMultipartUpload ListParts
      * ListMultipartUploads You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function uploadPart(UploadPartRequest $input, ?RequestOverrideConfig $overrides = null): UploadPartOutput;
 
@@ -3567,6 +3859,8 @@ interface S3ClientInterface extends AwsClientInterface
      * UploadPartCopy: CreateMultipartUpload UploadPart CompleteMultipartUpload AbortMultipartUpload ListParts
      * ListMultipartUploads You must URL encode any signed header values that contain spaces. For example, if your header
      * value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function uploadPartCopy(
         UploadPartCopyRequest $input,
@@ -3598,6 +3892,8 @@ interface S3ClientInterface extends AwsClientInterface
      * and ZIP. For information on how to view and use these functions, see Using Amazon Web Services built Lambda functions
      * in the Amazon S3 User Guide. You must URL encode any signed header values that contain spaces. For example, if your
      * header value is my file.txt, containing two spaces after my, you must URL encode this value to my%20%20file.txt.
+     *
+     * @throws S3Exception
      */
     public function writeGetObjectResponse(
         WriteGetObjectResponseRequest $input,

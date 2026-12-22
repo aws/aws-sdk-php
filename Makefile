@@ -5,7 +5,7 @@ MODELS_DIR ?= ../aws-models
 FRESH ?=
 PREVIEW_SERVICES ?= s3:S3 sts:Sts lambda:Lambda ec2:Ec2 sso:Sso sso-oidc:SsoOidc sns:Sns sesv2:Sesv2 iam:Iam sqs:Sqs
 # Hand-written files in src/Services/<name>/ that regeneration keeps.
-SERVICE_KEEP_FILES ?= composer.json LICENSE NOTICE
+SERVICE_KEEP_FILES ?= composer.json LICENSE NOTICE CHANGELOG.md
 
 .DEFAULT_GOAL := help
 

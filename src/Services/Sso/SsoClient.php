@@ -11,6 +11,11 @@ namespace Aws\Services\Sso;
 
 use Aws\Core\Client\AbstractAwsClient;
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Services\Sso\Exception\InvalidRequestException;
+use Aws\Services\Sso\Exception\ResourceNotFoundException;
+use Aws\Services\Sso\Exception\SsoException;
+use Aws\Services\Sso\Exception\TooManyRequestsException;
+use Aws\Services\Sso\Exception\UnauthorizedException;
 use Aws\Services\Sso\Input\GetRoleCredentialsRequest;
 use Aws\Services\Sso\Input\ListAccountRolesRequest;
 use Aws\Services\Sso\Input\ListAccountsRequest;
@@ -22,7 +27,7 @@ use Aws\Services\Sso\Operation\LogoutOperation;
 use Aws\Services\Sso\Output\GetRoleCredentialsResponse;
 use Aws\Services\Sso\Output\ListAccountRolesResponse;
 use Aws\Services\Sso\Output\ListAccountsResponse;
-use Smithy\Client\Pagination\Paginator;
+use Smithy\Client\Pagination\ItemPaginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Core\Unit;
@@ -61,6 +66,12 @@ final class SsoClient extends AbstractAwsClient implements SsoClientInterface
 
     /**
      * Returns the STS short-term credentials for a given role name that is assigned to the user.
+     *
+     * @throws InvalidRequestException
+     * @throws ResourceNotFoundException
+     * @throws TooManyRequestsException
+     * @throws UnauthorizedException
+     * @throws SsoException
      */
     public function getRoleCredentials(
         GetRoleCredentialsRequest $input,
@@ -77,6 +88,12 @@ final class SsoClient extends AbstractAwsClient implements SsoClientInterface
 
     /**
      * Lists all roles that are assigned to the user for a given AWS account.
+     *
+     * @throws InvalidRequestException
+     * @throws ResourceNotFoundException
+     * @throws TooManyRequestsException
+     * @throws UnauthorizedException
+     * @throws SsoException
      */
     public function listAccountRoles(
         ListAccountRolesRequest $input,
@@ -94,11 +111,11 @@ final class SsoClient extends AbstractAwsClient implements SsoClientInterface
     /**
      * Create a paginator for {@see self::listAccountRoles()}.
      *
-     * @return Paginator<ListAccountRolesResponse>
+     * @return ItemPaginator<ListAccountRolesResponse>
      */
-    public function listAccountRolesPaginated(ListAccountRolesRequest $input): Paginator
+    public function listAccountRolesPaginated(ListAccountRolesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListAccountRolesOperation::instance(),
             $input,
             ListAccountRolesResponse::class
@@ -109,6 +126,12 @@ final class SsoClient extends AbstractAwsClient implements SsoClientInterface
      * Lists all AWS accounts assigned to the user. These AWS accounts are assigned by the administrator of the account. For
      * more information, see Assign User Access in the IAM Identity Center User Guide. This operation returns a paginated
      * response.
+     *
+     * @throws InvalidRequestException
+     * @throws ResourceNotFoundException
+     * @throws TooManyRequestsException
+     * @throws UnauthorizedException
+     * @throws SsoException
      */
     public function listAccounts(
         ListAccountsRequest $input,
@@ -126,11 +149,11 @@ final class SsoClient extends AbstractAwsClient implements SsoClientInterface
     /**
      * Create a paginator for {@see self::listAccounts()}.
      *
-     * @return Paginator<ListAccountsResponse>
+     * @return ItemPaginator<ListAccountsResponse>
      */
-    public function listAccountsPaginated(ListAccountsRequest $input): Paginator
+    public function listAccountsPaginated(ListAccountsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListAccountsOperation::instance(),
             $input,
             ListAccountsResponse::class
@@ -146,6 +169,11 @@ final class SsoClient extends AbstractAwsClient implements SsoClientInterface
      * the client. After user logout, any existing IAM role sessions that were created by using IAM Identity Center
      * permission sets continue based on the duration configured in the permission set. For more information, see User
      * authentications in the IAM Identity Center User Guide.
+     *
+     * @throws InvalidRequestException
+     * @throws TooManyRequestsException
+     * @throws UnauthorizedException
+     * @throws SsoException
      */
     public function logout(LogoutRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {

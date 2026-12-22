@@ -11,6 +11,65 @@ namespace Aws\Services\Lambda;
 
 use Aws\Core\Client\AbstractAwsClient;
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Services\Lambda\Exception\AliasLimitExceededException;
+use Aws\Services\Lambda\Exception\CallbackTimeoutException;
+use Aws\Services\Lambda\Exception\CapacityProviderLimitExceededException;
+use Aws\Services\Lambda\Exception\CodeArtifactUserDeletedException;
+use Aws\Services\Lambda\Exception\CodeArtifactUserFailedException;
+use Aws\Services\Lambda\Exception\CodeArtifactUserPendingException;
+use Aws\Services\Lambda\Exception\CodeSigningConfigNotFoundException;
+use Aws\Services\Lambda\Exception\CodeStorageExceededException;
+use Aws\Services\Lambda\Exception\CodeVerificationFailedException;
+use Aws\Services\Lambda\Exception\DurableExecutionAlreadyStartedException;
+use Aws\Services\Lambda\Exception\EC2AccessDeniedException;
+use Aws\Services\Lambda\Exception\EC2ThrottledException;
+use Aws\Services\Lambda\Exception\EC2UnexpectedException;
+use Aws\Services\Lambda\Exception\EFSIOException;
+use Aws\Services\Lambda\Exception\EFSMountConnectivityException;
+use Aws\Services\Lambda\Exception\EFSMountFailureException;
+use Aws\Services\Lambda\Exception\EFSMountTimeoutException;
+use Aws\Services\Lambda\Exception\ENILimitReachedException;
+use Aws\Services\Lambda\Exception\ENINotReadyException;
+use Aws\Services\Lambda\Exception\FunctionVersionsPerCapacityProviderLimitExceededException;
+use Aws\Services\Lambda\Exception\InvalidCodeSignatureException;
+use Aws\Services\Lambda\Exception\InvalidParameterValueException;
+use Aws\Services\Lambda\Exception\InvalidRequestContentException;
+use Aws\Services\Lambda\Exception\InvalidRuntimeException;
+use Aws\Services\Lambda\Exception\InvalidSecurityGroupIDException;
+use Aws\Services\Lambda\Exception\InvalidSubnetIDException;
+use Aws\Services\Lambda\Exception\InvalidZipFileException;
+use Aws\Services\Lambda\Exception\KMSAccessDeniedException;
+use Aws\Services\Lambda\Exception\KMSDisabledException;
+use Aws\Services\Lambda\Exception\KMSInvalidStateException;
+use Aws\Services\Lambda\Exception\KMSNotFoundException;
+use Aws\Services\Lambda\Exception\LambdaException;
+use Aws\Services\Lambda\Exception\ModeNotSupportedException;
+use Aws\Services\Lambda\Exception\NoPublishedVersionException;
+use Aws\Services\Lambda\Exception\PolicyLengthExceededException;
+use Aws\Services\Lambda\Exception\PreconditionFailedException;
+use Aws\Services\Lambda\Exception\ProvisionedConcurrencyConfigNotFoundException;
+use Aws\Services\Lambda\Exception\PublicPolicyException;
+use Aws\Services\Lambda\Exception\RecursiveInvocationException;
+use Aws\Services\Lambda\Exception\RequestTooLargeException;
+use Aws\Services\Lambda\Exception\ResourceConflictException;
+use Aws\Services\Lambda\Exception\ResourceInUseException;
+use Aws\Services\Lambda\Exception\ResourceNotFoundException;
+use Aws\Services\Lambda\Exception\ResourceNotReadyException;
+use Aws\Services\Lambda\Exception\RuntimeAliasDeletedException;
+use Aws\Services\Lambda\Exception\RuntimeVersionDeletedException;
+use Aws\Services\Lambda\Exception\S3FilesMountConnectivityException;
+use Aws\Services\Lambda\Exception\S3FilesMountFailureException;
+use Aws\Services\Lambda\Exception\S3FilesMountTimeoutException;
+use Aws\Services\Lambda\Exception\SerializedRequestEntityTooLargeException;
+use Aws\Services\Lambda\Exception\ServiceException;
+use Aws\Services\Lambda\Exception\ServiceQuotaExceededException;
+use Aws\Services\Lambda\Exception\SnapStartException;
+use Aws\Services\Lambda\Exception\SnapStartNotReadyException;
+use Aws\Services\Lambda\Exception\SnapStartRegenerationFailureException;
+use Aws\Services\Lambda\Exception\SnapStartTimeoutException;
+use Aws\Services\Lambda\Exception\SubnetIPAddressLimitReachedException;
+use Aws\Services\Lambda\Exception\TooManyRequestsException;
+use Aws\Services\Lambda\Exception\UnsupportedMediaTypeException;
 use Aws\Services\Lambda\Input\AddLayerVersionPermissionRequest;
 use Aws\Services\Lambda\Input\AddPermissionRequest;
 use Aws\Services\Lambda\Input\CancelDurableExecutionJobRequest;
@@ -284,7 +343,7 @@ use Aws\Services\Lambda\Output\UpdateCapacityProviderResponse;
 use Aws\Services\Lambda\Output\UpdateCodeSigningConfigResponse;
 use Aws\Services\Lambda\Output\UpdateFunctionUrlConfigResponse;
 use Aws\Services\Lambda\Output\UpdateLayerResponse;
-use Smithy\Client\Pagination\Paginator;
+use Smithy\Client\Pagination\ItemPaginator;
 use Smithy\Client\Plugin\PluginCollection;
 use Smithy\Client\RequestOverrideConfig;
 use Smithy\Client\Waiter\WaiterConfig;
@@ -349,6 +408,15 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all
      * Amazon Web Services accounts. To revoke permission, call RemoveLayerVersionPermission with the statement ID that you
      * specified when you added it.
+     *
+     * @throws InvalidParameterValueException
+     * @throws PolicyLengthExceededException
+     * @throws PreconditionFailedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function addLayerVersionPermission(
         AddLayerVersionPermissionRequest $input,
@@ -375,6 +443,16 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * other accounts could potentially configure resources in their account to invoke your Lambda function. This operation
      * adds a statement to a resource-based permissions policy for the function. For more information about function
      * policies, see Using resource-based policies for Lambda.
+     *
+     * @throws InvalidParameterValueException
+     * @throws PolicyLengthExceededException
+     * @throws PreconditionFailedException
+     * @throws PublicPolicyException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function addPermission(
         AddPermissionRequest $input,
@@ -395,6 +473,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * already stopped stay stopped. If the job status is already CANCELLING or CANCELLED, this operation returns a
      * successful response with the current status. If the job already finished with the status COMPLETED, FAILED, or
      * TIMED_OUT, this operation returns a ResourceConflictException. For more information, see Cancelling a job.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function cancelDurableExecutionJob(
         CancelDurableExecutionJobRequest $input,
@@ -415,6 +500,15 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * directly as the SDK handles checkpointing automatically. Each checkpoint operation consumes the current checkpoint
      * token and returns a new one for the next checkpoint. This ensures that checkpoints are applied in the correct order
      * and prevents duplicate or out-of-order state updates.
+     *
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function checkpointDurableExecution(
         CheckpointDurableExecutionRequest $input,
@@ -434,6 +528,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * you can update to invoke a different version. You can also map an alias to split invocation requests between two
      * versions. Use the RoutingConfig parameter to specify a second version and the percentage of invocation requests that
      * it receives.
+     *
+     * @throws AliasLimitExceededException
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function createAlias(CreateAliasRequest $input, ?RequestOverrideConfig $overrides = null): AliasConfiguration
     {
@@ -447,6 +549,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Creates a capacity provider that manages compute resources for Lambda Event Functions
+     *
+     * @throws CapacityProviderLimitExceededException
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function createCapacityProvider(
         CreateCapacityProviderRequest $input,
@@ -464,6 +573,10 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Creates a code signing configuration. A code signing configuration defines a list of allowed signing profiles and
      * defines the code-signing validation policy (action to be taken if deployment validation checks fail).
+     *
+     * @throws InvalidParameterValueException
+     * @throws ServiceException
+     * @throws LambdaException
      */
     public function createCodeSigningConfig(
         CreateCodeSigningConfigRequest $input,
@@ -493,6 +606,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * concurrently. For information about which configuration parameters apply to each event source, see the following
      * topics. Amazon DynamoDB Streams Amazon Kinesis Amazon SQS Amazon MQ and RabbitMQ Amazon MSK Apache Kafka Amazon
      * DocumentDB
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function createEventSourceMapping(
         CreateEventSourceMappingRequest $input,
@@ -538,6 +658,18 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * directly, use Invoke. To invoke your function in response to events in other Amazon Web Services services, create an
      * event source mapping (CreateEventSourceMapping), or configure a function trigger in the other service. For more
      * information, see Invoking Lambda functions.
+     *
+     * @throws CodeSigningConfigNotFoundException
+     * @throws CodeStorageExceededException
+     * @throws CodeVerificationFailedException
+     * @throws FunctionVersionsPerCapacityProviderLimitExceededException
+     * @throws InvalidCodeSignatureException
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function createFunction(
         CreateFunctionRequest $input,
@@ -555,6 +687,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Creates a Lambda function URL with the specified configuration parameters. A function URL is a dedicated HTTP(S)
      * endpoint that you can use to invoke your function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function createFunctionUrlConfig(
         CreateFunctionUrlConfigRequest $input,
@@ -577,6 +716,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * layer. Lambda uses the layer's tags for ABAC on requests for those versions. The versions and their permissions don't
      * change. If a layer with this name already exists, CreateLayer returns ResourceConflictException. The layer's State is
      * Pending until the layer is ready. Use GetLayer to check when the State is Active.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function createLayer(
         CreateLayerRequest $input,
@@ -593,6 +738,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Deletes a Lambda Event Function alias.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteAlias(DeleteAliasRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -606,6 +758,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteCapacityProvider(
         DeleteCapacityProviderRequest $input,
@@ -623,6 +782,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Deletes the code signing configuration. You can delete the code signing configuration only if no function is using
      * it.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws LambdaException
      */
     public function deleteCodeSigningConfig(
         DeleteCodeSigningConfigRequest $input,
@@ -641,6 +806,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Deletes a completed Lambda durable execution and its data. The execution must be in a terminal state (SUCCEEDED,
      * FAILED, STOPPED, or TIMED_OUT). Otherwise, this operation returns a ResourceConflictException. The execution has
      * DELETING status until the deletion finishes. For more information, see Deleting durable executions.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteDurableExecution(
         DeleteDurableExecutionRequest $input,
@@ -659,6 +831,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Deletes an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings.
      * When you delete an event source mapping, it enters a Deleting state and might not be completely deleted for several
      * seconds.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceInUseException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteEventSourceMapping(
         DeleteEventSourceMappingRequest $input,
@@ -680,6 +860,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * deleting. To delete Lambda event source mappings that invoke a function, use DeleteEventSourceMapping. For Amazon Web
      * Services services and resources that invoke your function directly, delete the trigger in the service where you
      * originally configured it.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteFunction(
         DeleteFunctionRequest $input,
@@ -696,6 +883,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Removes the code signing configuration from the function.
+     *
+     * @throws CodeSigningConfigNotFoundException
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteFunctionCodeSigningConfig(
         DeleteFunctionCodeSigningConfigRequest $input,
@@ -712,6 +907,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Removes a concurrent execution limit from a Lambda Event Function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteFunctionConcurrency(
         DeleteFunctionConcurrencyRequest $input,
@@ -729,6 +931,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Deletes the configuration for asynchronous invocation for a function, version, or alias. To configure options for
      * asynchronous invocation, use PutFunctionEventInvokeConfig.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteFunctionEventInvokeConfig(
         DeleteFunctionEventInvokeConfigRequest $input,
@@ -746,6 +955,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Deletes a Lambda function URL. When you delete a function URL, you can't recover it. Creating a new function URL
      * results in a different URL address.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteFunctionUrlConfig(
         DeleteFunctionUrlConfigRequest $input,
@@ -765,6 +981,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * tags of the layer. The layer enters the Deleting state and might not be deleted immediately. You can't recover a
      * deleted layer. After you delete a layer, it can take several minutes before you can create a layer with the same
      * name. If the layer name has versions but no layer resource, DeleteLayer returns ResourceNotFoundException.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteLayer(
         DeleteLayerRequest $input,
@@ -782,6 +1005,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid
      * breaking functions, a copy of the version remains in Lambda until no functions refer to it.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteLayerVersion(DeleteLayerVersionRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -795,6 +1024,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Deletes the provisioned concurrency configuration for a function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteProvisionedConcurrencyConfig(
         DeleteProvisionedConcurrencyConfigRequest $input,
@@ -811,6 +1047,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Deletes a resource-based policy from a Lambda resource.
+     *
+     * @throws InvalidParameterValueException
+     * @throws PreconditionFailedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function deleteResourcePolicy(
         DeleteResourcePolicyRequest $input,
@@ -827,6 +1071,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Retrieves details about your account's limits and usage in an Amazon Web Services Region.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getAccountSettings(
         ?GetAccountSettingsRequest $input = null,
@@ -843,6 +1092,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns details about a Lambda Event Function alias.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getAlias(GetAliasRequest $input, ?RequestOverrideConfig $overrides = null): AliasConfiguration
     {
@@ -857,6 +1112,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Retrieves information about a specific capacity provider, including its configuration, state, and associated
      * resources.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getCapacityProvider(
         GetCapacityProviderRequest $input,
@@ -873,6 +1134,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns information about the specified code signing configuration.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws LambdaException
      */
     public function getCodeSigningConfig(
         GetCodeSigningConfigRequest $input,
@@ -890,6 +1156,16 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Retrieves detailed information about a specific durable execution, including its current status, input payload,
      * result or error information, and execution metadata such as start time and usage statistics.
+     *
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getDurableExecution(
         GetDurableExecutionRequest $input,
@@ -909,6 +1185,16 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * during the execution. This provides a detailed audit trail of the execution's progress over time. The history is
      * available while the execution is running and for a retention period after it completes (1-90 days, default 30 days).
      * You can control whether to include execution data such as step results and callback payloads.
+     *
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getDurableExecutionHistory(
         GetDurableExecutionHistoryRequest $input,
@@ -926,11 +1212,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::getDurableExecutionHistory()}.
      *
-     * @return Paginator<GetDurableExecutionHistoryResponse>
+     * @return ItemPaginator<GetDurableExecutionHistoryResponse>
      */
-    public function getDurableExecutionHistoryPaginated(GetDurableExecutionHistoryRequest $input): Paginator
+    public function getDurableExecutionHistoryPaginated(GetDurableExecutionHistoryRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetDurableExecutionHistoryOperation::instance(),
             $input,
             GetDurableExecutionHistoryResponse::class
@@ -941,6 +1227,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Returns details about a job, including its status. For a StopDurableExecutionsByFunction job, the response also
      * includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least
      * 90 days after it finishes. For more information, see Tracking jobs.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getDurableExecutionJob(
         GetDurableExecutionJobRequest $input,
@@ -961,6 +1253,15 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * this API directly as the SDK handles state management automatically. The response contains operations ordered by
      * start sequence number in ascending order. Completed operations with children don't include child operation details
      * since they don't need to be replayed.
+     *
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getDurableExecutionState(
         GetDurableExecutionStateRequest $input,
@@ -978,11 +1279,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::getDurableExecutionState()}.
      *
-     * @return Paginator<GetDurableExecutionStateResponse>
+     * @return ItemPaginator<GetDurableExecutionStateResponse>
      */
-    public function getDurableExecutionStatePaginated(GetDurableExecutionStateRequest $input): Paginator
+    public function getDurableExecutionStatePaginated(GetDurableExecutionStateRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             GetDurableExecutionStateOperation::instance(),
             $input,
             GetDurableExecutionStateResponse::class
@@ -992,6 +1293,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns details about an event source mapping. You can get the identifier of a mapping from the output of
      * ListEventSourceMappings.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getEventSourceMapping(
         GetEventSourceMappingRequest $input,
@@ -1010,6 +1317,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Returns information about a Lambda Event Function or function version, with a link to download the deployment package
      * that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are
      * returned.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunction(
         GetFunctionRequest $input,
@@ -1100,6 +1413,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns the code signing configuration for the specified function.
+     *
+     * @throws CodeSigningConfigNotFoundException
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunctionCodeSigningConfig(
         GetFunctionCodeSigningConfigRequest $input,
@@ -1117,6 +1437,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a
      * function, use PutFunctionConcurrency.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunctionConcurrency(
         GetFunctionConcurrencyRequest $input,
@@ -1135,6 +1461,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Returns the version-specific settings of a Lambda Event Function or version. The output includes only options that
      * can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. To get all of a
      * function's details, including function-level settings, use GetFunction.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunctionConfiguration(
         GetFunctionConfigurationRequest $input,
@@ -1227,6 +1559,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Retrieves the configuration for asynchronous invocation for a function, version, or alias. To configure options for
      * asynchronous invocation, use PutFunctionEventInvokeConfig.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunctionEventInvokeConfig(
         GetFunctionEventInvokeConfigRequest $input,
@@ -1243,6 +1581,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns your function's recursive loop detection configuration.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunctionRecursionConfig(
         GetFunctionRecursionConfigRequest $input,
@@ -1259,6 +1603,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Retrieves the scaling configuration for a Lambda Managed Instances function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunctionScalingConfig(
         GetFunctionScalingConfigRequest $input,
@@ -1275,6 +1625,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns details about a Lambda function URL.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getFunctionUrlConfig(
         GetFunctionUrlConfigRequest $input,
@@ -1293,6 +1649,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Gets information about an Lambda layer resource, including its state and description. To get information about a
      * version of the layer, use GetLayerVersion. If the layer name has versions but no layer resource, GetLayer returns
      * ResourceNotFoundException. To get information about those versions, use ListLayerVersions and GetLayerVersion.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getLayer(GetLayerRequest $input, ?RequestOverrideConfig $overrides = null): GetLayerResponse
     {
@@ -1357,6 +1719,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10
      * minutes.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getLayerVersion(
         GetLayerVersionRequest $input,
@@ -1374,6 +1742,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10
      * minutes.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getLayerVersionByArn(
         GetLayerVersionByArnRequest $input,
@@ -1390,6 +1764,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns the permission policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getLayerVersionPolicy(
         GetLayerVersionPolicyRequest $input,
@@ -1406,6 +1786,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns the resource-based IAM policy for a function, version, or alias.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getPolicy(GetPolicyRequest $input, ?RequestOverrideConfig $overrides = null): GetPolicyResponse
     {
@@ -1419,6 +1805,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Retrieves the provisioned concurrency configuration for a function's alias or version.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ProvisionedConcurrencyConfigNotFoundException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getProvisionedConcurrencyConfig(
         GetProvisionedConcurrencyConfigRequest $input,
@@ -1435,6 +1828,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Retrieves the resource-based policy attached to a Lambda resource.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getResourcePolicy(
         GetResourcePolicyRequest $input,
@@ -1454,6 +1853,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * includes the ARN of the runtime version and the runtime update mode. If the runtime update mode is Auto or Function
      * update, this includes the runtime update mode and null is returned for the ARN. For more information, see Runtime
      * updates.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function getRuntimeManagementConfig(
         GetRuntimeManagementConfigRequest $input,
@@ -1492,6 +1897,53 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * for up to 30 minutes. Set the read timeout of your client higher than the function timeout, and turn on TCP
      * keep-alive. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up
      * permissions for cross-account invocations, see Granting function access to other accounts.
+     *
+     * @throws CodeArtifactUserDeletedException
+     * @throws CodeArtifactUserFailedException
+     * @throws CodeArtifactUserPendingException
+     * @throws DurableExecutionAlreadyStartedException
+     * @throws EC2AccessDeniedException
+     * @throws EC2ThrottledException
+     * @throws EC2UnexpectedException
+     * @throws EFSIOException
+     * @throws EFSMountConnectivityException
+     * @throws EFSMountFailureException
+     * @throws EFSMountTimeoutException
+     * @throws ENILimitReachedException
+     * @throws ENINotReadyException
+     * @throws InvalidParameterValueException
+     * @throws InvalidRequestContentException
+     * @throws InvalidRuntimeException
+     * @throws InvalidSecurityGroupIDException
+     * @throws InvalidSubnetIDException
+     * @throws InvalidZipFileException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ModeNotSupportedException
+     * @throws NoPublishedVersionException
+     * @throws RecursiveInvocationException
+     * @throws RequestTooLargeException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ResourceNotReadyException
+     * @throws RuntimeAliasDeletedException
+     * @throws RuntimeVersionDeletedException
+     * @throws S3FilesMountConnectivityException
+     * @throws S3FilesMountFailureException
+     * @throws S3FilesMountTimeoutException
+     * @throws SerializedRequestEntityTooLargeException
+     * @throws ServiceException
+     * @throws ServiceQuotaExceededException
+     * @throws SnapStartException
+     * @throws SnapStartNotReadyException
+     * @throws SnapStartRegenerationFailureException
+     * @throws SnapStartTimeoutException
+     * @throws SubnetIPAddressLimitReachedException
+     * @throws TooManyRequestsException
+     * @throws UnsupportedMediaTypeException
+     * @throws LambdaException
      */
     public function invoke(InvocationRequest $input, ?RequestOverrideConfig $overrides = null): InvocationResponse
     {
@@ -1507,6 +1959,37 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * For asynchronous function invocation, use Invoke. Invokes a function asynchronously. The payload limit is 256KB. For
      * larger payloads, for up to 1MB, use Invoke. If you do use the InvokeAsync action, note that it doesn't support the
      * use of X-Ray active tracing. Trace ID is not propagated to the function, even if X-Ray active tracing is turned on.
+     *
+     * @throws EC2AccessDeniedException
+     * @throws EC2ThrottledException
+     * @throws EC2UnexpectedException
+     * @throws EFSIOException
+     * @throws EFSMountConnectivityException
+     * @throws EFSMountFailureException
+     * @throws EFSMountTimeoutException
+     * @throws ENILimitReachedException
+     * @throws InvalidRequestContentException
+     * @throws InvalidRuntimeException
+     * @throws InvalidSecurityGroupIDException
+     * @throws InvalidSubnetIDException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ModeNotSupportedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws S3FilesMountConnectivityException
+     * @throws S3FilesMountFailureException
+     * @throws S3FilesMountTimeoutException
+     * @throws ServiceException
+     * @throws ServiceQuotaExceededException
+     * @throws SnapStartException
+     * @throws SnapStartNotReadyException
+     * @throws SnapStartRegenerationFailureException
+     * @throws SnapStartTimeoutException
+     * @throws SubnetIPAddressLimitReachedException
+     * @throws LambdaException
      */
     public function invokeAsync(
         InvokeAsyncRequest $input,
@@ -1526,6 +2009,50 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Configuring a Lambda function to stream responses. This operation requires permission for the lambda:InvokeFunction
      * action. For details on how to set up permissions for cross-account invocations, see Granting function access to other
      * accounts.
+     *
+     * @throws CodeArtifactUserDeletedException
+     * @throws CodeArtifactUserFailedException
+     * @throws CodeArtifactUserPendingException
+     * @throws EC2AccessDeniedException
+     * @throws EC2ThrottledException
+     * @throws EC2UnexpectedException
+     * @throws EFSIOException
+     * @throws EFSMountConnectivityException
+     * @throws EFSMountFailureException
+     * @throws EFSMountTimeoutException
+     * @throws ENILimitReachedException
+     * @throws InvalidParameterValueException
+     * @throws InvalidRequestContentException
+     * @throws InvalidRuntimeException
+     * @throws InvalidSecurityGroupIDException
+     * @throws InvalidSubnetIDException
+     * @throws InvalidZipFileException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws NoPublishedVersionException
+     * @throws RecursiveInvocationException
+     * @throws RequestTooLargeException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ResourceNotReadyException
+     * @throws RuntimeAliasDeletedException
+     * @throws RuntimeVersionDeletedException
+     * @throws S3FilesMountConnectivityException
+     * @throws S3FilesMountFailureException
+     * @throws S3FilesMountTimeoutException
+     * @throws SerializedRequestEntityTooLargeException
+     * @throws ServiceException
+     * @throws ServiceQuotaExceededException
+     * @throws SnapStartException
+     * @throws SnapStartNotReadyException
+     * @throws SnapStartRegenerationFailureException
+     * @throws SnapStartTimeoutException
+     * @throws SubnetIPAddressLimitReachedException
+     * @throws TooManyRequestsException
+     * @throws UnsupportedMediaTypeException
+     * @throws LambdaException
      */
     public function invokeWithResponseStream(
         InvokeWithResponseStreamRequest $input,
@@ -1542,6 +2069,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns a list of aliases for a Lambda Event Function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listAliases(
         ListAliasesRequest $input,
@@ -1559,11 +2092,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listAliases()}.
      *
-     * @return Paginator<ListAliasesResponse>
+     * @return ItemPaginator<ListAliasesResponse>
      */
-    public function listAliasesPaginated(ListAliasesRequest $input): Paginator
+    public function listAliasesPaginated(ListAliasesRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListAliasesOperation::instance(),
             $input,
             ListAliasesResponse::class
@@ -1572,6 +2105,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns a list of capacity providers in your account.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listCapacityProviders(
         ?ListCapacityProvidersRequest $input = null,
@@ -1589,11 +2127,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listCapacityProviders()}.
      *
-     * @return Paginator<ListCapacityProvidersResponse>
+     * @return ItemPaginator<ListCapacityProvidersResponse>
      */
-    public function listCapacityProvidersPaginated(?ListCapacityProvidersRequest $input = null): Paginator
+    public function listCapacityProvidersPaginated(?ListCapacityProvidersRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListCapacityProvidersOperation::instance(),
             $input ?? new ListCapacityProvidersRequest(),
             ListCapacityProvidersResponse::class
@@ -1603,6 +2141,10 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns a list of code signing configurations. A request returns up to 10,000 configurations per call. You can use
      * the MaxItems parameter to return fewer configurations per call.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ServiceException
+     * @throws LambdaException
      */
     public function listCodeSigningConfigs(
         ?ListCodeSigningConfigsRequest $input = null,
@@ -1620,11 +2162,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listCodeSigningConfigs()}.
      *
-     * @return Paginator<ListCodeSigningConfigsResponse>
+     * @return ItemPaginator<ListCodeSigningConfigsResponse>
      */
-    public function listCodeSigningConfigsPaginated(?ListCodeSigningConfigsRequest $input = null): Paginator
+    public function listCodeSigningConfigsPaginated(?ListCodeSigningConfigsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListCodeSigningConfigsOperation::instance(),
             $input ?? new ListCodeSigningConfigsRequest(),
             ListCodeSigningConfigsResponse::class
@@ -1637,6 +2179,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * jobs that you started for that version, not jobs that cover all versions. If you don't specify a version, this
      * operation returns every job for the function. A job that you just started might not appear right away. To get a job
      * by ID, call GetDurableExecutionJob. For more information, see Tracking jobs.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listDurableExecutionJobs(
         ListDurableExecutionJobsRequest $input,
@@ -1654,11 +2202,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listDurableExecutionJobs()}.
      *
-     * @return Paginator<ListDurableExecutionJobsResponse>
+     * @return ItemPaginator<ListDurableExecutionJobsResponse>
      */
-    public function listDurableExecutionJobsPaginated(ListDurableExecutionJobsRequest $input): Paginator
+    public function listDurableExecutionJobsPaginated(ListDurableExecutionJobsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListDurableExecutionJobsOperation::instance(),
             $input,
             ListDurableExecutionJobsResponse::class
@@ -1668,6 +2216,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns a list of durable executions for a specified Lambda function. You can filter the results by execution name,
      * status, and start time range. This API supports pagination for large result sets.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listDurableExecutionsByFunction(
         ListDurableExecutionsByFunctionRequest $input,
@@ -1685,11 +2239,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listDurableExecutionsByFunction()}.
      *
-     * @return Paginator<ListDurableExecutionsByFunctionResponse>
+     * @return ItemPaginator<ListDurableExecutionsByFunctionResponse>
      */
-    public function listDurableExecutionsByFunctionPaginated(ListDurableExecutionsByFunctionRequest $input): Paginator
+    public function listDurableExecutionsByFunctionPaginated(
+        ListDurableExecutionsByFunctionRequest $input
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListDurableExecutionsByFunctionOperation::instance(),
             $input,
             ListDurableExecutionsByFunctionResponse::class
@@ -1698,6 +2254,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Lists event source mappings. Specify an EventSourceArn to show only event source mappings for a single event source.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listEventSourceMappings(
         ?ListEventSourceMappingsRequest $input = null,
@@ -1715,11 +2277,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listEventSourceMappings()}.
      *
-     * @return Paginator<ListEventSourceMappingsResponse>
+     * @return ItemPaginator<ListEventSourceMappingsResponse>
      */
-    public function listEventSourceMappingsPaginated(?ListEventSourceMappingsRequest $input = null): Paginator
+    public function listEventSourceMappingsPaginated(?ListEventSourceMappingsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListEventSourceMappingsOperation::instance(),
             $input ?? new ListEventSourceMappingsRequest(),
             ListEventSourceMappingsResponse::class
@@ -1730,6 +2292,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Retrieves a list of configurations for asynchronous invocation for a Lambda Event Function. To retrieve more
      * configurations, use the Marker parameter. To configure options for asynchronous invocation, use
      * PutFunctionEventInvokeConfig.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listFunctionEventInvokeConfigs(
         ListFunctionEventInvokeConfigsRequest $input,
@@ -1747,11 +2315,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listFunctionEventInvokeConfigs()}.
      *
-     * @return Paginator<ListFunctionEventInvokeConfigsResponse>
+     * @return ItemPaginator<ListFunctionEventInvokeConfigsResponse>
      */
-    public function listFunctionEventInvokeConfigsPaginated(ListFunctionEventInvokeConfigsRequest $input): Paginator
+    public function listFunctionEventInvokeConfigsPaginated(ListFunctionEventInvokeConfigsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListFunctionEventInvokeConfigsOperation::instance(),
             $input,
             ListFunctionEventInvokeConfigsResponse::class
@@ -1760,6 +2328,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns a list of Lambda function URLs for the specified function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listFunctionUrlConfigs(
         ListFunctionUrlConfigsRequest $input,
@@ -1777,11 +2351,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listFunctionUrlConfigs()}.
      *
-     * @return Paginator<ListFunctionUrlConfigsResponse>
+     * @return ItemPaginator<ListFunctionUrlConfigsResponse>
      */
-    public function listFunctionUrlConfigsPaginated(ListFunctionUrlConfigsRequest $input): Paginator
+    public function listFunctionUrlConfigsPaginated(ListFunctionUrlConfigsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListFunctionUrlConfigsOperation::instance(),
             $input,
             ListFunctionUrlConfigsResponse::class
@@ -1790,6 +2364,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Returns a list of function versions that are configured to use a specific capacity provider.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listFunctionVersionsByCapacityProvider(
         ListFunctionVersionsByCapacityProviderRequest $input,
@@ -1807,13 +2387,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listFunctionVersionsByCapacityProvider()}.
      *
-     * @return Paginator<ListFunctionVersionsByCapacityProviderResponse>
+     * @return ItemPaginator<ListFunctionVersionsByCapacityProviderResponse>
      */
     public function listFunctionVersionsByCapacityProviderPaginated(
         ListFunctionVersionsByCapacityProviderRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListFunctionVersionsByCapacityProviderOperation::instance(),
             $input,
             ListFunctionVersionsByCapacityProviderResponse::class
@@ -1826,6 +2406,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * unpublished version. The ListFunctions operation returns a subset of the FunctionConfiguration fields. To get the
      * additional fields (State, StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason,
      * LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or version, use GetFunction.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listFunctions(
         ?ListFunctionsRequest $input = null,
@@ -1843,11 +2428,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listFunctions()}.
      *
-     * @return Paginator<ListFunctionsResponse>
+     * @return ItemPaginator<ListFunctionsResponse>
      */
-    public function listFunctionsPaginated(?ListFunctionsRequest $input = null): Paginator
+    public function listFunctionsPaginated(?ListFunctionsRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListFunctionsOperation::instance(),
             $input ?? new ListFunctionsRequest(),
             ListFunctionsResponse::class
@@ -1857,6 +2442,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * List the functions that use the specified code signing configuration. You can use this method prior to deleting a
      * code signing configuration, to verify that no functions are using it.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws LambdaException
      */
     public function listFunctionsByCodeSigningConfig(
         ListFunctionsByCodeSigningConfigRequest $input,
@@ -1874,11 +2464,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listFunctionsByCodeSigningConfig()}.
      *
-     * @return Paginator<ListFunctionsByCodeSigningConfigResponse>
+     * @return ItemPaginator<ListFunctionsByCodeSigningConfigResponse>
      */
-    public function listFunctionsByCodeSigningConfigPaginated(ListFunctionsByCodeSigningConfigRequest $input): Paginator
+    public function listFunctionsByCodeSigningConfigPaginated(
+        ListFunctionsByCodeSigningConfigRequest $input
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListFunctionsByCodeSigningConfigOperation::instance(),
             $input,
             ListFunctionsByCodeSigningConfigResponse::class
@@ -1889,6 +2481,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Lists the versions of an Lambda layer. Versions that have been deleted aren't listed. Specify a runtime identifier to
      * list only versions that indicate that they're compatible with that runtime. Specify a compatible architecture to
      * include only layer versions that are compatible with that architecture.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listLayerVersions(
         ListLayerVersionsRequest $input,
@@ -1906,11 +2504,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listLayerVersions()}.
      *
-     * @return Paginator<ListLayerVersionsResponse>
+     * @return ItemPaginator<ListLayerVersionsResponse>
      */
-    public function listLayerVersionsPaginated(ListLayerVersionsRequest $input): Paginator
+    public function listLayerVersionsPaginated(ListLayerVersionsRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListLayerVersionsOperation::instance(),
             $input,
             ListLayerVersionsResponse::class
@@ -1921,6 +2519,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Lists Lambda layers and shows information about the latest version of each. Specify a runtime identifier to list only
      * layers that indicate that they're compatible with that runtime. Specify a compatible architecture to include only
      * layers that are compatible with that instruction set architecture.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listLayers(
         ?ListLayersRequest $input = null,
@@ -1938,11 +2541,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listLayers()}.
      *
-     * @return Paginator<ListLayersResponse>
+     * @return ItemPaginator<ListLayersResponse>
      */
-    public function listLayersPaginated(?ListLayersRequest $input = null): Paginator
+    public function listLayersPaginated(?ListLayersRequest $input = null): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListLayersOperation::instance(),
             $input ?? new ListLayersRequest(),
             ListLayersResponse::class
@@ -1951,6 +2554,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Retrieves a list of provisioned concurrency configurations for a function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listProvisionedConcurrencyConfigs(
         ListProvisionedConcurrencyConfigsRequest $input,
@@ -1968,13 +2577,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listProvisionedConcurrencyConfigs()}.
      *
-     * @return Paginator<ListProvisionedConcurrencyConfigsResponse>
+     * @return ItemPaginator<ListProvisionedConcurrencyConfigsResponse>
      */
     public function listProvisionedConcurrencyConfigsPaginated(
         ListProvisionedConcurrencyConfigsRequest $input
-    ): Paginator
+    ): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListProvisionedConcurrencyConfigsOperation::instance(),
             $input,
             ListProvisionedConcurrencyConfigsResponse::class
@@ -1984,6 +2593,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network
      * connector, customer-managed runtime, or layer. You can also view function tags with GetFunction.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listTags(ListTagsRequest $input, ?RequestOverrideConfig $overrides = null): ListTagsResponse
     {
@@ -1998,6 +2613,12 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Returns a list of versions of a Lambda Event Function, with the version-specific configuration of each. Lambda
      * returns up to 50 versions per call.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function listVersionsByFunction(
         ListVersionsByFunctionRequest $input,
@@ -2015,11 +2636,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Create a paginator for {@see self::listVersionsByFunction()}.
      *
-     * @return Paginator<ListVersionsByFunctionResponse>
+     * @return ItemPaginator<ListVersionsByFunctionResponse>
      */
-    public function listVersionsByFunctionPaginated(ListVersionsByFunctionRequest $input): Paginator
+    public function listVersionsByFunctionPaginated(ListVersionsByFunctionRequest $input): ItemPaginator
     {
-        return $this->createPaginator(
+        return $this->createItemPaginator(
             ListVersionsByFunctionOperation::instance(),
             $input,
             ListVersionsByFunctionResponse::class
@@ -2032,6 +2653,18 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * changes to PAUSING until the invocation reaches its next checkpoint, and then changes to PAUSED. This operation
      * returns a successful response while the execution status is still RUNNING, and the status changes when Lambda
      * processes the request. For more information about pausing executions, see Pausing and resuming durable executions.
+     *
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws ServiceQuotaExceededException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function pauseDurableExecution(
         PauseDurableExecutionRequest $input,
@@ -2049,6 +2682,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Creates an Lambda layer from a ZIP archive. Each time you call PublishLayerVersion with the same layer name, a new
      * version is created. Add layers to your function with CreateFunction or UpdateFunctionConfiguration.
+     *
+     * @throws CodeStorageExceededException
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function publishLayerVersion(
         PublishLayerVersionRequest $input,
@@ -2069,6 +2709,16 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * function's configuration and code haven't changed since the last version. Use UpdateFunctionCode or
      * UpdateFunctionConfiguration to update the function before publishing a version. Clients can invoke versions directly
      * or with an alias. To create an alias, use CreateAlias.
+     *
+     * @throws CodeStorageExceededException
+     * @throws FunctionVersionsPerCapacityProviderLimitExceededException
+     * @throws InvalidParameterValueException
+     * @throws PreconditionFailedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function publishVersion(
         PublishVersionRequest $input,
@@ -2086,6 +2736,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Update the code signing configuration for the function. Changes to the code signing configuration take effect the
      * next time a user tries to deploy a code package to the function.
+     *
+     * @throws CodeSigningConfigNotFoundException
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putFunctionCodeSigningConfig(
         PutFunctionCodeSigningConfigRequest $input,
@@ -2108,6 +2766,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * setting for a function. Use GetAccountSettings to see your Regional concurrency limit. You can reserve concurrency
      * for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions
      * that aren't configured with a per-function limit. For more information, see Lambda function scaling.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putFunctionConcurrency(
         PutFunctionConcurrencyRequest $input,
@@ -2134,6 +2799,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * that fail all processing attempts (on-failure). You can configure destinations in addition to or instead of a
      * dead-letter queue. S3 buckets are supported only for on-failure destinations. To retain records of successful
      * invocations, use another destination type.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putFunctionEventInvokeConfig(
         PutFunctionEventInvokeConfigRequest $input,
@@ -2156,6 +2828,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * invokes the function again. Lambda can detect certain types of recursive loops shortly after they occur. When Lambda
      * detects a recursive loop and your function's recursive loop detection configuration is set to Terminate, it stops
      * your function being invoked and notifies you.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putFunctionRecursionConfig(
         PutFunctionRecursionConfigRequest $input,
@@ -2174,6 +2853,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Sets the scaling configuration for a Lambda Managed Instances function. The scaling configuration defines the minimum
      * and maximum number of execution environments that can be provisioned for the function, allowing you to control
      * scaling behavior and resource allocation.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putFunctionScalingConfig(
         PutFunctionScalingConfigRequest $input,
@@ -2190,6 +2876,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Adds a provisioned concurrency configuration to a function's alias or version.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putProvisionedConcurrencyConfig(
         PutProvisionedConcurrencyConfigRequest $input,
@@ -2209,6 +2902,16 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * accounts, organizations, or services. Resource-based policies apply to a single Lambda resource (for example, a
      * function, function version, or function alias). This operation replaces any existing policy on the Lambda resource.
      * If you previously added permissions using the AddPermission operation, the new policy overwrites those permissions.
+     *
+     * @throws InvalidParameterValueException
+     * @throws PolicyLengthExceededException
+     * @throws PreconditionFailedException
+     * @throws PublicPolicyException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putResourcePolicy(
         PutResourcePolicyRequest $input,
@@ -2225,6 +2928,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Sets the runtime management configuration for a function's version. For more information, see Runtime updates.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function putRuntimeManagementConfig(
         PutRuntimeManagementConfigRequest $input,
@@ -2242,6 +2952,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Removes a statement from the permissions policy for a version of an Lambda layer. For more information, see
      * AddLayerVersionPermission.
+     *
+     * @throws InvalidParameterValueException
+     * @throws PreconditionFailedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function removeLayerVersionPermission(
         RemoveLayerVersionPermissionRequest $input,
@@ -2259,6 +2977,15 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Revokes function-use permission from an Amazon Web Services service or another Amazon Web Services account. You can
      * get the ID of the statement from the output of GetPolicy.
+     *
+     * @throws InvalidParameterValueException
+     * @throws PreconditionFailedException
+     * @throws PublicPolicyException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function removePermission(RemovePermissionRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -2277,6 +3004,17 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * continues. This operation returns a successful response while the execution status is still PAUSED or PAUSING, and
      * the status changes to RUNNING when Lambda processes the request. For more information about resuming executions, see
      * Pausing and resuming durable executions.
+     *
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function resumeDurableExecution(
         ResumeDurableExecutionRequest $input,
@@ -2294,6 +3032,17 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Sends a failure response for a callback operation in a durable execution. Use this API when an external system cannot
      * complete a callback operation successfully.
+     *
+     * @throws CallbackTimeoutException
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function sendDurableExecutionCallbackFailure(
         SendDurableExecutionCallbackFailureRequest $input,
@@ -2311,6 +3060,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Sends a heartbeat signal for a long-running callback operation to prevent timeout. Use this API to extend the
      * callback timeout period while the external operation is still in progress.
+     *
+     * @throws CallbackTimeoutException
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function sendDurableExecutionCallbackHeartbeat(
         SendDurableExecutionCallbackHeartbeatRequest $input,
@@ -2328,6 +3084,17 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Sends a successful completion response for a callback operation in a durable execution. Use this API when an external
      * system has successfully completed a callback operation.
+     *
+     * @throws CallbackTimeoutException
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function sendDurableExecutionCallbackSuccess(
         SendDurableExecutionCallbackSuccessRequest $input,
@@ -2345,6 +3112,16 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Stops a running or paused durable execution. The execution transitions to STOPPED status and cannot be resumed. Any
      * in-progress operations are terminated.
+     *
+     * @throws InvalidParameterValueException
+     * @throws KMSAccessDeniedException
+     * @throws KMSDisabledException
+     * @throws KMSInvalidStateException
+     * @throws KMSNotFoundException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function stopDurableExecution(
         StopDurableExecutionRequest $input,
@@ -2374,6 +3151,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * this operation returns a TooManyRequestsException with the reason ConcurrentJobLimitExceeded. Wait for a job to
      * finish, or cancel one, before you start another. For more information, see Stop job limits. For more information, see
      * Stopping executions in bulk.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function stopDurableExecutionsByFunction(
         StopDurableExecutionsByFunctionRequest $input,
@@ -2391,6 +3175,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector,
      * customer-managed runtime, or layer.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function tagResource(TagResourceRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -2405,6 +3196,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector,
      * customer-managed runtime, or layer.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function untagResource(UntagResourceRequest $input, ?RequestOverrideConfig $overrides = null): Unit
     {
@@ -2418,6 +3216,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Updates the configuration of a Lambda Event Function alias.
+     *
+     * @throws InvalidParameterValueException
+     * @throws PreconditionFailedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateAlias(UpdateAliasRequest $input, ?RequestOverrideConfig $overrides = null): AliasConfiguration
     {
@@ -2431,6 +3237,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Updates the configuration of an existing capacity provider.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateCapacityProvider(
         UpdateCapacityProviderRequest $input,
@@ -2448,6 +3261,11 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Update the code signing configuration. Changes to the code signing configuration take effect the next time a user
      * tries to deploy a code package to the function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws LambdaException
      */
     public function updateCodeSigningConfig(
         UpdateCodeSigningConfigRequest $input,
@@ -2477,6 +3295,14 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * shard concurrently. For information about which configuration parameters apply to each event source, see the
      * following topics. Amazon DynamoDB Streams Amazon Kinesis Amazon SQS Amazon MQ and RabbitMQ Amazon MSK Apache Kafka
      * Amazon DocumentDB
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceInUseException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateEventSourceMapping(
         UpdateEventSourceMappingRequest $input,
@@ -2502,6 +3328,18 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * modify the code of a published version, only the unpublished version. For a function defined as a container image,
      * Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda
      * does not automatically update the function.
+     *
+     * @throws CodeSigningConfigNotFoundException
+     * @throws CodeStorageExceededException
+     * @throws CodeVerificationFailedException
+     * @throws InvalidCodeSignatureException
+     * @throws InvalidParameterValueException
+     * @throws PreconditionFailedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateFunctionCode(
         UpdateFunctionCodeRequest $input,
@@ -2526,6 +3364,17 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * version. You can't modify the configuration of a published version, only the unpublished version. To configure
      * function concurrency, use PutFunctionConcurrency. To grant invoke permissions to an Amazon Web Services account or
      * Amazon Web Services service, use AddPermission.
+     *
+     * @throws CodeSigningConfigNotFoundException
+     * @throws CodeVerificationFailedException
+     * @throws InvalidCodeSignatureException
+     * @throws InvalidParameterValueException
+     * @throws PreconditionFailedException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateFunctionConfiguration(
         UpdateFunctionConfigurationRequest $input,
@@ -2543,6 +3392,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
     /**
      * Updates the configuration for asynchronous invocation for a function, version, or alias. To configure options for
      * asynchronous invocation, use PutFunctionEventInvokeConfig.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateFunctionEventInvokeConfig(
         UpdateFunctionEventInvokeConfigRequest $input,
@@ -2559,6 +3415,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
 
     /**
      * Updates the configuration for a function URL of a Lambda Event Function.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateFunctionUrlConfig(
         UpdateFunctionUrlConfigRequest $input,
@@ -2577,6 +3440,13 @@ final class LambdaClient extends AbstractAwsClient implements LambdaClientInterf
      * Updates the description of an Lambda layer resource. The layer must be in the Active state. To change the layer's
      * tags, use TagResource. The layer's LastUpdateStatus is InProgress until the update finishes. Use GetLayer to check
      * when the LastUpdateStatus is Successful.
+     *
+     * @throws InvalidParameterValueException
+     * @throws ResourceConflictException
+     * @throws ResourceNotFoundException
+     * @throws ServiceException
+     * @throws TooManyRequestsException
+     * @throws LambdaException
      */
     public function updateLayer(
         UpdateLayerRequest $input,

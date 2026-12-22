@@ -33,8 +33,6 @@ abstract readonly class MetricsFilter implements UnionInterface
 
     /**
      * Serialize the shape to the desired wire format.
-     *
-     * @return void
      */
     public function serialize(ShapeSerializerInterface $serializer, int $idx): void
     {
@@ -112,7 +110,6 @@ abstract readonly class MetricsFilter implements UnionInterface
      *
      * @param string $tag The variant name
      * @param mixed $value The variant value
-     * @return self
      */
     public static function create(string $tag, mixed $value): self
     {
@@ -130,7 +127,6 @@ abstract readonly class MetricsFilter implements UnionInterface
      *
      * @param int $index The variant member index
      * @param mixed $value The variant value
-     * @return self
      */
     public static function createByIndex(int $index, mixed $value): self
     {
