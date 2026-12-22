@@ -1,0 +1,52 @@
+[
+    {
+        "type": "breaking",
+        "packages": [
+            "s3",
+            "sts",
+            "lambda",
+            "ec2",
+            "sso",
+            "sso-oidc",
+            "sesv2",
+            "sqs",
+            "iam",
+            "sns"
+        ],
+        "description": "Generated paginators for operations without modeled items or page size no longer offer withMaxItems(); only item paginators do."
+    },
+    {
+        "type": "enhancement",
+        "packages": [
+            "core",
+            "credentials",
+            "s3",
+            "sts",
+            "lambda",
+            "ec2",
+            "sso",
+            "sso-oidc",
+            "sesv2",
+            "sqs",
+            "iam",
+            "sns"
+        ],
+        "description": "Require smithy-php 0.1.0-RC.12 and regenerate the preview services."
+    },
+    {
+        "type": "enhancement",
+        "packages": [
+            "s3",
+            "sts",
+            "lambda",
+            "ec2",
+            "sso",
+            "sso-oidc",
+            "sesv2",
+            "sqs",
+            "iam",
+            "sns"
+        ],
+        "description": "Declare modeled errors and the service exception with @throws on client operation methods."
+    }
+]

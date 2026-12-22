@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0-alpha.2 - 2026-12-22
+
+### Enhancements
+
+- Require smithy-php 0.1.0-RC.12 and regenerate the preview services.
+
 ## 4.0.0-alpha.1 - 2026-12-21
 
 ### Features
