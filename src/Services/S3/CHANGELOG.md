@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.0.0-alpha.2 - 2026-12-22
+
+### Breaking changes
+
+- Generated paginators for operations without modeled items or page size no longer offer withMaxItems(); only item paginators do.
+
+### Enhancements
+
+- Require smithy-php 0.1.0-RC.12 and regenerate the preview services.
+- Declare modeled errors and the service exception with @throws on client operation methods.
+
 ## 4.0.0-alpha.1 - 2026-12-21
 
 ### Enhancements

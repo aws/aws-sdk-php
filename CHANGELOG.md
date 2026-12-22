@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.0.0-alpha.2 - 2026-12-22
+
+### Breaking changes
+
+- **s3, sts, lambda, ec2, sso, sso-oidc, sesv2, sqs, iam, sns**: Generated paginators for operations without modeled items or page size no longer offer withMaxItems(); only item paginators do.
+
+### Enhancements
+
+- **core, credentials, s3, sts, lambda, ec2, sso, sso-oidc, sesv2, sqs, iam, sns**: Require smithy-php 0.1.0-RC.12 and regenerate the preview services.
+- **s3, sts, lambda, ec2, sso, sso-oidc, sesv2, sqs, iam, sns**: Declare modeled errors and the service exception with @throws on client operation methods.
+
 ## 4.0.0-alpha.1 - 2026-12-21
 
 ### Features
