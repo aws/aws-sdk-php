@@ -79,8 +79,7 @@ class S3EndpointMiddleware
         $this->accelerateByDefault = isset($options['accelerate'])
             ? (bool) $options['accelerate'] : false;
         $this->region = (string) $region;
-        $this->endpoint = isset($options['endpoint'])
-            ? $options['endpoint'] : "";
+        $this->endpoint = $options['endpoint'] ?? "";
         $this->endpointProvider = is_null($endpointProvider)
             ? PartitionEndpointProvider::defaultProvider()
             : $endpointProvider;
@@ -140,12 +139,9 @@ class S3EndpointMiddleware
         CommandInterface $command,
         RequestInterface $request
     ) {
-        $accelerate = isset($command['@use_accelerate_endpoint'])
-            ? $command['@use_accelerate_endpoint'] : $this->accelerateByDefault;
-        $dualStack = isset($command['@use_dual_stack_endpoint'])
-            ? $command['@use_dual_stack_endpoint'] : $this->dualStackByDefault;
-        $pathStyle = isset($command['@use_path_style_endpoint'])
-            ? $command['@use_path_style_endpoint'] : $this->pathStyleByDefault;
+        $accelerate = $command['@use_accelerate_endpoint'] ?? $this->accelerateByDefault;
+        $dualStack = $command['@use_dual_stack_endpoint'] ?? $this->dualStackByDefault;
+        $pathStyle = $command['@use_path_style_endpoint'] ?? $this->pathStyleByDefault;
 
         if ($accelerate && $dualStack) {
             // When try to enable both for operations excluded from s3-accelerate,
@@ -295,8 +291,7 @@ class S3EndpointMiddleware
         CommandInterface $command,
         RequestInterface $request
     ) {
-        $dualStack = isset($command['@use_dual_stack_endpoint'])
-            ? $command['@use_dual_stack_endpoint'] : $this->dualStackByDefault;
+        $dualStack = $command['@use_dual_stack_endpoint'] ?? $this->dualStackByDefault;
         if (ArnParser::isArn($command['Bucket'])) {
             $arn = ArnParser::parse($command['Bucket']);
             $outpost = $arn->getService() == 's3-outposts';

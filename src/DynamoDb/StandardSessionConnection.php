@@ -56,7 +56,7 @@ class StandardSessionConnection implements SessionConnectionInterface
          ]);
 
         // Get the item values
-        $result = isset($result['Item']) ? $result['Item'] : [];
+        $result = $result['Item'] ?? [];
         foreach ($result as $key => $value) {
             $item[$key] = current($value);
         }

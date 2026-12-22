@@ -92,7 +92,7 @@ class EndpointRule extends AbstractRule
         RulesetStandardLibrary $standardLibrary
     )
     {
-        $headers = isset($this->endpoint['headers']) ? $this->endpoint['headers'] : null;
+        $headers = $this->endpoint['headers'] ?? null;
         if (is_null($headers)) {
             return null;
         }

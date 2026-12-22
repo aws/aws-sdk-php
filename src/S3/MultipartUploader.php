@@ -102,7 +102,7 @@ class MultipartUploader extends AbstractUploader
 
         // Apply custom params to UploadPart data
         $config = $this->getConfig();
-        $params = isset($config['params']) ? $config['params'] : [];
+        $params = $config['params'] ?? [];
         foreach ($params as $k => $v) {
             $data[$k] = $v;
         }

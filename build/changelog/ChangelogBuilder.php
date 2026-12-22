@@ -33,11 +33,9 @@ class ChangelogBuilder
      */
     public function __construct(array $params)
     {
-        $this->baseDir = isset($params['base_dir']) ? $params['base_dir'] : '';
-        $this->releaseNotesOutputDir = isset($params['release_notes_output_dir'])
-            ? $params['release_notes_output_dir']
-            : '';
-        $this->verbose = isset($params['verbose']) ? $params['verbose'] : false;
+        $this->baseDir = $params['base_dir'] ?? '';
+        $this->releaseNotesOutputDir = $params['release_notes_output_dir'] ?? '';
+        $this->verbose = $params['verbose'] ?? false;
     }
 
     public function isNewService()

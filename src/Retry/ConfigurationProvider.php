@@ -268,9 +268,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
         }
 
         if (is_array($config) && isset($config['mode'])) {
-            $maxAttempts = isset($config['max_attempts'])
-                ? $config['max_attempts']
-                : self::DEFAULT_MAX_ATTEMPTS;
+            $maxAttempts = $config['max_attempts'] ?? self::DEFAULT_MAX_ATTEMPTS;
             return new Configuration($config['mode'], $maxAttempts);
         }
 

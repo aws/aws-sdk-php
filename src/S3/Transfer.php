@@ -118,21 +118,15 @@ class Transfer implements PromisorInterface
         }
 
         // Handle multipart-related options.
-        $this->concurrency = isset($options['concurrency'])
-            ? $options['concurrency']
-            : MultipartUploader::DEFAULT_CONCURRENCY;
-        $this->partSize = isset($options['part_size'])
-            ? $options['part_size']
-            : MultipartUploader::PART_MIN_SIZE;
+        $this->concurrency = $options['concurrency'] ?? MultipartUploader::DEFAULT_CONCURRENCY;
+        $this->partSize = $options['part_size'] ?? MultipartUploader::PART_MIN_SIZE;
         if ($this->partSize < MultipartUploader::PART_MIN_SIZE
             || $this->partSize > MultipartUploader::PART_MAX_SIZE
         ) {
             throw new \InvalidArgumentException('The part size must be no less '
                 . 'than 5 MB and no greater than 5 GB.');
         }
-        $this->mupThreshold = isset($options['mup_threshold'])
-            ? $options['mup_threshold']
-            : 16777216;
+        $this->mupThreshold = $options['mup_threshold'] ?? 16777216;
         if ($this->mupThreshold < MultipartUploader::PART_MIN_SIZE) {
             throw new \InvalidArgumentException('mup_threshold must be >= 5MB');
         }

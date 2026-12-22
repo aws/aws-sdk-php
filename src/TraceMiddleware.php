@@ -156,8 +156,8 @@ class TraceMiddleware
     {
         $changes = [];
         foreach ($keys as $key) {
-            $av = isset($a[$key]) ? $a[$key] : null;
-            $bv = isset($b[$key]) ? $b[$key] : null;
+            $av = $a[$key] ?? null;
+            $bv = $b[$key] ?? null;
             $this->compareArray($av, $bv, $key, $changes);
         }
         $str = "\n{$title} step {$b['step']}, name '{$b['name']}'";

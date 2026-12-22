@@ -50,6 +50,6 @@ class LogFileReader
         $result = $this->s3Client->execute($command);
         $logData = json_decode($result['Body'], true);
 
-        return isset($logData['Records']) ? $logData['Records'] : [];
+        return $logData['Records'] ?? [];
     }
 }

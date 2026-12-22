@@ -123,20 +123,18 @@ final class Partition implements ArrayAccess, PartitionInterface
 
     public function __invoke(array $args = [])
     {
-        $service = isset($args['service']) ? $args['service'] : '';
-        $region = isset($args['region']) ? $args['region'] : '';
-        $scheme = isset($args['scheme']) ? $args['scheme'] : 'https';
-        $options = isset($args['options']) ? $args['options'] : [];
+        $service = $args['service'] ?? '';
+        $region = $args['region'] ?? '';
+        $scheme = $args['scheme'] ?? 'https';
+        $options = $args['options'] ?? [];
         $data = $this->getEndpointData($service, $region, $options);
         $variant = $this->getVariant($options, $data);
         if (isset($variant['hostname'])) {
             $template = $variant['hostname'];
         } else {
-            $template = isset($data['hostname']) ? $data['hostname'] : '';
+            $template = $data['hostname'] ?? '';
         }
-        $dnsSuffix = isset($variant['dnsSuffix'])
-            ? $variant['dnsSuffix']
-            : $this->data['dnsSuffix'];
+        $dnsSuffix = $variant['dnsSuffix'] ?? $this->data['dnsSuffix'];
         return [
             'endpoint' => "{$scheme}://" . $this->formatEndpoint(
                     $template,
@@ -145,27 +143,17 @@ final class Partition implements ArrayAccess, PartitionInterface
                     $dnsSuffix
                 ),
             'signatureVersion' => $this->getSignatureVersion($data),
-            'signingRegion' => isset($data['credentialScope']['region'])
-                ? $data['credentialScope']['region']
-                : $region,
-            'signingName' => isset($data['credentialScope']['service'])
-                ? $data['credentialScope']['service']
-                : $service,
+            'signingRegion' => $data['credentialScope']['region'] ?? $region,
+            'signingName' => $data['credentialScope']['service'] ?? $service,
         ];
     }
 
     private function getEndpointData($service, $region, $options)
     {
         $defaultRegion = $this->resolveRegion($service, $region, $options);
-        $data = isset($this->data['services'][$service]['endpoints'][$defaultRegion])
-            ? $this->data['services'][$service]['endpoints'][$defaultRegion]
-            : [];
-        $data += isset($this->data['services'][$service]['defaults'])
-            ? $this->data['services'][$service]['defaults']
-            : [];
-        $data += isset($this->data['defaults'])
-            ? $this->data['defaults']
-            : [];
+        $data = $this->data['services'][$service]['endpoints'][$defaultRegion] ?? [];
+        $data += $this->data['services'][$service]['defaults'] ?? [];
+        $data += $this->data['defaults'] ?? [];
 
         return $data;
     }
@@ -180,9 +168,7 @@ final class Partition implements ArrayAccess, PartitionInterface
 
         $possibilities = array_intersect(
             $supportedBySdk,
-            isset($data['signatureVersions'])
-                ? $data['signatureVersions']
-                : ['v4']
+            $data['signatureVersions'] ?? ['v4']
         );
 
         return array_shift($possibilities);

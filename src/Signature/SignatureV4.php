@@ -120,7 +120,7 @@ class SignatureV4 implements SignatureInterface
     {
         $this->service = $service;
         $this->region = $region;
-        $this->unsigned = isset($options['unsigned-body']) ? $options['unsigned-body'] : false;
+        $this->unsigned = $options['unsigned-body'] ?? false;
         $this->useV4a = isset($options['use_v4a']) && $options['use_v4a'] === true;
     }
 

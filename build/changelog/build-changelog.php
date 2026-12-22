@@ -8,7 +8,7 @@ $params = [];
 
 $options = getopt('v');
 
-$params['verbose'] = isset($option['v']) ? $option['v'] : true;
+$params['verbose'] = $option['v'] ?? true;
 
 $changelogBuilder = new ChangelogBuilder($params);
 

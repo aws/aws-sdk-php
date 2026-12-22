@@ -42,9 +42,7 @@ class PermanentRedirectMiddleware
         $next = $this->nextHandler;
         return $next($command, $request)->then(
             function (ResultInterface $result) use ($command): ResultInterface {
-                $status = isset($result['@metadata']['statusCode'])
-                    ? $result['@metadata']['statusCode']
-                    : null;
+                $status = $result['@metadata']['statusCode'] ?? null;
                 if ($status == 301) {
                     throw new PermanentRedirectException(
                         'Encountered a permanent redirect while requesting '

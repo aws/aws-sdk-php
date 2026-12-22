@@ -37,9 +37,7 @@ trait RetryHelperTrait
             $resultStats = $value->getTransferInfo();
             $stats['http'] []= $resultStats;
         } elseif ($value instanceof ResultInterface) {
-            $resultStats = isset($value['@metadata']['transferStats']['http'][0])
-                ? $value['@metadata']['transferStats']['http'][0]
-                : [];
+            $resultStats = $value['@metadata']['transferStats']['http'][0] ?? [];
             $stats['http'] []= $resultStats;
         }
     }

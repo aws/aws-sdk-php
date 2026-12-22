@@ -1213,9 +1213,7 @@ class ClientResolver
                 'region' => $args['region'],
             ]);
 
-        return isset($args['__partition_result']['signatureVersion'])
-            ? $args['__partition_result']['signatureVersion']
-            : $args['api']->getSignatureVersion();
+        return $args['__partition_result']['signatureVersion'] ?? $args['api']->getSignatureVersion();
     }
 
     public static function _default_signing_name(array &$args)
