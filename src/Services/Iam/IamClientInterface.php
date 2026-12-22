@@ -10,6 +10,46 @@ declare(strict_types=1);
 namespace Aws\Services\Iam;
 
 use Aws\Core\Client\AwsClientInterface;
+use Aws\Services\Iam\Exception\AccountNotManagementOrDelegatedAdministratorException;
+use Aws\Services\Iam\Exception\CallerIsNotManagementAccountException;
+use Aws\Services\Iam\Exception\ConcurrentModificationException;
+use Aws\Services\Iam\Exception\CredentialReportExpiredException;
+use Aws\Services\Iam\Exception\CredentialReportNotPresentException;
+use Aws\Services\Iam\Exception\CredentialReportNotReadyException;
+use Aws\Services\Iam\Exception\DeleteConflictException;
+use Aws\Services\Iam\Exception\DuplicateCertificateException;
+use Aws\Services\Iam\Exception\DuplicateSSHPublicKeyException;
+use Aws\Services\Iam\Exception\EntityAlreadyExistsException;
+use Aws\Services\Iam\Exception\EntityTemporarilyUnmodifiableException;
+use Aws\Services\Iam\Exception\FeatureDisabledException;
+use Aws\Services\Iam\Exception\FeatureEnabledException;
+use Aws\Services\Iam\Exception\IamException;
+use Aws\Services\Iam\Exception\InvalidAuthenticationCodeException;
+use Aws\Services\Iam\Exception\InvalidCertificateException;
+use Aws\Services\Iam\Exception\InvalidInputException;
+use Aws\Services\Iam\Exception\InvalidPublicKeyException;
+use Aws\Services\Iam\Exception\InvalidUserTypeException;
+use Aws\Services\Iam\Exception\KeyPairMismatchException;
+use Aws\Services\Iam\Exception\LimitExceededException;
+use Aws\Services\Iam\Exception\MalformedCertificateException;
+use Aws\Services\Iam\Exception\MalformedPolicyDocumentException;
+use Aws\Services\Iam\Exception\NameConflictException;
+use Aws\Services\Iam\Exception\NoSuchEntityException;
+use Aws\Services\Iam\Exception\OpenIdIdpCommunicationErrorException;
+use Aws\Services\Iam\Exception\OrganizationLevelResourcesExistException;
+use Aws\Services\Iam\Exception\OrganizationNotFoundException;
+use Aws\Services\Iam\Exception\OrganizationNotInAllFeaturesModeException;
+use Aws\Services\Iam\Exception\PasswordPolicyViolationException;
+use Aws\Services\Iam\Exception\PolicyEvaluationException;
+use Aws\Services\Iam\Exception\PolicyNotAttachableException;
+use Aws\Services\Iam\Exception\ReportGenerationLimitExceededException;
+use Aws\Services\Iam\Exception\RoleModifiedException;
+use Aws\Services\Iam\Exception\RoleTemplateDisabledException;
+use Aws\Services\Iam\Exception\ServiceAccessNotEnabledException;
+use Aws\Services\Iam\Exception\ServiceFailureException;
+use Aws\Services\Iam\Exception\ServiceNotSupportedException;
+use Aws\Services\Iam\Exception\UnmodifiableEntityException;
+use Aws\Services\Iam\Exception\UnrecognizedPublicKeyEncodingException;
 use Aws\Services\Iam\Input\AcceptDelegationRequestRequest;
 use Aws\Services\Iam\Input\AcquireRoleRequest;
 use Aws\Services\Iam\Input\AddClientIDToOpenIDConnectProviderRequest;
@@ -354,6 +394,11 @@ interface IamClientInterface extends AwsClientInterface
      * the delegation token. At the time of acceptance, IAM records the details and the state of the identity that called
      * this API. This is the identity that gets mapped to the delegated credential. An accepted request may be rejected
      * before the exchange token is sent to the partner.
+     *
+     * @throws ConcurrentModificationException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function acceptDelegationRequest(
         AcceptDelegationRequestRequest $input,
@@ -366,6 +411,18 @@ interface IamClientInterface extends AwsClientInterface
      * boundary, tags, and maximum session duration—from the role template version that you specify. For more information
      * about roles, see IAM roles in the IAM User Guide. If the template version defines parameters, use the
      * ReplacementValues parameter to supply the values that the service substitutes into the role during creation.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NameConflictException
+     * @throws NoSuchEntityException
+     * @throws RoleModifiedException
+     * @throws RoleTemplateDisabledException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function acquireRole(
         AcquireRoleRequest $input,
@@ -376,6 +433,13 @@ interface IamClientInterface extends AwsClientInterface
      * Adds a new client ID (also known as audience) to the list of client IDs already registered for the specified IAM
      * OpenID Connect (OIDC) provider resource. This operation is idempotent; it does not fail or return an error if you add
      * an existing client ID to the provider.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function addClientIDToOpenIDConnectProvider(
         AddClientIDToOpenIDConnectProviderRequest $input,
@@ -394,6 +458,13 @@ interface IamClientInterface extends AwsClientInterface
      * The ARN value must be arn:aws:ec2:*:CallerAccountId:instance/*. Using any other ARN value may lead to unexpected
      * evaluation results. For more information about roles, see IAM roles in the IAM User Guide. For more information about
      * instance profiles, see Using instance profiles in the IAM User Guide.
+     *
+     * @throws EntityAlreadyExistsException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function addRoleToInstanceProfile(
         AddRoleToInstanceProfileRequest $input,
@@ -402,6 +473,11 @@ interface IamClientInterface extends AwsClientInterface
 
     /**
      * Adds the specified user to the specified group.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function addUserToGroup(AddUserToGroupRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -415,6 +491,12 @@ interface IamClientInterface extends AwsClientInterface
      * current calling identity will be stored as the ownerId and the Amazon Web Services account ID of the current calling
      * identity will be stored as the ownerAccount of the request. For more details, see Managing Permissions for Delegation
      * Requests.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function associateDelegationRequest(
         AssociateDelegationRequestRequest $input,
@@ -426,6 +508,13 @@ interface IamClientInterface extends AwsClientInterface
      * to a group. To embed an inline policy in a group, use PutGroupPolicy . As a best practice, you can validate your IAM
      * policies. To learn more, see Validating IAM policies in the IAM User Guide. For more information about policies, see
      * Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws PolicyNotAttachableException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function attachGroupPolicy(AttachGroupPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -437,6 +526,14 @@ interface IamClientInterface extends AwsClientInterface
      * an inline policy in a role, use PutRolePolicy . For more information about policies, see Managed policies and inline
      * policies in the IAM User Guide. As a best practice, you can validate your IAM policies. To learn more, see Validating
      * IAM policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws PolicyNotAttachableException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function attachRolePolicy(AttachRolePolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -445,6 +542,13 @@ interface IamClientInterface extends AwsClientInterface
      * user. To embed an inline policy in a user, use PutUserPolicy . As a best practice, you can validate your IAM
      * policies. To learn more, see Validating IAM policies in the IAM User Guide. For more information about policies, see
      * Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws PolicyNotAttachableException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function attachUserPolicy(AttachUserPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -454,6 +558,14 @@ interface IamClientInterface extends AwsClientInterface
      * Amazon Web Services account root user password is not affected by this operation. Use UpdateLoginProfile to use the
      * CLI, the Amazon Web Services API, or the Users page in the IAM console to change the password for any IAM user. For
      * more information about modifying passwords, see Managing passwords in the IAM User Guide.
+     *
+     * @throws EntityTemporarilyUnmodifiableException
+     * @throws InvalidUserTypeException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws PasswordPolicyViolationException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function changePassword(ChangePasswordRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -467,6 +579,11 @@ interface IamClientInterface extends AwsClientInterface
      * ensure the security of your Amazon Web Services account, the secret access key is accessible only during key and user
      * creation. You must save the key (for example, in a text file) if you want to be able to access it again. If a secret
      * key is lost, you can delete the access keys for the associated user and then create new keys.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createAccessKey(
         ?CreateAccessKeyRequest $input = null,
@@ -477,6 +594,12 @@ interface IamClientInterface extends AwsClientInterface
      * Creates an alias for your Amazon Web Services account. For information about using an Amazon Web Services account
      * alias, see Creating, deleting, and listing an Amazon Web Services account alias in the Amazon Web Services Sign-In
      * User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws LimitExceededException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createAccountAlias(
         CreateAccountAliasRequest $input,
@@ -487,6 +610,13 @@ interface IamClientInterface extends AwsClientInterface
      * Creates an IAM delegation request for temporary access delegation. This API is not available for general use. In
      * order to use this API, a caller first need to go through an onboarding process described in the partner onboarding
      * documentation.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createDelegationRequest(
         CreateDelegationRequestRequest $input,
@@ -496,6 +626,12 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Creates a new group. For information about the number of groups you can create, see IAM and STS quotas in the IAM
      * User Guide.
+     *
+     * @throws EntityAlreadyExistsException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createGroup(
         CreateGroupRequest $input,
@@ -506,6 +642,13 @@ interface IamClientInterface extends AwsClientInterface
      * Creates a new instance profile. For information about instance profiles, see Using roles for applications on Amazon
      * EC2 in the IAM User Guide, and Instance profiles in the Amazon EC2 User Guide. For information about the number of
      * instance profiles you can create, see IAM object quotas in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createInstanceProfile(
         CreateInstanceProfileRequest $input,
@@ -518,6 +661,13 @@ interface IamClientInterface extends AwsClientInterface
      * page in the IAM console to create a password for any IAM user. Use ChangePassword to update your own existing
      * password in the My Security Credentials page in the Amazon Web Services Management Console. For more information
      * about managing passwords, see Managing passwords in the IAM User Guide.
+     *
+     * @throws EntityAlreadyExistsException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws PasswordPolicyViolationException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createLoginProfile(
         ?CreateLoginProfileRequest $input = null,
@@ -549,6 +699,14 @@ interface IamClientInterface extends AwsClientInterface
      * iam:EnableIdentityCenterAssociation, iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers,
      * iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The
      * Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws OpenIdIdpCommunicationErrorException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createOpenIDConnectProvider(
         CreateOpenIDConnectProviderRequest $input,
@@ -561,6 +719,14 @@ interface IamClientInterface extends AwsClientInterface
      * Versioning for managed policies in the IAM User Guide. As a best practice, you can validate your IAM policies. To
      * learn more, see Validating IAM policies in the IAM User Guide. For more information about managed policies in
      * general, see Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createPolicy(
         CreatePolicyRequest $input,
@@ -574,6 +740,13 @@ interface IamClientInterface extends AwsClientInterface
      * default version. The default version is the version that is in effect for the IAM users, groups, and roles to which
      * the policy is attached. For more information about managed policy versions, see Versioning for managed policies in
      * the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createPolicyVersion(
         CreatePolicyVersionRequest $input,
@@ -584,6 +757,14 @@ interface IamClientInterface extends AwsClientInterface
      * Creates a new role for your Amazon Web Services account. For more information about roles, see IAM roles in the IAM
      * User Guide. For information about quotas for role names and the number of roles you can create, see IAM and STS
      * quotas in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createRole(CreateRoleRequest $input, ?RequestOverrideConfig $overrides = null): CreateRoleResponse;
 
@@ -602,6 +783,13 @@ interface IamClientInterface extends AwsClientInterface
      * iam:RequestIdentityProviderIssuers, iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and
      * iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The Request keys contain the values in the
      * request. The Resource keys contain the values stored on the provider.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createSAMLProvider(
         CreateSAMLProviderRequest $input,
@@ -615,6 +803,12 @@ interface IamClientInterface extends AwsClientInterface
      * service to control the role helps improve service stability and proper cleanup when a service and its role are no
      * longer needed. For more information, see Using service-linked roles in the IAM User Guide. To attach a policy to this
      * service-linked role, you must make the request using the Amazon Web Services service that depends on this role.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createServiceLinkedRole(
         CreateServiceLinkedRoleRequest $input,
@@ -631,6 +825,11 @@ interface IamClientInterface extends AwsClientInterface
      * Amazon Web Services access keys in the IAM User Guide. For service-specific credentials with Amazon Keyspaces (for
      * Apache Cassandra), refer to Use IAM with Amazon Keyspaces (for Apache Cassandra) in the IAM User Guide. For services
      * that support long-term API keys, refer to API keys for Amazon Web Services services in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceNotSupportedException
+     * @throws IamException
      */
     public function createServiceSpecificCredential(
         CreateServiceSpecificCredentialRequest $input,
@@ -640,6 +839,14 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Creates a new IAM user for your Amazon Web Services account. For information about quotas for the number of IAM users
      * you can create, see IAM and STS quotas in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createUser(CreateUserRequest $input, ?RequestOverrideConfig $overrides = null): CreateUserResponse;
 
@@ -651,6 +858,13 @@ interface IamClientInterface extends AwsClientInterface
      * and the Base32 string should be treated like any other secret access information. In other words, protect the seed
      * information as you would your Amazon Web Services access keys or your passwords. After you provision your virtual
      * device, you should ensure that the information is destroyed following secure procedures.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createVirtualMFADevice(
         CreateVirtualMFADeviceRequest $input,
@@ -662,6 +876,13 @@ interface IamClientInterface extends AwsClientInterface
      * is the issuer and the trust boundary for every workload identifier minted under it. The provider's name must be
      * unique within the collection it is created in. A name conflict returns EntityAlreadyExistsException. IAM creates one
      * JSON Web Token (JWT) outbound signer for each supported signing algorithm along with the provider.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createWorkloadIdentityProvider(
         CreateWorkloadIdentityProviderRequest $input,
@@ -692,6 +913,13 @@ interface IamClientInterface extends AwsClientInterface
      * RSA_4096 sign with RSASSA_PKCS1_V1_5_SHA_384. IAM calls Amazon Web Services Private CA with your credentials, so you
      * need the acm-pca permissions on the certificate authority. If the certificate authority is in another account, that
      * certificate authority's resource policy must grant them too.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createWorkloadIdentityProviderOutboundSigner(
         CreateWorkloadIdentityProviderOutboundSignerRequest $input,
@@ -717,6 +945,15 @@ interface IamClientInterface extends AwsClientInterface
      * definition mode, where IAM renders all three from the definition. AttestationPolicy is optional on this operation. A
      * policy supplied here is equivalent to one supplied later by PutWorkloadIdentityTemplateAttestationPolicy, and a
      * template created without one admits nothing until a policy is set.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function createWorkloadIdentityTemplate(
         ?CreateWorkloadIdentityTemplateRequest $input = null,
@@ -727,6 +964,13 @@ interface IamClientInterface extends AwsClientInterface
      * Deactivates the specified MFA device and removes it from association with the user name for which it was originally
      * enabled. For more information about creating and working with virtual MFA devices, see Enabling a virtual
      * multi-factor authentication (MFA) device in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityTemporarilyUnmodifiableException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deactivateMFADevice(
         DeactivateMFADeviceRequest $input,
@@ -738,6 +982,11 @@ interface IamClientInterface extends AwsClientInterface
      * the user name implicitly based on the Amazon Web Services access key ID signing the request. This operation works for
      * access keys under the Amazon Web Services account. Consequently, you can use this operation to manage Amazon Web
      * Services account root user credentials even if the Amazon Web Services account has no associated users.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteAccessKey(DeleteAccessKeyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -745,6 +994,12 @@ interface IamClientInterface extends AwsClientInterface
      * Deletes the specified Amazon Web Services account alias. For information about using an Amazon Web Services account
      * alias, see Creating, deleting, and listing an Amazon Web Services account alias in the Amazon Web Services Sign-In
      * User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteAccountAlias(
         DeleteAccountAliasRequest $input,
@@ -753,11 +1008,22 @@ interface IamClientInterface extends AwsClientInterface
 
     /**
      * Deletes the password policy for the Amazon Web Services account. There are no parameters.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteAccountPasswordPolicy(?Unit $input = null, ?RequestOverrideConfig $overrides = null): Unit;
 
     /**
      * Deletes the specified IAM group. The group must not contain any users or have any attached policies.
+     *
+     * @throws DeleteConflictException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteGroup(DeleteGroupRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -765,6 +1031,11 @@ interface IamClientInterface extends AwsClientInterface
      * Deletes the specified inline policy that is embedded in the specified IAM group. A group can also have managed
      * policies attached to it. To detach a managed policy from a group, use DetachGroupPolicy. For more information about
      * policies, refer to Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteGroupPolicy(DeleteGroupPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -773,6 +1044,12 @@ interface IamClientInterface extends AwsClientInterface
      * not have any Amazon EC2 instances running with the instance profile you are about to delete. Deleting a role or
      * instance profile that is associated with a running instance will break any applications running on the instance. For
      * more information about instance profiles, see Using instance profiles in the IAM User Guide.
+     *
+     * @throws DeleteConflictException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteInstanceProfile(
         DeleteInstanceProfileRequest $input,
@@ -787,6 +1064,12 @@ interface IamClientInterface extends AwsClientInterface
      * from accessing Amazon Web Services through the command line interface or the API. To prevent all user access, you
      * must also either make any access keys inactive or delete them. For more information about making keys inactive or
      * deleting them, see UpdateAccessKey and DeleteAccessKey.
+     *
+     * @throws EntityTemporarilyUnmodifiableException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteLoginProfile(
         ?DeleteLoginProfileRequest $input = null,
@@ -798,6 +1081,12 @@ interface IamClientInterface extends AwsClientInterface
      * trusted identity propagation context provider and removes any IAM Identity Center instance association. Deleting an
      * IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust
      * policies. Any attempt to assume a role that references a deleted provider fails.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteOpenIDConnectProvider(
         DeleteOpenIDConnectProviderRequest $input,
@@ -814,6 +1103,13 @@ interface IamClientInterface extends AwsClientInterface
      * to delete the version that is marked as the default version. You delete the policy's default version in the next step
      * of the process. Delete the policy (this automatically deletes the policy's default version) using this operation. For
      * information about managed policies, see Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws DeleteConflictException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deletePolicy(DeletePolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -822,6 +1118,13 @@ interface IamClientInterface extends AwsClientInterface
      * using this operation. To delete the default version from a policy, use DeletePolicy. To find out which version of a
      * policy is marked as the default version, use ListPolicyVersions. For information about versions for managed policies,
      * see Versioning for managed policies in the IAM User Guide.
+     *
+     * @throws DeleteConflictException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deletePolicyVersion(
         DeletePolicyVersionRequest $input,
@@ -837,6 +1140,14 @@ interface IamClientInterface extends AwsClientInterface
      * (DeleteInstanceProfile) Make sure that you do not have any Amazon EC2 instances running with the role you are about
      * to delete. Deleting a role or instance profile that is associated with a running instance will break any applications
      * running on the instance.
+     *
+     * @throws ConcurrentModificationException
+     * @throws DeleteConflictException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function deleteRole(DeleteRoleRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -844,6 +1155,11 @@ interface IamClientInterface extends AwsClientInterface
      * Deletes the permissions boundary for the specified IAM role. You cannot set the boundary for a service-linked role.
      * Deleting the permissions boundary for a role might increase its permissions. For example, it might allow anyone who
      * assumes the role to perform all the actions granted in its permissions policies.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function deleteRolePermissionsBoundary(
         DeleteRolePermissionsBoundaryRequest $input,
@@ -854,6 +1170,12 @@ interface IamClientInterface extends AwsClientInterface
      * Deletes the specified inline policy that is embedded in the specified IAM role. A role can also have managed policies
      * attached to it. To detach a managed policy from a role, use DetachRolePolicy. For more information about policies,
      * refer to Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function deleteRolePolicy(DeleteRolePolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -861,6 +1183,13 @@ interface IamClientInterface extends AwsClientInterface
      * Deletes a SAML provider resource in IAM. Deleting the provider resource from IAM does not update any roles that
      * reference the SAML provider resource's ARN as a principal in their trust policies. Any attempt to assume a role that
      * references a non-existent provider resource ARN fails. This operation requires Signature Version 4.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteSAMLProvider(
         DeleteSAMLProviderRequest $input,
@@ -871,6 +1200,9 @@ interface IamClientInterface extends AwsClientInterface
      * Deletes the specified SSH public key. The SSH public key deleted by this operation is used only for authenticating
      * the associated IAM user to an CodeCommit repository. For more information about using SSH keys to authenticate to an
      * CodeCommit repository, see Set up CodeCommit for SSH connections in the CodeCommit User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function deleteSSHPublicKey(
         DeleteSSHPublicKeyRequest $input,
@@ -886,6 +1218,12 @@ interface IamClientInterface extends AwsClientInterface
      * Balancing to stop accepting traffic. We recommend that you remove the reference to the certificate from Elastic Load
      * Balancing before using this command to delete the certificate. For more information, see DeleteLoadBalancerListeners
      * in the Elastic Load Balancing API Reference.
+     *
+     * @throws DeleteConflictException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteServerCertificate(
         DeleteServerCertificateRequest $input,
@@ -904,6 +1242,11 @@ interface IamClientInterface extends AwsClientInterface
      * specific to the service that is linked to the role. For more information about removing resources from a service, see
      * the Amazon Web Services documentation for your service. For more information about service-linked roles, see Roles
      * terms and concepts: Amazon Web Services service-linked role in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteServiceLinkedRole(
         DeleteServiceLinkedRoleRequest $input,
@@ -912,6 +1255,9 @@ interface IamClientInterface extends AwsClientInterface
 
     /**
      * Deletes the specified service-specific credential.
+     *
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function deleteServiceSpecificCredential(
         DeleteServiceSpecificCredentialRequest $input,
@@ -924,6 +1270,12 @@ interface IamClientInterface extends AwsClientInterface
      * operation works for access keys under the Amazon Web Services account. Consequently, you can use this operation to
      * manage Amazon Web Services account root user credentials even if the Amazon Web Services account has no associated
      * IAM users.
+     *
+     * @throws ConcurrentModificationException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteSigningCertificate(
         DeleteSigningCertificateRequest $input,
@@ -938,12 +1290,23 @@ interface IamClientInterface extends AwsClientInterface
      * (DeleteSSHPublicKey) Git credentials (DeleteServiceSpecificCredential) Multi-factor authentication (MFA) device
      * (DeactivateMFADevice, DeleteVirtualMFADevice) Inline policies (DeleteUserPolicy) Attached managed policies
      * (DetachUserPolicy) Group memberships (RemoveUserFromGroup)
+     *
+     * @throws ConcurrentModificationException
+     * @throws DeleteConflictException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteUser(DeleteUserRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
     /**
      * Deletes the permissions boundary for the specified IAM user. Deleting the permissions boundary for a user might
      * increase its permissions by allowing the user to perform all the actions granted in its permissions policies.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteUserPermissionsBoundary(
         DeleteUserPermissionsBoundaryRequest $input,
@@ -954,12 +1317,24 @@ interface IamClientInterface extends AwsClientInterface
      * Deletes the specified inline policy that is embedded in the specified IAM user. A user can also have managed policies
      * attached to it. To detach a managed policy from a user, use DetachUserPolicy. For more information about policies,
      * refer to Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteUserPolicy(DeleteUserPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
     /**
      * Deletes a virtual MFA device. You must deactivate a user's virtual MFA device before you can delete it. For
      * information about deactivating MFA devices, see DeactivateMFADevice.
+     *
+     * @throws ConcurrentModificationException
+     * @throws DeleteConflictException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteVirtualMFADevice(
         DeleteVirtualMFADeviceRequest $input,
@@ -973,6 +1348,13 @@ interface IamClientInterface extends AwsClientInterface
      * mis-addressed ARN cannot read as a completed delete. The response carries a DeletionTaskId, a unique token that
      * expires 24 hours after the call. Pass it to GetWorkloadIdentityProviderDeletionStatus to read the status of the
      * deletion.
+     *
+     * @throws ConcurrentModificationException
+     * @throws DeleteConflictException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteWorkloadIdentityProvider(
         DeleteWorkloadIdentityProviderRequest $input,
@@ -995,6 +1377,12 @@ interface IamClientInterface extends AwsClientInterface
      * or its certificate deleted. The certificate authority remains in Amazon Web Services Private CA in your account, and
      * deleting it there is a separate action that you take yourself. Delete every X.509 outbound signer on a provider
      * before you delete the provider itself.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteWorkloadIdentityProviderOutboundSigner(
         DeleteWorkloadIdentityProviderOutboundSignerRequest $input,
@@ -1005,6 +1393,12 @@ interface IamClientInterface extends AwsClientInterface
      * Removes the resource policy from a workload identity provider and leaves the provider in place. Removing the policy
      * while member accounts hold records bound to this provider leaves those members unable to delete their own records,
      * because DeleteWorkloadIdentityTemplate requires iam:DisassociateWorkloadIdentityTemplate permission on the provider.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteWorkloadIdentityProviderResourcePolicy(
         DeleteWorkloadIdentityProviderResourcePolicyRequest $input,
@@ -1014,6 +1408,12 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Deletes a workload identity template, addressed by its own ARN. A template that does not exist returns
      * NoSuchEntityException rather than success, so a mis-addressed ARN cannot read as a completed delete.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteWorkloadIdentityTemplate(
         DeleteWorkloadIdentityTemplateRequest $input,
@@ -1024,6 +1424,12 @@ interface IamClientInterface extends AwsClientInterface
      * Removes a workload identity template's attestation policy and leaves the template itself in place. The template
      * admits nothing until a policy is set again. A template that holds no policy returns NoSuchEntityException rather than
      * success.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function deleteWorkloadIdentityTemplateAttestationPolicy(
         DeleteWorkloadIdentityTemplateAttestationPolicyRequest $input,
@@ -1034,6 +1440,12 @@ interface IamClientInterface extends AwsClientInterface
      * Removes the specified managed policy from the specified IAM group. A group can also have inline policies embedded
      * with it. To delete an inline policy, use DeleteGroupPolicy. For information about policies, see Managed policies and
      * inline policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function detachGroupPolicy(DetachGroupPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -1041,6 +1453,13 @@ interface IamClientInterface extends AwsClientInterface
      * Removes the specified managed policy from the specified role. A role can also have inline policies embedded with it.
      * To delete an inline policy, use DeleteRolePolicy. For information about policies, see Managed policies and inline
      * policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function detachRolePolicy(DetachRolePolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -1048,6 +1467,12 @@ interface IamClientInterface extends AwsClientInterface
      * Removes the specified managed policy from the specified user. A user can also have inline policies embedded with it.
      * To delete an inline policy, use DeleteUserPolicy. For information about policies, see Managed policies and inline
      * policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function detachUserPolicy(DetachUserPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -1063,6 +1488,14 @@ interface IamClientInterface extends AwsClientInterface
      * identity template, see DeleteWorkloadIdentityProvider and DeleteWorkloadIdentityTemplate. This operation acts on the
      * organization that the calling account belongs to. Only the management account of that organization can call this
      * operation. A delegated administrator for IAM cannot call it.
+     *
+     * @throws CallerIsNotManagementAccountException
+     * @throws OrganizationLevelResourcesExistException
+     * @throws OrganizationNotFoundException
+     * @throws OrganizationNotInAllFeaturesModeException
+     * @throws ServiceAccessNotEnabledException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function disableOrganizationLevelResources(
         ?DisableOrganizationLevelResourcesRequest $input = null,
@@ -1073,6 +1506,12 @@ interface IamClientInterface extends AwsClientInterface
      * Disables the management of privileged root user credentials across member accounts in your organization. When you
      * disable this feature, the management account and the delegated administrator for IAM can no longer manage root user
      * credentials for member accounts in your organization.
+     *
+     * @throws AccountNotManagementOrDelegatedAdministratorException
+     * @throws OrganizationNotFoundException
+     * @throws OrganizationNotInAllFeaturesModeException
+     * @throws ServiceAccessNotEnabledException
+     * @throws IamException
      */
     public function disableOrganizationsRootCredentialsManagement(
         ?DisableOrganizationsRootCredentialsManagementRequest $input = null,
@@ -1083,6 +1522,12 @@ interface IamClientInterface extends AwsClientInterface
      * Disables root user sessions for privileged tasks across member accounts in your organization. When you disable this
      * feature, the management account and the delegated administrator for IAM can no longer perform privileged tasks on
      * member accounts in your organization.
+     *
+     * @throws AccountNotManagementOrDelegatedAdministratorException
+     * @throws OrganizationNotFoundException
+     * @throws OrganizationNotInAllFeaturesModeException
+     * @throws ServiceAccessNotEnabledException
+     * @throws IamException
      */
     public function disableOrganizationsRootSessions(
         ?DisableOrganizationsRootSessionsRequest $input = null,
@@ -1093,6 +1538,9 @@ interface IamClientInterface extends AwsClientInterface
      * Disables the outbound identity federation feature for your Amazon Web Services account. When disabled, IAM principals
      * in the account cannot use the GetWebIdentityToken API to obtain JSON Web Tokens (JWTs) for authentication with
      * external services. This operation does not affect tokens that were issued before the feature was disabled.
+     *
+     * @throws FeatureDisabledException
+     * @throws IamException
      */
     public function disableOutboundWebIdentityFederation(
         ?Unit $input = null,
@@ -1109,6 +1557,12 @@ interface IamClientInterface extends AwsClientInterface
      * hours. It removes nothing – IAM keeps the certificate authority associations and the signer configuration, so
      * EnableWorkloadIdentityProviderOutboundSigner can resume signing. It is idempotent – Calling it again while a signer
      * is still VALIDATING succeeds and changes nothing.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function disableWorkloadIdentityProviderOutboundSigner(
         DisableWorkloadIdentityProviderOutboundSignerRequest $input,
@@ -1118,6 +1572,15 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Enables the specified MFA device and associates it with the specified IAM user. When enabled, the MFA device is
      * required for every subsequent login by the IAM user associated with the device.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws EntityTemporarilyUnmodifiableException
+     * @throws InvalidAuthenticationCodeException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function enableMFADevice(EnableMFADeviceRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -1134,6 +1597,13 @@ interface IamClientInterface extends AwsClientInterface
      * your Amazon Web Services accounts in Organizations. Your organization must have All features enabled. For more
      * information, see Available feature sets in the Organizations User Guide. Enable trusted access for Identity and
      * Access Management in Organizations. For details, see IAM and Organizations in the Organizations User Guide.
+     *
+     * @throws CallerIsNotManagementAccountException
+     * @throws OrganizationNotFoundException
+     * @throws OrganizationNotInAllFeaturesModeException
+     * @throws ServiceAccessNotEnabledException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function enableOrganizationLevelResources(
         ?EnableOrganizationLevelResourcesRequest $input = null,
@@ -1147,6 +1617,13 @@ interface IamClientInterface extends AwsClientInterface
      * centralized root access, you must have an account configured with the following settings: You must manage your Amazon
      * Web Services accounts in Organizations. Enable trusted access for Identity and Access Management in Organizations.
      * For details, see IAM and Organizations in the Organizations User Guide.
+     *
+     * @throws AccountNotManagementOrDelegatedAdministratorException
+     * @throws CallerIsNotManagementAccountException
+     * @throws OrganizationNotFoundException
+     * @throws OrganizationNotInAllFeaturesModeException
+     * @throws ServiceAccessNotEnabledException
+     * @throws IamException
      */
     public function enableOrganizationsRootCredentialsManagement(
         ?EnableOrganizationsRootCredentialsManagementRequest $input = null,
@@ -1159,6 +1636,13 @@ interface IamClientInterface extends AwsClientInterface
      * Management User Guide. Before you enable this feature, you must have an account configured with the following
      * settings: You must manage your Amazon Web Services accounts in Organizations. Enable trusted access for Identity and
      * Access Management in Organizations. For details, see IAM and Organizations in the Organizations User Guide.
+     *
+     * @throws AccountNotManagementOrDelegatedAdministratorException
+     * @throws CallerIsNotManagementAccountException
+     * @throws OrganizationNotFoundException
+     * @throws OrganizationNotInAllFeaturesModeException
+     * @throws ServiceAccessNotEnabledException
+     * @throws IamException
      */
     public function enableOrganizationsRootSessions(
         ?EnableOrganizationsRootSessionsRequest $input = null,
@@ -1169,6 +1653,9 @@ interface IamClientInterface extends AwsClientInterface
      * Enables the outbound identity federation feature for your Amazon Web Services account. When enabled, IAM principals
      * in your account can use the GetWebIdentityToken API to obtain JSON Web Tokens (JWTs) for secure authentication with
      * external services. This operation also generates a unique issuer URL for your Amazon Web Services account.
+     *
+     * @throws FeatureEnabledException
+     * @throws IamException
      */
     public function enableOutboundWebIdentityFederation(
         ?Unit $input = null,
@@ -1186,6 +1673,12 @@ interface IamClientInterface extends AwsClientInterface
      * recheck the certificate authority when it resumes a signer. Confirm that the certificate authority is still active in
      * Amazon Web Services Private CA before you enable the signer. Otherwise, credentials issued after signing resumes
      * fail.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function enableWorkloadIdentityProviderOutboundSigner(
         EnableWorkloadIdentityProviderOutboundSignerRequest $input,
@@ -1195,6 +1688,10 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Generates a credential report for the Amazon Web Services account. For more information about the credential report,
      * see Getting credential reports in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function generateCredentialReport(
         ?Unit $input = null,
@@ -1259,6 +1756,9 @@ interface IamClientInterface extends AwsClientInterface
      * only applies SCP logic. For more about the evaluation of policy types, see Evaluating policies in the IAM User Guide.
      * For more information about service last accessed data, see Reducing policy scope by viewing user activity in the IAM
      * User Guide.
+     *
+     * @throws ReportGenerationLimitExceededException
+     * @throws IamException
      */
     public function generateOrganizationsAccessReport(
         GenerateOrganizationsAccessReportRequest $input,
@@ -1293,6 +1793,10 @@ interface IamClientInterface extends AwsClientInterface
      * applies permissions policy logic. For more about the evaluation of policy types, see Evaluating policies in the IAM
      * User Guide. For more information about service and action last accessed data, see Reducing permissions using service
      * last accessed data in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function generateServiceLastAccessedDetails(
         GenerateServiceLastAccessedDetailsRequest $input,
@@ -1303,6 +1807,8 @@ interface IamClientInterface extends AwsClientInterface
      * Retrieves information about when the specified access key was last used. The information includes the date and time
      * of last use, along with the Amazon Web Services service and Region that were specified in the last request made with
      * that key.
+     *
+     * @throws IamException
      */
     public function getAccessKeyLastUsed(
         GetAccessKeyLastUsedRequest $input,
@@ -1317,6 +1823,9 @@ interface IamClientInterface extends AwsClientInterface
      * use Java, you can use the decode method of the java.net.URLDecoder utility class in the Java SDK. Other languages and
      * SDKs provide similar functionality, and some SDKs do this decoding automatically. You can optionally filter the
      * results using the Filter parameter. You can paginate the results using the MaxItems and Marker parameters.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getAccountAuthorizationDetails(
         ?GetAccountAuthorizationDetailsRequest $input = null,
@@ -1336,6 +1845,10 @@ interface IamClientInterface extends AwsClientInterface
      * Retrieves the password policy for the Amazon Web Services account. This tells you the complexity requirements and
      * mandatory rotation periods for the IAM user passwords in your account. For more information about using a password
      * policy, see Managing an IAM password policy.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getAccountPasswordPolicy(
         ?Unit $input = null,
@@ -1347,6 +1860,10 @@ interface IamClientInterface extends AwsClientInterface
      * configuration settings that control account-wide IAM features such as Role Manager. The service returns properties as
      * key-value pairs in Namespace/PropertyName format. Each namespace groups related configuration settings. Use
      * PutAccountProperties to modify these properties.
+     *
+     * @throws InvalidInputException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getAccountProperties(
         ?GetAccountPropertiesRequest $input = null,
@@ -1356,6 +1873,9 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Retrieves information about IAM entity usage and IAM quotas in the Amazon Web Services account. For information about
      * IAM quotas, see IAM and STS quotas in the IAM User Guide.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getAccountSummary(
         ?Unit $input = null,
@@ -1370,6 +1890,9 @@ interface IamClientInterface extends AwsClientInterface
      * specified in an IAM policy. Use GetContextKeysForCustomPolicy to understand what key names and values you must supply
      * when you call SimulateCustomPolicy. Note that all parameters are shown in unencoded form here for clarity but must be
      * URL encoded to be included as a part of a real HTML request.
+     *
+     * @throws InvalidInputException
+     * @throws IamException
      */
     public function getContextKeysForCustomPolicy(
         GetContextKeysForCustomPolicyRequest $input,
@@ -1389,6 +1912,10 @@ interface IamClientInterface extends AwsClientInterface
      * when you call SimulatePrincipalPolicy. This operation doesn't return context keys referenced by service control
      * policies (SCPs). Only context keys referenced by the identity-based policies attached to the specified entity, and
      * any additional policies that you provide, are included.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function getContextKeysForPrincipalPolicy(
         GetContextKeysForPrincipalPolicyRequest $input,
@@ -1398,6 +1925,12 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Retrieves a credential report for the Amazon Web Services account. For more information about the credential report,
      * see Getting credential reports in the IAM User Guide.
+     *
+     * @throws CredentialReportExpiredException
+     * @throws CredentialReportNotPresentException
+     * @throws CredentialReportNotReadyException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getCredentialReport(
         ?Unit $input = null,
@@ -1410,6 +1943,10 @@ interface IamClientInterface extends AwsClientInterface
      * there is no owner id, only identities within that owner account can call GetDelegationRequest for the delegation
      * request. Once the delegation request is fully owned, the owner of the request gets a default permission to get that
      * delegation request. For more details, see Managing Permissions for Delegation Requests.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getDelegationRequest(
         GetDelegationRequestRequest $input,
@@ -1419,6 +1956,10 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Returns a list of IAM users that are in the specified IAM group. You can paginate the results using the MaxItems and
      * Marker parameters.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getGroup(GetGroupRequest $input, ?RequestOverrideConfig $overrides = null): GetGroupResponse;
 
@@ -1438,6 +1979,10 @@ interface IamClientInterface extends AwsClientInterface
      * is attached to a group, use GetPolicy to determine the policy's default version, then use GetPolicyVersion to
      * retrieve the policy document. For more information about policies, see Managed policies and inline policies in the
      * IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getGroupPolicy(
         GetGroupPolicyRequest $input,
@@ -1454,6 +1999,11 @@ interface IamClientInterface extends AwsClientInterface
      * read default permissions granted to delegation requests. These rules are identical to GetDelegationRequest API
      * behavior, such that a party who has permissions to call GetDelegationRequest for a given delegation request will
      * always be able to retrieve the human readable summary for that request.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getHumanReadableSummary(
         GetHumanReadableSummaryRequest $input,
@@ -1463,6 +2013,10 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Retrieves information about the specified instance profile, including the instance profile's path, GUID, ARN, and
      * role. For more information about instance profiles, see Using instance profiles in the IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getInstanceProfile(
         GetInstanceProfileRequest $input,
@@ -1494,6 +2048,10 @@ interface IamClientInterface extends AwsClientInterface
      * programmatic access, and then later add a password for the user to access the Amazon Web Services Management Console,
      * the CreateDate reflects the initial password creation date. A user with programmatic access does not have a login
      * profile unless you create a password for the user to access the Amazon Web Services Management Console.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getLoginProfile(
         ?GetLoginProfileRequest $input = null,
@@ -1502,6 +2060,10 @@ interface IamClientInterface extends AwsClientInterface
 
     /**
      * Retrieves information about an MFA device for a specified user.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getMFADevice(
         GetMFADeviceRequest $input,
@@ -1510,6 +2072,11 @@ interface IamClientInterface extends AwsClientInterface
 
     /**
      * Returns information about the specified OpenID Connect (OIDC) provider resource object in IAM.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getOpenIDConnectProvider(
         GetOpenIDConnectProviderRequest $input,
@@ -1527,6 +2094,9 @@ interface IamClientInterface extends AwsClientInterface
      * access using SCPs, the operation returns details about the most recent access attempt. If there was no attempt, the
      * service is listed without details about the most recent attempt to access the service. If the operation fails, it
      * returns the reason that it failed. By default, the list is sorted by service namespace.
+     *
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function getOrganizationsAccessReport(
         GetOrganizationsAccessReportRequest $input,
@@ -1538,6 +2108,9 @@ interface IamClientInterface extends AwsClientInterface
      * account. The response includes the unique issuer URL for your Amazon Web Services account and the current
      * enabled/disabled status of the feature. Use this operation to obtain the issuer URL that you need to configure trust
      * relationships with external services.
+     *
+     * @throws FeatureDisabledException
+     * @throws IamException
      */
     public function getOutboundWebIdentityFederationInfo(
         ?Unit $input = null,
@@ -1552,6 +2125,11 @@ interface IamClientInterface extends AwsClientInterface
      * operation retrieves information about managed policies. To retrieve information about an inline policy that is
      * embedded with an IAM user, group, or role, use GetUserPolicy, GetGroupPolicy, or GetRolePolicy. For more information
      * about policies, see Managed policies and inline policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getPolicy(GetPolicyRequest $input, ?RequestOverrideConfig $overrides = null): GetPolicyResponse;
 
@@ -1582,6 +2160,11 @@ interface IamClientInterface extends AwsClientInterface
      * embedded in a user, group, or role, use GetUserPolicy, GetGroupPolicy, or GetRolePolicy. For more information about
      * the types of policies, see Managed policies and inline policies in the IAM User Guide. For more information about
      * managed policy versions, see Versioning for managed policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getPolicyVersion(
         GetPolicyVersionRequest $input,
@@ -1595,6 +2178,10 @@ interface IamClientInterface extends AwsClientInterface
      * convert the policy back to plain JSON text. For example, if you use Java, you can use the decode method of the
      * java.net.URLDecoder utility class in the Java SDK. Other languages and SDKs provide similar functionality, and some
      * SDKs do this decoding automatically.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getRole(GetRoleRequest $input, ?RequestOverrideConfig $overrides = null): GetRoleResponse;
 
@@ -1624,6 +2211,10 @@ interface IamClientInterface extends AwsClientInterface
      * is attached to a role, use GetPolicy to determine the policy's default version, then use GetPolicyVersion to retrieve
      * the policy document. For more information about policies, see Managed policies and inline policies in the IAM User
      * Guide. For more information about roles, see IAM roles in the IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getRolePolicy(
         GetRolePolicyRequest $input,
@@ -1635,6 +2226,11 @@ interface IamClientInterface extends AwsClientInterface
      * configuration—including role name and path patterns, trust policy, inline and managed policies, permissions
      * boundary, tags, and maximum session duration—that you use to create IAM roles with AcquireRole. If you do not
      * specify a minor version, the service returns the template's default minor version.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getRoleTemplateVersion(
         GetRoleTemplateVersionRequest $input,
@@ -1644,6 +2240,11 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Returns the SAML provider metadocument that was uploaded when the IAM SAML provider resource object was created or
      * updated. This operation requires Signature Version 4.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getSAMLProvider(
         GetSAMLProviderRequest $input,
@@ -1655,6 +2256,10 @@ interface IamClientInterface extends AwsClientInterface
      * operation is used only for authenticating the associated IAM user to an CodeCommit repository. For more information
      * about using SSH keys to authenticate to an CodeCommit repository, see Set up CodeCommit for SSH connections in the
      * CodeCommit User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws UnrecognizedPublicKeyEncodingException
+     * @throws IamException
      */
     public function getSSHPublicKey(
         GetSSHPublicKeyRequest $input,
@@ -1665,6 +2270,10 @@ interface IamClientInterface extends AwsClientInterface
      * Retrieves information about the specified server certificate stored in IAM. For more information about working with
      * server certificates, see Working with server certificates in the IAM User Guide. This topic includes a list of Amazon
      * Web Services services that can use the server certificates that you manage with IAM.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getServerCertificate(
         GetServerCertificateRequest $input,
@@ -1693,6 +2302,10 @@ interface IamClientInterface extends AwsClientInterface
      * This includes the most recent access attempt for each tracked action within a service. Otherwise, this operation
      * returns only service data. For more information about service and action last accessed data, see Reducing permissions
      * using service last accessed data in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function getServiceLastAccessedDetails(
         GetServiceLastAccessedDetailsRequest $input,
@@ -1709,6 +2322,10 @@ interface IamClientInterface extends AwsClientInterface
      * user or role reports to retrieve details about those entities. If the operation fails, the
      * GetServiceLastAccessedDetailsWithEntities operation returns the reason that it failed. By default, the list of
      * associated entities is sorted by date, with the most recent access listed first.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function getServiceLastAccessedDetailsWithEntities(
         GetServiceLastAccessedDetailsWithEntitiesRequest $input,
@@ -1720,6 +2337,11 @@ interface IamClientInterface extends AwsClientInterface
      * service-linked role for deletion, you can use the DeletionTaskId parameter in GetServiceLinkedRoleDeletionStatus to
      * check the status of the deletion. If the deletion fails, this operation returns the reason that it failed, if that
      * information is returned by the service.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getServiceLinkedRoleDeletionStatus(
         GetServiceLinkedRoleDeletionStatusRequest $input,
@@ -1730,6 +2352,10 @@ interface IamClientInterface extends AwsClientInterface
      * Retrieves information about the specified IAM user, including the user's creation date, path, unique ID, and ARN. If
      * you do not specify a user name, IAM determines the user name implicitly based on the Amazon Web Services access key
      * ID used to sign the request to this operation.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getUser(?GetUserRequest $input = null, ?RequestOverrideConfig $overrides = null): GetUserResponse;
 
@@ -1759,6 +2385,10 @@ interface IamClientInterface extends AwsClientInterface
      * is attached to a user, use GetPolicy to determine the policy's default version. Then use GetPolicyVersion to retrieve
      * the policy document. For more information about policies, see Managed policies and inline policies in the IAM User
      * Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getUserPolicy(
         GetUserPolicyRequest $input,
@@ -1767,6 +2397,11 @@ interface IamClientInterface extends AwsClientInterface
 
     /**
      * Retrieves a workload identity provider by ARN, including its tags and its outbound signers.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getWorkloadIdentityProvider(
         GetWorkloadIdentityProviderRequest $input,
@@ -1776,6 +2411,11 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Reads the status of the deletion whose identifier DeleteWorkloadIdentityProvider returned. Only the account that sent
      * the delete can read it, and only until the identifier expires.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getWorkloadIdentityProviderDeletionStatus(
         GetWorkloadIdentityProviderDeletionStatusRequest $input,
@@ -1785,6 +2425,11 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Reads the resource policy on a workload identity provider. NoSuchEntityException covers both a provider that does not
      * exist and a provider that has no resource policy.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getWorkloadIdentityProviderResourcePolicy(
         GetWorkloadIdentityProviderResourcePolicyRequest $input,
@@ -1796,6 +2441,11 @@ interface IamClientInterface extends AwsClientInterface
      * attestation policy is deliberately not returned here. It is read through
      * GetWorkloadIdentityTemplateAttestationPolicy, so a principal that is granted the template read does not thereby learn
      * what the template will attest.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getWorkloadIdentityTemplate(
         GetWorkloadIdentityTemplateRequest $input,
@@ -1805,6 +2455,11 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Retrieves a workload identity template's attestation policy. NoSuchEntityException covers both a template that does
      * not exist and a template that holds no policy.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function getWorkloadIdentityTemplateAttestationPolicy(
         GetWorkloadIdentityTemplateAttestationPolicyRequest $input,
@@ -1820,6 +2475,10 @@ interface IamClientInterface extends AwsClientInterface
      * for access keys under the Amazon Web Services account. If the Amazon Web Services account has no associated users,
      * the root user returns it's own access key IDs by running this command. To ensure the security of your Amazon Web
      * Services account, the secret access key is accessible only during key and user creation.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listAccessKeys(
         ?ListAccessKeysRequest $input = null,
@@ -1837,6 +2496,9 @@ interface IamClientInterface extends AwsClientInterface
      * Lists the account alias associated with the Amazon Web Services account (Note: you can have only one). For
      * information about using an Amazon Web Services account alias, see Creating, deleting, and listing an Amazon Web
      * Services account alias in the IAM User Guide.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listAccountAliases(
         ?ListAccountAliasesRequest $input = null,
@@ -1857,6 +2519,11 @@ interface IamClientInterface extends AwsClientInterface
      * Marker parameters. You can use the PathPrefix parameter to limit the list of policies to only those matching the
      * specified path prefix. If there are no policies attached to the specified group (or none that match the specified
      * path prefix), the operation returns an empty list.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listAttachedGroupPolicies(
         ListAttachedGroupPoliciesRequest $input,
@@ -1877,6 +2544,11 @@ interface IamClientInterface extends AwsClientInterface
      * Marker parameters. You can use the PathPrefix parameter to limit the list of policies to only those matching the
      * specified path prefix. If there are no policies attached to the specified role (or none that match the specified path
      * prefix), the operation returns an empty list.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listAttachedRolePolicies(
         ListAttachedRolePoliciesRequest $input,
@@ -1897,6 +2569,11 @@ interface IamClientInterface extends AwsClientInterface
      * Marker parameters. You can use the PathPrefix parameter to limit the list of policies to only those matching the
      * specified path prefix. If there are no policies attached to the specified group (or none that match the specified
      * path prefix), the operation returns an empty list.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listAttachedUserPolicies(
         ListAttachedUserPoliciesRequest $input,
@@ -1914,6 +2591,11 @@ interface IamClientInterface extends AwsClientInterface
      * Lists delegation requests based on the specified criteria. If a delegation request has no owner, even if it is
      * assigned to a specific account, it will not be part of the ListDelegationRequests output for that account. For more
      * details, see Managing Permissions for Delegation Requests.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listDelegationRequests(
         ?ListDelegationRequestsRequest $input = null,
@@ -1925,6 +2607,11 @@ interface IamClientInterface extends AwsClientInterface
      * EntityFilter parameter to limit the results to a particular type of entity (users, groups, or roles). For example, to
      * list only the roles that are attached to the specified policy, set EntityFilter to Role. You can paginate the results
      * using the MaxItems and Marker parameters.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listEntitiesForPolicy(
         ListEntitiesForPolicyRequest $input,
@@ -1944,6 +2631,10 @@ interface IamClientInterface extends AwsClientInterface
      * ListAttachedGroupPolicies. For more information about policies, see Managed policies and inline policies in the IAM
      * User Guide. You can paginate the results using the MaxItems and Marker parameters. If there are no inline policies
      * embedded with the specified group, the operation returns an empty list.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listGroupPolicies(
         ListGroupPoliciesRequest $input,
@@ -1960,6 +2651,9 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the IAM groups that have the specified path prefix. You can paginate the results using the MaxItems and Marker
      * parameters.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listGroups(
         ?ListGroupsRequest $input = null,
@@ -1976,6 +2670,10 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the IAM groups that the specified IAM user belongs to. You can paginate the results using the MaxItems and
      * Marker parameters.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listGroupsForUser(
         ListGroupsForUserRequest $input,
@@ -1992,6 +2690,10 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the tags that are attached to the specified IAM instance profile. The returned list of tags is sorted by tag
      * key. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listInstanceProfileTags(
         ListInstanceProfileTagsRequest $input,
@@ -2011,6 +2713,9 @@ interface IamClientInterface extends AwsClientInterface
      * resource-listing operations return a subset of the available attributes for the resource. For example, this operation
      * does not return tags, even though they are an attribute of the returned object. To view all of the information for an
      * instance profile, see GetInstanceProfile. You can paginate the results using the MaxItems and Marker parameters.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listInstanceProfiles(
         ?ListInstanceProfilesRequest $input = null,
@@ -2028,6 +2733,10 @@ interface IamClientInterface extends AwsClientInterface
      * Lists the instance profiles that have the specified associated IAM role. If there are none, the operation returns an
      * empty list. For more information about instance profiles, go to Using instance profiles in the IAM User Guide. You
      * can paginate the results using the MaxItems and Marker parameters.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listInstanceProfilesForRole(
         ListInstanceProfilesForRoleRequest $input,
@@ -2045,6 +2754,11 @@ interface IamClientInterface extends AwsClientInterface
      * Lists the tags that are attached to the specified IAM virtual multi-factor authentication (MFA) device. The returned
      * list of tags is sorted by tag key. For more information about tagging, see Tagging IAM resources in the IAM User
      * Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listMFADeviceTags(
         ListMFADeviceTagsRequest $input,
@@ -2063,6 +2777,10 @@ interface IamClientInterface extends AwsClientInterface
      * devices associated with the specified user. If you do not specify a user name, IAM determines the user name
      * implicitly based on the Amazon Web Services access key ID signing the request for this operation. You can paginate
      * the results using the MaxItems and Marker parameters.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listMFADevices(
         ?ListMFADevicesRequest $input = null,
@@ -2080,6 +2798,11 @@ interface IamClientInterface extends AwsClientInterface
      * Lists the tags that are attached to the specified OpenID Connect (OIDC)-compatible identity provider. The returned
      * list of tags is sorted by tag key. For more information, see About web identity federation. For more information
      * about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listOpenIDConnectProviderTags(
         ListOpenIDConnectProviderTagsRequest $input,
@@ -2098,6 +2821,9 @@ interface IamClientInterface extends AwsClientInterface
      * account. IAM resource-listing operations return a subset of the available attributes for the resource. For example,
      * this operation does not return tags, even though they are an attribute of the returned object. To view all of the
      * information for an OIDC provider, see GetOpenIDConnectProvider.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listOpenIDConnectProviders(
         ?ListOpenIDConnectProvidersRequest $input = null,
@@ -2107,6 +2833,12 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the centralized root access features enabled for your organization. For more information, see Centrally manage
      * root access for member accounts.
+     *
+     * @throws AccountNotManagementOrDelegatedAdministratorException
+     * @throws OrganizationNotFoundException
+     * @throws OrganizationNotInAllFeaturesModeException
+     * @throws ServiceAccessNotEnabledException
+     * @throws IamException
      */
     public function listOrganizationsFeatures(
         ?ListOrganizationsFeaturesRequest $input = null,
@@ -2123,6 +2855,9 @@ interface IamClientInterface extends AwsClientInterface
      * resource-listing operations return a subset of the available attributes for the resource. For example, this operation
      * does not return tags, even though they are an attribute of the returned object. To view all of the information for a
      * customer manged policy, see GetPolicy.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listPolicies(
         ?ListPoliciesRequest $input = null,
@@ -2152,6 +2887,10 @@ interface IamClientInterface extends AwsClientInterface
      * types, see Managed policies and inline policies in the IAM User Guide. Policies that are attached to users and roles
      * as permissions boundaries are not returned. To view which managed policy is currently used to set the permissions
      * boundary for a user or role, use the GetUser or GetRole operations.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function listPoliciesGrantingServiceAccess(
         ListPoliciesGrantingServiceAccessRequest $input,
@@ -2161,6 +2900,11 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the tags that are attached to the specified IAM customer managed policy. The returned list of tags is sorted by
      * tag key. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listPolicyTags(
         ListPolicyTagsRequest $input,
@@ -2178,6 +2922,11 @@ interface IamClientInterface extends AwsClientInterface
      * Lists information about the versions of the specified managed policy, including the version that is currently set as
      * the policy's default version. For more information about managed policies, see Managed policies and inline policies
      * in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listPolicyVersions(
         ListPolicyVersionsRequest $input,
@@ -2197,6 +2946,10 @@ interface IamClientInterface extends AwsClientInterface
      * more information about policies, see Managed policies and inline policies in the IAM User Guide. You can paginate the
      * results using the MaxItems and Marker parameters. If there are no inline policies embedded with the specified role,
      * the operation returns an empty list.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listRolePolicies(
         ListRolePoliciesRequest $input,
@@ -2213,6 +2966,10 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the tags that are attached to the specified role. The returned list of tags is sorted by tag key. For more
      * information about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listRoleTags(
         ListRoleTagsRequest $input,
@@ -2232,6 +2989,9 @@ interface IamClientInterface extends AwsClientInterface
      * the available attributes for the resource. This operation does not return the following attributes, even though they
      * are an attribute of the returned object: PermissionsBoundary RoleLastUsed Tags To view all of the information for a
      * role, see GetRole. You can paginate the results using the MaxItems and Marker parameters.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listRoles(
         ?ListRolesRequest $input = null,
@@ -2249,6 +3009,11 @@ interface IamClientInterface extends AwsClientInterface
      * Lists the tags that are attached to the specified Security Assertion Markup Language (SAML) identity provider. The
      * returned list of tags is sorted by tag key. For more information, see About SAML 2.0-based federation. For more
      * information about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listSAMLProviderTags(
         ListSAMLProviderTagsRequest $input,
@@ -2267,6 +3032,9 @@ interface IamClientInterface extends AwsClientInterface
      * subset of the available attributes for the resource. For example, this operation does not return tags, even though
      * they are an attribute of the returned object. To view all of the information for a SAML provider, see
      * GetSAMLProvider. This operation requires Signature Version 4.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listSAMLProviders(
         ?ListSAMLProvidersRequest $input = null,
@@ -2279,6 +3047,9 @@ interface IamClientInterface extends AwsClientInterface
      * to an CodeCommit repository. For more information about using SSH keys to authenticate to an CodeCommit repository,
      * see Set up CodeCommit for SSH connections in the CodeCommit User Guide. Although each user is limited to a small
      * number of keys, you can still paginate the results using the MaxItems and Marker parameters.
+     *
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function listSSHPublicKeys(
         ?ListSSHPublicKeysRequest $input = null,
@@ -2298,6 +3069,10 @@ interface IamClientInterface extends AwsClientInterface
      * Region supported by Certificate Manager (ACM), we recommend that you don't use IAM server certificates. Instead, use
      * ACM to provision, manage, and deploy your server certificates. For more information about IAM server certificates,
      * Working with server certificates in the IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listServerCertificateTags(
         ListServerCertificateTagsRequest $input,
@@ -2319,6 +3094,9 @@ interface IamClientInterface extends AwsClientInterface
      * resource-listing operations return a subset of the available attributes for the resource. For example, this operation
      * does not return tags, even though they are an attribute of the returned object. To view all of the information for a
      * servercertificate, see GetServerCertificate.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listServerCertificates(
         ?ListServerCertificatesRequest $input = null,
@@ -2341,6 +3119,10 @@ interface IamClientInterface extends AwsClientInterface
      * in the IAM User Guide. For service-specific credentials with Amazon Keyspaces (for Apache Cassandra), refer to Use
      * IAM with Amazon Keyspaces (for Apache Cassandra) in the IAM User Guide. For services that support long-term API keys,
      * refer to API keys for Amazon Web Services services in the IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceNotSupportedException
+     * @throws IamException
      */
     public function listServiceSpecificCredentials(
         ?ListServiceSpecificCredentialsRequest $input = null,
@@ -2355,6 +3137,10 @@ interface IamClientInterface extends AwsClientInterface
      * operation. This operation works for access keys under the Amazon Web Services account. Consequently, you can use this
      * operation to manage Amazon Web Services account root user credentials even if the Amazon Web Services account has no
      * associated users.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listSigningCertificates(
         ?ListSigningCertificatesRequest $input = null,
@@ -2374,6 +3160,10 @@ interface IamClientInterface extends AwsClientInterface
      * information about policies, see Managed policies and inline policies in the IAM User Guide. You can paginate the
      * results using the MaxItems and Marker parameters. If there are no inline policies embedded with the specified user,
      * the operation returns an empty list.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listUserPolicies(
         ListUserPoliciesRequest $input,
@@ -2390,6 +3180,10 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the tags that are attached to the specified IAM user. The returned list of tags is sorted by tag key. For more
      * information about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listUserTags(
         ListUserTagsRequest $input,
@@ -2410,6 +3204,9 @@ interface IamClientInterface extends AwsClientInterface
      * return the following attributes, even though they are an attribute of the returned object: PermissionsBoundary Tags
      * To view all of the information for a user, see GetUser. You can paginate the results using the MaxItems and Marker
      * parameters.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listUsers(
         ?ListUsersRequest $input = null,
@@ -2430,6 +3227,8 @@ interface IamClientInterface extends AwsClientInterface
      * example, this operation does not return tags, even though they are an attribute of the returned object. To view tag
      * information for a virtual MFA device, see ListMFADeviceTags. You can paginate the results using the MaxItems and
      * Marker parameters.
+     *
+     * @throws IamException
      */
     public function listVirtualMFADevices(
         ?ListVirtualMFADevicesRequest $input = null,
@@ -2456,6 +3255,11 @@ interface IamClientInterface extends AwsClientInterface
      * in the request that returned it. A provider with no signers returns an empty list with IsTruncated set to false. You
      * can paginate the results using the MaxItems and Marker parameters. If IsTruncated is true, pass the returned Marker
      * in the next request to retrieve the next page, and repeat until IsTruncated is false.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listWorkloadIdentityProviderOutboundSigners(
         ListWorkloadIdentityProviderOutboundSignersRequest $input,
@@ -2476,6 +3280,11 @@ interface IamClientInterface extends AwsClientInterface
      * specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM
      * resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If
      * IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listWorkloadIdentityProviderTags(
         ListWorkloadIdentityProviderTagsRequest $input,
@@ -2496,6 +3305,10 @@ interface IamClientInterface extends AwsClientInterface
      * ResourceScope selects the collection and defaults to ACCOUNT, matching the create default, so you list an
      * organization's providers by passing ORGANIZATION. You can paginate the results using the MaxItems and Marker
      * parameters.
+     *
+     * @throws InvalidInputException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listWorkloadIdentityProviders(
         ?ListWorkloadIdentityProvidersRequest $input = null,
@@ -2516,6 +3329,11 @@ interface IamClientInterface extends AwsClientInterface
      * specified resource, the response contains an empty list. For more information about tagging, see Tagging IAM
      * resources in the IAM User Guide. You can paginate the results using the MaxItems and Marker parameters. If
      * IsTruncated is true, pass the returned Marker in the next request to retrieve the next page.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listWorkloadIdentityTemplateTags(
         ListWorkloadIdentityTemplateTagsRequest $input,
@@ -2534,6 +3352,11 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Lists the workload identity templates under a workload identity provider. If there are none, the operation returns an
      * empty list. You can paginate the results using the MaxItems and Marker parameters.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function listWorkloadIdentityTemplates(
         ListWorkloadIdentityTemplatesRequest $input,
@@ -2552,6 +3375,11 @@ interface IamClientInterface extends AwsClientInterface
      * settings that control account-wide IAM features such as Role Manager. Specify properties as key-value pairs in
      * Namespace/PropertyName format. All properties in a single request must belong to the same namespace. Use
      * GetAccountProperties to view the current properties.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function putAccountProperties(
         PutAccountPropertiesRequest $input,
@@ -2566,6 +3394,12 @@ interface IamClientInterface extends AwsClientInterface
      * quotas in the IAM User Guide. Because policy documents can be large, you should use POST rather than GET when calling
      * PutGroupPolicy. For general information about using the Query API with IAM, see Making query requests in the IAM User
      * Guide.
+     *
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function putGroupPolicy(PutGroupPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2576,6 +3410,13 @@ interface IamClientInterface extends AwsClientInterface
      * permissions for the role. You cannot set the boundary for a service-linked role. Policies used as permissions
      * boundaries do not provide permissions. You must also attach a permissions policy to the role. To learn how the
      * effective permissions for a role are evaluated, see IAM JSON policy evaluation logic in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws PolicyNotAttachableException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function putRolePermissionsBoundary(
         PutRolePermissionsBoundaryRequest $input,
@@ -2593,6 +3434,13 @@ interface IamClientInterface extends AwsClientInterface
      * quotas in the IAM User Guide. Because policy documents can be large, you should use POST rather than GET when calling
      * PutRolePolicy. For general information about using the Query API with IAM, see Making query requests in the IAM User
      * Guide.
+     *
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function putRolePolicy(PutRolePolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2603,6 +3451,12 @@ interface IamClientInterface extends AwsClientInterface
      * permissions for the user. Policies that are used as permissions boundaries do not provide permissions. You must also
      * attach a permissions policy to the user. To learn how the effective permissions for a user are evaluated, see IAM
      * JSON policy evaluation logic in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws PolicyNotAttachableException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function putUserPermissionsBoundary(
         PutUserPermissionsBoundaryRequest $input,
@@ -2617,6 +3471,12 @@ interface IamClientInterface extends AwsClientInterface
      * quotas in the IAM User Guide. Because policy documents can be large, you should use POST rather than GET when calling
      * PutUserPolicy. For general information about using the Query API with IAM, see Making query requests in the IAM User
      * Guide.
+     *
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function putUserPolicy(PutUserPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2625,6 +3485,14 @@ interface IamClientInterface extends AwsClientInterface
      * one resource policy, and the policy is a property of the provider rather than a resource of its own. A member account
      * binding to an organization-scoped provider needs a matching Allow here for iam:AssociateWorkloadIdentityTemplate or
      * iam:DisassociateWorkloadIdentityTemplate, in addition to its own identity policy.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function putWorkloadIdentityProviderResourcePolicy(
         PutWorkloadIdentityProviderResourcePolicyRequest $input,
@@ -2634,6 +3502,14 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Sets a workload identity template's attestation policy. The operation is an upsert, so any previous policy is
      * superseded.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function putWorkloadIdentityTemplateAttestationPolicy(
         PutWorkloadIdentityTemplateAttestationPolicyRequest $input,
@@ -2644,6 +3520,12 @@ interface IamClientInterface extends AwsClientInterface
      * Rejects a delegation request, denying the requested temporary access. Once a request is rejected, it cannot be
      * accepted or updated later. Rejected requests expire after 7 days. When rejecting a request, an optional explanation
      * can be added using the Notes request parameter. For more details, see Managing Permissions for Delegation Requests.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function rejectDelegationRequest(
         RejectDelegationRequestRequest $input,
@@ -2654,6 +3536,12 @@ interface IamClientInterface extends AwsClientInterface
      * Removes the specified client ID (also known as audience) from the list of client IDs registered for the specified IAM
      * OpenID Connect (OIDC) provider resource object. This operation is idempotent; it does not fail or return an error if
      * you try to remove a client ID that does not exist.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function removeClientIDFromOpenIDConnectProvider(
         RemoveClientIDFromOpenIDConnectProviderRequest $input,
@@ -2666,6 +3554,12 @@ interface IamClientInterface extends AwsClientInterface
      * instance profile that is associated with a running instance might break any applications running on the instance. For
      * more information about roles, see IAM roles in the IAM User Guide. For more information about instance profiles, see
      * Using instance profiles in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function removeRoleFromInstanceProfile(
         RemoveRoleFromInstanceProfileRequest $input,
@@ -2674,6 +3568,11 @@ interface IamClientInterface extends AwsClientInterface
 
     /**
      * Removes the specified user from the specified group.
+     *
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function removeUserFromGroup(
         RemoveUserFromGroupRequest $input,
@@ -2684,6 +3583,9 @@ interface IamClientInterface extends AwsClientInterface
      * Resets the password for a service-specific credential. The new password is Amazon Web Services generated and
      * cryptographically strong. It cannot be configured by the user. Resetting the password immediately invalidates the
      * previous password associated with this user.
+     *
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function resetServiceSpecificCredential(
         ResetServiceSpecificCredentialRequest $input,
@@ -2694,6 +3596,13 @@ interface IamClientInterface extends AwsClientInterface
      * Synchronizes the specified MFA device with its IAM resource object on the Amazon Web Services servers. For more
      * information about creating and working with virtual MFA devices, see Using a virtual MFA device in the IAM User
      * Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidAuthenticationCodeException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function resyncMFADevice(ResyncMFADeviceRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2703,6 +3612,12 @@ interface IamClientInterface extends AwsClientInterface
      * when calling this API. After the SendDelegationToken API call is successful, the request transitions to a FINALIZED
      * state and cannot be rolled back. However, a user may reject an accepted request before the SendDelegationToken API is
      * called. For more details, see Managing Permissions for Delegation Requests.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function sendDelegationToken(
         SendDelegationTokenRequest $input,
@@ -2714,6 +3629,12 @@ interface IamClientInterface extends AwsClientInterface
      * affects all users, groups, and roles that the policy is attached to. To list the users, groups, and roles that the
      * policy is attached to, use ListEntitiesForPolicy. For information about managed policies, see Managed policies and
      * inline policies in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function setDefaultPolicyVersion(
         SetDefaultPolicyVersionRequest $input,
@@ -2733,6 +3654,9 @@ interface IamClientInterface extends AwsClientInterface
      * temporarily store tokens. For information, see Activating and deactivating STS in an Amazon Web Services Region in
      * the IAM User Guide. To view the current session token version, see the GlobalEndpointTokenVersion entry in the
      * response of the GetAccountSummary operation.
+     *
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function setSecurityTokenServicePreferences(
         SetSecurityTokenServicePreferencesRequest $input,
@@ -2755,6 +3679,10 @@ interface IamClientInterface extends AwsClientInterface
      * policies against your live Amazon Web Services environment after testing using the policy simulator to confirm that
      * you have the desired results. For more information about using the policy simulator, see Testing IAM policies with
      * the IAM policy simulator in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws PolicyEvaluationException
+     * @throws IamException
      */
     public function simulateCustomPolicy(
         SimulateCustomPolicyRequest $input,
@@ -2791,6 +3719,11 @@ interface IamClientInterface extends AwsClientInterface
      * you check your policies against your live Amazon Web Services environment after testing using the policy simulator to
      * confirm that you have the desired results. For more information about using the policy simulator, see Testing IAM
      * policies with the IAM policy simulator in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws PolicyEvaluationException
+     * @throws IamException
      */
     public function simulatePrincipalPolicy(
         SimulatePrincipalPolicyRequest $input,
@@ -2817,6 +3750,13 @@ interface IamClientInterface extends AwsClientInterface
      * information about tagging, see Tagging IAM resources in the IAM User Guide. Amazon Web Services always interprets the
      * tag Value as a single string. If you need to store an array, you can store comma-separated values in the string.
      * However, you must interpret the value in your code.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagInstanceProfile(
         TagInstanceProfileRequest $input,
@@ -2836,6 +3776,13 @@ interface IamClientInterface extends AwsClientInterface
      * is not created. For more information about tagging, see Tagging IAM resources in the IAM User Guide. Amazon Web
      * Services always interprets the tag Value as a single string. If you need to store an array, you can store
      * comma-separated values in the string. However, you must interpret the value in your code.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagMFADevice(TagMFADeviceRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2853,6 +3800,13 @@ interface IamClientInterface extends AwsClientInterface
      * tagging, see Tagging IAM resources in the IAM User Guide. Amazon Web Services always interprets the tag Value as a
      * single string. If you need to store an array, you can store comma-separated values in the string. However, you must
      * interpret the value in your code.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagOpenIDConnectProvider(
         TagOpenIDConnectProviderRequest $input,
@@ -2872,6 +3826,13 @@ interface IamClientInterface extends AwsClientInterface
      * information about tagging, see Tagging IAM resources in the IAM User Guide. Amazon Web Services always interprets the
      * tag Value as a single string. If you need to store an array, you can store comma-separated values in the string.
      * However, you must interpret the value in your code.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagPolicy(TagPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2891,6 +3852,13 @@ interface IamClientInterface extends AwsClientInterface
      * tag Value as a single string. If you need to store an array, you can store comma-separated values in the string.
      * However, you must interpret the value in your code. For more information about tagging, see Tagging IAM identities in
      * the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagRole(TagRoleRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2908,6 +3876,13 @@ interface IamClientInterface extends AwsClientInterface
      * information about tagging, see Tagging IAM resources in the IAM User Guide. Amazon Web Services always interprets the
      * tag Value as a single string. If you need to store an array, you can store comma-separated values in the string.
      * However, you must interpret the value in your code.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagSAMLProvider(TagSAMLProviderRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2927,6 +3902,13 @@ interface IamClientInterface extends AwsClientInterface
      * entire request fails and the resource is not created. For more information about tagging, see Tagging IAM resources
      * in the IAM User Guide. Amazon Web Services always interprets the tag Value as a single string. If you need to store
      * an array, you can store comma-separated values in the string. However, you must interpret the value in your code.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagServerCertificate(
         TagServerCertificateRequest $input,
@@ -2948,6 +3930,13 @@ interface IamClientInterface extends AwsClientInterface
      * IAM User Guide. Amazon Web Services always interprets the tag Value as a single string. If you need to store an
      * array, you can store comma-separated values in the string. However, you must interpret the value in your code. For
      * more information about tagging, see Tagging IAM identities in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagUser(TagUserRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2957,6 +3946,13 @@ interface IamClientInterface extends AwsClientInterface
      * with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the
      * request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User
      * Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagWorkloadIdentityProvider(
         TagWorkloadIdentityProviderRequest $input,
@@ -2969,6 +3965,13 @@ interface IamClientInterface extends AwsClientInterface
      * with two tag keys that differ only in case is rejected with InvalidInputException, whether both keys are in the
      * request or one is already attached. For more information about tagging, see Tagging IAM resources in the IAM User
      * Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function tagWorkloadIdentityTemplate(
         TagWorkloadIdentityTemplateRequest $input,
@@ -2978,6 +3981,12 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Removes the specified tags from the IAM instance profile. For more information about tagging, see Tagging IAM
      * resources in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagInstanceProfile(
         UntagInstanceProfileRequest $input,
@@ -2987,6 +3996,12 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Removes the specified tags from the IAM virtual multi-factor authentication (MFA) device. For more information about
      * tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagMFADevice(UntagMFADeviceRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -2994,6 +4009,12 @@ interface IamClientInterface extends AwsClientInterface
      * Removes the specified tags from the specified OpenID Connect (OIDC)-compatible identity provider in IAM. For more
      * information about OIDC providers, see About web identity federation. For more information about tagging, see Tagging
      * IAM resources in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagOpenIDConnectProvider(
         UntagOpenIDConnectProviderRequest $input,
@@ -3003,12 +4024,23 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Removes the specified tags from the customer managed policy. For more information about tagging, see Tagging IAM
      * resources in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagPolicy(UntagPolicyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
     /**
      * Removes the specified tags from the role. For more information about tagging, see Tagging IAM resources in the IAM
      * User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagRole(UntagRoleRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -3016,6 +4048,12 @@ interface IamClientInterface extends AwsClientInterface
      * Removes the specified tags from the specified Security Assertion Markup Language (SAML) identity provider in IAM. For
      * more information about these providers, see About web identity federation. For more information about tagging, see
      * Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagSAMLProvider(UntagSAMLProviderRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -3025,6 +4063,12 @@ interface IamClientInterface extends AwsClientInterface
      * that you don't use IAM server certificates. Instead, use ACM to provision, manage, and deploy your server
      * certificates. For more information about IAM server certificates, Working with server certificates in the IAM User
      * Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagServerCertificate(
         UntagServerCertificateRequest $input,
@@ -3034,12 +4078,23 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Removes the specified tags from the user. For more information about tagging, see Tagging IAM resources in the IAM
      * User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagUser(UntagUserRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
     /**
      * Removes the specified tag keys from the workload identity provider. In a valid request, IAM ignores keys that are not
      * attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagWorkloadIdentityProvider(
         UntagWorkloadIdentityProviderRequest $input,
@@ -3049,6 +4104,12 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Removes the specified tag keys from the workload identity template. In a valid request, IAM ignores keys that are not
      * attached to the resource. For more information about tagging, see Tagging IAM resources in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function untagWorkloadIdentityTemplate(
         UntagWorkloadIdentityTemplateRequest $input,
@@ -3063,6 +4124,12 @@ interface IamClientInterface extends AwsClientInterface
      * This operation works for access keys under the Amazon Web Services account. Consequently, you can use this operation
      * to manage Amazon Web Services account root user credentials even if the Amazon Web Services account has no associated
      * users. For information about rotating keys, see Managing keys and certificates in the IAM User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateAccessKey(UpdateAccessKeyRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -3073,6 +4140,12 @@ interface IamClientInterface extends AwsClientInterface
      * do not allow the default parameter to be explicitly set. Instead, to invoke the default value, do not include that
      * parameter when you invoke the operation. For more information about using a password policy, see Managing an IAM
      * password policy in the IAM User Guide.
+     *
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateAccountPasswordPolicy(
         ?UpdateAccountPasswordPolicyRequest $input = null,
@@ -3082,6 +4155,13 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Updates the policy that grants an IAM entity permission to assume a role. This is typically referred to as the "role
      * trust policy". For more information about roles, see Using roles to delegate permissions and federate identities.
+     *
+     * @throws LimitExceededException
+     * @throws MalformedPolicyDocumentException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function updateAssumeRolePolicy(
         UpdateAssumeRolePolicyRequest $input,
@@ -3092,6 +4172,12 @@ interface IamClientInterface extends AwsClientInterface
      * Updates an existing delegation request with additional information. When the delegation request is updated, it
      * reaches the PENDING_APPROVAL state. Once a delegation request has an owner, that owner gets a default permission to
      * update the delegation request. For more details, see Managing Permissions for Delegation Requests.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateDelegationRequest(
         UpdateDelegationRequestRequest $input,
@@ -3105,6 +4191,12 @@ interface IamClientInterface extends AwsClientInterface
      * example, to change the group named Managers to MGRs, the principal must have a policy that allows them to update both
      * groups. If the principal has permission to update the Managers group, but not the MGRs group, then the update fails.
      * For more information about permissions, see Access management.
+     *
+     * @throws EntityAlreadyExistsException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateGroup(UpdateGroupRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -3113,6 +4205,14 @@ interface IamClientInterface extends AwsClientInterface
      * Amazon Web Services API, or the Users page in the IAM console to change the password for any IAM user. Use
      * ChangePassword to change your own password in the My Security Credentials page in the Amazon Web Services Management
      * Console. For more information about modifying passwords, see Managing passwords in the IAM User Guide.
+     *
+     * @throws EntityTemporarilyUnmodifiableException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws PasswordPolicyViolationException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateLoginProfile(
         UpdateLoginProfileRequest $input,
@@ -3134,6 +4234,12 @@ interface IamClientInterface extends AwsClientInterface
      * the iam:EnableIdentityPropagation, iam:EnableIdentityCenterAssociation, iam:ResourceIdentityProviderIssuers,
      * iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn condition keys in IAM policies. The
      * Request keys contain the values in the request. The Resource keys contain the values stored on the provider.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateOpenIDConnectProvider(
         UpdateOpenIDConnectProviderRequest $input,
@@ -3152,6 +4258,12 @@ interface IamClientInterface extends AwsClientInterface
      * using the thumbprints set in the IdP's configuration. Trust for the OIDC provider is derived from the provider
      * certificate and is validated by the thumbprint. Therefore, it is best to limit access to the
      * UpdateOpenIDConnectProviderThumbprint operation to highly privileged users.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateOpenIDConnectProviderThumbprint(
         UpdateOpenIDConnectProviderThumbprintRequest $input,
@@ -3161,12 +4273,23 @@ interface IamClientInterface extends AwsClientInterface
     /**
      * Updates the description, maximum session duration, or maximum sign-in session duration of a role. You cannot change
      * the maximum sign-in session duration of a service-linked role.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function updateRole(UpdateRoleRequest $input, ?RequestOverrideConfig $overrides = null): UpdateRoleResponse;
 
     /**
      * Use UpdateRole instead. Modifies only the description of a role. This operation performs the same function as the
      * Description parameter in the UpdateRole operation.
+     *
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws UnmodifiableEntityException
+     * @throws IamException
      */
     public function updateRoleDescription(
         UpdateRoleDescriptionRequest $input,
@@ -3188,6 +4311,13 @@ interface IamClientInterface extends AwsClientInterface
      * iam:ResourceIdentityProviderIssuers, iam:RequestIdentityCenterInstanceArn, and iam:ResourceIdentityCenterInstanceArn
      * condition keys in IAM policies. The Request keys contain the values in the request. The Resource keys contain the
      * values stored on the provider.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateSAMLProvider(
         UpdateSAMLProviderRequest $input,
@@ -3200,6 +4330,10 @@ interface IamClientInterface extends AwsClientInterface
      * flow. The SSH public key affected by this operation is used only for authenticating the associated IAM user to an
      * CodeCommit repository. For more information about using SSH keys to authenticate to an CodeCommit repository, see Set
      * up CodeCommit for SSH connections in the CodeCommit User Guide.
+     *
+     * @throws InvalidInputException
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function updateSSHPublicKey(
         UpdateSSHPublicKeyRequest $input,
@@ -3216,6 +4350,12 @@ interface IamClientInterface extends AwsClientInterface
      * certificate named ProductionCert to ProdCert, the principal must have a policy that allows them to update both
      * certificates. If the principal has permission to update the ProductionCert group, but not the ProdCert certificate,
      * then the update fails. For more information about permissions, see Access management in the IAM User Guide.
+     *
+     * @throws EntityAlreadyExistsException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateServerCertificate(
         UpdateServerCertificateRequest $input,
@@ -3226,6 +4366,9 @@ interface IamClientInterface extends AwsClientInterface
      * Sets the status of a service-specific credential to Active or Inactive. Service-specific credentials that are
      * inactive cannot be used for authentication to the service. This operation can be used to disable a user's
      * service-specific credential as part of a credential rotation work flow.
+     *
+     * @throws NoSuchEntityException
+     * @throws IamException
      */
     public function updateServiceSpecificCredential(
         UpdateServiceSpecificCredentialRequest $input,
@@ -3239,6 +4382,12 @@ interface IamClientInterface extends AwsClientInterface
      * sign the request. This operation works for access keys under the Amazon Web Services account. Consequently, you can
      * use this operation to manage Amazon Web Services account root user credentials even if the Amazon Web Services
      * account has no associated users.
+     *
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateSigningCertificate(
         UpdateSigningCertificateRequest $input,
@@ -3251,6 +4400,14 @@ interface IamClientInterface extends AwsClientInterface
      * To change a user name, the requester must have appropriate permissions on both the source object and the target
      * object. For example, to change Bob to Robert, the entity making the request must have permission on Bob and Robert,
      * or must have permission on all (*). For more information about permissions, see Permissions and policies.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws EntityTemporarilyUnmodifiableException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateUser(UpdateUserRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -3274,6 +4431,13 @@ interface IamClientInterface extends AwsClientInterface
      * therefore use the same key algorithm as the slot's signer, and it must meet the certificate authority requirements
      * listed under CreateWorkloadIdentityProviderOutboundSigner. To start using a different key algorithm, use
      * CreateWorkloadIdentityProviderOutboundSigner to fill that slot.
+     *
+     * @throws ConcurrentModificationException
+     * @throws InvalidInputException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function updateWorkloadIdentityProviderOutboundSigner(
         UpdateWorkloadIdentityProviderOutboundSignerRequest $input,
@@ -3285,6 +4449,13 @@ interface IamClientInterface extends AwsClientInterface
      * operation can be used only for authenticating the associated IAM user to an CodeCommit repository. For more
      * information about using SSH keys to authenticate to an CodeCommit repository, see Set up CodeCommit for SSH
      * connections in the CodeCommit User Guide.
+     *
+     * @throws DuplicateSSHPublicKeyException
+     * @throws InvalidPublicKeyException
+     * @throws LimitExceededException
+     * @throws NoSuchEntityException
+     * @throws UnrecognizedPublicKeyEncodingException
+     * @throws IamException
      */
     public function uploadSSHPublicKey(
         UploadSSHPublicKeyRequest $input,
@@ -3305,6 +4476,15 @@ interface IamClientInterface extends AwsClientInterface
      * signatures and authorization through the API, see Signing Amazon Web Services API requests in the Amazon Web Services
      * General Reference. For general information about using the Query API with IAM, see Calling the API by making HTTP
      * query requests in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidInputException
+     * @throws KeyPairMismatchException
+     * @throws LimitExceededException
+     * @throws MalformedCertificateException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function uploadServerCertificate(
         UploadServerCertificateRequest $input,
@@ -3323,6 +4503,16 @@ interface IamClientInterface extends AwsClientInterface
      * UploadSigningCertificate. For information about setting up signatures and authorization through the API, see Signing
      * Amazon Web Services API requests in the Amazon Web Services General Reference. For general information about using
      * the Query API with IAM, see Making query requests in the IAM User Guide.
+     *
+     * @throws ConcurrentModificationException
+     * @throws DuplicateCertificateException
+     * @throws EntityAlreadyExistsException
+     * @throws InvalidCertificateException
+     * @throws LimitExceededException
+     * @throws MalformedCertificateException
+     * @throws NoSuchEntityException
+     * @throws ServiceFailureException
+     * @throws IamException
      */
     public function uploadSigningCertificate(
         UploadSigningCertificateRequest $input,

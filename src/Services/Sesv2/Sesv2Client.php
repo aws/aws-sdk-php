@@ -11,6 +11,21 @@ namespace Aws\Services\Sesv2;
 
 use Aws\Core\Client\AbstractAwsClient;
 use Aws\Core\Client\AbstractAwsClientConfig;
+use Aws\Services\Sesv2\Exception\AccountSuspendedException;
+use Aws\Services\Sesv2\Exception\AlreadyExistsException;
+use Aws\Services\Sesv2\Exception\BadRequestException;
+use Aws\Services\Sesv2\Exception\ConcurrentModificationException;
+use Aws\Services\Sesv2\Exception\ConflictException;
+use Aws\Services\Sesv2\Exception\DnsSetupNotSupportedException;
+use Aws\Services\Sesv2\Exception\InternalServiceErrorException;
+use Aws\Services\Sesv2\Exception\InvalidNextTokenException;
+use Aws\Services\Sesv2\Exception\LimitExceededException;
+use Aws\Services\Sesv2\Exception\MailFromDomainNotVerifiedException;
+use Aws\Services\Sesv2\Exception\MessageRejectedException;
+use Aws\Services\Sesv2\Exception\NotFoundException;
+use Aws\Services\Sesv2\Exception\SendingPausedException;
+use Aws\Services\Sesv2\Exception\Sesv2Exception;
+use Aws\Services\Sesv2\Exception\TooManyRequestsException;
 use Aws\Services\Sesv2\Input\AssociateEmailIdentityCertificateRequest;
 use Aws\Services\Sesv2\Input\BatchGetMetricDataRequest;
 use Aws\Services\Sesv2\Input\CancelExportJobRequest;
@@ -418,6 +433,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * PROVISIONING. The status changes to ACTIVE when the certificate is ready to use for signing. Each email address can
      * have only one certificate association. If an association already exists for the address, this operation returns an
      * error, unless the existing association is in the DEPROVISIONING state.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function associateEmailIdentityCertificate(
         AssociateEmailIdentityCertificateRequest $input,
@@ -435,6 +456,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Retrieves batches of metric data collected based on your sending activity. You can execute this operation no more
      * than 16 times per second, and with at most 160 queries from the batches per second (cumulative).
+     *
+     * @throws BadRequestException
+     * @throws InternalServiceErrorException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function batchGetMetricData(
         BatchGetMetricDataRequest $input,
@@ -451,6 +478,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Cancels an export job.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function cancelExportJob(
         CancelExportJobRequest $input,
@@ -470,6 +502,14 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * You apply a configuration set to an email by specifying the name of the configuration set when you call the Amazon
      * SES API v2. When you apply a configuration set to an email, all of the rules in that configuration set are applied to
      * the email.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws LimitExceededException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createConfigurationSet(
         CreateConfigurationSetRequest $input,
@@ -489,6 +529,13 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * destinations are places that you can send information about these events to. For example, you can send event data to
      * Amazon EventBridge and associate a rule to send the event to the specified target. A single configuration set can
      * include more than one event destination.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createConfigurationSetEventDestination(
         CreateConfigurationSetEventDestinationRequest $input,
@@ -505,6 +552,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Creates a contact, which is an end-user who is receiving the email, and adds them to a contact list.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createContact(
         CreateContactRequest $input,
@@ -521,6 +574,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Creates a contact list.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createContactList(
         CreateContactListRequest $input,
@@ -539,6 +598,13 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Creates a new custom verification email template. For more information about custom verification email templates, see
      * Using custom verification email templates in the Amazon SES Developer Guide. You can execute this operation no more
      * than once per second.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createCustomVerificationEmailTemplate(
         CreateCustomVerificationEmailTemplateRequest $input,
@@ -557,6 +623,13 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Create a new pool of dedicated IP addresses. A pool can include one or more dedicated IP addresses that are
      * associated with your Amazon Web Services account. You can associate a pool with a configuration set. When you send an
      * email that uses that configuration set, the message is sent from one of the addresses in the associated pool.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws LimitExceededException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createDedicatedIpPool(
         CreateDedicatedIpPoolRequest $input,
@@ -577,6 +650,17 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * provide a sample message that contains the content that you plan to send to your customers. Amazon SES then sends
      * that message to special email addresses spread across several major email providers. After about 24 hours, the test
      * is complete, and you can use the GetDeliverabilityTestReport operation to view the results of the test.
+     *
+     * @throws AccountSuspendedException
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws LimitExceededException
+     * @throws MailFromDomainNotVerifiedException
+     * @throws MessageRejectedException
+     * @throws NotFoundException
+     * @throws SendingPausedException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createDeliverabilityTestReport(
         CreateDeliverabilityTestReportRequest $input,
@@ -609,6 +693,13 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * If you specify an email address identity, the request returns a BadRequestException. If the domain identity doesn't
      * exist in your account, the request returns a NotFoundException. If the domain's DNS provider doesn't support
      * automatic setup, the request returns a DnsSetupNotSupportedException.
+     *
+     * @throws BadRequestException
+     * @throws DnsSetupNotSupportedException
+     * @throws InternalServiceErrorException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createDnsSetupUrl(
         CreateDnsSetupUrlRequest $input,
@@ -641,6 +732,14 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * these records in the DNS configuration for your domain. For some DNS providers, it can take 72 hours or more to
      * complete the domain verification process. Additionally, you can associate an existing configuration set with the
      * email identity that you're verifying.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws LimitExceededException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createEmailIdentity(
         CreateEmailIdentityRequest $input,
@@ -661,6 +760,13 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * authorization is a feature that enables an identity owner to authorize other senders to use its identities. For
      * information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation no
      * more than once per second.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createEmailIdentityPolicy(
         CreateEmailIdentityPolicyRequest $input,
@@ -679,6 +785,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Creates an email template. Email templates enable you to send personalized email to one or more destinations in a
      * single API operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no
      * more than once per second.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createEmailTemplate(
         CreateEmailTemplateRequest $input,
@@ -699,6 +811,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * COMPLETED, download the export file from the pre-signed URL in ExportDestination.S3Url. When the status is FAILED,
      * see FailureInfo. To store a copy in your own bucket, upload the downloaded file to your bucket. Do not include S3Url
      * in the request. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createExportJob(
         CreateExportJobRequest $input,
@@ -715,6 +833,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Creates an import job for a data destination.
+     *
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createImportJob(
         CreateImportJobRequest $input,
@@ -734,6 +857,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * operation is executed. The secondary region has to be provided in request's parameters. From the data flow standpoint
      * there is no difference between primary and secondary regions - sending traffic is divided between the two. The
      * primary region is the region where the resource has been created and where it can be managed.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createMultiRegionEndpoint(
         CreateMultiRegionEndpointRequest $input,
@@ -755,6 +884,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Amazon SES API v2 account. You can optionally specify SuppressionAttributes to configure tenant-level suppression at
      * creation time. When tenant-level suppression is enabled, Amazon SES maintains a separate suppression list for the
      * tenant instead of using the account-level suppression list.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createTenant(
         CreateTenantRequest $input,
@@ -774,6 +909,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * you associate a resource with a tenant, you can use that resource when sending emails on behalf of that tenant. A
      * single resource can be associated with multiple tenants, allowing for resource sharing across different tenants while
      * maintaining isolation in email sending operations.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function createTenantResourceAssociation(
         CreateTenantResourceAssociationRequest $input,
@@ -793,6 +934,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * send. You apply a configuration set to an email by including a reference to the configuration set in the headers of
      * the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to
      * the email.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteConfigurationSet(
         DeleteConfigurationSetRequest $input,
@@ -811,6 +958,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Delete an event destination. Events include message sends, deliveries, opens, clicks, bounces, and complaints. Event
      * destinations are places that you can send information about these events to. For example, you can send event data to
      * Amazon EventBridge and associate a rule to send the event to the specified target.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteConfigurationSetEventDestination(
         DeleteConfigurationSetEventDestinationRequest $input,
@@ -827,6 +979,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Removes a contact from a contact list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteContact(
         DeleteContactRequest $input,
@@ -844,6 +1001,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Deletes a contact list and all of the contacts on that list. While a configuration set uses the contact list in its
      * ContactListOptions, the request fails.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteContactList(
         DeleteContactListRequest $input,
@@ -862,6 +1025,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Deletes an existing custom verification email template. For more information about custom verification email
      * templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this
      * operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteCustomVerificationEmailTemplate(
         DeleteCustomVerificationEmailTemplateRequest $input,
@@ -878,6 +1046,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Delete a dedicated IP pool.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteDedicatedIpPool(
         DeleteDedicatedIpPoolRequest $input,
@@ -894,6 +1068,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Deletes an email identity. An identity can be either an email address or a domain name.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteEmailIdentity(
         DeleteEmailIdentityRequest $input,
@@ -914,6 +1094,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * only. If you have not verified the identity, this API will return an error. Sending authorization is a feature that
      * enables an identity owner to authorize other senders to use its identities. For information about using sending
      * authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteEmailIdentityPolicy(
         DeleteEmailIdentityPolicyRequest $input,
@@ -930,6 +1115,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Deletes an email template. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteEmailTemplate(
         DeleteEmailTemplateRequest $input,
@@ -947,6 +1137,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Deletes a multi-region endpoint (global-endpoint). Only multi-region endpoints (global-endpoints) whose primary
      * region is the AWS-Region where operation is executed can be deleted.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteMultiRegionEndpoint(
         DeleteMultiRegionEndpointRequest $input,
@@ -965,6 +1161,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Removes an email address from the suppression list for your account or for a specific tenant. To target a tenant's
      * suppression list, specify the TenantName parameter. If you omit TenantName, the address is removed from the
      * account-level suppression list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteSuppressedDestination(
         DeleteSuppressedDestinationRequest $input,
@@ -982,6 +1183,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Delete an existing tenant. When you delete a tenant, its associations with resources are removed, but the resources
      * themselves are not deleted.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteTenant(
         DeleteTenantRequest $input,
@@ -1000,6 +1206,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Delete an association between a tenant and a resource. When you delete a tenant-resource association, the resource
      * itself is not deleted, only its association with the specific tenant is removed. After removal, the resource will no
      * longer be available for use with that tenant's email sending operations.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function deleteTenantResourceAssociation(
         DeleteTenantResourceAssociationRequest $input,
@@ -1021,6 +1232,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * specified email identity exists but there's no matching certificate association, the operation succeeds without
      * making any changes. Amazon SES API v2 returns a NotFoundException only when the specified email identity doesn't
      * exist.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function disassociateEmailIdentityCertificate(
         DisassociateEmailIdentityCertificateRequest $input,
@@ -1038,6 +1254,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Obtain information about the email-sending status and capabilities of your Amazon SES account in the current Amazon
      * Web Services Region.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getAccount(
         ?GetAccountRequest $input = null,
@@ -1054,6 +1274,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Retrieve a list of the blacklists that your dedicated IP addresses appear on.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getBlacklistReports(
         GetBlacklistReportsRequest $input,
@@ -1074,6 +1299,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * the emails you send. You apply a configuration set to an email by including a reference to the configuration set in
      * the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set
      * are applied to the email.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getConfigurationSet(
         GetConfigurationSetRequest $input,
@@ -1093,6 +1323,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * deliveries, opens, clicks, bounces, and complaints. Event destinations are places that you can send information about
      * these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to
      * the specified target.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getConfigurationSetEventDestinations(
         GetConfigurationSetEventDestinationsRequest $input,
@@ -1109,6 +1344,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Returns a contact from a contact list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getContact(GetContactRequest $input, ?RequestOverrideConfig $overrides = null): GetContactResponse
     {
@@ -1122,6 +1362,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Returns contact list metadata. It does not return any information about the contacts present in the list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getContactList(
         GetContactListRequest $input,
@@ -1140,6 +1385,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Returns the custom email verification template for the template name you specify. For more information about custom
      * verification email templates, see Using custom verification email templates in the Amazon SES Developer Guide. You
      * can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getCustomVerificationEmailTemplate(
         GetCustomVerificationEmailTemplateRequest $input,
@@ -1157,6 +1407,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Get information about a dedicated IP address, including the name of the dedicated IP pool that it's associated with,
      * as well information about the automatic warm-up process for the address.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getDedicatedIp(
         GetDedicatedIpRequest $input,
@@ -1173,6 +1428,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Retrieve information about the dedicated pool.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getDedicatedIpPool(
         GetDedicatedIpPoolRequest $input,
@@ -1189,6 +1449,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * List the dedicated IP addresses that are associated with your Amazon Web Services account.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getDedicatedIps(
         ?GetDedicatedIpsRequest $input = null,
@@ -1224,6 +1489,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * dashboard, you pay a monthly subscription charge, in addition to any other fees that you accrue by using Amazon SES
      * and other Amazon Web Services services. For more information about the features and cost of a Deliverability
      * dashboard subscription, see Amazon SES Pricing.
+     *
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getDeliverabilityDashboardOptions(
         ?GetDeliverabilityDashboardOptionsRequest $input = null,
@@ -1240,6 +1510,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Retrieve the results of a predictive inbox placement test.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getDeliverabilityTestReport(
         GetDeliverabilityTestReportRequest $input,
@@ -1257,6 +1532,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Retrieve all the deliverability data for a specific campaign. This data is available for a campaign only if the
      * campaign sent email by using a domain that the Deliverability dashboard is enabled for.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getDomainDeliverabilityCampaign(
         GetDomainDeliverabilityCampaignRequest $input,
@@ -1273,6 +1553,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Retrieve inbox placement and engagement rates for the domains that you use to send email.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getDomainStatisticsReport(
         GetDomainStatisticsReportRequest $input,
@@ -1290,6 +1575,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Provides validation insights about a specific email address, including syntax validation, DNS record checks, mailbox
      * existence, and other deliverability factors.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getEmailAddressInsights(
         GetEmailAddressInsightsRequest $input,
@@ -1307,6 +1596,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Provides information about a specific identity, including the identity's verification status, sending authorization
      * policies, its DKIM authentication status, and its custom Mail-From settings.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getEmailIdentity(
         GetEmailIdentityRequest $input,
@@ -1328,6 +1622,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities.
      * For information about using sending authorization, see the Amazon SES Developer Guide. You can execute this operation
      * no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getEmailIdentityPolicies(
         GetEmailIdentityPoliciesRequest $input,
@@ -1345,6 +1644,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Displays the template object (which includes the subject line, HTML part and text part) for the template you specify.
      * You can execute this operation no more than 50 times per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getEmailTemplate(
         GetEmailTemplateRequest $input,
@@ -1362,6 +1666,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Provides information about an export job. When the job status is COMPLETED, the response includes a pre-signed URL in
      * ExportDestination.S3Url that you use to download the export file.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getExportJob(
         GetExportJobRequest $input,
@@ -1380,6 +1689,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its
      * status, and the state of each vital. For each vital, the response lists the issues that lower its score and the
      * recommendations that fix them.
+     *
+     * @throws BadRequestException
+     * @throws InternalServiceErrorException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getHealth(
         ?GetHealthRequest $input = null,
@@ -1396,6 +1711,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Provides information about an import job.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getImportJob(
         GetImportJobRequest $input,
@@ -1413,6 +1733,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Provides information about a specific message, including the from address, the subject, the recipient address, email
      * tags, as well as events associated with the message. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getMessageInsights(
         GetMessageInsightsRequest $input,
@@ -1430,6 +1755,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Displays the multi-region endpoint (global-endpoint) configuration. Only multi-region endpoints (global-endpoints)
      * whose primary region is the AWS-Region where operation is executed can be displayed.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getMultiRegionEndpoint(
         GetMultiRegionEndpointRequest $input,
@@ -1446,6 +1776,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.
+     *
+     * @throws BadRequestException
+     * @throws InternalServiceErrorException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getRecommendation(
         GetRecommendationRequest $input,
@@ -1466,6 +1802,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * resources in your Amazon SES account that have reputation tracking and management capabilities. The reputation impact
      * reflects the highest impact reputation finding for the entity. Reputation findings can be retrieved using the
      * ListRecommendations operation.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getReputationEntity(
         GetReputationEntityRequest $input,
@@ -1484,6 +1825,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Retrieves information about a specific email address that's on the suppression list for your account or for a
      * specific tenant. To target a tenant's suppression list, specify the TenantName parameter. If you omit TenantName, the
      * operation targets the account-level suppression list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getSuppressedDestination(
         GetSuppressedDestinationRequest $input,
@@ -1501,6 +1847,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending
      * status, and suppression attributes.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function getTenant(GetTenantRequest $input, ?RequestOverrideConfig $overrides = null): GetTenantResponse
     {
@@ -1517,6 +1868,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * of rules that you can apply to the emails you send. You apply a configuration set to an email by including a
      * reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all
      * of the rules in that configuration set are applied to the email.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listConfigurationSets(
         ?ListConfigurationSetsRequest $input = null,
@@ -1548,6 +1903,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Lists all of the contact lists available. If your output includes a "NextToken" field with a string value, this
      * indicates there may be additional contacts on the filtered list - regardless of the number of contacts returned.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listContactLists(
         ?ListContactListsRequest $input = null,
@@ -1578,6 +1937,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Lists the contacts present in a specific contact list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listContacts(
         ListContactsRequest $input,
@@ -1610,6 +1974,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Lists the existing custom verification email templates for your account in the current Amazon Web Services Region.
      * For more information about custom verification email templates, see Using custom verification email templates in the
      * Amazon SES Developer Guide. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listCustomVerificationEmailTemplates(
         ?ListCustomVerificationEmailTemplatesRequest $input = null,
@@ -1642,6 +2010,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * List all of the dedicated IP pools that exist in your Amazon Web Services account in the current Region.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listDedicatedIpPools(
         ?ListDedicatedIpPoolsRequest $input = null,
@@ -1674,6 +2046,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Show a list of the predictive inbox placement tests that you've performed, regardless of their statuses. For
      * predictive inbox placement tests that are complete, you can use the GetDeliverabilityTestReport operation to view the
      * results.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listDeliverabilityTestReports(
         ?ListDeliverabilityTestReportsRequest $input = null,
@@ -1707,6 +2084,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Retrieve deliverability data for all the campaigns that used a specific domain to send email during a specified time
      * range. This data is available for a domain only if you enabled the Deliverability dashboard for the domain.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listDomainDeliverabilityCampaigns(
         ListDomainDeliverabilityCampaignsRequest $input,
@@ -1741,6 +2123,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Returns a list of all of the email identities that are associated with your Amazon Web Services account. An identity
      * can be either an email address or a domain. This operation returns identities that are verified as well as those that
      * aren't. This operation returns identities that are associated with Amazon SES and Amazon Pinpoint.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listEmailIdentities(
         ?ListEmailIdentitiesRequest $input = null,
@@ -1775,6 +2161,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * expiration time, it's returned with a status of FAILED. We recommend using pagination to ensure that the operation
      * returns quickly and successfully. When there are more results than fit in a single response, the response includes a
      * NextToken value that you use in a subsequent call to retrieve the next set of results.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listEmailIdentityCertificates(
         ListEmailIdentityCertificatesRequest $input,
@@ -1806,6 +2197,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Lists the email templates present in your Amazon SES account in the current Amazon Web Services Region. You can
      * execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listEmailTemplates(
         ?ListEmailTemplatesRequest $input = null,
@@ -1836,6 +2231,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Lists all of the export jobs.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listExportJobs(
         ?ListExportJobsRequest $input = null,
@@ -1866,6 +2265,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Lists all of the import jobs.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listImportJobs(
         ?ListImportJobsRequest $input = null,
@@ -1897,6 +2300,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * List the multi-region endpoints (global-endpoints). Only multi-region endpoints (global-endpoints) whose primary
      * region is the AWS-Region where operation is executed will be listed.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listMultiRegionEndpoints(
         ?ListMultiRegionEndpointsRequest $input = null,
@@ -1928,6 +2335,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what
      * Amazon SES observed, each decision and change, and what Amazon SES observed after a change.
+     *
+     * @throws BadRequestException
+     * @throws InternalServiceErrorException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listRecommendationEvents(
         ListRecommendationEventsRequest $input,
@@ -1959,6 +2372,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region. You can
      * execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listRecommendations(
         ?ListRecommendationsRequest $input = null,
@@ -1992,6 +2410,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * results by entity type, reputation impact, sending status, or entity reference prefix. Reputation entities represent
      * resources in your account that have reputation tracking and management capabilities. Use this operation to get an
      * overview of all entities and their current reputation status.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listReputationEntities(
         ?ListReputationEntitiesRequest $input = null,
@@ -2024,6 +2446,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * List all tenants associated with a specific resource. This operation returns a list of tenants that are associated
      * with the specified resource. This is useful for understanding which tenants are currently using a particular resource
      * such as an email identity, configuration set, or email template.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listResourceTenants(
         ListResourceTenantsRequest $input,
@@ -2056,6 +2483,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Retrieves a list of email addresses that are on the suppression list for your account or for a specific tenant. To
      * target a tenant's suppression list, specify the TenantName parameter. If you omit TenantName, the operation targets
      * the account-level suppression list.
+     *
+     * @throws BadRequestException
+     * @throws InvalidNextTokenException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listSuppressedDestinations(
         ?ListSuppressedDestinationsRequest $input = null,
@@ -2089,6 +2522,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * you optionally define and associate with a resource. Each tag consists of a required tag key and an optional
      * associated tag value. A tag key is a general label that acts as a category for more specific tag values. A tag value
      * acts as a descriptor within a tag key.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listTagsForResource(
         ListTagsForResourceRequest $input,
@@ -2107,6 +2545,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * List all resources associated with a specific tenant. This operation returns a list of resources (email identities,
      * configuration sets, or email templates) that are associated with the specified tenant. You can optionally filter the
      * results by resource type.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listTenantResources(
         ListTenantResourcesRequest $input,
@@ -2138,6 +2581,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * List all tenants associated with your account in the current Amazon Web Services Region. This operation returns basic
      * information about each tenant, such as tenant name, ID, ARN, and creation timestamp.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function listTenants(
         ?ListTenantsRequest $input = null,
@@ -2168,6 +2615,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Enable or disable the automatic warm-up feature for dedicated IP addresses.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putAccountDedicatedIpWarmupAttributes(
         ?PutAccountDedicatedIpWarmupAttributesRequest $input = null,
@@ -2187,6 +2638,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * controls whether Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions
      * within the same Amazon Web Services partition. A change may take a few minutes to take effect. Messages that are
      * already queued for delivery keep the mode that they were sent with.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putAccountDeliveryAttributes(
         PutAccountDeliveryAttributesRequest $input,
@@ -2203,6 +2658,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Update your Amazon SES account details.
+     *
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putAccountDetails(
         PutAccountDetailsRequest $input,
@@ -2219,6 +2679,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Set the pricing plan for your Amazon SES account.
+     *
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putAccountPricingAttributes(
         PutAccountPricingAttributesRequest $input,
@@ -2235,6 +2700,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Enable or disable the ability of your account to send email.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putAccountSendingAttributes(
         ?PutAccountSendingAttributesRequest $input = null,
@@ -2251,6 +2720,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Change the settings for the account-level suppression list.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putAccountSuppressionAttributes(
         ?PutAccountSuppressionAttributesRequest $input = null,
@@ -2267,6 +2740,10 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Update your Amazon SES account VDM attributes. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putAccountVdmAttributes(
         PutAccountVdmAttributesRequest $input,
@@ -2285,6 +2762,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Associate the configuration set with a MailManager archive. When you send email using the SendEmail or SendBulkEmail
      * operations the message as it will be given to the receiving SMTP server will be archived, along with the recipient
      * information.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putConfigurationSetArchivingOptions(
         PutConfigurationSetArchivingOptionsRequest $input,
@@ -2302,6 +2784,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP
      * pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putConfigurationSetDeliveryOptions(
         PutConfigurationSetDeliveryOptionsRequest $input,
@@ -2319,6 +2806,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Enable or disable collection of reputation metrics for emails that you send using a particular configuration set in a
      * specific Amazon Web Services Region.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putConfigurationSetReputationOptions(
         PutConfigurationSetReputationOptionsRequest $input,
@@ -2336,6 +2828,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Enable or disable email sending for messages that use a particular configuration set in a specific Amazon Web
      * Services Region.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putConfigurationSetSendingOptions(
         PutConfigurationSetSendingOptionsRequest $input,
@@ -2354,6 +2851,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Specify the suppression list preferences for a configuration set. You can also use this operation to specify a
      * SuppressionScope to override the suppression scope of the tenant or account for emails sent using this configuration
      * set.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putConfigurationSetSuppressionOptions(
         PutConfigurationSetSuppressionOptionsRequest $input,
@@ -2370,6 +2872,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Specify a custom domain to use for open and click tracking elements in email that you send.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putConfigurationSetTrackingOptions(
         PutConfigurationSetTrackingOptionsRequest $input,
@@ -2387,6 +2894,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Specify VDM preferences for email that you send using the configuration set. You can execute this operation no more
      * than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putConfigurationSetVdmOptions(
         PutConfigurationSetVdmOptionsRequest $input,
@@ -2405,6 +2917,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Move a dedicated IP address to an existing dedicated IP pool. The dedicated IP address that you specify must already
      * exist, and must be associated with your Amazon Web Services account. The dedicated IP pool you specify must already
      * exist. You can create a new pool by using the CreateDedicatedIpPool operation.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putDedicatedIpInPool(
         PutDedicatedIpInPoolRequest $input,
@@ -2422,6 +2939,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Used to convert a dedicated IP pool to a different scaling mode. MANAGED pools cannot be converted to STANDARD
      * scaling mode.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putDedicatedIpPoolScalingAttributes(
         PutDedicatedIpPoolScalingAttributesRequest $input,
@@ -2438,6 +2961,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      *
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putDedicatedIpWarmupAttributes(
         PutDedicatedIpWarmupAttributesRequest $input,
@@ -2459,6 +2987,13 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * subscription charge, in addition to any other fees that you accrue by using Amazon SES and other Amazon Web Services
      * services. For more information about the features and cost of a Deliverability dashboard subscription, see Amazon SES
      * Pricing.
+     *
+     * @throws AlreadyExistsException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putDeliverabilityDashboardOption(
         PutDeliverabilityDashboardOptionRequest $input,
@@ -2475,6 +3010,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Used to associate a configuration set with an email identity.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putEmailIdentityConfigurationSetAttributes(
         PutEmailIdentityConfigurationSetAttributesRequest $input,
@@ -2491,6 +3031,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Used to enable or disable DKIM authentication for an email identity.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putEmailIdentityDkimAttributes(
         PutEmailIdentityDkimAttributesRequest $input,
@@ -2511,6 +3056,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Update the key length that should be used for Easy DKIM. Change from using no DKIM authentication to using Easy DKIM.
      * Change from using no DKIM authentication to using BYODKIM. Change from using Easy DKIM to using BYODKIM. Change from
      * using BYODKIM to using Easy DKIM.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putEmailIdentityDkimSigningAttributes(
         PutEmailIdentityDkimSigningAttributesRequest $input,
@@ -2532,6 +3082,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * in the Return-Path header of the original email. You're required to have a method of tracking bounces and complaints.
      * If you haven't set up another mechanism for receiving bounce or complaint notifications (for example, by setting up
      * an event destination), you receive an email notification when these events occur (even if this setting is disabled).
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putEmailIdentityFeedbackAttributes(
         PutEmailIdentityFeedbackAttributesRequest $input,
@@ -2548,6 +3103,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Used to enable or disable the custom Mail-From domain configuration for an email identity.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putEmailIdentityMailFromAttributes(
         PutEmailIdentityMailFromAttributesRequest $input,
@@ -2566,6 +3126,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Adds an email address to the suppression list for your account or for a specific tenant. To target a tenant's
      * suppression list, specify the TenantName parameter. If you omit TenantName, the address is added to the account-level
      * suppression list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putSuppressedDestination(
         PutSuppressedDestinationRequest $input,
@@ -2585,6 +3150,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * suppression, or to change the suppressed reasons for a tenant. When you set the suppression scope to TENANT, Amazon
      * SES maintains a separate suppression list for the tenant. When you set the scope to ACCOUNT, the tenant uses the
      * account-level suppression list.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function putTenantSuppressionAttributes(
         PutTenantSuppressionAttributesRequest $input,
@@ -2601,6 +3171,16 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Composes an email message to multiple destinations.
+     *
+     * @throws AccountSuspendedException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws MailFromDomainNotVerifiedException
+     * @throws MessageRejectedException
+     * @throws NotFoundException
+     * @throws SendingPausedException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function sendBulkEmail(
         SendBulkEmailRequest $input,
@@ -2621,6 +3201,15 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * specified address. To use this operation, you must first create a custom verification email template. For more
      * information about creating and using custom verification email templates, see Using custom verification email
      * templates in the Amazon SES Developer Guide. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws MailFromDomainNotVerifiedException
+     * @throws MessageRejectedException
+     * @throws NotFoundException
+     * @throws SendingPausedException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function sendCustomVerificationEmail(
         SendCustomVerificationEmailRequest $input,
@@ -2643,6 +3232,16 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * type to send messages that contain attachments. The message that you specify has to be a valid MIME message.
      * Templated – A message that contains personalization tags. When you send this type of email, Amazon SES API v2
      * automatically replaces the tags with values that you specify.
+     *
+     * @throws AccountSuspendedException
+     * @throws BadRequestException
+     * @throws LimitExceededException
+     * @throws MailFromDomainNotVerifiedException
+     * @throws MessageRejectedException
+     * @throws NotFoundException
+     * @throws SendingPausedException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function sendEmail(SendEmailRequest $input, ?RequestOverrideConfig $overrides = null): SendEmailResponse
     {
@@ -2660,6 +3259,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * owner, environment, or other criteria. A resource can have as many as 50 tags. Each tag consists of a required tag
      * key and an associated tag value, both of which you define. A tag key is a general label that acts as a category for
      * more specific tag values. A tag value acts as a descriptor within a tag key.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function tagResource(
         TagResourceRequest $input,
@@ -2677,6 +3282,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Creates a preview of the MIME content of an email when provided with a template and a set of replacement data. You
      * can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function testRenderEmailTemplate(
         TestRenderEmailTemplateRequest $input,
@@ -2693,6 +3303,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
 
     /**
      * Remove one or more tags (keys and values) from a specified resource.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function untagResource(
         UntagResourceRequest $input,
@@ -2710,6 +3326,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Updates an existing configuration set. This operation performs a partial update. Only the attributes that you include
      * in the request are updated; any omitted attribute is left unchanged.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateConfigurationSet(
         UpdateConfigurationSetRequest $input,
@@ -2729,6 +3350,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * opens, clicks, bounces, and complaints. Event destinations are places that you can send information about these
      * events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the
      * specified target.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateConfigurationSetEventDestination(
         UpdateConfigurationSetEventDestinationRequest $input,
@@ -2746,6 +3372,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
     /**
      * Updates a contact's preferences for a list. You must specify all existing topic preferences in the TopicPreferences
      * object, not just the ones that need updating; otherwise, all your existing preferences will be removed.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateContact(
         UpdateContactRequest $input,
@@ -2765,6 +3397,12 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * specify Description or Topics, Amazon SES API v2 removes it from the contact list. The contact attributes schema
      * changes only if you specify AttributesSchema. The request fails if it removes a topic that a configuration set uses
      * in its ContactListOptions, or if it specifies a different SubscriptionManagement value for an existing topic.
+     *
+     * @throws BadRequestException
+     * @throws ConcurrentModificationException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateContactList(
         UpdateContactListRequest $input,
@@ -2783,6 +3421,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Updates an existing custom verification email template. For more information about custom verification email
      * templates, see Using custom verification email templates in the Amazon SES Developer Guide. You can execute this
      * operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateCustomVerificationEmailTemplate(
         UpdateCustomVerificationEmailTemplateRequest $input,
@@ -2803,6 +3446,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * only. If you have not verified the identity, this API will return an error. Sending authorization is a feature that
      * enables an identity owner to authorize other senders to use its identities. For information about using sending
      * authorization, see the Amazon SES Developer Guide. You can execute this operation no more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateEmailIdentityPolicy(
         UpdateEmailIdentityPolicyRequest $input,
@@ -2821,6 +3469,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * Updates an email template. Email templates enable you to send personalized email to one or more destinations in a
      * single API operation. For more information, see the Amazon SES Developer Guide. You can execute this operation no
      * more than once per second.
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateEmailTemplate(
         UpdateEmailTemplateRequest $input,
@@ -2844,6 +3497,13 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * preserves it. Retrying ACCEPTED can resume action execution. ConflictException indicates that the decision conflicts
      * with the recommendation's current state. BadRequestException indicates a request with no decision to record, because
      * it omits the optional Status. NotFoundException indicates that the recommendation or action is unavailable.
+     *
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws InternalServiceErrorException
+     * @throws NotFoundException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateRecommendation(
         UpdateRecommendationRequest $input,
@@ -2867,6 +3527,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * entity through the customer-managed status, it can continue sending only if the Amazon Web Services Amazon
      * SES-managed status also permits sending, even if there are active reputation findings, until the findings are
      * resolved or new violations occur.
+     *
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateReputationEntityCustomerManagedStatus(
         UpdateReputationEntityCustomerManagedStatusRequest $input,
@@ -2886,6 +3551,11 @@ final class Sesv2Client extends AbstractAwsClient implements Sesv2ClientInterfac
      * reputation findings, such as automatically pausing sending when certain thresholds are exceeded. Reputation
      * management policies are Amazon Web Services Amazon SES-managed (predefined policies). You can select from none,
      * standard, and strict policies.
+     *
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws TooManyRequestsException
+     * @throws Sesv2Exception
      */
     public function updateReputationEntityPolicy(
         UpdateReputationEntityPolicyRequest $input,

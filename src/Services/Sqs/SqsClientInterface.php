@@ -10,6 +10,35 @@ declare(strict_types=1);
 namespace Aws\Services\Sqs;
 
 use Aws\Core\Client\AwsClientInterface;
+use Aws\Services\Sqs\Exception\BatchEntryIdsNotDistinctException;
+use Aws\Services\Sqs\Exception\BatchRequestTooLongException;
+use Aws\Services\Sqs\Exception\EmptyBatchRequestException;
+use Aws\Services\Sqs\Exception\InvalidAddressException;
+use Aws\Services\Sqs\Exception\InvalidAttributeNameException;
+use Aws\Services\Sqs\Exception\InvalidAttributeValueException;
+use Aws\Services\Sqs\Exception\InvalidBatchEntryIdException;
+use Aws\Services\Sqs\Exception\InvalidIdFormatException;
+use Aws\Services\Sqs\Exception\InvalidMessageContentsException;
+use Aws\Services\Sqs\Exception\InvalidSecurityException;
+use Aws\Services\Sqs\Exception\KmsAccessDeniedException;
+use Aws\Services\Sqs\Exception\KmsDisabledException;
+use Aws\Services\Sqs\Exception\KmsInvalidKeyUsageException;
+use Aws\Services\Sqs\Exception\KmsInvalidStateException;
+use Aws\Services\Sqs\Exception\KmsNotFoundException;
+use Aws\Services\Sqs\Exception\KmsOptInRequiredException;
+use Aws\Services\Sqs\Exception\KmsThrottledException;
+use Aws\Services\Sqs\Exception\MessageNotInflightException;
+use Aws\Services\Sqs\Exception\OverLimitException;
+use Aws\Services\Sqs\Exception\PurgeQueueInProgressException;
+use Aws\Services\Sqs\Exception\QueueDeletedRecentlyException;
+use Aws\Services\Sqs\Exception\QueueDoesNotExistException;
+use Aws\Services\Sqs\Exception\QueueNameExistsException;
+use Aws\Services\Sqs\Exception\ReceiptHandleIsInvalidException;
+use Aws\Services\Sqs\Exception\RequestThrottledException;
+use Aws\Services\Sqs\Exception\ResourceNotFoundException;
+use Aws\Services\Sqs\Exception\SqsException;
+use Aws\Services\Sqs\Exception\TooManyEntriesInBatchRequestException;
+use Aws\Services\Sqs\Exception\UnsupportedOperationException;
 use Aws\Services\Sqs\Input\AddPermissionRequest;
 use Aws\Services\Sqs\Input\CancelMessageMoveTaskRequest;
 use Aws\Services\Sqs\Input\ChangeMessageVisibilityBatchRequest;
@@ -67,6 +96,14 @@ interface SqsClientInterface extends AwsClientInterface
      * RemovePermission, and SetQueueAttributes actions in your IAM policy. Amazon SQS AddPermission does not support adding
      * a non-account principal. Cross-account permissions don't apply to this action. For more information, see Grant
      * cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws OverLimitException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function addPermission(AddPermissionRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -77,6 +114,13 @@ interface SqsClientInterface extends AwsClientInterface
      * dead-letter queues (DLQs) only. In this context, the source queue is the dead-letter queue (DLQ), while the
      * destination queue can be the original source queue (from which the messages were driven to the dead-letter-queue), or
      * a custom destination queue. Only one active message movement task is supported per queue at any given time.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws RequestThrottledException
+     * @throws ResourceNotFoundException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function cancelMessageMoveTask(
         CancelMessageMoveTaskRequest $input,
@@ -108,6 +152,15 @@ interface SqsClientInterface extends AwsClientInterface
      * for a specific message the timeout value is applied immediately but isn't saved in memory for that message. If you
      * don't delete a message after it is received, the visibility timeout for the message reverts to the original timeout
      * value (not to the value you set using the ChangeMessageVisibility action) the next time the message is received.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws MessageNotInflightException
+     * @throws QueueDoesNotExistException
+     * @throws ReceiptHandleIsInvalidException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function changeMessageVisibility(
         ChangeMessageVisibilityRequest $input,
@@ -120,6 +173,17 @@ interface SqsClientInterface extends AwsClientInterface
      * requests with each ChangeMessageVisibilityBatch action. Because the batch request can result in a combination of
      * successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code
      * of 200.
+     *
+     * @throws BatchEntryIdsNotDistinctException
+     * @throws EmptyBatchRequestException
+     * @throws InvalidAddressException
+     * @throws InvalidBatchEntryIdException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws TooManyEntriesInBatchRequestException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function changeMessageVisibilityBatch(
         ChangeMessageVisibilityBatchRequest $input,
@@ -143,6 +207,16 @@ interface SqsClientInterface extends AwsClientInterface
      * attribute names or values, the CreateQueue action will return an error. This ensures that existing queues are not
      * inadvertently altered. Cross-account permissions don't apply to this action. For more information, see Grant
      * cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidAttributeNameException
+     * @throws InvalidAttributeValueException
+     * @throws InvalidSecurityException
+     * @throws QueueDeletedRecentlyException
+     * @throws QueueNameExistsException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function createQueue(CreateQueueRequest $input, ?RequestOverrideConfig $overrides = null): CreateQueueResult;
 
@@ -159,6 +233,15 @@ interface SqsClientInterface extends AwsClientInterface
      * one of the servers which stores a copy of the message is unavailable when you send the request to delete the message.
      * The copy remains on the server and might be returned to you during a subsequent receive request. You should ensure
      * that your application is idempotent, so that receiving a message more than once does not cause issues.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidIdFormatException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws ReceiptHandleIsInvalidException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function deleteMessage(DeleteMessageRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -167,6 +250,17 @@ interface SqsClientInterface extends AwsClientInterface
      * action on each message is reported individually in the response. Because the batch request can result in a
      * combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an
      * HTTP status code of 200.
+     *
+     * @throws BatchEntryIdsNotDistinctException
+     * @throws EmptyBatchRequestException
+     * @throws InvalidAddressException
+     * @throws InvalidBatchEntryIdException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws TooManyEntriesInBatchRequestException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function deleteMessageBatch(
         DeleteMessageBatchRequest $input,
@@ -181,12 +275,27 @@ interface SqsClientInterface extends AwsClientInterface
      * exist. When you delete a queue, you must wait at least 60 seconds before creating a queue with the same name.
      * Cross-account permissions don't apply to this action. For more information, see Grant cross-account permissions to a
      * role and a username in the Amazon SQS Developer Guide. The delete operation uses the HTTP GET verb.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function deleteQueue(DeleteQueueRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
     /**
      * Gets attributes for the specified queue. To determine whether a queue is FIFO, you can check whether QueueName ends
      * with the .fifo suffix.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidAttributeNameException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function getQueueAttributes(
         GetQueueAttributesRequest $input,
@@ -199,6 +308,13 @@ interface SqsClientInterface extends AwsClientInterface
      * use the QueueOwnerAWSAccountId parameter to specify the account ID of the queue's owner. Note that the queue owner
      * must grant you the necessary permissions to access the queue. For more information about accessing shared queues, see
      * the AddPermission API or Allow developers to write messages to a shared queue in the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function getQueueUrl(GetQueueUrlRequest $input, ?RequestOverrideConfig $overrides = null): GetQueueUrlResult;
 
@@ -210,6 +326,13 @@ interface SqsClientInterface extends AwsClientInterface
      * value for NextToken. Use NextToken as a parameter in your next request to ListDeadLetterSourceQueues to receive the
      * next page of results. For more information about using dead-letter queues, see Using Amazon SQS Dead-Letter Queues in
      * the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function listDeadLetterSourceQueues(
         ListDeadLetterSourceQueuesRequest $input,
@@ -229,6 +352,13 @@ interface SqsClientInterface extends AwsClientInterface
      * dead-letter queue (DLQ), while the destination queue can be the original source queue (from which the messages were
      * driven to the dead-letter-queue), or a custom destination queue. Only one active message movement task is supported
      * per queue at any given time.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws RequestThrottledException
+     * @throws ResourceNotFoundException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function listMessageMoveTasks(
         ListMessageMoveTasksRequest $input,
@@ -239,6 +369,13 @@ interface SqsClientInterface extends AwsClientInterface
      * List all cost allocation tags added to the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS
      * Queues in the Amazon SQS Developer Guide. Cross-account permissions don't apply to this action. For more information,
      * see Grant cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function listQueueTags(
         ListQueueTagsRequest $input,
@@ -254,6 +391,12 @@ interface SqsClientInterface extends AwsClientInterface
      * NextToken. Use NextToken as a parameter in your next request to listQueues to receive the next page of results.
      * Cross-account permissions don't apply to this action. For more information, see Grant cross-account permissions to a
      * role and a username in the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function listQueues(
         ?ListQueuesRequest $input = null,
@@ -273,6 +416,14 @@ interface SqsClientInterface extends AwsClientInterface
      * up to 60 seconds. We recommend waiting for 60 seconds regardless of your queue's size. Messages sent to the queue
      * before you call PurgeQueue might be received but are deleted within the next minute. Messages sent to the queue after
      * you call PurgeQueue might be deleted while the queue is being purged.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws PurgeQueueInProgressException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function purgeQueue(PurgeQueueRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -292,6 +443,21 @@ interface SqsClientInterface extends AwsClientInterface
      * visibility timeout for the queue is used for the returned messages. The default visibility timeout for a queue is 30
      * seconds. In the future, new attributes might be added. If you write code that calls this action, we recommend that
      * you structure your code so that it can handle new attributes gracefully.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws KmsAccessDeniedException
+     * @throws KmsDisabledException
+     * @throws KmsInvalidKeyUsageException
+     * @throws KmsInvalidStateException
+     * @throws KmsNotFoundException
+     * @throws KmsOptInRequiredException
+     * @throws KmsThrottledException
+     * @throws OverLimitException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function receiveMessage(
         ReceiveMessageRequest $input,
@@ -304,6 +470,13 @@ interface SqsClientInterface extends AwsClientInterface
      * cross-account permissions to a role and a username in the Amazon SQS Developer Guide. To remove the ability to change
      * queue permissions, you must deny permission to the AddPermission, RemovePermission, and SetQueueAttributes actions in
      * your IAM policy.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function removePermission(RemovePermissionRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -313,6 +486,21 @@ interface SqsClientInterface extends AwsClientInterface
      * #x20 to #xD7FF | #xE000 to #xFFFD | #x10000 to #x10FFFF If a message contains characters outside the allowed set,
      * Amazon SQS rejects the message and returns an InvalidMessageContents error. Ensure that your message body includes
      * only valid characters to avoid this exception.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidMessageContentsException
+     * @throws InvalidSecurityException
+     * @throws KmsAccessDeniedException
+     * @throws KmsDisabledException
+     * @throws KmsInvalidKeyUsageException
+     * @throws KmsInvalidStateException
+     * @throws KmsNotFoundException
+     * @throws KmsOptInRequiredException
+     * @throws KmsThrottledException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function sendMessage(SendMessageRequest $input, ?RequestOverrideConfig $overrides = null): SendMessageResult;
 
@@ -329,6 +517,25 @@ interface SqsClientInterface extends AwsClientInterface
      * characters outside the allowed set, Amazon SQS rejects the message and returns an InvalidMessageContents error.
      * Ensure that your message body includes only valid characters to avoid this exception. If you don't specify the
      * DelaySeconds parameter for an entry, Amazon SQS uses the default value for the queue.
+     *
+     * @throws BatchEntryIdsNotDistinctException
+     * @throws BatchRequestTooLongException
+     * @throws EmptyBatchRequestException
+     * @throws InvalidAddressException
+     * @throws InvalidBatchEntryIdException
+     * @throws InvalidSecurityException
+     * @throws KmsAccessDeniedException
+     * @throws KmsDisabledException
+     * @throws KmsInvalidKeyUsageException
+     * @throws KmsInvalidStateException
+     * @throws KmsNotFoundException
+     * @throws KmsOptInRequiredException
+     * @throws KmsThrottledException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws TooManyEntriesInBatchRequestException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function sendMessageBatch(
         SendMessageBatchRequest $input,
@@ -345,6 +552,16 @@ interface SqsClientInterface extends AwsClientInterface
      * action. For more information, see Grant cross-account permissions to a role and a username in the Amazon SQS
      * Developer Guide. To remove the ability to change queue permissions, you must deny permission to the AddPermission,
      * RemovePermission, and SetQueueAttributes actions in your IAM policy.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidAttributeNameException
+     * @throws InvalidAttributeValueException
+     * @throws InvalidSecurityException
+     * @throws OverLimitException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function setQueueAttributes(
         SetQueueAttributesRequest $input,
@@ -359,6 +576,13 @@ interface SqsClientInterface extends AwsClientInterface
      * is the DLQ, while the destination queue can be the original source queue (from which the messages were driven to the
      * dead-letter-queue), or a custom destination queue. Only one active message movement task is supported per queue at
      * any given time.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws RequestThrottledException
+     * @throws ResourceNotFoundException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function startMessageMoveTask(
         StartMessageMoveTaskRequest $input,
@@ -373,6 +597,13 @@ interface SqsClientInterface extends AwsClientInterface
      * tag. For a full list of tag restrictions, see Quotas related to queues in the Amazon SQS Developer Guide.
      * Cross-account permissions don't apply to this action. For more information, see Grant cross-account permissions to a
      * role and a username in the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function tagQueue(TagQueueRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 
@@ -380,6 +611,13 @@ interface SqsClientInterface extends AwsClientInterface
      * Remove cost allocation tags from the specified Amazon SQS queue. For an overview, see Tagging Your Amazon SQS Queues
      * in the Amazon SQS Developer Guide. Cross-account permissions don't apply to this action. For more information, see
      * Grant cross-account permissions to a role and a username in the Amazon SQS Developer Guide.
+     *
+     * @throws InvalidAddressException
+     * @throws InvalidSecurityException
+     * @throws QueueDoesNotExistException
+     * @throws RequestThrottledException
+     * @throws UnsupportedOperationException
+     * @throws SqsException
      */
     public function untagQueue(UntagQueueRequest $input, ?RequestOverrideConfig $overrides = null): Unit;
 }
