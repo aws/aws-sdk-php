@@ -458,7 +458,10 @@
         "recoveryPeriodInDays":{"shape":"RecoveryPeriodInDays"},
         "source":{"shape":"ClusterSource"},
         "metricGroups":{"shape":"MetricGroupRequestList"},
-        "bypassPolicyLockoutSafetyCheck":{"shape":"BypassPolicyLockoutSafetyCheck"}
+        "bypassPolicyLockoutSafetyCheck":{"shape":"BypassPolicyLockoutSafetyCheck"},
+        "ephemeral":{"shape":"EphemeralDuration"},
+        "earlyAccess":{"shape":"EarlyAccessFeatureList"},
+        "versions":{"shape":"VersionList"}
       }
     },
     "CreateClusterOutput":{
@@ -481,7 +484,17 @@
         "endpoint":{"shape":"Endpoint"},
         "recoveryDetails":{"shape":"RecoveryDetails"},
         "source":{"shape":"ClusterSourceDetails"},
-        "metricGroups":{"shape":"MetricGroupResponseList"}
+        "metricGroups":{"shape":"MetricGroupResponseList"},
+        "versions":{"shape":"VersionEntryResponseList"},
+        "ephemeral":{"shape":"EphemeralDetails"},
+        "earlyAccess":{"shape":"EarlyAccessFeatureList"}
+      }
+    },
+    "CreateClusterVersionEntry":{
+      "type":"structure",
+      "required":["version"],
+      "members":{
+        "version":{"shape":"MvrVersion"}
       }
     },
     "CreateStreamInput":{
@@ -642,6 +655,16 @@
       "type":"boolean",
       "box":true
     },
+    "EarlyAccessFeature":{
+      "type":"string",
+      "pattern":"[a-z0-9][a-z0-9-]{0,63}"
+    },
+    "EarlyAccessFeatureList":{
+      "type":"list",
+      "member":{"shape":"EarlyAccessFeature"},
+      "max":32,
+      "min":0
+    },
     "EncryptionDetails":{
       "type":"structure",
       "required":[
@@ -673,6 +696,19 @@
     "Endpoint":{
       "type":"string",
       "pattern":"[a-zA-Z0-9.-]+"
+    },
+    "EphemeralDetails":{
+      "type":"structure",
+      "required":["clusterWillBeDeletedAt"],
+      "members":{
+        "clusterWillBeDeletedAt":{"shape":"Timestamp"}
+      }
+    },
+    "EphemeralDuration":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"P(?:\\d+W|(?:\\d+D)?(?:T(?:\\d+H)?(?:\\d+M)?(?:\\d+S)?)?)"
     },
     "GetClusterInput":{
       "type":"structure",
@@ -714,7 +750,10 @@
         "source":{"shape":"ClusterSourceDetails"},
         "creationProgressPercent":{"shape":"CreationProgressPercent"},
         "statusReason":{"shape":"ClusterStatusReason"},
-        "metricGroups":{"shape":"MetricGroupResponseList"}
+        "metricGroups":{"shape":"MetricGroupResponseList"},
+        "versions":{"shape":"VersionEntryResponseList"},
+        "ephemeral":{"shape":"EphemeralDetails"},
+        "earlyAccess":{"shape":"EarlyAccessFeatureList"}
       }
     },
     "GetClusterPolicyInput":{
@@ -966,6 +1005,12 @@
         "clusters":{"shape":"ClusterArnList"},
         "multiRegionEnabled":{"shape":"Boolean"}
       }
+    },
+    "MvrVersion":{
+      "type":"string",
+      "max":11,
+      "min":10,
+      "pattern":"MVR\\.[0-9]{4}\\.[1-9][0-9]?"
     },
     "NextToken":{"type":"string"},
     "PointInTimeSource":{
@@ -1356,6 +1401,52 @@
         "fieldValidationFailed",
         "deletionProtectionEnabled",
         "other"
+      ]
+    },
+    "VersionAction":{
+      "type":"string",
+      "enum":[
+        "DEFAULT",
+        "ALLOW",
+        "DRAIN",
+        "CANCEL",
+        "DECOMMISSION"
+      ]
+    },
+    "VersionEntryResponse":{
+      "type":"structure",
+      "required":[
+        "version",
+        "action",
+        "status"
+      ],
+      "members":{
+        "version":{"shape":"MvrVersion"},
+        "action":{"shape":"VersionAction"},
+        "status":{"shape":"VersionStatus"},
+        "statusReason":{"shape":"VersionEntryResponseStatusReasonString"}
+      }
+    },
+    "VersionEntryResponseList":{
+      "type":"list",
+      "member":{"shape":"VersionEntryResponse"}
+    },
+    "VersionEntryResponseStatusReasonString":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
+    "VersionList":{
+      "type":"list",
+      "member":{"shape":"CreateClusterVersionEntry"}
+    },
+    "VersionStatus":{
+      "type":"string",
+      "enum":[
+        "IN_PROGRESS",
+        "PENDING_MULTI_REGION_SYNC",
+        "COMPLETE",
+        "FAILED"
       ]
     }
   }

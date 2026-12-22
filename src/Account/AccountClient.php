@@ -6,13 +6,17 @@ use Aws\AwsClient;
 /**
  * This client is used to interact with the **AWS Account** service.
  * @method \Aws\Result acceptPrimaryEmailUpdate(array $args = [])
- * @phpstan-method \Aws\Result acceptPrimaryEmailUpdate(array{AccountId?: string, PrimaryEmail?: string, Otp?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result acceptPrimaryEmailUpdate(array{AccountId?: string, PrimaryEmail?: string, Otp?: string, RequesterComment?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise acceptPrimaryEmailUpdateAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise acceptPrimaryEmailUpdateAsync(array{AccountId?: string, PrimaryEmail?: string, Otp?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise acceptPrimaryEmailUpdateAsync(array{AccountId?: string, PrimaryEmail?: string, Otp?: string, RequesterComment?: string, ...} $args = [])
  * @method \Aws\Result deleteAlternateContact(array $args = [])
  * @phpstan-method \Aws\Result deleteAlternateContact(array{AlternateContactType?: 'BILLING'|'OPERATIONS'|'SECURITY', AccountId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAlternateContactAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteAlternateContactAsync(array{AlternateContactType?: 'BILLING'|'OPERATIONS'|'SECURITY', AccountId?: string, ...} $args = [])
+ * @method \Aws\Result deleteMpaConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result deleteMpaConfiguration(array{ClientToken?: string, RequesterComment?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteMpaConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteMpaConfigurationAsync(array{ClientToken?: string, RequesterComment?: string, ...} $args = [])
  * @method \Aws\Result disableRegion(array $args = [])
  * @phpstan-method \Aws\Result disableRegion(array{AccountId?: string, RegionName?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise disableRegionAsync(array $args = [])
@@ -37,6 +41,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getGovCloudAccountInformation(array{StandardAccountId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getGovCloudAccountInformationAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getGovCloudAccountInformationAsync(array{StandardAccountId?: string, ...} $args = [])
+ * @method \Aws\Result getMpaConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result getMpaConfiguration(array{...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getMpaConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getMpaConfigurationAsync(array{...} $args = [])
  * @method \Aws\Result getPrimaryEmail(array $args = [])
  * @phpstan-method \Aws\Result getPrimaryEmail(array{AccountId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getPrimaryEmailAsync(array $args = [])
@@ -127,6 +135,22 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     AccountId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result putMpaConfiguration(array $args = [])
+ * @phpstan-method \Aws\Result putMpaConfiguration(array{
+ *     MpaApprovalTeamArn?: string,
+ *     ProtectedActionsVersion?: 'V1',
+ *     ClientToken?: string,
+ *     RequesterComment?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise putMpaConfigurationAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putMpaConfigurationAsync(array{
+ *     MpaApprovalTeamArn?: string,
+ *     ProtectedActionsVersion?: 'V1',
+ *     ClientToken?: string,
+ *     RequesterComment?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result sendPhoneNumberVerification(array $args = [])

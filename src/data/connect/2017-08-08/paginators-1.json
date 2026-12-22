@@ -31,6 +31,18 @@
       "output_token": "NextToken",
       "result_key": "AgentStatusSummaryList"
     },
+    "ListAnalyticsDashboards": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "DashboardSummaryList"
+    },
+    "ListAnalyticsWidgets": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "output_token": "NextToken",
+      "result_key": "WidgetSummaryList"
+    },
     "ListApprovedOrigins": {
       "input_token": "NextToken",
       "limit_key": "MaxResults",
@@ -467,6 +479,24 @@
       ],
       "output_token": "NextToken",
       "result_key": "AgentStatuses"
+    },
+    "SearchAnalyticsDashboards": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "non_aggregate_keys": [
+        "ApproximateTotalCount"
+      ],
+      "output_token": "NextToken",
+      "result_key": "Dashboards"
+    },
+    "SearchAnalyticsWidgets": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "non_aggregate_keys": [
+        "ApproximateTotalCount"
+      ],
+      "output_token": "NextToken",
+      "result_key": "Widgets"
     },
     "SearchAvailablePhoneNumbers": {
       "input_token": "NextToken",

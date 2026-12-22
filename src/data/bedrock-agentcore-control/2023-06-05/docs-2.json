@@ -8268,7 +8268,7 @@
     "RefreshBeforeExpirySeconds": {
       "base": null,
       "refs": {
-        "TokenRefreshConfigType$refreshBeforeExpirySeconds": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.</p>"
+        "TokenRefreshConfigType$refreshBeforeExpirySeconds": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>"
       }
     },
     "RegistryArn": {
@@ -10171,8 +10171,8 @@
     "TokenRefreshConfigType": {
       "base": "<p>Configuration for access token refresh.</p>",
       "refs": {
-        "CustomOauth2ProviderConfigInput$tokenRefreshConfig": "<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>",
-        "CustomOauth2ProviderConfigOutput$tokenRefreshConfig": "<p>The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to obtain a new access token.</p>"
+        "CustomOauth2ProviderConfigInput$tokenRefreshConfig": "<p>The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token.</p>",
+        "CustomOauth2ProviderConfigOutput$tokenRefreshConfig": "<p>The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token.</p>"
       }
     },
     "TokenVaultIdType": {

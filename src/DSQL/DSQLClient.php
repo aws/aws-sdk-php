@@ -17,6 +17,9 @@ use Aws\AwsClient;
  *     source?: array{pointInTime?: array{sourceClusterIdentifier?: string, target?: array, ...}, ...},
  *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
  *     bypassPolicyLockoutSafetyCheck?: bool,
+ *     ephemeral?: string,
+ *     earlyAccess?: list<string>,
+ *     versions?: list<array{version?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createClusterAsync(array $args = [])
@@ -31,6 +34,9 @@ use Aws\AwsClient;
  *     source?: array{pointInTime?: array{sourceClusterIdentifier?: string, target?: array, ...}, ...},
  *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
  *     bypassPolicyLockoutSafetyCheck?: bool,
+ *     ephemeral?: string,
+ *     earlyAccess?: list<string>,
+ *     versions?: list<array{version?: string, ...}>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createStream(array $args = [])

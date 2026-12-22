@@ -4,11 +4,11 @@
   "operations": {
     "ActivateEvaluationForm": "<p>Activates an evaluation form in the specified Connect Customer instance. After the evaluation form is activated, it is available to start new evaluations based on the form. </p>",
     "AssociateAnalyticsDataSet": "<p>Associates the specified dataset for a Connect Customer instance with the target account. You can associate only one dataset in a single call.</p>",
-    "AssociateApprovedOrigin": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Associates an approved origin to an Connect Customer instance.</p>",
+    "AssociateApprovedOrigin": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Associates an approved origin to a Connect Customer instance.</p>",
     "AssociateBot": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Allows the specified Connect Customer instance to access the specified Amazon Lex or Amazon Lex V2 bot.</p>",
     "AssociateContactWithUser": "<p>Associates a queued contact with an agent.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Programmatically assign queued contacts to available users.</p> </li> <li> <p>Leverage the IAM context key <code>connect:PreferredUserArn</code> to restrict contact association to specific preferred user.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Use this API with chat, email, task, and voice contacts. For voice callbacks, this API does not support customer-first mode.</p> </li> <li> <p>This API can be used to offer a contact to an agent even if the agent is currently at maximum concurrency for the channel.</p> </li> <li> <p>Use it to associate contacts with users regardless of their current state, including custom states. Ensure your application logic accounts for user availability before making associations.</p> </li> <li> <p>It honors the IAM context key <code>connect:PreferredUserArn</code> to prevent unauthorized contact associations.</p> </li> <li> <p>It respects the IAM context key <code>connect:PreferredUserArn</code> to enforce authorization controls and prevent unauthorized contact associations. Verify that your IAM policies are properly configured to support your intended use cases.</p> </li> <li> <p>The service quota <i>Queues per routing profile per instance</i> applies to manually assigned queues, too. For more information about this quota, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#connect-quotas\">Connect Customer quotas</a> in the <i>Connect Customer Administrator Guide</i>.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p>",
     "AssociateDefaultVocabulary": "<p>Associates an existing vocabulary as the default. Contact Lens for Connect Customer uses the vocabulary in post-call and real-time analysis sessions for the given language.</p>",
-    "AssociateEmailAddressAlias": "<p>Associates an email address alias with an existing email address in an Connect Customer instance. This creates a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary email address. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Unified customer support</b>: Create multiple entry points (for example, support@example.com, help@example.com, customercare@example.com) that all forward to a single agent queue for streamlined management.</p> </li> <li> <p> <b>Department consolidation</b>: Forward emails from legacy department addresses (for example, sales@example.com, info@example.com) to a centralized customer service email during organizational restructuring.</p> </li> <li> <p> <b>Brand management</b>: Enable you to use familiar brand-specific email addresses that forward to the appropriate Connect Customer instance email address.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Each email address can have a maximum of one alias. You cannot create multiple aliases for the same email address. </p> </li> <li> <p>If the alias email address already receives direct emails, it continues to receive direct emails plus forwarded emails.</p> </li> <li> <p>You cannot chain email aliases together (that is, create an alias of an alias).</p> </li> </ul> <p> <code>AssociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>A confirmation of the alias relationship details (you must call <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html\">DescribeEmailAddress</a> to verify).</p> </li> <li> <p>The timestamp of when the association occurred.</p> </li> <li> <p>The status of the forwarding configuration.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html\">DisassociateEmailAddressAlias</a>: Removes the alias association between two email addresses in an Connect Customer instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html\">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html\">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html\">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html\">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html\">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>",
+    "AssociateEmailAddressAlias": "<p>Associates an email address alias with an existing email address in a Connect Customer instance. This creates a forwarding relationship where emails sent to the alias email address are automatically forwarded to the primary email address. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Unified customer support</b>: Create multiple entry points (for example, support@example.com, help@example.com, customercare@example.com) that all forward to a single agent queue for streamlined management.</p> </li> <li> <p> <b>Department consolidation</b>: Forward emails from legacy department addresses (for example, sales@example.com, info@example.com) to a centralized customer service email during organizational restructuring.</p> </li> <li> <p> <b>Brand management</b>: Enable you to use familiar brand-specific email addresses that forward to the appropriate Connect Customer instance email address.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Each email address can have a maximum of one alias. You cannot create multiple aliases for the same email address. </p> </li> <li> <p>If the alias email address already receives direct emails, it continues to receive direct emails plus forwarded emails.</p> </li> <li> <p>You cannot chain email aliases together (that is, create an alias of an alias).</p> </li> </ul> <p> <code>AssociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>A confirmation of the alias relationship details (you must call <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html\">DescribeEmailAddress</a> to verify).</p> </li> <li> <p>The timestamp of when the association occurred.</p> </li> <li> <p>The status of the forwarding configuration.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html\">DisassociateEmailAddressAlias</a>: Removes the alias association between two email addresses in a Connect Customer instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html\">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html\">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html\">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html\">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html\">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>",
     "AssociateFlow": "<p>Associates a connect resource to a flow.</p>",
     "AssociateHoursOfOperations": "<p>Associates a set of hours of operations with another hours of operation. For more information about inheriting overrides from parent hours of operation, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html\">Hours of operation overrides</a> in the Administrator Guide.</p>",
     "AssociateInstanceStorageConfig": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Associates a storage resource type for the first time. You can only associate one type of storage configuration in a single call. This means, for example, that you can't define an instance with multiple S3 buckets for storing chat transcripts.</p> <p>This API does not create a resource that doesn't exist. It only associates it to the instance. Ensure that the resource being specified in the storage configuration, like an S3 bucket, exists when being used for association.</p>",
@@ -35,6 +35,8 @@
     "ClaimPhoneNumber": "<p>Claims an available phone number to your Connect Customer instance or traffic distribution group. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance or traffic distribution group was created.</p> <p>For more information about how to use this operation, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/claim-phone-number.html\">Claim a phone number in your country</a> and <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/claim-phone-numbers-traffic-distribution-groups.html\">Claim phone numbers to traffic distribution groups</a> in the <i>Connect Customer Administrator Guide</i>. </p> <important> <p>You can call the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAvailablePhoneNumbers.html\">SearchAvailablePhoneNumbers</a> API for available phone numbers that you can claim. Call the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html\">DescribePhoneNumber</a> API to verify the status of a previous <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_ClaimPhoneNumber.html\">ClaimPhoneNumber</a> operation.</p> </important> <p>If you plan to claim and release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired.</p> <p>By default you can claim and release up to 200% of your maximum number of active phone numbers. If you claim and release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services support ticket.</p>",
     "CompleteAttachedFileUpload": "<p>Allows you to confirm that the attached file has been uploaded using the pre-signed URL provided in the StartAttachedFileUpload API.</p>",
     "CreateAgentStatus": "<p>Creates an agent status for the specified Connect Customer instance.</p>",
+    "CreateAnalyticsDashboard": "<p>Creates an analytics dashboard for the specified Connect Customer instance. A dashboard contains data segments, optional filters and filter options, and a list of widgets. Each widget is either a link to a saved analytics widget or an inline widget that is defined in the dashboard itself.</p>",
+    "CreateAnalyticsWidget": "<p>Creates an analytics widget for the specified Connect Customer instance. A widget defines the metrics, groupings, data segments, filters, and presentation of a visualization. You can link a saved widget from one or more dashboards.</p>",
     "CreateAttachedFile": "<p>Creates an attached file for a completed voice contact by copying a recording from a source S3 URI into Connect Customer managed storage. Use this API to attach voice recordings to contacts for downstream processing such as conversational analytics.</p> <important> <p>The <code>AssociatedResourceArn</code> must be the ARN of a completed voice contact, <code>FileUseCaseType</code> must be set to <code>VOICE_RECORDING</code>, and <code>FileSourceUri</code> must be a valid S3 URI.</p> </important> <note> <p>For example, you can call <code>CreateContact</code>, then <code>CreateAttachedFile</code>, then <code>StartContactConversationalAnalyticsJob</code> to create a contact, attach a recording, and run post-call analytics.</p> </note>",
     "CreateAuthCode": "<p>Creates an authorization code for the specified Connect Customer instance. The authorization code can be used to establish a session with scoped permissions defined by the specified scope parameters.</p>",
     "CreateContact": "<important> <p>Only the VOICE, EMAIL, and TASK channels are supported. </p> <ul> <li> <p>For VOICE: The supported initiation method is <code>TRANSFER</code>. The contacts created with this initiation method have a subtype <code>connect:ExternalAudio</code>. </p> </li> <li> <p>For EMAIL: The supported initiation methods are <code>OUTBOUND</code>, <code>AGENT_REPLY</code>, and <code>FLOW</code>. </p> </li> <li> <p>For TASK: The supported initiation method is <code>API</code>. Contacts created with this API have a sub-type of <code>connect:ExternalTask</code>.</p> </li> </ul> </important> <p>Creates a new VOICE, EMAIL, or TASK contact. </p> <p>After a contact is created, you can move it to the desired state by using the <code>InitiateAs</code> parameter. While you can use API to create task contacts that are in the <code>COMPLETED</code> state, you must contact Amazon Web Services Support before using it for bulk import use cases. Bulk import causes your requests to be throttled or fail if your CreateContact limits aren't high enough. </p>",
@@ -50,9 +52,9 @@
     "CreateEvaluationForm": "<p>Creates an evaluation form in the specified Connect Customer instance. The form can be used to define questions related to agent performance, and create sections to organize such questions. Question and section identifiers cannot be duplicated within the same evaluation form.</p>",
     "CreateExtractionDefinition": "<p>Creates an extraction definition in the specified Connect Customer instance. An extraction definition specifies how structured data is extracted from customer interactions using generative AI, including the prompt hint that guides extraction and the behavior when a value cannot be found.</p>",
     "CreateHoursOfOperation": "<p>Creates hours of operation. </p>",
-    "CreateHoursOfOperationOverride": "<p>Creates an hours of operation override in an Connect Customer hours of operation resource.</p>",
-    "CreateInstance": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Initiates an Connect Customer instance with all the supported channels enabled. It does not attach any storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon Kinesis. It also does not allow for any configurations on features, such as Contact Lens for Connect Customer. </p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html\">Create an Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p> <p>Connect Customer enforces a limit on the total number of instances that you can create or delete in 30 days. If you exceed this limit, you will get an error message indicating there has been an excessive number of attempts at creating or deleting instances. You must wait 30 days before you can restart creating and deleting instances in your account.</p>",
-    "CreateIntegrationAssociation": "<p>Creates an Amazon Web Services resource association with an Connect Customer instance.</p>",
+    "CreateHoursOfOperationOverride": "<p>Creates an hours of operation override in a Connect Customer hours of operation resource.</p>",
+    "CreateInstance": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Initiates a Connect Customer instance with all the supported channels enabled. It does not attach any storage, such as Amazon Simple Storage Service (Amazon S3) or Amazon Kinesis. It also does not allow for any configurations on features, such as Contact Lens for Connect Customer. </p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-instances.html\">Create a Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p> <p>Connect Customer enforces a limit on the total number of instances that you can create or delete in 30 days. If you exceed this limit, you will get an error message indicating there has been an excessive number of attempts at creating or deleting instances. You must wait 30 days before you can restart creating and deleting instances in your account.</p>",
+    "CreateIntegrationAssociation": "<p>Creates an Amazon Web Services resource association with a Connect Customer instance.</p>",
     "CreateMetric": "<p>Creates a new metric definition for the specified Connect Customer instance. You can create custom metrics that use formulas referencing existing Amazon Web Services-managed metrics, optionally with filters applied.</p>",
     "CreateNotification": "<p>Creates a new notification to be delivered to specified recipients. Notifications can include localized content with links, and an optional expiration time. Recipients can be specified as individual user ARNs or instance ARNs to target all users in an instance.</p>",
     "CreateParticipant": "<p>Adds a new participant into an on-going chat contact or webRTC call. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/chat-customize-flow.html\">Customize chat flow experiences by integrating custom participants</a> or <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/enable-multiuser-inapp.html\">Enable multi-user web, in-app, and video calling</a>.</p>",
@@ -67,7 +69,7 @@
     "CreateSecurityProfile": "<p>Creates a security profile.</p> <p>For information about security profiles, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html\">Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of the API name and user interface name of the security profile permissions, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html\">List of security profile permissions</a>. </p>",
     "CreateTaskTemplate": "<p>Creates a new task template in the specified Connect Customer instance.</p>",
     "CreateTestCase": "<p>Creates a test case with its content and metadata for the specified Amazon Connect instance.</p>",
-    "CreateTrafficDistributionGroup": "<p>Creates a traffic distribution group given an Connect Customer instance that has been replicated.</p> <note> <p>The <code>SignInConfig</code> distribution is available only on a default <code>TrafficDistributionGroup</code> (see the <code>IsDefault</code> parameter in the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html\">TrafficDistributionGroup</a> data type). If you call <code>UpdateTrafficDistribution</code> with a modified <code>SignInConfig</code> and a non-default <code>TrafficDistributionGroup</code>, an <code>InvalidRequestException</code> is returned.</p> </note> <p>For more information about creating traffic distribution groups, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/setup-traffic-distribution-groups.html\">Set up traffic distribution groups</a> in the <i>Connect Customer Administrator Guide</i>. </p>",
+    "CreateTrafficDistributionGroup": "<p>Creates a traffic distribution group given a Connect Customer instance that has been replicated.</p> <note> <p>The <code>SignInConfig</code> distribution is available only on a default <code>TrafficDistributionGroup</code> (see the <code>IsDefault</code> parameter in the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html\">TrafficDistributionGroup</a> data type). If you call <code>UpdateTrafficDistribution</code> with a modified <code>SignInConfig</code> and a non-default <code>TrafficDistributionGroup</code>, an <code>InvalidRequestException</code> is returned.</p> </note> <p>For more information about creating traffic distribution groups, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/setup-traffic-distribution-groups.html\">Set up traffic distribution groups</a> in the <i>Connect Customer Administrator Guide</i>. </p>",
     "CreateUseCase": "<p>Creates a use case for an integration association.</p>",
     "CreateUser": "<p>Creates a user account for the specified Connect Customer instance.</p> <important> <p>Certain <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_UserIdentityInfo.html\">UserIdentityInfo</a> parameters are required in some situations. For example, <code>Email</code>, <code>FirstName</code> and <code>LastName</code> are required if you are using Connect Customer or SAML for identity management.</p> </important> <note> <p>Fields in <code>PhoneConfig</code> cannot be set simultaneously with their corresponding channel-specific configuration parameters. Specifically:</p> <ul> <li> <p> <code>PhoneConfig.AutoAccept</code> conflicts with <code>AutoAcceptConfigs</code> </p> </li> <li> <p> <code>PhoneConfig.AfterContactWorkTimeLimit</code> conflicts with <code>AfterContactWorkConfigs</code> </p> </li> <li> <p> <code>PhoneConfig.PhoneType</code> and <code>PhoneConfig.PhoneNumber</code> conflict with <code>PhoneNumberConfigs</code> </p> </li> <li> <p> <code>PhoneConfig.PersistentConnection</code> conflicts with <code>PersistentConnectionConfigs</code> </p> </li> </ul> <p>We recommend using channel-specific parameters such as <code>AutoAcceptConfigs</code>, <code>AfterContactWorkConfigs</code>, <code>PhoneNumberConfigs</code>, <code>PersistentConnectionConfigs</code>, and <code>VoiceEnhancementConfigs</code> for per-channel configuration.</p> </note> <p>For information about how to create users using the Connect Customer admin website, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/user-management.html\">Add Users</a> in the <i>Connect Customer Administrator Guide</i>.</p>",
     "CreateUserHierarchyGroup": "<p>Creates a new user hierarchy group.</p>",
@@ -78,6 +80,8 @@
     "CreateWorkspacePage": "<p>Associates a view with a page in a workspace, defining what users see when they navigate to that page.</p>",
     "DeactivateEvaluationForm": "<p>Deactivates an evaluation form in the specified Connect Customer instance. After a form is deactivated, it is no longer available for users to start new evaluations based on the form. </p>",
     "DeleteAllEntitySessions": "<p>Deletes all active sessions for the specified entity in the specified Connect Customer instance. The operation supports only the <code>USER</code> entity type, so you can use it to sign out all of a user's active sessions. Use it when you need to end a user's access right away, for example when they leave your organization or you suspect that their credentials are compromised.</p>",
+    "DeleteAnalyticsDashboard": "<p>Deletes an analytics dashboard from the specified Connect Customer instance.</p>",
+    "DeleteAnalyticsWidget": "<p>Deletes an analytics widget from the specified Connect Customer instance. This operation fails with <code>ResourceInUseException</code> if the widget is linked from a dashboard.</p>",
     "DeleteAttachedFile": "<p>Deletes an attached file along with the underlying S3 Object.</p> <important> <p>The attached file is <b>permanently deleted</b> if S3 bucket versioning is not enabled.</p> </important>",
     "DeleteContactData": "<p>Deletes the specified fields containing personally identifiable information (PII) from a contact in the specified Connect Customer instance. We redact PII (such as customer endpoints, additional email recipients, and the email subject) from the contact and its associated contact trace record (CTR). The contact must be in a terminated state.</p> <important> <p> <b>This deletion is permanent and cannot be undone.</b> Performing this operation permanently deletes the specified PII. There is no retention period; you cannot recover the data after deletion. We remove only the fields that Connect Customer identifies and stores as PII. Any PII that you place in fields outside the scope of this operation remains your responsibility to remove.</p> </important>",
     "DeleteContactEvaluation": "<p>Deletes a contact evaluation in the specified Connect Customer instance.</p>",
@@ -93,9 +97,9 @@
     "DeleteEvaluationForm": "<p>Deletes an evaluation form in the specified Connect Customer instance. </p> <ul> <li> <p>If the version property is provided, only the specified version of the evaluation form is deleted.</p> </li> <li> <p>If no version is provided, then the full form (all versions) is deleted.</p> </li> </ul>",
     "DeleteExtractionDefinition": "<p>Deletes an extraction definition from the specified Connect Customer instance.</p>",
     "DeleteHoursOfOperation": "<p>Deletes an hours of operation.</p>",
-    "DeleteHoursOfOperationOverride": "<p>Deletes an hours of operation override in an Connect Customer hours of operation resource.</p>",
+    "DeleteHoursOfOperationOverride": "<p>Deletes an hours of operation override in a Connect Customer hours of operation resource.</p>",
     "DeleteInstance": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Deletes the Connect Customer instance. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/delete-connect-instance.html\">Delete your Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p> <p>Connect Customer enforces a limit on the total number of instances that you can create or delete in 30 days. If you exceed this limit, you will get an error message indicating there has been an excessive number of attempts at creating or deleting instances. You must wait 30 days before you can restart creating and deleting instances in your account.</p>",
-    "DeleteIntegrationAssociation": "<p>Deletes an Amazon Web Services resource association from an Connect Customer instance. The association must not have any use cases associated with it.</p>",
+    "DeleteIntegrationAssociation": "<p>Deletes an Amazon Web Services resource association from a Connect Customer instance. The association must not have any use cases associated with it.</p>",
     "DeleteMetric": "<p>Deletes an existing metric from the specified Connect Customer instance. This operation fails with <code>ResourceConflictException</code> if the metric is currently in use in a dashboard.</p>",
     "DeleteNotification": "<p>Deletes a notification. Once deleted, the notification is no longer visible to all users and cannot be managed through the Admin Website or APIs.</p>",
     "DeletePredefinedAttribute": "<p>Deletes a predefined attribute from the specified Connect Customer instance.</p>",
@@ -120,6 +124,8 @@
     "DeleteWorkspaceMedia": "<p>Deletes a media asset (such as a logo) from a workspace.</p>",
     "DeleteWorkspacePage": "<p>Removes the association between a view and a page in a workspace. The page will display the default view after deletion.</p>",
     "DescribeAgentStatus": "<p>Describes an agent status.</p>",
+    "DescribeAnalyticsDashboard": "<p>Retrieves the full definition of an analytics dashboard in the specified Connect Customer instance.</p>",
+    "DescribeAnalyticsWidget": "<p>Retrieves the full definition of an analytics widget in the specified Connect Customer instance.</p>",
     "DescribeAttachedFilesConfiguration": "<p>Describes the attached files configuration for the specified Connect Customer instance and attachment scope.</p> <p>If a custom configuration exists for the specified attachment scope, the custom configuration is returned. If no custom configuration exists, the default configuration values for that attachment scope are returned.</p>",
     "DescribeAuthenticationProfile": "<p>This API is in preview release for Connect Customer and is subject to change. To request access to this API, contact Amazon Web Services Support.</p> <p>Describes the target authentication profile.</p>",
     "DescribeContact": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Describes the specified contact. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Retrieve contact information such as the caller's phone number and the specific number the caller dialed to integrate into custom monitoring or custom agent experience solutions.</p> </li> <li> <p>Detect when a customer chat session disconnects due to a network issue on the agent's end. Use the DisconnectReason field in the <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html#ctr-ContactTraceRecord\">ContactTraceRecord</a> to detect this event and then re-queue the chat for followup.</p> </li> <li> <p>Identify after contact work (ACW) duration and call recordings information when a COMPLETED event is received by using the <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/contact-events.html\">contact event stream</a>. </p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p> <code>SystemEndpoint</code> is not populated for contacts with initiation method of MONITOR, QUEUE_TRANSFER, or CALLBACK</p> </li> <li> <p>Contact information remains available in Connect Customer for 24 months from the <code>InitiationTimestamp</code>, and then it is deleted. Only contact information that is available in Connect Customer is returned by this API.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p>",
@@ -153,13 +159,13 @@
     "DescribeUser": "<p>Describes the specified user. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID in the Connect Customer console</a> (it’s the final part of the ARN). The console does not display the user IDs. Instead, list the users and note the IDs provided in the output.</p>",
     "DescribeUserHierarchyGroup": "<p>Describes the specified hierarchy group.</p>",
     "DescribeUserHierarchyStructure": "<p>Describes the hierarchy structure of the specified Connect Customer instance.</p>",
-    "DescribeView": "<p>Retrieves the view for the specified Connect Customer instance and view identifier.</p> <p>The view identifier can be supplied as a ViewId or ARN.</p> <p> <code>$SAVED</code> needs to be supplied if a view is unpublished.</p> <p>The view identifier can contain an optional qualifier, for example, <code>&lt;view-id&gt;:$SAVED</code>, which is either an actual version number or an Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.</p>",
+    "DescribeView": "<p>Retrieves the view for the specified Connect Customer instance and view identifier.</p> <p>The view identifier can be supplied as a ViewId or ARN.</p> <p> <code>$SAVED</code> needs to be supplied if a view is unpublished.</p> <p>The view identifier can contain an optional qualifier, for example, <code>&lt;view-id&gt;:$SAVED</code>, which is either an actual version number or a Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.</p>",
     "DescribeVocabulary": "<p>Describes the specified vocabulary.</p>",
     "DescribeWorkspace": "<p>Retrieves details about a workspace, including its configuration and metadata.</p>",
     "DisassociateAnalyticsDataSet": "<p>Removes the dataset ID associated with a given Connect Customer instance.</p>",
     "DisassociateApprovedOrigin": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Revokes access to integrated applications from Connect Customer.</p>",
     "DisassociateBot": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Revokes authorization from the specified instance to access the specified Amazon Lex or Amazon Lex V2 bot. </p>",
-    "DisassociateEmailAddressAlias": "<p>Removes the alias association between two email addresses in an Connect Customer instance. After disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently and can receive emails directly.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Department separation</b>: Remove alias relationships when splitting a consolidated support queue back into separate department-specific queues.</p> </li> <li> <p> <b>Email address retirement</b>: Cleanly remove forwarding relationships before decommissioning old email addresses.</p> </li> <li> <p> <b>Organizational restructuring</b>: Reconfigure email routing when business processes change and aliases are no longer needed.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Concurrent operations: This API uses distributed locking, so concurrent operations on the same email addresses may be temporarily blocked.</p> </li> <li> <p>Emails sent to the former alias address are still delivered directly to that address if it exists.</p> </li> <li> <p>You do not need to delete the email addresses after disassociation. Both addresses remain active independently.</p> </li> <li> <p>After a successful disassociation, you can immediately create a new alias relationship with the same addresses.</p> </li> <li> <p>200 status means alias was successfully disassociated.</p> </li> </ul> <p> <code>DisassociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>Details in the response about the email that was disassociated. The response returns an empty body.</p> </li> <li> <p>The timestamp of when the disassociation occurred.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html\">AssociateEmailAddressAlias</a>: Associates an email address alias with an existing email address in an Connect Customer instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html\">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html\">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html\">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html\">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html\">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>",
+    "DisassociateEmailAddressAlias": "<p>Removes the alias association between two email addresses in a Connect Customer instance. After disassociation, emails sent to the former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently and can receive emails directly.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p> <b>Department separation</b>: Remove alias relationships when splitting a consolidated support queue back into separate department-specific queues.</p> </li> <li> <p> <b>Email address retirement</b>: Cleanly remove forwarding relationships before decommissioning old email addresses.</p> </li> <li> <p> <b>Organizational restructuring</b>: Reconfigure email routing when business processes change and aliases are no longer needed.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Concurrent operations: This API uses distributed locking, so concurrent operations on the same email addresses may be temporarily blocked.</p> </li> <li> <p>Emails sent to the former alias address are still delivered directly to that address if it exists.</p> </li> <li> <p>You do not need to delete the email addresses after disassociation. Both addresses remain active independently.</p> </li> <li> <p>After a successful disassociation, you can immediately create a new alias relationship with the same addresses.</p> </li> <li> <p>200 status means alias was successfully disassociated.</p> </li> </ul> <p> <code>DisassociateEmailAddressAlias</code> does not return the following information:</p> <ul> <li> <p>Details in the response about the email that was disassociated. The response returns an empty body.</p> </li> <li> <p>The timestamp of when the disassociation occurred.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html\">AssociateEmailAddressAlias</a>: Associates an email address alias with an existing email address in a Connect Customer instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html\">DescribeEmailAddress</a>: View current alias configurations for an email address.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html\">SearchEmailAddresses</a>: Find email addresses and their alias relationships across an instance.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateEmailAddress.html\">CreateEmailAddress</a>: Create new email addresses that can participate in alias relationships.</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteEmailAddress.html\">DeleteEmailAddress</a>: Remove email addresses (automatically removes any alias relationships).</p> </li> <li> <p> <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateEmailAddressMetadata.html\">UpdateEmailAddressMetadata</a>: Modify email address properties (does not affect alias relationships).</p> </li> </ul>",
     "DisassociateFlow": "<p>Disassociates a connect resource from a flow.</p>",
     "DisassociateHoursOfOperations": "<p>Disassociates a set of hours of operations with another hours of operation. For more information about inheriting overrides from parent hours of operation, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html\">Hours of operation overrides</a> in the Administrator Guide.</p>",
     "DisassociateInstanceStorageConfig": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Removes the storage type configurations for the specified resource type and association ID.</p>",
@@ -192,11 +198,13 @@
     "GetTaskTemplate": "<p>Gets details about a specific task template in the specified Connect Customer instance.</p>",
     "GetTestCaseExecutionSummary": "<p>Retrieves an overview of a test execution that includes the status of the execution, start and end time, and observation summary.</p>",
     "GetTrafficDistribution": "<p>Retrieves the current traffic distribution for a given traffic distribution group.</p>",
-    "ImportPhoneNumber": "<p>Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into an Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.</p> <important> <p>Call the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html\">DescribePhoneNumber</a> API to verify the status of a previous <code>ImportPhoneNumber</code> operation. </p> </important> <p>If you plan to claim or import numbers and then release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired. </p> <p> By default you can claim or import and then release up to 200% of your maximum number of active phone numbers. If you claim or import and then release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming or importing any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed or imported numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services Support ticket. </p>",
+    "ImportPhoneNumber": "<p>Imports a claimed phone number from an external service, such as Amazon Web Services End User Messaging, into a Connect Customer instance. You can call this API only in the same Amazon Web Services Region where the Connect Customer instance was created.</p> <important> <p>Call the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribePhoneNumber.html\">DescribePhoneNumber</a> API to verify the status of a previous <code>ImportPhoneNumber</code> operation. </p> </important> <p>If you plan to claim or import numbers and then release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired. </p> <p> By default you can claim or import and then release up to 200% of your maximum number of active phone numbers. If you claim or import and then release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming or importing any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed or imported numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services Support ticket. </p>",
     "ImportWorkspaceMedia": "<p>Imports a media asset (such as a logo) for use in a workspace.</p>",
     "ListAgentStatuses": "<p>Lists agent statuses.</p>",
+    "ListAnalyticsDashboards": "<p>Retrieves a paginated list of analytics dashboard summaries for the specified Connect Customer instance. Use pagination to ensure that the operation returns quickly and successfully.</p>",
     "ListAnalyticsDataAssociations": "<p>Lists the association status of requested dataset ID for a given Connect Customer instance.</p>",
     "ListAnalyticsDataLakeDataSets": "<p>Lists the data lake datasets available to associate with for a given Connect Customer instance.</p>",
+    "ListAnalyticsWidgets": "<p>Retrieves a paginated list of analytics widget summaries for the specified Connect Customer instance. Use pagination to ensure that the operation returns quickly and successfully.</p>",
     "ListApprovedOrigins": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Returns a paginated list of all approved origins associated with the instance.</p>",
     "ListAssociatedContacts": "<p>Provides information about contact tree, a list of associated contacts with a unique identifier.</p>",
     "ListAttachedFilesConfigurations": "<p>Provides summary information about the attached files configurations for the specified Connect Customer instance.</p> <p>This API returns effective configurations (custom overrides or defaults) for each attachment scope. If no custom configuration exists for a scope, the default configuration values are returned.</p>",
@@ -272,34 +280,36 @@
     "MonitorContact": "<p>Initiates silent monitoring of a contact. The Contact Control Panel (CCP) of the user specified by <i>userId</i> will be set to silent monitoring mode on the contact.</p>",
     "PauseContact": "<p>Pauses an ongoing task or email contact.</p>",
     "PutUserStatus": "<p>Changes the current status of a user or agent in Connect Customer. If the agent is currently handling a contact, this sets the agent's next status.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/metrics-agent-status.html\">Agent status</a> and <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/set-next-status.html\">Set your next status</a> in the <i>Connect Customer Administrator Guide</i>.</p>",
-    "ReleasePhoneNumber": "<p>Releases a phone number previously claimed to an Connect Customer instance or traffic distribution group. You can call this API only in the Amazon Web Services Region where the number was claimed.</p> <important> <p>To release phone numbers from a traffic distribution group, use the <code>ReleasePhoneNumber</code> API, not the Connect Customer admin website.</p> <p>After releasing a phone number, the phone number enters into a cooldown period for up to 180 days. It cannot be searched for or claimed again until the period has ended. If you accidentally release a phone number, contact Amazon Web Services Support.</p> </important> <p>If you plan to claim and release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired.</p> <p>By default you can claim and release up to 200% of your maximum number of active phone numbers. If you claim and release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services support ticket.</p>",
-    "ReplicateInstance": "<p>Replicates an Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect Customer resources across Amazon Web Services Regions. </p> <p>For more information about replicating an Connect Customer instance, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html\">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>",
+    "ReleasePhoneNumber": "<p>Releases a phone number previously claimed to a Connect Customer instance or traffic distribution group. You can call this API only in the Amazon Web Services Region where the number was claimed.</p> <important> <p>To release phone numbers from a traffic distribution group, use the <code>ReleasePhoneNumber</code> API, not the Connect Customer admin website.</p> <p>After releasing a phone number, the phone number enters into a cooldown period for up to 180 days. It cannot be searched for or claimed again until the period has ended. If you accidentally release a phone number, contact Amazon Web Services Support.</p> </important> <p>If you plan to claim and release numbers frequently, contact us for a service quota exception. Otherwise, it is possible you will be blocked from claiming and releasing any more numbers until up to 180 days past the oldest number released has expired.</p> <p>By default you can claim and release up to 200% of your maximum number of active phone numbers. If you claim and release phone numbers using the UI or API during a rolling 180 day cycle that exceeds 200% of your phone number service level quota, you will be blocked from claiming any more numbers until 180 days past the oldest number released has expired. </p> <p>For example, if you already have 99 claimed numbers and a service level quota of 99 phone numbers, and in any 180 day period you release 99, claim 99, and then release 99, you will have exceeded the 200% limit. At that point you are blocked from claiming any more numbers until you open an Amazon Web Services support ticket.</p>",
+    "ReplicateInstance": "<p>Replicates a Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect Customer resources across Amazon Web Services Regions. </p> <p>For more information about replicating a Connect Customer instance, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html\">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>",
     "ResumeContact": "<p>Resumes a task or email contact in a paused state.</p>",
     "ResumeContactRecording": "<p>When a contact is being recorded, and the recording has been suspended using SuspendContactRecording, this API resumes recording whatever recording is selected in the flow configuration: call, screen, or both. If only call recording or only screen recording is enabled, then it would resume.</p> <p>Voice and screen recordings are supported.</p>",
-    "SearchAgentStatuses": "<p>Searches AgentStatuses in an Connect Customer instance, with optional filtering.</p>",
+    "SearchAgentStatuses": "<p>Searches AgentStatuses in a Connect Customer instance, with optional filtering.</p>",
+    "SearchAnalyticsDashboards": "<p>Searches for analytics dashboards in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.</p>",
+    "SearchAnalyticsWidgets": "<p>Searches for analytics widgets in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.</p>",
     "SearchAvailablePhoneNumbers": "<p>Searches for available phone numbers that you can claim to your Connect Customer instance or traffic distribution group. If the provided <code>TargetArn</code> is a traffic distribution group, you can call this API in both Amazon Web Services Regions associated with the traffic distribution group.</p>",
-    "SearchContactEvaluations": "<p>Searches contact evaluations in an Connect Customer instance, with optional filtering. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Find contact evaluations by using specific search criteria.</p> </li> <li> <p>Find contact evaluations that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p>",
-    "SearchContactFlowModules": "<p>Searches the flow modules in an Connect Customer instance, with optional filtering.</p>",
-    "SearchContactFlows": "<p>Searches the flows in an Connect Customer instance, with optional filtering.</p>",
-    "SearchContacts": "<p>Searches contacts in an Connect Customer instance.</p>",
+    "SearchContactEvaluations": "<p>Searches contact evaluations in a Connect Customer instance, with optional filtering. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Find contact evaluations by using specific search criteria.</p> </li> <li> <p>Find contact evaluations that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p>",
+    "SearchContactFlowModules": "<p>Searches the flow modules in a Connect Customer instance, with optional filtering.</p>",
+    "SearchContactFlows": "<p>Searches the flows in a Connect Customer instance, with optional filtering.</p>",
+    "SearchContacts": "<p>Searches contacts in a Connect Customer instance.</p>",
     "SearchDataTables": "<p>Searches for data tables based on the table's ID, name, and description. In the future, this operation can support searching on attribute names and possibly primary values. Follows other search operations closely and supports both search criteria and filters.</p>",
     "SearchEmailAddresses": "<p>Searches email address in an instance, with optional filtering.</p>",
-    "SearchEvaluationForms": "<p>Searches evaluation forms in an Connect Customer instance, with optional filtering.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>List all evaluation forms in an instance.</p> </li> <li> <p>Find all evaluation forms that meet specific criteria, such as Title, Description, Status, and more.</p> </li> <li> <p>Find all evaluation forms that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p>",
+    "SearchEvaluationForms": "<p>Searches evaluation forms in a Connect Customer instance, with optional filtering.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>List all evaluation forms in an instance.</p> </li> <li> <p>Find all evaluation forms that meet specific criteria, such as Title, Description, Status, and more.</p> </li> <li> <p>Find all evaluation forms that are tagged with a specific set of tags.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>A Search operation, unlike a List operation, takes time to index changes to resource (create, update or delete). If you don't see updated information for recently changed contact evaluations, try calling the API again in a few seconds.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p>",
     "SearchHoursOfOperationOverrides": "<p>Searches the hours of operation overrides.</p>",
-    "SearchHoursOfOperations": "<p>Searches the hours of operation in an Connect Customer instance, with optional filtering.</p>",
+    "SearchHoursOfOperations": "<p>Searches the hours of operation in a Connect Customer instance, with optional filtering.</p>",
     "SearchMetrics": "<p>Searches for metrics in the specified Connect Customer instance using search criteria and optional tag-based filters. Use pagination to ensure that the operation returns quickly and successfully.</p>",
     "SearchNotifications": "<p>Searches for notifications based on specified criteria and filters. Returns a paginated list of notifications matching the search parameters, ordered by descending creation time. Supports filtering by content and tags.</p>",
     "SearchPredefinedAttributes": "<p>Searches predefined attributes that meet certain criteria. A <i>predefined attribute</i> is made up of a name and a value. You can use predefined attributes for:</p> <ul> <li> <p>Routing proficiency (for example, agent certification) that has predefined values (for example, a list of possible certifications). For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/predefined-attributes.html\">Create predefined attributes for routing contacts to agents</a>.</p> </li> <li> <p>Contact information that varies between transfers or conferences, such as the name of the business unit handling the contact. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/use-contact-segment-attributes.html\">Use contact segment attributes</a>.</p> </li> </ul> <p>For the predefined attributes per instance quota, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#connect-quotas\">Connect Customer quotas</a>.</p> <p> <b>Endpoints</b>: See <a href=\"https://docs.aws.amazon.com/general/latest/gr/connect_region.html\">Connect Customer endpoints and quotas</a>.</p>",
-    "SearchPrompts": "<p>Searches prompts in an Connect Customer instance, with optional filtering.</p>",
-    "SearchQueues": "<p>Searches queues in an Connect Customer instance, with optional filtering.</p>",
-    "SearchQuickConnects": "<p>Searches quick connects in an Connect Customer instance, with optional filtering.</p>",
-    "SearchResourceTags": "<p>Searches tags used in an Connect Customer instance using optional search criteria.</p>",
-    "SearchRoutingProfiles": "<p>Searches routing profiles in an Connect Customer instance, with optional filtering.</p> <note> <p> <code>SearchRoutingProfiles</code> does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html\">DescribeRoutingProfile</a> does.</p> </note>",
-    "SearchRules": "<p>Searches rules in an Connect Customer instance, with optional filtering.</p>",
-    "SearchSecurityProfiles": "<p>Searches security profiles in an Connect Customer instance, with optional filtering.</p> <p>For information about security profiles, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html\">Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of the API name and user interface name of the security profile permissions, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html\">List of security profile permissions</a>. </p>",
+    "SearchPrompts": "<p>Searches prompts in a Connect Customer instance, with optional filtering.</p>",
+    "SearchQueues": "<p>Searches queues in a Connect Customer instance, with optional filtering.</p>",
+    "SearchQuickConnects": "<p>Searches quick connects in a Connect Customer instance, with optional filtering.</p>",
+    "SearchResourceTags": "<p>Searches tags used in a Connect Customer instance using optional search criteria.</p>",
+    "SearchRoutingProfiles": "<p>Searches routing profiles in a Connect Customer instance, with optional filtering.</p> <note> <p> <code>SearchRoutingProfiles</code> does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html\">DescribeRoutingProfile</a> does.</p> </note>",
+    "SearchRules": "<p>Searches rules in a Connect Customer instance, with optional filtering.</p>",
+    "SearchSecurityProfiles": "<p>Searches security profiles in a Connect Customer instance, with optional filtering.</p> <p>For information about security profiles, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html\">Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of the API name and user interface name of the security profile permissions, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html\">List of security profile permissions</a>. </p>",
     "SearchTestCases": "<p>Searches for test cases in the specified Amazon Connect instance, with optional filtering.</p>",
-    "SearchUserHierarchyGroups": "<p>Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.</p> <important> <p>The UserHierarchyGroup with <code>\"LevelId\": \"0\"</code> is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.</p> </important>",
-    "SearchUsers": "<p>Searches users in an Connect Customer instance, with optional filtering. </p> <note> <p> <code>AfterContactWorkTimeLimit</code> is returned in milliseconds. </p> </note>",
+    "SearchUserHierarchyGroups": "<p>Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.</p> <important> <p>The UserHierarchyGroup with <code>\"LevelId\": \"0\"</code> is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.</p> </important>",
+    "SearchUsers": "<p>Searches users in a Connect Customer instance, with optional filtering. </p> <note> <p> <code>AfterContactWorkTimeLimit</code> is returned in milliseconds. </p> </note>",
     "SearchViews": "<p>Searches views based on name, description, or tags.</p>",
     "SearchVocabularies": "<p>Searches for vocabularies within a specific Connect Customer instance using <code>State</code>, <code>NameStartsWith</code>, and <code>LanguageCode</code>.</p>",
     "SearchWorkspaceAssociations": "<p>Searches for workspace associations with users or routing profiles based on various criteria.</p>",
@@ -324,7 +334,7 @@
     "StartTaskContact": "<p>Initiates a flow to start a new task contact. For more information about task contacts, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html\">Concepts: Tasks in Connect Customer</a> in the <i>Connect Customer Administrator Guide</i>. </p> <p>When using <code>PreviousContactId</code> and <code>RelatedContactId</code> input parameters, note the following:</p> <ul> <li> <p> <code>PreviousContactId</code> </p> <ul> <li> <p>Any updates to user-defined task contact attributes on any contact linked through the same <code>PreviousContactId</code> will affect every contact in the chain.</p> </li> <li> <p>There can be a maximum of 12 linked task contacts in a chain. That is, 12 task contacts can be created that share the same <code>PreviousContactId</code>.</p> </li> </ul> </li> <li> <p> <code>RelatedContactId</code> </p> <ul> <li> <p>Copies contact attributes from the related task contact to the new contact.</p> </li> <li> <p>Any update on attributes in a new task contact does not update attributes on previous contact.</p> </li> <li> <p>There’s no limit on the number of task contacts that can be created that use the same <code>RelatedContactId</code>.</p> </li> </ul> </li> </ul> <p>In addition, when calling StartTaskContact include only one of these parameters: <code>ContactFlowID</code>, <code>QuickConnectID</code>, or <code>TaskTemplateID</code>. Only one parameter is required as long as the task template has a flow configured to run it. If more than one parameter is specified, or only the <code>TaskTemplateID</code> is specified but it does not have a flow configured, the request returns an error because Connect Customer cannot identify the unique flow to run when the task is created.</p> <p>A <code>ServiceQuotaExceededException</code> occurs when the number of open tasks exceeds the active tasks quota or there are already 12 tasks referencing the same <code>PreviousContactId</code>. For more information about service quotas for task contacts, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html\">Connect Customer service quotas</a> in the <i>Connect Customer Administrator Guide</i>. </p>",
     "StartTestCaseExecution": "<p>Starts executing a published test case.</p>",
     "StartWebRTCContact": "<p>Places an inbound in-app, web, or video call to a contact, and then initiates the flow. It performs the actions in the flow that are specified (in ContactFlowId) and present in the Connect Customer instance (specified as InstanceId).</p>",
-    "StopContact": "<p>Ends the specified contact. Use this API to stop queued callbacks. It does not work for voice contacts that use the following initiation methods:</p> <ul> <li> <p>DISCONNECT</p> </li> <li> <p>TRANSFER</p> </li> <li> <p>QUEUE_TRANSFER</p> </li> <li> <p>EXTERNAL_OUTBOUND</p> </li> <li> <p>MONITOR</p> </li> </ul> <p>Chat and task contacts can be terminated in any state, regardless of initiation method.</p>",
+    "StopContact": "<p>Ends the specified contact. Use this API to stop queued callbacks. It does not work for voice contacts that use the following initiation methods:</p> <ul> <li> <p>DISCONNECT</p> </li> <li> <p>TRANSFER</p> </li> <li> <p>QUEUE_TRANSFER</p> </li> <li> <p>EXTERNAL_OUTBOUND</p> </li> <li> <p>MONITOR</p> </li> </ul> <p>For voice contacts that use these initiation methods, <code>StopContact</code> returns <code>InvalidRequestException</code>. If the contact has already disconnected, <code>StopContact</code> may result in receiving its contact record more than once. For more information, see <i>Important things to know</i> in <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html\">Data model for contact records</a>.</p> <p>You can end chat and task contacts in any state, regardless of initiation method.</p>",
     "StopContactMediaProcessing": "<p> Stops in-flight message processing for an ongoing chat session. </p>",
     "StopContactRecording": "<p>Stops recording a call when a contact is being recorded. StopContactRecording is a one-time action. If you use StopContactRecording to stop recording an ongoing call, you can't use StartContactRecording to restart it. For scenarios where the recording has started and you want to suspend it for sensitive information (for example, to collect a credit card number), and then restart it, use SuspendContactRecording and ResumeContactRecording.</p> <p>Only voice recordings are supported at this time.</p>",
     "StopContactStreaming": "<p> Ends message streaming on a specified contact. To restart message streaming on that contact, call the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_StartContactStreaming.html\">StartContactStreaming</a> API. </p>",
@@ -337,6 +347,10 @@
     "UntagContact": "<p>Removes the specified tags from the contact resource. For more information about this API is used, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html\">Set up granular billing for a detailed view of your Connect Customer usage</a>.</p>",
     "UntagResource": "<p>Removes the specified tags from the specified resource.</p>",
     "UpdateAgentStatus": "<p>Updates agent status.</p>",
+    "UpdateAnalyticsDashboardContent": "<p>Updates the content of an analytics dashboard in the specified Connect Customer instance: its data segments, filters, filter options, template, and widgets. To update the name, description, status, or owner, use <code>UpdateAnalyticsDashboardMetadata</code>.</p>",
+    "UpdateAnalyticsDashboardMetadata": "<p>Updates the name, description, status, and owner of an analytics dashboard in the specified Connect Customer instance. To update the widgets, filters, or data segments, use <code>UpdateAnalyticsDashboardContent</code>.</p>",
+    "UpdateAnalyticsWidgetContent": "<p>Updates the presentation and metric configuration of an analytics widget in the specified Connect Customer instance. To update the name, description, or status, use <code>UpdateAnalyticsWidgetMetadata</code>.</p>",
+    "UpdateAnalyticsWidgetMetadata": "<p>Updates the name, description, and status of an analytics widget in the specified Connect Customer instance. To update the presentation or the metrics, use <code>UpdateAnalyticsWidgetContent</code>.</p>",
     "UpdateAttachedFilesConfiguration": "<p>Updates the attached files configuration for the specified Connect Customer instance and attachment scope.</p> <p>If no instance-specific configuration exists, this operation creates one. Partial updates are supported—only specified fields are updated, while unspecified fields retain their current values.</p>",
     "UpdateAuthenticationProfile": "<p>This API is in preview release for Connect Customer and is subject to change. To request access to this API, contact Amazon Web Services Support.</p> <p>Updates the selected authentication profile.</p>",
     "UpdateContact": "<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Adds or updates user-defined contact information associated with the specified contact. At least one field to be updated must be present in the request.</p> <important> <p>You can add or update user-defined contact information for both ongoing and completed contacts.</p> </important>",
@@ -466,7 +480,11 @@
         "AgentStatusIdentifier$Arn": "<p>The Amazon Resource Name (ARN) of the agent status.</p>",
         "AgentStatusReference$StatusArn": "<p>The Amazon Resource Name (ARN) of the agent's status.</p>",
         "AgentStatusSummary$Arn": "<p>The Amazon Resource Name (ARN) for the agent status.</p>",
+        "AnalyticsDashboardDefinition$Arn": "<p>The Amazon Resource Name (ARN) of the dashboard.</p>",
+        "AnalyticsDashboardSummary$Arn": "<p>The Amazon Resource Name (ARN) of the dashboard.</p>",
         "AnalyticsDataAssociationResult$ResourceShareArn": "<p>The Amazon Resource Name (ARN) of the Resource Access Manager share. </p>",
+        "AnalyticsWidgetDefinition$Arn": "<p>The Amazon Resource Name (ARN) of the widget.</p>",
+        "AnalyticsWidgetSummary$Arn": "<p>The Amazon Resource Name (ARN) of the widget.</p>",
         "AssociateAnalyticsDataSetResponse$ResourceShareArn": "<p>The Amazon Resource Name (ARN) of the Resource Access Manager share. </p>",
         "AssociateFlowRequest$ResourceId": "<p>The identifier of the resource.</p> <ul> <li> <p>Amazon Web Services End User Messaging SMS phone number ARN when using <code>SMS_PHONE_NUMBER</code> </p> </li> <li> <p>Amazon Web Services End User Messaging Social phone number ARN when using <code>WHATSAPP_MESSAGING_PHONE_NUMBER</code> </p> </li> </ul>",
         "AssociateFlowRequest$FlowId": "<p>The identifier of the flow.</p>",
@@ -496,6 +514,8 @@
         "ContactFlowVersionSummary$Arn": "<p>The Amazon Resource Name (ARN) of the flow version.</p>",
         "ContactSearchSummary$Arn": "<p>The Amazon Resource Name (ARN) of the contact.</p>",
         "CreateAgentStatusResponse$AgentStatusARN": "<p>The Amazon Resource Name (ARN) of the agent status.</p>",
+        "CreateAnalyticsDashboardResponse$DashboardArn": "<p>The Amazon Resource Name (ARN) of the dashboard.</p>",
+        "CreateAnalyticsWidgetResponse$WidgetArn": "<p>The Amazon Resource Name (ARN) of the widget.</p>",
         "CreateAttachedFileRequest$AssociatedResourceArn": "<p>The ARN of the completed voice contact to attach the file to. Only voice contacts with Telephony subtype are supported.</p> <note> <p>This value must be a valid ARN.</p> </note>",
         "CreateAttachedFileResponse$FileArn": "<p>The unique identifier of the attached file resource (ARN).</p>",
         "CreateContactFlowAliasRequest$ContactFlowId": "<p>The identifier of the flow.</p>",
@@ -587,7 +607,7 @@
         "GetFlowAssociationRequest$ResourceId": "<p>The identifier of the resource.</p> <ul> <li> <p>Amazon Web Services End User Messaging SMS phone number ARN when using <code>SMS_PHONE_NUMBER</code> </p> </li> <li> <p>Amazon Web Services End User Messaging Social phone number ARN when using <code>WHATSAPP_MESSAGING_PHONE_NUMBER</code> </p> </li> </ul>",
         "GetFlowAssociationResponse$ResourceId": "<p>The identifier of the resource.</p>",
         "GetFlowAssociationResponse$FlowId": "<p>The identifier of the flow.</p>",
-        "GetMetricDataV2Request$ResourceArn": "<p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> an Connect Customer instance.</p>",
+        "GetMetricDataV2Request$ResourceArn": "<p>The Amazon Resource Name (ARN) of the resource. This includes the <code>instanceId</code> a Connect Customer instance.</p>",
         "HierarchyGroup$Arn": "<p>The Amazon Resource Name (ARN) of the hierarchy group.</p>",
         "HierarchyGroupSummary$Arn": "<p>The Amazon Resource Name (ARN) of the hierarchy group.</p>",
         "HierarchyGroupSummaryReference$Arn": "<p>The Amazon Resource Name (ARN) for the hierarchy group. </p>",
@@ -872,7 +892,7 @@
     "AgentInfo": {
       "base": "<p>Information about the agent who accepted the contact.</p>",
       "refs": {
-        "Contact$AgentInfo": "<p>Information about the agent who accepted the contact.</p>"
+        "Contact$AgentInfo": "<p>This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.</p>"
       }
     },
     "AgentLastName": {
@@ -1204,10 +1224,157 @@
         "Preview$AllowedUserActions": "<p>The actions the agent can perform after accepting the preview outbound contact.</p>"
       }
     },
+    "AnalyticsBooleanConditionComparison": {
+      "base": "<p>The comparison operator of a boolean condition. Valid values: <code>IS_TRUE</code> | <code>IS_FALSE</code>.</p>",
+      "refs": {
+        "AnalyticsBooleanFilterCondition$Comparison": "<p>The comparison operator. Valid values: <code>IS_TRUE</code> | <code>IS_FALSE</code>.</p>"
+      }
+    },
+    "AnalyticsBooleanFilterCondition": {
+      "base": "<p>A condition on a boolean value.</p>",
+      "refs": {
+        "AnalyticsFilterSearchCriteria$BooleanCondition": "<p>A condition on a boolean value.</p>"
+      }
+    },
     "AnalyticsConfiguration": {
       "base": "<p>The configuration for conversational analytics.</p>",
       "refs": {
         "StartContactConversationalAnalyticsJobRequest$AnalyticsConfiguration": "<p>The configuration for the conversational analytics job.</p>"
+      }
+    },
+    "AnalyticsDashboardDefinition": {
+      "base": "<p>The full definition of an analytics dashboard.</p>",
+      "refs": {
+        "AnalyticsDashboardDefinitionList$member": null,
+        "DescribeAnalyticsDashboardResponse$Dashboard": "<p>The definition of the dashboard.</p>"
+      }
+    },
+    "AnalyticsDashboardDefinitionList": {
+      "base": null,
+      "refs": {
+        "SearchAnalyticsDashboardsResponse$Dashboards": "<p>The dashboards that matched the search criteria.</p>"
+      }
+    },
+    "AnalyticsDashboardDescription": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$Description": "<p>The description of the dashboard.</p>",
+        "CreateAnalyticsDashboardRequest$Description": "<p>The description of the dashboard.</p>",
+        "UpdateAnalyticsDashboardMetadataRequest$Description": "<p>The updated description of the dashboard.</p>"
+      }
+    },
+    "AnalyticsDashboardId": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$Id": "<p>The identifier of the dashboard.</p>",
+        "AnalyticsDashboardSummary$Id": "<p>The identifier of the dashboard.</p>",
+        "CreateAnalyticsDashboardResponse$DashboardId": "<p>The identifier of the dashboard.</p>",
+        "DeleteAnalyticsDashboardRequest$DashboardId": "<p>The identifier of the dashboard to delete.</p>",
+        "DescribeAnalyticsDashboardRequest$DashboardId": "<p>The identifier of the dashboard.</p>",
+        "UpdateAnalyticsDashboardContentRequest$DashboardId": "<p>The identifier of the dashboard to update.</p>",
+        "UpdateAnalyticsDashboardMetadataRequest$DashboardId": "<p>The identifier of the dashboard to update.</p>"
+      }
+    },
+    "AnalyticsDashboardMetricConfiguration": {
+      "base": "<p>The metric configuration of a dashboard widget. An inline widget sets <code>Metrics</code> and the other fields. A linked saved widget sets only <code>Overrides</code>.</p>",
+      "refs": {
+        "AnalyticsDashboardWidget$MetricConfiguration": "<p>The metric configuration of the widget. For an inline widget, this defines the metrics. For a linked widget, set only <code>Overrides</code>.</p>"
+      }
+    },
+    "AnalyticsDashboardName": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$Name": "<p>The name of the dashboard.</p>",
+        "AnalyticsDashboardSummary$Name": "<p>The name of the dashboard.</p>",
+        "CreateAnalyticsDashboardRequest$Name": "<p>The name of the dashboard.</p>",
+        "UpdateAnalyticsDashboardMetadataRequest$Name": "<p>The updated name of the dashboard.</p>"
+      }
+    },
+    "AnalyticsDashboardOwnerId": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$OwnerId": "<p>The identifier of the owner of the dashboard.</p>",
+        "CreateAnalyticsDashboardRequest$OwnerId": "<p>The identifier of the owner of the dashboard. This would correspond to a Connect Customer user id.</p>",
+        "UpdateAnalyticsDashboardMetadataRequest$OwnerId": "<p>The updated identifier of the owner of the dashboard.</p>"
+      }
+    },
+    "AnalyticsDashboardSearchCriteria": {
+      "base": "<p>The search criteria to be used to return analytics dashboards.</p>",
+      "refs": {
+        "AnalyticsDashboardSearchCriteriaList$member": null,
+        "SearchAnalyticsDashboardsRequest$SearchCriteria": "<p>The search criteria to be used to return dashboards.</p>"
+      }
+    },
+    "AnalyticsDashboardSearchCriteriaList": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardSearchCriteria$OrConditions": "<p>A list of conditions which would be applied together with an <code>OR</code> condition.</p>",
+        "AnalyticsDashboardSearchCriteria$AndConditions": "<p>A list of conditions which would be applied together with an <code>AND</code> condition.</p>"
+      }
+    },
+    "AnalyticsDashboardSearchFilter": {
+      "base": "<p>Filters to apply when searching for analytics dashboards.</p>",
+      "refs": {
+        "SearchAnalyticsDashboardsRequest$SearchFilter": "<p>Filters to be applied to search results.</p>"
+      }
+    },
+    "AnalyticsDashboardStatus": {
+      "base": "<p>The status of an analytics dashboard. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>",
+      "refs": {
+        "AnalyticsDashboardDefinition$Status": "<p>The status of the dashboard. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>",
+        "AnalyticsDashboardSummary$Status": "<p>The status of the dashboard.</p>",
+        "CreateAnalyticsDashboardRequest$Status": "<p>The status of the dashboard. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>. Set to <code>PUBLISHED</code> to make the dashboard available to users, or <code>SAVED</code> to keep it in draft state.</p>",
+        "UpdateAnalyticsDashboardMetadataRequest$Status": "<p>The updated status of the dashboard. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>"
+      }
+    },
+    "AnalyticsDashboardSummary": {
+      "base": "<p>Contains summary information about an analytics dashboard.</p>",
+      "refs": {
+        "AnalyticsDashboardSummaryList$member": null
+      }
+    },
+    "AnalyticsDashboardSummaryList": {
+      "base": null,
+      "refs": {
+        "ListAnalyticsDashboardsResponse$DashboardSummaryList": "<p>The list of dashboard summaries.</p>"
+      }
+    },
+    "AnalyticsDashboardTemplateType": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$TemplateType": "<p>The template type that the dashboard was created from.</p>",
+        "CreateAnalyticsDashboardRequest$TemplateType": "<p>The template type that the dashboard is created from.</p>",
+        "UpdateAnalyticsDashboardContentRequest$TemplateType": "<p>The updated template type of the dashboard.</p>"
+      }
+    },
+    "AnalyticsDashboardTemplateVersion": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$TemplateVersion": "<p>The template version that the dashboard was created from.</p>",
+        "CreateAnalyticsDashboardRequest$TemplateVersion": "<p>The template version that the dashboard is created from.</p>",
+        "UpdateAnalyticsDashboardContentRequest$TemplateVersion": "<p>The updated template version of the dashboard.</p>"
+      }
+    },
+    "AnalyticsDashboardType": {
+      "base": "<p>The type of an analytics dashboard. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>",
+      "refs": {
+        "AnalyticsDashboardDefinition$Type": "<p>The type of the dashboard. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>",
+        "AnalyticsDashboardSummary$Type": "<p>The type of the dashboard.</p>",
+        "ListAnalyticsDashboardsRequest$Type": "<p>The type of dashboards to list. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>"
+      }
+    },
+    "AnalyticsDashboardWidget": {
+      "base": "<p>A widget on a dashboard. A widget is either a link to a saved analytics widget or an inline widget. To link a saved widget, set <code>Id</code>, and optionally <code>RefId</code>, <code>Overrides</code>, and <code>MetricConfiguration.Overrides</code>. To define an inline widget, leave out <code>Id</code> and set <code>Name</code>, <code>Presentation</code>, and <code>MetricConfiguration</code>. The inline widget can also optionally include <code>Description</code>, <code>FilterOptions</code>, <code>RefId</code>, <code>TemplateType</code>, and <code>TemplateVersion</code>.</p>",
+      "refs": {
+        "AnalyticsDashboardWidgetList$member": null
+      }
+    },
+    "AnalyticsDashboardWidgetList": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$Widgets": "<p>The widgets on the dashboard.</p>",
+        "CreateAnalyticsDashboardRequest$Widgets": "<p>The widgets on the dashboard. A dashboard can have 1 to 11 widgets.</p>",
+        "UpdateAnalyticsDashboardContentRequest$Widgets": "<p>The updated widgets on the dashboard. A dashboard can have 1 to 11 widgets.</p>"
       }
     },
     "AnalyticsDataAssociationResult": {
@@ -1223,6 +1390,22 @@
         "ListAnalyticsDataAssociationsResponse$Results": "<p>An array of successful results: <code>DataSetId</code>, <code>TargetAccountId</code>, <code>ResourceShareId</code>, <code>ResourceShareArn</code>. This is a paginated API, so <code>nextToken</code> is given if there are more results to be returned.</p>"
       }
     },
+    "AnalyticsDataSegment": {
+      "base": "<p>A data segment. A data segment has a time range or filters, which the metrics in a widget read from.</p>",
+      "refs": {
+        "AnalyticsDataSegmentList$member": null
+      }
+    },
+    "AnalyticsDataSegmentList": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$DataSegments": "<p>The data segments of the dashboard.</p>",
+        "AnalyticsDashboardMetricConfiguration$DataSegments": "<p>The data segments of the widget.</p>",
+        "AnalyticsWidgetMetricConfiguration$DataSegments": "<p>The data segments of the widget.</p>",
+        "CreateAnalyticsDashboardRequest$DataSegments": "<p>The data segments of the dashboard, which narrows the set of data to retrieve to a specified time range or filters. A dashboard has one or two data segments, and one of them must have the <code>Id</code> <code>Initial</code> with a time range set.</p>",
+        "UpdateAnalyticsDashboardContentRequest$DataSegments": "<p>The updated data segments of the dashboard. One of them must have the <code>Id</code> <code>Initial</code>.</p>"
+      }
+    },
     "AnalyticsDataSetsResult": {
       "base": "<p>Information about datasets that are available to associate with: <code>DataSetId</code>, <code>DataSetName</code>.</p>",
       "refs": {
@@ -1233,6 +1416,84 @@
       "base": null,
       "refs": {
         "ListAnalyticsDataLakeDataSetsResponse$Results": "<p>An array of successful results: <code>DataSetId</code>, <code>DataSetName</code>. This is a paginated API, so <code>nextToken</code> is given if there are more results to be returned.</p>"
+      }
+    },
+    "AnalyticsFilterKeyType": {
+      "base": null,
+      "refs": {
+        "AnalyticsNumberFilterCondition$FilterKeyType": "<p>The type of the filter key.</p>",
+        "AnalyticsStringFilterCondition$FilterKeyType": "<p>The type of the filter key.</p>"
+      }
+    },
+    "AnalyticsFilterOption": {
+      "base": "<p>A filter that users viewing a dashboard or widget can change.</p>",
+      "refs": {
+        "AnalyticsFilterOptionList$member": null
+      }
+    },
+    "AnalyticsFilterOptionList": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardDefinition$FilterOptions": "<p>The filters that users viewing the dashboard can change.</p>",
+        "AnalyticsDashboardWidget$FilterOptions": "<p>The filters that users viewing an inline widget can change.</p>",
+        "CreateAnalyticsDashboardRequest$FilterOptions": "<p>The filters that users viewing the dashboard can change.</p>",
+        "UpdateAnalyticsDashboardContentRequest$FilterOptions": "<p>The updated filters that users viewing the dashboard can change.</p>"
+      }
+    },
+    "AnalyticsFilterSearchCriteria": {
+      "base": "<p>Filter criteria. Combine conditions with <code>AndConditions</code> and <code>OrConditions</code>. Set one condition type, or one combination, per criteria.</p>",
+      "refs": {
+        "AnalyticsDashboardDefinition$Filters": "<p>The filters applied to all widgets on the dashboard.</p>",
+        "AnalyticsDashboardMetricConfiguration$Filters": "<p>The filters applied to the widget data.</p>",
+        "AnalyticsDataSegment$Filters": "<p>The filters of the data segment.</p>",
+        "AnalyticsFilterSearchCriteriaList$member": null,
+        "AnalyticsMetricConfigurationOverrides$Filters": "<p>The filters to use instead of the filters of the saved widget.</p>",
+        "AnalyticsWidgetMetricConfiguration$Filters": "<p>The filters applied to the widget data.</p>",
+        "CreateAnalyticsDashboardRequest$Filters": "<p>The filters applied to all widgets on the dashboard.</p>",
+        "UpdateAnalyticsDashboardContentRequest$Filters": "<p>The updated filters applied to all widgets on the dashboard.</p>"
+      }
+    },
+    "AnalyticsFilterSearchCriteriaList": {
+      "base": null,
+      "refs": {
+        "AnalyticsFilterSearchCriteria$OrConditions": "<p>Criteria of which at least one must match.</p>",
+        "AnalyticsFilterSearchCriteria$AndConditions": "<p>Criteria that must all match.</p>"
+      }
+    },
+    "AnalyticsMetricConditionComparison": {
+      "base": "<p>The comparison operator of a metric condition. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>EQUAL</code> | <code>NOT_APPLICABLE</code>.</p>",
+      "refs": {
+        "AnalyticsMetricFilterCondition$Comparison": "<p>The comparison operator. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>EQUAL</code> | <code>NOT_APPLICABLE</code>.</p>"
+      }
+    },
+    "AnalyticsMetricConfigurationOverrides": {
+      "base": "<p>Overrides for the metric configuration of a linked saved widget.</p>",
+      "refs": {
+        "AnalyticsDashboardMetricConfiguration$Overrides": "<p>Overrides for the metric configuration of a linked saved widget.</p>"
+      }
+    },
+    "AnalyticsMetricDefinition": {
+      "base": "<p>The metric to show, as a metric ID or a metric expression.</p>",
+      "refs": {
+        "AnalyticsWidgetMetric$MetricDefinition": "<p>The metric to show, as a metric ID or a metric expression.</p>"
+      }
+    },
+    "AnalyticsMetricExpressionComponent": {
+      "base": "<p>A metric that is used inside a metric expression.</p>",
+      "refs": {
+        "AnalyticsMetricExpressionComponentsList$member": null
+      }
+    },
+    "AnalyticsMetricExpressionComponentsList": {
+      "base": null,
+      "refs": {
+        "AnalyticsMetricDefinition$MetricExpressionComponents": "<p>The metrics that are used in the expression.</p>"
+      }
+    },
+    "AnalyticsMetricFilterCondition": {
+      "base": "<p>A condition on a metric value.</p>",
+      "refs": {
+        "AnalyticsFilterSearchCriteria$MetricCondition": "<p>A condition on a metric value.</p>"
       }
     },
     "AnalyticsMode": {
@@ -1246,6 +1507,314 @@
       "base": null,
       "refs": {
         "StartContactConversationalAnalyticsJobRequest$AnalyticsModes": "<p>The analytics modes to run for the contact. Valid values: <code>PostContact</code>.</p>"
+      }
+    },
+    "AnalyticsNumberConditionComparison": {
+      "base": "<p>The comparison operator of a number condition. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>BETWEEN</code> | <code>EQUAL</code>.</p>",
+      "refs": {
+        "AnalyticsNumberFilterCondition$Comparison": "<p>The comparison operator. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>BETWEEN</code> | <code>EQUAL</code>.</p>"
+      }
+    },
+    "AnalyticsNumberFilterCondition": {
+      "base": "<p>A condition on a number value.</p>",
+      "refs": {
+        "AnalyticsFilterSearchCriteria$NumberCondition": "<p>A condition on a number value.</p>"
+      }
+    },
+    "AnalyticsSegmentId": {
+      "base": null,
+      "refs": {
+        "AnalyticsDataSegment$Id": "<p>The identifier of the data segment. Valid values: <code>Initial</code> | <code>Benchmark</code>.</p>",
+        "AnalyticsMetricDefinition$SegmentId": "<p>The data segment that the metric reads.</p>",
+        "AnalyticsMetricExpressionComponent$SegmentId": "<p>The data segment that the metric reads.</p>"
+      }
+    },
+    "AnalyticsStringConditionComparison": {
+      "base": "<p>The comparison operator of a string condition. Valid values: <code>MATCHES_ANY</code> | <code>NOT_EXISTS</code>.</p>",
+      "refs": {
+        "AnalyticsStringFilterCondition$Comparison": "<p>The comparison operator. Valid values: <code>MATCHES_ANY</code> | <code>NOT_EXISTS</code>.</p>"
+      }
+    },
+    "AnalyticsStringFilterCondition": {
+      "base": "<p>A condition on a string value.</p>",
+      "refs": {
+        "AnalyticsFilterSearchCriteria$StringCondition": "<p>A condition on a string value.</p>"
+      }
+    },
+    "AnalyticsTagFilterCondition": {
+      "base": "<p>A condition on resource tags.</p>",
+      "refs": {
+        "AnalyticsFilterSearchCriteria$TagCondition": "<p>A condition on resource tags.</p>"
+      }
+    },
+    "AnalyticsTagFilterValue": {
+      "base": "<p>A tag key and value.</p>",
+      "refs": {
+        "AnalyticsTagFilterValueList$member": null
+      }
+    },
+    "AnalyticsTagFilterValueList": {
+      "base": null,
+      "refs": {
+        "AnalyticsTagFilterCondition$Values": "<p>The tags to match.</p>"
+      }
+    },
+    "AnalyticsTimeRangeSegment": {
+      "base": "<p>The time range of a data segment.</p>",
+      "refs": {
+        "AnalyticsDataSegment$TimeRange": "<p>The time range of the data segment.</p>"
+      }
+    },
+    "AnalyticsWidgetCategory": {
+      "base": null,
+      "refs": {
+        "AnalyticsWidgetDefinition$Category": "<p>The category of the widget.</p>"
+      }
+    },
+    "AnalyticsWidgetDefaultResourceType": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardMetricConfiguration$DefaultResourceType": "<p>The default resource type of the widget.</p>",
+        "AnalyticsWidgetMetricConfiguration$DefaultResourceType": "<p>The default resource type of the widget.</p>"
+      }
+    },
+    "AnalyticsWidgetDefinition": {
+      "base": "<p>Contains the full definition of an analytics widget.</p>",
+      "refs": {
+        "AnalyticsWidgetDefinitionList$member": null,
+        "DescribeAnalyticsWidgetResponse$Widget": "<p>The definition of the widget.</p>"
+      }
+    },
+    "AnalyticsWidgetDefinitionList": {
+      "base": null,
+      "refs": {
+        "SearchAnalyticsWidgetsResponse$Widgets": "<p>The widgets that matched the search criteria.</p>"
+      }
+    },
+    "AnalyticsWidgetDescription": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$Description": "<p>The description of an inline widget.</p>",
+        "AnalyticsWidgetDefinition$Description": "<p>The description of the widget.</p>",
+        "CreateAnalyticsWidgetRequest$Description": "<p>The description of the widget.</p>",
+        "UpdateAnalyticsWidgetMetadataRequest$Description": "<p>The updated description of the widget.</p>"
+      }
+    },
+    "AnalyticsWidgetDoubleList": {
+      "base": null,
+      "refs": {
+        "AnalyticsMetricFilterCondition$Values": "<p>The values to compare against.</p>",
+        "AnalyticsNumberFilterCondition$Values": "<p>The values to compare against.</p>"
+      }
+    },
+    "AnalyticsWidgetGrouping": {
+      "base": "<p>A grouping of the widget data.</p>",
+      "refs": {
+        "AnalyticsWidgetGroupingList$member": null
+      }
+    },
+    "AnalyticsWidgetGroupingDisplayProperties": {
+      "base": null,
+      "refs": {
+        "AnalyticsWidgetGrouping$DisplayProperties": "<p>The display properties of the grouping, as a JSON string.</p> <ul> <li> <p> <code>RenderForm</code>: The way the grouping will be rendered. Valid values are: <code>TEXT</code> | <code>LINK</code>.</p> </li> </ul>"
+      }
+    },
+    "AnalyticsWidgetGroupingList": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardMetricConfiguration$Groupings": "<p>The groupings of the widget data.</p>",
+        "AnalyticsWidgetMetricConfiguration$Groupings": "<p>The groupings of the widget data.</p>"
+      }
+    },
+    "AnalyticsWidgetId": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$Id": "<p>The identifier of the saved widget to link.</p>",
+        "AnalyticsWidgetDefinition$Id": "<p>The identifier of the widget.</p>",
+        "AnalyticsWidgetSummary$Id": "<p>The identifier of the widget.</p>",
+        "CreateAnalyticsWidgetResponse$WidgetId": "<p>The identifier of the widget. Use it as the <code>Id</code> of a dashboard widget to link this widget from a dashboard.</p>",
+        "DeleteAnalyticsWidgetRequest$WidgetId": "<p>The identifier of the widget to delete.</p>",
+        "DescribeAnalyticsWidgetRequest$WidgetId": "<p>The identifier of the widget.</p>",
+        "UpdateAnalyticsWidgetContentRequest$WidgetId": "<p>The identifier of the widget to update.</p>",
+        "UpdateAnalyticsWidgetMetadataRequest$WidgetId": "<p>The identifier of the widget to update.</p>"
+      }
+    },
+    "AnalyticsWidgetMetric": {
+      "base": "<p>A metric shown in a widget.</p>",
+      "refs": {
+        "AnalyticsWidgetMetricList$member": null
+      }
+    },
+    "AnalyticsWidgetMetricConfiguration": {
+      "base": "<p>The metric configuration of a widget.</p>",
+      "refs": {
+        "AnalyticsWidgetDefinition$MetricConfiguration": "<p>The metric configuration of the widget.</p>",
+        "CreateAnalyticsWidgetRequest$MetricConfiguration": "<p>The metric configuration of the widget, including its metrics, groupings, data segments, sort order, and filters.</p>",
+        "UpdateAnalyticsWidgetContentRequest$MetricConfiguration": "<p>The updated metric configuration of the widget.</p>"
+      }
+    },
+    "AnalyticsWidgetMetricDisplayProperties": {
+      "base": null,
+      "refs": {
+        "AnalyticsWidgetMetric$DisplayProperties": "<p>The display properties of the metric, as a JSON string.</p> <ul> <li> <p> <code>Mark</code>: The mark applied to this metric. It applies to widget presentation type <code>CHART</code>. Valid values are: <code>BAR</code> | <code>LINE</code>.</p> </li> <li> <p> <code>CellType</code>: The cell format for the specified metric, for a <code>TABLE</code> presentation type. Valid values are: <code>MINI_BAR_CHART</code> | <code>MINI_PROGRESS_BAR</code>.</p> </li> <li> <p> <code>Width</code>: The width for the specified metric, for a <code>TABLE</code> presentation type.</p> </li> <li> <p> <code>ConditionalFormats</code>: The conditional formats for the widget, defined as a list. Each list item includes the following:</p> <ul> <li> <p> <code>Color</code>: The color for the conditional format. Valid values are: <code>RED</code> | <code>YELLOW</code> | <code>GREEN</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>AndConditions</code>: The list of conditions (defined by Condition below) to match in order to display the above color.</p> <p>Required: Yes if Condition is not defined</p> </li> <li> <p> <code>Condition</code>: The condition to meet to display the above color. It includes the following:</p> <ul> <li> <p> <code>MetricAlias</code>: The point on the x-axis. Can be set to <code>{now}</code> for when <code>LAST_UPDATE</code> is set for the type.</p> </li> <li> <p> <code>MetricAlias</code>: The alias for the metric set in <code>Metrics</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>Comparison</code>: The comparison to use for the metric. Valid values are: <code>MATCHES_ANY</code> | <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code> | <code>GREATER_OR_EQUAL</code> | <code>BETWEEN</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>Values</code>: The value(s) set for comparison. It should include two values when using a comparison of <code>BETWEEN</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>Unit</code>: The unit to use for comparison. Can be set to <code>{now}</code> for when <code>LAST_UPDATE</code> is set for the type.</p> <p>Required: No</p> </li> </ul> <p>Required: Yes if AndConditions is not defined</p> </li> </ul> </li> <li> <p> <code>Tooltip</code>: The tooltip displayed next to the metric header. It includes the following:</p> <ul> <li> <p> <code>Content</code>: The content to be displayed in the tooltip.</p> </li> </ul> </li> </ul>"
+      }
+    },
+    "AnalyticsWidgetMetricList": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardMetricConfiguration$Metrics": "<p>The metrics shown in the widget.</p>",
+        "AnalyticsWidgetMetricConfiguration$Metrics": "<p>The metrics shown in the widget.</p>"
+      }
+    },
+    "AnalyticsWidgetMetricOverrides": {
+      "base": "<p>Overrides for a widget metric.</p>",
+      "refs": {
+        "AnalyticsWidgetMetric$Overrides": "<p>Overrides for the metric.</p>"
+      }
+    },
+    "AnalyticsWidgetMetricVisibility": {
+      "base": null,
+      "refs": {
+        "AnalyticsWidgetMetric$Visibility": "<p>The visibility of the metric.</p>"
+      }
+    },
+    "AnalyticsWidgetName": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$Name": "<p>The name of an inline widget.</p>",
+        "AnalyticsWidgetDefinition$Name": "<p>The name of the widget.</p>",
+        "AnalyticsWidgetMetricOverrides$Name": "<p>The display name of the metric.</p>",
+        "AnalyticsWidgetSummary$Name": "<p>The name of the widget.</p>",
+        "CreateAnalyticsWidgetRequest$Name": "<p>The name of the widget.</p>",
+        "UpdateAnalyticsWidgetMetadataRequest$Name": "<p>The updated name of the widget.</p>"
+      }
+    },
+    "AnalyticsWidgetOverrides": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$Overrides": "<p>Overrides for a linked saved widget, as a JSON string.</p> <ul> <li> <p> <code>Name</code>: The name for the widget. </p> </li> <li> <p> <code>ColSpan</code>: The column span of the widget.</p> <p>Valid Range: Minimum value of 1. Maximum value of 6.</p> </li> <li> <p> <code>RowSpan</code>: The row span of the widget.</p> <p>Valid Range: Minimum value of 1. Maximum value of 100.</p> </li> <li> <p> <code>PageSize</code>: The page size of the widget, for a <code>TABLE</code> or <code>CHART</code> type.</p> <p>Valid Range: Minimum value of 1. Maximum value of 200.</p> </li> <li> <p> <code>ExpandAll</code>: The display setting for rows to be all expanded, for a <code>TABLE</code> type. Valid values are: <code>true</code> | <code>false</code>. It defaults to <code>false</code>.</p> </li> </ul>"
+      }
+    },
+    "AnalyticsWidgetPresentation": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$Presentation": "<p>The presentation of an inline widget, as a JSON string. Some presentation properties are required as indicated below.</p> <ul> <li> <p> <code>Type</code>: The presentation type for the widget. Valid values are: <code>SUMMARY_ROW</code> | <code>TABLE</code> | <code>CHART</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>ColSpan</code>: The column span of the widget.</p> <p>Valid Range: Minimum value of 1. Maximum value of 6.</p> <p>Required: Yes</p> </li> <li> <p> <code>RowSpan</code>: The row span of the widget.</p> <p>Valid Range: Minimum value of 1. Maximum value of 100.</p> <p>Required: Yes</p> </li> <li> <p> <code>PageSize</code>: The page size of the widget, for a <code>TABLE</code> or <code>CHART</code> type.</p> <p>Valid Range: Minimum value of 1. Maximum value of 200.</p> <p>Required: No</p> </li> <li> <p> <code>Layout</code>: The layout for the widget. It applies to type <code>CHART</code>. Valid values are: <code>VERTICAL</code> | <code>HORIZONTAL</code>. It defaults to <code>VERTICAL</code>.</p> <p>Required: No</p> </li> <li> <p> <code>StackingProperties</code>: The stacking properties for the widget, which enables series stacking. It applies to type <code>CHART</code>. It includes the following:</p> <ul> <li> <p> <code>Id</code>: The identifier of the second grouping set to enable stacking on.</p> </li> </ul> <p>Required: No</p> </li> <li> <p> <code>Mark</code>: The mark applied to all data for the widget. It applies to type <code>CHART</code>. Valid values are: <code>BAR</code> | <code>LINE</code>.</p> <p>Required: No</p> </li> <li> <p> <code>ExpandAll</code>: The display setting for rows to be all expanded, for a <code>TABLE</code> type. Valid values are: <code>true</code> | <code>false</code>. It defaults to <code>false</code>.</p> <p>Required: No</p> </li> <li> <p> <code>Annotations</code>: The annotations for the widget. It applies to type <code>CHART</code>. It includes the following:</p> <ul> <li> <p> <code>Mark</code>: The mark for the annotation. Valid values are: <code>LINE</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>AnnotationType</code>: The type for the annotation. Valid values are: </p> <ul> <li> <p> <code>LAST_UPDATE</code>: The most recent metric update. Useful for intraday timeseries charts.</p> </li> </ul> <p>Required: Yes</p> </li> <li> <p> <code>Points</code>: The points for the annotation. It includes the following:</p> <ul> <li> <p> <code>X</code>: The point on the x-axis. Can be set to <code>{now}</code> for when <code>LAST_UPDATE</code> is set for the type.</p> </li> </ul> <p>Required: Yes</p> </li> </ul> <p>Required: No</p> </li> </ul>",
+        "AnalyticsWidgetDefinition$Presentation": "<p>The presentation of the widget, as a JSON string.</p> <ul> <li> <p> <code>Type</code>: The presentation type for the widget. Valid values are: <code>SUMMARY_ROW</code> | <code>TABLE</code> | <code>CHART</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>ColSpan</code>: The column span of the widget.</p> <p>Valid Range: Minimum value of 1. Maximum value of 6.</p> <p>Required: Yes</p> </li> <li> <p> <code>RowSpan</code>: The row span of the widget.</p> <p>Valid Range: Minimum value of 1. Maximum value of 100.</p> <p>Required: Yes</p> </li> <li> <p> <code>PageSize</code>: The page size of the widget, for a <code>TABLE</code> or <code>CHART</code> type.</p> <p>Valid Range: Minimum value of 1. Maximum value of 200.</p> <p>Required: No</p> </li> <li> <p> <code>Layout</code>: The layout for the widget. It applies to type <code>CHART</code>. Valid values are: <code>VERTICAL</code> | <code>HORIZONTAL</code>. It defaults to <code>VERTICAL</code>.</p> <p>Required: No</p> </li> <li> <p> <code>StackingProperties</code>: The stacking properties for the widget, which enables series stacking. It applies to type <code>CHART</code>. It includes the following:</p> <ul> <li> <p> <code>Id</code>: The identifier of the second grouping set to enable stacking on.</p> </li> </ul> <p>Required: No</p> </li> <li> <p> <code>Mark</code>: The mark applied to all data for the widget. It applies to type <code>CHART</code>. Valid values are: <code>BAR</code> | <code>LINE</code>.</p> <p>Required: No</p> </li> <li> <p> <code>ExpandAll</code>: The display setting for rows to be all expanded, for a <code>TABLE</code> type. Valid values are: <code>true</code> | <code>false</code>. It defaults to <code>false</code>.</p> <p>Required: No</p> </li> <li> <p> <code>Annotations</code>: The annotations for the widget. It applies to type <code>CHART</code>. It includes the following:</p> <ul> <li> <p> <code>Mark</code>: The mark for the annotation. Valid values are: <code>LINE</code>.</p> <p>Required: Yes</p> </li> <li> <p> <code>AnnotationType</code>: The type for the annotation. Valid values are:</p> <ul> <li> <p> <code>LAST_UPDATE</code>: The most recent metric update. Useful for intraday timeseries charts.</p> </li> </ul> <p>Required: Yes</p> </li> <li> <p> <code>Points</code>: The points for the annotation. It includes the following:</p> <ul> <li> <p> <code>X</code>: The point on the x-axis. Can be set to <code>{now}</code> for when <code>LAST_UPDATE</code> is set for the type.</p> </li> </ul> <p>Required: Yes</p> </li> </ul> <p>Required: No</p> </li> </ul>",
+        "CreateAnalyticsWidgetRequest$Presentation": "<p>The presentation of the widget, as a JSON string.</p>",
+        "UpdateAnalyticsWidgetContentRequest$Presentation": "<p>The updated presentation of the widget, as a JSON string.</p>"
+      }
+    },
+    "AnalyticsWidgetRefId": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$RefId": "<p>The reference ID of the widget on this dashboard. If you leave it out, Connect Customer generates a new one on every create and update, so set it when the reference ID must stay stable.</p>"
+      }
+    },
+    "AnalyticsWidgetSearchCriteria": {
+      "base": "<p>The search criteria to be used to return analytics widgets.</p>",
+      "refs": {
+        "AnalyticsWidgetSearchCriteriaList$member": null,
+        "SearchAnalyticsWidgetsRequest$SearchCriteria": "<p>The search criteria to be used to return widgets.</p>"
+      }
+    },
+    "AnalyticsWidgetSearchCriteriaList": {
+      "base": null,
+      "refs": {
+        "AnalyticsWidgetSearchCriteria$OrConditions": "<p>A list of conditions which would be applied together with an <code>OR</code> condition.</p>",
+        "AnalyticsWidgetSearchCriteria$AndConditions": "<p>A list of conditions which would be applied together with an <code>AND</code> condition.</p>"
+      }
+    },
+    "AnalyticsWidgetSearchFilter": {
+      "base": "<p>Filters to apply when searching for analytics widgets.</p>",
+      "refs": {
+        "SearchAnalyticsWidgetsRequest$SearchFilter": "<p>Filters to be applied to search results.</p>"
+      }
+    },
+    "AnalyticsWidgetSortDirection": {
+      "base": "<p>The sort direction of widget data. Valid values: <code>ASC</code> | <code>DESC</code>.</p>",
+      "refs": {
+        "AnalyticsWidgetSortOrder$Direction": "<p>The sort direction. Valid values: <code>ASC</code> | <code>DESC</code>.</p>"
+      }
+    },
+    "AnalyticsWidgetSortOrder": {
+      "base": "<p>The sort order of the widget data.</p>",
+      "refs": {
+        "AnalyticsDashboardMetricConfiguration$SortOrder": "<p>The sort order of the widget data.</p>",
+        "AnalyticsMetricConfigurationOverrides$SortOrder": "<p>The sort order to use instead of the sort order of the saved widget.</p>",
+        "AnalyticsWidgetMetricConfiguration$SortOrder": "<p>The sort order of the widget data.</p>"
+      }
+    },
+    "AnalyticsWidgetStatus": {
+      "base": "<p>The status of an analytics widget. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>",
+      "refs": {
+        "AnalyticsWidgetDefinition$Status": "<p>The status of the widget. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>",
+        "AnalyticsWidgetSummary$Status": "<p>The status of the widget.</p>",
+        "CreateAnalyticsWidgetRequest$Status": "<p>The status of the widget. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>. Set to <code>PUBLISHED</code> to make the widget available for use in dashboards, or <code>SAVED</code> to keep it in draft state.</p>",
+        "UpdateAnalyticsWidgetMetadataRequest$Status": "<p>The updated status of the widget. Valid values: <code>PUBLISHED</code> | <code>SAVED</code>.</p>"
+      }
+    },
+    "AnalyticsWidgetStringList": {
+      "base": null,
+      "refs": {
+        "AnalyticsStringFilterCondition$Values": "<p>The values to compare against.</p>"
+      }
+    },
+    "AnalyticsWidgetSummary": {
+      "base": "<p>Contains summary information about an analytics widget.</p>",
+      "refs": {
+        "AnalyticsWidgetSummaryList$member": null
+      }
+    },
+    "AnalyticsWidgetSummaryList": {
+      "base": null,
+      "refs": {
+        "ListAnalyticsWidgetsResponse$WidgetSummaryList": "<p>The list of widget summaries.</p>"
+      }
+    },
+    "AnalyticsWidgetTemplateType": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$TemplateType": "<p>The template type of an inline widget. This is only relevant for Amazon Web Services managed widget templates.</p>",
+        "AnalyticsWidgetDefinition$TemplateType": "<p>The template type that the widget was created from. This is mostly relevant for Amazon Web Services managed widget templates.</p>",
+        "CreateAnalyticsWidgetRequest$TemplateType": "<p>The template type that the widget is created from. This is mostly relevant for Amazon Web Services managed widget templates.</p>",
+        "UpdateAnalyticsWidgetContentRequest$TemplateType": "<p>The updated template type of the widget. This is mostly relevant for Amazon Web Services managed widget templates.</p>"
+      }
+    },
+    "AnalyticsWidgetTemplateVersion": {
+      "base": null,
+      "refs": {
+        "AnalyticsDashboardWidget$TemplateVersion": "<p>The template version of an inline widget. This is only relevant for Amazon Web Services managed widget templates.</p>",
+        "AnalyticsWidgetDefinition$TemplateVersion": "<p>The template version that the widget was created from. This is mostly relevant for Amazon Web Services managed widget templates.</p>",
+        "CreateAnalyticsWidgetRequest$TemplateVersion": "<p>The template version that the widget is created from. This is mostly relevant for Amazon Web Services managed widget templates.</p>",
+        "UpdateAnalyticsWidgetContentRequest$TemplateVersion": "<p>The updated template version of the widget. This is mostly relevant for Amazon Web Services managed widget templates.</p>"
+      }
+    },
+    "AnalyticsWidgetTimeRangeValue": {
+      "base": null,
+      "refs": {
+        "AnalyticsTimeRangeSegment$Start": "<p>The start of the time range, for example <code>now-15m</code>.</p>",
+        "AnalyticsTimeRangeSegment$End": "<p>The end of the time range, for example <code>now</code>.</p>"
+      }
+    },
+    "AnalyticsWidgetTimezone": {
+      "base": null,
+      "refs": {
+        "AnalyticsTimeRangeSegment$Timezone": "<p>The time zone of the time range, for example <code>America/Los_Angeles</code>.</p>"
+      }
+    },
+    "AnalyticsWidgetType": {
+      "base": "<p>The type of an analytics widget. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>",
+      "refs": {
+        "AnalyticsWidgetDefinition$Type": "<p>The type of the widget. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>",
+        "AnalyticsWidgetSummary$Type": "<p>The type of the widget.</p>",
+        "ListAnalyticsWidgetsRequest$Type": "<p>The type of widgets to list. Valid values: <code>CUSTOMER_MANAGED</code> | <code>AWS_MANAGED</code>.</p>"
+      }
+    },
+    "AnalyticsWidgetUnit": {
+      "base": "<p>The unit of a value in a widget. Valid values: <code>SECONDS</code> | <code>MINUTES</code> | <code>HOURS</code> | <code>DAYS</code>.</p>",
+      "refs": {
+        "AnalyticsNumberFilterCondition$Unit": "<p>The unit of the values. Valid values: <code>SECONDS</code> | <code>MINUTES</code> | <code>HOURS</code> | <code>DAYS</code>.</p>",
+        "MetricThreshold$Unit": "<p>The unit of the threshold value. Valid values: <code>SECONDS</code> | <code>MINUTES</code> | <code>HOURS</code> | <code>DAYS</code>.</p>"
       }
     },
     "AnswerMachineDetectionConfig": {
@@ -1305,6 +1874,8 @@
         "GetCurrentMetricDataResponse$ApproximateTotalCount": "<p>The total count of the result, regardless of the current page size. </p>",
         "GetCurrentUserDataResponse$ApproximateTotalCount": "<p>The total count of the result, regardless of the current page size.</p>",
         "SearchAgentStatusesResponse$ApproximateTotalCount": "<p>The total number of agent statuses which matched your search query.</p>",
+        "SearchAnalyticsDashboardsResponse$ApproximateTotalCount": "<p>The approximate total number of dashboards that matched your search criteria.</p>",
+        "SearchAnalyticsWidgetsResponse$ApproximateTotalCount": "<p>The approximate total number of widgets that matched your search criteria.</p>",
         "SearchContactEvaluationsResponse$ApproximateTotalCount": "<p>The total number of contact evaluations that matched your search query.</p>",
         "SearchContactFlowModulesResponse$ApproximateTotalCount": "<p>The total number of flows which matched your search query.</p>",
         "SearchContactFlowsResponse$ApproximateTotalCount": "<p>The total number of flows which matched your search query.</p>",
@@ -2090,11 +2661,12 @@
       "refs": {
         "AiAgentInfo$AiAgentEscalated": "<p> A boolean flag indicating whether the contact initially handled by this AI agent was escalated to a human agent. </p>",
         "AiAgentSearchCriteria$AiAgentEscalated": "<p>A boolean flag indicating whether the contact initially handled by this AI agent was escalated to a human agent.</p>",
+        "AnalyticsMetricExpressionComponent$DropLastGrouping": "<p>Specifies whether to drop the last grouping for this component.</p>",
         "AnswerMachineDetectionConfig$EnableAnswerMachineDetection": "<p>The flag to indicate if answer machine detection analysis needs to be performed for a voice call. If set to <code>true</code>, <code>TrafficType</code> must be set as <code>CAMPAIGN</code>. </p>",
         "AnswerMachineDetectionConfig$AwaitAnswerMachinePrompt": "<p>Wait for the answering machine prompt.</p>",
-        "AuthenticationProfile$IsDefault": "<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>",
+        "AuthenticationProfile$IsDefault": "<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>",
         "AuthenticationProfile$SessionInactivityHandlingEnabled": "<p>Determines if automatic logout on user inactivity is enabled.</p>",
-        "AuthenticationProfileSummary$IsDefault": "<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.</p>",
+        "AuthenticationProfileSummary$IsDefault": "<p>Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.</p>",
         "AutoEvaluationConfiguration$Enabled": "<p>Whether automated evaluations are enabled.</p>",
         "AutoEvaluationDetails$AutoEvaluationEnabled": "<p>Whether automated evaluation is enabled.</p>",
         "ChannelsDistribution$Enabled": "<p>Specifies whether the Region is enabled. At least one Region must be enabled. The result depends on how many Regions you enable:</p> <ul> <li> <p>If you enable only one Region, that Region receives all telephony and agent traffic, and agent sign-in uses only that Region. That Region also handles customer first callbacks that haven't been dialed yet, and new ones.</p> </li> <li> <p>If you enable both Regions, telephony and agent traffic are split evenly, and agent sign-in uses both Regions. Queued callbacks don't shift. Each one stays in the Region that's handling it.</p> </li> </ul>",
@@ -2443,6 +3015,8 @@
         "AssociateSecurityKeyRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p>",
         "BatchPutContactRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p>",
         "ClaimPhoneNumberRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p> <p>Pattern: <code>^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$</code> </p>",
+        "CreateAnalyticsDashboardRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p>",
+        "CreateAnalyticsWidgetRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p>",
         "CreateAttachedFileRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p>",
         "CreateContactFlowModuleRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p>",
         "CreateContactRequest$ClientToken": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>.</p>",
@@ -3180,10 +3754,10 @@
         "ResumeContactRecordingRequest$InitialContactId": "<p>The identifier of the contact. This is the identifier of the contact associated with the first interaction with the contact center.</p>",
         "ResumeContactRequest$ContactId": "<p>The identifier of the contact.</p>",
         "SendChatIntegrationEventResponse$InitialContactId": "<p>Identifier of chat contact used to handle integration event. This may be null if the integration event is not valid without an already existing chat contact.</p>",
-        "StartAssistantContactRequest$RelatedContactId": "<p>The identifier of an Connect Customer contact related to the new assistant contact.</p> <note> <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p> </note>",
+        "StartAssistantContactRequest$RelatedContactId": "<p>The identifier of a Connect Customer contact related to the new assistant contact.</p> <note> <p>You cannot provide both <code>RelatedContactId</code> and <code>PersistentChat</code>.</p> </note>",
         "StartAssistantContactResponse$ContactId": "<p>The identifier of the contact within the Connect Customer instance.</p>",
         "StartAssistantContactResponse$ContinuedFromContactId": "<p>The identifier of the contact from which the chat continues, returned only for persistent chats.</p>",
-        "StartChatContactRequest$RelatedContactId": "<p>The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.</p> <note> <p>You cannot provide data for both RelatedContactId and PersistentChat. </p> </note>",
+        "StartChatContactRequest$RelatedContactId": "<p>The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.</p> <note> <p>You cannot provide data for both RelatedContactId and PersistentChat. </p> </note>",
         "StartChatContactResponse$ContactId": "<p>The identifier of this contact within the Connect Customer instance. </p>",
         "StartChatContactResponse$ContinuedFromContactId": "<p>The contactId from which a persistent chat session is started. This field is populated only for persistent chats.</p>",
         "StartContactConversationalAnalyticsJobRequest$ContactId": "<p>The identifier of the contact in this instance of Connect Customer. </p>",
@@ -3195,7 +3769,7 @@
         "StartContactStreamingRequest$ContactId": "<p>The identifier of the contact. This is the identifier of the contact associated with the first interaction with the contact center.</p>",
         "StartEmailContactRequest$RelatedContactId": "<p>The contactId that is related to this contact. Linking emails together by using <code>RelatedContactID</code> copies over contact attributes from the related email contact to the new email contact. All updates to user-defined attributes in the new email contact are limited to the individual contact ID. There are no limits to the number of contacts that can be linked by using <code>RelatedContactId</code>. </p>",
         "StartEmailContactResponse$ContactId": "<p>The identifier of this contact within the Connect Customer instance.</p>",
-        "StartOutboundChatContactRequest$RelatedContactId": "<p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>",
+        "StartOutboundChatContactRequest$RelatedContactId": "<p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>",
         "StartOutboundChatContactResponse$ContactId": "<p>The identifier of this contact within the Connect Customer instance.</p>",
         "StartOutboundEmailContactRequest$ContactId": "<p>The identifier of the contact in this instance of Connect Customer. </p>",
         "StartOutboundEmailContactResponse$ContactId": "<p>The identifier of the contact in this instance of Connect Customer. </p>",
@@ -3205,7 +3779,7 @@
         "StartTaskContactRequest$PreviousContactId": "<p>The identifier of the previous chat, voice, or task contact. Any updates to user-defined attributes to task contacts linked using the same <code>PreviousContactID</code> will affect every contact in the chain. There can be a maximum of 12 linked task contacts in a chain.</p>",
         "StartTaskContactRequest$RelatedContactId": "<p>The contactId that is <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/tasks.html#linked-tasks\">related</a> to this contact. Linking tasks together by using <code>RelatedContactID</code> copies over contact attributes from the related task contact to the new task contact. All updates to user-defined attributes in the new task contact are limited to the individual contact ID, unlike what happens when tasks are linked by using <code>PreviousContactID</code>. There are no limits to the number of contacts that can be linked by using <code>RelatedContactId</code>. </p>",
         "StartTaskContactResponse$ContactId": "<p>The identifier of this contact within the Connect Customer instance.</p>",
-        "StartWebRTCContactRequest$RelatedContactId": "<p>The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.</p>",
+        "StartWebRTCContactRequest$RelatedContactId": "<p>The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.</p>",
         "StartWebRTCContactResponse$ContactId": "<p>The identifier of the contact in this instance of Connect Customer. </p>",
         "StopContactMediaProcessingRequest$ContactId": "<p> The identifier of the contact. </p>",
         "StopContactRecordingRequest$ContactId": "<p>The identifier of the contact.</p>",
@@ -3503,6 +4077,8 @@
     "ControlPlaneTagFilter": {
       "base": "<p>An object that can be used to specify Tag conditions inside the <code>SearchFilter</code>. This accepts an <code>OR</code> of <code>AND</code> (List of List) input where:</p> <ul> <li> <p>Top level list specifies conditions that need to be applied with <code>OR</code> operator</p> </li> <li> <p>Inner list specifies conditions that need to be applied with <code>AND</code> operator.</p> </li> </ul>",
       "refs": {
+        "AnalyticsDashboardSearchFilter$TagFilter": "<p>An object that can be used to specify tag conditions inside the <code>SearchFilter</code>. This accepts an OR of AND (List of List) input where:</p> <ul> <li> <p>The top level list specifies conditions that need to be applied with OR operator.</p> </li> <li> <p>The inner list specifies conditions that need to be applied with AND operator.</p> </li> </ul>",
+        "AnalyticsWidgetSearchFilter$TagFilter": "<p>An object that can be used to specify tag conditions inside the <code>SearchFilter</code>. This accepts an OR of AND (List of List) input where:</p> <ul> <li> <p>The top level list specifies conditions that need to be applied with OR operator.</p> </li> <li> <p>The inner list specifies conditions that need to be applied with AND operator.</p> </li> </ul>",
         "ContactFlowModuleSearchFilter$TagFilter": null,
         "ContactFlowSearchFilter$TagFilter": null,
         "EmailAddressSearchFilter$TagFilter": null,
@@ -3556,6 +4132,22 @@
       "refs": {}
     },
     "CreateAgentStatusResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAnalyticsDashboardRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAnalyticsDashboardResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAnalyticsWidgetRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "CreateAnalyticsWidgetResponse": {
       "base": null,
       "refs": {}
     },
@@ -3898,6 +4490,10 @@
     "CreatedByInfo": {
       "base": "<p>Information on the identity that created the file.</p>",
       "refs": {
+        "AnalyticsDashboardDefinition$CreatedUser": "<p>The user or identity that created the dashboard.</p>",
+        "AnalyticsDashboardDefinition$LastModifiedUser": "<p>The user or identity that last modified the dashboard.</p>",
+        "AnalyticsWidgetDefinition$CreatedUser": "<p>The user or identity that created the widget.</p>",
+        "AnalyticsWidgetDefinition$LastModifiedUser": "<p>The user or identity that last modified the widget.</p>",
         "AttachedFile$CreatedBy": "<p>Represents the identity that created the file.</p>",
         "GetAttachedFileResponse$CreatedBy": "<p>Represents the identity that created the file.</p>",
         "MetricDefinition$CreatedUser": "<p>The user that created the metric. The creator for metrics created through the CreateMetric API will be <code>Amazon Connect API</code>.</p>",
@@ -4348,6 +4944,8 @@
     "DateTimeCondition": {
       "base": "<p>A datetime search condition for Search APIs.</p>",
       "refs": {
+        "AnalyticsDashboardSearchCriteria$DateTimeCondition": "<p>A leaf node condition which can be used to specify a date and time condition.</p>",
+        "AnalyticsWidgetSearchCriteria$DateTimeCondition": "<p>A leaf node condition which can be used to specify a date and time condition.</p>",
         "EvaluationFormSearchCriteria$DateTimeCondition": "<p>Datetime search condition.</p>",
         "EvaluationSearchCriteria$DateTimeCondition": "<p>The datetime condition search criteria for searching evaluations.</p>"
       }
@@ -4415,6 +5013,22 @@
       "refs": {}
     },
     "DeleteAllEntitySessionsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAnalyticsDashboardRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAnalyticsDashboardResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAnalyticsWidgetRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAnalyticsWidgetResponse": {
       "base": null,
       "refs": {}
     },
@@ -4687,6 +5301,22 @@
       "refs": {}
     },
     "DescribeAgentStatusResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DescribeAnalyticsDashboardRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DescribeAnalyticsDashboardResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "DescribeAnalyticsWidgetRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DescribeAnalyticsWidgetResponse": {
       "base": null,
       "refs": {}
     },
@@ -5238,6 +5868,7 @@
     "Double": {
       "base": null,
       "refs": {
+        "AnalyticsWidgetDoubleList$member": null,
         "ContactMetricValue$Number": "<p>The numeric value of the metric result. For POSITION_IN_QUEUE, this represents the contact's current position in the queue (e.g., 3.00 means third in line). For ESTIMATED_WAIT_TIME, this represents the predicted wait time in seconds (e.g., 120.00 means approximately 2 minutes).</p>",
         "EvaluationScore$AppliedWeight": "<p>Weight applied to this evaluation score.</p>",
         "FieldValueUnion$DoubleValue": "<p>A Double number value type.</p>",
@@ -7973,6 +8604,8 @@
         "ClaimedPhoneNumberSummary$InstanceId": "<p>The identifier of the Connect Customer instance that phone numbers are claimed to. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "CompleteAttachedFileUploadRequest$InstanceId": "<p>The unique identifier of the Connect Customer instance.</p>",
         "CreateAgentStatusRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "CreateAnalyticsDashboardRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "CreateAnalyticsWidgetRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "CreateAttachedFileRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "CreateAuthCodeRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "CreateContactFlowModuleRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -8011,6 +8644,8 @@
         "DeactivateEvaluationFormRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DefaultVocabulary$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DeleteAllEntitySessionsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "DeleteAnalyticsDashboardRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "DeleteAnalyticsWidgetRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DeleteAttachedFileRequest$InstanceId": "<p>The unique identifier of the Connect instance.</p>",
         "DeleteContactDataRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DeleteContactEvaluationRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -8047,6 +8682,8 @@
         "DeleteWorkspacePageRequest$InstanceId": "<p>The identifier of the Amazon Connect instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DeleteWorkspaceRequest$InstanceId": "<p>The identifier of the Amazon Connect instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DescribeAgentStatusRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "DescribeAnalyticsDashboardRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "DescribeAnalyticsWidgetRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DescribeAttachedFilesConfigurationRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DescribeAuthenticationProfileRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DescribeContactEvaluationRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -8116,8 +8753,10 @@
         "InstanceSummary$Id": "<p>The identifier of the instance.</p>",
         "IntegrationAssociationSummary$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "ListAgentStatusRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "ListAnalyticsDashboardsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "ListAnalyticsDataAssociationsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "ListAnalyticsDataLakeDataSetsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "ListAnalyticsWidgetsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "ListApprovedOriginsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "ListAssociatedContactsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "ListAttachedFilesConfigurationsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -8191,6 +8830,8 @@
         "ResumeContactRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can find the <code>instanceId</code> in the ARN of the instance.</p>",
         "RoutingProfile$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SearchAgentStatusesRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.</p>",
+        "SearchAnalyticsDashboardsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "SearchAnalyticsWidgetsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SearchAvailablePhoneNumbersRequest$InstanceId": "<p>The identifier of the Connect Customer instance that phone numbers are claimed to. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance. You must enter <code>InstanceId</code> or <code>TargetArn</code>. </p>",
         "SearchContactEvaluationsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SearchContactFlowModulesRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -8248,6 +8889,10 @@
         "TransferContactRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "UntagContactRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "UpdateAgentStatusRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "UpdateAnalyticsDashboardContentRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "UpdateAnalyticsDashboardMetadataRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "UpdateAnalyticsWidgetContentRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "UpdateAnalyticsWidgetMetadataRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "UpdateAttachedFilesConfigurationRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "UpdateAttachedFilesConfigurationResponse$InstanceId": "<p>The identifier of the Connect Customer instance.</p>",
         "UpdateAuthenticationProfileRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -8679,6 +9324,14 @@
       "base": null,
       "refs": {}
     },
+    "ListAnalyticsDashboardsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAnalyticsDashboardsResponse": {
+      "base": null,
+      "refs": {}
+    },
     "ListAnalyticsDataAssociationsRequest": {
       "base": null,
       "refs": {}
@@ -8692,6 +9345,14 @@
       "refs": {}
     },
     "ListAnalyticsDataLakeDataSetsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAnalyticsWidgetsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ListAnalyticsWidgetsResponse": {
       "base": null,
       "refs": {}
     },
@@ -9352,6 +10013,8 @@
         "GetCurrentUserDataRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "GetMetricDataRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "GetMetricDataV2Request$MaxResults": "<p>The maximum number of results to return per page.</p>",
+        "ListAnalyticsDashboardsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
+        "ListAnalyticsWidgetsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "ListAttachedFilesConfigurationsRequest$MaxResults": "<p>The maximum number of results to return per page. The default MaxResult size is 100.</p>",
         "ListChildHoursOfOperationsRequest$MaxResults": "<p>The maximum number of results to return per page. The default MaxResult size is 100.</p>",
         "ListDefaultVocabulariesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
@@ -9379,6 +10042,8 @@
         "ListWorkspacePagesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "ListWorkspacesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchAgentStatusesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
+        "SearchAnalyticsDashboardsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
+        "SearchAnalyticsWidgetsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchContactEvaluationsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchContactFlowModulesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchContactFlowsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
@@ -9636,6 +10301,15 @@
         "UploadUrlMetadata$Url": "<p>A pre-signed S3 URL that should be used for uploading the attached file. </p>"
       }
     },
+    "MetricAlias": {
+      "base": null,
+      "refs": {
+        "AnalyticsMetricDefinition$Alias": "<p>The alias of the metric.</p>",
+        "AnalyticsMetricExpressionComponent$Alias": "<p>The alias that is used for the metric in the expression.</p>",
+        "AnalyticsMetricFilterCondition$MetricAlias": "<p>The alias of the metric.</p>",
+        "AnalyticsWidgetSortOrder$MetricAlias": "<p>The alias of the metric to sort by.</p>"
+      }
+    },
     "MetricCalculation": {
       "base": "<p>Contains the formula and component metrics that define a custom metric calculation.</p>",
       "refs": {
@@ -9681,6 +10355,12 @@
         "CreateMetricRequest$Description": "<p>The description of the metric.</p>",
         "MetricDefinition$Description": "<p>The description of the metric.</p>",
         "UpdateMetricMetadataRequest$Description": "<p>The updated description of the metric.</p>"
+      }
+    },
+    "MetricExpression": {
+      "base": null,
+      "refs": {
+        "AnalyticsMetricDefinition$MetricExpression": "<p>A metric expression that combines the metrics in <code>MetricExpressionComponents</code>, for example <code>PERCENTAGE(m0, m1)</code>.</p>"
       }
     },
     "MetricFilter": {
@@ -9752,6 +10432,8 @@
     "MetricFiltersV2List": {
       "base": null,
       "refs": {
+        "AnalyticsMetricDefinition$MetricFilters": "<p>The filters of the metric.</p>",
+        "AnalyticsMetricExpressionComponent$MetricFilters": "<p>The filters of the metric.</p>",
         "MetricV2$MetricFilters": "<p>Contains the filters to be used when returning data.</p>"
       }
     },
@@ -9764,6 +10446,8 @@
     "MetricId": {
       "base": null,
       "refs": {
+        "AnalyticsMetricDefinition$MetricId": "<p>The identifier of the metric.</p>",
+        "AnalyticsMetricExpressionComponent$MetricId": "<p>The identifier of the metric.</p>",
         "CalculationComponent$MetricId": "<p>The ARN of an AWS-managed metric used in this calculation component. Mutually exclusive with <code>MetricName</code>.</p>",
         "CreateMetricResponse$MetricId": "<p>The identifier of the metric.</p>",
         "DeleteMetricRequest$MetricId": "<p>The identifier of the metric to delete.</p>",
@@ -9853,6 +10537,25 @@
       "base": null,
       "refs": {
         "ListMetricsResponse$MetricSummaryList": "<p>The list of metric summaries.</p>"
+      }
+    },
+    "MetricThreshold": {
+      "base": "<p>A threshold on a metric.</p>",
+      "refs": {
+        "MetricThresholdList$member": null
+      }
+    },
+    "MetricThresholdComparison": {
+      "base": "<p>The comparison operator of a metric threshold. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code>.</p>",
+      "refs": {
+        "MetricThreshold$Comparison": "<p>The comparison operator. Valid values: <code>LESSER</code> | <code>LESSER_OR_EQUAL</code> | <code>GREATER</code>.</p>"
+      }
+    },
+    "MetricThresholdList": {
+      "base": null,
+      "refs": {
+        "AnalyticsMetricDefinition$Thresholds": "<p>The thresholds of the metric.</p>",
+        "AnalyticsMetricExpressionComponent$Thresholds": "<p>The thresholds of the metric.</p>"
       }
     },
     "MetricType": {
@@ -10028,10 +10731,14 @@
         "GetMetricDataResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p> <p>The token expires after 5 minutes from the time it is created. Subsequent requests that use the token must use the same request parameters as the request that generated the token.</p>",
         "ListAgentStatusRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "ListAgentStatusResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
+        "ListAnalyticsDashboardsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "ListAnalyticsDashboardsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListAnalyticsDataAssociationsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "ListAnalyticsDataAssociationsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListAnalyticsDataLakeDataSetsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "ListAnalyticsDataLakeDataSetsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
+        "ListAnalyticsWidgetsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "ListAnalyticsWidgetsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListApprovedOriginsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "ListApprovedOriginsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListAssociatedContactsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
@@ -10157,6 +10864,10 @@
         "ListWorkspacePagesResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "ListWorkspacesRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "ListWorkspacesResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
+        "SearchAnalyticsDashboardsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "SearchAnalyticsDashboardsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
+        "SearchAnalyticsWidgetsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "SearchAnalyticsWidgetsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "SearchContactEvaluationsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "SearchContactEvaluationsResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "SearchDataTablesRequest$NextToken": "<p>Specify the pagination token from a previous request to retrieve the next page of results.</p>",
@@ -12435,6 +13146,10 @@
         "ActiveRegionList$member": null,
         "AgentStatus$LastModifiedRegion": "<p>The Amazon Web Services Region where this resource was last modified.</p>",
         "AgentStatusSummary$LastModifiedRegion": "<p>The Amazon Web Services Region where this resource was last modified.</p>",
+        "AnalyticsDashboardDefinition$LastModifiedRegion": "<p>The Region where the dashboard was last modified.</p>",
+        "AnalyticsDashboardSummary$LastModifiedRegion": "<p>The Region where the dashboard was last modified.</p>",
+        "AnalyticsWidgetDefinition$LastModifiedRegion": "<p>The Region where the widget was last modified.</p>",
+        "AnalyticsWidgetSummary$LastModifiedRegion": "<p>The Region where the widget was last modified.</p>",
         "AuthenticationProfile$LastModifiedRegion": "<p>The Amazon Web Services Region where the authentication profile was last modified.</p>",
         "AuthenticationProfileSummary$LastModifiedRegion": "<p>The Amazon Web Services Region when the authentication profile summary was last modified.</p>",
         "BatchDescribeDataTableValueSuccessResult$LastModifiedRegion": "<p>The result's last modified region.</p>",
@@ -12524,7 +13239,7 @@
     "ReplicationConfiguration": {
       "base": "<p>Details about the status of the replication of a source Connect Customer instance across Amazon Web Services Regions. Use these details to understand the general status of a given replication. For information about why a replication process may fail, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html#why-replicateinstance-fails\">Why a ReplicateInstance call fails</a> in the <i>Create a replica of your existing Connect Customer instance</i> topic in the <i>Connect Customer Administrator Guide</i>. </p>",
       "refs": {
-        "DescribeInstanceResponse$ReplicationConfiguration": "<p>Status information about the replication process. This field is included only when you are using the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html\">ReplicateInstance</a> API to replicate an Connect Customer instance across Amazon Web Services Regions. For information about replicating Connect Customer instances, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html\">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>"
+        "DescribeInstanceResponse$ReplicationConfiguration": "<p>Status information about the replication process. This field is included only when you are using the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html\">ReplicateInstance</a> API to replicate a Connect Customer instance across Amazon Web Services Regions. For information about replicating Connect Customer instances, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html\">Create a replica of your existing Connect Customer instance</a> in the <i>Connect Customer Administrator Guide</i>.</p>"
       }
     },
     "ReplicationFinding": {
@@ -13263,6 +13978,22 @@
       "refs": {}
     },
     "SearchAgentStatusesResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "SearchAnalyticsDashboardsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "SearchAnalyticsDashboardsResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "SearchAnalyticsWidgetsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "SearchAnalyticsWidgetsResponse": {
       "base": null,
       "refs": {}
     },
@@ -14316,9 +15047,18 @@
     "String": {
       "base": null,
       "refs": {
+        "AnalyticsBooleanFilterCondition$Key": "<p>The filter key.</p>",
         "AnalyticsDataAssociationResult$ResourceShareId": "<p>The Resource Access Manager share ID.</p>",
         "AnalyticsDataAssociationResult$ResourceShareStatus": "<p>The Amazon Web Services Resource Access Manager status of association.</p>",
         "AnalyticsDataSetsResult$DataSetName": "<p>The name of the dataset.</p>",
+        "AnalyticsFilterOption$Id": "<p>The identifier of the filter.</p>",
+        "AnalyticsNumberFilterCondition$Key": "<p>The filter key.</p>",
+        "AnalyticsStringFilterCondition$Key": "<p>The filter key.</p>",
+        "AnalyticsTagFilterCondition$ResourceType": "<p>The resource type that the tags belong to.</p>",
+        "AnalyticsTagFilterValue$Key": "<p>The tag key.</p>",
+        "AnalyticsTagFilterValue$Value": "<p>The tag value.</p>",
+        "AnalyticsWidgetGrouping$Id": "<p>The identifier of the grouping.</p>",
+        "AnalyticsWidgetStringList$member": null,
         "AssociateAnalyticsDataSetResponse$ResourceShareId": "<p>The Resource Access Manager share ID that is generated.</p>",
         "BatchCreateDataTableValueFailureResult$Message": "<p>The result's message.</p>",
         "BatchDeleteDataTableValueFailureResult$Message": "<p>The result's message.</p>",
@@ -14388,6 +15128,8 @@
       "base": "<p>A leaf node condition which can be used to specify a string condition.</p>",
       "refs": {
         "AgentStatusSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <note> <p>The currently supported values for <code>FieldName</code> are <code>name</code>, <code>description</code>, <code>state</code>, <code>type</code>, <code>displayOrder</code>, and <code>resourceID</code>.</p> </note>",
+        "AnalyticsDashboardSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <note> <p>The currently supported values for <code>FieldName</code> are <code>name</code>, <code>description</code>, <code>status</code>, <code>type</code>, <code>createdUser</code>, <code>lastModifiedUser</code>, and <code>ownerId</code>.</p> </note>",
+        "AnalyticsWidgetSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <note> <p>The currently supported values for <code>FieldName</code> are <code>name</code>, <code>description</code>, <code>status</code>, <code>type</code>, <code>createdUser</code>, and <code>lastModifiedUser</code>.</p> </note>",
         "Condition$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <note> <p>The currently supported values for <code>FieldName</code> are <code>name</code> and <code>value</code>.</p> </note>",
         "ContactFlowModuleSearchCriteria$StringCondition": null,
         "ContactFlowSearchCriteria$StringCondition": null,
@@ -14621,12 +15363,16 @@
       "base": null,
       "refs": {
         "AgentStatus$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
+        "AnalyticsDashboardDefinition$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
+        "AnalyticsWidgetDefinition$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "AttachedFile$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, <code>{ \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }</code>.</p>",
         "ClaimPhoneNumberRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "ClaimedPhoneNumberSummary$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "ContactFlow$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "ContactFlowModule$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "CreateAgentStatusRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
+        "CreateAnalyticsDashboardRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
+        "CreateAnalyticsWidgetRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "CreateAttachedFileRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, <code>{ \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }</code>.</p>",
         "CreateContactFlowModuleRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "CreateContactFlowRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
@@ -15197,6 +15943,7 @@
     "ThresholdValue": {
       "base": null,
       "refs": {
+        "MetricThreshold$ThresholdValue": "<p>The threshold value.</p>",
         "Threshold$ThresholdValue": "<p>The threshold value to compare.</p>",
         "ThresholdV2$ThresholdValue": "<p>The threshold value to compare.</p>"
       }
@@ -15232,6 +15979,12 @@
         "AgentStatus$LastModifiedTime": "<p>The timestamp when this resource was last modified.</p>",
         "AgentStatusReference$StatusStartTimestamp": "<p>The start timestamp of the agent's status.</p>",
         "AgentStatusSummary$LastModifiedTime": "<p>The timestamp when this resource was last modified.</p>",
+        "AnalyticsDashboardDefinition$CreatedTime": "<p>The timestamp of when the dashboard was created.</p>",
+        "AnalyticsDashboardDefinition$LastModifiedTime": "<p>The timestamp of when the dashboard was last modified.</p>",
+        "AnalyticsDashboardSummary$LastModifiedTime": "<p>The timestamp of when the dashboard was last modified.</p>",
+        "AnalyticsWidgetDefinition$CreatedTime": "<p>The timestamp of when the widget was created.</p>",
+        "AnalyticsWidgetDefinition$LastModifiedTime": "<p>The timestamp of when the widget was last modified.</p>",
+        "AnalyticsWidgetSummary$LastModifiedTime": "<p>The timestamp of when the widget was last modified.</p>",
         "ApproximateDriftedResourceCount$Timestamp": "<p>The time, in Unix epoch time, when the count was last calculated.</p>",
         "AssociatedContactSummary$InitiationTimestamp": "<p>The date and time this contact was initiated, in UTC time.</p>",
         "AssociatedContactSummary$DisconnectTimestamp": "<p>The date and time that the customer endpoint disconnected from the current contact, in UTC time. In transfer scenarios, the DisconnectTimestamp of the previous contact indicates the date and time when that contact ended.</p>",
@@ -15547,6 +16300,38 @@
       }
     },
     "UpdateAgentStatusRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsDashboardContentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsDashboardContentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsDashboardMetadataRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsDashboardMetadataResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsWidgetContentRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsWidgetContentResponse": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsWidgetMetadataRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "UpdateAnalyticsWidgetMetadataResponse": {
       "base": null,
       "refs": {}
     },
@@ -16095,7 +16880,7 @@
       }
     },
     "User": {
-      "base": "<p>Contains information about a user account for an Connect Customer instance.</p>",
+      "base": "<p>Contains information about a user account for a Connect Customer instance.</p>",
       "refs": {
         "DescribeUserResponse$User": "<p>Information about the user account and configuration settings.</p>"
       }

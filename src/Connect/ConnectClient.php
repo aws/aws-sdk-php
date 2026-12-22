@@ -409,6 +409,180 @@ use Aws\AwsClient;
  *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result createAnalyticsDashboard(array $args = [])
+ * @phpstan-method \Aws\Result createAnalyticsDashboard(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Tags?: array<string, string>,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createAnalyticsDashboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createAnalyticsDashboardAsync(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Tags?: array<string, string>,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result createAnalyticsWidget(array $args = [])
+ * @phpstan-method \Aws\Result createAnalyticsWidget(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     Tags?: array<string, string>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise createAnalyticsWidgetAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise createAnalyticsWidgetAsync(array{
+ *     InstanceId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     Tags?: array<string, string>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ClientToken?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createAttachedFile(array $args = [])
  * @phpstan-method \Aws\Result createAttachedFile(array{
  *     ClientToken?: string,
@@ -1673,6 +1847,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result deleteAllEntitySessions(array{InstanceId?: string, EntityId?: string, EntityType?: 'USER', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAllEntitySessionsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise deleteAllEntitySessionsAsync(array{InstanceId?: string, EntityId?: string, EntityType?: 'USER', ...} $args = [])
+ * @method \Aws\Result deleteAnalyticsDashboard(array $args = [])
+ * @phpstan-method \Aws\Result deleteAnalyticsDashboard(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteAnalyticsDashboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteAnalyticsDashboardAsync(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \Aws\Result deleteAnalyticsWidget(array $args = [])
+ * @phpstan-method \Aws\Result deleteAnalyticsWidget(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise deleteAnalyticsWidgetAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise deleteAnalyticsWidgetAsync(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
  * @method \Aws\Result deleteAttachedFile(array $args = [])
  * @phpstan-method \Aws\Result deleteAttachedFile(array{InstanceId?: string, FileId?: string, AssociatedResourceArn?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise deleteAttachedFileAsync(array $args = [])
@@ -1861,6 +2043,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeAgentStatus(array{InstanceId?: string, AgentStatusId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAgentStatusAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeAgentStatusAsync(array{InstanceId?: string, AgentStatusId?: string, ...} $args = [])
+ * @method \Aws\Result describeAnalyticsDashboard(array $args = [])
+ * @phpstan-method \Aws\Result describeAnalyticsDashboard(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeAnalyticsDashboardAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeAnalyticsDashboardAsync(array{InstanceId?: string, DashboardId?: string, ...} $args = [])
+ * @method \Aws\Result describeAnalyticsWidget(array $args = [])
+ * @phpstan-method \Aws\Result describeAnalyticsWidget(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise describeAnalyticsWidgetAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise describeAnalyticsWidgetAsync(array{InstanceId?: string, WidgetId?: string, ...} $args = [])
  * @method \Aws\Result describeAttachedFilesConfiguration(array $args = [])
  * @phpstan-method \Aws\Result describeAttachedFilesConfiguration(array{InstanceId?: string, AttachmentScope?: 'CASE'|'CHAT'|'EMAIL'|'TASK', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeAttachedFilesConfigurationAsync(array $args = [])
@@ -2505,6 +2695,10 @@ use Aws\AwsClient;
  *     AgentStatusTypes?: list<'CUSTOM'|'OFFLINE'|'ROUTABLE'>,
  *     ...,
  * } $args = [])
+ * @method \Aws\Result listAnalyticsDashboards(array $args = [])
+ * @phpstan-method \Aws\Result listAnalyticsDashboards(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listAnalyticsDashboardsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAnalyticsDashboardsAsync(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listAnalyticsDataAssociations(array $args = [])
  * @phpstan-method \Aws\Result listAnalyticsDataAssociations(array{InstanceId?: string, DataSetId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAnalyticsDataAssociationsAsync(array $args = [])
@@ -2513,6 +2707,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listAnalyticsDataLakeDataSets(array{InstanceId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAnalyticsDataLakeDataSetsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listAnalyticsDataLakeDataSetsAsync(array{InstanceId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
+ * @method \Aws\Result listAnalyticsWidgets(array $args = [])
+ * @phpstan-method \Aws\Result listAnalyticsWidgets(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listAnalyticsWidgetsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAnalyticsWidgetsAsync(array{InstanceId?: string, Type?: 'AWS_MANAGED'|'CUSTOMER_MANAGED', MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listApprovedOrigins(array $args = [])
  * @phpstan-method \Aws\Result listApprovedOrigins(array{InstanceId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listApprovedOriginsAsync(array $args = [])
@@ -3175,6 +3373,102 @@ use Aws\AwsClient;
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
  *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result searchAnalyticsDashboards(array $args = [])
+ * @phpstan-method \Aws\Result searchAnalyticsDashboards(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise searchAnalyticsDashboardsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise searchAnalyticsDashboardsAsync(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result searchAnalyticsWidgets(array $args = [])
+ * @phpstan-method \Aws\Result searchAnalyticsWidgets(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise searchAnalyticsWidgetsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise searchAnalyticsWidgetsAsync(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         DateTimeCondition?: array{
+ *             FieldName?: string,
+ *             MinValue?: string,
+ *             MaxValue?: string,
+ *             ComparisonType?: 'EQUAL_TO'|'GREATER_THAN'|'GREATER_THAN_OR_EQUAL_TO'|'LESS_THAN'|'LESS_THAN_OR_EQUAL_TO'|'RANGE',
+ *             ...,
+ *         },
  *         ...,
  *     },
  *     ...,
@@ -5085,6 +5379,200 @@ use Aws\AwsClient;
  *     State?: 'DISABLED'|'ENABLED',
  *     DisplayOrder?: int,
  *     ResetOrderNumber?: bool,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateAnalyticsDashboardContent(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsDashboardContent(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardContentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardContentAsync(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     DataSegments?: list<array{Id?: string, TimeRange?: array, Filters?: array, ...}>,
+ *     Filters?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         NumberCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'BETWEEN'|'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL',
+ *             Values?: list<float>,
+ *             FilterKeyType?: string,
+ *             Unit?: 'DAYS'|'HOURS'|'MINUTES'|'SECONDS',
+ *             ...,
+ *         },
+ *         StringCondition?: array{
+ *             Key?: string,
+ *             Comparison?: 'MATCHES_ANY'|'NOT_EXISTS',
+ *             Values?: list<string>,
+ *             FilterKeyType?: string,
+ *             ...,
+ *         },
+ *         BooleanCondition?: array{Key?: string, Comparison?: 'IS_FALSE'|'IS_TRUE', ...},
+ *         MetricCondition?: array{
+ *             MetricAlias?: string,
+ *             Comparison?: 'EQUAL'|'GREATER'|'GREATER_OR_EQUAL'|'LESSER'|'LESSER_OR_EQUAL'|'NOT_APPLICABLE',
+ *             Values?: list<float>,
+ *             ...,
+ *         },
+ *         TagCondition?: array{ResourceType?: string, Values?: list<array>, ...},
+ *         ...,
+ *     },
+ *     FilterOptions?: list<array{Id?: string, ...}>,
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     Widgets?: list<array{
+ *         Id?: string,
+ *         Name?: string,
+ *         Description?: string,
+ *         Presentation?: string,
+ *         FilterOptions?: list<array>,
+ *         MetricConfiguration?: array,
+ *         TemplateType?: string,
+ *         TemplateVersion?: int,
+ *         RefId?: string,
+ *         Overrides?: string,
+ *         ...,
+ *     }>,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateAnalyticsDashboardMetadata(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsDashboardMetadata(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardMetadataAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsDashboardMetadataAsync(array{
+ *     InstanceId?: string,
+ *     DashboardId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     OwnerId?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateAnalyticsWidgetContent(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsWidgetContent(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetContentAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetContentAsync(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Presentation?: string,
+ *     MetricConfiguration?: array{
+ *         Metrics?: list<array>,
+ *         DataSegments?: list<array>,
+ *         Groupings?: list<array>,
+ *         SortOrder?: array{MetricAlias?: string, Direction?: 'ASC'|'DESC', ...},
+ *         Filters?: array{
+ *             OrConditions?: list<array>,
+ *             AndConditions?: list<array>,
+ *             NumberCondition?: array,
+ *             StringCondition?: array,
+ *             BooleanCondition?: array,
+ *             MetricCondition?: array,
+ *             TagCondition?: array,
+ *             ...,
+ *         },
+ *         DefaultResourceType?: string,
+ *         ...,
+ *     },
+ *     TemplateType?: string,
+ *     TemplateVersion?: int,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateAnalyticsWidgetMetadata(array $args = [])
+ * @phpstan-method \Aws\Result updateAnalyticsWidgetMetadata(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetMetadataAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateAnalyticsWidgetMetadataAsync(array{
+ *     InstanceId?: string,
+ *     WidgetId?: string,
+ *     Name?: string,
+ *     Description?: string,
+ *     Status?: 'PUBLISHED'|'SAVED',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateAttachedFilesConfiguration(array $args = [])

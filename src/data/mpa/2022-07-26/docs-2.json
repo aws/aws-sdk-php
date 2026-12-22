@@ -186,6 +186,18 @@
       "base": null,
       "refs": {}
     },
+    "DeletionFailureDetail": {
+      "base": "<p>Contains details about a service that prevented an approval team from being deleted.</p>",
+      "refs": {
+        "DeletionFailureDetailsList$member": null
+      }
+    },
+    "DeletionFailureDetailsList": {
+      "base": null,
+      "refs": {
+        "GetApprovalTeamResponse$DeletionFailureDetails": "<p>An array of <code>DeletionFailureDetail</code> objects. Contains details about the services that prevented the team from being deleted. Returned only when the team's status code is <code>DELETE_FAILED_VALIDATION</code>.</p>"
+      }
+    },
     "Description": {
       "base": null,
       "refs": {
@@ -796,6 +808,7 @@
         "CreateIdentitySourceResponse$IdentitySourceArn": "<p>Amazon Resource Name (ARN) for the identity source that was created.</p>",
         "DeleteIdentitySourceRequest$IdentitySourceArn": "<p>Amazon Resource Name (ARN) for identity source.</p>",
         "DeleteInactiveApprovalTeamVersionRequest$VersionId": "<p>Version ID for the team.</p>",
+        "DeletionFailureDetail$ServiceName": "<p>The name of the service that prevented the team from being deleted.</p>",
         "Filter$Value": "<p>Value to use for filtering. For the <code>BETWEEN</code> operator, specify values in the format <code>a AND b</code> (<code>AND</code> is case-insensitive).</p>",
         "GetApprovalTeamResponse$Arn": "<p>Amazon Resource Name (ARN) for the team.</p>",
         "GetApprovalTeamResponse$Name": "<p>Name of the approval team.</p>",

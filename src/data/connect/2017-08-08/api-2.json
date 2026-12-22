@@ -574,6 +574,45 @@
         {"shape":"InternalServiceException"}
       ]
     },
+    "CreateAnalyticsDashboard":{
+      "name":"CreateAnalyticsDashboard",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/analytics-dashboards/{InstanceId}"
+      },
+      "input":{"shape":"CreateAnalyticsDashboardRequest"},
+      "output":{"shape":"CreateAnalyticsDashboardResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ResourceConflictException"}
+      ],
+      "idempotent":true
+    },
+    "CreateAnalyticsWidget":{
+      "name":"CreateAnalyticsWidget",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/analytics-widgets/{InstanceId}"
+      },
+      "input":{"shape":"CreateAnalyticsWidgetRequest"},
+      "output":{"shape":"CreateAnalyticsWidgetResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"LimitExceededException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ResourceConflictException"}
+      ],
+      "idempotent":true
+    },
     "CreateAttachedFile":{
       "name":"CreateAttachedFile",
       "http":{
@@ -1364,6 +1403,43 @@
         {"shape":"AccessDeniedException"}
       ]
     },
+    "DeleteAnalyticsDashboard":{
+      "name":"DeleteAnalyticsDashboard",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/analytics-dashboards/{InstanceId}/{DashboardId}"
+      },
+      "input":{"shape":"DeleteAnalyticsDashboardRequest"},
+      "output":{"shape":"DeleteAnalyticsDashboardResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ResourceConflictException"}
+      ],
+      "idempotent":true
+    },
+    "DeleteAnalyticsWidget":{
+      "name":"DeleteAnalyticsWidget",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/analytics-widgets/{InstanceId}/{WidgetId}"
+      },
+      "input":{"shape":"DeleteAnalyticsWidgetRequest"},
+      "output":{"shape":"DeleteAnalyticsWidgetResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ResourceInUseException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ],
+      "idempotent":true
+    },
     "DeleteAttachedFile":{
       "name":"DeleteAttachedFile",
       "http":{
@@ -2047,6 +2123,38 @@
         {"shape":"InvalidRequestException"},
         {"shape":"InvalidParameterException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
+    "DescribeAnalyticsDashboard":{
+      "name":"DescribeAnalyticsDashboard",
+      "http":{
+        "method":"GET",
+        "requestUri":"/analytics-dashboards/{InstanceId}/{DashboardId}"
+      },
+      "input":{"shape":"DescribeAnalyticsDashboardRequest"},
+      "output":{"shape":"DescribeAnalyticsDashboardResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
+    "DescribeAnalyticsWidget":{
+      "name":"DescribeAnalyticsWidget",
+      "http":{
+        "method":"GET",
+        "requestUri":"/analytics-widgets/{InstanceId}/{WidgetId}"
+      },
+      "input":{"shape":"DescribeAnalyticsWidgetRequest"},
+      "output":{"shape":"DescribeAnalyticsWidgetResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServiceException"}
       ]
@@ -3260,6 +3368,23 @@
         {"shape":"InternalServiceException"}
       ]
     },
+    "ListAnalyticsDashboards":{
+      "name":"ListAnalyticsDashboards",
+      "http":{
+        "method":"GET",
+        "requestUri":"/analytics-dashboards/{InstanceId}"
+      },
+      "input":{"shape":"ListAnalyticsDashboardsRequest"},
+      "output":{"shape":"ListAnalyticsDashboardsResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
     "ListAnalyticsDataAssociations":{
       "name":"ListAnalyticsDataAssociations",
       "http":{
@@ -3288,6 +3413,22 @@
         {"shape":"InvalidRequestException"},
         {"shape":"InvalidParameterException"},
         {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
+    "ListAnalyticsWidgets":{
+      "name":"ListAnalyticsWidgets",
+      "http":{
+        "method":"GET",
+        "requestUri":"/analytics-widgets/{InstanceId}"
+      },
+      "input":{"shape":"ListAnalyticsWidgetsRequest"},
+      "output":{"shape":"ListAnalyticsWidgetsResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServiceException"}
       ]
@@ -4595,6 +4736,38 @@
         {"shape":"InternalServiceException"}
       ]
     },
+    "SearchAnalyticsDashboards":{
+      "name":"SearchAnalyticsDashboards",
+      "http":{
+        "method":"POST",
+        "requestUri":"/search-analytics-dashboards"
+      },
+      "input":{"shape":"SearchAnalyticsDashboardsRequest"},
+      "output":{"shape":"SearchAnalyticsDashboardsResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
+    "SearchAnalyticsWidgets":{
+      "name":"SearchAnalyticsWidgets",
+      "http":{
+        "method":"POST",
+        "requestUri":"/search-analytics-widgets"
+      },
+      "input":{"shape":"SearchAnalyticsWidgetsRequest"},
+      "output":{"shape":"SearchAnalyticsWidgetsResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
     "SearchAvailablePhoneNumbers":{
       "name":"SearchAvailablePhoneNumbers",
       "http":{
@@ -5590,6 +5763,80 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServiceException"}
       ]
+    },
+    "UpdateAnalyticsDashboardContent":{
+      "name":"UpdateAnalyticsDashboardContent",
+      "http":{
+        "method":"POST",
+        "requestUri":"/analytics-dashboards/{InstanceId}/{DashboardId}/content"
+      },
+      "input":{"shape":"UpdateAnalyticsDashboardContentRequest"},
+      "output":{"shape":"UpdateAnalyticsDashboardContentResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ResourceConflictException"}
+      ],
+      "idempotent":true
+    },
+    "UpdateAnalyticsDashboardMetadata":{
+      "name":"UpdateAnalyticsDashboardMetadata",
+      "http":{
+        "method":"POST",
+        "requestUri":"/analytics-dashboards/{InstanceId}/{DashboardId}/metadata"
+      },
+      "input":{"shape":"UpdateAnalyticsDashboardMetadataRequest"},
+      "output":{"shape":"UpdateAnalyticsDashboardMetadataResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"DuplicateResourceException"}
+      ],
+      "idempotent":true
+    },
+    "UpdateAnalyticsWidgetContent":{
+      "name":"UpdateAnalyticsWidgetContent",
+      "http":{
+        "method":"POST",
+        "requestUri":"/analytics-widgets/{InstanceId}/{WidgetId}/content"
+      },
+      "input":{"shape":"UpdateAnalyticsWidgetContentRequest"},
+      "output":{"shape":"UpdateAnalyticsWidgetContentResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"},
+        {"shape":"ResourceConflictException"}
+      ],
+      "idempotent":true
+    },
+    "UpdateAnalyticsWidgetMetadata":{
+      "name":"UpdateAnalyticsWidgetMetadata",
+      "http":{
+        "method":"POST",
+        "requestUri":"/analytics-widgets/{InstanceId}/{WidgetId}/metadata"
+      },
+      "input":{"shape":"UpdateAnalyticsWidgetMetadataRequest"},
+      "output":{"shape":"UpdateAnalyticsWidgetMetadataResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"DuplicateResourceException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"InternalServiceException"}
+      ],
+      "idempotent":true
     },
     "UpdateAttachedFilesConfiguration":{
       "name":"UpdateAttachedFilesConfiguration",
@@ -7283,6 +7530,24 @@
       "type":"list",
       "member":{"shape":"AllowedUserAction"}
     },
+    "AnalyticsBooleanConditionComparison":{
+      "type":"string",
+      "enum":[
+        "IS_TRUE",
+        "IS_FALSE"
+      ]
+    },
+    "AnalyticsBooleanFilterCondition":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Comparison"
+      ],
+      "members":{
+        "Key":{"shape":"String"},
+        "Comparison":{"shape":"AnalyticsBooleanConditionComparison"}
+      }
+    },
     "AnalyticsConfiguration":{
       "type":"structure",
       "required":[
@@ -7300,6 +7565,166 @@
         "RulesConfiguration":{"shape":"RulesConfiguration"}
       }
     },
+    "AnalyticsDashboardDefinition":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "Id",
+        "Name",
+        "Status",
+        "Type",
+        "DataSegments",
+        "Widgets"
+      ],
+      "members":{
+        "Arn":{"shape":"ARN"},
+        "Id":{"shape":"AnalyticsDashboardId"},
+        "Name":{"shape":"AnalyticsDashboardName"},
+        "Description":{"shape":"AnalyticsDashboardDescription"},
+        "Status":{"shape":"AnalyticsDashboardStatus"},
+        "OwnerId":{"shape":"AnalyticsDashboardOwnerId"},
+        "Type":{"shape":"AnalyticsDashboardType"},
+        "TemplateType":{"shape":"AnalyticsDashboardTemplateType"},
+        "TemplateVersion":{"shape":"AnalyticsDashboardTemplateVersion"},
+        "DataSegments":{"shape":"AnalyticsDataSegmentList"},
+        "FilterOptions":{"shape":"AnalyticsFilterOptionList"},
+        "Filters":{"shape":"AnalyticsFilterSearchCriteria"},
+        "Widgets":{"shape":"AnalyticsDashboardWidgetList"},
+        "CreatedTime":{"shape":"Timestamp"},
+        "CreatedUser":{"shape":"CreatedByInfo"},
+        "LastModifiedRegion":{"shape":"RegionName"},
+        "LastModifiedTime":{"shape":"Timestamp"},
+        "LastModifiedUser":{"shape":"CreatedByInfo"},
+        "Tags":{"shape":"TagMap"}
+      }
+    },
+    "AnalyticsDashboardDefinitionList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsDashboardDefinition"}
+    },
+    "AnalyticsDashboardDescription":{
+      "type":"string",
+      "max":500,
+      "min":0
+    },
+    "AnalyticsDashboardId":{
+      "type":"string",
+      "max":150,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9\\_\\-]+$"
+    },
+    "AnalyticsDashboardMetricConfiguration":{
+      "type":"structure",
+      "members":{
+        "DataSegments":{"shape":"AnalyticsDataSegmentList"},
+        "Groupings":{"shape":"AnalyticsWidgetGroupingList"},
+        "Metrics":{"shape":"AnalyticsWidgetMetricList"},
+        "SortOrder":{"shape":"AnalyticsWidgetSortOrder"},
+        "Filters":{"shape":"AnalyticsFilterSearchCriteria"},
+        "DefaultResourceType":{"shape":"AnalyticsWidgetDefaultResourceType"},
+        "Overrides":{"shape":"AnalyticsMetricConfigurationOverrides"}
+      }
+    },
+    "AnalyticsDashboardName":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "AnalyticsDashboardOwnerId":{
+      "type":"string",
+      "max":150,
+      "pattern":"^[a-zA-Z0-9\\_\\-]*$"
+    },
+    "AnalyticsDashboardSearchCriteria":{
+      "type":"structure",
+      "members":{
+        "OrConditions":{"shape":"AnalyticsDashboardSearchCriteriaList"},
+        "AndConditions":{"shape":"AnalyticsDashboardSearchCriteriaList"},
+        "StringCondition":{"shape":"StringCondition"},
+        "DateTimeCondition":{"shape":"DateTimeCondition"}
+      }
+    },
+    "AnalyticsDashboardSearchCriteriaList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsDashboardSearchCriteria"}
+    },
+    "AnalyticsDashboardSearchFilter":{
+      "type":"structure",
+      "members":{
+        "TagFilter":{"shape":"ControlPlaneTagFilter"}
+      }
+    },
+    "AnalyticsDashboardStatus":{
+      "type":"string",
+      "enum":[
+        "PUBLISHED",
+        "SAVED"
+      ]
+    },
+    "AnalyticsDashboardSummary":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "Id",
+        "Name",
+        "Status",
+        "Type"
+      ],
+      "members":{
+        "Arn":{"shape":"ARN"},
+        "Id":{"shape":"AnalyticsDashboardId"},
+        "Name":{"shape":"AnalyticsDashboardName"},
+        "Status":{"shape":"AnalyticsDashboardStatus"},
+        "Type":{"shape":"AnalyticsDashboardType"},
+        "LastModifiedRegion":{"shape":"RegionName"},
+        "LastModifiedTime":{"shape":"Timestamp"}
+      }
+    },
+    "AnalyticsDashboardSummaryList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsDashboardSummary"}
+    },
+    "AnalyticsDashboardTemplateType":{
+      "type":"string",
+      "max":50,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9_]+$"
+    },
+    "AnalyticsDashboardTemplateVersion":{
+      "type":"integer",
+      "min":1
+    },
+    "AnalyticsDashboardType":{
+      "type":"string",
+      "enum":[
+        "CUSTOMER_MANAGED",
+        "AWS_MANAGED"
+      ]
+    },
+    "AnalyticsDashboardWidget":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"AnalyticsWidgetId"},
+        "Name":{"shape":"AnalyticsWidgetName"},
+        "Description":{"shape":"AnalyticsWidgetDescription"},
+        "Presentation":{"shape":"AnalyticsWidgetPresentation"},
+        "FilterOptions":{"shape":"AnalyticsFilterOptionList"},
+        "MetricConfiguration":{"shape":"AnalyticsDashboardMetricConfiguration"},
+        "TemplateType":{"shape":"AnalyticsWidgetTemplateType"},
+        "TemplateVersion":{
+          "shape":"AnalyticsWidgetTemplateVersion",
+          "box":true
+        },
+        "RefId":{"shape":"AnalyticsWidgetRefId"},
+        "Overrides":{"shape":"AnalyticsWidgetOverrides"}
+      }
+    },
+    "AnalyticsDashboardWidgetList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsDashboardWidget"},
+      "max":11,
+      "min":1
+    },
     "AnalyticsDataAssociationResult":{
       "type":"structure",
       "members":{
@@ -7314,6 +7739,20 @@
       "type":"list",
       "member":{"shape":"AnalyticsDataAssociationResult"}
     },
+    "AnalyticsDataSegment":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"AnalyticsSegmentId"},
+        "TimeRange":{"shape":"AnalyticsTimeRangeSegment"},
+        "Filters":{"shape":"AnalyticsFilterSearchCriteria"}
+      }
+    },
+    "AnalyticsDataSegmentList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsDataSegment"},
+      "max":2,
+      "min":0
+    },
     "AnalyticsDataSetsResult":{
       "type":"structure",
       "members":{
@@ -7324,6 +7763,104 @@
     "AnalyticsDataSetsResults":{
       "type":"list",
       "member":{"shape":"AnalyticsDataSetsResult"}
+    },
+    "AnalyticsFilterKeyType":{
+      "type":"string",
+      "max":25,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9\\_\\-]+$"
+    },
+    "AnalyticsFilterOption":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"String"}
+      }
+    },
+    "AnalyticsFilterOptionList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsFilterOption"},
+      "max":100,
+      "min":0
+    },
+    "AnalyticsFilterSearchCriteria":{
+      "type":"structure",
+      "members":{
+        "OrConditions":{"shape":"AnalyticsFilterSearchCriteriaList"},
+        "AndConditions":{"shape":"AnalyticsFilterSearchCriteriaList"},
+        "NumberCondition":{"shape":"AnalyticsNumberFilterCondition"},
+        "StringCondition":{"shape":"AnalyticsStringFilterCondition"},
+        "BooleanCondition":{"shape":"AnalyticsBooleanFilterCondition"},
+        "MetricCondition":{"shape":"AnalyticsMetricFilterCondition"},
+        "TagCondition":{"shape":"AnalyticsTagFilterCondition"}
+      }
+    },
+    "AnalyticsFilterSearchCriteriaList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsFilterSearchCriteria"},
+      "max":100,
+      "min":0
+    },
+    "AnalyticsMetricConditionComparison":{
+      "type":"string",
+      "enum":[
+        "LESSER",
+        "LESSER_OR_EQUAL",
+        "GREATER",
+        "GREATER_OR_EQUAL",
+        "EQUAL",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "AnalyticsMetricConfigurationOverrides":{
+      "type":"structure",
+      "members":{
+        "SortOrder":{"shape":"AnalyticsWidgetSortOrder"},
+        "Filters":{"shape":"AnalyticsFilterSearchCriteria"}
+      }
+    },
+    "AnalyticsMetricDefinition":{
+      "type":"structure",
+      "members":{
+        "MetricId":{"shape":"MetricId"},
+        "MetricExpression":{"shape":"MetricExpression"},
+        "MetricExpressionComponents":{"shape":"AnalyticsMetricExpressionComponentsList"},
+        "SegmentId":{"shape":"AnalyticsSegmentId"},
+        "Alias":{"shape":"MetricAlias"},
+        "MetricFilters":{"shape":"MetricFiltersV2List"},
+        "Thresholds":{"shape":"MetricThresholdList"}
+      }
+    },
+    "AnalyticsMetricExpressionComponent":{
+      "type":"structure",
+      "members":{
+        "MetricId":{"shape":"MetricId"},
+        "SegmentId":{"shape":"AnalyticsSegmentId"},
+        "Alias":{"shape":"MetricAlias"},
+        "Thresholds":{"shape":"MetricThresholdList"},
+        "MetricFilters":{"shape":"MetricFiltersV2List"},
+        "DropLastGrouping":{
+          "shape":"Boolean",
+          "box":true
+        }
+      }
+    },
+    "AnalyticsMetricExpressionComponentsList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsMetricExpressionComponent"},
+      "max":5,
+      "min":0
+    },
+    "AnalyticsMetricFilterCondition":{
+      "type":"structure",
+      "required":[
+        "MetricAlias",
+        "Comparison"
+      ],
+      "members":{
+        "MetricAlias":{"shape":"MetricAlias"},
+        "Comparison":{"shape":"AnalyticsMetricConditionComparison"},
+        "Values":{"shape":"AnalyticsWidgetDoubleList"}
+      }
     },
     "AnalyticsMode":{
       "type":"string",
@@ -7337,6 +7874,343 @@
     "AnalyticsModes":{
       "type":"list",
       "member":{"shape":"AnalyticsMode"}
+    },
+    "AnalyticsNumberConditionComparison":{
+      "type":"string",
+      "enum":[
+        "LESSER",
+        "LESSER_OR_EQUAL",
+        "GREATER",
+        "GREATER_OR_EQUAL",
+        "BETWEEN",
+        "EQUAL"
+      ]
+    },
+    "AnalyticsNumberFilterCondition":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Comparison",
+        "Values"
+      ],
+      "members":{
+        "Key":{"shape":"String"},
+        "Comparison":{"shape":"AnalyticsNumberConditionComparison"},
+        "Values":{"shape":"AnalyticsWidgetDoubleList"},
+        "FilterKeyType":{"shape":"AnalyticsFilterKeyType"},
+        "Unit":{"shape":"AnalyticsWidgetUnit"}
+      }
+    },
+    "AnalyticsSegmentId":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"^[a-zA-Z_][a-zA-Z0-9_]*$"
+    },
+    "AnalyticsStringConditionComparison":{
+      "type":"string",
+      "enum":[
+        "MATCHES_ANY",
+        "NOT_EXISTS"
+      ]
+    },
+    "AnalyticsStringFilterCondition":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Comparison"
+      ],
+      "members":{
+        "Key":{"shape":"String"},
+        "Comparison":{"shape":"AnalyticsStringConditionComparison"},
+        "Values":{"shape":"AnalyticsWidgetStringList"},
+        "FilterKeyType":{"shape":"AnalyticsFilterKeyType"}
+      }
+    },
+    "AnalyticsTagFilterCondition":{
+      "type":"structure",
+      "required":["ResourceType"],
+      "members":{
+        "ResourceType":{"shape":"String"},
+        "Values":{"shape":"AnalyticsTagFilterValueList"}
+      }
+    },
+    "AnalyticsTagFilterValue":{
+      "type":"structure",
+      "required":[
+        "Key",
+        "Value"
+      ],
+      "members":{
+        "Key":{"shape":"String"},
+        "Value":{"shape":"String"}
+      }
+    },
+    "AnalyticsTagFilterValueList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsTagFilterValue"}
+    },
+    "AnalyticsTimeRangeSegment":{
+      "type":"structure",
+      "required":["Start"],
+      "members":{
+        "Start":{"shape":"AnalyticsWidgetTimeRangeValue"},
+        "End":{"shape":"AnalyticsWidgetTimeRangeValue"},
+        "Timezone":{"shape":"AnalyticsWidgetTimezone"}
+      }
+    },
+    "AnalyticsWidgetCategory":{
+      "type":"string",
+      "max":25,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9\\_\\-]+$"
+    },
+    "AnalyticsWidgetDefaultResourceType":{
+      "type":"string",
+      "max":25,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9\\_\\-]+$"
+    },
+    "AnalyticsWidgetDefinition":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "Id",
+        "Name",
+        "Status",
+        "Type",
+        "Presentation",
+        "MetricConfiguration"
+      ],
+      "members":{
+        "Arn":{"shape":"ARN"},
+        "Id":{"shape":"AnalyticsWidgetId"},
+        "Name":{"shape":"AnalyticsWidgetName"},
+        "Description":{"shape":"AnalyticsWidgetDescription"},
+        "Status":{"shape":"AnalyticsWidgetStatus"},
+        "Type":{"shape":"AnalyticsWidgetType"},
+        "Category":{"shape":"AnalyticsWidgetCategory"},
+        "Presentation":{"shape":"AnalyticsWidgetPresentation"},
+        "MetricConfiguration":{"shape":"AnalyticsWidgetMetricConfiguration"},
+        "CreatedTime":{"shape":"Timestamp"},
+        "CreatedUser":{"shape":"CreatedByInfo"},
+        "LastModifiedRegion":{"shape":"RegionName"},
+        "LastModifiedTime":{"shape":"Timestamp"},
+        "LastModifiedUser":{"shape":"CreatedByInfo"},
+        "TemplateType":{"shape":"AnalyticsWidgetTemplateType"},
+        "TemplateVersion":{"shape":"AnalyticsWidgetTemplateVersion"},
+        "Tags":{"shape":"TagMap"}
+      }
+    },
+    "AnalyticsWidgetDefinitionList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsWidgetDefinition"}
+    },
+    "AnalyticsWidgetDescription":{
+      "type":"string",
+      "max":500,
+      "min":0
+    },
+    "AnalyticsWidgetDoubleList":{
+      "type":"list",
+      "member":{"shape":"Double"},
+      "max":100,
+      "min":1
+    },
+    "AnalyticsWidgetGrouping":{
+      "type":"structure",
+      "members":{
+        "Id":{"shape":"String"},
+        "DisplayProperties":{"shape":"AnalyticsWidgetGroupingDisplayProperties"}
+      }
+    },
+    "AnalyticsWidgetGroupingDisplayProperties":{
+      "type":"string",
+      "max":10000,
+      "min":1
+    },
+    "AnalyticsWidgetGroupingList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsWidgetGrouping"},
+      "max":5,
+      "min":0
+    },
+    "AnalyticsWidgetId":{
+      "type":"string",
+      "max":150,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9\\_\\-]+$"
+    },
+    "AnalyticsWidgetMetric":{
+      "type":"structure",
+      "required":["MetricDefinition"],
+      "members":{
+        "MetricDefinition":{"shape":"AnalyticsMetricDefinition"},
+        "DisplayProperties":{"shape":"AnalyticsWidgetMetricDisplayProperties"},
+        "Overrides":{"shape":"AnalyticsWidgetMetricOverrides"},
+        "Visibility":{"shape":"AnalyticsWidgetMetricVisibility"}
+      }
+    },
+    "AnalyticsWidgetMetricConfiguration":{
+      "type":"structure",
+      "required":["Metrics"],
+      "members":{
+        "Metrics":{"shape":"AnalyticsWidgetMetricList"},
+        "DataSegments":{"shape":"AnalyticsDataSegmentList"},
+        "Groupings":{"shape":"AnalyticsWidgetGroupingList"},
+        "SortOrder":{"shape":"AnalyticsWidgetSortOrder"},
+        "Filters":{"shape":"AnalyticsFilterSearchCriteria"},
+        "DefaultResourceType":{"shape":"AnalyticsWidgetDefaultResourceType"}
+      }
+    },
+    "AnalyticsWidgetMetricDisplayProperties":{
+      "type":"string",
+      "max":10000,
+      "min":1
+    },
+    "AnalyticsWidgetMetricList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsWidgetMetric"},
+      "max":40,
+      "min":1
+    },
+    "AnalyticsWidgetMetricOverrides":{
+      "type":"structure",
+      "members":{
+        "Name":{"shape":"AnalyticsWidgetName"}
+      }
+    },
+    "AnalyticsWidgetMetricVisibility":{
+      "type":"string",
+      "max":25,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9\\_\\-]+$"
+    },
+    "AnalyticsWidgetName":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "AnalyticsWidgetOverrides":{
+      "type":"string",
+      "max":10000,
+      "min":1
+    },
+    "AnalyticsWidgetPresentation":{
+      "type":"string",
+      "max":10000,
+      "min":1
+    },
+    "AnalyticsWidgetRefId":{
+      "type":"string",
+      "max":150,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9\\_\\-:/$]+$"
+    },
+    "AnalyticsWidgetSearchCriteria":{
+      "type":"structure",
+      "members":{
+        "OrConditions":{"shape":"AnalyticsWidgetSearchCriteriaList"},
+        "AndConditions":{"shape":"AnalyticsWidgetSearchCriteriaList"},
+        "StringCondition":{"shape":"StringCondition"},
+        "DateTimeCondition":{"shape":"DateTimeCondition"}
+      }
+    },
+    "AnalyticsWidgetSearchCriteriaList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsWidgetSearchCriteria"}
+    },
+    "AnalyticsWidgetSearchFilter":{
+      "type":"structure",
+      "members":{
+        "TagFilter":{"shape":"ControlPlaneTagFilter"}
+      }
+    },
+    "AnalyticsWidgetSortDirection":{
+      "type":"string",
+      "enum":[
+        "ASC",
+        "DESC"
+      ]
+    },
+    "AnalyticsWidgetSortOrder":{
+      "type":"structure",
+      "members":{
+        "MetricAlias":{"shape":"MetricAlias"},
+        "Direction":{"shape":"AnalyticsWidgetSortDirection"}
+      }
+    },
+    "AnalyticsWidgetStatus":{
+      "type":"string",
+      "enum":[
+        "PUBLISHED",
+        "SAVED"
+      ]
+    },
+    "AnalyticsWidgetStringList":{
+      "type":"list",
+      "member":{"shape":"String"},
+      "max":100,
+      "min":1
+    },
+    "AnalyticsWidgetSummary":{
+      "type":"structure",
+      "required":[
+        "Arn",
+        "Id",
+        "Name",
+        "Status",
+        "Type"
+      ],
+      "members":{
+        "Arn":{"shape":"ARN"},
+        "Id":{"shape":"AnalyticsWidgetId"},
+        "Name":{"shape":"AnalyticsWidgetName"},
+        "Status":{"shape":"AnalyticsWidgetStatus"},
+        "Type":{"shape":"AnalyticsWidgetType"},
+        "LastModifiedRegion":{"shape":"RegionName"},
+        "LastModifiedTime":{"shape":"Timestamp"}
+      }
+    },
+    "AnalyticsWidgetSummaryList":{
+      "type":"list",
+      "member":{"shape":"AnalyticsWidgetSummary"}
+    },
+    "AnalyticsWidgetTemplateType":{
+      "type":"string",
+      "max":50,
+      "min":1,
+      "pattern":"^[a-zA-Z0-9_]+$"
+    },
+    "AnalyticsWidgetTemplateVersion":{
+      "type":"integer",
+      "min":1
+    },
+    "AnalyticsWidgetTimeRangeValue":{
+      "type":"string",
+      "max":25,
+      "min":1
+    },
+    "AnalyticsWidgetTimezone":{
+      "type":"string",
+      "max":50,
+      "min":1
+    },
+    "AnalyticsWidgetType":{
+      "type":"string",
+      "enum":[
+        "CUSTOMER_MANAGED",
+        "AWS_MANAGED"
+      ]
+    },
+    "AnalyticsWidgetUnit":{
+      "type":"string",
+      "enum":[
+        "SECONDS",
+        "MINUTES",
+        "HOURS",
+        "DAYS"
+      ]
     },
     "AnswerMachineDetectionConfig":{
       "type":"structure",
@@ -10069,6 +10943,96 @@
         "AgentStatusId":{"shape":"AgentStatusId"}
       }
     },
+    "CreateAnalyticsDashboardRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "Name",
+        "Status"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "Name":{"shape":"AnalyticsDashboardName"},
+        "Description":{"shape":"AnalyticsDashboardDescription"},
+        "Status":{"shape":"AnalyticsDashboardStatus"},
+        "OwnerId":{
+          "shape":"AnalyticsDashboardOwnerId",
+          "box":true
+        },
+        "DataSegments":{"shape":"AnalyticsDataSegmentList"},
+        "Filters":{"shape":"AnalyticsFilterSearchCriteria"},
+        "FilterOptions":{"shape":"AnalyticsFilterOptionList"},
+        "TemplateType":{"shape":"AnalyticsDashboardTemplateType"},
+        "TemplateVersion":{
+          "shape":"AnalyticsDashboardTemplateVersion",
+          "box":true
+        },
+        "Tags":{"shape":"TagMap"},
+        "Widgets":{"shape":"AnalyticsDashboardWidgetList"},
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateAnalyticsDashboardResponse":{
+      "type":"structure",
+      "required":[
+        "DashboardArn",
+        "DashboardId"
+      ],
+      "members":{
+        "DashboardArn":{"shape":"ARN"},
+        "DashboardId":{"shape":"AnalyticsDashboardId"}
+      }
+    },
+    "CreateAnalyticsWidgetRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "Name",
+        "Status",
+        "Presentation",
+        "MetricConfiguration"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "Name":{"shape":"AnalyticsWidgetName"},
+        "Description":{"shape":"AnalyticsWidgetDescription"},
+        "Status":{"shape":"AnalyticsWidgetStatus"},
+        "Presentation":{"shape":"AnalyticsWidgetPresentation"},
+        "MetricConfiguration":{"shape":"AnalyticsWidgetMetricConfiguration"},
+        "Tags":{"shape":"TagMap"},
+        "TemplateType":{"shape":"AnalyticsWidgetTemplateType"},
+        "TemplateVersion":{
+          "shape":"AnalyticsWidgetTemplateVersion",
+          "box":true
+        },
+        "ClientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreateAnalyticsWidgetResponse":{
+      "type":"structure",
+      "required":[
+        "WidgetArn",
+        "WidgetId"
+      ],
+      "members":{
+        "WidgetArn":{"shape":"ARN"},
+        "WidgetId":{"shape":"AnalyticsWidgetId"}
+      }
+    },
     "CreateAttachedFileRequest":{
       "type":"structure",
       "required":[
@@ -11951,6 +12915,52 @@
       "type":"structure",
       "members":{}
     },
+    "DeleteAnalyticsDashboardRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "DashboardId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "DashboardId":{
+          "shape":"AnalyticsDashboardId",
+          "location":"uri",
+          "locationName":"DashboardId"
+        }
+      }
+    },
+    "DeleteAnalyticsDashboardResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "DeleteAnalyticsWidgetRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "WidgetId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "WidgetId":{
+          "shape":"AnalyticsWidgetId",
+          "location":"uri",
+          "locationName":"WidgetId"
+        }
+      }
+    },
+    "DeleteAnalyticsWidgetResponse":{
+      "type":"structure",
+      "members":{}
+    },
     "DeleteAttachedFileRequest":{
       "type":"structure",
       "required":[
@@ -12936,6 +13946,58 @@
       "type":"structure",
       "members":{
         "AgentStatus":{"shape":"AgentStatus"}
+      }
+    },
+    "DescribeAnalyticsDashboardRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "DashboardId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "DashboardId":{
+          "shape":"AnalyticsDashboardId",
+          "location":"uri",
+          "locationName":"DashboardId"
+        }
+      }
+    },
+    "DescribeAnalyticsDashboardResponse":{
+      "type":"structure",
+      "required":["Dashboard"],
+      "members":{
+        "Dashboard":{"shape":"AnalyticsDashboardDefinition"}
+      }
+    },
+    "DescribeAnalyticsWidgetRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "WidgetId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "WidgetId":{
+          "shape":"AnalyticsWidgetId",
+          "location":"uri",
+          "locationName":"WidgetId"
+        }
+      }
+    },
+    "DescribeAnalyticsWidgetResponse":{
+      "type":"structure",
+      "required":["Widget"],
+      "members":{
+        "Widget":{"shape":"AnalyticsWidgetDefinition"}
       }
     },
     "DescribeAttachedFilesConfigurationRequest":{
@@ -18292,6 +19354,41 @@
         "AgentStatusSummaryList":{"shape":"AgentStatusSummaryList"}
       }
     },
+    "ListAnalyticsDashboardsRequest":{
+      "type":"structure",
+      "required":["InstanceId"],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "Type":{
+          "shape":"AnalyticsDashboardType",
+          "location":"querystring",
+          "locationName":"type"
+        },
+        "MaxResults":{
+          "shape":"MaxResult100",
+          "box":true,
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListAnalyticsDashboardsResponse":{
+      "type":"structure",
+      "required":["DashboardSummaryList"],
+      "members":{
+        "DashboardSummaryList":{"shape":"AnalyticsDashboardSummaryList"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
     "ListAnalyticsDataAssociationsRequest":{
       "type":"structure",
       "required":["InstanceId"],
@@ -18350,6 +19447,41 @@
       "type":"structure",
       "members":{
         "Results":{"shape":"AnalyticsDataSetsResults"},
+        "NextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListAnalyticsWidgetsRequest":{
+      "type":"structure",
+      "required":["InstanceId"],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "Type":{
+          "shape":"AnalyticsWidgetType",
+          "location":"querystring",
+          "locationName":"type"
+        },
+        "MaxResults":{
+          "shape":"MaxResult100",
+          "box":true,
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "NextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListAnalyticsWidgetsResponse":{
+      "type":"structure",
+      "required":["WidgetSummaryList"],
+      "members":{
+        "WidgetSummaryList":{"shape":"AnalyticsWidgetSummaryList"},
         "NextToken":{"shape":"NextToken"}
       }
     },
@@ -21036,6 +22168,12 @@
       "max":2000,
       "min":1
     },
+    "MetricAlias":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"^[a-zA-Z_][a-zA-Z0-9_]*$"
+    },
     "MetricCalculation":{
       "type":"structure",
       "required":[
@@ -21121,6 +22259,11 @@
       "type":"string",
       "max":500,
       "min":0
+    },
+    "MetricExpression":{
+      "type":"string",
+      "max":1024,
+      "min":1
     },
     "MetricFilter":{
       "type":"structure",
@@ -21302,6 +22445,32 @@
     "MetricSummaryList":{
       "type":"list",
       "member":{"shape":"MetricSummary"}
+    },
+    "MetricThreshold":{
+      "type":"structure",
+      "required":[
+        "Comparison",
+        "ThresholdValue"
+      ],
+      "members":{
+        "Comparison":{"shape":"MetricThresholdComparison"},
+        "ThresholdValue":{"shape":"ThresholdValue"},
+        "Unit":{"shape":"AnalyticsWidgetUnit"}
+      }
+    },
+    "MetricThresholdComparison":{
+      "type":"string",
+      "enum":[
+        "LESSER",
+        "LESSER_OR_EQUAL",
+        "GREATER"
+      ]
+    },
+    "MetricThresholdList":{
+      "type":"list",
+      "member":{"shape":"MetricThreshold"},
+      "max":1,
+      "min":0
     },
     "MetricType":{
       "type":"string",
@@ -24752,6 +25921,52 @@
         "ApproximateTotalCount":{"shape":"ApproximateTotalCount"}
       }
     },
+    "SearchAnalyticsDashboardsRequest":{
+      "type":"structure",
+      "required":["InstanceId"],
+      "members":{
+        "InstanceId":{"shape":"InstanceId"},
+        "NextToken":{"shape":"NextToken"},
+        "MaxResults":{
+          "shape":"MaxResult100",
+          "box":true
+        },
+        "SearchFilter":{"shape":"AnalyticsDashboardSearchFilter"},
+        "SearchCriteria":{"shape":"AnalyticsDashboardSearchCriteria"}
+      }
+    },
+    "SearchAnalyticsDashboardsResponse":{
+      "type":"structure",
+      "required":["Dashboards"],
+      "members":{
+        "Dashboards":{"shape":"AnalyticsDashboardDefinitionList"},
+        "NextToken":{"shape":"NextToken"},
+        "ApproximateTotalCount":{"shape":"ApproximateTotalCount"}
+      }
+    },
+    "SearchAnalyticsWidgetsRequest":{
+      "type":"structure",
+      "required":["InstanceId"],
+      "members":{
+        "InstanceId":{"shape":"InstanceId"},
+        "NextToken":{"shape":"NextToken"},
+        "MaxResults":{
+          "shape":"MaxResult100",
+          "box":true
+        },
+        "SearchFilter":{"shape":"AnalyticsWidgetSearchFilter"},
+        "SearchCriteria":{"shape":"AnalyticsWidgetSearchCriteria"}
+      }
+    },
+    "SearchAnalyticsWidgetsResponse":{
+      "type":"structure",
+      "required":["Widgets"],
+      "members":{
+        "Widgets":{"shape":"AnalyticsWidgetDefinitionList"},
+        "NextToken":{"shape":"NextToken"},
+        "ApproximateTotalCount":{"shape":"ApproximateTotalCount"}
+      }
+    },
     "SearchAvailablePhoneNumbersRequest":{
       "type":"structure",
       "required":[
@@ -25956,7 +27171,7 @@
     "SlaFieldValueUnionList":{
       "type":"list",
       "member":{"shape":"FieldValueUnion"},
-      "max":1
+      "max":50
     },
     "SlaName":{
       "type":"string",
@@ -27666,6 +28881,124 @@
         },
         "ResetOrderNumber":{"shape":"Boolean"}
       }
+    },
+    "UpdateAnalyticsDashboardContentRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "DashboardId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "DashboardId":{
+          "shape":"AnalyticsDashboardId",
+          "location":"uri",
+          "locationName":"DashboardId"
+        },
+        "DataSegments":{"shape":"AnalyticsDataSegmentList"},
+        "Filters":{"shape":"AnalyticsFilterSearchCriteria"},
+        "FilterOptions":{"shape":"AnalyticsFilterOptionList"},
+        "TemplateType":{"shape":"AnalyticsDashboardTemplateType"},
+        "TemplateVersion":{
+          "shape":"AnalyticsDashboardTemplateVersion",
+          "box":true
+        },
+        "Widgets":{"shape":"AnalyticsDashboardWidgetList"}
+      }
+    },
+    "UpdateAnalyticsDashboardContentResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "UpdateAnalyticsDashboardMetadataRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "DashboardId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "DashboardId":{
+          "shape":"AnalyticsDashboardId",
+          "location":"uri",
+          "locationName":"DashboardId"
+        },
+        "Name":{"shape":"AnalyticsDashboardName"},
+        "Description":{"shape":"AnalyticsDashboardDescription"},
+        "Status":{"shape":"AnalyticsDashboardStatus"},
+        "OwnerId":{
+          "shape":"AnalyticsDashboardOwnerId",
+          "box":true
+        }
+      }
+    },
+    "UpdateAnalyticsDashboardMetadataResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "UpdateAnalyticsWidgetContentRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "WidgetId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "WidgetId":{
+          "shape":"AnalyticsWidgetId",
+          "location":"uri",
+          "locationName":"WidgetId"
+        },
+        "Presentation":{"shape":"AnalyticsWidgetPresentation"},
+        "MetricConfiguration":{"shape":"AnalyticsWidgetMetricConfiguration"},
+        "TemplateType":{"shape":"AnalyticsWidgetTemplateType"},
+        "TemplateVersion":{
+          "shape":"AnalyticsWidgetTemplateVersion",
+          "box":true
+        }
+      }
+    },
+    "UpdateAnalyticsWidgetContentResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "UpdateAnalyticsWidgetMetadataRequest":{
+      "type":"structure",
+      "required":[
+        "InstanceId",
+        "WidgetId"
+      ],
+      "members":{
+        "InstanceId":{
+          "shape":"InstanceId",
+          "location":"uri",
+          "locationName":"InstanceId"
+        },
+        "WidgetId":{
+          "shape":"AnalyticsWidgetId",
+          "location":"uri",
+          "locationName":"WidgetId"
+        },
+        "Name":{"shape":"AnalyticsWidgetName"},
+        "Description":{"shape":"AnalyticsWidgetDescription"},
+        "Status":{"shape":"AnalyticsWidgetStatus"}
+      }
+    },
+    "UpdateAnalyticsWidgetMetadataResponse":{
+      "type":"structure",
+      "members":{}
     },
     "UpdateAttachedFilesConfigurationRequest":{
       "type":"structure",

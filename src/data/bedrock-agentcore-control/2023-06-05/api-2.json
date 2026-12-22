@@ -585,6 +585,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "idempotent":true
     },
     "CreateRegistryRecord":{
@@ -605,6 +608,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "idempotent":true
     },
     "CreateWorkloadIdentity":{
@@ -1138,6 +1144,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "idempotent":true
     },
     "DeleteRegistryRecord":{
@@ -1157,6 +1166,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "idempotent":true
     },
     "DeleteResourcePolicy":{
@@ -1778,6 +1790,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "readonly":true
     },
     "GetRegistryRecord":{
@@ -1797,6 +1812,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "readonly":true
     },
     "GetResourcePolicy":{
@@ -2522,6 +2540,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "readonly":true
     },
     "ListRegistryRecords":{
@@ -2541,6 +2562,9 @@
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
       ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30",
       "readonly":true
     },
     "ListTagsForResource":{
@@ -2691,7 +2715,10 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30"
     },
     "SynchronizeGatewayTargets":{
       "name":"SynchronizeGatewayTargets",
@@ -3247,7 +3274,10 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30"
     },
     "UpdateRegistryRecord":{
       "name":"UpdateRegistryRecord",
@@ -3265,7 +3295,10 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30"
     },
     "UpdateRegistryRecordStatus":{
       "name":"UpdateRegistryRecordStatus",
@@ -3283,7 +3316,10 @@
         {"shape":"ResourceNotFoundException"},
         {"shape":"ThrottlingException"},
         {"shape":"InternalServerException"}
-      ]
+      ],
+      "deprecated":true,
+      "deprecatedMessage":"Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.",
+      "deprecatedSince":"2026-10-30"
     },
     "UpdateWorkloadIdentity":{
       "name":"UpdateWorkloadIdentity",

@@ -1391,7 +1391,10 @@
         "ECC_NIST_EDWARDS25519",
         "ML_KEM_512",
         "ML_KEM_768",
-        "ML_KEM_1024"
+        "ML_KEM_1024",
+        "ML_DSA_44",
+        "ML_DSA_65",
+        "ML_DSA_87"
       ]
     },
     "DataKeySpec":{
@@ -2499,7 +2502,8 @@
       "enum":[
         "RAW",
         "DIGEST",
-        "EXTERNAL_MU"
+        "EXTERNAL_MU",
+        "PRE_HASH"
       ]
     },
     "MultiRegionConfiguration":{

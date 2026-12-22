@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\` - Adds native types to closures and arrow functions.
+* `Aws\` - Uses null coalescing in place of isset() ternaries on array keys and variables.
+* `Aws\` - Remove docblock tags that duplicate native types.
+* `Aws\DSQL` - Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses.
+* `Aws\Connect` - Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows.
+* `Aws\MPA` - Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers.
+* `Aws\BedrockAgentCore` - Deprecates the legacy Amazon Bedrock AgentCore Registry SearchRegistryRecords operation, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* `Aws\BedrockAgentCoreControl` - Deprecates the legacy Amazon Bedrock AgentCore Registry operations for registries and registry records, which reached end of support on 2026-10-30. Use AWS Agent Registry instead.
+* `Aws\KMS` - This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS. ML-DSA, as specified in NIST FIPS 204, is a post-quantum digital signature algorithm.
+* `Aws\EC2` - Add nlb to IpamPolicyResourceType.
+* `Aws\Account` - This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled.
+* `Aws\S3` - Fixed the XML element names of the `SSE-KMS` and `SSE-S3` encryption members in S3 and S3 Control, for example in `PutBucketInventoryConfiguration` and `CreateJob`: requests wrote them as `SSEKMS` and `SSES3`, and responses did not read them.
+
 ## 3.415.4 - 2026-12-21
 
 * `Aws\Api` - RestXmlSerializer no longer turns literal "\r" and "\n" sequences in request values into carriage return and line feed characters. Line break characters in values (CR, LF, NEL and U+2028) are now written as numeric character references. Values that relied on a literal `\n` or `\r` being sent as a line break will now be sent as written.

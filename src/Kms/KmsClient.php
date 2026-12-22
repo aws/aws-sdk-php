@@ -292,7 +292,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result generateDataKeyPair(array{
  *     EncryptionContext?: array<string, string>,
  *     KeyId?: string,
- *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
+ *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_DSA_44'|'ML_DSA_65'|'ML_DSA_87'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
  *     GrantTokens?: list<string>,
  *     Recipient?: array{
  *         KeyEncryptionAlgorithm?: 'RSAES_OAEP_SHA_256',
@@ -306,7 +306,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise generateDataKeyPairAsync(array{
  *     EncryptionContext?: array<string, string>,
  *     KeyId?: string,
- *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
+ *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_DSA_44'|'ML_DSA_65'|'ML_DSA_87'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
  *     GrantTokens?: list<string>,
  *     Recipient?: array{
  *         KeyEncryptionAlgorithm?: 'RSAES_OAEP_SHA_256',
@@ -320,7 +320,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result generateDataKeyPairWithoutPlaintext(array{
  *     EncryptionContext?: array<string, string>,
  *     KeyId?: string,
- *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
+ *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_DSA_44'|'ML_DSA_65'|'ML_DSA_87'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
  *     GrantTokens?: list<string>,
  *     DryRun?: bool,
  *     ...,
@@ -329,7 +329,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise generateDataKeyPairWithoutPlaintextAsync(array{
  *     EncryptionContext?: array<string, string>,
  *     KeyId?: string,
- *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
+ *     KeyPairSpec?: 'ECC_NIST_EDWARDS25519'|'ECC_NIST_P256'|'ECC_NIST_P384'|'ECC_NIST_P521'|'ECC_SECG_P256K1'|'ML_DSA_44'|'ML_DSA_65'|'ML_DSA_87'|'ML_KEM_1024'|'ML_KEM_512'|'ML_KEM_768'|'RSA_2048'|'RSA_3072'|'RSA_4096'|'SM2',
  *     GrantTokens?: list<string>,
  *     DryRun?: bool,
  *     ...,
@@ -576,7 +576,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result sign(array{
  *     KeyId?: string,
  *     Message?: string|resource|\Psr\Http\Message\StreamInterface,
- *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'RAW',
+ *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'PRE_HASH'|'RAW',
  *     GrantTokens?: list<string>,
  *     SigningAlgorithm?: 'ECDSA_SHA_256'|'ECDSA_SHA_384'|'ECDSA_SHA_512'|'ED25519_PH_SHA_512'|'ED25519_SHA_512'|'ML_DSA_SHAKE_256'|'RSASSA_PKCS1_V1_5_SHA_256'|'RSASSA_PKCS1_V1_5_SHA_384'|'RSASSA_PKCS1_V1_5_SHA_512'|'RSASSA_PSS_SHA_256'|'RSASSA_PSS_SHA_384'|'RSASSA_PSS_SHA_512'|'SM2DSA',
  *     DryRun?: bool,
@@ -586,7 +586,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise signAsync(array{
  *     KeyId?: string,
  *     Message?: string|resource|\Psr\Http\Message\StreamInterface,
- *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'RAW',
+ *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'PRE_HASH'|'RAW',
  *     GrantTokens?: list<string>,
  *     SigningAlgorithm?: 'ECDSA_SHA_256'|'ECDSA_SHA_384'|'ECDSA_SHA_512'|'ED25519_PH_SHA_512'|'ED25519_SHA_512'|'ML_DSA_SHAKE_256'|'RSASSA_PKCS1_V1_5_SHA_256'|'RSASSA_PKCS1_V1_5_SHA_384'|'RSASSA_PKCS1_V1_5_SHA_512'|'RSASSA_PSS_SHA_256'|'RSASSA_PSS_SHA_384'|'RSASSA_PSS_SHA_512'|'SM2DSA',
  *     DryRun?: bool,
@@ -644,7 +644,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result verify(array{
  *     KeyId?: string,
  *     Message?: string|resource|\Psr\Http\Message\StreamInterface,
- *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'RAW',
+ *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'PRE_HASH'|'RAW',
  *     Signature?: string|resource|\Psr\Http\Message\StreamInterface,
  *     SigningAlgorithm?: 'ECDSA_SHA_256'|'ECDSA_SHA_384'|'ECDSA_SHA_512'|'ED25519_PH_SHA_512'|'ED25519_SHA_512'|'ML_DSA_SHAKE_256'|'RSASSA_PKCS1_V1_5_SHA_256'|'RSASSA_PKCS1_V1_5_SHA_384'|'RSASSA_PKCS1_V1_5_SHA_512'|'RSASSA_PSS_SHA_256'|'RSASSA_PSS_SHA_384'|'RSASSA_PSS_SHA_512'|'SM2DSA',
  *     GrantTokens?: list<string>,
@@ -655,7 +655,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise verifyAsync(array{
  *     KeyId?: string,
  *     Message?: string|resource|\Psr\Http\Message\StreamInterface,
- *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'RAW',
+ *     MessageType?: 'DIGEST'|'EXTERNAL_MU'|'PRE_HASH'|'RAW',
  *     Signature?: string|resource|\Psr\Http\Message\StreamInterface,
  *     SigningAlgorithm?: 'ECDSA_SHA_256'|'ECDSA_SHA_384'|'ECDSA_SHA_512'|'ED25519_PH_SHA_512'|'ED25519_SHA_512'|'ML_DSA_SHAKE_256'|'RSASSA_PKCS1_V1_5_SHA_256'|'RSASSA_PKCS1_V1_5_SHA_384'|'RSASSA_PKCS1_V1_5_SHA_512'|'RSASSA_PSS_SHA_256'|'RSASSA_PSS_SHA_384'|'RSASSA_PSS_SHA_512'|'SM2DSA',
  *     GrantTokens?: list<string>,

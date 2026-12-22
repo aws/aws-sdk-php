@@ -514,6 +514,7 @@
         "UPDATE_FAILED_APPROVAL",
         "UPDATE_FAILED_ACTIVATION",
         "UPDATE_FAILED_VALIDATION",
+        "DELETE_PENDING_LOCKING",
         "DELETE_PENDING_APPROVAL",
         "DELETE_FAILED_APPROVAL",
         "DELETE_FAILED_VALIDATION"
@@ -643,6 +644,18 @@
       "type":"structure",
       "members":{}
     },
+    "DeletionFailureDetail":{
+      "type":"structure",
+      "members":{
+        "ServiceName":{"shape":"String"}
+      }
+    },
+    "DeletionFailureDetailsList":{
+      "type":"list",
+      "member":{"shape":"DeletionFailureDetail"},
+      "max":100,
+      "min":0
+    },
     "Description":{
       "type":"string",
       "max":256,
@@ -702,7 +715,8 @@
         "VersionId":{"shape":"String"},
         "Policies":{"shape":"PoliciesReferences"},
         "LastUpdateTime":{"shape":"IsoTimestamp"},
-        "PendingUpdate":{"shape":"PendingUpdate"}
+        "PendingUpdate":{"shape":"PendingUpdate"},
+        "DeletionFailureDetails":{"shape":"DeletionFailureDetailsList"}
       }
     },
     "GetApprovalTeamResponseApprover":{
