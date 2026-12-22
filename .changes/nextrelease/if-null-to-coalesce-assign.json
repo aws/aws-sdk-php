@@ -1,0 +1,7 @@
+[
+    {
+        "type": "enhancement",
+        "category": "",
+        "description": "Uses null coalescing assignment in place of isset() and null checks that set a default, and of assigning a variable its own coalesced value."
+    }
+]
