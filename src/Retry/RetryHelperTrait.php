@@ -19,9 +19,7 @@ trait RetryHelperTrait
 
     private function updateStats($retries, $delay, array &$stats)
     {
-        if (!isset($stats['total_retry_delay'])) {
-            $stats['total_retry_delay'] = 0;
-        }
+        $stats['total_retry_delay'] ??= 0;
 
         $stats['total_retry_delay'] += $delay;
         $stats['retries_attempted'] = $retries;

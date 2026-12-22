@@ -65,9 +65,7 @@ final class DownloadRequest extends AbstractTransferRequest
         $this->source = $source;
         $this->downloadRequestArgs = $downloadRequestArgs;
         $this->config = $config;
-        if ($downloadHandler === null) {
-            $downloadHandler = new StreamDownloadHandler();
-        }
+        $downloadHandler ??= new StreamDownloadHandler();
         $this->downloadHandler = $downloadHandler;
     }
 

@@ -398,14 +398,12 @@ class InstanceProfileProvider
     private function resolveEndpoint(): string
     {
         $endpoint = $this->endpoint;
-        if (is_null($endpoint)) {
-            $endpoint = ConfigurationResolver::resolve(
-                self::CFG_EC2_METADATA_SERVICE_ENDPOINT,
-                $this->getDefaultEndpoint(),
-                'string',
-                $this->config
-            );
-        }
+        $endpoint ??= ConfigurationResolver::resolve(
+            self::CFG_EC2_METADATA_SERVICE_ENDPOINT,
+            $this->getDefaultEndpoint(),
+            'string',
+            $this->config
+        );
 
         if (!$this->isValidEndpoint($endpoint)) {
             throw new CredentialsException('The provided URI "' . $endpoint . '" is invalid, or contains an unsupported host');
@@ -445,14 +443,12 @@ class InstanceProfileProvider
     private function resolveEndpointMode(): string
     {
         $endpointMode = $this->endpointMode;
-        if (is_null($endpointMode)) {
-            $endpointMode = ConfigurationResolver::resolve(
-                self::CFG_EC2_METADATA_SERVICE_ENDPOINT_MODE,
-                    self::ENDPOINT_MODE_IPv4,
-                'string',
-                $this->config
-            );
-        }
+        $endpointMode ??= ConfigurationResolver::resolve(
+            self::CFG_EC2_METADATA_SERVICE_ENDPOINT_MODE,
+            self::ENDPOINT_MODE_IPv4,
+            'string',
+            $this->config
+        );
 
         return $endpointMode;
     }

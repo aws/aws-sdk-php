@@ -47,9 +47,7 @@ class CommandPool implements PromisorInterface
         $commands,
         array $config = []
     ) {
-        if (!isset($config['concurrency'])) {
-            $config['concurrency'] = 25;
-        }
+        $config['concurrency'] ??= 25;
 
         $before = $this->getBefore($config);
         $mapFn = function ($commands) use ($client, $before, $config) {

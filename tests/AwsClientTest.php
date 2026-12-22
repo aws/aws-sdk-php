@@ -945,9 +945,7 @@ EOT
                     : ['waiters' => [], 'version' => 2];
             }
 
-            if (!isset($service['metadata'])) {
-                $service['metadata'] = [];
-            }
+            $service['metadata'] ??= [];
             $service['metadata']['protocol'] = 'query';
             return $service;
         };

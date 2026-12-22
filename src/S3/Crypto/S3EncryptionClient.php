@@ -152,9 +152,7 @@ class S3EncryptionClient extends AbstractCryptoClient
         )->then(
             function ($putObjectContents) use ($strategy, $envelope) {
                 list($bodyStream, $args) = $putObjectContents;
-                if ($strategy === null) {
-                    $strategy = self::getDefaultStrategy();
-                }
+                $strategy ??= self::getDefaultStrategy();
 
                 $updatedArgs = $strategy->save($envelope, $args);
                 $updatedArgs['Body'] = $bodyStream;
@@ -281,12 +279,10 @@ class S3EncryptionClient extends AbstractCryptoClient
                     $strategy,
                     $args
                 ) {
-                    if ($strategy === null) {
-                        $strategy = $this->determineGetObjectStrategy(
-                            $result,
-                            $instructionFileSuffix
-                        );
-                    }
+                    $strategy ??= $this->determineGetObjectStrategy(
+                        $result,
+                        $instructionFileSuffix
+                    );
 
                     $envelope = $strategy->load($args + [
                         'Metadata' => $result['Metadata']

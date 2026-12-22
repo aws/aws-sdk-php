@@ -68,9 +68,7 @@ final class MultipartUploader extends AbstractMultipartUploader
         ?TransferListenerNotifier $listenerNotifier = null,
         ?ResumableUpload $resumableUpload = null,
     ) {
-        if (!isset($config['request_checksum_calculation'])) {
-            $config['request_checksum_calculation'] = S3TransferManagerConfig::DEFAULT_REQUEST_CHECKSUM_CALCULATION;
-        }
+        $config['request_checksum_calculation'] ??= S3TransferManagerConfig::DEFAULT_REQUEST_CHECKSUM_CALCULATION;
 
         $uploadId = null;
         $partsCompleted = [];

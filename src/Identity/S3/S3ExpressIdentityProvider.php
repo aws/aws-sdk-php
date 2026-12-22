@@ -48,9 +48,7 @@ class S3ExpressIdentityProvider
         } else {
             $s3Client = $this->getDefaultClient();
         }
-        if ($credentials === null) {
-            $credentials = $s3Client->getCredentials()->wait();
-        }
+        $credentials ??= $s3Client->getCredentials()->wait();
 
         $bucket = $command['Bucket'];
         $key = $this->getCacheKey($bucket, $credentials);
@@ -59,9 +57,7 @@ class S3ExpressIdentityProvider
                 return Promise\Create::promiseFor($identity);
             }
         }
-        if ($s3Client === null) {
-            $s3Client = $this->createSessionClient($credentials);
-        }
+        $s3Client ??= $this->createSessionClient($credentials);
         $response = $s3Client->createSession(['Bucket' => $bucket]);
         $identity = new S3ExpressIdentity(
             $response['Credentials']['AccessKeyId'],
@@ -109,12 +105,10 @@ class S3ExpressIdentityProvider
 
     private function getDefaultClient(): S3Client
     {
-        if (is_null($this->s3Client)) {
-            $this->s3Client = new S3Client([
-                'region' => $this->region,
-                'disable_express_session_auth' => true
-            ]);
-        }
+        $this->s3Client ??= new S3Client([
+            'region' => $this->region,
+            'disable_express_session_auth' => true
+        ]);
         return $this->s3Client;
     }
 }

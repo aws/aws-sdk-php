@@ -607,9 +607,7 @@ class ClientResolver
                 $args['s3_us_east_1_regional_endpoint'] = ['mode' => $config->getS3UsEast1RegionalEndpoints()];
             }
 
-            if (!isset($args['http'])) {
-                $args['http'] = [];
-            }
+            $args['http'] ??= [];
             if (
                 !isset($args['http']['connect_timeout'])
                 && !is_null($config->getConnectTimeoutInMillis())
