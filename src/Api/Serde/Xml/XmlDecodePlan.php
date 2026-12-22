@@ -7,7 +7,8 @@ namespace Aws\Api\Serde\Xml;
  * A plan is built once per shape and cached on the shape
  * (ShapePlanCache::XML_DECODE). It removes the per-response model reads that
  * XmlParser would otherwise perform: shape-type dispatch, element-name
- * resolution (including the getOriginalDefinition special case), attribute
+ * resolution (including a structure member name inherited from its target
+ * shape), attribute
  * key + namespace derivation, list/map flattening decisions, and collection
  * element naming.
  *

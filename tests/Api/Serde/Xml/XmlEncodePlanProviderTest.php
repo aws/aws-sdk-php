@@ -110,6 +110,36 @@ class XmlEncodePlanProviderTest extends TestCase
         $this->assertSame('Name', $provider->get($shape)->members['Name'][XmlEncodePlan::M_ELEMENT]);
     }
 
+    public function testMemberLocationNameWinsOverTargetLocationName(): void
+    {
+        // Resolved through a ShapeMap, so each member reference is merged
+        // with a target structure that has its own locationName.
+        $shapeMap = new ShapeMap([
+            'Outer' => [
+                'type' => 'structure',
+                'members' => [
+                    'Inherited' => ['shape' => 'Target'],
+                    'Renamed' => ['shape' => 'Target', 'locationName' => 'member-name'],
+                    'Same' => ['shape' => 'Target', 'locationName' => 'target-name'],
+                ],
+            ],
+            'Target' => [
+                'type' => 'structure',
+                'members' => [],
+                'locationName' => 'target-name',
+            ],
+        ]);
+        $members = (new XmlEncodePlanProvider())
+            ->get($shapeMap->resolve(['shape' => 'Outer']))
+            ->members;
+
+        // A member with no locationName of its own keeps its member name.
+        $this->assertSame('Inherited', $members['Inherited'][XmlEncodePlan::M_ELEMENT]);
+        // A member locationName names the element.
+        $this->assertSame('member-name', $members['Renamed'][XmlEncodePlan::M_ELEMENT]);
+        $this->assertSame('target-name', $members['Same'][XmlEncodePlan::M_ELEMENT]);
+    }
+
     public function testFlattenedList(): void
     {
         $provider = new XmlEncodePlanProvider();

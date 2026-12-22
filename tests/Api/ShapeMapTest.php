@@ -123,6 +123,36 @@ class ShapeMapTest extends TestCase
         $this->assertEquals('string', $this->shapeMap['StringShape']['type']);
     }
 
+    public function testFlagsLocationNameInheritedFromTargetShape(): void
+    {
+        $resolved = $this->shapeMap->resolve(['shape' => 'PayloadWithXmlName']);
+
+        $this->assertSame('Hello', $resolved['locationName']);
+        $this->assertTrue($resolved['locationNameAtStructureLevel']);
+    }
+
+    public function testDoesNotFlagLocationNameOfMemberReference(): void
+    {
+        $resolved = $this->shapeMap->resolve([
+            'shape' => 'PayloadWithXmlName',
+            'locationName' => 'Hola',
+        ]);
+
+        $this->assertSame('Hola', $resolved['locationName']);
+        $this->assertNull($resolved['locationNameAtStructureLevel']);
+    }
+
+    public function testDoesNotFlagMemberLocationNameEqualToTargetName(): void
+    {
+        $resolved = $this->shapeMap->resolve([
+            'shape' => 'PayloadWithXmlName',
+            'locationName' => 'Hello',
+        ]);
+
+        $this->assertSame('Hello', $resolved['locationName']);
+        $this->assertNull($resolved['locationNameAtStructureLevel']);
+    }
+
     public function testReturnsShapeName(): void
     {
         $sm = new ShapeMap(['foo' => [], 'baz' => []]);

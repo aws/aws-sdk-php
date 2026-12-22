@@ -200,6 +200,63 @@ class XmlDecodePlanProviderTest extends TestCase
         $this->assertSame('Inner', $plan->members[0][XmlDecodePlan::M_NODE]);
     }
 
+    public function testStructureMemberOwnLocationNameReadsByOwnName(): void
+    {
+        // A locationName declared on the member reference is read, also when
+        // it equals the structure-level locationName of the target shape.
+        $map = new ShapeMap([
+            'Outer' => [
+                'type' => 'structure',
+                'members' => [
+                    'Same' => ['shape' => 'Inner', 'locationName' => 'SharedName'],
+                    'Other' => ['shape' => 'Inner', 'locationName' => 'OtherName'],
+                    'Inherited' => ['shape' => 'Inner'],
+                    'Text' => ['shape' => 'Text', 'locationName' => 'text-name'],
+                ],
+            ],
+            'Inner' => [
+                'type' => 'structure',
+                'locationName' => 'SharedName',
+                'members' => [],
+            ],
+            'Text' => ['type' => 'string', 'locationName' => 'text-name'],
+        ]);
+
+        $members = (new XmlDecodePlanProvider())->get($map->resolve(['shape' => 'Outer']))->members;
+
+        $this->assertSame('SharedName', $members[0][XmlDecodePlan::M_NODE]);
+        $this->assertSame('OtherName', $members[1][XmlDecodePlan::M_NODE]);
+        $this->assertSame('Inherited', $members[2][XmlDecodePlan::M_NODE]);
+        $this->assertSame('text-name', $members[3][XmlDecodePlan::M_NODE]);
+    }
+
+    public function testNonStructureMemberReadsLocationNameOfTarget(): void
+    {
+        // Only a structure member is read by its member name when its
+        // locationName comes from the target shape. A list or a scalar member
+        // is read by the locationName of its target.
+        $map = new ShapeMap([
+            'Outer' => [
+                'type' => 'structure',
+                'members' => [
+                    'Items' => ['shape' => 'ItemList'],
+                    'Label' => ['shape' => 'Text'],
+                ],
+            ],
+            'ItemList' => [
+                'type' => 'list',
+                'member' => ['shape' => 'Text'],
+                'locationName' => 'ListName',
+            ],
+            'Text' => ['type' => 'string', 'locationName' => 'text-name'],
+        ]);
+
+        $members = (new XmlDecodePlanProvider())->get($map->resolve(['shape' => 'Outer']))->members;
+
+        $this->assertSame('ListName', $members[0][XmlDecodePlan::M_NODE]);
+        $this->assertSame('text-name', $members[1][XmlDecodePlan::M_NODE]);
+    }
+
     public function testCachesPlanPerShapeInXmlDecodeSlot(): void
     {
         $provider = new XmlDecodePlanProvider();

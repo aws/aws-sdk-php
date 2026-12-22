@@ -110,20 +110,18 @@ final class XmlDecodePlanProvider
     }
 
     /**
-     * Resolves the element name to read for a structure member, including the
-     * getOriginalDefinition special case:
-     * a StructureShape member whose locationName was inherited from the target
+     * Resolves the element name to read for a structure member. A
+     * StructureShape member whose locationName was inherited from the target
      * shape definition (not declared at member level) reads by member name.
+     * A locationName declared at member level is read, also when it equals
+     * the locationName of the target shape definition.
      */
     private function memberNode(Shape $member, string $name): string
     {
-        if ($member instanceof StructureShape && isset($member['locationName'])) {
-            $originalDef = $member->getOriginalDefinition($member->getName());
-            // $member['locationName'] is set (checked above), so a missing
-            // original locationName never matches.
-            if (($originalDef['locationName'] ?? null) === $member['locationName']) {
-                return $name;
-            }
+        if ($member instanceof StructureShape
+            && isset($member['locationNameAtStructureLevel'])
+        ) {
+            return $name;
         }
 
         return $member['locationName'] ?? $name;
