@@ -52,9 +52,7 @@ class EventBridgeEndpointMiddleware
         $this->nextHandler = $nextHandler;
         $this->region = $region;
         $this->config = $config;
-        $this->endpointProvider = is_null($endpointProvider)
-            ? PartitionEndpointProvider::defaultProvider()
-            : $endpointProvider;
+        $this->endpointProvider = $endpointProvider ?? PartitionEndpointProvider::defaultProvider();
         $this->isCustomEndpoint = $isCustomEndpoint;
     }
 

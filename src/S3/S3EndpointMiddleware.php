@@ -80,9 +80,7 @@ class S3EndpointMiddleware
             ? (bool) $options['accelerate'] : false;
         $this->region = (string) $region;
         $this->endpoint = $options['endpoint'] ?? "";
-        $this->endpointProvider = is_null($endpointProvider)
-            ? PartitionEndpointProvider::defaultProvider()
-            : $endpointProvider;
+        $this->endpointProvider = $endpointProvider ?? PartitionEndpointProvider::defaultProvider();
         $this->nextHandler = $nextHandler;
     }
 
