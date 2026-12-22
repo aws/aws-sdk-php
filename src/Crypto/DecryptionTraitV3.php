@@ -77,7 +77,7 @@ trait DecryptionTraitV3
             );
             // PHP only supports one commiting algorithm suite
             $algorithmSuite = AlgorithmSuite::ALG_AES_256_GCM_HKDF_SHA512_COMMIT_KEY;
-            $options['@CipherOptions'] = $options['@CipherOptions'] ?? [];
+            $options['@CipherOptions'] ??= [];
             $options['@CipherOptions']['Iv'] = str_repeat("\1", 12);
             $options['@CipherOptions']['TagLength'] = $algorithmSuite->getCipherTagLengthInBytes();
 
@@ -138,7 +138,7 @@ trait DecryptionTraitV3
                 MetadataEnvelope::getV3Fields(),
                 "Expected V2 only fields but found V3 fields in header metadata."
             );
-            $options['@CipherOptions'] = $options['@CipherOptions'] ?? [];
+            $options['@CipherOptions'] ??= [];
             $options['@CipherOptions']['Iv'] = base64_decode(
                 $envelope[MetadataEnvelope::IV_HEADER]
             );

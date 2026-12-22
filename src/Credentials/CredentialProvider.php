@@ -920,7 +920,7 @@ class CredentialProvider
         $filename = null,
         $config = []
     ) {
-        $filename = $filename ?? self::getConfigFileName();
+        $filename ??= self::getConfigFileName();
 
         return function () use ($ssoProfileName, $filename, $config) {
             if (!@is_readable($filename)) {
