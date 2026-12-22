@@ -74,7 +74,7 @@ class JsonRpcParser extends AbstractParser
             $response
         );
 
-        return new Result(is_null($result) ? [] : $result);
+        return new Result($result ?? []);
     }
 
     public function parseMemberFromStream(

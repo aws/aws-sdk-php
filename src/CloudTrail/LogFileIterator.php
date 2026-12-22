@@ -75,7 +75,7 @@ class LogFileIterator extends \IteratorIterator
 
         // If the bucket name is still unknown, then throw an exception
         if (!$s3BucketName) {
-            $prev = isset($e) ? $e : null;
+            $prev = $e ?? null;
             throw new \InvalidArgumentException('The bucket name could not '
                 . 'be determined from the trail.', 0, $prev);
         }
