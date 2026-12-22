@@ -407,7 +407,7 @@ final class AwsCodegenIntegration extends AbstractCodegenIntegration
         foreach ($model->getServiceShapes() as $serviceId => $service) {
             $traits = $service['traits'] ?? [];
             $protocolId = $this->resolveProtocolId($serviceId, $traits);
-            $targetPrefix = $this->targetPrefix($serviceId, $traits);
+            $targetPrefix = SmithyModel::getShapeName($serviceId);
 
             foreach ($model->getServiceOperationIds($serviceId)
                 as $operationId
@@ -468,24 +468,6 @@ final class AwsCodegenIntegration extends AbstractCodegenIntegration
             'errorDiscriminators' => $errorDiscriminators,
             'operationSchemaTraits' => $operationSchemaTraits
         ];
-    }
-
-    /**
-     * @param array<string, mixed> $traits
-     */
-    private function targetPrefix(string $serviceId, array $traits): string
-    {
-        foreach ([self::AWS_JSON_1_0, self::AWS_JSON_1_1] as $traitId) {
-            $protocol = $traits[$traitId] ?? null;
-            if (\is_array($protocol)
-                && \is_string($protocol['targetPrefix'] ?? null)
-                && $protocol['targetPrefix'] !== ''
-            ) {
-                return $protocol['targetPrefix'];
-            }
-        }
-
-        return SmithyModel::getShapeName($serviceId);
     }
 
     /**
