@@ -217,7 +217,7 @@ class Validator
             return;
         }
 
-        $value = isset($value) ? $value : '';
+        $value ??= '';
         $this->validateRange($shape, strlen($value), "string length");
 
         if ($this->constraints['pattern']) {
